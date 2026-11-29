@@ -4107,5 +4107,7 @@ const DICT: Record<string, string> = {
   "Type a model or a part, e.g. iPhone 14 screen": "Scrie un model sau o piesă, de ex. ecran iPhone 14",
   "Open full chat": "Deschide chatul complet",
   "Warranty sticker": "Autocolant de garanție",
+  "LANGUAGES": "LIMBI",
+  "IN THE SHOP TODAY": "ÎN MAGAZIN AZI",
 };
 export default DICT;

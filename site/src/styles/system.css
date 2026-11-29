@@ -1794,3 +1794,10 @@ html body .ct-card .ct-qrw svg { width: 148px !important; height: 148px !importa
 html[data-theme="dark"] .se-itp { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 48px -16px rgba(0,0,0,.85); }
 html[data-theme="dark"] .se-itp-tx b { color: #F7C032; } html[data-theme="dark"] .se-itp-tx a { color: #F7C032; } html[data-theme="dark"] .se-itp-tx dt { color: #9DA1A6; }
 @media (prefers-reduced-motion: reduce) { .se-itp { animation: none; } }
+
+/* R16 · the shop button's ticker is ONE graphite capsule on every screen (phone included): a rule that wins over the chip styles */
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk { background-color: #2B2D30 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0)) !important; border-radius: 999px !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.3), 0 6px 16px -8px rgba(38,40,43,.6) !important; align-self: center; }
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { align-self: stretch; align-items: center; justify-content: center; text-overflow: ellipsis; overflow: hidden; }
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { color: #E6E7E8 !important; font-weight: 500; }
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b { color: #F7C032 !important; }
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-logos2 img { filter: brightness(0) invert(1); opacity: .9; }

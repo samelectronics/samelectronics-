@@ -4438,5 +4438,7 @@ const DICT: Record<string, string> = {
   "Type a model or a part, e.g. iPhone 14 screen": "Saisissez un modèle ou une pièce, par ex. écran iPhone 14",
   "Open full chat": "Ouvrir le chat complet",
   "Warranty sticker": "Autocollant de garantie",
+  "LANGUAGES": "LANGUES",
+  "IN THE SHOP TODAY": "EN BOUTIQUE AUJOURD’HUI",
 };
 export default DICT;

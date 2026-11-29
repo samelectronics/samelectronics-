@@ -5001,4 +5001,6 @@ export const R8: Record<string, string> = {
   "Type a model or a part, e.g. iPhone 14 screen": "اكتب موديلاً أو قطعة، مثل شاشة iPhone 14",
   "Open full chat": "افتح المحادثة الكاملة",
   "Warranty sticker": "ملصق الضمان",
+  "LANGUAGES": "لغة",
+  "IN THE SHOP TODAY": "في المتجر اليوم",
 };
