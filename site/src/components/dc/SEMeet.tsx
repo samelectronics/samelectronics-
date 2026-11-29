@@ -124,7 +124,7 @@ function render(v: Vals) {
           </div>
           <div className="mt-facts">
             <span><b>24/7</b><small>Answers any time</small></span>
-            <span><b>9,000+</b><small>Parts it knows</small></span>
+            <span><b>{(() => { const P = (typeof window !== 'undefined' && (window as unknown as { SE_DATA?: { products?: { stock_qty?: number }[] } }).SE_DATA?.products) || []; const u = P.reduce((a, x) => a + Math.max(0, x.stock_qty || 0), 0); return u ? (Math.floor(u / 100) * 100).toLocaleString('en-US') : '9,000'; })()}+</b><small>Parts it knows</small></span>
             <span><b>1 tap</b><small>To a person on WhatsApp or WeChat</small></span>
           </div>
         </div>

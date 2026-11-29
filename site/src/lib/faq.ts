@@ -28,7 +28,7 @@ export const FAQ: Record<Topic, [string, string][]> = {
     ['Can I be told when a part is back or cheaper?', 'Yes. Tap the bell on any part, or use Stock alert and Price watch in Samsoom. The bell at the top rings when it happens.'],
     ['How does Compare work?', 'Tap the two-cards button on up to three parts, then Compare now: price, warranty, rating and stock side by side, with the best value marked.'],
     ['Is the stock number exact?', 'It is an estimate that updates through the day. The team confirms it on WhatsApp before you pay.'],
-    ['Are the prices on the site final?', 'Prices shown now are samples while the shop is being set up. Final prices come from our stock system and appear here automatically.'],
+    ['Are the prices on the site final?', 'Prices come straight from our stock system. Our team confirms stock and the final price before any order is charged.'],
   ],
   repair: [
     ['How long does a repair take?', 'Most screen and battery fits take under an hour while you wait in Deira. Board work can take a day or more; we tell you before we start.'],

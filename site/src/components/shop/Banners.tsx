@@ -15,7 +15,7 @@ const SIDE: Side[][] = [
     { k: 'SAM CIRCUIT', t: 'Points on every part', d: 'Your first purchase activates the card.', cta: 'Get the card', href: '/membership', img: '/assets/pose/solo-bat-480.webp', c: 'y' },
   ],
   [
-    { k: 'REPAIR LAB', t: 'Fitted while you wait', d: 'Fitting from AED 25 (sample).', cta: 'Book a repair', href: '/repair', img: '/assets/pose/rep-fixed-480.webp', c: 'd' },
+    { k: 'REPAIR LAB', t: 'Fitted while you wait', d: 'Fitting from AED 25.', cta: 'Book a repair', href: '/repair', img: '/assets/pose/rep-fixed-480.webp', c: 'd' },
     { k: 'BENCH TESTED', t: 'Every screen passes the rig', d: 'Display, touch, True Tone and battery.', cta: 'Shop screens', href: '/shop?cat=SCR', img: '/assets/pose/solo-scr-480.webp', c: 'd' },
     { k: 'ASK SAMSOOM', t: 'Not sure which part?', d: 'Tell me the model, I find the part.', cta: 'Ask now', href: '/samsoom', img: '/assets/pose/solo-board-480.webp', c: 'd' },
   ],
@@ -31,7 +31,7 @@ export default function Banners({ onDeals, onCat, ctx, onGo }: { onDeals: () => 
   const DEF: Slide[] = [
     // owner (16 Nov): the teardown film's energy in the shop: the commercial plays on a phone in the first banner
     { k: 'IN STOCK · DEIRA', t: 'Every part.', a: 'Every grade.', d: 'Screens, batteries, cameras, flex and more, tested before they ship.', cta: 'Shop all parts', go: () => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), img: '', bg: 'radial-gradient(80% 120% at 75% 50%, #3A3C40, #232427 60%, #1A1B1D)', ink: '#FFFFFF', film: true },
-    { k: 'THIS WEEK · SAMPLE OFFER', t: 'Battery week.', a: 'Up to 15% off.', d: 'Genuine cells, tested before they ship.', cta: 'Shop batteries', go: () => onCat('BAT'), img: '/assets/pose/part-bat-960.webp', bg: 'linear-gradient(120deg,#F7C032,#FFD566)', ink: '#26282B' },
+    { k: 'THIS WEEK', t: 'Battery week.', a: 'Up to 15% off.', d: 'Genuine cells, tested before they ship.', cta: 'Shop batteries', go: () => onCat('BAT'), img: '/assets/pose/part-bat-960.webp', bg: 'linear-gradient(120deg,#F7C032,#FFD566)', ink: '#26282B' },
     { k: 'SERVICE PACK SCREENS', t: 'The original.', a: 'In its original box.', d: 'Same color, brightness and touch as new.', cta: 'Shop screens', go: () => onCat('SCR'), img: '/assets/pose/samsung-sp-960.webp', bg: 'linear-gradient(120deg,#26282B,#3D3E3F)', ink: '#FFFFFF' },
     { k: 'DEALS & ARRIVALS', t: 'Fresh stock.', a: 'Limited offers.', d: 'New shipments every week, and offers that end soon.', cta: 'See every deal', go: onDeals, img: '/assets/pose/part-cam-960.webp', bg: 'linear-gradient(120deg,#FFFFFF,#F2F3F4)', ink: '#26282B' },
   ];  const saved = siteRaw<{ k: string; t: string; a: string; d: string; cta: string; href: string; img: string; bg: string; ink: string }[] | null>('shop-banners', null);

@@ -178,7 +178,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               {mode === 'deals' ? <HeroTitle key={mode} a={T('Deals that')} b={T('end soon.')} /> : <ShopHeadline />}
             </div>
             <div className="shop-stats">
-              <span><b><CountUp to={products().length} /></b><small>{T('parts')}</small></span>
+              <span><b><CountUp to={products().length} /></b><small>{T('products')}</small></span>{/* R16: listings are products; "parts" always means units in stock */}
               <span><b><CountUp to={D.models.length} /></b><small>{T('models')}</small></span>
               <span><b>{D.brands.length}</b><small>{T('brands')}</small></span>
             </div>
@@ -232,7 +232,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               </div>
               <div className="sf"><b>{T('Brand')}</b>{D.brands.filter((b) => fc.brands[b.id] || f.brands.includes(b.id)).map((b) => <label key={b.id} className="sf-o"><input type="checkbox" checked={f.brands.includes(b.id)} onChange={() => tog('brands', b.id)} /><i /><span>{b.name}</span><small>{fc.brands[b.id] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Grade')}</b>{Object.entries(D.gradeNames).map(([g, n]) => <label key={g} className="sf-o"><input type="checkbox" checked={f.grades.includes(g)} onChange={() => tog('grades', g)} /><i /><span><span className={'pc-gr g-' + g}>{n}</span></span><small>{fc.grades[g] || 0}</small></label>)}</div>
-              <div className="sf"><b>{T('Price')} <span className="sp-sample">AED · sample</span></b>
+              <div className="sf"><b>{T('Price')} <span className="sp-sample">AED</span></b>
                 <div className="sf-pr"><input type="number" placeholder={T('Min')} value={f.min ?? ''} onChange={(e) => set({ min: e.target.value === '' ? null : +e.target.value })} /><i>–</i><input type="number" placeholder={T('Max')} value={f.max ?? ''} onChange={(e) => set({ max: e.target.value === '' ? null : +e.target.value })} /></div>
                 <div className="sf-q">{[[0, 50], [50, 150], [150, 400], [400, null]].map(([a, b]) => <button key={String(a)} type="button" className={'sp-chip' + (f.min === a && f.max === b ? ' on' : '')} onClick={() => set({ min: a, max: b })}>{b ? a + '–' + b : a + '+'}</button>)}</div>
               </div>

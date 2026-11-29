@@ -24,7 +24,7 @@ export default function PointsSim() {
         <span className="ps-nub" />
         <svg className="ps-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
       </div>
-      <small className="sp-sample ps-note">{T('Levels and thresholds are samples until the owner confirms them.')}</small>
+      
     </div>
   );
 }

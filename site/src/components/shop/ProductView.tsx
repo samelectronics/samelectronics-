@@ -113,7 +113,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
           <div className="pv-info">
             <span className="pv-meta"><GradeTag g={p.grade} name={p.gradeName} /><a href={'/brands#maker-' + p.manufacturer} className="pv-mkl"><MakerTag m={p.manufacturer} name={p.makerName} /></a><span className="pv-ref" data-no-i18n="">{p.id}</span></span>
             <h2 className="pv-t">{ptitle(p)}</h2>
-            <span className="pv-rate"><Stars v={avg} n={nRev} /><button type="button" onClick={() => setTab('Reviews')}>{T('Read reviews')}</button><span className="sp-sample">{rv.length ? '' : T('sample rating')}</span></span>
+            <span className="pv-rate"><Stars v={avg} n={nRev} /><button type="button" onClick={() => setTab('Reviews')}>{T('Read reviews')}</button></span>
             {fits ? <span className="pv-fits ok">✓ {T('Fits your')} {fits.nick || fits.name}</span> : model ? <button type="button" className="pv-fits" onClick={() => store.device({ model_id: model.id, name: model.name })}>+ {T('Add')} {model.name} {T('to My devices')}</button> : null}
 
             <div className="pv-price">
@@ -121,7 +121,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               {p.price > 0 ? <small>{T('Includes 5% VAT at checkout:')} {aed(p.price * (1 + VAT), false)} · {T('price for everyone')}</small> : null}
               {p.deal ? <Countdown to={p.dealEnds} /> : null}
               <div className={'pv-trade' + (trade ? ' on' : '')}>
-                {trade ? <><span>{T('Your trade price')}</span><b>{aed(p.wholesale_price, false)}</b><span className="sp-sample">· sample</span></> : <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Trade price unlocks when your trade account is approved.')}</span><a href={me ? '/wholesale#apply' : '/account?next=trade'}>{me ? T('Apply') : T('Sign in')}</a></>}
+                {trade ? <><span>{T('Your trade price')}</span><b>{aed(p.wholesale_price, false)}</b></> : <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Trade price unlocks when your trade account is approved.')}</span><a href={me ? '/wholesale#apply' : '/account?next=trade'}>{me ? T('Apply') : T('Sign in')}</a></>}
               </div>
             </div>
 
@@ -173,7 +173,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             {shareOpen ? <ShareSheet p={p} link={link} onClose={() => setShareOpen(false)} /> : null}
             <ul className="pv-promise">
               <li><b>{T('Pick up today')}</b><span>{T('Al Murar, Deira · ready in 20 minutes')}</span></li>
-              <li><b>{T('UAE delivery')}</b><span>{T('Next working day · free over AED 500 (sample)')}</span></li>
+              <li><b>{T('UAE delivery')}</b><span>{T('Next working day · AED 25 (free over AED 500)')}</span></li>
               <li><b>{T('Worldwide')}</b><span>{T('Door to door with our partners, or your own shipper')}</span></li>
               <li><b>{p.warranty} {T('warranty')}</b><span>{T('Tested before it ships')}</span></li>
             </ul>
@@ -186,7 +186,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <div className="pv-desc">
               <p>{T('{part} for the {model}, {grade} grade, made by {maker}.').replace('{part}', T(p.part_name)).replace('{model}', p.brandName + ' ' + p.modelName).replace('{grade}', T(p.gradeName)).replace('{maker}', T(p.makerName))} {T(GRADE_INFO[p.grade]?.[1] || '')}</p>
               <p>{T('Every part is checked on our bench before it leaves the shop, and comes with a')} {p.warranty} {T('warranty')}. {T('Not sure it is the right one? Send us your model number on WhatsApp and we will check it for you.')}</p>
-              <span className="sp-sample">{T('Descriptions are written per product once the owner’s details arrive.')}</span>
+              
             </div>
           ) : tab === 'Specifications' ? (
             <table className="sp-table pv-spec"><tbody>
@@ -204,7 +204,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             </div>
           ) : (
             <div className="pv-rev">
-              <div className="pv-rsum"><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}{rv.length ? '' : ' · sample'}</small>
+              <div className="pv-rsum"><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}</small>
                 {hist.map((h, i) => <span key={i} className="pv-hb"><small>{5 - i}★</small><i><em style={{ width: Math.round(h * 100) + '%' }} /></i><small>{Math.round(h * 100)}%</small></span>)}
               </div>
               <div className="pv-rlist">
@@ -226,7 +226,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
         {also.length ? (
           <section className="pv-kit">
             <div className="sp-head"><div><span className="sp-eb">{T('Repair kit builder')}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('Everything else for the')} {p.modelName}</h3></div>
-              <div className="pv-kitsum"><span>{kitIds.length} {T('parts')} · <b>{aed(kitSum, false)}</b> <span className="sp-sample">· sample</span></span><button type="button" className="sp-btn sm" onClick={(e) => { kitIds.forEach((k, i) => (i === 0 ? flyToCart(img.current, k, e) : store.add(k))); store.kit(p.modelName + ' kit', kitIds); }}>{T('Add the kit to cart')}</button></div>
+              <div className="pv-kitsum"><span>{kitIds.length} {T('parts')} · <b>{aed(kitSum, false)}</b> </span><button type="button" className="sp-btn sm" onClick={(e) => { kitIds.forEach((k, i) => (i === 0 ? flyToCart(img.current, k, e) : store.add(k))); store.kit(p.modelName + ' kit', kitIds); }}>{T('Add the kit to cart')}</button></div>
             </div>
             <div className="pv-kitrow">{also.filter((a, i, l) => l.findIndex((b) => b.category === a.category) === i).map((a) => (
               <label key={a.id} className={'pv-ki' + (kit.includes(a.id) ? ' on' : '')}><input type="checkbox" checked={kit.includes(a.id)} onChange={() => setKit(kit.includes(a.id) ? kit.filter((k) => k !== a.id) : [...kit, a.id])} /><img src={a.img} alt="" loading="lazy" /><span><b>{a.part_name}</b><small>{a.gradeName} · {aed(a.price, false)}</small></span></label>
@@ -237,7 +237,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
         <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{T('Similar parts')}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('You may also need')}</h3></div></div>
           <div className="pv-row">{sim.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section>
         {viewed.length ? <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{T('Recently viewed')}</span></div></div><div className="pv-row">{viewed.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section> : null}
-        <p className="pv-foot sp-sample">{fmt(p.stock_qty)} {T('units (estimate)')} · {T('Prices and stock shown are test data while the shop is set up')}</p>
+        <p className="pv-foot sp-sample">{fmt(p.stock_qty)} {T('units (estimate)')}</p>
       </div>
     </div>), document.body
   );

@@ -44,12 +44,12 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
         <span className="pc-meta" {...(tour ? { 'data-tour-step': '7', 'data-tour-title': 'Grade and maker', 'data-tour-text': 'The coloured tag is the quality (Original, OLED, Incell, AAA and more). The dark tag with a light is who made it.' } : {})}><GradeTag g={p.grade} name={p.gradeName} size="sm" /><MakerTag m={p.manufacturer || ''} name={p.makerName} size="sm" />{fits ? <span className="pc-fits">✓ {T('Fits your')} {fits}</span> : null}</span>
         <button type="button" className="pc-t" onClick={() => open(p)}>{ptitle(p)}</button>
         <span className="pc-sub">{p.brandName} · {p.part_name}</span>
-        <span className="pc-rate"><Stars v={p.rating} n={p.reviews} /><span className="sp-sample">sample</span></span>
+        <span className="pc-rate"><Stars v={p.rating} n={p.reviews} /></span>
         <span className="pc-price">
           <PriceTag p={p} trade={trade} />
         </span>
         <span className={'pc-trade' + (trade ? ' on' : '')}>
-          {trade ? <>{T('Trade')} <b>{aed(p.wholesale_price, false)}</b> <span className="sp-sample">· sample</span></> : <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Trade price for approved accounts')}</>}
+          {trade ? <>{T('Trade')} <b>{aed(p.wholesale_price, false)}</b></> : <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Trade price for approved accounts')}</>}
         </span>
         <span className={'pc-stock s-' + sk}><i />{sk === 'low' ? T('Only {n} left (estimate)').replace('{n}', String(p.stock_qty)) : T(sl)}</span>
         <span className="pc-acts">

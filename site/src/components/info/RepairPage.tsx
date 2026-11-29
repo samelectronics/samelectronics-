@@ -65,7 +65,7 @@ export default function RepairPage() {
 
       <section id="list" className="sp-sec g">
         <div className="sp-wrap">
-          <div className="sp-head" data-rise><div><span className="sp-eb">{T('STEP 2 · THE REPAIR')}</span><h2 className="sp-h2">{M ? <>{T('Every repair for the')} {M.name}</> : T('Choose your model above')}</h2><p className="sp-p">{M ? T('Part price + fitting fee = your total. Prices are samples; the bench confirms the final price before starting.') : T('Every repair, part and price for it will appear here.')}</p></div></div>
+          <div className="sp-head" data-rise><div><span className="sp-eb">{T('STEP 2 · THE REPAIR')}</span><h2 className="sp-h2">{M ? <>{T('Every repair for the')} {M.name}</> : T('Choose your model above')}</h2><p className="sp-p">{M ? T('Part price + fitting fee = your total. The bench confirms the final price before starting.') : T('Every repair, part and price for it will appear here.')}</p></div></div>
           <div className="rp2">
             <aside className="rp2-bench" data-rise>
               <div className="rp2-film"><RepairFlip w={480} fit="contain" zoom={1.12} /></div>
@@ -90,7 +90,7 @@ export default function RepairPage() {
                     </div>
                   );
                 })}
-                <span className="sp-sample">{T('Sample prices while the shop is set up')}</span>
+                <span className="sp-sample">{T('Price confirmed before we start')}</span>
               </>) : <div className="rp2-empty"><span className="rp2-arrow" aria-hidden="true">↑</span><b>{T('Choose your model above')}</b><small>{T('Then tap what is broken: screen, battery, charging port, cameras…')}</small></div>}
             </div>
           </div>
