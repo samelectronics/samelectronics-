@@ -4996,5 +4996,5 @@ export const R8: Record<string, string> = {
   "Please type your full name.": "يرجى كتابة اسمك الكامل.",
   "Please type a valid e-mail address.": "يرجى كتابة بريد إلكتروني صحيح.",
   "Please type your password.": "يرجى كتابة كلمة المرور.",
-  "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "أضف رقم واتساب مع رمز الدولة، مثل ‎+971 50 123 4567.",
+  "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "أضف رقم واتساب مع رمز الدولة، مثل ⁦+971 50 123 4567⁩.",
 };

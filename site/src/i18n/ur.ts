@@ -4422,6 +4422,6 @@ const DICT: Record<string, string> = {
   "Please type your full name.": "براہِ کرم اپنا پورا نام لکھیں۔",
   "Please type a valid e-mail address.": "براہِ کرم درست ای میل پتہ لکھیں۔",
   "Please type your password.": "براہِ کرم اپنا پاس ورڈ لکھیں۔",
-  "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "ملک کے کوڈ کے ساتھ اپنا WhatsApp نمبر شامل کریں، مثلاً ‎+971 50 123 4567۔",
+  "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "ملک کے کوڈ کے ساتھ اپنا WhatsApp نمبر شامل کریں، مثلاً ⁦+971 50 123 4567⁩۔",
 };
 export default DICT;

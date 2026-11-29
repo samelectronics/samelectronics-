@@ -1697,3 +1697,7 @@ html body section#reviews.rv::before { content: '' !important; position: absolut
 html[data-theme="dark"] .se-it-pop { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 22px 44px -18px rgba(0,0,0,.8); }
 html[data-theme="dark"] .se-it-b { background: rgba(255,255,255,.08); color: #C9CCD1; } html[data-theme="dark"] .se-it-tx a { color: #F7C032; }
 .ct-lock small .se-it, .pv-grades small .se-it { margin-inline-start: 4px; }
+
+/* R16 (owner: things colliding): the "quick tour of this page?" pill steps aside while any window is open (contact
+   chooser, share sheets, product view, cookie choices, Samsoom tour), so it never covers Samsoom or a window's title */
+html:has(.wc-veil, .sc2-veil, .st-veil, [aria-modal="true"]) .tq-offer { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s .2s; }
