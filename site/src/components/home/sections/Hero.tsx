@@ -427,100 +427,12 @@ export default function Hero({ v }: { v: Vals }) {
           {'\n\n      '}
           {/* R6 Part D: the device group (shadows, light, iPad, phone). In Arabic it changes side as one block and keeps its composition */}
           <div data-hero-group="" style={{ position: 'absolute', inset: '0' }}>
-          <div
-            style={{
-              position: 'absolute',
-              left: '760px',
-              top: '660px',
-              width: '700px',
-              height: '150px',
-              borderRadius: '50%',
-              background: 'radial-gradient(closest-side,rgba(110,72,0,.32),rgba(110,72,0,0))',
-              filter: 'blur(6px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '790px',
-              top: '560px',
-              width: '380px',
-              height: '170px',
-              transform: 'skewX(-38deg)',
-              transformOrigin: '50% 100%',
-              borderRadius: '40px',
-              background: 'linear-gradient(0deg,rgba(60,40,0,.30),rgba(60,40,0,0))',
-              filter: 'blur(14px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '1150px',
-              top: '590px',
-              width: '220px',
-              height: '150px',
-              transform: 'skewX(-38deg)',
-              transformOrigin: '50% 100%',
-              borderRadius: '40px',
-              background: 'linear-gradient(0deg,rgba(60,40,0,.30),rgba(60,40,0,0))',
-              filter: 'blur(14px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '836px',
-              top: '708px',
-              width: '390px',
-              height: '22px',
-              borderRadius: '50%',
-              background: 'radial-gradient(closest-side,rgba(26,27,29,.75),rgba(26,27,29,0))',
-              filter: 'blur(3px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '860px',
-              top: '714px',
-              width: '340px',
-              height: '6px',
-              borderRadius: '50%',
-              background: 'rgba(26,27,29,.7)',
-              filter: 'blur(1.5px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '1172px',
-              top: '716px',
-              width: '214px',
-              height: '18px',
-              borderRadius: '50%',
-              background: 'radial-gradient(closest-side,rgba(26,27,29,.8),rgba(26,27,29,0))',
-              filter: 'blur(3px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '1190px',
-              top: '722px',
-              width: '180px',
-              height: '5px',
-              borderRadius: '50%',
-              background: 'rgba(26,27,29,.7)',
-              filter: 'blur(1.5px)',
-            }}
-          ></div>
+          {/* R16 (owner: "the shadow does a straight-line effect and a 25% cartoon dark grey"): the flat skewed slabs and the two hard
+              lines are gone; each device now stands on one soft contact shadow (tight and dark at the foot, wide and warm around it),
+              all radial, no straight edges */}
+          <div aria-hidden="true" style={{ position: 'absolute', left: '700px', top: '640px', width: '760px', height: '170px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(96,62,0,.30),rgba(96,62,0,.12) 55%,rgba(96,62,0,0))', filter: 'blur(10px)' }}></div>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '812px', top: '690px', width: '440px', height: '56px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.46),rgba(26,27,29,.16) 60%,rgba(26,27,29,0))', filter: 'blur(7px)' }}></div>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '1160px', top: '704px', width: '250px', height: '46px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.5),rgba(26,27,29,.16) 60%,rgba(26,27,29,0))', filter: 'blur(7px)' }}></div>
           {'\n\n      '}
           <div
             data-ipad="1"
