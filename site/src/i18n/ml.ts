@@ -4107,5 +4107,6 @@ const DICT: Record<string, string> = {
   "Please type your password.": "ദയവായി നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക.",
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "രാജ്യ കോഡ് സഹിതം നിങ്ങളുടെ WhatsApp നമ്പർ ചേർക്കുക, ഉദാ. +971 50 123 4567.",
   "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "മൊത്തവും ചില്ലറയും · ലോകമെമ്പാടും ഷിപ്പിംഗ്",
+  "Type a model or a part, e.g. iPhone 14 screen": "മോഡലോ പാർട്ടോ ടൈപ്പ് ചെയ്യൂ, ഉദാ. iPhone 14 സ്ക്രീൻ",
 };
 export default DICT;

@@ -4105,5 +4105,6 @@ const DICT: Record<string, string> = {
   "Please type your password.": "Don Allah rubuta kalmar sirrinka.",
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "Ƙara lambar WhatsApp ɗinka tare da lambar ƙasa, misali +971 50 123 4567.",
   "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "SARI DA KIRI · JIGILA A DUNIYA",
+  "Type a model or a part, e.g. iPhone 14 screen": "Rubuta samfuri ko kayan gyara, misali allon iPhone 14",
 };
 export default DICT;

@@ -4107,5 +4107,6 @@ const DICT: Record<string, string> = {
   "Please type your password.": "请输入您的密码。",
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "请填写带国家区号的 WhatsApp 号码，例如 +971 50 123 4567。",
   "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "批发与零售 · 全球发货",
+  "Type a model or a part, e.g. iPhone 14 screen": "输入机型或配件，例如 iPhone 14 屏幕",
 };
 export default DICT;

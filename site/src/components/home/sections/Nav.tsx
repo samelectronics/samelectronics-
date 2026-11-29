@@ -39,9 +39,9 @@ export default function Nav({ v }: { v: Vals }) {
             <span
               style={{
                 fontFamily: "'Space Grotesk',sans-serif",
-                fontWeight: '600',
-                fontSize: '16px',
-                letterSpacing: '.16em',
+                fontWeight: '700', /* R16 (owner: "the letters are spread far apart, cheap in a techy site"): firmer and tighter */
+                fontSize: '17px',
+                letterSpacing: '.07em',
                 lineHeight: '1',
                 whiteSpace: 'nowrap',
               }}
@@ -50,7 +50,7 @@ export default function Nav({ v }: { v: Vals }) {
             </span>
             <span
               style={cssToObj(
-                `font-family:'Inter',sans-serif;font-weight:400;font-size:10px;letter-spacing:.26em;line-height:1;white-space:nowrap;color:${s(v.nav?.sub)}`,
+                `font-family:'Inter',sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.2em;line-height:1;white-space:nowrap;color:${s(v.nav?.sub)}`,
               )}
             >
               QUALITY · WARRANTY · PRICE
@@ -182,6 +182,8 @@ export default function Nav({ v }: { v: Vals }) {
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
             <span
+              className="se-cart-n"
+              data-zero={String(v.cartCountShown) === '0' ? '1' : undefined}
               style={cssToObj(
                 `position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#F7C032;color:#26282B;font-size:11px;font-weight:700;display:grid;place-items:center;transform:scale(${s(v.cartPop)});transition:transform .3s cubic-bezier(.2,1.6,.4,1)`,
               )}

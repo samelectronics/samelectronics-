@@ -4998,4 +4998,5 @@ export const R8: Record<string, string> = {
   "Please type your password.": "يرجى كتابة كلمة المرور.",
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "أضف رقم واتساب مع رمز الدولة، مثل ⁦+971 50 123 4567⁩.",
   "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "جملة وتجزئة · شحن لكل العالم",
+  "Type a model or a part, e.g. iPhone 14 screen": "اكتب موديلاً أو قطعة، مثل شاشة iPhone 14",
 };
