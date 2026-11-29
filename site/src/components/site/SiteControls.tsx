@@ -11,6 +11,7 @@ import OffscreenPause from './OffscreenPause';
 import Toaster from './Toaster';
 import MedalWatch from '@/components/account/MedalWatch';
 import MouseGlow from './MouseGlow';
+import CircuitFx from './CircuitFx';
 import LinkPreview from './LinkPreview';
 import HeaderFit from './HeaderFit';
 import CmpFull from '@/components/shop/CmpFull';
@@ -84,7 +85,13 @@ export default function SiteControls() {
     if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('/sw.js').catch(() => {});
     const bip = (e: Event) => { e.preventDefault(); setInst(e as unknown as { prompt: () => void }); }; window.addEventListener('beforeinstallprompt', bip);
     // every click gives its own quiet sound (buttons and links; the element can name one with data-sound)
-    const click = (e: MouseEvent) => { const el = (e.target as Element | null)?.closest?.('button, a, [role="button"], [role="tab"], [role="option"]') as HTMLElement | null; if (!el || el.closest('[data-no-sound]')) return; const s = (el.closest('[data-sound]') as HTMLElement | null)?.dataset.sound as Snd | undefined;
+    // R16 rule 11 (owner: "the sounds take time before playing"): with a mouse or pen the sound plays the moment the
+    // button is PRESSED, not when it is released; touch keeps the click (a finger that starts a scroll must stay silent)
+    let pressed: Element | null = null, pressedAt = 0;
+    const press = (e: PointerEvent) => { if (e.pointerType === 'touch' || e.button !== 0) return; const el = (e.target as Element | null)?.closest?.('button, a, [role="button"], [role="tab"], [role="option"]'); if (!el) return; pressed = el; pressedAt = performance.now(); click(e as unknown as MouseEvent, true); };
+    const click = (e: MouseEvent, early = false) => { const el = (e.target as Element | null)?.closest?.('button, a, [role="button"], [role="tab"], [role="option"]') as HTMLElement | null; if (!el || el.closest('[data-no-sound]')) return;
+      if (!early && el === pressed && performance.now() - pressedAt < 1500) { pressed = null; return; } // already played on press
+      const s = (el.closest('[data-sound]') as HTMLElement | null)?.dataset.sound as Snd | undefined;
       // owner (16 Nov): one family, each function its own touch
       const lbl = ((el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + el.className.toString() + ' ' + (el.dataset.en || '')).toLowerCase(), txt = (el.textContent || '').trim();
       // owner (18 Nov): closing has its own tone (a soft falling pair), not the same click as opening
@@ -102,8 +109,8 @@ export default function SiteControls() {
     if (signed) import('@/lib/backend').then(async ({ backend }) => { const me = await backend.me().catch(() => null); setWaCustomer(me ? { name: me.name, email: me.email, phone: (me as { phone?: string }).phone } : null); }).catch(() => {});
     const cart = () => play('add');
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPanel(false); }; document.addEventListener('keydown', esc);
-    window.addEventListener('se:prefs', onP); window.addEventListener('se:settings', onOpen); window.addEventListener('se:lang', onLang); document.addEventListener('click', click, true); window.addEventListener('se:cart', cart);
-    return () => { window.clearInterval(iv); window.removeEventListener('se:prefs', onP); window.removeEventListener('se:settings', onOpen); window.removeEventListener('se:lang', onLang); document.removeEventListener('click', click, true); document.removeEventListener('click', waLog, true); window.removeEventListener('se:cart', cart); window.removeEventListener('beforeinstallprompt', bip); document.removeEventListener('keydown', esc); };
+    window.addEventListener('se:prefs', onP); window.addEventListener('se:settings', onOpen); window.addEventListener('se:lang', onLang); document.addEventListener('click', click as (e: MouseEvent) => void, true); document.addEventListener('pointerdown', press, true); window.addEventListener('se:cart', cart);
+    return () => { window.clearInterval(iv); window.removeEventListener('se:prefs', onP); window.removeEventListener('se:settings', onOpen); window.removeEventListener('se:lang', onLang); document.removeEventListener('click', click as (e: MouseEvent) => void, true); document.removeEventListener('pointerdown', press, true); document.removeEventListener('click', waLog, true); window.removeEventListener('se:cart', cart); window.removeEventListener('beforeinstallprompt', bip); document.removeEventListener('keydown', esc); };
   }, []);
   if (!p) return null;
   const save = (c: { memory: boolean; signal: boolean; booster: boolean }) => { setPrefs({ consent: { ...c, at: Date.now() } }); setBanner(false); };
@@ -117,6 +124,7 @@ export default function SiteControls() {
       <Toaster />
       <MedalWatch />
       <MouseGlow />
+      <CircuitFx />
       <LinkPreview />
       <HeaderFit />
       <CmpFull />

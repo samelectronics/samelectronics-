@@ -97,12 +97,8 @@ export default function Nav({ v }: { v: Vals }) {
                 `display:flex;align-items:center;gap:8px;white-space:nowrap;height:32px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:${s(v.nav?.pillBg)};border:1px solid ${s(v.nav?.pillBd)};font:inherit;font-size:13px;font-weight:500;color:inherit;cursor:pointer`,
               )}
             >
-              <span style={{ position: 'relative', width: '7px', height: '7px', flex: 'none' }}>
-                <span style={cssToObj(`position:absolute;inset:0;border-radius:50%;background:${s(v.st?.dot)}`)}></span>
-                <span
-                  style={cssToObj(`position:absolute;inset:0;border-radius:50%;background:${s(v.st?.dot)};animation:${s(v.st?.ping)}`)}
-                ></span>
-              </span>
+              {/* R16 rule 4: one status LED (solid core, tight glow, centred); it breathes only when the state is about to change */}
+              <span className="se-led" data-s={String(v.st?.state || 'closed')} aria-hidden="true"></span>
               {/* R12 (owner: the bar is too much): the pill says only the essential; the full line and hours show on hover */}
               {(() => { const sh = String(v.st?.short || ''), tm = (sh.match(/(\d{1,2}:\d{2})/) || [])[1]; void tm; return t(sh); /* owner (15 Nov): back to "Closed · opens 10:30" */ })()}
             </button>

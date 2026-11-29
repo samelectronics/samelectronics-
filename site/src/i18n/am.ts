@@ -4106,5 +4106,6 @@ const DICT: Record<string, string> = {
   "Please type a valid e-mail address.": "እባክዎ ትክክለኛ የኢሜይል አድራሻ ይጻፉ።",
   "Please type your password.": "እባክዎ የይለፍ ቃልዎን ይጻፉ።",
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "የWhatsApp ቁጥርዎን ከአገር ኮድ ጋር ያክሉ፣ ለምሳሌ +971 50 123 4567።",
+  "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "ጅምላና ችርቻሮ · በዓለም ዙሪያ መላኪያ",
 };
 export default DICT;

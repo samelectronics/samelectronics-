@@ -4080,5 +4080,6 @@ const DICT: Record<string, string> = {
   "Please type a valid e-mail address.": "Pakisulat ang tamang e-mail address.",
   "Please type your password.": "Pakisulat ang password mo.",
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "Idagdag ang WhatsApp number mo kasama ang country code, hal. +971 50 123 4567.",
+  "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "WHOLESALE AT RETAIL · SA BUONG MUNDO",
 };
 export default DICT;

@@ -4104,5 +4104,6 @@ const DICT: Record<string, string> = {
   "Please type a valid e-mail address.": "Maaloo teessoo imeelii sirrii barreessi.",
   "Please type your password.": "Maaloo jecha darbii kee barreessi.",
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "Lakkoofsa WhatsApp kee koodii biyyaa wajjin dabali, fkn. +971 50 123 4567.",
+  "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "JUMLAA FI QIXXEE · ADDUNYAATTI ERGAMA",
 };
 export default DICT;

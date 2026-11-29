@@ -38,7 +38,7 @@ export default function Hero({ v }: { v: Vals }) {
       data-in={v.bootOn ? undefined : ''} /* R6 §03: the power-on entrance starts when the loading screen hands over */
       onMouseMove={(e) => { // R6 §03 (reviewer's idea): a very soft light follows the cursor over the hero background
         const g = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-hero-glow]'), r = e.currentTarget.getBoundingClientRect(), z = Number(v.z) || 1;
-        const x = (e.clientX - r.left) / z; if (g) { const gx = document.documentElement.dir === 'rtl' ? 1440 - x : x, gy = (e.clientY - r.top) / z; /* R12 (owner: slow to follow): moved on the GPU with a short ease, so it keeps up */ g.style.transform = `translate3d(${(gx - Number(v.glowX || 0)).toFixed(0)}px, ${(gy - Number(v.glowY || 0)).toFixed(0)}px, 0)`; }
+        const x = (e.clientX - r.left) / z; if (g) { g.style.opacity = String(Math.max(0, Math.min(1, (r.bottom - e.clientY) / 170))); /* R16 rule 5: fades out before the hero's bottom edge, never cut */ const gx = document.documentElement.dir === 'rtl' ? 1440 - x : x, gy = (e.clientY - r.top) / z; /* R12 (owner: slow to follow): moved on the GPU with a short ease, so it keeps up */ g.style.transform = `translate3d(${(gx - Number(v.glowX || 0)).toFixed(0)}px, ${(gy - Number(v.glowY || 0)).toFixed(0)}px, 0)`; }
       }}
       style={cssToObj(`position:relative;width:100%;height:${s(v.heroH)}px;overflow:hidden;background:#1A1B1D`)}
     >
@@ -81,7 +81,7 @@ export default function Hero({ v }: { v: Vals }) {
           <div
             data-hero-glow=""
             style={cssToObj(
-              `position:absolute;left:${s(v.glowX)}px;top:${s(v.glowY)}px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,192,50,.16),rgba(247,192,50,0));pointer-events:none;will-change:transform;transition:transform .12s ease-out`,
+              `position:absolute;left:${s(v.glowX)}px;top:${s(v.glowY)}px;width:680px;height:680px;margin:-340px 0 0 -340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,219,110,.26),rgba(247,192,50,.13) 42%,rgba(247,192,50,.05) 70%,rgba(247,192,50,0));pointer-events:none;will-change:transform,opacity;transition:transform .12s ease-out,opacity .25s linear`,
             )}
           ></div>
           {'\n      '}
@@ -1526,14 +1526,15 @@ export default function Hero({ v }: { v: Vals }) {
               alignItems: 'center',
               gap: '12px',
               fontFamily: "'JetBrains Mono',monospace",
-              fontSize: '13px',
-              letterSpacing: '.12em',
+              fontSize: '12px', /* R16 rule 6: the one small-title size */
+              fontWeight: 500,
+              letterSpacing: '.14em',
               color: '#D5D7DA',
               whiteSpace: 'nowrap',
             }}
           >
             <span style={{ width: '34px', height: '2px', background: '#F7C032', boxShadow: '0 0 10px rgba(247,192,50,.8)' }}></span>
-            <span style={{ color: '#F7C032', fontWeight: '600' }}>SINCE 2003</span>AL MURAR, DEIRA · WHOLESALE & RETAIL · SHIPPED WORLDWIDE
+            <span style={{ color: '#F7C032', fontWeight: '600' }}>SINCE 2003</span><span>WHOLESALE & RETAIL · SHIPPED WORLDWIDE</span>{/* R16 (owner): the site speaks for the company, not one branch, so Al Murar, Deira is gone */}
           </span>
           {'\n      '}
           <h1
