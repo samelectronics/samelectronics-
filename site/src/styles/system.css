@@ -1325,7 +1325,7 @@ html body footer:has(.ft-mark)::after { height: 60px !important; bottom: -20px !
 .ct-swb .ct-ic.wa { -webkit-mask-image: url(/icons/whatsapp.svg); mask-image: url(/icons/whatsapp.svg); background-color: #25D366; }
 .ct-swb .ct-ic.wc { -webkit-mask-image: url(/icons/wechat.svg); mask-image: url(/icons/wechat.svg); background-color: #25D366; }
 .ct-swb .ct-ic.mail, .wc-btn .ct-ic.mail { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E"); }
-.ct-swb .ct-ic.web, .wc-btn .ct-ic.web { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E"); }
+.ct-swb .ct-ic.web, .wc-btn .ct-ic.web { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12%203.4c4.8%200%208.6%203.2%208.6%207.3s-3.8%207.3-8.6%207.3c-.95%200-1.85-.13-2.7-.38L5.2%2020.4l.85-3.6C4.5%2015.4%203.4%2013.2%203.4%2010.7%203.4%206.6%207.2%203.4%2012%203.4z'/%3E%3Ccircle cx='9.3' cy='10.7' r='1.3' fill='black' stroke='none'/%3E%3Ccircle cx='14.7' cy='10.7' r='1.3' fill='black' stroke='none'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12%203.4c4.8%200%208.6%203.2%208.6%207.3s-3.8%207.3-8.6%207.3c-.95%200-1.85-.13-2.7-.38L5.2%2020.4l.85-3.6C4.5%2015.4%203.4%2013.2%203.4%2010.7%203.4%206.6%207.2%203.4%2012%203.4z'/%3E%3Ccircle cx='9.3' cy='10.7' r='1.3' fill='black' stroke='none'/%3E%3Ccircle cx='14.7' cy='10.7' r='1.3' fill='black' stroke='none'/%3E%3C/svg%3E"); }
 .wc-btn .ct-ic.mail, .wc-btn .ct-ic.web { display: inline-block; width: 18px; height: 18px; background-color: currentColor; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .wc-btn.go.ml, .wc-btn.go.web { background: #26282B !important; color: #F7C032 !important; }
 .ct-lock { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #F7F7F5; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); max-height: 210px; overflow: auto; user-select: none; }
@@ -1491,15 +1491,15 @@ html body span.rp-k.rp-kd, html body section span.rp-k.rp-kd { -webkit-text-fill
 html body .wc-card.ct-card { width: min(780px, calc(100vw - 32px)) !important; max-height: min(640px, calc(100dvh - 48px)) !important; display: flex !important; flex-direction: column; overflow: hidden !important; padding: 22px 24px 18px !important; }
 html body .ct-card .ct-cols { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-inline-end: 4px; scrollbar-width: thin; }
 html body .ct-card .ct-r .ct-acts { position: sticky; bottom: 0; background: inherit; padding-top: 10px; margin-top: 10px; box-shadow: 0 -14px 14px -8px #fff; z-index: 2; }
-html body .ct-card .ct-qrw svg, html body .ct-card .ct-qrw canvas, html body .ct-card .ct-qrw img { width: 96px !important; height: 96px !important; }
+/* R16: the old 96px cap on the QR is gone; the code is now short and drawn at 148px (see rule 10 below) */
 html body .ct-card .wc-p { font-size: 13.5px !important; margin: 2px 0 8px !important; }
 html body .ct-card .ct-r .ct-prev { max-height: 210px; }
 html body .ct-card .ct-note { min-height: 64px; }
 /* the system parts (order + details) are yellowish, the site's colour, not green */
-html body .ct-card .ct-prev.ct-sysord, html body .ct-card .ct-lock { background: #FFF8E2 !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.45) !important; user-select: none; }
-html body .ct-card .ct-prev.ct-sysord small, html body .ct-card .ct-lock small { display: flex; align-items: center; gap: 5px; color: #A57A08 !important; text-transform: uppercase; }
+html body .ct-card .ct-prev.ct-sysord, html body .ct-card .ct-lock { background: #26282B !important; box-shadow: inset 3px 0 0 #F7C032 !important; user-select: none; } /* R16 rule 10: a graphite card with a yellow edge, not a yellowish fill */
+html body .ct-card .ct-prev.ct-sysord small, html body .ct-card .ct-lock small { display: flex; align-items: center; gap: 5px; color: #F7C032 !important; text-transform: uppercase; }
 @media (max-width: 760px) { html body .wc-card.ct-card { max-height: calc(100dvh - 24px) !important; padding: 18px 16px 14px !important; } html body .ct-card .ct-qrw { display: none !important; } }
-html[data-theme="dark"] body .ct-card .ct-prev.ct-sysord, html[data-theme="dark"] body .ct-card .ct-lock { background: rgba(247,192,50,.08) !important; }
+html[data-theme="dark"] body .ct-card .ct-prev.ct-sysord, html[data-theme="dark"] body .ct-card .ct-lock { background: #1A1B1D !important; }
 html[data-theme="dark"] body .ct-card .ct-r .ct-acts { box-shadow: 0 -14px 14px -8px #2B2D31; }
 /* R12 · press feedback for every button: a yellow LED ring leaves the edge and fades */
 .se-press { animation: sePress .42s cubic-bezier(.2,.8,.2,1); }
@@ -1752,3 +1752,45 @@ html body header .se-nav-name > span:first-child { letter-spacing: .06em !import
 .se-cart-n[data-zero] { opacity: 0 !important; pointer-events: none; }
 @keyframes seBadgeIn { 0% { scale: .4; opacity: 0; } 55% { scale: 1.12; opacity: 1; box-shadow: 0 0 0 2px #26282B, 0 0 16px rgba(247, 192, 50, .9); } 100% { scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .nb-n { animation: none; } }
+
+/* R16 · rule 10: the contact window family */
+.ct-lock { border-radius: 12px; padding: 12px 14px 12px 16px; }
+html body .ct-card .ct-lock .ct-pv { color: #C9CCD1 !important; font-weight: 500; }
+html body .ct-card .ct-lock .ct-pv b { color: #FFFFFF !important; }
+html body .ct-card .ct-lock .ct-pv i { color: #9DA1A6 !important; }
+.ct-qrw { padding: 14px !important; border-radius: 16px !important; background: #fff !important; box-shadow: 0 0 0 1px #E3E5E8, 0 8px 22px rgba(38,40,43,.10) !important; }
+.ct-qr { width: 148px !important; height: 148px !important; color: #26282B; }
+.ct-qr svg { shape-rendering: crispEdges; }
+.ct-qrw small { margin-top: 2px; font: 600 11px 'JetBrains Mono', monospace !important; letter-spacing: .08em; color: #6B6F75 !important; text-transform: uppercase; }
+/* R16 · rule 10, layout of the left column: QR card, then the number as one clear row (it wrapped next to the QR) */
+.ct-card .ct-body { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 14px !important; }
+html body .ct-card .ct-qrw svg { width: 148px !important; height: 148px !important; }
+.ct-qrw { width: 100%; max-width: 220px; align-items: center !important; gap: 10px !important; }
+.ct-qrw small { text-align: center; white-space: nowrap; }
+.ct-numw { width: 100%; align-items: stretch !important; text-align: center; }
+.ct-numw .wc-num { white-space: nowrap !important; font-size: 19px !important; text-align: center; }
+/* the locked block scrolls when it is long: a soft fade at the bottom says so, instead of a text line cut in half */
+.ct-lock { -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+@media (max-width: 520px) { .ct-card .ct-body { align-items: stretch !important; } }
+
+/* R16 · rule 7: the ONE info button. It is as big as the words it sits in (1.2em), takes the colour of its surface, and
+   its card is fixed to the screen, so nothing can cut it off or sit under it. */
+.se-i { display: inline-grid; place-items: center; flex: none; vertical-align: -.2em; width: 1.2em; height: 1.2em; min-width: 15px; min-height: 15px; margin-inline-start: .4em; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; opacity: .62; cursor: pointer; font-size: inherit; transition: opacity .2s, color .2s, background .2s, box-shadow .25s; }
+.se-i svg { width: 100%; height: 100%; display: block; }
+.se-i:hover, .se-i.on { opacity: 1; color: #F7C032; box-shadow: 0 0 0 3px rgba(247, 192, 50, .22); background: rgba(247, 192, 50, .12); }
+:is([data-tone="light"], [data-tone="yellow"], .light) .se-i:hover, :is([data-tone="light"], [data-tone="yellow"], .light) .se-i.on { color: #26282B; background: rgba(38, 40, 43, .08); box-shadow: 0 0 0 3px rgba(38, 40, 43, .12); }
+.se-itp { position: fixed; z-index: 10050; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px 14px 14px; border-radius: 16px; background: #FFFFFF; color: #26282B; text-align: start; font: 400 13.5px/1.5 Inter, sans-serif; letter-spacing: 0; text-transform: none; white-space: normal;
+  box-shadow: 0 0 0 1px rgba(38,40,43,.07), 0 24px 48px -16px rgba(0,0,0,.5); animation: seItpIn .24s cubic-bezier(.2,.9,.3,1) both; }
+.se-itp::before { content: ''; position: absolute; left: var(--arrow, 50%); top: -6px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; box-shadow: -1px -1px 0 rgba(38,40,43,.06); }
+.se-itp.up { translate: 0 -100%; } .se-itp.up::before { top: auto; bottom: -6px; box-shadow: 1px 1px 0 rgba(38,40,43,.06); }
+.se-itp-sam { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 30%, #FFD566, #F7C032 65%); overflow: hidden; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(38,40,43,.12); }
+.se-itp-tx { display: grid; gap: 6px; min-width: 0; }
+.se-itp-tx b { font: 700 15px 'Space Grotesk', sans-serif; color: #26282B; }
+.se-itp-tx dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 2px 0 0; }
+.se-itp-tx dt { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #8C9096; padding-top: 2px; }
+.se-itp-tx dd { margin: 0; }
+.se-itp-tx a { justify-self: start; color: #8A6200; font-weight: 700; text-decoration: none; border-bottom: 2px solid #F7C032; padding-bottom: 1px; } .se-itp-tx a:hover { color: #26282B; }
+@keyframes seItpIn { from { opacity: 0; scale: .97; } }
+html[data-theme="dark"] .se-itp { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 48px -16px rgba(0,0,0,.85); }
+html[data-theme="dark"] .se-itp-tx b { color: #F7C032; } html[data-theme="dark"] .se-itp-tx a { color: #F7C032; } html[data-theme="dark"] .se-itp-tx dt { color: #9DA1A6; }
+@media (prefers-reduced-motion: reduce) { .se-itp { animation: none; } }

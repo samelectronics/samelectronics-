@@ -4436,5 +4436,7 @@ const DICT: Record<string, string> = {
   "Add your WhatsApp number with the country code, e.g. +971 50 123 4567.": "Ajoutez votre numéro WhatsApp avec l’indicatif du pays, par ex. +971 50 123 4567.",
   "WHOLESALE & RETAIL · SHIPPED WORLDWIDE": "GROS ET DÉTAIL · LIVRAISON DANS LE MONDE",
   "Type a model or a part, e.g. iPhone 14 screen": "Saisissez un modèle ou une pièce, par ex. écran iPhone 14",
+  "Open full chat": "Ouvrir le chat complet",
+  "Warranty sticker": "Autocollant de garantie",
 };
 export default DICT;

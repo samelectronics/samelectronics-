@@ -178,7 +178,7 @@ function render(v: Vals) {
               {/* owner (17 Nov): WhatsApp and WeChat are both offered: the sheet opens with the bulk-list message ready */}
               <button type="button" className="wf-btn line" onClick={() => { let x = ''; try { x = new URL(v.wa).searchParams.get('text') || ''; } catch { /* */ } window.dispatchEvent(new CustomEvent('se:chatwith', { detail: { text: x, subject: 'Bulk list' } })); }}>
                 {/* owner (19 Nov): the top button reaches us every way (Samsoom's contact list), not only WhatsApp/WeChat */}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.5 11h7M8.5 14h4" /></svg>Send a bulk list
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.5 11h7M8.5 14h4" /></svg>Send a bulk list
               </button>
             </div>
           </div>

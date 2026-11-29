@@ -1,9 +1,17 @@
 'use client';
-// R15 (owner: "an info button on everything that needs it: the system message, the qualities, the manufacturers. A short
-// note beside it with the look of our pop-ups, close to the thing, like a bubble, with a read-more; maybe Samsoom explains
-// it, light or dark with the system"). A small ⓘ; tapping (or hovering on a computer) opens a bubble right next to it:
-// Samsoom in his circle, one short note, and "Read more" when there is a page about it.
+// R16 · rule 7 (owner: "the i for info is not constant, every one is different; same box sizes, fonts, look; light and dark
+// with the system; the same size as the text; it must always open on hover or press, on a safe side where it won't crash into
+// other things and has enough space; Samsoom explains it, with a read more").
+//
+// ONE info button for the whole site (the Home cards and the Shop use it; the old Home popover now renders this):
+//  · the button is 1.2em, so it is as big as the words it sits in, and it takes the colour of the surface (works on
+//    graphite, white and yellow without a variant);
+//  · it opens on hover (mouse) or tap, in a fixed-position card portalled to <body>, so no container can cut it off;
+//  · the card measures the screen: below the button when there is room, above otherwise, never under the header and never
+//    past the side of the screen; its arrow points back at the button;
+//  · inside: Samsoom in his circle, a title, one short note, optional rows (Quality, Warranty), and "Read more →".
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { T } from '@/components/site/ui';
 import LiveSam from '@/components/samsoom/LiveSam';
 import { play } from '@/lib/sound';
@@ -16,26 +24,46 @@ export const INFO: Record<string, { t: string; more?: string }> = {
   system: { t: 'The site adds these details for our team (your reference, the page, the time and your device), so we can answer fast. You cannot change them; your own words go in the box above.', more: '/notices' },
 };
 
-export default function InfoTip({ k, side = 'bottom' }: { k: keyof typeof INFO | string; side?: 'bottom' | 'top' }) {
-  const [open, setOpen] = useState(false), box = useRef<HTMLSpanElement>(null), hov = useRef(0);
-  const it = INFO[k]; useEffect(() => {
-    if (!open) return; const off = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('pointerdown', off, true); document.addEventListener('keydown', esc); return () => { document.removeEventListener('pointerdown', off, true); document.removeEventListener('keydown', esc); };
-  }, [open]);
-  if (!it) return null;
-  const fine = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+type Props = { k?: string; title?: string; text?: string; rows?: [string, string][]; more?: string; side?: 'bottom' | 'top' };
+type At = { left: number; top: number; up: boolean; arrow: number; w: number };
+
+export default function InfoTip({ k, title, text, rows, more, side }: Props) {
+  const it = k ? INFO[k] : undefined, body = text ?? it?.t, href = more ?? it?.more;
+  const btn = useRef<HTMLButtonElement>(null), hov = useRef(0);
+  const [at, setAt] = useState<At | null>(null);
+  useEffect(() => {
+    if (!at) return;
+    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if (e.type === 'pointerdown' && (e.target as Element).closest?.('.se-itp, .se-i')) return; setAt(null); };
+    window.addEventListener('pointerdown', close, true); window.addEventListener('keydown', close); window.addEventListener('scroll', close, { passive: true }); window.addEventListener('resize', close);
+    return () => { window.removeEventListener('pointerdown', close, true); window.removeEventListener('keydown', close); window.removeEventListener('scroll', close); window.removeEventListener('resize', close); };
+  }, [at]);
+  if (!body) return null;
+  const show = () => {
+    const b = btn.current; if (!b) return; const r = b.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    const w = Math.min(320, vw - 24), cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w / 2));
+    const header = 76, below = vh - r.bottom, above = r.top - header;
+    // prefer below; go above only when below is too short AND above has more room; the header is never covered
+    const up = side === 'top' ? above > 150 : below < 230 && above > below;
+    setAt({ left, top: up ? r.top - 12 : r.bottom + 12, up, arrow: Math.max(18, Math.min(w - 18, cx - left)), w });
+  };
+  const toggle = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); if (at) { setAt(null); play('close'); } else { show(); play('open'); } };
+  const enter = () => { window.clearTimeout(hov.current); if (!at && window.matchMedia('(hover: hover)').matches) hov.current = window.setTimeout(show, 160); };
+  const leave = () => { window.clearTimeout(hov.current); hov.current = window.setTimeout(() => setAt(null), 240); };
   return (
-    <span ref={box} className={'se-it' + (open ? ' open' : '') + ' s-' + side} onMouseEnter={() => { if (!fine) return; window.clearTimeout(hov.current); hov.current = window.setTimeout(() => setOpen(true), 180); }} onMouseLeave={() => { if (!fine) return; window.clearTimeout(hov.current); hov.current = window.setTimeout(() => setOpen(false), 220); }}>
-      <button type="button" className="se-it-b" aria-expanded={open} aria-label={T('What does this mean?') as string} onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen((o) => !o); play(open ? 'close' : 'open'); }}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r=".6" fill="currentColor" /></svg>
+    <>
+      <button ref={btn} type="button" className={'se-i' + (at ? ' on' : '')} aria-expanded={!!at} aria-label={T('What does this mean?') as string} onClick={toggle} onMouseEnter={enter} onMouseLeave={leave}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
       </button>
-      {open ? (
-        <span className="se-it-pop" role="tooltip">
-          <span className="se-it-sam" aria-hidden="true"><LiveSam fit size={40} pose="happy" /></span>
-          <span className="se-it-tx">{T(it.t)}{it.more ? <> <a href={it.more} onClick={(e) => e.stopPropagation()}>{T('Read more')} →</a></> : null}</span>
-        </span>
-      ) : null}
-    </span>
+      {at && typeof document !== 'undefined' ? createPortal(
+        <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" style={{ left: at.left, top: at.top, width: at.w, ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
+          <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={40} pose="happy" /></span>
+          <span className="se-itp-tx">
+            {title ? <b>{T(title)}</b> : null}
+            <span>{T(body)}</span>
+            {rows && rows.length ? <dl>{rows.map(([a, v]) => <React.Fragment key={a}><dt>{T(a)}</dt><dd>{T(v)}</dd></React.Fragment>)}</dl> : null}
+            {href ? <a href={href} onClick={() => setAt(null)}>{T('Read more')} →</a> : null}
+          </span>
+        </div>, document.body) : null}
+    </>
   );
 }

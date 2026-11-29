@@ -34,7 +34,7 @@ const DEF_MSG = 'Hi Sam Electronics, I have a question.';
 export const openContact = (mode: Mode, text?: string) => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } }));
 
 function Qr({ text }: { text: string }) {
-  const svg = useMemo(() => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }, [text]);
+  const svg = useMemo(() => { const q = qrcode(0, 'Q'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 5, margin: 0, scalable: true }); }, [text]);
   return <span className="ct-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
@@ -79,7 +79,9 @@ export default function WeChatSheet() {
         <b className="wc-h">{t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}</b>
         <p className="wc-p">{t(mode === 'wa' ? 'Chat with our team. Open WhatsApp on this device, or scan the code with your phone.' : mode === 'wc' ? 'Add our number in WeChat and send us a message. We reply in Arabic, English and Chinese.' : mode === 'mail' ? 'We reply to every e-mail, usually the same day.' : 'It goes straight to our team’s inbox. We answer on the channel you prefer.')}</p>
         <div className="ct-body">
-          {mode === 'wa' ? <span className="ct-qrw"><Qr text={waUrl} /><small>{t('Scan with your phone')}</small></span> : null}
+          {/* R16 rule 10 (owner: "the QR is huge, doesn't scan, isn't positioned right"): the code carries ONLY the short link (the
+              message itself is added when WhatsApp or the mail app opens), so it stays a sparse, easy code at a fixed size */}
+          {mode === 'wa' || mode === 'mail' ? <span className="ct-qrw"><Qr text={mode === 'wa' ? 'https://wa.me/' + WHATSAPP.raw : 'mailto:' + site.contact.email} /><small>{t('Scan with your phone')}</small></span> : null}
           {mode === 'wa' || mode === 'wc' ? <span className="ct-numw"><small>{t(mode === 'wa' ? 'WhatsApp number' : 'WeChat number')}</small><span className="wc-num" dir="ltr">{C.number}</span>
             <button type="button" className="ct-copy" onClick={copy}>{copied ? t('Copied') + ' ✓' : t('Copy number')}</button></span> : null}
           {mode === 'mail' ? <span className="ct-numw"><small>{t('E-mail')}</small><span className="wc-num sm" dir="ltr">{site.contact.email}</span>

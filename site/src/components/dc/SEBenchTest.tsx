@@ -1,6 +1,7 @@
 // Bench Test (Issue 5): rebuilt 13 Oct 2026 as a pinned, scroll-scrubbed scene. Styles in src/styles/bench-test.css.
 'use client';
 import RigAd from './RigAd';
+import InfoTip from '@/components/site/InfoTip';
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic, { TAPS } from './SEBenchTest.logic.js';
@@ -82,11 +83,7 @@ function render(v: Vals) {
                     <b data-b={'tc-' + c.k}>0</b>
                     <small>
                       {c.l}
-                      {c.k === 'stickers' ? (
-                        <button type="button" className="se-info light bt-i" aria-label="About the warranty sticker">
-                          i<span role="tooltip">The yellow sticker means this part passed every check on the rig. It seals the part for its warranty: ask us for the period.</span>
-                        </button>
-                      ) : null}
+                      {c.k === 'stickers' ? <InfoTip title="Warranty sticker" text="The yellow sticker means this part passed every check on the rig. It seals the part for its warranty: ask us for the period." more="/notices" /> : null}
                     </small>
                   </span>
                 ))}
