@@ -186,7 +186,7 @@ html[dir='rtl'] .rg-map { -webkit-mask-image: linear-gradient(270deg, transparen
 .pv-tools { display: flex !important; flex-wrap: wrap; gap: 4px 18px !important; padding: 6px 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
 .pv-tools > button, .pv-tools > span > button { flex-direction: row !important; min-height: 38px !important; padding: 6px 4px !important; gap: 8px !important; color: #26282B !important; font: 600 13.5px Inter, sans-serif !important; background: none !important; }
 .pv-tools > button svg, .pv-tools > span > button svg { width: 20px !important; height: 20px !important; padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: #26282B !important; }
-.pv-tools > button:hover { transform: none !important; color: #000 !important; } .pv-tools > button:hover svg { color: #F7C032 !important; box-shadow: none !important; }
+.pv-tools > button:hover { transform: none !important; color: #26282B !important; } .pv-tools > button:hover svg { color: #F7C032 !important; box-shadow: none !important; }
 .pv-tools > button.on svg { background: none !important; color: #F7C032 !important; fill: rgba(247, 192, 50, .35) !important; box-shadow: none !important; }
 /* every page title: same height, always left to right (right to left in Arabic), the page's word climbs up the far side */
 .sp-cine { min-height: 560px !important; height: 560px; padding: 110px 0 60px !important; }

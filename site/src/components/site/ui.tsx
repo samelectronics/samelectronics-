@@ -63,7 +63,7 @@ export function useRise(dep?: unknown) {
     // R11: anything that appears later (a model's repairs, a filtered list) fades in too, never stays invisible
     let q = 0; const mo = new MutationObserver(() => { if (!q) q = window.setTimeout(() => { q = 0; scan(); }, 60); });
     mo.observe(document.body, { childList: true, subtree: true });
-    const safety = window.setInterval(() => document.querySelectorAll('[data-rise]:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1500);
+    const safety = window.setInterval(() => document.querySelectorAll('[data-rise]:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.98) el.classList.add('in'); }), 350); /* owner (Nov): never a blank page: anything at or above the fold is shown within a third of a second, whatever the observer did */
     return () => { io.disconnect(); mo.disconnect(); window.clearTimeout(t); window.clearTimeout(q); window.clearInterval(safety); };
   }, [dep]);
 }

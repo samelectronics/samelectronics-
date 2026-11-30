@@ -1058,7 +1058,7 @@ footer .ft-mark { opacity: 1 !important; bottom: 18px !important; font: 800 clam
   -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.06) !important; animation: ftLed 7s linear infinite !important; }
 @keyframes ftLed { 0% { background-position: -60% 0, 0 0; } 60%, 100% { background-position: 160% 0, 0 0; } }
 footer:has(.ft-mark) { padding-bottom: clamp(90px, 12vw, 200px) !important; }
-.sn2-ln { color: #26282B; font-weight: 600; text-decoration: none; white-space: nowrap; } .sn2-ln:hover { color: #000; }
+.sn2-ln { color: #26282B; font-weight: 600; text-decoration: none; white-space: nowrap; } .sn2-ln:hover { color: #26282B; }
 
 /* owner (19 Nov, round 2): the contacts card laid out like the language chooser (horizontal) */
 .cc-card.cc2 { width: min(780px, calc(100vw - 28px)) !important; display: grid; grid-template-columns: 260px 1fr; padding: 0 !important; overflow: hidden !important; text-align: start !important; }
