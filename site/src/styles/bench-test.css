@@ -56,7 +56,7 @@
 .bt-pix { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 6px), linear-gradient(90deg, #FFFFFF 0 15%, #F7C032 15% 29%, #2BB673 29% 43%, #3B82F6 43% 57%, #E5484D 57% 71%, #8B5CF6 71% 85%, #26282B 85%); }
 .bt-scan { position: absolute; left: 0; right: 0; top: -24px; height: 100%; opacity: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 252, 230, .95) 22px, rgba(255, 255, 255, 0) 24px); box-shadow: 0 0 0 0 transparent; filter: drop-shadow(0 0 8px rgba(255, 236, 170, .9)); z-index: 2; }
 .bt-trace { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
-.bt-trace path { fill: none; stroke: #F7C032; stroke-width: .9; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(247, 192, 50, .8)); }
+.bt-trace path { fill: none; stroke: #FFC53A; stroke-width: 1.25; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #FFB000) drop-shadow(0 0 5px rgba(247, 176, 30, .95)) drop-shadow(0 0 14px rgba(247, 150, 20, .6)); } /* owner (Nov): yellow energy never takes a white light: a warm amber core with a layered glow */
 .bt-tap { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); z-index: 3; transition: background .2s, box-shadow .2s; }
 .bt-tap.on { background: #F7C032; box-shadow: 0 0 0 4px rgba(247, 192, 50, .25), 0 0 12px rgba(247, 192, 50, .8); }
 .bt-tone { position: absolute; inset: 0; opacity: 0; z-index: 4; }
@@ -92,8 +92,8 @@
 .bt-tile.pass .bt-ok { display: inline-flex; animation: btFlip .35s cubic-bezier(.2, .8, .2, 1); }
 .bt-sub { font: 500 11.5px 'JetBrains Mono', monospace; color: #9DA1A6; }
 .bt-sub b { color: #5FD49A; font-weight: 600; }
-.bt-bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.bt-bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #F7C032, #F7C032 60%, #F7C032); }
+.bt-bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+.bt-bar i { position: absolute; inset: 0; border-radius: 4px; transform-origin: left; transform: scaleX(0); background: linear-gradient(180deg, #FFD96A 0%, #F7B52A 45%, #E09A10 100%); box-shadow: 0 0 6px rgba(247, 176, 30, .9), 0 0 16px rgba(247, 150, 20, .5), inset 0 1px 0 rgba(255, 236, 170, .6); }
 .bt-bar.b i { background: linear-gradient(90deg, #2BB673, #5FD49A); }
 .bt-mini { width: 100%; height: 22px; }
 .bt-mini path { fill: none; stroke: #F7C032; stroke-width: 2.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; }
