@@ -2972,7 +2972,7 @@ const DICT: Record<string, string> = {
   'My Bench › Create account: your name, e-mail and a password.': 'My Bench › Создать аккаунт: имя, e-mail и пароль.',
   'Shop and charge it': 'Покупайте и заряжайте',
   'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.': 'Первая покупка активирует её. 1 AED = 1 балл за запчасти и ремонт.',
-  'Trade? Get the Grid card': 'Оптовик? Оформите карту Grid',
+  'Trade? Get the Volt card': 'Оптовик? Оформите карту Grid',
   'Apply with your trade licence; management activates it by hand.': 'Подайте заявку с торговой лицензией; руководство активирует карту вручную.',
   'Card ready': 'Карта готова',
   'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.': 'Введите 6-значный код из письма. Ваша карта Sam Charge готова.',

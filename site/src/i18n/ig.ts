@@ -1375,7 +1375,7 @@ const DICT: Record<string, string> = {
   'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.': 'Tinye koodu ọnụọgụ 6 anyị zitere gị. Kaadị Sam Charge gị adịla njikere.',
   'Shop and charge it': 'Zụta ma chajịa ya',
   'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.': 'Ịzụ mbụ gị na-eme ka ọ rụọ ọrụ. AED 1 = akara 1, na akụkụ na nrụzi.',
-  'Trade? Get the Grid card': 'Onye ahịa? Nweta kaadị Grid',
+  'Trade? Get the Volt card': 'Onye ahịa? Nweta kaadị Grid',
   'Apply with your trade licence; management activates it by hand.': 'Tinye akwụkwọ na akwụkwọ ikike azụmahịa gị; njikwa na-eme ka ọ rụọ ọrụ n’aka.',
   'Card ready': 'Kaadị adịla njikere',
   'By invitation only. No levels and no points: management chooses who receives it, and its offers are made personally for each member.': 'Naanị site n’oku. Enweghị ọkwa ma ọ bụ akara: njikwa na-ahọrọ onye ga-enweta ya, a na-emekwa onyinye ya maka onye otu ọ bụla.',

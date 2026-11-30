@@ -1374,7 +1374,7 @@ const DICT: Record<string, string> = {
   'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.': 'Escriu el codi de 6 xifres que t’enviem. La teva targeta Sam Charge és a punt.',
   'Shop and charge it': 'Compra i carrega-la',
   'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.': 'La primera compra l’activa. 1 AED = 1 punt, en peces i reparacions.',
-  'Trade? Get the Grid card': 'Professional? Demana la targeta Grid',
+  'Trade? Get the Volt card': 'Professional? Demana la targeta Grid',
   'Apply with your trade licence; management activates it by hand.': 'Sol·licita-la amb la llicència comercial; la direcció l’activa a mà.',
   'Card ready': 'Targeta a punt',
   'By invitation only. No levels and no points: management chooses who receives it, and its offers are made personally for each member.': 'Només per invitació. Sense nivells ni punts: la direcció tria qui la rep i les ofertes es fan personalment per a cada membre.',

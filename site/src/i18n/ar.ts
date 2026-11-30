@@ -4900,7 +4900,7 @@ export const R8: Record<string, string> = {
   "Card ready": "البطاقة جاهزة",
   "Shop and charge it": "تسوّق واشحنها",
   "Your first purchase activates it. AED 1 = 1 point, on parts and repairs.": "أول عملية شراء تفعّلها. 1 درهم = نقطة واحدة، على القطع والصيانة.",
-  "Trade? Get the Grid card": "تاجر؟ احصل على بطاقة Grid",
+  "Trade? Get the Volt card": "تاجر؟ احصل على بطاقة Grid",
   "Apply with your trade licence; management activates it by hand.": "قدّم برخصتك التجارية؛ الإدارة تفعّلها يدوياً.",
   "HOW TO JOIN": "كيف تنضم",
   "Your card in three screens.": "بطاقتك في ثلاث شاشات.",

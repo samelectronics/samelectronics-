@@ -1333,7 +1333,7 @@ const DICT: Record<string, string> = {
   'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.': 'I-type ang 6-digit code na ini-email namin. Handa na ang Sam Spark card mo.',
   'Shop and charge it': 'Mamili at i-charge ito',
   'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.': 'Ina-activate ito ng una mong bili. AED 1 = 1 point, sa piyesa at repair.',
-  'Trade? Get the Grid card': 'Trade ka? Kunin ang Grid card',
+  'Trade? Get the Volt card': 'Trade ka? Kunin ang Grid card',
   'Apply with your trade licence; management activates it by hand.': 'Mag-apply gamit ang trade license; manu-manong ia-activate ng management.',
   'Card ready': 'Handa na ang card',
   'By invitation only. No levels and no points: management chooses who receives it, and its offers are made personally for each member.': 'Sa imbitasyon lang. Walang level at points: ang management ang pipili kung sino, at personal ang mga alok para sa bawat miyembro.',

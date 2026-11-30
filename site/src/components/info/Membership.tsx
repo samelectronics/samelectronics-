@@ -44,7 +44,7 @@ export default function Membership() {
           { t: 'Create your account', d: 'My Bench › Create account: your name, e-mail and a password.', url: '/account?signup=1', screen: { h: 'Create your account', rows: ['Full name', 'E-mail', 'Password'], btn: 'Create account' } },
           { t: 'Confirm your e-mail', d: 'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.', url: '/account', screen: { h: 'Confirm your e-mail', rows: ['6-digit code'], btn: 'Confirm', done: 'Card ready' } },
           { t: 'Shop and charge it', d: 'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.', url: '/account#points', screen: { h: 'Points & card', card: 'circuit', btn: 'See my card' } },
-          { t: 'Trade? Get the Grid card', d: 'Apply with your trade licence; management activates it by hand.', url: '/wholesale#apply', screen: { h: 'Apply for a trade account', card: 'grid', rows: ['Trade licence number'], btn: 'Send application' } },
+          { t: 'Trade? Get the Volt card', d: 'Apply with your trade licence; management activates it by hand.', url: '/wholesale#apply', screen: { h: 'Apply for a trade account', card: 'grid', rows: ['Trade licence number'], btn: 'Send application' } },
         ]} />
       </div></section>
 
@@ -111,7 +111,7 @@ function CardSection({ c, ci, name }: { c: (typeof CARDS)[number]; ci: number; n
             <span className="ms2-inv-sig">{T('Chosen by the management, for our most loyal customers.')}</span>
           </div>
         )}
-        {c.k !== 'circle' ? <span className="sp-sample">{T('Levels, thresholds and perks are samples until the owner confirms them.')}</span> : null}
+        
       </div>
     </section>
   );

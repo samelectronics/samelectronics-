@@ -1376,7 +1376,7 @@ const DICT: Record<string, string> = {
   'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.': 'Koodii lakkoofsa 6 imeeliin isinii erginu barreessaa. Kaardiin Sam Charge keessan qophaa’eera.',
   'Shop and charge it': 'Bitadhaa guutaa',
   'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.': 'Bittaan jalqabaa isa kakaasa. AED 1 = qabxii 1, kutaalee fi suphaa irratti.',
-  'Trade? Get the Grid card': 'Daldalaadhaa? Kaardii Grid argadhu',
+  'Trade? Get the Volt card': 'Daldalaadhaa? Kaardii Grid argadhu',
   'Apply with your trade licence; management activates it by hand.': 'Hayyama daldalaatiin iyyadhaa; bulchiinsi harkaan kakaasa.',
   'Card ready': 'Kaardiin qophaa’e',
   'By invitation only. No levels and no points: management chooses who receives it, and its offers are made personally for each member.': 'Affeerraan qofa. Sadarkaa fi qabxii hin qabu: bulchiinsi eenyu akka argatu filata, dhiyeessiinis miseensa hundaaf dhuunfaan qophaa’a.',

@@ -2884,7 +2884,7 @@ const DICT: Record<string, string> = {
   "Card ready": "Carte prête",
   "Shop and charge it": "Achetez et chargez-la",
   "Your first purchase activates it. AED 1 = 1 point, on parts and repairs.": "Votre premier achat l'active. 1 AED = 1 point, sur les pièces et réparations.",
-  "Trade? Get the Grid card": "Professionnel ? Prenez la carte Grid",
+  "Trade? Get the Volt card": "Professionnel ? Prenez la carte Grid",
   "Apply with your trade licence; management activates it by hand.": "Demandez-la avec votre licence commerciale ; la direction l'active à la main.",
   "HOW TO JOIN": "COMMENT ADHÉRER",
   "Your card in three screens.": "Votre carte en trois écrans.",

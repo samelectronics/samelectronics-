@@ -672,3 +672,13 @@ html body .cx-card .cr-micro { font-size: 1.05cqw; }
 #circuit .cx-pick .sw { position: relative !important; inset: auto !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; margin: 0 !important; transform: none !important; align-self: center !important; }
 #circuit .cx-pick > button { justify-items: start !important; }
 #circuit .cx-pick > button b, #circuit .cx-pick > button small { text-align: start !important; justify-self: start !important; margin: 0 !important; padding: 0 !important; position: static !important; }
+
+/* Owner (Nov): the three cards are one family: the same engraved circuit pattern and the same running current, each in its own metal.
+   Spark is gold on graphite, Volt is yellow on graphite, Surge is amber on pearl. */
+.mc .k-grid svg.cx-trace path, .mc .k-circle svg.cx-trace path { stroke-width: 1.5; opacity: .9; }
+.mc .k-grid svg.cx-trace path { stroke: #C9A24A; filter: drop-shadow(0 0 2px rgba(247,192,50,.45)); }
+.mc .k-circle svg.cx-trace path { stroke: #C98A12; filter: drop-shadow(0 0 2px rgba(201,138,18,.35)); }
+.mc .k-grid svg.cx-trace circle { fill: #F7C032; stroke: #8A6516; filter: drop-shadow(0 0 4px rgba(247,192,50,.8)); }
+.mc .k-circle svg.cx-trace circle { fill: #F7C032; stroke: #A06A08; filter: drop-shadow(0 0 3px rgba(201,138,18,.6)); }
+.mc .k-grid svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #FFE7A3; }
+.mc .k-circle svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #F2B53A; }

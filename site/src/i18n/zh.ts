@@ -1377,7 +1377,7 @@ const DICT: Record<string, string> = {
   'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.': '输入邮件里的 6 位验证码，你的 Sam Charge 卡就开通了。',
   'Shop and charge it': '购物充能',
   'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.': '首次消费即激活。1 迪拉姆 = 1 积分，配件和维修都算。',
-  'Trade? Get the Grid card': '做批发？申请 Grid 卡',
+  'Trade? Get the Volt card': '做批发？申请 Grid 卡',
   'Apply with your trade licence; management activates it by hand.': '用营业执照申请，由管理层人工开通。',
   'Card ready': '卡已就绪',
   'By invitation only. No levels and no points: management chooses who receives it, and its offers are made personally for each member.': '仅限邀请。没有等级也没有积分：由管理层决定谁能获得，优惠为每位会员单独定制。',

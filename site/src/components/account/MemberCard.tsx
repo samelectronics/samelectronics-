@@ -5,7 +5,7 @@ import React, { useRef } from 'react';
 import CardDetail from './CardDetail';
 
 export type CardKind = 'circuit' | 'grid' | 'circle';
-export const CARD_NAME: Record<CardKind, [string, string]> = { circuit: ['SAM CHARGE', 'Member card'], grid: ['SAM VOLT', 'Supplier card'], circle: ['SAM SURGE', 'Loyalty card'] };
+export const CARD_NAME: Record<CardKind, [string, string]> = { circuit: ['SAM SPARK', 'Member card'], grid: ['SAM VOLT', 'Supplier card'], circle: ['SAM SURGE', 'Loyalty card'] };
 export const LEVELS: Record<CardKind, string[]> = { circuit: ['Connected', 'Charged', 'Supercharged', 'Fully Charged', 'Lightning'], grid: ['Node', 'Hub', 'Network', 'Backbone', 'Mainframe'], circle: [] };
 
 export default function MemberCard({ kind, name, no, level = 0, shop, tilt = true, ghost }: { kind: CardKind; name: string; no: string; level?: number; shop?: string; tilt?: boolean; ghost?: boolean }) {
