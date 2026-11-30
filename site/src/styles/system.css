@@ -1841,3 +1841,7 @@ html *::-webkit-scrollbar-corner { background: transparent !important; }
 .se-sel-pop .se-sel-o .se-sel-t { display: block !important; flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
 .se-sel-pop .se-sel-o .se-sel-ck { display: block !important; width: 14px !important; height: 14px !important; flex: none !important; }
 .se-sel-o.se-on .se-sel-ck { opacity: 1 !important; } .se-sel-o .se-sel-ck { opacity: 0; color: #F7C032; }
+
+/* R16 · rule 53 (owner: "ALL small titles before the big titles of each page MUST FOLLOW THE SAME FONT SIZE, not one page this size and another that"):
+   every section eyebrow, on Home and on the inner pages, is one size, one tracking, one weight. */
+.sp-eb, .lb-eb, .bt-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .mt-eb, .fw-eb, .vs-eb, .rv-eb, .fz4-eb { font-size: 12px !important; letter-spacing: .18em !important; font-weight: 700 !important; }
