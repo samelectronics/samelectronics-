@@ -466,17 +466,17 @@ function render(v: Vals) {
                     {'\n          '}
                     <h2
                       style={cssToObj(
-                        `margin:0;display:flex;flex-direction:column;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${s(v.msg?.fs)}px;line-height:.98;letter-spacing:-.045em`,
+                        `margin:0;display:flex;flex-direction:column;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${s(v.msg?.fs)}px;line-height:1.04;letter-spacing:-.045em`,
                       )}
                     >
                       {(Array.isArray(v.msgLines) ? v.msgLines : []).map((__it: any, __i: number) => {
                         const v2 = { ...v, w: __it, $index: __i };
                         return ((v: Vals) => (
                           <React.Fragment key={__i}>
-                            <span style={{ display: 'block', overflow: 'hidden', padding: '0 .04em .1em 0', marginBottom: '-.1em' }}>
+                            <span style={{ display: 'block', overflow: 'visible', padding: '0 .04em .14em 0', marginBottom: '-.06em' }}>
                               <span
                                 style={cssToObj(
-                                  `display:inline-block;white-space:nowrap;color:transparent;background-image:linear-gradient(100deg,${s(v.w?.c)} 0%,${s(v.w?.c)} 42%,${s(v.w?.sh)} 50%,${s(v.w?.c)} 58%,${s(v.w?.c)} 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform-origin:0 70%;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform:scale(${s(v.w?.sc)});animation:${s(v.w?.anim)}`,
+                                  `display:inline-block;white-space:normal;text-wrap:balance;max-width:100%;padding-bottom:.08em;color:transparent;background-image:linear-gradient(100deg,${s(v.w?.c)} 0%,${s(v.w?.c)} 42%,${s(v.w?.sh)} 50%,${s(v.w?.c)} 58%,${s(v.w?.c)} 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform-origin:0 70%;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform:scale(${s(v.w?.sc)});animation:${s(v.w?.anim)}`,
                                 )}
                               >
                                 {t(v.w?.t)}
