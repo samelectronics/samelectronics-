@@ -5011,4 +5011,12 @@ export const R8: Record<string, string> = {
   "Scan a QR code": "امسح رمز QR",
   "Point your camera at the QR code.": "وجّه الكاميرا نحو رمز QR.",
   "Scanning is not available here. Type the code instead.": "المسح غير متاح هنا. اكتب الرمز بدلاً من ذلك.",
+  "EVERY MAKER · BY NAME": "كل مصنّع · باسمه",
+  "SHIPPED WORLDWIDE": "شحن إلى كل العالم",
+  "IN STOCK IN DEIRA.": "متوفر في ديرة.",
+  "ALL IN STOCK": "الكل متوفر",
+  "CHOOSE THE GRADE": "اختر الدرجة",
+  "ADD TO CART": "أضف إلى السلة",
+  "ADDED": "تمت الإضافة",
+  "INCLUDED": "مشمولة",
 };

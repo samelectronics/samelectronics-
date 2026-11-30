@@ -4118,5 +4118,13 @@ const DICT: Record<string, string> = {
   "Scan a QR code": "Ler um código QR",
   "Point your camera at the QR code.": "Aponte a câmara para o código QR.",
   "Scanning is not available here. Type the code instead.": "A leitura não está disponível aqui. Escreva o código.",
+  "EVERY MAKER · BY NAME": "CADA FABRICANTE · PELO NOME",
+  "SHIPPED WORLDWIDE": "ENVIOS PARA TODO O MUNDO",
+  "IN STOCK IN DEIRA.": "EM STOCK EM DEIRA.",
+  "ALL IN STOCK": "TUDO EM STOCK",
+  "CHOOSE THE GRADE": "ESCOLHA A QUALIDADE",
+  "ADD TO CART": "ADICIONAR AO CARRINHO",
+  "ADDED": "ADICIONADO",
+  "INCLUDED": "INCLUÍDO",
 };
 export default DICT;

@@ -4118,5 +4118,13 @@ const DICT: Record<string, string> = {
   "Scan a QR code": "Changanua msimbo wa QR",
   "Point your camera at the QR code.": "Elekeza kamera kwenye msimbo wa QR.",
   "Scanning is not available here. Type the code instead.": "Kuchanua hakupatikani hapa. Andika msimbo.",
+  "EVERY MAKER · BY NAME": "KILA MTENGENEZAJI · KWA JINA",
+  "SHIPPED WORLDWIDE": "TUNASAFIRISHA DUNIANI KOTE",
+  "IN STOCK IN DEIRA.": "INAPATIKANA DEIRA.",
+  "ALL IN STOCK": "VYOTE VIPO",
+  "CHOOSE THE GRADE": "CHAGUA DARAJA",
+  "ADD TO CART": "WEKA KWENYE KIKAPU",
+  "ADDED": "IMEONGEZWA",
+  "INCLUDED": "IMEJUMUISHWA",
 };
 export default DICT;

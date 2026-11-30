@@ -4120,5 +4120,13 @@ const DICT: Record<string, string> = {
   "Scan a QR code": "扫描二维码",
   "Point your camera at the QR code.": "将相机对准二维码。",
   "Scanning is not available here. Type the code instead.": "此处无法扫描，请直接输入优惠码。",
+  "EVERY MAKER · BY NAME": "每家厂商 · 注明名称",
+  "SHIPPED WORLDWIDE": "全球发货",
+  "IN STOCK IN DEIRA.": "迪拉现货。",
+  "ALL IN STOCK": "全部现货",
+  "CHOOSE THE GRADE": "选择品质",
+  "ADD TO CART": "加入购物车",
+  "ADDED": "已添加",
+  "INCLUDED": "含税",
 };
 export default DICT;

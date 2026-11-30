@@ -4437,5 +4437,13 @@ const DICT: Record<string, string> = {
   "Scan a QR code": "اسکن کد QR",
   "Point your camera at the QR code.": "دوربین را به سمت کد QR بگیرید.",
   "Scanning is not available here. Type the code instead.": "اسکن اینجا در دسترس نیست. کد را تایپ کنید.",
+  "EVERY MAKER · BY NAME": "هر سازنده · با نامش",
+  "SHIPPED WORLDWIDE": "ارسال به سراسر جهان",
+  "IN STOCK IN DEIRA.": "موجود در دیره.",
+  "ALL IN STOCK": "همه موجود",
+  "CHOOSE THE GRADE": "درجه را انتخاب کنید",
+  "ADD TO CART": "افزودن به سبد",
+  "ADDED": "اضافه شد",
+  "INCLUDED": "شامل",
 };
 export default DICT;

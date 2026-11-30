@@ -4120,5 +4120,13 @@ const DICT: Record<string, string> = {
   "Scan a QR code": "QR ኮድ ይቃኙ",
   "Point your camera at the QR code.": "ካሜራውን ወደ QR ኮዱ ያዙሩ።",
   "Scanning is not available here. Type the code instead.": "እዚህ መቃኘት አይቻልም። ኮዱን ይጻፉ።",
+  "EVERY MAKER · BY NAME": "እያንዳንዱ አምራች · በስም",
+  "SHIPPED WORLDWIDE": "ወደ መላው ዓለም እንልካለን",
+  "IN STOCK IN DEIRA.": "በዴይራ ክምችት ላይ።",
+  "ALL IN STOCK": "ሁሉም በክምችት ላይ",
+  "CHOOSE THE GRADE": "ደረጃውን ይምረጡ",
+  "ADD TO CART": "ወደ ቅርጫት ጨምር",
+  "ADDED": "ተጨምሯል",
+  "INCLUDED": "ተካቷል",
 };
 export default DICT;

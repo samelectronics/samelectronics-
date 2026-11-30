@@ -4094,5 +4094,13 @@ const DICT: Record<string, string> = {
   "Scan a QR code": "Mag-scan ng QR code",
   "Point your camera at the QR code.": "Itutok ang camera sa QR code.",
   "Scanning is not available here. Type the code instead.": "Hindi available dito ang pag-scan. I-type ang code.",
+  "EVERY MAKER · BY NAME": "BAWAT GUMAGAWA · SA PANGALAN",
+  "SHIPPED WORLDWIDE": "NAGPAPADALA SA BUONG MUNDO",
+  "IN STOCK IN DEIRA.": "MAY STOCK SA DEIRA.",
+  "ALL IN STOCK": "LAHAT MAY STOCK",
+  "CHOOSE THE GRADE": "PILIIN ANG GRADO",
+  "ADD TO CART": "IDAGDAG SA CART",
+  "ADDED": "IDINAGDAG",
+  "INCLUDED": "KASAMA",
 };
 export default DICT;

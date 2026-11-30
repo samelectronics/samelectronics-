@@ -4118,5 +4118,13 @@ const DICT: Record<string, string> = {
   "Scan a QR code": "Duba lambar QR",
   "Point your camera at the QR code.": "Nuna kyamara ga lambar QR.",
   "Scanning is not available here. Type the code instead.": "Ba a iya dubawa a nan ba. Rubuta lambar.",
+  "EVERY MAKER · BY NAME": "KOWANE MAI KERA · DA SUNA",
+  "SHIPPED WORLDWIDE": "MUNA TURAWA ZUWA DUNIYA GABA ƊAYA",
+  "IN STOCK IN DEIRA.": "AKWAI A DEIRA.",
+  "ALL IN STOCK": "DUKA AKWAI",
+  "CHOOSE THE GRADE": "ZABI DARAJAR",
+  "ADD TO CART": "SA A CIKIN KWANDO",
+  "ADDED": "AN ƘARA",
+  "INCLUDED": "ANA HADA DA SHI",
 };
 export default DICT;
