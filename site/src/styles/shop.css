@@ -1936,3 +1936,11 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .shop-grid > .pc:nth-child(1) { animation-delay: .9s; } .shop-grid > .pc:nth-child(2) { animation-delay: .98s; } .shop-grid > .pc:nth-child(3) { animation-delay: 1.06s; } .shop-grid > .pc:nth-child(4) { animation-delay: 1.14s; }
 .shop-grid > .pc:nth-child(5) { animation-delay: 1.22s; } .shop-grid > .pc:nth-child(6) { animation-delay: 1.30s; } .shop-grid > .pc:nth-child(7) { animation-delay: 1.38s; } .shop-grid > .pc:nth-child(8) { animation-delay: 1.46s; }
 .shop-grid > .pc:nth-child(n+9):nth-child(-n+12) { animation-delay: 1.54s; }
+
+/* R16 · the currency note under the price */
+.cn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; font: 500 12px Inter, sans-serif; color: #6B7075; }
+.cn-t small { font: inherit; opacity: .85; }
+.cn-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: rgba(38, 40, 43, .07); box-shadow: inset 0 0 0 1px rgba(38, 40, 43, .08); }
+.cn-seg button { height: 22px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent; color: #5A5E64; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .06em; cursor: pointer; transition: background .15s, color .15s; }
+.cn-seg button.on { background: #26282B; color: #F7C032; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.cn-seg button:not(.on):hover { background: rgba(247, 192, 50, .25); color: #26282B; }

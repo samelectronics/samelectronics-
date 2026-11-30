@@ -4112,5 +4112,8 @@ const DICT: Record<string, string> = {
   "IN THE SHOP TODAY": "HAROO DUKAANII KEENYA",
   "Pre-order": "Dursa ajaji",
   "Pre-ordered": "Dursa ajajame",
+  "Prices are in UAE dirham (AED)": "Gatiin dirhaama UAE (AED) dha",
+  "Estimated at today’s rate. You pay in AED.": "Tilmaama gatii har’aa. AED’n kaffalta.",
+  "Rates of": "Gatii",
 };
 export default DICT;

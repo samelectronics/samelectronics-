@@ -13,6 +13,7 @@ import MedalWatch from '@/components/account/MedalWatch';
 import MouseGlow from './MouseGlow';
 import CircuitFx from './CircuitFx';
 import BrandSelect from './BrandSelect';
+import { refreshRates } from '@/lib/prefs';
 import LinkPreview from './LinkPreview';
 import HeaderFit from './HeaderFit';
 import CmpFull from '@/components/shop/CmpFull';
@@ -67,6 +68,7 @@ export default function SiteControls() {
   const [inst, setInst] = useState<null | { prompt: () => void }>(null);
   const [draft, setDraft] = useState({ memory: true, signal: false, booster: false });
   // Samsoom's stock alerts and price watches: compare with the live catalogue once the page settles (rings the bell)
+  useEffect(() => { refreshRates(); }, []);
   useEffect(() => { const t = window.setTimeout(() => { import('@/lib/watch').then((m) => m.checkWatches()).catch(() => {}); }, 5000); return () => window.clearTimeout(t); }, []);
   useEffect(() => {
     installBrandSelects();

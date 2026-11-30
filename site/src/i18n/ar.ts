@@ -5005,4 +5005,7 @@ export const R8: Record<string, string> = {
   "IN THE SHOP TODAY": "في المتجر اليوم",
   "Pre-order": "طلب مسبق",
   "Pre-ordered": "تم الطلب المسبق",
+  "Prices are in UAE dirham (AED)": "الأسعار بالدرهم الإماراتي (AED)",
+  "Estimated at today’s rate. You pay in AED.": "تقدير بسعر اليوم. الدفع بالدرهم (AED).",
+  "Rates of": "أسعار الصرف بتاريخ",
 };

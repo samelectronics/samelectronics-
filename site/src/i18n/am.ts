@@ -4114,5 +4114,8 @@ const DICT: Record<string, string> = {
   "IN THE SHOP TODAY": "ዛሬ በሱቁ ውስጥ",
   "Pre-order": "ቅድመ-ትዕዛዝ",
   "Pre-ordered": "ቅድመ-ትዕዛዝ ተሰጥቷል",
+  "Prices are in UAE dirham (AED)": "ዋጋዎች በUAE ዲርሃም (AED) ናቸው",
+  "Estimated at today’s rate. You pay in AED.": "በዛሬው ተመን የተገመተ። የሚከፍሉት በAED ነው።",
+  "Rates of": "ተመኖች፣",
 };
 export default DICT;
