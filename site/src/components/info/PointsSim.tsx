@@ -1,5 +1,5 @@
 'use client';
-// R10 P9 · points simulator: slide your monthly spend, watch the Sam Circuit battery charge level by level and see
+// R10 P9 · points simulator: slide your monthly spend, watch the Sam Charge battery charge level by level and see
 // how long each level takes (AED 1 = 1 point; thresholds are the sample ones on this page until the owner confirms).
 import React, { useState } from 'react';
 import { T } from '@/components/site/ui';

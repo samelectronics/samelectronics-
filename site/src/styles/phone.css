@@ -67,7 +67,7 @@
 
   /* ── Worldwide: map on top, shipments under it ── */
   #network .ww-grid { grid-template-columns: 1fr !important; }
-  /* ── Sam Circuit: the card first, then the form ── */
+  /* ── Sam Charge: the card first, then the form ── */
   .cx-r { order: -1; padding: 0 0 4px; gap: 16px; }
   .cx-h { font-size: 34px; }
   /* ── Feed ── */
@@ -340,7 +340,7 @@
 @media (max-width: 720px) { #top [data-hero-text] > div:last-child > a, #top [data-hero-text] > div:last-child > button { white-space: normal !important; line-height: 1.15 !important; min-height: 44px; height: auto !important; padding-block: 6px !important; } }
 /* owner (16 Nov): safe side spacing for the hero text on phone and tablet (never close to the edge) */
 @media (max-width: 720px) { html[dir] #top [data-hero-text] { left: 20px !important; width: calc(100vw - 40px) !important; } }
-/* Home round 2 · phone: Sam Circuit shows the picked card only (the other two would spill off the screen), after the text */
+/* Home round 2 · phone: Sam Charge shows the picked card only (the other two would spill off the screen), after the text */
 @media (max-width: 700px) {
   section.cx .cx-r { order: 0 !important; padding-top: 250px !important; }
   section.cx .cx-r > .cx-card.back-l, section.cx .cx-r > .cx-card.back-r { display: none !important; }

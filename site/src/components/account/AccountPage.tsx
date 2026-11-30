@@ -69,7 +69,7 @@ export default function AccountPage() {
       <section className="sp-sec w"><div className="sp-wrap">
         <HowTo eb="MY BENCH" title="What you get with an account." steps={[
           { t: 'Orders and repairs, live', d: 'Every order and repair with its status, the moment it changes.', url: '/account#orders', screen: { h: 'Orders', rows: ['SE-2041 · Ready for pickup', 'SE-2033 · Delivered'], btn: 'Track order' } },
-          { t: 'Your Sam Circuit card', d: 'Points on every part and repair; your level grows with you.', url: '/account#points', screen: { h: 'Points & card', card: 'circuit', btn: 'See my card' } },
+          { t: 'Your Sam Spark card', d: 'Points on every part and repair; your level grows with you.', url: '/account#points', screen: { h: 'Points & card', card: 'circuit', btn: 'See my card' } },
           { t: 'Your devices', d: 'Add your phones once; the shop marks every part that fits.', url: '/account#devices', screen: { h: 'My devices', rows: ['Model code'], btn: 'Add a device', done: 'Fits marked in the shop' } },
           { t: 'Settings in one place', d: 'Sounds, Samsoom’s voice, language, currency and privacy.', url: '/account#profile', screen: { h: 'Site settings', rows: ['Sounds', 'Samsoom’s voice'], btn: 'Save' } },
         ]} />

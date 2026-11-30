@@ -143,7 +143,7 @@ export const facts = {
 
   // 8. Named features and fixed lists
   membershipTiers: confirmed(['Connected', 'Charged', 'Supercharged', 'Fully Charged']),
-  membershipPerks: toConfirm(null, 'Perks for each Sam Circuit tier.'),
+  membershipPerks: toConfirm(null, 'Perks for each Sam Charge tier.'),
   requestTypes: confirmed(['Order parts', 'Bulk quote', 'Book a repair', 'Trade account', 'Shipping quote', 'General']),
   orderStatus: confirmed(['New', 'Quoted', 'Confirmed', 'Ready', 'Collected / Shipped', 'Closed']),
   shipmentStatus: confirmed(['Packed', 'Dispatched', 'In transit', 'Customs', 'Delivered']),

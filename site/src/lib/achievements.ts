@@ -18,7 +18,7 @@ export const LESSONS: Lesson[] = [
   { id: 'home', t: 'The whole site', d: 'The bar on top, Find My Part, language, help and me.', path: '/', min: '25 s' },
 ];
 
-const PAGES: [string, string][] = [['/shop', 'Shop'], ['/repair', 'Repair Lab'], ['/wholesale', 'Wholesale'], ['/worldwide', 'Worldwide'], ['/story', 'Our story'], ['/membership', 'Sam Circuit'], ['/brands', 'Brands'], ['/samsoom', 'Ask Samsoom'], ['/contact', 'Contact']];
+const PAGES: [string, string][] = [['/shop', 'Shop'], ['/repair', 'Repair Lab'], ['/wholesale', 'Wholesale'], ['/worldwide', 'Worldwide'], ['/story', 'Our story'], ['/membership', 'Sam Charge'], ['/brands', 'Brands'], ['/samsoom', 'Ask Samsoom'], ['/contact', 'Contact']];
 
 export const MEDALS: Medal[] = [
   // exploring
@@ -72,7 +72,7 @@ export const LEVELS: { n: string; at: number; reward: string }[] = [
   { n: 'Connected', at: 120, reward: 'Early access to deals' },
   { n: 'Charged', at: 260, reward: 'Priority stock alerts' },
   { n: 'Overclocked', at: 450, reward: 'A thank-you offer from the team' },
-  { n: 'Mainframe', at: 750, reward: 'An invitation to the Sam Circle card' },
+  { n: 'Mainframe', at: 750, reward: 'An invitation to the Sam Surge card' },
 ];
 export function level(g: Record<string, number> = got()) {
   const xp = MEDALS.filter((m) => g[m.id]).reduce((t, m) => t + XP[m.tier], 0);

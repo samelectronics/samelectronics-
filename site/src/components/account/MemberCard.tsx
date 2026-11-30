@@ -1,11 +1,11 @@
 'use client';
-// P3 · The Sam Circuit / Grid / Circle card as it appears in My Bench and on the membership page: the same card as the
+// P3 · The Sam Charge / Grid / Circle card as it appears in My Bench and on the membership page: the same card as the
 // home page's card builder (styles in circuit.css), filled with the member's own name, number and level.
 import React, { useRef } from 'react';
 import CardDetail from './CardDetail';
 
 export type CardKind = 'circuit' | 'grid' | 'circle';
-export const CARD_NAME: Record<CardKind, [string, string]> = { circuit: ['SAM CIRCUIT', 'Member card'], grid: ['SAM GRID', 'Supplier card'], circle: ['SAM CIRCLE', 'Loyalty card'] };
+export const CARD_NAME: Record<CardKind, [string, string]> = { circuit: ['SAM CHARGE', 'Member card'], grid: ['SAM VOLT', 'Supplier card'], circle: ['SAM SURGE', 'Loyalty card'] };
 export const LEVELS: Record<CardKind, string[]> = { circuit: ['Connected', 'Charged', 'Supercharged', 'Fully Charged', 'Lightning'], grid: ['Node', 'Hub', 'Network', 'Backbone', 'Mainframe'], circle: [] };
 
 export default function MemberCard({ kind, name, no, level = 0, shop, tilt = true, ghost }: { kind: CardKind; name: string; no: string; level?: number; shop?: string; tilt?: boolean; ghost?: boolean }) {
@@ -37,7 +37,7 @@ export default function MemberCard({ kind, name, no, level = 0, shop, tilt = tru
           <span className="nm" data-no-i18n="">{name}</span>
           <span className="sh" data-no-i18n="">{shop || ' '}</span>
           <span className="bot">
-            <span><small>{lv.length ? (kind === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : 'INVITATION'}</small><b>{lv.length ? lv[level] : 'Sam Circle member'}</b></span>
+            <span><small>{lv.length ? (kind === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : 'INVITATION'}</small><b>{lv.length ? lv[level] : 'Sam Surge member'}</b></span>
             <span className="no" data-no-i18n="">{no}</span>
           </span>
         </div>

@@ -12,7 +12,7 @@ const SIDE: Side[][] = [
   [
     { k: 'FOR REPAIR SHOPS', t: 'Trade prices on every grade', d: 'Apply once, see both prices in the shop.', cta: 'Apply', href: '/wholesale', img: '/assets/pose/samsung-sp-480.webp', c: 'y' },
     { k: 'WORLDWIDE', t: 'Pallets to four regions', d: 'Packed in Deira, tracked to your door.', cta: 'Ship with us', href: '/worldwide', img: '/assets/pallet/pallet-600.webp', c: 'w', wide: true },
-    { k: 'SAM CIRCUIT', t: 'Points on every part', d: 'Your first purchase activates the card.', cta: 'Get the card', href: '/membership', img: '/assets/pose/solo-bat-480.webp', c: 'y' },
+    { k: 'SAM CHARGE', t: 'Points on every part', d: 'Your first purchase activates the card.', cta: 'Get the card', href: '/membership', img: '/assets/pose/solo-bat-480.webp', c: 'y' },
   ],
   [
     { k: 'REPAIR LAB', t: 'Fitted while you wait', d: 'Fitting from AED 25.', cta: 'Book a repair', href: '/repair', img: '/assets/pose/rep-fixed-480.webp', c: 'd' },
