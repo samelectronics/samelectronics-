@@ -45,6 +45,7 @@ function Countdown({ to }: { to: number }) {
 }
 
 const PV_D: Record<string, string> = {
+  heart: 'M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.6 5 6.6 5c2 0 3.6 1.2 5.4 3.1C13.8 6.2 15.4 5 17.4 5c3 0 5 2.9 3.8 6.2-1.7 4.7-9.2 9.3-9.2 9.3z',
   star: 'M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z',
   cmp: 'M2.5 4h6.5v16H2.5zM15 4h6.5v16H15zM10.6 9.5h3.2M12.4 8l1.5 1.5-1.5 1.5M13.4 14.5h-3.2M11.6 13l-1.5 1.5 1.5 1.5',
   save: 'M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z',
@@ -53,12 +54,15 @@ const PV_D: Record<string, string> = {
   list: 'M8 6h12M8 12h12M8 18h8M4 6h.01M4 12h.01M4 18h.01',
 };
 function PvIc({ k }: { k: string }) { return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PV_D[k]} /></svg>; }
-function ListMenu({ p, kits }: { p: Product; kits: { name: string; ids: string[] }[] }) {
+// R16 (owner, doc 2: "why star, save and list? they repeat each other: a heart, then Save alone, and a pop-up asking where to save it: a list or as is"):
+// one heart Save. Pressing it saves the part (the heart fills); the sheet then offers a named list, and "as is" simply closes it.
+function ListMenu({ p, kits, fav }: { p: Product; kits: { name: string; ids: string[] }[]; fav: boolean }) {
   const [open, setOpen] = React.useState(false);
-  const inAny = kits.some((k) => k.ids.includes(p.id));
+  const inAny = kits.some((k) => k.ids.includes(p.id)), on = fav || inAny;
+  const press = () => { if (on) { if (fav) store.fav(p.id); if (inAny) { setOpen(true); return; } toast(T('Removed from saved'), 'off'); return; } store.fav(p.id); toast(T('Saved'), 'ok'); setOpen(true); };
   return (
     <>
-      <button type="button" className={inAny ? 'on' : ''} aria-haspopup="dialog" onClick={() => setOpen(true)}><PvIc k="list" />{T('List')}</button>
+      <button type="button" className={on ? 'on' : ''} aria-haspopup="dialog" aria-pressed={on} onClick={press}><PvIc k="heart" />{on ? T('Saved') : T('Save')}</button>
       {open ? <ListSheet p={p} kits={kits} onClose={() => setOpen(false)} /> : null}
     </>
   );
@@ -163,12 +167,10 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <PvCode id={p.id} cat={p.category} />
             {/* R10 P2: one clean icon set; parts go into the visitor's own named lists */}
             <div className="pv-tools">
-              <button type="button" className={st.favs.includes(p.id) ? 'on' : ''} onClick={() => { const on = st.favs.includes(p.id); store.fav(p.id); toast(on ? T('Removed from your stars') : T('Starred'), on ? 'off' : 'ok'); }}><PvIc k="star" />{st.favs.includes(p.id) ? T('Starred') : T('Star')}</button>
               <button type="button" className={st.compare.includes(p.id) ? 'on' : ''} onClick={() => { const had = st.compare.includes(p.id); store.cmp(p.id); if (had) return; const n = Math.min(3, st.compare.length + 1); onClose(); if (n >= 2) window.setTimeout(() => window.dispatchEvent(new CustomEvent('se:cmp-open')), 120); }}><PvIc k="cmp" />{T('Compare')}</button>
-              <button type="button" className={st.saved.includes(p.id) ? 'on' : ''} aria-pressed={st.saved.includes(p.id)} onClick={() => { const on = store.save(p.id); toast(on ? T('Saved for later') : T('Removed from saved'), on ? 'ok' : 'off'); }}><PvIc k="save" />{st.saved.includes(p.id) ? T('Saved') : T('Save')}</button>
               <button type="button" className={st.alerts.includes(p.id) ? 'on' : ''} onClick={() => { const on = st.alerts.includes(p.id); store.alert(p.id); toast(on ? 'Alert removed' : 'We will tell you when it changes', on ? 'off' : 'ok'); }}><PvIc k="bell" />{st.alerts.includes(p.id) ? T('Alert on') : T('Alert')}</button>
               <button type="button" onClick={() => setShareOpen(true)}><PvIc k="share" />{T('Share')}</button>
-              <ListMenu p={p} kits={st.kits} />
+              <ListMenu p={p} kits={st.kits} fav={st.favs.includes(p.id)} />
             </div>
             {shareOpen ? <ShareSheet p={p} link={link} onClose={() => setShareOpen(false)} /> : null}
             <ul className="pv-promise">
