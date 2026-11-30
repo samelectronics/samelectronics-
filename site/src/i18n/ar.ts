@@ -5003,4 +5003,6 @@ export const R8: Record<string, string> = {
   "Warranty sticker": "ملصق الضمان",
   "LANGUAGES": "لغة",
   "IN THE SHOP TODAY": "في المتجر اليوم",
+  "Pre-order": "طلب مسبق",
+  "Pre-ordered": "تم الطلب المسبق",
 };

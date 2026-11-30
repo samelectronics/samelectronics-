@@ -4428,5 +4428,7 @@ const DICT: Record<string, string> = {
   "Warranty sticker": "Гарантийная наклейка",
   "LANGUAGES": "ЯЗЫКОВ",
   "IN THE SHOP TODAY": "В МАГАЗИНЕ СЕГОДНЯ",
+  "Pre-order": "Предзаказ",
+  "Pre-ordered": "Предзаказано",
 };
 export default DICT;

@@ -4112,5 +4112,7 @@ const DICT: Record<string, string> = {
   "Warranty sticker": "የዋስትና ተለጣፊ",
   "LANGUAGES": "ቋንቋዎች",
   "IN THE SHOP TODAY": "ዛሬ በሱቁ ውስጥ",
+  "Pre-order": "ቅድመ-ትዕዛዝ",
+  "Pre-ordered": "ቅድመ-ትዕዛዝ ተሰጥቷል",
 };
 export default DICT;

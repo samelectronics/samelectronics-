@@ -4109,5 +4109,7 @@ const DICT: Record<string, string> = {
   "Warranty sticker": "Autocolant de garanție",
   "LANGUAGES": "LIMBI",
   "IN THE SHOP TODAY": "ÎN MAGAZIN AZI",
+  "Pre-order": "Precomandă",
+  "Pre-ordered": "Precomandat",
 };
 export default DICT;

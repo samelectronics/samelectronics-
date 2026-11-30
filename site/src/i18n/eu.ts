@@ -4110,5 +4110,7 @@ const DICT: Record<string, string> = {
   "Warranty sticker": "Bermearen eranskailua",
   "LANGUAGES": "HIZKUNTZA",
   "IN THE SHOP TODAY": "GAUR DENDAN",
+  "Pre-order": "Aurre-eskaera",
+  "Pre-ordered": "Aurre-eskatuta",
 };
 export default DICT;

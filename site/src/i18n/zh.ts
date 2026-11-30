@@ -4112,5 +4112,7 @@ const DICT: Record<string, string> = {
   "Warranty sticker": "保修贴纸",
   "LANGUAGES": "种语言",
   "IN THE SHOP TODAY": "今日店内",
+  "Pre-order": "预订",
+  "Pre-ordered": "已预订",
 };
 export default DICT;

@@ -4429,5 +4429,7 @@ const DICT: Record<string, string> = {
   "Warranty sticker": "वारंटी स्टिकर",
   "LANGUAGES": "भाषाएँ",
   "IN THE SHOP TODAY": "आज दुकान में",
+  "Pre-order": "प्री-ऑर्डर",
+  "Pre-ordered": "प्री-ऑर्डर हुआ",
 };
 export default DICT;
