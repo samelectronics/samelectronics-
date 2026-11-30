@@ -1801,3 +1801,16 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { align-self: stretch; alig
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { color: #E6E7E8 !important; font-weight: 500; }
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b { color: #F7C032 !important; }
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-logos2 img { filter: brightness(0) invert(1); opacity: .9; }
+
+/* R16 (owner, doc 1: "that shine on the footer isn't right: instead of shining on the letters of SAM ELECTRONICS it shows a cheap weird blurred light;
+   make it a smooth, real LED shine, more cinematic"): the blurred blob under the word is gone. The letters themselves are brushed graphite metal
+   and a narrow, warm LED glint travels across them (slow ease, long pause), lighting each letter as it passes. */
+html body footer:has(.ft-mark)::after { display: none !important; }
+html body footer .ft-mark {
+  background: linear-gradient(100deg, transparent 0 42%, rgba(255, 224, 138, .0) 42.5%, rgba(255, 224, 138, .8) 48.6%, rgba(255, 255, 255, .98) 50%, rgba(255, 224, 138, .8) 51.4%, rgba(255, 224, 138, .0) 57.5%, transparent 58% 100%) 130% 0 / 320% 100% no-repeat,
+              linear-gradient(180deg, #62666C 0%, #3E4146 38%, #2A2C2F 68%, #1D1E21 100%) 0 0 / 100% 100% no-repeat !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important;
+  animation: ftLed2 7.5s cubic-bezier(.45, 0, .2, 1) infinite !important;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .1)) drop-shadow(0 14px 26px rgba(0, 0, 0, .5)) !important;
+}
+@keyframes ftLed2 { 0% { background-position: 130% 0, 0 0; } 58%, 100% { background-position: -30% 0, 0 0; } }
