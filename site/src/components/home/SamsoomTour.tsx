@@ -155,7 +155,7 @@ export default function SamsoomTour() {
     const s = steps[i]; let raf = 0;
     const el = () => (s.el && s.el.isConnected ? s.el : s.sel ? (document.querySelector(s.sel) as HTMLElement | null) : null);
     const e0 = el();
-    if (s.el && e0) { const r = e0.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 40) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
+    if (s.el && e0) { const r = e0.getBoundingClientRect(); const ph = innerWidth < 700, clear = ph ? innerHeight * 0.58 : innerHeight - 40; if (r.top < (ph ? 110 : 90) || r.bottom > clear) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: ph ? r.top + scrollY - 120 : r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
     if (s.open) { const b = document.querySelector(s.open) as HTMLElement | null; if (b && !document.querySelector('.se-lm.open')) b.click(); } else closeLang();
     const tick = () => {
       const e = el(); let r: DOMRect | null = e ? e.getBoundingClientRect() : null;
