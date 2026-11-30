@@ -475,7 +475,7 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 .wo-spots i { position: absolute; top: -120px; width: 34%; height: 760px; background: radial-gradient(50% 60% at 50% 0%, rgba(255, 248, 230, .95), rgba(255, 248, 230, 0) 70%); mix-blend-mode: soft-light; }
 .wo-spots i:nth-child(1) { left: 2%; } .wo-spots i:nth-child(2) { left: 24%; } .wo-spots i:nth-child(3) { left: 46%; } .wo-spots i:nth-child(4) { left: 68%; }
 /* R6 §06 B · family cards: graphite, a lit stage (yellow rim light at the back, glossy black floor), chips with "i" */
-.wo-card { background: linear-gradient(180deg, #303236 0%, #232427 58%, #1E1F22 100%); }
+.wo-card { background: linear-gradient(180deg, #44474C 0%, #34363A 52%, #2A2C2F 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.04), 0 24px 40px -20px rgba(20,22,26,.55), 0 4px 10px -2px rgba(20,22,26,.25); } /* owner (Nov): graphite, never black: lit edge and a real contact shadow */
 .wo-stage { position: absolute; left: 0; right: 0; top: 0; height: 190px; border-radius: 16px 16px 0 0; overflow: hidden;
   background: radial-gradient(90% 70% at 50% 18%, #2F3135 0%, #1A1B1D 70%); }
 .wo-rim { position: absolute; left: 50%; top: -40px; width: 300px; height: 190px; margin-left: -150px; opacity: 0;
