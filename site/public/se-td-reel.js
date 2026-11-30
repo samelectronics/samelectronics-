@@ -244,6 +244,7 @@
       { d: 1.0, f: (l) => prod(5, l, 'dark', 'drop', 'FLEX & SMALL', '331', 'FLEX · SIM TRAYS · BUTTONS · SPEAKERS') },
       { d: 0.72, f: (l) => strobe(l) },
       { d: 9 * 0.22, f: (l) => grades(l) },
+      { d: 7 * 0.24, f: (l) => makers(l) },
       { d: 1.7, f: (l) => finale(l) },
     ];
     const BT = BEATS.reduce((a2, b2) => a2 + b2.d, 0);
@@ -332,6 +333,13 @@
       big(T(['SCREENS', 'BATTERIES', 'CAMERAS', 'COVERS', 'FLEX', 'BOARDS'][n % 6]), 9 * u, inkOf(th), W / 2, H * 0.16); flash((l % 0.09) * 0.8, th === 'dark' ? Y : '#FFFFFF');
     }
     // owner (R12): "we have more qualities now, the ad must list ALL of them, same style": every grade in the shop flashes
+    // R16 (owner, doc 1 §B: "the manufacturers must all be covered too, in a fast boom-pam mode"): every maker flashes by name
+    function makers(l) {
+      const M7 = [['SERVICE PACK', "THE MAKER'S OWN BOX"], ['OEM', 'FACTORY ORIGINAL'], ['GX', 'TESTED, GRADED'], ['ZY', 'TESTED, GRADED'], ['YK', 'TESTED, GRADED'], ['TAIWAN', 'TAIWAN-MADE PANELS'], ['REFURBISHED', 'REPAIRED & RE-TESTED']], st = 0.24, n = Math.min(M7.length - 1, Math.floor(l / st)), th = ['yel', 'dark', 'light'][n % 3], ll = l - n * st; fill(th); streaks(ll, th, -0.5);
+      const k = back(K(ll, 0, 0.16)), sz = Math.min(20 * u, (W * 1.45) / M7[n][0].length); x.save(); x.translate(W / 2, H * 0.46); x.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); big(T(M7[n][0]), sz, th === 'dark' ? Y : inkOf(th), 0, 0); x.restore();
+      x.font = '700 ' + 3 * u + 'px ' + F.jb; x.textAlign = 'center'; x.fillStyle = th === 'dark' ? '#9DA1A6' : 'rgba(38,40,43,.6)'; x.fillText(String(n + 1).padStart(2, '0') + ' / ' + M7.length, W / 2, H * 0.33);
+      x.font = '600 ' + 3.4 * u + 'px ' + F.jb; x.fillStyle = th === 'dark' ? '#D5D7DA' : G; x.fillText(T(M7[n][1]), W / 2, H * 0.62); x.fillText(T('EVERY MAKER · BY NAME'), W / 2, H * 0.7); flash(ll);
+    }
     function grades(l) {
       const G9 = ['ORIGINAL', 'OLED SOFT', 'OLED BIG', 'OLED SMALL', 'INCELL', 'AAA', 'AA', 'COMPATIBLE', 'STANDARD'], st = GSTEP, n = Math.min(G9.length - 1, Math.floor(l / st)), th = ['dark', 'yel', 'light'][n % 3], ll = l - n * st; fill(th); streaks(ll, th, 0.5);
       const k = back(K(ll, 0, 0.16)), sz = Math.min(24 * u, (W * 1.45) / G9[n].length); x.save(); x.translate(W / 2, H * 0.46); x.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); big(T(G9[n]), sz, n % 3 === 0 ? Y : inkOf(th), 0, 0); x.restore();
