@@ -14,7 +14,7 @@ type Kind = 'circuit' | 'grid' | 'circle';
 type Card = { name: string; kind: string; for: string; levels: string[]; req: string[]; perks: string[][]; steps: [string, string][]; cta: string; shop: boolean };
 const CARDS: Record<Kind, Card> = {
   circuit: {
-    name: 'SAM CHARGE', kind: 'Member card', for: 'For customers', shop: false,
+    name: 'SAM SPARK', kind: 'Member card', for: 'For customers', shop: false,
     levels: ['Connected', 'Charged', 'Supercharged', 'Fully Charged', 'Lightning'],
     req: ['Your first purchase', '1,000 points', '5,000 points', '15,000 points', '40,000 points'],
     perks: [['Saved parts and order history', 'Repair status on your phone'], ['Priority stock alerts', 'Early access to deals'], ['Free diagnosis, always first in line', 'Birthday offer'], ['A personal adviser on WhatsApp', 'First pick of new arrivals'], ['Members-only prices', 'Free delivery in the UAE']],
