@@ -76,7 +76,10 @@ const MQ = ['SCREENS', 'BATTERIES', 'FLEX CABLES', 'BACK COVERS', 'CAMERAS', 'FR
 export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   const scanRef = useRef<HTMLDivElement>(null), [dock, setDock] = useState(false);
   // owner: once the big search scrolls away, a slim one follows you smoothly under the bar (search, results, Customize)
-  useEffect(() => { const el = scanRef.current; if (!el || typeof IntersectionObserver === 'undefined') return; const io = new IntersectionObserver(([e]) => setDock(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-72px 0px 0px 0px' }); io.observe(el); return () => io.disconnect(); });
+  // R16 (owner: "the bar that must appear as soon as you leave the header and ads is not always working, sometimes it doesn't show"): the old
+  // observer could miss a jump or a restored scroll position. The dock now follows the real position of the big search on every scroll frame (and
+  // once on load and resize), so it is there whenever the big search is above the bar, and gone the moment it is back.
+  useEffect(() => { let raf = 0; const chk = () => { raf = 0; const el = scanRef.current; if (!el) return; setDock(el.getBoundingClientRect().bottom < 78); }; const on = () => { if (!raf) raf = requestAnimationFrame(chk); }; window.addEventListener('scroll', on, { passive: true, capture: true }); window.addEventListener('resize', on); const t = window.setTimeout(chk, 120); chk(); return () => { window.removeEventListener('scroll', on, true); window.removeEventListener('resize', on); window.clearTimeout(t); if (raf) cancelAnimationFrame(raf); }; }, []);
   useEffect(() => { const o = () => setCmpOpen(true); window.addEventListener('se:open-compare', o); return () => window.removeEventListener('se:open-compare', o); }, []);
   useEffect(() => { document.documentElement.toggleAttribute('data-shop-dock', dock); return () => document.documentElement.removeAttribute('data-shop-dock'); }, [dock]);
   // owner (18 Nov night): the site bar itself turns into the shop bar. The shop tools sit exactly between the site
