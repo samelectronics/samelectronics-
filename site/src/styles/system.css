@@ -1826,3 +1826,18 @@ html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { 
 html *::-webkit-scrollbar-corner { background: transparent !important; }
 /* the horizontal rails that hide their bar on purpose (chips, topics) keep it hidden */
 .ak-topics { scrollbar-width: none !important; } .ak-topics::-webkit-scrollbar { display: none !important; }
+
+/* R16 · rule 8: the one dropdown list (see components/site/BrandSelect.tsx) */
+.se-sel-pop { position: fixed; z-index: 2147483000; overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 16px; background: linear-gradient(180deg, #34363A, #26282B); color: #F2F3F4; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif; box-shadow: 0 0 0 1px rgba(247, 192, 50, .35), 0 24px 50px -12px rgba(0, 0, 0, .7), 0 0 30px -8px rgba(247, 192, 50, .25); opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top; transition: opacity .16s ease, transform .2s cubic-bezier(.2, .9, .3, 1.2); }
+.se-sel-pop.se-up { transform-origin: bottom; transform: translateY(6px) scale(.98); }
+.se-sel-pop.se-in { opacity: 1; transform: none; }
+.se-sel-o { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 12px; border-radius: 11px; cursor: pointer; white-space: nowrap; transition: background .12s, color .12s; }
+.se-sel-o .se-sel-ck { opacity: 0; flex: none; color: #F7C032; }
+.se-sel-o.se-on { color: #F7C032; font-weight: 700; } .se-sel-o.se-on .ck { opacity: 1; }
+.se-sel-o.se-hi { background: rgba(247, 192, 50, .14); } .se-sel-o.se-on.hi { background: rgba(247, 192, 50, .2); }
+.se-sel-o.se-off { opacity: .4; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .se-sel-pop { transition: opacity .1s; transform: none; } }
+.se-sel-pop .se-sel-o { box-sizing: border-box !important; flex-direction: row !important; flex-wrap: nowrap !important; height: auto !important; min-height: 0 !important; max-height: none !important; margin: 0 !important; align-items: center !important; line-height: 1.25 !important; }
+.se-sel-pop .se-sel-o .se-sel-t { display: block !important; flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
+.se-sel-pop .se-sel-o .se-sel-ck { display: block !important; width: 14px !important; height: 14px !important; flex: none !important; }
+.se-sel-o.se-on .se-sel-ck { opacity: 1 !important; } .se-sel-o .se-sel-ck { opacity: 0; color: #F7C032; }

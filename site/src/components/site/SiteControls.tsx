@@ -12,6 +12,7 @@ import Toaster from './Toaster';
 import MedalWatch from '@/components/account/MedalWatch';
 import MouseGlow from './MouseGlow';
 import CircuitFx from './CircuitFx';
+import BrandSelect from './BrandSelect';
 import LinkPreview from './LinkPreview';
 import HeaderFit from './HeaderFit';
 import CmpFull from '@/components/shop/CmpFull';
@@ -125,6 +126,7 @@ export default function SiteControls() {
       <MedalWatch />
       <MouseGlow />
       <CircuitFx />
+      <BrandSelect />
       <LinkPreview />
       <HeaderFit />
       <CmpFull />
