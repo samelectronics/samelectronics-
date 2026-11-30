@@ -44,7 +44,7 @@ export default function RepairPage() {
 
   return (
     <>
-      <PageHero eb={T('REPAIR LAB · AL MURAR, DEIRA')} title={T('Fixed, tested,')} accent={T('guaranteed.')} crumb={[[T('Repair Lab')]]} seed={63}
+      <PageHero eb={T('REPAIR LAB')} title={T('Fixed, tested,')} accent={T('guaranteed.')} crumb={[[T('Repair Lab')]]} seed={63}
         sub={T('Pick your phone and see every repair we do for it: the part in each grade, the fitting fee and the total, before you come in.')}
         right={<div className="rp-film"><RepairFlip w={480} fit="contain" zoom={1.25} /></div>}>
         <div className="sp-acts"><a className="sp-btn" href="#pick">{T('Find my repair')}</a><a className="sp-btn ghost" href="#fees">{T('How fees work')}</a></div>
