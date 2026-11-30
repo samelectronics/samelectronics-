@@ -11,7 +11,7 @@ import { waLink, waCard } from '@/lib/catalog';
 import PointsSim from './PointsSim';
 
 const CARDS: { k: CardKind; name: string; for: string; tone: string; intro: string; how: [string, string][]; levels: [string, string, string[]][]; cta: [string, string] }[] = [
-  { k: 'circuit', name: 'Sam Charge', for: 'For customers', tone: 'y', intro: 'The card for everyone who buys parts or repairs with us. Register online, your first purchase activates it, and every dirham you spend charges it up.',
+  { k: 'circuit', name: 'Sam Spark', for: 'For customers', tone: 'y', intro: 'The card for everyone who buys parts or repairs with us. Register online, your first purchase activates it, and every dirham you spend charges it up.',
     how: [['Register online', 'Create your My Bench account in a minute.'], ['Your first purchase activates it', 'In the shop in Deira or online.'], ['Collect points, level up', 'AED 1 = 1 point, on every part and every repair.']],
     levels: [['Connected', 'Your first purchase', ['Saved parts and order history', 'Repair status on your phone']], ['Charged', '1,000 points', ['Priority stock alerts', 'Early access to deals']], ['Supercharged', '5,000 points', ['Free diagnosis, always first in line', 'Birthday offer']], ['Fully Charged', '15,000 points', ['A personal adviser on WhatsApp', 'First pick of new arrivals']], ['Lightning', '40,000 points', ['Members-only prices', 'Free delivery in the UAE']]],
     cta: ['Register online', '/account'] },
@@ -124,7 +124,7 @@ function Showroom({ name }: { name: string }) {
   const move = (e: React.PointerEvent) => { const el = ref.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(2) + 'deg'); el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 14).toFixed(2) + 'deg'); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); };
   const leave = () => { const el = ref.current; if (!el) return; el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
   const C: [CardKind, string, string, string, string][] = [
-    ['circuit', 'Sam Charge', 'For customers', 'Register online, your first purchase activates it.', 'SC 214 508 2731'],
+    ['circuit', 'Sam Spark', 'For customers', 'Register online, your first purchase activates it.', 'SC 214 508 2731'],
     ['grid', 'Sam Volt', 'For shops and traders', 'Apply with your trade licence; we activate it by hand.', 'SG 771 093 2840'],
     ['circle', 'Sam Surge', 'For our most loyal customers', 'By invitation only.', 'SO 300 112 2903'],
   ];
