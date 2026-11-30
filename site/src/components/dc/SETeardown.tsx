@@ -7,6 +7,7 @@ import Logic from './SETeardown.logic.js';
 import SEPart from './SEPart';
 import SEBrandLogo from './SEBrandLogo';
 import TdAmbience from './TdAmbience';
+import TdAtmosphere from './TdAtmosphere';
 
 function render(v: Vals) {
   return (
@@ -49,6 +50,7 @@ function render(v: Vals) {
                   ></div>
                   {'\n        '}
                   {/* (a grain layer whose data URL was cut at its ';' never drew anything and logged a console error; removed 14 Oct 2026, no visual change) */}
+                  <TdAtmosphere />
                   {'\n        '}
                   <div
                     style={cssToObj(
