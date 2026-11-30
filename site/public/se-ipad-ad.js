@@ -40,25 +40,52 @@
     const spark = (cx, cy, s, a, col) => { if (a <= 0 || s <= 0) return; x.save(); x.globalAlpha = cl(a); x.fillStyle = col || '#FFFFFF'; x.beginPath(); x.moveTo(cx, cy - s); x.quadraticCurveTo(cx, cy, cx + s * 0.28, cy); x.quadraticCurveTo(cx, cy, cx, cy + s); x.quadraticCurveTo(cx, cy, cx - s * 0.28, cy); x.quadraticCurveTo(cx, cy, cx, cy - s); x.fill(); x.restore(); };
     const dust = (t, n, seed, rgb, a0) => { for (let i = 0; i < n; i++) { const hx = hash(seed + i), hy = hash(seed + i * 3.1), sp = 0.3 + hash(seed + i * 7) * 0.7, px = ((hx + t * 0.015 * sp) % 1) * W, py = ((hy - t * 0.03 * sp) % 1 + 1) % 1 * H, tw = 0.5 + 0.5 * Math.sin(t * 2 + i); x.fillStyle = 'rgba(' + rgb + ',' + (a0 * tw) + ')'; x.beginPath(); x.arc(px, py, (0.25 + hash(seed + i * 5) * 0.5) * u, 0, 6.283); x.fill(); } };
     const bgDark = (t) => { const g = x.createRadialGradient(W * 0.5, H * 0.38, 0, W * 0.5, H * 0.38, H * 0.8); g.addColorStop(0, '#3C3E41'); g.addColorStop(0.55, '#26282B'); g.addColorStop(1, '#17181A'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      glow(W * (0.25 + 0.12 * Math.sin(t * 0.8)), H * (0.3 + 0.08 * Math.cos(t * 0.6)), W * 0.7, '247,192,50', 0.16); glow(W * (0.8 + 0.1 * Math.cos(t * 0.7)), H * (0.75 + 0.07 * Math.sin(t)), W * 0.6, '255,219,110', 0.1); dust(t, 26, 11, '255,226,150', 0.5); };
+      glow(W * (0.25 + 0.12 * Math.sin(t * 0.8)), H * (0.3 + 0.08 * Math.cos(t * 0.6)), W * 0.7, '247,192,50', 0.16); glow(W * (0.8 + 0.1 * Math.cos(t * 0.7)), H * (0.75 + 0.07 * Math.sin(t)), W * 0.6, '255,219,110', 0.1); shafts(t, '255,226,150', 0.1); dust(t, 26, 11, '255,226,150', 0.5); };
     const bgYellow = (t) => { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#FFE699'); g.addColorStop(0.5, Y); g.addColorStop(1, '#E9B02A'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      glow(W * (0.3 + 0.1 * Math.sin(t * 0.9)), H * 0.25, W * 0.7, '255,255,255', 0.5); glow(W * 0.8, H * (0.8 + 0.05 * Math.cos(t)), W * 0.6, '190,120,0', 0.18, 'multiply'); dust(t, 20, 23, '255,255,255', 0.6); };
+      glow(W * (0.3 + 0.1 * Math.sin(t * 0.9)), H * 0.25, W * 0.7, '255,255,255', 0.5); glow(W * 0.8, H * (0.8 + 0.05 * Math.cos(t)), W * 0.6, '190,120,0', 0.18, 'multiply'); shafts(t, '255,255,255', 0.18); dust(t, 20, 23, '255,255,255', 0.6); };
     const bgLight = (t) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#E8E4DB'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-      glow(W * (0.7 + 0.1 * Math.sin(t)), H * 0.2, W * 0.7, '247,192,50', 0.3); glow(W * 0.2, H * 0.85, W * 0.6, '247,192,50', 0.18); dust(t, 14, 41, '200,150,30', 0.5); };
+      glow(W * (0.7 + 0.1 * Math.sin(t)), H * 0.2, W * 0.7, '247,192,50', 0.3); glow(W * 0.2, H * 0.85, W * 0.6, '247,192,50', 0.18); shafts(t, '255,214,120', 0.12); dust(t, 14, 41, '200,150,30', 0.5); };
     const mono = (s, size, col, X, Yy, al, track) => { x.save(); x.font = '600 ' + size + 'px ' + F.jb; x.fillStyle = col; x.textAlign = al || 'center'; x.textBaseline = 'middle'; if ('letterSpacing' in x) x.letterSpacing = (track === undefined ? 0.16 : track) * size + 'px'; x.direction = AR() ? 'rtl' : 'ltr'; x.fillText(s, X, Yy); x.restore(); };
     const sg = (s, size, col, X, Yy, al, wt) => { x.save(); x.font = (wt || 700) + ' ' + size + 'px ' + F.sg; x.fillStyle = col; x.textAlign = al || 'center'; x.textBaseline = 'middle'; x.direction = AR() ? 'rtl' : 'ltr'; x.fillText(s, X, Yy); x.restore(); };
+    // colour helpers: a hex mixed toward white (a>0) or black (a<0)
+    const shade = (hex, a) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, t = a < 0 ? 0 : 255, p = Math.abs(a); return 'rgb(' + Math.round(r + (t - r) * p) + ',' + Math.round(g + (t - g) * p) + ',' + Math.round(b + (t - b) * p) + ')'; };
+    // a glossy slab: lit from above, a bright top edge, a dark underside and a thin rim light
+    const bevel = (X, Yy, w, h, r, col) => { x.save(); const g = x.createLinearGradient(0, Yy, 0, Yy + h); g.addColorStop(0, shade(col, 0.2)); g.addColorStop(0.55, col); g.addColorStop(1, shade(col, -0.28)); x.fillStyle = g; rr(x, X, Yy, w, h, r); x.fill(); x.shadowColor = 'transparent'; x.clip();
+      const hg = x.createLinearGradient(0, Yy, 0, Yy + h * 0.55); hg.addColorStop(0, 'rgba(255,255,255,.34)'); hg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = hg; x.fillRect(X, Yy, w, h * 0.55); x.restore();
+      x.save(); x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = Math.max(1, 0.16 * u); rr(x, X + 0.08 * u, Yy + 0.08 * u, w - 0.16 * u, h - 0.16 * u, r); x.stroke(); x.restore(); };
     const chip = (s, X, Yy, o) => { o = o || {}; const fs = (o.fs || 2.6) * u; x.save(); x.font = '700 ' + fs + 'px ' + F.jb; const w = x.measureText(s).width + fs * 1.9, h = fs * 2.2; x.translate(X, Yy); x.rotate(o.rot || 0); const sc = o.sc === undefined ? 1 : o.sc; x.scale(sc, sc); x.globalAlpha = cl(o.a === undefined ? 1 : o.a);
-      x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 2.2 * u; x.shadowOffsetY = 0.7 * u; x.fillStyle = o.bg || Y; rr(x, -w / 2, -h / 2, w, h, h / 2); x.fill(); x.shadowColor = 'transparent';
+      const col = o.bg || Y; glow(0, 0, w * 0.75, col.startsWith('#') ? (parseInt(col.slice(1, 3), 16) + ',' + parseInt(col.slice(3, 5), 16) + ',' + parseInt(col.slice(5, 7), 16)) : '247,192,50', 0.35);
+      x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 2.6 * u; x.shadowOffsetY = 0.9 * u; bevel(-w / 2, -h / 2, w, h, h / 2, col.startsWith('#') ? col : Y);
       if (o.dot) { x.fillStyle = o.dot; x.beginPath(); x.arc(-w / 2 + fs * 0.95, 0, fs * 0.28, 0, 6.283); x.fill(); }
       x.fillStyle = o.fg || G; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, o.dot ? fs * 0.45 : 0, fs * 0.06); x.restore(); return w; };
-    // the recorded shop in a tilted floating card
-    function card(from, sp, l, cx, cy, wU, rot, a) {
-      const v = VID, ready = v && v.readyState >= 2, w = wU * u, h = w * (1244 / 880); x.save(); x.translate(cx, cy); x.rotate(rot); x.globalAlpha = cl(a === undefined ? 1 : a);
-      x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 7 * u; x.shadowOffsetY = 2.4 * u; x.fillStyle = G2; rr(x, -w / 2 - 0.5 * u, -h / 2 - 0.5 * u, w + 1 * u, h + 1 * u, 3.6 * u); x.fill(); x.shadowColor = 'transparent';
-      rr(x, -w / 2, -h / 2, w, h, 3.2 * u); x.clip();
-      if (ready) { const want = from + Math.min(l * sp, 5.45); if (v.playbackRate !== sp) v.playbackRate = sp; if (v.paused) { try { v.play(); } catch (e) { /* autoplay */ } } if (Math.abs(v.currentTime - want) > 0.4) { try { v.currentTime = want; } catch (e) { /* */ } } x.drawImage(v, -w / 2, -h / 2, w, h); }
-      else { x.fillStyle = '#E9EAEC'; x.fillRect(-w / 2, -h / 2, w, h); }
-      const g = x.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(0.35, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(-w / 2, -h / 2, w, h); x.restore(); }
+    // soft volumetric light shafts falling from above
+    const shafts = (t, rgb, a) => { x.save(); x.globalCompositeOperation = 'screen'; for (let i = 0; i < 3; i++) { const ax = W * (0.25 + i * 0.25) + Math.sin(t * 0.45 + i * 2) * W * 0.06, sp = W * (0.09 + 0.03 * Math.sin(t * 0.6 + i)), g = x.createLinearGradient(ax, 0, ax + (i - 1) * W * 0.12, H * 0.85); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.beginPath(); x.moveTo(ax - sp * 0.15, 0); x.lineTo(ax + sp * 0.15, 0); x.lineTo(ax + (i - 1) * W * 0.12 + sp * 1.6, H * 0.85); x.lineTo(ax + (i - 1) * W * 0.12 - sp * 1.6, H * 0.85); x.closePath(); x.fill(); } x.restore(); };
+    // a quad with softly rounded corners (for the perspective card)
+    const quadPath = (p, r) => { x.beginPath(); for (let i = 0; i < 4; i++) { const a = p[(i + 3) % 4], b = p[i], c = p[(i + 1) % 4], d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r1 = Math.min(r, d1 / 2), r2 = Math.min(r, d2 / 2); const s1 = [b[0] + (a[0] - b[0]) * r1 / d1, b[1] + (a[1] - b[1]) * r1 / d1], s2 = [b[0] + (c[0] - b[0]) * r2 / d2, b[1] + (c[1] - b[1]) * r2 / d2]; if (i === 0) x.moveTo(s1[0], s1[1]); else x.lineTo(s1[0], s1[1]); x.quadraticCurveTo(b[0], b[1], s2[0], s2[1]); } x.closePath(); };
+    // the recorded shop on a real-looking floating device: true perspective (strips), metal bezel, a moving specular, a floor shadow and a reflection
+    const refl = document.createElement('canvas'), rctx = refl.getContext('2d');
+    function card(from, sp, l, cx, cy, wU, rot, a, yaw) {
+      const v = VID, ready = v && v.readyState >= 2, w = wU * u, h = w * (1244 / 880), N = 44; yaw = (yaw === undefined ? 0.55 : yaw) + Math.sin(l * 0.9) * 0.08;
+      if (ready) { const want = from + Math.min(l * sp, 5.45); if (v.playbackRate !== sp) v.playbackRate = sp; if (v.paused) { try { v.play(); } catch (e) { /* autoplay */ } } if (Math.abs(v.currentTime - want) > 0.4) { try { v.currentTime = want; } catch (e) { /* */ } } }
+      const wp = w * (1 - Math.abs(yaw) * 0.12), hl = h * (1 - yaw * 0.13), hr = h * (1 + yaw * 0.13), vw = (ready && v.videoWidth) || 880, vh = (ready && v.videoHeight) || 1244;
+      x.save(); x.translate(cx, cy); x.rotate(rot); x.globalAlpha = cl(a === undefined ? 1 : a);
+      // floor shadow
+      const fg = x.createRadialGradient(0, hr / 2 + 3 * u, 0, 0, hr / 2 + 3 * u, wp * 0.7); fg.addColorStop(0, 'rgba(0,0,0,.5)'); fg.addColorStop(1, 'rgba(0,0,0,0)'); x.save(); x.translate(0, hr / 2 + 3 * u); x.scale(1, 0.18); x.translate(0, -(hr / 2 + 3 * u)); x.fillStyle = fg; x.fillRect(-wp, hr / 2 - wp * 0.7, wp * 2, wp * 1.6); x.restore();
+      const quad = (pad) => [[-wp / 2 - pad, -hl / 2 - pad], [wp / 2 + pad, -hr / 2 - pad], [wp / 2 + pad, hr / 2 + pad], [-wp / 2 - pad, hl / 2 + pad]];
+      // metal bezel with a rim light
+      x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 7 * u; x.shadowOffsetY = 2.6 * u; const bz = x.createLinearGradient(-wp / 2, 0, wp / 2, 0); bz.addColorStop(0, '#6E7176'); bz.addColorStop(0.5, '#1E1F21'); bz.addColorStop(1, '#4A4D52'); x.fillStyle = bz; quadPath(quad(0.9 * u), 3.6 * u); x.fill(); x.restore();
+      x.save(); quadPath(quad(0), 2.8 * u); x.clip();
+      if (ready) for (let i = 0; i < N; i++) { const u0 = i / N, hi = lerp(hl, hr, u0 + 0.5 / N); x.drawImage(v, (i * vw) / N, 0, vw / N + 1, vh, -wp / 2 + (i * wp) / N, -hi / 2, wp / N + 0.7, hi); } else { x.fillStyle = '#E9EAEC'; x.fillRect(-wp / 2, -hr / 2, wp, hr); }
+      // a specular band that crosses the glass, and a soft top-left light
+      const sx = ((l * 0.35) % 1.6 - 0.3) * wp; const sg2 = x.createLinearGradient(-wp / 2 + sx - wp * 0.25, -h / 2, -wp / 2 + sx + wp * 0.25, h / 2); sg2.addColorStop(0, 'rgba(255,255,255,0)'); sg2.addColorStop(0.5, 'rgba(255,255,255,.2)'); sg2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sg2; x.fillRect(-wp / 2, -h / 2, wp, h);
+      const tl = x.createLinearGradient(-wp / 2, -h / 2, wp * 0.1, h * 0.1); tl.addColorStop(0, 'rgba(255,255,255,.16)'); tl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = tl; x.fillRect(-wp / 2, -h / 2, wp, h);
+      x.restore();
+      x.save(); x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = Math.max(1, 0.2 * u); quadPath(quad(0.9 * u), 3.6 * u); x.stroke(); x.restore();
+      // reflection on the floor
+      const rh = Math.round(hr * 0.3); if (ready && rh > 4) { refl.width = Math.max(8, Math.round(wp)); refl.height = rh; rctx.clearRect(0, 0, refl.width, rh); rctx.save(); rctx.translate(0, rh); rctx.scale(1, -1);
+        for (let i = 0; i < 22; i++) { const u0 = i / 22, hi = lerp(hl, hr, u0); rctx.drawImage(v, (i * vw) / 22, vh * 0.7, vw / 22 + 1, vh * 0.3, (i * refl.width) / 22, 0, refl.width / 22 + 1, hi * 0.3); } rctx.restore();
+        rctx.globalCompositeOperation = 'destination-out'; const mg = rctx.createLinearGradient(0, 0, 0, rh); mg.addColorStop(0, 'rgba(0,0,0,.72)'); mg.addColorStop(1, 'rgba(0,0,0,1)'); rctx.fillStyle = mg; rctx.fillRect(0, 0, refl.width, rh); x.globalAlpha *= 0.5; x.drawImage(refl, -wp / 2, hr / 2 + 1.6 * u); }
+      x.restore(); }
     // the brand marks are dark artwork: tint them white once for the graphite tiles
     const tints = {}; const tinted = (i) => { if (tints[i]) return tints[i]; const im = brands[i]; if (!ok(im)) return null; const w = 320, h = Math.max(8, Math.round(w * (im.naturalHeight || 100) / (im.naturalWidth || 300))), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); tints[i] = c; return c; };
     const logoAt = (cx, cy, s, a) => { if (!ok(logo)) return; x.save(); x.globalAlpha = cl(a === undefined ? 1 : a); x.drawImage(logo, cx - s / 2, cy - s / 2, s, s); x.restore(); };
@@ -79,7 +106,7 @@
       glow(cx, cy, 34 * u, '255,255,255', 0.5);
       parts.forEach((im, i) => { const a = -Math.PI / 2 + (i / 6) * 6.283, R = (i % 2 ? 32 : 37) * u, st = 0.1 + i * 0.12, k = back(K(l, st, 0.55)), px = cx + Math.cos(a) * R * 0.92, py = cy + Math.sin(a) * R * 1.05, s = 25 * u * k, fl = Math.sin(t * 1.6 + i) * 0.8 * u;
         const sx = cx + Math.cos(a) * 80 * u, sy = cy + Math.sin(a) * 90 * u, ex = lerp(sx, px, eo5(K(l, st, 0.5))), ey = lerp(sy, py, eo5(K(l, st, 0.5))) + fl;
-        x.save(); x.translate(ex, ey); x.rotate((1 - eo3(K(l, st, 0.6))) * (i % 2 ? 2.2 : -2.2)); x.shadowColor = 'rgba(80,50,0,.4)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1.4 * u; if (ok(im)) x.drawImage(im, -s / 2, -s / 2, s, s); x.restore();
+        glow(ex, ey + s * 0.1, s * 0.75, '255,255,255', 0.55 * k); x.save(); x.fillStyle = 'rgba(80,50,0,' + 0.28 * k + ')'; x.beginPath(); x.ellipse(ex, ey + s * 0.5, s * 0.34, s * 0.07, 0, 0, 6.283); x.fill(); x.restore(); x.save(); x.translate(ex, ey); x.rotate((1 - eo3(K(l, st, 0.6))) * (i % 2 ? 2.2 : -2.2)); x.shadowColor = 'rgba(80,50,0,.4)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1.4 * u; if (ok(im)) x.drawImage(im, -s / 2, -s / 2, s, s); x.restore();
         chip(T(PARTS[i][1]), ex, ey + s * 0.5 + 1.4 * u, { fs: 1.9, a: K(l, st + 0.3, 0.25), bg: i % 2 ? G : '#FFFFFF', fg: i % 2 ? Y : G }); spark(ex + s * 0.3, ey - s * 0.3, 2.4 * u * Math.sin(Math.PI * K(l, st + 0.45, 0.4)), 1, '#FFFFFF'); });
       sg(counter(614, K(l, 0.2, 1.4)), 15 * u, G, cx, cy - 1.4 * u); mono(T('PARTS'), 2.2 * u, 'rgba(38,40,43,.75)', cx, cy + 7.4 * u); } });
     // 3 · SEARCH on the real shop (iris in), with chips flying around the card
@@ -93,14 +120,14 @@
     S.push({ d: 3.0, in: 'blinds', f: (l, t) => {
       bgLight(t); const cols = 3, rows = 5, tw = 25 * u, th = 17 * u, gx = 3 * u, gy = 2.4 * u, x0 = (W - (cols * tw + (cols - 1) * gx)) / 2, y0 = H * 0.5 - (rows * th + (rows - 1) * gy) / 2 + 1 * u, hi = Math.floor(K(l, 0.6, 2.2) * 15);
       for (let i = 0; i < 15; i++) { const c = i % cols, r = Math.floor(i / cols), st = 0.05 + (c + r) * 0.07, k = back(K(l, st, 0.45)); if (k <= 0) continue; const px = x0 + c * (tw + gx) + tw / 2, py = y0 + r * (th + gy) + th / 2, on = i === hi;
-        x.save(); x.translate(px, py); x.rotate((1 - k) * (c - 1) * 0.5); x.scale(k * (on ? 1.06 : 1), k * (on ? 1.06 : 1)); x.shadowColor = 'rgba(38,40,43,.3)'; x.shadowBlur = 2.4 * u; x.shadowOffsetY = 0.8 * u; x.fillStyle = on ? Y : G; rr(x, -tw / 2, -th / 2, tw, th, 2.6 * u); x.fill(); x.shadowColor = 'transparent';
+        x.save(); x.translate(px, py); x.rotate((1 - k) * (c - 1) * 0.5); x.scale(k * (on ? 1.06 : 1), k * (on ? 1.06 : 1)); x.shadowColor = 'rgba(38,40,43,.4)'; x.shadowBlur = 2.8 * u; x.shadowOffsetY = 1 * u; if (on) glow(0, 0, tw * 0.9, '247,192,50', 0.7); bevel(-tw / 2, -th / 2, tw, th, 2.6 * u, on ? Y : '#34363A'); x.shadowColor = 'transparent';
         const im = on ? brands[i] : tinted(i); if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height, iw = tw * 0.62, ih = iw * (nh / nw), cs = Math.min(1, (th * 0.5) / ih); x.globalAlpha = 0.97; x.drawImage(im, -iw * cs / 2, -ih * cs / 2, iw * cs, ih * cs); } x.restore(); }
       sg(counter(15, K(l, 0, 1.1)) + ' ' + T('BRANDS'), 4.2 * u, G, W / 2, H * 0.085); mono(T('ALL IN STOCK'), 2 * u, 'rgba(38,40,43,.7)', W / 2, H * 0.125); } });
     // 5 · THE GRADES: stacked rows with live prices beside a floating product (doors open)
     S.push({ d: 3.2, in: 'open', f: (l, t) => {
       bgDark(t); x.save(); x.fillStyle = Y; x.beginPath(); const sh = 6 * Math.sin(l * 0.8); x.moveTo(W * 0.58, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(W * (0.42 + sh * 0.004), H); x.closePath(); x.globalAlpha = 0.95 * eo5(K(l, 0, 0.5)); x.fill(); x.restore();
       const rows = [['ORIGINAL', 575, Y], ['OLED SOFT', 330, '#FF5C8A'], ['OLED BIG', 385, '#8B5CF6'], ['INCELL', 195, '#3B82F6'], ['AAA', 260, '#10B981']];
-      rows.forEach(([n, p, c], i) => { const st = 0.15 + i * 0.16, k = eo5(K(l, st, 0.5)), X0 = W * 0.07, w = W * 0.5, h = 13 * u, py = H * 0.27 + i * (h + 2.2 * u); x.save(); x.translate((1 - k) * -W * 0.9, 0); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 2.6 * u; x.fillStyle = '#2E3033'; rr(x, X0, py, w, h, 3 * u); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = c; rr(x, X0, py, 1.6 * u, h, 0.8 * u); x.fill();
+      rows.forEach(([n, p, c], i) => { const st = 0.15 + i * 0.16, k = eo5(K(l, st, 0.5)), X0 = W * 0.07, w = W * 0.5, h = 13 * u, py = H * 0.27 + i * (h + 2.2 * u); x.save(); x.translate((1 - k) * -W * 0.9, 0); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; bevel(X0, py, w, h, 3 * u, '#3A3C40'); x.shadowColor = 'transparent'; glow(X0 + 0.8 * u, py + h / 2, 7 * u, parseInt(c.slice(1, 3), 16) + ',' + parseInt(c.slice(3, 5), 16) + ',' + parseInt(c.slice(5, 7), 16), 0.45); x.fillStyle = c; rr(x, X0, py, 1.6 * u, h, 0.8 * u); x.fill();
         sg(T(n), 3.2 * u, '#FFFFFF', X0 + 4.4 * u, py + h * 0.38, 'left'); mono('AED ' + counter(p, K(l, st + 0.1, 0.8)), 2.6 * u, Y, X0 + 4.4 * u, py + h * 0.74, 'left', 0.04); x.restore(); });
       const k = back(K(l, 0.3, 0.6)), im = parts[1], s = 46 * u * k; if (ok(im)) { x.save(); x.translate(W * 0.76, H * 0.5 + Math.sin(t * 1.4) * 1.2 * u); x.rotate(-0.12 + Math.sin(t) * 0.02); x.shadowColor = 'rgba(80,50,0,.45)'; x.shadowBlur = 5 * u; x.shadowOffsetY = 2 * u; x.drawImage(im, -s / 2, -s / 2, s, s); x.restore(); }
       mono(T('CHOOSE THE GRADE'), 2.1 * u, Y, W * 0.07, H * 0.16, 'left'); sg(T('Every grade.'), 5.4 * u, '#FFFFFF', W * 0.07, H * 0.2, 'left'); } });
@@ -137,7 +164,7 @@
       bgYellow(t); const cx = W / 2, cy = H * 0.42, k = back(K(l, 0.1, 0.6)); glow(cx, cy, 36 * u, '255,255,255', 0.7);
       for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283, kk = eo5(K(l, 0.12, 0.8)), r1 = (14 + hash(i) * 26) * u * kk; spark(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, (0.7 + hash(i + 9) * 1.4) * u, (1 - K(l, 0.9, 1.4)) * kk, i % 2 ? '#FFFFFF' : G); }
       logoAt(cx, cy, 30 * u * Math.max(0.01, k), 1);
-      sg(T('IN STOCK IN DEIRA.'), 4.6 * u, G, cx, H * 0.62 + (1 - eo3(K(l, 0.5, 0.4))) * 2 * u); const pk = back(K(l, 0.8, 0.45)), bob = 1 + 0.04 * Math.sin(Math.max(0, l - 1.3) * 8) * cl(l - 1.3); x.save(); x.translate(cx, H * 0.72); x.scale(pk * bob, pk * bob); x.shadowColor = 'rgba(38,40,43,.35)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; x.fillStyle = G; rr(x, -22 * u, -4.6 * u, 44 * u, 9.2 * u, 4.6 * u); x.fill(); x.shadowColor = 'transparent'; x.font = '700 ' + 3.4 * u + 'px ' + F.sg; x.fillStyle = Y; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(T('SHOP NOW') + (AR() ? '  ←' : '  →'), 0, 0.2 * u); x.restore(); } });
+      sg(T('IN STOCK IN DEIRA.'), 4.6 * u, G, cx, H * 0.6 + (1 - eo3(K(l, 0.5, 0.4))) * 2 * u); mono(T('Every part.') + ' ' + T('Every model.') + ' ' + T('Every grade.'), 1.9 * u, 'rgba(38,40,43,.8)', cx, H * 0.645, 'center', 0.06); mono('SAM ELECTRONICS · DEIRA · 2003', 1.6 * u, 'rgba(38,40,43,.6)', cx, H * 0.915); const pk = back(K(l, 0.8, 0.45)), bob = 1 + 0.04 * Math.sin(Math.max(0, l - 1.3) * 8) * cl(l - 1.3); x.save(); x.translate(cx, H * 0.72); x.scale(pk * bob, pk * bob); x.shadowColor = 'rgba(38,40,43,.35)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; x.fillStyle = G; rr(x, -22 * u, -4.6 * u, 44 * u, 9.2 * u, 4.6 * u); x.fill(); x.shadowColor = 'transparent'; x.font = '700 ' + 3.4 * u + 'px ' + F.sg; x.fillStyle = Y; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(T('SHOP NOW') + (AR() ? '  ←' : '  →'), 0, 0.2 * u); x.restore(); } });
 
     const TOT = S.reduce((a, s) => a + s.d, 0), TR = 0.55;
     // entrances: each one clips the incoming scene differently, with a bright edge where it passes
@@ -151,19 +178,27 @@
       else if (kind === 'zoom') { const s = lerp(0.5, 1.2, e); x.rect(W * (0.5 - s / 2), H * (0.5 - s / 2), W * s, H * s); }
       else x.rect(0, 0, W, H);
     }
+    const grain = document.createElement('canvas'); grain.width = grain.height = 160; { const g = grain.getContext('2d'), id = g.createImageData(160, 160); for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
+    let grainPat = null;
     function draw(t) {
       if (AR() !== lang) loadParts();
       t = ((t % TOT) + TOT) % TOT; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
       let acc = 0, i = 0; while (i < S.length - 1 && t >= acc + S[i].d) { acc += S[i].d; i++; }
       const l = t - acc, sc = S[i];
       if (VID && ![2, 5, 8].includes(i) && !VID.paused) VID.pause();
+      // camera: a slow push through the scene and a punch-in at every cut
+      const cam = 1 + 0.03 * (l / sc.d) + (i > 0 ? 0.055 * Math.pow(1 - K(l, 0, 0.4), 2) : 0);
+      x.save(); x.translate(W / 2, H / 2); x.scale(cam, cam); x.translate(-W / 2, -H / 2);
       if (sc.in && l < TR && i > 0) { // the outgoing scene stays at its last frame while the new one arrives
-        const pv = S[i - 1]; x.save(); pv.f(pv.d, t); x.restore(); const k = l / TR; x.save(); reveal(sc.in, k); x.clip(); sc.f(l, t);
-        if (sc.in !== 'flash' && sc.in !== 'zoom') { x.restore(); } else x.restore();
-        // a bright flash at the cut
-        if (sc.in === 'flash') { x.globalAlpha = (1 - k) * 0.9; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } else { x.globalAlpha = (1 - k) * 0.35 * Math.sin(Math.PI * k) * 2; x.fillStyle = Y2; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+        const pv = S[i - 1]; x.save(); pv.f(pv.d, t); x.restore(); const k = l / TR; x.save(); reveal(sc.in, k); x.clip(); sc.f(l, t); x.restore();
+        if (sc.in === 'flash') { x.globalAlpha = (1 - k) * 0.9; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } else { x.globalAlpha = (1 - k) * 0.4 * Math.sin(Math.PI * k) * 2; x.fillStyle = Y2; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
       } else sc.f(l, t);
-      // the glass is handled by the DOM (one soft sweep); nothing diagonal is drawn here
+      // the shock ring of light that leaves every cut
+      if (i > 0 && l < 0.7) { const k = eo3(K(l, 0, 0.7)); x.save(); x.globalCompositeOperation = 'screen'; x.strokeStyle = 'rgba(255,219,110,' + (1 - k) * 0.7 + ')'; x.lineWidth = (1.6 - k) * u; x.shadowColor = Y; x.shadowBlur = 3 * u; x.beginPath(); x.arc(W / 2, H / 2, k * Math.hypot(W, H) * 0.6, 0, 6.283); x.stroke(); x.restore(); }
+      x.restore();
+      // finishing: a soft vignette and fine film grain over everything
+      const vg = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.max(W, H) * 0.78); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.38)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+      if (!grainPat) grainPat = x.createPattern(grain, 'repeat'); if (grainPat) { x.save(); x.globalAlpha = 0.07; x.globalCompositeOperation = 'overlay'; x.translate(Math.floor(Math.random() * 160), Math.floor(Math.random() * 160)); x.fillStyle = grainPat; x.fillRect(-160, -160, W + 320, H + 320); x.restore(); }
     }
     return { draw, dur: TOT, logoT: 0.9, closeStart: 0, closeLen: S[0].d };
   }
