@@ -282,7 +282,7 @@ function PvCode({ id, cat }: { id: string; cat: string }) {
       <button type="button" className="pv-code-scan" onClick={() => { setScanMsg(''); setScan(true); }} aria-label={T('Scan a QR code')} title={T('Scan a QR code')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg></button>
       <button type="submit" className="sp-btn sm dark">{T('Apply')}</button>
       {msg === 'ok' ? <small>✓ {T('Saved. It is applied at checkout.')}</small> : msg === 'bad' ? <small>{T('This code does not apply to this part.')}</small> : null}
-      {scan ? <div className="pv-scan" role="dialog" aria-label={T('Scan a QR code')}><video ref={vid} playsInline muted /><span className="pv-scan-f" aria-hidden="true" /><b>{scanMsg || T('Point your camera at the QR code.')}</b><button type="button" onClick={() => setScan(false)}>{T('Close')}</button></div> : null}
+      {scan && typeof document !== 'undefined' ? createPortal(<div className="pv-scan" role="dialog" aria-label={T('Scan a QR code')}><video ref={vid} playsInline muted /><span className="pv-scan-f" aria-hidden="true" /><b>{scanMsg || T('Point your camera at the QR code.')}</b><button type="button" onClick={() => setScan(false)}>{T('Close')}</button></div>, document.body) : null}
     </form>
   );
 }
