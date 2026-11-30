@@ -215,6 +215,10 @@ function render(v: Vals) {
             </div>
             <div className="bt-orderwrap">
               <div className="bt-order" data-b="order">
+                <div className="bt-o-brand">
+                  <img src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                  <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+                </div>
                 <div className="bt-o-h">
                   <b>WORK ORDER</b>
                   <span>#1,294</span>
