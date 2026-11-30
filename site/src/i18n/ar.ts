@@ -5008,4 +5008,7 @@ export const R8: Record<string, string> = {
   "Prices are in UAE dirham (AED)": "الأسعار بالدرهم الإماراتي (AED)",
   "Estimated at today’s rate. You pay in AED.": "تقدير بسعر اليوم. الدفع بالدرهم (AED).",
   "Rates of": "أسعار الصرف بتاريخ",
+  "Scan a QR code": "امسح رمز QR",
+  "Point your camera at the QR code.": "وجّه الكاميرا نحو رمز QR.",
+  "Scanning is not available here. Type the code instead.": "المسح غير متاح هنا. اكتب الرمز بدلاً من ذلك.",
 };

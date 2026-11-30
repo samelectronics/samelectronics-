@@ -4115,5 +4115,8 @@ const DICT: Record<string, string> = {
   "Prices are in UAE dirham (AED)": "Preços em dirhams dos EAU (AED)",
   "Estimated at today’s rate. You pay in AED.": "Estimado ao câmbio de hoje. Paga em AED.",
   "Rates of": "Câmbio de",
+  "Scan a QR code": "Ler um código QR",
+  "Point your camera at the QR code.": "Aponte a câmara para o código QR.",
+  "Scanning is not available here. Type the code instead.": "A leitura não está disponível aqui. Escreva o código.",
 };
 export default DICT;

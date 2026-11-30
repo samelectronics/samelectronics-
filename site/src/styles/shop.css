@@ -1944,3 +1944,12 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .cn-seg button { height: 22px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent; color: #5A5E64; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .06em; cursor: pointer; transition: background .15s, color .15s; }
 .cn-seg button.on { background: #26282B; color: #F7C032; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
 .cn-seg button:not(.on):hover { background: rgba(247, 192, 50, .25); color: #26282B; }
+
+/* R16 · promo code: scan a QR */
+.pv-code-scan { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 12px; background: #26282B; color: #F7C032; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.pv-code-scan:hover { transform: translateY(-1px); box-shadow: 0 0 0 2px rgba(247, 192, 50, .5); }
+.pv-scan { position: fixed; inset: 0; z-index: 9700; display: grid; place-items: center; gap: 14px; align-content: center; background: rgba(20, 21, 23, .92); color: #fff; padding: 24px; text-align: center; }
+.pv-scan video { width: min(86vw, 420px); aspect-ratio: 1; object-fit: cover; border-radius: 24px; background: #000; box-shadow: 0 0 0 2px rgba(247, 192, 50, .7), 0 30px 60px -20px rgba(0, 0, 0, .8); }
+.pv-scan-f { position: absolute; width: min(60vw, 280px); aspect-ratio: 1; border-radius: 18px; box-shadow: 0 0 0 2px #F7C032, 0 0 24px rgba(247, 192, 50, .5); pointer-events: none; transform: translateY(-34px); }
+.pv-scan b { font: 600 15px Inter, sans-serif; max-width: 360px; }
+.pv-scan button { height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: #F7C032; color: #26282B; font: 700 14px Inter, sans-serif; cursor: pointer; }

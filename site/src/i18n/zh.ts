@@ -4117,5 +4117,8 @@ const DICT: Record<string, string> = {
   "Prices are in UAE dirham (AED)": "价格以阿联酋迪拉姆（AED）计",
   "Estimated at today’s rate. You pay in AED.": "按今日汇率估算，以 AED 支付。",
   "Rates of": "汇率日期",
+  "Scan a QR code": "扫描二维码",
+  "Point your camera at the QR code.": "将相机对准二维码。",
+  "Scanning is not available here. Type the code instead.": "此处无法扫描，请直接输入优惠码。",
 };
 export default DICT;

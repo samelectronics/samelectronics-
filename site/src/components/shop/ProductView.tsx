@@ -257,12 +257,32 @@ function PvCode({ id, cat }: { id: string; cat: string }) {
     const c = cps.find((x) => x.active !== false && x.code.toUpperCase() === code && (!x.until || x.until > Date.now()));
     const fits = !!c && (!c.ids || !c.ids.length || c.ids.includes(id)) && (!c.cats || !c.cats.length || c.cats.includes(cat));
     if (fits) { try { localStorage.setItem('se-coupon', code); } catch { /* */ } setMsg('ok'); } else setMsg('bad'); };
+  // R16 (owner: "allow scanning QR codes of all kinds of promotions, for each product, not only code entry"): the camera reads a QR code (or a
+  // photo of one) with the browser's own detector; the code, or the `code=` inside a promo link, fills the field and is applied.
+  const [scan, setScan] = useState(false), [scanMsg, setScanMsg] = useState('');
+  const fromText = (t: string) => { let c = t.trim(); try { const u = new URL(c); c = u.searchParams.get('code') || u.searchParams.get('promo') || u.pathname.split('/').filter(Boolean).pop() || c; } catch { /* plain code */ } return c.toUpperCase(); };
+  const BD = typeof window !== 'undefined' ? (window as unknown as { BarcodeDetector?: new (o: object) => { detect: (s: CanvasImageSource) => Promise<{ rawValue: string }[]> } }).BarcodeDetector : undefined;
+  const vid = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (!scan) return; let stream: MediaStream | null = null, raf = 0, alive = true;
+    (async () => {
+      if (!BD || !navigator.mediaDevices?.getUserMedia) { setScanMsg(T('Scanning is not available here. Type the code instead.') as string); return; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { setScanMsg(T('Scanning is not available here. Type the code instead.') as string); return; }
+      const v = vid.current; if (!v) return; v.srcObject = stream; await v.play().catch(() => {}); const det = new BD({ formats: ['qr_code'] });
+      const tick = async () => { if (!alive) return; try { const r = await det.detect(v); if (r[0]?.rawValue) { const c = fromText(r[0].rawValue); setV(c); setMsg(''); setScan(false); return; } } catch { /* next frame */ } raf = requestAnimationFrame(() => window.setTimeout(tick, 160)); };
+      tick();
+    })();
+    return () => { alive = false; cancelAnimationFrame(raf); stream?.getTracks().forEach((t) => t.stop()); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scan]);
   if (!open && msg !== 'ok') return <button type="button" className="pv-code-open" onClick={() => setOpen(true)}>{T('Have a discount code?')}</button>;
   return (
     <form className={'pv-code' + (msg ? ' ' + msg : '')} onSubmit={apply}>
       <input value={v} onChange={(e) => { setV(e.target.value); setMsg(''); }} placeholder={T('Discount code')} aria-label={T('Discount code')} autoCapitalize="characters" />
+      <button type="button" className="pv-code-scan" onClick={() => { setScanMsg(''); setScan(true); }} aria-label={T('Scan a QR code')} title={T('Scan a QR code')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg></button>
       <button type="submit" className="sp-btn sm dark">{T('Apply')}</button>
       {msg === 'ok' ? <small>✓ {T('Saved. It is applied at checkout.')}</small> : msg === 'bad' ? <small>{T('This code does not apply to this part.')}</small> : null}
+      {scan ? <div className="pv-scan" role="dialog" aria-label={T('Scan a QR code')}><video ref={vid} playsInline muted /><span className="pv-scan-f" aria-hidden="true" /><b>{scanMsg || T('Point your camera at the QR code.')}</b><button type="button" onClick={() => setScan(false)}>{T('Close')}</button></div> : null}
     </form>
   );
 }
