@@ -1814,3 +1814,15 @@ html body footer .ft-mark {
   filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .1)) drop-shadow(0 14px 26px rgba(0, 0, 0, .5)) !important;
 }
 @keyframes ftLed2 { 0% { background-position: 130% 0, 0 0; } 58%, 100% { background-position: -30% 0, 0 0; } }
+
+/* R16 · rule 9 (owner: "for the bars that scroll manually, stick to ONE colour and effect: some are really bold, some grey, some turn yellow once touched,
+   some stay grey; I need something matching the branding, not the default Windows theme"): one scrollbar everywhere, whatever the surface.
+   A slim rounded track, a brand-yellow thumb that brightens and glows when you touch it. The page's own bar and every inner list share it. */
+html *, html *::before, html *::after { scrollbar-width: thin; scrollbar-color: #F7C032 rgba(38, 40, 43, .22); }
+html *::-webkit-scrollbar { width: 9px !important; height: 9px !important; background: transparent !important; }
+html *::-webkit-scrollbar-track { background: rgba(38, 40, 43, .22) !important; border-radius: 999px !important; margin: 3px; }
+html *::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FFD566, #F7C032 55%, #E0A820) !important; border-radius: 999px !important; border: 2px solid transparent !important; background-clip: padding-box !important; box-shadow: none !important; min-height: 38px; }
+html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: linear-gradient(180deg, #FFE08A, #FFC93C 55%, #F0B52A) !important; background-clip: padding-box !important; box-shadow: 0 0 10px rgba(247, 192, 50, .7) !important; }
+html *::-webkit-scrollbar-corner { background: transparent !important; }
+/* the horizontal rails that hide their bar on purpose (chips, topics) keep it hidden */
+.ak-topics { scrollbar-width: none !important; } .ak-topics::-webkit-scrollbar { display: none !important; }
