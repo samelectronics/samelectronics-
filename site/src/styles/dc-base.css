@@ -1248,3 +1248,10 @@ html body .st-veil-lang .st-l2-bubble::after { background: linear-gradient(165de
 .wwo-boxes [data-w='Wscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(120,70,0,.4), rgba(120,70,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(120,80,0,.28)); }
 .wwo-boxes [data-w='Gscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(38,40,43,.28), rgba(38,40,43,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(38,40,43,.12)); }
 .wwo-boxes [data-w='Rscene'] > *, .wwo-boxes [data-w='Wscene'] > *, .wwo-boxes [data-w='Gscene'] > * { max-width: none; }
+
+/* R16: the language chooser is never a trap — a quiet × in its corner (Esc works too) */
+.st-l2-x { position: absolute; top: 10px; right: 10px; z-index: 3; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #8C9096; cursor: pointer; transition: background .15s, color .15s; }
+.st-l2-x:hover { background: #F2F3F4; color: #26282B; }
+.st-l2-x:focus-visible { outline: 2px solid #F7C032; outline-offset: 2px; }
+html[dir='rtl'] .st-l2-x { right: auto; left: 10px; }
+html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); color: #fff; }

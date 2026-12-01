@@ -185,7 +185,7 @@ html[dir='rtl'] .ak-go svg, html[dir='rtl'] .ak-send svg { transform: scaleX(-1)
 .ak-quote-a { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .ak-quote-a button { height: 34px; padding: 0 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; background: transparent; color: #fff; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
 .ak-quote-a button.y { background: #F7C032; border-color: #F7C032; color: #26282B; }
-@media (max-width: 620px) { .ak-cmp-r { grid-template-columns: 1fr 1fr .9fr 30px; } .ak-cmp-r > :nth-child(2), .ak-cmp-r > :nth-child(3) { display: none; } .ak-tone { width: 100%; margin: 2px 0 0; } .ak-pop { inset-inline: 14px; width: auto; } }
+@media (max-width: 620px) { .ak-pop.ak-set { inset-inline: auto !important; left: 50% !important; right: auto !important; width: calc(100vw - 20px) !important; max-width: calc(100vw - 20px) !important; } .ak-cmp-r { grid-template-columns: 1fr 1fr .9fr 30px; } .ak-cmp-r > :nth-child(2), .ak-cmp-r > :nth-child(3) { display: none; } .ak-tone { width: 100%; margin: 2px 0 0; } .ak-pop { inset-inline: 14px; width: auto; } }
 html[data-theme="dark"] .ak-pop { background: #2B2D31; border-color: rgba(255,255,255,.08); }
 html[data-theme="dark"] .ak-pop-h, html[data-theme="dark"] .ak-pop-i, html[data-theme="dark"] .ak-seg button, html[data-theme="dark"] .ak-tg { color: #fff; }
 html[data-theme="dark"] .ak-pop-i:hover { background: rgba(255,255,255,.06); }
@@ -484,7 +484,8 @@ html[data-theme="dark"] .ak { --ak-bg: #2A2C2F; --ak-side: #222426; --ak-in: #34
 .ak-hello .ak-start button { color: var(--ak-ink) !important; border-color: rgba(var(--ak-l),calc(.12 * var(--ak-k))) !important; }
 .ak-hello .ak-start button:hover { border-color: #F7C032 !important; background: rgba(247,192,50,.08) !important; }
 /* settings */
-.ak-set { gap: 0 !important; padding: 0 !important; overflow: auto; }
+/* R16: the settings dialog is centred on screen, with its own scrim (the old rules below still dress its inside) */
+.ak-pop.ak-set { position: fixed !important; inset: 50vh auto auto 50vw !important; margin: 0 !important; translate: none !important; transform: translate(-50%, -50%) !important; animation: akFade .18s ease both !important; width: min(560px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; box-sizing: border-box !important; max-height: min(84vh, 760px) !important; z-index: 41 !important; }
 .ak-set-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px; background: inherit; border-bottom: 1px solid rgba(var(--ak-l),calc(.06 * var(--ak-k))); }
 .ak-set-h b { font: 700 16px 'Space Grotesk', sans-serif; color: var(--ak-ink); }
 .ak-set-x { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(var(--ak-l),calc(.06 * var(--ak-k))); color: var(--ak-ink); font-size: 18px; line-height: 1; cursor: pointer; }
@@ -517,3 +518,109 @@ html[dir='rtl'] .ak-sw input:checked + i::after { transform: translateX(-16px); 
 .ak .ak-go { color: var(--ak-ink) !important; } .ak .ak-go svg { color: #F7C032; }
 html[data-theme="dark"] .ak .ak-pr, html[data-theme="dark"] .ak .ak-go { color: #F7C032 !important; }
 .ak-rel-h svg { color: #F7C032; }
+
+/* R16 AI round: the steps he worked through, under his answer (collapsed; graphite text, yellow tick) */
+.ak-plan { margin: 2px 4px 0; }
+.ak-plan summary { display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; cursor: pointer; list-style: none; font: 500 11.5px Inter, sans-serif; color: var(--ak-mut); }
+.ak-plan summary::-webkit-details-marker { display: none; }
+.ak-plan summary svg { color: #F7C032; flex: none; }
+.ak-plan summary:hover { color: var(--ak-ink); }
+.ak-plan ol { margin: 4px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 3px; }
+.ak-plan li { font: 400 12px/1.5 Inter, sans-serif; color: var(--ak-mut); }
+.ak-plan[open] summary { color: var(--ak-ink); }
+
+/* ── R16 · the professional pass on the chat (owner: "I want it like a professional AI company") ────────────────
+   Rules kept: logo yellow #F7C032 only as the accent (never as a background for text), graphite #26282B/#3D3E3F
+   for text, no glow, no mouse-following effects, no pure black. Every control has one size and one look. */
+
+/* the settings dialog: centred, with a header, a body and a footer; never a side sheet */
+/* R16: what the settings dialog looks like (its placement lives once, further down, in the fixed rule) */
+.ak-pop.ak-set { padding: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; box-shadow: 0 30px 80px -40px rgba(0,0,0,.55), 0 0 0 1px rgba(var(--ak-l),calc(.08 * var(--ak-k))); }
+.ak-set-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid rgba(var(--ak-l),calc(.08 * var(--ak-k))); }
+.ak-set-h b { font: 600 15px 'Space Grotesk', Inter, sans-serif; color: var(--ak-ink); }
+.ak-set-x { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--ak-mut); font-size: 20px; line-height: 1; cursor: pointer; }
+.ak-set-x:hover { background: rgba(var(--ak-l),calc(.07 * var(--ak-k))); color: var(--ak-ink); }
+.ak-set > section { padding: 16px 18px; border-bottom: 1px solid rgba(var(--ak-l),calc(.06 * var(--ak-k))); overflow: auto; }
+.ak-set > section:last-child { border-bottom: 0; }
+.ak-set .ak-pop-l { display: block; margin-bottom: 10px; font: 600 11px Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--ak-mut); }
+
+/* the tone/mode picker: one row of equal cards, the chosen one outlined in yellow, nothing grey-Google */
+.ak-set .ak-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.ak-set .ak-seg button { min-height: 62px; border-radius: 12px; }
+.ak-set .ak-seg button.on { border-color: #F7C032; box-shadow: inset 0 0 0 1px #F7C032; }
+.ak-set .ak-seg button.on b::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-start: 6px; border-radius: 50%; background: #F7C032; vertical-align: 2px; }
+
+/* sliders: one look, keyboard friendly, yellow only on the filled part */
+.ak-range { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+.ak-range > span { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ak-range b { font: 500 13px Inter, sans-serif; color: var(--ak-ink); }
+.ak-range small { font: 400 11.5px Inter, sans-serif; color: var(--ak-mut); }
+.ak-range input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; }
+.ak-range input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: rgba(var(--ak-l),calc(.14 * var(--ak-k))); }
+.ak-range input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 0 3px rgba(247,192,50,.18); }
+.ak-range input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(247,192,50,.45); }
+.ak-range input[type='range']::-moz-range-track { height: 4px; border-radius: 999px; background: rgba(var(--ak-l),calc(.14 * var(--ak-k))); }
+.ak-range input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #F7C032; }
+
+/* the "are you sure" dialog: Samsoom asks, the two answers are equal in size */
+.ak-pop.ak-del { position: fixed; margin: 0; inset: 50vh auto auto 50vw; translate: none; transform: translate(-50%, -50%); animation: akFade .18s ease both; width: min(420px, calc(100vw - 32px)); padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border-radius: 18px; }
+.ak-del-av { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 2px; border-radius: 50%; background: rgba(247,192,50,.14); }
+.ak-del .ak-set-a { width: 100%; margin-top: 10px; }
+.ak-del .ak-set-b { flex: 1; height: 40px; }
+.ak-del .ak-set-b.y { background: #26282B; border-color: #26282B; color: #fff; }
+html[data-theme='dark'] .ak-del .ak-set-b.y { background: #F7C032; border-color: #F7C032; color: #26282B; }
+
+/* the disclaimer: one quiet line that opens the contact window */
+.ak-note-b { border: 0; background: transparent; cursor: pointer; font: 400 11.5px Inter, sans-serif; color: var(--ak-mut); }
+.ak-note-b u { text-decoration: none; color: #B08A12; border-bottom: 1px solid rgba(247,192,50,.55); }
+.ak-note-b:hover u { color: var(--ak-ink); border-bottom-color: var(--ak-ink); }
+html[data-theme='dark'] .ak-note-b u { color: #F7C032; }
+
+/* the related questions: clearly a separate group, never part of his message */
+.ak-rel { gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 1px dashed rgba(var(--ak-l),calc(.12 * var(--ak-k))); }
+.ak-rel-h { font: 600 11px Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--ak-mut); padding-bottom: 0; }
+.ak-rel button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(var(--ak-l),calc(.14 * var(--ak-k))); background: transparent; color: var(--ak-ink); font: 500 12.5px Inter, sans-serif; cursor: pointer; transition: border-color .15s, background .15s; }
+.ak-rel button:hover { border-color: #F7C032; background: rgba(247,192,50,.08); }
+.ak-rel button svg { color: #B08A12; }
+html[data-theme='dark'] .ak-rel button svg { color: #F7C032; }
+
+/* the top bar: one person button, standing out, never two */
+.ak-top { min-height: 62px; }
+.ak-human { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(var(--ak-l),calc(.14 * var(--ak-k))); background: #26282B; color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.ak-human svg { color: #F7C032; }
+.ak-human:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -14px rgba(0,0,0,.6); }
+html[data-theme='dark'] .ak-human { background: #F7C032; color: #26282B; border-color: #F7C032; }
+html[data-theme='dark'] .ak-human svg { color: #26282B; }
+@media (max-width: 640px) { .ak-human span { display: none; } .ak-human { padding: 0 12px; } }
+
+/* no mouse-following glow anywhere in the chat, ever */
+.ak, .ak * { --ak-glow: 0; }
+.ak *::before, .ak *::after { background-image: none; }
+
+/* R16: the two dialogs get a quiet scrim (no blur of the chat, no glow), and on a phone they sit above the composer */
+.ak-scrim { position: fixed; inset: 0; z-index: 30; background: rgba(26,27,29,.42); animation: akFade .2s ease both; }
+@keyframes akFade { from { opacity: 0 } to { opacity: 1 } }
+@media (max-width: 640px) {
+  .ak-pop.ak-set { width: calc(100vw - 20px); max-height: 86vh; }
+  .ak-pop.ak-del { width: calc(100vw - 32px); }
+  .ak-set .ak-seg { grid-template-columns: 1fr; }
+  .ak-set .ak-seg button { min-height: 56px; }
+}
+
+/* R16 · placement of the two dialogs, declared once, last, so no earlier rule can drag them to a corner */
+.ak-pop.ak-set, .ak-pop.ak-del {
+  position: fixed !important;
+  top: 50% !important; left: 50% !important; right: auto !important; bottom: auto !important;
+  inset-inline: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  translate: none !important;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+}
+.ak-pop.ak-set { width: min(560px, calc(100vw - 32px)) !important; max-height: min(84vh, 760px) !important; z-index: 41 !important; }
+.ak-pop.ak-del { width: min(420px, calc(100vw - 32px)) !important; z-index: 41 !important; }
+@media (max-width: 620px) {
+  .ak-pop.ak-set, .ak-pop.ak-del { width: calc(100vw - 20px) !important; left: 50% !important; }
+  .ak-pop.ak-set { max-height: 86vh !important; }
+}
