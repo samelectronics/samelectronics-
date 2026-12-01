@@ -6,6 +6,7 @@
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEFinale.logic.js';
+import TdAtmosphere from './TdAtmosphere';
 
 // R11 (owner): the traces run closer together into the ring
 // owner (15 Nov): never three lines starting/ending together: each trace starts at its own pad, at its own distance
@@ -32,6 +33,8 @@ function render(v: Vals) {
   const head = (v.head || HEAD) as string[], cut = Math.max(1, head.findIndex((w) => /[?؟？]$/.test(w)) + 1);
   return (
     <section ref={v.secRef} id="finale" data-tone="dark" data-screen-label="Finale" className={'fz4 fz5' + (v.on ? ' fz-on' : '')}>
+      {/* owner (Nov): dust in the background like the teardown's: soft drifting lights and dull floating motes */}
+      <span className="fz-dust" aria-hidden="true"><TdAtmosphere /></span>
       {/* owner (19 Nov, round 2): "I wanted the logo in the centre coming to life, not in a box": the circuits run in from
           both edges, the ring draws itself and flickers on, light blooms, the logo rises; then the words land, centred */}
       <div className="fz5-hero" aria-hidden="true">

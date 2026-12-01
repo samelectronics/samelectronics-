@@ -21,7 +21,7 @@ export default function Footer({ v }: { v: Vals }) {
     >
       {/* owner (15 Nov): depth and detail: fine brushed grain, a faint engraved wordmark sitting on the floor */}
       <span className="ft-grain" aria-hidden="true" />
-      <span className="ft-mark" aria-hidden="true">SAM ELECTRONICS</span>
+      <span className="ft-mark" aria-hidden="true" data-t="SAM ELECTRONICS">SAM ELECTRONICS</span>
       {'\n  '}
       <div style={{ position: 'absolute', left: '0', right: '0', top: '0', height: '2px', overflow: 'hidden' }}>
         <div

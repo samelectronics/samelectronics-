@@ -1910,3 +1910,13 @@ html body .hb-tk .tk-logos2 { -webkit-mask-image: linear-gradient(90deg, transpa
 html body a.scp-5861bbd1 .hb-tk { min-width: 272px !important; }
 html body .hb-tk .tk-logos2 { width: 124px !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%) !important; mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%) !important; }
 html body .hb-tk .tk-gr em { padding: 4px 5px; }
+
+/* owner (Nov, doc 1): the footer wordmark's glint never actually moved: the wordmark's own background is declared !important in several older
+   rules, and an !important declaration beats a keyframe animation, so the light sat off to the side. The glint is now its own layer (a copy of the
+   text, clipped to the letters) that animates freely: a thin warm LED glint with a crisp core crosses the metal letters, then a long pause. */
+footer .ft-mark::after { content: attr(data-t); position: absolute; left: 0; top: 0; width: 100%; white-space: nowrap; pointer-events: none; font: inherit; letter-spacing: inherit; text-transform: inherit; line-height: inherit;
+  color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 0;
+  background: linear-gradient(100deg, transparent 0 44%, rgba(255, 214, 110, 0) 45%, rgba(255, 222, 120, .85) 49.2%, rgba(255, 250, 226, 1) 50%, rgba(255, 222, 120, .85) 50.8%, rgba(255, 214, 110, 0) 55%, transparent 56% 100%) 140% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; animation: ftGlint3 8s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes ftGlint3 { 0% { background-position: 140% 0; } 55%, 100% { background-position: -40% 0; } }
+@media (prefers-reduced-motion: reduce) { footer .ft-mark::after { animation: none; opacity: 0; } }
