@@ -347,7 +347,7 @@ function render(v: Vals) {
           </div>
 
           <div className="wf-floor">
-            <span className="wf-pool" aria-hidden="true" />
+            <span className="wf-pool" aria-hidden="true" /><span className="wf-led" aria-hidden="true" />
             {/* the warehouse row: every full pallet glides back here */}
             <div className="wf-row" aria-hidden="true">
               {(v.row || []).map((i: number) => (

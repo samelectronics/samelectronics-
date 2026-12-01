@@ -1920,3 +1920,22 @@ footer .ft-mark::after { content: attr(data-t); position: absolute; left: 0; top
   -webkit-background-clip: text; background-clip: text; animation: ftGlint3 8s cubic-bezier(.45, 0, .2, 1) infinite; }
 @keyframes ftGlint3 { 0% { background-position: 140% 0; } 55%, 100% { background-position: -40% 0; } }
 @media (prefers-reduced-motion: reduce) { footer .ft-mark::after { animation: none; opacity: 0; } }
+
+/* owner (doc 1, Stock up): "the yellow in the pallet builder looks so dead and cheap" and "the like boxes and elements have a
+   flow behind them like yellow LED, more rich and premium, not 2D". The stage is now a lit studio: a tight warm spotlight,
+   deeper amber falling off to the corners, a floor that darkens toward the viewer, and a yellow LED strip along the floor
+   edge with light flowing through it. */
+.wf .wf-floor { background:
+    radial-gradient(46% 38% at 52% 16%, rgba(255,247,214,.8), rgba(255,247,214,0) 72%),
+    radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0) 52%, rgba(142,88,0,.5) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0) 56%, rgba(108,66,0,.36) 100%),
+    url(/assets/noise/n-c39f7bf612.webp),
+    linear-gradient(180deg, #FBD04F 0%, #F7C032 48%, #E4A417 100%) !important; }
+.wf .wf-floor::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 0; height: 3px; z-index: 0; pointer-events: none; border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255,226,140,0) 0%, rgba(255,226,140,.55) 20%, #FFF1B8 50%, rgba(255,226,140,.55) 80%, rgba(255,226,140,0) 100%);
+  box-shadow: 0 0 22px 6px rgba(255,205,70,.55), 0 -10px 40px 8px rgba(255,214,100,.35); }
+.wf .wf-pool { background: radial-gradient(closest-side, rgba(255,250,224,.75), rgba(255,236,160,.22) 58%, rgba(255,226,140,0)) !important; filter: blur(2px); }
+.wf .wf-floor .wf-led { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; overflow: hidden; pointer-events: none; z-index: 0; }
+.wf .wf-floor .wf-led::before { content: ''; position: absolute; top: -5px; left: -180px; width: 180px; height: 13px; background: radial-gradient(closest-side, rgba(255,255,236,.95), rgba(255,226,120,.45) 55%, rgba(255,214,90,0)); animation: wfLedRun 5.5s linear infinite; }
+@keyframes wfLedRun { to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .wf .wf-floor .wf-led::before { animation: none; left: 40%; } }
