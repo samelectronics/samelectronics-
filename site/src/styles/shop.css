@@ -1981,3 +1981,5 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .sxp-side .sxp-tile.y .clip-big { -webkit-text-stroke-color: rgba(38,40,43,.14) !important; }
 .sxp-side .sxp-tile.w b { color: #26282B !important; } .sxp-side .sxp-tile.w small { color: #5D6166 !important; } .sxp-side .sxp-tile.w .sxp-go { color: #B07F00 !important; }
 .sxp-side .sxp-tile.w .clip-big { -webkit-text-stroke-color: rgba(38,40,43,.08) !important; } .sxp-side .sxp-tile.w .sxp-pips i.on { background: #F7C032 !important; }
+.sxp-side .sxp-tile.y { background: radial-gradient(90% 120% at 85% 55%, #FFE08A, #F7C032 70%) !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(122,84,0,.18), 0 22px 40px -28px rgba(122,84,0,.55) !important; }
+.sxp-side .sxp-tile.w { background: linear-gradient(150deg, #FFFFFF, #EEF0F2) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(26,27,29,.08), 0 22px 40px -30px rgba(38,40,43,.45) !important; }
