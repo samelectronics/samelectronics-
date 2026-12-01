@@ -454,15 +454,7 @@ function render(v: Vals) {
                         `align-self:flex-start;display:flex;align-items:center;gap:10px;height:34px;padding:0 14px 0 12px;border-radius:999px;background:rgba(52,54,58,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em;color:#D5D7DA;white-space:nowrap;opacity:${s(v.msg?.pl)};transform:translateX(${s(v.msg?.plY)}px);filter:${s(v.msg?.plB)}`,
                       )}
                     >
-                      <span
-                        style={{
-                          width: '8px',
-                          height: '8px',
-                          borderRadius: '50%',
-                          background: '#34C759',
-                          animation: 'tdLive 1.8s ease-out infinite',
-                        }}
-                      ></span>
+                      {/* owner: the small title is a title placer, not an activity light: no green dot */}
                       IN STOCK TODAY · DEIRA
                     </span>
                     {'\n          '}

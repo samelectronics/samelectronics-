@@ -67,7 +67,6 @@ function render(v: Vals) {
         <header className="lb-top">
           <div>
             <span className="lb-eb">
-              <i />
               LIVE PARTS BOARD · LIVE FEED
             </span>
             <h2 className="lb-h">
