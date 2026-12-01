@@ -34,7 +34,7 @@ const DEF_MSG = 'Hi Sam Electronics, I have a question.';
 export const openContact = (mode: Mode, text?: string) => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } }));
 
 function Qr({ text }: { text: string }) {
-  const svg = useMemo(() => { const q = qrcode(0, 'Q'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 5, margin: 0, scalable: true }); }, [text]);
+  const svg = useMemo(() => { const q = qrcode(0, text.length > 90 ? 'M' : 'Q'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 5, margin: 0, scalable: true }); }, [text]);
   return <span className="ct-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
@@ -69,43 +69,45 @@ export default function WeChatSheet() {
   const copyMsg = async () => { try { await navigator.clipboard.writeText(full); } catch { /* */ } setMcopied(true); };
   const fmt = (x: string) => x.split('\n').map((ln, i) => ln.trim() ? <span key={i} className="ct-pl">{ln.split(/(\*[^*]+\*)/g).map((p2, j) => p2.length > 2 && p2.startsWith('*') && p2.endsWith('*') ? <b key={j}>{p2.slice(1, -1)}</b> : p2.length > 2 && /^_[^_]+_$/.test(p2.trim()) ? <i key={j}>{p2.trim().slice(1, -1)}</i> : p2)}</span> : <span key={i} className="ct-pg" />);
   const copy = async () => { try { await navigator.clipboard.writeText(C.number); } catch { /* */ } setCopied(true); play('success'); };
+  // Nov (doc 4): one phone-friendly code on EVERY channel. WhatsApp and e-mail open with the customer's words and the short reference already in the
+  // box; WeChat has no public chat link, so its code saves our number; the website code opens the contact page on the phone.
+  const shortMsg = ((note.trim() || (sys ? msg.replace(/\*/g, '').split('\n').filter(Boolean).slice(0, 3).join('\n') : DEF_MSG)).slice(0, 200)) + '\n\nRef ' + mid + ' · ' + location.pathname;
+  const qrText = mode === 'wa' ? 'https://wa.me/' + WHATSAPP.raw + '?text=' + encodeURIComponent(shortMsg)
+    : mode === 'mail' ? 'mailto:' + site.contact.email + '?subject=' + encodeURIComponent('Sam Electronics · ' + mid) + '&body=' + encodeURIComponent(shortMsg)
+    : mode === 'wc' ? 'tel:+' + WECHAT.raw : location.origin + '/contact';
+  const qrNote = mode === 'wa' ? 'Scan: opens WhatsApp with your message' : mode === 'mail' ? 'Scan: opens your e-mail with your message' : mode === 'wc' ? 'Scan to save our number' : 'Scan to open this form on your phone';
+  const val = mode === 'wc' ? { l: 'WeChat number', v: WECHAT.number } : mode === 'wa' ? { l: 'WhatsApp number', v: WHATSAPP.number } : mode === 'mail' ? { l: 'E-mail', v: site.contact.email } : { l: 'Inquiry ID', v: mid };
+  const copyVal = async () => { try { await navigator.clipboard.writeText(val.v); } catch { /* */ } setCopied(true); play('success'); };
   return (
     <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
-      <div className={'wc-card ct-card ' + mode} role="dialog" aria-modal="true" aria-label={t(mode === 'wa' ? 'WhatsApp us' : 'WeChat us')}>
-        <button type="button" className="wc-x" aria-label={t('Close')} onClick={() => setOpen(false)}>✕</button>
-        <div className="ct-cols"><div className="ct-l">
-        {/* owner (R11): every way to reach us sits on one bar at the top; switching keeps what the customer wrote */}
-        <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('tab'); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
-        <b className="wc-h">{t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}</b>
-        <p className="wc-p">{t(mode === 'wa' ? 'Chat with our team. Open WhatsApp on this device, or scan the code with your phone.' : mode === 'wc' ? 'Add our number in WeChat and send us a message. We reply in Arabic, English and Chinese.' : mode === 'mail' ? 'We reply to every e-mail, usually the same day.' : 'It goes straight to our team’s inbox. We answer on the channel you prefer.')}</p>
-        <div className="ct-body">
-          {/* R16 rule 10 (owner: "the QR is huge, doesn't scan, isn't positioned right"): the code carries ONLY the short link (the
-              message itself is added when WhatsApp or the mail app opens), so it stays a sparse, easy code at a fixed size */}
-          {mode === 'wa' || mode === 'mail' ? <span className="ct-qrw"><Qr text={mode === 'wa' ? 'https://wa.me/' + WHATSAPP.raw : 'mailto:' + site.contact.email} /><small>{t('Scan with your phone')}</small></span> : null}
-          {mode === 'wa' || mode === 'wc' ? <span className="ct-numw"><small>{t(mode === 'wa' ? 'WhatsApp number' : 'WeChat number')}</small><span className="wc-num" dir="ltr">{C.number}</span>
-            <button type="button" className="ct-copy" onClick={copy}>{copied ? t('Copied') + ' ✓' : t('Copy number')}</button></span> : null}
-          {mode === 'mail' ? <span className="ct-numw"><small>{t('E-mail')}</small><span className="wc-num sm" dir="ltr">{site.contact.email}</span>
-            <button type="button" className="ct-copy" onClick={async () => { try { await navigator.clipboard.writeText(site.contact.email); } catch { /* */ } setCopied(true); play('success'); }}>{copied ? t('Copied') + ' ✓' : t('Copy address')}</button></span> : null}
-          {mode === 'web' ? <span className="ct-numw"><small>{t('Inquiry ID')}</small><span className="wc-num sm" dir="ltr">{mid}</span><small className="ct-hint">{t('given when sent')}</small></span> : null}
+      <div className={'cx2 ' + mode} role="dialog" aria-modal="true" aria-label={t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}>
+        <div className="cx2-top">
+          <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('tab'); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
+          <button type="button" className="cx2-x" aria-label={t('Close')} onClick={() => setOpen(false)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
-        </div><div className="ct-r">
-        <div className="ct-compose">
-          {/* owner (R12): an order is part of the SYSTEM message (locked, the team receives the complete order); the customer
-              only writes their own note below */}
-          {/* R15 (owner: "one automatic message wherever you are carries the details: not an automatic system block AND an order
-              block"): the customer writes on top; ONE locked block below holds everything the site adds (the order or
-              enquiry, then the system details) */}
-          <textarea className="ct-note" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t(sys ? 'Add a personal note (optional)' : 'Write your message')} />
-          {sys || lock ? <div className="ct-lock" aria-label={t('The message our team receives')}><small><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{t('Added automatically · cannot be edited')}<InfoTip k="system" side="top" /></small><div className="ct-pv">{sys ? fmt(msg) : null}{sys && lock ? <span className="ct-pg" /> : null}{lock ? fmt(lock) : null}</div></div> : null}
+        <div className="cx2-main">
+          <section className="cx2-l">
+            <b className="cx2-h">{t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}</b>
+            <p className="cx2-p">{t(mode === 'wa' ? 'Chat with our team on WhatsApp.' : mode === 'wc' ? 'Add our number in WeChat. We reply in Arabic, English and Chinese.' : mode === 'mail' ? 'We reply to every e-mail, usually the same day.' : 'It goes straight to our team’s inbox.')}</p>
+            <span className="cx2-qr"><Qr text={qrText} /><small>{t(qrNote)}</small></span>
+            <span className="cx2-val"><small>{t(val.l)}</small><b dir="ltr">{val.v}</b>{mode !== 'web' ? <button type="button" className="cx2-copy" onClick={copyVal}>{copied ? t('Copied') + ' ✓' : t(mode === 'mail' ? 'Copy address' : 'Copy number')}</button> : <em>{t('given when sent')}</em>}</span>
+          </section>
+          <section className="cx2-r">
+            <label className="cx2-note"><small>{t(sys ? 'Add a personal note (optional)' : 'Write your message')}</small><textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+            <div className="cx2-sys" aria-label={t('The message our team receives')}>
+              <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{t('Added automatically · cannot be edited')}<InfoTip k="system" side="top" /></small>
+              <span className="cx2-chips"><em>{t(CH[mode])}</em><em dir="ltr">{mid}</em><em dir="ltr">{location.pathname}</em></span>
+              <div className="cx2-pv">{sys ? fmt(msg) : null}{sys && lock ? <span className="ct-pg" /> : null}{lock ? fmt(lock) : null}</div>
+            </div>
+          </section>
         </div>
-        <div className="ct-acts">
-          {mode === 'mail' ? <><button type="button" className="wc-btn" onClick={copyMsg}>{mcopied ? t('Message copied') + ' ✓' : t('Copy message')}</button><a className="wc-btn go ml" href={mailUrl} data-direct="" onClick={() => { logTap('mail', full); }}><i className="ct-ic mail" />{t('Open my e-mail app')}</a></>
-            : mode === 'web' ? (sent ? <span className="ct-sent">✓ {t('Sent. Our team will reply soon.')}</span> : <button type="button" className="wc-btn go web" onClick={sendWeb}><i className="ct-ic web" />{t('Send on the website')}</button>)
-            : mode === 'wa'
-            ? <a className="wc-btn go wa" href={waUrl} target="_blank" rel="noopener" onClick={() => { logTap('wa', full); window.setTimeout(() => setOpen(false), 300); }}><i className="ct-ic wa" />{t('Open WhatsApp')}</a>
-            : <><button type="button" className="wc-btn" onClick={copyMsg}>{mcopied ? t('Message copied') + ' ✓' : t('Copy message')}</button><a className="wc-btn go" href="weixin://" onClick={() => { logTap('wc', full); copyMsg(); }}><i className="ct-ic wc" />{t('Open WeChat')}</a></>}
+        <div className="cx2-acts">
+          <button type="button" className="cx2-b" onClick={copyMsg}>{mcopied ? t('Message copied') + ' ✓' : t('Copy message')}</button>
+          {mode === 'mail' ? <a className="cx2-b go mail" href={mailUrl} data-direct="" onClick={() => { logTap('mail', full); }}><i className="ct-ic mail" />{t('Open my e-mail app')}</a>
+            : mode === 'web' ? (sent ? <span className="cx2-sent">✓ {t('Sent. Our team will reply soon.')}</span> : <button type="button" className="cx2-b go web" onClick={sendWeb}><i className="ct-ic web" />{t('Send on the website')}</button>)
+            : mode === 'wa' ? <a className="cx2-b go wa" href={waUrl} target="_blank" rel="noopener" onClick={() => { logTap('wa', full); window.setTimeout(() => setOpen(false), 300); }}><i className="ct-ic wa" />{t('Open WhatsApp')}</a>
+            : <a className="cx2-b go wc" href="weixin://" onClick={() => { logTap('wc', full); copyMsg(); }}><i className="ct-ic wc" />{t('Open WeChat')}</a>}
         </div>
-        </div></div>
       </div>
     </div>
   );
