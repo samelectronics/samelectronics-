@@ -322,7 +322,7 @@ function Chats() {
     <Sec t="Samsoom chats" d="Every conversation you had with Samsoom on this device. Open one to carry on." right={<a className="sp-btn sm" href="/samsoom">{T('New chat')}</a>}>
       {list.length ? list.map((c) => (
         <a key={c.id} className="sp-card bn-chat" href={'/samsoom?c=' + c.id}>
-          <span className="bn-chs"><LiveSam size={40} mood="idle" /></span>
+          <span className="bn-chs"><LiveSam fit size={52} mood="idle" /></span>
           <span><b>{c.title}</b><small>{c.msgs.length} {T('messages')} · {new Date(c.at).toLocaleString()}</small><em>{c.msgs[c.msgs.length - 1]?.t.slice(0, 120)}</em></span>
         </a>
       )) : <Empty t="No chats yet" a="Ask Samsoom" h="/samsoom" />}

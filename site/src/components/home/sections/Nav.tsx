@@ -94,7 +94,7 @@ export default function Nav({ v }: { v: Vals }) {
               onClick={v.st?.go}
               aria-describedby="se-status-pop"
               style={cssToObj(
-                `display:flex;align-items:center;gap:8px;white-space:nowrap;height:32px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:${s(v.nav?.pillBg)};border:1px solid ${s(v.nav?.pillBd)};font:inherit;font-size:13px;font-weight:500;color:inherit;cursor:pointer`,
+                `display:flex;align-items:center;gap:8px;white-space:nowrap;height:34px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:${s(v.nav?.pillBg)};border:1px solid ${s(v.nav?.pillBd)};font:inherit;font-size:13px;font-weight:500;color:inherit;cursor:pointer`,
               )}
             >
               {/* R16 rule 4: one status LED (solid core, tight glow, centred); it breathes only when the state is about to change */}
@@ -217,7 +217,7 @@ export default function Nav({ v }: { v: Vals }) {
             onClick={v.openMap}
             title="System Map"
             style={cssToObj(
-              `display:flex;align-items:center;justify-content:center;width:42px;height:36px;border-radius:10px;border:1px solid ${s(v.nav?.pillBd)};background:${s(v.nav?.pillBg)};color:inherit;cursor:pointer`,
+              `display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid ${s(v.nav?.pillBd)};background:${s(v.nav?.pillBg)};color:inherit;cursor:pointer`,
             )}
             className={cx(undefined, 'scp-71e4b6d9')}
           >

@@ -1845,3 +1845,20 @@ html *::-webkit-scrollbar-corner { background: transparent !important; }
 /* R16 · rule 53 (owner: "ALL small titles before the big titles of each page MUST FOLLOW THE SAME FONT SIZE, not one page this size and another that"):
    every section eyebrow, on Home and on the inner pages, is one size, one tracking, one weight. */
 .sp-eb, .lb-eb, .bt-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .mt-eb, .fw-eb, .vs-eb, .rv-eb, .fz4-eb { font-size: 12px !important; letter-spacing: .18em !important; font-weight: 700 !important; }
+
+/* owner (Nov, doc 4): the status lights looked cheap, 3D and cartoon, with an outline and a horrible texture. They are now a spotless
+   soft core with a smooth shine and two slow waves of light that spread out and fade (no ring, no outline, no hard highlight).
+   green = open / in stock · yellow = opening or closing soon / few left (faster waves) · red = closed / out (slow, calm waves). */
+.se-led { width: 9px; height: 9px; animation: none !important;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--c) 62%, #fff) 0, var(--c) 52%, color-mix(in srgb, var(--c) 88%, #26282B) 100%) !important;
+  box-shadow: 0 0 7px 0 color-mix(in srgb, var(--c) 60%, transparent) !important; }
+.se-led::before, .se-led::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.55);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 58%, transparent) 0, color-mix(in srgb, var(--c) 22%, transparent) 45%, transparent 70%);
+  animation: seLedWave 3s cubic-bezier(.2, .65, .3, 1) infinite; }
+.se-led::after { animation-delay: 1.5s; }
+.se-led[data-s="closing"]::before, .se-led[data-s="opening"]::before, .se-led[data-s="low"]::before, .se-led[data-s="closing"]::after, .se-led[data-s="opening"]::after, .se-led[data-s="low"]::after { animation-duration: 2s; }
+.se-led[data-s="closing"]::after, .se-led[data-s="opening"]::after, .se-led[data-s="low"]::after { animation-delay: 1s; }
+.se-led[data-s="closed"]::before, .se-led[data-s="out"]::before, .se-led[data-s="closed"]::after, .se-led[data-s="out"]::after { animation-duration: 4.2s; }
+.se-led[data-s="closed"]::after, .se-led[data-s="out"]::after { animation-delay: 2.1s; }
+@keyframes seLedWave { 0% { opacity: .85; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.7); } }
+@media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none !important; opacity: 0; } }
