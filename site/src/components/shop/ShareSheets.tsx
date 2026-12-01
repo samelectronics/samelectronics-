@@ -117,3 +117,32 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
     </Sheet>
   );
 }
+
+// owner (doc 1, Shop): "a report button must be available for any search result or product, and a full continue pop-up for the
+// details, like the one we did before". One host listens for `se:report` (from a product, a search result or a card) and opens a
+// sheet in the same family as Share: what you are reporting, the reason, your own words, and then the contact sheet sends it.
+export type ReportDetail = { id?: string; title: string; price?: string; link?: string; kind?: string };
+const REASONS = ['Wrong price', 'Wrong photo', 'Wrong model or fit', 'Out of stock but shown', 'Wrong description', 'Something else'];
+export const reportThis = (d: ReportDetail) => window.dispatchEvent(new CustomEvent('se:report', { detail: d }));
+
+export function ReportHost() {
+  const [d, setD] = useState<ReportDetail | null>(null), [why, setWhy] = useState<string[]>([]), [own, setOwn] = useState('');
+  useEffect(() => { const on = (e: Event) => { setWhy([]); setOwn(''); setD((e as CustomEvent).detail as ReportDetail); }; window.addEventListener('se:report', on); return () => window.removeEventListener('se:report', on); }, []);
+  if (!d) return null;
+  const link = d.link || (typeof location !== 'undefined' ? location.href : '');
+  const text = '*' + T('Report a problem') + '*\n*' + T('About') + ':* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*' + T('Price shown') + ':* ' + d.price : '') + '\n*' + T('Reason') + ':* ' + (why.length ? why.map((w) => T(w)).join(', ') : '-') + (own.trim() ? '\n*' + T('Details') + ':* ' + own.trim() : '') + '\n' + link;
+  const close = () => setD(null);
+  const go = () => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa', text } })); close(); };
+  return (
+    <Sheet title={T('Report a problem')} sub={T('Tell us what looks wrong and we will check it.')} onClose={close}>
+      <div className="shs-card"><span><b>{d.title}</b>{d.price ? <small>{d.price}</small> : null}</span></div>
+      <label className="shs-l">{T('What is wrong?')}</label>
+      <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>
+      <label className="shs-l" htmlFor="shs-rep">{T('Add the details (optional)')}</label>
+      <textarea id="shs-rep" className="shs-in" rows={3} maxLength={400} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This part fits the A54 5G, not the 4G')} />
+      <label className="shs-l">{T('The message')}</label>
+      <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
+      <div className="shs-acts"><button type="button" className="shs-b wa" onClick={go} disabled={!why.length && !own.trim()}><i className="ct-ic wa" />{T('Continue')}</button></div>
+    </Sheet>
+  );
+}

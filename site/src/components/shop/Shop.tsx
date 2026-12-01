@@ -17,6 +17,7 @@ import ProductCard from './ProductCard';
 import ProductView from './ProductView';
 import Customize, { type View } from './Customize';
 import SortMenu from './SortMenu';
+import { ReportHost } from './ShareSheets';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
 import { isEmbed } from '@/lib/embed';
@@ -333,6 +334,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
 
       <Customize open={cz} f={f} view={view} onClose={() => setCz(false)} onApply={(nf, nv) => { setF(nf); setView(nv); setCz(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <ProductView id={pid} me={me} onClose={close} onOpen={open} />
+      <ReportHost />
     </div>
   );
 }
