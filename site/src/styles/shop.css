@@ -1969,3 +1969,15 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .sm-opt em { font-style: normal; }
 .sm-opt.hi { background: #FFF6D8; } .sm-opt.on { font-weight: 700; } .sm-opt svg { color: #C99A1E; flex: none; }
 @media (prefers-reduced-motion: reduce) { .sm-sheet { animation: none; } }
+
+/* owner (doc 1, Shop ads): "the progress bar is cheap and changes weirdly across each ad": one bar, one look. Every scene is now a
+   dark or yellow studio, so the track is a soft light line and the fill is brand yellow (graphite only on the yellow scene) */
+.reel-bar i { background: rgba(255,255,255,.2) !important; height: 3px; }
+.reel-bar i.done { background: rgba(255,255,255,.55) !important; }
+.reel-bar.on-yel i { background: rgba(38,40,43,.22) !important; } .reel-bar.on-yel i.done { background: rgba(38,40,43,.6) !important; } .reel-bar.on-yel i.on::after { background: #26282B !important; }
+/* the side tiles keep their own colour: yellow, white and graphite (they were all forced graphite) */
+.sxp-side .sxp-tile.y b { color: #26282B !important; } .sxp-side .sxp-tile.y small { color: #3D3100 !important; } .sxp-side .sxp-tile.y .sxp-go { color: #26282B !important; }
+.sxp-side .sxp-tile.y .sxp-k { background: #26282B !important; color: #F7C032 !important; } .sxp-side .sxp-tile.y .sxp-pips i.on { background: #26282B !important; }
+.sxp-side .sxp-tile.y .clip-big { -webkit-text-stroke-color: rgba(38,40,43,.14) !important; }
+.sxp-side .sxp-tile.w b { color: #26282B !important; } .sxp-side .sxp-tile.w small { color: #5D6166 !important; } .sxp-side .sxp-tile.w .sxp-go { color: #B07F00 !important; }
+.sxp-side .sxp-tile.w .clip-big { -webkit-text-stroke-color: rgba(38,40,43,.08) !important; } .sxp-side .sxp-tile.w .sxp-pips i.on { background: #F7C032 !important; }
