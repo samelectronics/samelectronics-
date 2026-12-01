@@ -30,7 +30,7 @@ const Ic = ({ d }: { d: string }) => <svg width="17" height="17" viewBox="0 0 24
 
 export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onClose: () => void }) {
   // owner (R10): a friendly message between customers (the formal system block is only for messages to our team)
-  const sys = T('Hey there! Look what I found at Sam Electronics 👀') + '\n\n*' + ptitle(p) + '*\n' + p.gradeName + ' · ' + aed(p.price, false) + '\n' + link;
+  const sys = T('Hey! Look what I was browsing at the Sam Electronics shop 👀') + '\n\n*' + ptitle(p) + '*\n' + T('Brand') + ': ' + p.brandName + ' · ' + T('Model') + ': ' + p.modelName + ' · ' + T('Type') + ': ' + p.catName + ' · ' + p.gradeName + '\n' + aed(p.price, false) + '\n' + link;
   const [own, setOwn] = useState(''), [copied, setCopied] = useState(false);
   const text = (own.trim() ? own.trim() + '\n\n' : '') + sys;
   const copy = async (s: string, msg: string) => { try { await navigator.clipboard.writeText(s); } catch { /* */ } toast(msg); };
@@ -40,7 +40,7 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
       <label className="shs-l">{T('The message')}</label>
       <div className="shs-msg">
         {own.trim() ? <p className="own">{own.trim()}</p> : null}
-        <p className="sys">{p.title}<br />{p.gradeName} · {aed(p.price, false)}<br /><span dir="ltr">{link}</span></p>
+        <p className="sys" style={{ whiteSpace: 'pre-line' }}>{sys.replace(/\*/g, '')}</p>
       </div>
       <label className="shs-l" htmlFor="shs-own">{T('Add your own message (optional)')}</label>
       <textarea id="shs-own" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} />
@@ -51,7 +51,7 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
         <button type="button" className="shs-b wc" onClick={async () => { await copy(text, T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
       </div>
       <div className="shs-more">
-        <a href={'mailto:?subject=' + encodeURIComponent(p.title) + '&body=' + encodeURIComponent(text)} onClick={onClose}><Ic d="M4 6h16v12H4zM4 7l8 6 8-6" />{T('E-mail')}</a>
+        <MailChoices subject={p.title} body={text} onDone={onClose} />
         {typeof navigator !== 'undefined' && 'share' in navigator ? <button type="button" onClick={async () => { try { await navigator.share({ title: p.title, text: own.trim() || p.title, url: link }); } catch { /* cancelled */ } onClose(); }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" />{T('More…')}</button> : null}
       </div>
     </Sheet>
@@ -144,5 +144,28 @@ export function ReportHost() {
       <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
       <div className="shs-acts"><button type="button" className="shs-b wa" onClick={go} disabled={!why.length && !own.trim()}><i className="ct-ic wa" />{T('Continue')}</button></div>
     </Sheet>
+  );
+}
+
+
+// owner (doc 1): "should we include Gmail, Outlook and Yahoo, the top e-mails together, then use that across every button that shows e-mail".
+// The same four choices wherever a message can go by e-mail: Gmail, Outlook, Yahoo, or the app on this device.
+const enc = encodeURIComponent;
+const MAILS: { k: string; name: string; href: (s: string, b: string) => string; ic: React.ReactNode }[] = [
+  { k: 'gmail', name: 'Gmail', href: (s, b) => 'https://mail.google.com/mail/?view=cm&fs=1&su=' + enc(s) + '&body=' + enc(b),
+    ic: <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.4" fill="#fff" stroke="#E0E3E7" /><path d="M2.6 6.4L12 13.6l9.4-7.2" fill="none" stroke="#EA4335" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><path d="M3 6v12M21 6v12" stroke="#4285F4" strokeWidth="2.4" strokeLinecap="round" /><path d="M3 18v-2M21 18v-2" stroke="#34A853" strokeWidth="2.4" strokeLinecap="round" /></svg> },
+  { k: 'outlook', name: 'Outlook', href: (s, b) => 'https://outlook.live.com/mail/0/deeplink/compose?subject=' + enc(s) + '&body=' + enc(b),
+    ic: <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="3" fill="#0A64C8" /><ellipse cx="11" cy="12" rx="4.6" ry="5" fill="#fff" /><ellipse cx="11" cy="12" rx="2.3" ry="2.9" fill="#0A64C8" /><path d="M16.4 8.4l4.6 3.2-4.6 3.2z" fill="#50A5F0" /></svg> },
+  { k: 'yahoo', name: 'Yahoo', href: (s, b) => 'https://compose.mail.yahoo.com/?subject=' + enc(s) + '&body=' + enc(b),
+    ic: <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="3" fill="#6001D2" /><text x="12" y="16.2" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="12" fill="#fff">y!</text></svg> },
+  { k: 'app', name: '', href: (s, b) => 'mailto:?subject=' + enc(s) + '&body=' + enc(b),
+    ic: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg> },
+];
+export function MailChoices({ subject, body, onDone }: { subject: string; body: string; onDone?: () => void }) {
+  return (
+    <span className="shs-mail" role="group" aria-label={T('E-mail')}>
+      <small>{T('E-mail')}</small>
+      {MAILS.map((m) => <a key={m.k} className={'m-' + m.k} href={m.href(subject, body)} target={m.k === 'app' ? undefined : '_blank'} rel="noopener noreferrer" onClick={onDone}>{m.ic}<b>{m.name || T('Mail app')}</b></a>)}
+    </span>
   );
 }
