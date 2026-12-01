@@ -2017,3 +2017,5 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 .ia3 .ia3-vis img, .ia3 .ia3-part img, .ia3 .ia3-brand2 img { height: 232px !important; max-height: none !important; width: auto; max-width: 100%; object-fit: contain; }
 .ia3 .ia3-ship2 .pal { height: 214px; }
 .ia3[data-tone="d"] .ia3-t .bn { color: #FFFFFF !important; }
+.ia3 .ia3-ship2 .pal { height: 192px; margin-top: 22px; }
+.ia3 .ia3-part img[src*="solo-board"] { transform: scale(1.75); }
