@@ -133,6 +133,10 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   useEffect(() => { if (!ready) return; const t = window.setTimeout(() => { armed.current = true; }, 800); return () => window.clearTimeout(t); }, [ready]);
   useEffect(() => {
     if (!armed.current) return; // never on page load or when a shared link opens with filters already set
+    // owner (doc 1): clearing a search with the X (or removing the last filter) must NOT kick you down to the shop; it goes
+    // down only when something is searched or selected
+    const hasSel = !!(f.q || '').trim() || LIST_KEYS.some((k) => f[k].length > 0) || f.min != null || f.max != null || !!f.inStock || !!f.deals || !!f.isNew || !!f.rating || scope !== 'all';
+    if (!hasSel) return;
     const t = window.setTimeout(() => {
       const el = document.querySelector('.shop-body'); if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY - 92;
