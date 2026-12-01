@@ -2051,3 +2051,27 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 .dp-modal .dp-ph .mdl-photo { height: 64px; width: auto; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 .dp-modal .dp-it:hover .dp-ph .mdl-photo { transform: translateY(-3px) scale(1.06); }
 .sd-ph { display: inline-grid; place-items: center; width: 40px; height: 34px; } .sd-ph .mdl-photo { height: 34px; width: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+
+/* ── owner (Nov 21, again): "where is the crazy bold entry?" The shop header now opens like a stage: a curtain wipes up, a scan line crosses once,
+   the two headline lines slam in from opposite sides in 3D, the ghost words fly in from both edges, the stats flip in one by one and the search bar draws itself. ── */
+@keyframes shCurtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes shScan { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes shL { 0% { opacity: 0; translate: -120px 0; rotate: y 40deg; filter: blur(14px); letter-spacing: .12em; } 65% { opacity: 1; translate: 8px 0; rotate: y -4deg; filter: none; } 100% { opacity: 1; translate: 0 0; rotate: y 0deg; letter-spacing: -.04em; } }
+@keyframes shR { 0% { opacity: 0; translate: 140px 0; rotate: y -40deg; filter: blur(14px); } 65% { opacity: 1; translate: -8px 0; rotate: y 4deg; filter: none; } 100% { opacity: 1; translate: 0 0; rotate: y 0deg; } }
+@keyframes shRowL { from { translate: -40vw 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes shRowR { from { translate: 40vw 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes shFlip { 0% { opacity: 0; rotate: x -90deg; translate: 0 18px; } 70% { opacity: 1; rotate: x 10deg; } 100% { opacity: 1; rotate: x 0deg; translate: 0 0; } }
+@keyframes shDraw { from { clip-path: inset(0 50% 0 50% round 18px); opacity: .2; } to { clip-path: inset(0 0 0 0 round 18px); opacity: 1; } }
+.shop-hd { animation: shCurtain .95s cubic-bezier(.7,0,.2,1) backwards; }
+.shop-hd::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 6; pointer-events: none; background: linear-gradient(90deg, transparent, #FFE08A 30%, #F7C032 50%, #FFE08A 70%, transparent); box-shadow: 0 0 22px 6px rgba(247,192,50,.45); animation: shScan 1s .05s cubic-bezier(.7,0,.2,1) both; }
+.shop-hd-l { perspective: 900px; }
+.shop-hd .shd-a { animation: shL .9s .3s cubic-bezier(.2,.9,.25,1) both; display: block; }
+.shop-hd .shd-b { animation: shR .9s .5s cubic-bezier(.2,.9,.25,1) both; display: block; }
+.shop-hd-l > :not(.sp-eb) { animation: none; }
+.shd-row.r0 { animation: shdMq 70s linear infinite, shRowL 1.1s .2s cubic-bezier(.2,.8,.2,1) both; }
+.shd-row.r1 { animation: shdMq 84s linear infinite reverse, shRowR 1.1s .35s cubic-bezier(.2,.8,.2,1) both; }
+.shop-stats { perspective: 700px; }
+.shop-stats > span { animation: shFlip .7s cubic-bezier(.3,1.3,.5,1) both; }
+.shop-stats > span:nth-child(1) { animation-delay: .75s; } .shop-stats > span:nth-child(2) { animation-delay: .9s; } .shop-stats > span:nth-child(3) { animation-delay: 1.05s; }
+.shop-hd .shop-scan { animation: shDraw .9s .8s cubic-bezier(.7,0,.2,1) backwards; }
+@media (prefers-reduced-motion: reduce) { .shop-hd, .shop-hd::after, .shop-hd .shd-a, .shop-hd .shd-b, .shd-row.r0, .shd-row.r1, .shop-stats > span, .shop-hd .shop-scan { animation: none !important; } .shop-hd::after { display: none; } .shd-row.r0 { animation: shdMq 70s linear infinite !important; } .shd-row.r1 { animation: shdMq 84s linear infinite reverse !important; } }

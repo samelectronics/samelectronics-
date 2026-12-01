@@ -721,3 +721,23 @@ html[dir='rtl'] .sp-crumb a:first-child::before { transform: rotate(135deg); }
 .sp-crumb a:first-child:hover { background: rgba(247,192,50,.14); }
 .sp-crumb > span:last-child { color: #fff; font-weight: 600; }
 .sp-crumb:not(.dark) > span:last-child { color: inherit; }
+
+/* ── owner (Nov 21): "where you are" and the way back, redone. One graphite rail: a BACK button that looks like a button (arrow in a yellow-edged pill),
+   then the trail in small mono capitals separated by slashes (no dots or circles), the page you are on marked by a small live LED. ── */
+.sp-crumb { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 999px; font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(38,40,43,.62); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 6px 18px -8px rgba(0,0,0,.5); color: rgba(255,255,255,.62); }
+.sp-crumb a, .sp-crumb.dark a { color: rgba(255,255,255,.72); }
+.sp-crumb i { width: 1px !important; height: 13px !important; border: 0 !important; border-radius: 0 !important; background: currentColor !important; opacity: .3; transform: rotate(18deg) !important; margin-inline: 0 !important; }
+html[dir='rtl'] .sp-crumb i { transform: rotate(-18deg) !important; }
+.sp-crumb a:first-child { margin-inline-start: 0; padding: 6px 12px 6px 9px; gap: 7px; border-radius: 999px; color: #26282B; background: linear-gradient(180deg, #FFD24D, #F7C032); box-shadow: 0 0 0 1px rgba(255,224,138,.5), 0 4px 10px -3px rgba(247,192,50,.5); transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s; }
+.sp-crumb a:first-child::before { width: 6px; height: 6px; border-width: 2px 0 0 2px; transition: transform .25s; }
+.sp-crumb a:first-child:hover { background: linear-gradient(180deg, #FFDC6B, #F7C032); color: #26282B; transform: translateX(-2px); box-shadow: 0 0 0 1px #FFE08A, 0 6px 16px -3px rgba(247,192,50,.65); }
+html[dir='rtl'] .sp-crumb a:first-child:hover { transform: translateX(2px); }
+.sp-crumb > span:last-child, .sp-crumb:not(.dark) > span:last-child { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; }
+.sp-crumb > span:last-child::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 0 0 rgba(247,192,50,.6); animation: crumbLed 2.2s ease-in-out infinite; }
+@keyframes crumbLed { 0%, 100% { box-shadow: 0 0 0 0 rgba(247,192,50,.55); } 50% { box-shadow: 0 0 0 5px rgba(247,192,50,0); } }
+@media (prefers-reduced-motion: reduce) { .sp-crumb > span:last-child::before { animation: none; } }
+/* on light pages the rail stays graphite so it reads the same everywhere; long trails (product view) scroll instead of wrapping */
+.sp-crumb { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sp-crumb::-webkit-scrollbar { display: none; }
+.sp-crumb > * { white-space: nowrap; flex: none; }
+@media (max-width: 600px) { .sp-crumb { font-size: 10.5px; letter-spacing: .1em; gap: 8px; } }
