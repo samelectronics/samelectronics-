@@ -2009,3 +2009,11 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 .pv-tools .pv-rep svg { color: #C99A1E; }
 .ss-prev-rep { margin-top: 8px; padding: 0; border: 0; background: none; color: #6B7076; font: 500 12px Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; align-self: flex-start; }
 .ss-prev-rep:hover { color: #B07F00; }
+
+/* owner (doc 1, Shop ads): "every ad has different sizes for its pieces; the title appears in a different place each time; it must fill
+   the space, big but not too big". One grammar for every in-grid ad: the words always on the start side (never flipped), the picture
+   always on the other, and the main picture the same height whatever the ad; brand names stay readable on every colour. */
+.ia3 .ia3-vis { height: 250px; margin-bottom: 0; }
+.ia3 .ia3-vis img, .ia3 .ia3-part img, .ia3 .ia3-brand2 img { height: 232px !important; max-height: none !important; width: auto; max-width: 100%; object-fit: contain; }
+.ia3 .ia3-ship2 .pal { height: 214px; }
+.ia3[data-tone="d"] .ia3-t .bn { color: #FFFFFF !important; }
