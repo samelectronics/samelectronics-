@@ -17,9 +17,8 @@ import { useEffect, useRef } from 'react';
 import { prefs } from '@/lib/prefs';
 
 const HZ = (n: number) => 440 * Math.pow(2, (n - 69) / 12); // MIDI note → Hz
-// two eight-bar phrases (root, third-ish chord tones as MIDI), D minor: Dm Bb F C | Dm Gm Bb A
-const PH_A = [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]];
-const PH_B = [[50, 53, 57], [43, 46, 50], [46, 50, 53], [45, 49, 52]];
+// pseudo-random 0..1 from a number, so the texture varies bar to bar but never sounds like a loop
+const hash = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
 export default function TdAmbience() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -52,16 +51,22 @@ export default function TdAmbience() {
     // MUSIC: one bar = 4 beats at 84 bpm
     const BARLEN = (4 * 60) / 84;
     const playBar = (at: number) => {
-      const phrase = Math.floor(bar / 4) % 2 ? PH_B : PH_A, ch = phrase[bar % 4], second = Math.floor(bar / 4) % 2 === 1;
-      // pad: three soft voices, slightly detuned, slow attack and release across the bar
-      ch.forEach((m, i) => { tone(at, HZ(m), BARLEN + 1.2, 0.05, i === 0 ? 'triangle' : 'sawtooth', 0.9, 700 + prog * 500, 0.6, i === 1 ? 7 : -6); });
-      // low root, felt more than heard
-      tone(at, HZ(ch[0] - 12), BARLEN + 0.6, 0.12, 'sine', 0.5, 220, 0.15);
-      // arpeggio: soft plucks on the eighths, a different shape every bar, echoing in the distance
-      const shapes = [[0, 1, 2, 1, 2, 1, 0, 1], [0, 2, 1, 2, 0, 1, 2, 1], [2, 1, 0, 1, 2, 1, 2, 0], [0, 1, 2, 2, 1, 0, 1, 2]], sh = shapes[(bar * 3 + (second ? 1 : 0)) % shapes.length];
-      for (let k = 0; k < 8; k++) { if ((k === 3 || k === 6) && bar % 2) continue; const m = ch[sh[k]] + 24 + (k % 4 === 3 ? 12 : 0); tone(at + k * (BARLEN / 8), HZ(m), 0.9, 0.05 + prog * 0.02, 'triangle', 0.006, 3200, 0.7); }
-      // every fourth bar one long, rising heroic note, quiet and far
-      if (bar % 4 === 2) tone(at + 0.2, HZ(ch[2] + 24), BARLEN * 1.7, 0.05, 'triangle', 0.9, 1800, 0.85, 4);
+      // Nov (doc 4: "it sounds like music; I love the background sound effects, something in the distance, not musical, relaxing, cinematic"):
+      // no chords, no plucks, no melody. A bed of texture: a deep drone that breathes, a slow wash of distant air, a sub swell now and then, and
+      // every few bars one far-off metallic ring (inharmonic, so it is a sound and not a note), all heavily in the distance.
+      const t0 = at, rnd = (n: number) => hash(bar * 7 + n);
+      // drone: root, fifth and a soft octave, so low it is felt; the filter opens and closes with the bar
+      [[HZ(38), 0.1, 'sine'], [HZ(45), 0.05, 'triangle'], [HZ(50), 0.03, 'sine']].forEach(([f, am, ty], i) => tone(t0, f as number, BARLEN + 1.6, am as number, ty as OscillatorType, BARLEN * 0.85, 380 + 220 * Math.sin(bar * 0.7 + i), 0.55, i ? 5 : 0));
+      // distant air: a slow band of noise that drifts up and back down
+      if (c) { const n = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(); n.buffer = noise(c, BARLEN + 1.2); bp.type = 'bandpass'; bp.Q.value = 1.1;
+        bp.frequency.setValueAtTime(220 + rnd(1) * 160, t0); bp.frequency.linearRampToValueAtTime(520 + rnd(2) * 380, t0 + BARLEN * 0.55); bp.frequency.linearRampToValueAtTime(240 + rnd(3) * 140, t0 + BARLEN + 1);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.045 + prog * 0.02, t0 + BARLEN * 0.5); g.gain.linearRampToValueAtTime(0.0001, t0 + BARLEN + 1.1);
+        n.connect(bp); bp.connect(g); send(g, 0.8); n.start(t0); n.stop(t0 + BARLEN + 1.3); nodes.push(n); }
+      // sub swell: felt in the chest every fourth bar
+      if (bar % 4 === 0) tone(t0, HZ(26 + (rnd(4) > 0.5 ? 2 : 0)), BARLEN * 1.8, 0.11, 'sine', BARLEN * 0.9, 160, 0.1);
+      // one far-off metallic ring now and then (inharmonic partials: a sound, not a note)
+      if (bar % 3 === 1) { const f0 = [HZ(62), HZ(65), HZ(69), HZ(58)][Math.floor(rnd(5) * 4)], at2 = t0 + rnd(6) * BARLEN * 0.6;
+        [[1, 0.03, 3.2], [2.76, 0.016, 2.2], [5.4, 0.008, 1.4]].forEach(([r, am, len]) => tone(at2, f0 * r, len, am, 'sine', 0.01, 6000, 0.95)); }
       bar++;
     };
     const build = () => {
