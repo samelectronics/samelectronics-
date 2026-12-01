@@ -1237,3 +1237,4 @@ html body .st-veil-lang .st-l2-bubble::after { background: linear-gradient(165de
 @keyframes stBubFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
 @keyframes stBubShine { to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { html body .st-veil-lang .st-l2-bubble, html body .st-veil-lang .st-l2-bubble::before { animation: none !important; } }
+@media (max-width: 380px) { .sc2-bacts { flex-wrap: wrap; } .sc2-bacts .st-btn { flex: 1 1 28% !important; min-width: 0 !important; padding: 0 6px !important; font-size: 12px !important; overflow-wrap: anywhere; line-height: 1.1; height: auto !important; min-height: 36px; } }
