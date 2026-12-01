@@ -708,3 +708,16 @@ html[dir='rtl'] .ht3-ri + .ht3-ri { box-shadow: inset -1px 0 0 rgba(255,255,255,
 @keyframes ht4Glitch { 0% { opacity: .9; transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); } 20% { transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); } 40% { transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); } 60% { opacity: .6; transform: translate(2px, 1px); clip-path: inset(75% 0 2% 0); } 80%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ht4-w > span, .ht4.on .ht4-w > span { animation: none !important; opacity: 1; transform: none; filter: none; } .ht4.on { animation: none; } }
 .ht3-scan { display: none !important; }
+
+/* owner (doc 1, Shop): "the part up in each section showing where you are, with an easy way back: it does not look right, and the
+   circle used is not relevant". The dot between the steps is a thin chevron now, and Home is a clear way back with an arrow;
+   the page you are on is the strongest word. Same on every page. */
+.sp-crumb { gap: 10px; }
+.sp-crumb i { width: 6px !important; height: 6px !important; border-radius: 0 !important; background: none !important; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); opacity: .5; margin-inline: 2px; }
+html[dir='rtl'] .sp-crumb i { transform: rotate(135deg); }
+.sp-crumb a:first-child { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; margin-inline-start: -8px; border-radius: 999px; transition: background .2s, color .2s; }
+.sp-crumb a:first-child::before { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 1.8px 0 0 1.8px; transform: rotate(-45deg); }
+html[dir='rtl'] .sp-crumb a:first-child::before { transform: rotate(135deg); }
+.sp-crumb a:first-child:hover { background: rgba(247,192,50,.14); }
+.sp-crumb > span:last-child { color: #fff; font-weight: 600; }
+.sp-crumb:not(.dark) > span:last-child { color: inherit; }
