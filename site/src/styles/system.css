@@ -1897,3 +1897,16 @@ html[data-theme="dark"] .se-itp .se-itp-m { background: rgba(255,255,255,.07); c
 .st-btn.st-go:hover:not(:disabled) { background: #FACB4C; } .st-btn.st-dark:hover:not(:disabled) { background: #323438; } .st-btn.st-grey:hover:not(:disabled) { background: #E7E9EC; }
 /* the cookie bar keeps its compact row but follows the same weight and radius */
 .sc2-bacts .st-btn { height: 40px !important; border-radius: 11px !important; }
+
+/* owner (Nov, doc 4): "grey on grey, is that the best you can do?" The quality chips in the Shop button's live strip were dark text on a dark
+   pill. They now use the tag colour code (A+ indigo, OLED green, ORIG gold) with clear lettering, and the brand-logo strip fades softly at
+   both edges so no logo is ever cut in half. */
+html body .hb-tk .tk-gr { gap: 5px; }
+html body .hb-tk .tk-gr em { font: 700 9px/1 'JetBrains Mono', monospace !important; letter-spacing: .08em; padding: 4px 6px; border-radius: 5px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 2px rgba(0,0,0,.35) !important; border: 0; }
+html body .hb-tk .tk-gr em:nth-child(1) { background: linear-gradient(135deg, #8B85F5, #4F46E5) !important; color: #fff !important; }
+html body .hb-tk .tk-gr em:nth-child(2) { background: linear-gradient(135deg, #4ADE80, #16A34A) !important; color: #fff !important; }
+html body .hb-tk .tk-gr em:nth-child(3) { background: linear-gradient(135deg, #FFCB3D, #E8A200) !important; color: #26282B !important; }
+html body .hb-tk .tk-logos2 { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
+html body a.scp-5861bbd1 .hb-tk { min-width: 272px !important; }
+html body .hb-tk .tk-logos2 { width: 124px !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%) !important; mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%) !important; }
+html body .hb-tk .tk-gr em { padding: 4px 5px; }
