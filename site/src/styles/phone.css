@@ -369,3 +369,30 @@
   html body header .scp-90837cfd { width: auto !important; min-width: 0 !important; padding: 0 14px !important; }
   html body header .scp-90837cfd > svg:last-child { display: none !important; }
 }
+
+/* ── owner (Nov, doc 4): the phone and tablet bar. "The logo on phones is huge and takes so much space: a longer bar with smaller
+   components, the unimportant kept out; and a small gap at the top so the bar stays visible without the island in the way."
+   Bar 72px → 54px; logo 46 → 32; the name 17 → 13px (the tagline stays only on a tablet); every button 36px with a 44px tap area;
+   and the bar sits below the notch / island / status bar (env(safe-area-inset-top), with viewport-fit=cover). ── */
+@media (max-width: 1100px) {
+  header { padding-top: env(safe-area-inset-top, 0px); }
+  header .se-nav-row { height: 54px !important; padding: 0 12px !important; gap: 8px !important; }
+  header .se-nav-row > a:first-child { gap: 9px !important; }
+  header .se-nav-row > a:first-child > :first-child { width: 32px !important; height: 32px !important; }
+  header .se-nav-name { gap: 3px !important; }
+  header .se-nav-name > span:first-child { font-size: 13.5px !important; letter-spacing: .06em !important; }
+  header .se-nav-name > span:last-child { font-size: 8px !important; letter-spacing: .16em !important; }
+  header .se-nav-right button:not([aria-describedby="se-status-pop"]), header .se-lm-btn { width: 36px !important; height: 36px !important; border-radius: 10px !important; position: relative; }
+  header [data-tour="fmp"] > button { height: 36px !important; }
+  header .se-nav-right button:not([aria-describedby="se-status-pop"])::after, header .se-lm-btn::after { content: ''; position: absolute; inset: -4px; }
+  .sp-main { padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
+  .shop-dock { top: calc(54px + env(safe-area-inset-top, 0px)) !important; }
+  .shop-pin { top: calc(56px + env(safe-area-inset-top, 0px)) !important; }
+  .se-ann { top: calc(56px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 760px) { header .se-nav-name > span:last-child { display: none !important; } header .se-nav-name > span:first-child { font-size: 13px !important; } }
+/* a tablet with a long language (Russian, German, Malayalam…): below 900px the Find My Part button is the search icon only, so the bar never collides */
+@media (min-width: 761px) and (max-width: 900px) {
+  html body header [data-tour="fmp"] > button, html body header .scp-90837cfd { width: 36px !important; min-width: 0 !important; max-width: 36px !important; padding: 0 !important; justify-content: center !important; gap: 0 !important; }
+  html body header [data-tour="fmp"] > button > svg:last-child, html body header .se-fmp-t, html body header .scp-90837cfd .se-fmp-q { display: none !important; }
+}
