@@ -276,3 +276,12 @@ html[dir='rtl'] .ln-paper { transform-origin: 30% 100%; }
 @media (max-width: 760px) { .cx2 { padding: 12px 14px 14px; border-radius: 20px; } .cx2-main { grid-template-columns: 1fr; gap: 14px; } .cx2 .ct-swb { padding: 0 10px; font-size: 12px; gap: 5px; } .cx2 .ct-swb { flex: 1; justify-content: center; } .cx2 .ct-switch { flex: 1; } .cx2-qr .ct-qr { width: 150px; height: 150px; } .cx2-sys { min-height: 150px; } }
 html[data-theme="dark"] .cx2 { background: #2B2D31; color: #F2F3F5; } html[data-theme="dark"] .cx2 .ct-switch, html[data-theme="dark"] .cx2-x, html[data-theme="dark"] .cx2-val, html[data-theme="dark"] .cx2-note textarea, html[data-theme="dark"] .cx2-b { background: rgba(255,255,255,.07); color: #F2F3F5; }
 html[data-theme="dark"] .cx2 .ct-swb { color: #C6C9CD; } html[data-theme="dark"] .cx2 .ct-swb.on { background: rgba(255,255,255,.14); color: #fff; } html[data-theme="dark"] .cx2-p { color: #B7BBC0; } html[data-theme="dark"] .cx2-sys { background: #1F2124; }
+/* small phones (320px): only the active channel shows its name, the others are icons, so the tabs and the X always fit on one row */
+.cx2-h { display: block; overflow-wrap: anywhere; }
+.cx2 .ct-switch { min-width: 0; }
+@media (max-width: 560px) {
+  .cx2 .ct-switch { overflow: hidden; }
+  .cx2 .ct-swb { flex: 0 0 auto !important; padding: 0 11px !important; }
+  .cx2 .ct-swb:not(.on) { font-size: 0 !important; gap: 0 !important; padding: 0 12px !important; }
+  .cx2 .ct-swb.on { flex: 1 1 auto !important; min-width: 0; }
+}
