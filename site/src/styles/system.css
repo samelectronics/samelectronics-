@@ -1939,3 +1939,14 @@ footer .ft-mark::after { content: attr(data-t); position: absolute; left: 0; top
 .wf .wf-floor .wf-led::before { content: ''; position: absolute; top: -5px; left: -180px; width: 180px; height: 13px; background: radial-gradient(closest-side, rgba(255,255,236,.95), rgba(255,226,120,.45) 55%, rgba(255,214,90,0)); animation: wfLedRun 5.5s linear infinite; }
 @keyframes wfLedRun { to { left: 100%; } }
 @media (prefers-reduced-motion: reduce) { .wf .wf-floor .wf-led::before { animation: none; left: 40%; } }
+
+/* owner (doc 1, Shop): "for the bars that let you scroll by hand, stick to ONE colour and effect: some are really bold, some grey
+   by default, some turn yellow when touched, some stay grey; match the site's branding, not the default Windows theme".
+   One rule for every scroll bar on the site: slim, rounded, a graphite thumb (readable on both dark and light surfaces) that
+   turns brand yellow when you touch it. The earlier per-component variants are overridden here. */
+html *::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
+html *::-webkit-scrollbar-track { background: transparent !important; border-radius: 8px; }
+html *::-webkit-scrollbar-thumb { background: #6F7378 !important; border-radius: 8px !important; border: 2px solid transparent !important; background-clip: padding-box !important; transition: background .2s; }
+html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: #F7C032 !important; background-clip: padding-box !important; }
+html *::-webkit-scrollbar-corner { background: transparent !important; }
+@supports (-moz-appearance: none) { html * { scrollbar-width: thin !important; scrollbar-color: #6F7378 transparent !important; } }

@@ -16,6 +16,7 @@ import ScreenGrades from './ScreenGrades';
 import ProductCard from './ProductCard';
 import ProductView from './ProductView';
 import Customize, { type View } from './Customize';
+import SortMenu from './SortMenu';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
 import { isEmbed } from '@/lib/embed';
@@ -253,8 +254,8 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
               <span className="shop-n"><b>{fmt(res.length)}</b> {T('results')}{f.q ? <> {T('for')} “<b>{f.q}</b>”</> : null}</span>
               <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
-              <button type="button" className="sp-chip y" onClick={() => setCz(true)}>{T('Customize')}</button>
-              <label className="shop-sort"><span>{T('Sort')}</span><select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>{SORTS.map(([k, l]) => <option key={k} value={k}>{T(l)}</option>)}</select></label>
+              <button type="button" className="sp-chip y shop-cz2" onClick={() => setCz(true)}>{T('Customize')}</button>
+              <SortMenu value={f.sort} options={SORTS} onChange={(k) => set({ sort: k })} />
               <span className="shop-vw">
                 <button type="button" className={!view.list ? 'on' : ''} onClick={() => setView({ ...view, list: false })} aria-label={T('Grid')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" /></svg></button>
                 <button type="button" className={view.list ? 'on' : ''} onClick={() => setView({ ...view, list: true })} aria-label={T('List')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5" /><rect x="3" y="10" width="18" height="4" rx="1.5" /><rect x="3" y="16" width="18" height="4" rx="1.5" /></svg></button>

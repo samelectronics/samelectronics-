@@ -1953,3 +1953,19 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .pv-scan-f { position: absolute; width: min(60vw, 280px); aspect-ratio: 1; border-radius: 18px; box-shadow: 0 0 0 2px #F7C032, 0 0 24px rgba(247, 192, 50, .5); pointer-events: none; transform: translateY(-34px); }
 .pv-scan b { font: 600 15px Inter, sans-serif; max-width: 360px; }
 .pv-scan button { height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: #F7C032; color: #26282B; font: 700 14px Inter, sans-serif; cursor: pointer; }
+
+/* owner (doc 1, Shop): two Customize buttons ("one on top next to sort"): on a desktop the Customize-everything card above the
+   quick filters is the one; the toolbar copy only stays where that side column is folded away */
+@media (min-width: 1101px) { .shop-bar .shop-cz2 { display: none !important; } }
+
+/* the Sort menu in the site's own look (replaces the browser's select) */
+.shop-bar .shop-sort.sm-wrap { position: relative; display: inline-flex !important; align-items: center; gap: 6px; padding: 0 4px 0 12px !important; }
+.sm-k { font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #8A8E94; }
+.sm-btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px 0 4px; border: 0; background: transparent; color: #26282B; font: 600 14px Inter, sans-serif; cursor: pointer; }
+.sm-btn svg { color: #C99A1E; transition: transform .25s; } .sm-wrap.open .sm-btn svg { transform: rotate(180deg); }
+.sm-sheet { position: absolute; z-index: 60; top: calc(100% + 8px); inset-inline-end: 0; min-width: 232px; display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1.5px #F7C032, 0 26px 50px -18px rgba(38,40,43,.5), 0 0 28px -6px rgba(247,192,50,.45); animation: smIn .22s cubic-bezier(.2,.9,.3,1) both; transform-origin: top right; }
+@keyframes smIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
+.sm-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: #26282B; font: 500 14px Inter, sans-serif; text-align: start; cursor: pointer; }
+.sm-opt em { font-style: normal; }
+.sm-opt.hi { background: #FFF6D8; } .sm-opt.on { font-weight: 700; } .sm-opt svg { color: #C99A1E; flex: none; }
+@media (prefers-reduced-motion: reduce) { .sm-sheet { animation: none; } }
