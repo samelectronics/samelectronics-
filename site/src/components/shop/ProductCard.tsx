@@ -12,6 +12,7 @@ import { Stars, flyToCart, T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { GradeTag, MakerTag, DealTag, BestTag, NewTag } from './Tags';
 import { CompareIcon } from './Icons';
+import { reportThis } from './ShareSheets';
 
 export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock · request it', 'out'] : q < 4 ? ['Only ' + q + ' left (estimate)', 'low'] : q < 15 ? ['In stock (estimate)', 'ok'] : ['Plenty in stock (estimate)', 'ok']);
 
@@ -38,6 +39,10 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
         </button>
         <button type="button" className={'pc-ic' + (cmp ? ' on' : '')} onClick={() => store.cmp(p.id)} aria-pressed={cmp} title={T('Compare')} aria-label={T('Compare')}>
           <CompareIcon />
+        </button>
+        {/* owner (doc 1): a report button on any product or search result: a small flag that appears when you hover or focus the card (always there on a touch screen) */}
+        <button type="button" className="pc-ic pc-rep" onClick={(e) => { e.stopPropagation(); reportThis({ id: p.id, title: ptitle(p), price: aed(p.price, false), link: (typeof location !== 'undefined' ? location.origin : '') + '/shop?p=' + p.id }); }} title={T('Report a problem')} aria-label={T('Report a problem')}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
         </button>
       </div>
       <div className="pc-body">

@@ -2036,3 +2036,8 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
   .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 1360px) { .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* the Report flag on a card: tucked away until the card is hovered or focused; always visible where there is no hover (touch) */
+.pc-rep { opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
+.pc:hover .pc-rep, .pc:focus-within .pc-rep, .pc-rep:focus-visible { opacity: 1; transform: none; }
+@media (hover: none) { .pc-rep { opacity: 1; transform: none; } }
