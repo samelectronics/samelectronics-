@@ -2041,3 +2041,6 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 .pc-rep { opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
 .pc:hover .pc-rep, .pc:focus-within .pc-rep, .pc-rep:focus-visible { opacity: 1; transform: none; }
 @media (hover: none) { .pc-rep { opacity: 1; transform: none; } }
+/* E-mail and Website chat buttons are light, so their icons are graphite (WhatsApp and WeChat keep white on green) */
+.pv-ask-via .sp-btn.mail .ct-ic, .pv-ask-via .sp-btn.web .ct-ic { background-color: #26282B !important; width: 18px; height: 18px; }
+.pv-ask-via .sp-btn.mail, .pv-ask-via .sp-btn.web { display: inline-flex; align-items: center; gap: 8px; }

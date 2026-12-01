@@ -161,8 +161,8 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
                 <small className="pv-ask-k">{T('Or send just this part')}</small>
                 <span className="pv-ask-via">
                   {(['wa', 'wc'] as const).map((m) => <button key={m} type="button" className={'sp-btn ' + m} onClick={() => { setAsk(false); openContact(m, decodeURIComponent(wa.split('text=')[1] || '')); }}><i className={'ct-ic ' + m} aria-hidden="true" />{m === 'wa' ? 'WhatsApp' : 'WeChat'}</button>)}
-                  <a className="sp-btn mail" href={'mailto:' + (data()?.contact.email || 'samelectronics.uae@gmail.com') + '?subject=' + encodeURIComponent(T('Order request') + ': ' + p.title) + '&body=' + encodeURIComponent(decodeURIComponent(wa.split('text=')[1] || '').replace(/\*/g, ''))}>{T('E-mail')}</a>
-                  <button type="button" className="sp-btn web" onClick={() => { setAsk(false); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text: decodeURIComponent(wa.split('text=')[1] || '') } })); }}>{T('Website chat')}</button>
+                  <a className="sp-btn mail" href={'mailto:' + (data()?.contact.email || 'samelectronics.uae@gmail.com') + '?subject=' + encodeURIComponent(T('Order request') + ': ' + p.title) + '&body=' + encodeURIComponent(decodeURIComponent(wa.split('text=')[1] || '').replace(/\*/g, ''))}><i className="ct-ic mail" aria-hidden="true" />{T('E-mail')}</a>
+                  <button type="button" className="sp-btn web" onClick={() => { setAsk(false); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text: decodeURIComponent(wa.split('text=')[1] || '') } })); }}><i className="ct-ic web" aria-hidden="true" />{T('Website chat')}</button>
                 </span>
                 <button type="button" className="pv-ask-x" aria-label={T('Close')} onClick={() => setAsk(false)}>×</button>
               </div>
