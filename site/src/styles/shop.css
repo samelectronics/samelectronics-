@@ -2044,3 +2044,10 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 /* E-mail and Website chat buttons are light, so their icons are graphite (WhatsApp and WeChat keep white on green) */
 .pv-ask-via .sp-btn.mail .ct-ic, .pv-ask-via .sp-btn.web .ct-ic { background-color: #26282B !important; width: 18px; height: 18px; }
 .pv-ask-via .sp-btn.mail, .pv-ask-via .sp-btn.web { display: inline-flex; align-items: center; gap: 8px; }
+
+/* real model photos (back and front together) in the Add-a-device list and on the saved-device chips */
+.mdl-photo { display: block; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(38,40,43,.28)); }
+.dp-ph { display: grid; place-items: center; min-width: 64px; }
+.dp-modal .dp-ph .mdl-photo { height: 64px; width: auto; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.dp-modal .dp-it:hover .dp-ph .mdl-photo { transform: translateY(-3px) scale(1.06); }
+.sd-ph { display: inline-grid; place-items: center; width: 40px; height: 34px; } .sd-ph .mdl-photo { height: 34px; width: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
