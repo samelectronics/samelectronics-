@@ -2025,3 +2025,14 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 .shs-mail > small { flex: 1 1 100%; text-align: center; font: 600 12.5px Inter, sans-serif; color: #6B7076; margin-bottom: 2px; }
 .shs-more .shs-mail a { height: 40px; padding: 0 12px 0 10px; gap: 8px; }
 .shs-mail a b { font: 600 13px Inter, sans-serif; }
+
+/* the quick filters can be closed on a desktop so the products get the whole width; the choice is remembered */
+.shop-sidebtn { display: none !important; }
+@media (min-width: 1101px) {
+  .shop-bar .shop-sidebtn { display: inline-flex !important; align-items: center; gap: 8px; }
+  .shop-body.side-off { grid-template-columns: minmax(0, 1fr); }
+  .shop-body.side-off .shop-side { display: none; }
+  .shop-body.side-off .shop-bar .shop-cz2 { display: inline-flex !important; }
+  .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1360px) { .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

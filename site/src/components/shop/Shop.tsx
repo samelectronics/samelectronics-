@@ -131,6 +131,11 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   const res = useMemo(() => (ready ? apply(f, base) : []), [f, base, ready]);
   // owner (18 Nov night): a search, a filter, a tab or a category takes you straight to the results (smoothly, with the
   // sticky bar's height left free), so nobody waits on the header wondering if anything happened
+  // owner (doc 2): "should we add an option to close the quick filters as a side bar so the customer sees the products bigger and more
+  // comfortably?": yes, on a desktop. The choice is remembered on this device.
+  const [sideOff, setSideOff] = useState(false);
+  useEffect(() => { try { setSideOff(localStorage.getItem('se-shop-side') === 'off'); } catch { /* private mode */ } }, []);
+  const toggleSide = () => setSideOff((v) => { const n = !v; try { localStorage.setItem('se-shop-side', n ? 'off' : 'on'); } catch { /* */ } return n; });
   const armed = useRef(false);
   useEffect(() => { if (!ready) return; const t = window.setTimeout(() => { armed.current = true; }, 800); return () => window.clearTimeout(t); }, [ready]);
   useEffect(() => {
@@ -227,7 +232,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
         <Banners onDeals={() => setScope('deals')} onCat={(c) => set({ cats: [c] })} onGo={() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           ctx={scope !== 'all' ? { kind: scope as 'deals' | 'new' | 'limited', items: res } : f.cats.length === 1 ? { kind: 'cat', id: f.cats[0], items: res } : f.brands.length === 1 ? { kind: 'brand', id: f.brands[0], items: res } : null} />
 
-        <div className="shop-body">
+        <div className={'shop-body' + (sideOff ? ' side-off' : '')}>
           {/* quick filters on the left; the full panel is one tap away */}
           <aside className={'shop-side' + (side ? ' open' : '')} aria-label={T('Filters')}>
             <div className="shop-side-in">
@@ -255,6 +260,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
               <span className="shop-n"><b>{fmt(res.length)}</b> {T('results')}{f.q ? <> {T('for')} “<b>{f.q}</b>”</> : null}</span>
               <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
+              <button type="button" className="sp-chip shop-sidebtn" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
               <button type="button" className="sp-chip y shop-cz2" onClick={() => setCz(true)}>{T('Customize')}</button>
               <SortMenu value={f.sort} options={SORTS} onChange={(k) => set({ sort: k })} />
               <span className="shop-vw">
