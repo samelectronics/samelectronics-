@@ -1950,3 +1950,7 @@ html *::-webkit-scrollbar-thumb { background: #6F7378 !important; border-radius:
 html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: #F7C032 !important; background-clip: padding-box !important; }
 html *::-webkit-scrollbar-corner { background: transparent !important; }
 @supports (-moz-appearance: none) { html * { scrollbar-width: thin !important; scrollbar-color: #6F7378 transparent !important; } }
+
+/* tablet bar (761–900px): the Find My Part label was spilling out of its 36px icon button because a later, more specific rule showed
+   it again. The label is hidden here with a rule that outranks it, so a long language never collides with the status pill. */
+@media (min-width: 761px) and (max-width: 900px) { html body header button.scp-90837cfd .se-fmp-t, html body header button.scp-90837cfd .se-fmp-q { display: none !important; } }
