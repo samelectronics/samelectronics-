@@ -1,6 +1,7 @@
 // Converted from design/project/Sam Electronics Home v3.dc.html (12 Oct 2026); maintained by hand since.
 // Home v3 section "Hero". Renders against the home page's values (`v`, from HomeV3's logic class).
 'use client';
+import HeroEnergy from '../HeroEnergy';
 import PalletDrop from '../PalletDrop';
 import React from 'react';
 import { type Vals, cssToObj, cx, s, t } from '@/dc/runtime';
@@ -196,195 +197,8 @@ export default function Hero({ v }: { v: Vals }) {
             {/* owner (28 Oct, lag): the glow is a soft wide copy of each pulse, not a drop-shadow filter (a filter over the whole
                 board was re-rendered every frame and was most of the hero's cost) */}
             {/* R9 (owner): a quicker, brighter pulse with a soft glow that fades out (two wide faint copies), no hard outline */}
-            <g clipPath="url(#seDarkSide)" stroke="#F7C032" strokeWidth="18" strokeDasharray="46 954" strokeLinecap="round" opacity=".14">
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                strokeWidth="3"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
-            <g clipPath="url(#seDarkSide)" stroke="#F7C032" strokeWidth="9" strokeDasharray="46 954" strokeLinecap="round" opacity=".36">
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                strokeWidth="3"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
-            <g clipPath="url(#seDarkSide)" stroke="#F7C032" strokeWidth="3.5" strokeDasharray="46 954">
-              {'\n          '}
-              <path pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                strokeWidth="3"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
             {'\n        '}
-            <g clipPath="url(#seDarkSide)" stroke="#FFF6DA" strokeWidth="1.4" strokeDasharray="46 954">
-              {'\n          '}
-              <path pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
             {'\n        '}
-            <g stroke="rgba(61,62,63,.6)" strokeWidth="3" strokeDasharray="70 930">
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M1440 120 H1340 L1300 160 H1236"
-                style={{ animation: 'sePulse 2.9s .2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1440 170 H1406 L1392 184" style={{ animation: 'sePulse 3.4s 1s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1440 400 H1416 L1400 416 V470" style={{ animation: 'sePulse 4.4s 1.8s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1030 806 L1014 822 V860" style={{ animation: 'sePulseRev 3.1s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1300 812 L1314 826 V860" style={{ animation: 'sePulseRev 2.6s .7s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M1020 0 V98 L1048 126 H1240"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.9s 2.4s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
             {'\n        '}
             <g clipPath="url(#seDarkSide)" fill="#F7C032" stroke="rgba(247,192,50,.3)" strokeWidth="6">
               {'\n          '}
@@ -424,6 +238,7 @@ export default function Hero({ v }: { v: Vals }) {
             </g>
             {'\n      '}
           </svg>
+            <HeroEnergy />
           {'\n\n      '}
           {/* R6 Part D: the device group (shadows, light, iPad, phone). In Arabic it changes side as one block and keeps its composition */}
           <div data-hero-group="" style={{ position: 'absolute', inset: '0' }}>
