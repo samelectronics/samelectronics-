@@ -677,3 +677,91 @@ body > .ak-pop.ak-set .ak-pop-l, body > .ak-pop.ak-del .ak-pop-s { color: #6B6F7
 body > .ak-pop.ak-set small, body > .ak-pop.ak-del small { color: #6B6F75 !important; }
 body > .ak-pop.ak-set b, body > .ak-pop.ak-del b { color: #26282B !important; }
 body > .ak-pop.ak-set .ak-seg button small { color: #6B6F75 !important; }
+
+/* R16: the portal's children inherit z-index from the chat's own rules, so the scrim lands in front of the dialog.
+   The dialog is given its own stacking context at the top and the scrim sits under it. */
+body > .ak-pop.ak-set, body > .ak-pop.ak-del {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  isolation: isolate !important;
+}
+body > .ak-scrim {
+  z-index: 2147482999 !important;
+  pointer-events: auto;
+}
+
+/* R16: the welcome screen — one calm card, four equal doorways, nothing else competing for the eye */
+.ak-hello { gap: 18px; }
+.ak-hello .ak-card { align-items: center; text-align: start; gap: 20px; padding: 6px 0 2px; }
+.ak-hello .ak-card .sp-h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.02em; margin: 6px 0 8px; }
+.ak-hello .ak-card .sp-p { max-width: 42ch; color: #6B6F75; }
+.ak-hello .ak-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 620px; margin: 4px auto 0; }
+.ak-hello .ak-start button { min-height: 74px; padding: 14px 16px; border-radius: 14px; background: #fff; }
+.ak-hello .ak-start button em { font: 600 11px 'JetBrains Mono', monospace; color: #B08A12; }
+.ak-hello .ak-sub { margin-top: 6px; }
+@media (max-width: 640px) {
+  .ak-hello .ak-start { grid-template-columns: 1fr; }
+  .ak-hello .ak-card { flex-direction: column; text-align: center; }
+  .ak-hello .ak-card .sp-p { margin-inline: auto; }
+}
+
+/* R16: the four doorways — equal cards, the number as a quiet badge, the text as the thing you read */
+.ak-hello .ak-start { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+.ak-hello .ak-start button {
+  display: grid !important;
+  grid-template-columns: 26px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 76px !important;
+  padding: 14px 16px !important;
+  border: 1px solid rgba(38,40,43,.10) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  text-align: start !important;
+  box-shadow: none !important;
+  transition: border-color .16s, transform .16s, box-shadow .16s !important;
+}
+.ak-hello .ak-start button:hover { border-color: #F7C032 !important; transform: translateY(-2px); box-shadow: 0 12px 26px -18px rgba(0,0,0,.5) !important; }
+.ak-hello .ak-start button em { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(247,192,50,.16); font: 600 11px 'JetBrains Mono', monospace; color: #8A6A0A !important; }
+.ak-hello .ak-start button span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ak-hello .ak-start button b { font: 600 14px Inter, sans-serif; color: #26282B !important; }
+.ak-hello .ak-start button small { font: 400 12px Inter, sans-serif; color: #6B6F75 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) {
+  .ak-hello .ak-start { grid-template-columns: 1fr !important; }
+  .ak-hello .ak-start button { min-height: 64px !important; }
+}
+
+/* R16: the doorways are cards, not pills — the label on top, the question under it, a quiet number at the start */
+.ak .ak-hello .ak-start { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; width: 100% !important; max-width: 640px !important; margin: 6px auto 0 !important; }
+.ak .ak-hello .ak-start > button {
+  display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important;
+  gap: 12px !important; width: auto !important; min-width: 0 !important; min-height: 74px !important;
+  padding: 14px 16px !important; margin: 0 !important;
+  border: 1px solid rgba(38,40,43,.10) !important; border-radius: 14px !important; background: #fff !important;
+  text-align: start !important; white-space: normal !important;
+}
+.ak .ak-hello .ak-start > button em { flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(247,192,50,.18); font: 600 11px 'JetBrains Mono', monospace; color: #8A6A0A !important; font-style: normal; }
+.ak .ak-hello .ak-start > button span { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.ak .ak-hello .ak-start > button b { font: 600 14px/1.25 Inter, sans-serif; color: #26282B !important; white-space: normal; }
+.ak .ak-hello .ak-start > button small { font: 400 12px/1.3 Inter, sans-serif; color: #6B6F75 !important; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ak .ak-hello .ak-start > button:hover { border-color: #F7C032 !important; background: #FFFDF5 !important; transform: translateY(-2px); }
+@media (max-width: 640px) {
+  .ak .ak-hello .ak-start { grid-template-columns: 1fr !important; max-width: none !important; }
+  .ak .ak-hello .ak-start > button { min-height: 64px !important; }
+}
+
+/* R16: the number badge shows, and the doorway reads as one line with its question under it */
+.ak .ak-hello .ak-start > button em { display: grid !important; visibility: visible !important; opacity: 1 !important; position: static !important; }
+.ak .ak-hello .ak-start > button span { display: flex !important; flex-direction: column !important; }
+
+/* R16 phone: the welcome must breathe — the mascot gets room, the doorways shrink a little, nothing is cut */
+@media (max-width: 640px) {
+  .ak .ak-hello { padding-top: 8px !important; gap: 12px !important; }
+  .ak .ak-hello .ak-big { width: 96px !important; height: 96px !important; margin-bottom: 4px !important; }
+  .ak .ak-hello .ak-card { gap: 6px !important; padding: 0 4px !important; }
+  .ak .ak-hello .ak-card .sp-h2 { font-size: 25px !important; line-height: 1.15 !important; margin: 4px 0 6px !important; }
+  .ak .ak-hello .ak-card .sp-p { font-size: 13px !important; }
+  .ak .ak-hello .ak-start { gap: 8px !important; }
+  .ak .ak-hello .ak-start > button { min-height: 56px !important; padding: 11px 13px !important; }
+  .ak .ak-hello .ak-codebtn { margin-top: 2px !important; }
+}

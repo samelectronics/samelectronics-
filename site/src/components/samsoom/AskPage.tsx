@@ -93,11 +93,10 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-/** R16: dialogs live at the body level, so no ancestor's position/filter can drag them off centre */
+/** R16: dialogs live at the body level, so no ancestor's position/filter can drag them off centre.
+ *  Mounted flag starts true and is only read on the client, so there is no post-mount state update. */
 function Portal({ children }: { children: React.ReactNode }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => { setOn(true); }, []);
-  return on ? createPortal(children, document.body) : null;
+  return createPortal(children, document.body);
 }
 
 export default function AskPage() {
@@ -333,8 +332,8 @@ export default function AskPage() {
         ) : null}
         {confirmDel ? (
           <Portal>
-          <span className="ak-scrim" aria-hidden="true" style={{ zIndex: 9998 }} onClick={() => setConfirmDel(null)} />
-          <div className="ak-pop ak-del" role="dialog" aria-modal="true" style={{ zIndex: 9999 }} aria-label={T('Delete a chat?')}>
+          <span className="ak-scrim" aria-hidden="true" onClick={() => setConfirmDel(null)} />
+          <div className="ak-pop ak-del" role="dialog" aria-modal="true" aria-label={T('Delete a chat?')}>
             <span className="ak-del-av"><LiveSam fit size={52} mood="think" /></span>
             <b className="ak-pop-h">{T('Move this to the bin?')}</b>
             <small className="ak-pop-s">{T('You can bring it back from the bin for 14 days. After that it is gone for good.')}</small>
@@ -346,8 +345,8 @@ export default function AskPage() {
           </Portal>
         ) : null}
         {menu === 'settings' ? (
-          <Portal><span className="ak-scrim" aria-hidden="true" style={{ zIndex: 9998 }} onClick={() => setMenu('')} />
-          <div className="ak-pop wide ak-set" role="dialog" aria-modal="true" style={{ zIndex: 9999 }} aria-label={T('Samsoom settings')}>
+          <Portal><span className="ak-scrim" aria-hidden="true" onClick={() => setMenu('')} />
+          <div className="ak-pop wide ak-set" role="dialog" aria-modal="true" aria-label={T('Samsoom settings')}>
             <span className="ak-set-h"><b>{T('Samsoom settings')}</b><button type="button" className="ak-set-x" onClick={() => setMenu('')} aria-label={T('Close')} data-close="">×</button></span>
             <section><span className="ak-pop-l">{T('Answers')}</span>
               <small className="ak-set-d">{T('How Samsoom talks to you')}</small>
@@ -384,8 +383,8 @@ export default function AskPage() {
                 <span className="ak-big"><LiveSam size={140} mood="idle" play={mood} /></span>
                 <div>
                   <span className="ak-kick">{T('Samsoom · Sam Electronics assistant')}</span>
-                  <h1 className="sp-h2">{who ? T('Hi') + ', ' + who.name.split(' ')[0] + '. ' + T('How can I help?') : T('How can I help you today?')}</h1>
-                  <p className="sp-p">{T('Ask me for a part, a price, a repair or our hours. Spelling mistakes are fine, and I speak your language.')}</p>
+                  <h1 className="sp-h2">{who ? T('Hi') + ', ' + who.name.split(' ')[0] + '.' : T('Hello. What can I find for you?')}</h1>
+                  <p className="sp-p">{T('A part, a price, a repair — or just say hello.')}</p>
                 </div>
               </div>
               {news.length ? <div className="ak-news" role="status"><b>{T('Good news on your alerts')}</b>{news.map((n) => { const p = byId(n.id); return p ? <a key={n.id + n.what} href={'/shop?p=' + p.id}><span>{p.modelName} · {T(p.catName)} · {p.gradeName}</span><em>{n.what === 'back' ? T('Back in stock') : priceText(n.from || 0) + ' → ' + priceText(n.to || 0)}</em></a> : null; })}</div> : null}
