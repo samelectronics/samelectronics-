@@ -1862,3 +1862,23 @@ html *::-webkit-scrollbar-corner { background: transparent !important; }
 .se-led[data-s="closed"]::after, .se-led[data-s="out"]::after { animation-delay: 2.1s; }
 @keyframes seLedWave { 0% { opacity: .85; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.7); } }
 @media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none !important; opacity: 0; } }
+
+/* owner (Nov, doc 4): the "i" card looked cheap and was hard to read; Samsoom did not move or emote; "Read more" looked odd.
+   Now: Samsoom flies gently in his circle (he is never still) beside a clear title; the note is larger graphite text; the detail rows
+   are tidy label/value pairs; "Read more" is a proper small button with an arrow. */
+.se-itp { display: grid !important; grid-template-columns: 52px 1fr; column-gap: 12px; row-gap: 6px; align-items: center; padding: 14px 16px 14px !important; border-radius: 18px !important; box-shadow: 0 0 0 1px rgba(38,40,43,.06), 0 26px 50px -18px rgba(20,22,26,.5), 0 6px 14px -6px rgba(20,22,26,.18); }
+.se-itp .se-itp-sam { grid-row: 1; grid-column: 1; width: 52px !important; height: 52px !important; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(38,40,43,.12), 0 6px 14px -4px rgba(247,192,50,.65); }
+.se-itp .se-itp-sam > span { animation: itpFly 3.6s ease-in-out infinite; }
+@keyframes itpFly { 0%, 100% { transform: translateY(1.5px) rotate(-2deg); } 35% { transform: translateY(-2.5px) rotate(2.5deg); } 70% { transform: translateY(0) rotate(-1deg); } }
+.se-itp .se-itp-h { grid-row: 1; grid-column: 2; font: 700 16px/1.25 'Space Grotesk', sans-serif; color: #26282B; }
+.se-itp .se-itp-b { grid-column: 1 / -1; font: 400 14px/1.55 Inter, sans-serif; color: #3A3D42; margin-top: 2px; }
+.se-itp .se-itp-r { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 4px 0 0; padding: 10px 12px; border-radius: 12px; background: #F4F5F7; }
+.se-itp .se-itp-r dt { font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #6B6F75; padding-top: 3px; }
+.se-itp .se-itp-r dd { margin: 0; font: 500 13.5px/1.45 Inter, sans-serif; color: #26282B; }
+.se-itp .se-itp-m { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; margin-top: 6px; border: 0 !important; border-radius: 10px; background: #F4F5F7; color: #26282B !important; font: 650 13px Inter, sans-serif; box-shadow: inset 0 0 0 1px rgba(38,40,43,.14); transition: background .18s, box-shadow .18s; }
+.se-itp .se-itp-m:hover { background: #FFF4D1; box-shadow: inset 0 0 0 1.5px #F7C032; }
+.se-itp .se-itp-m svg { transition: transform .18s; } .se-itp .se-itp-m:hover svg { transform: translateX(3px); }
+html[data-theme="dark"] .se-itp .se-itp-h { color: #F7C032; } html[data-theme="dark"] .se-itp .se-itp-b { color: #D8DADD; }
+html[data-theme="dark"] .se-itp .se-itp-r { background: rgba(255,255,255,.06); } html[data-theme="dark"] .se-itp .se-itp-r dd { color: #F2F3F5; }
+html[data-theme="dark"] .se-itp .se-itp-m { background: rgba(255,255,255,.07); color: #F2F3F5 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+@media (prefers-reduced-motion: reduce) { .se-itp .se-itp-sam > span { animation: none; } }

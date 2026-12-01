@@ -56,13 +56,11 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
       </button>
       {at && typeof document !== 'undefined' ? createPortal(
         <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" style={{ left: at.left, top: at.top, width: at.w, ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
-          <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={40} pose="happy" /></span>
-          <span className="se-itp-tx">
-            {title ? <b>{T(title)}</b> : null}
-            <span>{T(body)}</span>
-            {rows && rows.length ? <dl>{rows.map(([a, v]) => <React.Fragment key={a}><dt>{T(a)}</dt><dd>{T(v)}</dd></React.Fragment>)}</dl> : null}
-            {href ? <a href={href} onClick={() => setAt(null)}>{T('Read more')} →</a> : null}
-          </span>
+          <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={52} mood="idle" play="happy" /></span>
+          {title ? <b className="se-itp-h">{T(title)}</b> : null}
+          <span className="se-itp-b">{T(body)}</span>
+          {rows && rows.length ? <dl className="se-itp-r">{rows.map(([a, v]) => <React.Fragment key={a}><dt>{T(a)}</dt><dd>{T(v)}</dd></React.Fragment>)}</dl> : null}
+          {href ? <a className="se-itp-m" href={href} onClick={() => setAt(null)}>{T('Read more')}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a> : null}
         </div>, document.body) : null}
     </>
   );
