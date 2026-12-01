@@ -187,8 +187,8 @@ const pick = (() => { // a steel opening pick on a graphite grip: thin polished 
   const steel = new THREE.MeshStandardMaterial({ color: 0xc4c8ce, metalness: 1, roughness: 0.22 });
   const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: true, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2 }), steel); blade.rotation.x = -PI / 2; blade.position.y = 0.0015; g.add(blade);
   const grip = new THREE.MeshPhysicalMaterial({ color: 0x1f2124, roughness: 0.48, clearcoat: 0.3 });
-  const hnd = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.016, 0.3, 32), grip); hnd.rotation.z = PI / 2; hnd.position.set(0.39, 0.022, 0); g.add(hnd);
-  for (let k = 0; k < 9; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.0195 - k * 0.0003, 0.0026, 8, 28), grip); r.rotation.y = PI / 2; r.position.set(0.3 + k * 0.022, 0.022, 0); g.add(r); }
+  const hnd = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.016, 0.16, 32), grip); hnd.rotation.z = PI / 2; hnd.position.set(0.335, 0.022, 0); g.add(hnd);
+  for (let k = 0; k < 6; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.0195 - k * 0.0003, 0.0026, 8, 28), grip); r.rotation.y = PI / 2; r.position.set(0.285 + k * 0.022, 0.022, 0); g.add(r); }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0205, 0.0045, 12, 36), new THREE.MeshPhysicalMaterial({ color: 0xF7C032, roughness: 0.3, clearcoat: 0.7 })); ring.rotation.y = PI / 2; ring.position.set(0.255, 0.022, 0); g.add(ring);
   const fer = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.05, 28), steel); fer.rotation.z = PI / 2; fer.position.set(0.225, 0.022, 0); g.add(fer);
   g.position.set(-0.05, Hh + 0.004, Wd / 2 - 0.02); g.rotation.y = deg(-95); g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; })();
