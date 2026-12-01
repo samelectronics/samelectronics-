@@ -485,7 +485,7 @@ html[data-theme="dark"] .ak { --ak-bg: #2A2C2F; --ak-side: #222426; --ak-in: #34
 .ak-hello .ak-start button:hover { border-color: #F7C032 !important; background: rgba(247,192,50,.08) !important; }
 /* settings */
 /* R16: the settings dialog is centred on screen, with its own scrim (the old rules below still dress its inside) */
-.ak-pop.ak-set { position: fixed !important; inset: 50vh auto auto 50vw !important; margin: 0 !important; translate: none !important; transform: translate(-50%, -50%) !important; animation: akFade .18s ease both !important; width: min(560px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; box-sizing: border-box !important; max-height: min(84vh, 760px) !important; z-index: 41 !important; }
+.ak-pop.ak-set { position: fixed !important; inset: 50% auto auto 50% !important; margin: 0 !important; translate: none !important; transform: translate(-50%, -50%) !important; animation: akFade .18s ease both !important; width: min(560px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; box-sizing: border-box !important; max-height: min(84vh, 760px) !important; z-index: 41 !important; }
 .ak-set-h { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px; background: inherit; border-bottom: 1px solid rgba(var(--ak-l),calc(.06 * var(--ak-k))); }
 .ak-set-h b { font: 700 16px 'Space Grotesk', sans-serif; color: var(--ak-ink); }
 .ak-set-x { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(var(--ak-l),calc(.06 * var(--ak-k))); color: var(--ak-ink); font-size: 18px; line-height: 1; cursor: pointer; }
@@ -563,7 +563,7 @@ html[data-theme="dark"] .ak .ak-pr, html[data-theme="dark"] .ak .ak-go { color: 
 .ak-range input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #F7C032; }
 
 /* the "are you sure" dialog: Samsoom asks, the two answers are equal in size */
-.ak-pop.ak-del { position: fixed; margin: 0; inset: 50vh auto auto 50vw; translate: none; transform: translate(-50%, -50%); animation: akFade .18s ease both; width: min(420px, calc(100vw - 32px)); padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border-radius: 18px; }
+.ak-pop.ak-del { position: fixed; margin: 0; inset: 50% auto auto 50%; translate: none; transform: translate(-50%, -50%); animation: akFade .18s ease both; width: min(420px, calc(100vw - 32px)); padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border-radius: 18px; }
 .ak-del-av { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 2px; border-radius: 50%; background: rgba(247,192,50,.14); }
 .ak-del .ak-set-a { width: 100%; margin-top: 10px; }
 .ak-del .ak-set-b { flex: 1; height: 40px; }
@@ -624,3 +624,56 @@ html[data-theme='dark'] .ak-human svg { color: #26282B; }
   .ak-pop.ak-set, .ak-pop.ak-del { width: calc(100vw - 20px) !important; left: 50% !important; }
   .ak-pop.ak-set { max-height: 86vh !important; }
 }
+
+/* R16: the portal keeps the dialogs at the body level; the chat's own stacking context must not sit above them */
+body > .ak-pop { z-index: 9999 !important; }
+body > .ak-scrim { z-index: 9998 !important; }
+
+/* R16: the two dialogs are portalled to <body>; every inherited edge is reset so nothing can pull them sideways */
+body > .ak-pop.ak-set, body > .ak-pop.ak-del {
+  position: fixed !important;
+  top: 50% !important; left: 50% !important;
+  right: auto !important; bottom: auto !important;
+  inset-inline-start: auto !important; inset-inline-end: auto !important;
+  margin: 0 !important;
+  translate: none !important;
+  transform: translate(-50%, -50%) !important;
+}
+body > .ak-pop.ak-set { width: min(560px, calc(100vw - 32px)) !important; max-height: min(84vh, 760px) !important; }
+body > .ak-pop.ak-del { width: min(420px, calc(100vw - 32px)) !important; }
+@media (max-width: 620px) {
+  body > .ak-pop.ak-set, body > .ak-pop.ak-del { width: calc(100vw - 20px) !important; left: 50% !important; }
+}
+
+/* R16: the dialogs are portalled out of the chat, and the chat's own `ak` rules still reach them.
+   This block is the last word: longhand edges, a real translate, and a viewport-based offset. */
+body > .ak-pop.ak-set, body > .ak-pop.ak-del {
+  position: fixed !important;
+  inset: 50% auto auto 50% !important;
+  margin: 0 !important;
+  translate: none !important;
+  transform: translate(-50%, -50%) !important;
+  animation: none !important;
+}
+
+/* R16: inside the portal the dialog lost the chat's inherited colours; give it the card, the shadow and an opaque background back */
+body > .ak-pop.ak-set, body > .ak-pop.ak-del {
+  background-color: #fff !important;
+  background-image: none !important;
+  border: 1px solid rgba(38, 40, 43, .10) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 30px 80px -40px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.04) !important;
+  color: var(--ak-ink, #26282B) !important;
+  opacity: 1 !important;
+  font-family: Inter, sans-serif;
+}
+body > .ak-pop.ak-del { padding: 22px !important; }
+body > .ak-scrim { background: rgba(26,27,29,.42) !important; opacity: 1 !important; }
+
+/* R16: the dialogs are portalled out of the chat, so the chat's `ak` root no longer tints them — restore the ink */
+body > .ak-pop.ak-set, body > .ak-pop.ak-del { --ak-ink: #26282B; --ak-mut: #6B6F75; --ak-card: #fff; --ak-l: 38, 40, 43; --ak-k: 1; background: #fff !important; opacity: 1 !important; }
+body > .ak-pop.ak-set *, body > .ak-pop.ak-del * { color: inherit; }
+body > .ak-pop.ak-set .ak-pop-l, body > .ak-pop.ak-del .ak-pop-s { color: #6B6F75 !important; }
+body > .ak-pop.ak-set small, body > .ak-pop.ak-del small { color: #6B6F75 !important; }
+body > .ak-pop.ak-set b, body > .ak-pop.ak-del b { color: #26282B !important; }
+body > .ak-pop.ak-set .ak-seg button small { color: #6B6F75 !important; }

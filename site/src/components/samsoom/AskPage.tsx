@@ -6,6 +6,7 @@
 // Every answer can be copied, rated and followed up with one tap; a person is always one tap away (WhatsApp, WeChat).
 import '@/styles/ask.css';
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { search, data, byId, type Product, priceText } from '@/lib/catalog';
 import { emoteFor } from './brain';
 import { think, unknown, readPhoto, lookup } from './brain2';
@@ -90,6 +91,13 @@ function Rich({ text }: { text: string }) {
       })}
     </div>
   );
+}
+
+/** R16: dialogs live at the body level, so no ancestor's position/filter can drag them off centre */
+function Portal({ children }: { children: React.ReactNode }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { setOn(true); }, []);
+  return on ? createPortal(children, document.body) : null;
 }
 
 export default function AskPage() {
@@ -324,7 +332,9 @@ export default function AskPage() {
           </div>
         ) : null}
         {confirmDel ? (
-          <div className="ak-pop ak-del" role="dialog" aria-modal="true" aria-label={T('Delete a chat?')}>
+          <Portal>
+          <span className="ak-scrim" aria-hidden="true" style={{ zIndex: 9998 }} onClick={() => setConfirmDel(null)} />
+          <div className="ak-pop ak-del" role="dialog" aria-modal="true" style={{ zIndex: 9999 }} aria-label={T('Delete a chat?')}>
             <span className="ak-del-av"><LiveSam fit size={52} mood="think" /></span>
             <b className="ak-pop-h">{T('Move this to the bin?')}</b>
             <small className="ak-pop-s">{T('You can bring it back from the bin for 14 days. After that it is gone for good.')}</small>
@@ -333,10 +343,11 @@ export default function AskPage() {
               <button type="button" className="ak-set-b y" onClick={() => toBin(confirmDel.what === 'all' ? chats.map((c) => c.id) : [confirmDel.what])}>{T('Yes, move it to the bin')}</button>
             </span>
           </div>
+          </Portal>
         ) : null}
         {menu === 'settings' ? (
-          <><span className="ak-scrim" aria-hidden="true" onClick={() => setMenu('')} />
-          <div className="ak-pop wide ak-set" role="dialog" aria-modal="true" aria-label={T('Samsoom settings')}>
+          <Portal><span className="ak-scrim" aria-hidden="true" style={{ zIndex: 9998 }} onClick={() => setMenu('')} />
+          <div className="ak-pop wide ak-set" role="dialog" aria-modal="true" style={{ zIndex: 9999 }} aria-label={T('Samsoom settings')}>
             <span className="ak-set-h"><b>{T('Samsoom settings')}</b><button type="button" className="ak-set-x" onClick={() => setMenu('')} aria-label={T('Close')} data-close="">×</button></span>
             <section><span className="ak-pop-l">{T('Answers')}</span>
               <small className="ak-set-d">{T('How Samsoom talks to you')}</small>
@@ -364,7 +375,7 @@ export default function AskPage() {
                 <button type="button" className="ak-pop-del" disabled={!chats.length} onClick={() => setConfirmDel({ what: 'all' })}>{T('Move all chats to the bin')}</button>
               </span>
             </section>
-          </div></>
+          </div></Portal>
         ) : null}
         <div className="ak-msgs" ref={box}>
           {!msgs.length ? (
