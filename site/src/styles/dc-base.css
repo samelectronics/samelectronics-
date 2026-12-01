@@ -1238,3 +1238,13 @@ html body .st-veil-lang .st-l2-bubble::after { background: linear-gradient(165de
 @keyframes stBubShine { to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { html body .st-veil-lang .st-l2-bubble, html body .st-veil-lang .st-l2-bubble::before { animation: none !important; } }
 @media (max-width: 380px) { .sc2-bacts { flex-wrap: wrap; } .sc2-bacts .st-btn { flex: 1 1 28% !important; min-width: 0 !important; padding: 0 6px !important; font-size: 12px !important; overflow-wrap: anywhere; line-height: 1.1; height: auto !important; min-height: 36px; } }
+
+/* owner (Nov, doc 1, What we offer, the three boxes): "the frame given to each scene: nothing may go outside it or touch anything outside; the cartons drop in
+   from outside the frame; the background is not a real studio; the three subjects are not placed alike". Each scene is now exactly the frame (clipped to its
+   rounded corners), the subjects sit on the same centre line with a soft contact shadow on a lit studio floor that fades into shade. */
+.wwo-boxes [data-w='Rscene'], .wwo-boxes [data-w='Wscene'], .wwo-boxes [data-w='Gscene'] { width: 760px !important; height: 528px !important; margin: 28px -24px 0 !important; overflow: hidden !important; border-radius: 36px !important; isolation: isolate; flex: none; }
+.wwo-boxes [data-w='Rscene']::after, .wwo-boxes [data-w='Wscene']::after, .wwo-boxes [data-w='Gscene']::after { content: '' !important; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: -1; pointer-events: none; }
+.wwo-boxes [data-w='Rscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(0,0,0,.5), rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(0,0,0,.4)); }
+.wwo-boxes [data-w='Wscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(120,70,0,.4), rgba(120,70,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(120,80,0,.28)); }
+.wwo-boxes [data-w='Gscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(38,40,43,.28), rgba(38,40,43,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(38,40,43,.12)); }
+.wwo-boxes [data-w='Rscene'] > *, .wwo-boxes [data-w='Wscene'] > *, .wwo-boxes [data-w='Gscene'] > * { max-width: none; }
