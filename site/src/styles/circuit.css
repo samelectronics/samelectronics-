@@ -682,3 +682,22 @@ html body .cx-card .cr-micro { font-size: 1.05cqw; }
 .mc .k-circle svg.cx-trace circle { fill: #F7C032; stroke: #A06A08; filter: drop-shadow(0 0 3px rgba(201,138,18,.6)); }
 .mc .k-grid svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #FFE7A3; }
 .mc .k-circle svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #F2B53A; }
+
+/* owner (doc 1, Sam Charge): "the logo must be dug into the card, the same on all three, not a flat sticker on one and
+   missing on the others". One rule for every tier: a round well cut into the card (inner shadow, a bright lip where the
+   light catches the edge) with the real logo set into it. Only the tone follows the card's material. */
+.mc .cx-card.k-circuit .cx-logo, .mc .cx-card.k-grid .cx-logo, .mc .cx-card.k-circle .cx-logo {
+  display: block !important; position: absolute !important; z-index: 4 !important; inset: auto 20px 16px auto !important; left: auto !important; top: auto !important; transform: none !important;
+  width: 46px !important; height: 46px !important; padding: 3px !important; box-sizing: content-box !important; border-radius: 50% !important; object-fit: cover; opacity: 1 !important; mix-blend-mode: normal !important; margin: 0 !important;
+  background: radial-gradient(circle at 50% 30%, #0A0B0C 0%, #141517 55%, #24262A 100%) !important;
+  filter: grayscale(1) brightness(.4) contrast(1.5) !important;
+  box-shadow: inset 0 3px 5px rgba(0,0,0,.95), inset 0 -1px 2px rgba(255,255,255,.12), 0 -1px 1px rgba(0,0,0,.75), 0 1.5px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(0,0,0,.55) !important; }
+.mc .cx-card .bot { padding-inline-end: 62px !important; gap: 14px; }
+.mc .cx-card .bot .no { white-space: nowrap !important; letter-spacing: .05em !important; font-size: 10px !important; }
+.mc .cx-card .bot > span:first-child b { font-size: 13.5px !important; white-space: nowrap; }
+.mc .cx-card .bot > span:first-child { min-width: 0; }
+.mc .cx-card.k-circle .cx-logo {
+  background: radial-gradient(circle at 50% 30%, #B9BCC0 0%, #D3D5D8 55%, #E8EAEC 100%) !important;
+  filter: grayscale(1) brightness(.55) contrast(1.45) !important;
+  box-shadow: inset 0 3px 5px rgba(60,62,66,.75), inset 0 -1px 2px rgba(255,255,255,.9), 0 -1px 1px rgba(60,62,66,.45), 0 1.5px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(60,62,66,.3) !important; }
+html[dir='rtl'] .mc .cx-card.k-circuit .cx-logo, html[dir='rtl'] .mc .cx-card.k-grid .cx-logo, html[dir='rtl'] .mc .cx-card.k-circle .cx-logo { inset: auto auto 16px 20px !important; }
