@@ -264,3 +264,9 @@ html[data-theme="dark"] .se-toast { background: #2E3034; color: #fff; }
 /* the shop's sticky search: slimmer, with breathing room, buttons the same height as the search */
 .shop-dock .shop-scan, .shop-dock .ss, .shop-dock form { max-height: 46px; }
 .se-toast.off i { background: #E5484D; }
+
+/* owner (doc 1, Sam Charge): "not a ring around it: make the grey graphite itself light up like a bulb, then the second,
+   then the third, before they all turn off and start over". The ring is gone; each number is a graphite bulb. */
+.ht-steps button.on, .sp-sec.d .ht-steps button.on { background: rgba(127, 127, 127, .08); box-shadow: none; }
+.ht-steps .ht-n { background: radial-gradient(circle at 50% 35%, #44464B, #2A2C30); color: #8C9096; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .55), inset 0 -1px 1px rgba(255, 255, 255, .08); transition: background .45s, color .45s, box-shadow .45s; }
+.ht-steps button.on .ht-n { background: radial-gradient(circle at 50% 32%, #FFE08A 0%, #F7C032 55%, #E2A512 100%); color: #26282B; box-shadow: inset 0 -2px 4px rgba(150, 100, 0, .45), 0 0 0 5px rgba(247, 192, 50, .16), 0 0 22px 4px rgba(247, 192, 50, .55); }
