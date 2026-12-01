@@ -1961,3 +1961,10 @@ html *::-webkit-scrollbar-corner { background: transparent !important; }
 .sn2-wi.t-stop { background: #FDECEC; color: #C73A3A; } .sn2-wi.t-ok { background: #E3F6EC; color: #1E8F55; } .sn2-wi.t-info { background: #FFF3CF; color: #A87800; }
 .sn2-wi svg { width: 18px; height: 18px; }
 .sn2 .sn2-badge { display: none !important; }
+
+/* the shared e-mail chooser (Gmail, Outlook, Yahoo, mail app): used by the share sheet and the contact sheet */
+.shs-mail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; }
+.shs-mail > small { flex: 1 1 100%; text-align: center; font: 600 12.5px Inter, sans-serif; color: #6B7076; margin-bottom: 2px; }
+.shs-mail a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 10px; border-radius: 12px; background: #F2F3F4; color: #26282B; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); transition: background .2s, transform .2s; }
+.shs-mail a:hover { background: #FFF4D2; transform: translateY(-1px); }
+.shs-mail a b { font: 600 13px Inter, sans-serif; }

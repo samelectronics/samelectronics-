@@ -11,6 +11,7 @@ import { T as t } from '@/components/site/ui';
 import { backend, wasSent } from '@/lib/backend';
 import { messageId, withSys, sysBlock } from '@/lib/ids';
 import { site } from '@/content/facts';
+import { MailChoices } from '@/components/site/MailChoices';
 
 // every tap on "Open WhatsApp" / "Open WeChat" also lands in the Control Room inbox with the page and the message,
 // unless a form already sent that same card. Visitors stay anonymous unless they signed in.
@@ -108,6 +109,8 @@ export default function WeChatSheet() {
             : mode === 'wa' ? <a className="cx2-b go wa" href={waUrl} target="_blank" rel="noopener" onClick={() => { logTap('wa', full); window.setTimeout(() => setOpen(false), 300); }}><i className="ct-ic wa" />{t('Open WhatsApp')}</a>
             : <a className="cx2-b go wc" href="weixin://" onClick={() => { logTap('wc', full); copyMsg(); }}><i className="ct-ic wc" />{t('Open WeChat')}</a>}
         </div>
+        {/* owner (doc 1): the same e-mail choices wherever e-mail is offered: Gmail, Outlook, Yahoo or the mail app */}
+        {mode === 'mail' ? <MailChoices subject={'Sam Electronics · ' + (mid || 'Inquiry')} body={full.replace(/\*/g, '')} to={site.contact.email} onDone={() => logTap('mail', full)} /> : null}
       </div>
     </div>
   );
