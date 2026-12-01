@@ -211,3 +211,14 @@ html[dir='rtl'] .dl-new, html[dir='rtl'] .dl-flaps, html[dir='rtl'] .dl-ship-clo
 .dl-card:nth-child(3n+1)::after { --i: 0; } .dl-card:nth-child(3n+2)::after { --i: 2; } .dl-card:nth-child(3n)::after { --i: 4; }
 @keyframes dlShine { 0%, 70% { background-position: 130% 0; } 85%, 100% { background-position: -30% 0; } }
 @media (prefers-reduced-motion: reduce) { .dl-card::after { animation: none; } }
+
+/* owner (doc 1, deals): "the shine across the ads is not balanced, some boxes do it, some don't, no sequence".
+   One band of light crosses the whole row from left to right on one clock, so every card catches it in order, every time.
+   (It replaces the per-card shine, which ran on 26 separate animations at different delays.) */
+.dl-card::after { animation: none !important; opacity: 0 !important; }
+.dl-track { position: relative; }
+.dl-track::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 28%; pointer-events: none; z-index: 5; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 244, 205, .0) 20%, rgba(255, 226, 140, .55) 50%, rgba(255, 244, 205, 0) 80%, transparent 100%);
+  transform: translateX(-120%); animation: dlSweep 6.4s cubic-bezier(.45, .05, .25, 1) 1.2s infinite; }
+@keyframes dlSweep { 0% { transform: translateX(-120%); } 38%, 100% { transform: translateX(460%); } }
+@media (prefers-reduced-motion: reduce) { .dl-track::after { animation: none; opacity: 0; } }
