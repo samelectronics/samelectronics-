@@ -765,3 +765,40 @@ body > .ak-scrim {
   .ak .ak-hello .ak-start > button { min-height: 56px !important; padding: 11px 13px !important; }
   .ak .ak-hello .ak-codebtn { margin-top: 2px !important; }
 }
+
+/* R16: the tone picker is Samsoom's own — same size as every other control, no grey native select, opens upward */
+.ak-pick { position: relative; display: inline-flex; }
+.ak-pick-b { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid rgba(38,40,43,.12); border-radius: 999px; background: #fff; color: #26282B; font: 600 12.5px Inter, sans-serif; cursor: pointer; transition: border-color .15s, background .15s; }
+.ak-pick-b:hover, .ak-pick-b.on { border-color: #F7C032; background: #FFFDF5; }
+.ak-pick-b svg { color: #8C9096; }
+.ak-pick-l { position: absolute; bottom: calc(100% + 8px); right: 0; z-index: 60; display: flex; flex-direction: column; gap: 2px; width: 244px; padding: 6px; border: 1px solid rgba(38,40,43,.10); border-radius: 14px; background: #fff; box-shadow: 0 20px 44px -22px rgba(0,0,0,.5); animation: akFade .16s ease both; }
+html[dir='rtl'] .ak-pick-l { right: auto; left: 0; }
+.ak-pick-l button { display: grid; grid-template-columns: minmax(0,1fr) 16px; align-items: center; gap: 8px; padding: 9px 10px; border: 0; border-radius: 9px; background: transparent; text-align: start; cursor: pointer; }
+.ak-pick-l button b { font: 600 13px Inter, sans-serif; color: #26282B; }
+.ak-pick-l button small { grid-column: 1; font: 400 11.5px/1.3 Inter, sans-serif; color: #6B6F75; }
+.ak-pick-l button svg { grid-row: 1 / span 2; grid-column: 2; color: #F7C032; opacity: 0; }
+.ak-pick-l button:hover { background: #F7F8F9; }
+.ak-pick-l button.on { background: rgba(247,192,50,.10); }
+.ak-pick-l button.on svg { opacity: 1; }
+.ak-tveil { position: fixed; inset: 0; z-index: 55; border: 0; background: transparent; cursor: default; }
+@media (max-width: 640px) { .ak-pick-l { width: min(244px, calc(100vw - 28px)); } }
+
+/* R16 tablet sweep (820–1100): the chat is the page, the list becomes a drawer, the composer stops crowding,
+   and the doorway cards keep two columns without squashing. Checked at 820×1180 and 1024×768. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .ak .ak-hello { padding-top: 14px !important; }
+  .ak .ak-hello .ak-start { max-width: 560px !important; }
+  .ak .ak-hello .ak-start > button { min-height: 66px !important; padding: 12px 14px !important; }
+  .ak .ak-hello .ak-card .sp-h2 { font-size: 30px !important; }
+  .ak-bar { gap: 8px !important; flex-wrap: wrap !important; }
+  .ak-bar-r { margin-inline-start: auto; }
+  .ak-in textarea, .ak-in .ak-ta { font-size: 15px !important; }
+  .ak-msgs { padding-inline: 20px !important; }
+  .ak-main { min-width: 0; }
+  .ak-top { gap: 10px; padding-inline: 16px; }
+}
+/* on a tablet the drawer button is visible and the dark list is a proper overlay, above the messages */
+@media (max-width: 1100px) {
+  .ak-side { box-shadow: 0 24px 60px -30px rgba(0,0,0,.6); }
+  .ak-side.open { transform: none; }
+}
