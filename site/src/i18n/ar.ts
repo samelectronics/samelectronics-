@@ -5040,4 +5040,6 @@ export const R8: Record<string, string> = {
   "LEVEL UP": "ارتقيت مستوى",
   "You unlocked": "لقد فتحت",
   "Keep going": "تابع",
+  "Choose your e-mail": "اختر بريدك الإلكتروني",
+  "We copied your message. If your e-mail opens empty, paste it.": "نسخنا رسالتك. إذا فُتح بريدك فارغًا، الصقها.",
 };

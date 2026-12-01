@@ -4148,5 +4148,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "O GA SÍ ÌPÍLẸ̀ TÓ KÀN",
   "You unlocked": "O ti ṣí",
   "Keep going": "Tẹ̀síwájú bẹ́ẹ̀",
+  "Choose your e-mail": "Yan ímeèlì rẹ",
+  "Preview": "Àkọ́wò",
+  "We copied your message. If your e-mail opens empty, paste it.": "A ti ṣe ẹ̀dà ìfiránṣẹ́ rẹ. Tí ímeèlì rẹ bá ṣí lófo, lẹ̀ ẹ́ mọ́.",
 };
 export default DICT;

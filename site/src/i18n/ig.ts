@@ -4147,5 +4147,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "I NYEREE NA ỌZỌ",
   "You unlocked": "Ị meghere",
   "Keep going": "Gaa n'ihu otú ahụ",
+  "Choose your e-mail": "Họrọ e-mail gị",
+  "Preview": "Nlele tupu",
+  "We copied your message. If your e-mail opens empty, paste it.": "Anyị detuola ozi gị. Ọ bụrụ na e-mail gị meghere n'efu, tinye ya.",
 };
 export default DICT;

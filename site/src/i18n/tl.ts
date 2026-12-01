@@ -4124,5 +4124,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "LEVEL UP",
   "You unlocked": "Na-unlock mo ang",
   "Keep going": "Tuloy lang",
+  "Choose your e-mail": "Piliin ang iyong e-mail",
+  "Preview": "Preview",
+  "We copied your message. If your e-mail opens empty, paste it.": "Kinopya namin ang iyong mensahe. Kung bukas na walang laman ang e-mail mo, i-paste ito.",
 };
 export default DICT;

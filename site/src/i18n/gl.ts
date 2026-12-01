@@ -4148,5 +4148,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "SUBIDA DE NIVEL",
   "You unlocked": "Desbloqueaches",
   "Keep going": "Segue así",
+  "Choose your e-mail": "Escolle o teu correo",
+  "Preview": "Vista previa",
+  "We copied your message. If your e-mail opens empty, paste it.": "Copiamos a túa mensaxe. Se o correo se abre baleiro, pégaa.",
 };
 export default DICT;

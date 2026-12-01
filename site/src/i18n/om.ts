@@ -4148,5 +4148,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "BIFA ol-ba'e",
   "You unlocked": "Banteetta",
   "Keep going": "Itti fufi",
+  "Choose your e-mail": "Imeelii kee filadhu",
+  "Preview": "Dursee ilaaluu",
+  "We copied your message. If your e-mail opens empty, paste it.": "Ergaa kee waraabneerra. Imeeliin kee duwwaa yoo banamu, maxxansi.",
 };
 export default DICT;

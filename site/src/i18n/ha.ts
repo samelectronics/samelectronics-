@@ -4148,5 +4148,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "KA ƘARA MATSAYI",
   "You unlocked": "Ka buɗe",
   "Keep going": "Ci gaba haka",
+  "Choose your e-mail": "Zaɓi imel ɗinka",
+  "Preview": "Samfoti",
+  "We copied your message. If your e-mail opens empty, paste it.": "Mun kwafi saƙonka. Idan imel ɗinka ya buɗe babu komai, manna shi.",
 };
 export default DICT;

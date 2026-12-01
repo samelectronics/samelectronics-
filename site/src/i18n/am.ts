@@ -4150,5 +4150,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "ደረጃ ጨምሯል",
   "You unlocked": "ከፍተዋል",
   "Keep going": "ቀጥሉ",
+  "Choose your e-mail": "ኢሜይልዎን ይምረጡ",
+  "Preview": "ቅድመ እይታ",
+  "We copied your message. If your e-mail opens empty, paste it.": "መልዕክትዎን ቀድተናል። ኢሜይልዎ ባዶ ከተከፈተ ይለጥፉት።",
 };
 export default DICT;

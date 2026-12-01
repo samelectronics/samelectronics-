@@ -4467,5 +4467,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "लेवल अप",
   "You unlocked": "आपने अनलॉक किया",
   "Keep going": "आगे बढ़ते रहिए",
+  "Choose your e-mail": "अपना ई-मेल चुनें",
+  "Preview": "पूर्वावलोकन",
+  "We copied your message. If your e-mail opens empty, paste it.": "हमने आपका संदेश कॉपी कर लिया है। अगर ई-मेल खाली खुले, तो उसे पेस्ट करें।",
 };
 export default DICT;

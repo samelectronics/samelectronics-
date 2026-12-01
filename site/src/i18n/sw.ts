@@ -4148,5 +4148,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "UMEPANDA NGAZI",
   "You unlocked": "Umefungua",
   "Keep going": "Endelea hivyo",
+  "Choose your e-mail": "Chagua barua pepe yako",
+  "Preview": "Hakiki",
+  "We copied your message. If your e-mail opens empty, paste it.": "Tumenakili ujumbe wako. Ikiwa barua pepe yako itafunguka tupu, ibandike.",
 };
 export default DICT;

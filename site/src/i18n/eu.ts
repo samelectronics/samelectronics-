@@ -4148,5 +4148,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "MAILA IGO DUZU",
   "You unlocked": "Desblokeatu duzu",
   "Keep going": "Jarraitu horrela",
+  "Choose your e-mail": "Aukeratu zure posta",
+  "Preview": "Aurrebista",
+  "We copied your message. If your e-mail opens empty, paste it.": "Zure mezua kopiatu dugu. Zure posta hutsik irekitzen bada, itsatsi.",
 };
 export default DICT;

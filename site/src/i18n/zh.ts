@@ -4150,5 +4150,8 @@ const DICT: Record<string, string> = {
   "LEVEL UP": "升级啦",
   "You unlocked": "你解锁了",
   "Keep going": "继续加油",
+  "Choose your e-mail": "选择你的邮箱",
+  "Preview": "预览",
+  "We copied your message. If your e-mail opens empty, paste it.": "我们已复制你的消息。如果邮箱打开时是空的，请粘贴。",
 };
 export default DICT;
