@@ -126,7 +126,7 @@
     // 5 · THE GRADES: stacked rows with live prices beside a floating product (doors open)
     S.push({ d: 3.2, in: 'open', f: (l, t) => {
       bgDark(t); x.save(); x.fillStyle = Y; x.beginPath(); const sh = 6 * Math.sin(l * 0.8); x.moveTo(W * 0.58, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(W * (0.42 + sh * 0.004), H); x.closePath(); x.globalAlpha = 0.95 * eo5(K(l, 0, 0.5)); x.fill(); x.restore();
-      const rows = [['ORIGINAL', 575, Y], ['OLED SOFT', 330, '#FF5C8A'], ['OLED BIG', 385, '#8B5CF6'], ['INCELL', 195, '#3B82F6'], ['AAA', 260, '#10B981']];
+      const rows = [['ORIGINAL', 575, Y], ['OLED SOFT', 330, '#16A34A'], ['OLED BIG', 385, '#0F7A3D'], ['INCELL', 195, '#2563EB'], ['AAA', 260, '#4F46E5']];
       rows.forEach(([n, p, c], i) => { const st = 0.15 + i * 0.16, k = eo5(K(l, st, 0.5)), X0 = W * 0.07, w = W * 0.5, h = 13 * u, py = H * 0.27 + i * (h + 2.2 * u); x.save(); x.translate((1 - k) * -W * 0.9, 0); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; bevel(X0, py, w, h, 3 * u, '#3A3C40'); x.shadowColor = 'transparent'; glow(X0 + 0.8 * u, py + h / 2, 7 * u, parseInt(c.slice(1, 3), 16) + ',' + parseInt(c.slice(3, 5), 16) + ',' + parseInt(c.slice(5, 7), 16), 0.45); x.fillStyle = c; rr(x, X0, py, 1.6 * u, h, 0.8 * u); x.fill();
         sg(T(n), 3.2 * u, '#FFFFFF', X0 + 4.4 * u, py + h * 0.38, 'left'); mono('AED ' + counter(p, K(l, st + 0.1, 0.8)), 2.6 * u, Y, X0 + 4.4 * u, py + h * 0.74, 'left', 0.04); x.restore(); });
       const k = back(K(l, 0.3, 0.6)), im = parts[1], s = 46 * u * k; if (ok(im)) { x.save(); x.translate(W * 0.76, H * 0.5 + Math.sin(t * 1.4) * 1.2 * u); x.rotate(-0.12 + Math.sin(t) * 0.02); x.shadowColor = 'rgba(80,50,0,.45)'; x.shadowBlur = 5 * u; x.shadowOffsetY = 2 * u; x.drawImage(im, -s / 2, -s / 2, s, s); x.restore(); }
@@ -134,7 +134,7 @@
     // 6 · PICK ONE: the real shop again on yellow (tiles in)
     S.push({ d: 3.6, in: 'tiles', f: (l, t) => {
       bgYellow(t); const cx = W / 2, cy = H * 0.52, k = back(K(l, 0.05, 0.5)); card(11.0, 1.45, l, cx, cy, 58 * k, 0.05, K(l, 0, 0.2));
-      const fy = (n) => Math.sin(t * 1.4 + n) * 0.9 * u; chip('OLED SOFT', W * 0.2, H * 0.27 + fy(1), { sc: back(K(l, 0.7, 0.4)), rot: 0.08, bg: '#FF5C8A', fg: '#FFFFFF' }); chip('AED 330', W * 0.8, H * 0.7 + fy(2), { sc: back(K(l, 1.3, 0.4)), rot: -0.07, bg: G, fg: Y }); chip('VAT ' + T('INCLUDED'), W * 0.22, H * 0.78 + fy(3), { sc: back(K(l, 1.9, 0.4)), rot: -0.05, bg: '#FFFFFF' });
+      const fy = (n) => Math.sin(t * 1.4 + n) * 0.9 * u; chip('OLED SOFT', W * 0.2, H * 0.27 + fy(1), { sc: back(K(l, 0.7, 0.4)), rot: 0.08, bg: '#16A34A', fg: '#FFFFFF' }); chip('AED 330', W * 0.8, H * 0.7 + fy(2), { sc: back(K(l, 1.3, 0.4)), rot: -0.07, bg: G, fg: Y }); chip('VAT ' + T('INCLUDED'), W * 0.22, H * 0.78 + fy(3), { sc: back(K(l, 1.9, 0.4)), rot: -0.05, bg: '#FFFFFF' });
       mono(T('CHOOSE THE GRADE'), 2.1 * u, G, W / 2, H * 0.06); } });
     // 7 · THE MAKERS orbit the emblem on light trails (zoom through)
     S.push({ d: 2.8, in: 'zoom', f: (l, t) => {
@@ -153,7 +153,7 @@
       cities.forEach(([la, lo, nm], i) => { const [px, py, z] = proj(la, lo), st = 0.5 + i * 0.28, k = K(l, st, 0.9); if (z < 0.05 || k <= 0) return; const mx = (home[0] + px) / 2, my = Math.min(home[1], py) - 14 * u; x.save(); x.strokeStyle = 'rgba(247,192,50,.8)'; x.lineWidth = 0.35 * u; x.shadowColor = Y; x.shadowBlur = 2 * u; x.beginPath(); x.moveTo(home[0], home[1]);
         for (let s2 = 1; s2 <= 24; s2++) { const q = (s2 / 24) * eo3(k), ax = (1 - q) * (1 - q) * home[0] + 2 * (1 - q) * q * mx + q * q * px, ay = (1 - q) * (1 - q) * home[1] + 2 * (1 - q) * q * my + q * q * py; x.lineTo(ax, ay); } x.stroke(); x.restore(); const q = eo3(k), hx = (1 - q) * (1 - q) * home[0] + 2 * (1 - q) * q * mx + q * q * px, hy = (1 - q) * (1 - q) * home[1] + 2 * (1 - q) * q * my + q * q * py; glow(hx, hy, 3.6 * u, '255,226,150', 0.9); if (k >= 1) { x.fillStyle = Y; x.beginPath(); x.arc(px, py, 0.8 * u, 0, 6.283); x.fill(); mono(nm, 1.6 * u, '#FFFFFF', px, py - 2.2 * u); } });
       x.fillStyle = Y; x.beginPath(); x.arc(home[0], home[1], 1.2 * u, 0, 6.283); x.fill(); glow(home[0], home[1], 6 * u * (0.7 + 0.3 * Math.sin(t * 4)), '247,192,50', 0.7); mono('DEIRA', 1.7 * u, Y, home[0], home[1] + 3.2 * u);
-      sg(T('SHIPPED WORLDWIDE'), 3.6 * u, '#FFFFFF', W / 2, H * 0.9); mono(counter(24, K(l, 0.2, 1)) + ' ' + T('LANGUAGES'), 1.9 * u, Y, W / 2, H * 0.95); } });
+      sg(T('SHIPPED WORLDWIDE'), 3.6 * u, '#FFFFFF', W / 2, H * 0.9); if (K(l, 0.2, 1) > 0.02) mono(Math.max(2, Math.round(24 * eo5(K(l, 0.2, 1)))) + ' ' + T('LANGUAGES'), 1.9 * u, Y, W / 2, H * 0.95); /* Nov: never "0 languages" */ } });
     // 9 · ORDER: add to cart then WhatsApp, on the real shop (iris in)
     S.push({ d: 3.6, in: 'iris', f: (l, t) => {
       bgLight(t); const cx = W / 2, cy = H * 0.52, k = back(K(l, 0.05, 0.5)); card(16.5, 1.45, l, cx, cy, 58 * k, -0.04, K(l, 0, 0.2));
@@ -185,7 +185,7 @@
       const dots = K(l, 1.15, 0.15) * (1 - K(l, 1.85, 0.12)); if (dots > 0) { bubble(W * 0.36, H * 0.32, 18 * u, 8 * u, '#3A3C40', dots); for (let i = 0; i < 3; i++) { x.fillStyle = Y; x.globalAlpha = dots * (0.4 + 0.6 * Math.abs(Math.sin(t * 6 + i))); x.beginPath(); x.arc(W * 0.36 + (i - 1) * 3.4 * u, H * 0.32, 0.9 * u, 0, 6.283); x.fill(); x.globalAlpha = 1; } }
       const k2 = K(l, 1.9, 0.3); if (k2 > 0) { bubble(W * 0.46, H * 0.35, 56 * u, 20 * u, Y, k2); x.globalAlpha = k2; sg('OLED  ·  AED 330', 4.2 * u, G, W * 0.46, H * 0.335); sg('Original  ·  AED 575', 4.2 * u, G, W * 0.46, H * 0.375, 'center', 600); x.globalAlpha = 1; chip('✓ ' + T('In stock'), W * 0.78, H * 0.43, { sc: back(K(l, 2.2, 0.35)), rot: -0.05, bg: '#2BD47D', fg: G2 }); }
       const langs = ['العربية', 'Español', 'हिन्दी', '中文', 'Русский', 'Français', 'Deutsch', 'አማርኛ']; langs.forEach((n, i) => { const st = 2.5 + i * 0.12, kk = back(K(l, st, 0.4)), col = i % 3 === 0 ? Y : i % 3 === 1 ? '#FFFFFF' : '#2E3033', px = W * (0.18 + (i % 4) * 0.215), py = H * (0.58 + Math.floor(i / 4) * 0.07) + Math.sin(t * 1.6 + i) * 0.7 * u; chip(n, px, py, { sc: kk, fs: 2.6, bg: col, fg: col === '#2E3033' ? Y : G, rot: (i % 2 ? 1 : -1) * 0.05 }); });
-      sg(counter(24, K(l, 2.4, 1)) + ' ' + T('LANGUAGES'), 4.6 * u, '#FFFFFF', cx, H * 0.78); mono(T('Ask Samsoom'), 2 * u, Y, cx, H * 0.84, 'center', 0.2); } });
+      if (K(l, 2.4, 1) > 0.02) sg(Math.max(2, Math.round(24 * eo5(K(l, 2.4, 1)))) + ' ' + T('LANGUAGES'), 4.6 * u, '#FFFFFF', cx, H * 0.78); /* Nov: never "0 languages" */ mono(T('Ask Samsoom'), 2 * u, Y, cx, H * 0.84, 'center', 0.2); } });
     // 7 · THE BENCH RIG: three gauges fill, then the part is stamped
     S.push({ d: 3.4, in: 'wipe', f: (l, t) => {
       bgDark(t); const cx = W / 2, k = back(K(l, 0, 0.6)); glow(cx, H * 0.36, 42 * u, '247,192,50', 0.28);
@@ -257,7 +257,7 @@
       x.save(); x.translate(W / 2, H / 2); x.scale(cam, cam); x.translate(-W / 2, -H / 2);
       if (sc.in && l < TR && i > 0) { // the outgoing scene stays at its last frame while the new one arrives
         const pv = SS[i - 1]; x.save(); pv.f(pv.d, t); x.restore(); const k = l / TR; x.save(); reveal(sc.in, k); x.clip(); sc.f(l, t); x.restore();
-        if (sc.in === 'flash') { x.globalAlpha = (1 - k) * 0.9; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } else { x.globalAlpha = (1 - k) * 0.4 * Math.sin(Math.PI * k) * 2; x.fillStyle = Y2; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+        if (sc.in === 'flash') { x.globalAlpha = (1 - k) * 0.9; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } else { /* Nov: no yellow veil over the cut (it turned dark scenes to olive mud); the edge of the new scene carries the light instead */ x.save(); reveal(sc.in, k); x.lineWidth = 2.2 * u * Math.sin(Math.PI * Math.min(1, k)); x.strokeStyle = 'rgba(255,224,138,' + (0.85 * (1 - k)).toFixed(3) + ')'; x.shadowColor = 'rgba(247,192,50,.9)'; x.shadowBlur = 10 * u; x.stroke(); x.restore(); }
       } else sc.f(l, t);
       // the shock ring of light that leaves every cut
       if (i > 0 && l < 0.7) { const k = eo3(K(l, 0, 0.7)); x.save(); x.globalCompositeOperation = 'screen'; x.strokeStyle = 'rgba(255,219,110,' + (1 - k) * 0.7 + ')'; x.lineWidth = (1.6 - k) * u; x.shadowColor = Y; x.shadowBlur = 3 * u; x.beginPath(); x.arc(W / 2, H / 2, k * Math.hypot(W, H) * 0.6, 0, 6.283); x.stroke(); x.restore(); }
