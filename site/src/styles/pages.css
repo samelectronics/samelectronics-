@@ -741,3 +741,7 @@ html[dir='rtl'] .sp-crumb a:first-child:hover { transform: translateX(2px); }
 .sp-crumb { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sp-crumb::-webkit-scrollbar { display: none; }
 .sp-crumb > * { white-space: nowrap; flex: none; }
 @media (max-width: 600px) { .sp-crumb { font-size: 10.5px; letter-spacing: .1em; gap: 8px; } }
+/* the rail is solid graphite wherever it sits (a light product page made the trail unreadable) */
+.sp-crumb, .sp-crumb.dark { background: #2B2D30 !important; border-color: rgba(255,255,255,.1) !important; }
+.sp-crumb > a:not(:first-child), .sp-crumb.dark > a:not(:first-child), .sp-crumb > span:not(:last-child) { color: rgba(255,255,255,.78) !important; }
+.sp-crumb > a:not(:first-child):hover { color: #FFD24D !important; }
