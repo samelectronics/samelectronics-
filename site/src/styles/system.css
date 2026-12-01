@@ -1882,3 +1882,18 @@ html[data-theme="dark"] .se-itp .se-itp-h { color: #F7C032; } html[data-theme="d
 html[data-theme="dark"] .se-itp .se-itp-r { background: rgba(255,255,255,.06); } html[data-theme="dark"] .se-itp .se-itp-r dd { color: #F2F3F5; }
 html[data-theme="dark"] .se-itp .se-itp-m { background: rgba(255,255,255,.07); color: #F2F3F5 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
 @media (prefers-reduced-motion: reduce) { .se-itp .se-itp-sam > span { animation: none; } }
+
+/* owner (Nov, doc 4): "each button is sized differently, not one has the same size and boldness; the graphite and yellow buttons look
+   cheap; a universal size". One scale for the two shared button families (.st-btn, .sp-btn):  L 52 · M 44 (default) · S 36,
+   all with the same weight. The fills are flat and crisp (a clean top light and a firm bottom edge) instead of glossy gradients. */
+:root { --btn-l: 52px; --btn-m: 44px; --btn-s: 36px; }
+.st-btn, .sp-btn { height: var(--btn-m); min-height: var(--btn-m); padding: 0 18px; border-radius: 12px; font: 650 14.5px/1 Inter, sans-serif; letter-spacing: 0; }
+.st-btn.sm, .sp-btn.sm, .st-bacts .st-btn { height: var(--btn-s); min-height: var(--btn-s); padding: 0 14px; border-radius: 10px; font-size: 13px; }
+.st-btn.lg, .sp-btn.lg { height: var(--btn-l); min-height: var(--btn-l); padding: 0 22px; border-radius: 13px; font-size: 15.5px; }
+.st-btn.st-go { background: #F7C032; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(150,100,0,.22), 0 1px 2px rgba(38,40,43,.2); }
+.st-btn.st-dark { background: #26282B; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.1), inset 0 -2px 0 rgba(0,0,0,.4), 0 1px 2px rgba(20,22,26,.3); }
+.st-btn.st-grey { background: #F1F2F4; box-shadow: inset 0 0 0 1px rgba(38,40,43,.1), inset 0 1px 0 #fff, 0 1px 2px rgba(38,40,43,.08); }
+.st-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 18px -10px rgba(20,21,23,.55); }
+.st-btn.st-go:hover:not(:disabled) { background: #FACB4C; } .st-btn.st-dark:hover:not(:disabled) { background: #323438; } .st-btn.st-grey:hover:not(:disabled) { background: #E7E9EC; }
+/* the cookie bar keeps its compact row but follows the same weight and radius */
+.sc2-bacts .st-btn { height: 40px !important; border-radius: 11px !important; }

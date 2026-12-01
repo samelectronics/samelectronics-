@@ -13,12 +13,14 @@ type Note = [freq: number, at: number, len: number, amp?: number];
 const SHAPES: Record<Snd, Note[]> = {
   // owner (17 Nov): "the two-note click sounds like a game; I like the bell". Every click is ONE soft bell note with the
   // notification's ring; each action has its own note (open goes up, close comes down, menus lower, cart brighter).
-  click: [[988, 0, 0.32, 0.75]],
+  // Nov (doc 4: "the click is a long tan-tan"): everyday presses are ONE short, dry tick (about a sixth of a second); the long ringing
+  // notes are kept for messages, notifications and celebrations only
+  click: [[988, 0, 0.15, 0.72]],
   toggle: [[659, 0, 0.14, 0.8], [880, 0.06, 0.18, 0.8]],
   next: [[659, 0, 0.14, 0.75], [988, 0.06, 0.2, 0.8]],
   back: [[988, 0, 0.14, 0.75], [659, 0.06, 0.2, 0.8]],
   skip: [[784, 0, 0.12, 0.7], [659, 0.05, 0.12, 0.7], [523, 0.1, 0.2, 0.75]],
-  open: [[880, 0, 0.3, 0.72], [1175, 0.05, 0.34, 0.38]],
+  open: [[880, 0, 0.16, 0.68], [1175, 0.035, 0.18, 0.3]],
   // owner (18 Nov): closing sounds different from opening/clicking: a lower, softer falling fifth that settles down
   close: [[784, 0, 0.16, 0.6], [523, 0.07, 0.34, 0.55]],
   add: [[659, 0, 0.14, 0.75], [784, 0.07, 0.14, 0.75], [1047, 0.14, 0.3, 0.9]],
@@ -27,9 +29,9 @@ const SHAPES: Record<Snd, Note[]> = {
   error: [[392, 0, 0.2, 0.85], [370, 0.12, 0.3, 0.85]],
   notify: [[880, 0, 0.3, 0.8], [1319, 0.12, 0.45, 0.75]],
   bell: [[1175, 0, 0.42, 0.8]],
-  tab: [[880, 0, 0.28, 0.72]],
-  link: [[932, 0, 0.3, 0.72]],
-  menu: [[784, 0, 0.32, 0.75]],
+  tab: [[880, 0, 0.14, 0.7]],
+  link: [[932, 0, 0.15, 0.7]],
+  menu: [[784, 0, 0.17, 0.72]],
   cart: [[1047, 0, 0.3, 0.75], [1568, 0.045, 0.34, 0.35]],
   // "ta TA!": a short pickup, then a bright bell chord that rings out (medals, finished tutorials)
   // owner (18 Nov): the end of a tutorial is a real "yay!": a quick rising run, then a big ringing chord with a sparkle on top
@@ -115,7 +117,7 @@ export function playStep(i: number, total: number) {
   const k = total > 1 ? i / (total - 1) : 0;
   SHAPES.click = [[f, 0, 0.3 + k * 0.2, 0.62 + k * 0.25], [f * 1.5, 0.03, 0.26 + k * 0.2, 0.18 + k * 0.3]];
   play('click');
-  SHAPES.click = [[988, 0, 0.32, 0.75]];
+  SHAPES.click = [[988, 0, 0.15, 0.72]];
 }
 
 /** owner (R12): "a satisfying typing sound, not annoying, our own": a soft mechanical key, a tiny felt-damped click with a
