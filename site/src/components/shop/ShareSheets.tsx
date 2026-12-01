@@ -131,7 +131,8 @@ export function ReportHost() {
   useEffect(() => { const on = (e: Event) => { setWhy([]); setOwn(''); setD((e as CustomEvent).detail as ReportDetail); }; window.addEventListener('se:report', on); return () => window.removeEventListener('se:report', on); }, []);
   if (!d) return null;
   const link = d.link || (typeof location !== 'undefined' ? location.href : '');
-  const text = '*' + T('Report a problem') + '*\n*' + T('About') + ':* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*' + T('Price shown') + ':* ' + d.price : '') + '\n*' + T('Reason') + ':* ' + (why.length ? why.map((w) => T(w)).join(', ') : '-') + (own.trim() ? '\n*' + T('Details') + ':* ' + own.trim() : '') + '\n' + link;
+  // the message goes to our team, so its labels are always English (the customer's own words stay as typed)
+  const text = '*Report a problem*\n*About:* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*Price shown:* ' + d.price : '') + '\n*Reason:* ' + (why.length ? why.join(', ') : '-') + (own.trim() ? '\n*Details:* ' + own.trim() : '') + '\n' + link;
   const close = () => setD(null);
   const go = () => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa', text } })); close(); };
   return (
