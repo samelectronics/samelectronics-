@@ -1994,3 +1994,8 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .shop-devs .dp-btn::before { content: '+'; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #26282B; color: #F7C032; font: 700 18px/1 'Space Grotesk', sans-serif; }
 .shop-devs .dp-btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 12px 24px -8px rgba(247,192,50,.8) !important; }
 @media (max-width: 640px) { .shop-devs { border-radius: 22px !important; } }
+
+/* owner (doc 1, Shop): "the send button is not aligned right, look at that icon": the arrow was a second grid cell next to an empty
+   text node, so it sat low and to the side. It is now centred absolutely inside the square. */
+html .shop-dock .ss-go { position: relative; }
+html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !important; margin: auto !important; }
