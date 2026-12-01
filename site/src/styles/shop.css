@@ -1983,3 +1983,14 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .sxp-side .sxp-tile.w .clip-big { -webkit-text-stroke-color: rgba(38,40,43,.08) !important; } .sxp-side .sxp-tile.w .sxp-pips i.on { background: #F7C032 !important; }
 .sxp-side .sxp-tile.y { background: radial-gradient(90% 120% at 85% 55%, #FFE08A, #F7C032 70%) !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(122,84,0,.18), 0 22px 40px -28px rgba(122,84,0,.55) !important; }
 .sxp-side .sxp-tile.w { background: linear-gradient(150deg, #FFFFFF, #EEF0F2) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(26,27,29,.08), 0 22px 40px -30px rgba(38,40,43,.45) !important; }
+
+/* owner (doc 1, Shop): "My devices and Add a device are not right, they look unprofessional: the edges, the frames, the cuts are not
+   smooth". One smooth capsule, no dashed frame: the label in its own zone with a hairline, the add button a solid yellow pill
+   with a graphite plus. */
+.shop-devs { border-radius: 999px !important; padding: 6px 6px 6px 18px !important; gap: 14px !important; background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px -14px rgba(0,0,0,.6) !important; }
+.shop-devs .sd-lab { padding-inline-end: 14px; border-inline-end: 1px solid rgba(255,255,255,.14); }
+.shop-devs .dp-btn { height: 40px !important; padding: 0 18px 0 7px !important; gap: 10px !important; border-radius: 999px !important; border: 0 !important; background: #F7C032 !important; color: #26282B !important; font-weight: 700 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 18px -8px rgba(247,192,50,.65) !important; transition: transform .2s, box-shadow .2s; }
+.shop-devs .dp-btn > svg:first-child { display: none; }
+.shop-devs .dp-btn::before { content: '+'; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #26282B; color: #F7C032; font: 700 18px/1 'Space Grotesk', sans-serif; }
+.shop-devs .dp-btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 12px 24px -8px rgba(247,192,50,.8) !important; }
+@media (max-width: 640px) { .shop-devs { border-radius: 22px !important; } }
