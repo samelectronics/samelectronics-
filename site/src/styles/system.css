@@ -1727,8 +1727,11 @@ html:has(.wc-veil, .sc2-veil, .st-veil, [aria-modal="true"]) .tq-offer { opacity
 /* R16 · the hero search uses the Shop's engine: brand, model and part rows, grade tag and price, "Did you mean" on top.
    The list is taller (it holds up to 6 rows + the correction) and its selected row is a soft graphite highlight with a
    thin yellow edge, not a yellow wash. */
-.se-hs-list { max-height: 330px !important; }
-.se-hs-list li { gap: 10px; height: 46px; }
+.se-hs-list {
+  --hero-result-height: 46px;
+  max-height: calc(4 * var(--hero-result-height) + 12px);
+}
+.se-hs-list li { box-sizing: border-box; gap: 10px; height: var(--hero-result-height); }
 .se-hs-list li[aria-selected='true'] { background: #F2F3F4; box-shadow: inset 2px 0 0 #F7C032; }
 .se-hs-list li > span[data-no-i18n] { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: #26282B; }
 .se-hs-list li > small { flex: none; }

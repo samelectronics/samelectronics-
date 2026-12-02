@@ -97,11 +97,23 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
   // engine (suggest + fix), and every way out hands the Shop exactly what was typed or picked
   const [sel, setSel] = useState(-1);
   const inp = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const hits = useMemo(() => (q.trim() ? suggest(q, 6) : []), [q]);
   const fx = useMemo(() => (q.trim().length > 2 ? fix(q) : null), [q]);
   const toShop = (text: string) => { const t = text.trim(); if (!t) return inp.current?.focus(); store.searched(t); setFocus(false); inp.current?.blur(); location.href = '/shop?q=' + encodeURIComponent(t); };
   const pick = (h?: { q: string }) => toShop(h ? h.q : q);
   const open = focus && (hits.length > 0 || !!(fx && fx.changed));
+  const moveSelection = (step: number) => {
+    const next = Math.max(-1, Math.min(hits.length - 1, sel + step));
+    setSel(next);
+    const panel = list.current;
+    const option = panel?.querySelector<HTMLElement>('#se-hs-option-' + next);
+    if (!panel || !option) return;
+    const row = option.getBoundingClientRect();
+    const bounds = panel.getBoundingClientRect();
+    if (row.bottom > bounds.bottom) panel.scrollTop += row.bottom - bounds.bottom;
+    if (row.top < bounds.top) panel.scrollTop -= bounds.top - row.top;
+  };
   return (
     <form
       onSubmit={(e) => {
@@ -133,7 +145,8 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
           autoComplete="off"
           role="combobox"
           aria-expanded={open}
-          aria-controls="se-hs-list"
+          aria-controls={open ? "se-hs-list" : undefined}
+          aria-activedescendant={open && sel >= 0 ? "se-hs-option-" + sel : undefined}
           onChange={(e) => {
             setQ(e.target.value);
             setSel(-1);
@@ -141,8 +154,8 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
           onFocus={() => setFocus(true)}
           onBlur={() => setTimeout(() => setFocus(false), 150)}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setSel((x) => Math.min(hits.length - 1, x + 1)); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((x) => Math.max(-1, x - 1)); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); moveSelection(1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); moveSelection(-1); }
             else if (e.key === 'Escape') inp.current?.blur();
           }}
         />
@@ -160,7 +173,7 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
         </svg>
       </button>
       {open ? (
-        <ul id="se-hs-list" className="se-hs-list" role="listbox">
+        <ul ref={list} id="se-hs-list" className="se-hs-list" role="listbox">
           {fx && fx.changed ? (
             <li className="se-hs-fix" role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); toShop(fx.fixed); }}>
               {T('Did you mean')} <b data-no-i18n="">{fx.fixed}</b>?
@@ -169,7 +182,7 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
           {hits.map((h, i) => {
             const part = h.kind === 'part' && h.id ? byId(h.id) : null;
             return (
-              <li key={h.kind + h.label} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onMouseDown={(e) => { e.preventDefault(); pick(h); }}>
+              <li key={h.kind + h.label} id={'se-hs-option-' + i} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onMouseDown={(e) => { e.preventDefault(); pick(h); }}>
                 <span className="lg">{h.brand ? <SEBrandLogo brand={h.brand} color={brandInk(h.brand)} h="13" /> : null}</span>
                 <span data-no-i18n="">{h.kind === 'part' ? h.label.split(' · ')[0] : h.label}</span>
                 <small>{T(h.sub)}</small>

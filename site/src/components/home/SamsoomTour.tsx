@@ -146,12 +146,26 @@ export default function SamsoomTour() {
   }, []);
   const wasOn = React.useRef(false);
   useEffect(() => { if (phase !== 'off') wasOn.current = true; else if (wasOn.current) (window as unknown as { __seTourIdle?: boolean }).__seTourIdle = true; }, [phase]);
-  // the language prompt cycles through every language
-  // Nov (doc 4: "he sometimes glitches and spams the languages quickly, like the site is freezing"): the line is chosen from the CLOCK, not by
-  // counting timer ticks. If the page stalls for a moment, the next tick jumps once to the right line instead of firing a burst of them.
-  useEffect(() => { if (phase !== 'lang') return; const t0 = performance.now(), STEP = 2200; let tm = 0, last = -1;
-    const tick = () => { const idx = Math.floor((performance.now() - t0) / STEP); if (idx !== last) { last = idx; setCi(idx); } tm = window.setTimeout(tick, Math.max(120, STEP - ((performance.now() - t0) % STEP) + 10)); };
-    tm = window.setTimeout(tick, STEP); return () => window.clearTimeout(tm); }, [phase]);
+  // Give each prompt a full reading interval, even after a stalled or hidden tab.
+  useEffect(() => {
+    if (phase !== 'lang') return;
+    let timer: number;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      timer = window.setTimeout(() => {
+        if (document.hidden) return;
+        setCi((index) => index + 1);
+        schedule();
+      }, 2200);
+    };
+    schedule();
+    document.addEventListener('visibilitychange', schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', schedule);
+    };
+  }, [phase]);
 
   // follow the highlighted element (it may move as the page lays out); page steps are scrolled into view first
   useEffect(() => {
