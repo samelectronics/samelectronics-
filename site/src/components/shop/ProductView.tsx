@@ -24,6 +24,8 @@ import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { Stars, T, flyToCart } from '@/components/site/ui';
 import ProductCard, { stockLabel } from './ProductCard';
 import LiveSam from '@/components/samsoom/LiveSam';
+import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
+import { specOf } from '@/content/modelSpecs';
 
 const GRADE_INFO: Record<string, [string, string]> = {
   OR: ['Original · Service Pack', 'The part the brand itself fits, in its service box. Same colors, brightness, touch and battery life as new. Our longest warranty.'],
@@ -114,6 +116,19 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               <span className="pv-zoomhint">{T('Hover to zoom')}</span>
             </div>
             <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}<span className="pv-photo">{T('Real photos of this exact part arrive with the owner’s pictures.')}</span></div>
+            {model ? (() => { const sp = specOf(model.id), n = D.products.filter((x) => x.model_id === model.id).length, rows = ([['Released', sp?.year ? String(sp.year) : ''], ['Display', sp?.display || ''], ['Chip', sp?.chip || ''], ['Battery', sp?.battery || ''], ['Storage', sp?.storage?.join(' · ') || '']] as [string, string][]).filter((r) => r[1]);
+              return (
+                <aside className="pv-about" aria-label={T('About this model')}>
+                  {hasModelPhoto(model.id) ? <span className="pv-about-ph"><ModelPhoto id={model.id} h={96} /></span> : null}
+                  <div className="pv-about-b">
+                    <small>{T('ABOUT THIS MODEL')}</small>
+                    <b>{model.name}</b>
+                    <span>{p.brandName}{model.series ? ' · ' + model.series : ''} · {T(model.device === 'tablet' ? 'Tablet' : model.device === 'watch' ? 'Watch' : 'Phone')}</span>
+                    {rows.length ? <dl>{rows.map(([k, v]) => <React.Fragment key={k}><dt>{T(k)}</dt><dd>{v}</dd></React.Fragment>)}</dl> : null}
+                    <a href={'/brands#' + model.id}>{n} {T(n === 1 ? 'part for this model' : 'parts for this model')} →</a>
+                  </div>
+                </aside>
+              ); })() : null}
           </div>
 
           <div className="pv-info">

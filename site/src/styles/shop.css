@@ -2075,3 +2075,16 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 .shop-stats > span:nth-child(1) { animation-delay: .75s; } .shop-stats > span:nth-child(2) { animation-delay: .9s; } .shop-stats > span:nth-child(3) { animation-delay: 1.05s; }
 .shop-hd .shop-scan { animation: shDraw .9s .8s cubic-bezier(.7,0,.2,1) backwards; }
 @media (prefers-reduced-motion: reduce) { .shop-hd, .shop-hd::after, .shop-hd .shd-a, .shop-hd .shd-b, .shd-row.r0, .shd-row.r1, .shop-stats > span, .shop-hd .shop-scan { animation: none !important; } .shop-hd::after { display: none; } .shd-row.r0 { animation: shdMq 70s linear infinite !important; } .shd-row.r1 { animation: shdMq 84s linear infinite reverse !important; } }
+
+/* "About this model": a quiet graphite card under the gallery. Only confirmed facts are listed (see src/content/modelSpecs.ts). */
+.pv-about { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 14px 18px; border-radius: 16px; background: #2B2D30; color: #fff; box-shadow: 0 10px 24px -14px rgba(0,0,0,.5); }
+.pv-about-ph { flex: none; display: grid; place-items: center; min-width: 84px; }
+.pv-about-ph .mdl-photo { height: 96px; width: auto; }
+.pv-about-b { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pv-about-b small { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .18em; color: #F7C032; }
+.pv-about-b > b { font: 700 18px/1.2 'Space Grotesk', sans-serif; }
+.pv-about-b > span { font: 500 13px Inter, sans-serif; color: rgba(255,255,255,.66); }
+.pv-about-b dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 8px 0 2px; font: 500 12.5px Inter, sans-serif; }
+.pv-about-b dt { color: rgba(255,255,255,.5); } .pv-about-b dd { margin: 0; }
+.pv-about-b > a { margin-top: 8px; font: 600 13px Inter, sans-serif; color: #FFD24D; text-decoration: none; } .pv-about-b > a:hover { text-decoration: underline; }
+@media (max-width: 600px) { .pv-about { padding: 12px 14px; gap: 12px; } .pv-about-ph { min-width: 64px; } .pv-about-ph .mdl-photo { height: 76px; } }
