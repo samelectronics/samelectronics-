@@ -10,7 +10,7 @@
 // other, so two pulses never meet on one trace; then it rests and repeats. Gutters start at different moments.
 type Pt = [number, number];
 export type EnergyTone = 'dark' | 'light' | 'yel';
-export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number; paths: string[]; pads: [number, number, number][]; joints: [number, number][]; tone: EnergyTone; seed: number; bare?: boolean; clip?: Pt[] };
+export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number; paths: string[]; pads: [number, number, number][]; joints: [number, number][]; tone: EnergyTone; seed: number; bare?: boolean; serial?: boolean; clip?: Pt[] };
 
 const SPEED = 230;        // px per second, the same for every pulse
 const TAIL = 120;         // px, the same for every pulse
@@ -18,9 +18,9 @@ const DRAW = 520;         // px per second while a trace extends on entry
 const REST = 1.8;         // seconds of calm between two rounds in a gutter
 
 const LOOK: Record<EnergyTone, { trace: string; core: string; glow: string; padFill: string; padStroke: string; node: string }> = {
-  dark: { trace: 'rgba(247,192,50,.24)', core: '255,214,96', glow: '247,176,30', padFill: '#26282B', padStroke: '#F7C032', node: '#F7C032' },
-  light: { trace: 'rgba(38,40,43,.22)', core: '255,186,20', glow: '240,150,10', padFill: '#F2F3F4', padStroke: '#E0A82A', node: '#E0A82A' },
-  yel: { trace: 'rgba(38,40,43,.24)', core: '255,150,0', glow: '230,110,0', padFill: '#F7C032', padStroke: '#26282B', node: '#26282B' },
+  dark: { trace: 'rgba(247,192,50,.24)', core: '255,219,110', glow: '247,192,50', padFill: '#26282B', padStroke: '#F7C032', node: '#F7C032' },
+  light: { trace: 'rgba(38,40,43,.22)', core: '255,214,96', glow: '247,192,50', padFill: '#F2F3F4', padStroke: '#E0A82A', node: '#E0A82A' },
+  yel: { trace: 'rgba(38,40,43,.24)', core: '103,106,108', glow: '61,62,63', padFill: '#F7C032', padStroke: '#26282B', node: '#26282B' },
 };
 
 function parse(d: string): Pt[] {
@@ -52,7 +52,11 @@ class Gutter {
   constructor(public s: GutterSpec) {
     this.trs = s.paths.map(trace);
     // one after the other: the next trace starts when the previous pulse is more than half way along it
-    let t = 0; this.trs.forEach((tr, i) => { this.start.push(t); t += (i < this.trs.length - 1 ? 0.55 : 1) * (tr.len + TAIL * 0.6) / SPEED + 0.25; });
+    let t = 0;
+    this.trs.forEach((tr, i) => {
+      this.start.push(t);
+      t += s.serial ? (tr.len + TAIL) / SPEED : (i < this.trs.length - 1 ? 0.55 : 1) * (tr.len + TAIL * 0.6) / SPEED + 0.25;
+    });
     const end = Math.max(...this.trs.map((tr, i) => this.start[i] + (tr.len + TAIL) / SPEED)); this.cycle = end + REST;
     this.phase = ((s.seed * 2.713) % 1) * this.cycle; this.drawTotal = this.trs.reduce((a, tr) => a + tr.len, 0);
     this.cv.setAttribute('aria-hidden', 'true'); this.cv.style.cssText = `position:absolute;top:0;${s.side > 0 ? 'left' : 'right'}:0;width:${s.W}px;height:${Math.round(s.H)}px;pointer-events:none;z-index:0`;
@@ -82,6 +86,7 @@ class Gutter {
       if (rev.every((r, i) => r >= this.trs[i].len)) { this.done = true; this.cache = null; }
       // a bright head leads each extending trace
       this.trs.forEach((tr, i) => { if (rev[i] > 0 && rev[i] < tr.len) { const [hx, hy] = at(tr, rev[i]); const g = x.createRadialGradient(hx, hy, 0, hx, hy, 9); g.addColorStop(0, `rgba(${L.core},.95)`); g.addColorStop(1, `rgba(${L.glow},0)`); x.fillStyle = g; x.fillRect(hx - 9, hy - 9, 18, 18); } });
+      if (this.s.clip) x.restore();
       return;
     }
     if (!this.cache && !this.s.bare) { const c = document.createElement('canvas'); c.width = this.cv.width; c.height = this.cv.height; const cx = c.getContext('2d')!; cx.scale(this.dpr, this.dpr); this.statics(cx, null); this.cache = c; }

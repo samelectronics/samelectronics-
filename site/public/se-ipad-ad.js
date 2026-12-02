@@ -60,32 +60,34 @@
       x.fillStyle = o.fg || G; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, o.dot ? fs * 0.45 : 0, fs * 0.06); x.restore(); return w; };
     // soft volumetric light shafts falling from above
     const shafts = (t, rgb, a) => { x.save(); x.globalCompositeOperation = 'screen'; for (let i = 0; i < 3; i++) { const ax = W * (0.25 + i * 0.25) + Math.sin(t * 0.45 + i * 2) * W * 0.06, sp = W * (0.09 + 0.03 * Math.sin(t * 0.6 + i)), g = x.createLinearGradient(ax, 0, ax + (i - 1) * W * 0.12, H * 0.85); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.beginPath(); x.moveTo(ax - sp * 0.15, 0); x.lineTo(ax + sp * 0.15, 0); x.lineTo(ax + (i - 1) * W * 0.12 + sp * 1.6, H * 0.85); x.lineTo(ax + (i - 1) * W * 0.12 - sp * 1.6, H * 0.85); x.closePath(); x.fill(); } x.restore(); };
-    // a quad with softly rounded corners (for the perspective card)
-    const quadPath = (p, r) => { x.beginPath(); for (let i = 0; i < 4; i++) { const a = p[(i + 3) % 4], b = p[i], c = p[(i + 1) % 4], d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r1 = Math.min(r, d1 / 2), r2 = Math.min(r, d2 / 2); const s1 = [b[0] + (a[0] - b[0]) * r1 / d1, b[1] + (a[1] - b[1]) * r1 / d1], s2 = [b[0] + (c[0] - b[0]) * r2 / d2, b[1] + (c[1] - b[1]) * r2 / d2]; if (i === 0) x.moveTo(s1[0], s1[1]); else x.lineTo(s1[0], s1[1]); x.quadraticCurveTo(b[0], b[1], s2[0], s2[1]); } x.closePath(); };
-    // the recorded shop on a real-looking floating device: true perspective (strips), metal bezel, a moving specular, a floor shadow and a reflection
-    const refl = document.createElement('canvas'), rctx = refl.getContext('2d');
-    function card(from, sp, l, cx, cy, wU, rot, a, yaw) {
-      const v = VID, ready = v && v.videoWidth > 0 && v.readyState >= 1, w = wU * u, h = w * (1244 / 880), N = 44; yaw = (yaw === undefined ? 0.55 : yaw) + Math.sin(l * 0.9) * 0.08;
-      if (ready) { const want = from + Math.min(l * sp, 5.45); if (v.playbackRate !== sp) v.playbackRate = sp; if (v.paused) { try { v.play(); } catch (e) { /* autoplay */ } } if (!v.seeking && Math.abs(v.currentTime - want) > 1.0) { try { v.currentTime = want; } catch (e) { /* */ } } }
-      const wp = w * (1 - Math.abs(yaw) * 0.12), hl = h * (1 - yaw * 0.13), hr = h * (1 + yaw * 0.13), vw = (ready && v.videoWidth) || 880, vh = (ready && v.videoHeight) || 1244;
-      x.save(); x.translate(cx, cy); x.rotate(rot); x.globalAlpha = cl(a === undefined ? 1 : a);
-      // floor shadow
-      const fg = x.createRadialGradient(0, hr / 2 + 3 * u, 0, 0, hr / 2 + 3 * u, wp * 0.7); fg.addColorStop(0, 'rgba(0,0,0,.5)'); fg.addColorStop(1, 'rgba(0,0,0,0)'); x.save(); x.translate(0, hr / 2 + 3 * u); x.scale(1, 0.18); x.translate(0, -(hr / 2 + 3 * u)); x.fillStyle = fg; x.fillRect(-wp, hr / 2 - wp * 0.7, wp * 2, wp * 1.6); x.restore();
-      const quad = (pad) => [[-wp / 2 - pad, -hl / 2 - pad], [wp / 2 + pad, -hr / 2 - pad], [wp / 2 + pad, hr / 2 + pad], [-wp / 2 - pad, hl / 2 + pad]];
-      // metal bezel with a rim light
-      x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 7 * u; x.shadowOffsetY = 2.6 * u; const bz = x.createLinearGradient(-wp / 2, 0, wp / 2, 0); bz.addColorStop(0, '#6E7176'); bz.addColorStop(0.5, '#1E1F21'); bz.addColorStop(1, '#4A4D52'); x.fillStyle = bz; quadPath(quad(0.9 * u), 3.6 * u); x.fill(); x.restore();
-      x.save(); quadPath(quad(0), 2.8 * u); x.clip();
-      if (ready) for (let i = 0; i < N; i++) { const u0 = i / N, hi = lerp(hl, hr, u0 + 0.5 / N); x.drawImage(v, (i * vw) / N, 0, vw / N + 1, vh, -wp / 2 + (i * wp) / N, -hi / 2, wp / N + 0.7, hi); } else { const sk = x.createLinearGradient(0, -h / 2, 0, h / 2); sk.addColorStop(0, '#20242B'); sk.addColorStop(1, '#101216'); x.fillStyle = sk; x.fillRect(-wp / 2, -hr / 2, wp, hr); }
-      // a specular band that crosses the glass, and a soft top-left light
-      const sx = ((l * 0.35) % 1.6 - 0.3) * wp; const sg2 = x.createLinearGradient(-wp / 2 + sx - wp * 0.25, -h / 2, -wp / 2 + sx + wp * 0.25, h / 2); sg2.addColorStop(0, 'rgba(255,255,255,0)'); sg2.addColorStop(0.5, 'rgba(255,255,255,.2)'); sg2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sg2; x.fillRect(-wp / 2, -h / 2, wp, h);
-      const tl = x.createLinearGradient(-wp / 2, -h / 2, wp * 0.1, h * 0.1); tl.addColorStop(0, 'rgba(255,255,255,.16)'); tl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = tl; x.fillRect(-wp / 2, -h / 2, wp, h);
+    // Put the actual Shop recording front-on so the interface stays readable in the Hero.
+    function card(from, speed, elapsed, cx, cy, alpha) {
+      const video = VID;
+      const metadata = video && video.readyState >= 1 && video.videoWidth > 0;
+      const ratio = metadata ? video.videoWidth / video.videoHeight : 880 / 1244;
+      const w = Math.min(W * 0.88, H * 0.78 * ratio), h = w / ratio;
+      if (metadata) {
+        const wanted = from + elapsed * speed;
+        if (video.playbackRate !== speed) video.playbackRate = speed;
+        if (!video.seeking && Math.abs(video.currentTime - wanted) > 0.55) video.currentTime = wanted;
+        if (video.paused) video.play().catch(() => {});
+      }
+      x.save();
+      x.globalAlpha = cl(alpha);
+      x.translate(cx, cy + (1 - cl(alpha)) * 2 * u);
+      x.shadowColor = 'rgba(38,40,43,.32)';
+      x.shadowBlur = 4 * u;
+      x.shadowOffsetY = 2 * u;
+      x.fillStyle = G;
+      rr(x, -w / 2 - u, -h / 2 - u, w + 2 * u, h + 2 * u, 3 * u);
+      x.fill();
+      x.shadowColor = 'transparent';
+      rr(x, -w / 2, -h / 2, w, h, 2 * u);
+      x.clip();
+      if (metadata && video.readyState >= 2) x.drawImage(video, -w / 2, -h / 2, w, h);
+      else logoAt(0, 0, 24 * u, 1);
       x.restore();
-      x.save(); x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = Math.max(1, 0.2 * u); quadPath(quad(0.9 * u), 3.6 * u); x.stroke(); x.restore();
-      // reflection on the floor
-      const rh = Math.round(hr * 0.3); if (ready && rh > 4) { refl.width = Math.max(8, Math.round(wp)); refl.height = rh; rctx.clearRect(0, 0, refl.width, rh); rctx.save(); rctx.translate(0, rh); rctx.scale(1, -1);
-        for (let i = 0; i < 22; i++) { const u0 = i / 22, hi = lerp(hl, hr, u0); rctx.drawImage(v, (i * vw) / 22, vh * 0.7, vw / 22 + 1, vh * 0.3, (i * refl.width) / 22, 0, refl.width / 22 + 1, hi * 0.3); } rctx.restore();
-        rctx.globalCompositeOperation = 'destination-out'; const mg = rctx.createLinearGradient(0, 0, 0, rh); mg.addColorStop(0, 'rgba(0,0,0,.72)'); mg.addColorStop(1, 'rgba(0,0,0,1)'); rctx.fillStyle = mg; rctx.fillRect(0, 0, refl.width, rh); x.globalAlpha *= 0.5; x.drawImage(refl, -wp / 2, hr / 2 + 1.6 * u); }
-      x.restore(); }
+    }
     // the brand marks are dark artwork: tint them white once for the graphite tiles
     const tints = {}; const tinted = (i) => { if (tints[i]) return tints[i]; const im = brands[i]; if (!ok(im)) return null; const w = 320, h = Math.max(8, Math.round(w * (im.naturalHeight || 100) / (im.naturalWidth || 300))), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); tints[i] = c; return c; };
     const logoAt = (cx, cy, s, a) => { if (!ok(logo)) return; x.save(); x.globalAlpha = cl(a === undefined ? 1 : a); x.drawImage(logo, cx - s / 2, cy - s / 2, s, s); x.restore(); };
@@ -109,13 +111,18 @@
         glow(ex, ey + s * 0.1, s * 0.75, '255,255,255', 0.55 * k); x.save(); x.fillStyle = 'rgba(80,50,0,' + 0.28 * k + ')'; x.beginPath(); x.ellipse(ex, ey + s * 0.5, s * 0.34, s * 0.07, 0, 0, 6.283); x.fill(); x.restore(); x.save(); x.translate(ex, ey); x.rotate((1 - eo3(K(l, st, 0.6))) * (i % 2 ? 2.2 : -2.2)); x.shadowColor = 'rgba(80,50,0,.4)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1.4 * u; if (ok(im)) x.drawImage(im, -s / 2, -s / 2, s, s); x.restore();
         chip(T(PARTS[i][1]), ex, ey + s * 0.5 + 1.4 * u, { fs: 1.9, a: K(l, st + 0.3, 0.25), bg: i % 2 ? G : '#FFFFFF', fg: i % 2 ? Y : G }); spark(ex + s * 0.3, ey - s * 0.3, 2.4 * u * Math.sin(Math.PI * K(l, st + 0.45, 0.4)), 1, '#FFFFFF'); });
       sg(counter(614, K(l, 0.2, 1.4)), 15 * u, G, cx, cy - 1.4 * u); mono(T('PARTS'), 2.2 * u, 'rgba(38,40,43,.75)', cx, cy + 7.4 * u); } });
-    // 3 · SEARCH on the real shop (iris in), with chips flying around the card
-    S.push({ d: 3.6, in: 'iris', f: (l, t) => {
-      bgDark(t); const cx = W / 2, cy = H * 0.52, k = back(K(l, 0.05, 0.5)); glow(cx, cy, 48 * u, '247,192,50', 0.3);
-      for (let i = 0; i < 3; i++) { x.strokeStyle = 'rgba(247,192,50,' + 0.22 / (i + 1) + ')'; x.lineWidth = 0.3 * u; x.beginPath(); x.arc(cx, cy, (30 + i * 10 + (l * 6) % 10) * u, 0, 6.283); x.stroke(); }
-      card(0, 1.45, l, cx, cy, 60 * k, -0.045, K(l, 0, 0.2));
-      const fy = (n) => Math.sin(t * 1.5 + n) * 0.9 * u; chip('iPhone 16 Pro', W * 0.22, H * 0.2 + fy(1), { sc: back(K(l, 0.5, 0.4)), rot: -0.08, bg: '#FFFFFF', dot: Y }); chip('18 ' + T('PARTS'), W * 0.82, H * 0.31 + fy(2), { sc: back(K(l, 0.8, 0.4)), rot: 0.07, bg: Y }); chip('AED 32 →', W * 0.8, H * 0.78 + fy(3), { sc: back(K(l, 1.2, 0.4)), rot: -0.06, bg: '#FFFFFF' }); chip(T('IN STOCK'), W * 0.2, H * 0.74 + fy(4), { sc: back(K(l, 1.6, 0.4)), rot: 0.06, bg: '#2BD47D', fg: G2 });
-      mono(T('FIND MY PART'), 2.1 * u, Y, W / 2, H * 0.06, 'center'); } });
+    // Shop search, grade selection and ordering each get a dedicated shot.
+    const shopShot = (from, title, speed) => ({
+      d: 4.1,
+      f: (elapsed) => {
+        x.fillStyle = G;
+        x.fillRect(0, 0, W, H);
+        const titleSize = Math.min(5 * u, 28);
+        sg(T(title), titleSize, '#FFFFFF', W / 2, H * .075);
+        card(from, speed, elapsed, W / 2, H * .555, eo3(K(elapsed, 0, .28)));
+      },
+    });
+    S.push(shopShot(0, 'FIND MY PART', 1.15));
     // 4 · THE BRANDS: marks pop in a grid, a yellow highlight runs through them (blinds in)
     S.push({ d: 3.0, in: 'blinds', f: (l, t) => {
       bgLight(t); const cols = 3, rows = 5, tw = 25 * u, th = 17 * u, gx = 3 * u, gy = 2.4 * u, x0 = (W - (cols * tw + (cols - 1) * gx)) / 2, y0 = H * 0.5 - (rows * th + (rows - 1) * gy) / 2 + 1 * u, hi = Math.floor(K(l, 0.6, 2.2) * 15);
@@ -131,11 +138,7 @@
         sg(T(n), 3.2 * u, '#FFFFFF', X0 + 4.4 * u, py + h * 0.38, 'left'); mono('AED ' + counter(p, K(l, st + 0.1, 0.8)), 2.6 * u, Y, X0 + 4.4 * u, py + h * 0.74, 'left', 0.04); x.restore(); });
       const k = back(K(l, 0.3, 0.6)), im = parts[1], s = 46 * u * k; if (ok(im)) { x.save(); x.translate(W * 0.76, H * 0.5 + Math.sin(t * 1.4) * 1.2 * u); x.rotate(-0.12 + Math.sin(t) * 0.02); x.shadowColor = 'rgba(80,50,0,.45)'; x.shadowBlur = 5 * u; x.shadowOffsetY = 2 * u; x.drawImage(im, -s / 2, -s / 2, s, s); x.restore(); }
       mono(T('CHOOSE THE GRADE'), 2.1 * u, Y, W * 0.07, H * 0.16, 'left'); sg(T('Every grade.'), 5.4 * u, '#FFFFFF', W * 0.07, H * 0.2, 'left'); } });
-    // 6 · PICK ONE: the real shop again on yellow (tiles in)
-    S.push({ d: 3.6, in: 'tiles', f: (l, t) => {
-      bgYellow(t); const cx = W / 2, cy = H * 0.52, k = back(K(l, 0.05, 0.5)); card(11.0, 1.45, l, cx, cy, 58 * k, 0.05, K(l, 0, 0.2));
-      const fy = (n) => Math.sin(t * 1.4 + n) * 0.9 * u; chip('OLED SOFT', W * 0.2, H * 0.27 + fy(1), { sc: back(K(l, 0.7, 0.4)), rot: 0.08, bg: '#16A34A', fg: '#FFFFFF' }); chip('AED 330', W * 0.8, H * 0.7 + fy(2), { sc: back(K(l, 1.3, 0.4)), rot: -0.07, bg: G, fg: Y }); chip('VAT ' + T('INCLUDED'), W * 0.22, H * 0.78 + fy(3), { sc: back(K(l, 1.9, 0.4)), rot: -0.05, bg: '#FFFFFF' });
-      mono(T('CHOOSE THE GRADE'), 2.1 * u, G, W / 2, H * 0.06); } });
+    S.push(shopShot(11, 'CHOOSE THE GRADE', 1.15));
     // 7 · THE MAKERS orbit the emblem on light trails (zoom through)
     S.push({ d: 2.8, in: 'zoom', f: (l, t) => {
       bgDark(t); const cx = W / 2, cy = H * 0.5, names = ['SERVICE PACK', 'OEM', 'GX', 'ZY', 'YK', 'TAIWAN']; glow(cx, cy, 36 * u, '247,192,50', 0.45);
@@ -154,11 +157,7 @@
         for (let s2 = 1; s2 <= 24; s2++) { const q = (s2 / 24) * eo3(k), ax = (1 - q) * (1 - q) * home[0] + 2 * (1 - q) * q * mx + q * q * px, ay = (1 - q) * (1 - q) * home[1] + 2 * (1 - q) * q * my + q * q * py; x.lineTo(ax, ay); } x.stroke(); x.restore(); const q = eo3(k), hx = (1 - q) * (1 - q) * home[0] + 2 * (1 - q) * q * mx + q * q * px, hy = (1 - q) * (1 - q) * home[1] + 2 * (1 - q) * q * my + q * q * py; glow(hx, hy, 3.6 * u, '255,226,150', 0.9); if (k >= 1) { x.fillStyle = Y; x.beginPath(); x.arc(px, py, 0.8 * u, 0, 6.283); x.fill(); mono(nm, 1.6 * u, '#FFFFFF', px, py - 2.2 * u); } });
       x.fillStyle = Y; x.beginPath(); x.arc(home[0], home[1], 1.2 * u, 0, 6.283); x.fill(); glow(home[0], home[1], 6 * u * (0.7 + 0.3 * Math.sin(t * 4)), '247,192,50', 0.7); mono('DEIRA', 1.7 * u, Y, home[0], home[1] + 3.2 * u);
       sg(T('SHIPPED WORLDWIDE'), 3.6 * u, '#FFFFFF', W / 2, H * 0.9); if (K(l, 0.2, 1) > 0.02) mono(Math.max(2, Math.round(24 * eo5(K(l, 0.2, 1)))) + ' ' + T('LANGUAGES'), 1.9 * u, Y, W / 2, H * 0.95); /* Nov: never "0 languages" */ } });
-    // 9 · ORDER: add to cart then WhatsApp, on the real shop (iris in)
-    S.push({ d: 3.6, in: 'iris', f: (l, t) => {
-      bgLight(t); const cx = W / 2, cy = H * 0.52, k = back(K(l, 0.05, 0.5)); card(16.5, 1.45, l, cx, cy, 58 * k, -0.04, K(l, 0, 0.2));
-      const fy = (n) => Math.sin(t * 1.4 + n) * 0.9 * u; chip(T('ADD TO CART'), W * 0.22, H * 0.25 + fy(1), { sc: back(K(l, 0.6, 0.4)), rot: -0.07, bg: Y }); chip('✓ ' + T('ADDED'), W * 0.78, H * 0.35 + fy(2), { sc: back(K(l, 1.4, 0.4)), rot: 0.07, bg: G, fg: Y }); chip('WhatsApp ✓', W * 0.8, H * 0.78 + fy(3), { sc: back(K(l, 2.1, 0.45)), rot: -0.06, bg: '#25D366', fg: '#0B3D1E' }); chip('WeChat', W * 0.22, H * 0.8 + fy(4), { sc: back(K(l, 2.4, 0.45)), rot: 0.06, bg: '#07C160', fg: '#FFFFFF' });
-      mono(T('ORDER IN SECONDS.'), 2.1 * u, G, W / 2, H * 0.06); } });
+    S.push(shopShot(16.5, 'ADD TO CART', 1.1));
     // 10 · THE CLOSE: a flash, the emblem, one line, one button
     S.push({ d: 3.0, in: 'flash', f: (l, t) => {
       bgYellow(t); const cx = W / 2, cy = H * 0.42, k = back(K(l, 0.1, 0.6)); glow(cx, cy, 36 * u, '255,255,255', 0.7);
@@ -229,8 +228,11 @@
       const sx = ((l * 0.55) % 1.4 - 0.2) * W; const sg2 = x.createLinearGradient(sx - W * 0.12, 0, sx + W * 0.12, H * 0.6); sg2.addColorStop(0, 'rgba(255,255,255,0)'); sg2.addColorStop(0.5, 'rgba(255,255,255,.16)'); sg2.addColorStop(1, 'rgba(255,255,255,0)'); x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = sg2; x.fillRect(0, H * 0.2, W, H * 0.5); x.restore();
       sg('SAM CHARGE', 5 * u, '#FFFFFF', cx, H * 0.84); mono(T('AED 1 = 1 POINT'), 1.9 * u, Y, cx, H * 0.9, 'center', 0.18); } });
 
-    S[2].vid = true; S[8].vid = true; // the two scenes that play the recorded shop
-    const ORDER = [0, 1, 2, 3, 4, 10, 11, 12, 13, 6, 7, 14, 8, 9]; // FIND · TRUST · ORDER
+    const compare = shopShot(22.32, 'COMPARE', 1);
+    compare.vid = true;
+    const compareIndex = S.push(compare) - 1;
+    [2, 5, 8].forEach((index) => { S[index].vid = true; });
+    const ORDER = [0, 2, 5, compareIndex, 8, 3, 4, 6, 9];
     const SS = ORDER.map((i2) => S[i2]);
     const TOT = SS.reduce((a, s) => a + s.d, 0), TR = 0.55;
     // entrances: each one clips the incoming scene differently, with a bright edge where it passes
@@ -252,11 +254,12 @@
       let acc = 0, i = 0; while (i < SS.length - 1 && t >= acc + SS[i].d) { acc += SS[i].d; i++; }
       const l = t - acc, sc = SS[i];
       if (VID && !sc.vid && !VID.paused) VID.pause();
+      if (sc.vid) { sc.f(l, t); return; }
       // camera: a slow push through the scene and a punch-in at every cut
       const cam = 1 + 0.03 * (l / sc.d) + (i > 0 ? 0.055 * Math.pow(1 - K(l, 0, 0.4), 2) : 0);
       x.save(); x.translate(W / 2, H / 2); x.scale(cam, cam); x.translate(-W / 2, -H / 2);
       if (sc.in && l < TR && i > 0) { // the outgoing scene stays at its last frame while the new one arrives
-        const pv = SS[i - 1]; x.save(); pv.f(pv.d, t); x.restore(); const k = l / TR; x.save(); reveal(sc.in, k); x.clip(); sc.f(l, t); x.restore();
+        const pv = SS[i - 1]; if (pv.vid) { x.fillStyle = G; x.fillRect(0, 0, W, H); } else { x.save(); pv.f(pv.d, t); x.restore(); } const k = l / TR; x.save(); reveal(sc.in, k); x.clip(); sc.f(l, t); x.restore();
         if (sc.in === 'flash') { x.globalAlpha = (1 - k) * 0.9; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } else { /* Nov: no yellow veil over the cut (it turned dark scenes to olive mud); the edge of the new scene carries the light instead */ x.save(); reveal(sc.in, k); x.lineWidth = 2.2 * u * Math.sin(Math.PI * Math.min(1, k)); x.strokeStyle = 'rgba(255,224,138,' + (0.85 * (1 - k)).toFixed(3) + ')'; x.shadowColor = 'rgba(247,192,50,.9)'; x.shadowBlur = 10 * u; x.stroke(); x.restore(); }
       } else sc.f(l, t);
       // the shock ring of light that leaves every cut

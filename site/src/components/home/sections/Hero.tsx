@@ -128,51 +128,51 @@ export default function Hero({ v }: { v: Vals }) {
           >
             {'\n        '}
             <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.78)" strokeWidth="3">
-              <path d="M36 78 V112 L22 126 V560 L36 574"></path>
-              <path d="M760 600 H790 L810 580 H850"></path>
+              <path d="M36 78 V112 L22 126 V560 L36 574" pathLength="1" className="hero-board-trace"></path>
+              <path d="M760 600 H790 L810 580 H850" pathLength="1" className="hero-board-trace"></path>
             </g>
             {'\n        '}
             <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.45)">
               {'\n          '}
-              <path d="M760 640 V660 L780 680 H800" strokeWidth="2"></path>
+              <path d="M760 640 V660 L780 680 H800" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M760 104 V150 L790 180 H820 L850 210 V260" strokeWidth="2"></path>
+              <path d="M760 104 V150 L790 180 H820 L850 210 V260" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M790 300 H810 L830 280 V200" strokeWidth="1.5"></path>
+              <path d="M790 300 H810 L830 280 V200" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
               {'\n          '}
-              <path d="M760 420 H780 L800 400 H820" strokeWidth="1"></path>
+              <path d="M760 420 H780 L800 400 H820" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700" strokeWidth="2.5"></path>
+              <path d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
               {'\n          '}
-              <path d="M0 822 H136 L166 792 H300" strokeWidth="1"></path>
+              <path d="M0 822 H136 L166 792 H300" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M260 860 V836 L280 816" strokeWidth="1"></path>
-              <path d="M540 860 V840 L560 820 H600" strokeWidth="1"></path>
+              <path d="M260 860 V836 L280 816" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
+              <path d="M540 860 V840 L560 820 H600" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M0 250 H18 L30 262 V440" strokeWidth="1.5"></path>
-              <path d="M0 470 H12 V690 L30 708 V740" strokeWidth="1"></path>
+              <path d="M0 250 H18 L30 262 V440" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
+              <path d="M0 470 H12 V690 L30 708 V740" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M820 60 H880 L910 30" strokeWidth="4" stroke="rgba(247,192,50,.15)"></path>
+              <path d="M820 60 H880 L910 30" pathLength="1" className="hero-board-trace" strokeWidth="4" stroke="rgba(247,192,50,.15)"></path>
               {'\n        '}
             </g>
             {'\n        '}
             <g stroke="rgba(61,62,63,.26)">
               {'\n          '}
-              <path d="M1440 120 H1340 L1300 160 H1236" strokeWidth="2.5"></path>
+              <path d="M1440 120 H1340 L1300 160 H1236" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
               {'\n          '}
-              <path d="M1440 170 H1406 L1392 184" strokeWidth="2"></path>
-              <path d="M1440 182 H1410 L1400 192" strokeWidth="1"></path>
+              <path d="M1440 170 H1406 L1392 184" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
+              <path d="M1440 182 H1410 L1400 192" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M1440 400 H1416 L1400 416 V470" strokeWidth="2"></path>
+              <path d="M1440 400 H1416 L1400 416 V470" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M1030 806 L1014 822 V860" strokeWidth="2.5"></path>
-              <path d="M1300 812 L1314 826 V860" strokeWidth="2.5"></path>
+              <path d="M1030 806 L1014 822 V860" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
+              <path d="M1300 812 L1314 826 V860" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
               {'\n          '}
-              <path d="M1440 620 H1420 L1404 636 V700" strokeWidth="1"></path>
-              <path d="M1020 0 V98 L1048 126 H1240" strokeWidth="1.5"></path>
+              <path d="M1440 620 H1420 L1404 636 V700" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
+              <path d="M1020 0 V98 L1048 126 H1240" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
               {'\n          '}
-              <path d="M1440 100 H1340" strokeWidth="1"></path>
-              <path d="M1440 770 H1380 L1360 790 V860" strokeWidth="4" stroke="rgba(26,27,29,.12)"></path>
+              <path d="M1440 100 H1340" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
+              <path d="M1440 770 H1380 L1360 790 V860" pathLength="1" className="hero-board-trace" strokeWidth="4" stroke="rgba(26,27,29,.12)"></path>
               {'\n        '}
             </g>
             {'\n        '}
@@ -247,7 +247,7 @@ export default function Hero({ v }: { v: Vals }) {
               all radial, no straight edges */}
           <div aria-hidden="true" style={{ position: 'absolute', left: '700px', top: '640px', width: '760px', height: '170px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(96,62,0,.30),rgba(96,62,0,.12) 55%,rgba(96,62,0,0))', filter: 'blur(10px)' }}></div>
           <div aria-hidden="true" style={{ position: 'absolute', left: '812px', top: '690px', width: '440px', height: '56px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.46),rgba(26,27,29,.16) 60%,rgba(26,27,29,0))', filter: 'blur(7px)' }}></div>
-          <div aria-hidden="true" style={{ position: 'absolute', left: '1160px', top: '704px', width: '250px', height: '46px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.5),rgba(26,27,29,.16) 60%,rgba(26,27,29,0))', filter: 'blur(7px)' }}></div>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '1174px', top: '709px', width: '223px', height: '40px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.34),rgba(26,27,29,.12) 52%,rgba(26,27,29,0))', filter: 'blur(9px)' }}></div>
           {'\n\n      '}
           <div
             data-ipad="1"

@@ -25,7 +25,7 @@ export const INFO: Record<string, { t: string; more?: string }> = {
 };
 
 type Props = { k?: string; title?: string; text?: string; rows?: [string, string][]; more?: string; side?: 'bottom' | 'top' };
-type At = { left: number; top: number; up: boolean; arrow: number; w: number };
+type At = { left: number; top: number; up: boolean; arrow: number; w: number; maxHeight: number };
 
 export default function InfoTip({ k, title, text, rows, more, side }: Props) {
   const it = k ? INFO[k] : undefined, body = text ?? it?.t, href = more ?? it?.more;
@@ -33,9 +33,9 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
   const [at, setAt] = useState<At | null>(null);
   useEffect(() => {
     if (!at) return;
-    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if (e.type === 'pointerdown' && (e.target as Element).closest?.('.se-itp, .se-i')) return; setAt(null); };
-    window.addEventListener('pointerdown', close, true); window.addEventListener('keydown', close); window.addEventListener('scroll', close, { passive: true }); window.addEventListener('resize', close);
-    return () => { window.removeEventListener('pointerdown', close, true); window.removeEventListener('keydown', close); window.removeEventListener('scroll', close); window.removeEventListener('resize', close); };
+    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if ((e.type === 'pointerdown' || e.type === 'scroll') && (e.target as Element).closest?.('.se-itp, .se-i')) return; setAt(null); };
+    window.addEventListener('pointerdown', close, true); window.addEventListener('keydown', close); window.addEventListener('scroll', close, { capture: true, passive: true }); window.addEventListener('resize', close);
+    return () => { window.removeEventListener('pointerdown', close, true); window.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
   }, [at]);
   if (!body) return null;
   const show = () => {
@@ -44,7 +44,7 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
     const header = 76, below = vh - r.bottom, above = r.top - header;
     // prefer below; go above only when below is too short AND above has more room; the header is never covered
     const up = side === 'top' ? above > 150 : below < 230 && above > below;
-    setAt({ left, top: up ? r.top - 12 : r.bottom + 12, up, arrow: Math.max(18, Math.min(w - 18, cx - left)), w });
+    setAt({ left, top: up ? r.top - 12 : r.bottom + 12, up, arrow: Math.max(18, Math.min(w - 18, cx - left)), w, maxHeight: Math.max(100, (up ? above : below) - 24) });
   };
   const toggle = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); if (at) { setAt(null); play('close'); } else { show(); play('open'); } };
   const enter = () => { window.clearTimeout(hov.current); if (!at && window.matchMedia('(hover: hover)').matches) hov.current = window.setTimeout(show, 160); };
@@ -55,7 +55,7 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
       </button>
       {at && typeof document !== 'undefined' ? createPortal(
-        <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" style={{ left: at.left, top: at.top, width: at.w, ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
+        <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" style={{ left: at.left, top: at.top, width: at.w, maxHeight: at.maxHeight, overflowY: 'auto', boxSizing: 'border-box', ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
           <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={52} mood="idle" play="happy" /></span>
           {title ? <b className="se-itp-h">{T(title)}</b> : null}
           <span className="se-itp-b">{T(body)}</span>

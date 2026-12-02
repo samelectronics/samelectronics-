@@ -83,7 +83,7 @@ export default function WeChatSheet() {
     <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
       <div className={'cx2 ' + mode} role="dialog" aria-modal="true" aria-label={t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}>
         <div className="cx2-top">
-          <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('tab'); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
+          <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-label={t(CH[m])} aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('tab'); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
           <button type="button" className="cx2-x" aria-label={t('Close')} onClick={() => setOpen(false)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main">

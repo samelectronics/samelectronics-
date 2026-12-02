@@ -13,7 +13,7 @@ export default function ShopTicker({ total }: { total: number }) {
     const D = (window as unknown as { SE_DATA?: { models?: unknown[]; brands?: unknown[] } }).SE_DATA;
     if (D) setN({ models: D.models?.length || 800, brands: D.brands?.length || 15 });
     const red = matchMedia('(prefers-reduced-motion: reduce)').matches; if (red) return;
-    const a = window.setInterval(() => setI((x) => (x + 1) % 3), 3200);
+    const a = window.setInterval(() => setI((x) => (x + 1) % 3), 2800);
     return () => { window.clearInterval(a); };
   }, []);
   return (

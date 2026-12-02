@@ -472,7 +472,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 
 
 /* style-hover / style-focus */
-.scp-4c08dbd8:hover{opacity:1 !important;color:#F7C032 !important}
+header .scp-4c08dbd8:is(:hover, :focus-visible){opacity:1 !important;color:#F7C032 !important;text-shadow:0 0 8px rgba(247,192,50,.38)}
 .scp-18367cd8:hover{opacity:1 !important}
 .scp-71e4b6d9:hover{border-color:#F7C032 !important}
 .scp-5861bbd1:hover{transform:translateY(-2px) !important;border-color:#F7C032 !important;box-shadow:0 0 30px rgba(247,192,50,.35) !important}

@@ -283,11 +283,8 @@ html[dir='rtl'] .hs-cart { left: auto; right: 14px; }
 .sam-zap-core { animation: samCore 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes samCore { 0%,100% { opacity: .18; transform: scale(.85); } 50% { opacity: .42; transform: scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .sam-zap-run, .sam-zap-core { animation: none; } }
-/* owner (15 Nov): Samsoom's "available" dot = the same dot as the hours pill: solid colour, a soft glow breathing in and out, no outline */
-/* owner (16 Nov): the online dot sits ON the edge of his circle (half outside, a graphite ring around it) and glows
-   exactly like the opening-hours dot: the same colour family, the same soft wave going out */
-[data-tour="samsoom"] + span { left: 41px !important; top: 1px !important; width: 11px !important; height: 11px !important; background: #3ECF8E !important; box-shadow: 0 0 0 2.5px #26282B, 0 0 8px rgba(62,207,142,.8) !important; animation: none !important; z-index: 2; }
-[data-tour="samsoom"] + span::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #3ECF8E; animation: sePing 2.2s ease-out infinite; }
+/* Keep the availability light legible without an outline around the core. */
+[data-tour="samsoom"] + span { left: 41px !important; top: 1px !important; width: 10px !important; height: 10px !important; background: #5FD49A !important; box-shadow: 0 0 7px rgba(95,212,154,.55) !important; animation: none !important; z-index: 2; }
 html[dir='rtl'] [data-tour="samsoom"] + span { left: auto !important; right: 41px !important; }
 /* owner (15 Nov): the device shadow on the yellow reads as one soft contact shadow, not a dark smear growing down the diagonal */
 [data-hero-dev] { filter: drop-shadow(0 18px 22px rgba(60,40,0,.22)) drop-shadow(0 4px 6px rgba(10,11,12,.22)) !important; }
@@ -1656,7 +1653,7 @@ html[data-theme="dark"] .lpv-url { background: #35373B; color: #C9CCD1; }
 /* R15 · the shop button ticker: fixed size, one smooth logo strip */
 html body a.scp-5861bbd1 .hb-tk { width: 230px !important; min-width: 230px !important; flex: none !important; }
 .hb-tk .tk-logos2 { position: relative; display: inline-block; width: 96px; height: 14px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-.hb-tk .tk-logos2 .run { position: absolute; left: 0; top: 1px; display: inline-flex; gap: 10px; align-items: center; width: max-content; animation: tkRun 26s linear infinite; }
+.hb-tk .tk-logos2 .run { position: absolute; left: 0; top: 1px; display: inline-flex; gap: 10px; align-items: center; width: max-content; animation: tkRun 18s linear infinite; }
 .hb-tk .tk-logos2 img { height: 12px; width: auto; max-width: 40px; filter: brightness(0); opacity: .72; }
 @keyframes tkRun { to { transform: translateX(-50%); } }
 html[dir="rtl"] .hb-tk .tk-logos2 .run { left: auto; right: 0; animation-name: tkRunR; } @keyframes tkRunR { to { transform: translateX(50%); } }
@@ -1746,14 +1743,12 @@ html:has(.wc-veil, .sc2-veil, .st-veil, [aria-modal="true"]) .tq-offer { opacity
 .shop-dock-logo small, .cr-brand small { font-weight: 500 !important; letter-spacing: .2em !important; }
 html body header .se-nav-name > span:first-child { letter-spacing: .06em !important; }
 
-/* R16 · the notification rule (owner: "yellow when you have a notification, grey when nothing, it works sometimes: proper rules").
-   One badge for the bell and the cart: nothing at all when the count is 0; the brand yellow with a graphite ring and the
-   number when there is something. A new bell notification gives ONE soft pulse when it arrives, never a constant blink.
-   Red stays reserved for status (closed / out of stock) and errors. */
-.nb-n { background: #F7C032 !important; color: #26282B !important; box-shadow: 0 0 0 2px #26282B, 0 0 8px rgba(247, 192, 50, .5) !important; font-weight: 700 !important; animation: seBadgeIn .5s cubic-bezier(.2, .8, .2, 1) both; }
-.se-cart-n { box-shadow: 0 0 0 2px #26282B, 0 0 8px rgba(247, 192, 50, .45); }
+/* A quiet gray indicator becomes a yellow count when there are unread notifications. */
+.nb-n { background: #F7C032 !important; color: #26282B !important; min-width: 14px !important; height: 14px !important; top: 0 !important; right: 0 !important; padding: 0 3px !important; font-size: 9px !important; box-shadow: 0 0 6px rgba(247,192,50,.32) !important; animation: seBadgeIn .35s ease-out both; }
+.nb-n[data-empty] { min-width: 5px !important; height: 5px !important; top: 4px !important; right: 4px !important; padding: 0 !important; background: #92969C !important; box-shadow: none !important; animation: none; }
+.se-cart-n { box-shadow: 0 0 6px rgba(247,192,50,.32); }
 .se-cart-n[data-zero] { opacity: 0 !important; pointer-events: none; }
-@keyframes seBadgeIn { 0% { scale: .4; opacity: 0; } 55% { scale: 1.12; opacity: 1; box-shadow: 0 0 0 2px #26282B, 0 0 16px rgba(247, 192, 50, .9); } 100% { scale: 1; opacity: 1; } }
+@keyframes seBadgeIn { from { scale: .8; opacity: 0; } to { scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .nb-n { animation: none; } }
 
 /* R16 · rule 10: the contact window family */
@@ -1801,7 +1796,7 @@ html[data-theme="dark"] .se-itp-tx b { color: #F7C032; } html[data-theme="dark"]
 /* R16 · the shop button's ticker is ONE graphite capsule on every screen (phone included): a rule that wins over the chip styles */
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk { background-color: #2B2D30 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0)) !important; border-radius: 999px !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.3), 0 6px 16px -8px rgba(38,40,43,.6) !important; align-self: center; }
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { align-self: stretch; align-items: center; justify-content: center; text-overflow: ellipsis; overflow: hidden; }
-html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { color: #E6E7E8 !important; font-weight: 500; }
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { color: #F5F6F7 !important; font-weight: 550; }
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b { color: #F7C032 !important; }
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-logos2 img { filter: brightness(0) invert(1); opacity: .9; }
 
@@ -1849,22 +1844,17 @@ html *::-webkit-scrollbar-corner { background: transparent !important; }
    every section eyebrow, on Home and on the inner pages, is one size, one tracking, one weight. */
 .sp-eb, .lb-eb, .bt-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .mt-eb, .fw-eb, .vs-eb, .rv-eb, .fz4-eb { font-size: 12px !important; letter-spacing: .18em !important; font-weight: 700 !important; }
 
-/* owner (Nov, doc 4): the status lights looked cheap, 3D and cartoon, with an outline and a horrible texture. They are now a spotless
-   soft core with a smooth shine and two slow waves of light that spread out and fade (no ring, no outline, no hard highlight).
-   green = open / in stock · yellow = opening or closing soon / few left (faster waves) · red = closed / out (slow, calm waves). */
-.se-led { width: 9px; height: 9px; animation: none !important;
-  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--c) 62%, #fff) 0, var(--c) 52%, color-mix(in srgb, var(--c) 88%, #26282B) 100%) !important;
-  box-shadow: 0 0 7px 0 color-mix(in srgb, var(--c) 60%, transparent) !important; }
-.se-led::before, .se-led::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.55);
-  background: radial-gradient(circle, color-mix(in srgb, var(--c) 58%, transparent) 0, color-mix(in srgb, var(--c) 22%, transparent) 45%, transparent 70%);
-  animation: seLedWave 3s cubic-bezier(.2, .65, .3, 1) infinite; }
-.se-led::after { animation-delay: 1.5s; }
-.se-led[data-s="closing"]::before, .se-led[data-s="opening"]::before, .se-led[data-s="low"]::before, .se-led[data-s="closing"]::after, .se-led[data-s="opening"]::after, .se-led[data-s="low"]::after { animation-duration: 2s; }
-.se-led[data-s="closing"]::after, .se-led[data-s="opening"]::after, .se-led[data-s="low"]::after { animation-delay: 1s; }
-.se-led[data-s="closed"]::before, .se-led[data-s="out"]::before, .se-led[data-s="closed"]::after, .se-led[data-s="out"]::after { animation-duration: 4.2s; }
-.se-led[data-s="closed"]::after, .se-led[data-s="out"]::after { animation-delay: 2.1s; }
-@keyframes seLedWave { 0% { opacity: .85; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.7); } }
-@media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none !important; opacity: 0; } }
+/* A flat status core with one diffuse wave leaves the state legible at small sizes. */
+.se-led { width: 8px; height: 8px; animation: none !important;
+  background: var(--c) !important;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--c) 55%, transparent) !important; }
+.se-led::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 40%, transparent), transparent 70%);
+  animation: seLedWave 3.2s ease-out infinite; }
+.se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::after { animation-duration: 2.4s; }
+.se-led:is([data-s="closed"], [data-s="out"])::after { animation-duration: 4.2s; }
+@keyframes seLedWave { from { opacity: .8; transform: scale(.65); } to { opacity: 0; transform: scale(1.7); } }
+@media (prefers-reduced-motion: reduce) { .se-led::after { animation: none; opacity: 0; } }
 
 /* owner (Nov, doc 4): the "i" card looked cheap and was hard to read; Samsoom did not move or emote; "Read more" looked odd.
    Now: Samsoom flies gently in his circle (he is never still) beside a clear title; the note is larger graphite text; the detail rows

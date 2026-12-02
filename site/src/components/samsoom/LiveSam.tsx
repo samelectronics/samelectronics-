@@ -9,7 +9,7 @@ import { createScheduler } from './scheduler';
 import { siteRaw } from '@/lib/catalog';
 
 // R16 (owner: "what happened to all the emotes, he emotes the same limited ones every time"): every playful pose he has
-const PLAYFUL = ['wave', 'happy', 'think', 'wink', 'kiss', 'celebrate', 'blush', 'dabke', 'found', 'tool', 'globe', 'parcel', 'tag', 'check'];
+const PLAYFUL = ['wave', 'happy', 'wink', 'kiss', 'celebrate', 'blush', 'dabke', 'found', 'tool', 'globe', 'parcel', 'tag', 'check'];
 
 // `pose` (R9 tour): a scripted pose such as 'pt-smile' held for as long as it is set (no random emotes); `pointA` aims the arm.
 export default function LiveSam({ size = 64, mood = 'idle', play, rest: rest0, className, pose, pointA, circle, fit }: { circle?: boolean; fit?: boolean; size?: number; mood?: string; play?: string; rest?: number; className?: string; pose?: string; pointA?: number }) {
@@ -20,7 +20,8 @@ export default function LiveSam({ size = 64, mood = 'idle', play, rest: rest0, c
   cur.current = m;
   useEffect(() => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const x = createScheduler({ onMood: setM, auto: !reduce && !pose, emotes: cfg.emotes && cfg.emotes.length ? cfg.emotes : PLAYFUL, rest });
+    const rotation = cfg.emotes?.filter((emote) => emote !== 'think');
+    const x = createScheduler({ onMood: setM, auto: !reduce && !pose, emotes: rotation?.length ? rotation : PLAYFUL, rest });
     sch.current = x;
     return () => { x.stop(); sch.current = null; };
   }, [rest, !!pose]);
