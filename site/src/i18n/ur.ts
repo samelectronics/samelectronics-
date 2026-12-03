@@ -4478,5 +4478,7 @@ const DICT: Record<string, string> = {
   "Compare side by side.": "ساتھ ساتھ موازنہ کریں۔",
   "BROWSE BY BRAND": "برانڈ کے مطابق دیکھیں",
   "Tap a brand, see its parts.": "برانڈ ٹیپ کریں، اس کے پرزے دیکھیں۔",
+  "FIVE GRADES, ONE LADDER": "پانچ گریڈ، ایک سیڑھی",
+  "Pick the quality you need.": "اپنی ضرورت کا معیار چنیں۔",
 };
 export default DICT;

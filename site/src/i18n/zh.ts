@@ -4161,5 +4161,7 @@ const DICT: Record<string, string> = {
   "Compare side by side.": "并排比较。",
   "BROWSE BY BRAND": "按品牌浏览",
   "Tap a brand, see its parts.": "点一个品牌,查看它的配件。",
+  "FIVE GRADES, ONE LADDER": "五个等级,一道阶梯",
+  "Pick the quality you need.": "选择你需要的品质。",
 };
 export default DICT;

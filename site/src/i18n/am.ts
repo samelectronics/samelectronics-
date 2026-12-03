@@ -4161,5 +4161,7 @@ const DICT: Record<string, string> = {
   "Compare side by side.": "ጎን ለጎን ያወዳድሩ።",
   "BROWSE BY BRAND": "በብራንድ ያስሱ",
   "Tap a brand, see its parts.": "ብራንድ ይንኩ፣ ክፍሎቹን ይመልከቱ።",
+  "FIVE GRADES, ONE LADDER": "አምስት ደረጃዎች፣ አንድ መሰላል",
+  "Pick the quality you need.": "የሚፈልጉትን ጥራት ይምረጡ።",
 };
 export default DICT;

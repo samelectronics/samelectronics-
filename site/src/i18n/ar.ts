@@ -5050,4 +5050,6 @@ export const R8: Record<string, string> = {
   "Compare side by side.": "قارن جنبًا إلى جنب.",
   "BROWSE BY BRAND": "تصفح حسب العلامة",
   "Tap a brand, see its parts.": "اختر علامة وشاهد قطعها.",
+  "FIVE GRADES, ONE LADDER": "خمس درجات، سلّم واحد",
+  "Pick the quality you need.": "اختر الجودة التي تحتاجها.",
 };

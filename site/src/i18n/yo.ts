@@ -4159,5 +4159,7 @@ const DICT: Record<string, string> = {
   "Compare side by side.": "Ṣe afiwe ẹgbẹ si ẹgbẹ.",
   "BROWSE BY BRAND": "WO LAYE ỌJA",
   "Tap a brand, see its parts.": "Tẹ ọja kan, wo awọn apakan rẹ.",
+  "FIVE GRADES, ONE LADDER": "IPELE MARUN, IGBESE KAN",
+  "Pick the quality you need.": "Yan didara ti o nilo.",
 };
 export default DICT;

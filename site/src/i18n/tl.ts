@@ -4135,5 +4135,7 @@ const DICT: Record<string, string> = {
   "Compare side by side.": "Ihambing nang magkatabi.",
   "BROWSE BY BRAND": "MAG-BROWSE SA BRAND",
   "Tap a brand, see its parts.": "Pindutin ang brand, makita ang piyesa nito.",
+  "FIVE GRADES, ONE LADDER": "LIMANG GRADO, ISANG HAGDAN",
+  "Pick the quality you need.": "Piliin ang kalidad na kailangan mo.",
 };
 export default DICT;

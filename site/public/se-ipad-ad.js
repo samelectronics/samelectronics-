@@ -61,7 +61,8 @@
     // soft volumetric light shafts falling from above
     const shafts = (t, rgb, a) => { x.save(); x.globalCompositeOperation = 'screen'; for (let i = 0; i < 3; i++) { const ax = W * (0.25 + i * 0.25) + Math.sin(t * 0.45 + i * 2) * W * 0.06, sp = W * (0.09 + 0.03 * Math.sin(t * 0.6 + i)), g = x.createLinearGradient(ax, 0, ax + (i - 1) * W * 0.12, H * 0.85); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.beginPath(); x.moveTo(ax - sp * 0.15, 0); x.lineTo(ax + sp * 0.15, 0); x.lineTo(ax + (i - 1) * W * 0.12 + sp * 1.6, H * 0.85); x.lineTo(ax + (i - 1) * W * 0.12 - sp * 1.6, H * 0.85); x.closePath(); x.fill(); } x.restore(); };
     // Put the actual Shop recording front-on so the interface stays readable in the Hero.
-    function card(from, speed, elapsed, cx, cy, alpha) {
+    function card(from, speed, elapsed, cx, cy, alpha, opt) {
+      opt = opt || {};
       const video = VID;
       const metadata = video && video.readyState >= 1 && video.videoWidth > 0;
       const ratio = metadata ? video.videoWidth / video.videoHeight : 880 / 1244;
@@ -74,7 +75,9 @@
       }
       x.save();
       x.globalAlpha = cl(alpha);
-      x.translate(cx, cy + (1 - cl(alpha)) * 2 * u);
+      { const en = eo5(K(elapsed, 0, 0.7)), fl = Math.sin(elapsed * 1.3) * 0.5 * u, z = opt.zoom ? 1 + (opt.zoom - 1) * eio(K(elapsed, opt.zt || 1.0, 1.0)) * (1 - 0.6 * K(elapsed, (opt.zt || 1.0) + 2.2, 1.2)) : 1;
+        x.translate(cx + (1 - en) * 14 * u, cy + (1 - cl(alpha)) * 2 * u + (1 - en) * 22 * u + fl); x.rotate((1 - en) * 0.09 + Math.sin(elapsed * 0.8) * 0.004); const sc0 = 0.82 + 0.18 * en; x.scale(sc0 * z, sc0 * z);
+        if (opt.focus && z > 1) x.translate(-(opt.focus[0] - 0.5) * w * (z - 1) * 0.9, -(opt.focus[1] - 0.5) * h * (z - 1) * 0.9); }
       x.shadowColor = 'rgba(38,40,43,.32)';
       x.shadowBlur = 4 * u;
       x.shadowOffsetY = 2 * u;
@@ -86,6 +89,7 @@
       x.clip();
       if (metadata && video.readyState >= 2) x.drawImage(video, -w / 2, -h / 2, w, h);
       else logoAt(0, 0, 24 * u, 1);
+      { const sw = K(elapsed, 0.5, 0.9); if (sw > 0 && sw < 1) { const sx = (sw * 2.6 - 1.3) * w, g = x.createLinearGradient(sx - w * 0.2, -h / 2, sx + w * 0.2, h / 2); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(-w / 2, -h / 2, w, h); } }
       x.restore();
     }
     // the brand marks are dark artwork: tint them white once for the graphite tiles
@@ -120,12 +124,17 @@
       x.save(); x.globalAlpha = a; mono(T(eyebrow), 1.9 * u, Y, X0, H * 0.845 + rise, 'left', 0.16); sg(T(head), 5.2 * u, '#FFFFFF', X0, H * 0.905 + rise, 'left', 700);
       x.font = '700 ' + 5.2 * u + 'px ' + F.sg; const tw = x.measureText(T(head)).width; x.fillStyle = Y; x.fillRect(X0, H * 0.905 + rise + 3.6 * u, Math.min(tw, W * 0.84) * eo5(K(l, 0.45, 0.6)), 0.7 * u); x.restore();
     };
-    const shopShot = (from, eyebrow, head, speed, dur) => ({
+    // two sets of fine tech lines running in opposite directions behind the device
+    const tracks = (t) => { x.save(); x.lineWidth = 0.28 * u; for (let r = 0; r < 9; r++) { const dir = r % 2 ? 1 : -1, y = H * (0.06 + r * 0.105), off = ((t * 14 * u * dir) % (30 * u) + 30 * u) % (30 * u); x.strokeStyle = r % 3 === 0 ? 'rgba(247,192,50,.35)' : 'rgba(255,255,255,.09)'; x.setLineDash([9 * u, 21 * u]); x.lineDashOffset = -off; x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); } x.restore(); };
+    const callout = (txt, X, Yy, a, col) => { if (a <= 0) return; const k = back(a); x.save(); x.translate(X, Yy); x.scale(k, k); chip(txt, 0, 0, { fs: 2.3, bg: col || Y, fg: G, a: 1 }); x.restore(); };
+    const shopShot = (from, eyebrow, head, speed, dur, opt) => ({
       d: dur || 4.1,
-      f: (elapsed) => {
-        x.fillStyle = G;
-        x.fillRect(0, 0, W, H);
-        card(from, speed, elapsed, W / 2, H * .46, eo3(K(elapsed, 0, .28)));
+      f: (elapsed, t) => {
+        opt = opt || {};
+        bgDark((t || 0) + from); tracks(t || elapsed);
+        card(from, speed, elapsed, W / 2, H * .46, eo3(K(elapsed, 0, .28)), opt);
+        (opt.callouts || []).forEach(([at, txt, fx, fy, col]) => { const a = K(elapsed, at, 0.3) * (1 - K(elapsed, at + 1.5, 0.3)); callout(txt, W * fx, H * fy - (1 - eo3(K(elapsed, at, 0.5))) * 3 * u, a, col);
+          if (K(elapsed, at - 0.25, 0.5) > 0 && K(elapsed, at - 0.25, 0.5) < 1) { const rk = K(elapsed, at - 0.25, 0.5); x.save(); x.strokeStyle = 'rgba(247,192,50,' + (1 - rk) + ')'; x.lineWidth = 0.7 * u; x.beginPath(); x.arc(W * fx - 8 * u, H * fy + 6 * u, (2 + rk * 9) * u, 0, 6.283); x.stroke(); x.restore(); } });
         caption(elapsed, eyebrow, head, dur || 4.1);
       },
     });
@@ -147,7 +156,7 @@
           const im = tinted(BR.indexOf(b)); if (im) { const iw = 15 * u, ih = iw * (im.height / im.width); x.drawImage(im, -iw / 2, -ih / 2, iw, ih); } x.restore();
           x.save(); x.globalAlpha = K(ll, 0.12, 0.2); sg(BRN[b], 3.2 * u, '#FFFFFF', cx, cy + 20 * u, 'center', 700); x.restore(); }
         caption(l, 'EVERY BRAND, ONE SHELF', 'Every brand you repair.', 0.3 + 8 * BEAT + 0.9); } };
-    S.push(shopShot(0, 'FIND MY PART', 'Find the exact part.', 1.15));
+    S.push(shopShot(0, 'FIND MY PART', 'Find the exact part.', 1.15, 4.1, { zoom: 1.2, zt: 1.1, focus: [0.5, 0.28], callouts: [[1.6, 'iPhone 16 Pro', 0.72, 0.2]] }));
     // 4 · THE BRANDS: marks pop in a grid, a yellow highlight runs through them (blinds in)
     S.push({ d: 3.0, in: 'blinds', f: (l, t) => {
       bgLight(t); const cols = 3, rows = 5, tw = 25 * u, th = 17 * u, gx = 3 * u, gy = 2.4 * u, x0 = (W - (cols * tw + (cols - 1) * gx)) / 2, y0 = H * 0.5 - (rows * th + (rows - 1) * gy) / 2 + 1 * u, hi = Math.floor(K(l, 0.6, 2.2) * 15);
@@ -155,15 +164,27 @@
         x.save(); x.translate(px, py); x.rotate((1 - k) * (c - 1) * 0.5); x.scale(k * (on ? 1.06 : 1), k * (on ? 1.06 : 1)); x.shadowColor = 'rgba(38,40,43,.4)'; x.shadowBlur = 2.8 * u; x.shadowOffsetY = 1 * u; if (on) glow(0, 0, tw * 0.9, '247,192,50', 0.7); bevel(-tw / 2, -th / 2, tw, th, 2.6 * u, on ? Y : '#34363A'); x.shadowColor = 'transparent';
         const im = on ? brands[i] : tinted(i); if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height, iw = tw * 0.62, ih = iw * (nh / nw), cs = Math.min(1, (th * 0.5) / ih); x.globalAlpha = 0.97; x.drawImage(im, -iw * cs / 2, -ih * cs / 2, iw * cs, ih * cs); } x.restore(); }
       sg(counter(15, K(l, 0, 1.1)) + ' ' + T('BRANDS'), 4.2 * u, G, W / 2, H * 0.085); mono(T('ALL IN STOCK'), 2 * u, 'rgba(38,40,43,.7)', W / 2, H * 0.125); } });
-    // 5 · THE GRADES: stacked rows with live prices beside a floating product (doors open)
-    S.push({ d: 3.2, in: 'open', f: (l, t) => {
-      bgDark(t); x.save(); x.fillStyle = Y; x.beginPath(); const sh = 6 * Math.sin(l * 0.8); x.moveTo(W * 0.58, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(W * (0.42 + sh * 0.004), H); x.closePath(); x.globalAlpha = 0.95 * eo5(K(l, 0, 0.5)); x.fill(); x.restore();
-      const rows = [['ORIGINAL', 575, Y], ['OLED SOFT', 330, '#16A34A'], ['OLED BIG', 385, '#0F7A3D'], ['INCELL', 195, '#2563EB'], ['AAA', 260, '#4F46E5']];
-      rows.forEach(([n, p, c], i) => { const st = 0.15 + i * 0.16, k = eo5(K(l, st, 0.5)), X0 = W * 0.07, w = W * 0.5, h = 13 * u, py = H * 0.27 + i * (h + 2.2 * u); x.save(); x.translate((1 - k) * -W * 0.9, 0); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; bevel(X0, py, w, h, 3 * u, '#3A3C40'); x.shadowColor = 'transparent'; glow(X0 + 0.8 * u, py + h / 2, 7 * u, parseInt(c.slice(1, 3), 16) + ',' + parseInt(c.slice(3, 5), 16) + ',' + parseInt(c.slice(5, 7), 16), 0.45); x.fillStyle = c; rr(x, X0, py, 1.6 * u, h, 0.8 * u); x.fill();
-        sg(T(n), 3.2 * u, '#FFFFFF', X0 + 4.4 * u, py + h * 0.38, 'left'); mono('AED ' + counter(p, K(l, st + 0.1, 0.8)), 2.6 * u, Y, X0 + 4.4 * u, py + h * 0.74, 'left', 0.04); x.restore(); });
-      const k = back(K(l, 0.3, 0.6)), im = parts[1], s = 46 * u * k; if (ok(im)) { x.save(); x.translate(W * 0.76, H * 0.5 + Math.sin(t * 1.4) * 1.2 * u); x.rotate(-0.12 + Math.sin(t) * 0.02); x.shadowColor = 'rgba(80,50,0,.45)'; x.shadowBlur = 5 * u; x.shadowOffsetY = 2 * u; x.drawImage(im, -s / 2, -s / 2, s, s); x.restore(); }
-      mono(T('CHOOSE THE GRADE'), 2.1 * u, Y, W * 0.07, H * 0.16, 'left'); sg(T('Every grade.'), 5.4 * u, '#FFFFFF', W * 0.07, H * 0.2, 'left'); } });
-    S.push(shopShot(11, 'CHOOSE THE GRADE', 'Pick the grade.', 1.15));
+    // 5 · THE GRADE LADDER: the five qualities as real shop tags on rungs, climbed from the cheapest up to Original
+    const GL = [['Original', 'Service Pack', 575, 'solid', '#26282B', Y], ['OLED Soft', 'YK', 330, 'solid', Y, G], ['OLED Big', 'Repaired OLED', 385, 'grad', ['#A78BFA', '#7C3AED'], '#FFFFFF'], ['Incell', 'ZY', 195, 'solid', '#E4E5E7', G], ['AAA', 'GX', 260, 'ring', '#FFFFFF', G]];
+    S.push({ d: 4.4, in: 'open', f: (l, t) => {
+      bgDark(t); tracks(t); const rw = 60 * u, rh = 11 * u, gap = 3 * u, y0 = H * 0.13, stepX = 8 * u, x0 = 5 * u;
+      const rowX = (i) => x0 + (4 - i) * stepX, rowY = (i) => y0 + i * (rh + gap), hopT = (i) => 0.5 + (4 - i) * 0.55; // a screen part climbs from the bottom rung to the top
+      mono(T('iPhone 16 Pro Max screen'), 1.9 * u, 'rgba(255,255,255,.7)', W / 2, H * 0.085, 'center', 0.1);
+      GL.forEach(([n, sub, pr, kind, bg, fg], i) => { const st = 0.05 + (4 - i) * 0.12, k = eo5(K(l, st, 0.45)), px = rowX(i), py = rowY(i), landed = K(l, hopT(i), 0.35), pulse = landed > 0 ? Math.sin(Math.PI * cl(landed)) : 0, top = i === 0;
+        x.save(); x.translate(px + (1 - k) * (i % 2 ? W : -W) * 0.5, py); x.globalAlpha = Math.min(1, k * 1.4); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; bevel(0, 0, rw, rh, 3 * u, landed >= 1 ? '#3E4044' : '#34363A'); x.shadowColor = 'transparent';
+        if (pulse > 0) { x.save(); x.globalCompositeOperation = 'screen'; glow(rw / 2, rh / 2, rw * 0.7, '247,192,50', 0.4 * pulse); x.restore(); }
+        const tf = 3 * u * (1 + 0.12 * pulse); x.font = '700 ' + tf + 'px ' + F.jb; const tw = x.measureText(T(n)).width + tf * 1.8, th = tf * 2.1, tx = 3 * u, ty = rh / 2 - th / 2;
+        x.save(); if (kind === 'grad') { const g = x.createLinearGradient(tx, ty, tx + tw, ty + th); g.addColorStop(0, bg[0]); g.addColorStop(0.6, bg[1]); x.fillStyle = g; } else x.fillStyle = bg; rr(x, tx, ty, tw, th, th / 2); x.fill(); if (kind === 'ring') { x.strokeStyle = Y; x.lineWidth = 0.35 * u; x.stroke(); } x.restore();
+        x.fillStyle = fg; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(T(n), tx + tf * 0.9, ty + th / 2 + tf * 0.05);
+        mono(T(sub), 1.7 * u, 'rgba(255,255,255,.6)', tx + tw + 2.5 * u, rh / 2, 'left', 0.06);
+        mono('AED ' + counter(pr, K(l, st + 0.15, 0.8)), 3 * u, Y, rw - 3 * u, rh / 2, 'right', 0.02); x.restore(); });
+      // the part: it hops from rung to rung with a squash on every landing
+      { const t0 = hopT(4) - 0.35, n = K(l, t0, hopT(0) - t0 + 0.05) * 4.0, seg = Math.min(3, Math.floor(n)), f2 = n - seg, from = 4 - seg, to = 3 - seg, ax = rowX(from) + rw * 0.84, bx = rowX(to) + rw * 0.84, ay = rowY(from) - 6 * u, by = rowY(to) - 6 * u;
+        const hx = lerp(ax, bx, eio(f2)), hy = lerp(ay, by, eio(f2)) - Math.sin(Math.PI * f2) * 12 * u, sq = 1 + 0.12 * Math.max(0, 1 - f2 * 6) * (n < 4 ? 1 : 0), im = parts[1];
+        if (l > t0 - 0.2 && ok(im)) { const ent = back(K(l, t0 - 0.2, 0.35)); x.save(); x.translate(hx, hy); x.rotate(Math.sin(f2 * 6.283) * 0.12); x.scale(ent / sq, ent * sq); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1.5 * u; const sz = 17 * u; x.drawImage(im, -sz / 2, -sz / 2, sz, sz); x.restore(); }
+        const fin = K(l, hopT(0) + 0.3, 0.7); if (fin > 0) { for (let q = 0; q < 14; q++) { const a = q / 14 * 6.283, d0 = (4 + hash(q) * 16) * u * eo3(fin); spark(rowX(0) + rw * 0.84 + Math.cos(a) * d0, rowY(0) - 6 * u + Math.sin(a) * d0, (0.9 + hash(q + 3)) * u * (1 - fin), 1 - fin, q % 2 ? Y2 : '#FFFFFF'); } } }
+      caption(l, 'FIVE GRADES, ONE LADDER', 'Pick the quality you need.', 4.4); } });
+    S.push(shopShot(11, 'CHOOSE THE GRADE', 'Pick the grade.', 1.15, 4.1, { zoom: 1.15, zt: 1.2, focus: [0.5, 0.55], callouts: [[1.8, 'AED 330', 0.74, 0.5, '#FFFFFF']] }));
     // 7 · THE MAKERS orbit the emblem on light trails (zoom through)
     S.push({ d: 2.8, in: 'zoom', f: (l, t) => {
       bgDark(t); const cx = W / 2, cy = H * 0.5, names = ['SERVICE PACK', 'OEM', 'GX', 'ZY', 'YK', 'TAIWAN']; glow(cx, cy, 36 * u, '247,192,50', 0.45);
@@ -258,8 +279,8 @@
     const compareIndex = S.push(compare) - 1;
     [2, 5, 8].forEach((index) => { S[index].vid = true; });
     const brandIndex = S.push(brandBeat) - 1;
-    const brandClip = shopShot(32.27, 'BROWSE BY BRAND', 'Tap a brand, see its parts.', 1.8, 5); brandClip.vid = true; const brandClipIndex = S.push(brandClip) - 1;
-    const ORDER = [0, brandIndex, brandClipIndex, 2, 5, compareIndex, 8, 3, 4, 6, 9];
+    const brandClip = shopShot(32.27, 'BROWSE BY BRAND', 'Tap a brand, see its parts.', 1.8, 5, { zoom: 1.18, zt: 0.9, focus: [0.5, 0.3], callouts: [[0.7, 'APPLE · 210', 0.7, 0.2], [2.5, 'SAMSUNG · 84', 0.7, 0.3, '#FFFFFF']] }); brandClip.vid = true; const brandClipIndex = S.push(brandClip) - 1;
+    const ORDER = [0, brandIndex, brandClipIndex, 2, 4, 5, 8, compareIndex, 6, 9];
     const SS = ORDER.map((i2) => S[i2]);
     const TOT = SS.reduce((a, s) => a + s.d, 0), TR = 0.55;
     // entrances: each one clips the incoming scene differently, with a bright edge where it passes

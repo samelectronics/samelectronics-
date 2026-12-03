@@ -4159,5 +4159,7 @@ const DICT: Record<string, string> = {
   "Compare side by side.": "Gara cinaatti walbira madaali.",
   "BROWSE BY BRAND": "MAQAAN ILAALI",
   "Tap a brand, see its parts.": "Maqaa tuqi, kutaalee isaa ilaali.",
+  "FIVE GRADES, ONE LADDER": "SADARKAA SHAN, ELMA TOKKO",
+  "Pick the quality you need.": "Qulqullina isin barbaachisu filadhu.",
 };
 export default DICT;
