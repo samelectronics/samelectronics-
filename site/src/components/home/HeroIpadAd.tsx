@@ -23,7 +23,7 @@ export default function HeroIpadAd() {
   return (
     <div className="hia3 hia5" ref={root} aria-hidden="true">
       <canvas ref={cv} />
-      <video ref={vd} className="h5-vid" src="/assets/film/shop-film.mp4" muted playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
+      <video ref={vd} className="h5-vid" src="/assets/film/shop-clips.mp4" muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
       <span className="h3-cam" />
       <span className="h3-home" />
     </div>
