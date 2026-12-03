@@ -4159,5 +4159,7 @@ const DICT: Record<string, string> = {
   "Pick the grade.": "ደረጃውን ይምረጡ።",
   "Order in a tap.": "በአንድ ንካ ይዘዙ።",
   "Compare side by side.": "ጎን ለጎን ያወዳድሩ።",
+  "BROWSE BY BRAND": "በብራንድ ያስሱ",
+  "Tap a brand, see its parts.": "ብራንድ ይንኩ፣ ክፍሎቹን ይመልከቱ።",
 };
 export default DICT;

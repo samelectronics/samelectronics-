@@ -258,7 +258,8 @@
     const compareIndex = S.push(compare) - 1;
     [2, 5, 8].forEach((index) => { S[index].vid = true; });
     const brandIndex = S.push(brandBeat) - 1;
-    const ORDER = [0, brandIndex, 2, 5, compareIndex, 8, 3, 4, 6, 9];
+    const brandClip = shopShot(32.27, 'BROWSE BY BRAND', 'Tap a brand, see its parts.', 1.8, 5); brandClip.vid = true; const brandClipIndex = S.push(brandClip) - 1;
+    const ORDER = [0, brandIndex, brandClipIndex, 2, 5, compareIndex, 8, 3, 4, 6, 9];
     const SS = ORDER.map((i2) => S[i2]);
     const TOT = SS.reduce((a, s) => a + s.d, 0), TR = 0.55;
     // entrances: each one clips the incoming scene differently, with a bright edge where it passes

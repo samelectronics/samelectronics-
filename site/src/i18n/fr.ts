@@ -4487,5 +4487,7 @@ const DICT: Record<string, string> = {
   "Pick the grade.": "Choisissez la qualité.",
   "Order in a tap.": "Commandez d'un geste.",
   "Compare side by side.": "Comparez côte à côte.",
+  "BROWSE BY BRAND": "PARCOURIR PAR MARQUE",
+  "Tap a brand, see its parts.": "Touchez une marque, voyez ses pièces.",
 };
 export default DICT;

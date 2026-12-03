@@ -4156,5 +4156,7 @@ const DICT: Record<string, string> = {
   "Pick the grade.": "Họrọ ọkwa.",
   "Order in a tap.": "Nye ọda site na otu mkpa.",
   "Compare side by side.": "Tụnyere n'akụkụ.",
+  "BROWSE BY BRAND": "CHỌGHARỊA SITE NA NKWA",
+  "Tap a brand, see its parts.": "Pịa nkwa, hụ akụkụ ya.",
 };
 export default DICT;

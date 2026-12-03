@@ -5048,4 +5048,6 @@ export const R8: Record<string, string> = {
   "Pick the grade.": "اختر الدرجة.",
   "Order in a tap.": "اطلب بلمسة.",
   "Compare side by side.": "قارن جنبًا إلى جنب.",
+  "BROWSE BY BRAND": "تصفح حسب العلامة",
+  "Tap a brand, see its parts.": "اختر علامة وشاهد قطعها.",
 };

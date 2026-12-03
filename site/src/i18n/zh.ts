@@ -4159,5 +4159,7 @@ const DICT: Record<string, string> = {
   "Pick the grade.": "选择等级。",
   "Order in a tap.": "一键下单。",
   "Compare side by side.": "并排比较。",
+  "BROWSE BY BRAND": "按品牌浏览",
+  "Tap a brand, see its parts.": "点一个品牌,查看它的配件。",
 };
 export default DICT;

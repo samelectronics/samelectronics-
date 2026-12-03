@@ -4157,5 +4157,7 @@ const DICT: Record<string, string> = {
   "Pick the grade.": "Chagua daraja.",
   "Order in a tap.": "Agiza kwa mguso mmoja.",
   "Compare side by side.": "Linganisha kando kwa kando.",
+  "BROWSE BY BRAND": "VINJARI KWA CHAPA",
+  "Tap a brand, see its parts.": "Gusa chapa, uone vipuri vyake.",
 };
 export default DICT;

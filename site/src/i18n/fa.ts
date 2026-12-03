@@ -4476,5 +4476,7 @@ const DICT: Record<string, string> = {
   "Pick the grade.": "کیفیت را انتخاب کنید.",
   "Order in a tap.": "با یک لمس سفارش دهید.",
   "Compare side by side.": "کنار هم مقایسه کنید.",
+  "BROWSE BY BRAND": "مرور بر اساس برند",
+  "Tap a brand, see its parts.": "برندی را انتخاب کنید و قطعاتش را ببینید.",
 };
 export default DICT;
