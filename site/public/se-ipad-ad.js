@@ -317,26 +317,20 @@
     [2, 5, 8].forEach((index) => { S[index].vid = true; });
 
     // SAMSOOM, the character: springs in, changes mood (happy, wow, thinking, love), speaks, and the 24 languages orbit him
-    const samFace = (cx, cy, h, t, mood, bob) => { const w = h * 0.62; x.save(); x.translate(cx, cy + bob); x.rotate(Math.sin(t * 2) * 0.05); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 4 * u; x.shadowOffsetY = 1.6 * u;
-      const g = x.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#FFE08A'); g.addColorStop(0.5, Y); g.addColorStop(1, '#D9A01C'); x.fillStyle = g; rr(x, -w / 2, -h / 2, w, h, w * 0.26); x.fill(); x.shadowColor = 'transparent';
-      x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = w * 0.02; rr(x, -w / 2 + w * 0.02, -h / 2 + w * 0.02, w - w * 0.04, h - w * 0.04, w * 0.24); x.stroke();
-      x.fillStyle = G2; rr(x, -w * 0.4, -h * 0.4, w * 0.8, h * 0.62, w * 0.2); x.fill();
-      const ex = w * 0.18, ey = -h * 0.17, bl = (t % 3.2) > 3.05 ? 0.12 : 1; x.fillStyle = '#FFFFFF'; x.strokeStyle = '#FFFFFF'; x.lineWidth = w * 0.05; x.lineCap = 'round';
-      if (mood === 'happy' || mood === 'love') { [-1, 1].forEach((sd) => { if (mood === 'love') { x.fillStyle = '#FF6B8A'; x.beginPath(); const hx = sd * ex, hy = ey, r = w * 0.1; x.moveTo(hx, hy + r * 0.9); x.bezierCurveTo(hx - r * 1.6, hy - r * 0.2, hx - r * 0.6, hy - r * 1.5, hx, hy - r * 0.5); x.bezierCurveTo(hx + r * 0.6, hy - r * 1.5, hx + r * 1.6, hy - r * 0.2, hx, hy + r * 0.9); x.fill(); } else { x.beginPath(); x.arc(sd * ex, ey + w * 0.04, w * 0.08, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); } }); }
-      else if (mood === 'wow') { [-1, 1].forEach((sd) => { x.beginPath(); x.arc(sd * ex, ey, w * 0.1, 0, 6.283); x.fill(); x.fillStyle = G2; x.beginPath(); x.arc(sd * ex, ey, w * 0.045, 0, 6.283); x.fill(); x.fillStyle = '#FFFFFF'; }); }
-      else if (mood === 'think') { [-1, 1].forEach((sd) => { x.beginPath(); x.ellipse(sd * ex, ey, w * 0.07, w * 0.09, 0, 0, 6.283); x.fill(); x.fillStyle = G2; x.beginPath(); x.arc(sd * ex + w * 0.025, ey - w * 0.03, w * 0.035, 0, 6.283); x.fill(); x.fillStyle = '#FFFFFF'; }); }
-      else { [-1, 1].forEach((sd) => { x.beginPath(); x.ellipse(sd * ex, ey, w * 0.065, w * 0.09 * bl, 0, 0, 6.283); x.fill(); }); }
-      x.strokeStyle = Y; x.lineWidth = w * 0.045; x.beginPath(); if (mood === 'wow') { x.fillStyle = Y; x.ellipse(0, h * 0.02, w * 0.07, w * 0.09, 0, 0, 6.283); x.fill(); } else if (mood === 'think') { x.moveTo(-w * 0.1, h * 0.03); x.lineTo(w * 0.1, h * 0.01); x.stroke(); } else { x.arc(0, -h * 0.05, w * (mood === 'happy' || mood === 'love' ? 0.2 : 0.17), 0.25, Math.PI - 0.25); x.stroke(); }
-      x.strokeStyle = '#3D3E3F'; x.lineWidth = w * 0.05; x.beginPath(); x.moveTo(0, -h / 2); x.lineTo(w * 0.05, -h / 2 - h * 0.1); x.stroke(); const pu = 0.5 + 0.5 * Math.sin(t * 5); x.fillStyle = '#2BD47D'; x.shadowColor = '#2BD47D'; x.shadowBlur = (1 + pu * 3) * u; x.beginPath(); x.arc(w * 0.05, -h / 2 - h * 0.11, w * 0.06, 0, 6.283); x.fill(); x.restore(); };
+    // the REAL Samsoom: sprite frames captured from the site's own mascot (happy waving · eyes open · looking aside)
+    const SAMF = {}; for (let n = 7; n <= 19; n++) SAMF[n] = img('/assets/samsoom/sam-' + String(n).padStart(2, '0') + '.webp');
+    const SAMSETS = { happy: [10, 11, 12, 13, 14, 15], love: [10, 11, 12, 13, 14, 15], wow: [7, 8, 9, 8], think: [16, 17, 18, 19, 18, 17] };
+    const samFace = (cx, cy, h, t, mood, bob) => { const set = SAMSETS[mood] || SAMSETS.happy, fr = SAMF[set[Math.floor(t * 7) % set.length]]; if (!ok(fr)) return; const w = h * fr.naturalWidth / fr.naturalHeight;
+      x.save(); x.translate(cx, cy + bob); x.rotate(Math.sin(t * 2) * 0.03); glow(0, h * 0.05, h * 0.62, '247,192,50', 0.18); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 4 * u; x.shadowOffsetY = 1.6 * u; x.drawImage(fr, -w / 2, -h / 2, w, h); x.restore(); };
     const LANGN = ['العربية', 'Español', 'हिन्दी', '中文', 'Русский', 'Français', 'Deutsch', 'አማርኛ', 'Kiswahili', 'فارسی', 'اردو', 'Italiano', 'Português', 'മലയാളം', 'Filipino', 'Română'];
     S.push({ d: 5.2, in: 'open', f: (l, t) => {
-      bgDark(t); tracks(t); const cx = W / 2, cy = H * 0.57, ent = back(K(l, 0.05, 0.6)), bob = Math.sin(t * 2.4) * 1.2 * u + (1 - eo5(K(l, 0, 0.5))) * 40 * u;
+      bgDark(t); tracks(t); const cx = W / 2, cy = H * 0.55, ent = back(K(l, 0.05, 0.6)), bob = Math.sin(t * 2.4) * 1.2 * u + (1 - eo5(K(l, 0, 0.5))) * 40 * u;
       const mood = l < 1.3 ? 'happy' : l < 2.1 ? 'wow' : l < 3.0 ? 'think' : 'love';
       glow(cx, cy, 52 * u, '247,192,50', 0.3 + 0.1 * Math.sin(t * 3));
       // the 24 languages orbit him on two opposite rings
       LANGN.forEach((nm, i) => { const ring = i % 2, st = 1.5 + i * 0.07, kk = back(K(l, st, 0.4)), dir = ring ? 1 : -1, a = (i / LANGN.length) * 6.283 * 2 + t * 0.5 * dir, rx = (ring ? 45 : 36) * u, ry = (ring ? 24 : 17) * u, px = cx + Math.cos(a) * rx, py = cy + 4 * u + Math.sin(a) * ry, back_ = Math.sin(a) < -0.2; if (kk <= 0) return;
         x.save(); x.globalAlpha = back_ ? 0.5 : 1; chip(nm, px, py, { sc: kk * (back_ ? 0.8 : 1), fs: 2.9, bg: i % 3 === 0 ? Y : i % 3 === 1 ? '#FFFFFF' : '#2E3033', fg: i % 3 === 2 ? Y : G }); x.restore(); });
-      samFace(cx, cy, 52 * u * ent, t, mood, bob);
+      samFace(cx, cy, 70 * u * ent, t, mood, bob);
       // emotes: sparks when he is surprised, three dots while thinking, hearts when he is happy
       if (mood === 'wow') for (let q = 0; q < 6; q++) { const a = q / 6 * 6.283, k = K(l, 1.3, 0.6); spark(cx + Math.cos(a) * 24 * u * eo3(k), cy - 8 * u + Math.sin(a) * 18 * u * eo3(k), 1.6 * u * (1 - k), 1 - k, '#FFFFFF'); }
       if (mood === 'think') for (let q = 0; q < 3; q++) { x.fillStyle = Y; x.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 6 + q)); x.beginPath(); x.arc(cx + 18 * u + q * 3.4 * u, cy - 38 * u - q * 1.4 * u, (1 + q * 0.3) * u, 0, 6.283); x.fill(); x.globalAlpha = 1; }
