@@ -47,6 +47,8 @@
       glow(W * (0.7 + 0.1 * Math.sin(t)), H * 0.2, W * 0.7, '247,192,50', 0.3); glow(W * 0.2, H * 0.85, W * 0.6, '247,192,50', 0.18); shafts(t, '255,214,120', 0.12); dust(t, 14, 41, '200,150,30', 0.5); };
     const mono = (s, size, col, X, Yy, al, track) => { x.save(); x.font = '600 ' + size + 'px ' + F.jb; x.fillStyle = col; x.textAlign = al || 'center'; x.textBaseline = 'middle'; if ('letterSpacing' in x) x.letterSpacing = (track === undefined ? 0.16 : track) * size + 'px'; x.direction = AR() ? 'rtl' : 'ltr'; x.fillText(s, X, Yy); x.restore(); };
     const sg = (s, size, col, X, Yy, al, wt) => { x.save(); x.font = (wt || 700) + ' ' + size + 'px ' + F.sg; x.fillStyle = col; x.textAlign = al || 'center'; x.textBaseline = 'middle'; x.direction = AR() ? 'rtl' : 'ltr'; x.fillText(s, X, Yy); x.restore(); };
+    // shrink a line of type until it fits the width (long words in German, Russian, Malayalam...)
+    const fit = (str, size, maxW, wt) => { x.save(); x.font = (wt || 700) + ' ' + size + 'px ' + F.sg; const w = x.measureText(str).width; x.restore(); return w > maxW ? size * maxW / w : size; };
     // colour helpers: a hex mixed toward white (a>0) or black (a<0)
     const shade = (hex, a) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, t = a < 0 ? 0 : 255, p = Math.abs(a); return 'rgb(' + Math.round(r + (t - r) * p) + ',' + Math.round(g + (t - g) * p) + ',' + Math.round(b + (t - b) * p) + ')'; };
     // a glossy slab: lit from above, a bright top edge, a dark underside and a thin rim light
@@ -133,8 +135,8 @@
       x.save(); x.globalAlpha = out;
       const e1 = eo5(K(l, 0.05, 0.5)), e2 = eo5(K(l, 0.2, 0.5)), ea = eo3(K(l, 0, 0.4));
       x.save(); x.globalAlpha = out * ea; x.fillStyle = Y; x.fillRect(rtl ? W - X0 - 9 * u : X0, H * 0.06, 9 * u * ea, 0.35 * u); mono(T(eyebrow), 2.4 * u, Y, rtl ? W - X0 - 11 * u : X0 + 11 * u, H * 0.06, rtl ? 'right' : 'left', 0.2); x.restore();
-      x.save(); x.globalAlpha = out * Math.min(1, e1 * 2); x.translate((rtl ? 1 : -1) * (1 - e1) * W * 0.9, 0); sg(r1, 8.4 * u, '#FFFFFF', rtl ? W - X0 : X0, H * 0.125, rtl ? 'right' : 'left', 700); x.restore();
-      x.save(); x.globalAlpha = out * Math.min(1, e2 * 2); x.translate((rtl ? -1 : 1) * (1 - e2) * W * 0.9, 0); sg(r2, 8.4 * u, Y, rtl ? W - X0 : X0, H * 0.19, rtl ? 'right' : 'left', 700); x.restore();
+      x.save(); x.globalAlpha = out * Math.min(1, e1 * 2); x.translate((rtl ? 1 : -1) * (1 - e1) * W * 0.9, 0); sg(r1, fit(r1, 8.4 * u, W - 2 * X0), '#FFFFFF', rtl ? W - X0 : X0, H * 0.125, rtl ? 'right' : 'left', 700); x.restore();
+      x.save(); x.globalAlpha = out * Math.min(1, e2 * 2); x.translate((rtl ? -1 : 1) * (1 - e2) * W * 0.9, 0); sg(r2, fit(r2, 8.4 * u, W - 2 * X0), Y, rtl ? W - X0 : X0, H * 0.19, rtl ? 'right' : 'left', 700); x.restore();
       const sb = K(l, 0.15, 0.9); if (sb > 0 && sb < 1) { const yy = H * (0.04 + eio(sb) * 0.9), g = x.createLinearGradient(0, yy - 3 * u, 0, yy + 3 * u); g.addColorStop(0, 'rgba(247,192,50,0)'); g.addColorStop(0.5, 'rgba(247,192,50,' + 0.5 * (1 - sb) + ')'); g.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = g; x.fillRect(0, yy - 3 * u, W, 6 * u); x.fillStyle = 'rgba(255,230,150,' + (1 - sb) + ')'; x.fillRect(0, yy - 0.12 * u, W, 0.24 * u); }
       x.strokeStyle = 'rgba(247,192,50,.55)'; x.lineWidth = 0.4 * u; const bk = eo5(K(l, 0.1, 0.5)), m = 3 * u, L = 6 * u * bk; [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([cx0, cy0, sx, sy]) => { x.beginPath(); x.moveTo(cx0, cy0 + sy * L); x.lineTo(cx0, cy0); x.lineTo(cx0 + sx * L, cy0); x.stroke(); });
       x.restore(); };
@@ -200,7 +202,7 @@
     const MK = [['SERVICE PACK', 70], ['GX', 58], ['YK', 24], ['TAIWAN', 22], ['REPAIRED OLED', 18], ['ZY', 12]];
     S.push({ d: 4.4, in: 'zoom', f: (l, t) => {
       bgDark(t); tracks(t); let shx = 0, shy = 0; MK.forEach((m, i) => { const ll = l - (0.25 + i * 0.5); if (ll > 0 && ll < 0.3) { const a = (1 - ll / 0.3) * 1.1 * u; shx += Math.sin(ll * 90 + i) * a; shy += Math.cos(ll * 80 + i * 2) * a; } });
-      x.save(); x.translate(shx, shy); const pw = 43 * u, ph = 27 * u, gx = 4 * u, gy = 4.5 * u, x0 = (W - (2 * pw + gx)) / 2, y0 = H * 0.3;
+      x.save(); x.translate(shx, shy); const pw = 43 * u, ph = 25 * u, gx = 4 * u, gy = 4.5 * u, x0 = (W - (2 * pw + gx)) / 2, y0 = H * 0.3;
       MK.forEach(([n, cnt], i) => { const st = 0.25 + i * 0.5, ll = l - st, drop = eo5(K(ll, 0, 0.22)), c = i % 2, r = Math.floor(i / 2), px = x0 + c * (pw + gx), py = y0 + r * (ph + gy); if (ll < 0) return;
         const sc = lerp(1.7, 1, drop), al = Math.min(1, drop * 2);
         // the shock ring and sparks the moment it lands
@@ -232,7 +234,7 @@
     S.push({ d: 4.4, in: 'flash', f: (l, t) => {
       bgDark(t); tracks(t); const cx = W / 2, rows = [T('Every part.'), T('Every model.'), T('Every grade.')], rtl = AR(), X0 = W * 0.07;
       glow(cx, H * 0.7, 46 * u, '247,192,50', 0.22 + 0.06 * Math.sin(t * 3));
-      rows.forEach((r, i) => { const e = eo5(K(l, 0.1 + i * 0.18, 0.5)); x.save(); x.globalAlpha = Math.min(1, e * 2); x.translate((i % 2 ? 1 : -1) * (1 - e) * W * 0.9, 0); sg(r, 11.4 * u, i === 2 ? Y : '#FFFFFF', rtl ? W - X0 : X0, H * (0.15 + i * 0.1), rtl ? 'right' : 'left', 700); x.restore(); });
+      rows.forEach((r, i) => { const e = eo5(K(l, 0.1 + i * 0.18, 0.5)); x.save(); x.globalAlpha = Math.min(1, e * 2); x.translate((i % 2 ? 1 : -1) * (1 - e) * W * 0.9, 0); sg(r, fit(r, 11.4 * u, W - 2 * X0), i === 2 ? Y : '#FFFFFF', rtl ? W - X0 : X0, H * (0.15 + i * 0.1), rtl ? 'right' : 'left', 700); x.restore(); });
       const ul = eo5(K(l, 0.8, 0.6)); x.fillStyle = Y; x.fillRect(rtl ? W - X0 - 38 * u * ul : X0, H * 0.455, 38 * u * ul, 0.8 * u);
       mono(T('IN STOCK IN DEIRA.'), 2.3 * u, 'rgba(255,255,255,.8)', rtl ? W - X0 : X0, H * 0.49, rtl ? 'right' : 'left', 0.16);
       // the emblem and its rings: ONE centre
