@@ -463,32 +463,27 @@
     // ================= BRANDS: one card per brand, the brand's own colour and mark, live numbers; the pace quickens, then the wall
     const BIDS3 = (() => { const ids = Object.keys(LV.brandParts).filter((k) => BR.indexOf(k) >= 0).sort((a, b) => LV.brandParts[b] - LV.brandParts[a]).slice(0, 8); return ids.length >= 6 ? ids : ['apple', 'samsung', 'redmi', 'huawei', 'xiaomi', 'poco', 'honor', 'oppo']; })();
     const BCOL = { apple: '#1D1D1F', samsung: '#1428A0', xiaomi: '#FF6900', redmi: '#E3382B', poco: '#F5B800', huawei: '#CF0A2C', honor: '#0A8FD6', oppo: '#1D8F4F', google: '#4285F4', oneplus: '#EB0028', realme: '#FFC915', vivo: '#415FFF', infinix: '#00B67A', tecno: '#0A6CFF', nokia: '#124191' };
-    const BDUR = [0.85, 0.62, 0.5, 0.45, 0.4, 0.4, 0.4, 0.4], BSTART = [0]; BDUR.forEach((d, i) => BSTART.push(BSTART[i] + d)); const BWALL = BSTART[8] + 0.2, BTOT = BWALL + 1.9;
-    const BKIND = ['y', 'g', 'w', 'y', 'g', 'w', 'y', 'g'], CARD = { y: ['#26282B', '#FFFFFF', true], g: ['#FFFFFF', G, false], w: ['#26282B', '#FFFFFF', true] }, LIGHTB = { poco: 1, realme: 1 };
+    const LIGHTB = { poco: 1, realme: 1 };
+    const BTA = 1.7, BTB = 3.0, BTOT = BTA + BTB + 1.5;
     const brandScene = { d: BTOT, f: (l, t) => {
-      if (l < BWALL) {
-        let j = 0; for (let q = 0; q < 8; q++) if (l >= BSTART[q]) j = q; const ll = l - BSTART[j], bk = BKIND[j], pk = BKIND[Math.max(0, j - 1)], id = BIDS3[j] || BIDS3[0], bi = BR.indexOf(id), nm = ((LV.brandNames[id] || id) + '').toUpperCase();
-        if (j > 0) flood(ll, 0, pk, bk, j % 2 ? 1 : -1); else BGF[bk](t);
-        const ghost = nm; marquee(ghost, H * 0.3, 22 * u, j % 2 ? 1 : -1, l, INK[bk], 0.12, false); marquee(ghost, H * 0.85, 22 * u, j % 2 ? -1 : 1, l, INK[bk], 0.12, false);
-        title(l, 'Every brand you repair.', bk, 0.05); mono('0' + (j + 1) + ' / 08', SZ.lab, INK[bk], W - 7 * u, H * 0.205, 'right', 0.2);
-        // the card
-        const [cc, ct0, dk0] = CARD[bk], ct = LIGHTB[id] ? G : '#FFFFFF', dk = !LIGHTB[id], e = (() => { const kk = j % 6, p = K(ll, 0.05, 0.3); return kk === 3 ? eo5(p) : back(p); })(), cw = 80 * u, ch = 62 * u, cxx = W / 2, cyy = H * 0.52, kind = j % 6;
-        x.save(); x.translate(cxx, cyy);
-        if (kind === 0) x.translate(0, -(1 - e) * H * 0.7); else if (kind === 1) { x.translate(-(1 - e) * W * 1.1, 0); x.transform(1, 0, 0.2 * (1 - e), 1, 0, 0); } else if (kind === 2) x.scale(Math.max(0.02, e), 1); else if (kind === 3) x.translate(0, (1 - e) * H * 0.7); else if (kind === 4) { const s = lerp(2.2, 1, eo5(K(ll, 0.05, 0.3))); x.scale(s, s); } else { x.translate((1 - e) * W * 1.1, 0); x.transform(1, 0, -0.2 * (1 - e), 1, 0, 0); }
-        x.globalAlpha = Math.min(1, e * 2.5); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1.4 * u; const bc = BCOL[id] || cc, onL = !!LIGHTB[id]; x.fillStyle = bc; rr(x, -cw / 2, -ch / 2, cw, ch, 3.5 * u); x.fill(); x.shadowColor = 'transparent'; { const gg = x.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2); gg.addColorStop(0, 'rgba(255,255,255,.22)'); gg.addColorStop(0.5, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(0,0,0,.28)'); x.fillStyle = gg; rr(x, -cw / 2, -ch / 2, cw, ch, 3.5 * u); x.fill(); }
-        // the brand colour band
-        const band = eo5(K(ll, 0.18, 0.3)); x.save(); rr(x, -cw / 2, -ch / 2, cw, ch, 3.5 * u); x.clip(); x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(-cw / 2, ch / 2 - 1.4 * u, cw * band, 1.4 * u); x.restore();
-        const im = dk ? tinted(bi) : brands[bi]; if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height; let iw = 36 * u, ih = iw * nh / nw; if (ih > 14 * u) { ih = 14 * u; iw = ih * nw / nh; } x.drawImage(im, -iw / 2, -ch / 2 + 6 * u + (14 * u - ih) / 2, iw, ih); }
-        const fsn = Math.min(TSZ(), fit(nm, TSZ(), cw - 10 * u, 800)); sg(nm, fsn, ct, 0, -ch / 2 + 28 * u, 'center', 800);
-        const dk1 = K(ll, 0.25, 0.4), p1 = counter(LV.brandParts[id] || 0, dk1), m1 = counter(LV.brandModels && LV.brandModels[id] ? LV.brandModels[id] : 0, dk1);
-        const hasM = !!(LV.brandModels && LV.brandModels[id]); const cols = hasM ? 2 : 1; [[p1, 'PARTS'], [m1, 'MODELS']].slice(0, cols).forEach(([v, lab], q) => { const px = cols === 1 ? 0 : (q ? 1 : -1) * cw * 0.22; sg(v, SZ.num * 0.9, ct, px, ch / 2 - 18 * u, 'center', 800); mono(T(lab), SZ.lab, ct, px, ch / 2 - 10.2 * u, 'center', 0.2); });
-        x.restore();
-        if (ll < 0.45 && ll > 0.12) { const sh = (1 - (ll - 0.12) / 0.33) * 0.9 * u; x.save(); x.translate(Math.sin(ll * 120) * sh, Math.cos(ll * 100) * sh); x.restore(); }
-      } else {
-        const w = l - BWALL; BGF.g(t); const names = BIDS3.concat(Object.keys(LV.brandParts).filter((k) => BIDS3.indexOf(k) < 0 && BR.indexOf(k) >= 0)).map((k) => ((LV.brandNames[k] || k) + '').toUpperCase());
-        for (let r = 0; r < 8; r++) { const txt = names.slice(r % names.length).concat(names.slice(0, r % names.length)).join('  ·  '), yy = H * (0.27 + r * 0.088), en = eo5(K(w, r * 0.04, 0.3)); x.save(); x.globalAlpha = en; x.translate((r % 2 ? 1 : -1) * (1 - en) * W, 0); marquee(txt, yy, 11 * u, r % 2 ? 1 : -1, l + r, r % 2 ? '#FFFFFF' : Y, r % 2 ? 0.55 : 0.95, r % 2 === 0); x.restore(); }
-        const sk = K(w, 0.5, 0.3); if (sk > 0) { const k = back(sk); x.save(); x.translate(W / 2, H * 0.5); x.rotate(-0.04); x.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); x.globalAlpha = Math.min(1, sk * 3); const bw = 88 * u, bh = 34 * u; /* live totals */ x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 4 * u; x.fillStyle = Y; rr(x, -bw / 2, -bh / 2, bw, bh, 2 * u); x.fill(); x.shadowColor = 'transparent'; const tx = counter(LV.brands, K(w, 0.55, 0.5)) + ' ' + T('BRANDS'); sg(tx, fit(tx, 16 * u, bw - 8 * u, 800), G, 0, -5 * u, 'center', 800); mono(counter(LV.total, K(w, 0.6, 0.8)) + ' ' + T('PARTS') + '  ·  ' + counter(LV.models, K(w, 0.6, 0.8)) + ' ' + T('MODELS'), SZ.lab * 1.15, G, 0, 8 * u, 'center', 0.2); mono(T('ALL IN STOCK'), SZ.lab, 'rgba(38,40,43,.75)', 0, 12.5 * u, 'center', 0.28); x.restore(); }
-        title(l, 'Every brand you repair.', 'g', 0.0); } } };
+      const cx = W / 2;
+      if (l < BTA) { BGF.g(t); const ws = T('Every brand you repair.').toUpperCase().split(' '), n = ws.length, sizes = ws.map((w) => fit(w, 40 * u, W - 8 * u, 800)), pitch = sizes.map((z) => z * 0.92), tot = pitch.reduce((a, b) => a + b, 0); let yy = H * 0.5 - tot / 2;
+        ws.forEach((w, i) => { const z = sizes[i], cy = yy + pitch[i] / 2; yy += pitch[i]; const e = eo5(K(l, i * 0.14, 0.34)), kind = i % 4, col = i % 2 ? Y : '#FFFFFF'; x.save(); x.font = '800 ' + z + 'px ' + F.sg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.globalAlpha = Math.min(1, e * 3);
+          if (kind === 0) x.translate(cx - (1 - e) * W, cy); else if (kind === 1) x.translate(cx + (1 - e) * W, cy); else if (kind === 2) { x.translate(cx, cy - (1 - e) * H * 0.6); } else { x.translate(cx, cy + (1 - e) * H * 0.6); }
+          if (i === n - 1) { x.fillStyle = Y; rr(x, -W / 2 + 2 * u, -z * 0.5, W - 4 * u, z * 1.02, 1.5 * u); x.fill(); x.fillStyle = G; }
+          x.fillText(w, 0, 0); x.restore(); }); }
+      else if (l < BTA + BTB) { const w = l - BTA; BGF.g(t);
+        const ids = Object.keys(LV.brandParts).filter((k) => BR.indexOf(k) >= 0).sort((a, b) => LV.brandParts[b] - LV.brandParts[a]), N = Math.min(15, Math.max(ids.length, 1)), cols = 3, rows = Math.ceil(N / cols), gap = 2.2 * u, tw = (W - gap * (cols + 1)) / cols, th = Math.min(26 * u, (H - gap * (rows + 1)) / rows), gy0 = (H - (rows * th + (rows - 1) * gap)) / 2;
+        ids.slice(0, N).forEach((id, i) => { const c = i % cols, r = Math.floor(i / cols), e = back(K(w, i * 0.07, 0.35)); if (e <= 0) return; const X = gap + c * (tw + gap), Yy = gy0 + r * (th + gap), bi = BR.indexOf(id), light = !!LIGHTB[id], col = BCOL[id] || Y, fg = light ? G : '#FFFFFF';
+          x.save(); x.translate(X + tw / 2, Yy + th / 2); x.scale(e, e); x.globalAlpha = Math.min(1, e * 3); x.fillStyle = col; rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.fill(); const gg = x.createLinearGradient(-tw / 2, -th / 2, tw / 2, th / 2); gg.addColorStop(0, 'rgba(255,255,255,.25)'); gg.addColorStop(0.5, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(0,0,0,.25)'); x.fillStyle = gg; rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.fill();
+          const im = light ? brands[bi] : tinted(bi); if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height; let iw = tw * 0.62, ih = iw * nh / nw; if (ih > th * 0.34) { ih = th * 0.34; iw = ih * nw / nh; } x.drawImage(im, -iw / 2, -th / 2 + th * 0.16, iw, ih); }
+          sg(counter(LV.brandParts[id] || 0, K(w, i * 0.07 + 0.2, 0.5)), SZ.num * 0.82, fg, 0, th * 0.1, 'center', 800); mono(T('PARTS'), SZ.lab * 0.85, fg, 0, th * 0.32, 'center', 0.18);
+          const sh = K(w, i * 0.07 + 0.35, 0.4); if (sh > 0 && sh < 1) { x.save(); rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.clip(); const sx = lerp(-tw, tw, sh), g2 = x.createLinearGradient(sx - 4 * u, 0, sx + 4 * u, 0); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(0.5, 'rgba(255,255,255,.55)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g2; x.fillRect(-tw / 2, -th / 2, tw, th); x.restore(); }
+          x.restore(); }); }
+      else { const w = l - BTA - BTB; flood(w, 0, 'g', 'y', 1); const k = back(K(w, 0.25, 0.4)), N = Object.keys(LV.brandParts).filter((q) => BR.indexOf(q) >= 0).length || 15;
+        x.save(); x.translate(cx, H * 0.5); x.scale(lerp(0.6, 1, k), lerp(0.6, 1, k)); x.globalAlpha = Math.min(1, k * 2);
+        sg(counter(N, K(w, 0.3, 0.6)), 52 * u, G, 0, -14 * u, 'center', 800); sg(T('BRANDS'), fit(T('BRANDS'), 13 * u, W - 14 * u, 800), G, 0, 12 * u, 'center', 800);
+        mono(counter(LV.total || 0, K(w, 0.4, 0.7)) + ' ' + T('PARTS') + '  ·  ' + counter(LV.models || 0, K(w, 0.4, 0.7)) + ' ' + T('MODELS'), SZ.lab * 1.1, G, 0, 26 * u, 'center', 0.14); x.restore(); } } };
     // ================= GRADES: five real tags, one at a time, each with its own entrance, its real price, its maker and live stock; then the ladder
     const GR3 = [['IN', 'Incell', 'ZY', 'solid', '#E4E5E7', G], ['AQ', 'AAA', 'GX', 'ring', '#FFFFFF', G], ['OL', 'OLED Soft', 'YK', 'solid', Y, G], ['OB', 'OLED Big', 'Repaired OLED', 'grad', ['#A78BFA', '#7C3AED'], '#FFFFFF'], ['OR', 'Original', 'Service Pack', 'solid', '#26282B', Y]];
     const GBK = ['w', 'g', 'y', 'w', 'g'], GD = 0.78, GT0 = 0.2, GLAD = GT0 + 5 * GD, GTOT = GLAD + 1.9;
