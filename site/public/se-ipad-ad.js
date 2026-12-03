@@ -185,14 +185,27 @@
         const fin = K(l, hopT(0) + 0.3, 0.7); if (fin > 0) { for (let q = 0; q < 14; q++) { const a = q / 14 * 6.283, d0 = (4 + hash(q) * 16) * u * eo3(fin); spark(rowX(0) + rw * 0.84 + Math.cos(a) * d0, rowY(0) - 6 * u + Math.sin(a) * d0, (0.9 + hash(q + 3)) * u * (1 - fin), 1 - fin, q % 2 ? Y2 : '#FFFFFF'); } } }
       caption(l, 'FIVE GRADES, ONE LADDER', 'Pick the quality you need.', 4.4); } });
     S.push(shopShot(11, 'CHOOSE THE GRADE', 'Pick the grade.', 1.15, 4.1, { zoom: 1.15, zt: 1.2, focus: [0.5, 0.55], callouts: [[1.8, 'AED 330', 0.74, 0.5, '#FFFFFF']] }));
-    // 7 · THE MAKERS orbit the emblem on light trails (zoom through)
-    S.push({ d: 2.8, in: 'zoom', f: (l, t) => {
-      bgDark(t); const cx = W / 2, cy = H * 0.5, names = ['SERVICE PACK', 'OEM', 'GX', 'ZY', 'YK', 'TAIWAN']; glow(cx, cy, 36 * u, '247,192,50', 0.45);
-      x.save(); x.strokeStyle = 'rgba(247,192,50,.28)'; x.lineWidth = 0.35 * u; x.beginPath(); x.ellipse(cx, cy, 36 * u, 22 * u, -0.35, 0, 6.283); x.stroke(); x.beginPath(); x.ellipse(cx, cy, 26 * u, 40 * u, 0.5, 0, 6.283); x.stroke(); x.restore();
-      names.forEach((n, i) => { const st = 0.1 + i * 0.14, k = back(K(l, st, 0.45)), a = l * 1.3 + (i / 6) * 6.283, rx = i % 2 ? 36 * u : 26 * u, ry = i % 2 ? 22 * u : 40 * u, rot = i % 2 ? -0.35 : 0.5, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry, px = cx + ex * Math.cos(rot) - ey * Math.sin(rot), py = cy + ex * Math.sin(rot) + ey * Math.cos(rot);
-        for (let tr = 1; tr <= 5; tr++) { const a2 = a - tr * 0.1, e2x = Math.cos(a2) * rx, e2y = Math.sin(a2) * ry; x.fillStyle = 'rgba(247,192,50,' + 0.35 / tr * k + ')'; x.beginPath(); x.arc(cx + e2x * Math.cos(rot) - e2y * Math.sin(rot), cy + e2x * Math.sin(rot) + e2y * Math.cos(rot), (1.3 - tr * 0.18) * u, 0, 6.283); x.fill(); }
-        chip(n, px, py, { sc: k, fs: 2.2, bg: i % 3 === 0 ? Y : i % 3 === 1 ? '#FFFFFF' : '#2E3033', fg: i % 3 === 2 ? Y : G }); });
-      logoAt(cx, cy, 24 * u * back(K(l, 0, 0.5)), 1); mono(T('EVERY MAKER · BY NAME'), 2.1 * u, Y, W / 2, H * 0.92); } });
+    // 7 · THE MAKERS as stamped plates: each plate slams down with an impact, the screen shakes, the part count is engraved
+    const MK = [['SERVICE PACK', 70], ['GX', 58], ['YK', 24], ['TAIWAN', 22], ['REPAIRED OLED', 18], ['ZY', 12]];
+    S.push({ d: 4.4, in: 'zoom', f: (l, t) => {
+      bgDark(t); tracks(t); let shx = 0, shy = 0; MK.forEach((m, i) => { const ll = l - (0.25 + i * 0.5); if (ll > 0 && ll < 0.3) { const a = (1 - ll / 0.3) * 1.1 * u; shx += Math.sin(ll * 90 + i) * a; shy += Math.cos(ll * 80 + i * 2) * a; } });
+      x.save(); x.translate(shx, shy); const pw = 42 * u, ph = 22 * u, gx = 4 * u, gy = 4 * u, x0 = (W - (2 * pw + gx)) / 2, y0 = H * 0.115;
+      MK.forEach(([n, cnt], i) => { const st = 0.25 + i * 0.5, ll = l - st, drop = eo5(K(ll, 0, 0.22)), c = i % 2, r = Math.floor(i / 2), px = x0 + c * (pw + gx), py = y0 + r * (ph + gy); if (ll < 0) return;
+        const sc = lerp(1.7, 1, drop), al = Math.min(1, drop * 2);
+        // the shock ring and sparks the moment it lands
+        if (ll > 0.2 && ll < 0.9) { const k = K(ll, 0.2, 0.7); x.save(); x.globalCompositeOperation = 'screen'; x.strokeStyle = 'rgba(255,219,110,' + (0.7 * (1 - k)) + ')'; x.lineWidth = (1.4 - k) * u; x.beginPath(); x.ellipse(px + pw / 2, py + ph / 2, (pw * 0.5 + k * 22 * u), (ph * 0.5 + k * 12 * u), 0, 0, 6.283); x.stroke(); x.restore();
+          for (let q = 0; q < 8; q++) { const a = q / 8 * 6.283 + i, d0 = (pw * 0.5 + hash(q + i * 7) * 18 * u) * eo3(k); spark(px + pw / 2 + Math.cos(a) * d0, py + ph / 2 + Math.sin(a) * d0 * 0.6, (0.8 + hash(q)) * u * (1 - k), 1 - k, q % 2 ? Y2 : '#FFFFFF'); } }
+        x.save(); x.globalAlpha = al; x.translate(px + pw / 2, py + ph / 2); x.scale(sc, sc); x.translate(-pw / 2, -ph / 2);
+        x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = (2 + (1 - drop) * 6) * u; x.shadowOffsetY = (0.8 + (1 - drop) * 2.5) * u; bevel(0, 0, pw, ph, 2.2 * u, '#3A3C40'); x.shadowColor = 'transparent';
+        // engraved rim, four rivets, a brushed highlight
+        x.strokeStyle = 'rgba(247,192,50,.55)'; x.lineWidth = 0.3 * u; rr(x, 1.6 * u, 1.6 * u, pw - 3.2 * u, ph - 3.2 * u, 1.2 * u); x.stroke();
+        [[2.6, 2.6], [pw / u - 2.6, 2.6], [2.6, ph / u - 2.6], [pw / u - 2.6, ph / u - 2.6]].forEach(([rxp, ryp]) => { const g = x.createRadialGradient(rxp * u - 0.2 * u, ryp * u - 0.2 * u, 0, rxp * u, ryp * u, 0.9 * u); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#7A7D82'); x.fillStyle = g; x.beginPath(); x.arc(rxp * u, ryp * u, 0.8 * u, 0, 6.283); x.fill(); });
+        const big = n.length > 9 ? 3.4 : 5.4; x.save(); x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 0; x.shadowOffsetY = 0.35 * u; sg(n, big * u, Y, pw / 2, ph * 0.42, 'center', 700); x.restore();
+        mono(counter(cnt, K(ll, 0.15, 0.7)) + ' ' + T('PARTS'), 2 * u, 'rgba(255,255,255,.75)', pw / 2, ph * 0.76, 'center', 0.14); x.restore(); });
+      x.restore();
+      // the last stamp lands across the board
+      const sk = K(l, 3.35, 0.2); if (sk > 0) { const k = back(sk), a = 1 - K(l, 4.1, 0.3); x.save(); x.globalAlpha = a; x.translate(W * 0.5, H * 0.585); x.rotate(-0.1); x.scale(lerp(2.2, 1, k), lerp(2.2, 1, k)); x.strokeStyle = Y; x.lineWidth = 0.9 * u; x.fillStyle = 'rgba(38,40,43,.88)'; const tw = 62 * u, th = 12 * u; rr(x, -tw / 2, -th / 2, tw, th, 2 * u); x.fill(); x.stroke(); sg(T('TESTED BEFORE IT SHIPS'), 3.4 * u, Y, 0, 0.2 * u); x.restore(); }
+      caption(l, 'EVERY MAKER, BY NAME', 'Know who made your part.', 4.4); } });
     // 8 · WORLDWIDE: a dot globe turns and flights leave Deira (wipe in)
     S.push({ d: 3.0, in: 'wipe', f: (l, t) => {
       bgDark(t); const cx = W / 2, cy = H * 0.48, R = 33 * u, rot = 1.2 + l * 0.55 + 0.0; glow(cx, cy, 44 * u, '247,192,50', 0.22);

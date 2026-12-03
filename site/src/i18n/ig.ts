@@ -4160,5 +4160,7 @@ const DICT: Record<string, string> = {
   "Tap a brand, see its parts.": "Pịa nkwa, hụ akụkụ ya.",
   "FIVE GRADES, ONE LADDER": "ỌKWA ISII, ELU OTU",
   "Pick the quality you need.": "Họrọ àgwà ị chọrọ.",
+  "EVERY MAKER, BY NAME": "ONYE MEPỤTARA ỌKACHA, SITE N'AHA",
+  "Know who made your part.": "Mara onye mere akụkụ gị.",
 };
 export default DICT;

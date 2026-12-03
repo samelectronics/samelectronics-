@@ -4163,5 +4163,7 @@ const DICT: Record<string, string> = {
   "Tap a brand, see its parts.": "ብራንድ ይንኩ፣ ክፍሎቹን ይመልከቱ።",
   "FIVE GRADES, ONE LADDER": "አምስት ደረጃዎች፣ አንድ መሰላል",
   "Pick the quality you need.": "የሚፈልጉትን ጥራት ይምረጡ።",
+  "EVERY MAKER, BY NAME": "እያንዳንዱ አምራች፣ በስሙ",
+  "Know who made your part.": "ክፍልዎን ማን እንደሠራው ይወቁ።",
 };
 export default DICT;

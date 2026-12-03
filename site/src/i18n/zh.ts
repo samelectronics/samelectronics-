@@ -4163,5 +4163,7 @@ const DICT: Record<string, string> = {
   "Tap a brand, see its parts.": "点一个品牌,查看它的配件。",
   "FIVE GRADES, ONE LADDER": "五个等级,一道阶梯",
   "Pick the quality you need.": "选择你需要的品质。",
+  "EVERY MAKER, BY NAME": "每个制造商,清清楚楚",
+  "Know who made your part.": "知道是谁制造了你的配件。",
 };
 export default DICT;

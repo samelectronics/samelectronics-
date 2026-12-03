@@ -5052,4 +5052,6 @@ export const R8: Record<string, string> = {
   "Tap a brand, see its parts.": "اختر علامة وشاهد قطعها.",
   "FIVE GRADES, ONE LADDER": "خمس درجات، سلّم واحد",
   "Pick the quality you need.": "اختر الجودة التي تحتاجها.",
+  "EVERY MAKER, BY NAME": "كل مُصنّع باسمه",
+  "Know who made your part.": "اعرف من صنع قطعتك.",
 };

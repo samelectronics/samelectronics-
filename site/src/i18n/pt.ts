@@ -4161,5 +4161,7 @@ const DICT: Record<string, string> = {
   "Tap a brand, see its parts.": "Toque numa marca e veja as peças.",
   "FIVE GRADES, ONE LADDER": "CINCO QUALIDADES, UMA ESCADA",
   "Pick the quality you need.": "Escolha a qualidade de que precisa.",
+  "EVERY MAKER, BY NAME": "CADA FABRICANTE, PELO NOME",
+  "Know who made your part.": "Saiba quem fabricou a sua peça.",
 };
 export default DICT;

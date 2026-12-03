@@ -4480,5 +4480,7 @@ const DICT: Record<string, string> = {
   "Tap a brand, see its parts.": "ब्रांड टैप करें, उसके पार्ट्स देखें।",
   "FIVE GRADES, ONE LADDER": "पाँच ग्रेड, एक सीढ़ी",
   "Pick the quality you need.": "अपनी ज़रूरत की क्वालिटी चुनें।",
+  "EVERY MAKER, BY NAME": "हर निर्माता, नाम के साथ",
+  "Know who made your part.": "जानें आपका पार्ट किसने बनाया।",
 };
 export default DICT;
