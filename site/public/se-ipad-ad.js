@@ -99,12 +99,16 @@
     const logoAt = (cx, cy, s, a) => { if (!ok(logo)) return; x.save(); x.globalAlpha = cl(a === undefined ? 1 : a); x.drawImage(logo, cx - s / 2, cy - s / 2, s, s); x.restore(); };
     const counter = (v, k) => Math.round(v * eo5(k)).toLocaleString('en-US');
 
+    // a ring of fine HUD tick marks that draws itself (replaces the orbiting stars)
+    const ticks = (cx, cy, R, l, k) => { if (k <= 0) return; x.save(); x.lineWidth = 0.3 * u; for (let i = 0; i < 72; i++) { const a = i / 72 * 6.283 - Math.PI / 2, on = i / 72 < eo5(k), long = i % 6 === 0, r0 = R * 1.34, r1 = r0 + (long ? 2.6 : 1.2) * u; if (!on) continue; x.strokeStyle = long ? 'rgba(247,192,50,.95)' : 'rgba(255,255,255,.35)'; x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.stroke(); } x.restore(); };
+    // fine circuit traces with a light pulse running along them, two directions
+    const circuit = (t, col, a0) => { x.save(); x.lineWidth = 0.35 * u; for (let r = 0; r < 6; r++) { const dir = r % 2 ? 1 : -1, y = H * (0.3 + r * 0.115), x0 = ((r * 17) % 40) * u, jog = (r % 2 ? 1 : -1) * 3 * u; x.strokeStyle = col; x.globalAlpha = a0; x.beginPath(); x.moveTo(0, y); x.lineTo(x0 + 10 * u, y); x.lineTo(x0 + 10 * u + 3 * u, y + jog); x.lineTo(W, y + jog); x.stroke(); x.fillStyle = col; x.beginPath(); x.arc(x0 + 13 * u, y + jog, 0.9 * u, 0, 6.283); x.fill(); const px = (((t * 40 * u * dir) + r * 31 * u) % W + W) % W; x.globalAlpha = 1; glow(px, px < x0 + 11 * u ? y : y + jog, 4 * u, col === Y ? '247,192,50' : '38,40,43', 0.7); } x.restore(); };
     // ---------- the ten scenes ----------
     const S = [];
     // 1 · INTRO (also the pre-language loop): the emblem builds itself from light
     S.push({ d: 2.4, f: (l, t) => {
       bgDark(t); const cx = W / 2, cy = H * 0.5, k = back(K(l, 0.05, 0.55)), R = 21 * u;
-      glow(cx, cy, 38 * u * k, '247,192,50', 0.55); for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283 + l * 0.6, kk = eo5(K(l, 0.1 + hash(i) * 0.3, 0.7)), r1 = (30 + hash(i + 4) * 24) * u * (1 - kk) + R * 1.1; spark(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, (0.8 + hash(i) * 1.3) * u, kk * (1 - K(l, 1.6, 0.8)), i % 3 ? Y2 : '#FFFFFF'); }
+      glow(cx, cy, 38 * u * k, '247,192,50', 0.55); ticks(cx, cy, R, l, K(l, 0.1, 0.8));
       x.save(); x.strokeStyle = Y; x.lineWidth = 0.9 * u; x.lineCap = 'round'; x.shadowColor = Y; x.shadowBlur = 3 * u; x.beginPath(); x.arc(cx, cy, R * 1.02, -Math.PI / 2, -Math.PI / 2 + 6.283 * eio(K(l, 0.15, 1.1))); x.stroke(); x.restore();
       logoAt(cx, cy, R * 1.9 * Math.max(0.01, k), K(l, 0.05, 0.3));
       const ty = cy + R * 1.6; x.save(); x.globalAlpha = eo3(K(l, 0.9, 0.4)); sg('SAM ELECTRONICS', 4.4 * u, '#FFFFFF', cx, ty + (1 - eo3(K(l, 0.9, 0.4))) * 2 * u); mono(T('QUALITY · WARRANTY · PRICE'), 2 * u, Y, cx, ty + 4.6 * u); x.restore(); } });
@@ -169,11 +173,11 @@
           marquee(BRN[b], H * 0.4, 20 * u, j % 2 ? 1 : -1, l, yel ? G : '#FFFFFF', yel ? 0.16 : 0.12, false); marquee(BRN[b], H * 0.72, 20 * u, j % 2 ? -1 : 1, l, yel ? G : '#FFFFFF', yel ? 0.16 : 0.12, false);
           let shx = 0, shy = 0; if (ll > 0 && ll < 0.3) { const a = (1 - ll / 0.3) * 1.3 * u; shx = Math.sin(ll * 90) * a; shy = Math.cos(ll * 80) * a; }
           x.save(); x.translate(shx, shy);
-          const wk = eo5(K(ll, 0, 0.18)), cy = H * 0.56, sh = 38 * u, sk = 7 * u;
+          const wk = eo5(K(ll, 0, 0.18)), cy = H * 0.56, sh = 50 * u, sk = 7 * u; circuit(l, yel ? G : Y, yel ? 0.35 : 0.5);
           x.save(); x.beginPath(); const x1 = (j % 2 ? W * (1 - wk) : 0) - sk, x2 = (j % 2 ? W : W * wk) + sk; x.moveTo(x1 + sk, cy - sh / 2); x.lineTo(x2 + sk, cy - sh / 2); x.lineTo(x2 - sk, cy + sh / 2); x.lineTo(x1 - sk, cy + sh / 2); x.closePath(); const sg0 = x.createLinearGradient(0, cy - sh / 2, 0, cy + sh / 2); sg0.addColorStop(0, shade(col, 0.15)); sg0.addColorStop(1, shade(col, -0.2)); x.fillStyle = sg0; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1.2 * u; x.fill(); x.shadowColor = 'transparent'; x.strokeStyle = yel ? G : Y; x.lineWidth = 0.7 * u; x.stroke(); x.restore();
-          const k = back(K(ll, 0.05, 0.25)), name = BRN[b], fs = fit(name, 22 * u, W * 0.86, 800);
-          x.save(); x.translate(W / 2, cy + 3 * u); x.scale(lerp(1.5, 1, k), lerp(1.5, 1, k)); x.globalAlpha = Math.min(1, k * 2); sg(name, fs, '#FFFFFF', 0, 0, 'center', 800); x.restore();
-          const im = tinted(bi); if (im) { const ik = back(K(ll, 0.1, 0.25)), iw = 21 * u * ik, ih = iw * (im.height / im.width); x.drawImage(im, W / 2 - iw / 2, cy - sh / 2 - ih - 2 * u + 0 * u, iw, ih); }
+          const k = back(K(ll, 0.05, 0.25)), name = BRN[b], fs = fit(name, 21 * u, W * 0.84, 800);
+          x.save(); x.translate(W / 2, cy + 9 * u); x.scale(lerp(1.5, 1, k), lerp(1.5, 1, k)); x.globalAlpha = Math.min(1, k * 2); sg(name, fs, '#FFFFFF', 0, 0, 'center', 800); x.restore();
+          const im = tinted(bi); if (im) { const ik = back(K(ll, 0.1, 0.25)); let iw = 30 * u, ih = iw * (im.height / im.width); if (ih > 13 * u) { ih = 13 * u; iw = ih * (im.width / im.height); } iw *= ik; ih *= ik; x.drawImage(im, W / 2 - iw / 2, cy - sh / 2 + 6 * u + (13 * u - ih) / 2, iw, ih); }
           const ck = K(ll, 0.15, 0.3); if (ck > 0) { const pw = 40 * u, ph = 8 * u, py = cy + sh / 2 + 5 * u; x.save(); x.translate(W / 2, py + ph / 2); x.scale(back(ck), back(ck)); x.fillStyle = yel ? G : Y; rr(x, -pw / 2, -ph / 2, pw, ph, ph / 2); x.fill(); mono(counter(BRP[b], K(ll, 0.15, 0.4)) + ' ' + T('PARTS'), 3.6 * u, yel ? Y : G, 0, 0.1 * u, 'center', 0.12); x.restore(); }
           mono('0' + (j + 1) + ' / 08', 2.6 * u, yel ? G : Y, W * 0.93, H * 0.29, 'right', 0.2);
           if (ll > 0 && ll < 0.7) { const q2 = K(ll, 0, 0.7); for (let q = 0; q < 14; q++) { const a = q / 14 * 6.283 + j, d0 = (14 + hash(q + j * 9) * 40) * u * eo3(q2); spark(W / 2 + Math.cos(a) * d0 * 1.3, cy + Math.sin(a) * d0 * 0.6, (0.9 + hash(q) * 1.4) * u * (1 - q2), 1 - q2, yel ? G : (q % 2 ? Y2 : '#FFFFFF')); } }
@@ -198,7 +202,7 @@
     const GL = [['Original', 'Service Pack', 575, 'solid', '#26282B', Y], ['OLED Soft', 'YK', 330, 'solid', Y, G], ['OLED Big', 'Repaired OLED', 385, 'grad', ['#A78BFA', '#7C3AED'], '#FFFFFF'], ['Incell', 'ZY', 195, 'solid', '#E4E5E7', G], ['AAA', 'GX', 260, 'ring', '#FFFFFF', G]];
     S.push({ d: 4.0, in: 'open', f: (l, t) => {
       bgDark(t); glow(W * 0.15, H * 0.5, 70 * u, '247,192,50', 0.28); glow(W * 0.9, H * 0.85, 60 * u, '247,192,50', 0.22);
-      for (let r = 0; r < 5; r++) marquee(T('GRADE'), H * (0.3 + r * 0.17), 22 * u, r % 2 ? 1 : -1, l, '#FFFFFF', 0.07, false);
+      circuit(t, Y, 0.35); for (let r = 0; r < 5; r++) marquee(T('GRADE'), H * (0.3 + r * 0.17), 22 * u, r % 2 ? 1 : -1, l, '#FFFFFF', 0.07, false);
       const bh = 17 * u, gap = 1.3 * u, y0 = H * 0.265; let shx = 0, shy = 0;
       GL.forEach((g, i) => { const ll = l - (0.15 + (4 - i) * 0.42); if (ll > 0 && ll < 0.3) { const a = (1 - ll / 0.3) * 1.2 * u; shx += Math.sin(ll * 90 + i) * a; shy += Math.cos(ll * 80 + i) * a; } });
       x.save(); x.translate(shx, shy);
@@ -208,7 +212,7 @@
         if (kind === 'ring' || top) { x.strokeStyle = Y; x.lineWidth = (top ? 0.9 + pulse * 0.5 : 0.7) * u; x.strokeRect(0.5 * u, 0.4 * u, W - u, bh - 0.8 * u); }
         x.globalAlpha = 0.18; x.fillStyle = fg; x.beginPath(); x.moveTo(W * 0.52, 0); x.lineTo(W * 0.52 + 8 * u, 0); x.lineTo(W * 0.52 - 2 * u, bh); x.lineTo(W * 0.52 - 10 * u, bh); x.closePath(); x.fill(); x.globalAlpha = 1;
         const nm = T(n), fs = fit(nm, 10.5 * u, W * 0.5, 800); sg(nm, fs, fg, 4.5 * u, bh * 0.42, 'left', 800);
-        mono(T(sub), 2.6 * u, fg, 4.7 * u, bh * 0.85, 'left', 0.14);
+        mono(T(sub), 2.6 * u, fg, 4.7 * u, bh * 0.85, 'left', 0.14); mono('0' + (i + 1) + ' / 05', 2.2 * u, fg, 4.7 * u, bh * 0.12, 'left', 0.2); x.save(); x.beginPath(); x.rect(0, 0, W, bh); x.clip(); { const sx2 = (((l * 0.5 + i * 0.13) % 1.6) - 0.3) * W; x.globalAlpha = 0.28; x.fillStyle = '#FFFFFF'; x.beginPath(); x.moveTo(sx2, 0); x.lineTo(sx2 + 4 * u, 0); x.lineTo(sx2 - 3 * u, bh); x.lineTo(sx2 - 7 * u, bh); x.closePath(); x.fill(); } x.restore();
         mono('AED', 2.6 * u, fg, W - 4.5 * u, bh * 0.2, 'right', 0.2); sg(counter(pr, K(ll, 0.1, 0.6)), 9.5 * u, fg, W - 4.5 * u, bh * 0.56, 'right', 800);
         x.restore();
         if (ll < 0.1) { x.fillStyle = 'rgba(255,255,255,' + 0.35 * (1 - ll / 0.1) + ')'; x.fillRect(0, py, W, bh); }
@@ -219,14 +223,14 @@
     // 7 · THE MAKERS: diagonal bands slam across a yellow screen, the maker's code at full size, the real part count beside it
     const MK = [['SERVICE PACK', 70], ['GX', 58], ['YK', 24], ['TAIWAN', 22], ['REPAIRED OLED', 18], ['ZY', 12]];
     S.push({ d: 4.4, in: 'zoom', f: (l, t) => {
-      bgYellow(t); for (let r = 0; r < 5; r++) marquee('SERVICE PACK  GX  YK  ZY', H * (0.3 + r * 0.16), 20 * u, r % 2 ? 1 : -1, l, G, 0.12, false);
+      bgYellow(t); circuit(t, G, 0.3); for (let r = 0; r < 5; r++) marquee('SERVICE PACK  GX  YK  ZY', H * (0.3 + r * 0.16), 20 * u, r % 2 ? 1 : -1, l, G, 0.12, false);
       let shx = 0, shy = 0; MK.forEach((m, i) => { const ll = l - (0.25 + i * 0.45); if (ll > 0 && ll < 0.3) { const a = (1 - ll / 0.3) * 1.2 * u; shx += Math.sin(ll * 90 + i) * a; shy += Math.cos(ll * 80 + i * 2) * a; } });
       x.save(); x.translate(shx, shy + 0 * u); x.translate(W / 2, H * 0.6); x.rotate(-0.05); x.translate(-W / 2, -H * 0.6);
       const bh = 14.5 * u, gap = 1.3 * u, y0 = H * 0.285;
       MK.forEach(([n, cnt], i) => { const st = 0.25 + i * 0.45, ll = l - st, k = eo5(K(ll, 0, 0.22)); if (ll < 0) return; const py = y0 + i * (bh + gap), dir = i % 2 ? 1 : -1, dark = i % 2 === 0, bgc = dark ? G : '#FFFFFF', fg = dark ? Y : G;
         x.save(); x.translate(dir * (1 - k) * W * 1.3, py); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 2.5 * u; x.shadowOffsetY = 1 * u; x.fillStyle = bgc; x.fillRect(-W * 0.2, 0, W * 1.4, bh); x.shadowColor = 'transparent';
         const fs = fit(n, 9 * u, W * 0.56, 800); sg(n, fs, fg, W * 0.2 > 0 ? 4 * u + 0 : 0, bh * 0.5, 'left', 800);
-        sg(counter(cnt, K(ll, 0.1, 0.6)), 9.5 * u, fg, W - 24 * u, bh * 0.5, 'right', 800); mono(T('PARTS'), 2.6 * u, fg, W - 22 * u, bh * 0.55, 'left', 0.16);
+        mono('0' + (i + 1), 2.4 * u, fg, 4 * u, bh * 0.14, 'left', 0.2); sg(counter(cnt, K(ll, 0.1, 0.6)), 9.5 * u, fg, W - 24 * u, bh * 0.5, 'right', 800); mono(T('PARTS'), 2.6 * u, fg, W - 22 * u, bh * 0.55, 'left', 0.16);
         x.restore();
         if (ll < 0.1) { x.fillStyle = 'rgba(255,255,255,' + 0.4 * (1 - ll / 0.1) + ')'; x.fillRect(-W * 0.2, py, W * 1.4, bh); }
         if (ll > 0.15 && ll < 0.8) { const q2 = K(ll, 0.15, 0.65); for (let q = 0; q < 8; q++) { const a = hash(q + i * 3) * 6.283, d0 = (4 + hash(q + i * 5) * 26) * u * eo3(q2); spark(W / 2 + Math.cos(a) * d0 * 2, py + bh / 2 + Math.sin(a) * 5 * u, (0.8 + hash(q)) * u * (1 - q2), 1 - q2, dark ? G : Y); } } });
@@ -251,17 +255,19 @@
       rows.forEach((r, i) => { const e = eo5(K(l, 0.1 + i * 0.18, 0.5)); x.save(); x.globalAlpha = Math.min(1, e * 2); x.translate((i % 2 ? 1 : -1) * (1 - e) * W * 0.9, 0); sg(r, fit(r, 11.4 * u, W - 2 * X0), i === 2 ? Y : '#FFFFFF', rtl ? W - X0 : X0, H * (0.15 + i * 0.1), rtl ? 'right' : 'left', 700); x.restore(); });
       const ul = eo5(K(l, 0.8, 0.6)); x.fillStyle = Y; x.fillRect(rtl ? W - X0 - 38 * u * ul : X0, H * 0.455, 38 * u * ul, 0.8 * u);
       mono(T('IN STOCK IN DEIRA.'), 2.3 * u, 'rgba(255,255,255,.8)', rtl ? W - X0 : X0, H * 0.49, rtl ? 'right' : 'left', 0.16);
-      // the emblem and its rings: ONE centre
-      const ecy = H * 0.68, ek = back(K(l, 0.7, 0.6)), R = 17 * u;
-      x.save(); x.strokeStyle = Y; x.lineWidth = 0.9 * u; x.shadowColor = Y; x.shadowBlur = 3 * u; x.lineCap = 'round'; x.beginPath(); x.arc(cx, ecy, R * 1.18 * ek, -Math.PI / 2, -Math.PI / 2 + 6.283 * eio(K(l, 0.8, 1.1))); x.stroke(); x.restore();
-      for (let q = 0; q < 2; q++) { const k = (l * 0.5 + q * 0.5) % 1; x.save(); x.strokeStyle = 'rgba(247,192,50,' + (0.45 * (1 - k)) + ')'; x.lineWidth = 0.5 * u; x.beginPath(); x.arc(cx, ecy, R * (1.2 + k * 0.9), 0, 6.283); x.stroke(); x.restore(); }
-      logoAt(cx, ecy, R * 1.9 * Math.max(0.01, ek), 1);
       // the button
       const pk = back(K(l, 1.5, 0.45)), bob = 1 + 0.04 * Math.sin(Math.max(0, l - 2.1) * 8) * cl(l - 2.1), by = H * 0.885; x.save(); x.translate(cx, by); x.scale(pk * bob, pk * bob);
       const pr = (l * 0.9) % 1; x.save(); x.strokeStyle = 'rgba(247,192,50,' + (0.6 * (1 - pr)) + ')'; x.lineWidth = 0.6 * u; rr(x, -26 * u - pr * 5 * u, -5.4 * u - pr * 3 * u, 52 * u + pr * 10 * u, 10.8 * u + pr * 6 * u, 5.4 * u + pr * 3 * u); x.stroke(); x.restore();
       x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; x.fillStyle = Y; rr(x, -26 * u, -5.4 * u, 52 * u, 10.8 * u, 5.4 * u); x.fill(); x.shadowColor = 'transparent'; x.font = '700 ' + 3.9 * u + 'px ' + F.sg; x.fillStyle = G; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(T('SHOP NOW') + (rtl ? '  ←' : '  →'), 0, 0.2 * u); x.restore();
       mono('SAM ELECTRONICS · DEIRA · 2003', 1.8 * u, 'rgba(255,255,255,.55)', cx, H * 0.965, 'center', 0.16);
-      for (let q = 0; q < 16; q++) { const a = q / 16 * 6.283, kk = eo5(K(l, 0.75, 0.9)), r1 = (R * 1.2 + hash(q) * 24 * u) * kk; spark(cx + Math.cos(a) * r1, ecy + Math.sin(a) * r1, (0.7 + hash(q + 9)) * u, (1 - K(l, 1.4, 1.2)) * kk, q % 2 ? Y2 : '#FFFFFF'); }
+      { const vo = eio(K(l, 3.5, 0.75)); if (vo > 0) { x.save(); x.globalAlpha = vo; bgDark(t); x.restore(); } }
+      // the emblem and its rings: ONE centre
+      const out = eio(K(l, 3.5, 0.75)), ecy = lerp(H * 0.68, H * 0.5, out), ek = back(K(l, 0.7, 0.6)), R = lerp(17, 21, out) * u;
+      x.save(); x.strokeStyle = Y; x.lineWidth = 0.9 * u; x.shadowColor = Y; x.shadowBlur = 3 * u; x.lineCap = 'round'; x.beginPath(); x.arc(cx, ecy, R * 1.18 * ek, -Math.PI / 2, -Math.PI / 2 + 6.283 * eio(K(l, 0.8, 1.1))); x.stroke(); x.restore();
+      for (let q = 0; q < 2; q++) { const k = (l * 0.5 + q * 0.5) % 1; x.save(); x.strokeStyle = 'rgba(247,192,50,' + (0.45 * (1 - k)) + ')'; x.lineWidth = 0.5 * u; x.beginPath(); x.arc(cx, ecy, R * (1.2 + k * 0.9), 0, 6.283); x.stroke(); x.restore(); }
+      logoAt(cx, ecy, R * 1.9 * Math.max(0.01, ek), 1);
+      ticks(cx, ecy, R, l, K(l, 0.8, 0.8));
+
     } });
 
 
