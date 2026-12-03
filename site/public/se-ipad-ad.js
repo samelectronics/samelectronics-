@@ -143,10 +143,10 @@
       f: (elapsed, t) => {
         opt = opt || {};
         bgDark((t || 0) + from); tracks(t || elapsed);
-        card(from, speed, elapsed, W / 2, H * .46, eo3(K(elapsed, 0, .28)), opt);
+        card(from, speed, elapsed, W / 2, H * .665, eo3(K(elapsed, 0, .28)), opt);
         (opt.callouts || []).forEach(([at, txt, fx, fy, col]) => { const a = K(elapsed, at, 0.3) * (1 - K(elapsed, at + 1.5, 0.3)); callout(txt, W * fx, H * fy - (1 - eo3(K(elapsed, at, 0.5))) * 3 * u, a, col);
           if (K(elapsed, at - 0.25, 0.5) > 0 && K(elapsed, at - 0.25, 0.5) < 1) { const rk = K(elapsed, at - 0.25, 0.5); x.save(); x.strokeStyle = 'rgba(247,192,50,' + (1 - rk) + ')'; x.lineWidth = 0.7 * u; x.beginPath(); x.arc(W * fx - 8 * u, H * fy + 6 * u, (2 + rk * 9) * u, 0, 6.283); x.stroke(); x.restore(); } });
-        caption(elapsed, eyebrow, head, dur || 4.1);
+        hud(elapsed, eyebrow, head, dur || 4.1);
       },
     });
     // THE BRANDS, one hit at a time: a round badge in the maker's own colour, the real mark, a ring of the site's light
@@ -228,12 +228,25 @@
       x.fillStyle = Y; x.beginPath(); x.arc(home[0], home[1], 1.2 * u, 0, 6.283); x.fill(); glow(home[0], home[1], 6 * u * (0.7 + 0.3 * Math.sin(t * 4)), '247,192,50', 0.7); mono('DEIRA', 1.7 * u, Y, home[0], home[1] + 3.2 * u);
       sg(T('SHIPPED WORLDWIDE'), 3.6 * u, '#FFFFFF', W / 2, H * 0.9); if (K(l, 0.2, 1) > 0.02) mono(Math.max(2, Math.round(24 * eo5(K(l, 0.2, 1)))) + ' ' + T('LANGUAGES'), 1.9 * u, Y, W / 2, H * 0.95); /* Nov: never "0 languages" */ } });
     S.push(shopShot(16.5, 'ADD TO CART', 'Order in a tap.', 1.1));
-    // 10 · THE CLOSE: a flash, the emblem, one line, one button
-    S.push({ d: 3.0, in: 'flash', f: (l, t) => {
-      bgYellow(t); const cx = W / 2, cy = H * 0.56, k = back(K(l, 0.1, 0.6)); glow(cx, cy, 36 * u, '255,255,255', 0.7);
-      for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283, kk = eo5(K(l, 0.12, 0.8)), r1 = (14 + hash(i) * 26) * u * kk; spark(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, (0.7 + hash(i + 9) * 1.4) * u, (1 - K(l, 0.9, 1.4)) * kk, i % 2 ? '#FFFFFF' : G); }
-      logoAt(cx, cy, 30 * u * Math.max(0.01, k), 1);
-      sg(T('IN STOCK IN DEIRA.'), 4.6 * u, G, cx, H * 0.6 + (1 - eo3(K(l, 0.5, 0.4))) * 2 * u); mono(T('Every part.') + ' ' + T('Every model.') + ' ' + T('Every grade.'), 1.9 * u, 'rgba(38,40,43,.8)', cx, H * 0.645, 'center', 0.06); mono('SAM ELECTRONICS · DEIRA · 2003', 1.6 * u, 'rgba(38,40,43,.6)', cx, H * 0.915); const pk = back(K(l, 0.8, 0.45)), bob = 1 + 0.04 * Math.sin(Math.max(0, l - 1.3) * 8) * cl(l - 1.3); x.save(); x.translate(cx, H * 0.72); x.scale(pk * bob, pk * bob); x.shadowColor = 'rgba(38,40,43,.35)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; x.fillStyle = G; rr(x, -22 * u, -4.6 * u, 44 * u, 9.2 * u, 4.6 * u); x.fill(); x.shadowColor = 'transparent'; x.font = '700 ' + 3.4 * u + 'px ' + F.sg; x.fillStyle = Y; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(T('SHOP NOW') + (AR() ? '  ←' : '  →'), 0, 0.2 * u); x.restore(); } });
+    // 10 · THE FINAL CALL: the home headline strikes in three rows from opposite sides, the emblem lights inside a ring on one centre, one button
+    S.push({ d: 4.4, in: 'flash', f: (l, t) => {
+      bgDark(t); tracks(t); const cx = W / 2, rows = [T('Every part.'), T('Every model.'), T('Every grade.')], rtl = AR(), X0 = W * 0.07;
+      glow(cx, H * 0.7, 46 * u, '247,192,50', 0.22 + 0.06 * Math.sin(t * 3));
+      rows.forEach((r, i) => { const e = eo5(K(l, 0.1 + i * 0.18, 0.5)); x.save(); x.globalAlpha = Math.min(1, e * 2); x.translate((i % 2 ? 1 : -1) * (1 - e) * W * 0.9, 0); sg(r, 11.4 * u, i === 2 ? Y : '#FFFFFF', rtl ? W - X0 : X0, H * (0.15 + i * 0.1), rtl ? 'right' : 'left', 700); x.restore(); });
+      const ul = eo5(K(l, 0.8, 0.6)); x.fillStyle = Y; x.fillRect(rtl ? W - X0 - 38 * u * ul : X0, H * 0.455, 38 * u * ul, 0.8 * u);
+      mono(T('IN STOCK IN DEIRA.'), 2.3 * u, 'rgba(255,255,255,.8)', rtl ? W - X0 : X0, H * 0.49, rtl ? 'right' : 'left', 0.16);
+      // the emblem and its rings: ONE centre
+      const ecy = H * 0.68, ek = back(K(l, 0.7, 0.6)), R = 17 * u;
+      x.save(); x.strokeStyle = Y; x.lineWidth = 0.9 * u; x.shadowColor = Y; x.shadowBlur = 3 * u; x.lineCap = 'round'; x.beginPath(); x.arc(cx, ecy, R * 1.18 * ek, -Math.PI / 2, -Math.PI / 2 + 6.283 * eio(K(l, 0.8, 1.1))); x.stroke(); x.restore();
+      for (let q = 0; q < 2; q++) { const k = (l * 0.5 + q * 0.5) % 1; x.save(); x.strokeStyle = 'rgba(247,192,50,' + (0.45 * (1 - k)) + ')'; x.lineWidth = 0.5 * u; x.beginPath(); x.arc(cx, ecy, R * (1.2 + k * 0.9), 0, 6.283); x.stroke(); x.restore(); }
+      logoAt(cx, ecy, R * 1.9 * Math.max(0.01, ek), 1);
+      // the button
+      const pk = back(K(l, 1.5, 0.45)), bob = 1 + 0.04 * Math.sin(Math.max(0, l - 2.1) * 8) * cl(l - 2.1), by = H * 0.885; x.save(); x.translate(cx, by); x.scale(pk * bob, pk * bob);
+      const pr = (l * 0.9) % 1; x.save(); x.strokeStyle = 'rgba(247,192,50,' + (0.6 * (1 - pr)) + ')'; x.lineWidth = 0.6 * u; rr(x, -26 * u - pr * 5 * u, -5.4 * u - pr * 3 * u, 52 * u + pr * 10 * u, 10.8 * u + pr * 6 * u, 5.4 * u + pr * 3 * u); x.stroke(); x.restore();
+      x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1 * u; x.fillStyle = Y; rr(x, -26 * u, -5.4 * u, 52 * u, 10.8 * u, 5.4 * u); x.fill(); x.shadowColor = 'transparent'; x.font = '700 ' + 3.9 * u + 'px ' + F.sg; x.fillStyle = G; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(T('SHOP NOW') + (rtl ? '  ←' : '  →'), 0, 0.2 * u); x.restore();
+      mono('SAM ELECTRONICS · DEIRA · 2003', 1.8 * u, 'rgba(255,255,255,.55)', cx, H * 0.965, 'center', 0.16);
+      for (let q = 0; q < 16; q++) { const a = q / 16 * 6.283, kk = eo5(K(l, 0.75, 0.9)), r1 = (R * 1.2 + hash(q) * 24 * u) * kk; spark(cx + Math.cos(a) * r1, ecy + Math.sin(a) * r1, (0.7 + hash(q + 9)) * u, (1 - K(l, 1.4, 1.2)) * kk, q % 2 ? Y2 : '#FFFFFF'); }
+    } });
 
 
     // ===== R16 · storyboard v2 (owner-approved): the shop is advertised in three acts (FIND · TRUST · ORDER); every scene has background, hero objects and live data =====
