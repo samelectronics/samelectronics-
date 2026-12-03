@@ -4163,5 +4163,10 @@ const DICT: Record<string, string> = {
   "Pick the quality you need.": "Aukeratu behar duzun kalitatea.",
   "EVERY MAKER, BY NAME": "FABRIKATZAILE BAKOITZA, IZENEZ",
   "Know who made your part.": "Jakin zeinek egin duen zure pieza.",
+  "Hi, I'm Samsoom.": "Kaixo, Samsoom naiz.",
+  "Ask me in your language.": "Galdetu iezadazu zure hizkuntzan.",
+  "MEET SAMSOOM": "EZAGUTU SAMSOOM",
+  "He answers in your language.": "Zure hizkuntzan erantzuten du.",
+  "Real answers, real prices.": "Erantzun errealak, prezio errealak.",
 };
 export default DICT;

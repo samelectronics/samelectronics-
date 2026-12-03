@@ -4165,5 +4165,10 @@ const DICT: Record<string, string> = {
   "Pick the quality you need.": "选择你需要的品质。",
   "EVERY MAKER, BY NAME": "每个制造商,清清楚楚",
   "Know who made your part.": "知道是谁制造了你的配件。",
+  "Hi, I'm Samsoom.": "你好,我是 Samsoom。",
+  "Ask me in your language.": "用你的语言问我。",
+  "MEET SAMSOOM": "认识 SAMSOOM",
+  "He answers in your language.": "他用你的语言回答。",
+  "Real answers, real prices.": "真实回答,真实价格。",
 };
 export default DICT;

@@ -4482,5 +4482,10 @@ const DICT: Record<string, string> = {
   "Pick the quality you need.": "اپنی ضرورت کا معیار چنیں۔",
   "EVERY MAKER, BY NAME": "ہر بنانے والا، نام کے ساتھ",
   "Know who made your part.": "جانیں آپ کا پرزہ کس نے بنایا۔",
+  "Hi, I'm Samsoom.": "ہیلو، میں Samsoom ہوں۔",
+  "Ask me in your language.": "مجھ سے اپنی زبان میں پوچھیں۔",
+  "MEET SAMSOOM": "Samsoom سے ملیں",
+  "He answers in your language.": "وہ آپ کی زبان میں جواب دیتا ہے۔",
+  "Real answers, real prices.": "اصل جوابات، اصل قیمتیں۔",
 };
 export default DICT;

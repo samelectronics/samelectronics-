@@ -4139,5 +4139,10 @@ const DICT: Record<string, string> = {
   "Pick the quality you need.": "Piliin ang kalidad na kailangan mo.",
   "EVERY MAKER, BY NAME": "BAWAT GUMAGAWA, SA PANGALAN",
   "Know who made your part.": "Alamin kung sino ang gumawa ng piyesa mo.",
+  "Hi, I'm Samsoom.": "Kumusta, ako si Samsoom.",
+  "Ask me in your language.": "Magtanong sa wika mo.",
+  "MEET SAMSOOM": "KILALANIN SI SAMSOOM",
+  "He answers in your language.": "Sumasagot siya sa wika mo.",
+  "Real answers, real prices.": "Totoong sagot, totoong presyo.",
 };
 export default DICT;

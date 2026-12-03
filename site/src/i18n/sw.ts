@@ -4163,5 +4163,10 @@ const DICT: Record<string, string> = {
   "Pick the quality you need.": "Chagua ubora unaohitaji.",
   "EVERY MAKER, BY NAME": "KILA MTENGENEZAJI, KWA JINA",
   "Know who made your part.": "Jua nani alitengeneza kipuri chako.",
+  "Hi, I'm Samsoom.": "Habari, mimi ni Samsoom.",
+  "Ask me in your language.": "Niulize kwa lugha yako.",
+  "MEET SAMSOOM": "KUTANA NA SAMSOOM",
+  "He answers in your language.": "Anajibu kwa lugha yako.",
+  "Real answers, real prices.": "Majibu halisi, bei halisi.",
 };
 export default DICT;

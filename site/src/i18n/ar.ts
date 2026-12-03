@@ -5054,4 +5054,9 @@ export const R8: Record<string, string> = {
   "Pick the quality you need.": "اختر الجودة التي تحتاجها.",
   "EVERY MAKER, BY NAME": "كل مُصنّع باسمه",
   "Know who made your part.": "اعرف من صنع قطعتك.",
+  "Hi, I'm Samsoom.": "أهلًا، أنا سمسوم.",
+  "Ask me in your language.": "اسألني بلغتك.",
+  "MEET SAMSOOM": "تعرّف على سمسوم",
+  "He answers in your language.": "يجيبك بلغتك.",
+  "Real answers, real prices.": "إجابات حقيقية، أسعار حقيقية.",
 };

@@ -4165,5 +4165,10 @@ const DICT: Record<string, string> = {
   "Pick the quality you need.": "የሚፈልጉትን ጥራት ይምረጡ።",
   "EVERY MAKER, BY NAME": "እያንዳንዱ አምራች፣ በስሙ",
   "Know who made your part.": "ክፍልዎን ማን እንደሠራው ይወቁ።",
+  "Hi, I'm Samsoom.": "ሰላም፣ እኔ Samsoom ነኝ።",
+  "Ask me in your language.": "በቋንቋዎ ይጠይቁኝ።",
+  "MEET SAMSOOM": "SAMSOOMን ይተዋወቁ",
+  "He answers in your language.": "በቋንቋዎ ይመልሳል።",
+  "Real answers, real prices.": "እውነተኛ መልሶች፣ እውነተኛ ዋጋዎች።",
 };
 export default DICT;

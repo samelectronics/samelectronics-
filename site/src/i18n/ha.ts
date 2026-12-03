@@ -4163,5 +4163,10 @@ const DICT: Record<string, string> = {
   "Pick the quality you need.": "Zaɓi ingancin da kake bukata.",
   "EVERY MAKER, BY NAME": "KOWANE MAI KERA, DA SUNA",
   "Know who made your part.": "Ka san wanda ya yi sashenka.",
+  "Hi, I'm Samsoom.": "Sannu, ni ne Samsoom.",
+  "Ask me in your language.": "Tambaye ni da harshenka.",
+  "MEET SAMSOOM": "HADU DA SAMSOOM",
+  "He answers in your language.": "Yana amsa da harshenka.",
+  "Real answers, real prices.": "Amsoshi na gaske, farashi na gaske.",
 };
 export default DICT;
