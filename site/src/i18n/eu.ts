@@ -4151,5 +4151,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "Aukeratu zure posta",
   "Preview": "Aurrebista",
   "We copied your message. If your e-mail opens empty, paste it.": "Zure mezua kopiatu dugu. Zure posta hutsik irekitzen bada, itsatsi.",
+  "EVERY BRAND, ONE SHELF": "MARKA GUZTIAK, APAL BAT",
+  "Every brand you repair.": "Konpontzen duzun marka bakoitza.",
+  "Find the exact part.": "Aurkitu pieza zehatza.",
+  "Pick the grade.": "Aukeratu kalitatea.",
+  "Order in a tap.": "Eskatu ukitu batean.",
+  "Compare side by side.": "Konparatu aldamenez alde.",
 };
 export default DICT;

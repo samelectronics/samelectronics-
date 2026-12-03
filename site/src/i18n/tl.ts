@@ -4127,5 +4127,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "Piliin ang iyong e-mail",
   "Preview": "Preview",
   "We copied your message. If your e-mail opens empty, paste it.": "Kinopya namin ang iyong mensahe. Kung bukas na walang laman ang e-mail mo, i-paste ito.",
+  "EVERY BRAND, ONE SHELF": "LAHAT NG BRAND, ISANG ISTANTE",
+  "Every brand you repair.": "Bawat brand na inaayos mo.",
+  "Find the exact part.": "Hanapin ang eksaktong piyesa.",
+  "Pick the grade.": "Piliin ang grado.",
+  "Order in a tap.": "Umorder sa isang tap.",
+  "Compare side by side.": "Ihambing nang magkatabi.",
 };
 export default DICT;

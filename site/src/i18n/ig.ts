@@ -4150,5 +4150,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "Họrọ e-mail gị",
   "Preview": "Nlele tupu",
   "We copied your message. If your e-mail opens empty, paste it.": "Anyị detuola ozi gị. Ọ bụrụ na e-mail gị meghere n'efu, tinye ya.",
+  "EVERY BRAND, ONE SHELF": "NKWA NILE, SHELF MKPA OTU",
+  "Every brand you repair.": "Nkwa ọ bụla ị na-edozi.",
+  "Find the exact part.": "Chọta akụkụ ziri ezi.",
+  "Pick the grade.": "Họrọ ọkwa.",
+  "Order in a tap.": "Nye ọda site na otu mkpa.",
+  "Compare side by side.": "Tụnyere n'akụkụ.",
 };
 export default DICT;

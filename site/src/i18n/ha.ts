@@ -4151,5 +4151,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "Zaɓi imel ɗinka",
   "Preview": "Samfoti",
   "We copied your message. If your e-mail opens empty, paste it.": "Mun kwafi saƙonka. Idan imel ɗinka ya buɗe babu komai, manna shi.",
+  "EVERY BRAND, ONE SHELF": "DUKKAN ALAMU, RUFA DAYA",
+  "Every brand you repair.": "Kowace alama da kake gyarawa.",
+  "Find the exact part.": "Nemo ainihin sashin.",
+  "Pick the grade.": "Zaɓi daraja.",
+  "Order in a tap.": "Yi oda da taɓawa ɗaya.",
+  "Compare side by side.": "Kwatanta gefe da gefe.",
 };
 export default DICT;

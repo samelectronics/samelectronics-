@@ -4153,5 +4153,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "选择你的邮箱",
   "Preview": "预览",
   "We copied your message. If your e-mail opens empty, paste it.": "我们已复制你的消息。如果邮箱打开时是空的，请粘贴。",
+  "EVERY BRAND, ONE SHELF": "所有品牌,一个货架",
+  "Every brand you repair.": "你维修的每个品牌。",
+  "Find the exact part.": "找到准确的配件。",
+  "Pick the grade.": "选择等级。",
+  "Order in a tap.": "一键下单。",
+  "Compare side by side.": "并排比较。",
 };
 export default DICT;

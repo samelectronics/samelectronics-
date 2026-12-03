@@ -4151,5 +4151,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "Chagua barua pepe yako",
   "Preview": "Hakiki",
   "We copied your message. If your e-mail opens empty, paste it.": "Tumenakili ujumbe wako. Ikiwa barua pepe yako itafunguka tupu, ibandike.",
+  "EVERY BRAND, ONE SHELF": "CHAPA ZOTE, RAFU MOJA",
+  "Every brand you repair.": "Kila chapa unayotengeneza.",
+  "Find the exact part.": "Pata kipuri kamili.",
+  "Pick the grade.": "Chagua daraja.",
+  "Order in a tap.": "Agiza kwa mguso mmoja.",
+  "Compare side by side.": "Linganisha kando kwa kando.",
 };
 export default DICT;

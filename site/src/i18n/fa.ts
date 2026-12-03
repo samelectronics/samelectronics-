@@ -4470,5 +4470,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "ایمیل خود را انتخاب کنید",
   "Preview": "پیش‌نمایش",
   "We copied your message. If your e-mail opens empty, paste it.": "پیام شما کپی شد. اگر ایمیل خالی باز شد، آن را بچسبانید.",
+  "EVERY BRAND, ONE SHELF": "همه برندها، یک قفسه",
+  "Every brand you repair.": "هر برندی که تعمیر می‌کنید.",
+  "Find the exact part.": "قطعهٔ دقیق را پیدا کنید.",
+  "Pick the grade.": "کیفیت را انتخاب کنید.",
+  "Order in a tap.": "با یک لمس سفارش دهید.",
+  "Compare side by side.": "کنار هم مقایسه کنید.",
 };
 export default DICT;

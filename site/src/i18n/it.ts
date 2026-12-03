@@ -4150,5 +4150,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "Scegli la tua e-mail",
   "Preview": "Anteprima",
   "We copied your message. If your e-mail opens empty, paste it.": "Abbiamo copiato il tuo messaggio. Se la tua e-mail si apre vuota, incollalo.",
+  "EVERY BRAND, ONE SHELF": "TUTTE LE MARCHE, UNO SCAFFALE",
+  "Every brand you repair.": "Ogni marca che ripari.",
+  "Find the exact part.": "Trova il ricambio esatto.",
+  "Pick the grade.": "Scegli la qualità.",
+  "Order in a tap.": "Ordina con un tocco.",
+  "Compare side by side.": "Confronta fianco a fianco.",
 };
 export default DICT;

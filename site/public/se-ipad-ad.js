@@ -112,17 +112,42 @@
         chip(T(PARTS[i][1]), ex, ey + s * 0.5 + 1.4 * u, { fs: 1.9, a: K(l, st + 0.3, 0.25), bg: i % 2 ? G : '#FFFFFF', fg: i % 2 ? Y : G }); spark(ex + s * 0.3, ey - s * 0.3, 2.4 * u * Math.sin(Math.PI * K(l, st + 0.45, 0.4)), 1, '#FFFFFF'); });
       sg(counter(614, K(l, 0.2, 1.4)), 15 * u, G, cx, cy - 1.4 * u); mono(T('PARTS'), 2.2 * u, 'rgba(38,40,43,.75)', cx, cy + 7.4 * u); } });
     // Shop search, grade selection and ordering each get a dedicated shot.
-    const shopShot = (from, title, speed) => ({
-      d: 4.1,
+    // caption: a smooth graphite shade rises from the bottom and the line sits in the site's own type (mono eyebrow, Space Grotesk headline, yellow underline)
+    const caption = (l, eyebrow, head, d) => {
+      const k = eo5(K(l, 0.15, 0.7)), out = 1 - K(l, d - 0.35, 0.3), a = k * out, sh = H * 0.36;
+      x.save(); x.globalAlpha = a; const g = x.createLinearGradient(0, H - sh, 0, H); g.addColorStop(0, 'rgba(38,40,43,0)'); g.addColorStop(0.45, 'rgba(38,40,43,.82)'); g.addColorStop(1, 'rgba(30,31,33,.97)'); x.fillStyle = g; x.fillRect(0, H - sh, W, sh); x.restore();
+      const rise = (1 - k) * 3 * u, X0 = W * 0.08;
+      x.save(); x.globalAlpha = a; mono(T(eyebrow), 1.9 * u, Y, X0, H * 0.845 + rise, 'left', 0.16); sg(T(head), 5.2 * u, '#FFFFFF', X0, H * 0.905 + rise, 'left', 700);
+      x.font = '700 ' + 5.2 * u + 'px ' + F.sg; const tw = x.measureText(T(head)).width; x.fillStyle = Y; x.fillRect(X0, H * 0.905 + rise + 3.6 * u, Math.min(tw, W * 0.84) * eo5(K(l, 0.45, 0.6)), 0.7 * u); x.restore();
+    };
+    const shopShot = (from, eyebrow, head, speed, dur) => ({
+      d: dur || 4.1,
       f: (elapsed) => {
         x.fillStyle = G;
         x.fillRect(0, 0, W, H);
-        const titleSize = Math.min(5 * u, 28);
-        sg(T(title), titleSize, '#FFFFFF', W / 2, H * .075);
-        card(from, speed, elapsed, W / 2, H * .555, eo3(K(elapsed, 0, .28)));
+        card(from, speed, elapsed, W / 2, H * .46, eo3(K(elapsed, 0, .28)));
+        caption(elapsed, eyebrow, head, dur || 4.1);
       },
     });
-    S.push(shopShot(0, 'FIND MY PART', 1.15));
+    // THE BRANDS, one hit at a time: a round badge in the maker's own colour, the real mark, a ring of the site's light
+    const BRC = { apple: '#3A3C40', samsung: '#1428A0', xiaomi: '#FF6900', huawei: '#CF0A2C', google: '#4285F4', oppo: '#1D8F4F', honor: '#0A8FD6', oneplus: '#EB0028' };
+    const BRN = { apple: 'APPLE', samsung: 'SAMSUNG', xiaomi: 'XIAOMI', huawei: 'HUAWEI', google: 'GOOGLE', oppo: 'OPPO', honor: 'HONOR', oneplus: 'ONEPLUS' };
+    const BEAT = 0.5, brandBeat = {
+      d: 0.3 + 8 * BEAT + 0.9, in: 'iris', f: (l, t) => {
+        bgDark(t); const cx = W / 2, cy = H * 0.42, ids = Object.keys(BRC), n = Math.min(ids.length, Math.max(0, Math.floor((l - 0.3) / BEAT) + 1));
+        for (let j = 0; j < ids.length; j++) { // finished badges settle into a rail
+          if (j >= n - 1 && l < 0.3 + (j + 1) * BEAT) continue; const bi = BR.indexOf(ids[j]), rx = W * (0.14 + j * 0.105), ry = H * 0.74, r = 4.3 * u, k = eo5(K(l, 0.3 + (j + 1) * BEAT - 0.05, 0.35));
+          x.save(); x.translate(lerp(cx, rx, k), lerp(cy, ry, k)); x.beginPath(); x.arc(0, 0, lerp(13 * u, r, k), 0, 6.283); x.fillStyle = BRC[ids[j]]; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 2 * u; x.fill(); x.shadowColor = 'transparent'; const im = tinted(bi); if (im) { const iw = lerp(15 * u, r * 1.25, k), ih = iw * (im.height / im.width); x.drawImage(im, -iw / 2, -ih / 2, iw, ih); } x.restore(); }
+        if (n > 0 && n <= ids.length) { const j = n - 1, b = ids[j], ll = l - 0.3 - j * BEAT, k = back(K(ll, 0, 0.28)), ring = eo3(K(ll, 0, 0.45)), col = BRC[b], rgb = parseInt(col.slice(1, 3), 16) + ',' + parseInt(col.slice(3, 5), 16) + ',' + parseInt(col.slice(5, 7), 16);
+          glow(cx, cy, 44 * u * (0.6 + ring * 0.6), rgb, 0.55 * (1 - ring * 0.5)); glow(cx, cy, 30 * u, '247,192,50', 0.35 * (1 - ring));
+          x.save(); x.globalCompositeOperation = 'screen'; ['rgba(247,192,50,', 'rgba(255,255,255,', 'rgba(255,219,110,'].forEach((c, q) => { x.strokeStyle = c + (0.8 * (1 - ring)) + ')'; x.lineWidth = (1.6 - q * 0.4) * u; x.beginPath(); x.arc(cx, cy, (14 + ring * (26 + q * 9)) * u, 0, 6.283); x.stroke(); }); x.restore();
+          for (let q = 0; q < 14; q++) { const a = q / 14 * 6.283 + hash(j) * 3, d0 = (16 + hash(q + j * 9) * 22) * u * ring; spark(cx + Math.cos(a) * d0, cy + Math.sin(a) * d0, (0.8 + hash(q) * 1.4) * u * (1 - ring), 1 - ring, q % 3 ? Y2 : '#FFFFFF'); }
+          x.save(); x.translate(cx, cy); x.scale(k, k); x.beginPath(); x.arc(0, 0, 13 * u, 0, 6.283); const gg = x.createLinearGradient(0, -13 * u, 0, 13 * u); gg.addColorStop(0, shade(col, 0.18)); gg.addColorStop(1, shade(col, -0.22)); x.fillStyle = gg; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 4 * u; x.shadowOffsetY = 1.4 * u; x.fill(); x.shadowColor = 'transparent'; x.lineWidth = 0.5 * u; x.strokeStyle = 'rgba(255,255,255,.45)'; x.stroke();
+          const sx = (eio(K(ll, 0.05, 0.4)) * 2.4 - 1.2) * 13 * u; x.save(); x.beginPath(); x.arc(0, 0, 13 * u, 0, 6.283); x.clip(); const sw = x.createLinearGradient(sx - 6 * u, -13 * u, sx + 6 * u, 13 * u); sw.addColorStop(0, 'rgba(255,255,255,0)'); sw.addColorStop(0.5, 'rgba(255,255,255,.4)'); sw.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sw; x.fillRect(-13 * u, -13 * u, 26 * u, 26 * u); x.restore();
+          const im = tinted(BR.indexOf(b)); if (im) { const iw = 15 * u, ih = iw * (im.height / im.width); x.drawImage(im, -iw / 2, -ih / 2, iw, ih); } x.restore();
+          x.save(); x.globalAlpha = K(ll, 0.12, 0.2); sg(BRN[b], 3.2 * u, '#FFFFFF', cx, cy + 20 * u, 'center', 700); x.restore(); }
+        caption(l, 'EVERY BRAND, ONE SHELF', 'Every brand you repair.', 0.3 + 8 * BEAT + 0.9); } };
+    S.push(shopShot(0, 'FIND MY PART', 'Find the exact part.', 1.15));
     // 4 · THE BRANDS: marks pop in a grid, a yellow highlight runs through them (blinds in)
     S.push({ d: 3.0, in: 'blinds', f: (l, t) => {
       bgLight(t); const cols = 3, rows = 5, tw = 25 * u, th = 17 * u, gx = 3 * u, gy = 2.4 * u, x0 = (W - (cols * tw + (cols - 1) * gx)) / 2, y0 = H * 0.5 - (rows * th + (rows - 1) * gy) / 2 + 1 * u, hi = Math.floor(K(l, 0.6, 2.2) * 15);
@@ -138,7 +163,7 @@
         sg(T(n), 3.2 * u, '#FFFFFF', X0 + 4.4 * u, py + h * 0.38, 'left'); mono('AED ' + counter(p, K(l, st + 0.1, 0.8)), 2.6 * u, Y, X0 + 4.4 * u, py + h * 0.74, 'left', 0.04); x.restore(); });
       const k = back(K(l, 0.3, 0.6)), im = parts[1], s = 46 * u * k; if (ok(im)) { x.save(); x.translate(W * 0.76, H * 0.5 + Math.sin(t * 1.4) * 1.2 * u); x.rotate(-0.12 + Math.sin(t) * 0.02); x.shadowColor = 'rgba(80,50,0,.45)'; x.shadowBlur = 5 * u; x.shadowOffsetY = 2 * u; x.drawImage(im, -s / 2, -s / 2, s, s); x.restore(); }
       mono(T('CHOOSE THE GRADE'), 2.1 * u, Y, W * 0.07, H * 0.16, 'left'); sg(T('Every grade.'), 5.4 * u, '#FFFFFF', W * 0.07, H * 0.2, 'left'); } });
-    S.push(shopShot(11, 'CHOOSE THE GRADE', 1.15));
+    S.push(shopShot(11, 'CHOOSE THE GRADE', 'Pick the grade.', 1.15));
     // 7 · THE MAKERS orbit the emblem on light trails (zoom through)
     S.push({ d: 2.8, in: 'zoom', f: (l, t) => {
       bgDark(t); const cx = W / 2, cy = H * 0.5, names = ['SERVICE PACK', 'OEM', 'GX', 'ZY', 'YK', 'TAIWAN']; glow(cx, cy, 36 * u, '247,192,50', 0.45);
@@ -157,7 +182,7 @@
         for (let s2 = 1; s2 <= 24; s2++) { const q = (s2 / 24) * eo3(k), ax = (1 - q) * (1 - q) * home[0] + 2 * (1 - q) * q * mx + q * q * px, ay = (1 - q) * (1 - q) * home[1] + 2 * (1 - q) * q * my + q * q * py; x.lineTo(ax, ay); } x.stroke(); x.restore(); const q = eo3(k), hx = (1 - q) * (1 - q) * home[0] + 2 * (1 - q) * q * mx + q * q * px, hy = (1 - q) * (1 - q) * home[1] + 2 * (1 - q) * q * my + q * q * py; glow(hx, hy, 3.6 * u, '255,226,150', 0.9); if (k >= 1) { x.fillStyle = Y; x.beginPath(); x.arc(px, py, 0.8 * u, 0, 6.283); x.fill(); mono(nm, 1.6 * u, '#FFFFFF', px, py - 2.2 * u); } });
       x.fillStyle = Y; x.beginPath(); x.arc(home[0], home[1], 1.2 * u, 0, 6.283); x.fill(); glow(home[0], home[1], 6 * u * (0.7 + 0.3 * Math.sin(t * 4)), '247,192,50', 0.7); mono('DEIRA', 1.7 * u, Y, home[0], home[1] + 3.2 * u);
       sg(T('SHIPPED WORLDWIDE'), 3.6 * u, '#FFFFFF', W / 2, H * 0.9); if (K(l, 0.2, 1) > 0.02) mono(Math.max(2, Math.round(24 * eo5(K(l, 0.2, 1)))) + ' ' + T('LANGUAGES'), 1.9 * u, Y, W / 2, H * 0.95); /* Nov: never "0 languages" */ } });
-    S.push(shopShot(16.5, 'ADD TO CART', 1.1));
+    S.push(shopShot(16.5, 'ADD TO CART', 'Order in a tap.', 1.1));
     // 10 · THE CLOSE: a flash, the emblem, one line, one button
     S.push({ d: 3.0, in: 'flash', f: (l, t) => {
       bgYellow(t); const cx = W / 2, cy = H * 0.42, k = back(K(l, 0.1, 0.6)); glow(cx, cy, 36 * u, '255,255,255', 0.7);
@@ -228,11 +253,12 @@
       const sx = ((l * 0.55) % 1.4 - 0.2) * W; const sg2 = x.createLinearGradient(sx - W * 0.12, 0, sx + W * 0.12, H * 0.6); sg2.addColorStop(0, 'rgba(255,255,255,0)'); sg2.addColorStop(0.5, 'rgba(255,255,255,.16)'); sg2.addColorStop(1, 'rgba(255,255,255,0)'); x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = sg2; x.fillRect(0, H * 0.2, W, H * 0.5); x.restore();
       sg('SAM CHARGE', 5 * u, '#FFFFFF', cx, H * 0.84); mono(T('AED 1 = 1 POINT'), 1.9 * u, Y, cx, H * 0.9, 'center', 0.18); } });
 
-    const compare = shopShot(22.32, 'COMPARE', 1);
+    const compare = shopShot(22.32, 'COMPARE', 'Compare side by side.', 1);
     compare.vid = true;
     const compareIndex = S.push(compare) - 1;
     [2, 5, 8].forEach((index) => { S[index].vid = true; });
-    const ORDER = [0, 2, 5, compareIndex, 8, 3, 4, 6, 9];
+    const brandIndex = S.push(brandBeat) - 1;
+    const ORDER = [0, brandIndex, 2, 5, compareIndex, 8, 3, 4, 6, 9];
     const SS = ORDER.map((i2) => S[i2]);
     const TOT = SS.reduce((a, s) => a + s.d, 0), TR = 0.55;
     // entrances: each one clips the incoming scene differently, with a bright edge where it passes

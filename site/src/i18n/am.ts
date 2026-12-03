@@ -4153,5 +4153,11 @@ const DICT: Record<string, string> = {
   "Choose your e-mail": "ኢሜይልዎን ይምረጡ",
   "Preview": "ቅድመ እይታ",
   "We copied your message. If your e-mail opens empty, paste it.": "መልዕክትዎን ቀድተናል። ኢሜይልዎ ባዶ ከተከፈተ ይለጥፉት።",
+  "EVERY BRAND, ONE SHELF": "ሁሉም ብራንዶች፣ አንድ መደርደሪያ",
+  "Every brand you repair.": "የሚጠግኑት ሁሉም ብራንድ።",
+  "Find the exact part.": "ትክክለኛውን ክፍል ያግኙ።",
+  "Pick the grade.": "ደረጃውን ይምረጡ።",
+  "Order in a tap.": "በአንድ ንካ ይዘዙ።",
+  "Compare side by side.": "ጎን ለጎን ያወዳድሩ።",
 };
 export default DICT;

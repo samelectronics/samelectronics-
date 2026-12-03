@@ -5042,4 +5042,10 @@ export const R8: Record<string, string> = {
   "Keep going": "تابع",
   "Choose your e-mail": "اختر بريدك الإلكتروني",
   "We copied your message. If your e-mail opens empty, paste it.": "نسخنا رسالتك. إذا فُتح بريدك فارغًا، الصقها.",
+  "EVERY BRAND, ONE SHELF": "كل العلامات، رف واحد",
+  "Every brand you repair.": "كل علامة تصلحها.",
+  "Find the exact part.": "اعثر على القطعة المطلوبة.",
+  "Pick the grade.": "اختر الدرجة.",
+  "Order in a tap.": "اطلب بلمسة.",
+  "Compare side by side.": "قارن جنبًا إلى جنب.",
 };
