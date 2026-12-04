@@ -4168,5 +4168,6 @@ const DICT: Record<string, string> = {
   "MEET SAMSOOM": "EZAGUTU SAMSOOM",
   "He answers in your language.": "Zure hizkuntzan erantzuten du.",
   "Real answers, real prices.": "Erantzun errealak, prezio errealak.",
+  "Retail & wholesale": "Txikizkakoa eta handizkakoa",
 };
 export default DICT;

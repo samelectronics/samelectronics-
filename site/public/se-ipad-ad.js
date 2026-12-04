@@ -415,8 +415,9 @@
     const TITLES = ['Every brand you repair.', 'Pick the quality you need.', 'Know who made your part.', 'He answers in your language.'];
     const tRows = (str) => { const w = T(str).split(' '), h = Math.ceil(w.length / 2); return [w.slice(0, h).join(' '), w.slice(h).join(' ') || ' ']; };
     const TSZ = () => { const key = TITLES.map(T).join('|'); if (key !== tszKey) { tszKey = key; tszVal = Math.min(...TITLES.map((k) => Math.min(...tRows(k).map((r) => fit(r, 9.4 * u, W - 14 * u, 800))))); } return tszVal; };
+    const title = () => {};
     const BGF = { g: bgDark, y: bgYellow, w: bgLight }, INK = { g: '#FFFFFF', y: G, w: G }, ACC = { g: Y, y: G, w: G };
-    const title = (l, key, bk, st) => { const s0 = st || 0.05, e1 = eo5(K(l, s0, 0.5)), e2 = eo5(K(l, s0 + 0.12, 0.5)), rtl = AR(), X0 = rtl ? W - 7 * u : 7 * u, s = TSZ(), [r1, r2] = tRows(key), al = rtl ? 'right' : 'left';
+    const titleOld = (l, key, bk, st) => { const s0 = st || 0.05, e1 = eo5(K(l, s0, 0.5)), e2 = eo5(K(l, s0 + 0.12, 0.5)), rtl = AR(), X0 = rtl ? W - 7 * u : 7 * u, s = TSZ(), [r1, r2] = tRows(key), al = rtl ? 'right' : 'left';
       x.save(); x.globalAlpha = Math.min(1, e1 * 2.5); x.translate((rtl ? 1 : -1) * (1 - e1) * W * 0.8, 0); sg(r1, s, INK[bk], X0, H * 0.075, al, 800); x.restore();
       x.save(); x.globalAlpha = Math.min(1, e2 * 2.5); x.translate((rtl ? -1 : 1) * (1 - e2) * W * 0.8, 0); sg(r2, s, bk === 'y' ? '#FFFFFF' : Y, X0, H * 0.075 + s * 1.08, al, 800); x.restore(); };
     // ---- kinetic words
@@ -426,63 +427,79 @@
       else if (kind === 'slam') { const e = back(K(l, 0, 0.32)), s = lerp(3, 1, e); x.globalAlpha = Math.min(1, K(l, 0, 0.1) * 2); x.translate(cx, cy); x.scale(s, s); x.fillText(txt, -w / 2, 0); }
       else { const e = eo5(K(l, 0, 0.4)); x.globalAlpha = e; x.fillText(txt, X0, cy + (1 - e) * size * 1.5); }
       x.restore(); };
-    const flood = (l, st, from, to, dir) => { // the new colour sweeps over the old one at an angle
-      BGF[from](l); const e = eio(K(l, st, 0.28)); if (e <= 0) return; const sk = H * 0.12, E = lerp(-sk, W + sk, e); x.save(); x.beginPath(); if (dir > 0) { x.moveTo(0, 0); x.lineTo(E + sk, 0); x.lineTo(E - sk, H); x.lineTo(0, H); } else { x.moveTo(W, 0); x.lineTo(W - E - sk, 0); x.lineTo(W - E + sk, H); x.lineTo(W, H); } x.closePath(); x.clip(); BGF[to](l); x.restore(); if (e < 1) { x.save(); x.strokeStyle = to === 'y' ? G : Y; x.lineWidth = 1.2 * u; x.beginPath(); if (dir > 0) { x.moveTo(E + sk, 0); x.lineTo(E - sk, H); } else { x.moveTo(W - E - sk, 0); x.lineTo(W - E + sk, H); } x.stroke(); x.restore(); } };
+    const flood = (l, st, from, to, dir) => { BGF[from](l); const e = eio(K(l, st, 0.3)); if (e <= 0) return; x.save(); x.globalAlpha = e; BGF[to](l); x.restore(); };
+    const stackTitle = (key, l, tt) => { const ws = T(key).toUpperCase().split(' ').filter(Boolean), n = ws.length, cx = W / 2; let z = Math.min(...ws.map((w) => fit(w, 34 * u, W - 12 * u, 800))); z = Math.min(z, H * 0.8 / (n * 0.98)); const pitch = z * 0.98, y0 = H * 0.5 - pitch * n / 2;
+      ws.forEach((w, i) => { const e = eo5(K(l, i * 0.13, 0.34)), kind = i % 4, cy = y0 + pitch * (i + 0.5); x.save(); x.font = '800 ' + z + 'px ' + F.sg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = Math.min(1, e * 3); x.fillStyle = i % 2 ? Y : '#FFFFFF';
+        if (kind === 0) x.translate(cx - (1 - e) * W, cy); else if (kind === 1) x.translate(cx + (1 - e) * W, cy); else if (kind === 2) x.translate(cx, cy - (1 - e) * H * 0.6); else x.translate(cx, cy + (1 - e) * H * 0.6);
+        if (i === n - 1) { x.fillStyle = Y; rr(x, -W / 2 + 3 * u, -z * 0.5, W - 6 * u, z * 1.0, 1.4 * u); x.fill(); x.fillStyle = G; }
+        x.fillText(w, 0, 0); x.restore(); }); };
+    const shadeC = (hex, f) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; const t0 = f > 0 ? 255 : 0, a = Math.abs(f); r = Math.round(r + (t0 - r) * a); g = Math.round(g + (t0 - g) * a); b = Math.round(b + (t0 - b) * a); return 'rgb(' + r + ',' + g + ',' + b + ')'; };
     // ================= INTRO (graphite → yellow → white → graphite): three words, each its own effect, then SAM ELECTRONICS fills the screen from both sides
     const lay = (txt, size) => { x.font = '800 ' + size + 'px ' + F.sg; const tot = x.measureText(txt).width; if (AR()) return { tot, g: [{ c: txt, x: 0, w: tot }] }; const g = []; for (let i = 0; i < txt.length; i++) g.push({ c: txt[i], x: x.measureText(txt.slice(0, i)).width, w: x.measureText(txt[i]).width }); return { tot, g }; };
-    const echoRows = (txt, size, col, a, l, k) => { for (let r = -4; r <= 4; r++) { if (!r) continue; const e = K(l, 0.18 + Math.abs(r) * 0.07, 0.25); if (e <= 0) continue; marquee(txt, H * 0.5 + r * size * 0.92, size, r % 2 ? 1 : -1, l * k + r, col, a / Math.abs(r) * e, true); } };
-    const NAMEW = 'SAM ELECTRONICS', IW1 = 1.5, IW2 = 1.5, IW3 = 1.4, IWN = 5.2;
-    const introScene = { d: IW1 + IW2 + IW3 + IWN, f: (l, t) => {
+    const NAMEW = 'SAM ELECTRONICS', IW = 1.4, IWN = 5.8;
+    // the three words share one system: a full-width band in the inverse colour grows behind the word, the letters enter their own way
+    const bandWord = (word, ll, bgk, bandCol, txtCol, kind) => { const s0 = fit(word, 30 * u, W - 8 * u, 800), bh = s0 * 1.3, cy = H * 0.5, bk = eo5(K(ll, 0, 0.3));
+      x.save(); x.fillStyle = bandCol; x.fillRect(0, cy - bh / 2 * bk, W, bh * bk); x.restore();
+      const L = lay(word, s0); x.save(); x.font = '800 ' + s0 + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = txtCol;
+      L.g.forEach((q, i) => { const e0 = K(ll, 0.18 + i * 0.055, 0.34); if (e0 <= 0) return; x.save(); x.translate(cx0() - L.tot / 2 + q.x + q.w / 2, cy);
+        if (kind === 'drop') { const e = back(e0); x.globalAlpha = Math.min(1, e0 * 4); x.translate(0, -(1 - e) * H * 0.5); }
+        else if (kind === 'flip') { const e = eo5(e0); x.scale(1, Math.max(0.001, Math.sin(e * 1.5708))); }
+        else { const e = eo5(e0), sc = lerp(2.6, 1, e); x.globalAlpha = Math.min(1, e0 * 4); x.scale(sc, sc); }
+        x.fillText(q.c, -q.w / 2, 0); x.restore(); }); x.restore(); };
+    const cx0 = () => W / 2;
+    const introScene = { d: IW * 3 + IWN, f: (l, t) => {
       const cx = W / 2, cy = H * 0.5;
-      if (l < IW1) { BGF.g(t); const w = T('QUALITY') + '.', s0 = fit(w, 30 * u, W * 0.92, 800); echoRows(w, s0, '#FFFFFF', 0.3, l, 1.2);
-        const L = lay(w, s0); x.save(); x.font = '800 ' + s0 + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; const gl = K(l, 1.1, 0.4);
-        const draw = (dx, col, clipY0, clipY1) => { x.save(); if (clipY1 !== undefined) { x.beginPath(); x.rect(0, clipY0, W, clipY1 - clipY0); x.clip(); } x.fillStyle = col; L.g.forEach((q, i) => { const e = back(K(l, i * 0.05, 0.4)); x.globalAlpha = Math.min(1, e * 3); x.fillText(q.c, cx - L.tot / 2 + q.x + dx, cy + (1 - e) * -H * 0.55); }); x.restore(); };
-        if (gl > 0 && gl < 1) { for (let k = 0; k < 9; k++) { const y0 = cy - s0 * 0.6 + k * s0 * 0.133, dx = (hash(k * 7 + Math.floor(l * 30)) - 0.5) * 9 * u * Math.sin(gl * 3.14); draw(dx, k % 2 ? '#FFFFFF' : Y, y0, y0 + s0 * 0.14); } } else draw(0, '#FFFFFF');
-        x.restore(); x.fillStyle = Y; x.fillRect(0, cy + s0 * 0.62, W * eo5(K(l, 0.5, 0.35)), 1.4 * u); }
-      else if (l < IW1 + IW2) { const ll = l - IW1; flood(ll, 0, 'g', 'y', 1); const w = T('WARRANTY') + '.', s0 = fit(w, 30 * u, W * 0.92, 800); echoRows(w, s0, G, 0.22, ll, 1.2);
-        const zk = Math.pow(K(ll, 1.1, 0.4), 2.2), L = lay(w, s0); x.save(); x.translate(cx, cy); x.scale(1 + zk * 7, 1 + zk * 7); x.font = '800 ' + s0 + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = G;
-        L.g.forEach((q, i) => { const e = K(ll, 0.15 + i * 0.05, 0.35), sy = Math.max(0.001, Math.sin(Math.min(1, e) * 1.5708)), ov = 1 + 0.12 * Math.sin(Math.min(1, e) * 3.14); x.save(); x.globalAlpha = e > 0 ? 1 : 0; x.translate(-L.tot / 2 + q.x + q.w / 2, 0); x.scale(1, sy * ov); x.fillText(q.c, -q.w / 2, 0); x.restore(); }); x.restore(); }
-      else if (l < IW1 + IW2 + IW3) { const ll = l - IW1 - IW2; flood(ll, 0, 'y', 'w', -1); const w = T('PRICE') + '.', s0 = fit(w, 30 * u, W * 0.92, 800); echoRows(w, s0, G, 0.1, ll, 1.2);
-        const dr = eo5(K(ll, 0.4, 0.35)); x.save(); x.fillStyle = Y; x.beginPath(); x.arc(cx, cy, W * 0.62 * dr, 0, 6.2832); x.fill(); x.restore();
-        const L = lay(w, s0), shk = ll > 0.5 && ll < 0.8 ? (Math.sin(ll * 90) * 1.2 * u) : 0; x.save(); x.font = '800 ' + s0 + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = G; L.g.forEach((q, i) => { const e = K(ll, 0.05 + i * 0.07, 0.25), sc = lerp(3, 1, eo5(e)); x.save(); x.globalAlpha = Math.min(1, e * 4); x.translate(cx - L.tot / 2 + q.x + q.w / 2 + shk, cy + shk * 0.6); x.scale(sc, sc); x.fillText(q.c, -q.w / 2, 0); x.restore(); }); x.restore(); }
-      else { const ll = l - IW1 - IW2 - IW3; flood(ll, 0, 'w', 'g', 1);
-        // many rows of the name running side to side without a stop, then they go out one by one while the middle one stops, shines, drops, and the logo lands
-        const rs = 9.2 * u, rowH = rs * 1.12, tail = ll > 2.3, outK = K(ll, 2.3, 1.2);
-        for (let i = 0; i < 9; i++) { const r = i - 4, ab = Math.abs(r); const inK = K(ll, 0.1 + i * 0.03, 0.25); let al = inK; if (tail) al *= (r === 0 ? 1 - K(ll, 2.9, 0.3) : 1 - K(ll, 2.3 + (4 - ab) * 0.1, 0.35));
-          if (al <= 0) continue; const yy = cy + r * rowH * (1 - 0.35 * outK); x.save(); x.translate(0, 0); marquee(NAMEW, yy, rs, i % 2 ? 1 : -1, ll * (1.6 + Math.min(ll, 2.6) * 0.5) + i, i % 2 ? '#FFFFFF' : Y, al * (i % 2 ? 0.9 : 1), true); x.restore(); }
-        const stK = K(ll, 2.9, 0.3), shine = K(ll, 3.1, 0.5), dropK = back(K(ll, 3.55, 0.45)), fs = fit(NAMEW, 8.8 * u, W - 14 * u, 800), fsBig = fit(NAMEW, 11 * u, W - 10 * u, 800);
-        if (stK > 0) { const yy = lerp(cy, H * 0.69, dropK), sz = lerp(fsBig, fs, dropK); x.save(); x.globalAlpha = Math.min(1, stK * 2); x.font = '800 ' + sz + 'px ' + F.sg; x.textAlign = 'center'; x.textBaseline = 'middle'; const g = x.createLinearGradient(0, yy - sz / 2, 0, yy + sz / 2); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.45, '#D9DCE0'); g.addColorStop(0.55, '#A9AEB5'); g.addColorStop(1, '#EEF0F2'); x.fillStyle = g; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 2.4 * u; x.shadowOffsetY = 0.8 * u; x.fillText(NAMEW, cx, yy);
-          if (shine > 0 && shine < 1) { x.shadowColor = 'transparent'; x.globalCompositeOperation = 'source-atop'; const sx = lerp(-W * 0.3, W * 1.3, shine), gg = x.createLinearGradient(sx - 8 * u, 0, sx + 8 * u, 0); gg.addColorStop(0, 'rgba(247,192,50,0)'); gg.addColorStop(0.5, 'rgba(255,240,190,.95)'); gg.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = gg; x.fillRect(0, yy - sz, W, sz * 2); } x.restore();
-          if (ll > 3.5) { const lk = K(ll, 3.9, 0.55); x.fillStyle = Y; x.shadowColor = 'rgba(247,192,50,.8)'; x.shadowBlur = 2 * u; x.fillRect(W / 2 - (W - 14 * u) / 2 * lk, H * 0.69 + fs * 0.66, (W - 14 * u) * lk, 0.55 * u); x.shadowColor = 'transparent'; } }
-        // the logo: ring draws, metal logo lands with a flare
-        if (ll > 3.55) { const k0 = ll - 3.55, lcx = cx, lcy = H * 0.4, R = 17 * u, rk = eo5(K(k0, 0, 0.55)), lk = back(K(k0, 0.35, 0.5));
-          x.save(); x.strokeStyle = Y; x.lineWidth = 0.8 * u; x.shadowColor = 'rgba(247,192,50,.9)'; x.shadowBlur = 2.6 * u; x.beginPath(); x.arc(lcx, lcy, R + 2 * u, -1.5708, -1.5708 + 6.2832 * rk); x.stroke(); x.restore();
-          if (ok(logoM) && lk > 0) { const sz = R * 2 * lk; x.save(); x.globalAlpha = Math.min(1, lk * 2); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 4 * u; x.shadowOffsetY = 2 * u; x.drawImage(logoM, lcx - sz / 2, lcy - sz / 2, sz, sz); x.restore(); }
-          const fl = K(k0, 0.4, 0.7); if (fl > 0 && fl < 1) { const fw = W * 1.2 * Math.sin(fl * 3.14), g = x.createLinearGradient(lcx - fw / 2, 0, lcx + fw / 2, 0); g.addColorStop(0, 'rgba(255,214,110,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,214,110,0)'); x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = g; x.fillRect(lcx - fw / 2, lcy - 0.35 * u, fw, 0.7 * u); x.restore(); }
-          const tg = [T('QUALITY'), T('WARRANTY'), T('PRICE')].join('  ·  '), n = Math.floor(tg.length * eo5(K(k0, 0.9, 0.8))); mono(tg.slice(0, n), SZ.lab, Y, cx, H * 0.78, 'center', 0.18); mono('AL MURAR · DEIRA · SINCE 2003', SZ.lab * 0.85, '#8C9096', cx, H * 0.82, 'center', 0.16); } } } };
+      if (l < IW) { BGF.g(t); bandWord(T('QUALITY') + '.', l, 'g', Y, G, 'drop'); }
+      else if (l < IW * 2) { const ll = l - IW; flood(ll, 0, 'g', 'y', 1); bandWord(T('WARRANTY') + '.', ll, 'y', G, '#FFFFFF', 'flip'); }
+      else if (l < IW * 3) { const ll = l - IW * 2; flood(ll, 0, 'y', 'w', 1); bandWord(T('PRICE') + '.', ll, 'w', Y, G, 'stamp'); }
+      else { const ll = l - IW * 3; flood(ll, 0, 'w', 'g', 1);
+        // rows of the name fill the whole screen, all at one speed, slowing together; the middle one stops dead centre, the rest fade out
+        const rs = fit(NAMEW, 10.4 * u, W - 8 * u, 800), rowH = rs * 1.16, NRr = Math.ceil(H / rowH / 2) + 1, Tst = 3.0, sp = K(ll, 0, Tst), prof = 1 - (1 - sp) * (1 - sp);
+        x.save(); x.font = '800 ' + rs + 'px ' + F.sg; const sw = x.measureText(NAMEW).width, wt = x.measureText(NAMEW + '   ·   ').width; x.restore();
+        const target = ((sw / 2 - W / 2) % wt + wt) % wt; let S = target; while (S < 1.25 * wt) S += wt;
+        for (let r = -NRr; r <= NRr; r++) { const ab = Math.abs(r), inK = K(ll, ab * 0.035, 0.3), dir = r % 2 === 0 ? 1 : -1; let al = inK; if (r !== 0) al *= 1 - K(ll, Tst + ab * 0.04, 0.45); else if (ll >= Tst + 0.45) continue; if (al <= 0) continue; const yy = cy + r * rowH, off = dir * S * prof;
+          x.save(); x.font = '800 ' + rs + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = r % 2 === 0 ? '#FFFFFF' : Y; for (let q = -2; q * wt - off < W + wt; q++) { const px = q * wt - off; if (px + wt < 0) continue; const isC = r === 0 && Math.abs(px + sw / 2 - W / 2) < 2; x.globalAlpha = al * (r === 0 && !isC ? 1 - K(ll, Tst + 0.05, 0.4) : 1) * (r === 0 && ll < Tst ? 1 : 1); x.fillText(NAMEW + '   ·   ', px, yy); } x.restore(); }
+        // the middle row stays: a soft yellow glint passes over it, then it drops and the logo comes in
+        const gl = K(ll, 3.5, 0.6), dk = back(K(ll, 4.0, 0.45)), nameY = lerp(cy, H * 0.66, dk);
+        if (ll >= Tst + 0.45) { x.save(); x.font = '800 ' + rs + 'px ' + F.sg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 2 * u; x.fillText(NAMEW, cx, nameY);
+          if (gl > 0 && gl < 1) { x.globalCompositeOperation = 'source-atop'; x.shadowColor = 'transparent'; const sx = lerp(-W * 0.2, W * 1.2, gl), g = x.createLinearGradient(sx - 14 * u, 0, sx + 14 * u, 0); g.addColorStop(0, 'rgba(247,192,50,0)'); g.addColorStop(0.5, 'rgba(247,192,50,1)'); g.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = g; x.fillRect(0, nameY - rs, W, rs * 2); } x.restore(); }
+        if (ll > 4.15) { const k0 = ll - 4.15, lk = eo5(K(k0, 0, 0.8)), lcy = H * 0.38, R = 17 * u;
+          const gg = x.createRadialGradient(cx, lcy, 0, cx, lcy, R * 3.2); gg.addColorStop(0, 'rgba(247,192,50,' + 0.38 * Math.sin(Math.min(1, K(k0, 0, 1.2)) * 3.14) + ')'); gg.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = gg; x.fillRect(0, 0, W, H);
+          if (ok(logoM) && lk > 0) { const sz = R * 2 * lerp(0.7, 1, lk); x.save(); x.globalAlpha = lk; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 4 * u; x.shadowOffsetY = 2 * u; x.drawImage(logoM, cx - sz / 2, lcy - sz / 2, sz, sz); x.restore(); x.save(); x.globalAlpha = lk * 0.9; x.strokeStyle = Y; x.lineWidth = 0.6 * u; x.beginPath(); x.arc(cx, lcy, R + 1.8 * u, 0, 6.2832); x.stroke(); x.restore(); }
+          const tg = [T('QUALITY'), T('WARRANTY'), T('PRICE')].join('   ·   '), ta = eo5(K(k0, 0.5, 0.6)); x.save(); x.globalAlpha = ta; mono(tg, SZ.lab, Y, cx, H * 0.76, 'center', 0.18); mono('AL MURAR · DEIRA · SINCE 2003', SZ.lab * 0.85, '#A8ADB4', cx, H * 0.8, 'center', 0.16); x.restore(); } } } };
     // ================= BRANDS: one card per brand, the brand's own colour and mark, live numbers; the pace quickens, then the wall
     const BIDS3 = (() => { const ids = Object.keys(LV.brandParts).filter((k) => BR.indexOf(k) >= 0).sort((a, b) => LV.brandParts[b] - LV.brandParts[a]).slice(0, 8); return ids.length >= 6 ? ids : ['apple', 'samsung', 'redmi', 'huawei', 'xiaomi', 'poco', 'honor', 'oppo']; })();
     const BCOL = { apple: '#1D1D1F', samsung: '#1428A0', xiaomi: '#FF6900', redmi: '#E3382B', poco: '#F5B800', huawei: '#CF0A2C', honor: '#0A8FD6', oppo: '#1D8F4F', google: '#4285F4', oneplus: '#EB0028', realme: '#FFC915', vivo: '#415FFF', infinix: '#00B67A', tecno: '#0A6CFF', nokia: '#124191' };
     const LIGHTB = { poco: 1, realme: 1 };
-    const BTA = 1.7, BTB = 3.0, BTOT = BTA + BTB + 1.5;
+    const BTA = 1.5, BD = 0.72, BID15 = Object.keys(LV.brandParts).filter((k) => BR.indexOf(k) >= 0).sort((a, b) => LV.brandParts[b] - LV.brandParts[a]).slice(0, 15), BN15 = Math.max(BID15.length, 1), BWL = 1.8, BSL = 1.3, BTOT = BTA + BN15 * BD + BWL + BSL;
+    const brandBg = (id, t) => { const c = BCOL[id] || Y, light = !!LIGHTB[id], g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, shadeC(c, 0.16)); g.addColorStop(1, shadeC(c, -0.28)); x.fillStyle = g; x.fillRect(0, 0, W, H); halftone(W * 1.02, H * 1.02, W * 1.1, light ? '#26282B' : '#000000', 0.2); halftone(-W * 0.02, -H * 0.02, W * 0.8, '#FFFFFF', 0.14); vignette(0.22); };
+    const brandOne = (j, ll, t) => { const id = BID15[j], prev = j ? BID15[j - 1] : null, light = !!LIGHTB[id], fg = light ? G : '#FFFFFF', bi = BR.indexOf(id), nm = ((LV.brandNames[id] || id) + '').toUpperCase(), cx = W / 2, kind = j % 5, e = eo5(K(ll, 0, 0.28));
+      if (prev) brandBg(prev, t); else BGF.g(t);
+      x.save(); x.beginPath(); if (kind === 0) x.rect(0, 0, W * e, H); else if (kind === 1) x.rect(W * (1 - e), 0, W * e, H); else if (kind === 2) x.arc(cx, H * 0.38, e * Math.hypot(W, H) * 0.7, 0, 6.2832); else if (kind === 3) x.rect(0, H * (1 - e), W, H * e); else x.rect(0, H * 0.5 * (1 - e), W, H * e); x.clip();
+      brandBg(id, t);
+      const th = 1 + 0.022 * Math.sin(Math.PI * K(ll, 0.14, 0.3)); x.translate(cx, H * 0.5); x.scale(th, th); x.translate(-cx, -H * 0.5);
+      const lk = back(K(ll, 0.1, 0.3)), im = light ? brands[bi] : tinted(bi);
+      if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height; let iw = 78 * u, ih = iw * nh / nw; if (ih > 34 * u) { ih = 34 * u; iw = ih * nw / nh; } iw *= lk; ih *= lk; x.globalAlpha = Math.min(1, lk * 2); x.drawImage(im, cx - iw / 2, H * 0.37 - ih / 2, iw, ih); x.globalAlpha = 1; }
+      const ck = K(ll, 0.2, 0.36), pa = LV.brandParts[id] || 0, mo = (LV.brandModels && LV.brandModels[id]) || 0, two = mo > 0, big = SZ.num * 1.55;
+      [[pa, 'PARTS'], [mo, 'MODELS']].slice(0, two ? 2 : 1).forEach(([v, lab], q) => { const px = two ? (q ? 1 : -1) * W * 0.23 : 0; sg(counter(v, ck), big, fg, W / 2 + px, H * 0.64, 'center', 800); mono(T(lab), SZ.lab * 1.05, fg, W / 2 + px, H * 0.64 + big * 0.75, 'center', 0.22); });
+      const maxP = Math.max(1, ...BID15.map((q) => LV.brandParts[q] || 0)), bw = W - 24 * u, bx = 12 * u, by = H * 0.82; x.fillStyle = 'rgba(' + (light ? '38,40,43' : '255,255,255') + ',.28)'; rr(x, bx, by, bw, 1.8 * u, 0.9 * u); x.fill(); x.fillStyle = fg; rr(x, bx, by, Math.max(1.8 * u, bw * pa / maxP * eo5(K(ll, 0.25, 0.4))), 1.8 * u, 0.9 * u); x.fill();
+      for (let q = 0; q < BN15; q++) { x.fillStyle = q === j ? fg : 'rgba(' + (light ? '38,40,43' : '255,255,255') + ',.3)'; x.fillRect(W / 2 - (BN15 * 3.2 * u) / 2 + q * 3.2 * u, H * 0.9, 2.2 * u, 2.2 * u); }
+      // pom-pam: a soft burst on impact
+      const bk = K(ll, 0.12, 0.6); if (bk > 0 && bk < 1) { x.save(); x.globalAlpha = (1 - bk) * 0.28; x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(cx, H * 0.37, bk * 52 * u, 0, 6.2832); x.fill(); x.restore(); for (let q = 0; q < 18; q++) { const an = q / 18 * 6.2832 + hash(q + j) * 0.5, d = (14 + hash(q * 3 + j) * 36) * u * eo3(bk), sz2 = (0.9 + hash(q + 7) * 1.7) * u; x.save(); x.globalAlpha = 1 - bk; x.fillStyle = q % 3 === 0 ? Y : fg; x.translate(cx + Math.cos(an) * d, H * 0.37 + Math.sin(an) * d); x.rotate(an + bk * 4); x.fillRect(-sz2 / 2, -sz2 / 2, sz2, sz2); x.restore(); } }
+      x.restore(); };
     const brandScene = { d: BTOT, f: (l, t) => {
       const cx = W / 2;
-      if (l < BTA) { BGF.g(t); const ws = T('Every brand you repair.').toUpperCase().split(' '), n = ws.length, sizes = ws.map((w) => fit(w, 40 * u, W - 8 * u, 800)), pitch0 = sizes.map((z) => z * 0.92), k0 = Math.min(1, H * 0.84 / pitch0.reduce((a, b) => a + b, 0)); sizes.forEach((z, i) => { sizes[i] = z * k0; }); const pitch = pitch0.map((z) => z * k0), tot = pitch.reduce((a, b) => a + b, 0); let yy = H * 0.5 - tot / 2;
-        ws.forEach((w, i) => { const z = sizes[i], cy = yy + pitch[i] / 2; yy += pitch[i]; const e = eo5(K(l, i * 0.14, 0.34)), kind = i % 4, col = i % 2 ? Y : '#FFFFFF'; x.save(); x.font = '800 ' + z + 'px ' + F.sg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.globalAlpha = Math.min(1, e * 3);
-          if (kind === 0) x.translate(cx - (1 - e) * W, cy); else if (kind === 1) x.translate(cx + (1 - e) * W, cy); else if (kind === 2) { x.translate(cx, cy - (1 - e) * H * 0.6); } else { x.translate(cx, cy + (1 - e) * H * 0.6); }
-          if (i === n - 1) { x.fillStyle = Y; rr(x, -W / 2 + 2 * u, -z * 0.5, W - 4 * u, z * 1.02, 1.5 * u); x.fill(); x.fillStyle = G; }
-          x.fillText(w, 0, 0); x.restore(); }); }
-      else if (l < BTA + BTB) { const w = l - BTA; BGF.g(t);
-        const ids = Object.keys(LV.brandParts).filter((k) => BR.indexOf(k) >= 0).sort((a, b) => LV.brandParts[b] - LV.brandParts[a]), N = Math.min(15, Math.max(ids.length, 1)), cols = 3, rows = Math.ceil(N / cols), gap = 2.2 * u, tw = (W - gap * (cols + 1)) / cols, th = Math.min(26 * u, (H - gap * (rows + 1)) / rows), gy0 = (H - (rows * th + (rows - 1) * gap)) / 2;
-        ids.slice(0, N).forEach((id, i) => { const c = i % cols, r = Math.floor(i / cols), e = back(K(w, i * 0.07, 0.35)); if (e <= 0) return; const X = gap + c * (tw + gap), Yy = gy0 + r * (th + gap), bi = BR.indexOf(id), light = !!LIGHTB[id], col = BCOL[id] || Y, fg = light ? G : '#FFFFFF';
+      if (l < BTA) { BGF.g(t); stackTitle('Every brand you repair.', l); }
+      else if (l < BTA + BN15 * BD) { const q = l - BTA, j = Math.min(BN15 - 1, Math.floor(q / BD)); brandOne(j, q - j * BD, t); }
+      else if (l < BTA + BN15 * BD + BWL) { const w = l - BTA - BN15 * BD; BGF.g(t);
+        const ids = BID15, N = Math.max(ids.length, 1), cols = 3, rows = Math.ceil(N / cols), gap = 2.2 * u, tw = (W - gap * (cols + 1)) / cols, th = Math.min(26 * u, (H - gap * (rows + 1)) / rows), gy0 = (H - (rows * th + (rows - 1) * gap)) / 2;
+        ids.forEach((id, i) => { const c = i % cols, r = Math.floor(i / cols), e = back(K(w, i * 0.06, 0.35)); if (e <= 0) return; const X = gap + c * (tw + gap), Yy = gy0 + r * (th + gap), bi = BR.indexOf(id), light = !!LIGHTB[id], col = BCOL[id] || Y, fg = light ? G : '#FFFFFF';
           x.save(); x.translate(X + tw / 2, Yy + th / 2); x.scale(e, e); x.globalAlpha = Math.min(1, e * 3); x.fillStyle = col; rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.fill(); const gg = x.createLinearGradient(-tw / 2, -th / 2, tw / 2, th / 2); gg.addColorStop(0, 'rgba(255,255,255,.25)'); gg.addColorStop(0.5, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(0,0,0,.25)'); x.fillStyle = gg; rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.fill();
           const im = light ? brands[bi] : tinted(bi); if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height; let iw = tw * 0.62, ih = iw * nh / nw; if (ih > th * 0.34) { ih = th * 0.34; iw = ih * nw / nh; } x.drawImage(im, -iw / 2, -th / 2 + th * 0.16, iw, ih); }
-          sg(counter(LV.brandParts[id] || 0, K(w, i * 0.07 + 0.2, 0.5)), SZ.num * 0.82, fg, 0, th * 0.1, 'center', 800); mono(T('PARTS'), SZ.lab * 0.85, fg, 0, th * 0.32, 'center', 0.18);
-          const sh = K(w, i * 0.07 + 0.35, 0.4); if (sh > 0 && sh < 1) { x.save(); rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.clip(); const sx = lerp(-tw, tw, sh), g2 = x.createLinearGradient(sx - 4 * u, 0, sx + 4 * u, 0); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(0.5, 'rgba(255,255,255,.55)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g2; x.fillRect(-tw / 2, -th / 2, tw, th); x.restore(); }
-          x.restore(); }); }
-      else { const w = l - BTA - BTB; flood(w, 0, 'g', 'y', 1); const k = back(K(w, 0.25, 0.4)), N = Object.keys(LV.brandParts).filter((q) => BR.indexOf(q) >= 0).length || 15;
+          sg(counter(LV.brandParts[id] || 0, K(w, i * 0.06 + 0.2, 0.5)), SZ.num * 0.82, fg, 0, th * 0.1, 'center', 800); mono(T('PARTS'), SZ.lab * 0.85, fg, 0, th * 0.32, 'center', 0.18); x.restore(); }); }
+      else { const w = l - BTA - BN15 * BD - BWL; flood(w, 0, 'g', 'y', 1); const k = back(K(w, 0.25, 0.4));
         x.save(); x.translate(cx, H * 0.5); x.scale(lerp(0.6, 1, k), lerp(0.6, 1, k)); x.globalAlpha = Math.min(1, k * 2);
-        sg(counter(N, K(w, 0.3, 0.6)), 52 * u, G, 0, -14 * u, 'center', 800); sg(T('BRANDS'), fit(T('BRANDS'), 13 * u, W - 14 * u, 800), G, 0, 12 * u, 'center', 800);
+        sg(counter(LV.brands || BN15, K(w, 0.3, 0.6)), 52 * u, G, 0, -14 * u, 'center', 800); sg(T('BRANDS'), fit(T('BRANDS'), 13 * u, W - 14 * u, 800), G, 0, 12 * u, 'center', 800);
         mono(counter(LV.total || 0, K(w, 0.4, 0.7)) + ' ' + T('PARTS') + '  ·  ' + counter(LV.models || 0, K(w, 0.4, 0.7)) + ' ' + T('MODELS'), SZ.lab * 1.1, G, 0, 26 * u, 'center', 0.14); x.restore(); } } };
     // ================= GRADES: five real tags, one at a time, each with its own entrance, its real price, its maker and live stock; then the ladder
     const GR3 = [['IN', 'Incell', 'ZY', 'solid', '#E4E5E7', G], ['AQ', 'AAA', 'GX', 'ring', '#FFFFFF', G], ['OL', 'OLED Soft', 'YK', 'solid', Y, G], ['OB', 'OLED Big', 'Repaired OLED', 'grad', ['#A78BFA', '#7C3AED'], '#FFFFFF'], ['OR', 'Original', 'Service Pack', 'solid', '#26282B', Y]];
@@ -525,55 +542,46 @@
       { const k = eo5(K(l, 2.9, 0.4)); if (k > 0) { x.save(); x.translate(0, H * 0.935 + (1 - k) * 12 * u); x.fillStyle = Y; x.fillRect(0, 0, W, 8.5 * u); x.save(); x.beginPath(); x.rect(0, 0, W, 8.5 * u); x.clip(); x.fillStyle = G; const off = (l * 14 * u) % (6 * u); for (let s2 = -10 * u; s2 < W + 10 * u; s2 += 6 * u) { x.beginPath(); x.moveTo(s2 + off, 8.5 * u); x.lineTo(s2 + off + 1.8 * u, 8.5 * u); x.lineTo(s2 + off + 1.8 * u + 8.5 * u, 0); x.lineTo(s2 + off + 8.5 * u, 0); x.closePath(); x.fill(); } x.restore(); const ttl = T('TESTED BEFORE IT SHIPS'); x.font = '800 ' + 3.6 * u + 'px ' + F.sg; const lw = x.measureText(ttl).width + 8 * u; x.fillStyle = G; x.fillRect(W / 2 - lw / 2, 1.2 * u, lw, 6.1 * u); sg(ttl, 3.6 * u, Y, W / 2, 4.4 * u, 'center', 800); x.restore(); } } } };
     // ================= THE SHOP CLIPS: the whole real screen (never cropped) in a custom tech box on a brand-colour stage, each clip with its own entrance and live numbers
     const clip3 = (from, eyebrow, head, dur, opt) => ({ seg: segOf(from), vid: true, d: dur, tr: opt.tr, f: (el, t) => {
-      const bk = opt.bk, c = ACC[bk]; BGF[bk](t || 0);
-      x.save(); x.fillStyle = bk === 'g' ? 'rgba(247,192,50,.13)' : 'rgba(38,40,43,.09)'; x.beginPath(); x.moveTo(W * 0.66, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(W * 0.38, H); x.closePath(); x.fill(); x.restore();
-      sg(opt.step, SZ.num * 1.3, c, 7 * u, H * 0.082, 'left', 800); mono(T(eyebrow), SZ.lab, INK[bk], 7 * u + 21 * u, H * 0.082, 'left', 0.22);
-      const video = VID, md = video && video.readyState >= 1 && video.videoWidth > 0, ratio = md ? video.videoWidth / video.videoHeight : 880 / 1244, inset = 1.1 * u, bar = 6.4 * u, ih = 106 * u, iw = ih * ratio, bw = iw + 2 * inset, bh = ih + bar + inset, cy = H * 0.52, en = back(K(el, 0, 0.55)), kd = opt.entry || 0;
+      const video = VID, md = video && video.readyState >= 1 && video.videoWidth > 0, rtl = AR(), X0 = rtl ? W - 7 * u : 7 * u, al = rtl ? 'right' : 'left';
       if (md) { const wanted = (opt.seg || segOf(from)) + el; if (video.playbackRate !== 1) video.playbackRate = 1; if (!video.seeking && Math.abs(video.currentTime - wanted) > 0.6) video.currentTime = wanted; if (video.paused) video.play().catch(() => {}); }
-      x.save(); x.translate(W / 2, cy + Math.sin(el * 1.3) * 0.5 * u); const pe = eo5(K(el, 0, 0.6));
-      if (kd === 0) { x.translate(0, -(1 - en) * H * 0.7); x.rotate(-(1 - en) * 0.1); } else if (kd === 1) { x.translate(-(1 - pe) * W, 0); x.transform(1, 0, 0.18 * (1 - pe), 1, 0, 0); } else if (kd === 2) { x.translate((1 - pe) * W, 0); x.transform(1, 0, -0.18 * (1 - pe), 1, 0, 0); } else if (kd === 3) { const s = lerp(2.4, 1, pe); x.scale(s, s); x.globalAlpha = Math.min(1, pe * 2); } else if (kd === 4) { x.translate(0, (1 - pe) * H * 0.7); x.rotate((1 - pe) * 0.08); } else { x.scale(Math.max(0.02, pe), 1); }
-      const X0 = -bw / 2, Y0 = -bh / 2, ch = 5 * u;
-            x.fillStyle = bk === 'g' ? Y : G; chamfer(X0 + 2.4 * u, Y0 + 2.4 * u, bw, bh, ch); x.fill();
-      x.fillStyle = G; chamfer(X0, Y0, bw, bh, ch); x.fill(); x.strokeStyle = Y; x.lineWidth = 0.5 * u; chamfer(X0 + 0.3 * u, Y0 + 0.3 * u, bw - 0.6 * u, bh - 0.6 * u, ch); x.stroke();
-      [Y, '#FFFFFF', 'rgba(255,255,255,.4)'].forEach((cc, q) => { x.fillStyle = cc; x.beginPath(); x.arc(X0 + (7 + q * 3.4) * u, Y0 + bar / 2, 0.95 * u, 0, 6.283); x.fill(); });
-      mono('SAMELECTRONICS · SHOP', 1.7 * u, 'rgba(255,255,255,.7)', X0 + bw - 4 * u, Y0 + bar / 2 + 0.1 * u, 'right', 0.18);
-      x.save(); chamfer(X0 + inset, Y0 + bar, iw, ih, ch * 0.7); x.clip(); x.translate(X0 + inset + iw / 2, Y0 + bar + ih / 2);
-      if (md && video.readyState >= 2) x.drawImage(video, -iw / 2, -ih / 2, iw, ih); else { x.fillStyle = '#2E3033'; x.fillRect(-iw / 2, -ih / 2, iw, ih); const sy = ((el * 0.9) % 1) * ih - ih / 2; x.fillStyle = 'rgba(247,192,50,.14)'; x.fillRect(-iw / 2, sy - 3 * u, iw, 6 * u); }
+      const k0 = eo5(K(el, 0, 0.6)), z = lerp(1.04, 1, k0); x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
+      if (md && video.readyState >= 2) x.drawImage(video, 0, 0, W, H); else { x.fillStyle = '#2E3033'; x.fillRect(0, 0, W, H); const sy = ((el * 0.9) % 1) * H; x.fillStyle = 'rgba(247,192,50,.14)'; x.fillRect(0, sy, W, 5 * u); }
       x.restore();
-      { const sw = K(el, 0.5, 0.8); if (sw > 0 && sw < 1) { x.save(); chamfer(X0, Y0, bw, bh, ch); x.clip(); const sx = (sw * 2.4 - 1.2) * bw, g = x.createLinearGradient(sx - bw * 0.2, Y0, sx + bw * 0.2, Y0 + bh); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(X0, Y0, bw, bh); x.restore(); } }
-      x.restore();
-      (opt.chips || []).forEach(([txt, fx, fy, at]) => { const a = K(el, at, 0.3) * (1 - K(el, at + 1.7, 0.3)); callout(txt, W * fx, H * fy - (1 - eo3(K(el, at, 0.5))) * 3 * u, a, bk === 'g' ? Y : bk === 'y' ? '#FFFFFF' : Y); });
-      // the sticker caption on the box's lower edge
-      { const k = back(K(el, 0.5, 0.45)), out = 1 - K(el, dur - 0.3, 0.3), a = Math.min(1, k * 2) * out; if (a > 0) { const txt = T(head), fs = fit(txt, SZ.sub * 1.25, 62 * u, 800); x.font = '800 ' + fs + 'px ' + F.sg; const w = x.measureText(txt).width + 9 * u, h = fs + 8 * u; x.save(); x.globalAlpha = a; x.translate(W * 0.5, cy + bh / 2 + 3 * u + (1 - k) * 10 * u); x.rotate(-0.03); x.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); x.fillStyle = bk === 'g' ? Y : G; x.fillRect(-w / 2 + 1.6 * u, -h / 2 + 1.6 * u, w, h); x.fillStyle = '#FFFFFF'; x.fillRect(-w / 2, -h / 2, w, h); x.fillStyle = bk === 'g' ? Y : G; x.fillRect(-w / 2, -h / 2, 1.6 * u, h); sg(txt, fs, G, -w / 2 + 4.5 * u, 0.2 * u, 'left', 800); x.restore(); } }
+      // the smooth graphite fade that carries the title
+      const fg = x.createLinearGradient(0, H * 0.5, 0, H); fg.addColorStop(0, 'rgba(32,34,37,0)'); fg.addColorStop(0.45, 'rgba(32,34,37,.82)'); fg.addColorStop(1, 'rgba(26,27,30,.98)'); x.fillStyle = fg; x.fillRect(0, H * 0.5, W, H * 0.5);
+      const e1 = eo5(K(el, 0.25, 0.45)), e2 = eo5(K(el, 0.4, 0.45)), out = 1 - K(el, dur - 0.25, 0.25), txt = T(head), fs = fit(txt, SZ.sub * 1.8, W - 14 * u, 800);
+      x.save(); x.globalAlpha = e1 * out; x.translate(0, (1 - e1) * 3 * u); sg(opt.step, SZ.num * 1.2, Y, X0, H * 0.815, al, 800); mono(T(eyebrow), SZ.lab, '#FFFFFF', rtl ? X0 - 15 * u : X0 + 15 * u, H * 0.815, al, 0.22); x.restore();
+      x.save(); x.globalAlpha = e2 * out; x.translate(0, (1 - e2) * 4 * u); sg(txt, fs, '#FFFFFF', X0, H * 0.885, al, 800); x.restore();
+      if (opt.chips && opt.chips[0]) { x.save(); x.globalAlpha = eo5(K(el, 0.7, 0.4)) * out; mono(opt.chips[0][0], SZ.lab, Y, X0, H * 0.94, al, 0.2); x.restore(); }
     } });
     // ================= SAMSOOM: a small, steady Samsoom above a real chat; customers write in their own language, he answers in it
     const CHAT = [['¿Tienes pantalla A54?', 'Sí, en stock ✓'], ['شاشة A54 متوفرة؟', 'نعم، متوفرة ✓'], ['Écran iPhone 15 ?', 'Oui, en stock ✓'], ['A54 की स्क्रीन?', 'हाँ, उपलब्ध ✓'], ['有 iPhone 屏幕吗？', '有货 ✓'], ['Akku fürs P30?', 'Ja, auf Lager ✓']];
-    const CHATL = ['ESPAÑOL', 'العربية', 'हिन्दी'], CH3 = [CHAT[0], CHAT[1], CHAT[3]], SPD = 1.6, SIN = 1.5;
-    const samScene = { d: SIN + SPD * 3, tr: 'bands', f: (l, t) => {
+    const CHATL = ['ESPAÑOL', 'العربية', 'हिन्दी'], CH3 = [CHAT[0], CHAT[1], CHAT[3]], SPD = 1.7, SIN = 1.5, SMOOD = ['think', 'happy', 'wow'];
+    const samScene = { d: SIN + SPD * 3 + 0.3, tr: 'fade', f: (l, t) => {
       BGF.g(t); const cx = W / 2;
-      if (l < SIN) { const ws = T('He answers in your language.').toUpperCase().split(' '), sizes = ws.map((w) => fit(w, 34 * u, W - 8 * u, 800)), pitch0 = sizes.map((z) => z * 0.94), k0 = Math.min(1, H * 0.84 / pitch0.reduce((a, b) => a + b, 0)); sizes.forEach((z, i) => { sizes[i] = z * k0; }); const pitch = pitch0.map((z) => z * k0), tot = pitch.reduce((a, b) => a + b, 0); let yy = H * 0.5 - tot / 2;
-        ws.forEach((w, i) => { const z = sizes[i], cy = yy + pitch[i] / 2; yy += pitch[i]; const e = eo5(K(l, i * 0.13, 0.34)); x.save(); x.font = '800 ' + z + 'px ' + F.sg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = i % 2 ? Y : '#FFFFFF'; x.globalAlpha = Math.min(1, e * 3); x.translate(cx + (i % 2 ? 1 : -1) * (1 - e) * W, cy); x.fillText(w, 0, 0); x.restore(); }); return; }
-      const c = l - SIN, pi = Math.min(2, Math.floor(c / SPD)), pl = c - pi * SPD, [q, a] = CH3[pi], out = 1 - K(pl, SPD - 0.22, 0.22), ent = back(K(c, 0, 0.5));
-      // two characters facing each other
-      const ay = H * 0.7, ax = W * 0.22, sx2 = W * 0.74; x.save(); x.globalAlpha = Math.min(1, ent * 2);
-      x.fillStyle = '#F4F2EE'; x.beginPath(); x.arc(ax, ay, 15 * u * ent, 0, 6.283); x.fill(); x.strokeStyle = '#FFFFFF'; x.lineWidth = 0.9 * u; x.stroke();
-      x.save(); x.beginPath(); x.arc(ax, ay, 15 * u * ent, 0, 6.283); x.clip(); x.fillStyle = G; x.beginPath(); x.arc(ax, ay - 3.5 * u, 5.2 * u, 0, 6.283); x.fill(); x.beginPath(); x.ellipse(ax, ay + 14 * u, 11 * u, 9.5 * u, 0, 0, 6.283); x.fill(); x.restore(); x.restore();
-      mono(CHATL[pi], SZ.lab * 1.1, '#FFFFFF', ax, ay + 20 * u, 'center', 0.2);
-      const listen = pl > 0.55 && pl < 1.0, bob = Math.sin(t * 2.2) * 0.8 * u + (1 - eo5(K(c, 0, 0.5))) * 20 * u; samFace(sx2, ay, 38 * u * ent, t, listen ? 'think' : (pl >= 1.0 ? 'happy' : 'happy'), bob, true);
-      mono('SAMSOOM', SZ.lab * 1.1, Y, sx2, ay + 22 * u, 'center', 0.2);
-      const bwid = 50 * u, bhh = 12.5 * u;
-      const bub = (txt, X, Yy, col, tc, k, tailX) => { x.save(); x.globalAlpha = Math.min(1, k * 2) * out; x.translate(X, Yy); x.scale(0.7 + 0.3 * k, 0.7 + 0.3 * k); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 2.4 * u; x.shadowOffsetY = 0.9 * u; x.fillStyle = col; rr(x, -bwid / 2, -bhh / 2, bwid, bhh, 3 * u); x.fill(); x.beginPath(); x.moveTo(tailX - 3 * u, bhh / 2 - 0.4 * u); x.lineTo(tailX + 3 * u, bhh / 2 - 0.4 * u); x.lineTo(tailX, bhh / 2 + 5 * u); x.closePath(); x.fill(); x.shadowColor = 'transparent'; const fs = fit(txt, SZ.sub * 1.15, bwid - 6 * u, 700); x.font = '700 ' + fs + 'px ' + F.sg; x.fillStyle = tc; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 0, 0.3 * u); x.restore(); };
-      bub(q, ax + 8 * u, H * 0.42, '#FFFFFF', G, back(K(pl, 0.05, 0.3)), -16 * u);
-      if (listen) { x.save(); x.globalAlpha = out; for (let d = 0; d < 3; d++) { x.fillStyle = Y; x.beginPath(); x.arc(sx2 - 4 * u + d * 4.4 * u, H * 0.55 + Math.sin(pl * 14 + d) * 0.8 * u, 1.2 * u, 0, 6.283); x.fill(); } x.restore(); }
-      if (pl >= 1.0) bub(a, sx2 - 6 * u, H * 0.55, Y, G, back(K(pl, 1.0, 0.3)), 14 * u);
-      const n24 = Math.max(3, Math.round(24 * eo5(K(c, 0.2, 1.4)))); sg(String(n24), SZ.num * 1.2, Y, W / 2 - 3 * u, H * 0.93, 'right', 800); mono(T('LANGUAGES'), SZ.lab, '#FFFFFF', W / 2 + 0 * u, H * 0.93, 'left', 0.22); } };
+      for (let r = 0; r < 2; r++) marquee(LANGN.join('  ·  '), H * (0.045 + r * 0.05), 6.5 * u, r % 2 ? 1 : -1, l * 1.3 + r, r % 2 ? '#FFFFFF' : Y, 0.16, true);
+      if (l < SIN) { stackTitle('He answers in your language.', l); return; }
+      const c = l - SIN, pi = Math.min(2, Math.floor(c / SPD)), pl = c - pi * SPD, [q, a] = CH3[pi], out = 1 - K(pl, SPD - 0.22, 0.22), ent = back(K(c, 0, 0.5)), listen = pl > 0.6 && pl < 1.0, replied = pl >= 1.0;
+      // the platform: a big yellow-ringed disc, Samsoom on it, a pulse ring when he answers
+      const py = H * 0.27, R = 20 * u * ent; x.save(); x.fillStyle = '#F4F2EE'; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 3 * u; x.beginPath(); x.arc(cx, py, R, 0, 6.2832); x.fill(); x.shadowColor = 'transparent'; x.strokeStyle = Y; x.lineWidth = 1.3 * u; x.stroke();
+      const pk = K(pl, 1.0, 0.6); if (pk > 0 && pk < 1) { x.globalAlpha = 1 - pk; x.strokeStyle = Y; x.lineWidth = 0.9 * u; x.beginPath(); x.arc(cx, py, R + pk * 9 * u, 0, 6.2832); x.stroke(); } x.restore();
+      x.save(); x.beginPath(); x.arc(cx, py, R, 0, 6.2832); x.clip(); samFace(cx, py + 2 * u, 36 * u * ent, t, listen ? 'think' : replied ? (pi === 2 ? 'wow' : 'happy') : 'happy', Math.sin(t * 2.2) * 0.8 * u, pl % 1.4 > 0.7); x.restore();
+      // the chat panel
+      const pw = W - 14 * u, ph = 44 * u, px0 = 7 * u, py0 = H * 0.47; x.save(); x.globalAlpha = Math.min(1, ent * 2); x.fillStyle = 'rgba(20,21,23,.92)'; rr(x, px0, py0, pw, ph, 2.2 * u); x.fill(); x.strokeStyle = Y; x.lineWidth = 0.4 * u; x.stroke(); x.fillStyle = 'rgba(247,192,50,.14)'; rr(x, px0, py0, pw, 8 * u, 2.2 * u); x.fill(); x.restore();
+      x.save(); x.globalAlpha = Math.min(1, ent * 2) * out; x.fillStyle = '#4ADE80'; x.beginPath(); x.arc(px0 + 4.5 * u, py0 + 4 * u, 0.9 * u, 0, 6.2832); x.fill(); mono('SAMSOOM', SZ.lab, '#FFFFFF', px0 + 7 * u, py0 + 4.1 * u, 'left', 0.2); mono(CHATL[pi], SZ.lab, Y, px0 + pw - 4 * u, py0 + 4.1 * u, 'right', 0.2); x.restore();
+      const bub = (txt, X, Yy, wd, col, tc, k, rightSide) => { x.save(); x.globalAlpha = Math.min(1, k * 2) * out; x.translate(X, Yy); x.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); x.fillStyle = col; rr(x, -wd / 2, -5 * u, wd, 10 * u, 3 * u); x.fill(); const fs = fit(txt, SZ.sub * 1.15, wd - 6 * u, 700); x.font = '700 ' + fs + 'px ' + F.sg; x.fillStyle = tc; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 0, 0.3 * u); x.restore(); };
+      bub(q, px0 + 4 * u + 24 * u, py0 + 17 * u, 48 * u, '#FFFFFF', G, back(K(pl, 0.05, 0.3)));
+      if (listen) { x.save(); x.globalAlpha = out; for (let d = 0; d < 3; d++) { x.fillStyle = Y; x.beginPath(); x.arc(px0 + pw - 14 * u + d * 4.4 * u, py0 + 31 * u + Math.sin(pl * 14 + d) * 0.8 * u, 1.2 * u, 0, 6.2832); x.fill(); } x.restore(); }
+      if (replied) bub(a, px0 + pw - 4 * u - 24 * u, py0 + 31 * u, 48 * u, Y, G, back(K(pl, 1.0, 0.3)));
+      const n24 = Math.max(3, Math.round(24 * eo5(K(c, 0.2, 1.4)))); sg(String(n24), SZ.num * 1.4, Y, W / 2 - 3 * u, H * 0.88, 'right', 800); mono(T('LANGUAGES'), SZ.lab * 1.1, '#FFFFFF', W / 2, H * 0.88, 'left', 0.22); } };
     // ================= THE ENDING: words in the intro's style, then the iPad itself shatters (the real picture breaks into shards) and the shop is underneath
     const snapC = document.createElement('canvas'); snapC.width = W; snapC.height = H; const snapX = snapC.getContext('2d'); let snapKey = '';
-    const MSG = ['Tested before it ships', 'Warranty on every grade', 'Trusted since 2003'], MD = 0.85, MT = MD * 3 + 0.5, BREAK = MT + 0.15;
+    const MSG = ['Retail & wholesale', 'Tested before it ships', 'Warranty on every grade', 'Trusted since 2003'], MD = 1.15, MT = MD * 4 + 0.6, BREAK = MT + 0.15;
+    const msgRows = (m) => { const w = T(m).split(' '), h = Math.ceil(w.length / 2); return [w.slice(0, h).join(' '), w.slice(h).join(' ')]; };
     const msgScene = (l, t) => {
-      const cx = W / 2, cy = H * 0.5, kinds = ['rise', 'slide', 'slam'], bks = ['g', 'y', 'w'];
-      if (l < MD * 3) { const i = Math.min(2, Math.floor(l / MD)), ll = l - i * MD, txt = T(MSG[i]); if (i > 0) flood(ll, 0, bks[i - 1], bks[i], i % 2 ? 1 : -1); else BGF.g(t); const lines = txt.split(' '), half = Math.ceil(lines.length / 2), r1 = lines.slice(0, half).join(' '), r2 = lines.slice(half).join(' '), fs = Math.min(fit(r1, 14 * u, W * 0.9, 800), fit(r2 || ' ', 14 * u, W * 0.9, 800)); kword(r1, cx, cy - fs * 0.62, fs, INK[bks[i]], ll - 0.1, kinds[i], i % 2 ? -1 : 1); if (r2) kword(r2, cx, cy + fs * 0.62, fs, ACC[bks[i]] === G ? (bks[i] === 'w' ? '#C48A12' : '#FFFFFF') : Y, ll - 0.2, kinds[i], i % 2 ? 1 : -1); }
-      else { BGF.w(t); const fs = Math.min(...MSG.map((m) => fit(T(m), 9 * u, W * 0.88, 800))); MSG.forEach((m, i) => { const e = eo5(K(l - MD * 3, i * 0.08, 0.3)); x.save(); x.globalAlpha = e; x.fillStyle = i === 1 ? Y : G; x.fillRect(W / 2 - W * 0.44, H * (0.38 + i * 0.12) + fs * 0.62, W * 0.88 * e, 0.5 * u); sg(T(m), fs, G, W / 2, H * (0.38 + i * 0.12), 'center', 800); x.restore(); }); } };
+      const cx = W / 2, cy = H * 0.5, kinds = ['slam', 'rise', 'slide', 'rise'], bks = ['g', 'y', 'w', 'g'], fsU = Math.min(...MSG.map((m) => Math.min(...msgRows(m).filter(Boolean).map((r) => fit(r, 15 * u, W * 0.9, 800)))));
+      if (l < MD * 4) { const i = Math.min(3, Math.floor(l / MD)), ll = l - i * MD; if (i > 0) flood(ll, 0, bks[i - 1], bks[i], 1); else BGF.g(t); const [r1, r2] = msgRows(MSG[i]); kword(r1, cx, cy - (r2 ? fsU * 0.62 : 0), fsU, INK[bks[i]], ll - 0.1, kinds[i], i % 2 ? -1 : 1); if (r2) kword(r2, cx, cy + fsU * 0.62, fsU, bks[i] === 'g' ? Y : bks[i] === 'y' ? '#FFFFFF' : '#C48A12', ll - 0.2, kinds[i], i % 2 ? 1 : -1); }
+      else { BGF.w(t); const fs = Math.min(...MSG.map((m) => fit(T(m), 9 * u, W * 0.88, 800))); MSG.forEach((m, i) => { const e = eo5(K(l - MD * 4, i * 0.08, 0.3)), yy = H * (0.33 + i * 0.11); x.save(); x.globalAlpha = e; x.fillStyle = i === 1 ? Y : G; x.fillRect(W / 2 - W * 0.44, yy + fs * 0.62, W * 0.88 * e, 0.5 * u); sg(T(m), fs, G, W / 2, yy, 'center', 800); x.restore(); }); } };
     const endScene = { d: BREAK + 3.4, tr: 'iris', f: (l, t) => {
       if (l < BREAK) { msgScene(Math.min(l, MT), t); return; }
       const key = (document.documentElement.lang || '') + '|' + W; if (key !== snapKey) { x.save(); msgScene(MT, 0); snapX.clearRect(0, 0, W, H); snapX.drawImage(cv, 0, 0); x.restore(); snapKey = key; }
@@ -581,9 +589,13 @@
       // the shop underneath
       BGF.y(t); glow(ix, iy, 70 * u, '255,255,255', 0.5 * eo3(K(bl, 0.4, 0.8)), 'screen');
       const tk = back(K(bl, 1.0, 0.5)); if (tk > 0) { x.save(); x.translate(cx, H * 0.4); x.scale(0.7 + 0.3 * tk, 0.7 + 0.3 * tk); x.globalAlpha = Math.min(1, tk * 2); const w1 = T('SHOP NOW'); sg(w1, fit(w1, 17 * u, W * 0.84, 800), G, 0, 0, 'center', 800); x.restore(); mono(T('IN STOCK IN DEIRA.'), SZ.lab * 1.15, 'rgba(38,40,43,.8)', cx, H * 0.4 + 14 * u, 'center', 0.22); }
-      const bk2 = back(K(bl, 1.6, 0.4)); if (bk2 > 0) { const pulse = 1 + 0.03 * Math.sin(Math.max(0, bl - 2.2) * 7), tp = K(bl, 2.2, 0.6), ex = eo3(K(bl, 1.9, 0.5)); x.save(); x.translate(cx, H * 0.62); x.scale(bk2 * pulse, bk2 * pulse); x.shadowColor = 'rgba(38,40,43,.45)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 1.4 * u; x.fillStyle = G; rr(x, -30 * u, -7 * u, 60 * u, 14 * u, 7 * u); x.fill(); x.shadowColor = 'transparent'; const lbl = T('Open the shop') + (AR() ? '  ←' : '  →'); x.font = '800 ' + fit(lbl, 4.8 * u, 52 * u, 800) + 'px ' + F.sg; x.fillStyle = Y; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lbl, 0, 0.3 * u); x.restore();
-        const cxp = cx + 12 * u - (1 - ex) * 16 * u, cyp = H * 0.62 + 6 * u + (1 - ex) * 12 * u; if (tp > 0) { x.save(); x.strokeStyle = G; x.lineWidth = 0.8 * u; x.globalAlpha = 1 - tp; x.beginPath(); x.arc(cxp, cyp, (1 + tp * 9) * u, 0, 6.283); x.stroke(); x.restore(); } x.save(); x.translate(cxp, cyp); x.fillStyle = '#FFFFFF'; x.strokeStyle = G; x.lineWidth = 0.5 * u; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, 7 * u); x.lineTo(1.9 * u, 5.3 * u); x.lineTo(3.4 * u, 8.2 * u); x.lineTo(4.7 * u, 7.5 * u); x.lineTo(3.2 * u, 4.7 * u); x.lineTo(5.4 * u, 4.5 * u); x.closePath(); x.fill(); x.stroke(); x.restore(); }
-      mono(T('SHIPPED WORLDWIDE'), SZ.lab, 'rgba(38,40,43,.75)', cx, H * 0.94, 'center', 0.22);
+      const bk2 = back(K(bl, 1.6, 0.4)); if (bk2 > 0) { const pulse = 1 + 0.025 * Math.sin(Math.max(0, bl - 2.2) * 6), tp = K(bl, 2.2, 0.6), ex = eo3(K(bl, 1.9, 0.5)), bwid = 70 * u, bhgt = 16 * u; x.save(); x.translate(cx, H * 0.62); x.scale(bk2 * pulse, bk2 * pulse);
+        const hl = x.createRadialGradient(0, 0, bhgt, 0, 0, bwid * 0.9); hl.addColorStop(0, 'rgba(255,255,255,.55)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = hl; x.fillRect(-bwid, -bwid, bwid * 2, bwid * 2);
+        x.shadowColor = 'rgba(38,40,43,.5)'; x.shadowBlur = 3.6 * u; x.shadowOffsetY = 1.8 * u; const bg2 = x.createLinearGradient(0, -bhgt / 2, 0, bhgt / 2); bg2.addColorStop(0, '#3A3D41'); bg2.addColorStop(1, '#1E2023'); x.fillStyle = bg2; rr(x, -bwid / 2, -bhgt / 2, bwid, bhgt, bhgt / 2); x.fill(); x.shadowColor = 'transparent'; x.strokeStyle = Y; x.lineWidth = 0.5 * u; x.stroke();
+        const lbl = T('Open the shop'), fz = fit(lbl, 5.4 * u, bwid - 28 * u, 800); x.font = '800 ' + fz + 'px ' + F.sg; x.fillStyle = '#FFFFFF'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lbl, -5 * u, 0.3 * u);
+        x.fillStyle = Y; x.beginPath(); x.arc(bwid / 2 - 8 * u, 0, 5.2 * u, 0, 6.2832); x.fill(); x.strokeStyle = G; x.lineWidth = 0.9 * u; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); const dr = AR() ? -1 : 1, ax0 = bwid / 2 - 8 * u; x.moveTo(ax0 - 2 * u * dr, 0); x.lineTo(ax0 + 2 * u * dr, 0); x.moveTo(ax0 + 0.6 * u * dr, -1.6 * u); x.lineTo(ax0 + 2.2 * u * dr, 0); x.lineTo(ax0 + 0.6 * u * dr, 1.6 * u); x.stroke(); x.restore();
+        const cxp = cx + 16 * u - (1 - ex) * 16 * u, cyp = H * 0.62 + 6 * u + (1 - ex) * 12 * u; if (tp > 0) { x.save(); x.fillStyle = '#FFFFFF'; x.globalAlpha = 0.6 * (1 - tp); x.beginPath(); x.arc(cxp, cyp, (1 + tp * 12) * u, 0, 6.2832); x.fill(); x.restore(); } x.save(); x.translate(cxp, cyp); x.fillStyle = '#FFFFFF'; x.strokeStyle = G; x.lineWidth = 0.5 * u; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, 7 * u); x.lineTo(1.9 * u, 5.3 * u); x.lineTo(3.4 * u, 8.2 * u); x.lineTo(4.7 * u, 7.5 * u); x.lineTo(3.2 * u, 4.7 * u); x.lineTo(5.4 * u, 4.5 * u); x.closePath(); x.fill(); x.stroke(); x.restore(); }
+      mono(T('Retail & wholesale') + '  ·  ' + T('SHIPPED WORLDWIDE'), SZ.lab, 'rgba(38,40,43,.8)', W / 2, H * 0.94, 'center', 0.2);
       // the glass: a real picture of the screen broken into irregular shards that fall from the impact point outwards
       const RAD = [0, 13 * u, 30 * u, 56 * u, 92 * u, 140 * u, 300 * u], NS = 11, ring = RAD.map((rd, ri) => { const o = []; for (let k = 0; k < NS; k++) { const an = (k + (ri ? (hash(ri * 17 + k) - 0.5) * 0.55 : 0)) / NS * 6.2832 + ri * 0.13, rr0 = rd * (ri && ri < 6 ? 0.82 + hash(ri * 5 + k * 3) * 0.36 : 1); o.push([ix + Math.cos(an) * rr0, iy + Math.sin(an) * rr0]); } return o; });
       const shards = []; for (let k = 0; k < NS; k++) { const k2 = (k + 1) % NS; shards.push({ p: [[ix, iy], ring[1][k], ring[1][k2]], ri: 0 }); for (let ri = 1; ri < 6; ri++) shards.push({ p: [ring[ri][k], ring[ri + 1][k], ring[ri + 1][k2], ring[ri][k2]], ri }); }
@@ -607,10 +619,12 @@
     const compare3 = clip3(22.32, 'COMPARE', 'Compare side by side.', 4.1, { bk: 'w', word: T('COMPARE'), step: '05', entry: 0, tr: 'blinds' });
     const samClip3 = clip3(49.57, 'ASK SAMSOOM', 'Real answers, real prices.', 6.4, { bk: 'y', word: 'SAMSOOM', step: '06', entry: 4, tr: 'slats', chips: [['24 ' + T('LANGUAGES'), 0.8, 0.3, 1.0]] });
     brandScene.tr = 'slats'; gradeScene.tr = 'blinds'; makerScene.tr = 'slats';
-    const ORDER3 = [introScene, brandScene, brandClip3, find3, gradeScene, choose3, makerScene, add3, compare3, samScene, samClip3, endScene];
+    const withTitle = (sc, key, dur) => ({ d: dur + sc.d, f: (l, t) => { if (l < dur) { BGF.g(t); stackTitle(key, l); } else sc.f(l - dur, t); } });
+    const gradeW = withTitle(gradeScene, 'Pick the quality you need.', 1.4), makerW = withTitle(makerScene, 'Know who made your part.', 1.4);
+    const ORDER3 = [introScene, brandScene, brandClip3, find3, gradeW, choose3, makerW, add3, compare3, samScene, samClip3, endScene];
     const ORDER = [0, brandIndex, brandClipIndex, 2, 4, 5, 8, compareIndex, 6, samBeatIndex, samClipIndex, 9];
     const SS = ORDER3;
-    const TOT = SS.reduce((a, s) => a + s.d, 0), TR = 0.6, TRC = ['#7C3AED', '#FB923C', '#22C55E', '#38BDF8', '#EA580C', '#A78BFA'];
+    const TOT = SS.reduce((a, s) => a + s.d, 0), TR = 0.7, TRC = ['#7C3AED', '#FB923C', '#22C55E', '#38BDF8', '#EA580C', '#A78BFA'];
     // entrances: each one clips the incoming scene differently, with a bright edge where it passes
     function reveal(kind, k) {
       const e = eio(k); x.beginPath();
@@ -624,6 +638,7 @@
     }
     const grain = document.createElement('canvas'); grain.width = grain.height = 160; { const g = grain.getContext('2d'), id = g.createImageData(160, 160); for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
     let grainPat = null;
+    const trC = document.createElement('canvas'); trC.width = W; trC.height = H; const trX = trC.getContext('2d');
     function draw(t) {
       if (AR() !== lang) loadParts();
       t = ((t % TOT) + TOT) % TOT; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
@@ -636,7 +651,9 @@
       // camera: a slow push through the scene (no big punch-in)
       const cam = sc.vid ? 1 : 1 + 0.03 * (l / sc.d);
       x.save(); x.translate(W / 2, H / 2); x.scale(cam, cam); x.translate(-W / 2, -H / 2);
-      if (inTr) { // entrances in our three colours only; each scene has its own
+      if (inTr) { // one smooth crossfade between scenes (no coloured bars, no diagonal lines)
+        const pv0 = SS[i - 1]; sc.f(l, t); trX.clearRect(0, 0, W, H); trX.drawImage(cv, 0, 0); x.clearRect(0, 0, W, H); if (pv0.vid) { x.fillStyle = '#26282B'; x.fillRect(0, 0, W, H); } else { x.save(); pv0.f(pv0.d, t); x.restore(); } x.globalAlpha = eio(tk); x.drawImage(trC, 0, 0); x.globalAlpha = 1;
+      } else if (false) {
         const pv = SS[i - 1], kind = sc.tr || 'bands', TC = [Y, G, '#FFFFFF'], drawOld = () => { if (pv.vid) { x.fillStyle = G; x.fillRect(0, 0, W, H); } else { x.save(); pv.f(pv.d, t); x.restore(); } };
         if (kind === 'slats' || kind === 'blinds') { const n = kind === 'slats' ? 9 : 8, cover = tk < 0.5; if (cover) drawOld(); else { x.save(); sc.f(l, t); x.restore(); }
           for (let q = 0; q < n; q++) { const st = q * 0.035, p = cover ? eo5(K(tk * 2, st, 0.55)) : 1 - eo5(K((tk - 0.5) * 2, st, 0.55)); if (p <= 0.001) continue; x.fillStyle = TC[q % 3]; if (kind === 'slats') { const h = H / n, w = W * p, left = (q % 2 === 0) === cover; x.fillRect(left ? 0 : W - w, q * h, w, h + 0.5); } else { const w = W / n, hh = H * p, top = (q % 2 === 0) === cover; x.fillRect(q * w, top ? 0 : H - hh, w + 0.5, hh); } } }

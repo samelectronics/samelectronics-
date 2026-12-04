@@ -5059,4 +5059,5 @@ export const R8: Record<string, string> = {
   "MEET SAMSOOM": "تعرّف على سمسوم",
   "He answers in your language.": "يجيبك بلغتك.",
   "Real answers, real prices.": "إجابات حقيقية، أسعار حقيقية.",
+  "Retail & wholesale": "تجزئة وجملة",
 };
