@@ -52,12 +52,13 @@ class Gutter {
   constructor(public s: GutterSpec) {
     this.trs = s.paths.map(trace);
     // one after the other: the next trace starts when the previous pulse is more than half way along it
+    const speed = s.bare ? SPEED * 1.3 : SPEED;
     let t = 0;
     this.trs.forEach((tr, i) => {
       this.start.push(t);
-      t += s.serial ? (tr.len + TAIL) / SPEED : (i < this.trs.length - 1 ? 0.55 : 1) * (tr.len + TAIL * 0.6) / SPEED + 0.25;
+      t += s.serial ? (tr.len + TAIL) / speed : (i < this.trs.length - 1 ? 0.55 : 1) * (tr.len + TAIL * 0.6) / SPEED + 0.25;
     });
-    const end = Math.max(...this.trs.map((tr, i) => this.start[i] + (tr.len + TAIL) / SPEED)); this.cycle = end + REST;
+    const end = Math.max(...this.trs.map((tr, i) => this.start[i] + (tr.len + TAIL) / speed)); this.cycle = end + (s.bare ? .25 : REST);
     this.phase = ((s.seed * 2.713) % 1) * this.cycle; this.drawTotal = this.trs.reduce((a, tr) => a + tr.len, 0);
     this.cv.setAttribute('aria-hidden', 'true'); this.cv.style.cssText = `position:absolute;top:0;${s.side > 0 ? 'left' : 'right'}:0;width:${s.W}px;height:${Math.round(s.H)}px;pointer-events:none;z-index:0`;
     this.cv.width = Math.round(s.W * this.dpr); this.cv.height = Math.round(s.H * this.dpr); this.x = this.cv.getContext('2d')!; this.x.scale(this.dpr, this.dpr);
@@ -96,7 +97,7 @@ class Gutter {
     if (still) { if (this.s.clip) x.restore(); return; }
     const c = (el + this.phase) % this.cycle; x.lineCap = 'round';
     this.trs.forEach((tr, i) => {
-      const head = (c - this.start[i]) * SPEED; if (head < 0 || head > tr.len + TAIL) return;
+      const head = (c - this.start[i]) * (bare ? SPEED * 1.3 : SPEED); if (head < 0 || head > tr.len + TAIL) return;
       const h = Math.min(head, tr.len);
       // comet: a soft wide copy and a thin hot core, both tapering to nothing along the tail
       for (let k = 0; k < 22; k++) {
@@ -108,7 +109,7 @@ class Gutter {
       if (head <= tr.len) {
         const [hx, hy] = at(tr, h), radius = bare ? 8 : 12;
         const g = x.createRadialGradient(hx, hy, 0, hx, hy, radius);
-        g.addColorStop(0, `rgba(${pulseCore},${bare ? .58 : .9})`);
+        g.addColorStop(0, `rgba(${pulseCore},${bare ? .85 : .9})`);
         g.addColorStop(0.4, `rgba(${L.glow},${bare ? .22 : .35})`);
         g.addColorStop(1, `rgba(${L.glow},0)`);
         x.fillStyle = g;

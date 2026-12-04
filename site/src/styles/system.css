@@ -2041,3 +2041,22 @@ html[dir='rtl'] .mc-row svg { transform: scaleX(-1); }
   top: 5px;
   pointer-events: none;
 }
+
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk {
+  background: #202225 !important;
+  box-shadow: inset 0 0 0 1px #ffffff26 !important;
+  border-inline-start: 2px solid #fff4bc !important;
+  border-radius: 6px !important;
+}
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
+  justify-content: center !important;
+  padding-inline: 8px !important;
+}
+.hero-stock-light {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #79e1ad;
+  box-shadow: 0 0 7px #79e1ad80;
+}
