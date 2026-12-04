@@ -2015,3 +2015,29 @@ html[dir='rtl'] .mc-row svg { transform: scaleX(-1); }
 .mc-b { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 16px; border: 0; border-radius: 12px; background: #F2F3F4; color: #26282B; font: 600 14px Inter, sans-serif; cursor: pointer; }
 .mc-b.y { background: #F7C032; box-shadow: 0 10px 20px -12px rgba(247,192,50,.9); }
 .mc-dot { width: 30px; height: 30px; box-shadow: none; } .mc-dot svg { width: 18px; height: 18px; }
+.mc-provider-logo {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex: none;
+}
+.mc-h .mc-provider-logo { display: inline-block; vertical-align: middle; margin-inline-end: 8px; }
+.mc-btn > .ct-ic { width: 18px; height: 18px; }
+.mc h2.mc-h { margin: 0 0 11px; }
+.mc h2.mc-h:focus { outline: none; }
+.mc-row > .ct-ic { width: 30px; height: 22px; color: #565b62; background-color: currentColor !important; }
+.mc-b.y { text-decoration: none; }
+
+.se-itp .se-itp-h { font-size: 19px; line-height: 1.17; }
+.se-itp .se-itp-b { line-height: 1.52; }
+.se-itp .se-itp-m { justify-self: start; margin-block-start: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .se-itp .se-itp-sam > span { animation: none; }
+}
+.se-led.se-launcher-led {
+  position: absolute;
+  left: 41px;
+  top: 5px;
+  pointer-events: none;
+}

@@ -208,7 +208,12 @@ export default function SamsoomTour() {
   ) : null;
   if (phase === 'lang') {
     const cr = CHOOSE_R(), [cl, ct] = cr[ci % cr.length], d = detect(), all = ranked(), list = d ? [all.find((x) => x.id === d)!, ...all.filter((x) => x.id !== d)] : all;
-    const pick = (id: Lang) => { window.seI18n && window.seI18n.now(id); try { localStorage.setItem('se-lang', id); } catch { /* */ } setPhase(nextAfterLang()); };
+    const pick = (id: Lang) => {
+      window.seI18n?.now(id);
+      try { localStorage.setItem('se-lang', id); } catch { /* storage is optional */ }
+      window.dispatchEvent(new Event('se:language-selected'));
+      setPhase(nextAfterLang());
+    };
     const hint = d || cl;
     return (
       <div className="st-veil st-veil-lang" role="dialog" aria-modal="true" aria-label="Choose your language" data-no-i18n="">

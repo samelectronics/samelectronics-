@@ -29,6 +29,7 @@ type At = { left: number; top: number; up: boolean; arrow: number; w: number; ma
 
 export default function InfoTip({ k, title, text, rows, more, side }: Props) {
   const it = k ? INFO[k] : undefined, body = text ?? it?.t, href = more ?? it?.more;
+  const heading = title ?? ({ grade: 'Grade', maker: 'Manufacturer', quality: 'Quality', warranty: 'Warranty', system: 'System details' } as Record<string, string>)[k ?? ''];
   const btn = useRef<HTMLButtonElement>(null), hov = useRef(0);
   const [at, setAt] = useState<At | null>(null);
   useEffect(() => {
@@ -43,7 +44,7 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
     const w = Math.min(320, vw - 24), cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w / 2));
     const header = 76, below = vh - r.bottom, above = r.top - header;
     // prefer below; go above only when below is too short AND above has more room; the header is never covered
-    const up = side === 'top' ? above > 150 : below < 230 && above > below;
+    const up = below < 230 && above > below || side === 'top' && above > 230;
     setAt({ left, top: up ? r.top - 12 : r.bottom + 12, up, arrow: Math.max(18, Math.min(w - 18, cx - left)), w, maxHeight: Math.max(100, (up ? above : below) - 24) });
   };
   const toggle = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); if (at) { setAt(null); play('close'); } else { show(); play('open'); } };
@@ -55,9 +56,9 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
       </button>
       {at && typeof document !== 'undefined' ? createPortal(
-        <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" style={{ left: at.left, top: at.top, width: at.w, maxHeight: at.maxHeight, overflowY: 'auto', boxSizing: 'border-box', ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
+        <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" aria-label={T(heading || 'What does this mean?')} style={{ left: at.left, top: at.top, width: at.w, maxHeight: at.maxHeight, overflowY: 'auto', boxSizing: 'border-box', ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
           <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={52} mood="idle" play="happy" /></span>
-          {title ? <b className="se-itp-h">{T(title)}</b> : null}
+          {heading ? <b className="se-itp-h">{T(heading)}</b> : null}
           <span className="se-itp-b">{T(body)}</span>
           {rows && rows.length ? <dl className="se-itp-r">{rows.map(([a, v]) => <React.Fragment key={a}><dt>{T(a)}</dt><dd>{T(v)}</dd></React.Fragment>)}</dl> : null}
           {href ? <a className="se-itp-m" href={href} onClick={() => setAt(null)}>{T('Read more')}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a> : null}

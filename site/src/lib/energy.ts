@@ -77,7 +77,9 @@ class Gutter {
     ctx.fillStyle = L.node; this.s.joints.forEach(([jx, jy]) => { ctx.beginPath(); ctx.arc(jx, jy, 3, 0, 7); ctx.fill(); });
   }
   frame(now: number, still: boolean) {
-    const x = this.x, L = LOOK[this.s.tone]; x.clearRect(0, 0, this.s.W, this.s.H);
+    const x = this.x, L = LOOK[this.s.tone], bare = this.s.bare;
+    const pulseCore = bare ? (this.s.tone === 'dark' ? '247,205,64' : '52,54,57') : L.core;
+    x.clearRect(0, 0, this.s.W, this.s.H);
     if (this.t0 < 0) this.t0 = now;
     const el = now - this.t0, drawing = !still && !this.done && !this.s.bare;
     if (this.s.clip) { x.save(); x.beginPath(); this.s.clip.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.clip(); }
@@ -100,12 +102,19 @@ class Gutter {
       for (let k = 0; k < 22; k++) {
         const s0 = h - k * (TAIL / 22), s1 = h - (k + 1) * (TAIL / 22); if (s1 > tr.len) continue; const a = at(tr, Math.max(0, s0)), b = at(tr, Math.max(0, s1)); if (s0 < 0) break;
         const f = 1 - k / 22, fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / TAIL) : 1; const al = f * f * fade;
-        x.strokeStyle = `rgba(${L.glow},${(al * 0.2).toFixed(3)})`; x.lineWidth = 7 * f + 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
-        x.strokeStyle = `rgba(${L.core},${(al * 0.95).toFixed(3)})`; x.lineWidth = 2.4 * f + 0.4; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+        x.strokeStyle = `rgba(${L.glow},${(al * (bare ? 0.13 : 0.2)).toFixed(3)})`; x.lineWidth = (bare ? 5 : 7) * f + 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+        x.strokeStyle = `rgba(${pulseCore},${(al * 0.95).toFixed(3)})`; x.lineWidth = (bare ? 1.8 : 2.4) * f + 0.4; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
       }
-      if (head <= tr.len) { const [hx, hy] = at(tr, h); const g = x.createRadialGradient(hx, hy, 0, hx, hy, 12); g.addColorStop(0, `rgba(${L.core},.9)`); g.addColorStop(0.4, `rgba(${L.glow},.35)`); g.addColorStop(1, `rgba(${L.glow},0)`); x.fillStyle = g; x.fillRect(hx - 12, hy - 12, 24, 24); }
-      else { // the pulse has arrived: the pad flashes
-        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.5)); if (k < 1) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], 16); g.addColorStop(0, `rgba(${L.core},${(0.8 * (1 - k)).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`); x.fillStyle = g; x.fillRect(p[0] - 16, p[1] - 16, 32, 32); } }
+      if (head <= tr.len) {
+        const [hx, hy] = at(tr, h), radius = bare ? 8 : 12;
+        const g = x.createRadialGradient(hx, hy, 0, hx, hy, radius);
+        g.addColorStop(0, `rgba(${pulseCore},${bare ? .58 : .9})`);
+        g.addColorStop(0.4, `rgba(${L.glow},${bare ? .22 : .35})`);
+        g.addColorStop(1, `rgba(${L.glow},0)`);
+        x.fillStyle = g;
+        x.fillRect(hx - radius, hy - radius, radius * 2, radius * 2);
+      } else { // the pulse has arrived: light the endpoint briefly
+        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.5)); if (k < 1) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], 16); g.addColorStop(0, `rgba(${pulseCore},${((bare ? 0.42 : 0.8) * (1 - k)).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`); x.fillStyle = g; x.fillRect(p[0] - 16, p[1] - 16, 32, 32); } }
     });
     if (this.s.clip) x.restore();
   }

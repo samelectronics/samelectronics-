@@ -441,8 +441,6 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 @media (prefers-reduced-motion: reduce) { .ipf-feat, .ipf-msg, .ipf-note, .ipf-stage img { animation-duration: 0s; } }
 /* R6 §03 · the hero film. Arrive (power-on, 1.6s): circuits draw in from the edges (0–700ms), the screens switch on with a
    soft white flash, the title lines rise 80ms apart, then the search bar, the buttons and the ticks. */
-#top[data-in] [data-hero-scene] > svg { animation: heroCircuits .7s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes heroCircuits { from { clip-path: inset(0 50% 0 50%); opacity: .3; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 #top[data-in] [data-hero-dev] .se-glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: heroPower .9s .55s ease-out both; }
 @keyframes heroPower { 0% { background: rgba(8, 9, 10, 1); } 45% { background: rgba(255, 255, 255, .55); } 100% { background: rgba(255, 255, 255, 0); } }
 #top[data-in] [data-hero-text] h1 > span { animation: heroRise .7s cubic-bezier(.16, 1, .3, 1) both; }
@@ -1271,8 +1269,14 @@ html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); colo
     animation: heroBoardTrace .9s ease-out backwards;
   }
   #top .hero-board-trace:nth-of-type(even) { animation-delay: .18s; }
+  #top .hero-board-trace:nth-of-type(3n) { animation-delay: .3s; }
+  #top .hero-board-pads { animation: heroBoardPads .5s .55s both; }
+  @keyframes heroBoardPads { from { opacity: 0; } to { opacity: .8; } }
   @keyframes heroBoardTrace {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
   }
 }
+
+#top .hero-board-pads { opacity: .8; }
+#top .hero-board-pads[fill="#f7c032"] { filter: drop-shadow(0 0 2px #f7c03280); }

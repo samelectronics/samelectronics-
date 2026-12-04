@@ -63,12 +63,7 @@ function render(v: Vals) {
           {'\n  '}
         </button>
         {'\n  '}
-        <span
-          aria-hidden="true"
-          style={cssToObj(
-            `position:absolute;left:41px;top:5px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9BF0C4,#3ECF8E 70%);box-shadow:0 0 8px 1px rgba(62,207,142,.75);animation:${s(v.dotAnim)};pointer-events:none`,
-          )}
-        ></span>
+        <span className="se-led se-launcher-led" aria-hidden="true" />
       </div>
     </>
   );

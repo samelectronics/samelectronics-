@@ -127,7 +127,7 @@ export default function Hero({ v }: { v: Vals }) {
             strokeLinejoin="round"
           >
             {'\n        '}
-            <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.78)" strokeWidth="3">
+            <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.50)" strokeWidth="2">
               <path d="M36 78 V112 L22 126 V560 L36 574" pathLength="1" className="hero-board-trace"></path>
               <path d="M760 600 H790 L810 580 H850" pathLength="1" className="hero-board-trace"></path>
             </g>
@@ -194,13 +194,7 @@ export default function Hero({ v }: { v: Vals }) {
               style={{ display: 'none' }}
             ></line>
             {'\n        '}
-            {/* owner (28 Oct, lag): the glow is a soft wide copy of each pulse, not a drop-shadow filter (a filter over the whole
-                board was re-rendered every frame and was most of the hero's cost) */}
-            {/* R9 (owner): a quicker, brighter pulse with a soft glow that fades out (two wide faint copies), no hard outline */}
-            {'\n        '}
-            {'\n        '}
-            {'\n        '}
-            <g clipPath="url(#seDarkSide)" fill="#F7C032" stroke="rgba(247,192,50,.3)" strokeWidth="6">
+            <g className="hero-board-pads" clipPath="url(#seDarkSide)" fill="#f7c032">
               {'\n          '}
               <circle cx="22" cy="126" r="5"></circle>
               <circle cx="36" cy="574" r="5"></circle>
@@ -222,7 +216,7 @@ export default function Hero({ v }: { v: Vals }) {
               {'\n        '}
             </g>
             {'\n        '}
-            <g fill="#26282B" stroke="rgba(38,40,43,.18)" strokeWidth="6">
+            <g className="hero-board-pads" fill="#26282b">
               {'\n          '}
               <circle cx="1300" cy="160" r="4.5"></circle>
               <circle cx="1392" cy="184" r="4"></circle>
