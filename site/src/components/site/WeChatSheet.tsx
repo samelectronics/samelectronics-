@@ -86,9 +86,11 @@ export default function WeChatSheet() {
           <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={dismiss}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main">
-          <h2 className="cx2-h">{t('Contact us')}</h2>
+          <div className="cx2-heading">
+            <span className="cx2-mark" aria-hidden="true"><i className={'ct-ic ' + mode} /></span>
+            <h2 className="cx2-h">{t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}</h2>
+          </div>
             <div className="cx2-destination">
-              <i className={'ct-ic ' + mode} aria-hidden="true" />
               <div className="cx2-val">
                 <small>{t(val.l)}</small>
                 <b dir="ltr">{mode === 'mail' ? <>{val.v.split('@')[0]}@<wbr />{val.v.split('@')[1]}</> : val.v}</b>
