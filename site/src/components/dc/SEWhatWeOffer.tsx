@@ -20,7 +20,7 @@ function render(v: Vals) {
           position: 'relative',
           isolation: 'isolate',
           zIndex: '0',
-          background: '#F2F3F4',
+          background: 'radial-gradient(120% 70% at 50% 0%, #FFFFFF 0%, #F2F3F4 38%, #DDE0E3 100%)',
           color: '#26282B',
           fontFamily: 'Inter,sans-serif',
         }}

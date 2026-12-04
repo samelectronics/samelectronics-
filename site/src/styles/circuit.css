@@ -1,4 +1,4 @@
-/* Issue 13 · Sam Circuit, "The Charging Station": a graphite studio; yellow appears only as energy */
+/* Issue 13 · Sam Charge, "The Charging Station": a graphite studio; yellow appears only as energy */
 .cs { position: relative; overflow: hidden; background: radial-gradient(42% 60% at 22% 58%, #3A3C40, rgba(58, 60, 64, 0) 70%), #2A2C2F; color: #fff; }
 .cs::before { content: ''; position: absolute; inset: 0; opacity: .03; pointer-events: none; background-image: url(/assets/noise/n-012165920b.webp); }
 .cs-in { position: relative; width: 1272px; max-width: calc(100% - 48px); margin: 0 auto; padding: 100px 0 100px; }
@@ -119,7 +119,7 @@
 .cs-tease-blur i:nth-child(2) { width: 70%; background: rgba(255, 255, 255, .25); }
 .cs-tease-blur i:nth-child(3) { width: 85%; background: rgba(255, 255, 255, .18); }
 @media (max-width: 1100px) { .cs-main { grid-template-columns: 1fr; } .cs-perks { grid-template-columns: repeat(2, 1fr); } }
-/* ===== owner (27 Oct): Sam Circuit · 3D battery and braided cable, a card you load yourself, no dead gaps ===== */
+/* ===== owner (27 Oct): Sam Charge · 3D battery and braided cable, a card you load yourself, no dead gaps ===== */
 .cs { background: radial-gradient(60% 60% at 30% 40%, #34363A, #232427 70%) !important; }
 .cs-in { position: relative; z-index: 1; }
 .cs-cable .jacket { stroke: #0E0F11; stroke-width: 16; }
@@ -149,7 +149,7 @@
 .cs-seen .cs-how-r { animation: seRise .5s calc(1.8s + var(--i) * .12s) both; }
 .cs-how-r i { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(247, 192, 50, .14); color: #F7C032; font: 700 13px 'JetBrains Mono', monospace; font-style: normal; }
 .cs-how-r b { font: 600 14px 'Space Grotesk', sans-serif; color: #fff; } .cs-how-r small { font: 400 12.5px Inter, sans-serif; color: #9DA1A6; }
-/* ===== owner (28 Oct): Sam Circuit rebuilt: two cards you make your own, on the hero's yellow ===== */
+/* ===== owner (28 Oct): Sam Charge rebuilt: two cards you make your own, on the hero's yellow ===== */
 .cx { position: relative; overflow: hidden; background: #F7C032; color: #26282B; padding: clamp(80px, 8vw, 120px) clamp(20px, 4vw, 64px); }
 .cx-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; max-width: 1272px; margin: 0 auto; }
 .cx-eb { font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .16em; color: rgba(38, 40, 43, .75); }
@@ -202,7 +202,7 @@
 .cx-perks span { display: flex; align-items: center; gap: 10px; font: 500 14px Inter, sans-serif; } .cx-perks i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #F7C032; }
 @media (max-width: 1000px) { .cx-in { grid-template-columns: 1fr; } }
 
-/* ===== R8 · three cards: SAM CIRCUIT (yellow, customers) · SAM GRID (graphite, suppliers) · SAM CIRCLE (white, loyalty) ===== */
+/* ===== R8 · three cards: SAM CHARGE (yellow, customers) · SAM VOLT (graphite, suppliers) · SAM SURGE (white, loyalty) ===== */
 .cx-h span:last-child { color: #26282B; text-shadow: none; }
 .cx-h span:first-child { color: #FFFFFF; text-shadow: 0 2px 0 rgba(38, 40, 43, .1); }
 .cx-pick { grid-template-columns: repeat(3, 1fr) !important; }
@@ -316,7 +316,7 @@ html[dir='rtl'] .cx-lvl-bat .charge { left: auto; right: 6px; }
 .cx-steps li > span { padding-top: 14px; }
 html[dir='rtl'] .cx-steps li > i { left: auto; right: 0; }
 .cx-pick button.on small, .cx-pick button.on b { color: #26282B !important; }
-/* owner (16 Nov): Sam Circuit, exciting: three cards on a charging dock. The picked card floats in front (and tilts with
+/* owner (16 Nov): Sam Charge, exciting: three cards on a charging dock. The picked card floats in front (and tilts with
    the pointer), the other two stand behind at an angle (tap to swap, they glide), the dock pulses and a charge beam runs
    into the card whenever the level changes; a circuit ladder lights up to your level */
 .cx-r { padding-top: 372px !important; gap: 22px !important; }
@@ -355,7 +355,7 @@ section.cx .cx-ladder li b { color: #FFFFFF; } section.cx .cx-ladder li small { 
 section.cx .cx-lvl { display: none !important; } /* the ladder under the cards is the level picker now */
 
 /* ── owner (18 Nov): "redesign the circuit card, more premium and wow" ──
-   Sam Circuit as a heavy black metal card: brushed finish, a bevelled edge that catches the light, gold-etched circuit
+   Sam Charge as a heavy black metal card: brushed finish, a bevelled edge that catches the light, gold-etched circuit
    traces with current running through them, a gold emblem, the name and number engraved in silver, and a holographic
    foil strip that shifts colour as the card tilts. Higher levels change the metal: Supercharged gold, Fully Charged
    black and gold, Lightning holographic. */
@@ -672,3 +672,32 @@ html body .cx-card .cr-micro { font-size: 1.05cqw; }
 #circuit .cx-pick .sw { position: relative !important; inset: auto !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; margin: 0 !important; transform: none !important; align-self: center !important; }
 #circuit .cx-pick > button { justify-items: start !important; }
 #circuit .cx-pick > button b, #circuit .cx-pick > button small { text-align: start !important; justify-self: start !important; margin: 0 !important; padding: 0 !important; position: static !important; }
+
+/* Owner (Nov): the three cards are one family: the same engraved circuit pattern and the same running current, each in its own metal.
+   Spark is gold on graphite, Volt is yellow on graphite, Surge is amber on pearl. */
+.mc .k-grid svg.cx-trace path, .mc .k-circle svg.cx-trace path { stroke-width: 1.5; opacity: .9; }
+.mc .k-grid svg.cx-trace path { stroke: #C9A24A; filter: drop-shadow(0 0 2px rgba(247,192,50,.45)); }
+.mc .k-circle svg.cx-trace path { stroke: #C98A12; filter: drop-shadow(0 0 2px rgba(201,138,18,.35)); }
+.mc .k-grid svg.cx-trace circle { fill: #F7C032; stroke: #8A6516; filter: drop-shadow(0 0 4px rgba(247,192,50,.8)); }
+.mc .k-circle svg.cx-trace circle { fill: #F7C032; stroke: #A06A08; filter: drop-shadow(0 0 3px rgba(201,138,18,.6)); }
+.mc .k-grid svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #FFE7A3; }
+.mc .k-circle svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #F2B53A; }
+
+/* owner (doc 1, Sam Charge): "the logo must be dug into the card, the same on all three, not a flat sticker on one and
+   missing on the others". One rule for every tier: a round well cut into the card (inner shadow, a bright lip where the
+   light catches the edge) with the real logo set into it. Only the tone follows the card's material. */
+.mc .cx-card.k-circuit .cx-logo, .mc .cx-card.k-grid .cx-logo, .mc .cx-card.k-circle .cx-logo {
+  display: block !important; position: absolute !important; z-index: 4 !important; inset: auto 20px 16px auto !important; left: auto !important; top: auto !important; transform: none !important;
+  width: 46px !important; height: 46px !important; padding: 3px !important; box-sizing: content-box !important; border-radius: 50% !important; object-fit: cover; opacity: 1 !important; mix-blend-mode: normal !important; margin: 0 !important;
+  background: radial-gradient(circle at 50% 30%, #0A0B0C 0%, #141517 55%, #24262A 100%) !important;
+  filter: grayscale(1) brightness(.4) contrast(1.5) !important;
+  box-shadow: inset 0 3px 5px rgba(0,0,0,.95), inset 0 -1px 2px rgba(255,255,255,.12), 0 -1px 1px rgba(0,0,0,.75), 0 1.5px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(0,0,0,.55) !important; }
+.mc .cx-card .bot { padding-inline-end: 62px !important; gap: 14px; }
+.mc .cx-card .bot .no { white-space: nowrap !important; letter-spacing: .05em !important; font-size: 10px !important; }
+.mc .cx-card .bot > span:first-child b { font-size: 13.5px !important; white-space: nowrap; }
+.mc .cx-card .bot > span:first-child { min-width: 0; }
+.mc .cx-card.k-circle .cx-logo {
+  background: radial-gradient(circle at 50% 30%, #B9BCC0 0%, #D3D5D8 55%, #E8EAEC 100%) !important;
+  filter: grayscale(1) brightness(.55) contrast(1.45) !important;
+  box-shadow: inset 0 3px 5px rgba(60,62,66,.75), inset 0 -1px 2px rgba(255,255,255,.9), 0 -1px 1px rgba(60,62,66,.45), 0 1.5px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(60,62,66,.3) !important; }
+html[dir='rtl'] .mc .cx-card.k-circuit .cx-logo, html[dir='rtl'] .mc .cx-card.k-grid .cx-logo, html[dir='rtl'] .mc .cx-card.k-circle .cx-logo { inset: auto auto 16px 20px !important; }

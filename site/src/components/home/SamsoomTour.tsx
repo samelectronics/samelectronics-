@@ -146,8 +146,26 @@ export default function SamsoomTour() {
   }, []);
   const wasOn = React.useRef(false);
   useEffect(() => { if (phase !== 'off') wasOn.current = true; else if (wasOn.current) (window as unknown as { __seTourIdle?: boolean }).__seTourIdle = true; }, [phase]);
-  // the language prompt cycles through every language
-  useEffect(() => { if (phase !== 'lang') return; const iv = window.setInterval(() => setCi((n) => (n + 1) % CHOOSE.length), 1900); return () => window.clearInterval(iv); }, [phase]);
+  // Give each prompt a full reading interval, even after a stalled or hidden tab.
+  useEffect(() => {
+    if (phase !== 'lang') return;
+    let timer: number;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      timer = window.setTimeout(() => {
+        if (document.hidden) return;
+        setCi((index) => index + 1);
+        schedule();
+      }, 2200);
+    };
+    schedule();
+    document.addEventListener('visibilitychange', schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', schedule);
+    };
+  }, [phase]);
 
   // follow the highlighted element (it may move as the page lays out); page steps are scrolled into view first
   useEffect(() => {
@@ -155,7 +173,7 @@ export default function SamsoomTour() {
     const s = steps[i]; let raf = 0;
     const el = () => (s.el && s.el.isConnected ? s.el : s.sel ? (document.querySelector(s.sel) as HTMLElement | null) : null);
     const e0 = el();
-    if (s.el && e0) { const r = e0.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 40) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
+    if (s.el && e0) { const r = e0.getBoundingClientRect(); const ph = innerWidth < 700, clear = ph ? innerHeight * 0.58 : innerHeight - 40; if (r.top < (ph ? 110 : 90) || r.bottom > clear) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: ph ? r.top + scrollY - 120 : r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
     if (s.open) { const b = document.querySelector(s.open) as HTMLElement | null; if (b && !document.querySelector('.se-lm.open')) b.click(); } else closeLang();
     const tick = () => {
       const e = el(); let r: DOMRect | null = e ? e.getBoundingClientRect() : null;
@@ -190,7 +208,12 @@ export default function SamsoomTour() {
   ) : null;
   if (phase === 'lang') {
     const cr = CHOOSE_R(), [cl, ct] = cr[ci % cr.length], d = detect(), all = ranked(), list = d ? [all.find((x) => x.id === d)!, ...all.filter((x) => x.id !== d)] : all;
-    const pick = (id: Lang) => { window.seI18n && window.seI18n.now(id); try { localStorage.setItem('se-lang', id); } catch { /* */ } setPhase(nextAfterLang()); };
+    const pick = (id: Lang) => {
+      window.seI18n?.now(id);
+      try { localStorage.setItem('se-lang', id); } catch { /* storage is optional */ }
+      window.dispatchEvent(new Event('se:language-selected'));
+      setPhase(nextAfterLang());
+    };
     const hint = d || cl;
     return (
       <div className="st-veil st-veil-lang" role="dialog" aria-modal="true" aria-label="Choose your language" data-no-i18n="">
@@ -202,6 +225,7 @@ export default function SamsoomTour() {
             <span className="st-l2-av"><LiveSam size={150} mood="idle" play="wave" /><span className="st-l2-floor" aria-hidden="true" /></span>
           </div>
           <div className="st-l2-list">
+            <button type="button" className="st-l2-x" onClick={() => setPhase(nextAfterLang())} aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
             <LangPanel list={list} d={d} cl={cl} pick={pick} />
             <span className="st-l2-more" lang={hint} aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"><path d="M6 9l6 6 6-6" /></svg>{SCROLL[hint] || SCROLL.en}</span>
           </div>
@@ -240,7 +264,7 @@ export default function SamsoomTour() {
               {/* R12 (owner): one premium menu: a single yellow action, the rest as matching rows (no four colours) */}
               <span className="st-menu">
                 <button type="button" className="st-btn st-go st-menu-main" onClick={walk}>{T('Show me this page')}</button>
-                <button type="button" className="st-opt" onClick={() => { setPhase('off'); window.dispatchEvent(new CustomEvent('se:chat', { detail: {} })); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg><span>{T('Chat with me')}</span><i aria-hidden="true">›</i></button>
+                <button type="button" className="st-opt" onClick={() => { setPhase('off'); window.dispatchEvent(new CustomEvent('se:chat', { detail: {} })); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /></svg><span>{T('Chat with me')}</span><i aria-hidden="true">›</i></button>
                 <button type="button" className="st-opt st-opt-person" onClick={() => { setPhase('off'); window.dispatchEvent(new CustomEvent('se:person')); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg><span>{T('Talk to a person')}</span><i aria-hidden="true">›</i></button>
                 <button type="button" className="st-opt" onClick={() => setPhase('lang')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18" /></svg><span>{T('Change language')}</span><i aria-hidden="true">›</i></button>
                 <button type="button" className="st-menu-close" onClick={() => bye()}>{T('Close')}</button>

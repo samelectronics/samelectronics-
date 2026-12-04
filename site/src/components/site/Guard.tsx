@@ -14,22 +14,10 @@ import { logWarning } from '@/lib/warnings';
 
 const tr = (s: string) => (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (x: string) => string } }).seI18n?.t(s)) || s;
 
+/** R16: the VPN notice's sound, the site's polite "attention" chime (it was a referee's whistle). Follows Sounds on/off. */
 function whistle() {
-  try {
-    const p = prefs().sound; if (!p.on) return;
-    const c = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)(), t = c.currentTime, g = c.createGain(); g.gain.value = 0.0001; g.connect(c.destination);
-    const o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; lfo.frequency.value = 38; lg.gain.value = 70; lfo.connect(lg); lg.connect(o.frequency);
-    o.frequency.setValueAtTime(2300, t); o.frequency.setValueAtTime(2300, t + 0.32); o.frequency.linearRampToValueAtTime(2900, t + 0.42); o.frequency.setValueAtTime(2900, t + 0.95);
-    g.gain.exponentialRampToValueAtTime(0.12 * Math.max(0.3, p.vol), t + 0.03); g.gain.setValueAtTime(0.12 * Math.max(0.3, p.vol), t + 0.3); g.gain.exponentialRampToValueAtTime(0.02, t + 0.36); g.gain.exponentialRampToValueAtTime(0.14 * Math.max(0.3, p.vol), t + 0.42); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
-    o.connect(g); o.start(t); lfo.start(t); o.stop(t + 1.05); lfo.stop(t + 1.05); window.setTimeout(() => c.close(), 1400);
-  } catch { /* no audio */ }
+  if (prefs().sound.on) import('@/lib/sound').then((m) => m.play('notice', true)).catch(() => {});
 }
-
-/** a short, soft system "error" double beep (screenshot notice) */
-function errBeep() {
-  try { const p = prefs().sound; if (!p.on) return; const c = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)(), t = c.currentTime;
-    [0, 0.16].forEach((d, i) => { const o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'square'; o.frequency.value = i ? 392 : 523; f.type = 'lowpass'; f.frequency.value = 1800; g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.05 * Math.max(0.3, p.vol), t + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.14); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t + d); o.stop(t + d + 0.16); });
-    window.setTimeout(() => c.close(), 600); } catch { /* */ } }
 
 const TERMS_V = 1;
 const readOk = (): { ref: string; at: number } | null => { try { const v = JSON.parse(localStorage.getItem('se-shot-ok') || 'null'); return v && v.ref && v.tv === TERMS_V ? v : null; } catch { return null; } };
@@ -97,8 +85,8 @@ export default function Guard() {
     window.addEventListener('keydown', arm, true); window.addEventListener('blur', lost);
     window.addEventListener('keydown', pre, true);
     const seen = () => {
-      flashWm(true); import('@/lib/sound').then((m) => m.play('warn', true)).catch(() => {});
-      if (okNow()) { logWarning('screenshot', 'screenshot taken under the screenshot terms'); return; }
+      flashWm(true); const agreed = okNow(); import('@/lib/sound').then((m) => m.play(agreed ? 'activate' : 'warn', true)).catch(() => {});
+      if (agreed) { logWarning('screenshot', 'screenshot taken under the screenshot terms'); return; }
       setShot(true);
       logWarning('screenshot', 'keys pressed on ' + (navigator.platform || 'computer'));
     };

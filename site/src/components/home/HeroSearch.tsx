@@ -7,6 +7,11 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
+import { suggest, fix, byId, aed } from '@/lib/catalog';
+import { store } from '@/lib/store';
+import { GradeTag } from '@/components/shop/Tags';
+import { brandInk } from '@/lib/brandInk';
+import { T } from '@/components/site/ui';
 
 /** R6 §03 A · the example searches: the caret appears with the first typed letter and blinks only once the word is
  *  complete; after erasing, the field stays empty for 300ms before the next example starts. */
@@ -88,35 +93,32 @@ export function findModels(q: string, models: Model[]): Hit[] {
 export default function HeroSearch({ examples, openFmp }: { examples: string[]; openFmp: (b?: string, m?: string, c?: string | null, q?: string) => void }) {
   const [q, setQ] = useState('');
   const [focus, setFocus] = useState(false);
-  const [sel, setSel] = useState(0);
+  // R16 (owner: "the hero search must be linked to the shop's search and work like it"): the dropdown is the Shop's own
+  // engine (suggest + fix), and every way out hands the Shop exactly what was typed or picked
+  const [sel, setSel] = useState(-1);
   const inp = useRef<HTMLInputElement>(null);
-  const hits = useMemo(() => {
-    const D = (window as unknown as { SE_DATA?: { models: Model[] } }).SE_DATA;
-    return q.trim() && D ? findModels(q, D.models) : [];
-  }, [q]);
-  const pick = (h?: Hit) => {
-    if (!h) {
-      if (!q.trim()) return inp.current?.focus();
-      // R9: the shop is live: the words typed open its search
-      location.href = '/shop?q=' + encodeURIComponent(q.trim());
-      return;
-    }
-    setFocus(false);
-    inp.current?.blur();
-    location.href = '/shop?model=' + encodeURIComponent(h.m.id) + (h.cat ? '&cat=' + encodeURIComponent(h.cat) : '');
-  };
-  const open = focus && hits.length > 0;
-  const fams = (id: string) => {
-    const D = (window as unknown as { SE_DATA?: { products: { model_id: string; category: string }[]; categories: { id: string; name: string }[] } }).SE_DATA;
-    if (!D) return '';
-    const cs = [...new Set(D.products.filter((p) => p.model_id === id).map((p) => p.category))].map((c) => D.categories.find((x) => x.id === c)?.name).filter(Boolean);
-    return cs.length ? cs.slice(0, 3).join(' · ') + (cs.length > 3 ? ' · +' + (cs.length - 3) : '') : 'All parts · ask us';
+  const list = useRef<HTMLUListElement>(null);
+  const hits = useMemo(() => (q.trim() ? suggest(q, 6) : []), [q]);
+  const fx = useMemo(() => (q.trim().length > 2 ? fix(q) : null), [q]);
+  const toShop = (text: string) => { const t = text.trim(); if (!t) return inp.current?.focus(); store.searched(t); setFocus(false); inp.current?.blur(); location.href = '/shop?q=' + encodeURIComponent(t); };
+  const pick = (h?: { q: string }) => toShop(h ? h.q : q);
+  const open = focus && (hits.length > 0 || !!(fx && fx.changed));
+  const moveSelection = (step: number) => {
+    const next = Math.max(-1, Math.min(hits.length - 1, sel + step));
+    setSel(next);
+    const panel = list.current;
+    const option = panel?.querySelector<HTMLElement>('#se-hs-option-' + next);
+    if (!panel || !option) return;
+    const row = option.getBoundingClientRect();
+    const bounds = panel.getBoundingClientRect();
+    if (row.bottom > bounds.bottom) panel.scrollTop += row.bottom - bounds.bottom;
+    if (row.top < bounds.top) panel.scrollTop -= bounds.top - row.top;
   };
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        pick(hits[sel]);
+        pick(sel >= 0 ? hits[sel] : undefined);
       }}
       onClick={() => inp.current?.focus()}
       className="se-search-glow"
@@ -138,21 +140,22 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
           className="se-hs-input"
           value={q}
           dir="auto"
-          aria-label="Search by model"
-          placeholder={focus ? 'Type a model, e.g. iPhone 13' : ''}
+          aria-label={T('Search the shop')}
+          placeholder={focus ? T('Type a model or a part, e.g. iPhone 14 screen') : ''}
           autoComplete="off"
           role="combobox"
           aria-expanded={open}
-          aria-controls="se-hs-list"
+          aria-controls={open ? "se-hs-list" : undefined}
+          aria-activedescendant={open && sel >= 0 ? "se-hs-option-" + sel : undefined}
           onChange={(e) => {
             setQ(e.target.value);
-            setSel(0);
+            setSel(-1);
           }}
           onFocus={() => setFocus(true)}
           onBlur={() => setTimeout(() => setFocus(false), 150)}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setSel((x) => Math.min(hits.length - 1, x + 1)); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((x) => Math.max(0, x - 1)); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); moveSelection(1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); moveSelection(-1); }
             else if (e.key === 'Escape') inp.current?.blur();
           }}
         />
@@ -170,24 +173,24 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
         </svg>
       </button>
       {open ? (
-        <ul id="se-hs-list" className="se-hs-list" role="listbox">
-          {hits.map((h, i) => (
-            <li
-              key={h.m.id}
-              role="option"
-              aria-selected={i === sel}
-              onMouseEnter={() => setSel(i)}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                pick(h);
-              }}
-            >
-              {/* R6 §03 A: brand logo, model, the part families we list for it */}
-              <span className="lg"><SEBrandLogo brand={h.m.brand_id} color="#26282B" h="13" /></span>
-              <span data-no-i18n="">{h.m.name}</span>
-              <small>{fams(h.m.id)}</small>
+        <ul ref={list} id="se-hs-list" className="se-hs-list" role="listbox">
+          {fx && fx.changed ? (
+            <li className="se-hs-fix" role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); toShop(fx.fixed); }}>
+              {T('Did you mean')} <b data-no-i18n="">{fx.fixed}</b>?
             </li>
-          ))}
+          ) : null}
+          {hits.map((h, i) => {
+            const part = h.kind === 'part' && h.id ? byId(h.id) : null;
+            return (
+              <li key={h.kind + h.label} id={'se-hs-option-' + i} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onMouseDown={(e) => { e.preventDefault(); pick(h); }}>
+                <span className="lg">{h.brand ? <SEBrandLogo brand={h.brand} color={brandInk(h.brand)} h="13" /> : null}</span>
+                <span data-no-i18n="">{h.kind === 'part' ? h.label.split(' · ')[0] : h.label}</span>
+                <small>{T(h.sub)}</small>
+                {part ? <GradeTag g={part.grade} name={part.gradeName} size="sm" /> : null}
+                {h.price ? <em className="pr">{aed(h.price, false)}</em> : null}
+              </li>
+            );
+          })}
         </ul>
       ) : null}
     </form>

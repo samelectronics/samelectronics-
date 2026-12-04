@@ -9,6 +9,7 @@ import { store } from '@/lib/store';
 import { toast } from '@/components/site/Toaster';
 import { T } from '@/components/site/ui';
 import { GradeTag } from './Tags';
+import { MailChoices } from '@/components/site/MailChoices';
 
 function Sheet({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
@@ -30,7 +31,7 @@ const Ic = ({ d }: { d: string }) => <svg width="17" height="17" viewBox="0 0 24
 
 export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onClose: () => void }) {
   // owner (R10): a friendly message between customers (the formal system block is only for messages to our team)
-  const sys = T('Hey there! Look what I found at Sam Electronics 👀') + '\n\n*' + ptitle(p) + '*\n' + p.gradeName + ' · ' + aed(p.price, false) + '\n' + link;
+  const sys = T('Hey! Look what I was browsing at the Sam Electronics shop 👀') + '\n\n*' + ptitle(p) + '*\n' + T('Brand') + ': ' + p.brandName + ' · ' + T('Model') + ': ' + p.modelName + ' · ' + T('Type') + ': ' + p.catName + ' · ' + p.gradeName + '\n' + aed(p.price, false) + '\n' + link;
   const [own, setOwn] = useState(''), [copied, setCopied] = useState(false);
   const text = (own.trim() ? own.trim() + '\n\n' : '') + sys;
   const copy = async (s: string, msg: string) => { try { await navigator.clipboard.writeText(s); } catch { /* */ } toast(msg); };
@@ -40,7 +41,7 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
       <label className="shs-l">{T('The message')}</label>
       <div className="shs-msg">
         {own.trim() ? <p className="own">{own.trim()}</p> : null}
-        <p className="sys">{p.title}<br />{p.gradeName} · {aed(p.price, false)}<br /><span dir="ltr">{link}</span></p>
+        <p className="sys" style={{ whiteSpace: 'pre-line' }}>{sys.replace(/\*/g, '')}</p>
       </div>
       <label className="shs-l" htmlFor="shs-own">{T('Add your own message (optional)')}</label>
       <textarea id="shs-own" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} />
@@ -51,7 +52,7 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
         <button type="button" className="shs-b wc" onClick={async () => { await copy(text, T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
       </div>
       <div className="shs-more">
-        <a href={'mailto:?subject=' + encodeURIComponent(p.title) + '&body=' + encodeURIComponent(text)} onClick={onClose}><Ic d="M4 6h16v12H4zM4 7l8 6 8-6" />{T('E-mail')}</a>
+        <MailChoices subject={p.title} body={text} onDone={onClose} />
         {typeof navigator !== 'undefined' && 'share' in navigator ? <button type="button" onClick={async () => { try { await navigator.share({ title: p.title, text: own.trim() || p.title, url: link }); } catch { /* cancelled */ } onClose(); }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" />{T('More…')}</button> : null}
       </div>
     </Sheet>
@@ -114,6 +115,36 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
         <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied')); }}><Ic d="M9 9h10v12H9zM5 15V3h10" />{T('Copy')}</button>
         <button type="button" onClick={() => { ps.forEach((p) => store.add(p.id)); toast(T('Added to cart') + ' · ' + ps.length); onClose(); }}><Ic d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />{T('Add all to cart')}</button>
       </div>
+    </Sheet>
+  );
+}
+
+// owner (doc 1, Shop): "a report button must be available for any search result or product, and a full continue pop-up for the
+// details, like the one we did before". One host listens for `se:report` (from a product, a search result or a card) and opens a
+// sheet in the same family as Share: what you are reporting, the reason, your own words, and then the contact sheet sends it.
+export type ReportDetail = { id?: string; title: string; price?: string; link?: string; kind?: string };
+const REASONS = ['Wrong price', 'Wrong photo', 'Wrong model or fit', 'Out of stock but shown', 'Wrong description', 'Something else'];
+export const reportThis = (d: ReportDetail) => window.dispatchEvent(new CustomEvent('se:report', { detail: d }));
+
+export function ReportHost() {
+  const [d, setD] = useState<ReportDetail | null>(null), [why, setWhy] = useState<string[]>([]), [own, setOwn] = useState('');
+  useEffect(() => { const on = (e: Event) => { setWhy([]); setOwn(''); setD((e as CustomEvent).detail as ReportDetail); }; window.addEventListener('se:report', on); return () => window.removeEventListener('se:report', on); }, []);
+  if (!d) return null;
+  const link = d.link || (typeof location !== 'undefined' ? location.href : '');
+  // the message goes to our team, so its labels are always English (the customer's own words stay as typed)
+  const text = '*Report a problem*\n*About:* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*Price shown:* ' + d.price : '') + '\n*Reason:* ' + (why.length ? why.join(', ') : '-') + (own.trim() ? '\n*Details:* ' + own.trim() : '') + '\n' + link;
+  const close = () => setD(null);
+  const go = () => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa', text } })); close(); };
+  return (
+    <Sheet title={T('Report a problem')} sub={T('Tell us what looks wrong and we will check it.')} onClose={close}>
+      <div className="shs-card"><span><b>{d.title}</b>{d.price ? <small>{d.price}</small> : null}</span></div>
+      <label className="shs-l">{T('What is wrong?')}</label>
+      <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>
+      <label className="shs-l" htmlFor="shs-rep">{T('Add the details (optional)')}</label>
+      <textarea id="shs-rep" className="shs-in" rows={3} maxLength={400} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This part fits the A54 5G, not the 4G')} />
+      <label className="shs-l">{T('The message')}</label>
+      <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
+      <div className="shs-acts"><button type="button" className="shs-b wa" onClick={go} disabled={!why.length && !own.trim()}><i className="ct-ic wa" />{T('Continue')}</button></div>
     </Sheet>
   );
 }

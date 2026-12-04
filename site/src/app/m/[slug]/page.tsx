@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <span className="sp-eb">{m.brandName.toUpperCase()} · {m.series.toUpperCase()}</span>
             <h1 className="sx-h1">{m.full} <em>parts &amp; repair</em></h1>
             <p className="sx-sub">Every part we carry for the {m.full}, in every grade we stock. Tested before it ships, with warranty, fitted in Deira or sent worldwide.</p>
-            <div className="sx-stats"><span><b>{m.parts.length}</b><small>parts</small></span><span><b>{groups.length}</b><small>part types</small></span><span><b>{inStock}</b><small>in stock</small></span>{low ? <span><b>AED {low}</b><small>from · sample</small></span> : null}</div>
+            <div className="sx-stats"><span><b>{m.parts.length}</b><small>parts</small></span><span><b>{groups.length}</b><small>part types</small></span><span><b>{inStock}</b><small>in stock</small></span>{low ? <span><b>AED {low}</b><small>from</small></span> : null}</div>
             {m.codes.length ? <p className="sx-codes">Model codes: {m.codes.map((c) => <code key={c}>{c}</code>)}</p> : null}
             <div className="sp-acts"><a className="sp-btn" href={'/shop?model=' + m.id}>Shop {m.name} parts</a><a className="sp-btn ghost" href={'/repair?model=' + m.id + '#pick'}>Book a repair</a></div>
           </div>
@@ -52,7 +52,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </div>
               </div>
             ))}
-            <p className="sx-note">Prices are samples until our live stock system is connected.</p>
           </div>
         </section>
         <Faq topic="shop" />

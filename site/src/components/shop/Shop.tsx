@@ -16,6 +16,9 @@ import ScreenGrades from './ScreenGrades';
 import ProductCard from './ProductCard';
 import ProductView from './ProductView';
 import Customize, { type View } from './Customize';
+import SortMenu from './SortMenu';
+import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
+import { ReportHost } from './ShareSheets';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
 import { isEmbed } from '@/lib/embed';
@@ -76,7 +79,10 @@ const MQ = ['SCREENS', 'BATTERIES', 'FLEX CABLES', 'BACK COVERS', 'CAMERAS', 'FR
 export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   const scanRef = useRef<HTMLDivElement>(null), [dock, setDock] = useState(false);
   // owner: once the big search scrolls away, a slim one follows you smoothly under the bar (search, results, Customize)
-  useEffect(() => { const el = scanRef.current; if (!el || typeof IntersectionObserver === 'undefined') return; const io = new IntersectionObserver(([e]) => setDock(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-72px 0px 0px 0px' }); io.observe(el); return () => io.disconnect(); });
+  // R16 (owner: "the bar that must appear as soon as you leave the header and ads is not always working, sometimes it doesn't show"): the old
+  // observer could miss a jump or a restored scroll position. The dock now follows the real position of the big search on every scroll frame (and
+  // once on load and resize), so it is there whenever the big search is above the bar, and gone the moment it is back.
+  useEffect(() => { let raf = 0; const chk = () => { raf = 0; const el = scanRef.current; if (!el) return; setDock(el.getBoundingClientRect().bottom < 78); }; const on = () => { if (!raf) raf = requestAnimationFrame(chk); }; window.addEventListener('scroll', on, { passive: true, capture: true }); window.addEventListener('resize', on); const t = window.setTimeout(chk, 120); chk(); return () => { window.removeEventListener('scroll', on, true); window.removeEventListener('resize', on); window.clearTimeout(t); if (raf) cancelAnimationFrame(raf); }; }, []);
   useEffect(() => { const o = () => setCmpOpen(true); window.addEventListener('se:open-compare', o); return () => window.removeEventListener('se:open-compare', o); }, []);
   useEffect(() => { document.documentElement.toggleAttribute('data-shop-dock', dock); return () => document.documentElement.removeAttribute('data-shop-dock'); }, [dock]);
   // owner (18 Nov night): the site bar itself turns into the shop bar. The shop tools sit exactly between the site
@@ -126,10 +132,19 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   const res = useMemo(() => (ready ? apply(f, base) : []), [f, base, ready]);
   // owner (18 Nov night): a search, a filter, a tab or a category takes you straight to the results (smoothly, with the
   // sticky bar's height left free), so nobody waits on the header wondering if anything happened
+  // owner (doc 2): "should we add an option to close the quick filters as a side bar so the customer sees the products bigger and more
+  // comfortably?": yes, on a desktop. The choice is remembered on this device.
+  const [sideOff, setSideOff] = useState(false);
+  useEffect(() => { try { setSideOff(localStorage.getItem('se-shop-side') === 'off'); } catch { /* private mode */ } }, []);
+  const toggleSide = () => setSideOff((v) => { const n = !v; try { localStorage.setItem('se-shop-side', n ? 'off' : 'on'); } catch { /* */ } return n; });
   const armed = useRef(false);
   useEffect(() => { if (!ready) return; const t = window.setTimeout(() => { armed.current = true; }, 800); return () => window.clearTimeout(t); }, [ready]);
   useEffect(() => {
     if (!armed.current) return; // never on page load or when a shared link opens with filters already set
+    // owner (doc 1): clearing a search with the X (or removing the last filter) must NOT kick you down to the shop; it goes
+    // down only when something is searched or selected
+    const hasSel = !!(f.q || '').trim() || LIST_KEYS.some((k) => f[k].length > 0) || f.min != null || f.max != null || !!f.inStock || !!f.deals || !!f.isNew || !!f.rating || scope !== 'all';
+    if (!hasSel) return;
     const t = window.setTimeout(() => {
       const el = document.querySelector('.shop-body'); if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY - 92;
@@ -178,7 +193,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               {mode === 'deals' ? <HeroTitle key={mode} a={T('Deals that')} b={T('end soon.')} /> : <ShopHeadline />}
             </div>
             <div className="shop-stats">
-              <span><b><CountUp to={products().length} /></b><small>{T('parts')}</small></span>
+              <span><b><CountUp to={products().length} /></b><small>{T('products')}</small></span>{/* R16: listings are products; "parts" always means units in stock */}
               <span><b><CountUp to={D.models.length} /></b><small>{T('models')}</small></span>
               <span><b>{D.brands.length}</b><small>{T('brands')}</small></span>
             </div>
@@ -192,7 +207,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             {st.devices.length ? (() => { const ids = st.devices.map((d) => d.model_id), on = ids.every((m) => f.models.includes(m)) && f.models.length === ids.length; return (
               <button type="button" role="switch" aria-checked={on} className={'fit-sw' + (on ? ' on' : '')} onClick={() => set({ models: on ? [] : ids })}><i aria-hidden="true" />{T(st.devices.length > 1 ? 'Only parts that fit my devices' : 'Only parts that fit my device')}</button>
             ); })() : null}
-            {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}><DevIcon kind={k} size={28} /><span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
+            {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}>{hasModelPhoto(d.model_id) ? <span className="sd-ph"><ModelPhoto id={d.model_id} h={34} /></span> : <DevIcon kind={k} size={28} />}<span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
             <DevicePicker have={st.devices.map((d) => d.model_id)} onPick={(m) => store.device({ model_id: m.id, name: m.name })} />
           </div>
         </div>
@@ -218,7 +233,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
         <Banners onDeals={() => setScope('deals')} onCat={(c) => set({ cats: [c] })} onGo={() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           ctx={scope !== 'all' ? { kind: scope as 'deals' | 'new' | 'limited', items: res } : f.cats.length === 1 ? { kind: 'cat', id: f.cats[0], items: res } : f.brands.length === 1 ? { kind: 'brand', id: f.brands[0], items: res } : null} />
 
-        <div className="shop-body">
+        <div className={'shop-body' + (sideOff ? ' side-off' : '')}>
           {/* quick filters on the left; the full panel is one tap away */}
           <aside className={'shop-side' + (side ? ' open' : '')} aria-label={T('Filters')}>
             <div className="shop-side-in">
@@ -232,7 +247,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               </div>
               <div className="sf"><b>{T('Brand')}</b>{D.brands.filter((b) => fc.brands[b.id] || f.brands.includes(b.id)).map((b) => <label key={b.id} className="sf-o"><input type="checkbox" checked={f.brands.includes(b.id)} onChange={() => tog('brands', b.id)} /><i /><span>{b.name}</span><small>{fc.brands[b.id] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Grade')}</b>{Object.entries(D.gradeNames).map(([g, n]) => <label key={g} className="sf-o"><input type="checkbox" checked={f.grades.includes(g)} onChange={() => tog('grades', g)} /><i /><span><span className={'pc-gr g-' + g}>{n}</span></span><small>{fc.grades[g] || 0}</small></label>)}</div>
-              <div className="sf"><b>{T('Price')} <span className="sp-sample">AED · sample</span></b>
+              <div className="sf"><b>{T('Price')} <span className="sp-sample">AED</span></b>
                 <div className="sf-pr"><input type="number" placeholder={T('Min')} value={f.min ?? ''} onChange={(e) => set({ min: e.target.value === '' ? null : +e.target.value })} /><i>–</i><input type="number" placeholder={T('Max')} value={f.max ?? ''} onChange={(e) => set({ max: e.target.value === '' ? null : +e.target.value })} /></div>
                 <div className="sf-q">{[[0, 50], [50, 150], [150, 400], [400, null]].map(([a, b]) => <button key={String(a)} type="button" className={'sp-chip' + (f.min === a && f.max === b ? ' on' : '')} onClick={() => set({ min: a, max: b })}>{b ? a + '–' + b : a + '+'}</button>)}</div>
               </div>
@@ -246,8 +261,9 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
               <span className="shop-n"><b>{fmt(res.length)}</b> {T('results')}{f.q ? <> {T('for')} “<b>{f.q}</b>”</> : null}</span>
               <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
-              <button type="button" className="sp-chip y" onClick={() => setCz(true)}>{T('Customize')}</button>
-              <label className="shop-sort"><span>{T('Sort')}</span><select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>{SORTS.map(([k, l]) => <option key={k} value={k}>{T(l)}</option>)}</select></label>
+              <button type="button" className="sp-chip shop-sidebtn" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
+              <button type="button" className="sp-chip y shop-cz2" onClick={() => setCz(true)}>{T('Customize')}</button>
+              <SortMenu value={f.sort} options={SORTS} onChange={(k) => set({ sort: k })} />
               <span className="shop-vw">
                 <button type="button" className={!view.list ? 'on' : ''} onClick={() => setView({ ...view, list: false })} aria-label={T('Grid')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" /></svg></button>
                 <button type="button" className={view.list ? 'on' : ''} onClick={() => setView({ ...view, list: true })} aria-label={T('List')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5" /><rect x="3" y="10" width="18" height="4" rx="1.5" /><rect x="3" y="16" width="18" height="4" rx="1.5" /></svg></button>
@@ -325,6 +341,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
 
       <Customize open={cz} f={f} view={view} onClose={() => setCz(false)} onApply={(nf, nv) => { setF(nf); setView(nv); setCz(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <ProductView id={pid} me={me} onClose={close} onOpen={open} />
+      <ReportHost />
     </div>
   );
 }
