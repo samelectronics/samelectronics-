@@ -507,13 +507,14 @@ html[data-theme="dark"] .cx2-b.go { border-color: var(--contact-line); }
   .cx2-qr .cx2-code { width: 83px; height: 83px; }
 }
 
-/* H1 · contact popup: real brand greens (WhatsApp #25D366, WeChat #07C160) with graphite text for contrast; longer fade on the auto-message so lines never look cut */
-.cx2.wa { --contact-main: #25D366; --contact-accent: #26282b; }
-.cx2.wc { --contact-main: #07C160; --contact-accent: #26282b; }
-.cx2.wa .cx2-heading, .cx2.wc .cx2-heading { color: #26282b; }
-.cx2.wa .cx2-mark, .cx2.wc .cx2-mark { color: var(--contact-main); background: #26282b; }
-.cx2.wa .cx2-acts .cx2-b.go, .cx2.wc .cx2-acts .cx2-b.go { color: #26282b; }
-.cx2.wa .cx2-acts .cx2-b.go .ct-ic, .cx2.wc .cx2-acts .cx2-b.go .ct-ic { color: #26282b; }
+/* H1/H2 · contact popup: brand greens (WhatsApp, WeChat) with WHITE text and icons (owner: never black text on green); the greens are a touch deeper so white reads clearly */
+.cx2.wa { --contact-main: #1DA851; --contact-accent: #FFFFFF; }
+.cx2.wc { --contact-main: #07A558; --contact-accent: #FFFFFF; }
+.cx2.wa .cx2-heading, .cx2.wc .cx2-heading { color: #FFFFFF; }
+.cx2.wa .cx2-heading *, .cx2.wc .cx2-heading * { color: inherit; }
+.cx2.wa .cx2-mark, .cx2.wc .cx2-mark { color: var(--contact-main); background: #FFFFFF; }
+.cx2.wa .cx2-acts .cx2-b.go, .cx2.wc .cx2-acts .cx2-b.go { color: #FFFFFF; }
+.cx2.wa .cx2-acts .cx2-b.go .ct-ic, .cx2.wc .cx2-acts .cx2-b.go .ct-ic { color: #FFFFFF; }
 .cx2-sys { height: 160px; }
 .cx2-pv { padding-block-end: 22px; mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
 

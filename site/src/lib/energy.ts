@@ -13,9 +13,10 @@ export type EnergyTone = 'dark' | 'light' | 'yel';
 export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number; paths: string[]; pads: [number, number, number][]; joints: [number, number][]; tone: EnergyTone; seed: number; bare?: boolean; serial?: boolean; clip?: Pt[] };
 
 const SPEED = 230;        // px per second, the same for every pulse
+const BSPEED = 440;       // hero pulses run like currents in a rush
 const TAIL = 120;         // px, the same for every pulse
 const DRAW = 520;         // px per second while a trace extends on entry
-const TARGET = 2.3;       // hero scheduler: average pulses alive per side
+const TARGET = 3.3;       // hero scheduler: average pulses alive per side
 const OVERLAP = 3.0;      // hero gutters: the next pulse starts when the previous one is ~40% along, so 2-3 are alive per side (4-6 on the hero), never on the same trace
 const REST = 1.8;         // seconds of calm between two rounds in a gutter
 
@@ -54,7 +55,7 @@ class Gutter {
   constructor(public s: GutterSpec) {
     this.trs = s.paths.map(trace);
     // one after the other: the next trace starts when the previous pulse is more than half way along it
-    const speed = s.bare ? SPEED * 1.3 : SPEED;
+    const speed = s.bare ? BSPEED : SPEED;
     let t = 0;
     this.trs.forEach((tr, i) => {
       this.start.push(t);
@@ -84,7 +85,7 @@ class Gutter {
     ctx.fillStyle = L.node; this.s.joints.forEach(([jx, jy]) => { ctx.beginPath(); ctx.arc(jx, jy, 3, 0, 7); ctx.fill(); });
   }
   wrap(d: number) { return this.s.bare && this.s.serial ? ((d % this.cycle) + this.cycle) % this.cycle : d; }
-  alive(now: number) { const c = (now - this.t0 + this.phase) % this.cycle, sp = this.s.bare ? SPEED * 1.3 : SPEED; return this.t0 < 0 ? 0 : this.trs.filter((tr, i) => { const h = this.wrap(c - this.start[i]) * sp; return h >= 0 && h <= tr.len + TAIL; }).length; }
+  alive(now: number) { const c = (now - this.t0 + this.phase) % this.cycle, sp = this.s.bare ? BSPEED : SPEED; return this.t0 < 0 ? 0 : this.trs.filter((tr, i) => { const h = this.wrap(c - this.start[i]) * sp; return h >= 0 && h <= tr.len + TAIL; }).length; }
   frame(now: number, still: boolean) {
     const x = this.x, L = LOOK[this.s.tone], bare = this.s.bare;
     const pulseCore = bare ? (this.s.tone === 'dark' ? '247,205,64' : '52,54,57') : L.core;
@@ -105,17 +106,17 @@ class Gutter {
     if (still) { if (this.s.clip) x.restore(); return; }
     const c = (el + this.phase) % this.cycle; x.lineCap = 'round';
     this.trs.forEach((tr, i) => {
-      const head = this.wrap(c - this.start[i]) * (bare ? SPEED * 1.3 : SPEED); if (head < 0 || head > tr.len + TAIL) return;
+      const head = this.wrap(c - this.start[i]) * (bare ? BSPEED : SPEED); if (head < 0 || head > tr.len + TAIL) return;
       const h = Math.min(head, tr.len);
       // comet: a soft wide copy and a thin hot core, both tapering to nothing along the tail
       for (let k = 0; k < 22; k++) {
         const s0 = h - k * (TAIL / 22), s1 = h - (k + 1) * (TAIL / 22); if (s1 > tr.len) continue; const a = at(tr, Math.max(0, s0)), b = at(tr, Math.max(0, s1)); if (s0 < 0) break;
         const f = 1 - k / 22, fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / TAIL) : 1; const al = f * f * fade;
-        x.strokeStyle = `rgba(${L.glow},${(al * (bare ? 0.13 : 0.2)).toFixed(3)})`; x.lineWidth = (bare ? 5 : 7) * f + 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
-        x.strokeStyle = `rgba(${pulseCore},${(al * 0.95).toFixed(3)})`; x.lineWidth = (bare ? 1.8 : 2.4) * f + 0.4; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+        x.strokeStyle = `rgba(${L.glow},${(al * (bare ? 0.26 : 0.2)).toFixed(3)})`; x.lineWidth = (bare ? 8 : 7) * f + 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+        x.strokeStyle = `rgba(${pulseCore},${(al * 0.95).toFixed(3)})`; x.lineWidth = (bare ? 2.6 : 2.4) * f + 0.4; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
       }
       if (head <= tr.len) {
-        const [hx, hy] = at(tr, h), radius = bare ? 8 : 12;
+        const [hx, hy] = at(tr, h), radius = bare ? 13 : 12;
         const g = x.createRadialGradient(hx, hy, 0, hx, hy, radius);
         g.addColorStop(0, `rgba(${pulseCore},${bare ? .85 : .9})`);
         g.addColorStop(0.4, `rgba(${L.glow},${bare ? .22 : .35})`);

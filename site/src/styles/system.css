@@ -2088,7 +2088,6 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
 .sn2-nb .n2 { animation-delay: .25s !important; } .sn2-nb .n3 { animation-delay: .5s !important; }
 @keyframes snNbBar { 0%, 15% { opacity: .1; } 35%, 80% { opacity: 1; } 100% { opacity: .1; } }
 @media (prefers-reduced-motion: reduce) { .sn2-nb, .sn2-nb * { animation: none !important; } }
-/* the launcher's status light: lit like the clock pill's (seat, gloss, a ring that expands and fades) */
-.se-led.se-launcher-led { width: 11px; height: 11px; left: 40px; top: 3px; background: radial-gradient(circle at 35% 30%, #C8F7E0 0 14%, #46D18F 52%, #1E9A62 100%) !important; box-shadow: 0 0 0 2.5px #26282B, 0 0 9px 2px rgba(70,209,143,.6) !important; }
-.se-led.se-launcher-led::after { inset: -2.5px; background: none; border: 1.5px solid rgba(70,209,143,.9); animation: seLaunchRing 2.4s ease-out infinite; }
-@keyframes seLaunchRing { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.3); } }
+/* the launcher's status light: the clock pill's light (a solid core with a soft wave), seated on the dark frame */
+.se-led.se-launcher-led { width: 9px; height: 9px; left: 41px; top: 4px; background: var(--c) !important; box-shadow: 0 0 0 2px #26282B, 0 0 8px rgba(95,212,154,.5) !important; }
+.se-led.se-launcher-led::after { inset: -5px; }

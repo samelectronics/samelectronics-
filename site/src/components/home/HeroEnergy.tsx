@@ -36,9 +36,13 @@ export default function HeroEnergy() {
   const host = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const h = host.current; if (!h) return;
-    const a = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS, pads: [], joints: [], tone: 'dark', seed: 3, bare: true, serial: true, clip: CLIP });
+    // owner (6 Dec): the currents run TOWARDS the circles, never away from them: every trace is turned so that its end is the end nearest a pad
+    const pads = Array.from(document.querySelectorAll('#top .hero-board-pads circle')).map((c) => [parseFloat(c.getAttribute('cx') || '0'), parseFloat(c.getAttribute('cy') || '0')] as [number, number]);
+    const aim = (d: string) => { if (!pads.length) return d; const n = (d.match(/-?\d+(\.\d+)?|[MHVL]/g) || []); const pts: [number, number][] = []; let x = 0, y = 0, c = '', i = 0; while (i < n.length) { if (/[MHVL]/.test(n[i])) c = n[i++]; if (c === 'M' || c === 'L') { x = +n[i++]; y = +n[i++]; } else if (c === 'H') x = +n[i++]; else if (c === 'V') y = +n[i++]; else { i++; continue; } pts.push([x, y]); }
+      const dn = (q: [number, number]) => Math.min(...pads.map((p) => Math.hypot(p[0] - q[0], p[1] - q[1]))); if (pts.length < 2 || dn(pts[0]) >= dn(pts[pts.length - 1])) return d; return pts.reverse().map((q, k) => (k ? 'L' : 'M') + q[0] + ' ' + q[1]).join(' '); };
+    const a = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS.map(aim), pads: [], joints: [], tone: 'dark', seed: 3, bare: true, serial: true, clip: CLIP });
     // the yellow side: a graphite pulse against the yellow board, played in its own order
-    const b = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS_R, pads: [], joints: [], tone: 'yel', seed: 5, bare: true, serial: true, clip: CLIP_R });
+    const b = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS_R.map(aim), pads: [], joints: [], tone: 'yel', seed: 5, bare: true, serial: true, clip: CLIP_R });
     return () => { a(); b(); };
   }, []);
   return <span ref={host} aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, width: 1440, height: 860, pointerEvents: 'none' }} />;
