@@ -58,5 +58,6 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 | Cookie banner vs chat/launcher | DONE for ≥1100px (`audit/h1/02`); 760–1100px goes in the tablet pass |
 | Contact popup | DONE — #25D366 / #07C160 with graphite text, softer fade (`audit/h1/03`, `04`) |
 | (i) info popup | CHECKED OK (`audit/h1/05`) |
-| VPN popup, square focus frame, Find-my-part, sound latency, performance trace | NOT tested yet |
+| Square focus frame | DONE — rounded (`audit/h1/06`). Offline notice checked OK (`audit/h1/07`) |
+| VPN popup, Find-my-part, sound latency, performance trace | NOT tested yet |
 | 23 languages, tablet, phone | NOT done yet |

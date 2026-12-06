@@ -1292,3 +1292,6 @@ html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); colo
   .sc2-banner { left: 24px; right: auto; margin: 0; width: calc(100vw - 48px - 460px); max-width: 980px; }
   html[dir="rtl"] .sc2-banner { left: auto; right: 24px; }
 }
+
+/* H1 · keyboard focus frame: rounded, never a hard square (nav links had no radius) */
+.se-nav-row a:not(.se-ico):focus-visible { border-radius: 10px; outline-offset: 4px; }
