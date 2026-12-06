@@ -4169,5 +4169,11 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "Afaan keetiin deebisa.",
   "Real answers, real prices.": "Deebii dhugaa, gatii dhugaa.",
   "Retail & wholesale": "Gurgurtaa xiqqaa fi guddaa",
+  "Write your message": "Ergaa kee barreessi",
+  "Add a personal note (optional)": "Yaada dhuunfaa dabali (filannoo)",
+  "Scan: opens WhatsApp with your message": "Iskaan godhi: WhatsApp ergaa kee waliin banama",
+  "Scan: opens your e-mail with your message": "Iskaan godhi: imeelii kee ergaa kee waliin banama",
+  "Scan to save our number": "Lakkoofsa keenya olkaa'uuf iskaan godhi",
+  "Scan to open this form on your phone": "Faarmii kana bilbila kee irratti banuuf iskaan godhi",
 };
 export default DICT;

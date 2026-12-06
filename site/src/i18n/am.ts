@@ -4171,5 +4171,11 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "በቋንቋዎ ይመልሳል።",
   "Real answers, real prices.": "እውነተኛ መልሶች፣ እውነተኛ ዋጋዎች።",
   "Retail & wholesale": "ችርቻሮ እና ጅምላ",
+  "Write your message": "መልእክትዎን ይጻፉ",
+  "Add a personal note (optional)": "የግል ማስታወሻ ያክሉ (አማራጭ)",
+  "Scan: opens WhatsApp with your message": "ስካን ያድርጉ፡ WhatsApp ከመልእክትዎ ጋር ይከፈታል",
+  "Scan: opens your e-mail with your message": "ስካን ያድርጉ፡ ኢሜይልዎ ከመልእክትዎ ጋር ይከፈታል",
+  "Scan to save our number": "ቁጥራችንን ለማስቀመጥ ስካን ያድርጉ",
+  "Scan to open this form on your phone": "ይህን ቅጽ በስልክዎ ለመክፈት ስካን ያድርጉ",
 };
 export default DICT;

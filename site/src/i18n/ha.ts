@@ -4169,5 +4169,11 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "Yana amsa da harshenka.",
   "Real answers, real prices.": "Amsoshi na gaske, farashi na gaske.",
   "Retail & wholesale": "Sayarwa da kuma sayarwa a jumla",
+  "Write your message": "Rubuta sakonka",
+  "Add a personal note (optional)": "Ƙara bayanin kanka (ba dole ba)",
+  "Scan: opens WhatsApp with your message": "Yi scan: yana buɗe WhatsApp tare da sakonka",
+  "Scan: opens your e-mail with your message": "Yi scan: yana buɗe imel ɗinka tare da sakonka",
+  "Scan to save our number": "Yi scan don ajiye lambarmu",
+  "Scan to open this form on your phone": "Yi scan don buɗe wannan fom a wayarka",
 };
 export default DICT;

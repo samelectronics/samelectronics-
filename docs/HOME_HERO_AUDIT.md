@@ -60,4 +60,5 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 | (i) info popup | CHECKED OK (`audit/h1/05`) |
 | Square focus frame | DONE — rounded (`audit/h1/06`). Offline notice checked OK (`audit/h1/07`) |
 | VPN popup, Find-my-part, sound latency, performance trace | NOT tested yet |
-| 23 languages, tablet, phone | NOT done yet |
+| 23 languages (laptop) | DONE — automatic overflow check on header + contact popup (WhatsApp and E-mail tabs) in all 24 entries: no clipping, nothing off screen. Found 6 untranslated popup strings in all 23 files and added them (`audit/h1/08`). New low-resource translations (am, ha, yo, om, ig, sw, ml) are best effort and need a native review |
+| Tablet, phone | NOT done yet |

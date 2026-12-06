@@ -4145,5 +4145,11 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "Sumasagot siya sa wika mo.",
   "Real answers, real prices.": "Totoong sagot, totoong presyo.",
   "Retail & wholesale": "Retail at wholesale",
+  "Write your message": "Isulat ang iyong mensahe",
+  "Add a personal note (optional)": "Magdagdag ng personal na tala (opsyonal)",
+  "Scan: opens WhatsApp with your message": "I-scan: bubuksan ang WhatsApp kasama ang iyong mensahe",
+  "Scan: opens your e-mail with your message": "I-scan: bubuksan ang iyong e-mail kasama ang iyong mensahe",
+  "Scan to save our number": "I-scan para i-save ang aming numero",
+  "Scan to open this form on your phone": "I-scan para buksan ang form na ito sa iyong telepono",
 };
 export default DICT;

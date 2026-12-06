@@ -4169,5 +4169,11 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "O n dahun ni ede rẹ.",
   "Real answers, real prices.": "Idahun gidi, owo gidi.",
   "Retail & wholesale": "Títà kékeré àti títà lọ́pọ̀lọpọ̀",
+  "Write your message": "Kọ ifiranṣẹ rẹ",
+  "Add a personal note (optional)": "Fi àkọsílẹ̀ ara ẹni kún (kò pọn dandan)",
+  "Scan: opens WhatsApp with your message": "Ṣàyẹ̀wò: yóò ṣí WhatsApp pẹ̀lú ifiranṣẹ rẹ",
+  "Scan: opens your e-mail with your message": "Ṣàyẹ̀wò: yóò ṣí imeeli rẹ pẹ̀lú ifiranṣẹ rẹ",
+  "Scan to save our number": "Ṣàyẹ̀wò láti fi nọ́mbà wa pamọ́",
+  "Scan to open this form on your phone": "Ṣàyẹ̀wò láti ṣí fọ́ọ̀mù yìí lórí fóònù rẹ",
 };
 export default DICT;

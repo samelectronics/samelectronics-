@@ -5060,4 +5060,10 @@ export const R8: Record<string, string> = {
   "He answers in your language.": "يجيبك بلغتك.",
   "Real answers, real prices.": "إجابات حقيقية، أسعار حقيقية.",
   "Retail & wholesale": "تجزئة وجملة",
+  "Write your message": "اكتب رسالتك",
+  "Add a personal note (optional)": "أضف ملاحظة شخصية (اختياري)",
+  "Scan: opens WhatsApp with your message": "امسح الرمز: يفتح واتساب برسالتك",
+  "Scan: opens your e-mail with your message": "امسح الرمز: يفتح بريدك برسالتك",
+  "Scan to save our number": "امسح الرمز لحفظ رقمنا",
+  "Scan to open this form on your phone": "امسح الرمز لفتح هذا النموذج على هاتفك",
 };

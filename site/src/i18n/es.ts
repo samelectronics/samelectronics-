@@ -4500,5 +4500,11 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "Responde en tu idioma.",
   "Real answers, real prices.": "Respuestas reales, precios reales.",
   "Retail & wholesale": "Minorista y mayorista",
+  "Write your message": "Escribe tu mensaje",
+  "Add a personal note (optional)": "Añade una nota personal (opcional)",
+  "Scan: opens WhatsApp with your message": "Escanea: abre WhatsApp con tu mensaje",
+  "Scan: opens your e-mail with your message": "Escanea: abre tu correo con tu mensaje",
+  "Scan to save our number": "Escanea para guardar nuestro número",
+  "Scan to open this form on your phone": "Escanea para abrir este formulario en tu teléfono",
 };
 export default DICT;
