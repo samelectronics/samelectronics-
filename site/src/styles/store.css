@@ -506,3 +506,13 @@ html[data-theme="dark"] .cx2-b.go { border-color: var(--contact-line); }
   .cx2-qr { grid-template-columns: 83px minmax(0, 1fr); text-align: start; }
   .cx2-qr .cx2-code { width: 83px; height: 83px; }
 }
+
+/* H1 · contact popup: real brand greens (WhatsApp #25D366, WeChat #07C160) with graphite text for contrast; longer fade on the auto-message so lines never look cut */
+.cx2.wa { --contact-main: #25D366; --contact-accent: #26282b; }
+.cx2.wc { --contact-main: #07C160; --contact-accent: #26282b; }
+.cx2.wa .cx2-heading, .cx2.wc .cx2-heading { color: #26282b; }
+.cx2.wa .cx2-mark, .cx2.wc .cx2-mark { color: var(--contact-main); background: #26282b; }
+.cx2.wa .cx2-acts .cx2-b.go, .cx2.wc .cx2-acts .cx2-b.go { color: #26282b; }
+.cx2.wa .cx2-acts .cx2-b.go .ct-ic, .cx2.wc .cx2-acts .cx2-b.go .ct-ic { color: #26282b; }
+.cx2-sys { height: 160px; }
+.cx2-pv { padding-block-end: 22px; mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
