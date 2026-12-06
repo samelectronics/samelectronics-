@@ -2060,3 +2060,10 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
   background: #79e1ad;
   box-shadow: 0 0 7px #79e1ad80;
 }
+
+/* H1 · one status-light family. Owner rules: yellow = new, grey = idle, green = online, red = needs attention */
+.se-led[data-s="new"] { --c: #F7C032; }
+.se-led[data-s="idle"] { --c: #8A8D91; }
+.se-led[data-s="online"] { --c: #5FD49A; }
+.se-led[data-s="attn"] { --c: #E5484D; }
+.se-led:is([data-s="idle"])::after { animation-duration: 5s; opacity: .5; }

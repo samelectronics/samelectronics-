@@ -1286,3 +1286,9 @@ html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); colo
 .se-lm-btn:hover .se-lm-globe .gl-mer, .se-lm.open .se-lm-globe .gl-mer { transform: scaleX(.35); }
 .se-lm-btn:hover .se-lm-globe, .se-lm.open .se-lm-globe { color: #F7C032; }
 .se-lm-globe > path:first-of-type, .se-lm-btn:hover .se-lm-globe > path:first-of-type, .se-lm.open .se-lm-globe > path:first-of-type { transform: none !important; }
+
+/* H1 · cookie banner and chat/launcher share the bottom edge: on wide screens the banner sits on the start side and stops before the launcher/chat column */
+@media (min-width: 1100px) {
+  .sc2-banner { left: 24px; right: auto; margin: 0; width: calc(100vw - 48px - 460px); max-width: 980px; }
+  html[dir="rtl"] .sc2-banner { left: auto; right: 24px; }
+}
