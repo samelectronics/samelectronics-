@@ -87,3 +87,10 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 - Notification pop-ups: state badge on the right of Samsoom's frame, icon animated; VPN / copyright / compare-full popups use it too. The "VPN popup" is `Guard.tsx` ("Hey! Is that a VPN?").
 - Launcher light lit like the clock pill's.
 - STILL OPEN on the iPad ad: zoom-out of the website with safe margin (IP10), bubbles looking around Samsoom (IP12 part), imagery quality (IP16), realistic camera island (IP17). Not yet done: the 23-language pass on the new ad scenes, tablet and phone passes of the ad, the three sequential previews.
+
+### Final pass (6 Dec)
+- Circuits: faster currents (440 px/s), about 6-7 alive on average (4-10 over 20 s), each trace turned so it runs towards the nearest pad.
+- iPad: realistic front camera (lens with reflection, ambient sensor, pinhole). Ad clips zoom out into a safe frame. Quality ladder with price fills.
+- 23-language pass on the hero (laptop + phone): no sideways scroll; one Arabic side-ad eyebrow was wider than its card and is fixed. Tablet: no sideways scroll. The only remaining flag is a false positive (an inline style tag).
+- Contact popups white on green; launcher light = clock-pill light.
+- Still open: Samsoom bubbles looking around (IP12), imagery quality (IP16), the "soulless" feel (needs Mazen's direction), idle CPU on a real device.

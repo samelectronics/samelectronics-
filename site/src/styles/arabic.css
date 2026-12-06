@@ -89,3 +89,7 @@ html[dir='rtl'] .se-ad-t { align-items: stretch; } html[dir='rtl'] .se-ad-t > sp
 /* owner (28 Oct): the teardown title in Arabic: the letters' tails were clipped by the word masks (built for Latin) */
 html[dir='rtl'] #teardown h2 { line-height: 1.3 !important; }
 html[dir='rtl'] #teardown h2 span[style*='overflow: hidden'] { padding: .25em .08em .55em !important; margin: -.25em -.08em -.55em !important; }
+/* H2 · side-ad eyebrow: never wider than the card in any language; Arabic script takes no letter-spacing */
+.se-ad-k { max-width: 82%; }
+.se-ad-k > span { overflow: hidden; text-overflow: ellipsis; }
+html[dir='rtl'] .se-ad-k { letter-spacing: 0 !important; }
