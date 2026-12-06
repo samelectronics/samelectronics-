@@ -543,9 +543,11 @@
     const clip3 = (from, eyebrow, head, dur, opt) => ({ seg: segOf(from), vid: true, d: dur, tr: opt.tr, f: (el, t) => {
       const video = VID, md = video && video.readyState >= 1 && video.videoWidth > 0, rtl = AR(), X0 = rtl ? W - 7 * u : 7 * u, al = rtl ? 'right' : 'left';
       if (md) { const wanted = (opt.seg || segOf(from)) + el; if (video.playbackRate !== 1) video.playbackRate = 1; if (!video.seeking && Math.abs(video.currentTime - wanted) > 0.6) video.currentTime = wanted; if (video.paused) video.play().catch(() => {}); }
-      const k0 = eo5(K(el, 0, 0.6)), z = lerp(1.04, 1, k0); x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
+      const k0 = eo5(K(el, 0, 0.9)), z = lerp(1.32, 0.93, k0); x.fillStyle = '#26282B'; x.fillRect(0, 0, W, H); x.save(); x.translate(W / 2, H * 0.47); x.scale(z, z); x.translate(-W / 2, -H * 0.47);
+      /* zoom out with a safe margin: the shop pulls back until the whole screen sits inside the frame with air round it */
+      x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 5 * u; x.shadowOffsetY = 2 * u; x.fillStyle = '#26282B'; rr(x, 0, 0, W, H, 3 * u / z); x.fill(); x.restore(); x.save(); rr(x, 0, 0, W, H, 3 * u / z); x.clip();
       if (md && video.readyState >= 2) x.drawImage(video, 0, 0, W, H); else { x.fillStyle = '#2E3033'; x.fillRect(0, 0, W, H); const sy = ((el * 0.9) % 1) * H; x.fillStyle = 'rgba(247,192,50,.14)'; x.fillRect(0, sy, W, 5 * u); }
-      x.restore();
+      x.restore(); x.strokeStyle = 'rgba(247,192,50,.55)'; x.lineWidth = 0.35 * u / z; rr(x, 0, 0, W, H, 3 * u / z); x.stroke(); x.restore();
       // the smooth graphite fade that carries the title
       const fg = x.createLinearGradient(0, H * 0.5, 0, H); fg.addColorStop(0, 'rgba(32,34,37,0)'); fg.addColorStop(0.45, 'rgba(32,34,37,.82)'); fg.addColorStop(1, 'rgba(26,27,30,.98)'); x.fillStyle = fg; x.fillRect(0, H * 0.5, W, H * 0.5);
       const e1 = eo5(K(el, 0.25, 0.45)), e2 = eo5(K(el, 0.4, 0.45)), out = 1 - K(el, dur - 0.25, 0.25), txt = T(head), fs = fit(txt, SZ.sub * 1.8, W - 14 * u, 800);
