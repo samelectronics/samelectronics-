@@ -431,7 +431,7 @@
     const stackTitle = (key, l, tt) => { const ws = T(key).toUpperCase().split(' ').filter(Boolean), n = ws.length, cx = W / 2; let z = Math.min(...ws.map((w) => fit(w, 34 * u, W - 12 * u, 800))); z = Math.min(z, H * 0.8 / (n * 0.98)); const pitch = z * 0.98, y0 = H * 0.5 - pitch * n / 2;
       ws.forEach((w, i) => { const e = eo5(K(l, i * 0.13, 0.34)), kind = i % 4, cy = y0 + pitch * (i + 0.5); x.save(); x.font = '800 ' + z + 'px ' + F.sg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = Math.min(1, e * 3); x.fillStyle = i % 2 ? Y : '#FFFFFF';
         if (kind === 0) x.translate(cx - (1 - e) * W, cy); else if (kind === 1) x.translate(cx + (1 - e) * W, cy); else if (kind === 2) x.translate(cx, cy - (1 - e) * H * 0.6); else x.translate(cx, cy + (1 - e) * H * 0.6);
-        if (i === n - 1) { x.fillStyle = Y; rr(x, -W / 2 + 3 * u, -z * 0.5, W - 6 * u, z * 1.0, 1.4 * u); x.fill(); x.fillStyle = G; }
+        
         x.fillText(w, 0, 0); x.restore(); }); };
     const shadeC = (hex, f) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; const t0 = f > 0 ? 255 : 0, a = Math.abs(f); r = Math.round(r + (t0 - r) * a); g = Math.round(g + (t0 - g) * a); b = Math.round(b + (t0 - b) * a); return 'rgb(' + r + ',' + g + ',' + b + ')'; };
     // ================= INTRO (graphite → yellow → white → graphite): three words, each its own effect, then SAM ELECTRONICS fills the screen from both sides
@@ -439,7 +439,7 @@
     const NAMEW = 'SAM ELECTRONICS', IW = 1.4, IWN = 5.8;
     // the three words share one system: a full-width band in the inverse colour grows behind the word, the letters enter their own way
     const bandWord = (word, ll, bgk, bandCol, txtCol, kind) => { const s0 = fit(word, 30 * u, W - 8 * u, 800), bh = s0 * 1.3, cy = H * 0.5, bk = eo5(K(ll, 0, 0.3));
-      x.save(); x.fillStyle = bandCol; x.fillRect(0, cy - bh / 2 * bk, W, bh * bk); x.restore();
+      const ink = bgk === 'g' ? '#FFFFFF' : G, ln = bgk === 'y' ? '#FFFFFF' : Y; txtCol = ink; x.save(); x.fillStyle = ln; const lw = (W - 14 * u) * bk; rr(x, (W - lw) / 2, cy + s0 * 0.62, lw, 0.9 * u, 0.45 * u); x.fill(); rr(x, (W - lw) / 2, cy - s0 * 0.62 - 0.9 * u, lw, 0.9 * u, 0.45 * u); x.fill(); x.restore();
       const L = lay(word, s0); x.save(); x.font = '800 ' + s0 + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = txtCol;
       L.g.forEach((q, i) => { const e0 = K(ll, 0.18 + i * 0.055, 0.34); if (e0 <= 0) return; x.save(); x.translate(cx0() - L.tot / 2 + q.x + q.w / 2, cy);
         if (kind === 'drop') { const e = back(e0); x.globalAlpha = Math.min(1, e0 * 4); x.translate(0, -(1 - e) * H * 0.5); }
@@ -472,8 +472,9 @@
     const BCOL = { apple: '#1D1D1F', samsung: '#1428A0', xiaomi: '#FF6900', redmi: '#E3382B', poco: '#F5B800', huawei: '#CF0A2C', honor: '#0A8FD6', oppo: '#1D8F4F', google: '#4285F4', oneplus: '#EB0028', realme: '#FFC915', vivo: '#415FFF', infinix: '#00B67A', tecno: '#0A6CFF', nokia: '#124191' };
     const LIGHTB = { poco: 1, realme: 1 };
     const BTA = 1.5, BD = 0.72, BID15 = Object.keys(LV.brandParts).filter((k) => BR.indexOf(k) >= 0).sort((a, b) => LV.brandParts[b] - LV.brandParts[a]).slice(0, 15), BN15 = Math.max(BID15.length, 1), BWL = 1.8, BSL = 1.3, BTOT = BTA + BN15 * BD + BWL + BSL;
-    const brandBg = (id, t) => { const c = BCOL[id] || Y, light = !!LIGHTB[id], g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, shadeC(c, 0.16)); g.addColorStop(1, shadeC(c, -0.28)); x.fillStyle = g; x.fillRect(0, 0, W, H); halftone(W * 1.02, H * 1.02, W * 1.1, light ? '#26282B' : '#000000', 0.2); halftone(-W * 0.02, -H * 0.02, W * 0.8, '#FFFFFF', 0.14); vignette(0.22); };
-    const brandOne = (j, ll, t) => { const id = BID15[j], prev = j ? BID15[j - 1] : null, light = !!LIGHTB[id], fg = light ? G : '#FFFFFF', bi = BR.indexOf(id), nm = ((LV.brandNames[id] || id) + '').toUpperCase(), cx = W / 2, kind = j % 5, e = eo5(K(ll, 0, 0.28));
+    const glowC = (id) => { const c = BCOL[id] || Y; return id === 'apple' ? '#8A8D93' : id === 'samsung' ? '#3F57E0' : c; };
+    const brandBg = (id, t) => { bgDark(t); const c = glowC(id), pul = 0.5 + 0.5 * Math.sin(t * 1.6); [[0.14, 0.26, 40, 0.24], [0.9, 0.78, 50, 0.2], [0.78, 0.1, 22, 0.14]].forEach(([fx, fy, r, a], i) => { const R = r * u * (1 + 0.06 * Math.sin(t * 1.3 + i * 2)), g = x.createRadialGradient(W * fx, H * fy, 0, W * fx, H * fy, R); g.addColorStop(0, shadeC(c, 0).replace('rgb', 'rgba').replace(')', ',' + (a * (0.8 + 0.2 * pul)) + ')')); g.addColorStop(1, shadeC(c, 0).replace('rgb', 'rgba').replace(')', ',0)')); x.fillStyle = g; x.fillRect(0, 0, W, H); }); };
+    const brandOne = (j, ll, t) => { const id = BID15[j], prev = j ? BID15[j - 1] : null, light = false, fg = '#FFFFFF', bi = BR.indexOf(id), nm = ((LV.brandNames[id] || id) + '').toUpperCase(), cx = W / 2, kind = j % 5, e = eo5(K(ll, 0, 0.28));
       if (prev) brandBg(prev, t); else BGF.g(t);
       x.save(); x.beginPath(); if (kind === 0) x.rect(0, 0, W * e, H); else if (kind === 1) x.rect(W * (1 - e), 0, W * e, H); else if (kind === 2) x.arc(cx, H * 0.38, e * Math.hypot(W, H) * 0.7, 0, 6.2832); else if (kind === 3) x.rect(0, H * (1 - e), W, H * e); else x.rect(0, H * 0.5 * (1 - e), W, H * e); x.clip();
       brandBg(id, t);
@@ -481,11 +482,8 @@
       const lk = back(K(ll, 0.1, 0.3)), im = light ? brands[bi] : tinted(bi);
       if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height; let iw = 78 * u, ih = iw * nh / nw; if (ih > 34 * u) { ih = 34 * u; iw = ih * nw / nh; } iw *= lk; ih *= lk; x.globalAlpha = Math.min(1, lk * 2); x.drawImage(im, cx - iw / 2, H * 0.37 - ih / 2, iw, ih); x.globalAlpha = 1; }
       const ck = K(ll, 0.2, 0.36), pa = LV.brandParts[id] || 0, mo = (LV.brandModels && LV.brandModels[id]) || 0, two = mo > 0, big = SZ.num * 1.55;
-      [[pa, 'PARTS'], [mo, 'MODELS']].slice(0, two ? 2 : 1).forEach(([v, lab], q) => { const px = two ? (q ? 1 : -1) * W * 0.23 : 0; sg(counter(v, ck), big, fg, W / 2 + px, H * 0.64, 'center', 800); mono(T(lab), SZ.lab * 1.05, fg, W / 2 + px, H * 0.64 + big * 0.75, 'center', 0.22); });
-      const maxP = Math.max(1, ...BID15.map((q) => LV.brandParts[q] || 0)), bw = W - 24 * u, bx = 12 * u, by = H * 0.82; x.fillStyle = 'rgba(' + (light ? '38,40,43' : '255,255,255') + ',.28)'; rr(x, bx, by, bw, 1.8 * u, 0.9 * u); x.fill(); x.fillStyle = fg; rr(x, bx, by, Math.max(1.8 * u, bw * pa / maxP * eo5(K(ll, 0.25, 0.4))), 1.8 * u, 0.9 * u); x.fill();
-      for (let q = 0; q < BN15; q++) { x.fillStyle = q === j ? fg : 'rgba(' + (light ? '38,40,43' : '255,255,255') + ',.3)'; x.fillRect(W / 2 - (BN15 * 3.2 * u) / 2 + q * 3.2 * u, H * 0.9, 2.2 * u, 2.2 * u); }
-      // pom-pam: a soft burst on impact
-      const bk = K(ll, 0.12, 0.6); if (bk > 0 && bk < 1) { x.save(); x.globalAlpha = (1 - bk) * 0.28; x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(cx, H * 0.37, bk * 52 * u, 0, 6.2832); x.fill(); x.restore(); for (let q = 0; q < 18; q++) { const an = q / 18 * 6.2832 + hash(q + j) * 0.5, d = (14 + hash(q * 3 + j) * 36) * u * eo3(bk), sz2 = (0.9 + hash(q + 7) * 1.7) * u; x.save(); x.globalAlpha = 1 - bk; x.fillStyle = q % 3 === 0 ? Y : fg; x.translate(cx + Math.cos(an) * d, H * 0.37 + Math.sin(an) * d); x.rotate(an + bk * 4); x.fillRect(-sz2 / 2, -sz2 / 2, sz2, sz2); x.restore(); } }
+      [[pa, 'PARTS'], [mo, 'MODELS']].slice(0, two ? 2 : 1).forEach(([v, lab], q) => { const px = two ? (q ? 1 : -1) * W * 0.23 : 0; sg(counter(v, ck), big, fg, W / 2 + px, H * 0.7, 'center', 800); mono(T(lab), SZ.lab * 1.05, fg, W / 2 + px, H * 0.7 + big * 0.75, 'center', 0.22); });
+      { const lc = shadeC(glowC(id), id === 'samsung' || id === 'oppo' || id === 'apple' ? 0.35 : 0.1), lw = 64 * u * eo5(K(ll, 0.12, 0.45)); x.fillStyle = lc; rr(x, cx - lw / 2, H * 0.575, lw, 1.1 * u, 0.55 * u); x.fill(); }
       x.restore(); };
     const brandScene = { d: BTOT, f: (l, t) => {
       const cx = W / 2;
@@ -493,9 +491,9 @@
       else if (l < BTA + BN15 * BD) { const q = l - BTA, j = Math.min(BN15 - 1, Math.floor(q / BD)); brandOne(j, q - j * BD, t); }
       else if (l < BTA + BN15 * BD + BWL) { const w = l - BTA - BN15 * BD; BGF.g(t);
         const ids = BID15, N = Math.max(ids.length, 1), cols = 3, rows = Math.ceil(N / cols), gap = 2.2 * u, tw = (W - gap * (cols + 1)) / cols, th = Math.min(26 * u, (H - gap * (rows + 1)) / rows), gy0 = (H - (rows * th + (rows - 1) * gap)) / 2;
-        ids.forEach((id, i) => { const c = i % cols, r = Math.floor(i / cols), e = back(K(w, i * 0.06, 0.35)); if (e <= 0) return; const X = gap + c * (tw + gap), Yy = gy0 + r * (th + gap), bi = BR.indexOf(id), light = !!LIGHTB[id], col = BCOL[id] || Y, fg = light ? G : '#FFFFFF';
-          x.save(); x.translate(X + tw / 2, Yy + th / 2); x.scale(e, e); x.globalAlpha = Math.min(1, e * 3); x.fillStyle = col; rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.fill(); const gg = x.createLinearGradient(-tw / 2, -th / 2, tw / 2, th / 2); gg.addColorStop(0, 'rgba(255,255,255,.25)'); gg.addColorStop(0.5, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(0,0,0,.25)'); x.fillStyle = gg; rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.fill();
-          const im = light ? brands[bi] : tinted(bi); if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height; let iw = tw * 0.62, ih = iw * nh / nw; if (ih > th * 0.34) { ih = th * 0.34; iw = ih * nw / nh; } x.drawImage(im, -iw / 2, -th / 2 + th * 0.16, iw, ih); }
+        ids.forEach((id, i) => { const c = i % cols, r = Math.floor(i / cols), e = back(K(w, i * 0.06, 0.35)); if (e <= 0) return; const X = gap + c * (tw + gap), Yy = gy0 + r * (th + gap), bi = BR.indexOf(id), light = false, col = BCOL[id] || Y, fg = '#FFFFFF';
+          x.save(); x.translate(X + tw / 2, Yy + th / 2); x.scale(e, e); x.globalAlpha = Math.min(1, e * 3); x.fillStyle = 'rgba(255,255,255,.08)'; rr(x, -tw / 2, -th / 2, tw, th, 1.6 * u); x.fill(); x.fillStyle = shadeC(glowC(id), 0.15); rr(x, -tw * 0.3, th / 2 - 1.8 * u, tw * 0.6, 0.8 * u, 0.4 * u); x.fill();
+          const im = tinted(bi); if (im && (im.width || im.naturalWidth)) { const nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height; let iw = tw * 0.62, ih = iw * nh / nw; if (ih > th * 0.34) { ih = th * 0.34; iw = ih * nw / nh; } x.drawImage(im, -iw / 2, -th / 2 + th * 0.16, iw, ih); }
           sg(counter(LV.brandParts[id] || 0, K(w, i * 0.06 + 0.2, 0.5)), SZ.num * 0.82, fg, 0, th * 0.1, 'center', 800); mono(T('PARTS'), SZ.lab * 0.85, fg, 0, th * 0.32, 'center', 0.18); x.restore(); }); }
       else { const w = l - BTA - BN15 * BD - BWL; flood(w, 0, 'g', 'y', 1); const k = back(K(w, 0.25, 0.4));
         x.save(); x.translate(cx, H * 0.5); x.scale(lerp(0.6, 1, k), lerp(0.6, 1, k)); x.globalAlpha = Math.min(1, k * 2);
@@ -515,12 +513,10 @@
         if (kk === 0) x.translate(0, -(1 - e) * H * 0.6); else if (kk === 1) x.translate((1 - e) * W, 0); else if (kk === 2) { const s = lerp(0.2, 1, e); x.scale(s, s); x.rotate((1 - e) * 1.2); } else if (kk === 3) x.translate(-(1 - e) * W, 0); else x.translate(0, (1 - e) * H * 0.6);
         const s0 = fit(T(nm), 8.5 * u, 70 * u, 700) * 1; const tf = Math.min(8.6 * u, s0); const [tw, th] = tag3(T(nm), kind, bg, fg, tf, Math.min(1, e * 2)); x.restore();
         // pom-pom: a burst of rings and confetti at the landing
-        if (ll > 0.15 && ll < 0.85) { const q2 = K(ll, 0.15, 0.7); x.save(); x.strokeStyle = bk === 'g' ? Y : G; x.globalAlpha = 1 - q2; x.lineWidth = 0.8 * u; rr(x, cx - tw / 2 - q2 * 14 * u, cy - th / 2 - q2 * 9 * u, tw + q2 * 28 * u, th + q2 * 18 * u, (th + q2 * 18 * u) / 2); x.stroke(); x.restore(); for (let q = 0; q < 16; q++) { const a = hash(q + j * 5) * 6.283, d0 = (10 + hash(q * 3 + j) * 34) * u * eo3(q2); x.save(); x.globalAlpha = 1 - q2; x.translate(cx + Math.cos(a) * d0 * 1.3, cy + Math.sin(a) * d0 * 0.7); x.rotate(a + q2 * 4); x.fillStyle = q % 3 === 0 ? Y : q % 3 === 1 ? (bk === 'g' ? '#FFFFFF' : G) : (kind === 'grad' ? '#A78BFA' : Y); x.fillRect(-0.6 * u, -1.2 * u, 1.2 * u, 2.4 * u); x.restore(); } }
+        if (ll > 0.15 && ll < 0.85) { const q2 = K(ll, 0.15, 0.7); x.save(); x.strokeStyle = bk === 'g' ? Y : G; x.globalAlpha = 1 - q2; x.lineWidth = 0.8 * u; rr(x, cx - tw / 2 - q2 * 14 * u, cy - th / 2 - q2 * 9 * u, tw + q2 * 28 * u, th + q2 * 18 * u, (th + q2 * 18 * u) / 2); x.stroke(); x.restore(); }
         // real price, maker, live stock
         const pk2 = K(ll, 0.3, 0.45), price = LV.price(code); if (pk2 > 0) { x.save(); x.translate(cx, H * 0.6); x.scale(back(pk2), back(pk2)); sg('AED ' + counter(price || 0, K(ll, 0.3, 0.5)), SZ.num * 1.5, INK[bk], 0, 0, 'center', 800); x.restore(); }
         const ck = K(ll, 0.45, 0.35); if (ck > 0) { const row = [[T(mk), 'MAKER'], [counter(LV.gradeParts[code] || 0, K(ll, 0.45, 0.5)), 'PARTS']]; row.forEach(([v, lab], q) => { x.save(); x.globalAlpha = Math.min(1, ck * 2); x.translate(W / 2 + (q ? 1 : -1) * 22 * u, H * 0.74 + (1 - eo3(ck)) * 6 * u); const wv = Math.max(34 * u, 12 * u); x.fillStyle = bk === 'g' ? 'rgba(255,255,255,.1)' : bk === 'y' ? 'rgba(38,40,43,.9)' : G; rr(x, -wv / 2, -6.5 * u, wv, 13 * u, 2 * u); x.fill(); x.strokeStyle = Y; x.lineWidth = 0.35 * u; x.stroke(); sg(v, fit(v, 4.6 * u, wv - 5 * u, 800), bk === 'y' ? '#FFFFFF' : Y, 0, -1.4 * u, 'center', 800); mono(lab === 'MAKER' ? T('MAKER') : T(lab), SZ.lab * 0.85, 'rgba(255,255,255,.8)', 0, 3.6 * u, 'center', 0.2); x.restore(); }); }
-        // a bar scaled to the price, the whole ladder in one line
-        const bwid = 76 * u, bx = (W - bwid) / 2, by = H * 0.87; x.fillStyle = bk === 'g' ? 'rgba(255,255,255,.18)' : 'rgba(38,40,43,.2)'; rr(x, bx, by, bwid, 2.2 * u, 1.1 * u); x.fill(); x.fillStyle = bk === 'g' ? Y : G; rr(x, bx, by, Math.max(2.2 * u, bwid * ((price || 0) / (LV.price('OR') || 575)) * eo5(K(ll, 0.35, 0.5))), 2.2 * u, 1.1 * u); x.fill();
       } else {
         // the ladder: all five tags with price, maker and stock; rows pop in, a highlight sweeps down
         const w = l - GLAD; flood(w, 0, 'g', 'y', 1); title(l, 'Pick the quality you need.', 'y', 0.0);
@@ -550,9 +546,9 @@
       // the smooth graphite fade that carries the title
       const fg = x.createLinearGradient(0, H * 0.5, 0, H); fg.addColorStop(0, 'rgba(32,34,37,0)'); fg.addColorStop(0.45, 'rgba(32,34,37,.82)'); fg.addColorStop(1, 'rgba(26,27,30,.98)'); x.fillStyle = fg; x.fillRect(0, H * 0.5, W, H * 0.5);
       const e1 = eo5(K(el, 0.25, 0.45)), e2 = eo5(K(el, 0.4, 0.45)), out = 1 - K(el, dur - 0.25, 0.25), txt = T(head), fs = fit(txt, SZ.sub * 1.8, W - 14 * u, 800);
-      x.save(); x.globalAlpha = e1 * out; x.translate(0, (1 - e1) * 3 * u); sg(opt.step, SZ.num * 1.2, Y, X0, H * 0.815, al, 800); mono(T(eyebrow), SZ.lab, '#FFFFFF', rtl ? X0 - 15 * u : X0 + 15 * u, H * 0.815, al, 0.22); x.restore();
-      x.save(); x.globalAlpha = e2 * out; x.translate(0, (1 - e2) * 4 * u); sg(txt, fs, '#FFFFFF', X0, H * 0.885, al, 800); x.restore();
-      if (opt.chips && opt.chips[0]) { x.save(); x.globalAlpha = eo5(K(el, 0.7, 0.4)) * out; mono(opt.chips[0][0], SZ.lab, Y, X0, H * 0.94, al, 0.2); x.restore(); }
+      x.save(); x.globalAlpha = e1 * out; x.translate(0, (1 - e1) * 3 * u); sg(opt.step, SZ.num * 1.05, Y, X0, H * 0.765, al, 800); mono(T(eyebrow), SZ.lab * 1.15, '#FFFFFF', rtl ? X0 - 14 * u : X0 + 14 * u, H * 0.765, al, 0.22); x.restore();
+      x.save(); x.globalAlpha = e2 * out; x.translate(0, (1 - e2) * 4 * u); sg(txt, fs, '#FFFFFF', X0, H * 0.862, al, 800); x.restore();
+      if (opt.chips && opt.chips[0]) { x.save(); x.globalAlpha = eo5(K(el, 0.7, 0.4)) * out; mono(opt.chips[0][0], SZ.lab * 1.15, Y, X0, H * 0.945, al, 0.2); x.restore(); }
     } });
     // ================= SAMSOOM: a small, steady Samsoom above a real chat; customers write in their own language, he answers in it
     const CHAT = [['¿Tienes pantalla A54?', 'Sí, en stock ✓'], ['شاشة A54 متوفرة؟', 'نعم، متوفرة ✓'], ['Écran iPhone 15 ?', 'Oui, en stock ✓'], ['A54 की स्क्रीन?', 'हाँ, उपलब्ध ✓'], ['有 iPhone 屏幕吗？', '有货 ✓'], ['Akku fürs P30?', 'Ja, auf Lager ✓']];
