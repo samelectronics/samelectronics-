@@ -1280,3 +1280,9 @@ html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); colo
 
 #top .hero-board-pads { opacity: .8; }
 #top .hero-board-pads[fill="#f7c032"] { filter: drop-shadow(0 0 2px #f7c03280); }
+
+/* H1 · language globe: standard globe, rests still, meridian sweeps once on hover/open */
+.se-lm-globe .gl-mer { transform-box: fill-box; transform-origin: center; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.se-lm-btn:hover .se-lm-globe .gl-mer, .se-lm.open .se-lm-globe .gl-mer { transform: scaleX(.35); }
+.se-lm-btn:hover .se-lm-globe, .se-lm.open .se-lm-globe { color: #F7C032; }
+.se-lm-globe > path:first-of-type, .se-lm-btn:hover .se-lm-globe > path:first-of-type, .se-lm.open .se-lm-globe > path:first-of-type { transform: none !important; }

@@ -26,10 +26,11 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
   return (
     <span ref={box} className={'se-lm' + (up ? ' up' : '') + (dark ? ' dark' : '') + (open ? ' open' : '')} data-no-i18n="">
       <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label="Language" onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
-        <svg className="se-lm-ic se-lm-ic8" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" stroke="#f7c032" />
-          <path d="M3.3 14.8c4.5 2.8 12.9 2.8 17.4 0M12 17v4.7" opacity=".55" />
-          <path d="m5.4 12.6 1.7-4.1 1.7 4.1m-2.8-1.4h2.2M12.9 8.6q-2.5-.8-2.1 1.4l1.5.6q-2.9.4-1.5 2.4m3.9-3.6h4.2m-2.1-1.3v5.3m-2.1-2.2h4.2" strokeWidth="1.25" />
+        <svg className="se-lm-ic se-lm-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.6" stroke="#f7c032" />
+          <path d="M2.6 12h18.8" />
+          <path className="gl-lat" d="M4.3 7.1q7.7 2.8 15.4 0M4.3 16.9q7.7-2.8 15.4 0" opacity=".6" />
+          <ellipse className="gl-mer" cx="12" cy="12" rx="4.4" ry="9.6" />
         </svg>
         <b lang={cur}>{CODE[cur]}</b>
         <svg className="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
