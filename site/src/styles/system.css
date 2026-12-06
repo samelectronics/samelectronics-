@@ -2067,3 +2067,9 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
 .se-led[data-s="online"] { --c: #5FD49A; }
 .se-led[data-s="attn"] { --c: #E5484D; }
 .se-led:is([data-s="idle"])::after { animation-duration: 5s; opacity: .5; }
+/* H2 · the press effect: no bounce. A thin yellow ring leaves the button and fades, the button itself only settles by a pixel */
+@keyframes sePressRing { 0% { box-shadow: 0 0 0 0 rgba(247,192,50,.9); } 100% { box-shadow: 0 0 0 10px rgba(247,192,50,0); } }
+:is(a, button):is([class*="-btn"], [class*=" btn"], .sp-btn, .sn2-b, .lpv-btn, .st-btn, .wf-btn, .vs-btn, .wo-btn, .wo-shop, .ck-a, .ck-sw-b, .dt, .scp-5861bbd1, .scp-90837cfd, .se-cta, .h4-btn):not(:disabled):not([aria-disabled="true"]):active { translate: 0 0; animation: sePressRing .42s ease-out; }
+@media (prefers-reduced-motion: reduce) { :is(a, button):active { animation: none !important; } }
+/* H2 · side ads at rest: a soft all-round shadow instead of the hard straight line under the tile */
+.sxp-tile { box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 12px 30px -14px rgba(38,40,43,.38) !important; }

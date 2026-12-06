@@ -15,6 +15,8 @@ export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number
 const SPEED = 230;        // px per second, the same for every pulse
 const TAIL = 120;         // px, the same for every pulse
 const DRAW = 520;         // px per second while a trace extends on entry
+const TARGET = 2.3;       // hero scheduler: average pulses alive per side
+const OVERLAP = 3.0;      // hero gutters: the next pulse starts when the previous one is ~40% along, so 2-3 are alive per side (4-6 on the hero), never on the same trace
 const REST = 1.8;         // seconds of calm between two rounds in a gutter
 
 const LOOK: Record<EnergyTone, { trace: string; core: string; glow: string; padFill: string; padStroke: string; node: string }> = {
@@ -56,9 +58,13 @@ class Gutter {
     let t = 0;
     this.trs.forEach((tr, i) => {
       this.start.push(t);
-      t += s.serial ? (tr.len + TAIL) / speed : (i < this.trs.length - 1 ? 0.55 : 1) * (tr.len + TAIL * 0.6) / SPEED + 0.25;
+      t += s.serial ? (tr.len + TAIL) / speed / (s.bare ? OVERLAP : 1) : (i < this.trs.length - 1 ? 0.55 : 1) * (tr.len + TAIL * 0.6) / SPEED + 0.25;
     });
     const end = Math.max(...this.trs.map((tr, i) => this.start[i] + (tr.len + TAIL) / speed)); this.cycle = end + (s.bare ? .25 : REST);
+    if (s.bare && s.serial) { // hero scheduler: starts evenly spaced round one cycle, so a steady 2-3 pulses are alive per side (4-6 on the hero) and never two on one trace
+      const dur = this.trs.map((tr) => (tr.len + TAIL) / speed), tot = dur.reduce((a, b) => a + b, 0), n = this.trs.length;
+      this.cycle = Math.max(tot / TARGET, Math.max(...dur) * 1.05); this.start = this.trs.map((_, i) => (i * this.cycle) / n);
+    }
     this.phase = ((s.seed * 2.713) % 1) * this.cycle; this.drawTotal = this.trs.reduce((a, tr) => a + tr.len, 0);
     this.cv.setAttribute('aria-hidden', 'true'); this.cv.style.cssText = `position:absolute;top:0;${s.side > 0 ? 'left' : 'right'}:0;width:${s.W}px;height:${Math.round(s.H)}px;pointer-events:none;z-index:0`;
     this.cv.width = Math.round(s.W * this.dpr); this.cv.height = Math.round(s.H * this.dpr); this.x = this.cv.getContext('2d')!; this.x.scale(this.dpr, this.dpr);
@@ -77,6 +83,8 @@ class Gutter {
       if (!ok) return; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); ctx.stroke(); });
     ctx.fillStyle = L.node; this.s.joints.forEach(([jx, jy]) => { ctx.beginPath(); ctx.arc(jx, jy, 3, 0, 7); ctx.fill(); });
   }
+  wrap(d: number) { return this.s.bare && this.s.serial ? ((d % this.cycle) + this.cycle) % this.cycle : d; }
+  alive(now: number) { const c = (now - this.t0 + this.phase) % this.cycle, sp = this.s.bare ? SPEED * 1.3 : SPEED; return this.t0 < 0 ? 0 : this.trs.filter((tr, i) => { const h = this.wrap(c - this.start[i]) * sp; return h >= 0 && h <= tr.len + TAIL; }).length; }
   frame(now: number, still: boolean) {
     const x = this.x, L = LOOK[this.s.tone], bare = this.s.bare;
     const pulseCore = bare ? (this.s.tone === 'dark' ? '247,205,64' : '52,54,57') : L.core;
@@ -97,7 +105,7 @@ class Gutter {
     if (still) { if (this.s.clip) x.restore(); return; }
     const c = (el + this.phase) % this.cycle; x.lineCap = 'round';
     this.trs.forEach((tr, i) => {
-      const head = (c - this.start[i]) * (bare ? SPEED * 1.3 : SPEED); if (head < 0 || head > tr.len + TAIL) return;
+      const head = this.wrap(c - this.start[i]) * (bare ? SPEED * 1.3 : SPEED); if (head < 0 || head > tr.len + TAIL) return;
       const h = Math.min(head, tr.len);
       // comet: a soft wide copy and a thin hot core, both tapering to nothing along the tail
       for (let k = 0; k < 22; k++) {
@@ -115,7 +123,7 @@ class Gutter {
         x.fillStyle = g;
         x.fillRect(hx - radius, hy - radius, radius * 2, radius * 2);
       } else { // the pulse has arrived: light the endpoint briefly
-        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.5)); if (k < 1) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], 16); g.addColorStop(0, `rgba(${pulseCore},${((bare ? 0.42 : 0.8) * (1 - k)).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`); x.fillStyle = g; x.fillRect(p[0] - 16, p[1] - 16, 32, 32); } }
+        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.5)); if (k < 1) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], 16); g.addColorStop(0, `rgba(${pulseCore},${((bare ? 0.7 : 0.8) * (1 - k)).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`); x.fillStyle = g; x.fillRect(p[0] - 16, p[1] - 16, 32, 32); } }
     });
     if (this.s.clip) x.restore();
   }
@@ -129,6 +137,7 @@ function loop(t: number) {
   let any = false; live.forEach((g) => { if (g.vis) { any = true; g.frame(t / 1000, reduce()); } });
   if (!any && live.size === 0) { cancelAnimationFrame(raf); raf = 0; }
 }
+if (typeof window !== 'undefined') (window as unknown as { __sePulses?: () => number }).__sePulses = () => { let n = 0; live.forEach((g) => { if (g.vis && g.s.bare) n += g.alive(performance.now() / 1000); }); return n; };
 export function registerGutter(s: GutterSpec) {
   if (typeof window === 'undefined') return () => {};
   const g = new Gutter(s); s.host.prepend(g.cv); byEl.set(g.cv, g); live.add(g);

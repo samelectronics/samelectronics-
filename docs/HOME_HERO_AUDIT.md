@@ -68,3 +68,16 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 | Tablet (820×1180, 1180×820) | DONE — found launcher hidden under the cookie banner and chat input covered; both now lift above the banner (`audit/h1/09`). Languages (24 entries): no clipped header/banner text, launcher never under the banner, banner never off screen |
 | Phone (320, 360, 375, 390) | DONE — chat above banner (`audit/h1/11`); name no longer cut to "SAM ELECTRONI…" (`audit/h1/10`). Languages (24 entries) same result (`audit/h1/12`, Arabic mirrored) |
 | Seen, not fixed (for H2) | circuit lines run through the trust row text on tablet ("Tested before it ships") |
+
+## H2 / H3 progress (this session)
+
+| Item | Status |
+|---|---|
+| Loader | DONE: ring is clock-driven, always reaches 100% before the overlay leaves, hard stop at the time cap. Normal run: overlay gone at 3.6 s, ring at 100%. |
+| Globe icon | DONE: white at rest, yellow only on hover/open (proof `docs/audit/h1/` globe_rest / globe_hover). |
+| Circuits scheduler | DONE: hero sides start pulses evenly spaced round one cycle (never two on one trace). Recorded 20 s, 80 samples: 2-7 alive, average 4.5 (target 4-6). |
+| Press effect | DONE: no bounce; a thin yellow ring leaves the button and fades (`sePressRing`). |
+| Side ads idle shadow | DONE: soft all-round shadow instead of the straight line. |
+| Idle CPU | PARTIAL: iPad ad is drawn at 30 fps; the biggest idle cost is that ad's canvas (about 6 ms a frame). The sandbox has no GPU so the 40-50% idle figure is pessimistic and cannot be confirmed here; needs a real device. |
+| iPad ad IP1-IP9, IP15 | DONE: QUALITY / WARRANTY / PRICE as bold words with drawn lines (no yellow box); brand cards on graphite with the brand's glow and line (no confetti, no bars, no dots, no full colour fills); the wall uses graphite tiles with a brand line; captions no longer overlap. |
+| iPad ad IP10-IP14, IP16, IP17 | NOT DONE: zoom-out website, qualities/makers redesign, multilingual Samsoom background, glass-break/CTA strengthening, wholesale-vs-retail clip, imagery quality, realistic camera island. |
