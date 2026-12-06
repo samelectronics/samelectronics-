@@ -47,3 +47,16 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 1. Do you approve this batch order (H1 → H2 → H3)?
 2. Dot rules in suggestion 3: are yellow/grey/green/red right for you?
 3. The model zips are in `reference/brand-models/` (18 files). I'll use them when we reach Shop/Brands; Redmi/POCO are not confirmed inside the Xiaomi zip.
+
+## 5. H1 progress (6 Dec 2026, laptop 1440px only)
+| Item | Status |
+|---|---|
+| Language icon | DONE — standard globe, still at rest, meridian sweep on hover (`audit/h1/01`) |
+| Top-right button family | CHECKED — already one family: 34px, 10px radius; only the menu button is outlined (owner approved) — no change needed |
+| Status light | DONE — states new/idle/online/attn added to `.se-led`; launcher stays green (online). Nothing drives new/idle/attn yet (no unread signal) |
+| Samsoom in frames | PARTIAL — launcher, language coins, chat bubbles OK; chat header avatar enlarged. Automatic clearance script NOT written yet |
+| Cookie banner vs chat/launcher | DONE for ≥1100px (`audit/h1/02`); 760–1100px goes in the tablet pass |
+| Contact popup | DONE — #25D366 / #07C160 with graphite text, softer fade (`audit/h1/03`, `04`) |
+| (i) info popup | CHECKED OK (`audit/h1/05`) |
+| VPN popup, square focus frame, Find-my-part, sound latency, performance trace | NOT tested yet |
+| 23 languages, tablet, phone | NOT done yet |
