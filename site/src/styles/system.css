@@ -2073,3 +2073,20 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
 @media (prefers-reduced-motion: reduce) { :is(a, button):active { animation: none !important; } }
 /* H2 · side ads at rest: a soft all-round shadow instead of the hard straight line under the tile */
 .sxp-tile { box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 12px 30px -14px rgba(38,40,43,.38) !important; }
+/* H2 · connection badge: a small round badge on the right of Samsoom's circular frame (outside it), icon playing on repeat; no text, no card */
+.se-nb { position: absolute; top: -9px; inset-inline-start: 38px; width: 24px; height: 24px; border-radius: 50%; display: none; align-items: center; justify-content: center; background: #26282B; color: #F7C032; box-shadow: 0 0 0 2px #F7C032, 0 4px 10px rgba(0,0,0,.35); pointer-events: none; z-index: 2; }
+html[data-se-net] .se-nb { display: inline-flex; animation: seNetIn .3s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes seNetIn { from { transform: scale(.4); opacity: 0; } }
+.se-nb .nx { display: none; }
+html[data-se-net="off"] .se-nb { color: #FF6B6B; box-shadow: 0 0 0 2px #E5484D, 0 4px 10px rgba(0,0,0,.35); animation: seNetIn .3s both, seNetBlink 1.6s ease-in-out .3s infinite; }
+html[data-se-net="off"] .se-nb .nx { display: inline; }
+html[data-se-net="off"] .se-nb .n1, html[data-se-net="off"] .se-nb .n2, html[data-se-net="off"] .se-nb .n3 { opacity: .45; }
+@keyframes seNetBlink { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+html[data-se-net="slow"] .se-nb .n1, html[data-se-net="slow"] .se-nb .n2, html[data-se-net="slow"] .se-nb .n3, html[data-se-net="back"] .se-nb .n1, html[data-se-net="back"] .se-nb .n2, html[data-se-net="back"] .se-nb .n3 { opacity: 0; animation: seNetBar 1.4s ease-in-out infinite; }
+html[data-se-net] .se-nb .n2 { animation-delay: .25s !important; } html[data-se-net] .se-nb .n3 { animation-delay: .5s !important; }
+@keyframes seNetBar { 0%, 15% { opacity: 0; } 35%, 75% { opacity: 1; } 100% { opacity: 0; } }
+html[data-se-net="back"] .se-nb { color: #4ADE80; box-shadow: 0 0 0 2px #22C55E, 0 4px 10px rgba(0,0,0,.35); }
+html[data-se-net="back"] .se-nb .n1, html[data-se-net="back"] .se-nb .n2, html[data-se-net="back"] .se-nb .n3 { animation: seNetFill .5s ease-out both; }
+@keyframes seNetFill { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html[data-se-net] .se-nb, html[data-se-net] .se-nb * { animation: none !important; } html[data-se-net] .se-nb path { opacity: 1 !important; } }
+html[data-se-net] .se-launcher-led { display: none !important; }
