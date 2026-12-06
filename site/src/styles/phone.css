@@ -399,3 +399,11 @@
 
 /* the two Google review buttons stack on a phone instead of running off the card (owner: nothing may leave its frame) */
 @media (max-width: 640px) { .rv-g-acts { flex-wrap: wrap; } .rv-g-acts > * { flex: 1 1 100%; min-width: 0; } }
+
+/* H1 · very small phones (≤380px): the name must never be cut to "SAM ELECTRONI…" */
+@media (max-width: 380px) {
+  html body header .se-nav-name > span:first-child { font-size: 11.5px !important; letter-spacing: .02em !important; text-overflow: clip !important; }
+}
+@media (max-width: 340px) {
+  html body header .se-nav-name > span:first-child { font-size: 9.5px !important; letter-spacing: 0 !important; }
+}
