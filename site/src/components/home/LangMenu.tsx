@@ -27,7 +27,7 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
     <span ref={box} className={'se-lm' + (up ? ' up' : '') + (dark ? ' dark' : '') + (open ? ' open' : '')} data-no-i18n="">
       <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label="Language" onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
         <svg className="se-lm-ic se-lm-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.6" stroke="#f7c032" />
+          <circle cx="12" cy="12" r="9.6" />
           <path d="M2.6 12h18.8" />
           <path className="gl-lat" d="M4.3 7.1q7.7 2.8 15.4 0M4.3 16.9q7.7-2.8 15.4 0" opacity=".6" />
           <ellipse className="gl-mer" cx="12" cy="12" rx="4.4" ry="9.6" />

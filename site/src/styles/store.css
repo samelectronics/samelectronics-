@@ -516,3 +516,10 @@ html[data-theme="dark"] .cx2-b.go { border-color: var(--contact-line); }
 .cx2.wa .cx2-acts .cx2-b.go .ct-ic, .cx2.wc .cx2-acts .cx2-b.go .ct-ic { color: #26282b; }
 .cx2-sys { height: 160px; }
 .cx2-pv { padding-block-end: 22px; mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
+
+/* H1 · the auto-added message box: slim custom scrollbar (no native bar) */
+.cx2-pv { scrollbar-width: thin; scrollbar-color: rgba(38,40,43,.28) transparent; }
+.cx2-pv::-webkit-scrollbar { width: 4px; }
+.cx2-pv::-webkit-scrollbar-track { background: transparent; }
+.cx2-pv::-webkit-scrollbar-thumb { background: rgba(38,40,43,.28); border-radius: 4px; }
+.cx2-pv::-webkit-scrollbar-thumb:hover { background: #F7C032; }
