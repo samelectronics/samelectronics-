@@ -33,7 +33,7 @@ export default function WorldwidePage() {
       </PageHero>
 
       <section className="sp-sec w ww2-strip"><div className="sp-wrap ww-stats wf2-stats ww2-stats" data-rise>
-        <span><b><CountUp to={C.length || 28} /></b><small>{T('countries')}</small></span>
+        <span><b><CountUp to={C.filter((c) => c.name !== 'UAE').length || 28} /></b><small>{T('countries')}</small></span>
         <span><b>{T('Weekly')}</b><small>{T('departures')}</small></span>
         <span><b>{T('Door to door')}</b><small>{T('tracked and insured')}</small></span>
         <span><b>{T('Your shipper')}</b><small>{T('welcome too')}</small></span>

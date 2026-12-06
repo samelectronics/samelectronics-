@@ -127,7 +127,7 @@ export default function CartPage() {
                   {fixed(p) ? <span className="cart-pr"><b>{aed(unit(p) * l.qty, false)}</b><small>{aed(unit(p), false)} {T('each')}{trade ? ' · ' + T('trade') : ''}</small></span> : <span className="cart-pr cart-tbc"><b>{p.stock_qty <= 0 ? T('Requested: we check stock on WhatsApp') : T('Price confirmed on WhatsApp')}</b>{hint(p) ? <small>{hint(p)}</small> : null}</span>}
                 </div>
               ))}
-              <span className="sp-sample">{T('All prices are samples until the owner’s prices are in.')}</span>
+              <span className="sp-sample">{T('Nothing is charged now. Our team confirms stock and the final price with you first.')}</span>
             </div>
           ) : (
             <div className="sp-card sp-empty ck-empty" data-rise><span className="ck-empty-sam"><LiveSam fit size={150} mood="idle" play="wave" /></span><b className="sp-h3">{T('Nothing here yet')}</b><span>{T('Find your part in seconds and it will wait here.')}</span><span className="sp-acts" style={{ justifyContent: 'center' }}><a className="sp-btn" href="/shop">{T('Go to the shop')}</a><button type="button" className="sp-btn ghost" onClick={() => window.dispatchEvent(new CustomEvent('se:fmp', { detail: {} }))}>Find My Part</button></span></div>
@@ -186,7 +186,7 @@ export default function CartPage() {
               {toConfirm ? <span className="cart-plus">+ {toConfirm} {toConfirm === 1 ? T('item to confirm') : T('items to confirm')}</span> : null}
             </div>}
             {del === 'uae' && sub < FREE && sub > 0 ? <div className="cart-free"><small>{T('Add')} {aed(FREE - sub, false)} {T('more for free UAE delivery')}</small><i><em style={{ width: Math.min(100, (sub / FREE) * 100) + '%' }} /></i></div> : null}
-            <span className="sp-sample" style={{ color: '#9DA1A6' }}>{T('Sample prices · TRN shown on the invoice')}</span>
+            <span className="sp-sample" style={{ color: '#9DA1A6' }}>{T('TRN shown on the invoice')}</span>
           </div>
           <ul className="cart-trust" data-rise>
             <li><b>{T('Tested before it ships')}</b><span>{T('Every part, on our bench')}</span></li>

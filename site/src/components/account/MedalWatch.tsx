@@ -6,14 +6,15 @@ import React, { useEffect, useState } from 'react';
 import EdgeTimer from '@/components/site/EdgeTimer';
 import { usePathname } from 'next/navigation';
 import Medal from './Medal';
-import { MEDALS, unlock, visitMedal, level, XP, LEVELS } from '@/lib/achievements';
+import { MEDALS, unlock, visitMedal, level, XP, LEVELS, got } from '@/lib/achievements';
+import LiveSam from '@/components/samsoom/LiveSam';
 const LEVELS_AT = (i: number) => LEVELS[i].at;
 import { T } from '@/components/site/ui';
 import { play } from '@/lib/sound';
 
 const MS = 3600; // owner (19 Nov): small and quick, it never interrupts
 export default function MedalWatch() {
-  const path = usePathname(), [show, setShow] = useState<string | null>(null);
+  const path = usePathname(), [show, setShow] = useState<string | null>(null), [lv, setLv] = useState<number | null>(null);
   useEffect(() => { if (path && !path.startsWith('/staff')) { visitMedal(path); if (path === '/account') { /* the bench itself */ } } }, [path]);
   useEffect(() => { (window as unknown as { __seLvl?: () => { name: string; xp: number } }).__seLvl = () => level(); }, []);
   useEffect(() => {
@@ -23,12 +24,15 @@ export default function MedalWatch() {
     ];
     on.forEach(([k, f]) => window.addEventListener(k, f));
     let t = 0;
-    const got = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t); setShow(id); play('tada'); };
-    window.addEventListener('se:medal', got);
-    return () => { on.forEach(([k, f]) => window.removeEventListener(k, f)); window.removeEventListener('se:medal', got); window.clearTimeout(t); };
+    const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t); setShow(id); play('tada');
+      // owner (doc 1): when a level is completed, a big, quick, fun pop-up: the tokens fly in and spread, the level, the reward, buttons and a cross
+      const md = MEDALS.find((x) => x.id === id), L0 = level(); if (md && L0.i > 0 && L0.xp - XP[md.tier] < LEVELS_AT(L0.i)) window.setTimeout(() => { setLv(L0.i); play('success'); }, 900); };
+    window.addEventListener('se:medal', got2);
+    return () => { on.forEach(([k, f]) => window.removeEventListener(k, f)); window.removeEventListener('se:medal', got2); window.clearTimeout(t); };
   }, []);
   const m = show ? MEDALS.find((x) => x.id === show) : null;
-  if (!m || path?.startsWith('/staff')) return null;
+  const showLv = lv !== null && !path?.startsWith('/staff') ? <LevelShow i={lv} onClose={() => setLv(null)} /> : null;
+  if (!m || path?.startsWith('/staff')) return showLv;
   // owner (19 Nov): achievements drop in from the top with a timer: the chip flips in, its name and tier, the points it
   // adds, and the level bar filling towards the next reward
   const L = level(), up = L.i > 0 && L.xp - XP[m.tier] < LEVELS_AT(L.i);
@@ -36,6 +40,8 @@ export default function MedalWatch() {
   // flips in, its name, the points, and the level line. The whole pill opens My Bench; it never blocks clicks elsewhere.
   const TN: Record<string, string> = { bronze: 'Bronze token', silver: 'Steel token', gold: 'Gold token', platinum: 'Platinum token' };
   return (
+    <>
+    {showLv}
     <div className="mdt-dock mdt3-dock" key={m.id}>
       <a className={'mdt3 t-' + m.tier} role="status" aria-live="polite" href="/account#medals" onClick={() => setShow(null)}>
         <span className="mdt3-tok"><Medal tier={m.tier} size={40} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
@@ -43,6 +49,28 @@ export default function MedalWatch() {
         <span className="mdt3-lv"><small>{up ? T('Level up') : 'Lv ' + (L.i + 1)}</small><b>{T(L.name)}</b><span className="bar"><i style={{ width: L.pct + '%' }} /></span></span>
         <EdgeTimer ms={MS} r={999} onEnd={() => setShow(null)} />
       </a>
+    </div>
+    </>
+  );
+}
+
+// the level-up show: a veil, one card, Samsoom celebrating, the earned tokens flying in one after another, the level and its reward
+function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
+  const g = got(), L = LEVELS[i], earned = MEDALS.filter((x) => g[x.id]).sort((a, b) => XP[b.tier] - XP[a.tier]).slice(0, 14);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
+  return (
+    <div className="lvs-veil" role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="lvs">
+        <span className="lvs-sparks" aria-hidden="true">{Array.from({ length: 28 }, (_, k) => <i key={k} style={{ ['--a' as string]: (k * 360) / 28 + 'deg', ['--d' as string]: 120 + (k % 5) * 38 + 'px', ['--t' as string]: (k % 7) * 0.05 + 's' } as React.CSSProperties} />)}</span>
+        <button type="button" className="lvs-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        <span className="lvs-sam" aria-hidden="true"><LiveSam fit size={118} pose="celebrate" /></span>
+        <small className="lvs-k">{T('LEVEL UP')} · {i + 1}</small>
+        <b className="lvs-h">{T(L.n)}</b>
+        <p className="lvs-p">{T('You unlocked')}: <b>{T(L.reward)}</b></p>
+        <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={38} group={x.group} /></span>)}</span>
+        <span className="lvs-acts"><a className="lvs-b y" href="/account#medals" onClick={onClose}>{T('See my bench')}</a><button type="button" className="lvs-b" onClick={onClose}>{T('Keep going')}</button></span>
+        <EdgeTimer ms={11000} r={28} onEnd={onClose} />
+      </div>
     </div>
   );
 }

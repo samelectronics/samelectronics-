@@ -26,8 +26,11 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
   return (
     <span ref={box} className={'se-lm' + (up ? ' up' : '') + (dark ? ' dark' : '') + (open ? ' open' : '')} data-no-i18n="">
       <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label="Language" onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
-        {/* R12 (owner): language has its own clean globe; settings got their own gear button next to it */}
-        <svg className="se-lm-ic se-lm-ic5" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{/* R15 (owner: "not smooth, broken looking, where is the Arabic letter, messy from far"): ONE speech bubble, Latin A and Arabic ع side by side, a hairline between them */}<path d="M5.5 3.5h13a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8.2L6 21v-3.5h-.5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" /><path d="M5.9 14.2 8.4 7.3l2.5 6.9M6.8 11.9h3.2" strokeWidth="1.6" /><path d="M12.6 7.6v6" strokeWidth="1" opacity=".45" /><text x="16.9" y="14.1" fontSize="9.6" fontWeight="700" textAnchor="middle" stroke="none" fill="currentColor" fontFamily="'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', sans-serif">ع</text></svg>
+        <svg className="se-lm-ic se-lm-ic8" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="#f7c032" />
+          <path d="M3.3 14.8c4.5 2.8 12.9 2.8 17.4 0M12 17v4.7" opacity=".55" />
+          <path d="m5.4 12.6 1.7-4.1 1.7 4.1m-2.8-1.4h2.2M12.9 8.6q-2.5-.8-2.1 1.4l1.5.6q-2.9.4-1.5 2.4m3.9-3.6h4.2m-2.1-1.3v5.3m-2.1-2.2h4.2" strokeWidth="1.25" />
+        </svg>
         <b lang={cur}>{CODE[cur]}</b>
         <svg className="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>

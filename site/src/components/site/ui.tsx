@@ -10,7 +10,7 @@ export const T = (s: string) => (typeof window !== 'undefined' && window.seI18n 
 // R11 (owner): every page title is a cinematic stage, like the teardown: a graphite studio, a soft light falling from above,
 // blurred yellow lights drifting slowly in the distance, a reflective floor, fine grain, and one huge outlined word that
 // belongs to that page only (a light sweeps across it). No circuits and no side pictures: the title area is only the title.
-const WORD: Record<string, [string, number]> = { shop: ['PARTS', 0], deals: ['DEALS', 0], repair: ['REPAIR', 1], wholesale: ['TRADE', 2], worldwide: ['WORLD', 3], story: ['2003', 1], membership: ['CIRCUIT', 3], brands: ['BRANDS', 2], contact: ['HELLO', 0], account: ['BENCH', 1], faq: ['ANSWERS', 2], legal: ['TERMS', 3], cookies: ['COOKIES', 0], payments: ['PAY', 1], cart: ['CART', 2], samsoom: ['SAMSOOM', 3] };
+const WORD: Record<string, [string, number]> = { shop: ['PARTS', 0], deals: ['DEALS', 0], repair: ['REPAIR', 1], wholesale: ['TRADE', 2], worldwide: ['WORLD', 3], story: ['2003', 1], membership: ['CHARGE', 3], brands: ['BRANDS', 2], contact: ['HELLO', 0], account: ['BENCH', 1], faq: ['ANSWERS', 2], legal: ['TERMS', 3], cookies: ['COOKIES', 0], payments: ['PAY', 1], cart: ['CART', 2], samsoom: ['SAMSOOM', 3] };
 export function PageHero({ eb, title, accent, sub, crumb, children, right }: { eb: string; title: string; accent?: string; sub?: string; crumb?: [string, string?][]; children?: React.ReactNode; right?: React.ReactNode; seed?: number }) {
   const key = typeof location !== 'undefined' ? location.pathname.split('/')[1] || 'home' : 'home', [word, v] = WORD[key] || [(eb.split(/[·&]/)[0] || '').trim().split(' ')[0], 0];
   return (
@@ -63,7 +63,7 @@ export function useRise(dep?: unknown) {
     // R11: anything that appears later (a model's repairs, a filtered list) fades in too, never stays invisible
     let q = 0; const mo = new MutationObserver(() => { if (!q) q = window.setTimeout(() => { q = 0; scan(); }, 60); });
     mo.observe(document.body, { childList: true, subtree: true });
-    const safety = window.setInterval(() => document.querySelectorAll('[data-rise]:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1500);
+    const safety = window.setInterval(() => document.querySelectorAll('[data-rise]:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.98) el.classList.add('in'); }), 350); /* owner (Nov): never a blank page: anything at or above the fold is shown within a third of a second, whatever the observer did */
     return () => { io.disconnect(); mo.disconnect(); window.clearTimeout(t); window.clearTimeout(q); window.clearInterval(safety); };
   }, [dep]);
 }

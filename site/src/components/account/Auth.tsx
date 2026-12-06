@@ -1,6 +1,6 @@
 'use client';
 // P3 · Sign in / create an account / confirm the e-mail / forgot password. Real e-mail confirmation once Supabase is
-// connected (a 6-digit code is e-mailed); in the demo the code is shown on screen so the flow can be tried end to end.
+// connected (a 6 to 8-digit code is e-mailed); in the demo the code is shown on screen so the flow can be tried end to end.
 import React, { useState } from 'react';
 import { backend, live } from '@/lib/backend';
 import { T } from '@/components/site/ui';
@@ -23,30 +23,42 @@ const strength = (p: string) => [p.length >= 8, /[A-Z]/.test(p) && /[a-z]/.test(
 export default function Auth({ onDone }: { onDone: () => void }) {
   const [mode, setMode] = useState<Mode>(() => (typeof location !== 'undefined' && new URLSearchParams(location.search).get('signup') ? 'up' : 'in')), [busy, setBusy] = useState(false), [err, setErr] = useState(() => (typeof location !== 'undefined' && /error_code=/.test(location.hash) ? T('That e-mail link has expired or was already used. Ask for a new one below.') : '')), [info, setInfo] = useState('');
   const [f, setF] = useState({ name: '', email: '', password: '', phone: '', kind: 'customer' as 'customer' | 'wholesale', agree: false, code: '' });
-  const [demo, setDemo] = useState(''), [show, setShow] = useState(false), [wait, setWait] = useState(0);
+  const [demo, setDemo] = useState(''), [show, setShow] = useState(false), [wait, setWait] = useState(0), [bad, setBad] = useState<string[]>([]);
   React.useEffect(() => { if (wait <= 0) return; const t = setTimeout(() => setWait(wait - 1), 1000); return () => clearTimeout(t); }, [wait]);
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
-  const go = (m: Mode) => { setMode(m); setErr(''); setInfo(''); };
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => { setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : k === 'code' ? e.target.value.replace(/[^0-9]/g, '').slice(0, 8) : e.target.value }); if (bad.includes(k)) setBad(bad.filter((x) => x !== k)); };
+  const inv = (k: string) => (bad.includes(k) ? { 'aria-invalid': true as const } : {});
+  const go = (m: Mode) => { setMode(m); setErr(''); setInfo(''); setBad([]); };
   const run = async (fn: () => Promise<void>) => { setBusy(true); setErr(''); try { await fn(); } finally { setBusy(false); } };
   const s = strength(f.password);
 
   const submit = (e: React.FormEvent) => { e.preventDefault();
-    const em = f.email.trim(), need = (c: boolean, m: string) => { if (c) { setErr(T(m)); return true; } return false; };
-    if (mode === 'up' && need(!f.name.trim(), 'Please type your full name.')) return;
-    if (mode !== 'code' && need(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), 'Please type a valid e-mail address.')) return;
-    if ((mode === 'in' || mode === 'up') && need(!f.password, 'Please type your password.')) return;
-    if (mode === 'up' && need(f.password.length < 8, 'Your password needs at least 8 characters.')) return;
+    // R16 (owner: "it only said my name was missing when more than just that was"): every problem is listed at once,
+    // and each field with a problem is marked, so the visitor fixes everything in one go
+    const em = f.email.trim(), bad: string[] = [], msgs: string[] = [];
+    const need = (c: boolean, k: string, m: string) => { if (c) { bad.push(k); msgs.push(T(m)); } };
+    if (mode === 'up') need(!f.name.trim(), 'name', 'Please type your full name.');
+    if (mode !== 'code') need(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), 'email', 'Please type a valid e-mail address.');
+    if (mode === 'in' || mode === 'up') need(!f.password, 'password', 'Please type your password.');
+    if (mode === 'up' && f.password) need(f.password.length < 8, 'password', 'Your password needs at least 8 characters.');
     // R12 (owner): every account has a WhatsApp number, so the team can reach the customer
-    if (mode === 'up' && need(f.phone.replace(/[^0-9]/g, '').length < 8, 'Add your WhatsApp number with the country code, e.g. +971 50 123 4567.')) return;
-    if (mode === 'code' && need(!/^\d{6}$/.test(f.code.trim()), 'Type the 6-digit code from the e-mail.')) return;
+    if (mode === 'up') need(f.phone.replace(/[^0-9]/g, '').length < 8, 'phone', 'Add your WhatsApp number with the country code, e.g. +971 50 123 4567.');
+    if (mode === 'up') need(!f.agree, 'agree', 'Please accept the terms and privacy policy.');
+    // R16: Supabase e-mails an 8-digit code on this project (6 in the demo), so any 6 to 8 digits are accepted
+    if (mode === 'code') need(!/^\d{6,8}$/.test(f.code.replace(/\s/g, '')), 'code', 'Type the code from the e-mail.');
+    setBad(bad);
+    if (msgs.length) { setInfo(''); setErr(msgs.join('\n')); return; }
     run(async () => {
-    if (mode === 'in') { const r = await backend.signIn(f.email, f.password); if (r.ok) onDone(); else { setErr(nice(r.error)); if (/confirm/i.test(r.error)) { const x = await backend.resend(f.email); if (x.ok && x.data.demoCode) setDemo(x.data.demoCode); go('code'); } } }
+    if (mode === 'in') { const r = await backend.signIn(f.email, f.password); if (r.ok) onDone(); else if (/confirm/i.test(r.error)) {
+      // R16 (owner: "it let me in with an account I never confirmed"): it never did; it moved to the code step, but the
+      // reason was wiped on the way. Now the code step says why the visitor is there.
+      const x = await backend.resend(f.email); if (x.ok && x.data.demoCode) setDemo(x.data.demoCode); go('code'); setWait(60);
+      setInfo(T('This account is not confirmed yet. We sent a new code to') + ' ' + f.email.trim() + '.');
+    } else setErr(nice(r.error)); }
     else if (mode === 'up') {
-      if (!f.agree) return setErr(T('Please accept the terms and privacy policy.'));
       const r = await backend.signUp({ email: f.email, password: f.password, name: f.name, phone: f.phone, kind: f.kind });
       if (!r.ok) { if (/already/i.test(r.error)) go('in'); return setErr(nice(r.error)); }
-      setDemo(r.data.demoCode || ''); go('code'); setWait(60); setInfo(T('We sent a 6-digit code to') + ' ' + f.email + '.');
-    } else if (mode === 'code') { const r = await backend.verify(f.email, f.code); if (r.ok) onDone(); else setErr(nice(r.error)); }
+      setDemo(r.data.demoCode || ''); go('code'); setWait(60); setInfo(T('We sent a code to') + ' ' + f.email.trim() + '.');
+    } else if (mode === 'code') { const r = await backend.verify(f.email, f.code.replace(/\s/g, '')); if (r.ok) onDone(); else setErr(nice(r.error)); }
     else { const r = await backend.resetPassword(f.email); if (r.ok) { setInfo(T('If an account exists for that e-mail, a reset link is on its way.')); if (r.data.demoCode) setDemo(r.data.demoCode); } else setErr(T(r.error)); }
   }); };
 
@@ -81,7 +93,7 @@ export default function Auth({ onDone }: { onDone: () => void }) {
 
         {mode === 'up' ? (
           <>
-            <label className="sp-field">{T('Full name')}<input required value={f.name} onChange={set('name')} autoComplete="name" /></label>
+            <label className="sp-field">{T('Full name')}<input required value={f.name} onChange={set('name')} autoComplete="name" {...inv('name')} /></label>
             <div className="au-kind">
               {([['customer', 'For myself', 'Parts and repairs for my own phones'], ['wholesale', 'For my business', 'Repair shop, trader or exporter: apply for trade prices']] as const).map(([k, t, d]) => (
                 <label key={k} className={'cart-opt' + (f.kind === k ? ' on' : '')}><input type="radio" checked={f.kind === k} onChange={() => setF({ ...f, kind: k })} /><i /><span><b>{T(t)}</b><small>{T(d)}</small></span></label>
@@ -89,26 +101,26 @@ export default function Auth({ onDone }: { onDone: () => void }) {
             </div>
           </>
         ) : null}
-        {mode !== 'code' ? <label className="sp-field">{T('E-mail')}<input required type="email" value={f.email} onChange={set('email')} autoComplete="email" /></label> : null}
+        {mode !== 'code' ? <label className="sp-field">{T('E-mail')}<input required type="email" value={f.email} onChange={set('email')} autoComplete="email" {...inv('email')} /></label> : null}
         {mode === 'in' || mode === 'up' ? (
           <label className="sp-field">{T('Password')}
-            <span className="au-pw"><input required type={show ? 'text' : 'password'} value={f.password} onChange={set('password')} autoComplete={mode === 'up' ? 'new-password' : 'current-password'} minLength={mode === 'up' ? 8 : undefined} /><button type="button" onClick={() => setShow(!show)}>{show ? T('Hide') : T('Show')}</button></span>
+            <span className="au-pw"><input required type={show ? 'text' : 'password'} value={f.password} onChange={set('password')} autoComplete={mode === 'up' ? 'new-password' : 'current-password'} minLength={mode === 'up' ? 8 : undefined} {...inv('password')} /><button type="button" onClick={() => setShow(!show)}>{show ? T('Hide') : T('Show')}</button></span>
             {mode === 'up' ? <span className="au-str" data-s={s}><i /><i /><i /><i /><i /><small>{[T('Too short'), T('Weak'), T('Fair'), T('Good'), T('Strong'), T('Very strong')][s]}</small></span> : null}
           </label>
         ) : null}
-        {mode === 'up' ? <label className="sp-field">{T('WhatsApp number')}<input value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder="+971 5x xxx xxxx" /></label> : null}
-        {mode === 'up' ? <label className="au-agree"><input type="checkbox" checked={f.agree} onChange={set('agree')} /><span>{T('I accept the')} <a href="/legal#terms" target="_blank">{T('terms')}</a> {T('and the')} <a href="/legal#privacy" target="_blank">{T('privacy policy')}</a>.</span></label> : null}
+        {mode === 'up' ? <label className="sp-field">{T('WhatsApp number')}<input value={f.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" placeholder="+971 5x xxx xxxx" {...inv('phone')} /></label> : null}
+        {mode === 'up' ? <label className={'au-agree' + (bad.includes('agree') ? ' bad' : '')}><input type="checkbox" checked={f.agree} onChange={set('agree')} /><span>{T('I accept the')} <a href="/legal#terms" target="_blank">{T('terms')}</a> {T('and the')} <a href="/legal#privacy" target="_blank">{T('privacy policy')}</a>.</span></label> : null}
         {mode === 'code' ? (
           <>
-            <p className="sp-p">{T('Enter the 6-digit code we e-mailed to')} <b>{f.email}</b>.</p>
-            <input className="au-code" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={f.code} onChange={set('code')} placeholder="••••••" autoComplete="one-time-code" />
+            <p className="sp-p">{T('Enter the code we e-mailed to')} <b>{f.email}</b>.</p>
+            <input className="au-code" required inputMode="numeric" pattern="[0-9]{6,8}" maxLength={8} value={f.code} onChange={set('code')} placeholder="••••••" autoComplete="one-time-code" {...inv('code')} />
             <button type="button" className="shop-clear" disabled={wait > 0 || busy} onClick={() => run(async () => { const r = await backend.resend(f.email); if (r.ok) { setInfo(T('A new code is on its way.')); setWait(60); if (r.data.demoCode) setDemo(r.data.demoCode); } else { setErr(nice(r.error)); const m = /(\d+)\s*seconds?/.exec(r.error); setWait(m ? +m[1] : 60); } })}>{wait > 0 ? T('Send a new code in') + ' ' + wait + 's' : T('Send a new code')}</button>
             <small className="au-hint">{T('No e-mail? Check spam. You can also press the link in the e-mail instead of typing the code.')}</small>
           </>
         ) : null}
         {demo ? <div className="sp-note">{T('Demo: your code is')} <b style={{ fontFamily: 'JetBrains Mono, monospace', letterSpacing: '.2em' }}>{demo}</b> · {T('real e-mails start when the database is connected.')}</div> : null}
         {info ? <div className="sp-note" style={{ background: 'rgba(43,182,115,.12)', color: '#157A4A' }}>{info}</div> : null}
-        {err ? <div className="sp-note" style={{ background: 'rgba(229,72,77,.1)', color: '#9B1C20' }}>{err}</div> : null}
+        {err ? <div className="sp-note au-err" role="alert" style={{ background: 'rgba(229,72,77,.1)', color: '#9B1C20', whiteSpace: 'pre-line' }}>{err}</div> : null}
         <button type="submit" className="sp-btn au-go" disabled={busy}>{busy ? <span className="au-spin" /> : null}{mode === 'in' ? T('Sign in') : mode === 'up' ? T('Create account') : mode === 'code' ? T('Confirm') : T('Send reset link')}</button>
         <span className="au-links">
           {mode === 'in' ? <button type="button" onClick={() => go('forgot')}>{T('Forgot your password?')}</button> : null}

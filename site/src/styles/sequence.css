@@ -258,3 +258,7 @@ section.st .st-stats { border-top-color: #26282B !important; border-bottom-color
 section.st .st-stats > div + div { border-color: rgba(38,40,43,.22) !important; }
 #repair .rp-k, #repair-lab .rp-k { color: #B9BCC0 !important; }
 section#network::before { display: none !important; content: none !important; } /* R15 (owner: "still that weird circular yellow glow top right"): the leftover dot of the old corner circuit, gone */
+
+/* owner (doc 1, What customers say): "the material used for grey is not right at all, compare it to the home hero".
+   The section wears the shared graphite and nothing else: the old chequered texture and the slanted light streak are gone. */
+html body section#reviews::before, html body section#reviews::after { content: none !important; display: none !important; }

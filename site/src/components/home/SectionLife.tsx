@@ -5,6 +5,7 @@
 //  2. CIRCUITS: each section gets its OWN branching circuit traces in its side gutters (never across the page, never
 //     under text), with a light running along them, coloured for the section (yellow on graphite, graphite on fog/yellow).
 import { useEffect } from 'react';
+import { registerGutter, type EnergyTone } from '@/lib/energy';
 
 const SKIP = new Set(['top', 'teardown']);
 let seed = 1;
@@ -71,18 +72,10 @@ function gutter(sec: HTMLElement, gw: number, side: 1 | -1, t: string, s0: numbe
   if (gw < 48) return;
   const box = host || sec, H = box.getBoundingClientRect().height; if (H < 320) return;
   const { W, paths, pads, joints } = lanes(gw, H, side, s0);
-  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'se-gut se-gut-' + t); svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('width', String(W)); svg.setAttribute('height', String(Math.round(H))); svg.setAttribute('viewBox', `0 0 ${W} ${Math.round(H)}`);
-  svg.style.cssText = `position:absolute;top:0;${side > 0 ? 'left' : 'right'}:0;width:${W}px;height:${Math.round(H)}px;pointer-events:none;z-index:0;overflow:visible`;
-  paths.forEach(({ d, len }, i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'tr'); svg.appendChild(p);
-    // R12b (owner: "the light moving in them isn't light at all"): every pulse is real light: a soft wide glow travelling
-    // with a bright warm-white core (two copies of the path, no blur filter, so it stays cheap)
-    const dur = Math.max(2.4, Math.min(9, len / 260)).toFixed(1) + 's', del = (-(i * 1.3)).toFixed(1) + 's';
-    (['fl'] as const).forEach((k) => { const fl = document.createElementNS(NS, 'path'); fl.setAttribute('d', d); fl.setAttribute('class', k); fl.setAttribute('pathLength', '1000'); fl.style.animationDuration = dur; fl.style.animationDelay = del; svg.appendChild(fl); }); });
-  pads.forEach(([x, y, r]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', String(r)); c.setAttribute('class', 'nd'); svg.appendChild(c); });
-  joints.forEach(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', '3'); c.setAttribute('class', 'jn'); svg.appendChild(c); });
+  // Nov (doc 4): one shared energy system draws every gutter circuit (lib/energy): same comet, same speed, one trace after the other,
+  // traces extend around their corners on entry. No SVG, no per-trace CSS animation.
   if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-  box.prepend(svg);
+  registerGutter({ host: box, side, W, H: Math.round(H), paths: paths.map((p) => p.d), pads, joints, tone: t as EnergyTone, seed: s0 });
 }
 
 // owner (R8): every section gets a quiet material under its content, the way the hero has one: graphite sections a fine

@@ -1,6 +1,7 @@
 // Converted from design/project/Sam Electronics Home v3.dc.html (12 Oct 2026); maintained by hand since.
 // Home v3 section "Hero". Renders against the home page's values (`v`, from HomeV3's logic class).
 'use client';
+import HeroEnergy from '../HeroEnergy';
 import PalletDrop from '../PalletDrop';
 import React from 'react';
 import { type Vals, cssToObj, cx, s, t } from '@/dc/runtime';
@@ -38,7 +39,7 @@ export default function Hero({ v }: { v: Vals }) {
       data-in={v.bootOn ? undefined : ''} /* R6 §03: the power-on entrance starts when the loading screen hands over */
       onMouseMove={(e) => { // R6 §03 (reviewer's idea): a very soft light follows the cursor over the hero background
         const g = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-hero-glow]'), r = e.currentTarget.getBoundingClientRect(), z = Number(v.z) || 1;
-        const x = (e.clientX - r.left) / z; if (g) { const gx = document.documentElement.dir === 'rtl' ? 1440 - x : x, gy = (e.clientY - r.top) / z; /* R12 (owner: slow to follow): moved on the GPU with a short ease, so it keeps up */ g.style.transform = `translate3d(${(gx - Number(v.glowX || 0)).toFixed(0)}px, ${(gy - Number(v.glowY || 0)).toFixed(0)}px, 0)`; }
+        const x = (e.clientX - r.left) / z; if (g) { g.style.opacity = String(Math.max(0, Math.min(1, (r.bottom - e.clientY) / 170))); /* R16 rule 5: fades out before the hero's bottom edge, never cut */ const gx = document.documentElement.dir === 'rtl' ? 1440 - x : x, gy = (e.clientY - r.top) / z; /* R12 (owner: slow to follow): moved on the GPU with a short ease, so it keeps up */ g.style.transform = `translate3d(${(gx - Number(v.glowX || 0)).toFixed(0)}px, ${(gy - Number(v.glowY || 0)).toFixed(0)}px, 0)`; }
       }}
       style={cssToObj(`position:relative;width:100%;height:${s(v.heroH)}px;overflow:hidden;background:#1A1B1D`)}
     >
@@ -81,7 +82,7 @@ export default function Hero({ v }: { v: Vals }) {
           <div
             data-hero-glow=""
             style={cssToObj(
-              `position:absolute;left:${s(v.glowX)}px;top:${s(v.glowY)}px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,192,50,.16),rgba(247,192,50,0));pointer-events:none;will-change:transform;transition:transform .12s ease-out`,
+              `position:absolute;left:${s(v.glowX)}px;top:${s(v.glowY)}px;width:680px;height:680px;margin:-340px 0 0 -340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,219,110,.26),rgba(247,192,50,.13) 42%,rgba(247,192,50,.05) 70%,rgba(247,192,50,0));pointer-events:none;will-change:transform,opacity;transition:transform .12s ease-out,opacity .25s linear`,
             )}
           ></div>
           {'\n      '}
@@ -126,52 +127,52 @@ export default function Hero({ v }: { v: Vals }) {
             strokeLinejoin="round"
           >
             {'\n        '}
-            <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.78)" strokeWidth="3">
-              <path d="M36 78 V112 L22 126 V560 L36 574"></path>
-              <path d="M760 600 H790 L810 580 H850"></path>
+            <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.50)" strokeWidth="2">
+              <path d="M36 78 V112 L22 126 V560 L36 574" pathLength="1" className="hero-board-trace"></path>
+              <path d="M760 600 H790 L810 580 H850" pathLength="1" className="hero-board-trace"></path>
             </g>
             {'\n        '}
             <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.45)">
               {'\n          '}
-              <path d="M760 640 V660 L780 680 H800" strokeWidth="2"></path>
+              <path d="M760 640 V660 L780 680 H800" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M760 104 V150 L790 180 H820 L850 210 V260" strokeWidth="2"></path>
+              <path d="M760 104 V150 L790 180 H820 L850 210 V260" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M790 300 H810 L830 280 V200" strokeWidth="1.5"></path>
+              <path d="M790 300 H810 L830 280 V200" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
               {'\n          '}
-              <path d="M760 420 H780 L800 400 H820" strokeWidth="1"></path>
+              <path d="M760 420 H780 L800 400 H820" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700" strokeWidth="2.5"></path>
+              <path d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
               {'\n          '}
-              <path d="M0 822 H136 L166 792 H300" strokeWidth="1"></path>
+              <path d="M0 822 H136 L166 792 H300" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M260 860 V836 L280 816" strokeWidth="1"></path>
-              <path d="M540 860 V840 L560 820 H600" strokeWidth="1"></path>
+              <path d="M260 860 V836 L280 816" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
+              <path d="M540 860 V840 L560 820 H600" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M0 250 H18 L30 262 V440" strokeWidth="1.5"></path>
-              <path d="M0 470 H12 V690 L30 708 V740" strokeWidth="1"></path>
+              <path d="M0 250 H18 L30 262 V440" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
+              <path d="M0 470 H12 V690 L30 708 V740" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M820 60 H880 L910 30" strokeWidth="4" stroke="rgba(247,192,50,.15)"></path>
+              <path d="M820 60 H880 L910 30" pathLength="1" className="hero-board-trace" strokeWidth="4" stroke="rgba(247,192,50,.15)"></path>
               {'\n        '}
             </g>
             {'\n        '}
             <g stroke="rgba(61,62,63,.26)">
               {'\n          '}
-              <path d="M1440 120 H1340 L1300 160 H1236" strokeWidth="2.5"></path>
+              <path d="M1440 120 H1340 L1300 160 H1236" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
               {'\n          '}
-              <path d="M1440 170 H1406 L1392 184" strokeWidth="2"></path>
-              <path d="M1440 182 H1410 L1400 192" strokeWidth="1"></path>
+              <path d="M1440 170 H1406 L1392 184" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
+              <path d="M1440 182 H1410 L1400 192" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M1440 400 H1416 L1400 416 V470" strokeWidth="2"></path>
+              <path d="M1440 400 H1416 L1400 416 V470" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M1030 806 L1014 822 V860" strokeWidth="2.5"></path>
-              <path d="M1300 812 L1314 826 V860" strokeWidth="2.5"></path>
+              <path d="M1030 806 L1014 822 V860" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
+              <path d="M1300 812 L1314 826 V860" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
               {'\n          '}
-              <path d="M1440 620 H1420 L1404 636 V700" strokeWidth="1"></path>
-              <path d="M1020 0 V98 L1048 126 H1240" strokeWidth="1.5"></path>
+              <path d="M1440 620 H1420 L1404 636 V700" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
+              <path d="M1020 0 V98 L1048 126 H1240" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
               {'\n          '}
-              <path d="M1440 100 H1340" strokeWidth="1"></path>
-              <path d="M1440 770 H1380 L1360 790 V860" strokeWidth="4" stroke="rgba(26,27,29,.12)"></path>
+              <path d="M1440 100 H1340" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
+              <path d="M1440 770 H1380 L1360 790 V860" pathLength="1" className="hero-board-trace" strokeWidth="4" stroke="rgba(26,27,29,.12)"></path>
               {'\n        '}
             </g>
             {'\n        '}
@@ -193,200 +194,7 @@ export default function Hero({ v }: { v: Vals }) {
               style={{ display: 'none' }}
             ></line>
             {'\n        '}
-            {/* owner (28 Oct, lag): the glow is a soft wide copy of each pulse, not a drop-shadow filter (a filter over the whole
-                board was re-rendered every frame and was most of the hero's cost) */}
-            {/* R9 (owner): a quicker, brighter pulse with a soft glow that fades out (two wide faint copies), no hard outline */}
-            <g clipPath="url(#seDarkSide)" stroke="#F7C032" strokeWidth="18" strokeDasharray="46 954" strokeLinecap="round" opacity=".14">
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                strokeWidth="3"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
-            <g clipPath="url(#seDarkSide)" stroke="#F7C032" strokeWidth="9" strokeDasharray="46 954" strokeLinecap="round" opacity=".36">
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path className="se-glowcopy" pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                strokeWidth="3"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
-            <g clipPath="url(#seDarkSide)" stroke="#F7C032" strokeWidth="3.5" strokeDasharray="46 954">
-              {'\n          '}
-              <path pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                strokeWidth="2.5"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                strokeWidth="3"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
-            {'\n        '}
-            <g clipPath="url(#seDarkSide)" stroke="#FFF6DA" strokeWidth="1.4" strokeDasharray="46 954">
-              {'\n          '}
-              <path pathLength="1000" d="M36 78 V112 L22 126 V560 L36 574" style={{ animation: 'sePulse 2.08s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M760 600 H790 L810 580 H850" style={{ animation: 'sePulse 1.43s .9s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 640 V660 L780 680 H800"
-                style={{ animation: 'sePulse 2.67s 1.4s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M760 104 V150 L790 180 H820 L850 210 V260"
-                style={{ animation: 'sePulse 1.76s .3s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M790 300 H810 L830 280 V200"
-                style={{ animation: 'sePulse 3.12s 2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700"
-                style={{ animation: 'sePulse 3.38s .6s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M0 250 H18 L30 262 V440"
-                style={{ animation: 'sePulse 2.34s 1.1s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
-            {'\n        '}
-            <g stroke="rgba(61,62,63,.6)" strokeWidth="3" strokeDasharray="70 930">
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M1440 120 H1340 L1300 160 H1236"
-                style={{ animation: 'sePulse 2.9s .2s linear infinite' }}
-              ></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1440 170 H1406 L1392 184" style={{ animation: 'sePulse 3.4s 1s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1440 400 H1416 L1400 416 V470" style={{ animation: 'sePulse 4.4s 1.8s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1030 806 L1014 822 V860" style={{ animation: 'sePulseRev 3.1s linear infinite' }}></path>
-              {'\n          '}
-              <path pathLength="1000" d="M1300 812 L1314 826 V860" style={{ animation: 'sePulseRev 2.6s .7s linear infinite' }}></path>
-              {'\n          '}
-              <path
-                pathLength="1000"
-                d="M1020 0 V98 L1048 126 H1240"
-                strokeWidth="2"
-                style={{ animation: 'sePulse 3.9s 2.4s linear infinite' }}
-              ></path>
-              {'\n        '}
-            </g>
-            {'\n        '}
-            <g clipPath="url(#seDarkSide)" fill="#F7C032" stroke="rgba(247,192,50,.3)" strokeWidth="6">
+            <g className="hero-board-pads" clipPath="url(#seDarkSide)" fill="#f7c032">
               {'\n          '}
               <circle cx="22" cy="126" r="5"></circle>
               <circle cx="36" cy="574" r="5"></circle>
@@ -408,7 +216,7 @@ export default function Hero({ v }: { v: Vals }) {
               {'\n        '}
             </g>
             {'\n        '}
-            <g fill="#26282B" stroke="rgba(38,40,43,.18)" strokeWidth="6">
+            <g className="hero-board-pads" fill="#26282b">
               {'\n          '}
               <circle cx="1300" cy="160" r="4.5"></circle>
               <circle cx="1392" cy="184" r="4"></circle>
@@ -424,103 +232,16 @@ export default function Hero({ v }: { v: Vals }) {
             </g>
             {'\n      '}
           </svg>
+            <HeroEnergy />
           {'\n\n      '}
           {/* R6 Part D: the device group (shadows, light, iPad, phone). In Arabic it changes side as one block and keeps its composition */}
           <div data-hero-group="" style={{ position: 'absolute', inset: '0' }}>
-          <div
-            style={{
-              position: 'absolute',
-              left: '760px',
-              top: '660px',
-              width: '700px',
-              height: '150px',
-              borderRadius: '50%',
-              background: 'radial-gradient(closest-side,rgba(110,72,0,.32),rgba(110,72,0,0))',
-              filter: 'blur(6px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '790px',
-              top: '560px',
-              width: '380px',
-              height: '170px',
-              transform: 'skewX(-38deg)',
-              transformOrigin: '50% 100%',
-              borderRadius: '40px',
-              background: 'linear-gradient(0deg,rgba(60,40,0,.30),rgba(60,40,0,0))',
-              filter: 'blur(14px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '1150px',
-              top: '590px',
-              width: '220px',
-              height: '150px',
-              transform: 'skewX(-38deg)',
-              transformOrigin: '50% 100%',
-              borderRadius: '40px',
-              background: 'linear-gradient(0deg,rgba(60,40,0,.30),rgba(60,40,0,0))',
-              filter: 'blur(14px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '836px',
-              top: '708px',
-              width: '390px',
-              height: '22px',
-              borderRadius: '50%',
-              background: 'radial-gradient(closest-side,rgba(26,27,29,.75),rgba(26,27,29,0))',
-              filter: 'blur(3px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '860px',
-              top: '714px',
-              width: '340px',
-              height: '6px',
-              borderRadius: '50%',
-              background: 'rgba(26,27,29,.7)',
-              filter: 'blur(1.5px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '1172px',
-              top: '716px',
-              width: '214px',
-              height: '18px',
-              borderRadius: '50%',
-              background: 'radial-gradient(closest-side,rgba(26,27,29,.8),rgba(26,27,29,0))',
-              filter: 'blur(3px)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '1190px',
-              top: '722px',
-              width: '180px',
-              height: '5px',
-              borderRadius: '50%',
-              background: 'rgba(26,27,29,.7)',
-              filter: 'blur(1.5px)',
-            }}
-          ></div>
+          {/* R16 (owner: "the shadow does a straight-line effect and a 25% cartoon dark grey"): the flat skewed slabs and the two hard
+              lines are gone; each device now stands on one soft contact shadow (tight and dark at the foot, wide and warm around it),
+              all radial, no straight edges */}
+          <div aria-hidden="true" style={{ position: 'absolute', left: '700px', top: '640px', width: '760px', height: '170px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(96,62,0,.30),rgba(96,62,0,.12) 55%,rgba(96,62,0,0))', filter: 'blur(10px)' }}></div>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '812px', top: '690px', width: '440px', height: '56px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.46),rgba(26,27,29,.16) 60%,rgba(26,27,29,0))', filter: 'blur(7px)' }}></div>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '1174px', top: '709px', width: '223px', height: '40px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.34),rgba(26,27,29,.12) 52%,rgba(26,27,29,0))', filter: 'blur(9px)' }}></div>
           {'\n\n      '}
           <div
             data-ipad="1"
@@ -1526,14 +1247,15 @@ export default function Hero({ v }: { v: Vals }) {
               alignItems: 'center',
               gap: '12px',
               fontFamily: "'JetBrains Mono',monospace",
-              fontSize: '13px',
-              letterSpacing: '.12em',
+              fontSize: '12px', /* R16 rule 6: the one small-title size */
+              fontWeight: 500,
+              letterSpacing: '.14em',
               color: '#D5D7DA',
               whiteSpace: 'nowrap',
             }}
           >
             <span style={{ width: '34px', height: '2px', background: '#F7C032', boxShadow: '0 0 10px rgba(247,192,50,.8)' }}></span>
-            <span style={{ color: '#F7C032', fontWeight: '600' }}>SINCE 2003</span>AL MURAR, DEIRA · WHOLESALE & RETAIL · SHIPPED WORLDWIDE
+            <span style={{ color: '#F7C032', fontWeight: '600' }}>SINCE 2003</span><span>WHOLESALE & RETAIL · SHIPPED WORLDWIDE</span>{/* R16 (owner): the site speaks for the company, not one branch, so Al Murar, Deira is gone */}
           </span>
           {'\n      '}
           <h1
@@ -1613,7 +1335,7 @@ export default function Hero({ v }: { v: Vals }) {
                         </>
                       ) : null}
                       {'\n              '}
-                      {v.b?.iChat ? <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F7C032" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" strokeWidth="2.6" /></svg> : null}
+                      {v.b?.iChat ? <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F7C032" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" strokeWidth="2.6" /></svg> : null}
                       {v.b?.iWa ? (
                         <>
                           <span

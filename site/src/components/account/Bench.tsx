@@ -70,7 +70,7 @@ export default function Bench({ me, refresh }: { me: User; refresh: () => void }
             </div>
             <div className="sp-grid sp-g2">
               <div className="sp-card"><div className="bn-ch"><h3 className="sp-h3">{T('Latest order')}</h3><button type="button" className="shop-clear" onClick={() => go('orders')}>{T('All orders')}</button></div>{orders[0] ? <OrderRow o={orders[0]} /> : <Empty t="No orders yet" a="Go to the shop" h="/shop" />}</div>
-              <div className="sp-card bn-cardbox" data-tour-step="4" data-tour-title="Your membership card" data-tour-text="Points and level live here. Connect a card if you have one.">{me.card ? <MemberCard kind={me.card.kind} name={me.name} no={me.card.no} level={me.card.level} /> : <><h3 className="sp-h3">{T('Your membership card')}</h3><p className="sp-p">{T('Connect your Sam Circuit, Grid or Circle card to collect points and see your level here.')}</p><button type="button" className="sp-btn sm" onClick={() => go('points')}>{T('Connect a card')}</button></>}</div>
+              <div className="sp-card bn-cardbox" data-tour-step="4" data-tour-title="Your membership card" data-tour-text="Points and level live here. Connect a card if you have one.">{me.card ? <MemberCard kind={me.card.kind} name={me.name} no={me.card.no} level={me.card.level} /> : <><h3 className="sp-h3">{T('Your membership card')}</h3><p className="sp-p">{T('Connect your Sam Charge, Grid or Circle card to collect points and see your level here.')}</p><button type="button" className="sp-btn sm" onClick={() => go('points')}>{T('Connect a card')}</button></>}</div>
             </div>
             <MedalStrip go={() => go('medals')} />
             <TradeTools me={me} orders={orders} />
@@ -241,7 +241,7 @@ function Points({ me, pts, level, lv, refresh }: { me: User; pts: number; level:
       </div>
       <form className="sp-card bn-link" onSubmit={link}>
         <h3 className="sp-h3">{me.card ? T('Change the connected card') : T('Connect your card')}</h3>
-        <div className="au-kind three">{(['circuit', 'grid', 'circle'] as const).map((k) => <label key={k} className={'cart-opt' + (kind === k ? ' on' : '')}><input type="radio" checked={kind === k} onChange={() => setKind(k)} /><i /><span><b>{['Sam Circuit', 'Sam Grid', 'Sam Circle'][['circuit', 'grid', 'circle'].indexOf(k)]}</b><small>{T(['For customers', 'For suppliers', 'By invitation'][['circuit', 'grid', 'circle'].indexOf(k)])}</small></span></label>)}</div>
+        <div className="au-kind three">{(['circuit', 'grid', 'circle'] as const).map((k) => <label key={k} className={'cart-opt' + (kind === k ? ' on' : '')}><input type="radio" checked={kind === k} onChange={() => setKind(k)} /><i /><span><b>{['Sam Charge', 'Sam Volt', 'Sam Surge'][['circuit', 'grid', 'circle'].indexOf(k)]}</b><small>{T(['For customers', 'For suppliers', 'By invitation'][['circuit', 'grid', 'circle'].indexOf(k)])}</small></span></label>)}</div>
         <span className="cart-code"><input className="sp-in" value={no} onChange={(e) => setNo(e.target.value)} placeholder="SC 123 456 2700" required /><button type="submit" className="sp-btn sm">{T('Connect')}</button></span>
         {err ? <small style={{ color: '#9B1C20' }}>{err}</small> : null}
         <small className="sp-muted">{T('No card yet?')} <a href="/membership">{T('See the three cards and how to get one')}</a></small>
@@ -322,7 +322,7 @@ function Chats() {
     <Sec t="Samsoom chats" d="Every conversation you had with Samsoom on this device. Open one to carry on." right={<a className="sp-btn sm" href="/samsoom">{T('New chat')}</a>}>
       {list.length ? list.map((c) => (
         <a key={c.id} className="sp-card bn-chat" href={'/samsoom?c=' + c.id}>
-          <span className="bn-chs"><LiveSam size={40} mood="idle" /></span>
+          <span className="bn-chs"><LiveSam fit size={52} mood="idle" /></span>
           <span><b>{c.title}</b><small>{c.msgs.length} {T('messages')} · {new Date(c.at).toLocaleString()}</small><em>{c.msgs[c.msgs.length - 1]?.t.slice(0, 120)}</em></span>
         </a>
       )) : <Empty t="No chats yet" a="Ask Samsoom" h="/samsoom" />}

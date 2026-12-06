@@ -8,6 +8,8 @@ import { useEffect } from 'react';
 
 const isYellow = (c: string) => { const m = c.match(/\d+(\.\d+)?/g); if (!m) return false; const [r, g, b, a] = m.map(Number); return (a === undefined || a > 0.5) && r > 200 && g > 140 && b < 120; };
 
+const WORK = /^\/(shop|cart|samsoom|account|staff|checkout|p\/|m(\/|$)|deals)/;
+
 export default function MouseGlow() {
   useEffect(() => {
     if (typeof window === 'undefined' || window.matchMedia('(hover: none)').matches) return;
@@ -23,10 +25,14 @@ export default function MouseGlow() {
       if (isYellow(cs.backgroundColor) || sec.dataset.tone === 'yellow') g.dataset.y = '1';
       sec.prepend(g); return g;
     };
-    const place = () => { raf = 0; if (!cur) return; const r = cur.getBoundingClientRect(); cur.style.setProperty('--mgx', Math.round(px - r.left) + 'px'); cur.style.setProperty('--mgy', Math.round(py - r.top) + 'px'); };
+    // R16 rule 5 (owner: "the glow is cut in an ugly way between sections"): the light fades out as the pointer nears a
+    // section's top or bottom edge, so it is never sliced by the next section
+    const place = () => { raf = 0; if (!cur) return; const r = cur.getBoundingClientRect(); cur.style.setProperty('--mgx', Math.round(px - r.left) + 'px'); cur.style.setProperty('--mgy', Math.round(py - r.top) + 'px'); cur.style.setProperty('--mgo', Math.max(0, Math.min(1, Math.min(py - r.top, r.bottom - py) / 170)).toFixed(3)); };
     const off = () => { if (cur) cur.classList.remove('se-mg-on'); cur = null; };
     const move = (e: PointerEvent) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
+      // R16 rule 5 (owner: "no mouse glow in serious work places: shop, Samsoom, filters"): never in work areas
+      if (WORK.test(location.pathname) || (e.target as Element | null)?.closest?.('[role="dialog"], [aria-modal="true"], [data-no-glow]')) { off(); return; }
       px = e.clientX; py = e.clientY;
       const t = e.target as Element | null, sec = (t && t.closest ? (t.closest('section, footer') as HTMLElement | null) : null);
       if (sec !== cur) { off(); if (!sec || own(sec)) return; ensure(sec); place(); cur = sec; place(); requestAnimationFrame(() => sec.classList.add('se-mg-on')); }

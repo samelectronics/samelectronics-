@@ -1,0 +1,66 @@
+/* R16 · Samsoom admin. Same rules as the site: logo yellow as the only accent, graphite text, no glow, no pure black.
+   One page, four panels, every control one size. Designed to be extended, not rebuilt. */
+.sadm { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; color: #26282B; }
+.sadm-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid rgba(38,40,43,.10); }
+.sadm-kick { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #8C9096; }
+.sadm-h h1 { font: 600 34px/1.1 'Space Grotesk', Inter, sans-serif; letter-spacing: -.02em; margin: 8px 0 8px; }
+.sadm-h p { font: 400 14px/1.5 Inter, sans-serif; color: #6B6F75; max-width: 62ch; margin: 0; }
+.sadm-state { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; font: 600 12.5px Inter, sans-serif; border: 1px solid rgba(38,40,43,.12); }
+.sadm-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #B9BEC4; }
+.sadm-state.ok { border-color: rgba(247,192,50,.55); background: rgba(247,192,50,.12); color: #7A5E08; }
+.sadm-state.ok::before { background: #F7C032; }
+.sadm-state.off { color: #6B6F75; }
+.sadm-tabs { display: flex; gap: 4px; margin: 26px 0 22px; border-bottom: 1px solid rgba(38,40,43,.10); overflow-x: auto; }
+.sadm-tabs button { height: 42px; padding: 0 16px; border: 0; background: transparent; color: #6B6F75; font: 600 13.5px Inter, sans-serif; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.sadm-tabs button:hover { color: #26282B; }
+.sadm-tabs button.on { color: #26282B; border-bottom-color: #F7C032; }
+.sadm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sadm-wide { grid-column: 1 / -1; }
+.sadm-card { border: 1px solid rgba(38,40,43,.10); border-radius: 16px; background: #fff; padding: 22px 24px; }
+.sadm-card h2 { font: 600 18px 'Space Grotesk', Inter, sans-serif; margin: 0 0 6px; }
+.sadm-sub { font: 400 13px/1.5 Inter, sans-serif; color: #6B6F75; margin: 0 0 16px; }
+.sadm-err { font: 500 13px Inter, sans-serif; color: #C2353A; background: rgba(229,72,77,.08); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+.sadm-live { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; margin-bottom: 16px; border-radius: 12px; background: #F7F8F9; }
+.sadm-live b { font: 600 14px 'JetBrains Mono', monospace; }
+.sadm-live span { font: 400 12.5px Inter, sans-serif; color: #6B6F75; }
+.sadm-t { width: 100%; border-collapse: collapse; }
+.sadm-t th { text-align: start; font: 600 11px Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: #8C9096; padding: 0 10px 10px; border-bottom: 1px solid rgba(38,40,43,.08); }
+.sadm-t td { padding: 11px 10px; border-bottom: 1px solid rgba(38,40,43,.06); font: 400 13px Inter, sans-serif; }
+.sadm-t tr:last-child td { border-bottom: 0; }
+.sadm-t .mono, .mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #4A4D51; }
+.sadm-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font: 600 11px Inter, sans-serif; }
+.sadm-pill.ok { background: rgba(247,192,50,.18); color: #7A5E08; }
+.sadm-pill.off { background: #F2F3F4; color: #6B6F75; }
+.sadm-empty { font: 400 13.5px/1.6 Inter, sans-serif; color: #6B6F75; padding: 26px 0; text-align: center; }
+.sadm-rep { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.sadm-rep li { border: 1px solid rgba(38,40,43,.08); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.sadm-rep time { font-size: 11.5px; color: #8C9096; }
+.sadm-q { font: 500 13px/1.45 Inter, sans-serif; margin: 0; }
+.sadm-a { font: 400 13px/1.5 Inter, sans-serif; color: #6B6F75; margin: 0; }
+.sadm-note { font: 400 12.5px Inter, sans-serif; color: #8C9096; margin: 0; }
+.sadm-sw { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(38,40,43,.06); cursor: pointer; }
+.sadm-sw:last-child { border-bottom: 0; }
+.sadm-sw span { display: flex; flex-direction: column; gap: 2px; }
+.sadm-sw b { font: 500 13.5px Inter, sans-serif; }
+.sadm-sw small { font: 400 12px Inter, sans-serif; color: #6B6F75; }
+.sadm-sw input { display: none; }
+.sadm-sw i { position: relative; flex: 0 0 auto; width: 42px; height: 24px; border-radius: 999px; background: #E7E9EB; transition: background .18s; }
+.sadm-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .18s; }
+.sadm-sw input:checked + i { background: #F7C032; }
+.sadm-sw input:checked + i::after { transform: translateX(18px); }
+.sadm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sadm-list li { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid rgba(38,40,43,.06); }
+.sadm-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.sadm-list b { font: 500 13px Inter, sans-serif; }
+@media (max-width: 900px) { .sadm-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .sadm { padding: 24px 16px 60px; }
+  .sadm-h h1 { font-size: 26px; }
+  .sadm-card { padding: 18px 16px; }
+  .sadm-t th:nth-child(4), .sadm-t td:nth-child(4) { display: none; }
+}
+html[data-theme='dark'] .sadm { color: #F2F3F4; }
+html[data-theme='dark'] .sadm-card { background: #2B2D31; border-color: rgba(255,255,255,.08); }
+html[data-theme='dark'] .sadm-live { background: rgba(255,255,255,.05); }
+html[data-theme='dark'] .sadm-h h1, html[data-theme='dark'] .sadm-card h2, html[data-theme='dark'] .sadm-t td { color: #F2F3F4; }
+html[data-theme='dark'] .mono { color: #B9BEC4; }

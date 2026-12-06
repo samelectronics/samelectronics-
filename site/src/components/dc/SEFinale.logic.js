@@ -13,7 +13,7 @@ class Component extends DCLogic {
   secRef = React.createRef();
   componentDidMount() {
     this.offRp = onReplay(() => this.secRef.current, () => { clearTimeout(this.cT); cancelAnimationFrame(this.raf); this.setState({ on: false }); }); // 14 Oct · H-G2: replay from the start
-    this.io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.state.on) { this.setState({ on: true }); clearTimeout(this.cT); } /* R15: the numbers count when the stats band itself comes into view (below) */ }, { threshold: [0, 0.08, 0.16, 0.25] });
+    this.io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.state.on) { this.setState({ on: true }); clearTimeout(this.cT); } else if (!e.isIntersecting && this.state.on) { this.setState({ on: false }); /* owner: "make sure the entry animation always works, not just once": leaving the finale re-arms the show */ } /* R15: the numbers count when the stats band itself comes into view (below) */ }, { threshold: [0, 0.08, 0.16, 0.25], rootMargin: '0px 0px 45% 0px' }); // owner: it started too late, at the bottom; now the show begins a screen-and-a-half before the section arrives
     setTimeout(() => this.secRef.current && this.io.observe(this.secRef.current), 50);
     /* R15 (owner: "where is the entry animation for the numbers, counting up?"): they sit at 0 until the band is really on
        screen, then count up; again every time it comes back */

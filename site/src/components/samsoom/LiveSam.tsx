@@ -8,7 +8,8 @@ import SESamsoom from '../dc/SESamsoom';
 import { createScheduler } from './scheduler';
 import { siteRaw } from '@/lib/catalog';
 
-const PLAYFUL = ['wave', 'happy', 'think', 'wink', 'kiss', 'celebrate', 'blush', 'dabke'];
+// R16 (owner: "what happened to all the emotes, he emotes the same limited ones every time"): every playful pose he has
+const PLAYFUL = ['wave', 'happy', 'wink', 'kiss', 'celebrate', 'blush', 'dabke', 'found', 'tool', 'globe', 'parcel', 'tag', 'check'];
 
 // `pose` (R9 tour): a scripted pose such as 'pt-smile' held for as long as it is set (no random emotes); `pointA` aims the arm.
 export default function LiveSam({ size = 64, mood = 'idle', play, rest: rest0, className, pose, pointA, circle, fit }: { circle?: boolean; fit?: boolean; size?: number; mood?: string; play?: string; rest?: number; className?: string; pose?: string; pointA?: number }) {
@@ -19,7 +20,8 @@ export default function LiveSam({ size = 64, mood = 'idle', play, rest: rest0, c
   cur.current = m;
   useEffect(() => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const x = createScheduler({ onMood: setM, auto: !reduce && !pose, emotes: cfg.emotes && cfg.emotes.length ? cfg.emotes : PLAYFUL, rest });
+    const rotation = cfg.emotes?.filter((emote) => emote !== 'think');
+    const x = createScheduler({ onMood: setM, auto: !reduce && !pose, emotes: rotation?.length ? rotation : PLAYFUL, rest });
     sch.current = x;
     return () => { x.stop(); sch.current = null; };
   }, [rest, !!pose]);
@@ -42,7 +44,7 @@ export default function LiveSam({ size = 64, mood = 'idle', play, rest: rest0, c
     // R11 (owner: "zoomed in, then suddenly zoomed out, not centred"): `fit` sizes him for a round frame from the very
     // first paint: his drawing is 1.25× taller than wide, so he is drawn at 62% and centred in a size × size box
     <span ref={box} className={(className || '') + (circle ? ' sam-ring' : '') + (fit ? ' sam-fit' : '')} style={circle ? { ['--sr' as string]: size + 'px' } : fit ? { display: 'inline-grid', placeItems: 'center', width: size + 'px', height: size + 'px' } : { display: 'inline-grid', placeItems: 'center' }}>
-      <SESamsoom mood={pose || m} size={circle || fit ? Math.round(size * 0.8) : size} lookX={pose ? 0 : look.x} lookY={pose ? 0 : look.y} pointA={pointA} />
+      <SESamsoom mood={pose || m} size={fit ? Math.max(14, Math.round(size * 0.66)) : circle ? Math.round(size * 0.86) : size} lookX={pose ? 0 : look.x} lookY={pose ? 0 : look.y} pointA={pointA} />
     </span>
   );
 }

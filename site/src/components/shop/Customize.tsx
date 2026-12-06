@@ -60,7 +60,7 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
         </nav>
         <div className="cz-body" ref={body} onScroll={spy}>
           <section id="cz-price" className="cz-sec">
-            <h3>{T('Price')} <small>AED · {T('sample prices')}</small></h3>
+            <h3>{T('Price')} <small>AED</small></h3>
             <div className="cz-range">
               <span className="cz-track"><i style={{ left: pct(min) + '%', right: 100 - pct(max) + '%' }} /></span>
               <input type="range" min={lo} max={hi} value={min} aria-label={T('Minimum price')} onChange={(e) => setX({ ...x, min: Math.min(+e.target.value, max - 1) })} />

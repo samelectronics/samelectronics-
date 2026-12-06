@@ -216,7 +216,11 @@ image-slot:not([data-filled]){display:none !important}
 @keyframes seTypeA{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes seTypeB{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes seLane{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(160px);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+/* owner (doc 1: "sometimes you scroll and the page is just blank, nothing appeared"): with reduced motion on, the old rule switched every
+   animation OFF, and hundreds of entrances (deals cards, titles, buttons) start invisible and only appear BY animating, so they
+   never appeared. Reduced motion now means no movement, not no content: every animation finishes instantly on its last frame
+   (so everything is where it should be), loops run once, and transitions are instant. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;transition-duration:.001ms !important;transition-delay:0s !important}}
 
 
 /* ── SE FMP Menu.dc.html ── */
@@ -228,7 +232,7 @@ image-slot:not([data-filled]){display:none !important}
 
 @keyframes sePartSheen{0%,70%{transform:translateX(-140%) skewX(-16deg)}100%{transform:translateX(320%) skewX(-16deg)}}
 @keyframes sePartFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+/* (reduced motion: handled once, by the instant-finish rule above) */
 
 
 /* ── SE Teardown.dc.html ── */
@@ -296,7 +300,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 @keyframes btCntA{0%{transform:translateY(-8px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes btCntB{0%{transform:translateY(-8px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes sePulse{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;transition-duration:.001ms !important;transition-delay:0s !important}}
 
 
 /* ── SE Home Models.dc.html ── */
@@ -370,7 +374,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 @keyframes rsChk1{0%,81.25%{opacity:0;transform:translateX(-8px)}83.13%,96.88%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes rsStamp{0%,86.88%{opacity:0;transform:rotate(-14deg) scale(2.2)}88.75%{opacity:1;transform:rotate(-14deg) scale(.94)}89.69%,97.50%{opacity:1;transform:rotate(-14deg) scale(1)}100%{opacity:0;transform:rotate(-14deg) scale(1)}}
 @keyframes rsDust{0%,88.44%{opacity:0;transform:scale(.6)}89.38%{opacity:.6}93.13%,100%{opacity:0;transform:scale(1.6)}}
-@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+/* (reduced motion: handled once, by the instant-finish rule above) */
 
 
 /* ── SE Wholesale Truck.dc.html ── */
@@ -402,7 +406,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 @keyframes wtBlur{0%,71.67%{opacity:0}78.33%,83.33%{opacity:.8}100%{opacity:0}}
 @keyframes wtWheel{to{transform:rotate(360deg)}}
 @keyframes wtLed{0%,100%{opacity:1}50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+/* (reduced motion: handled once, by the instant-finish rule above) */
 
 
 /* ── SE Home Samsoom.dc.html ── */
@@ -468,7 +472,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 
 
 /* style-hover / style-focus */
-.scp-4c08dbd8:hover{opacity:1 !important;color:#F7C032 !important}
+header .scp-4c08dbd8:is(:hover, :focus-visible){opacity:1 !important;color:#F7C032 !important;text-shadow:0 0 8px rgba(247,192,50,.38)}
 .scp-18367cd8:hover{opacity:1 !important}
 .scp-71e4b6d9:hover{border-color:#F7C032 !important}
 .scp-5861bbd1:hover{transform:translateY(-2px) !important;border-color:#F7C032 !important;box-shadow:0 0 30px rgba(247,192,50,.35) !important}
