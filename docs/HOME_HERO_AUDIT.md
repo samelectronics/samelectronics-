@@ -1,0 +1,49 @@
+# Home Hero — audit, suggestions and plan (protocol steps 1–6, no building yet)
+
+Built from branch `mazen/gracious-dijkstra-pf71o1` merged into this branch (latest code), `next build` + `next start`, Chromium 1440×900 (laptop), English. IDs refer to `docs/COMMENT_REGISTER_FULL.md`. **Nothing is approved.** Screenshots: `docs/audit/home-hero/`.
+Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · ❓ not checked yet (reason given).
+
+## 1. What I saw, per register item
+| ID | Finding | Evidence |
+|---|---|---|
+| P1.6, A1.1 | ✅ "Al Murrar, Deira" is gone from the header and the eyebrow now ends inside the headline width (eyebrow ≈563 px, "Every model." ≈565 px). | 01 |
+| P2.x, U4.3, U8.1 | ❌ Language icon is a ~30 px ring with tiny flat letters ("AF+"), unreadable, not on a sphere, only 2–3 glyphs. | 05 |
+| U4.2 | ❌ Top-right buttons are not one family: language = ringed circle, bell/help/user/cart = bare icons, menu = boxed square. | 05 |
+| U8.2/U8.3 | ✅ no black outline on the notification badge; ⚠ size is small — you said "can be better sized". | 05 |
+| P15.1, P15.3 | ✅ Hours pill: flat red dot, no light spread, text sits centred. ❌ Samsoom launcher dot is a small flat green dot (U4.4 wants the same wave-glow as open/closed). | 01, 07 |
+| A1.4 | ❌ Launcher dot has no rule set yet (yellow=new, grey=idle, …). | 07 |
+| P5, U7 | ✅ Hero search: max 4 rows, results use shop tags/prices, brand first with logo, "Did you mean huawei?" works for "huawai". ❓ Find-my-part search not tested yet. | 03, 04 |
+| P6, U1 | ⚠ WhatsApp/WeChat/E-mail/Website are one tab strip and the rows are aligned (number box + note box; QR + auto-message). ❌ Header is a dark green, not WhatsApp/WeChat green (U1.3). ❌ The "Added automatically" box clips its text mid-line. ❓ Sounds (din-din) cannot be heard in this environment. | 07 |
+| P7, B7, U10 | ❓ The "?" button opens the Samsoom menu ("You called me?"), not the (i) explainer; I still have to find and test the real (i) popups. | 07 |
+| P9 | ✅ soft yellow glow follows the mouse in the hero. | 07 |
+| P10 | ✅ Launcher opens a mini popup (Show me this page · Chat with me · Talk to a person · Change language), not a page navigation. ❓ "Chat with me" result not opened yet. | 07 |
+| P13, U3.3 | ❌ Welcome popup: antenna tip touches the top of the circle. ⚠ "You called me?": antenna very close to the edge. ⚠ Language picker: Samsoom small in a big panel (this is your "distant" = too small). | 01, 02, 07 |
+| U3.1 | ⚠ Hands are circuit cables (accepted, DONE); the "cuter tiny baby hands" request is not done. | 02 |
+| P4, U6 | ⚠ Yellow pulses exist and are visible on the wires, but only 1–2 at a time and small. Stills cannot judge shine or collisions → needs a recorded motion test. | 06 |
+| A1.3 | ⚠ Side phone/tablet ads render. ❌ The iPad ad still has confetti squares, progress bars and a grey circle behind logos (IP5, IP6); brand scenes use full brand colours (Nokia = blue; IP4 said cheap). ❓ the idle dark-grey straight-line shadow (A1.3d) needs a zoomed idle capture; ❓ what the ads advertise vs what we have now. | 01, 03, 04 |
+| NEW | ⚠ Cookie banner and the Samsoom launcher pill touch each other at the bottom right. | 03, 04 |
+| P11, P12, P14, P16 | ❓ Square focus frame, click effect, VPN popup and sounds: not tested yet (need interaction/audio checks). | — |
+| U2.3 | ❓ Performance ("website heavy"): not measured yet. | — |
+
+## 2. What I suggest (step 3 — your "tell me what if")
+1. **Language icon**: a real 3-D-looking globe (SVG with latitude/longitude curvature) carrying 8 glyphs from different scripts (ع A 中 अ Я Ω 한 ก) bent around the sphere, slowly turning, same ring and size as the other buttons.
+2. **One button family** for the whole top-right bar: identical 40 px glass circles, one hover glow, one press effect, badge 16 px with no outline.
+3. **One status-light component** (open / closed / Samsoom): wave rings that expand and fade, no outline, no 3-D. Same component on the clock pill and the launcher. Dot rules: yellow = new message, grey = idle, green = Samsoom online, red = needs attention.
+4. **One Samsoom avatar rule**: figure fills ~86% of the frame, centred, never closer than ~6% to any edge, antenna included — applied to every circular frame, plus an automatic screenshot check that measures the clearance on all frames.
+5. **Press effect**: replace the bounce with a thin yellow ring that expands from the pointer and a 1.5% scale dip (techy, not playful).
+6. **Contact popups**: WhatsApp #25D366 / WeChat #07C160 headers, auto-message box with an inner scroll and a fade instead of clipped text; keep the one tab strip.
+7. **Circuits**: one scheduler that keeps 4–6 pulses alive at staggered times, equal lengths, yellow and graphite only, a flash on the end node when the pulse arrives; verified by a recorded 20-second sequence, not stills.
+8. **Cookie banner / launcher**: shared safe-area so they never touch.
+9. **iPad ad (IP1–IP17)** is a separate big batch; I propose doing it after the hero fixes, reviewed from recorded frames.
+
+## 3. Plan (step 6) — each batch stops for your review
+- **H1 (static fixes)**: language icon, button family, status light + launcher dot rules, Samsoom frame fit + check script, contact greens and clipping, cookie/launcher spacing.
+- **H2 (motion)**: circuits scheduler + recorded proof, press effect, idle shadow on side ads.
+- **H3 (iPad ad round 3)**: IP1–IP17 in order.
+- After each batch: laptop → all 23 languages → tablet → phone → one final review → three sequential previews (laptop, tablet, phone).
+- Still to find and test before H1: the real (i) info popups, VPN popup, sounds latency (by code), square-focus-frame, performance trace.
+
+## 4. Questions
+1. Do you approve this batch order (H1 → H2 → H3)?
+2. Dot rules in suggestion 3: are yellow/grey/green/red right for you?
+3. The model zips are in `reference/brand-models/` (18 files). I'll use them when we reach Shop/Brands; Redmi/POCO are not confirmed inside the Xiaomi zip.
