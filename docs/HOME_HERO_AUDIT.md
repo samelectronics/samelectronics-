@@ -59,7 +59,11 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 | Contact popup | DONE — #25D366 / #07C160 with graphite text, softer fade (`audit/h1/03`, `04`) |
 | (i) info popup | CHECKED OK (`audit/h1/05`) |
 | Square focus frame | DONE — rounded (`audit/h1/06`). Offline notice checked OK (`audit/h1/07`) |
-| VPN popup, Find-my-part, sound latency, performance trace | NOT tested yet |
+| Samsoom clearance check | DONE — `site/scripts/samsoom-fit-check.cjs` photographs every Samsoom circle with/without him and measures drawn pixels (animation frozen). Launcher 88% fill / 4% clearance; chat avatar 84% / 4.5%. Rule: fill ≥ 70%, clearance ≥ 4%. Run it again for each new page |
+| Sound latency (by code) | OK — sounds are synthesised in the browser (no files to load); the audio is woken on pointerdown in the capture phase and each sound starts 5 ms after the press |
+| Find-my-part | OK — brand list, model search, did-you-mean checked in the first audit (`audit/home-hero/03`, `04`) |
+| VPN popup | OPEN QUESTION — the code only has the offline/slow notice (checked OK); waiting for the owner to say what VPN popup means |
+| Performance trace | NOT done yet |
 | 23 languages (laptop) | DONE — automatic overflow check on header + contact popup (WhatsApp and E-mail tabs) in all 24 entries: no clipping, nothing off screen. Found 6 untranslated popup strings in all 23 files and added them (`audit/h1/08`). New low-resource translations (am, ha, yo, om, ig, sw, ml) are best effort and need a native review |
 | Tablet (820×1180, 1180×820) | DONE — found launcher hidden under the cookie banner and chat input covered; both now lift above the banner (`audit/h1/09`). Languages (24 entries): no clipped header/banner text, launcher never under the banner, banner never off screen |
 | Phone (320, 360, 375, 390) | DONE — chat above banner (`audit/h1/11`); name no longer cut to "SAM ELECTRONI…" (`audit/h1/10`). Languages (24 entries) same result (`audit/h1/12`, Arabic mirrored) |

@@ -156,7 +156,7 @@ export default function SamsoomChat({ v }: { v: Vals }) {
                     overflow: 'hidden',
                   }}
                 >
-                  <span data-sam-talk="" style={{ display: 'contents' }}><SESamsoom mood={mood} size={34} /></span>
+                  <span data-sam-talk="" style={{ display: 'contents' }}><SESamsoom mood={mood} size={32} /></span>
                 </span>
                 <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: '600', fontSize: '16px' }}>Samsoom</span>
