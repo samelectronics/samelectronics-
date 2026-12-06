@@ -81,3 +81,9 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 | Idle CPU | PARTIAL: iPad ad is drawn at 30 fps; the biggest idle cost is that ad's canvas (about 6 ms a frame). The sandbox has no GPU so the 40-50% idle figure is pessimistic and cannot be confirmed here; needs a real device. |
 | iPad ad IP1-IP9, IP15 | DONE: QUALITY / WARRANTY / PRICE as bold words with drawn lines (no yellow box); brand cards on graphite with the brand's glow and line (no confetti, no bars, no dots, no full colour fills); the wall uses graphite tiles with a brand line; captions no longer overlap. |
 | iPad ad IP10-IP14, IP16, IP17 | NOT DONE: zoom-out website, qualities/makers redesign, multilingual Samsoom background, glass-break/CTA strengthening, wholesale-vs-retail clip, imagery quality, realistic camera island. |
+
+### Update (same day, later)
+- iPad ad: makers scene redesigned as one ring (each maker an arc, centre counts the parts, legend with live counts; no flip tiles, no hazard tape). Samsoom scene has a full-screen faded multilingual greeting background. Ending: rings leave the Open-the-shop button on repeat and a shine runs over SHOP NOW. Retail and wholesale unlock scene added.
+- Notification pop-ups: state badge on the right of Samsoom's frame, icon animated; VPN / copyright / compare-full popups use it too. The "VPN popup" is `Guard.tsx` ("Hey! Is that a VPN?").
+- Launcher light lit like the clock pill's.
+- STILL OPEN on the iPad ad: zoom-out of the website with safe margin (IP10), bubbles looking around Samsoom (IP12 part), imagery quality (IP16), realistic camera island (IP17). Not yet done: the 23-language pass on the new ad scenes, tablet and phone passes of the ad, the three sequential previews.
