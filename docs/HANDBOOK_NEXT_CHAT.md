@@ -1,6 +1,12 @@
 # Sam Electronics — handbook for the next coding chat
 *Written 6 December 2026. Attach this file to the first message. It adds to `docs/HANDOVER.md` (29 Nov); read that too.*
 
+## 0. FIRST JOB OF THE NEW CHAT (before any code)
+1. Build and serve the site, then **look at the whole website yourself with real screenshots**: every page, on laptop, tablet and phone, in English and Arabic (Playwright Chromium is preinstalled; `deviceScaleFactor: 2` for shots Mazen will see). Include Home, Shop, product popup, Samsoom chat, Brands, Repair, Wholesale, Worldwide, Our Story, Sam Circuit, My Bench, Contact and the Control Room login.
+2. Judge the **design**, not just function: alignment, cut-off text, dead space, colours (graphite not black), glow, jitter, consistent sizes, premium and bold look. Compare against `docs/COMMENT_REGISTER.md`.
+3. Report to Mazen: what looks right, what is broken, what is still missing, with the screenshots, per register ID. Do not claim anything is done or approved. Then wait for his go.
+4. Also check `reference/brand-models/` (raw model zips; see its README).
+
 ## 1. Who is who
 - **Mazen** (the user): the owner's son. Directs the work page by page with screenshots and long, fast, typo-heavy messages. Read for intent. He is picky, wants premium / bold / techy / smooth work, hates "cheap", and says "nothing is approved" until he says so.
 - **Tarek Alchoumari**: founder/owner of **Sam Electronics L.L.C.** (phone spare parts, repairs, wholesale; Al Murar, Deira, Dubai; since 2003 as "Syria Tell"; Madrid branch "ALLO MADRID" coming). Facts live in `site/src/content/facts.ts`.
