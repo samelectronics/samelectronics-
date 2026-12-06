@@ -1295,3 +1295,9 @@ html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); colo
 
 /* H1 · keyboard focus frame: rounded, never a hard square (nav links had no radius) */
 .se-nav-row a:not(.se-ico):focus-visible { border-radius: 10px; outline-offset: 4px; }
+
+/* H1 · below 1100px the cookie banner spans the width: the Samsoom launcher lifts above it instead of hiding under it */
+@media (max-width: 1099px) {
+  html[style*="--se-banner-h"] div:has(> button[data-tour="samsoom"]) { bottom: calc(var(--se-banner-h) + 8px) !important; transition: bottom .3s ease; }
+  html[style*="--se-banner-h"] .se-chat-aside { bottom: calc(var(--se-banner-h) + 8px) !important; height: min(580px, calc(100vh - var(--se-banner-h) - 120px)) !important; }
+}

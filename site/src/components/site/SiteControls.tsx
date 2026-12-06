@@ -115,6 +115,17 @@ export default function SiteControls() {
     window.addEventListener('se:prefs', onP); window.addEventListener('se:settings', onOpen); window.addEventListener('se:lang', onLang); document.addEventListener('click', click as (e: MouseEvent) => void, true); document.addEventListener('pointerdown', press, true); window.addEventListener('se:cart', cart);
     return () => { window.clearInterval(iv); window.removeEventListener('se:prefs', onP); window.removeEventListener('se:settings', onOpen); window.removeEventListener('se:lang', onLang); document.removeEventListener('click', click as (e: MouseEvent) => void, true); document.removeEventListener('pointerdown', press, true); document.removeEventListener('click', waLog, true); window.removeEventListener('se:cart', cart); window.removeEventListener('beforeinstallprompt', bip); document.removeEventListener('keydown', esc); };
   }, []);
+  // H1: the launcher / chat lift above the cookie banner while it is open (they used to sit underneath it on tablet and phone)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!(banner && !panel)) { root.style.removeProperty('--se-banner-h'); return; }
+    const el = document.querySelector('.sc2-banner') as HTMLElement | null;
+    if (!el) return;
+    const set = () => root.style.setProperty('--se-banner-h', Math.round(el.getBoundingClientRect().height + 16) + 'px');
+    set();
+    const ro = new ResizeObserver(set); ro.observe(el);
+    return () => { ro.disconnect(); root.style.removeProperty('--se-banner-h'); };
+  }, [banner, panel]);
   if (!p) return null;
   const save = (c: { memory: boolean; signal: boolean; booster: boolean }) => { setPrefs({ consent: { ...c, at: Date.now() } }); setBanner(false); };
   const snd = p.sound;
