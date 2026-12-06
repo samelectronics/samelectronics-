@@ -2,6 +2,7 @@
 // Owner (28 Oct): a small notice when the connection drops or is slow. Offline: what you already opened keeps showing,
 // nothing new can load or send. Slow: some animations and pictures may take longer. Hides itself when the line is back.
 import React, { useEffect, useRef, useState } from 'react';
+import SysNote from '@/components/site/SysNote';
 
 type Net = { effectiveType?: string; saveData?: boolean; addEventListener?: (t: string, f: () => void) => void; removeEventListener?: (t: string, f: () => void) => void };
 const T = (s: string) => { const w = window as unknown as { seI18n?: { t: (x: string) => string } }; return w.seI18n ? w.seI18n.t(s) : s; };
@@ -15,7 +16,7 @@ export default function NetNotice() {
     const check = () => {
       clearTimeout(backT.current);
       // R10 (owner): every state shows at the bottom for 10s (a thin bar drains), then hides itself; × closes it sooner
-      const show = (x: 'off' | 'slow' | 'back') => { setShut(false); setSt(x); setK((n) => n + 1); if (x !== 'off') backT.current = window.setTimeout(() => setSt(''), x === 'back' ? 6000 : 25000); };
+      const show = (x: 'off' | 'slow' | 'back') => { setShut(false); setSt(x); setK((n) => n + 1); backT.current = window.setTimeout(() => setSt(''), 20000); };
       if (!navigator.onLine) { wasOff.current = true; show('off'); return; }
       if (wasOff.current) { wasOff.current = false; show('back'); return; }
       const slow = !!c && (/(^|-)2g$/.test(c.effectiveType || '') || !!c.saveData);
@@ -43,12 +44,10 @@ export default function NetNotice() {
     window.addEventListener('online', check); window.addEventListener('offline', check); c?.addEventListener?.('change', check);
     return () => { window.clearTimeout(p0); window.clearInterval(piv); window.removeEventListener('online', check); window.removeEventListener('offline', check); c?.removeEventListener?.('change', check); clearTimeout(backT.current); };
   }, []);
-  // owner (6 Dec): no pop-up card for the connection. A small round badge sits on the right of Samsoom's circular frame (outside it)
-  // and plays the state on repeat: offline = wifi with a slash, blinking red; slow = the bars climbing, yellow; back = the bars fill, green, then it leaves.
-  const state = !st || shut ? '' : st;
-  useEffect(() => { const d = document.documentElement; if (state) d.setAttribute('data-se-net', state); else d.removeAttribute('data-se-net'); return () => d.removeAttribute('data-se-net'); }, [state]);
-  if (!state) return null;
-  const M = { off: ['You are offline', 'Open pages keep showing.'], slow: ['Your connection is slow', 'Pictures and animations may take a little longer. Everything still works.'], back: ['Back online', 'Everything works again.'] } as const;
-  const [h, p] = M[state];
-  return <span role={state === 'off' ? 'alert' : 'status'} style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{T(h)}. {T(p)}</span>;
+  if (!st || shut) return null;
+  const close = () => { setShut(true); if (st === 'back') setSt(''); };
+  // 17 Nov (owner): the same system notice as every other one (SysNote): white card under the header, same place
+  const M = { off: ['stop', 'wifi-off', 'You are offline', 'Open pages keep showing.'], slow: ['info', 'wifi-slow', 'Your connection is slow', 'Pictures and animations may take a little longer. Everything still works.'], back: ['ok', 'wifi', 'Back online', 'Everything works again.'] } as const;
+  const [tone, icon, h, p] = M[st];
+  return <SysNote key={k} tone={tone} icon={icon} kicker={T('CONNECTION')} title={T(h)} text={T(p)} onClose={close} ms={st === 'off' ? 0 : 8000} role={st === 'off' ? 'alert' : 'status'} />;
 }

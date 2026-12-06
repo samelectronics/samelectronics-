@@ -2073,20 +2073,22 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
 @media (prefers-reduced-motion: reduce) { :is(a, button):active { animation: none !important; } }
 /* H2 · side ads at rest: a soft all-round shadow instead of the hard straight line under the tile */
 .sxp-tile { box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 12px 30px -14px rgba(38,40,43,.38) !important; }
-/* H2 · connection badge: a small round badge on the right of Samsoom's circular frame (outside it), icon playing on repeat; no text, no card */
-.se-nb { position: absolute; top: -9px; inset-inline-start: 38px; width: 24px; height: 24px; border-radius: 50%; display: none; align-items: center; justify-content: center; background: #26282B; color: #F7C032; box-shadow: 0 0 0 2px #F7C032, 0 4px 10px rgba(0,0,0,.35); pointer-events: none; z-index: 2; }
-html[data-se-net] .se-nb { display: inline-flex; animation: seNetIn .3s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes seNetIn { from { transform: scale(.4); opacity: 0; } }
-.se-nb .nx { display: none; }
-html[data-se-net="off"] .se-nb { color: #FF6B6B; box-shadow: 0 0 0 2px #E5484D, 0 4px 10px rgba(0,0,0,.35); animation: seNetIn .3s both, seNetBlink 1.6s ease-in-out .3s infinite; }
-html[data-se-net="off"] .se-nb .nx { display: inline; }
-html[data-se-net="off"] .se-nb .n1, html[data-se-net="off"] .se-nb .n2, html[data-se-net="off"] .se-nb .n3 { opacity: .45; }
-@keyframes seNetBlink { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
-html[data-se-net="slow"] .se-nb .n1, html[data-se-net="slow"] .se-nb .n2, html[data-se-net="slow"] .se-nb .n3, html[data-se-net="back"] .se-nb .n1, html[data-se-net="back"] .se-nb .n2, html[data-se-net="back"] .se-nb .n3 { opacity: 0; animation: seNetBar 1.4s ease-in-out infinite; }
-html[data-se-net] .se-nb .n2 { animation-delay: .25s !important; } html[data-se-net] .se-nb .n3 { animation-delay: .5s !important; }
-@keyframes seNetBar { 0%, 15% { opacity: 0; } 35%, 75% { opacity: 1; } 100% { opacity: 0; } }
-html[data-se-net="back"] .se-nb { color: #4ADE80; box-shadow: 0 0 0 2px #22C55E, 0 4px 10px rgba(0,0,0,.35); }
-html[data-se-net="back"] .se-nb .n1, html[data-se-net="back"] .se-nb .n2, html[data-se-net="back"] .se-nb .n3 { animation: seNetFill .5s ease-out both; }
-@keyframes seNetFill { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { html[data-se-net] .se-nb, html[data-se-net] .se-nb * { animation: none !important; } html[data-se-net] .se-nb path { opacity: 1 !important; } }
-html[data-se-net] .se-launcher-led { display: none !important; }
+/* H2 · notification pop-ups: state as a small round badge on the right of Samsoom's circular frame, icon playing on repeat */
+.sn2-nb { position: absolute; left: 50%; top: 22px; margin-left: 40px; z-index: 3; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; font-style: normal; background: #26282B; color: #F7C032; box-shadow: 0 0 0 3px #FFFFFF, 0 6px 14px -4px rgba(0,0,0,.4); animation: snNbIn .35s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes snNbIn { from { transform: scale(.4); opacity: 0; } }
+.sn2-nb.t-stop { color: #FF7A7E; } .sn2-nb.t-ok { color: #4ADE80; }
+.sn2-nb.t-stop svg { animation: snNbShake 2.4s ease-in-out infinite; } .sn2-nb.t-warn svg { animation: snNbPulse 1.6s ease-in-out infinite; } .sn2-nb.t-info svg { animation: snNbPulse 2.2s ease-in-out infinite; }
+@keyframes snNbShake { 0%, 70%, 100% { transform: none; } 76% { transform: translateX(-1.5px) rotate(-6deg); } 82% { transform: translateX(1.5px) rotate(6deg); } 88% { transform: translateX(-1px); } }
+@keyframes snNbPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+.sn2-nb .gk { stroke-dasharray: 24; animation: snNbDraw 2.6s ease-in-out infinite; } @keyframes snNbDraw { 0% { stroke-dashoffset: 24; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: .3; } }
+.sn2-nb .nx { display: none; }
+.sn2-nb.wifi-off { color: #FF7A7E; animation: snNbIn .35s both, snNbBlink 1.6s ease-in-out .35s infinite; } .sn2-nb.wifi-off .nx { display: inline; } .sn2-nb.wifi-off .n1, .sn2-nb.wifi-off .n2, .sn2-nb.wifi-off .n3 { opacity: .45; }
+@keyframes snNbBlink { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+.sn2-nb.wifi-slow .n1, .sn2-nb.wifi-slow .n2, .sn2-nb.wifi-slow .n3, .sn2-nb.wifi .n1, .sn2-nb.wifi .n2, .sn2-nb.wifi .n3 { animation: snNbBar 1.5s ease-in-out infinite; }
+.sn2-nb .n2 { animation-delay: .25s !important; } .sn2-nb .n3 { animation-delay: .5s !important; }
+@keyframes snNbBar { 0%, 15% { opacity: .1; } 35%, 80% { opacity: 1; } 100% { opacity: .1; } }
+@media (prefers-reduced-motion: reduce) { .sn2-nb, .sn2-nb * { animation: none !important; } }
+/* the launcher's status light: lit like the clock pill's (seat, gloss, a ring that expands and fades) */
+.se-led.se-launcher-led { width: 11px; height: 11px; left: 40px; top: 3px; background: radial-gradient(circle at 35% 30%, #C8F7E0 0 14%, #46D18F 52%, #1E9A62 100%) !important; box-shadow: 0 0 0 2.5px #26282B, 0 0 9px 2px rgba(70,209,143,.6) !important; }
+.se-led.se-launcher-led::after { inset: -2.5px; background: none; border: 1.5px solid rgba(70,209,143,.9); animation: seLaunchRing 2.4s ease-out infinite; }
+@keyframes seLaunchRing { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.3); } }

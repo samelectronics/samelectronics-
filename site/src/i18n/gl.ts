@@ -4175,5 +4175,6 @@ const DICT: Record<string, string> = {
   "Scan: opens your e-mail with your message": "Escanea: abre o teu correo coa túa mensaxe",
   "Scan to save our number": "Escanea para gardar o noso número",
   "Scan to open this form on your phone": "Escanea para abrir este formulario no teu teléfono",
+  "UNLOCKED FOR TRADE ACCOUNTS": "DESBLOQUEADO PARA CONTAS PROFESIONAIS",
 };
 export default DICT;

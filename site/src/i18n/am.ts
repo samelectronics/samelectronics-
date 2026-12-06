@@ -4177,5 +4177,6 @@ const DICT: Record<string, string> = {
   "Scan: opens your e-mail with your message": "ስካን ያድርጉ፡ ኢሜይልዎ ከመልእክትዎ ጋር ይከፈታል",
   "Scan to save our number": "ቁጥራችንን ለማስቀመጥ ስካን ያድርጉ",
   "Scan to open this form on your phone": "ይህን ቅጽ በስልክዎ ለመክፈት ስካን ያድርጉ",
+  "UNLOCKED FOR TRADE ACCOUNTS": "ለንግድ መለያዎች ተከፍቷል",
 };
 export default DICT;

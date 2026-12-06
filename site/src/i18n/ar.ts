@@ -5066,4 +5066,5 @@ export const R8: Record<string, string> = {
   "Scan: opens your e-mail with your message": "امسح الرمز: يفتح بريدك برسالتك",
   "Scan to save our number": "امسح الرمز لحفظ رقمنا",
   "Scan to open this form on your phone": "امسح الرمز لفتح هذا النموذج على هاتفك",
+  "UNLOCKED FOR TRADE ACCOUNTS": "مفتوح لحسابات التجار",
 };

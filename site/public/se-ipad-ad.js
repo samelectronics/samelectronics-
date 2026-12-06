@@ -615,9 +615,31 @@
     const compare3 = clip3(22.32, 'COMPARE', 'Compare side by side.', 4.1, { bk: 'w', word: T('COMPARE'), step: '05', entry: 0, tr: 'blinds' });
     const samClip3 = clip3(49.57, 'ASK SAMSOOM', 'Real answers, real prices.', 6.4, { bk: 'y', word: 'SAMSOOM', step: '06', entry: 4, tr: 'slats', chips: [['24 ' + T('LANGUAGES'), 0.8, 0.3, 1.0]] });
     brandScene.tr = 'slats'; gradeScene.tr = 'blinds'; makerScene.tr = 'slats';
+    // ================= RETAIL & WHOLESALE: the retail price is open; the wholesale price sits behind a lock, the lock opens, the real wholesale price counts in
+    const tradeScene = { d: 4.6, f: (l, t) => {
+      BGF.g(t); const cx = W / 2, rtl = AR();
+      const ent = back(K(l, 0.05, 0.5)); const ttl = T('Retail & wholesale'); x.save(); x.globalAlpha = Math.min(1, ent * 2); sg(ttl, fit(ttl, 8.4 * u, W - 14 * u, 800), '#FFFFFF', cx, H * 0.12 + (1 - ent) * 4 * u, 'center', 800); x.restore();
+      const D = window.SE_DATA, pr = D && D.products && D.products.find((q) => q.grade === 'OR' && /iPhone 16 Pro Max Screen/i.test(q.title)), retail = LV.price('OR') || 575, whole = (pr && pr.wholesale_price) || Math.round(retail * 0.78), pct = Math.round((1 - whole / retail) * 100);
+      const cw = 42 * u, ch = 46 * u, gap = 4 * u, y0 = H * 0.24;
+      const card = (i, label, locked) => { const e = back(K(l, 0.35 + i * 0.25, 0.5)); if (e <= 0) return; const X = cx + (i ? 1 : -1) * (cw / 2 + gap / 2) * (rtl ? -1 : 1); x.save(); x.translate(X, y0 + ch / 2); x.scale(e, e); x.globalAlpha = Math.min(1, e * 2);
+        x.fillStyle = 'rgba(255,255,255,.07)'; rr(x, -cw / 2, -ch / 2, cw, ch, 2.4 * u); x.fill(); x.strokeStyle = locked ? Y : 'rgba(255,255,255,.25)'; x.lineWidth = locked ? 0.7 * u : 0.4 * u; x.stroke();
+        mono(T(label), SZ.lab * 1.1, locked ? Y : '#FFFFFF', 0, -ch / 2 + 6 * u, 'center', 0.22); x.restore(); };
+      card(0, 'RETAIL', false); card(1, 'WHOLESALE', true);
+      const Xr = cx + (rtl ? 1 : -1) * (cw / 2 + gap / 2), Xw = cx + (rtl ? -1 : 1) * (cw / 2 + gap / 2), py = y0 + ch * 0.58;
+      const kr = K(l, 0.9, 0.6); if (kr > 0) sg('AED ' + counter(retail, kr), SZ.num * 1.15, '#FFFFFF', Xr, py, 'center', 800);
+      const un = K(l, 2.0, 0.55), shake = l > 1.6 && l < 2.0 ? Math.sin(l * 90) * 0.5 * u : 0;
+      // the lock: body, shackle that lifts and swings open
+      x.save(); x.translate(Xw + shake, py - 3 * u); const op = eo5(un), bw = 11 * u, bh = 8.6 * u; x.globalAlpha = 1 - K(un, 0.7, 0.3);
+      x.strokeStyle = Y; x.lineWidth = 1.5 * u; x.lineCap = 'round'; x.beginPath(); x.moveTo(-3.4 * u, -bh / 2 - 0.4 * u); x.lineTo(-3.4 * u, -bh / 2 - 3.6 * u - op * 3 * u); x.arc(0, -bh / 2 - 3.6 * u - op * 3 * u, 3.4 * u, Math.PI, 0); x.lineTo(3.4 * u, -bh / 2 - 0.4 * u - op * 3.6 * u); x.stroke();
+      x.fillStyle = Y; rr(x, -bw / 2, -bh / 2, bw, bh, 1.4 * u); x.fill(); x.fillStyle = G; x.beginPath(); x.arc(0, -0.6 * u, 1.2 * u, 0, 6.2832); x.fill(); x.fillRect(-0.45 * u, -0.6 * u, 0.9 * u, 3 * u); x.restore();
+      if (un < 0.2) { x.save(); x.globalAlpha = 1 - un * 5; mono('AED ••••', SZ.lab * 1.4, 'rgba(255,255,255,.5)', Xw, py + 9 * u, 'center', 0.2); x.restore(); }
+      if (un > 0) { const e = back(K(un, 0.35, 0.65)); x.save(); x.translate(Xw, py); x.scale(e, e); x.globalAlpha = Math.min(1, e * 2); sg('AED ' + counter(whole, K(l, 2.35, 0.8)), SZ.num * 1.15, Y, 0, 0, 'center', 800); x.restore();
+        const g = x.createRadialGradient(Xw, py, 0, Xw, py, 26 * u); g.addColorStop(0, 'rgba(247,192,50,' + 0.3 * Math.sin(Math.min(1, K(l, 2.0, 1.2)) * 3.1416) + ')'); g.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = g; x.fillRect(Xw - 30 * u, py - 30 * u, 60 * u, 60 * u); }
+      const bd = back(K(l, 2.9, 0.5)); if (bd > 0) { x.save(); x.translate(Xw, y0 + ch - 9 * u); x.scale(bd, bd); x.fillStyle = Y; const tw = 22 * u; rr(x, -tw / 2, -3.2 * u, tw, 6.4 * u, 3.2 * u); x.fill(); sg('-' + pct + '%', 4.4 * u, G, 0, 0.2 * u, 'center', 800); x.restore(); }
+      const cp = eo5(K(l, 3.2, 0.5)); if (cp > 0) { x.save(); x.globalAlpha = cp; mono(T('UNLOCKED FOR TRADE ACCOUNTS'), SZ.lab * 1.15, Y, cx, H * 0.86, 'center', 0.2); x.restore(); } } };
     const withTitle = (sc, key, dur) => ({ d: dur + sc.d, f: (l, t) => { if (l < dur) { BGF.g(t); stackTitle(key, l); } else sc.f(l - dur, t); } });
     const gradeW = withTitle(gradeScene, 'Pick the quality you need.', 1.4), makerW = withTitle(makerScene, 'Know who made your part.', 1.4);
-    const ORDER3 = [introScene, brandScene, brandClip3, find3, gradeW, choose3, makerW, add3, compare3, samScene, samClip3, endScene];
+    const ORDER3 = [introScene, brandScene, brandClip3, find3, gradeW, choose3, makerW, add3, compare3, tradeScene, samScene, samClip3, endScene];
     const ORDER = [0, brandIndex, brandClipIndex, 2, 4, 5, 8, compareIndex, 6, samBeatIndex, samClipIndex, 9];
     const SS = ORDER3;
     const TOT = SS.reduce((a, s) => a + s.d, 0), TR = 0.7, TRC = ['#7C3AED', '#FB923C', '#22C55E', '#38BDF8', '#EA580C', '#A78BFA'];

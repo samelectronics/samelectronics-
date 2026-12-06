@@ -4175,5 +4175,6 @@ const DICT: Record<string, string> = {
   "Scan: opens your e-mail with your message": "Iskaan godhi: imeelii kee ergaa kee waliin banama",
   "Scan to save our number": "Lakkoofsa keenya olkaa'uuf iskaan godhi",
   "Scan to open this form on your phone": "Faarmii kana bilbila kee irratti banuuf iskaan godhi",
+  "UNLOCKED FOR TRADE ACCOUNTS": "AKAAUNTII QABEENYAAN BAAFAMEERA",
 };
 export default DICT;

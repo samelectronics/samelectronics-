@@ -64,12 +64,6 @@ function render(v: Vals) {
         </button>
         {'\n  '}
         <span className="se-led se-launcher-led" aria-hidden="true" />
-        <span className="se-nb" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-            <path className="n1" d="M8.6 15.6a5 5 0 0 1 6.8 0" /><path className="n2" d="M5.4 12.2a9.6 9.6 0 0 1 13.2 0" /><path className="n3" d="M2.4 8.8a14 14 0 0 1 19.2 0" />
-            <circle className="n0" cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none" /><path className="nx" d="M4 4l16 16" />
-          </svg>
-        </span>
       </div>
     </>
   );
