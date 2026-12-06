@@ -925,6 +925,14 @@ Black text = your original comment re-quoted; **red = your verdict** (verdicts d
 
 # PART 4 — CROSS-CHECK RESULTS
 
+## 4.0 DECISIONS FROM MAZEN (6 Dec 2026, after the first register)
+1. USD is in: currencies are AED, EUR and USD (S30.4).
+2. E-mail: he said check the original doc, then the Updated one for changes. Updated (U1.5) wins, so there is a single E-mail button in the same style as WhatsApp/WeChat (S33 superseded).
+3. Control Room: it is an accounting/management app, so no crazy animations. Same brand colours and typography only (CR1.6, CR5.7, CR6.8).
+4. Teardown music: it stops when you leave the website (U9.1).
+5. Languages: 23 is correct; his "24" was a mistake (SAM4.7).
+6. Still unanswered: U3.3 "Samsoom is distant" meaning; SAM4.1 babble reading.
+
 ## 4.1 Conflicts and ambiguities I need you to settle (everything else I will treat as decided)
 1. **E-mail chooser**: S33 (Gmail/Outlook/Yahoo multi-provider, ~50% sizing idea) vs U1.5 (remove it, single e-mail option like WhatsApp/WeChat). Later doc wins → single option. Confirm.
 2. **Currencies** (S30.4): text says "dollars AED and Euros", next sentence says "AED and Euros for now". Is USD in or out?
