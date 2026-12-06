@@ -61,6 +61,6 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 | Square focus frame | DONE — rounded (`audit/h1/06`). Offline notice checked OK (`audit/h1/07`) |
 | VPN popup, Find-my-part, sound latency, performance trace | NOT tested yet |
 | 23 languages (laptop) | DONE — automatic overflow check on header + contact popup (WhatsApp and E-mail tabs) in all 24 entries: no clipping, nothing off screen. Found 6 untranslated popup strings in all 23 files and added them (`audit/h1/08`). New low-resource translations (am, ha, yo, om, ig, sw, ml) are best effort and need a native review |
-| Tablet (820×1180, 1180×820) | DONE — found launcher hidden under the cookie banner and chat input covered; both now lift above the banner (`audit/h1/09`). Not yet: languages on tablet |
-| Phone (320, 360, 375, 390) | DONE — chat above banner (`audit/h1/11`); name no longer cut to "SAM ELECTRONI…" (`audit/h1/10`). Not yet: languages on phone |
+| Tablet (820×1180, 1180×820) | DONE — found launcher hidden under the cookie banner and chat input covered; both now lift above the banner (`audit/h1/09`). Languages (24 entries): no clipped header/banner text, launcher never under the banner, banner never off screen |
+| Phone (320, 360, 375, 390) | DONE — chat above banner (`audit/h1/11`); name no longer cut to "SAM ELECTRONI…" (`audit/h1/10`). Languages (24 entries) same result (`audit/h1/12`, Arabic mirrored) |
 | Seen, not fixed (for H2) | circuit lines run through the trust row text on tablet ("Tested before it ships") |
