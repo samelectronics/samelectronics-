@@ -2060,3 +2060,8 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
   background: #79e1ad;
   box-shadow: 0 0 7px #79e1ad80;
 }
+
+/* CC p.13: the bell is yellow when there is something new and quiet grey when there is nothing */
+header .se-nav-right .nb-btn.has { color: #F7C032; }
+header .se-nav-right .nb-btn:not(.has) { color: rgba(255, 255, 255, .55); }
+header .se-nav-right .nb-btn:not(.has):hover { color: #F7C032; }
