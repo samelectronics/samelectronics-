@@ -4,7 +4,7 @@
 // typo-tolerant search with suggestions, every filter of the "customize" panel, facet counts and sorting.
 // When Supabase is connected (src/lib/backend), products come from the `products` table instead, in the same shape.
 //
-// Prices: everything in the data is a SAMPLE until the owner sends real prices, so every price label carries "· sample".
+// Prices: the data stays the owner's working catalogue until real prices arrive; the public site never labels it "sample" (R16).
 
 export type Raw = {
   id: string; model_id: string; category: string; part: string; part_name: string; grade: string; quality: string; manufacturer: string;
@@ -41,7 +41,8 @@ export const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 // R9: prices can be shown in USD or EUR (the visitor's choice in Settings); orders and invoices stay in AED
 import { prefs, RATES } from './prefs';
 import { swapPart } from '@/i18n/parts';
-export const aed = (n: number, sample = true) => { const c = typeof window === 'undefined' ? 'AED' : prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + (sample ? ' · sample' : ''); };
+// R16 (owner rule): the public site never labels a price "sample". The second argument is kept so existing calls stay valid.
+export const aed = (n: number, _sample = true) => { const c = typeof window === 'undefined' ? 'AED' : prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }; // eslint-disable-line @typescript-eslint/no-unused-vars
 
 /** R9 · a product's price as text: never “AED 0” — no price means we confirm it */
 export const priceText = (n: number, sample = false) => (n > 0 ? aed(n, sample) : (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n?.t('Ask for price')) || 'Ask for price');

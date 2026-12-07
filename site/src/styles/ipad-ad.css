@@ -242,7 +242,12 @@
 .h3-sb { position: absolute; z-index: 9; top: 9px; height: 14px; pointer-events: none; -webkit-backdrop-filter: grayscale(1) invert(1) contrast(40); backdrop-filter: grayscale(1) invert(1) contrast(40); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 .h3-sb.t { left: 22px; width: 60px; } .h3-sb.r { right: 18px; width: 62px; }
 @supports not ((backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))) { .h3-sb { background: #fff; mix-blend-mode: difference; } }
-.h3-cam { position: absolute; z-index: 9; left: 50%; top: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3A4A6A, #0B0E16 70%); box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+.h3-cam { position: absolute; z-index: 9; left: 50%; top: 5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.9) 0 7%, transparent 9%), radial-gradient(circle at 62% 66%, rgba(90,110,255,.55) 0 18%, transparent 40%), radial-gradient(circle, #1B2238 0 30%, #07090F 62%, #14161B 64% 100%);
+  box-shadow: 0 0 0 1.2px #0A0B0E, 0 0 0 2px rgba(255,255,255,.07), inset 0 0 1.5px rgba(120,140,255,.5); }
+.h3-cam::before, .h3-cam::after { content: ''; position: absolute; top: 3.2px; border-radius: 50%; background: #0D0F13; box-shadow: 0 0 0 .8px rgba(255,255,255,.06); }
+.h3-cam::before { left: -15px; width: 3px; height: 3px; } /* ambient light sensor */
+.h3-cam::after { right: -13px; width: 2px; height: 2px; background: radial-gradient(circle, #2B1A1F 30%, #0D0F13); } /* IR / microphone pinhole */
 .h3-home { position: absolute; z-index: 9; left: 50%; bottom: 7px; width: 120px; height: 4px; margin-left: -60px; border-radius: 3px; -webkit-backdrop-filter: grayscale(1) invert(1) contrast(40); backdrop-filter: grayscale(1) invert(1) contrast(40); }
 @media (prefers-reduced-motion: reduce) { .hia3 *, .hia3 *::before { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
 .h3-sb { top: 12px; } .h3-sb.t { left: 34px; } .h3-sb.r { right: 30px; }

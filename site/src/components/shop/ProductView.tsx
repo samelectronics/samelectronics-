@@ -14,14 +14,18 @@ import { createPortal } from 'react-dom';
 import { openContact } from '@/components/site/WeChatSheet';
 import { type Product, aed, alsoFor, byId, data, grades, similar, waLink, waCard, fmt, VAT } from '@/lib/catalog';
 import { store, useStore } from '@/lib/store';
+import CurrencyNote from './CurrencyNote';
 import { backend, type Review, type User } from '@/lib/backend';
 import { useScrollLock } from '@/lib/scrollLock';
 import { GradeTag, MakerTag, DealTag, BestTag, NewTag } from './Tags';
-import { ShareSheet, ListSheet } from './ShareSheets';
+import { ShareSheet, ListSheet, reportThis } from './ShareSheets';
+import { CompareIcon } from './Icons';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { Stars, T, flyToCart } from '@/components/site/ui';
 import ProductCard, { stockLabel } from './ProductCard';
 import LiveSam from '@/components/samsoom/LiveSam';
+import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
+import { specOf } from '@/content/modelSpecs';
 
 const GRADE_INFO: Record<string, [string, string]> = {
   OR: ['Original · Service Pack', 'The part the brand itself fits, in its service box. Same colors, brightness, touch and battery life as new. Our longest warranty.'],
@@ -45,6 +49,7 @@ function Countdown({ to }: { to: number }) {
 }
 
 const PV_D: Record<string, string> = {
+  heart: 'M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.6 5 6.6 5c2 0 3.6 1.2 5.4 3.1C13.8 6.2 15.4 5 17.4 5c3 0 5 2.9 3.8 6.2-1.7 4.7-9.2 9.3-9.2 9.3z',
   star: 'M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z',
   cmp: 'M2.5 4h6.5v16H2.5zM15 4h6.5v16H15zM10.6 9.5h3.2M12.4 8l1.5 1.5-1.5 1.5M13.4 14.5h-3.2M11.6 13l-1.5 1.5 1.5 1.5',
   save: 'M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z',
@@ -53,12 +58,15 @@ const PV_D: Record<string, string> = {
   list: 'M8 6h12M8 12h12M8 18h8M4 6h.01M4 12h.01M4 18h.01',
 };
 function PvIc({ k }: { k: string }) { return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PV_D[k]} /></svg>; }
-function ListMenu({ p, kits }: { p: Product; kits: { name: string; ids: string[] }[] }) {
+// R16 (owner, doc 2: "why star, save and list? they repeat each other: a heart, then Save alone, and a pop-up asking where to save it: a list or as is"):
+// one heart Save. Pressing it saves the part (the heart fills); the sheet then offers a named list, and "as is" simply closes it.
+function ListMenu({ p, kits, fav }: { p: Product; kits: { name: string; ids: string[] }[]; fav: boolean }) {
   const [open, setOpen] = React.useState(false);
-  const inAny = kits.some((k) => k.ids.includes(p.id));
+  const inAny = kits.some((k) => k.ids.includes(p.id)), on = fav || inAny;
+  const press = () => { if (on) { if (fav) store.fav(p.id); if (inAny) { setOpen(true); return; } toast(T('Removed from saved'), 'off'); return; } store.fav(p.id); toast(T('Saved'), 'ok'); setOpen(true); };
   return (
     <>
-      <button type="button" className={inAny ? 'on' : ''} aria-haspopup="dialog" onClick={() => setOpen(true)}><PvIc k="list" />{T('List')}</button>
+      <button type="button" className={on ? 'on' : ''} aria-haspopup="dialog" aria-pressed={on} onClick={press}><PvIc k="heart" />{on ? T('Saved') : T('Save')}</button>
       {open ? <ListSheet p={p} kits={kits} onClose={() => setOpen(false)} /> : null}
     </>
   );
@@ -71,7 +79,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const [rv, setRv] = useState<Review[]>([]), [form, setForm] = useState({ stars: 5, title: '', text: '' }), [msg, setMsg] = useState(''), [kit, setKit] = useState<string[]>([]), [copied, setCopied] = useState(false);
   const img = useRef<HTMLImageElement>(null), sheet = useRef<HTMLDivElement>(null);
   useScrollLock(!!p);
-  useEffect(() => { if (!p) return; store.view(p.id); setQty(1); setShot(0); setTab('Description'); setMsg(''); setKit([]); sheet.current?.scrollTo({ top: 0 }); backend.reviews(p.id).then(setRv); backend.myOrders().then((os) => setCanRate(os.some((o) => ['Confirmed', 'Ready', 'Collected / Shipped', 'Closed'].includes(o.status) && o.lines.some((l) => l.id === p.id)))).catch(() => setCanRate(false)); }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!p) return; store.view(p.id); setQty(1); setShot(0); setTab('Description'); setMsg(''); setKit([]); (sheet.current?.closest('.pv-veil') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); /* R16 (owner: opening a related product must take you up to it) */ backend.reviews(p.id).then(setRv); backend.myOrders().then((os) => setCanRate(os.some((o) => ['Confirmed', 'Ready', 'Collected / Shipped', 'Closed'].includes(o.status) && o.lines.some((l) => l.id === p.id)))).catch(() => setCanRate(false)); }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!p) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [p, onClose]);
   const D = data();
   const sib = useMemo(() => (p ? grades(p) : []), [p]), also = useMemo(() => (p ? alsoFor(p) : []), [p]), sim = useMemo(() => (p ? similar(p, 8) : []), [p]);
@@ -108,20 +116,34 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               <span className="pv-zoomhint">{T('Hover to zoom')}</span>
             </div>
             <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}<span className="pv-photo">{T('Real photos of this exact part arrive with the owner’s pictures.')}</span></div>
+            {model ? (() => { const sp = specOf(model.id), n = D.products.filter((x) => x.model_id === model.id).length, rows = ([['Released', sp?.year ? String(sp.year) : ''], ['Display', sp?.display || ''], ['Chip', sp?.chip || ''], ['Battery', sp?.battery || ''], ['Storage', sp?.storage?.join(' · ') || '']] as [string, string][]).filter((r) => r[1]);
+              return (
+                <aside className="pv-about" aria-label={T('About this model')}>
+                  {hasModelPhoto(model.id) ? <span className="pv-about-ph"><ModelPhoto id={model.id} h={96} /></span> : null}
+                  <div className="pv-about-b">
+                    <small>{T('ABOUT THIS MODEL')}</small>
+                    <b>{model.name}</b>
+                    <span>{p.brandName}{model.series ? ' · ' + model.series : ''} · {T(model.device === 'tablet' ? 'Tablet' : model.device === 'watch' ? 'Watch' : 'Phone')}</span>
+                    {rows.length ? <dl>{rows.map(([k, v]) => <React.Fragment key={k}><dt>{T(k)}</dt><dd>{v}</dd></React.Fragment>)}</dl> : null}
+                    <a href={'/brands#' + model.id}>{n} {T(n === 1 ? 'part for this model' : 'parts for this model')} →</a>
+                  </div>
+                </aside>
+              ); })() : null}
           </div>
 
           <div className="pv-info">
             <span className="pv-meta"><GradeTag g={p.grade} name={p.gradeName} /><a href={'/brands#maker-' + p.manufacturer} className="pv-mkl"><MakerTag m={p.manufacturer} name={p.makerName} /></a><span className="pv-ref" data-no-i18n="">{p.id}</span></span>
             <h2 className="pv-t">{ptitle(p)}</h2>
-            <span className="pv-rate"><Stars v={avg} n={nRev} /><button type="button" onClick={() => setTab('Reviews')}>{T('Read reviews')}</button><span className="sp-sample">{rv.length ? '' : T('sample rating')}</span></span>
+            <span className="pv-rate"><Stars v={avg} n={nRev} /><button type="button" onClick={() => setTab('Reviews')}>{T('Read reviews')}</button></span>
             {fits ? <span className="pv-fits ok">✓ {T('Fits your')} {fits.nick || fits.name}</span> : model ? <button type="button" className="pv-fits" onClick={() => store.device({ model_id: model.id, name: model.name })}>+ {T('Add')} {model.name} {T('to My devices')}</button> : null}
 
             <div className="pv-price">
               <span className="pv-now"><PriceTag p={p} trade={trade} big /></span>
               {p.price > 0 ? <small>{T('Includes 5% VAT at checkout:')} {aed(p.price * (1 + VAT), false)} · {T('price for everyone')}</small> : null}
+              {p.price > 0 ? <CurrencyNote /> : null}
               {p.deal ? <Countdown to={p.dealEnds} /> : null}
               <div className={'pv-trade' + (trade ? ' on' : '')}>
-                {trade ? <><span>{T('Your trade price')}</span><b>{aed(p.wholesale_price, false)}</b><span className="sp-sample">· sample</span></> : <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Trade price unlocks when your trade account is approved.')}</span><a href={me ? '/wholesale#apply' : '/account?next=trade'}>{me ? T('Apply') : T('Sign in')}</a></>}
+                {trade ? <><span>{T('Your trade price')}</span><b>{aed(p.wholesale_price, false)}</b></> : <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Trade price unlocks when your trade account is approved.')}</span><a href={me ? '/wholesale#apply' : '/account?next=trade'}>{me ? T('Apply') : T('Sign in')}</a></>}
               </div>
             </div>
 
@@ -136,7 +158,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <div className="pv-buy">
               <span className="pv-qty"><button type="button" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="−">−</button><input value={qty} inputMode="numeric" onChange={(e) => setQty(Math.max(1, Math.min(999, +e.target.value || 1)))} aria-label={T('Quantity')} /><button type="button" onClick={() => setQty(qty + 1)} aria-label="+">+</button></span>
               <button type="button" className="sp-btn pv-add" disabled={!buyable(p, trade)} onClick={(e) => { flyToCart(img.current, p.id, e); if (qty > 1) store.add(p.id, qty - 1); }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>{p.stock_qty <= 0 ? T('Request it') : T('Add to cart')}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>{p.stock_qty <= 0 ? T('Pre-order') : T('Add to cart')}
               </button>
             </div>
             {/* owner (19 Nov): "imagine getting 10 orders one by one": Order now asks first whether you are done shopping, then
@@ -154,8 +176,8 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
                 <small className="pv-ask-k">{T('Or send just this part')}</small>
                 <span className="pv-ask-via">
                   {(['wa', 'wc'] as const).map((m) => <button key={m} type="button" className={'sp-btn ' + m} onClick={() => { setAsk(false); openContact(m, decodeURIComponent(wa.split('text=')[1] || '')); }}><i className={'ct-ic ' + m} aria-hidden="true" />{m === 'wa' ? 'WhatsApp' : 'WeChat'}</button>)}
-                  <a className="sp-btn mail" href={'mailto:' + (data()?.contact.email || 'samelectronics.uae@gmail.com') + '?subject=' + encodeURIComponent(T('Order request') + ': ' + p.title) + '&body=' + encodeURIComponent(decodeURIComponent(wa.split('text=')[1] || '').replace(/\*/g, ''))}>{T('E-mail')}</a>
-                  <button type="button" className="sp-btn web" onClick={() => { setAsk(false); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text: decodeURIComponent(wa.split('text=')[1] || '') } })); }}>{T('Website chat')}</button>
+                  <a className="sp-btn mail" href={'mailto:' + (data()?.contact.email || 'samelectronics.uae@gmail.com') + '?subject=' + encodeURIComponent(T('Order request') + ': ' + p.title) + '&body=' + encodeURIComponent(decodeURIComponent(wa.split('text=')[1] || '').replace(/\*/g, ''))}><i className="ct-ic mail" aria-hidden="true" />{T('E-mail')}</a>
+                  <button type="button" className="sp-btn web" onClick={() => { setAsk(false); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text: decodeURIComponent(wa.split('text=')[1] || '') } })); }}><i className="ct-ic web" aria-hidden="true" />{T('Website chat')}</button>
                 </span>
                 <button type="button" className="pv-ask-x" aria-label={T('Close')} onClick={() => setAsk(false)}>×</button>
               </div>
@@ -163,17 +185,16 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <PvCode id={p.id} cat={p.category} />
             {/* R10 P2: one clean icon set; parts go into the visitor's own named lists */}
             <div className="pv-tools">
-              <button type="button" className={st.favs.includes(p.id) ? 'on' : ''} onClick={() => { const on = st.favs.includes(p.id); store.fav(p.id); toast(on ? T('Removed from your stars') : T('Starred'), on ? 'off' : 'ok'); }}><PvIc k="star" />{st.favs.includes(p.id) ? T('Starred') : T('Star')}</button>
-              <button type="button" className={st.compare.includes(p.id) ? 'on' : ''} onClick={() => { const had = st.compare.includes(p.id); store.cmp(p.id); if (had) return; const n = Math.min(3, st.compare.length + 1); onClose(); if (n >= 2) window.setTimeout(() => window.dispatchEvent(new CustomEvent('se:cmp-open')), 120); }}><PvIc k="cmp" />{T('Compare')}</button>
-              <button type="button" className={st.saved.includes(p.id) ? 'on' : ''} aria-pressed={st.saved.includes(p.id)} onClick={() => { const on = store.save(p.id); toast(on ? T('Saved for later') : T('Removed from saved'), on ? 'ok' : 'off'); }}><PvIc k="save" />{st.saved.includes(p.id) ? T('Saved') : T('Save')}</button>
+              <button type="button" className={st.compare.includes(p.id) ? 'on' : ''} onClick={() => { const had = st.compare.includes(p.id); store.cmp(p.id); if (had) return; const n = Math.min(3, st.compare.length + 1); onClose(); if (n >= 2) window.setTimeout(() => window.dispatchEvent(new CustomEvent('se:cmp-open')), 120); }}><CompareIcon />{T('Compare')}</button>
               <button type="button" className={st.alerts.includes(p.id) ? 'on' : ''} onClick={() => { const on = st.alerts.includes(p.id); store.alert(p.id); toast(on ? 'Alert removed' : 'We will tell you when it changes', on ? 'off' : 'ok'); }}><PvIc k="bell" />{st.alerts.includes(p.id) ? T('Alert on') : T('Alert')}</button>
               <button type="button" onClick={() => setShareOpen(true)}><PvIc k="share" />{T('Share')}</button>
-              <ListMenu p={p} kits={st.kits} />
+              <button type="button" className="pv-rep" onClick={() => reportThis({ id: p.id, title: ptitle(p), price: aed(p.price, false), link })}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>{T('Report')}</button>
+              <ListMenu p={p} kits={st.kits} fav={st.favs.includes(p.id)} />
             </div>
             {shareOpen ? <ShareSheet p={p} link={link} onClose={() => setShareOpen(false)} /> : null}
             <ul className="pv-promise">
               <li><b>{T('Pick up today')}</b><span>{T('Al Murar, Deira · ready in 20 minutes')}</span></li>
-              <li><b>{T('UAE delivery')}</b><span>{T('Next working day · free over AED 500 (sample)')}</span></li>
+              <li><b>{T('UAE delivery')}</b><span>{T('Next working day · AED 25 (free over AED 500)')}</span></li>
               <li><b>{T('Worldwide')}</b><span>{T('Door to door with our partners, or your own shipper')}</span></li>
               <li><b>{p.warranty} {T('warranty')}</b><span>{T('Tested before it ships')}</span></li>
             </ul>
@@ -186,7 +207,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <div className="pv-desc">
               <p>{T('{part} for the {model}, {grade} grade, made by {maker}.').replace('{part}', T(p.part_name)).replace('{model}', p.brandName + ' ' + p.modelName).replace('{grade}', T(p.gradeName)).replace('{maker}', T(p.makerName))} {T(GRADE_INFO[p.grade]?.[1] || '')}</p>
               <p>{T('Every part is checked on our bench before it leaves the shop, and comes with a')} {p.warranty} {T('warranty')}. {T('Not sure it is the right one? Send us your model number on WhatsApp and we will check it for you.')}</p>
-              <span className="sp-sample">{T('Descriptions are written per product once the owner’s details arrive.')}</span>
+              
             </div>
           ) : tab === 'Specifications' ? (
             <table className="sp-table pv-spec"><tbody>
@@ -204,7 +225,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             </div>
           ) : (
             <div className="pv-rev">
-              <div className="pv-rsum"><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}{rv.length ? '' : ' · sample'}</small>
+              <div className="pv-rsum"><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}</small>
                 {hist.map((h, i) => <span key={i} className="pv-hb"><small>{5 - i}★</small><i><em style={{ width: Math.round(h * 100) + '%' }} /></i><small>{Math.round(h * 100)}%</small></span>)}
               </div>
               <div className="pv-rlist">
@@ -226,7 +247,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
         {also.length ? (
           <section className="pv-kit">
             <div className="sp-head"><div><span className="sp-eb">{T('Repair kit builder')}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('Everything else for the')} {p.modelName}</h3></div>
-              <div className="pv-kitsum"><span>{kitIds.length} {T('parts')} · <b>{aed(kitSum, false)}</b> <span className="sp-sample">· sample</span></span><button type="button" className="sp-btn sm" onClick={(e) => { kitIds.forEach((k, i) => (i === 0 ? flyToCart(img.current, k, e) : store.add(k))); store.kit(p.modelName + ' kit', kitIds); }}>{T('Add the kit to cart')}</button></div>
+              <div className="pv-kitsum"><span>{kitIds.length} {T('parts')} · <b>{aed(kitSum, false)}</b> </span><button type="button" className="sp-btn sm" onClick={(e) => { kitIds.forEach((k, i) => (i === 0 ? flyToCart(img.current, k, e) : store.add(k))); store.kit(p.modelName + ' kit', kitIds); }}>{T('Add the kit to cart')}</button></div>
             </div>
             <div className="pv-kitrow">{also.filter((a, i, l) => l.findIndex((b) => b.category === a.category) === i).map((a) => (
               <label key={a.id} className={'pv-ki' + (kit.includes(a.id) ? ' on' : '')}><input type="checkbox" checked={kit.includes(a.id)} onChange={() => setKit(kit.includes(a.id) ? kit.filter((k) => k !== a.id) : [...kit, a.id])} /><img src={a.img} alt="" loading="lazy" /><span><b>{a.part_name}</b><small>{a.gradeName} · {aed(a.price, false)}</small></span></label>
@@ -237,7 +258,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
         <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{T('Similar parts')}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('You may also need')}</h3></div></div>
           <div className="pv-row">{sim.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section>
         {viewed.length ? <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{T('Recently viewed')}</span></div></div><div className="pv-row">{viewed.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section> : null}
-        <p className="pv-foot sp-sample">{fmt(p.stock_qty)} {T('units (estimate)')} · {T('Prices and stock shown are test data while the shop is set up')}</p>
+        <p className="pv-foot sp-sample">{fmt(p.stock_qty)} {T('units (estimate)')}</p>
       </div>
     </div>), document.body
   );
@@ -253,12 +274,32 @@ function PvCode({ id, cat }: { id: string; cat: string }) {
     const c = cps.find((x) => x.active !== false && x.code.toUpperCase() === code && (!x.until || x.until > Date.now()));
     const fits = !!c && (!c.ids || !c.ids.length || c.ids.includes(id)) && (!c.cats || !c.cats.length || c.cats.includes(cat));
     if (fits) { try { localStorage.setItem('se-coupon', code); } catch { /* */ } setMsg('ok'); } else setMsg('bad'); };
+  // R16 (owner: "allow scanning QR codes of all kinds of promotions, for each product, not only code entry"): the camera reads a QR code (or a
+  // photo of one) with the browser's own detector; the code, or the `code=` inside a promo link, fills the field and is applied.
+  const [scan, setScan] = useState(false), [scanMsg, setScanMsg] = useState('');
+  const fromText = (t: string) => { let c = t.trim(); try { const u = new URL(c); c = u.searchParams.get('code') || u.searchParams.get('promo') || u.pathname.split('/').filter(Boolean).pop() || c; } catch { /* plain code */ } return c.toUpperCase(); };
+  const BD = typeof window !== 'undefined' ? (window as unknown as { BarcodeDetector?: new (o: object) => { detect: (s: CanvasImageSource) => Promise<{ rawValue: string }[]> } }).BarcodeDetector : undefined;
+  const vid = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (!scan) return; let stream: MediaStream | null = null, raf = 0, alive = true;
+    (async () => {
+      if (!BD || !navigator.mediaDevices?.getUserMedia) { setScanMsg(T('Scanning is not available here. Type the code instead.') as string); return; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { setScanMsg(T('Scanning is not available here. Type the code instead.') as string); return; }
+      const v = vid.current; if (!v) return; v.srcObject = stream; await v.play().catch(() => {}); const det = new BD({ formats: ['qr_code'] });
+      const tick = async () => { if (!alive) return; try { const r = await det.detect(v); if (r[0]?.rawValue) { const c = fromText(r[0].rawValue); setV(c); setMsg(''); setScan(false); return; } } catch { /* next frame */ } raf = requestAnimationFrame(() => window.setTimeout(tick, 160)); };
+      tick();
+    })();
+    return () => { alive = false; cancelAnimationFrame(raf); stream?.getTracks().forEach((t) => t.stop()); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scan]);
   if (!open && msg !== 'ok') return <button type="button" className="pv-code-open" onClick={() => setOpen(true)}>{T('Have a discount code?')}</button>;
   return (
     <form className={'pv-code' + (msg ? ' ' + msg : '')} onSubmit={apply}>
       <input value={v} onChange={(e) => { setV(e.target.value); setMsg(''); }} placeholder={T('Discount code')} aria-label={T('Discount code')} autoCapitalize="characters" />
+      <button type="button" className="pv-code-scan" onClick={() => { setScanMsg(''); setScan(true); }} aria-label={T('Scan a QR code')} title={T('Scan a QR code')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg></button>
       <button type="submit" className="sp-btn sm dark">{T('Apply')}</button>
       {msg === 'ok' ? <small>✓ {T('Saved. It is applied at checkout.')}</small> : msg === 'bad' ? <small>{T('This code does not apply to this part.')}</small> : null}
+      {scan && typeof document !== 'undefined' ? createPortal(<div className="pv-scan" role="dialog" aria-label={T('Scan a QR code')}><video ref={vid} playsInline muted /><span className="pv-scan-f" aria-hidden="true" /><b>{scanMsg || T('Point your camera at the QR code.')}</b><button type="button" onClick={() => setScan(false)}>{T('Close')}</button></div>, document.body) : null}
     </form>
   );
 }

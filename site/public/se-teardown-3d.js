@@ -756,7 +756,7 @@ export async function mount(host, state) {
         if (d.py > botY) { d.py = topY - Math.random() * 140; d.px = lerp(x0d, x1d, Math.random()); } if (d.py < topY - 160) d.py = botY - Math.random() * 80; if (d.px < x0d) { d.px = x1d - Math.random() * 30; d.py = lerp(topY, botY, Math.random()); } if (d.px > x1d) { d.px = x0d + Math.random() * 30; d.py = lerp(topY, botY, Math.random()); }
         const X = d.px, Y = d.py, yn = cl((Y - topY) / (botY - topY)), bw = lw * (0.7 + 0.75 * yn) * (1 + gk * 0.9), dxn = (X - CX) / bw, inL = Math.exp(-dxn * dxn) * (1.15 - 0.55 * yn) * Math.min(1, 0.3 + yn * 5) * (1 - Math.max(0, yn - 0.92) * 8);
         const tw = Math.exp(-dxn * dxn * 6) * (0.5 + 0.5 * Math.sin(t * d.tw + d.ph));
-        let a = (d.a + (d.bk ? 0 : 0.14 * tw)) * inL; a = lerp(a, (0.05 + d.a * 0.25) * inL, gk) * lt * Math.pow(1 - gk, 1.6); if (a < 0.004) return;
+        let a = (d.bk ? (gk < 0.03 ? 0 : d.a) : d.a * 0.72 + 0.06 * tw) * inL; /* Dec: soft yellowish discs only exist through the dust→circle transition at the final call; less shine on the specks */ a = lerp(a, (0.05 + d.a * 0.25) * inL, gk) * lt * Math.pow(1 - gk, 1.6); if (a < 0.004) return;
         const r = (d.r * (1 + gk * (d.bk ? 1.5 : 10 + d.a * 30)) + gk * 2) * dpr, cr = Math.round(lerp(d.c[0], 247, gk)), cg2 = Math.round(lerp(d.c[1], 196, gk)), cb = Math.round(lerp(d.c[2], 90, gk)), soft = d.bk ? 2.4 : 1.6 + gk * 1.4;
         // G16: pre-drawn soft round sprites (white and gold, blended by gk) instead of a new gradient per speck per frame
         const R2 = r * soft, sw = dSpr(d.bk), gA = a * gk, wA = a * (1 - gk);

@@ -4,7 +4,7 @@ import { isEmbed } from './embed';
 // cart, favourites (stars), saved for later, compare, "My devices", stock alerts, recent searches and recently viewed.
 // Kept on this device (localStorage) for guests; when someone signs in and Supabase is connected, src/lib/backend syncs
 // it to their account (tables cart_items, favourites, devices, alerts in supabase/schema.sql).
-import { useSyncExternalStore } from 'react';
+import { useEffect, useReducer, useSyncExternalStore } from 'react';
 import { allowed } from './prefs';
 import { notify } from './notes';
 
@@ -28,7 +28,11 @@ function emit() { subs.forEach((f) => f()); if (typeof window !== 'undefined') w
 function set(patch: Partial<State>) { load(); state = { ...state, ...patch }; if (isEmbed()) { emit(); return; } /* the hero iPad's browsing never touches the visitor's own lists */ try { const keep = allowed('memory') ? state : { ...state, recent: [], viewed: [] }; localStorage.setItem(KEY, JSON.stringify(keep)); } catch { /* full or blocked */ } emit(); }
 export const get = (): State => { load(); return state; };
 export function useStore(): State {
-  return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, get, () => EMPTY);
+  const st = useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, get, () => EMPTY);
+  // R16: a change of display currency (or a fresh live rate) redraws every price that reads this store
+  const [, bump] = useReducer((x: number) => x + 1, 0);
+  useEffect(() => { window.addEventListener('se:prefs', bump); return () => window.removeEventListener('se:prefs', bump); }, []);
+  return st;
 }
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [id, ...list]);
 

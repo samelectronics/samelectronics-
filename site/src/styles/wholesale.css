@@ -194,17 +194,23 @@
 .wf-steps { display: flex; align-items: center; gap: 0; margin: 18px 0 0; padding: 0; list-style: none; }
 .wf-steps li { display: flex; align-items: center; gap: 12px; flex: 1; }
 .wf-steps li.end { flex: none; }
-.wf-steps .node { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 17px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; background: #F7C032; box-shadow: inset 0 0 0 2px #26282B; transition: background .3s; }
+.wf-steps .node { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 17px 'JetBrains Mono', monospace; font-style: normal; color: #FFFFFF; background: #3D3E3F; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22); }
 .wf-steps b { font: 700 20px 'Space Grotesk', sans-serif; white-space: nowrap; }
-.wf-steps .wire { position: relative; flex: 1; height: 3px; margin: 0 16px; border-radius: 2px; background: rgba(26, 27, 29, .2); overflow: hidden; }
-.wf-steps .wire::after { content: ''; position: absolute; inset: 0; background: #26282B; transform: scaleX(0); transform-origin: left; }
-.wf-seen .wf-steps .node { animation: wfNode .5s calc(var(--i) * .6s + .3s) both; }
-.wf-seen .wf-steps .wire::after { animation: wfWire .5s calc(var(--i) * .6s + .6s) ease-in-out both; }
-.wf-seen .wf-steps li.end .wf-btn { animation: wfNode .5s 2.1s both; }
-@keyframes wfNode { 0% { background: #F7C032; color: #26282B; box-shadow: inset 0 0 0 2px #26282B; } 60% { box-shadow: inset 0 0 0 2px #26282B, 0 0 0 8px rgba(26, 27, 29, .15); } 100% { background: #26282B; color: #F7C032; box-shadow: inset 0 0 0 2px #26282B, 0 0 0 0 rgba(26, 27, 29, 0); } }
-.wf-seen .wf-steps li.end .wf-btn { animation-name: wfLit; }
-@keyframes wfLit { 0% { box-shadow: 0 0 0 0 rgba(26, 27, 29, .4); } 60% { box-shadow: 0 0 0 10px rgba(26, 27, 29, 0); } 100% { box-shadow: 0 10px 22px -10px rgba(26, 27, 29, .7); } }
-@keyframes wfWire { to { transform: none; } }
+.wf-steps .wire { position: relative; flex: 1; height: 3px; margin: 0 16px; border-radius: 2px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.wf-steps .wire::after { content: ''; position: absolute; inset: 0; background: #F7C032; box-shadow: 0 0 8px #F7C032; transform: scaleX(0); transform-origin: left; }
+/* Dec (owner D8): each step's graphite body lights up like a bulb, then the second, then the third, then all go off and it starts over */
+.wf-seen .wf-steps li:nth-child(1) .node { animation: wfBulb0 7s infinite both; }
+.wf-seen .wf-steps li:nth-child(2) .node { animation: wfBulb1 7s infinite both; }
+.wf-seen .wf-steps li:nth-child(3) .node { animation: wfBulb2 7s infinite both; }
+.wf-seen .wf-steps li:nth-child(1) .wire::after { animation: wfWire0 7s infinite both; }
+.wf-seen .wf-steps li:nth-child(2) .wire::after { animation: wfWire1 7s infinite both; }
+.wf-seen .wf-steps li.end .wf-btn { animation: wfLit 7s infinite both; }
+@keyframes wfBulb0 { 0%, 4% { background: #3D3E3F; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 0 0 rgba(247,192,50,0); } 10%, 82% { background: #F7C032; color: #26282B; box-shadow: inset 0 0 0 2px #26282B, 0 0 18px 5px rgba(247,192,50,.55); } 90%, 100% { background: #3D3E3F; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 0 0 rgba(247,192,50,0); } }
+@keyframes wfBulb1 { 0%, 30% { background: #3D3E3F; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 0 0 rgba(247,192,50,0); } 36%, 82% { background: #F7C032; color: #26282B; box-shadow: inset 0 0 0 2px #26282B, 0 0 18px 5px rgba(247,192,50,.55); } 90%, 100% { background: #3D3E3F; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 0 0 rgba(247,192,50,0); } }
+@keyframes wfBulb2 { 0%, 56% { background: #3D3E3F; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 0 0 rgba(247,192,50,0); } 62%, 82% { background: #F7C032; color: #26282B; box-shadow: inset 0 0 0 2px #26282B, 0 0 18px 5px rgba(247,192,50,.55); } 90%, 100% { background: #3D3E3F; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 0 0 rgba(247,192,50,0); } }
+@keyframes wfWire0 { 0%, 10% { transform: scaleX(0); transform-origin: left; } 30%, 82% { transform: none; transform-origin: left; } 90%, 100% { transform: scaleX(0); transform-origin: left; } }
+@keyframes wfWire1 { 0%, 36% { transform: scaleX(0); transform-origin: left; } 56%, 82% { transform: none; transform-origin: left; } 90%, 100% { transform: scaleX(0); transform-origin: left; } }
+@keyframes wfLit { 0%, 62% { box-shadow: 0 0 0 0 rgba(247,192,50,0); } 70%, 82% { box-shadow: 0 0 0 4px rgba(247,192,50,.5), 0 10px 22px -10px rgba(26,27,29,.7); } 90%, 100% { box-shadow: 0 0 0 0 rgba(247,192,50,0); } }
 
 /* ---------- trade ticker (full width) ---------- */
 .wf-tick { position: relative; display: flex; align-items: center; height: 64px; margin: 64px 0 40px; background: #26282B; color: #fff; box-shadow: 0 16px 30px -18px rgba(90, 55, 0, .8); }
@@ -409,3 +415,18 @@ html[dir='rtl'] .wf-real > svg:last-child { transform: scaleX(-1); }
 .mt-go2.duo { display: inline-flex; align-items: center; }
 .wf-send2.more { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .wf-send2.more { grid-column: 1 / -1; }
+
+/* R16 (owner, doc 1: "for the steps of obtaining a trading account I didn't mean a ring: make the graphite itself become yellow, light up
+   like a bulb, the first step, then the second, then the third, before they all turn off and start over; like the three ticks in the Home
+   hero"): no ring any more. Each node is a dark glass bulb that switches ON (a warm yellow filament-bright core with a real glow) in turn;
+   its wire fills with light; all of them switch off together and it begins again. */
+.wf .wf-steps .node .ring { display: none !important; }
+.wf .wf-steps li .node { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .1), inset 0 3px 7px rgba(0, 0, 0, .5); } /* (no !important: an animation cannot beat it) */
+.wf .wf-steps .wire { background: rgba(255, 255, 255, .12) !important; }
+.wf .wf-steps .wire::after { background: linear-gradient(90deg, #F7C032, #FFE08A) !important; box-shadow: 0 0 10px rgba(247, 192, 50, .85); }
+.wf.wf-seen .wf-steps li:nth-child(1) .node { animation: wfB1 6s .3s infinite both !important; }
+.wf.wf-seen .wf-steps li:nth-child(2) .node { animation: wfB2 6s .3s infinite both !important; }
+.wf.wf-seen .wf-steps li:nth-child(3) .node { animation: wfB3 6s .3s infinite both !important; }
+@keyframes wfB1 { 0%, 4% { background: #34363A; color: #8C9096; } 8%, 82% { background: radial-gradient(circle at 38% 30%, #FFEBB0, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), 0 0 14px 3px rgba(247, 192, 50, .75), 0 0 42px 10px rgba(247, 192, 50, .32); } 92%, 100% { background: #34363A; color: #8C9096; } }
+@keyframes wfB2 { 0%, 22% { background: #34363A; color: #8C9096; } 26%, 82% { background: radial-gradient(circle at 38% 30%, #FFEBB0, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), 0 0 14px 3px rgba(247, 192, 50, .75), 0 0 42px 10px rgba(247, 192, 50, .32); } 92%, 100% { background: #34363A; color: #8C9096; } }
+@keyframes wfB3 { 0%, 40% { background: #34363A; color: #8C9096; } 44%, 82% { background: radial-gradient(circle at 38% 30%, #FFEBB0, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), 0 0 14px 3px rgba(247, 192, 50, .75), 0 0 42px 10px rgba(247, 192, 50, .32); } 92%, 100% { background: #34363A; color: #8C9096; } }

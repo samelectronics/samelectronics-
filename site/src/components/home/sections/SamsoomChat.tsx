@@ -113,7 +113,7 @@ export default function SamsoomChat({ v }: { v: Vals }) {
     <>
       {v.chat?.open ? (
         <>
-          <aside data-pop=""
+          <aside data-pop="" className="se-chat-aside"
             style={{
               position: 'fixed',
               insetInlineEnd: '24px', // R6 Part D: bottom-left in Arabic, with the floating button
@@ -156,7 +156,7 @@ export default function SamsoomChat({ v }: { v: Vals }) {
                     overflow: 'hidden',
                   }}
                 >
-                  <span data-sam-talk="" style={{ display: 'contents' }}><SESamsoom mood={mood} size={30} /></span>
+                  <span data-sam-talk="" style={{ display: 'contents' }}><SESamsoom mood={mood} size={32} /></span>
                 </span>
                 <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: '600', fontSize: '16px' }}>Samsoom</span>
@@ -167,6 +167,10 @@ export default function SamsoomChat({ v }: { v: Vals }) {
               </span>
               {'\n    '}
               <span style={{ display: 'flex', gap: '8px' }}>
+              {/* R16 (owner: "Open full chat at the top"): the side chat is quick access; the full page is one tap away */}
+              <a className="sc-menu-btn sc-full" href="/samsoom" aria-label={T('Open full chat')} title={T('Open full chat')}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 4h6v6M20 4l-8 8M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" /></svg>
+              </a>
               <button type="button" className="sc-menu-btn" onClick={() => setMenu((m) => !m)} aria-label={T('Your chats')} aria-expanded={menu}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
               </button>

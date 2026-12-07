@@ -237,3 +237,290 @@ html[dir='rtl'] .ln-paper { transform-origin: 30% 100%; }
   .st-veil-lang .st-l2-av { transform: scale(.62); transform-origin: center; margin: -26px -20px; }
   .st-veil-lang .st-l2-bubble { font-size: 17px !important; max-width: 200px; }
 }
+
+/* ── The contact sheet, rebuilt (owner, Nov, doc 4): the system message fills the space (no dead white), the X has its own corner and never
+   touches the tabs, the e-mail address can never run out of its box, every channel has a scannable code, and the two actions are the same
+   size on every channel. ── */
+.cx2 {
+  --contact-ink: #26282b;
+  --contact-muted: #565b62;
+  --contact-paper: #fff;
+  --contact-soft: #f3f4f5;
+  --contact-line: #e1e3e7;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(708px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  border-radius: 22px;
+  background: var(--contact-paper);
+  color: var(--contact-ink);
+  box-shadow: 0 24px 70px #171a2054;
+  overflow: hidden;
+}
+.cx2-top, .cx2-acts {
+  flex: none;
+  padding: 12px clamp(12px, 3vw, 24px);
+}
+.cx2-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--contact-line);
+}
+.cx2 .ct-switch {
+  display: inline-flex !important;
+  gap: 5px;
+  min-width: 0;
+  padding: 2px !important;
+  margin: 0 !important;
+}
+.cx2 .ct-swb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--contact-muted);
+  font: 650 13px/1 Inter, sans-serif;
+  cursor: pointer;
+}
+.cx2 .ct-swb .ct-ic, .cx2-b .ct-ic { flex: 0 0 16px; height: 16px; opacity: .8; }
+.cx2 .ct-swb.on { background: #fff1bd; color: #242629; }
+.cx2-x {
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 1px solid var(--contact-line);
+  border-radius: 50%;
+  background: var(--contact-paper);
+  color: var(--contact-ink);
+  cursor: pointer;
+}
+.cx2-x:hover, .cx2 .ct-swb:not(.on):hover { background: var(--contact-soft); }
+.cx2-main {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 24px;
+  padding: 20px 24px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cx2-destination { display: flex; align-items: flex-start; gap: 9px; }
+.cx2-destination > .ct-ic { width: 18px; height: 18px; flex: none; opacity: .8; margin-block-start: 2px; }
+.cx2-h {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 750 30px/1.12 'Space Grotesk', Inter, sans-serif;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.cx2-val { display: grid; align-content: start; gap: 5px; min-width: 0; min-height: 73px; }
+.cx2-val small, .cx2-note small { font: 650 13px/1.3 Inter, sans-serif; color: var(--contact-muted); }
+.cx2-val b {
+  font: 650 16px/1.35 Inter, sans-serif;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+  text-align: inherit;
+}
+.cx2.mail .cx2-val b { font-size: 14px; }
+.cx2-copy {
+  justify-self: start;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--contact-ink);
+  font: 650 13px/1.3 Inter, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cx2-qr {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--contact-line);
+}
+.cx2-qr .cx2-code {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 120px;
+  height: 120px;
+  padding: 11px;
+  background: white;
+  border-radius: 5px;
+}
+.cx2-code svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.cx2-qr small { font: 550 13px/1.35 Inter, sans-serif; color: var(--contact-muted); overflow-wrap: anywhere; }
+.cx2-note { display: grid; gap: 6px; }
+.cx2-note textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 94px;
+  padding: 10px 12px;
+  border: 1px solid var(--contact-line);
+  border-radius: 10px;
+  resize: vertical;
+  background: var(--contact-soft);
+  color: var(--contact-ink);
+  font: 400 16px/1.45 Inter, sans-serif;
+}
+.cx2-note textarea:focus { outline: 2px solid #f7c032; outline-offset: -2px; }
+.cx2-sys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 146px;
+  box-sizing: border-box;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--contact-line);
+  color: var(--contact-ink);
+}
+.cx2-sys-h { display: flex; align-items: center; gap: 7px; font: 650 12px/1.25 Inter, sans-serif; }
+.cx2-sys-h > svg { flex: none; }
+.cx2-pv {
+  flex: 1;
+  min-height: 0;
+  padding-block-end: 14px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  mask-image: linear-gradient(#000 calc(100% - 12px), transparent);
+  font: 450 13px/1.55 Inter, sans-serif;
+}
+.cx2-pv .ct-pl, .cx2-pv .ct-pg { display: block; }
+.cx2-pv .ct-pg { height: 6px; }
+.cx2-acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--contact-line);
+}
+.cx2-b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 52px;
+  padding: 5px 10px;
+  box-sizing: border-box;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--contact-line);
+  border-radius: 10px;
+  background: var(--contact-paper);
+  color: var(--contact-ink);
+  font: 650 14px/1.2 Inter, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cx2-b:hover { background: var(--contact-soft); }
+.cx2-b.go { border-color: #26282b; background: #26282b; color: white; }
+.cx2-b.go:hover { background: #3a3d42; }
+.cx2-sent { display: grid; place-items: center; padding: 5px; border-radius: 10px; background: #e4f6ec; color: #155c39; font: 650 13px/1.2 Inter, sans-serif; }
+html[data-theme="dark"] .cx2 {
+  --contact-ink: #f2f3f5;
+  --contact-muted: #c4c7cc;
+  --contact-paper: #26282b;
+  --contact-soft: #323438;
+  --contact-line: #494c50;
+}
+html[data-theme="dark"] .cx2-b.go { border-color: var(--contact-line); }
+@media (max-width: 600px) {
+  .cx2-main { grid-template-columns: 1fr; padding: 14px; }
+  .cx2-note { grid-row: 3; }
+  .cx2-h { grid-column: 1 / -1; font-size: 24px; }
+  .cx2-qr { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 4px; padding: 0; border: 0; }
+  .cx2-qr .cx2-code { width: 103px; height: 103px; }
+  .cx2-qr small { font-size: 11.5px; }
+  .cx2-note textarea { min-height: 78px; }
+  .cx2-sys { height: 118px; }
+  .cx2-b { height: 54px; font-size: 13px; }
+  .cx2 .ct-swb { padding: 0 8px; }
+  .cx2 .ct-swb:not(.on) { font-size: 0; gap: 0; }
+  .cx2 .ct-swb.on { overflow-wrap: anywhere; }
+}
+
+.cx2 .ct-ic.wa { color: #12854b; }
+.cx2 .ct-ic.wc { color: #168144; }
+
+.cx2 {
+  --contact-accent: #f7c032;
+  --contact-main: #26282b;
+}
+.cx2.wa, .cx2.wc { --contact-accent: #9de9ba; --contact-main: #14583e; }
+.cx2-top { background: var(--contact-soft); }
+.cx2 .ct-switch { background: transparent; box-shadow: none; }
+.cx2 .ct-swb.on { background: var(--contact-paper); color: var(--contact-ink); box-shadow: 0 1px 5px #12151b20; }
+.cx2-main { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 18px 22px; }
+.cx2-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--contact-main);
+  color: #fff;
+}
+.cx2-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--contact-main);
+  background: var(--contact-accent);
+}
+.cx2 .cx2-mark .ct-ic { width: 18px; height: 18px; color: inherit; }
+.cx2-heading .cx2-h { font-size: 25px; }
+.cx2-destination, .cx2-qr, .cx2-sys {
+  align-self: stretch;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--contact-line);
+  border-radius: 10px;
+}
+.cx2-qr { grid-template-columns: 102px minmax(0, 1fr); }
+.cx2-qr .cx2-code { width: 102px; height: 102px; padding: 8px; }
+.cx2-sys { background: var(--contact-soft); }
+.cx2-acts .cx2-b.go { background: var(--contact-main); border-color: var(--contact-main); }
+.cx2-acts .cx2-b.go .ct-ic { color: #fff; }
+@media (max-width: 600px) {
+  .cx2-main { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cx2-heading { padding: 10px 12px; }
+  .cx2-heading .cx2-h { font-size: 21px; }
+  .cx2-val { min-height: 0; }
+  .cx2-qr { grid-template-columns: 83px minmax(0, 1fr); text-align: start; }
+  .cx2-qr .cx2-code { width: 83px; height: 83px; }
+}
+
+/* H1/H2 · contact popup: brand greens (WhatsApp, WeChat) with WHITE text and icons (owner: never black text on green); the greens are a touch deeper so white reads clearly */
+.cx2.wa { --contact-main: #1DA851; --contact-accent: #FFFFFF; }
+.cx2.wc { --contact-main: #07A558; --contact-accent: #FFFFFF; }
+.cx2.wa .cx2-heading, .cx2.wc .cx2-heading { color: #FFFFFF; }
+.cx2.wa .cx2-heading *, .cx2.wc .cx2-heading * { color: inherit; }
+.cx2.wa .cx2-mark, .cx2.wc .cx2-mark { color: var(--contact-main); background: #FFFFFF; }
+.cx2.wa .cx2-acts .cx2-b.go, .cx2.wc .cx2-acts .cx2-b.go { color: #FFFFFF; }
+.cx2.wa .cx2-acts .cx2-b.go .ct-ic, .cx2.wc .cx2-acts .cx2-b.go .ct-ic { color: #FFFFFF; }
+.cx2-sys { height: 160px; }
+.cx2-pv { padding-block-end: 22px; mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
+
+/* H1 · the auto-added message box: slim custom scrollbar (no native bar) */
+.cx2-pv { scrollbar-width: thin; scrollbar-color: rgba(38,40,43,.28) transparent; }
+.cx2-pv::-webkit-scrollbar { width: 4px; }
+.cx2-pv::-webkit-scrollbar-track { background: transparent; }
+.cx2-pv::-webkit-scrollbar-thumb { background: rgba(38,40,43,.28); border-radius: 4px; }
+.cx2-pv::-webkit-scrollbar-thumb:hover { background: #F7C032; }

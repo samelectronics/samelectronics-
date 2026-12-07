@@ -9,7 +9,7 @@ type Tone = 'light' | 'dark' | 'yel';
 const COL: Record<Tone, { line: string; pad: string; lit: string; pulse: string; glow: string }> = {
   light: { line: 'rgba(38,40,43,.085)', pad: 'rgba(38,40,43,.12)', lit: 'rgba(214,150,10,.75)', pulse: '#F7C032', glow: 'rgba(247,192,50,.55)' },
   dark: { line: 'rgba(247,192,50,.10)', pad: 'rgba(247,192,50,.16)', lit: 'rgba(255,214,110,.9)', pulse: '#FFDB6E', glow: 'rgba(247,192,50,.7)' },
-  yel: { line: 'rgba(38,40,43,.13)', pad: 'rgba(38,40,43,.18)', lit: 'rgba(38,40,43,.7)', pulse: '#FFFFFF', glow: 'rgba(255,255,255,.8)' },
+  yel: { line: 'rgba(38,40,43,.13)', pad: 'rgba(38,40,43,.18)', lit: 'rgba(38,40,43,.7)', pulse: '#FFA400', glow: 'rgba(255,150,0,.6)' },
 };
 
 type Pt = [number, number];
@@ -53,8 +53,10 @@ export default function CircuitField({ tone = 'light', seed = 7, className, styl
       if (reduce) return;
       // pulses: a bright head and a short fading tail running along a trace
       pulses.forEach((q) => { const p = traces[q.i]; if (!p) return; const L = lenOf(p); q.t += (q.v * dt * 260) / L; if (q.t > 1) { q.t = 0; q.i = Math.floor(Math.random() * traces.length); return; }
-        for (let k = 0; k < 7; k++) { const d = q.t * L - k * 5; if (d < 0) break; const [a, b] = at(p, d); x.globalAlpha = (1 - k / 7) * 0.9; x.fillStyle = C.pulse; x.beginPath(); x.arc(a, b, k === 0 ? 2.2 : 1.6, 0, 7); x.fill(); }
-        const [a, b] = at(p, q.t * L); x.globalAlpha = 0.5; const gg = x.createRadialGradient(a, b, 0, a, b, 10); gg.addColorStop(0, C.glow); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.fillRect(a - 10, b - 10, 20, 20); x.globalAlpha = 1; });
+        /* owner (Nov): energy is a real comet, never dots with a flat halo: a tapering tail, a hot core and a soft glow that fades to its own colour (no grey fringe); yellow boards run amber, never white */
+        x.lineCap = 'round'; x.strokeStyle = C.pulse; let pa = 0, pb = 0, has = false;
+        for (let k = 0; k < 9; k++) { const d = q.t * L - k * 4.5; if (d < 0) break; const [a, b] = at(p, d); if (has) { x.globalAlpha = (1 - k / 9) * 0.95; x.lineWidth = 2.6 * (1 - k / 10) + 0.4; x.beginPath(); x.moveTo(pa, pb); x.lineTo(a, b); x.stroke(); } pa = a; pb = b; has = true; }
+        const [a, b] = at(p, q.t * L); x.globalAlpha = 0.55; const gg = x.createRadialGradient(a, b, 0, a, b, 13); gg.addColorStop(0, C.glow); gg.addColorStop(1, C.glow.replace(/[\d.]+\)$/, '0)')); x.fillStyle = gg; x.fillRect(a - 13, b - 13, 26, 26); x.globalAlpha = 1; x.fillStyle = C.pulse; x.beginPath(); x.arc(a, b, 1.7, 0, 7); x.fill(); x.globalAlpha = 1; });
     };
     const loop = (t: number) => { raf = requestAnimationFrame(loop); if (!vis || t - last < 32) return; const dt = Math.min(0.1, (t - last) / 1000); last = t; draw(dt); };
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }); io.observe(cv);

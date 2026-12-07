@@ -57,7 +57,7 @@
 .lb-path img { border-radius: 50%; }
 .lb-clock b { margin-inline-start: 10px; font-weight: 600; color: #5FD49A; }
 .lb-tabs { display: flex; gap: 6px; padding: 8px 14px; border-bottom: 1px solid rgba(255, 255, 255, .06); flex: none; }
-.lb-tabs button { height: 28px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: #B9BCC0; font: 600 12px Inter, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.lb-tabs button { height: 28px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; font: 600 12px Inter, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
 .lb-tabs button:hover { color: #fff; background: rgba(255, 255, 255, .06); }
 .lb-tabs button.on { background: #F7C032; color: #26282B; }
 .lb-rows { flex: 1; overflow: hidden; }

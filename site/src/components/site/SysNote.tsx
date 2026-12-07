@@ -12,11 +12,16 @@ type Act = { label: string; href?: string; on?: () => void; primary?: boolean; l
 export type SysNoteProps = { tone: Tone; kicker: string; title: string; text?: string; acts?: Act[]; onClose: () => void; ms?: number; icon?: 'wifi' | 'wifi-off' | 'wifi-slow'; sam?: { mood: string; badge?: string }; role?: 'status' | 'alert'; snd?: 'warn' | 'oops' | 'success' | 'notify' | 'none' };
 
 const WIFI = (k: 'wifi' | 'wifi-off' | 'wifi-slow') => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {k !== 'wifi-slow' ? <path d="M2 8.8a15 15 0 0 1 20 0" opacity={k === 'wifi-off' ? 0.35 : 1} /> : <path d="M2 8.8a15 15 0 0 1 20 0" opacity=".25" />}
-    <path d="M5.5 12.3a10 10 0 0 1 13 0" opacity={k === 'wifi-off' ? 0.35 : k === 'wifi-slow' ? 0.25 : 1} />
-    <path d="M9 15.8a5 5 0 0 1 6 0" opacity={k === 'wifi-off' ? 0.35 : 1} /><circle cx="12" cy="19" r="1" fill="currentColor" />
-    {k === 'wifi-off' ? <path d="M3 3l18 18" /> : null}
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path className="n3" d="M2.4 8.8a14 14 0 0 1 19.2 0" /><path className="n2" d="M5.4 12.2a9.6 9.6 0 0 1 13.2 0" /><path className="n1" d="M8.6 15.6a5 5 0 0 1 6.8 0" />
+    <circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none" />{k === 'wifi-off' ? <path className="nx" d="M4 4l16 16" /> : null}
+  </svg>
+);
+// owner (6 Dec): every notification pop-up carries its state as a small round badge on the right of Samsoom's circular frame
+// (never inside the frame, never as text), the icon playing on repeat
+const GLYPH = (tone: Tone) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {tone === 'ok' ? <path className="gk" d="M5 12.5l4.5 4.5L19 7.5" /> : tone === 'stop' ? <><path d="M12 3l8 3v6c0 4.6-3.2 7.8-8 9-4.8-1.2-8-4.4-8-9V6z" /><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" /></> : tone === 'warn' ? <><path d="M12 6v7" /><circle cx="12" cy="17.6" r="0.9" fill="currentColor" /></> : <><path d="M12 11v6" /><circle cx="12" cy="7.2" r="0.9" fill="currentColor" /></>}
   </svg>
 );
 
@@ -34,8 +39,11 @@ export default function SysNote({ tone, kicker, title, text, acts = [], onClose,
   const pose = sam?.mood || (icon === 'wifi-off' ? 'sad' : icon === 'wifi-slow' ? 'think' : tone === 'ok' ? 'happy' : 'idle');
   const card = (
     <div className={'sn2 sn2-' + tone + (out ? ' out' : '')} role={role} aria-live={role === 'alert' ? 'assertive' : 'polite'} aria-label={kicker}>
-      <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={112} pose={pose} />{icon ? <i className={'sn2-badge ' + icon}>{WIFI(icon)}</i> : null}</span>
-      <b className="sn2-h">{title}</b>
+      <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={112} pose={pose} /></span>
+      <i className={'sn2-nb t-' + tone + (icon ? ' ' + icon : '')} aria-hidden="true">{icon ? WIFI(icon) : GLYPH(tone)}</i>
+      {/* owner (doc 1): "the wifi / no-wifi icon cannot sit half inside Samsoom's round frame, cut like that": it is its own small tile
+          beside the title now, never overlapping the frame */}
+      <b className="sn2-h"><span>{title}</span></b>
       {/* owner (19 Nov): a "read more" act is an inline text link after the line, like "Cookies" in the cookie note */}
       {text ? <p className="sn2-p">{text}{acts.filter((a) => a.link).map((a) => <React.Fragment key={a.label}> <a className="sn2-ln" href={a.href} onClick={() => a.on?.()}>{a.label}</a></React.Fragment>)}</p> : null}
       {acts.some((a) => !a.link) ? (

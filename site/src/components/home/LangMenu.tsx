@@ -26,8 +26,12 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
   return (
     <span ref={box} className={'se-lm' + (up ? ' up' : '') + (dark ? ' dark' : '') + (open ? ' open' : '')} data-no-i18n="">
       <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label="Language" onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
-        {/* R12 (owner): language has its own clean globe; settings got their own gear button next to it */}
-        <svg className="se-lm-ic se-lm-ic5" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{/* R15 (owner: "not smooth, broken looking, where is the Arabic letter, messy from far"): ONE speech bubble, Latin A and Arabic ع side by side, a hairline between them */}<path d="M5.5 3.5h13a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8.2L6 21v-3.5h-.5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" /><path d="M5.9 14.2 8.4 7.3l2.5 6.9M6.8 11.9h3.2" strokeWidth="1.6" /><path d="M12.6 7.6v6" strokeWidth="1" opacity=".45" /><text x="16.9" y="14.1" fontSize="9.6" fontWeight="700" textAnchor="middle" stroke="none" fill="currentColor" fontFamily="'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', sans-serif">ع</text></svg>
+        <svg className="se-lm-ic se-lm-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.6" />
+          <path d="M2.6 12h18.8" />
+          <path className="gl-lat" d="M4.3 7.1q7.7 2.8 15.4 0M4.3 16.9q7.7-2.8 15.4 0" opacity=".6" />
+          <ellipse className="gl-mer" cx="12" cy="12" rx="4.4" ry="9.6" />
+        </svg>
         <b lang={cur}>{CODE[cur]}</b>
         <svg className="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>

@@ -91,7 +91,7 @@ export default function BootIntro({ v }: { v: Vals }) {
     else window.addEventListener('load', onLoad, { once: true });
     const onLib = () => (tasks.parts = true);
     window.addEventListener('se:parts-lib', onLib, { once: true });
-    let shown = 0, raf = 0, exitAt = 0, lineN = 0, wakeAt = 0, readyAt = 0, leaveAt = 0;
+    let shown = 0, raf = 0, exitAt = 0, lineN = 0, wakeAt = 0, readyAt = 0, leaveAt = 0, lastNow = 0;
     const C = 2 * Math.PI * R;
     const frame = (now: number) => {
       const t = now / 1000, tm = t - m0;
@@ -110,8 +110,13 @@ export default function BootIntro({ v }: { v: Vals }) {
       const woke = wakeAt > 0 && t - wakeAt >= WAKE;
       if (!exitAt && woke && tm >= MIN - 0.4) exitAt = t;
       // ring: follows loading, never sits at 0, completes on exit
-      const target = exitAt ? 1 : Math.min(0.94, 0.08 + frac * 0.86);
-      shown = exitAt ? Math.min(1, shown + Math.max(0.012, (1 - shown) * 0.09)) : shown + (target - shown) * 0.06;
+      // owner rule: it has a time limit and never freezes half way. The ring follows the CLOCK as well as the real loading
+      // (so it can never lag behind), and it eases by elapsed time, not by frame count (a stalled frame cannot freeze it)
+      const dt = Math.min(0.25, lastNow ? Math.max(0, (now - lastNow) / 1000) : 0.016); lastNow = now;
+      if (!exitAt && tm >= MAX + 0.8) exitAt = t; // safety: past the limit it finishes, it never waits
+      const clockFrac = Math.min(0.94, (tm / MAX) * 0.94);
+      const target = exitAt ? 1 : Math.min(0.94, Math.max(0.08 + frac * 0.86, clockFrac));
+      shown = exitAt ? Math.min(1, shown + Math.max(dt * 0.9, (1 - shown) * (1 - Math.exp(-dt * 5.5)))) : shown + (target - shown) * (1 - Math.exp(-dt * 3.5));
       const off = String(C * (1 - shown));
       if (ring.current) ring.current.style.strokeDashoffset = off;
       if (ringG.current) ringG.current.style.strokeDashoffset = off;
@@ -123,7 +128,14 @@ export default function BootIntro({ v }: { v: Vals }) {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    timers.push(window.setTimeout(() => { W0.__seBooted = 1; done.current && done.current(); }, (MAX + 2) * 1000)); // hard stop (after the ring, the tick and the fade)
+    // last-resort limit (also covers a starved animation loop): fill the ring, show the tick, fade, THEN open. Never a pop.
+    timers.push(window.setTimeout(() => {
+      cancelAnimationFrame(raf);
+      if (ring.current) ring.current.style.strokeDashoffset = '0';
+      if (ringG.current) ringG.current.style.strokeDashoffset = '0';
+      setReady(true); setLeaving(true);
+      timers.push(window.setTimeout(() => { W0.__seBooted = 1; window.dispatchEvent(new CustomEvent('se:booted')); done.current && done.current(); }, 750));
+    }, (MAX + 2) * 1000));
     return () => {
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);

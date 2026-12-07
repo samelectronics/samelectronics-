@@ -22,7 +22,7 @@ export default function NoteBell() {
     <span ref={box} className={'nb' + (open ? ' open' : '')}>
       <button type="button" className="se-ico nb-btn" title={T('Notifications')} aria-label={T('Notifications')} aria-expanded={open} data-sound={open ? 'close' : 'open'} onClick={() => setOpen(!open)}>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></svg>
-        {unread ? <span className="nb-n">{unread}</span> : null}
+        <span className="nb-n" data-empty={!unread || undefined} aria-hidden={!unread || undefined}>{unread || null}</span>
       </button>
       {open ? (
         <span className="nb-list" role="dialog" aria-label={T('Notifications')}>
