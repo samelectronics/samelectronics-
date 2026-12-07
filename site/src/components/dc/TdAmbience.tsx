@@ -51,22 +51,18 @@ export default function TdAmbience() {
     // MUSIC: one bar = 4 beats at 84 bpm
     const BARLEN = (4 * 60) / 84;
     const playBar = (at: number) => {
-      // Nov (doc 4: "it sounds like music; I love the background sound effects, something in the distance, not musical, relaxing, cinematic"):
-      // no chords, no plucks, no melody. A bed of texture: a deep drone that breathes, a slow wash of distant air, a sub swell now and then, and
-      // every few bars one far-off metallic ring (inharmonic, so it is a sound and not a note), all heavily in the distance.
+      // Dec (owner: "there isn't any distant suspense background music anymore"; before that "harsh waves and a bell like a whale"):
+      // a dark, slow, distant suspense bed. No noise wash and no bell. A soft pad that changes chord every two bars, a deep root that
+      // breathes, and now and then one far high held note. Everything is soft-attack, low-passed and mostly reverb, so it sits far away.
       const t0 = at, rnd = (n: number) => hash(bar * 7 + n);
-      // drone: root, fifth and a soft octave, so low it is felt; the filter opens and closes with the bar
-      [[HZ(38), 0.1, 'sine'], [HZ(45), 0.05, 'triangle'], [HZ(50), 0.03, 'sine']].forEach(([f, am, ty], i) => tone(t0, f as number, BARLEN + 1.6, am as number, ty as OscillatorType, BARLEN * 0.85, 380 + 220 * Math.sin(bar * 0.7 + i), 0.55, i ? 5 : 0));
-      // distant air: a slow band of noise that drifts up and back down
-      if (c) { const n = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(); n.buffer = noise(c, BARLEN + 1.2); bp.type = 'bandpass'; bp.Q.value = 1.1;
-        bp.frequency.setValueAtTime(220 + rnd(1) * 160, t0); bp.frequency.linearRampToValueAtTime(520 + rnd(2) * 380, t0 + BARLEN * 0.55); bp.frequency.linearRampToValueAtTime(240 + rnd(3) * 140, t0 + BARLEN + 1);
-        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.045 + prog * 0.02, t0 + BARLEN * 0.5); g.gain.linearRampToValueAtTime(0.0001, t0 + BARLEN + 1.1);
-        n.connect(bp); bp.connect(g); send(g, 0.8); n.start(t0); n.stop(t0 + BARLEN + 1.3); nodes.push(n); }
-      // sub swell: felt in the chest every fourth bar
-      if (bar % 4 === 0) tone(t0, HZ(26 + (rnd(4) > 0.5 ? 2 : 0)), BARLEN * 1.8, 0.11, 'sine', BARLEN * 0.9, 160, 0.1);
-      // one far-off metallic ring now and then (inharmonic partials: a sound, not a note)
-      if (bar % 3 === 1) { const f0 = [HZ(62), HZ(65), HZ(69), HZ(58)][Math.floor(rnd(5) * 4)], at2 = t0 + rnd(6) * BARLEN * 0.6;
-        [[1, 0.03, 3.2], [2.76, 0.016, 2.2], [5.4, 0.008, 1.4]].forEach(([r, am, len]) => tone(at2, f0 * r, len, am, 'sine', 0.01, 6000, 0.95)); }
+      const CH = [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52]]; // Dm · Bb · Gm · A (low voicing)
+      if (bar % 2 === 0) { const ch = CH[(bar / 2) % 4];
+        ch.forEach((m, i) => { tone(t0, HZ(m), BARLEN * 2.5, 0.032, 'sawtooth', BARLEN * 1.1, 520 + 160 * Math.sin(bar * 0.5 + i), 0.9, i * 6 - 6); tone(t0, HZ(m) * 1.003, BARLEN * 2.5, 0.022, 'triangle', BARLEN * 1.3, 700, 0.9); });
+        tone(t0, HZ(ch[0] - 12), BARLEN * 2.6, 0.09, 'sine', BARLEN * 0.9, 220, 0.3); }
+      // a far high held note every fourth bar: tension, not a tune
+      if (bar % 4 === 2) tone(t0 + rnd(3) * BARLEN * 0.4, HZ([74, 77, 72, 70][Math.floor(rnd(4) * 4)]), BARLEN * 2.2, 0.012, 'sine', BARLEN * 0.8, 3000, 1);
+      // sub swell, felt more than heard
+      if (bar % 4 === 0) tone(t0, HZ(26), BARLEN * 1.8, 0.09, 'sine', BARLEN * 0.9, 160, 0.1);
       bar++;
     };
     const build = () => {

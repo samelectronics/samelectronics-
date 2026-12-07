@@ -23,9 +23,9 @@ Status: ✅ done and shown with proof · 🔧 changed, needs Mazen's eye · ⬜ 
 18. 🔧 P8 sound latency · ⬜ P16 screenshot sounds · ⬜ U3.2 Vercel warnings (not my code, npm config; I'll check what can be silenced)
 
 ## 2 · TEARDOWN (B, C)
-19. ⬜ B1.1–B1.4/U9.6 music: remove vacuum+drum loop, add one hit + distant ambient bed (you say it's gone)
-20. ⬜ B2 title centring/descenders · ⬜ B3 screenshot freezes teardown · ⬜ B4 never empty panel
-21. ⬜ B6/U9.3/U9.4 dust less shiny, circles only via dust→circle at final call
+19. 🔧 B1.1 (soft dark suspense pad back; harsh wave wash and bell removed)–B1.4/U9.6 music: remove vacuum+drum loop, add one hit + distant ambient bed (you say it's gone)
+20. ⬜ B2 title centring/descenders · 🔧 B3 teardown clock freezes on screenshot/blur (tested) · ⬜ B4 never empty panel
+21. 🔧 B6/U9.3/U9.4 (specks less shiny, soft discs only via final-call transition) dust less shiny, circles only via dust→circle at final call
 22. ⬜ U9.5 phone jumps up/down on "Take any phone apart"
 23. ⬜ B8 scroll sounds · ⬜ B9 depth/light · ⬜ B10 speed/staging · ⬜ B11 closing quality · ⬜ B12 header circles = Shop header
 24. ⬜ C1/E1 mouse glow never hard-cut at section borders
