@@ -159,3 +159,14 @@ Not yet checked: tablet/phone in all 24 languages, circuits per-trace audit (CC 
 | Add my device size | Pill is smaller than the search bar | shop_0 |
 | Cart: "1 items" | Singular when one | Translated into all 23 languages |
 | Not re-checked yet | Ad rules (max 3–5 between products), motherboard ads removed, grade-ad redesign, back-bar on phone, sort emphasis (looks calm) | Open |
+
+## Speed pass measurements, 7 Dec (production build, local, uncompressed; no visual or motion change)
+
+| Page | Viewport | Requests | Transfer after 4 s idle | Images | 3D library loaded at first view |
+| --- | --- | --- | --- | --- | --- |
+| Home | desktop 1440 | 191 | 1.74 MB | 1.22 MB | No |
+| Home | iPhone 13 | 184 | 1.72 MB | 1.23 MB | No |
+| Shop | desktop 1440 | 121 | 1.64 MB | 0.80 MB | No |
+| Shop | iPhone 13 | 114 | 1.59 MB | 0.74 MB | No |
+
+Already in place: WebGL/canvas dpr capped at 1.5 on touch devices, off-screen loops paused (IntersectionObserver + visibilitychange), below-fold images `loading="lazy"`, the film video deferred 6 s and shrunk to 1.5 MB, all images WebP. Largest public file is the 1.5 MB film. **No "before" numbers were taken, so there is no before/after comparison; Vercel build size and real-device runs are still to do.**
