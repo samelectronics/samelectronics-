@@ -263,7 +263,7 @@ html[dir='rtl'] .wf-seen .wf-tape-t { animation-direction: reverse; }
 .wf-hits em { font: 600 12px 'JetBrains Mono', monospace; font-style: normal; color: #B9BCC0; }
 .wf-hits .none { padding: 10px; color: #B9BCC0; font: 500 13px Inter, sans-serif; }
 /* the real pallet stage (isometric renders; cartons placed on their cells) */
-.wf-stage3 { position: relative; z-index: 2; width: min(100%, 560px); aspect-ratio: 1200 / 1008; margin: 0 auto 8px; opacity: 0; }
+.wf-stage3 { position: relative; z-index: 2; width: min(100%, 700px); aspect-ratio: 1200 / 1008; margin: 0 auto 8px; opacity: 0; }
 .wf-seen .wf-stage3 { animation: lbFade .4s 1.1s both; }
 .wf-stage3[data-roll] { animation: wfRollIn .9s .55s cubic-bezier(.2, .8, .2, 1) both !important; }
 @keyframes wfRollIn { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }
@@ -278,7 +278,7 @@ html[dir='rtl'] .wf-seen .wf-tape-t { animation-direction: reverse; }
 /* the warehouse row behind: full pallets that glided back */
 .wf-row { position: absolute; left: 8%; right: 8%; top: 7%; height: 26%; z-index: 1; pointer-events: none; }
 .wf-row img { position: absolute; top: 0; height: 100%; left: calc(var(--i) * 15%); opacity: .55; filter: saturate(.8) brightness(.9) blur(.4px); }
-.wf-going { position: absolute; z-index: 3; left: 50%; bottom: 60px; width: min(90%, 520px); transform: translateX(-50%); pointer-events: none; animation: wfGoing 1.5s cubic-bezier(.45, 0, .2, 1) both; }
+.wf-going { position: absolute; z-index: 3; left: 50%; bottom: 60px; width: min(92%, 650px); transform: translateX(-50%); pointer-events: none; animation: wfGoing 1.5s cubic-bezier(.45, 0, .2, 1) both; }
 @keyframes wfGoing { 0% { opacity: 1; transform: translateX(-50%) scale(1); } 100% { opacity: 0; transform: translateX(10%) translateY(-60%) scale(.32); } }
 .wf-fork { position: absolute; z-index: 4; bottom: 40px; left: -40%; width: 46%; height: 70px; border-radius: 40% 40% 30% 30%; background: radial-gradient(closest-side, rgba(40, 34, 26, .45), rgba(40, 34, 26, 0)); filter: blur(6px); pointer-events: none; animation: wfFork3 1.6s .2s ease-in-out both; }
 @keyframes wfFork3 { from { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translateX(330%); opacity: 0; } }
