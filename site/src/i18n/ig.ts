@@ -4177,5 +4177,10 @@ const DICT: Record<string, string> = {
   "Apart.": "wepụ n'iberibe.",
   "Flex & small": "Flex na nke nta",
   "item": "ihe",
+  "Pick an icon for the list": "Họrọ akara maka ndepụta",
+  "Favourite": "Ihe masịrị m",
+  "Remove from favourites": "Wepụ n'ihe masịrị m",
+  "Removed from favourites": "Ewepụrụ n'ihe masịrị m",
+  "Added to favourites": "Agbakwunyere n'ihe masịrị m",
 };
 export default DICT;

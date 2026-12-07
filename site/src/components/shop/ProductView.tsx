@@ -55,18 +55,19 @@ const PV_D: Record<string, string> = {
   save: 'M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z',
   bell: 'M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0',
   share: 'M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5',
+  mark: 'M6 3h12v18l-6-4.5L6 21z',
   list: 'M8 6h12M8 12h12M8 18h8M4 6h.01M4 12h.01M4 18h.01',
 };
 function PvIc({ k }: { k: string }) { return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PV_D[k]} /></svg>; }
 // R16 (owner, doc 2: "why star, save and list? they repeat each other: a heart, then Save alone, and a pop-up asking where to save it: a list or as is"):
 // one heart Save. Pressing it saves the part (the heart fills); the sheet then offers a named list, and "as is" simply closes it.
-function ListMenu({ p, kits, fav }: { p: Product; kits: { name: string; ids: string[] }[]; fav: boolean }) {
+function ListMenu({ p, kits }: { p: Product; kits: { name: string; ids: string[]; icon?: string }[] }) {
+  // owner (CC p.58): Save is not the heart. The heart (favourite) is the quick label; Save is the bookmark that files the part into a named list
   const [open, setOpen] = React.useState(false);
-  const inAny = kits.some((k) => k.ids.includes(p.id)), on = fav || inAny;
-  const press = () => { if (on) { if (fav) store.fav(p.id); if (inAny) { setOpen(true); return; } toast(T('Removed from saved'), 'off'); return; } store.fav(p.id); toast(T('Saved'), 'ok'); setOpen(true); };
+  const on = kits.some((k) => k.ids.includes(p.id));
   return (
     <>
-      <button type="button" className={on ? 'on' : ''} aria-haspopup="dialog" aria-pressed={on} onClick={press}><PvIc k="heart" />{on ? T('Saved') : T('Save')}</button>
+      <button type="button" className={on ? 'on' : ''} aria-haspopup="dialog" aria-pressed={on} onClick={() => setOpen(true)}><PvIc k="mark" />{on ? T('Saved') : T('Save')}</button>
       {open ? <ListSheet p={p} kits={kits} onClose={() => setOpen(false)} /> : null}
     </>
   );
@@ -115,6 +116,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               <img ref={img} src={shots[shot] || p.img} alt={p.title} style={zoom ? { transform: 'scale(1.9)', transformOrigin: zoom.x + '% ' + zoom.y + '%' } : undefined} />
               <span className="pc-badges">{p.deal ? <DealTag pct={p.deal} /> : null}{p.isNew ? <NewTag /> : null}{p.best ? <BestTag /> : null}</span>
               <span className="pv-brand" aria-hidden="true"><SEBrandLogo brand={p.brand} h={16} fit="84x18" color="#26282B" /></span>
+              <button type="button" className={'pv-fav' + (st.favs.includes(p.id) ? ' on' : '')} aria-pressed={st.favs.includes(p.id)} aria-label={st.favs.includes(p.id) ? T('Remove from favourites') : T('Favourite')} title={st.favs.includes(p.id) ? T('Remove from favourites') : T('Favourite')} onClick={() => { const was = st.favs.includes(p.id); store.fav(p.id); toast(was ? T('Removed from favourites') : T('Added to favourites'), was ? 'off' : 'ok'); }}><PvIc k="heart" /></button>
               <span className="pv-zoomhint">{T('Hover to zoom')}</span>
             </div>
             <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}<span className="pv-photo">{T('Real photos of this exact part arrive with the owner’s pictures.')}</span></div>
@@ -191,7 +193,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               <button type="button" className={st.alerts.includes(p.id) ? 'on' : ''} onClick={() => { const on = st.alerts.includes(p.id); store.alert(p.id); toast(on ? 'Alert removed' : 'We will tell you when it changes', on ? 'off' : 'ok'); }}><PvIc k="bell" />{st.alerts.includes(p.id) ? T('Alert on') : T('Alert')}</button>
               <button type="button" onClick={() => setShareOpen(true)}><PvIc k="share" />{T('Share')}</button>
               <button type="button" className="pv-rep" onClick={() => reportThis({ id: p.id, title: ptitle(p), price: aed(p.price, false), link })}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>{T('Report')}</button>
-              <ListMenu p={p} kits={st.kits} fav={st.favs.includes(p.id)} />
+              <ListMenu p={p} kits={st.kits} />
             </div>
             {shareOpen ? <ShareSheet p={p} link={link} onClose={() => setShareOpen(false)} /> : null}
             <ul className="pv-promise">

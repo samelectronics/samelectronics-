@@ -5069,4 +5069,9 @@ export const R8: Record<string, string> = {
   "Apart.": "إلى أجزاء.",
   "Flex & small": "فليكس وقطع صغيرة",
   "item": "عنصر",
+  "Pick an icon for the list": "اختر أيقونة للقائمة",
+  "Favourite": "المفضلة",
+  "Remove from favourites": "إزالة من المفضلة",
+  "Removed from favourites": "أُزيل من المفضلة",
+  "Added to favourites": "أُضيف إلى المفضلة",
 };

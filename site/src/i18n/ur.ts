@@ -4497,5 +4497,10 @@ const DICT: Record<string, string> = {
   "Apart.": "کھول کر دیکھیں۔",
   "Flex & small": "فلیکس اور چھوٹے پرزے",
   "item": "آئٹم",
+  "Pick an icon for the list": "فہرست کے لیے آئیکن منتخب کریں",
+  "Favourite": "پسندیدہ",
+  "Remove from favourites": "پسندیدہ سے ہٹائیں",
+  "Removed from favourites": "پسندیدہ سے ہٹا دیا گیا",
+  "Added to favourites": "پسندیدہ میں شامل کر دیا گیا",
 };
 export default DICT;

@@ -4180,5 +4180,10 @@ const DICT: Record<string, string> = {
   "Apart.": "ለያይተህ።",
   "Flex & small": "ፍሌክስ እና ትንንሽ",
   "item": "ዕቃ",
+  "Pick an icon for the list": "ለዝርዝሩ አዶ ይምረጡ",
+  "Favourite": "ተወዳጅ",
+  "Remove from favourites": "ከተወዳጆች አስወግድ",
+  "Removed from favourites": "ከተወዳጆች ተወግዷል",
+  "Added to favourites": "ወደ ተወዳጆች ታክሏል",
 };
 export default DICT;

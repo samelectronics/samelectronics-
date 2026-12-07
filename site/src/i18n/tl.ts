@@ -4154,5 +4154,10 @@ const DICT: Record<string, string> = {
   "Apart.": "nang hiwa-hiwalay.",
   "Flex & small": "Flex at maliliit",
   "item": "item",
+  "Pick an icon for the list": "Pumili ng icon para sa listahan",
+  "Favourite": "Paborito",
+  "Remove from favourites": "Alisin sa mga paborito",
+  "Removed from favourites": "Inalis sa mga paborito",
+  "Added to favourites": "Idinagdag sa mga paborito",
 };
 export default DICT;

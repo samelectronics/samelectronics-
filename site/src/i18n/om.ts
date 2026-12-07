@@ -4178,5 +4178,10 @@ const DICT: Record<string, string> = {
   "Apart.": "addaan baasi.",
   "Flex & small": "Flex fi xixiqqaa",
   "item": "meeshaa",
+  "Pick an icon for the list": "Tarree kanaaf mallattoo filadhu",
+  "Favourite": "Jaallatamaa",
+  "Remove from favourites": "Jaallatamoota keessaa balleessi",
+  "Removed from favourites": "Jaallatamoota keessaa balleeffame",
+  "Added to favourites": "Jaallatamootatti dabalameera",
 };
 export default DICT;

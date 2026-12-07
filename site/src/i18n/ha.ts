@@ -4178,5 +4178,10 @@ const DICT: Record<string, string> = {
   "Apart.": "a raba.",
   "Flex & small": "Flex da ƙanana",
   "item": "kaya",
+  "Pick an icon for the list": "Zaɓi alama don jerin",
+  "Favourite": "Abin so",
+  "Remove from favourites": "Cire daga abubuwan so",
+  "Removed from favourites": "An cire daga abubuwan so",
+  "Added to favourites": "An ƙara a abubuwan so",
 };
 export default DICT;

@@ -4178,5 +4178,10 @@ const DICT: Record<string, string> = {
   "Apart.": "vipande vipande.",
   "Flex & small": "Flex na vidogo",
   "item": "bidhaa",
+  "Pick an icon for the list": "Chagua ikoni ya orodha",
+  "Favourite": "Pendwa",
+  "Remove from favourites": "Ondoa kwenye vipendwa",
+  "Removed from favourites": "Imeondolewa kwenye vipendwa",
+  "Added to favourites": "Imeongezwa kwenye vipendwa",
 };
 export default DICT;

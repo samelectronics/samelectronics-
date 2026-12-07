@@ -2067,3 +2067,11 @@ header .se-nav-right .nb-btn:not(.has) { color: rgba(255, 255, 255, .55); }
 header .se-nav-right .nb-btn:not(.has):hover { color: #F7C032; }
 html[data-chat-open] .sc2-banner { display: none !important; } /* the chat input is never covered by the cookie banner */
 .pv-tabs { scrollbar-width: none; } .pv-tabs::-webkit-scrollbar { display: none; height: 0; } /* owner (CC p.58): no useless scroll bar under the tabs */
+/* owner (CC p.58): Favourite (heart, quick label) and Save (bookmark, named lists with their own icon) are two different things */
+.pv-fav { position: absolute; top: 14px; right: 14px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #26282B; box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 8px 18px -8px rgba(0,0,0,.35); cursor: pointer; transition: transform .15s, color .15s, background .15s; }
+.pv-fav:hover { transform: scale(1.08); color: #B07F00; } .pv-fav:active { transform: scale(.94); }
+.pv-fav.on { background: #26282B; color: #F7C032; } .pv-fav.on svg { fill: #F7C032; }
+.shs-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #26282B; color: #F7C032; font-style: normal; }
+.shs-icons { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+.shs-icons button { width: 36px; height: 36px; display: grid; place-items: center; border: 1.5px solid #E7E9EC; border-radius: 10px; background: #fff; color: #26282B; cursor: pointer; transition: all .15s; }
+.shs-icons button:hover { border-color: #F7C032; } .shs-icons button.on { background: #26282B; color: #F7C032; border-color: #26282B; }

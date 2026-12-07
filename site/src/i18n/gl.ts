@@ -4178,5 +4178,10 @@ const DICT: Record<string, string> = {
   "Apart.": "en pezas.",
   "Flex & small": "Flex e pequenas",
   "item": "artigo",
+  "Pick an icon for the list": "Escolle unha icona para a lista",
+  "Favourite": "Favorito",
+  "Remove from favourites": "Quitar dos favoritos",
+  "Removed from favourites": "Quitado dos favoritos",
+  "Added to favourites": "Engadido aos favoritos",
 };
 export default DICT;

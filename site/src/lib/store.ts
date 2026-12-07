@@ -12,7 +12,7 @@ export type Line = { id: string; qty: number; at: number };
 export type Device = { model_id: string; name: string; nick?: string };
 export type State = {
   cart: Line[]; favs: string[]; saved: string[]; compare: string[]; devices: Device[]; alerts: string[];
-  recent: string[]; viewed: string[]; kits: { name: string; ids: string[] }[];
+  recent: string[]; viewed: string[]; kits: { name: string; ids: string[]; icon?: string }[];
 };
 const KEY = 'se-store-v1';
 const EMPTY: State = { cart: [], favs: [], saved: [], compare: [], devices: [], alerts: [], recent: [], viewed: [], kits: [] };
@@ -55,7 +55,8 @@ export const store = {
   view(id: string) { set({ viewed: [id, ...get().viewed.filter((x) => x !== id)].slice(0, 16) }); },
   kit(name: string, ids: string[]) { set({ kits: [{ name, ids }, ...get().kits.filter((k) => k.name !== name)].slice(0, 12) }); },
   /** R10 P2: put a part in (or take it out of) a named list such as "Shop order June" or "For Ahmed" */
-  toList(name: string, id: string) { name = name.trim().slice(0, 40); if (!name) return; const k = get().kits, ex = k.find((x) => x.name === name); set({ kits: ex ? k.map((x) => (x.name === name ? { ...x, ids: x.ids.includes(id) ? x.ids.filter((i) => i !== id) : [id, ...x.ids] } : x)) : [{ name, ids: [id] }, ...k].slice(0, 12) }); },
+  listIcon(name: string, icon: string) { set({ kits: get().kits.map((x) => (x.name === name ? { ...x, icon } : x)) }); },
+  toList(name: string, id: string, icon?: string) { name = name.trim().slice(0, 40); if (!name) return; const k = get().kits, ex = k.find((x) => x.name === name); set({ kits: ex ? k.map((x) => (x.name === name ? { ...x, ids: x.ids.includes(id) ? x.ids.filter((i) => i !== id) : [id, ...x.ids] } : x)) : [{ name, ids: [id], icon }, ...k].slice(0, 12) }); },
   replace(s: Partial<State>) { set(s); },
 };
 if (typeof window !== 'undefined') (window as unknown as { seStore: typeof store }).seStore = store;

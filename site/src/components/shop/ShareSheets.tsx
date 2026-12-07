@@ -59,8 +59,16 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
   );
 }
 
-export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: string; ids: string[] }[]; onClose: () => void }) {
-  const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null);
+// owner (CC p.58): a list can be given its own icon, so the long-term lists are easy to tell apart
+export const LIST_ICONS: Record<string, string> = {
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', wrench: 'M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z',
+  box: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', truck: 'M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18a1.5 1.5 0 1 0 0 .01M17 18a1.5 1.5 0 1 0 0 .01',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', tag: 'M3 12V3h9l9 9-9 9zM7.5 7.5h.01',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5', home: 'M3 11l9-8 9 8M5 10v10h14V10',
+};
+export function ListIcon({ k, size = 16 }: { k?: string; size?: number }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={LIST_ICONS[k || 'tag'] || LIST_ICONS.tag} /></svg>; }
+export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: string; ids: string[]; icon?: string }[]; onClose: () => void }) {
+  const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null), [ic, setIc] = useState('bolt');
   const shk = sh ? kits.find((k) => k.name === sh) : null;
   if (shk) return <ListShareSheet name={shk.name} ids={shk.ids} onClose={() => setSh(null)} />;
   const flip = (name: string) => { const had = kits.find((k) => k.name === name)?.ids.includes(p.id); store.toList(name, p.id); toast((had ? T('Removed from') : T('Added to')) + ' ' + name, had ? 'off' : 'ok'); };
@@ -70,14 +78,15 @@ export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: stri
         <div className="shs-lists">
           {kits.map((k) => { const on = k.ids.includes(p.id); return (
             <button type="button" key={k.name} className={'shs-row' + (on ? ' on' : '')} aria-pressed={on} onClick={() => flip(k.name)}>
-              <i aria-hidden="true">{on ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
+              <em className="shs-ico"><ListIcon k={k.icon} /></em><i aria-hidden="true">{on ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
               <span><b>{k.name}</b><small>{k.ids.length} {T(k.ids.length === 1 ? 'part' : 'parts')}</small></span>
               {k.ids.length ? <span role="button" tabIndex={0} className="shs-rsh" aria-label={T('Share this list')} title={T('Share this list')} onClick={(e) => { e.stopPropagation(); setSh(k.name); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); setSh(k.name); } }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /></span> : null}
             </button>
           ); })}
         </div>
       ) : <p className="shs-none">{T('No lists yet. Make one for each job or order, e.g. “Shop order June”.')}</p>}
-      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim(); if (!n) return; store.toList(n, p.id); toast(T('Added to') + ' ' + n); setNm(''); }}>
+      <div className="shs-icons" role="radiogroup" aria-label={T('Pick an icon for the list')}>{Object.keys(LIST_ICONS).map((k) => <button type="button" key={k} role="radio" aria-checked={ic === k} className={ic === k ? 'on' : ''} onClick={() => setIc(k)}><ListIcon k={k} size={18} /></button>)}</div>
+      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim(); if (!n) return; store.toList(n, p.id, ic); toast(T('Added to') + ' ' + n); setNm(''); }}>
         <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={T('New list name')} maxLength={40} />
         <button type="submit" className="shs-b y" disabled={!nm.trim()}>{T('Create')}</button>
       </form>

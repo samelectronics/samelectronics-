@@ -4180,5 +4180,10 @@ const DICT: Record<string, string> = {
   "Apart.": "拆开。",
   "Flex & small": "排线与小件",
   "item": "件商品",
+  "Pick an icon for the list": "为列表选择图标",
+  "Favourite": "收藏",
+  "Remove from favourites": "取消收藏",
+  "Removed from favourites": "已取消收藏",
+  "Added to favourites": "已加入收藏",
 };
 export default DICT;
