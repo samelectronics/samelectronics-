@@ -129,3 +129,17 @@ Observed from the running preview: the film is still the earlier build (Xiaomi s
 | film | ghosting between scenes | Outgoing scene now fades in ~40% of the cross-fade | ip_ru_sheet.png (before) |
 
 Not yet checked: tablet/phone in all 24 languages, circuits per-trace audit (CC p.2), status-light waves (UC p.4), notification yellow/grey states, sound latency, depth/mouse-glow (CC p.4), phone reel claims (row 22–23), Samsoom tour card (D6).
+
+## Verification log, 7 Dec (second part)
+
+| Item | What was done | Result / evidence |
+| --- | --- | --- |
+| Circuits (UC p.6) | Rest between rounds 1.8 s → 0.7 s; comet glow thinner; head radius 12 → 8; ring on the end circle instead of a wide faded wave | 4 frames on the yellow gutter: thin graphite current, tight ring at the circle (cp_s.png). Not audited trace by trace across every page. |
+| Status lights (UC p.4) | Nav LED and Samsoom launcher LED use the same `.se-led` flat core + one wave | Same class; launcher LED has no `data-s`, so it stays green while the shop shows red. Not changed: Samsoom is "online" regardless of shop hours. **Your call.** |
+| Bell (CC p.13) | `has` class when unread: yellow; otherwise grey | Code only, not re-run live |
+| Hero 24 languages | 1440 / 820 / 390 wide, page-level overflow check | No horizontal overflow in any of the 72 runs; screenshots of ar, de, ru, zh, am at 390 px look right |
+| Teardown reel | Phone-screen words (TAKE / ANY / PHONE / APART., SCREENS…) were English in every language | Sentence-case lookup + 3 new keys × 23 languages (translations not native-reviewed); de and zh checked on screen |
+| Teardown flow | scroll 0 → What We Offer, 12 positions, en | Intro, word beats, parts, hand-over to What We Offer all render, no console errors. B16 audio, B18 focus-loss, B23 vertical glitch **not tested** |
+| Find My Part (CC p.54, A63) | Full finder was graphite; now white by default, dark only with dark pop-ups; logos follow theme | fp_s.png: brand → device → models steps checked in light |
+| Home sections | Screenshot of all 15 sections after Teardown | All render; **per-comment review of CC pp. 17–60 not done** |
+| Shop | /shop top, grid, sticky search, filters | Renders, no console errors; **per-comment review not done** |
