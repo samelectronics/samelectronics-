@@ -5065,4 +5065,7 @@ export const R8: Record<string, string> = {
   "Replay": "إعادة التشغيل",
   "Every maker.": "كل مُصنِّع.",
   "Repaired OLED": "OLED مُصلَّحة",
+  "Any": "أي",
+  "Apart.": "إلى أجزاء.",
+  "Flex & small": "فليكس وقطع صغيرة",
 };

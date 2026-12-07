@@ -12,7 +12,7 @@
   const eo = (x) => 1 - Math.pow(1 - cl(x), 3), eo5 = (x) => 1 - Math.pow(1 - cl(x), 5), eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   const back = (x) => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
   const F = { sg: '"Space Grotesk","IBM Plex Sans Arabic",sans-serif', in: 'Inter,"IBM Plex Sans Arabic",sans-serif', jb: '"JetBrains Mono","IBM Plex Sans Arabic",monospace' };
-  const T = (s) => (window.seI18n ? window.seI18n.t(s) : s), AR = () => !!(window.seI18n && (window.seI18n.rtl ? window.seI18n.rtl() : window.seI18n.lang() === 'ar')); // right-to-left: Arabic and Persian
+  const T0 = (s) => (window.seI18n ? window.seI18n.t(s) : s), /* the reel shows words in CAPITALS: look the phrase up in sentence case and upper-case the translation */ T = (s) => { const r = T0(s); if (r !== s || !/^[A-Z0-9 &.·,'’–-]+$/.test(s) || s.length < 3) return r; const tc = s.charAt(0) + s.slice(1).toLowerCase(), r2 = T0(tc); return r2 !== tc ? r2.toLocaleUpperCase(window.seI18n && window.seI18n.lang ? window.seI18n.lang() : undefined) : s; }, AR = () => !!(window.seI18n && (window.seI18n.rtl ? window.seI18n.rtl() : window.seI18n.lang() === 'ar')); // right-to-left: Arabic and Persian
   // the three looks of the hero phone ads
   const TH = {
     yel: { bg: ['#FFE291', Y, Y], ink: G, sub: G, kick: 'rgba(38,40,43,.7)', cta: G, ctaInk: '#FFFFFF', dot: 'rgba(38,40,43,.18)', glow: 'rgba(255,250,228,.75)' },
@@ -281,7 +281,7 @@
       x.shadowBlur = 0; x.restore(); };
     const big = (str, size, col, X, Yy, al = 'center', stroke = false) => { x.font = '800 ' + size + 'px ' + F.sg; x.textAlign = al; x.textBaseline = 'middle'; if (stroke) { x.lineWidth = 0.45 * u; x.strokeStyle = col; x.strokeText(str, X, Yy); } else { x.fillStyle = col; x.fillText(str, X, Yy); } x.textBaseline = 'alphabetic'; };
     function slam(word, l, th, mode) {
-      fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = Math.min(30 * u, (W * 1.5) / Math.max(3, w2.length));
+      fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = Math.min(30 * u, (W * 1.28) / Math.max(3, w2.length));
       const [sx, sy] = shake(l - 0.1, 2.2); x.save(); x.translate(W / 2 + sx, H / 2 + sy);
       if (mode === 'zoom') { const s2 = lerp(5, 1, eo5(K(l, 0, 0.22))); x.scale(s2, s2); }
       if (mode === 'side') { x.translate(lerp(-W * 1.2, 0, back(K(l, 0, 0.26))), 0); }

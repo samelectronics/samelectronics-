@@ -4176,5 +4176,8 @@ const DICT: Record<string, string> = {
   "Replay": "重播",
   "Every maker.": "所有厂商。",
   "Repaired OLED": "翻新 OLED",
+  "Any": "任何",
+  "Apart.": "拆开。",
+  "Flex & small": "排线与小件",
 };
 export default DICT;

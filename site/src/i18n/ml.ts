@@ -4176,5 +4176,8 @@ const DICT: Record<string, string> = {
   "Replay": "വീണ്ടും പ്ലേ ചെയ്യുക",
   "Every maker.": "എല്ലാ നിർമ്മാതാക്കളും.",
   "Repaired OLED": "റിപ്പയർ ചെയ്ത OLED",
+  "Any": "ഏത്",
+  "Apart.": "പൊളിച്ചു നോക്കൂ.",
+  "Flex & small": "ഫ്ലെക്സും ചെറിയവയും",
 };
 export default DICT;

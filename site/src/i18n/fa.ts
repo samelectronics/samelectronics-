@@ -4493,5 +4493,8 @@ const DICT: Record<string, string> = {
   "Replay": "پخش دوباره",
   "Every maker.": "همهٔ سازنده‌ها.",
   "Repaired OLED": "OLED بازسازی‌شده",
+  "Any": "هر",
+  "Apart.": "از هم باز کن.",
+  "Flex & small": "فلت و قطعات کوچک",
 };
 export default DICT;
