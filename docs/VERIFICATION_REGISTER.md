@@ -29,14 +29,14 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 | B58 | “outside the like area” | CC 9, CC 10. **Excerpt located in** CC 10. | Done evidence | Eyebrow text ends x~563, headline widest line x~566 at 1440 px; no overshoot. Tablet/phone wrapping not yet checked. |
 | B16 | “waves hitting the beach” | CC 13, CC 14 · UC 5, UC 8, UC 9, UC 10, UC 11. | Cannot verify here | Audio cannot be heard in this environment. |
 | B17 | “some tex tis a bit cut” | CC 14. | Checked | Teardown headings in 8 languages, no clipping. Final-call heading in all 24 not checked. |
-| B18 | “when i was done” | CC 14. | Not checked | No evidence gathered yet. |
-| B19 | “first highlight already” | CC 14. | Not checked | No evidence gathered yet. |
-| B20 | “dust to turn into them” | CC 15 · UC 9, UC 10, UC 11. | Not checked | No evidence gathered yet. |
+| B18 | “when i was done” | CC 14. | Done evidence | Mid-film at step 03/08: window blur + tab hidden 8 s + return + PrintScreen key: film stays on step 03/08, scroll position unchanged, no jump to the ad. (OS-level snipping tool itself not emulated.) |
+| B19 | “first highlight already” | CC 14. | Done evidence | Real wheel run (36 frames, 1000x640): step 01 Screen opens with its panel already filled (count, grades, brands, Shop button); no empty card. |
+| B20 | “dust to turn into them” | CC 15 · UC 9, UC 10, UC 11. | Partly done | Steps 01-08 show only fine dust, no big blurred circles; the final-call entry also shows dust only. Circles at the very end of the final call not captured. Large blurred circles ARE visible in the jump/pass-through end state (programmatic scroll snaps the film to its end), which is by design but is what a fast scroller sees. |
 | B21 | “sliding sound and a beep” | CC 15. | Cannot verify here | Audio. |
-| B22 | “depth, the light” | CC 15, CC 16. | Not checked | No evidence gathered yet. |
+| B22 | “depth, the light” | CC 15, CC 16. | Partly done | Stage depth, floor shadow and key light look good on steps 01-08 and the final call. Phone-closing quality and moving circles not captured. |
 | B23 | “starts jumping up” | UC 9, UC 10, UC 11. | Not checked | Opening-phone vertical glitch not reproduced. `calm` threshold was raised, no recording. |
-| B24 | “teardown ad is independent” | CC 15, CC 16. | Not checked | No evidence gathered yet. |
-| B25 | “no kicking me down” | CC 16. | Not checked | No evidence gathered yet. |
+| B24 | “teardown ad is independent” | CC 15, CC 16. | Checked | Each step shows grades as chips (Screen: Original, OLED Soft, Incell, AAA = 4 grades) and the brand list (Apple, Samsung, Xiaomi, Redmi, POCO, Huawei, Honor, Oppo, Realme, OnePlus, Pixel, Nokia). Not compared line by line with the makers list. |
+| B25 | “no kicking me down” | CC 16. | Checked | Final call to What We Offer: smooth fade from dark to white over several frames, no kick, no jump. |
 | B26 | “smoothly continue” | CC 16, CC 22. | Not checked | No evidence gathered yet. |
 | B59 | “horrible and confusing” | CC 54. **Excerpt located in** CC 54. | Checked | Full finder is white by default (fp_c.png), brand rail → device → model photos → parts steps visible. Quick dropdown light (CSS). Not compared line by line with CC 54. |
 | B27 | “cool studio like background” | CC 16, CC 17. | Not checked | No evidence gathered yet. |
