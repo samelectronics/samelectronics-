@@ -942,3 +942,12 @@ These are on Home pages of CC but the numbered list skips them. Treat each as an
 - Source pages: CC 55. **Excerpt located in** CC 55.
 - Evidence: No evidence gathered yet.
 - Owner's words (CC 55): “in shop brother, the tags we set for each like qualities and manufacturer great idea, but i feel the colors are a bit weirdly planend like i wanna set a rule maybe for the qualities we use a cerain code of colros liike lets use this shade of different colros idk tho should we stick to different colors like maybe storng green, strong red, strong orang, or how should we do this? stick to specific colros that are more professional maybe? idk man, then the diea htya for the other ones tht we use a different colro family so we dont repeat same colors or maybe idk ocmepltly different colorrs but again how should we set the rules here? i feel we need to plan this not assign”
+
+## Speed & Performance, measured 8 Dec (laptop swiftshader, local production build, decoded sizes, cold cache)
+| Page | Viewport | Requests | JS | CSS | Images | Fonts | First paint |
+|---|---|---|---|---|---|---|---|
+| Home | 1440x900 | 195 | 2,574 KB | 1,363 KB | 1,639 KB | 226 KB | 1,028 ms |
+| Home | 390x844, 2x | 185 | 1,839 KB | 1,363 KB | 1,627 KB | 226 KB | 936 ms |
+| Shop | 1440x900 | 123 | 1,558 KB | 1,363 KB | 896 KB | 143 KB | 816 ms |
+| Shop | 390x844, 2x | 115 | 1,558 KB | 1,363 KB | 828 KB | 143 KB | 364 ms |
+Already in place (read in code, not changed): Home body loaded with next/dynamic ssr:false; WebGL pixel ratio capped (se-3d 1.5, teardown 1.25, finale/rig 1.5 on touch); phone loads about 735 KB less JS than the laptop. Largest single files are 228 KB (JS) and 207 KB (CSS); no oversized image. NOT done: CSS is one 1.36 MB (decoded) bundle on every page: splitting it is a visual-risk change, so it was not touched without your say-so. No before/after yet because nothing was changed; Vercel's compressed transfer sizes were not measured here.
