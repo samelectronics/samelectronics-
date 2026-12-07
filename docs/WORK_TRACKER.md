@@ -4,9 +4,9 @@ Branch `mazen/gracious-dijkstra-pf71o1`. Protocol: read the owner's words and vi
 
 ## Progress line
 
-- NOW: Home Hero rows (task 1). Finished so far with evidence: A3, A4, A15, A45, A46 (partial), A50, A51, A63, B6, B8, B9, B10 (film frames reviewed), B11 (diagonal sheen question), B2 (bubble shape, morph not captured), B3 (2.2 s cadence, no spam), B4 (rows cap), B7 (idle logo loop until language, restart not proved), G1 (code: sound plays on press, cannot hear), G4 (VPN notice is now a short SysNote, not re-viewed).
+- NOW: Home Hero rows (task 1). Finished so far with evidence: A3, A4, A15, A45, A46 (partial), A50, A51, A63, B6, B8, B9, B10 (film frames reviewed), B11 (diagonal sheen question), B2 (bubble shape, morph not captured), B3 (2.2 s cadence, no spam), B4 (rows cap), B7 (idle logo loop until language, restart not proved), B12, B13, B14, B15, B53, B57 (laptop), B58 (laptop), G1 (code: sound plays on press, cannot hear), G4 (VPN notice is now a short SysNote, not re-viewed).
 - Test tip: the welcome popup's Skip button is `.st-veil button:has-text("Skip")`; `text=Skip` hits the "Skip to content" link.
-- NEXT: Home rows B1–B15, B52, B53, B57, B58, then Teardown B16–B26, B59, then B27–B56, then Shop A1–A64 in order.
+- NEXT: Hero leftovers (B1 re-review, B52 timing, B11 owner decision, G2, G3, tablet and phone checks), then Teardown B16–B26, B59, then B27–B56, then Shop A1–A64 in order.
 - Update this line after every item: `finished X, now moving to Y`.
 
 ## Owner comments that have NO row in the handoff (found by comparing the three PDFs with the list)

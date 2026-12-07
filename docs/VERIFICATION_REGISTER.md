@@ -19,14 +19,14 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 | B9 | “rpesentiaon of rbands” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Checked | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). Brands appear one at a time with real logos and a line in the brand's colour under each (Samsung blue, Huawei red, vivo blue); '15 BRANDS' count; grades and manufacturers shown as separate beats. Pixel frame looked washed out but was probably mid-fade: unconfirmed. Samsoom proportions look right. |
 | B10 | “MOSUE LIEK GOGOLES” | CC 6, CC 7, CC 8. | Checked | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). A pointer arrow is visible in the shop footage; 'bold kinetic type' on the word beats. |
 | B11 | “SHINE ON SCREEN” | CC 6, CC 7. | Partly done | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). Diagonal light sheens are still visible on the HUAWEI and Samsoom frames. The owner asked for 'no competing diagonal flashes': needs a decision whether these are the intended single glare or leftovers. |
-| B12 | “more clam” | CC 12. | Not checked | No evidence gathered yet. |
-| B13 | “stirg” | CC 12. | Not checked | No evidence gathered yet. |
-| B14 | “moving live news” | UC 5, UC 8, UC 9. | Not checked | Ticker not reviewed this session. |
-| B15 | “yellow if u have notification” | CC 13. | Code only | Bell is yellow with unread, grey otherwise (class `has`). Not re-run across routes / after opening the feed. |
+| B12 | “more clam” | CC 12. | Checked | 24 phone-reel frames at 2x (14 cards): calm rhythm kept; cards advertise frames, worldwide, wholesale, repairs, flex cables, small parts, LCD/OLED, batteries, back covers, cameras. Arriving card is blank white/yellow for a moment while sliding in (not changed: owner said do not change the rules). |
+| B13 | “stirg” | CC 12. | Checked | No straight-line shadow and no dark-grey carton area in 24 frames at 2x; shading under products is a soft ellipse, cartons light. Not reproduced. |
+| B14 | “moving live news” | UC 5, UC 8, UC 9. | Done evidence | Ticker sampled 16x over 24 s: rotates 12,259 parts in stock, 15 brands (logos slide), 801+ models (OLED/ORIG); yellow/white on near-black, readable; a change every ~3-4 s. |
+| B15 | “yellow if u have notification” | CC 13. | Done evidence | Yellow with count 1 while unread; stays unread after opening the feed; Mark all as read turns it grey, no badge; grey kept on /shop and back to Home (full reloads). |
 | B52 | “EFFECTS RABITT SPEED” | CC 6, CC 7. | Not checked | Beat lengths read as ~1.5 s per word and brand; speed against reading time not measured. |
-| B53 | “bar progress bar” | CC 17. | Not checked | No evidence gathered yet. |
-| B57 | “hard to read” | UC 9, UC 10, UC 11. | Not checked | No evidence gathered yet. |
-| B58 | “outside the like area” | CC 9, CC 10. **Excerpt located in** CC 10. | Not checked | No evidence gathered yet. |
+| B53 | “bar progress bar” | CC 17. | Checked | Progress line at 3 scroll depths: solid yellow line with soft glow and a glowing circuit pad at the end. |
+| B57 | “hard to read” | UC 9, UC 10, UC 11. | Checked | Laptop, Home card (Original info): Samsoom circle, title, note, Quality/Warranty rows box, Read more button; filled, readable, no oversized empty area. Samsoom motion in the panel and the tablet/phone view not checked. |
+| B58 | “outside the like area” | CC 9, CC 10. **Excerpt located in** CC 10. | Done evidence | Eyebrow text ends x~563, headline widest line x~566 at 1440 px; no overshoot. Tablet/phone wrapping not yet checked. |
 | B16 | “waves hitting the beach” | CC 13, CC 14 · UC 5, UC 8, UC 9, UC 10, UC 11. | Cannot verify here | Audio cannot be heard in this environment. |
 | B17 | “some tex tis a bit cut” | CC 14. | Checked | Teardown headings in 8 languages, no clipping. Final-call heading in all 24 not checked. |
 | B18 | “when i was done” | CC 14. | Not checked | No evidence gathered yet. |
