@@ -407,3 +407,6 @@
 @media (max-width: 340px) {
   html body header .se-nav-name > span:first-child { font-size: 9.5px !important; letter-spacing: 0 !important; }
 }
+/* Home rest · long translations wrap instead of spilling out of buttons */
+.vs-fullbtn, .vs-btn, .sc-interp, .se-contact-open { white-space: normal; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
+.vs-fullbtn, .vs-btn { height: auto; min-height: 40px; padding-block: 8px; }

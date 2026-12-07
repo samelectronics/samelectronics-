@@ -94,3 +94,9 @@ Legend: ✅ looks right in this pass · ❌ broken / not done · ⚠ partly · �
 - 23-language pass on the hero (laptop + phone): no sideways scroll; one Arabic side-ad eyebrow was wider than its card and is fixed. Tablet: no sideways scroll. The only remaining flag is a false positive (an inline style tag).
 - Contact popups white on green; launcher light = clock-pill light.
 - Still open: Samsoom bubbles looking around (IP12), imagery quality (IP16), the "soulless" feel (needs Mazen's direction), idle CPU on a real device.
+
+## Rest of Home pass (7 Dec)
+Sections reviewed on laptop (screenshots of all 17: teardown, families, board, quality, deals, wholesale, repair, network, circuit, story, team, samsoom, social, visit, reviews, finale, footer):
+- Rule scan over the whole page (computed styles, after scrolling every section): no black text on green, no pure-black backgrounds, only the three brand fonts (Space Grotesk, Inter, JetBrains Mono). One break found and fixed: grey text on the graphite live-board filter chips (now white).
+- 8 languages (en, ar, de, ru, zh, ml, am, sw) x laptop / tablet / phone, whole page: no sideways scroll anywhere. Long-translation buttons in the visit and contact blocks now wrap instead of spilling.
+- Not done: section-by-section visual redesign. Waiting for Mazen's written comments for these sections; no new items invented.
