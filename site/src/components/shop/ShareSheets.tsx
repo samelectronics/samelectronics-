@@ -71,6 +71,8 @@ export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: stri
   const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null), [ic, setIc] = useState('bolt');
   const shk = sh ? kits.find((k) => k.name === sh) : null;
   if (shk) return <ListShareSheet name={shk.name} ids={shk.ids} onClose={() => setSh(null)} />;
+  // owner (CC p.47, A54): a list left without a name is named automatically with the date, so it can be found later
+  const autoName = (T('Parts list') + ' · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })).slice(0, 40);
   const flip = (name: string) => { const had = kits.find((k) => k.name === name)?.ids.includes(p.id); store.toList(name, p.id); toast((had ? T('Removed from') : T('Added to')) + ' ' + name, had ? 'off' : 'ok'); };
   return (
     <Sheet title={T('Save to a list')} sub={ptitle(p)} onClose={onClose}>
@@ -86,9 +88,9 @@ export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: stri
         </div>
       ) : <p className="shs-none">{T('No lists yet. Make one for each job or order, e.g. “Shop order June”.')}</p>}
       <div className="shs-icons" role="radiogroup" aria-label={T('Pick an icon for the list')}>{Object.keys(LIST_ICONS).map((k) => <button type="button" key={k} role="radio" aria-checked={ic === k} className={ic === k ? 'on' : ''} onClick={() => setIc(k)}><ListIcon k={k} size={18} /></button>)}</div>
-      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim(); if (!n) return; store.toList(n, p.id, ic); toast(T('Added to') + ' ' + n); setNm(''); }}>
-        <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={T('New list name')} maxLength={40} />
-        <button type="submit" className="shs-b y" disabled={!nm.trim()}>{T('Create')}</button>
+      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim() || autoName; store.toList(n, p.id, ic); toast(T('Added to') + ' ' + n); setNm(''); }}>
+        <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={autoName} aria-label={T('New list name')} maxLength={40} />
+        <button type="submit" className="shs-b y" >{T('Create')}</button>
       </form>
       <a className="shs-all" href="/account#saved">{T('See my lists')} →</a>
     </Sheet>
