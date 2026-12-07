@@ -24,8 +24,10 @@
   const pick = (brand, maker) => {
     const own = brand === 'apple' || brand === 'samsung' ? brand : 'generic';
     if (maker === 'service-pack') return SP[brand] || 'generic-temp';
-    if (maker === 'gx') return own + '-gx';
-    if (maker === 'zy') return own + '-zy';
+    // owner (CC p.52, A59/A60): the blue Incell carton is only for Apple Incell, the black GX carton only for GX, and GX is Apple only,
+    // so every other brand's non-Service-Pack screen stands in the plain white carton
+    if (brand === 'apple' && maker === 'gx') return 'apple-gx';
+    if (brand === 'apple' && maker === 'zy') return 'apple-zy';
     return own + '-temp';
   };
   // srcset helper: `base` = /assets/shots/<id>
