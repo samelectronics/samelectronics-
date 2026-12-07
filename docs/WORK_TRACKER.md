@@ -6,7 +6,7 @@ Branch `mazen/gracious-dijkstra-pf71o1`. Protocol: read the owner's words and vi
 
 - NOW: Home Hero rows (task 1). Finished so far with evidence: A3, A4, A15, A45, A46 (partial), A50, A51, A63, B6, B8, B9, B10 (film frames reviewed), B11 (diagonal sheen question), B2 (bubble shape, morph not captured), B3 (2.2 s cadence, no spam), B4 (rows cap), B7 (idle logo loop until language, restart not proved), B12, B13, B14, B15, B53, B57 (laptop), B58 (laptop), G1 (code: sound plays on press, cannot hear), G4 (VPN notice is now a short SysNote, not re-viewed).
 - Test tip: the welcome popup's Skip button is `.st-veil button:has-text("Skip")`; `text=Skip` hits the "Skip to content" link.
-- DONE this round: B12–B15, B17(partial), B18, B19, B20(partial), B22(partial), B24, B25, B53, B57, B58; B27–B56 and untouched A-rows marked "Seen, not verified" (laptop sweeps only). Open: B1, B11, B23, B26, B52, B59 compare, G2, G3, tablet+phone passes, A46/A54/A21 builds, Speed numbers.
+- DONE (8 Dec): A2 (34 more real model photos), A21 (grades scene rebuilt), A42, A46, A49, A54, A59, A60, A61; B27 graphite rig; phone/tablet overflow test; speed baseline. Earlier:  B12–B15, B17(partial), B18, B19, B20(partial), B22(partial), B24, B25, B53, B57, B58; B27–B56 and untouched A-rows marked "Seen, not verified" (laptop sweeps only). Open: B1, B11, B23, B26, B52, B59 compare, G2, G3, tablet+phone passes, A46/A54/A21 builds, Speed numbers.
 - NEXT: Hero leftovers (B1 re-review, B52 timing, B11 owner decision, G2, G3, tablet and phone checks), then Teardown B16–B26, B59, then B27–B56, then Shop A1–A64 in order.
 - Update this line after every item: `finished X, now moving to Y`.
 
