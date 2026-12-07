@@ -401,3 +401,11 @@ html[dir="rtl"] .h4-layers { right: auto; left: 5%; }
 .hia5 { background: #1E1F21; }
 .hia5 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hia5 .h5-vid { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Hero iPad film: a slim control strip (pause / replay), shown on hover, keyboard focus and after a touch */
+.hia5 .h5-ctl { position: absolute; z-index: 12; left: 50%; bottom: 20px; transform: translate(-50%, 8px); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(38,40,43,.86); border: 1px solid rgba(247,192,50,.4); box-shadow: 0 6px 18px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease; }
+.hia5:hover .h5-ctl, .hia5.ctl-on .h5-ctl, .hia5 .h5-ctl:focus-within { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.hia5 .h5-ctl button { all: unset; box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #26282B; background: #F7C032; cursor: pointer; transition: transform .12s ease, background .12s ease; }
+.hia5 .h5-ctl button:hover { background: #FFDB6E; transform: scale(1.06); }
+.hia5 .h5-ctl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hia5 .h5-ctl button:active { transform: scale(.94); }

@@ -4171,5 +4171,10 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "በቋንቋዎ ይመልሳል።",
   "Real answers, real prices.": "እውነተኛ መልሶች፣ እውነተኛ ዋጋዎች።",
   "Retail & wholesale": "ችርቻሮ እና ጅምላ",
+  "Pause": "ለአፍታ አቁም",
+  "Play": "አጫውት",
+  "Replay": "እንደገና አጫውት",
+  "Every maker.": "ሁሉም አምራቾች።",
+  "Repaired OLED": "የተጠገነ OLED",
 };
 export default DICT;

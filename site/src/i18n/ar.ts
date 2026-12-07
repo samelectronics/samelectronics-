@@ -5060,4 +5060,9 @@ export const R8: Record<string, string> = {
   "He answers in your language.": "يجيبك بلغتك.",
   "Real answers, real prices.": "إجابات حقيقية، أسعار حقيقية.",
   "Retail & wholesale": "تجزئة وجملة",
+  "Pause": "إيقاف مؤقت",
+  "Play": "تشغيل",
+  "Replay": "إعادة التشغيل",
+  "Every maker.": "كل مُصنِّع.",
+  "Repaired OLED": "OLED مُصلَّحة",
 };

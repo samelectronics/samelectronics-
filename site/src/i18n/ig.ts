@@ -4168,5 +4168,10 @@ const DICT: Record<string, string> = {
   "He answers in your language.": "Ọ na-aza n'asụsụ gị.",
   "Real answers, real prices.": "Azịza n'ezie, ọnụ ahịa n'ezie.",
   "Retail & wholesale": "Ire ahịa nta na nnukwu",
+  "Pause": "Kwụsịchaa",
+  "Play": "Kpọọ",
+  "Replay": "Kpọọ ọzọ",
+  "Every maker.": "Onye ọ bụla na-emepụta.",
+  "Repaired OLED": "OLED edoziri",
 };
 export default DICT;
