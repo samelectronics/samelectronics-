@@ -13,17 +13,17 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 | B3 | “spams them quickly” | UC 2. | Done, evidence | First visit: the prompt changes every 2.2 s (14 changes in 30 s, gaps 2164–2237 ms after the first), 14 languages cycled in order. Simulated background tab for 15 s then return: 2 changes in 6 s, no burst or replay of missed prompts. Real stalled network not tested. |
 | B4 | “max 3-4” | CC 2, CC 3 · UC 1, UC 7, UC 8. | Not checked | No evidence gathered yet. |
 | B5 | “iphone 14 screen” | CC 2, CC 3. | Checked | Hero search ranks like the Shop; Find My Part hand-off seen working (earlier run). Model + part query hand-off not re-tested. |
-| B6 | “needs full rebiuloing” | CC 6, CC 7 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
+| B6 | “needs full rebiuloing” | CC 6, CC 7 · IP 1, IP 2, IP 3, IP 4. | Checked | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). Storyboard now reads: logo → QUALITY / WARRANTY / PRICE → Retail & wholesale → 8 brands one by one → shop footage → Samsoom + 24 languages → shatter → SAM ELECTRONICS finale. Each beat has its own entrance. Whether the story is 'bold enough' is the owner's call. |
 | B7 | “until lanaguge is picked” | CC 6, CC 7. | Checked | First visit, no language stored: language picker opens after the intro and the iPad behind it shows the SAM ELECTRONICS logo ending, not the film (b7_m.png at 8, 13, 18 s). Code: `HeroIpadAd` loops only the logo close while `se-lang` is empty. **Not yet proved:** the film restarting from the logo the moment a language is picked, and the returning-visitor path. |
-| B8 | “shop in action” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
-| B9 | “rpesentiaon of rbands” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
-| B10 | “MOSUE LIEK GOGOLES” | CC 6, CC 7, CC 8. | Not checked | No evidence gathered yet. |
-| B11 | “SHINE ON SCREEN” | CC 6, CC 7. | Not checked | No evidence gathered yet. |
+| B8 | “shop in action” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Checked | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). Real search, grades, compare and add-to-cart footage inside the frame with a cursor arrow ('Search any part', 'Add another · 1'). Caption sizes small in the 280 px thumbnails; not checked at full size. |
+| B9 | “rpesentiaon of rbands” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Checked | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). Brands appear one at a time with real logos and a line in the brand's colour under each (Samsung blue, Huawei red, vivo blue); '15 BRANDS' count; grades and manufacturers shown as separate beats. Pixel frame looked washed out but was probably mid-fade: unconfirmed. Samsoom proportions look right. |
+| B10 | “MOSUE LIEK GOGOLES” | CC 6, CC 7, CC 8. | Checked | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). A pointer arrow is visible in the shop footage; 'bold kinetic type' on the word beats. |
+| B11 | “SHINE ON SCREEN” | CC 6, CC 7. | Partly done | 40 frames, 1.5 s apart, iPad region (film_m0.png, film_m1.png). Diagonal light sheens are still visible on the HUAWEI and Samsoom frames. The owner asked for 'no competing diagonal flashes': needs a decision whether these are the intended single glare or leftovers. |
 | B12 | “more clam” | CC 12. | Not checked | No evidence gathered yet. |
 | B13 | “stirg” | CC 12. | Not checked | No evidence gathered yet. |
 | B14 | “moving live news” | UC 5, UC 8, UC 9. | Not checked | Ticker not reviewed this session. |
 | B15 | “yellow if u have notification” | CC 13. | Code only | Bell is yellow with unread, grey otherwise (class `has`). Not re-run across routes / after opening the feed. |
-| B52 | “EFFECTS RABITT SPEED” | CC 6, CC 7. | Not checked | No evidence gathered yet. |
+| B52 | “EFFECTS RABITT SPEED” | CC 6, CC 7. | Not checked | Beat lengths read as ~1.5 s per word and brand; speed against reading time not measured. |
 | B53 | “bar progress bar” | CC 17. | Not checked | No evidence gathered yet. |
 | B57 | “hard to read” | UC 9, UC 10, UC 11. | Not checked | No evidence gathered yet. |
 | B58 | “outside the like area” | CC 9, CC 10. **Excerpt located in** CC 10. | Not checked | No evidence gathered yet. |
