@@ -170,13 +170,13 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
               {(D ? D.brands : []).map((x) => (
                 idx && !idx.brandModels[x.id] ? (
                   <a key={x.id} className="fp-brand fp-brand-soon" href={'https://wa.me/971503420015?text=' + encodeURIComponent('Hello Sam Electronics, I need a ' + x.name + ' part.')} target="_blank" rel="noreferrer">
-                    <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color="#FFFFFF" /></span>
+                    <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color="currentColor" /></span>
                     <span className="fp-bm">{T('Models coming soon')}</span>
                     <span className="fp-bs">{T('Ask us on WhatsApp')}</span>
                   </a>
                 ) : (
                 <button key={x.id} type="button" className={'fp-brand' + (x.id === b ? ' on' : '')} onClick={() => { if (x.id !== b) { setDev(null); setSer(null); setMs([]); } setB(x.id); go(1); }}>
-                  <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color={x.id === b ? '#F7C032' : '#FFFFFF'} /></span>
+                  <span className={'fp-logo' + (x.id === b ? ' sel' : '')}><SEBrandLogo brand={x.id} h="30" fit="132x30" color="currentColor" /></span>
                   <span className="fp-bm">{idx ? idx.brandModels[x.id] || 0 : 0} {T('models')}</span>
                   <span className="fp-bs">{idx && idx.brandStock[x.id] ? k(idx.brandStock[x.id]) + ' ' + T('in stock') : T('On request')}</span>
                 </button>

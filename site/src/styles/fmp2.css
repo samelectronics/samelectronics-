@@ -173,3 +173,49 @@ html[dir='rtl'] .fmq-back svg { transform: scaleX(-1); }
 .fmq-g b { font: 600 11.5px Inter, sans-serif; }
 .fmq-g.out { opacity: .55; }
 html[dir='rtl'] .fmq { left: auto; right: 0; }
+
+/* CC p.54 / A63: "light must be default, not dark mode". The full finder follows the site theme: white by default,
+   graphite only when the visitor has chosen dark pop-ups. Yellow stays the one accent. */
+html:not([data-theme="dark"]) .fp { color: #26282B; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(38, 40, 43, .08), 0 40px 100px -30px rgba(0, 0, 0, .45); }
+html:not([data-theme="dark"]) .fp-scrim { background: rgba(38, 40, 43, .45); }
+html:not([data-theme="dark"]) :is(.fp-head, .fp-cats, .fp-foot) { border-color: #ECEDEF; }
+html:not([data-theme="dark"]) .fp-foot { background: #F6F7F8; }
+html:not([data-theme="dark"]) .fp-eb, html:not([data-theme="dark"]) .fp-parts h4, html:not([data-theme="dark"]) .fp-specs h4 { color: #B07F00; }
+html:not([data-theme="dark"]) .fp-steps li + li::before { background: #DADCDF; }
+html:not([data-theme="dark"]) :is(.fp-steps button, .fp-steps i, .fp-hint) { color: #6B6F75; }
+html:not([data-theme="dark"]) .fp-steps i { background: #ECEDEF; }
+html:not([data-theme="dark"]) .fp-steps li.on button { color: #26282B; background: #F2F3F4; }
+html:not([data-theme="dark"]) .fp-steps li.on i { background: #F7C032; color: #26282B; }
+html:not([data-theme="dark"]) .fp-steps li.done button { color: #B07F00; }
+html:not([data-theme="dark"]) .fp-x { background: #F2F3F4; color: #26282B; } html:not([data-theme="dark"]) .fp-x:hover { background: #E6E7E8; }
+html:not([data-theme="dark"]) .fp-cats button { color: #5C6066; } html:not([data-theme="dark"]) .fp-cats button:hover { background: #F2F3F4; color: #26282B; }
+html:not([data-theme="dark"]) .fp-cats button.on { background: #FFF6DC; color: #26282B; box-shadow: inset 0 0 0 1px #F7C032; }
+html:not([data-theme="dark"]) .fp-cats small { background: #ECEDEF; color: #6B6F75; }
+html:not([data-theme="dark"]) .fp-body { scrollbar-color: #F7C032 transparent; }
+html:not([data-theme="dark"]) :is(.fp-brand, .fp-dev, .fp-model, .fp-part, .fp-chip) { color: #26282B; background: #F6F7F8; box-shadow: inset 0 0 0 1px #E6E7E8; }
+html:not([data-theme="dark"]) :is(.fp-brand, .fp-dev:not(:disabled), .fp-model, .fp-part, .fp-chip):hover { background: #fff; box-shadow: inset 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(0, 0, 0, .25); }
+html:not([data-theme="dark"]) :is(.fp-brand.on, .fp-dev.on, .fp-model.on, .fp-part.on) { background: #FFF6DC; box-shadow: inset 0 0 0 1.5px #F7C032; }
+html:not([data-theme="dark"]) .fp-chip.on { background: #F7C032; color: #26282B; box-shadow: none; }
+html:not([data-theme="dark"]) .fp-brand .fp-logo svg, html:not([data-theme="dark"]) .fp-brand .fp-logo img { filter: invert(1) brightness(.2); }
+html:not([data-theme="dark"]) .fp-bm, html:not([data-theme="dark"]) .fp-dev span { color: #3A3D42; }
+html:not([data-theme="dark"]) :is(.fp-bs, .fp-dev small, .fp-ser em, .fp-mt small, .fp-part em, .fp-count small, .fp-empty) { color: #6B6F75; }
+html:not([data-theme="dark"]) :is(.fp-mt small.in, .fp-part em.in, .fp-brand-soon .fp-bs) { color: #1E9E5A; }
+html:not([data-theme="dark"]) .fp-dev-ic { background: #FFF6DC; color: #B07F00; }
+html:not([data-theme="dark"]) .fp-ser { border-color: #ECEDEF; }
+html:not([data-theme="dark"]) .fp-ser button { color: #5C6066; } html:not([data-theme="dark"]) .fp-ser button:hover { background: #F2F3F4; color: #26282B; }
+html:not([data-theme="dark"]) .fp-ser button.on { background: #26282B; color: #fff; } html:not([data-theme="dark"]) .fp-ser button.on em { color: #F7C032; }
+html:not([data-theme="dark"]) .fp-search { background: #F2F3F4; box-shadow: inset 0 0 0 1px #E6E7E8; color: #6B6F75; }
+html:not([data-theme="dark"]) .fp-search input { color: #26282B; } html:not([data-theme="dark"]) .fp-search input::placeholder { color: #8C9096; }
+html:not([data-theme="dark"]) .fp-all, html:not([data-theme="dark"]) .fp-back { background: #ECEDEF; color: #26282B; } html:not([data-theme="dark"]) .fp-all:hover { background: #E1E2E4; }
+html:not([data-theme="dark"]) .fp-ck { box-shadow: inset 0 0 0 1.5px #B9BCC0; }
+html:not([data-theme="dark"]) .fp-mic { background: #ECEDEF; color: #3A3D42; }
+html:not([data-theme="dark"]) .fp-chip em { background: rgba(30, 158, 90, .12); color: #1E9E5A; }
+html:not([data-theme="dark"]) .fp-col i { box-shadow: inset 0 0 0 1px rgba(38, 40, 43, .25); }
+html:not([data-theme="dark"]) .fp-soon p { color: #5C6066; }
+html:not([data-theme="dark"]) .fp-path { color: #26282B; }
+html:not([data-theme="dark"]) .fp-tag { background: #FFF6DC; color: #26282B; box-shadow: inset 0 0 0 1px #F7C032; }
+html:not([data-theme="dark"]) .fp-count { color: #5C6066; } html:not([data-theme="dark"]) .fp-count b { color: #26282B; }
+html:not([data-theme="dark"]) .fp-ghost { color: #26282B; box-shadow: inset 0 0 0 1.5px #26282B; } html:not([data-theme="dark"]) .fp-ghost:hover { background: #F2F3F4; }
+.fp-logo { color: #fff; } .fp-logo.sel { color: #F7C032; }
+html:not([data-theme="dark"]) .fp-logo { color: #26282B; } html:not([data-theme="dark"]) .fp-logo.sel { color: #B07F00; }
+html:not([data-theme="dark"]) .fp-brand .fp-logo svg, html:not([data-theme="dark"]) .fp-brand .fp-logo img { filter: none; }
