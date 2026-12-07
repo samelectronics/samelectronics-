@@ -4185,5 +4185,6 @@ const DICT: Record<string, string> = {
   "Added to favourites": "Imeongezwa kwenye vipendwa",
   "Send it with": "Tuma kwa",
   "One screen.": "Skrini moja.",
+  "Short description (optional)": "Maelezo mafupi (si lazima)",
 };
 export default DICT;

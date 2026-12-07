@@ -4185,5 +4185,6 @@ const DICT: Record<string, string> = {
   "Added to favourites": "Jaallatamootatti dabalameera",
   "Send it with": "Kanaan ergi",
   "One screen.": "Iskiriinii tokko.",
+  "Short description (optional)": "Ibsa gabaabaa (filannoo)",
 };
 export default DICT;

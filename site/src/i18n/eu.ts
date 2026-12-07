@@ -4185,5 +4185,6 @@ const DICT: Record<string, string> = {
   "Added to favourites": "Gogokoetara gehituta",
   "Send it with": "Bidali honen bidez",
   "One screen.": "Pantaila bat.",
+  "Short description (optional)": "Azalpen laburra (aukerakoa)",
 };
 export default DICT;

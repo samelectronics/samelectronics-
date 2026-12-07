@@ -67,8 +67,8 @@ export const LIST_ICONS: Record<string, string> = {
   flag: 'M5 21V4M5 4h11l-2 4 2 4H5', home: 'M3 11l9-8 9 8M5 10v10h14V10',
 };
 export function ListIcon({ k, size = 16 }: { k?: string; size?: number }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={LIST_ICONS[k || 'tag'] || LIST_ICONS.tag} /></svg>; }
-export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: string; ids: string[]; icon?: string }[]; onClose: () => void }) {
-  const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null), [ic, setIc] = useState('bolt');
+export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: string; ids: string[]; icon?: string; note?: string }[]; onClose: () => void }) {
+  const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null), [ic, setIc] = useState('bolt'), [ds, setDs] = useState('');
   const shk = sh ? kits.find((k) => k.name === sh) : null;
   if (shk) return <ListShareSheet name={shk.name} ids={shk.ids} onClose={() => setSh(null)} />;
   // owner (CC p.47, A54): a list left without a name is named automatically with the date, so it can be found later
@@ -81,15 +81,16 @@ export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: stri
           {kits.map((k) => { const on = k.ids.includes(p.id); return (
             <button type="button" key={k.name} className={'shs-row' + (on ? ' on' : '')} aria-pressed={on} onClick={() => flip(k.name)}>
               <em className="shs-ico"><ListIcon k={k.icon} /></em><i aria-hidden="true">{on ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
-              <span><b>{k.name}</b><small>{k.ids.length} {T(k.ids.length === 1 ? 'part' : 'parts')}</small></span>
+              <span><b>{k.name}</b>{k.note ? <small className="shs-note">{k.note}</small> : null}<small>{k.ids.length} {T(k.ids.length === 1 ? 'part' : 'parts')}</small></span>
               {k.ids.length ? <span role="button" tabIndex={0} className="shs-rsh" aria-label={T('Share this list')} title={T('Share this list')} onClick={(e) => { e.stopPropagation(); setSh(k.name); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); setSh(k.name); } }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /></span> : null}
             </button>
           ); })}
         </div>
       ) : <p className="shs-none">{T('No lists yet. Make one for each job or order, e.g. “Shop order June”.')}</p>}
       <div className="shs-icons" role="radiogroup" aria-label={T('Pick an icon for the list')}>{Object.keys(LIST_ICONS).map((k) => <button type="button" key={k} role="radio" aria-checked={ic === k} className={ic === k ? 'on' : ''} onClick={() => setIc(k)}><ListIcon k={k} size={18} /></button>)}</div>
-      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim() || autoName; store.toList(n, p.id, ic); toast(T('Added to') + ' ' + n); setNm(''); }}>
+      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim() || autoName; store.toList(n, p.id, ic, ds); toast(T('Added to') + ' ' + n); setNm(''); setDs(''); }}>
         <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={autoName} aria-label={T('New list name')} maxLength={40} />
+        <input className="shs-in" value={ds} onChange={(e) => setDs(e.target.value)} placeholder={T('Short description (optional)')} aria-label={T('Short description (optional)')} maxLength={80} />
         <button type="submit" className="shs-b y" >{T('Create')}</button>
       </form>
       <a className="shs-all" href="/account#saved">{T('See my lists')} →</a>

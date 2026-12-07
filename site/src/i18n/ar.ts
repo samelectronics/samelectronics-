@@ -5076,4 +5076,5 @@ export const R8: Record<string, string> = {
   "Added to favourites": "أُضيف إلى المفضلة",
   "Send it with": "أرسله عبر",
   "One screen.": "شاشة واحدة.",
+  "Short description (optional)": "وصف قصير (اختياري)",
 };

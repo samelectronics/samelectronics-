@@ -4187,5 +4187,6 @@ const DICT: Record<string, string> = {
   "Added to favourites": "已加入收藏",
   "Send it with": "通过以下方式发送",
   "One screen.": "一块屏幕。",
+  "Short description (optional)": "简短说明（可选）",
 };
 export default DICT;

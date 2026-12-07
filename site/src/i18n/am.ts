@@ -4187,5 +4187,6 @@ const DICT: Record<string, string> = {
   "Added to favourites": "ወደ ተወዳጆች ታክሏል",
   "Send it with": "በዚህ ላክ",
   "One screen.": "አንድ ስክሪን።",
+  "Short description (optional)": "አጭር መግለጫ (አማራጭ)",
 };
 export default DICT;

@@ -90,7 +90,7 @@ export default function Bench({ me, refresh }: { me: User; refresh: () => void }
             <List title="Saved for later" ids={st.saved} each={['Move to cart', (id) => store.add(id)]} />
             <List title="Stars" ids={st.favs} each={['Remove star', (id) => store.fav(id)]} />
             {shk ? <ListShareSheet name={shk.name} ids={shk.ids} onClose={() => setShareKit(null)} /> : null}
-            {st.kits.map((k) => <List key={k.name} title={k.name} ids={k.ids} share={() => setShareKit(k.name)} act={['Add all to cart', () => k.ids.forEach((id) => store.add(id))]} each={['Remove', (id) => store.toList(k.name, id)]} />)}
+            {st.kits.map((k) => <List key={k.name} title={k.name} ids={k.ids} note={k.note} share={() => setShareKit(k.name)} act={['Add all to cart', () => k.ids.forEach((id) => store.add(id))]} each={['Remove', (id) => store.toList(k.name, id)]} />)}
             <List title="Price & stock alerts" ids={st.alerts} each={['Stop alert', (id) => store.alert(id)]} note="We will message you when the price drops or stock is back (e-mail alerts start when the database is connected)." />
           </Sec>
         ) : sec === 'points' ? (
