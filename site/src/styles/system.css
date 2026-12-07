@@ -2081,3 +2081,6 @@ html[data-chat-open] .sc2-banner { display: none !important; } /* the chat input
 .pv-tools button::before, .pc-ic::before, .pc-quick::before, .shs-icons button::before, .pc-add::before { content: ''; position: absolute; left: -2px; right: -2px; top: 0; bottom: -4px; pointer-events: auto; }
 .shs-acts.rp-chan .shs-b.lead { grid-column: 1 / -1; }
 .shs-acts.rp-chan { grid-template-columns: repeat(3, 1fr) !important; } .shs-acts.rp-chan .shs-b { padding-inline: 8px; }
+/* A3 (handoff): Find My Part shows the real photo of each model (back and front), not a drawn icon, wherever we have one */
+.fp-mic.ph { width: 52px; height: 52px; background: transparent !important; } .fp-mic.ph .mdl-photo { max-width: 52px; max-height: 48px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.fmq-mi.ph { width: 46px; height: 42px; background: transparent !important; } .fmq-mi.ph .mdl-photo { max-width: 46px; max-height: 40px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.22)); }

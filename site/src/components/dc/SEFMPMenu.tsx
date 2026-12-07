@@ -4,6 +4,7 @@ import React from 'react';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SEFMPMenu.logic.js';
 import DeviceIcon from '@/components/home/DeviceIcon';
+import ModelPhoto, { hasModelPhoto } from '@/components/shop/ModelPhoto';
 const DevIcon = ({ d }: { d: string }) => <DeviceIcon kind={d} size={18} />;
 import SEBrandLogo from './SEBrandLogo';
 
@@ -121,7 +122,7 @@ function render(v: Vals) {
                   <div className="fmq-grid">
                     {(v.models || []).map((m: any) => (
                       <button key={m.id} type="button" className="fmq-m" onClick={m.pick}>
-                        <span className="fmq-mi"><DevIcon d={m.dev} /></span>
+                        <span className={'fmq-mi' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={38} /> : <DevIcon d={m.dev} />}</span>
                         <span>
                           <b data-no-i18n="">{m.name}</b>
                           {m.code ? <i data-no-i18n="">{m.code}</i> : null}

@@ -6,6 +6,7 @@
 // Stock and prices are sample data from SE_DATA; a model with nothing in stock says "On request", never "0 in stock".
 'use client';
 import DeviceIcon from './DeviceIcon';
+import ModelPhoto, { hasModelPhoto } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import SEBrandLogo from '../dc/SEBrandLogo';
@@ -221,7 +222,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                     return (
                       <button key={m.id} type="button" className={'fp-model' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMs(toggle(ms, m.id))}>
                         <span className="fp-ck">{on ? <Icon d={CHECK} s={12} /> : null}</span>
-                        <span className="fp-mic"><DeviceIcon kind={m.device} size={20} /></span>
+                        <span className={'fp-mic' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={44} /> : <DeviceIcon kind={m.device} size={20} />}</span>
                         <span className="fp-mt">
                           <b data-no-i18n="">{m.name}</b>
                           <small className={st ? 'in' : ''}>{st ? st + ' ' + T('parts in stock') : T('On request')}</small>
