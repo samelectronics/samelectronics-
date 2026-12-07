@@ -9,8 +9,8 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 | ID | Owner excerpt | Source pages | Status | Evidence / what is missing |
 | --- | --- | --- | --- | --- |
 | B1 | “remove al murrar deira” | CC 1, CC 2, CC 9. | Checked | Hero eyebrow + wording rendered in 24 languages at 1440/820/390: no overflow (earlier run). Not re-viewed per language against CC 1, 2, 9. |
-| B2 | “sharp shape that smoothlys turn into the bubble” | UC 2. | Not checked | No evidence gathered yet. |
-| B3 | “spams them quickly” | UC 2. | Not checked | No evidence gathered yet. |
+| B2 | “sharp shape that smoothlys turn into the bubble” | UC 2. | Checked | In the first-visit frames (b7_m.png) the prompt is a yellow rounded bubble with a tail pointing at Samsoom, clearly a speech bubble, not a plain box. Morph from the sharp shape into the bubble not captured frame by frame. |
+| B3 | “spams them quickly” | UC 2. | Done, evidence | First visit: the prompt changes every 2.2 s (14 changes in 30 s, gaps 2164–2237 ms after the first), 14 languages cycled in order. Simulated background tab for 15 s then return: 2 changes in 6 s, no burst or replay of missed prompts. Real stalled network not tested. |
 | B4 | “max 3-4” | CC 2, CC 3 · UC 1, UC 7, UC 8. | Not checked | No evidence gathered yet. |
 | B5 | “iphone 14 screen” | CC 2, CC 3. | Checked | Hero search ranks like the Shop; Find My Part hand-off seen working (earlier run). Model + part query hand-off not re-tested. |
 | B6 | “needs full rebiuloing” | CC 6, CC 7 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
