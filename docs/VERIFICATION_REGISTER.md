@@ -14,7 +14,7 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 | B4 | “max 3-4” | CC 2, CC 3 · UC 1, UC 7, UC 8. | Not checked | No evidence gathered yet. |
 | B5 | “iphone 14 screen” | CC 2, CC 3. | Checked | Hero search ranks like the Shop; Find My Part hand-off seen working (earlier run). Model + part query hand-off not re-tested. |
 | B6 | “needs full rebiuloing” | CC 6, CC 7 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
-| B7 | “until lanaguge is picked” | CC 6, CC 7. | Not checked | No evidence gathered yet. |
+| B7 | “until lanaguge is picked” | CC 6, CC 7. | Checked | First visit, no language stored: language picker opens after the intro and the iPad behind it shows the SAM ELECTRONICS logo ending, not the film (b7_m.png at 8, 13, 18 s). Code: `HeroIpadAd` loops only the logo close while `se-lang` is empty. **Not yet proved:** the film restarting from the logo the moment a language is picked, and the returning-visitor path. |
 | B8 | “shop in action” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
 | B9 | “rpesentiaon of rbands” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
 | B10 | “MOSUE LIEK GOGOLES” | CC 6, CC 7, CC 8. | Not checked | No evidence gathered yet. |
