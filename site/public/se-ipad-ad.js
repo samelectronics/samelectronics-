@@ -360,7 +360,7 @@
       x = main; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
       if (inTr) { // a smooth crossfade, nothing else
         s.f(l, t); let k0 = 0;
-        const ko = 1 - sm(0, 0.7, l / TR); k0 = ko; if (prev.vid) { x.globalAlpha = ko; x.drawImage(snap, 0, 0); x.globalAlpha = 1; }
+        const ko = 1 - sm(0, 0.42, l / TR); k0 = ko; if (prev.vid) { x.globalAlpha = ko; x.drawImage(snap, 0, 0); x.globalAlpha = 1; }
         else { const bc = bufA.getContext('2d'); render(prev, prev.d, t, bc); x.globalAlpha = ko; x.drawImage(bufA, 0, 0); x.globalAlpha = 1; }
       } else s.f(l, t);
       if (i === S.length - 1) { const k = sm(s.d - 0.6, s.d, l); if (k > 0) { x.globalAlpha = k; paint('g'); x.globalAlpha = 1; } }
