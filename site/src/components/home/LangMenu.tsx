@@ -22,12 +22,13 @@ function LangGlobe() {
         <path d="M2 16h28M3.6 9.5q12.4 3.2 24.8 0M3.6 22.5q12.4-3.2 24.8 0" />
       </g>
       <g clipPath="url(#lgC)" fill="#26282B" fontWeight="800" textAnchor="middle" fontFamily="'Space Grotesk','IBM Plex Sans Arabic','Noto Sans','Noto Sans SC','Noto Sans Devanagari','Noto Sans Ethiopic',sans-serif">
-        <text x="9.5" y="14" fontSize="8.6">A</text>
-        <text x="21.6" y="13" fontSize="8.4">ع</text>
-        <text x="16" y="21.4" fontSize="7.6">中</text>
-        <text x="8.6" y="26" fontSize="6.4" transform="scale(1 .86) translate(0 4.2)">हि</text>
-        <text x="23.4" y="24.2" fontSize="6.6">Я</text>
-        <text x="16" y="7.8" fontSize="5.4" opacity=".85">አ</text>
+        <text x="7.6" y="14.5" fontSize="9" transform="translate(7.6 14.5) scale(0.8 1.0) translate(-7.6 -14.5)">A</text>
+        <text x="24.6" y="13.5" fontSize="9" transform="translate(24.6 13.5) scale(0.79 0.99) translate(-24.6 -13.5)">ع</text>
+        <text x="16" y="19.5" fontSize="9.5" transform="translate(16 19.5) scale(1.0 0.98) translate(-16 -19.5)">中</text>
+        <text x="9" y="25.5" fontSize="7.2" transform="translate(9 25.5) scale(0.87 0.85) translate(-9 -25.5)">हि</text>
+        <text x="23.6" y="25.2" fontSize="7.6" transform="translate(23.6 25.2) scale(0.84 0.86) translate(-23.6 -25.2)">Я</text>
+        <text x="16" y="8" fontSize="6" opacity=".85" transform="translate(16 8) scale(1.0 0.9) translate(-16 -8)">አ</text>
+        <text x="16" y="27.6" fontSize="5.2" opacity=".8" transform="translate(16 27.6) scale(1.0 0.77) translate(-16 -27.6)">Ж</text>
       </g>
       <circle cx="16" cy="16" r="14" fill="none" stroke="#26282B" strokeOpacity=".55" strokeWidth="1" />
       <ellipse cx="10" cy="5.5" rx="5" ry="2" fill="#fff" opacity=".2" transform="rotate(-32 10 5.5)" />
