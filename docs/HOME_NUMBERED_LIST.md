@@ -28,7 +28,8 @@ Status: ✅ done and shown with proof · 🔧 changed, needs Mazen's eye · ⬜ 
 21. 🔧 B6/U9.3/U9.4 (specks less shiny, soft discs only via final-call transition) dust less shiny, circles only via dust→circle at final call
 22. ⬜ U9.5 phone jumps up/down on "Take any phone apart"
 23. ⬜ B8 scroll sounds · ⬜ B9 depth/light · ⬜ B10 speed/staging · ⬜ B11 closing quality · ⬜ B12 header circles = Shop header
-24. ⬜ C1/E1 mouse glow never hard-cut at section borders
+24. 🔧 C1/E1 mouse glow fade now spans the light's full radius so its clipped edge never shows at section borders
+24b. ❓ U9.5 phone jitter on 'Take any phone apart': cannot be reproduced without a real GPU; needs your device
 
 ## 3 · WHAT WE OFFER → CIRCUIT (D)
 25. ⬜ D1/D3 yellow circuits never white; progress bars electric

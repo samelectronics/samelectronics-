@@ -26,8 +26,8 @@ export default function MouseGlow() {
       sec.prepend(g); return g;
     };
     // R16 rule 5 (owner: "the glow is cut in an ugly way between sections"): the light fades out as the pointer nears a
-    // section's top or bottom edge, so it is never sliced by the next section
-    const place = () => { raf = 0; if (!cur) return; const r = cur.getBoundingClientRect(); cur.style.setProperty('--mgx', Math.round(px - r.left) + 'px'); cur.style.setProperty('--mgy', Math.round(py - r.top) + 'px'); cur.style.setProperty('--mgo', Math.max(0, Math.min(1, Math.min(py - r.top, r.bottom - py) / 170)).toFixed(3)); };
+    // section's top or bottom edge, so it is never sliced by the next section; the fade now spans the light's whole radius (330px), so its clipped edge is never visible (Dec: C1/E1)
+    const place = () => { raf = 0; if (!cur) return; const r = cur.getBoundingClientRect(); cur.style.setProperty('--mgx', Math.round(px - r.left) + 'px'); cur.style.setProperty('--mgy', Math.round(py - r.top) + 'px'); cur.style.setProperty('--mgo', Math.pow(Math.max(0, Math.min(1, Math.min(py - r.top, r.bottom - py) / 330)), 2.2).toFixed(3)); };
     const off = () => { if (cur) cur.classList.remove('se-mg-on'); cur = null; };
     const move = (e: PointerEvent) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
