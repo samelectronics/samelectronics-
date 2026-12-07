@@ -4183,5 +4183,6 @@ const DICT: Record<string, string> = {
   "Removed from favourites": "Rimosso dai preferiti",
   "Added to favourites": "Aggiunto ai preferiti",
   "Send it with": "Invia con",
+  "One screen.": "Uno schermo.",
 };
 export default DICT;

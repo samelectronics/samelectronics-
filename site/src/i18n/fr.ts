@@ -4514,5 +4514,6 @@ const DICT: Record<string, string> = {
   "Removed from favourites": "Retiré des favoris",
   "Added to favourites": "Ajouté aux favoris",
   "Send it with": "Envoyer par",
+  "One screen.": "Un écran.",
 };
 export default DICT;

@@ -4184,5 +4184,6 @@ const DICT: Record<string, string> = {
   "Removed from favourites": "Imeondolewa kwenye vipendwa",
   "Added to favourites": "Imeongezwa kwenye vipendwa",
   "Send it with": "Tuma kwa",
+  "One screen.": "Skrini moja.",
 };
 export default DICT;

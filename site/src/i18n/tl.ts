@@ -4160,5 +4160,6 @@ const DICT: Record<string, string> = {
   "Removed from favourites": "Inalis sa mga paborito",
   "Added to favourites": "Idinagdag sa mga paborito",
   "Send it with": "Ipadala gamit ang",
+  "One screen.": "Isang screen.",
 };
 export default DICT;

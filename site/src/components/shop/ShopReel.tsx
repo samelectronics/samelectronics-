@@ -72,11 +72,17 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
         text(T('Original, OLED, Incell, AAA'), tx, H * 0.36 + 4.6 * s, '500 ' + Math.round(1.9 * s) + 'px Inter, sans-serif', '#C9CBCE', 'left', a);
         const n = Math.round(25 + 0 * l); text(T('from'), tx, H * 0.5, '500 ' + Math.round(1.8 * s) + 'px Inter, sans-serif', '#9DA1A6', 'left', eo((l - 0.45) * 3));
         text('AED ' + Math.round(n * eo((l - 0.45) * 2.2)), tx, H * 0.5 + 6 * s, font(800, Math.round(6 * s)), Y, 'left', eo((l - 0.45) * 3)); },
-      // 2 · four grades drop in one after another, each with its own pill
-      (l) => { fill('#34363A', '#26282B'); spot(W * 0.5, H * 0.45, H * 1.1, 'rgba(255,244,222,.16)'); const s = u(); const G4: [string, string, string, string, string][] = [['sp', 'Original', '#F5D98C', '#FFF4D1', '#8A5A00'], ['gx', 'OLED Soft', '#B9E4F0', '#E5F6FB', '#0E6E87'], ['zy', 'Incell', '#D9CFF6', '#F1EDFC', '#5B3FB0'], ['tmp', 'AAA', '#C6DAFC', '#EAF2FF', '#1849A9']];
-        text(T('One screen. Every grade.'), W / 2, H * 0.17, font(800, Math.round(4.6 * s)), '#fff', 'center', eo(l * 3));
-        const n = narrow() ? 2 : 4; G4.slice(0, n).forEach(([k, lab, c1, c2, ink], i) => { const st = 0.12 + i * 0.13, a = back((l - st) * 3), cx = W * ((i + 0.5) / n), cy = H * 0.44 - (1 - a) * H * 0.5;
-          if (a <= 0) return; pic(k, cx, cy, H * 0.44, 0, Math.min(1, a)); tag(lab, cx, H * 0.71, c1, c2, ink, a, s); });
+      // 2 · ONE SCREEN, EVERY GRADE (owner CC p.37 / UC p.9-12: "bland graphite background, white text nearly touching the progress bar, cheap tags not
+      //     matching the website, doesn't even cover all the qualities"). All nine qualities in the catalogue appear together as one graphite ladder
+      //     in the brand colours; a yellow highlight steps down it while the screen floats beside it. Same left margin and title line as the other scenes.
+      (l) => { fill('#34363A', '#26282B'); const s = u(), nw = narrow(); spot(W * (nw ? 0.7 : 0.74), H * 0.5, H * 1.1, 'rgba(247,192,50,.18)'); beams(l, '255,214,120', 0.5);
+        const GR = ['Original', 'Compatible', 'Standard', 'AAA', 'AA', 'OLED Soft', 'OLED Big', 'OLED Small', 'Incell'], tx = nw ? W * 0.06 : W * 0.08, ty = nw ? H * 0.28 : H * 0.27;
+        const ta = eo(l * 4); text(T('One screen.'), tx, ty, font(800, Math.round((nw ? 5.4 : 6.2) * s)), '#fff', 'left', ta); text(T('Every grade.'), tx, ty + (nw ? 6.2 : 7) * s, font(800, Math.round((nw ? 5.4 : 6.2) * s)), Y, 'left', eo((l - 0.06) * 4));
+        const act = Math.min(GR.length - 1, Math.max(0, Math.floor((l - 0.1) * 1.12 * GR.length))), ca = eo(l * 5), cols = 3, cw = (nw ? W * 0.29 : W * 0.15), chh = nw ? 3.2 * s : 2.7 * s, gap = nw ? 0.8 * s : 0.7 * s, gy = nw ? H * 0.5 : ty + 9.6 * s;
+        GR.forEach((g, i) => { const cx = tx + (i % cols) * (cw + gap), cy = gy + Math.floor(i / cols) * (chh + gap), on = i === act; x.save(); x.globalAlpha = ca; x.beginPath(); x.roundRect(cx, cy, cw, chh, 0.8 * s);
+          if (on) { x.shadowColor = 'rgba(247,192,50,.55)'; x.shadowBlur = 14; x.fillStyle = Y; } else x.fillStyle = i < act ? '#3A3C41' : '#2C2E32'; x.fill(); x.shadowBlur = 0; x.lineWidth = Math.max(1, 0.1 * s); x.strokeStyle = on ? Y : i < act ? 'rgba(247,192,50,.45)' : 'rgba(255,255,255,.12)'; x.stroke();
+          x.font = '600 ' + Math.round(1.55 * s) + "px Inter, system-ui, sans-serif"; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = on ? G : i < act ? '#F4F5F6' : '#9DA1A6'; x.fillText(T(g), cx + 1.3 * s, cy + chh / 2 + 0.08 * s); x.restore(); });
+        const k = back(l * 2.6), px = nw ? W * 0.8 : W * 0.74, py = (nw ? H * 0.27 : H * 0.5) + Math.sin(l * 5) * 4; pic('scr', px + (1 - k) * W * 0.4, py, H * (nw ? 0.36 : 0.8), -0.05 * (1 - k) + Math.sin(l * 3) * 0.012, Math.min(1, k * 1.4));
         flash(l, '#fff'); },
       // 3 · battery week: yellow, the battery spins in, a -15% stamp slams with a shake
       (l) => { fill('#F7C032', '#E8A912'); const s = u(); spot(W * 0.6, H * 0.5, H, 'rgba(255,255,255,.35)'); beams(l, '255,250,232', 0.7);
