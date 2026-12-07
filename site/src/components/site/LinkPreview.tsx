@@ -50,7 +50,7 @@ export default function LinkPreview() {
   // owner (R12): "Follow, Google Maps, directions and reviews should open like the WhatsApp sheet: a bar on top to switch to
   // the others, with their logos and names". Places: directions · reviews · call. Social: Instagram · TikTok · Facebook.
   const revHref = (Array.from(document.querySelectorAll('a[href]')) as HTMLAnchorElement[]).find((a) => /google/i.test(a.href) && /review/i.test(a.href + a.textContent))?.href || 'https://search.google.com/local/writereview?placeid=';
-  const PLACE: P[] = [{ kind: 'map', href: site.contact.mapsLink, label: 'Google Maps' }, { kind: 'review', href: revHref, label: 'Google' }, { kind: 'tel', href: 'tel:' + site.contact.storeTel, label: site.contact.storeTel }];
+  const PLACE: P[] = [{ kind: 'map', href: site.contact.mapsLink, label: 'Google Maps' }, { kind: 'review', href: revHref, label: 'Google' }, ...(p.kind === 'tel' ? [{ kind: 'tel' as Kind, href: 'tel:' + site.contact.storeTel, label: site.contact.storeTel }] : [])]; // owner (CC 24): the phone belongs to the Contact one, not the directions pop-up
   const SOCIAL: P[] = [['Instagram', 'https://instagram.com/samelectronics.uae'], ['TikTok', 'https://www.tiktok.com/@samelectronics.uae'], ['Facebook', 'https://facebook.com/samelectronics.uae']].map(([n, h]) => ({ kind: 'social' as Kind, href: h, label: 'samelectronics.uae', net: n }));
   const group = p.kind === 'social' ? SOCIAL : ['map', 'review', 'tel'].includes(p.kind) ? PLACE : null;
   const tabName = (x: P) => x.kind === 'social' ? x.net || '' : x.kind === 'map' ? 'Google Maps' : x.kind === 'review' ? t('Google reviews') : t('Call');
