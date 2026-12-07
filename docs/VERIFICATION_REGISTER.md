@@ -1,0 +1,138 @@
+# Verification register (protocol step 2): Home B-rows and Shop A-rows from the ZIP handoff
+
+Written 7 Dec on branch `mazen/gracious-dijkstra-pf71o1`. Status words: Done, evidence = built and seen working; Checked = seen correct, not exercised fully; Partly done; Code only; Blocked; Cannot verify here; Not done; **Not checked = I have no evidence for this row yet.** Nothing here is owner-approved.
+
+Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot verify here: 2, Not done: 2, Code only: 1, Blocked: 1 (of 123 rows).
+
+## Home (B)
+
+| ID | Owner excerpt | Source pages | Status | Evidence / what is missing |
+| --- | --- | --- | --- | --- |
+| B1 | “remove al murrar deira” | CC 1, CC 2, CC 9. | Checked | Hero eyebrow + wording rendered in 24 languages at 1440/820/390: no overflow (earlier run). Not re-viewed per language against CC 1, 2, 9. |
+| B2 | “sharp shape that smoothlys turn into the bubble” | UC 2. | Not checked | No evidence gathered yet. |
+| B3 | “spams them quickly” | UC 2. | Not checked | No evidence gathered yet. |
+| B4 | “max 3-4” | CC 2, CC 3 · UC 1, UC 7, UC 8. | Not checked | No evidence gathered yet. |
+| B5 | “iphone 14 screen” | CC 2, CC 3. | Checked | Hero search ranks like the Shop; Find My Part hand-off seen working (earlier run). Model + part query hand-off not re-tested. |
+| B6 | “needs full rebiuloing” | CC 6, CC 7 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
+| B7 | “until lanaguge is picked” | CC 6, CC 7. | Not checked | No evidence gathered yet. |
+| B8 | “shop in action” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
+| B9 | “rpesentiaon of rbands” | CC 6, CC 7, CC 8, CC 9, CC 10, CC 11 · IP 1, IP 2, IP 3, IP 4. | Not checked | No evidence gathered yet. |
+| B10 | “MOSUE LIEK GOGOLES” | CC 6, CC 7, CC 8. | Not checked | No evidence gathered yet. |
+| B11 | “SHINE ON SCREEN” | CC 6, CC 7. | Not checked | No evidence gathered yet. |
+| B12 | “more clam” | CC 12. | Not checked | No evidence gathered yet. |
+| B13 | “stirg” | CC 12. | Not checked | No evidence gathered yet. |
+| B14 | “moving live news” | UC 5, UC 8, UC 9. | Not checked | Ticker not reviewed this session. |
+| B15 | “yellow if u have notification” | CC 13. | Code only | Bell is yellow with unread, grey otherwise (class `has`). Not re-run across routes / after opening the feed. |
+| B52 | “EFFECTS RABITT SPEED” | CC 6, CC 7. | Not checked | No evidence gathered yet. |
+| B53 | “bar progress bar” | CC 17. | Not checked | No evidence gathered yet. |
+| B57 | “hard to read” | UC 9, UC 10, UC 11. | Not checked | No evidence gathered yet. |
+| B58 | “outside the like area” | CC 9, CC 10. **Excerpt located in** CC 10. | Not checked | No evidence gathered yet. |
+| B16 | “waves hitting the beach” | CC 13, CC 14 · UC 5, UC 8, UC 9, UC 10, UC 11. | Cannot verify here | Audio cannot be heard in this environment. |
+| B17 | “some tex tis a bit cut” | CC 14. | Checked | Teardown headings in 8 languages, no clipping. Final-call heading in all 24 not checked. |
+| B18 | “when i was done” | CC 14. | Not checked | No evidence gathered yet. |
+| B19 | “first highlight already” | CC 14. | Not checked | No evidence gathered yet. |
+| B20 | “dust to turn into them” | CC 15 · UC 9, UC 10, UC 11. | Not checked | No evidence gathered yet. |
+| B21 | “sliding sound and a beep” | CC 15. | Cannot verify here | Audio. |
+| B22 | “depth, the light” | CC 15, CC 16. | Not checked | No evidence gathered yet. |
+| B23 | “starts jumping up” | UC 9, UC 10, UC 11. | Not checked | Opening-phone vertical glitch not reproduced. `calm` threshold was raised, no recording. |
+| B24 | “teardown ad is independent” | CC 15, CC 16. | Not checked | No evidence gathered yet. |
+| B25 | “no kicking me down” | CC 16. | Not checked | No evidence gathered yet. |
+| B26 | “smoothly continue” | CC 16, CC 22. | Not checked | No evidence gathered yet. |
+| B59 | “horrible and confusing” | CC 54. **Excerpt located in** CC 54. | Checked | Full finder is white by default (fp_c.png), brand rail → device → model photos → parts steps visible. Quick dropdown light (CSS). Not compared line by line with CC 54. |
+| B27 | “cool studio like background” | CC 16, CC 17. | Not checked | No evidence gathered yet. |
+| B28 | “none kof them may go outside” | CC 17. | Not checked | No evidence gathered yet. |
+| B29 | “tools man they look cheap” | CC 17, CC 20. | Not checked | No evidence gathered yet. |
+| B30 | “form the top” | CC 18. | Not checked | No evidence gathered yet. |
+| B31 | “it glitches when us corll” | CC 18. | Not checked | No evidence gathered yet. |
+| B32 | “scroll is to qucik” | CC 18. | Not checked | No evidence gathered yet. |
+| B33 | “as the user scrolls down” | CC 18. | Not checked | No evidence gathered yet. |
+| B34 | “there is no sequence” | CC 19. | Not checked | No evidence gathered yet. |
+| B35 | “top to btotom” | CC 19. | Not checked | No evidence gathered yet. |
+| B36 | “light up as a bulb” | CC 19, CC 20. | Not checked | No evidence gathered yet. |
+| B37 | “pallet builder” | CC 19, CC 20. | Not checked | No evidence gathered yet. |
+| B38 | “repair lab page” | CC 20. | Not checked | No evidence gathered yet. |
+| B39 | “one showing a carton” | CC 20, CC 74, CC 75, CC 76, CC 77. | Not checked | No evidence gathered yet. |
+| B40 | “logo to be like dug in” | CC 20, CC 21, CC 84, CC 85, CC 86, CC 87, CC 88. | Not checked | No evidence gathered yet. |
+| B41 | “select ur card buttons” | CC 21. | Not checked | No evidence gathered yet. |
+| B54 | “flow behind them” | CC 20. | Not checked | No evidence gathered yet. |
+| B42 | “map box of uae” | CC 22. | Not checked | No evidence gathered yet. |
+| B43 | “metal like thing on sides” | CC 23. | Not checked | No evidence gathered yet. |
+| B44 | “going outside of the phone” | CC 23, CC 24. | Not checked | No evidence gathered yet. |
+| B45 | “request console” | CC 24. | Not checked | No evidence gathered yet. |
+| B46 | “DIRECITONS POP U” | CC 24, CC 25, CC 26. | Not checked | No evidence gathered yet. |
+| B47 | “material used for grey” | CC 27. | Not checked | No evidence gathered yet. |
+| B48 | “the entry animation always works” | CC 27, CC 28. | Not checked | No evidence gathered yet. |
+| B49 | “QUALITY WARRNATY PRICE” | CC 28. | Not checked | No evidence gathered yet. |
+| B50 | “SHINIGN ON THE LETETRS” | CC 28. | Not checked | No evidence gathered yet. |
+| B51 | “when u collec tall” | CC 29, CC 30. | Not checked | No evidence gathered yet. |
+| B55 | “right sdie” | CC 24. | Not checked | No evidence gathered yet. |
+| B56 | “in what cusomers say” | CC 27. | Not checked | No evidence gathered yet. |
+
+## Shop (A)
+
+| ID | Owner excerpt | Source pages | Status | Evidence / what is missing |
+| --- | --- | --- | --- | --- |
+| A1 | “slow wifi” | CC 28, CC 29. | Not checked | No evidence gathered yet. |
+| A2 | “ill soon upload multiple files” | CC 30, CC 31, CC 32. | Blocked | The model ZIPs have not been uploaded yet; inventory of what exists: 611 photos (Samsung 123, OPPO 87, Apple 75, Huawei 68, Redmi 63, Honor 45, realme 41, Xiaomi 38, Google 22, Nokia 21, POCO 16, OnePlus 12). Infinix and Tecno show "models coming soon". |
+| A3 | “find my part” | CC 30, CC 31. | Done, evidence | Real model photos now in the full finder and the quick dropdown (fp_c.png, commit "Find My Part: real model photos"). Only 12 brands have photos; others wait for the ZIPs (A2). |
+| A4 | “my device list” | CC 30, CC 31. | Done, evidence | Add a device and saved chips already use real photos (dd_1.png). Brands without photos keep the drawn icon. |
+| A5 | “phone tabelt watch icons” | CC 30, CC 31, CC 32. | Not checked | No evidence gathered yet. |
+| A6 | “bakccover behind then front screen to the right” | CC 32. | Not checked | No evidence gathered yet. |
+| A7 | “where the crazy bold entry” | CC 32. | Not checked | No evidence gathered yet. |
+| A8 | “ability to return to where u came from” | CC 32 · UC 9, UC 10, UC 11. | Checked | Shop shows a compact HOME / SHOP pill, product page shows a text breadcrumb (shop_0, prod_0). Back action on phone not tested. |
+| A9 | “for my devices button” | CC 33. | Checked | Add a device pill is smaller than the search (shop_0). Chip after adding a model not tested. |
+| A10 | “i click x to remove it” | CC 33. | Not checked | Clearing a query leaving the visitor in place not tested. |
+| A11 | “two irrelevant parts” | CC 33 · UC 1, UC 7, UC 8. | Checked | Search field and open suggestion panel share one outline (ss_m.png). Dock not compared. |
+| A12 | “a smooth shine goes around it randomly” | CC 33. | Not checked | No evidence gathered yet. |
+| A13 | “for example huawei” | CC 34. | Not checked | No evidence gathered yet. |
+| A14 | “did you mean” | CC 34. | Not checked | No evidence gathered yet. |
+| A15 | “report button must be available” | CC 34, CC 36. | Done, evidence | Report opens a reason + details sheet from the product page (rp_0.png). Cards/search-result Report, touch and keyboard not tested. |
+| A16 | “quick view available on sdie” | CC 35, CC 36. | Not checked | No evidence gathered yet. |
+| A17 | “shows original twice” | CC 36. | Not checked | No evidence gathered yet. |
+| A18 | “yellowish comes to the side” | CC 36. | Not checked | No evidence gathered yet. |
+| A19 | “big ones shows the worngl color” | CC 37 · UC 11, UC 12. | Partly done | Worldwide ad was teal: now graphite + yellow. Other large ads viewed in the 6-scene montage; hover on the big ads not tested. |
+| A20 | “tages middle east afrcia” | CC 37. | Not checked | No evidence gathered yet. |
+| A21 | “one screen every grade” | CC 37 · UC 9, UC 10, UC 11, UC 12. | Not done | Grades ad ("One screen. Every grade.") seen but not rebuilt around all grades. |
+| A22 | “similar animations for everyone” | CC 37 · UC 9, UC 10, UC 11, UC 12. | Not checked | Shared timing and safe area across large ads not measured. |
+| A23 | “always grey” | CC 38 · UC 11, UC 12, UC 13, UC 14, UC 15, UC 16. | Not checked | No evidence gathered yet. |
+| A24 | “all ads possible first” | CC 39 · UC 9, UC 10, UC 11, UC 12, UC 13, UC 14, UC 15, UC 16. | Not checked | No evidence gathered yet. |
+| A25 | “3 max or 5 max” | UC 9, UC 10, UC 11, UC 12. | Checked | 2 in-grid ads over 144 products on the page I scrolled (ac.cjs). Pagination and list view not tested. |
+| A26 | “stop including motherboards” | UC 11, UC 12. | Checked | No motherboard creative found in the Shop ad files. |
+| A27 | “two frames sort alone” | CC 38 · UC 19, UC 20. | Checked | One Sort menu, calm (ss_c.png). |
+| A28 | “Customize Everything button” | CC 40. | Not checked | No evidence gathered yet. |
+| A29 | “yellow circle” | CC 40 · UC 19, UC 20. | Not checked | No evidence gathered yet. |
+| A30 | “remove the mouse glow effect” | CC 40, CC 44, CC 45, CC 63. | Not checked | Mouse-glow removal in Shop, product and Samsoom not verified this session. |
+| A31 | “like rating?” | CC 57. | Not checked | No evidence gathered yet. |
+| A32 | “option to close it as a side bar” | CC 57. | Not checked | Hide/show filters seen as a button; width gain not measured. |
+| A33 | “part above the products” | UC 19, UC 20. | Not checked | No evidence gathered yet. |
+| A34 | “scrollbars are still kinda meh” | CC 41, CC 42 · UC 19, UC 20, UC 21. | Partly done | Tab-row scrollbar hidden and page bar kept beside the pop-up (CSS). Headless Chromium draws overlay bars, so please look in a real browser. |
+| A35 | “dedicated place for each product” | CC 43. | Not checked | No evidence gathered yet. |
+| A36 | “request it and the order now” | CC 43. | Not checked | Pre-order / request wording not reviewed. |
+| A37 | “Samsung icon's actual placement” | CC 44. | Not checked | No evidence gathered yet. |
+| A38 | “wheres the email and website chat icon” | CC 44, CC 48. | Not checked | No evidence gathered yet. |
+| A39 | “scroll using my pad” | CC 45. | Not checked | No evidence gathered yet. |
+| A40 | “improved now” | CC 45, CC 52, CC 53, CC 54, CC 55, CC 56. | Not checked | No evidence gathered yet. |
+| A41 | “when it changes back to the normal bar” | CC 45, CC 46. | Partly done | Sticky search opens the finder, lists parts, Enter filters (ss_m.png). Dock return transition, compare control not tested. |
+| A42 | “doesnt autoamitclally take u up” | CC 46. | Not checked | No evidence gathered yet. |
+| A43 | “allow also scan QR codes” | CC 46. | Not checked | No evidence gathered yet. |
+| A44 | “olalrs AED and Euros” | CC 47. | Not checked | Currency selector seen (AED/EUR/USD) on the product page; live rate blocked here (api.frankfurter.dev refused by the sandbox proxy). |
+| A45 | “Save is not the sam” | CC 47 · UC 22, UC 23. | Done, evidence | Heart on the photo = Favorite, bookmark = Save to a list (sv_0, sv_1). |
+| A46 | “choosing an icon” | CC 47 · UC 22, UC 23. | Partly done | Eight list icons + name. Optional description and automatic name with date (A54) NOT built. |
+| A47 | “hey look what i have browsed” | CC 48, CC 49, CC 50. | Not checked | No evidence gathered yet. |
+| A48 | “gmail outlook and” | CC 48, CC 49, CC 50. | Not checked | No evidence gathered yet. |
+| A49 | “shows as a scale” | CC 51. | Not checked | No evidence gathered yet. |
+| A50 | “prepferably website chat” | UC 14, UC 15, UC 16, UC 17, UC 18. | Done, evidence | Report: Website chat first, then WhatsApp, WeChat, E-mail via the contact sheet (rp_0, rp_1). |
+| A51 | “twitching like toglgign” | UC 22, UC 23. | Done, evidence | Hit area extended under the tool and card buttons; 40 frames at the bottom edge, 0 hover flips. |
+| A52 | “limit and minimum” | CC 52, CC 53, CC 54, CC 55. | Not checked | No evidence gathered yet. |
+| A53 | “show all prices” | CC 47. | Not checked | No evidence gathered yet. |
+| A54 | “then the dateu know” | CC 47. | Not done | Automatic list name with date not built. |
+| A55 | “shows whatsapp and wechat” | CC 48, CC 49, CC 50. | Partly done | Report shows all four channels equally. Share sheet not re-checked. |
+| A56 | “love the new otpions” | UC 19, UC 20. | Not checked | No evidence gathered yet. |
+| A57 | “Compare Alert Share Report Save” | UC 22, UC 23. | Checked | Compare, Alert, Share, Report, Save all visible in product detail (prod / sv images). Each action not exercised. |
+| A58 | “rework the current componentnes” | CC 52. **Excerpt located in** CC 52. | Not checked | No evidence gathered yet. |
+| A59 | “only applied to iphone incell” | CC 52. **Excerpt located in** CC 52. | Not checked | No evidence gathered yet. |
+| A60 | “we have far mroe” | CC 52, CC 53. **Excerpt located in** CC 52. | Not checked | No evidence gathered yet. |
+| A61 | “remove logic boards” | CC 53. **Excerpt located in** CC 53. | Not checked | No evidence gathered yet. |
+| A62 | “3-4 iagtes” | CC 53, CC 54. **Excerpt located in** CC 53. | Not checked | No evidence gathered yet. |
+| A63 | “light must be default” | CC 54. **Excerpt located in** CC 54. | Checked | Finder light by default, dropdown light by CSS gate. Speed not reviewed. |
+| A64 | “a different colro family” | CC 55. **Excerpt located in** CC 55. | Not checked | No evidence gathered yet. |
