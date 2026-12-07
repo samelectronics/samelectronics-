@@ -4,7 +4,8 @@ Branch `mazen/gracious-dijkstra-pf71o1`. Protocol: read the owner's words and vi
 
 ## Progress line
 
-- NOW: re-reading the rows in order; finished so far with evidence: A3, A4, A15, A45, A46 (partial), A50, A51, A63.
+- NOW: Home Hero rows (task 1). Finished so far with evidence: A3, A4, A15, A45, A46 (partial), A50, A51, A63, B4 (rows cap), G1 (code: sound plays on press, cannot hear), G4 (VPN notice is now a short SysNote, not re-viewed).
+- Test tip: the welcome popup's Skip button is `.st-veil button:has-text("Skip")`; `text=Skip` hits the "Skip to content" link.
 - NEXT: Home rows B1–B15, B52, B53, B57, B58, then Teardown B16–B26, B59, then B27–B56, then Shop A1–A64 in order.
 - Update this line after every item: `finished X, now moving to Y`.
 
