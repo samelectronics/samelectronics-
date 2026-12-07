@@ -36,7 +36,7 @@ export default function Worldwide({ v }: { v: Vals }) {
                 gap: '10px',
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
-                letterSpacing: '.14em',
+                letterSpacing: '.18em',
                 color: '#F7C032',
               }}
             >

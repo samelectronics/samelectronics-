@@ -28,7 +28,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 gap: '10px',
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
-                letterSpacing: '.14em',
+                letterSpacing: '.18em',
                 color: '#F7C032',
               }}
             >
