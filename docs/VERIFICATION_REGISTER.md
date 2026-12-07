@@ -23,7 +23,7 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 | B13 | “stirg” | CC 12. | Checked | No straight-line shadow and no dark-grey carton area in 24 frames at 2x; shading under products is a soft ellipse, cartons light. Not reproduced. |
 | B14 | “moving live news” | UC 5, UC 8, UC 9. | Done evidence | Ticker sampled 16x over 24 s: rotates 12,259 parts in stock, 15 brands (logos slide), 801+ models (OLED/ORIG); yellow/white on near-black, readable; a change every ~3-4 s. |
 | B15 | “yellow if u have notification” | CC 13. | Done evidence | Yellow with count 1 while unread; stays unread after opening the feed; Mark all as read turns it grey, no badge; grey kept on /shop and back to Home (full reloads). |
-| B52 | “EFFECTS RABITT SPEED” | CC 6, CC 7. | Not checked | Beat lengths read as ~1.5 s per word and brand; speed against reading time not measured. |
+| B52 | “EFFECTS RABITT SPEED” | CC 6, CC 7. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
 | B53 | “bar progress bar” | CC 17. | Checked | Progress line at 3 scroll depths: solid yellow line with soft glow and a glowing circuit pad at the end. |
 | B57 | “hard to read” | UC 9, UC 10, UC 11. | Checked | Laptop, Home card (Original info): Samsoom circle, title, note, Quality/Warranty rows box, Read more button; filled, readable, no oversized empty area. Samsoom motion in the panel and the tablet/phone view not checked. |
 | B58 | “outside the like area” | CC 9, CC 10. **Excerpt located in** CC 10. | Done evidence | Eyebrow text ends x~563, headline widest line x~566 at 1440 px; no overshoot. Tablet/phone wrapping not yet checked. |
@@ -39,34 +39,34 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 | B25 | “no kicking me down” | CC 16. | Checked | Final call to What We Offer: smooth fade from dark to white over several frames, no kick, no jump. |
 | B26 | “smoothly continue” | CC 16, CC 22. | Not checked | No evidence gathered yet. |
 | B59 | “horrible and confusing” | CC 54. **Excerpt located in** CC 54. | Checked | Full finder is white by default (fp_c.png), brand rail → device → model photos → parts steps visible. Quick dropdown light (CSS). Not compared line by line with CC 54. |
-| B27 | “cool studio like background” | CC 16, CC 17. | Not checked | No evidence gathered yet. |
-| B28 | “none kof them may go outside” | CC 17. | Not checked | No evidence gathered yet. |
-| B29 | “tools man they look cheap” | CC 17, CC 20. | Not checked | No evidence gathered yet. |
-| B30 | “form the top” | CC 18. | Not checked | No evidence gathered yet. |
-| B31 | “it glitches when us corll” | CC 18. | Not checked | No evidence gathered yet. |
-| B32 | “scroll is to qucik” | CC 18. | Not checked | No evidence gathered yet. |
-| B33 | “as the user scrolls down” | CC 18. | Not checked | No evidence gathered yet. |
-| B34 | “there is no sequence” | CC 19. | Not checked | No evidence gathered yet. |
-| B35 | “top to btotom” | CC 19. | Not checked | No evidence gathered yet. |
-| B36 | “light up as a bulb” | CC 19, CC 20. | Not checked | No evidence gathered yet. |
-| B37 | “pallet builder” | CC 19, CC 20. | Not checked | No evidence gathered yet. |
-| B38 | “repair lab page” | CC 20. | Not checked | No evidence gathered yet. |
-| B39 | “one showing a carton” | CC 20, CC 74, CC 75, CC 76, CC 77. | Not checked | No evidence gathered yet. |
-| B40 | “logo to be like dug in” | CC 20, CC 21, CC 84, CC 85, CC 86, CC 87, CC 88. | Not checked | No evidence gathered yet. |
-| B41 | “select ur card buttons” | CC 21. | Not checked | No evidence gathered yet. |
-| B54 | “flow behind them” | CC 20. | Not checked | No evidence gathered yet. |
-| B42 | “map box of uae” | CC 22. | Not checked | No evidence gathered yet. |
-| B43 | “metal like thing on sides” | CC 23. | Not checked | No evidence gathered yet. |
-| B44 | “going outside of the phone” | CC 23, CC 24. | Not checked | No evidence gathered yet. |
-| B45 | “request console” | CC 24. | Not checked | No evidence gathered yet. |
-| B46 | “DIRECITONS POP U” | CC 24, CC 25, CC 26. | Not checked | No evidence gathered yet. |
-| B47 | “material used for grey” | CC 27. | Not checked | No evidence gathered yet. |
-| B48 | “the entry animation always works” | CC 27, CC 28. | Not checked | No evidence gathered yet. |
-| B49 | “QUALITY WARRNATY PRICE” | CC 28. | Not checked | No evidence gathered yet. |
-| B50 | “SHINIGN ON THE LETETRS” | CC 28. | Not checked | No evidence gathered yet. |
-| B51 | “when u collec tall” | CC 29, CC 30. | Not checked | No evidence gathered yet. |
-| B55 | “right sdie” | CC 24. | Not checked | No evidence gathered yet. |
-| B56 | “in what cusomers say” | CC 27. | Not checked | No evidence gathered yet. |
+| B27 | “cool studio like background” | CC 16, CC 17. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B28 | “none kof them may go outside” | CC 17. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B29 | “tools man they look cheap” | CC 17, CC 20. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B30 | “form the top” | CC 18. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B31 | “it glitches when us corll” | CC 18. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B32 | “scroll is to qucik” | CC 18. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B33 | “as the user scrolls down” | CC 18. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B34 | “there is no sequence” | CC 19. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B35 | “top to btotom” | CC 19. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B36 | “light up as a bulb” | CC 19, CC 20. | Seen, not verified | Bench test: Quality, Warranty, Price go from grey rings to a spinner to ticks with a sub-line each (frames seen). A glowing "bulb" effect was not judged. Not checked against the owner's exact words; tablet and phone not checked. |
+| B37 | “pallet builder” | CC 19, CC 20. | Seen, not verified | Pallet builder seen: search, quantity chips, unit price, retail vs trade total, pallet picture. The right-hand pallet pane has a large plain yellow area above the picture at some scroll positions (possible oversized empty area). Not checked against the owner's exact words; tablet and phone not checked. |
+| B38 | “repair lab page” | CC 20. | Seen, not verified | Repair Lab seen: bench photo, steps, brand chips, device, repair chips, estimate with price and bench time, WhatsApp button. Not checked against the owner's exact words; tablet and phone not checked. |
+| B39 | “one showing a carton” | CC 20, CC 74, CC 75, CC 76, CC 77. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B40 | “logo to be like dug in” | CC 20, CC 21, CC 84, CC 85, CC 86, CC 87, CC 88. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B41 | “select ur card buttons” | CC 21. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B54 | “flow behind them” | CC 20. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B42 | “map box of uae” | CC 22. | Seen, not verified | Branch cards for Dubai and Madrid seen side by side with the same card structure (map, address, buttons). Madrid shows an "opening soon" ring. Not checked against the owner's exact words; tablet and phone not checked. |
+| B43 | “metal like thing on sides” | CC 23. | Seen, not verified | Team section seen: five lanyard badges (Parts Advisor, Parts Flow Controller, Bench Engineer, Finance & Checkout, Founder). Not checked against the owner's exact words; tablet and phone not checked. |
+| B44 | “going outside of the phone” | CC 23, CC 24. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B45 | “request console” | CC 24. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B46 | “DIRECITONS POP U” | CC 24, CC 25, CC 26. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B47 | “material used for grey” | CC 27. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B48 | “the entry animation always works” | CC 27, CC 28. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B49 | “QUALITY WARRNATY PRICE” | CC 28. | Seen, not verified | Final call seen: Quality, Warranty, Price as three cards in a row with icons and numbers; no stray line visible at this size. Not checked against the owner's exact words; tablet and phone not checked. |
+| B50 | “SHINIGN ON THE LETETRS” | CC 28. | Seen, not verified | Footer wordmark SAM ELECTRONICS seen as large soft grey letters; shine quality not judged at this size. Not checked against the owner's exact words; tablet and phone not checked. |
+| B51 | “when u collec tall” | CC 29, CC 30. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B55 | “right sdie” | CC 24. | Seen, not verified | Seen in a 30-frame laptop sweep (1280x800); the section renders without breakage. Not checked against the owner's exact words; tablet and phone not checked. |
+| B56 | “in what cusomers say” | CC 27. | Seen, not verified | Reviews seen: Google 4.9 badge, 126 reviews, real review cards, Review us on Google / Write a review. Not checked against the owner's exact words; tablet and phone not checked. |
 
 ## Shop (A)
 
