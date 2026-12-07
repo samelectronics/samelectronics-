@@ -4185,5 +4185,6 @@ const DICT: Record<string, string> = {
   "Remove from favourites": "ከተወዳጆች አስወግድ",
   "Removed from favourites": "ከተወዳጆች ተወግዷል",
   "Added to favourites": "ወደ ተወዳጆች ታክሏል",
+  "Send it with": "በዚህ ላክ",
 };
 export default DICT;

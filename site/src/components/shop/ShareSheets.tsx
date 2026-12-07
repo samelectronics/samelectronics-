@@ -143,7 +143,7 @@ export function ReportHost() {
   // the message goes to our team, so its labels are always English (the customer's own words stay as typed)
   const text = '*Report a problem*\n*About:* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*Price shown:* ' + d.price : '') + '\n*Reason:* ' + (why.length ? why.join(', ') : '-') + (own.trim() ? '\n*Details:* ' + own.trim() : '') + '\n' + link;
   const close = () => setD(null);
-  const go = () => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa', text } })); close(); };
+  const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
   return (
     <Sheet title={T('Report a problem')} sub={T('Tell us what looks wrong and we will check it.')} onClose={close}>
       <div className="shs-card"><span><b>{d.title}</b>{d.price ? <small>{d.price}</small> : null}</span></div>
@@ -153,7 +153,14 @@ export function ReportHost() {
       <textarea id="shs-rep" className="shs-in" rows={3} maxLength={400} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This part fits the A54 5G, not the 4G')} />
       <label className="shs-l">{T('The message')}</label>
       <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
-      <div className="shs-acts"><button type="button" className="shs-b wa" onClick={go} disabled={!why.length && !own.trim()}><i className="ct-ic wa" />{T('Continue')}</button></div>
+      <label className="shs-l">{T('Send it with')}</label>
+      <div className="shs-acts rp-chan">
+        {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
+          <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} disabled={!why.length && !own.trim()} onClick={() => go(m)}>
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+          </button>
+        ))}
+      </div>
     </Sheet>
   );
 }

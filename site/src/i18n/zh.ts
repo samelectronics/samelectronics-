@@ -4185,5 +4185,6 @@ const DICT: Record<string, string> = {
   "Remove from favourites": "取消收藏",
   "Removed from favourites": "已取消收藏",
   "Added to favourites": "已加入收藏",
+  "Send it with": "通过以下方式发送",
 };
 export default DICT;

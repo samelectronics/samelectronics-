@@ -4502,5 +4502,6 @@ const DICT: Record<string, string> = {
   "Remove from favourites": "حذف از علاقه‌مندی‌ها",
   "Removed from favourites": "از علاقه‌مندی‌ها حذف شد",
   "Added to favourites": "به علاقه‌مندی‌ها افزوده شد",
+  "Send it with": "ارسال از طریق",
 };
 export default DICT;

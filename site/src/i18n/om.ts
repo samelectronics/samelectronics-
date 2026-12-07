@@ -4183,5 +4183,6 @@ const DICT: Record<string, string> = {
   "Remove from favourites": "Jaallatamoota keessaa balleessi",
   "Removed from favourites": "Jaallatamoota keessaa balleeffame",
   "Added to favourites": "Jaallatamootatti dabalameera",
+  "Send it with": "Kanaan ergi",
 };
 export default DICT;

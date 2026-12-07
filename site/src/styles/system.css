@@ -2075,3 +2075,9 @@ html[data-chat-open] .sc2-banner { display: none !important; } /* the chat input
 .shs-icons { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
 .shs-icons button { width: 36px; height: 36px; display: grid; place-items: center; border: 1.5px solid #E7E9EC; border-radius: 10px; background: #fff; color: #26282B; cursor: pointer; transition: all .15s; }
 .shs-icons button:hover { border-color: #F7C032; } .shs-icons button.on { background: #26282B; color: #F7C032; border-color: #26282B; }
+/* owner (CC p.58): "put the mouse on a button at a certain angle and it twitches": the hover lift moved the button out from
+   under the pointer, which un-hovered it, dropped it back, hovered it again. The invisible hit area below keeps it stable. */
+.pv-tools button, .pc-ic, .pc-quick, .shs-icons button { position: relative; }
+.pv-tools button::before, .pc-ic::before, .pc-quick::before, .shs-icons button::before, .pc-add::before { content: ''; position: absolute; left: -2px; right: -2px; top: 0; bottom: -4px; pointer-events: auto; }
+.shs-acts.rp-chan .shs-b.lead { grid-column: 1 / -1; }
+.shs-acts.rp-chan { grid-template-columns: repeat(3, 1fr) !important; } .shs-acts.rp-chan .shs-b { padding-inline: 8px; }
