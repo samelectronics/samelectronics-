@@ -2066,3 +2066,4 @@ header .se-nav-right .nb-btn.has { color: #F7C032; }
 header .se-nav-right .nb-btn:not(.has) { color: rgba(255, 255, 255, .55); }
 header .se-nav-right .nb-btn:not(.has):hover { color: #F7C032; }
 html[data-chat-open] .sc2-banner { display: none !important; } /* the chat input is never covered by the cookie banner */
+.pv-tabs { scrollbar-width: none; } .pv-tabs::-webkit-scrollbar { display: none; height: 0; } /* owner (CC p.58): no useless scroll bar under the tabs */

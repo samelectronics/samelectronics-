@@ -79,6 +79,8 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const [rv, setRv] = useState<Review[]>([]), [form, setForm] = useState({ stars: 5, title: '', text: '' }), [msg, setMsg] = useState(''), [kit, setKit] = useState<string[]>([]), [copied, setCopied] = useState(false);
   const img = useRef<HTMLImageElement>(null), sheet = useRef<HTMLDivElement>(null);
   useScrollLock(!!p);
+  // owner (CC p.58): keep the website's own scrollbar visible beside the product's, so it is clear which one scrolls what
+  useEffect(() => { if (!p) return; const el = sheet.current?.closest('.pv-veil') as HTMLElement | null; if (el) el.style.right = Math.max(0, window.innerWidth - document.documentElement.clientWidth) + 'px'; }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!p) return; store.view(p.id); setQty(1); setShot(0); setTab('Description'); setMsg(''); setKit([]); (sheet.current?.closest('.pv-veil') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); /* R16 (owner: opening a related product must take you up to it) */ backend.reviews(p.id).then(setRv); backend.myOrders().then((os) => setCanRate(os.some((o) => ['Confirmed', 'Ready', 'Collected / Shipped', 'Closed'].includes(o.status) && o.lines.some((l) => l.id === p.id)))).catch(() => setCanRate(false)); }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!p) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [p, onClose]);
   const D = data();
