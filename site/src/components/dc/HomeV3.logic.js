@@ -46,7 +46,7 @@ class Component extends DCLogic {
     // never replays it.
     try { const H = document.documentElement; H.classList.add('se-intro'); const wait = () => { const top = document.getElementById('top'); if (top && top.hasAttribute('data-in')) this.introT = setTimeout(() => { H.classList.add('se-intro-done'); H.classList.remove('se-intro'); }, 3600); else this.introR = requestAnimationFrame(wait); }; wait(); } catch (e) {}
     this.buyIv = setInterval(() => { if (document.hidden || window.scrollY > 600 || this.state.fmpOpen) return; const D = this.state.data; if (!D) return; const p = D.products.find((x) => x.stock_qty > 3 && x.category === 'SCR'); if (!p) return; this.flyToCart(); }, 12000);
-    this.onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openSearch(); } else if (e.key === 'Escape') this.setState({ posterI: null, spOpen: false, fmpOpen: false, drawerMap: false, drawerCart: false }); };
+    this.onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openSearch(); } else if (e.key === 'Escape') this.setState({ posterI: null, spOpen: false, chatOpen: false, fmpOpen: false, drawerMap: false, drawerCart: false }); };
     window.addEventListener('keydown', this.onKey);
     this.onLib = (e) => this.setState({ lib: e.detail }); window.addEventListener('se:parts-lib', this.onLib); this.libT = setTimeout(() => { if (!window.seParts) return; const lb = window.seParts.peek(); if (lb && lb.large && lb.large.length >= 8) this.setState({ lib: lb }); else window.seParts.get(); }, 400);
     window.__seHome = this; // R10 B12: the live page instance (the shared reel controller opens posters on it)

@@ -8,6 +8,33 @@ import { prefs, setPrefs, type Currency } from '@/lib/prefs';
 
 const CODE: Record<Lang, string> = { en: 'EN', ar: 'ع', es: 'ES', fr: 'FR', fa: 'فا', ru: 'RU', hi: 'हि', ur: 'اُر', tl: 'TL', ml: 'മ', ca: 'CA', de: 'DE', it: 'IT', pt: 'PT', ro: 'RO', zh: '中', gl: 'GL', eu: 'EU', sw: 'SW', am: 'አ', ha: 'HA', yo: 'YO', om: 'OM', ig: 'IG' };
 
+/* Mixed-script globe: six writing systems laid over a lit half-sphere (owner: "NOT JUST 2", UC39). Readable at nav size. */
+function LangGlobe() {
+  return (
+    <svg className="se-lm-ic se-lm-globe" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <defs>
+        <radialGradient id="lgS" cx="34%" cy="28%" r="80%"><stop offset="0" stopColor="#FFE08A" /><stop offset=".55" stopColor="#F7C032" /><stop offset="1" stopColor="#B8860B" /></radialGradient>
+        <clipPath id="lgC"><circle cx="16" cy="16" r="14" /></clipPath>
+      </defs>
+      <circle cx="16" cy="16" r="14" fill="url(#lgS)" />
+      <g clipPath="url(#lgC)" fill="none" stroke="#26282B" strokeOpacity=".28" strokeWidth=".7">
+        <ellipse cx="16" cy="16" rx="6.2" ry="14" /><ellipse cx="16" cy="16" rx="11.5" ry="14" />
+        <path d="M2 16h28M3.6 9.5q12.4 3.2 24.8 0M3.6 22.5q12.4-3.2 24.8 0" />
+      </g>
+      <g clipPath="url(#lgC)" fill="#26282B" fontWeight="800" textAnchor="middle" fontFamily="'Space Grotesk','IBM Plex Sans Arabic','Noto Sans','Noto Sans SC','Noto Sans Devanagari','Noto Sans Ethiopic',sans-serif">
+        <text x="9.5" y="14" fontSize="8.6">A</text>
+        <text x="21.6" y="13" fontSize="8.4">ع</text>
+        <text x="16" y="21.4" fontSize="7.6">中</text>
+        <text x="8.6" y="26" fontSize="6.4" transform="scale(1 .86) translate(0 4.2)">हि</text>
+        <text x="23.4" y="24.2" fontSize="6.6">Я</text>
+        <text x="16" y="7.8" fontSize="5.4" opacity=".85">አ</text>
+      </g>
+      <circle cx="16" cy="16" r="14" fill="none" stroke="#26282B" strokeOpacity=".55" strokeWidth="1" />
+      <ellipse cx="10" cy="5.5" rx="5" ry="2" fill="#fff" opacity=".2" transform="rotate(-32 10 5.5)" />
+    </svg>
+  );
+}
+
 export default function LangMenu({ up = false, dark = false }: { up?: boolean; dark?: boolean }) {
   const [cur, setCur] = useState<Lang>('en'), [open, setOpen] = useState(false), [tab, setTab] = useState<'lang' | 'set'>('lang'), [, bump] = useState(0), box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -26,11 +53,7 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
   return (
     <span ref={box} className={'se-lm' + (up ? ' up' : '') + (dark ? ' dark' : '') + (open ? ' open' : '')} data-no-i18n="">
       <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label="Language" onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
-        <svg className="se-lm-ic se-lm-ic8" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" stroke="#f7c032" />
-          <path d="M3.3 14.8c4.5 2.8 12.9 2.8 17.4 0M12 17v4.7" opacity=".55" />
-          <path d="m5.4 12.6 1.7-4.1 1.7 4.1m-2.8-1.4h2.2M12.9 8.6q-2.5-.8-2.1 1.4l1.5.6q-2.9.4-1.5 2.4m3.9-3.6h4.2m-2.1-1.3v5.3m-2.1-2.2h4.2" strokeWidth="1.25" />
-        </svg>
+        <LangGlobe />
         <b lang={cur}>{CODE[cur]}</b>
         <svg className="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
