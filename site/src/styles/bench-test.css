@@ -438,3 +438,11 @@ html body .bt-ok, html body .bt-stamp { border-radius: 4px !important; font: 600
 html body .bt-leds i { width: 7px !important; height: 7px !important; box-shadow: 0 0 6px currentColor !important; }
 html body .bt-cnt, html body .bt-cnts { border-radius: 4px !important; }
 html body .bt-cable { filter: grayscale(.4) brightness(.8); }
+
+/* ── B29 (owner CC p.17: "colors I felt they're black, not graphite… no details, shadows or depth, studio-like background"):
+   every dark surface of the rig is lifted from near-black (#17-#20) to the brand graphite (#26282B family) with a lit
+   top edge, and the rig sits in a soft spotlight pool on the yellow so it reads as a lit studio object, not a flat panel. */
+html body .bt-bay { background: radial-gradient(90% 70% at 50% 8%, #3B3E43, #2C2E32 55%, #26282B) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.14), inset 0 -10px 18px -10px rgba(0,0,0,.35), inset 0 4px 14px rgba(0,0,0,.35) !important; }
+html body .bt-tile { background-color: #2C2E32 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 8px) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.07), 0 6px 12px -6px rgba(0,0,0,.45) !important; }
+html body .bt-screen { background: linear-gradient(160deg, #34373C, #26282B 55%, #202225) !important; }
+html body .bt-tiles .bt-tile, html body .bt-top { background: linear-gradient(125deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 34%, rgba(255,255,255,0) 35%), linear-gradient(180deg, #34373C, #2A2C30 55%, #26282B) !important; }
