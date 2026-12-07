@@ -143,3 +143,19 @@ Not yet checked: tablet/phone in all 24 languages, circuits per-trace audit (CC 
 | Find My Part (CC p.54, A63) | Full finder was graphite; now white by default, dark only with dark pop-ups; logos follow theme | fp_s.png: brand → device → models steps checked in light |
 | Home sections | Screenshot of all 15 sections after Teardown | All render; **per-comment review of CC pp. 17–60 not done** |
 | Shop | /shop top, grid, sticky search, filters | Renders, no console errors; **per-comment review not done** |
+
+## Shop verification log, 7 Dec (CC pp. 56–60 comments)
+
+| Comment | Change | Proof |
+| --- | --- | --- |
+| Ads: one colour language, no off-brand colour | Worldwide scene was teal; now graphite + yellow | Screenshots of the 6-scene reel; inline ad stays graphite on hover |
+| Ads between products: limit and colour break on hover | Hover checked on the live inline ad: stays graphite, no blackening | ia.png before/after |
+| Report: contact-sheet options, website chat first | Report now offers Website chat, WhatsApp, WeChat, E-mail through the same contact sheet | Screenshots rp_0 / rp_1: sheet opens on Website with the message and QR |
+| Scrollbar next to the product pop-up | Page scrollbar stays visible beside the pop-up's own | Code (right offset = page bar width); headless Chromium has overlay bars so **not visible in my screenshots: please check on a real browser** |
+| Useless scroll bar under Description / Specifications… | Tab row no longer shows a bar (still swipeable) | CSS |
+| Buttons twitch at an angle | Hit area extended under the tool and card buttons | Hover sampled 40 frames at the bottom edge: 0 flips |
+| Save ≠ Favourite; lists with icons | Heart = favourite (on the photo), bookmark Save = named list with a chosen icon (8 icons) | sv_0 / sv_1: favourite toast, list "Shop order June" created with truck icon |
+| Sticky search does not open | Clicking it opens the hero finder with suggestions; typing lists parts; Enter filters the shop | ss_m screenshots, 10 results |
+| Add my device size | Pill is smaller than the search bar | shop_0 |
+| Cart: "1 items" | Singular when one | Translated into all 23 languages |
+| Not re-checked yet | Ad rules (max 3–5 between products), motherboard ads removed, grade-ad redesign, back-bar on phone, sort emphasis (looks calm) | Open |
