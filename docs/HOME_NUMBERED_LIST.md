@@ -37,7 +37,7 @@ Status: ✅ done and shown with proof · 🔧 changed, needs Mazen's eye · ⬜ 
 27. ⬜ D5/H2 eyebrow same size, no green dot (rule scan found none left)
 28. ⬜ D6 bench test: ad, glitch on scroll, receipt prints with scroll and is branded
 29. ⬜ D7 deals/arrivals: shine in sequence, ordered reveal, shop-style tags
-30. ⬜ D8/D9/D10 stock-up: steps light up yellow in sequence; yellow LED flow
+30. 🔧 D8 trade steps light up yellow one after another and loop (proof docs/audit/h2/trade-steps-d8.png) · ⬜ D9/D10 pallet yellow, LED flow
 31. ⬜ D11 repair lab tools/background · ⬜ D12 worldwide carton realism · ⬜ D13 rename Sam Circuit · ⬜ D14 cards logo engraved + equal pattern + steps + "build my card"
 
 ## 4 · STORY, TEAM, SOCIAL, REQUEST, CLOSING (E–K)
