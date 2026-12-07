@@ -4186,5 +4186,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Senden über",
   "One screen.": "Ein Display.",
   "Short description (optional)": "Kurze Beschreibung (optional)",
+  "More questions": "Weitere Fragen",
 };
 export default DICT;

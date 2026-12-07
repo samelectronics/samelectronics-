@@ -4162,5 +4162,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Ipadala gamit ang",
   "One screen.": "Isang screen.",
   "Short description (optional)": "Maikling paglalarawan (opsyonal)",
+  "More questions": "Higit pang mga tanong",
 };
 export default DICT;

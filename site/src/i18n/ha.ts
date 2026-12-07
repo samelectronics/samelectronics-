@@ -4186,5 +4186,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Aika ta",
   "One screen.": "Allo ɗaya.",
   "Short description (optional)": "Taƙaitaccen bayani (ba dole ba)",
+  "More questions": "Ƙarin tambayoyi",
 };
 export default DICT;

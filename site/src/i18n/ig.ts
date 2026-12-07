@@ -4185,5 +4185,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Zipu site na",
   "One screen.": "Ihuenyo otu.",
   "Short description (optional)": "Nkọwa dị mkpirikpi (nhọrọ)",
+  "More questions": "Ajụjụ ndị ọzọ",
 };
 export default DICT;

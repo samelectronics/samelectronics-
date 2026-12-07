@@ -4186,5 +4186,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Kanaan ergi",
   "One screen.": "Iskiriinii tokko.",
   "Short description (optional)": "Ibsa gabaabaa (filannoo)",
+  "More questions": "Gaaffilee dabalataa",
 };
 export default DICT;

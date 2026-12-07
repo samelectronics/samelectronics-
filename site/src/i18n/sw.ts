@@ -4186,5 +4186,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Tuma kwa",
   "One screen.": "Skrini moja.",
   "Short description (optional)": "Maelezo mafupi (si lazima)",
+  "More questions": "Maswali zaidi",
 };
 export default DICT;

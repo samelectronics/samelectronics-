@@ -4186,5 +4186,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Fi ranṣẹ nipasẹ",
   "One screen.": "Ìbòjú kan.",
   "Short description (optional)": "Àpèjúwe kúkúrú (àṣàyàn)",
+  "More questions": "Awọn ibeere diẹ sii",
 };
 export default DICT;

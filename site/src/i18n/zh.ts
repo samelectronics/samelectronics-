@@ -4188,5 +4188,6 @@ const DICT: Record<string, string> = {
   "Send it with": "通过以下方式发送",
   "One screen.": "一块屏幕。",
   "Short description (optional)": "简短说明（可选）",
+  "More questions": "更多问题",
 };
 export default DICT;

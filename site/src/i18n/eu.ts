@@ -4186,5 +4186,6 @@ const DICT: Record<string, string> = {
   "Send it with": "Bidali honen bidez",
   "One screen.": "Pantaila bat.",
   "Short description (optional)": "Azalpen laburra (aukerakoa)",
+  "More questions": "Galdera gehiago",
 };
 export default DICT;

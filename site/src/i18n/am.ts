@@ -4188,5 +4188,6 @@ const DICT: Record<string, string> = {
   "Send it with": "በዚህ ላክ",
   "One screen.": "አንድ ስክሪን።",
   "Short description (optional)": "አጭር መግለጫ (አማራጭ)",
+  "More questions": "ተጨማሪ ጥያቄዎች",
 };
 export default DICT;

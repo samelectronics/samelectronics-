@@ -5077,4 +5077,5 @@ export const R8: Record<string, string> = {
   "Send it with": "أرسله عبر",
   "One screen.": "شاشة واحدة.",
   "Short description (optional)": "وصف قصير (اختياري)",
+  "More questions": "المزيد من الأسئلة",
 };
