@@ -23,7 +23,7 @@ export default function RepairFlip({ w = 480, zoom = 1.45, fit = 'cover', classN
       const t = ((n - t0) / 1000) % LOOP, f = t < HOLD0 ? 0 : t > HOLD0 + PLAY ? 1 : (t - HOLD0) / PLAY, i = Math.round(f * (N - 1));
       if (i !== lastI && draw(i)) lastI = i;
       const ph = phaseAt(f); if (ph !== lastP) { lastP = ph; cb.current && cb.current(ph); } };
-    const size = () => { const b = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(b.width * d)); cv.height = Math.max(1, Math.round(b.height * d)); lastI = -1; };
+    const size = () => { const b = cv.getBoundingClientRect(), d = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(b.width * d)); cv.height = Math.max(1, Math.round(b.height * d)); lastI = -1; };
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); vis = e.isIntersecting && e.intersectionRatio > 0; if (vis) t0 = 0; }, { rootMargin: '600px 0px 600px 0px', threshold: [0, 0.01] });
     const ioV = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { t0 = 0; lastI = -1; } });
     io.observe(cv); ioV.observe(cv); const ro = new ResizeObserver(size); ro.observe(cv); size();

@@ -216,7 +216,7 @@ function render(v: Vals) {
             <div className="bt-orderwrap">
               <div className="bt-order" data-b="order">
                 <div className="bt-o-brand">
-                  <img src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                  <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
                   <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
                 </div>
                 <div className="bt-o-h">

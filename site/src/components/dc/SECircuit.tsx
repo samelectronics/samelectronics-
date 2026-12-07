@@ -137,7 +137,7 @@ export default function SECircuit() {
             <span className="cx-metal" aria-hidden="true" />
             <svg className="cx-guil" viewBox="0 0 400 252" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path className="f" d={GUIL.field} /><path d={GUIL.rose} /><path className="n" d={GUIL.fine} /></svg>
             {/* the medallion: our real logo struck in metal inside a fine radial disc with a beaded rim, our LED arc above it */}
-            <span className="cx-med" aria-hidden="true"><svg className="arc" viewBox="0 0 100 100"><path d="M14 50a36 36 0 0 1 72 0" /></svg><span className="disc"><span className="coin"><img src="/assets/se-logo-metal-320.webp" alt="" /></span></span></span>
+            <span className="cx-med" aria-hidden="true"><svg className="arc" viewBox="0 0 100 100"><path d="M14 50a36 36 0 0 1 72 0" /></svg><span className="disc"><span className="coin"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-320.webp" alt="" /></span></span></span>
             <span className="cx-line" aria-hidden="true" />
             <span className="cx-sheen" aria-hidden="true" />
             <CardDetail kind={k} />

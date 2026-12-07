@@ -27,7 +27,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
     const x = c.getContext('2d')!; let W = 0, H = 0, dpr = 1, raf = 0, vis = true, t0 = performance.now(), paused = 0, last = -1;
     const im: Record<string, HTMLImageElement> = {}; Object.entries(IMG).forEach(([k, u]) => { const i = new Image(); i.decoding = 'async'; i.src = u; im[k] = i; });
     const ok = (i?: HTMLImageElement) => !!(i && i.complete && i.naturalWidth);
-    const size = () => { const r = host.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); };
+    const size = () => { const r = host.getBoundingClientRect(); dpr = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1); W = r.width; H = r.height; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); };
     size(); const ro = new ResizeObserver(size); ro.observe(host);
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: [0, 0.1] }); io.observe(host);
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

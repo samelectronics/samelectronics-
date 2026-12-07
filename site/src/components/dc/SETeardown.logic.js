@@ -195,7 +195,7 @@ class Component extends DCLogic {
     const quiet = () => { const W = window; const sp = W.__seSpoken; return W.__seTourIdle !== false && !(sp && (sp.active || sp.pending)) && !document.querySelector('.st-veil, .st-card, .tq-card, .lp, .se-bootv'); };
     let calm = 0; const onScroll = () => { if (near()) go(); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    const poll = setInterval(() => { if (this._built || !this.alive0) { clearInterval(poll); return; } if (quiet()) calm += 400; else calm = 0; if (calm >= 2000) { clearInterval(poll); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 50)); idle(go, { timeout: 1500 }); } }, 400);
+    const poll = setInterval(() => { if (this._built || !this.alive0) { clearInterval(poll); return; } if (quiet()) calm += 400; else calm = 0; if (calm >= 3500) { clearInterval(poll); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 50)); idle(go, { timeout: 1500 }); } }, 400);
     const _go = go; go = () => { clearInterval(poll); window.removeEventListener('scroll', onScroll); _go(); };
     this.measureCol();
   }

@@ -13,7 +13,7 @@ export default function TdAtmosphere() {
   useEffect(() => {
     const cv = ref.current; if (!cv) return; const ctx = cv.getContext('2d'); if (!ctx) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; let W = 0, H = 0, raf = 0, vis = false, t0 = 0;
-    const size = () => { const d = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; W = w; H = h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const size = () => { const d = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; W = w; H = h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); ctx.setTransform(d, 0, 0, d, 0, 0); };
     const ro = new ResizeObserver(size); ro.observe(cv); size();
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw); if (!vis || !W) return; if (!t0) t0 = now; const t = reduce ? 0 : (now - t0) / 1000;
