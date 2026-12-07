@@ -2093,3 +2093,7 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
 /* the launcher's status light: the clock pill's light (a solid core with a soft wave), seated on the dark frame */
 .se-led.se-launcher-led { width: 9px; height: 9px; left: 41px; top: 4px; background: var(--c) !important; box-shadow: 0 0 0 2px #26282B, 0 0 8px rgba(95,212,154,.5) !important; }
 .se-led.se-launcher-led::after { inset: -5px; }
+
+/* Dec (owner D3: "progress bars show as a bland colour, not the glow; it's electricity"): every progress fill gets a live head and an inner glow */
+.cs-row .bar i, .dl-ship-bar i, .vs-prog .bar i, .mdt-lv .bar i, .mdt3-lv .bar i { background: linear-gradient(90deg, #E9A912 0%, #F7C032 62%, #FFE79A 100%) !important; box-shadow: inset 0 0 7px rgba(255, 236, 160, .85), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.dl-stock-bar i { background: linear-gradient(90deg, #D93A40 0%, #F2575C 66%, #FF9A9D 100%) !important; box-shadow: inset 0 0 7px rgba(255, 190, 190, .7), inset 0 1px 0 rgba(255, 255, 255, .3); }

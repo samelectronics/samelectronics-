@@ -32,7 +32,7 @@ Status: ✅ done and shown with proof · 🔧 changed, needs Mazen's eye · ⬜ 
 24b. ❓ U9.5 phone jitter on 'Take any phone apart': cannot be reproduced without a real GPU; needs your device
 
 ## 3 · WHAT WE OFFER → CIRCUIT (D)
-25. ⬜ D1/D3 yellow circuits never white; progress bars electric
+25. 🔧 D1 checked: no white in circuit renderers (core is yellow 255,219,110) · D3 all progress fills now have a lit head and inner glow
 26. ⬜ D2/D4 families: graphite not black, studio product backgrounds, animations stay in frame, better tools
 27. ⬜ D5/H2 eyebrow same size, no green dot (rule scan found none left)
 28. ⬜ D6 bench test: ad, glitch on scroll, receipt prints with scroll and is branded
