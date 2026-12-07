@@ -15,7 +15,7 @@ export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number
 const SPEED = 230;        // px per second, the same for every pulse
 const TAIL = 120;         // px, the same for every pulse
 const DRAW = 520;         // px per second while a trace extends on entry
-const REST = 1.8;         // seconds of calm between two rounds in a gutter
+const REST = 0.7;         // seconds of calm between two rounds in a gutter
 
 const LOOK: Record<EnergyTone, { trace: string; core: string; glow: string; padFill: string; padStroke: string; node: string }> = {
   dark: { trace: 'rgba(247,192,50,.24)', core: '255,219,110', glow: '247,192,50', padFill: '#26282B', padStroke: '#F7C032', node: '#F7C032' },
@@ -103,11 +103,11 @@ class Gutter {
       for (let k = 0; k < 22; k++) {
         const s0 = h - k * (TAIL / 22), s1 = h - (k + 1) * (TAIL / 22); if (s1 > tr.len) continue; const a = at(tr, Math.max(0, s0)), b = at(tr, Math.max(0, s1)); if (s0 < 0) break;
         const f = 1 - k / 22, fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / TAIL) : 1; const al = f * f * fade;
-        x.strokeStyle = `rgba(${L.glow},${(al * (bare ? 0.13 : 0.2)).toFixed(3)})`; x.lineWidth = (bare ? 5 : 7) * f + 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+        x.strokeStyle = `rgba(${L.glow},${(al * (bare ? 0.13 : 0.2)).toFixed(3)})`; x.lineWidth = (bare ? 4 : 5) * f + 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
         x.strokeStyle = `rgba(${pulseCore},${(al * 0.95).toFixed(3)})`; x.lineWidth = (bare ? 1.8 : 2.4) * f + 0.4; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
       }
       if (head <= tr.len) {
-        const [hx, hy] = at(tr, h), radius = bare ? 8 : 12;
+        const [hx, hy] = at(tr, h), radius = bare ? 6 : 8;
         const g = x.createRadialGradient(hx, hy, 0, hx, hy, radius);
         g.addColorStop(0, `rgba(${pulseCore},${bare ? .85 : .9})`);
         g.addColorStop(0.4, `rgba(${L.glow},${bare ? .22 : .35})`);
@@ -115,7 +115,11 @@ class Gutter {
         x.fillStyle = g;
         x.fillRect(hx - radius, hy - radius, radius * 2, radius * 2);
       } else { // the pulse has arrived: light the endpoint briefly
-        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.5)); if (k < 1) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], 16); g.addColorStop(0, `rgba(${pulseCore},${((bare ? 0.42 : 0.8) * (1 - k)).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`); x.fillStyle = g; x.fillRect(p[0] - 16, p[1] - 16, 32, 32); } }
+        // UC p.6: the circle at the end of a circuit shines when the current reaches it: a tight ring that eases out, never a wide frozen wave
+        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.8));
+        if (k < 1) { const pad = this.s.pads.find((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3), r0 = pad ? pad[2] : 4, a = (1 - k) * (1 - k);
+          x.save(); x.shadowColor = `rgba(${L.glow},${a.toFixed(3)})`; x.shadowBlur = 9; x.strokeStyle = `rgba(${pulseCore},${((bare ? 0.7 : 0.95) * a).toFixed(3)})`; x.lineWidth = 2; x.beginPath(); x.arc(p[0], p[1], r0 + 1, 0, 7); x.stroke();
+          if (!pad) { x.fillStyle = `rgba(${pulseCore},${(0.6 * a).toFixed(3)})`; x.beginPath(); x.arc(p[0], p[1], 3, 0, 7); x.fill(); } x.restore(); } }
     });
     if (this.s.clip) x.restore();
   }
