@@ -1920,10 +1920,12 @@ footer .ft-mark::after { content: attr(data-t); position: absolute; left: 0; top
    edge with light flowing through it. */
 .wf .wf-floor { background:
     radial-gradient(46% 38% at 52% 16%, rgba(255,247,214,.8), rgba(255,247,214,0) 72%),
-    radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0) 52%, rgba(142,88,0,.5) 100%),
-    linear-gradient(180deg, rgba(0,0,0,0) 56%, rgba(108,66,0,.36) 100%),
+    /* Dec (owner D9: "the yellow in the pallet builder looks dead and cheap"): a lit pool under the pallet, and the vignette is a warm amber, not brown */
+    radial-gradient(44% 30% at 52% 74%, rgba(255,236,150,.55), rgba(255,236,150,0) 72%),
+    radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0) 56%, rgba(226,150,0,.34) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(214,132,0,.2) 100%),
     url(/assets/noise/n-c39f7bf612.webp),
-    linear-gradient(180deg, #FBD04F 0%, #F7C032 48%, #E4A417 100%) !important; }
+    linear-gradient(180deg, #FFD95E 0%, #F7C032 46%, #F0B224 100%) !important; }
 .wf .wf-floor::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 0; height: 3px; z-index: 0; pointer-events: none; border-radius: 3px;
   background: linear-gradient(90deg, rgba(255,226,140,0) 0%, rgba(255,226,140,.55) 20%, #FFF1B8 50%, rgba(255,226,140,.55) 80%, rgba(255,226,140,0) 100%);
   box-shadow: 0 0 22px 6px rgba(255,205,70,.55), 0 -10px 40px 8px rgba(255,214,100,.35); }
