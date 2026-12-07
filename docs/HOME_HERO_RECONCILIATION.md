@@ -110,3 +110,22 @@ Observed from the running preview: the film is still the earlier build (Xiaomi s
 - **Idea:** end with a one-line cinema tagline over the glass break, then the Shop button fades up in the corner, not centre stage.
 - **Idea:** a kinetic-type rule set (five entrance verbs reused across the film) so every beat looks like one design system.
 - **Idea:** the Hero buttons share one press curve: 90 ms down, soft 140 ms return.
+
+---
+
+## Verification log, 7 Dec (live checks, `next start` build, Chromium 1440px unless stated)
+
+| Row | What was checked | Result | Evidence |
+| --- | --- | --- | --- |
+| 3 (search = Shop) | "iphone 14 screen" in Hero and Shop | Same parts, same order, same grade tags; Hero shows 4 rows, Shop 5 with thumbnails | screenshots s_home / s_shop (scratchpad) |
+| 7 (press bounce) | `sePress` keyframes in `system.css` | Firm .975 press + thin LED ring; icon buttons get no frame | code read, not felt |
+| 9 (globe) | UC p.8 opened | Redrawn: 7 scripts foreshortened on a lit sphere. **Owner told me to leave the globe; not revisiting.** | globe.png |
+| 10 (nav controls) | measured boxes | All right-hand controls 34×34; badge has no dark ring; centre links now get the same glow/press (`dc.css`) | DOM measurement + nav.png |
+| 12 (Samsoom X) | click X, Esc | X closes and launcher returns; Esc now also closes (was a bug) | x2.cjs run |
+| 14 ((i) info) | contact sheet (i) | Hover opens card with Samsoom, text, Read more, safe side. Press while hover card open used to **close** it; now pins it | info5.png; fix in `InfoTip.tsx` (not re-run after fix) |
+| 15 (contact sheets) | QR decode on all 4 channels with OpenCV | WhatsApp, WeChat, E-mail, Website all decode to the right link (E-mail only at 3× upscale: dense, small) | qr_*.png |
+| 17 (first visit) | fresh profile, 15 s | Picker over the Hero, iPad plays behind it; hold-until-chosen not independently proven | fv_s.png |
+| all | 24 languages, 1440px | No page-level horizontal overflow in any; `ar/fa/ur` "Open the shop" button text flagged as clipped (not yet fixed); ru/am film words fit | lang.cjs output, L_sheet.png |
+| film | ghosting between scenes | Outgoing scene now fades in ~40% of the cross-fade | ip_ru_sheet.png (before) |
+
+Not yet checked: tablet/phone in all 24 languages, circuits per-trace audit (CC p.2), status-light waves (UC p.4), notification yellow/grey states, sound latency, depth/mouse-glow (CC p.4), phone reel claims (row 22–23), Samsoom tour card (D6).
