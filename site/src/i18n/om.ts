@@ -4177,5 +4177,6 @@ const DICT: Record<string, string> = {
   "Any": "Kamiyyuu",
   "Apart.": "addaan baasi.",
   "Flex & small": "Flex fi xixiqqaa",
+  "item": "meeshaa",
 };
 export default DICT;

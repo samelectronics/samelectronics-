@@ -5068,4 +5068,5 @@ export const R8: Record<string, string> = {
   "Any": "أي",
   "Apart.": "إلى أجزاء.",
   "Flex & small": "فليكس وقطع صغيرة",
+  "item": "عنصر",
 };

@@ -106,7 +106,7 @@ export default function CartPage() {
       <section className="ck"><div className="sp-wrap">
         <div className="ck-top">
           <a className="ck-back" href="/shop">← {T('Keep shopping')}</a>
-          <h1 className="ck-title">{T('Checkout')}{lines.length ? <span className="ck-n">{lines.reduce((a, x) => a + x.l.qty, 0)} {T('items')}</span> : null}</h1>
+          <h1 className="ck-title">{T('Checkout')}{lines.length ? <span className="ck-n">{lines.reduce((a, x) => a + x.l.qty, 0)} {T(lines.reduce((a, x) => a + x.l.qty, 0) === 1 ? 'item' : 'items')}</span> : null}</h1>
           {lines.length ? steps(pv ? 2 : 1) : null}
         </div>
       </div></section>
