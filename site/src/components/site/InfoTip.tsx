@@ -30,11 +30,11 @@ type At = { left: number; top: number; up: boolean; arrow: number; w: number; ma
 export default function InfoTip({ k, title, text, rows, more, side }: Props) {
   const it = k ? INFO[k] : undefined, body = text ?? it?.t, href = more ?? it?.more;
   const heading = title ?? ({ grade: 'Grade', maker: 'Manufacturer', quality: 'Quality', warranty: 'Warranty', system: 'System details' } as Record<string, string>)[k ?? ''];
-  const btn = useRef<HTMLButtonElement>(null), hov = useRef(0);
+  const btn = useRef<HTMLButtonElement>(null), hov = useRef(0), viaHover = useRef(false), pinned = useRef(false);
   const [at, setAt] = useState<At | null>(null);
   useEffect(() => {
     if (!at) return;
-    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if ((e.type === 'pointerdown' || e.type === 'scroll') && (e.target as Element).closest?.('.se-itp, .se-i')) return; setAt(null); };
+    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if ((e.type === 'pointerdown' || e.type === 'scroll') && (e.target as Element).closest?.('.se-itp, .se-i')) return; pinned.current = false; viaHover.current = false; setAt(null); };
     window.addEventListener('pointerdown', close, true); window.addEventListener('keydown', close); window.addEventListener('scroll', close, { capture: true, passive: true }); window.addEventListener('resize', close);
     return () => { window.removeEventListener('pointerdown', close, true); window.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
   }, [at]);
@@ -47,9 +47,10 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
     const up = below < 230 && above > below || side === 'top' && above > 230;
     setAt({ left, top: up ? r.top - 12 : r.bottom + 12, up, arrow: Math.max(18, Math.min(w - 18, cx - left)), w, maxHeight: Math.max(100, (up ? above : below) - 24) });
   };
-  const toggle = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); if (at) { setAt(null); play('close'); } else { show(); play('open'); } };
-  const enter = () => { window.clearTimeout(hov.current); if (!at && window.matchMedia('(hover: hover)').matches) hov.current = window.setTimeout(show, 160); };
-  const leave = () => { window.clearTimeout(hov.current); hov.current = window.setTimeout(() => setAt(null), 240); };
+  // a press while the hover card is already open keeps it open (pinned) instead of closing it; a second press closes it
+  const toggle = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); window.clearTimeout(hov.current); if (at && viaHover.current && !pinned.current) { pinned.current = true; return; } if (at) { setAt(null); pinned.current = false; viaHover.current = false; play('close'); } else { viaHover.current = false; pinned.current = true; show(); play('open'); } };
+  const enter = () => { window.clearTimeout(hov.current); if (!at && window.matchMedia('(hover: hover)').matches) hov.current = window.setTimeout(() => { viaHover.current = true; pinned.current = false; show(); }, 160); };
+  const leave = () => { window.clearTimeout(hov.current); if (pinned.current) return; hov.current = window.setTimeout(() => setAt(null), 240); };
   return (
     <>
       <button ref={btn} type="button" className={'se-i' + (at ? ' on' : '')} aria-expanded={!!at} aria-label={T('What does this mean?') as string} onClick={toggle} onMouseEnter={enter} onMouseLeave={leave}>
