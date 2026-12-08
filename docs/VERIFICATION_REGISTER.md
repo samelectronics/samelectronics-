@@ -280,3 +280,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 ## Speed pass · measurement at 463a4a0
 - Raw (uncompressed) JS referenced by the built HTML: `/` ≈ 977 KB, `/shop` ≈ 1,166 KB (sum of chunk files named in the page; not gzip, not a Lighthouse score). Build passes. No visual or motion change was made in this pass.
 - Not measured here: real-device load times, Lighthouse, WebGL frame rates.
+
+## B1 / B17 · hero eyebrow + headline, 23 languages at 390 and 820 (rerun at 7e78d7d)
+- Probe `b1_390.js` / `b1_820.js` (language switch waits for `I.lang()===l`): 390 px all 24 entries (en + 23) — page `scrollWidth` = viewport, no clipped hero element, h1 height unchanged (120 px). 820 px — no overflow and nothing clipped; the h1 grows with longer languages (164 → 274 px; Basque, French, Hausa, Oromo, Russian wrap to 5 lines).
+- Viewed: 820 Basque (5 lines, fits beside the devices, no collision with the search bar), 390 Russian (3 lines, eyebrow on one line). Not individually viewed: the other 21 languages at each width; checked by measurement only.
+- Native-language wording quality is not reviewed.
