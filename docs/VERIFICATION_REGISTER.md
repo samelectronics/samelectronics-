@@ -182,3 +182,9 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Built: the printed repair ticket (jobcard.tsx printTicket) now has the round Sam Electronics logo beside the name and address; the warranty sticker has a small logo before the name.
 - Checked by rendering the exact ticket markup and CSS at 2x: logo, name and address line up; the sticker name stays on one line (font reduced to fit the 40 mm label). Type-check clean.
 - Not checked: a real print from the staff screen (needs a staff login and a printer), tablet and phone.
+
+### B11 diagonal sheens — 2026-12-08 (code review plus the 40-frame film)
+- Source found: `.se-glass-sweep` in dc-base.css is the only diagonal sheen on the iPad/phone screens. It is one soft 35° band (peak 36% white) that crosses the glass once per 9.9 s loop: iPad sweeps, 1.5 s later the phone sweeps, never both.
+- The ad canvas itself (se-ipad-ad.js) draws no diagonal bands and no flashes (its header says so, and a search for sheen/glare/beam finds none).
+- The one diagonal light seen on the Samsoom frame of the film is this single sweep caught mid-crossing. It is the intended single glare, not a leftover competing flash.
+- Status: matches the owner's "no competing diagonal flashes". Whether the glare looks right is the owner's call. No approval recorded.
