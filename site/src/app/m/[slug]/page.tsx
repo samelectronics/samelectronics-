@@ -1,5 +1,6 @@
 // R9 · SEO model page (/m/galaxy-a54): every part we carry for one model, by part type and grade, with its own title,
 // description, breadcrumbs and an ItemList of Products for search engines.
+import { specOf } from '@/content/modelSpecs';
 import { notFound } from 'next/navigation';
 import SitePage from '@/components/site/SitePage';
 import TabTitle from '@/components/site/TabTitle';
@@ -18,6 +19,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const m = modelBySlug((await params).slug); if (!m) notFound();
   const groups = Array.from(new Set(m.parts.map((p) => p.catName))).map((c) => [c, m.parts.filter((p) => p.catName === c)] as const);
   const ld = [crumbsLd([['Home', '/'], ['Models', '/m'], [m.brandName, '/m#' + m.brand], [m.full, '/m/' + m.slug]]), { '@context': 'https://schema.org', '@type': 'ItemList', name: m.full + ' parts', itemListElement: m.parts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs('/p/' + p.slug), item: productLd(p) })) }];
+  const sp = specOf(m.id);
   const priced = m.parts.map((p) => p.price).filter((n) => n > 0), low = priced.length ? Math.min(...priced) : 0, inStock = m.parts.filter((p) => p.stock > 0).length;
   return (
     <>
@@ -31,6 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <h1 className="sx-h1">{m.full} <em>parts &amp; repair</em></h1>
             <p className="sx-sub">Every part we carry for the {m.full}, in every grade we stock. Tested before it ships, with warranty, fitted in Deira or sent worldwide.</p>
             <div className="sx-stats"><span><b>{m.parts.length}</b><small>parts</small></span><span><b>{groups.length}</b><small>part types</small></span><span><b>{inStock}</b><small>in stock</small></span>{low ? <span><b>AED {low}</b><small>from</small></span> : null}</div>
+            {sp ? <p className="sx-codes">{[sp.year && 'Released ' + sp.year, sp.display, sp.chip, sp.battery, sp.storage?.join(' / ')].filter(Boolean).join(' · ')} <a href={sp.src} target="_blank" rel="noopener noreferrer nofollow">Source</a></p> : null}
             {m.codes.length ? <p className="sx-codes">Model codes: {m.codes.map((c) => <code key={c}>{c}</code>)}</p> : null}
             <div className="sp-acts"><a className="sp-btn" href={'/shop?model=' + m.id}>Shop {m.name} parts</a><a className="sp-btn ghost" href={'/repair?model=' + m.id + '#pick'}>Book a repair</a></div>
           </div>

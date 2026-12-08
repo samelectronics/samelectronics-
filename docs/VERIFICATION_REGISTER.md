@@ -270,3 +270,9 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Checked in a real browser: start AED; pick EUR on S24 ULTRA Screen → price "≈ EUR 144.33", saved preference still AED, tick shown; another product still shows AED; tick the box → saved preference becomes EUR, tick gone; with EUR as the site choice, pick AED on a product → that product shows AED, preference stays EUR, tick offered for AED. 0 page errors.
 - Two new strings ("Show all prices in", "Only this product") are in all 23 language files (machine translations, need native review).
 - Not tested: tablet/phone look, live rates (the sandbox blocks the rate service; the fallback rate is used), RTL look of the new line, cards behind the open product view may show the product's currency while it is open (they redraw on the next change).
+
+## A35 · dedicated place per product (CC 43 / S19) — specs filled, partial
+- 31 of 37 model pages now carry researched specs in `src/content/modelSpecs.ts` (year, display, chip, battery, storage), each with its GSMArena page as `src`. Only fields the source stated were entered; the rest are left out (no placeholders).
+- Shown on `/m/<slug>` (new line under the model codes, with a Source link) and in the Product view "About this model" panel. Build passes; verified in the built HTML for iPhone 16 Pro Max, iPhone 11 and Nokia G20; models without specs show nothing.
+- NOT filled (variant or source ambiguity, left blank on purpose): Galaxy A14 4G 2023, Redmi Note 13 5G, Huawei P30 Lite, Huawei Nova 9E (GSMArena lists "nova 9 SE", not confirmed to be the same phone), Oppo A78 4G, Reno 11 5G, Realme 12 Pro. Colours and release dates by month are not entered.
+- Year is the announcement year per GSMArena. Needs owner review: GSMArena is a third-party source.
