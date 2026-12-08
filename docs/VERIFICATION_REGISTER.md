@@ -164,3 +164,9 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Regression result (after the speed changes; headless Chromium, 7.5 s per page): desktop 1440, tablet 820, phone 390 on / and /shop: 0 page errors, 0 console errors (blocked network calls ignored), SETdAd and SEIpadAd present, scrollWidth equals viewport everywhere. Home drew 9 / 7 / 7 live canvases of 18 / 16 / 15; /shop drew its reel canvas on desktop and tablet; on the phone the reel canvas read blank at that instant (a scene fade, it was seen drawing in earlier frames), so phone /shop reel is not proven by this run.
 
 - Tablet look (820x1180, screenshots): /shop top reel, side ads, filter bar, product cards with the new maker chip colours, and the product view (gallery with 4 thumbnails incl. the real iPhone 16 Pro Max photo, About this model box, chips) all render without overlap or clipping. Home tablet screenshot taken but not reviewed row by row. Not approved by the owner.
+
+### Home tablet (820×1180) and phone (390×844) full-page look — 2026-12-08
+- Scrolled the whole Home page in steps on both sizes with the local production build.
+- Result: scrollWidth equals viewport width on both (no horizontal overflow), 0 page errors, sections stack and keep their order (hero, Teardown, shop categories, repair lab, trade, deals, pre-orders, bench test, trade tools, Samsoom card, Story, Contact, team badges).
+- The one near-blank frame in the first sweep came from a 1350 px jump during the held Story/Teardown glide. A finer sweep (100 px steps, 2000–4200) showed no blank frames (contrast never below 63).
+- Status: tablet/phone layout looks OK; the row-by-row look at B39, B54 and B55 is still the owner's call. No owner approval recorded.
