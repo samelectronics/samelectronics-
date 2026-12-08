@@ -94,6 +94,10 @@ function render(v: Vals) {
               <div className="vs-slip-wrap">
                 <div key={'s' + v.sentN} className={'vs-slip' + (sending ? ' tear ' + v.sent : '')} style={{ ['--n' as string]: v.lines.length } as React.CSSProperties}>
                   <span className="vs-perf" aria-hidden="true" />
+                  <div className="vs-slip-brand" data-no-i18n="">
+                    <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                    <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+                  </div>
                   <div className="vs-slip-h">
                     <b>WORK ORDER</b>
                     <span data-no-i18n="">{v.no}</span>
