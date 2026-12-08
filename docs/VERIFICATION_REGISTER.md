@@ -276,3 +276,7 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Shown on `/m/<slug>` (new line under the model codes, with a Source link) and in the Product view "About this model" panel. Build passes; verified in the built HTML for iPhone 16 Pro Max, iPhone 11 and Nokia G20; models without specs show nothing.
 - NOT filled (variant or source ambiguity, left blank on purpose): Galaxy A14 4G 2023, Redmi Note 13 5G, Huawei P30 Lite, Huawei Nova 9E (GSMArena lists "nova 9 SE", not confirmed to be the same phone), Oppo A78 4G, Reno 11 5G, Realme 12 Pro. Colours and release dates by month are not entered.
 - Year is the announcement year per GSMArena. Needs owner review: GSMArena is a third-party source.
+
+## Speed pass · measurement at 463a4a0
+- Raw (uncompressed) JS referenced by the built HTML: `/` ≈ 977 KB, `/shop` ≈ 1,166 KB (sum of chunk files named in the page; not gzip, not a Lighthouse score). Build passes. No visual or motion change was made in this pass.
+- Not measured here: real-device load times, Lighthouse, WebGL frame rates.
