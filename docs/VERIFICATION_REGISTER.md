@@ -200,3 +200,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - FOUND AND FIXED 2: the Samsoom line named the parts by quality tag ("Other is the cheapest, OLED Big has the longest warranty…"). It now uses the part title when the parts differ and the grade name only when they share a title.
 - FOUND AND FIXED 3: it said a part "has the longest warranty" even when both had 1 month. That sentence now appears only when the warranties differ.
 - Not tested: the dock return transition of the slim search, tablet and phone, other languages (new wording reuses existing translated phrases).
+
+### A41 dock return — 2026-12-08 (laptop 1440×900 and phone 390×844, production build)
+- Scrolled /shop down to 1800 px, back up in steps (900, 500, 300, 150, 0) and with one instant jump to the top. The slim search (the site bar turning into the shop bar, with "614 results", filter and Compare) shows while the big search is above the bar (y 1800, 900, 500) and is gone from y 300 upward, including 80 ms after an instant jump to the top. The normal bar (Find My Part, Shop, Repair, Wholesale, Contact, status) is back. Same on the phone. 0 page errors.
+- A41 is now covered for the laptop and the phone (dock return, compare, related-part scroll-to-top, sticky search).
+- Not checked: tablet, other languages. Owner approval not recorded.
