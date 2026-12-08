@@ -1909,9 +1909,10 @@ html body .hb-tk .tk-gr em { padding: 4px 5px; }
    text, clipped to the letters) that animates freely: a thin warm LED glint with a crisp core crosses the metal letters, then a long pause. */
 footer .ft-mark::after { content: attr(data-t); position: absolute; left: 0; top: 0; width: 100%; white-space: nowrap; pointer-events: none; font: inherit; letter-spacing: inherit; text-transform: inherit; line-height: inherit;
   color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 0;
-  background: linear-gradient(100deg, transparent 0 44%, rgba(255, 214, 110, 0) 45%, rgba(255, 222, 120, .85) 49.2%, rgba(255, 250, 226, 1) 50%, rgba(255, 222, 120, .85) 50.8%, rgba(255, 214, 110, 0) 55%, transparent 56% 100%) 140% 0 / 300% 100% no-repeat;
-  -webkit-background-clip: text; background-clip: text; animation: ftGlint3 8s cubic-bezier(.45, 0, .2, 1) infinite; }
-@keyframes ftGlint3 { 0% { background-position: 140% 0; } 55%, 100% { background-position: -40% 0; } }
+  background: linear-gradient(100deg, transparent 0 48.4%, rgba(255, 214, 110, 0) 48.8%, rgba(255, 226, 140, .75) 49.6%, rgba(255, 252, 235, 1) 50%, rgba(255, 226, 140, .75) 50.4%, rgba(255, 214, 110, 0) 51.2%, transparent 51.6% 100%) 140% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; animation: ftGlint3 9s cubic-bezier(.4, 0, .25, 1) infinite; }
+/* B50: a thin, crisp LED glint (white-hot core, warm edge) that takes about 4 s to cross the letters, then rests */
+@keyframes ftGlint3 { 0% { background-position: 140% 0; } 62%, 100% { background-position: -40% 0; } }
 @media (prefers-reduced-motion: reduce) { footer .ft-mark::after { animation: none; opacity: 0; } }
 
 /* owner (doc 1, Stock up): "the yellow in the pallet builder looks so dead and cheap" and "the like boxes and elements have a

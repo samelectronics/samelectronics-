@@ -39,7 +39,7 @@ function render(v: Vals) {
                   {'\n        '}
                   <div
                     style={cssToObj(
-                      `position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,32,35,0) 0%,rgba(31,32,35,0) ${s(v.studio?.fl0)}%,rgba(31,32,35,.7) ${s(v.studio?.fl1)}%,#1F2023 100%)`,
+                      `position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,40,43,0) 0%,rgba(38,40,43,0) ${s(v.studio?.fl0)}%,rgba(34,36,39,.62) ${s(v.studio?.fl1)}%,#26282B 100%)`,
                     )}
                   ></div>
                   {'\n        '}

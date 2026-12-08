@@ -57,11 +57,11 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
     const scenes: ((l: number, k: number) => void)[] = [
       // 0 · open: the logo lands in a ring of light, the line tracks in
       (l) => { fill('#2E3034', D); spot(W / 2, H * 0.45, H * 0.9, 'rgba(247,192,50,.18)'); beams(l * 0.4, '255,214,120', 0.35);
-        const s = u(), cx = narrow() ? W / 2 : W * 0.3, cy = H * 0.5, R = Math.min(H * 0.3, 22 * s); x.save(); x.strokeStyle = Y; x.lineWidth = 3; x.shadowColor = Y; x.shadowBlur = 16; x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * eo(l * 1.6)); x.stroke(); x.restore();
+        const s = u(), cx = narrow() ? W * 0.5 : W * 0.74, cy = narrow() ? H * 0.645 : H * 0.5, R = Math.min(H * (narrow() ? 0.135 : 0.3), 22 * s); x.save(); x.strokeStyle = Y; x.lineWidth = 3; x.shadowColor = Y; x.shadowBlur = 16; x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * eo(l * 1.6)); x.stroke(); x.restore();
         if (ok(im.logo)) { const k2 = back(l * 2 - 0.3), r2 = R * 0.86 * k2; x.save(); x.beginPath(); x.arc(cx, cy, Math.max(0.1, r2), 0, Math.PI * 2); x.clip(); x.fillStyle = '#fff'; x.fillRect(cx - r2, cy - r2, r2 * 2, r2 * 2); x.drawImage(im.logo, cx - r2, cy - r2, r2 * 2, r2 * 2); x.restore(); }
-        if (!narrow()) { const a = eo((l - 0.35) * 2.2), xx = W * 0.5 + (1 - a) * 40; text(T('THE PARTS SHOP').toUpperCase(), xx, H * 0.36 - 7.5 * s, '600 ' + Math.round(1.6 * s) + "px 'JetBrains Mono', monospace", Y, 'left', a);
-          text(T('Every part.'), xx, H * 0.36, font(800, Math.round(6.6 * s)), '#fff', 'left', a); text(T('Every grade.'), xx, H * 0.36 + 7.5 * s, font(800, Math.round(6.6 * s)), Y, 'left', eo((l - 0.5) * 2.2)); }
-        else { const a = eo((l - 0.35) * 2.2); text(T('Every part. Every grade.'), W / 2, H * 0.88, font(800, Math.round(4.2 * s)), '#fff', 'center', a); } },
+        // A22: same place as every other scene: the title sits top-left on the shared margin and title line, the logo ring sits on the right
+        { const a = eo((l - 0.25) * 2.5), tx = narrow() ? W * 0.06 : W * 0.08, xx = tx + (1 - a) * 40; text(T('THE PARTS SHOP').toUpperCase(), xx, H * 0.36 - 7.5 * s, '600 ' + Math.round(1.6 * s) + "px 'JetBrains Mono', monospace", Y, 'left', a);
+          text(T('Every part.'), xx, H * 0.36, font(800, Math.round(6.6 * s)), '#fff', 'left', a); text(T('Every grade.'), xx, H * 0.36 + 7.5 * s, font(800, Math.round(6.6 * s)), Y, 'left', eo((l - 0.4) * 2.5)); } },
       // 1 · SCREENS: the word slams, the screen whips in on a light floor, a price ticker counts
       (l) => { fill('#2A2C2F'); const s = u(); beams(l, '255,214,120', 0.55); spot(W * 0.62, H * 0.62, H * 0.9, 'rgba(247,192,50,.12)');
         const sh = l < 0.18 ? (1 - l / 0.18) * 6 : 0, dx = (Math.random() * 2 - 1) * sh; x.save(); x.translate(dx, 0);
@@ -70,8 +70,8 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
         x.restore(); flash(l);
         const a = eo((l - 0.25) * 2.5), tx = narrow() ? W * 0.06 : W * 0.08; text(T('Screens').toUpperCase(), tx, H * 0.36, font(800, Math.round(7 * s)), '#fff', 'left', a);
         text(T('Original, OLED, Incell, AAA'), tx, H * 0.36 + 4.6 * s, '500 ' + Math.round(1.9 * s) + 'px Inter, sans-serif', '#C9CBCE', 'left', a);
-        const n = Math.round(25 + 0 * l); text(T('from'), tx, H * 0.5, '500 ' + Math.round(1.8 * s) + 'px Inter, sans-serif', '#9DA1A6', 'left', eo((l - 0.45) * 3));
-        text('AED ' + Math.round(n * eo((l - 0.45) * 2.2)), tx, H * 0.5 + 6 * s, font(800, Math.round(6 * s)), Y, 'left', eo((l - 0.45) * 3)); },
+        const n = Math.round(25 + 0 * l); text(T('from'), tx, H * 0.545, '500 ' + Math.round(1.8 * s) + 'px Inter, sans-serif', '#9DA1A6', 'left', eo((l - 0.45) * 3));
+        text('AED ' + Math.round(n * eo((l - 0.45) * 2.2)), tx, H * 0.545 + 6 * s, font(800, Math.round(6 * s)), Y, 'left', eo((l - 0.45) * 3)); },
       // 2 · ONE SCREEN, EVERY GRADE (owner CC p.37 / UC p.9-12: "bland graphite background, white text nearly touching the progress bar, cheap tags not
       //     matching the website, doesn't even cover all the qualities"). All nine qualities in the catalogue appear together as one graphite ladder
       //     in the brand colours; a yellow highlight steps down it while the screen floats beside it. Same left margin and title line as the other scenes.
