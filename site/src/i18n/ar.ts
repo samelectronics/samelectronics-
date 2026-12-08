@@ -5078,4 +5078,5 @@ export const R8: Record<string, string> = {
   "One screen.": "شاشة واحدة.",
   "Short description (optional)": "وصف قصير (اختياري)",
   "More questions": "المزيد من الأسئلة",
+  "Approximate rate. You pay in AED.": "سعر تقريبي. الدفع يكون بالدرهم الإماراتي.",
 };

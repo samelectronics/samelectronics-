@@ -4187,5 +4187,6 @@ const DICT: Record<string, string> = {
   "One screen.": "Una pantalla.",
   "Short description (optional)": "Descripció breu (opcional)",
   "More questions": "Més preguntes",
+  "Approximate rate. You pay in AED.": "Canvi aproximat. Pagues en AED.",
 };
 export default DICT;

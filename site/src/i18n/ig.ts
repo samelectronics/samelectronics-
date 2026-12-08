@@ -4186,5 +4186,6 @@ const DICT: Record<string, string> = {
   "One screen.": "Ihuenyo otu.",
   "Short description (optional)": "Nkọwa dị mkpirikpi (nhọrọ)",
   "More questions": "Ajụjụ ndị ọzọ",
+  "Approximate rate. You pay in AED.": "Ọnụ ọgụgụ eburu n'ọnụ. Ị ga-akwụ n'AED.",
 };
 export default DICT;

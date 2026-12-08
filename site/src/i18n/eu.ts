@@ -4187,5 +4187,6 @@ const DICT: Record<string, string> = {
   "One screen.": "Pantaila bat.",
   "Short description (optional)": "Azalpen laburra (aukerakoa)",
   "More questions": "Galdera gehiago",
+  "Approximate rate. You pay in AED.": "Truke-tasa gutxi gorabeherakoa. AEDn ordaintzen duzu.",
 };
 export default DICT;

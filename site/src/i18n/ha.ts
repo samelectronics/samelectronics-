@@ -4187,5 +4187,6 @@ const DICT: Record<string, string> = {
   "One screen.": "Allo ɗaya.",
   "Short description (optional)": "Taƙaitaccen bayani (ba dole ba)",
   "More questions": "Ƙarin tambayoyi",
+  "Approximate rate. You pay in AED.": "Kimanin kudin musaya. Za ku biya da AED.",
 };
 export default DICT;

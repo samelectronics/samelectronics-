@@ -4189,5 +4189,6 @@ const DICT: Record<string, string> = {
   "One screen.": "አንድ ስክሪን።",
   "Short description (optional)": "አጭር መግለጫ (አማራጭ)",
   "More questions": "ተጨማሪ ጥያቄዎች",
+  "Approximate rate. You pay in AED.": "ግምታዊ ተመን። የሚከፍሉት በAED ነው።",
 };
 export default DICT;

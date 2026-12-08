@@ -4187,5 +4187,6 @@ const DICT: Record<string, string> = {
   "One screen.": "Iskiriinii tokko.",
   "Short description (optional)": "Ibsa gabaabaa (filannoo)",
   "More questions": "Gaaffilee dabalataa",
+  "Approximate rate. You pay in AED.": "Gatii tilmaamaa. AED'n kaffalta.",
 };
 export default DICT;

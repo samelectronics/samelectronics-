@@ -4506,5 +4506,6 @@ const DICT: Record<string, string> = {
   "One screen.": "یک صفحه‌نمایش.",
   "Short description (optional)": "توضیح کوتاه (اختیاری)",
   "More questions": "سؤالات بیشتر",
+  "Approximate rate. You pay in AED.": "نرخ تقریبی. پرداخت به درهم امارات است.",
 };
 export default DICT;

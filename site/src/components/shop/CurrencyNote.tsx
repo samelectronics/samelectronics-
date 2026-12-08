@@ -11,7 +11,7 @@ export default function CurrencyNote() {
   useEffect(() => { const r = () => { setC(prefs().currency); tick((x) => x + 1); }; r(); window.addEventListener('se:prefs', r); return () => window.removeEventListener('se:prefs', r); }, []);
   return (
     <span className="cn">
-      <span className="cn-t">{c === 'AED' ? T('Prices are in UAE dirham (AED)') : T('Estimated at today’s rate. You pay in AED.')}{c !== 'AED' && ratesInfo.date ? <small> · {T('Rates of')} <span className="se-ltr">{ratesInfo.date}</span></small> : null}</span>
+      <span className="cn-t">{c === 'AED' ? T('Prices are in UAE dirham (AED)') : (ratesInfo.live ? T('Estimated at today’s rate. You pay in AED.') : T('Approximate rate. You pay in AED.'))}{c !== 'AED' && ratesInfo.date ? <small> · {T('Rates of')} <span className="se-ltr">{ratesInfo.date}</span></small> : null}</span>
       <span className="cn-seg" role="group" aria-label={T('Currency')}>{(['AED', 'EUR', 'USD'] as Currency[]).map((x) => <button key={x} type="button" className={x === c ? 'on' : ''} aria-pressed={x === c} onClick={() => setPrefs({ currency: x })}>{x}</button>)}</span>
     </span>
   );
