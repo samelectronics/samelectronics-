@@ -106,7 +106,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
         x.globalAlpha = 0.08; x.font = font(900, Math.round(H * 0.5)); x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(T('WORLDWIDE'), W / 2 + (0.5 - l) * W * 0.3, H * 0.74); x.globalAlpha = 1;
         const k = back(l * 2.2); pic('pal', (narrow() ? W * 0.7 : W * 0.7) + (1 - k) * W * 0.5, narrow() ? H * 0.66 : H * 0.58, H * (narrow() ? 0.36 : 0.6), (1 - k) * 0.3); x.restore(); flash(l);
         const tx = narrow() ? W * 0.06 : W * 0.08; text(T('Worldwide.'), tx, H * 0.36, font(800, Math.round(6.6 * s)), '#fff', 'left', eo((l - 0.08) * 3)); text(T('Every week.'), tx, H * 0.36 + 7 * s, font(800, Math.round(6.6 * s)), Y, 'left', eo((l - 0.18) * 3));
-        ['MIDDLE EAST', 'AFRICA', 'EUROPE', 'ASIA'].forEach((r, n) => { const a = back((l - 0.4 - n * 0.08) * 4); if (a <= 0) return; tag(T(r), tx + (n % 2) * 16 * s + 7 * s, H * 0.62 + Math.floor(n / 2) * 4.2 * s, '#3A3D42', '#26282B', '#F7C032', a, s); }); },
+        ['MIDDLE EAST', 'AFRICA', 'EUROPE', 'ASIA'].forEach((r, n) => { const a = back((l - 0.4 - n * 0.08) * 4); if (a <= 0) return; x.font = '600 ' + Math.round(1.6 * s) + 'px Inter, system-ui, sans-serif'; const tw = x.measureText(T(r)).width + 2.4 * s; tag(T(r), tx + (n % 2) * 16 * s + tw / 2, H * 0.62 + Math.floor(n / 2) * 4.2 * s, '#3A3D42', '#26282B', '#F7C032', a, s); }); },
     ];
     const draw = (tt: number) => { const t = ((tt % TOTAL) + TOTAL) % TOTAL; let i = 0; while (i < DUR.length - 1 && t >= START[i] + DUR[i]) i++; const l = (t - START[i]) / DUR[i];
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
