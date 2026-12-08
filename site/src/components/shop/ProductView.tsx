@@ -90,7 +90,8 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const model = D.models.find((m) => m.id === p.model_id), [sl, sk] = stockLabel(p.stock_qty), fits = st.devices.find((d) => d.model_id === p.model_id);
   // three views: in its box, the part on its own, and the other side
   const SOLO: Record<string, string> = { SCR: 'scr', BAT: 'bat', FLX: 'flx', BCV: 'bcv', FRM: 'frm', CAM: 'cam', SML: 'sml' };
-  const shots = p.imgBig ? [p.imgBig, '/assets/pose/solo-' + (SOLO[p.category] || 'sml') + '-960.webp', p.imgBig.includes('-ar-') ? p.imgBig.replace('-ar-', '-') : p.imgBig.replace(/-960\.webp$/, '-ar-960.webp')] : [];
+  const shots = p.imgBig ? [p.imgBig, '/assets/pose/solo-' + (SOLO[p.category] || 'sml') + '-960.webp', p.imgBig.includes('-ar-') ? p.imgBig.replace('-ar-', '-') : p.imgBig.replace(/-960\.webp$/, '-ar-960.webp')].concat(hasModelPhoto(p.model_id) ? ['/assets/models/' + p.model_id + '.webp'] : []) : [];
+  // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
   const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 6) as Product[];
   const avg = rv.length ? rv.reduce((a, r) => a + r.stars, 0) / rv.length : p.rating, nRev = rv.length || p.reviews;
   const hist = [5, 4, 3, 2, 1].map((s) => (rv.length ? rv.filter((r) => r.stars === s).length / rv.length : [0.62, 0.24, 0.08, 0.04, 0.02][5 - s]));
@@ -113,7 +114,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
         <div className="pv-top">
           <div className="pv-gal">
             <div className="pv-stage" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }); }} onPointerLeave={() => setZoom(null)}>
-              <img ref={img} src={shots[shot] || p.img} alt={p.title} style={zoom ? { transform: 'scale(1.9)', transformOrigin: zoom.x + '% ' + zoom.y + '%' } : undefined} />
+              <img ref={img} src={shots[shot] || p.img} alt={p.title} style={shots[shot] && shots[shot].includes('/assets/models/') ? { inset: 'auto', left: '50%', top: '50%', width: 'auto', height: '58%', transform: 'translate(-50%,-50%)' } : zoom ? { transform: 'scale(1.9)', transformOrigin: zoom.x + '% ' + zoom.y + '%' } : undefined} />
               <span className="pc-badges">{p.deal ? <DealTag pct={p.deal} /> : null}{p.isNew ? <NewTag /> : null}{p.best ? <BestTag /> : null}</span>
               <span className="pv-brand" aria-hidden="true"><SEBrandLogo brand={p.brand} h={16} fit="84x18" color="#26282B" /></span>
               <button type="button" className={'pv-fav' + (st.favs.includes(p.id) ? ' on' : '')} aria-pressed={st.favs.includes(p.id)} aria-label={st.favs.includes(p.id) ? T('Remove from favourites') : T('Favourite')} title={st.favs.includes(p.id) ? T('Remove from favourites') : T('Favourite')} onClick={() => { const was = st.favs.includes(p.id); store.fav(p.id); toast(was ? T('Removed from favourites') : T('Added to favourites'), was ? 'off' : 'ok'); }}><PvIc k="heart" /></button>
