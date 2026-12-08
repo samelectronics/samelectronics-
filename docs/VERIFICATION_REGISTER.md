@@ -215,3 +215,9 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - /shop?cat=SCR: toolbar shows "161 results", the active chip "Screens ×", "Clear all", Hide filters, Sort (Best match), grid/list; the sticky bar shows "161 results" and the filter badge; the context ad switches to "Which screen grade is right for you?". 0 page errors, no sideways overflow at 1440, 820 and 390.
 - FOUND AND FIXED: a shared link with the category spelled by name (/shop?cat=screens) showed a "screens ×" chip and 0 results. The URL reader (Shop.tsx fromUrl) now maps a category's name, singular name or id in any case to its real id. /shop?cat=screens now gives 161 results and the URL becomes ?cat=SCR.
 - Not checked: scope chips for Offers/New/Limited together with other filters; other languages.
+
+### Product view on tablet (820×1180) and phone (390×844) — 2026-12-08 (S24 ULTRA Screen, production build)
+- No sideways overflow (page and product layer scrollWidth equal the viewport), 0 page errors.
+- Tablet: one column; photo block with the SAMSUNG tag bottom-left, four thumbnails, "About this model" card, grade picker in one row of five, stock line, quantity + Add to cart, Order now, quick actions (Compare, Alert, Share, Report, Save), pickup / delivery rows.
+- Phone: same order; the grade picker wraps to two columns (five grades, none clipped), Add to cart and Order now are full width, the currency switch (AED/EUR/USD) fits, the brand tag sits at the same bottom-left spot.
+- Not checked: other languages on these sizes, real-device touch behaviour (swipe on the gallery).
