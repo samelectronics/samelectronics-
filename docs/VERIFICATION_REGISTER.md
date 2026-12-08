@@ -205,3 +205,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Scrolled /shop down to 1800 px, back up in steps (900, 500, 300, 150, 0) and with one instant jump to the top. The slim search (the site bar turning into the shop bar, with "614 results", filter and Compare) shows while the big search is above the bar (y 1800, 900, 500) and is gone from y 300 upward, including 80 ms after an instant jump to the top. The normal bar (Find My Part, Shop, Repair, Wholesale, Contact, status) is back. Same on the phone. 0 page errors.
 - A41 is now covered for the laptop and the phone (dock return, compare, related-part scroll-to-top, sticky search).
 - Not checked: tablet, other languages. Owner approval not recorded.
+
+### A22 and A20 full-cycle recheck — 2026-12-08 (laptop 1440×900, 24 frames, 1.8 s apart)
+- All six scenes of the Shop big ad were seen (SCREENS, One screen. Every grade., Battery week., Trade prices., Worldwide. Every week., Every part. Every grade.). In every one the title sits top-left and the CTA bottom-left, with the same left edge. The logo intro, which used to have its title on the right, now matches (fixed earlier in this session).
+- A20: the Worldwide scene shows the region pills (Middle East, Europe, Africa, Asia) left-aligned in two columns, no icons.
+- Not measured: entry timing per scene (owner asked for similar animations; each scene crossfades), tablet frame-by-frame (phone/tablet reel render was checked earlier). Owner approval not recorded.
