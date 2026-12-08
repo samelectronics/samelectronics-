@@ -2,7 +2,7 @@
 // Owner (18 Nov): "the comparison feature seems cheap; make it better". Each part is a column card (photo on the
 // stage, grade + maker tags, price); every measurable row is drawn as a bar so the winner shows at a glance (the best
 // cell is marked); a "Best value" ribbon sits on the strongest all-rounder, and Samsoom sums it up in one line.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { type Product, priceText, ptitle } from '@/lib/catalog';
 import { store } from '@/lib/store';
 import { T, Stars } from '@/components/site/ui';
@@ -14,6 +14,7 @@ type Row = { k: string; val: (p: Product) => number; txt: (p: Product) => React.
 
 export default function CompareView({ items, onClose, onOpen }: { items: Product[]; onClose: () => void; onOpen: (p: Product) => void }) {
   const [diff, setDiff] = useState(false);
+  useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
   const rows: Row[] = [
     { k: 'Price', val: (p) => p.price, txt: (p) => <b>{priceText(p.price)}</b>, low: true },
     { k: 'Warranty', val: (p) => WM(p.warranty), txt: (p) => T(p.warranty || '—') },
@@ -22,6 +23,8 @@ export default function CompareView({ items, onClose, onOpen }: { items: Product
   ];
   const score = (p: Product) => { const mp = Math.max(...items.map((x) => x.price || 1)), mw = Math.max(1, ...items.map((x) => WM(x.warranty))); return (1 - (p.price || mp) / mp) * 0.5 + (WM(p.warranty) / mw) * 0.3 + (p.rating / 5) * 0.2; };
   const best = items.length > 1 ? items.reduce((a, b) => (score(b) > score(a) ? b : a)) : null;
+  const sameTitle = new Set(items.map((x) => x.title)).size === 1;
+  const nm = (x: Product) => (sameTitle ? x.gradeName : x.title);
   const cheapest = items.reduce((a, b) => (b.price < a.price ? b : a));
   const longest = items.reduce((a, b) => (WM(b.warranty) > WM(a.warranty) ? b : a));
   const same = (r: Row) => new Set(items.map((p) => r.val(p))).size === 1;
@@ -69,7 +72,7 @@ export default function CompareView({ items, onClose, onOpen }: { items: Product
         {items.length > 1 ? (
           <div className="cv-say">
             <span className="cv-sam" aria-hidden="true"><LiveSam size={34} mood="idle" /></span>
-            <p><b>{T('Samsoom says')}:</b> {cheapest.gradeName} {T('is the cheapest')}{longest.id !== cheapest.id ? <>, {longest.gradeName} {T('has the longest warranty')}</> : null}{best ? <> {T('and')} <b>{best.gradeName}</b> {T('is the best value overall')}.</> : '.'}</p>
+            <p><b>{T('Samsoom says')}:</b> {nm(cheapest)} {T('is the cheapest')}{longest.id !== cheapest.id && new Set(items.map((x) => WM(x.warranty))).size > 1 ? <>, {nm(longest)} {T('has the longest warranty')}</> : null}{best ? <> {T('and')} <b>{nm(best)}</b> {T('is the best value overall')}.</> : '.'}</p>
           </div>
         ) : null}
       </div>

@@ -193,3 +193,10 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - A29 (Customize panel): opened from the toolbar button. Graphite header with a yellow rule, title "Customize everything", the line "Nothing set yet: showing every part", a result pill "614 results", and a round ✕ (aria-label Close, 38×38). Esc closes it. 0 page errors. Left list (Price, Brand, Model, Part, Quality, Manufacturer, Grade, Warranty, Device, Color, Rating, Availability, Sort & view, Saved setups) and the footer buttons "Reset all" / "Show 614 results" are present.
 - A37 (brand tag placement): opened one product for each of Apple, Samsung, Xiaomi, Huawei, Oppo and Google. The brand tag sits at the same spot in all six (x 136, y 632, height 30, bottom-left of the image block, 69-91 px wide), and the image block does not move. No empty gap was found under the Samsung tag.
 - Not checked: tablet and phone, other languages.
+
+### A41 compare control — 2026-12-08 (laptop 1440×900, production build)
+- Tested: the compare icon on a product card adds a part; the tray shows "Pick another part to compare" with one part and "2 / 3" with two; "Compare now" opens the side-by-side view (photo, grade and maker tags, price, warranty, rating and stock bars, Best value ribbon, Add to cart, View details); Clear empties the tray. 0 page errors.
+- FOUND AND FIXED 1: Esc did not close the compare view (the Customize panel did). Added an Esc handler in CompareView.tsx. Verified: view closes on Esc, tray stays.
+- FOUND AND FIXED 2: the Samsoom line named the parts by quality tag ("Other is the cheapest, OLED Big has the longest warranty…"). It now uses the part title when the parts differ and the grade name only when they share a title.
+- FOUND AND FIXED 3: it said a part "has the longest warranty" even when both had 1 month. That sentence now appears only when the warranties differ.
+- Not tested: the dock return transition of the slim search, tablet and phone, other languages (new wording reuses existing translated phrases).
