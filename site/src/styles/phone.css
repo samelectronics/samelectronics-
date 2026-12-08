@@ -346,7 +346,7 @@
   section.cx .cx-r > .cx-card.back-l, section.cx .cx-r > .cx-card.back-r { display: none !important; }
   section.cx .cx-r > .cx-card { width: min(92%, 330px) !important; margin-left: calc(min(92%, 330px) / -2); top: 12px; }
   section.cx .cx-dock { top: 200px; width: 300px; margin-left: -150px; }
-  section.cx .cx-ladder li small { display: none; } section.cx .cx-ladder li b { font-size: 10.5px; }
+  section.cx .cx-ladder li small { display: none; } section.cx .cx-ladder li b { font-size: 9.5px; letter-spacing: -.01em; overflow-wrap: anywhere; text-align: center; }
   .mt-right { padding-top: 64px !important; } .mt-right .mt-bot { width: 84px !important; inset-inline-end: 14px !important; } .mt-chat-h .ct { display: none; }
 }
 /* 17 Nov · phone bar fits every phone: logo + name, a round search button, cart, menu. Nothing runs off the edge. */

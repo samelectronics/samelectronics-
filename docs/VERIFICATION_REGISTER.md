@@ -314,3 +314,11 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 ## G3 (continued) · empty-cart Samsoom frame measured
 - `.ck-empty-sam` (180 × 180) on /cart at 1440 and 390: Samsoom (pixel diff with and without him) is 36 px from the top and 27 px from the bottom, 47/49 px left/right at 1440 (57/55 at 390). Not touching the edge, close to centred (9 px lower than centre, shadow included).
 - G3 status: 2 of 13 round frames measured (notice frame fixed, empty cart fine). The other 11 need their own trigger (assistant, account, order done, Control Room, tour, etc.) and are still open.
+
+## FINAL PASS (owner: "go page by page, tick the list in order") — Home, laptop 1440 and phone 390 (build at 28711b3+)
+Method: scripted scroll top→bottom in page order (hm.js), 37 laptop and 34 phone screenshots, all viewed (laptop one per section, phone as contact sheets). 0 page errors, no horizontal overflow at either width.
+Order covered: hero → Teardown (opening, held film, close) → parts families → live parts board → quality bench → deals → pre-orders/incoming shipment → wholesale → who we supply → trade ticker/partner → repair lab → worldwide network → Sam Charge cards → Our story → five roles → Samsoom → social → visit → reviews → finale/footer.
+- Laptop: every section renders coherently in graphite/yellow; no clipping, collisions or empty gaps beyond intended. The empty lit-studio lead-in before the Teardown film is the documented "only the lit studio before the film" rule (system.css).
+- "SINCE 2000" seen in the wholesale stats was the count-up from 1980 to 2003 caught mid-way, not a wrong value.
+- Phone BUG FOUND AND FIXED (B-row: Sam Charge ladder): the tier labels "Supercharged" and "Fully Charged" ran together (70 px columns, 10.5 px text). `phone.css`: 9.5 px, tighter tracking, wrap anywhere, centred. Measured after the fix in en, de, ru, fr, es, pt, ro, tl, sw, ha, yo, am, ml, hi: no label wider than its column.
+- Not re-checked in this pass: audio, live data, native wording, anything that needs a real device.
