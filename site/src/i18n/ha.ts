@@ -4188,5 +4188,6 @@ const DICT: Record<string, string> = {
   "Short description (optional)": "Taƙaitaccen bayani (ba dole ba)",
   "More questions": "Ƙarin tambayoyi",
   "Approximate rate. You pay in AED.": "Kimanin kudin musaya. Za ku biya da AED.",
+  "IN STOCK IN DEIRA": "AKWAI A DEIRA",
 };
 export default DICT;

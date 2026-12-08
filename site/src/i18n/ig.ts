@@ -4187,5 +4187,6 @@ const DICT: Record<string, string> = {
   "Short description (optional)": "Nkọwa dị mkpirikpi (nhọrọ)",
   "More questions": "Ajụjụ ndị ọzọ",
   "Approximate rate. You pay in AED.": "Ọnụ ọgụgụ eburu n'ọnụ. Ị ga-akwụ n'AED.",
+  "IN STOCK IN DEIRA": "DỊ NA DEIRA",
 };
 export default DICT;

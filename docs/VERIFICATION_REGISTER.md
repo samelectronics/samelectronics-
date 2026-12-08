@@ -153,3 +153,11 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - A62 images: not changed this pass; 17 distinct pose images across 614 products remains the real limit until per-model photos are supplied. No item-specific photos exist in the repo.
 - B55: the right side of the Request Console is the printed work-order slip, which already carries the shop logo and name; left as is, no redesign built.
 - Speed pass: the CSS is already split by Next into 13 files per page; raw 1,375,536 bytes, 283,208 bytes gzip (brotli on Vercel is smaller). I did not split it further because the styles override each other in a fixed order and a split could change how pages look, which the owner forbade. First-load JS gzip: Home 308,676 bytes, Shop 359,584 bytes. Canvas DPR is already capped at 1.5 on touch and 1.25 for WebGL.
+
+### Speed & Performance pass (Home + Shop), this commit
+- Off-screen/hidden-tab pause: new useTick hook (src/lib/useTick.ts) now drives the Home hero ticker, iPad film notes, Shop countdown, context-ad rotation, showcase maker cycle and shop banner alternation; they stop ticking when the tab is hidden or (where a root element is given) the section is off screen.
+- Heavy scripts: se-td-reel.js and se-ipad-ad.js (about 105 KB) are now afterInteractive; their canvases already retry until the engine exists. Three.js is already a dynamic import from /vendor/three; WebGL pixel ratio capped at 1.25, canvas DPR at 1.5 on touch.
+- Images: 23 below-the-fold Shop images (cards, ad frames, cart, compare, context ad) now loading=lazy decoding=async. Assets are already webp/avif; the only large file is the 1.5 MB shop film, which already starts downloading after 6 s.
+- Measured (gzip): first-load JS Home 308,674 B, Shop 359,883 B (unchanged: the heavy 3D code was already outside the bundle). CSS raw 1,375,536 B, 283,208 B gzip.
+- Languages in ads: probed 81 ad strings in all 23 languages in the live site; one was untranslated everywhere ('IN STOCK IN DEIRA'), now added to all 23 files (machine translation, needs native review).
+- Regression run on desktop/tablet/phone (errors, ad engines, canvases drawing): see below once finished.

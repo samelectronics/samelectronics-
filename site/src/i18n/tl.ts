@@ -4164,5 +4164,6 @@ const DICT: Record<string, string> = {
   "Short description (optional)": "Maikling paglalarawan (opsyonal)",
   "More questions": "Higit pang mga tanong",
   "Approximate rate. You pay in AED.": "Tinatayang rate. Magbabayad ka sa AED.",
+  "IN STOCK IN DEIRA": "AVAILABLE SA DEIRA",
 };
 export default DICT;

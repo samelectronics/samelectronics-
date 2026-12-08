@@ -4188,5 +4188,6 @@ const DICT: Record<string, string> = {
   "Short description (optional)": "Maelezo mafupi (si lazima)",
   "More questions": "Maswali zaidi",
   "Approximate rate. You pay in AED.": "Kiwango cha makadirio. Unalipa kwa AED.",
+  "IN STOCK IN DEIRA": "ZIPO DEIRA",
 };
 export default DICT;

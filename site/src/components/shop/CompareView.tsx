@@ -39,7 +39,7 @@ export default function CompareView({ items, onClose, onOpen }: { items: Product
             <div key={p.id} className={'cv-col' + (best && best.id === p.id ? ' win' : '')}>
               {best && best.id === p.id ? <span className="cv-rib">{T('Best value')}</span> : null}
               <button type="button" className="cv-rm" onClick={() => store.cmp(p.id)} aria-label={T('Remove')}>×</button>
-              <span className="cv-img"><img src={p.img} alt="" /></span>
+              <span className="cv-img"><img loading="lazy" decoding="async" src={p.img} alt="" /></span>
               <span className="tg-row"><GradeTag g={p.grade} name={p.gradeName} size="sm" /><MakerTag m={p.manufacturer} name={p.makerName} size="sm" /></span>
               <b className="cv-t">{ptitle(p)}</b>
               <small className="cv-s">{p.brandName} · {p.modelName}</small>

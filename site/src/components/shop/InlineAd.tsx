@@ -63,17 +63,17 @@ function Film({ live }: { live: boolean }) {
     const id = window.setInterval(() => { t++; const n = FRAMES.length, cyc = n * 2 + 16, p = t % cyc; k = p < n ? p : p < n + 8 ? n - 1 : p < n * 2 + 8 ? n * 2 + 7 - p : 0; setF(k); }, 70);
     return () => window.clearInterval(id);
   }, [live]);
-  return <img className="iad2-film" src={FRAMES[f]} alt="" />;
+  return <img loading="lazy" decoding="async" className="iad2-film" src={FRAMES[f]} alt="" />;
 }
 
 function Visual({ a, live }: { a: Ad; live: boolean }) {
   switch (a.fx) {
     case 'film': return <Film live={live} />;
-    case 'grades': return <span className="iad2-grades">{['apple-sp', 'apple-gx', 'apple-zy', 'apple-temp'].map((g, i) => <img key={g} src={'/assets/pose/' + g + '-480.webp'} alt="" style={{ ['--i' as string]: i } as React.CSSProperties} />)}</span>;
-    case 'fix': return <span className="iad2-fix"><img className="was" src="/assets/promo/rep-crack.webp" alt="" /><img className="now" src="/assets/promo/rep-fixed.webp" alt="" /><i className="scan" /></span>;
-    case 'ship': return <span className="iad2-ship"><svg className="route" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M8 66 C 80 6, 200 6, 292 52" pathLength={1} /></svg><img className="pal" src="/assets/pallet/full-600.webp" alt="" /></span>;
+    case 'grades': return <span className="iad2-grades">{['apple-sp', 'apple-gx', 'apple-zy', 'apple-temp'].map((g, i) => <img loading="lazy" decoding="async" key={g} src={'/assets/pose/' + g + '-480.webp'} alt="" style={{ ['--i' as string]: i } as React.CSSProperties} />)}</span>;
+    case 'fix': return <span className="iad2-fix"><img loading="lazy" decoding="async" className="was" src="/assets/promo/rep-crack.webp" alt="" /><img loading="lazy" decoding="async" className="now" src="/assets/promo/rep-fixed.webp" alt="" /><i className="scan" /></span>;
+    case 'ship': return <span className="iad2-ship"><svg className="route" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M8 66 C 80 6, 200 6, 292 52" pathLength={1} /></svg><img loading="lazy" decoding="async" className="pal" src="/assets/pallet/full-600.webp" alt="" /></span>;
     case 'years': return <Years />;
-    case 'brand': { const b = adBrand(a); return <span className="iad2-brand"><span className="lg"><SEBrandLogo brand={b} h={22} fit="120x26" color={brandInk(b)} /></span><img src={a.img} alt="" /></span>; }
+    case 'brand': { const b = adBrand(a); return <span className="iad2-brand"><span className="lg"><SEBrandLogo brand={b} h={22} fit="120x26" color={brandInk(b)} /></span><img loading="lazy" decoding="async" src={a.img} alt="" /></span>; }
     default: return <img className="iad2-pic" src={a.img} alt="" loading="lazy" />;
   }
 }
@@ -91,30 +91,30 @@ function Years() {
 const adBrand = (a: Ad) => a.brand || (a.id === 'b1' ? 'samsung' : a.id === 'b2' ? 'apple' : 'xiaomi');
 const ACC: Record<string, [string, string]> = { deal: ['#F7C032', 'DEALS'], part: ['#F7C032', 'NEW IN'], place: ['#F7C032', 'DEIRA'], film: ['#F7C032', 'PARTS'], grades: ['#F7C032', 'GRADES'], fix: ['#F7C032', 'REPAIR'], ship: ['#F7C032', 'WORLDWIDE'], years: ['#F7C032', 'SINCE 2003'], brand: ['#F7C032', 'BRANDS'], card: ['#F7C032', 'SAM CHARGE'], chips: ['#F7C032', 'MEDALS'], stack: ['#F7C032', 'PICK UP'] };
 function Vis3({ a, live }: { a: Ad; live: boolean }) {
-  if (a.fx === 'grades') return <span className="ia3-grades">{([['apple-sp', 'OR', 'Original'], ['apple-gx', 'OL', 'OLED Soft'], ['apple-zy', 'IN', 'Incell'], ['apple-temp', 'AQ', 'AAA']] as const).map(([g, k, n], i) => <span key={g} style={{ ['--i' as string]: i } as React.CSSProperties}><img src={'/assets/pose/' + g + '-480.webp'} alt="" /><GradeTag g={k} name={n} size="sm" /></span>)}</span>;
-  if (a.fx === 'card') return <span className="ia3-card"><span className="cd"><b>SAM CHARGE</b><i className="chip" /><span className="med"><img src="/assets/se-logo-metal-128.webp" alt="" /></span><small>CONNECTED → LIGHTNING</small></span></span>;
+  if (a.fx === 'grades') return <span className="ia3-grades">{([['apple-sp', 'OR', 'Original'], ['apple-gx', 'OL', 'OLED Soft'], ['apple-zy', 'IN', 'Incell'], ['apple-temp', 'AQ', 'AAA']] as const).map(([g, k, n], i) => <span key={g} style={{ ['--i' as string]: i } as React.CSSProperties}><img loading="lazy" decoding="async" src={'/assets/pose/' + g + '-480.webp'} alt="" /><GradeTag g={k} name={n} size="sm" /></span>)}</span>;
+  if (a.fx === 'card') return <span className="ia3-card"><span className="cd"><b>SAM CHARGE</b><i className="chip" /><span className="med"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-128.webp" alt="" /></span><small>CONNECTED → LIGHTNING</small></span></span>;
   if (a.fx === 'chips') return <span className="ia3-chipset">{(['bronze', 'silver', 'gold'] as const).map((t, k) => <span key={t} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={t} size={86} group={(['explore', 'shop', 'train'] as const)[k]} /></span>)}</span>;
-  if (a.fx === 'stack') return <span className="ia3-stack">{['solo-scr', 'solo-bat', 'solo-cam'].map((n, k) => <img key={n} src={'/assets/pose/' + n + '-480.webp'} alt="" style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span>;
+  if (a.fx === 'stack') return <span className="ia3-stack">{['solo-scr', 'solo-bat', 'solo-cam'].map((n, k) => <img loading="lazy" decoding="async" key={n} src={'/assets/pose/' + n + '-480.webp'} alt="" style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span>;
   // owner (18 Nov night): no drawn route lines; the pallet, with the four regions as clean pills
   if (a.fx === 'ship') return (
     <span className="ia3-ship2">
-      <img className="pal" src="/assets/pallet/full-600.webp" alt="" />
+      <img loading="lazy" decoding="async" className="pal" src="/assets/pallet/full-600.webp" alt="" />
       <span className="regs">{['MIDDLE EAST', 'AFRICA', 'EUROPE', 'ASIA'].map((r, k) => <i key={r} style={{ ['--k' as string]: k } as React.CSSProperties}>{T(r)}</i>)}</span>
     </span>
   );
   // the repair: the cracked phone, a light passes over it, and it comes out fixed
   if (a.fx === 'fix') return (
-    <span className="ia3-fix2"><img className="was" src="/assets/pose/rep-crack-480.webp" alt="" /><img className="now" src="/assets/pose/rep-fixed-480.webp" alt="" /></span>
+    <span className="ia3-fix2"><img loading="lazy" decoding="async" className="was" src="/assets/pose/rep-crack-480.webp" alt="" /><img loading="lazy" decoding="async" className="now" src="/assets/pose/rep-fixed-480.webp" alt="" /></span>
   );
   // brand ads: the part big, the brand's logo large and faint behind it
   // owner (R10): "a better teardown ad": the phone opens layer by layer and every layer is named as it comes out
   if (a.fx === 'film') return (
     <span className="ia3-film"><span className="tfm"><Film live={live} /></span><span className="tly">{['SCREEN', 'FRAME', 'BATTERY', 'CAMERA', 'CHARGING PORT'].map((n, k) => <i key={n} style={{ ['--k' as string]: k } as React.CSSProperties}><u>{String(k + 1).padStart(2, '0')}</u>{T(n)}</i>)}</span></span>
   );
-  if (a.fx === 'deal') { const pc = (a.t.match(/[−-]?\d+%/) || ['−25%'])[0].replace('-', '−'); return <span className="ia3-part ia3-deal"><img src={a.img} alt="" /><b className="off" data-no-i18n="">{pc.startsWith('−') ? pc : '−' + pc}</b></span>; }
-  if (a.fx === 'part' || a.fx === 'place') return <span className="ia3-part"><img src={a.img} alt="" /></span>;
+  if (a.fx === 'deal') { const pc = (a.t.match(/[−-]?\d+%/) || ['−25%'])[0].replace('-', '−'); return <span className="ia3-part ia3-deal"><img loading="lazy" decoding="async" src={a.img} alt="" /><b className="off" data-no-i18n="">{pc.startsWith('−') ? pc : '−' + pc}</b></span>; }
+  if (a.fx === 'part' || a.fx === 'place') return <span className="ia3-part"><img loading="lazy" decoding="async" src={a.img} alt="" /></span>;
   if (a.fx === 'brand') { const b = adBrand(a); return (
-    <span className="ia3-brand2"><img src={a.img} alt="" /></span>
+    <span className="ia3-brand2"><img loading="lazy" decoding="async" src={a.img} alt="" /></span>
   ); }
   return <Visual a={a} live={live} />;
 }

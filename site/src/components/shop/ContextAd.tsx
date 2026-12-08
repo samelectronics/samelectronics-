@@ -3,7 +3,8 @@
 // should be specific to that option". When the visitor is on Offers, New arrivals, Limited stock, one part family or one
 // brand, the big advert becomes that topic's own commercial in the teardown style: the word slams in with a shake, the
 // real parts of that topic whip in one after another, the numbers count, the grade tags drop; it loops calmly.
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTick } from '@/lib/useTick';
 import { type Product, priceText, data } from '@/lib/catalog';
 import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
@@ -14,15 +15,16 @@ export type Ctx = { kind: 'deals' | 'new' | 'limited' | 'cat' | 'brand'; id?: st
 
 function Countdown({ to }: { to: number }) {
   const [n, setN] = useState(Date.now());
-  useEffect(() => { const t = window.setInterval(() => setN(Date.now()), 1000); return () => window.clearInterval(t); }, []);
+  const cdRoot = useRef<HTMLSpanElement>(null);
+  useTick(() => setN(Date.now()), 1000, cdRoot);
   const d = Math.max(0, to - n), h = Math.floor(d / 36e5), m = Math.floor((d % 36e5) / 6e4), s = Math.floor((d % 6e4) / 1e3), p = (x: number) => String(x).padStart(2, '0');
-  return <span className="cad-cd" data-no-i18n=""><b>{p(h)}</b><i>:</i><b>{p(m)}</b><i>:</i><b>{p(s)}</b></span>;
+  return <span ref={cdRoot} className="cad-cd" data-no-i18n=""><b>{p(h)}</b><i>:</i><b>{p(m)}</b><i>:</i><b>{p(s)}</b></span>;
 }
 
 export default function ContextAd({ ctx, onGo }: { ctx: Ctx; onGo: () => void }) {
   const D = data(), it = ctx.items.filter((p) => p.img);
   const [k, setK] = useState(0);
-  useEffect(() => { const t = window.setInterval(() => setK((v) => v + 1), 2600); return () => window.clearInterval(t); }, []);
+  useTick(() => setK((v) => v + 1), 2600);
   const cat = ctx.kind === 'cat' ? D?.categories.find((c) => c.id === ctx.id) : null, brand = ctx.kind === 'brand' ? D?.brands.find((b) => b.id === ctx.id) : null;
   const from = it.length ? Math.min(...it.map((p) => p.price).filter((x) => x > 0)) : 0;
   const grades = Array.from(new Map(it.map((p) => [p.grade, p.gradeName])).entries());
@@ -55,7 +57,7 @@ export default function ContextAd({ ctx, onGo }: { ctx: Ctx; onGo: () => void })
       <div className="cad-r" aria-hidden="true">
         {show.map((p, n) => p ? (
           <span key={p.id + '-' + k + '-' + n} className={'cad-p p' + n}>
-            <img src={p.img} alt="" />
+            <img loading="lazy" decoding="async" src={p.img} alt="" />
             <span className="cad-pl"><GradeTag g={p.grade} name={p.gradeName} size="sm" /><b>{p.modelName}</b><em>{priceText(p.price)}</em></span>
           </span>) : null)}
         <i className="cad-flash" key={'f' + k} />

@@ -5079,4 +5079,5 @@ export const R8: Record<string, string> = {
   "Short description (optional)": "وصف قصير (اختياري)",
   "More questions": "المزيد من الأسئلة",
   "Approximate rate. You pay in AED.": "سعر تقريبي. الدفع يكون بالدرهم الإماراتي.",
+  "IN STOCK IN DEIRA": "متوفر في ديرة",
 };

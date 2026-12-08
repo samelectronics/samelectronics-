@@ -332,7 +332,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
       {cmp.length ? (
         <div className="cmp-tray">
           <span className="cmp-l"><b>{T('Compare')}</b><small>{cmp.length < 2 ? T('Pick another part to compare') : cmp.length + ' / 3'}</small></span>
-          <span className="cmp-items">{cmp.map((p) => <span key={p.id} className="cmp-it"><img src={p.img} alt="" /><span className="cmp-it-t"><small>{p.title}</small><GradeTag g={p.grade} name={p.gradeName} size="sm" /></span><button type="button" onClick={() => store.cmp(p.id)} aria-label={T('Remove')}>×</button></span>)}</span>
+          <span className="cmp-items">{cmp.map((p) => <span key={p.id} className="cmp-it"><img loading="lazy" decoding="async" src={p.img} alt="" /><span className="cmp-it-t"><small>{p.title}</small><GradeTag g={p.grade} name={p.gradeName} size="sm" /></span><button type="button" onClick={() => store.cmp(p.id)} aria-label={T('Remove')}>×</button></span>)}</span>
           <button type="button" className="sp-btn sm" disabled={cmp.length < 2} onClick={() => { close(); setCmpOpen(true); }}>{T('Compare now')}</button>
           <button type="button" className="cmp-clr" onClick={() => cmp.forEach((p) => store.cmp(p.id))}>{T('Clear')}</button>
         </div>

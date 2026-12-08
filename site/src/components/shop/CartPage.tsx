@@ -79,7 +79,7 @@ export default function CartPage() {
   };
   const waMsg = (o: Order) => waCard('Order ' + o.no, [['Parts', '\n' + o.lines.map((x) => `• ${x.qty} × ${x.title} · ${x.grade}`).join('\n')], ['Total', aed(o.total, false) + ' incl. VAT'], ['Delivery', o.delivery], ['Please', 'confirm stock and price']], { name: form.name });
 
-  const chIcon = (k: Via) => (k === 'wa' || k === 'wc' ? <i className={'ct-ic ' + k} /> : k === 'mail' ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg> : <img src="/assets/se-logo-metal-128.webp" alt="" />);
+  const chIcon = (k: Via) => (k === 'wa' || k === 'wc' ? <i className={'ct-ic ' + k} /> : k === 'mail' ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg> : <img loading="lazy" decoding="async" src="/assets/se-logo-metal-128.webp" alt="" />);
   const chBar = (cur: Via, pick: (k: Via) => void) => <div className="ck-sw" role="radiogroup" aria-label={T('Send by')}>{VIA.map(([k, n]) => <button key={k} type="button" role="radio" aria-checked={cur === k} className={'ck-sw-b v-' + k + (cur === k ? ' on' : '')} onClick={() => pick(k)}><span className="ic">{chIcon(k)}</span>{k === 'wa' || k === 'wc' ? n : T(n)}</button>)}</div>;
   const resend = (k: Via) => { const m = lastMsg.replace(/\*Channel:\* .*/, '*Channel:* ' + CH[k] + ' (re-sent)'); if (k === 'wa') window.open(waLink(m), '_blank', 'noopener'); else if (k === 'wc') window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc', text: m } })); else if (k === 'mail') location.href = 'mailto:' + (data()?.contact.email || 'samelectronics.uae@gmail.com') + '?subject=' + encodeURIComponent('Order ' + (done?.no || '')) + '&body=' + encodeURIComponent(m.replace(/\*/g, '')); else window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text: m } })); setSentVia(k); };
   const fmtMsg = (x: string) => x.split('\n').map((ln, i) => ln.trim() ? <span key={i} className="ck-ml">{ln.split(/(\*[^*]+\*)/g).map((p2, j) => p2.length > 2 && p2.startsWith('*') && p2.endsWith('*') ? <b key={j}>{p2.slice(1, -1)}</b> : p2)}</span> : <span key={i} className="ck-mg" />);
@@ -117,7 +117,7 @@ export default function CartPage() {
               <div className="cart-h"><h3 className="sp-h3">{T('Cart')} · {lines.length}</h3><button type="button" className="shop-clear" onClick={() => store.clear()}>{T('Empty the cart')}</button></div>
               {lines.map(({ l, p }) => (
                 <div key={p.id} className="cart-ln">
-                  <a href={'/shop?p=' + p.id} className="cart-img"><img src={p.img} alt="" /></a>
+                  <a href={'/shop?p=' + p.id} className="cart-img"><img loading="lazy" decoding="async" src={p.img} alt="" /></a>
                   <div className="cart-info">
                     <a href={'/shop?p=' + p.id}><b>{ptitle(p)}</b></a>
                     <span className="pc-meta"><span className={'pc-gr g-' + p.grade}>{p.gradeName}</span><span>{p.makerName}</span><span>{p.warranty} {T('warranty')}</span></span>
@@ -199,9 +199,9 @@ export default function CartPage() {
       {saved.length || favs.length ? (
         <section className="sp-sec w"><div className="sp-wrap">
           {saved.length ? <><div className="sp-head"><div><span className="sp-eb">{T('Saved for later')}</span><h2 className="sp-h2">{fmt(saved.length)} {T('parts waiting')}</h2></div></div>
-            <div className="pv-row">{saved.map((p) => <div key={p.id} className="cart-saved"><img src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Move to cart')}</button></div>)}</div></> : null}
+            <div className="pv-row">{saved.map((p) => <div key={p.id} className="cart-saved"><img loading="lazy" decoding="async" src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Move to cart')}</button></div>)}</div></> : null}
           {favs.length ? <><div className="sp-head" style={{ marginTop: 40 }}><div><span className="sp-eb">{T('Your stars')}</span><h2 className="sp-h2">{T('Parts you starred')}</h2></div></div>
-            <div className="pv-row">{favs.map((p) => <div key={p.id} className="cart-saved"><img src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Add to cart')}</button></div>)}</div></> : null}
+            <div className="pv-row">{favs.map((p) => <div key={p.id} className="cart-saved"><img loading="lazy" decoding="async" src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Add to cart')}</button></div>)}</div></> : null}
         </div></section>
       ) : null}
       {pv ? (
@@ -209,7 +209,7 @@ export default function CartPage() {
           {/* the preview, laid out like the invoice the team will issue (owner, 19 Nov: "the preview before anything is sent") */}
           <div className="ck-inv" role="dialog" aria-modal="true" aria-label={T('Preview your order')}>
             <div className="ck-inv-sw"><small>{T('Send by')}</small>{chBar(via, setVia)}</div>
-            <div className="ck-inv-h"><img src="/assets/se-logo-metal-128.webp" alt="" /><span><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span><span className="ck-inv-no"><small>{T('ORDER REQUEST')}</small><b>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</b></span></div>
+            <div className="ck-inv-h"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-128.webp" alt="" /><span><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span><span className="ck-inv-no"><small>{T('ORDER REQUEST')}</small><b>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</b></span></div>
             <div className="ck-inv-to"><span><small>{T('For')}</small><b>{form.name || '—'}</b><em dir="ltr">{form.phone}{form.email ? ' · ' + form.email : ''}</em></span><span><small>{T('Delivery')}</small><b>{T(({ pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide' } as const)[del])}</b>{del !== 'pickup' ? <em>{form.address}</em> : null}</span><span><small>{T('Sent by')}</small><b>{viaName(via)}</b></span></div>
             <table className="ck-inv-t"><thead><tr><th>#</th><th>{T('Part')}</th><th>{T('Qty')}</th><th>{T('Unit')}</th><th>{T('Total')}</th></tr></thead>
               <tbody>{lines.map(({ l, p }, n) => <tr key={p.id}><td>{n + 1}</td><td><b>{ptitle(p)}</b><small>{p.gradeName} · {p.makerName}{p.colour ? ' · ' + p.colour : ''}</small></td><td>{l.qty}</td><td>{fixed(p) ? aed(unit(p), false) : T('To confirm')}</td><td>{fixed(p) ? aed(unit(p) * l.qty, false) : '—'}</td></tr>)}</tbody></table>

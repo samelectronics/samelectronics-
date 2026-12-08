@@ -2,6 +2,7 @@
 // P2 · Shop adverts: a big rotating banner (like the home's screen adverts) and promo tiles beside it. Texts and offers are
 // samples; from the Control Room (Site → Banners) the team will write their own.
 import React, { useEffect, useState } from 'react';
+import { useTick } from '@/lib/useTick';
 import { T } from '@/components/site/ui';
 import { siteRaw } from '@/lib/catalog';
 import ShopReel from './ShopReel';
@@ -26,7 +27,8 @@ export default function Banners({ onDeals, onCat, ctx, onGo }: { onDeals: () => 
   // owner (18 Nov night): "where did the big video sxp go?" With a tab or filter on, the box alternates: that topic's
   // own ad, then the playing commercial, then back (so the video is never lost)
   const [ctxOn, setCtxOn] = useState(true);
-  useEffect(() => { setCtxOn(true); if (!ctx) return; const id = window.setInterval(() => setCtxOn((v) => !v), 9000); return () => window.clearInterval(id); }, [ctx?.kind, ctx && 'id' in ctx ? (ctx as { id?: string }).id : '']); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setCtxOn(true); }, [ctx?.kind, ctx && 'id' in ctx ? (ctx as { id?: string }).id : '']); // eslint-disable-line react-hooks/exhaustive-deps
+  useTick(() => setCtxOn((v) => !v), 9000, undefined, !!ctx);
   // the slides are edited in the Control Room (Site & Samsoom → Shop banners); these are the defaults
   const DEF: Slide[] = [
     // owner (16 Nov): the teardown film's energy in the shop: the commercial plays on a phone in the first banner

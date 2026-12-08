@@ -90,7 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         {/* Data + engine globals the design components read from window (files in public/, unchanged from the design). */}
         {DC_SCRIPTS.map((src) => (
-          <Script key={src} src={'/' + src} strategy={src === 'image-slot.js' ? 'lazyOnload' : 'beforeInteractive'} /* R6 Part A: only Find My Part uses it */ />
+          <Script key={src} src={'/' + src} strategy={src === 'image-slot.js' ? 'lazyOnload' : src === 'se-td-reel.js' || src === 'se-ipad-ad.js' ? 'afterInteractive' : 'beforeInteractive'} /* R6 Part A: only Find My Part uses image-slot. Speed pass: the two ad engines (about 105 KB) load after hydration; their canvases already retry until the engine exists */ />
         ))}
         {children}
         <Guard />
