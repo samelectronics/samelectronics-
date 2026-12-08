@@ -879,7 +879,7 @@ const DICT: Record<string, string> = {
   "See it all": "Tingnan lahat",
   "All models": "Lahat ng modelo",
   "Parts for this model are on request. Ask us on WhatsApp.": "Ang mga piyesa para sa modelong ito ay on request. Tanungin kami sa WhatsApp.",
-  "On request": "On request",
+  "On request": "Kapag hiniling",
   "BRANDS": "MGA BRAND",
   "Phones": "Mga telepono",
   "Tablets": "Mga tablet",
@@ -1382,7 +1382,7 @@ const DICT: Record<string, string> = {
   'In Deira.': 'Sa Deira.',
   'In stock.': 'May stock.',
   'Original, OLED, Incell, AAA': 'Original, OLED, Incell, AAA',
-  'Trade prices.': 'Trade prices.',
+  'Trade prices.': 'Presyong pakyawan.',
   'Open in the shop': 'Buksan sa shop',
   'Shop commercial: screens, the four grades, battery week, trade prices, in stock in Deira.': 'Ad ng shop: screen, apat na grade, battery week, trade prices, may stock sa Deira.',
   'parts on the shelf': 'piyesa sa estante',
@@ -1631,7 +1631,7 @@ const DICT: Record<string, string> = {
   'Rear and front': 'Likod at harap',
   'Most models': 'Karamihan sa mga model',
   'Tested before shipping': 'Sinubok bago ipadala',
-  'Ad': 'Ad',
+  "Ad": "Patalastas",
   '1 item has no fixed price.': '1 item ang walang tiyak na presyo.',
   'A person from the shop': 'Isang tao mula sa tindahan',
   'AED 1 = 1 POINT': 'AED 1 = 1 PUNTOS',
@@ -4165,5 +4165,6 @@ const DICT: Record<string, string> = {
   "More questions": "Higit pang mga tanong",
   "Approximate rate. You pay in AED.": "Tinatayang rate. Magbabayad ka sa AED.",
   "IN STOCK IN DEIRA": "AVAILABLE SA DEIRA",
+  "Trade": "Pakyawan",
 };
 export default DICT;
