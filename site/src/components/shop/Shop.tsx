@@ -6,7 +6,7 @@ import { HeroTitle, HeroBack } from '@/components/site/HeroType';
 // mode="deals" is the Deals page: the same shop engine showing offers, new arrivals and limited stock.
 // Everything reads the URL, so any view can be shared: /shop?q=a54&cat=BAT&sort=price-asc
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type Filters, type Product, EMPTY, apply, data, products, fmt, aed, byId, facets, shots , priceText, ptitle } from '@/lib/catalog';
+import { type Filters, type Product, EMPTY, apply, data, products, fmt, aed, byId, facets, shots , priceText, ptitle, fix } from '@/lib/catalog';
 import { store, useStore } from '@/lib/store';
 import { useMe } from '@/lib/backend';
 import { T, CountUp, Stars } from '@/components/site/ui';
@@ -259,7 +259,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
 
           <div className="shop-main">
             <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
-              <span className="shop-n"><b>{fmt(res.length)}</b> {T('results')}{f.q ? <> {T('for')} “<b>{f.q}</b>”</> : null}</span>
+              <span className="shop-n"><b>{fmt(res.length)}</b> {T('results')}{f.q ? <> {T('for')} “<b>{f.q}</b>”</> : null}{(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null; })()}</span>
               <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
               <button type="button" className="sp-chip shop-sidebtn" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
               <button type="button" className="sp-chip y shop-cz2" onClick={() => setCz(true)}>{T('Customize')}</button>
