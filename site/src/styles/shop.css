@@ -2113,3 +2113,6 @@ html.se-scroll-locked::-webkit-scrollbar { width: 0; height: 0; }
 /* A14 (owner CC 34): the "Did you mean" line is also on the results page, next to the count */
 .shop-n .shop-dym { margin-inline-start: 10px; padding: 3px 10px; border: 0; border-radius: 999px; background: rgba(247,192,50,.16); color: #26282B; font: 500 13px Inter, sans-serif; cursor: pointer; }
 .shop-n .shop-dym:hover { background: rgba(247,192,50,.3); }
+
+/* touch screens have no hover: hide the "Hover to zoom" hint */
+@media (hover: none) { .pv-zoomhint { display: none; } }

@@ -142,3 +142,7 @@ Counts: Not checked: 94, Checked: 12, Done, evidence: 6, Partly done: 5, Cannot 
 - Phone, Home, 12 sections captured at 390x844 (families, parts board, bench test, deals, wholesale, repair lab, worldwide, membership, story, team, request console, reviews): every section renders in one column without cut-off text, broken cards or overlap. The cookie bar covers the bottom of each frame in these captures.
 - This is "seen on a phone-sized browser window", NOT a real phone or iPad, and not a row-by-row check. No B or A row has been moved to Done because of it. Touch scrolling feel, tilt and the film speed on a real device remain untested.
 
+
+
+### Phone/tablet overflow pass (Home, Shop, product view, did-you-mean results)
+Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop, /shop?p=SE-IP16PM-SCR-OB, /shop?q=iphoen 15 scren (no sideways scroll). Phone product view screenshotted top and mid: fits, grades grid and price card intact. Fix: 'Hover to zoom' hint hidden on touch (hover:none). Status: overflow verified only; row-by-row phone/tablet look still open.
