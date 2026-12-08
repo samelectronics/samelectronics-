@@ -370,6 +370,8 @@ html[dir='rtl'] .cz-sw2 input:checked + i::after { transform: translateX(-18px);
 .cmp-m { width: min(980px, 100vw - 32px); } .cmp-scroll { overflow-x: auto; margin-top: 16px; }
 .cmp-t td { min-width: 170px; text-align: center; } .cmp-t img { width: 120px; height: 100px; object-fit: contain; display: block; margin: 0 auto 6px; }
 @media (max-width: 640px) { .cmp-items { display: none; } }
+/* tablet: the Ask Samsoom pill (bottom right) covered the tray's Compare button; lift the tray above it */
+@media (min-width: 641px) and (max-width: 1100px) { .cmp-tray { bottom: 88px; } }
 .cd-full { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 16px; border-radius: 10px; background: #F7C032; color: #26282B; font: 600 15px Inter, sans-serif; text-decoration: none; transition: transform .2s; }
 .cd-full:hover { transform: translateY(-1px); }
 

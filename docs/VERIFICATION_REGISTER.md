@@ -301,3 +301,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Probe `a53t.js`: product view SE-IP16PM-SCR-OB, EUR chosen. No page overflow at any width (scrollWidth = viewport; elements beyond the edge are the grade-card rail, which scrolls by design). Tick present at all three.
 - Viewed (a53_tab.png, a53_ph.png, a53_phar.png): price "≈ EUR 96.64", VAT line, "Approximate rate. You pay in AED.", the AED/EUR/USD switch, and the "Show all prices in EUR · Only this product" tick all fit and align; in Arabic the layout mirrors correctly (switch order and tick on the right). Live rates still blocked in the sandbox (A44).
 - Arabic strings are machine translated, not native reviewed.
+
+## A41 · compare on tablet (820 × 1180) — bug found and fixed
+- Compare view (cmp820_view.png): two columns, price/warranty/rating/stock bars, Add to cart, Samsoom's line all fit; Esc closes it; tray Clear works; 0 console errors.
+- BUG: the "Ask Samsoom" pill (bottom right) covered the compare tray's "Compare now" button between 641 and ~1100 px wide. Fix in `shop.css`: tray lifted to `bottom: 88px` in that range. Re-rendered at 820: "Compare now" and "Clear" fully visible above the pill (cmp820_tray.png). Phone (≤640) and laptop unchanged.
+- Customize overlay on tablet: still not opened (820 uses the desktop layout).
