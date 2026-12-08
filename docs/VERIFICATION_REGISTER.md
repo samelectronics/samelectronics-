@@ -296,3 +296,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - After the change, viewed the copyright notice at 1440 (zoomed crop `g3/zoom.png`): antenna tip and shadow both clear of the ring, ~35 px above, ~48 px below counting the shadow; not touching, visually centred. Not repeated at 390 (same CSS rule; the notice is one component).
 - NOT checked: the other round Samsoom frames (`.au-sam, .ck-empty-sam, .ck-ok-sam, .cr-lsam, .dp-sam, .gd-sam, .lpv-sam, .pv-ask-sam, .shop-sam, .st-bsam, .st-sam, .tq-sam`). They share the `fit` sizing (66% of the frame, R11) and an overflow-hidden rule, but I did not open each one. Open for G3.
 - Test note: a stale `next start` process serving an old build made the first probes meaningless (CSS chunk 500). Restart the server after every rebuild.
+
+## A53 · per-product currency + "Show all prices in…" tick — tablet 820, phone 390, Arabic 390 (production build, rebuilt server)
+- Probe `a53t.js`: product view SE-IP16PM-SCR-OB, EUR chosen. No page overflow at any width (scrollWidth = viewport; elements beyond the edge are the grade-card rail, which scrolls by design). Tick present at all three.
+- Viewed (a53_tab.png, a53_ph.png, a53_phar.png): price "≈ EUR 96.64", VAT line, "Approximate rate. You pay in AED.", the AED/EUR/USD switch, and the "Show all prices in EUR · Only this product" tick all fit and align; in Arabic the layout mirrors correctly (switch order and tick on the right). Live rates still blocked in the sandbox (A44).
+- Arabic strings are machine translated, not native reviewed.
