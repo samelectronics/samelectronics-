@@ -285,3 +285,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Probe `b1_390.js` / `b1_820.js` (language switch waits for `I.lang()===l`): 390 px all 24 entries (en + 23) — page `scrollWidth` = viewport, no clipped hero element, h1 height unchanged (120 px). 820 px — no overflow and nothing clipped; the h1 grows with longer languages (164 → 274 px; Basque, French, Hausa, Oromo, Russian wrap to 5 lines).
 - Viewed: 820 Basque (5 lines, fits beside the devices, no collision with the search bar), 390 Russian (3 lines, eyebrow on one line). Not individually viewed: the other 21 languages at each width; checked by measurement only.
 - Native-language wording quality is not reviewed.
+
+## G4 · "VPN detected" popup (CC 5) — code review only, not rendered
+- Already reworked in earlier rounds (R12/R16/R17): one shared SysNote card with Samsoom (stop pose), kicker "SAMSOOM · HOLD ON", title "Hey! Is that a VPN?", one short line of text, a polite descending two-note chime instead of the whistle, Esc closes it, "I am travelling, carry on" remembers the choice for the visit.
+- Left as is: the three buttons ("OK, I will switch it off", "I am travelling, carry on", "Why am I seeing this?"). The owner called the options too long; shortening them needs new text in all 23 languages, so it waits for the owner's word on the wording.
+- Not rendered this round: the check needs the connection's time zone from an outside service, which this sandbox blocks. Status: unverified visually; owner to look on a real connection with a VPN on.
