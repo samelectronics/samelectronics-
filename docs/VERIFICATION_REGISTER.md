@@ -227,3 +227,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - FOUND AND FIXED (tablet 820): the line price ("AED 575 / AED 575 each") stuck out 20 px past the card's right padding, because `.ck-body .cart-pr` had min-width 150 px inside a 130 px grid column (shop.css). Min-width removed. Measured the price's right edge against the card's content edge at 1440, 1000, 820 and 700: they now match at all four (right edge = card edge − 24 px).
 - Phone: the line stacks (photo, then name/tags, stepper, price) with the price left-aligned as designed.
 - Not checked: filling the form and sending (it would send a real request to staff), other languages.
+
+### Languages in the ads — 2026-12-08 (probe over 23 languages)
+- Collected every text the ads pass through the translator (ShopReel.tsx, se-td-reel.js, se-ipad-ad.js, InlineAd, ContextAd, Banners, IpadFilm, HeroIpadAd, ShopTicker): 87 distinct strings, including the ones added this session ("IN STOCK IN DEIRA", "Same-day trade quotes.", "Straight from the maker's box.", "Quoted today. Sending your list now.", "parts in stock", "phone models").
+- Loaded each of the 23 language dictionaries in the running site and asked the translator for each string: 0 strings came back unchanged in any language (so none falls back to English).
+- Limits: a string that is meant to read the same as English (a brand name) would also come back unchanged, and none was flagged, so this does not hide gaps. Text built from pieces at run time (numbers joined to words) is not covered by this list. The wording of the machine-translated new strings has NOT been reviewed by a native speaker.
