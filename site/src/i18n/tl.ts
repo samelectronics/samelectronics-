@@ -4166,5 +4166,7 @@ const DICT: Record<string, string> = {
   "Approximate rate. You pay in AED.": "Tinatayang rate. Magbabayad ka sa AED.",
   "IN STOCK IN DEIRA": "AVAILABLE SA DEIRA",
   "Trade": "Pakyawan",
+  "Show all prices in": "Ipakita ang lahat ng presyo sa",
+  "Only this product": "Ang produktong ito lang",
 };
 export default DICT;

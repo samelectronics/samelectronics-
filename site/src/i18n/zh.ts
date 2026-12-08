@@ -4191,5 +4191,7 @@ const DICT: Record<string, string> = {
   "More questions": "更多问题",
   "Approximate rate. You pay in AED.": "汇率为近似值。您以 AED 付款。",
   "IN STOCK IN DEIRA": "迪拉现货",
+  "Show all prices in": "以下列货币显示所有价格：",
+  "Only this product": "仅此商品",
 };
 export default DICT;

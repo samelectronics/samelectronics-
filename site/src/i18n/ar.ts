@@ -5080,4 +5080,6 @@ export const R8: Record<string, string> = {
   "More questions": "المزيد من الأسئلة",
   "Approximate rate. You pay in AED.": "سعر تقريبي. الدفع يكون بالدرهم الإماراتي.",
   "IN STOCK IN DEIRA": "متوفر في ديرة",
+  "Show all prices in": "عرض كل الأسعار بـ",
+  "Only this product": "هذا المنتج فقط",
 };

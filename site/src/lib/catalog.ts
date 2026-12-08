@@ -39,10 +39,12 @@ export const data = (): D | null => (typeof window !== 'undefined' && W().SE_DAT
 export const VAT = 0.05; // UAE VAT (owner: 5%)
 export const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 // R9: prices can be shown in USD or EUR (the visitor's choice in Settings); orders and invoices stay in AED
-import { prefs, RATES } from './prefs';
+import { prefs, RATES, type Currency } from './prefs';
+// owner (CC 47): choosing a currency on one product changes only that product; the "show all prices in…" tick makes it the site-wide choice
+export const curOv: { c: Currency | null } = { c: null };
 import { swapPart } from '@/i18n/parts';
 // R16 (owner rule): the public site never labels a price "sample". The second argument is kept so existing calls stay valid.
-export const aed = (n: number, _sample = true) => { const c = typeof window === 'undefined' ? 'AED' : prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }; // eslint-disable-line @typescript-eslint/no-unused-vars
+export const aed = (n: number, _sample = true) => { const c: Currency = typeof window === 'undefined' ? 'AED' : curOv.c || prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }; // eslint-disable-line @typescript-eslint/no-unused-vars
 
 /** R9 · a product's price as text: never “AED 0” — no price means we confirm it */
 export const priceText = (n: number, sample = false) => (n > 0 ? aed(n, sample) : (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n?.t('Ask for price')) || 'Ask for price');

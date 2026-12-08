@@ -4189,5 +4189,7 @@ const DICT: Record<string, string> = {
   "More questions": "Galdera gehiago",
   "Approximate rate. You pay in AED.": "Truke-tasa gutxi gorabeherakoa. AEDn ordaintzen duzu.",
   "IN STOCK IN DEIRA": "STOCKEAN DEIRAN",
+  "Show all prices in": "Erakutsi prezio guztiak hemen:",
+  "Only this product": "Produktu hau bakarrik",
 };
 export default DICT;

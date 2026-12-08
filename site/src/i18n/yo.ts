@@ -4189,5 +4189,7 @@ const DICT: Record<string, string> = {
   "More questions": "Awọn ibeere diẹ sii",
   "Approximate rate. You pay in AED.": "Iye owó ìdíwọ̀n. O máa sanwó ní AED.",
   "IN STOCK IN DEIRA": "Ó WÀ NÍ DEIRA",
+  "Show all prices in": "Fi gbogbo owó hàn ní",
+  "Only this product": "Ọjà yìí nìkan",
 };
 export default DICT;

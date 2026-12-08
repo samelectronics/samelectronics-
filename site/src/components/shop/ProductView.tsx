@@ -145,7 +145,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <div className="pv-price">
               <span className="pv-now"><PriceTag p={p} trade={trade} big /></span>
               {p.price > 0 ? <small>{T('Includes 5% VAT at checkout:')} {aed(p.price * (1 + VAT), false)} · {T('price for everyone')}</small> : null}
-              {p.price > 0 ? <CurrencyNote /> : null}
+              {p.price > 0 ? <CurrencyNote key={p.id} /> : null}
               {p.deal ? <Countdown to={p.dealEnds} /> : null}
               <div className={'pv-trade' + (trade ? ' on' : '')}>
                 {trade ? <><span>{T('Your trade price')}</span><b>{aed(p.wholesale_price, false)}</b></> : <><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Trade price unlocks when your trade account is approved.')}</span><a href={me ? '/wholesale#apply' : '/account?next=trade'}>{me ? T('Apply') : T('Sign in')}</a></>}

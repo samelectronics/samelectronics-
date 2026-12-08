@@ -4189,5 +4189,7 @@ const DICT: Record<string, string> = {
   "More questions": "Máis preguntas",
   "Approximate rate. You pay in AED.": "Cambio aproximado. Pagas en AED.",
   "IN STOCK IN DEIRA": "EN STOCK EN DEIRA",
+  "Show all prices in": "Mostrar todos os prezos en",
+  "Only this product": "Só este produto",
 };
 export default DICT;

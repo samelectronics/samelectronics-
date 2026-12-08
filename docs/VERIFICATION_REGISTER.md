@@ -263,3 +263,10 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 
 ### Shop pages overflow sweep, phone and tablet — 2026-12-08
 - /deals, /shop and /cart at 390×844 and 820×1180: scrollWidth equals the viewport on all six, no element sticks out of the page outside a deliberately scrolling strip, 0 page errors. (/compare is not a page, comparing is an overlay, covered above.)
+
+### A53 per-product currency and "Show all prices in…" tick — BUILT 2026-12-08 (laptop, production build)
+- Owner's words (CC 47 / S30): switch all prices, "tick a box: show all prices in…", "if clicked manually then only that product changes".
+- Built: in the product view, the AED / EUR / USD switch under the price now changes only that product (a module-level override in catalog.ts read by `aed()`, cleared when the product closes or another opens). While an override is active a tick "Show all prices in EUR · Only this product" appears; ticking it makes the currency the site-wide choice (saved in the visitor's preferences) and the line disappears. The site-wide setting in the settings panels is unchanged.
+- Checked in a real browser: start AED; pick EUR on S24 ULTRA Screen → price "≈ EUR 144.33", saved preference still AED, tick shown; another product still shows AED; tick the box → saved preference becomes EUR, tick gone; with EUR as the site choice, pick AED on a product → that product shows AED, preference stays EUR, tick offered for AED. 0 page errors.
+- Two new strings ("Show all prices in", "Only this product") are in all 23 language files (machine translations, need native review).
+- Not tested: tablet/phone look, live rates (the sandbox blocks the rate service; the fallback rate is used), RTL look of the new line, cards behind the open product view may show the product's currency while it is open (they redraw on the next change).
