@@ -322,3 +322,6 @@ Order covered: hero → Teardown (opening, held film, close) → parts families 
 - "SINCE 2000" seen in the wholesale stats was the count-up from 1980 to 2003 caught mid-way, not a wrong value.
 - Phone BUG FOUND AND FIXED (B-row: Sam Charge ladder): the tier labels "Supercharged" and "Fully Charged" ran together (70 px columns, 10.5 px text). `phone.css`: 9.5 px, tighter tracking, wrap anywhere, centred. Measured after the fix in en, de, ru, fr, es, pt, ro, tl, sw, ha, yo, am, ml, hi: no label wider than its column.
 - Not re-checked in this pass: audio, live data, native wording, anything that needs a real device.
+
+## FINAL PASS — Home tablet 820 (families → visit, page order)
+Status: verified by screenshot (22 shots at 1000 px steps after skipping the held Teardown). Families, repair lab, worldwide, live board, bench test (3 steps), deals, shipment, wholesale, repair estimator, network, Sam Charge cards, firmware-history timeline 2003→2026, Dubai + Madrid branch cards: no clipping, overlap or contrast defects. Reviews/finale tail not captured in this run: unverified at tablet.
