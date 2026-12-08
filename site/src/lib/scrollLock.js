@@ -20,7 +20,9 @@ export function lockScroll() {
     const block = (e) => { if (!canScroll(e)) e.preventDefault(); };
     const key = (e) => { const t = e.target; if (KEYS.has(e.key) && !(t && (t.closest && t.closest('input,textarea,select,[contenteditable]')))) e.preventDefault(); };
     window.addEventListener('wheel', block, { passive: false }); window.addEventListener('touchmove', block, { passive: false }); window.addEventListener('keydown', key);
-    off = () => { window.removeEventListener('wheel', block); window.removeEventListener('touchmove', block); window.removeEventListener('keydown', key); };
+    // owner (UC 19/20): with a product open there were two scrollbars side by side (the page's and the product's); the page's goes invisible (its gutter stays, so nothing shifts)
+    document.documentElement.classList.add('se-scroll-locked');
+    off = () => { document.documentElement.classList.remove('se-scroll-locked'); window.removeEventListener('wheel', block); window.removeEventListener('touchmove', block); window.removeEventListener('keydown', key); };
   }
   let done = false;
   return () => { if (done) return; done = true; if (--n === 0 && off) { off(); off = null; } };

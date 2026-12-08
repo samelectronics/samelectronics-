@@ -2104,3 +2104,8 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
 /* A52: the Shop shows its six most useful questions, with a styled link to the rest */
 .fq-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; height: 46px; padding: 0 22px; border-radius: 14px; background: linear-gradient(180deg, #3B3E43, #26282B); color: #F7C032; font: 600 15px Inter, sans-serif; text-decoration: none; box-shadow: 0 12px 22px -16px rgba(38,40,43,.9); transition: transform .15s, box-shadow .15s; }
 .fq-more:hover { transform: translateY(-1px); box-shadow: 0 0 0 2px rgba(247,192,50,.55), 0 14px 24px -16px rgba(38,40,43,.9); }
+
+/* owner (UC 19/20): while a product, drawer or panel is open, only that layer shows a scrollbar; the page's own bar is
+   hidden (the page keeps its scroll position; nothing else moves, the layer covers it) */
+html.se-scroll-locked { scrollbar-width: none; }
+html.se-scroll-locked::-webkit-scrollbar { width: 0; height: 0; }
