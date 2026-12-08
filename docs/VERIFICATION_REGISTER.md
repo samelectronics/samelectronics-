@@ -170,3 +170,10 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Result: scrollWidth equals viewport width on both (no horizontal overflow), 0 page errors, sections stack and keep their order (hero, Teardown, shop categories, repair lab, trade, deals, pre-orders, bench test, trade tools, Samsoom card, Story, Contact, team badges).
 - The one near-blank frame in the first sweep came from a 1350 px jump during the held Story/Teardown glide. A finer sweep (100 px steps, 2000–4200) showed no blank frames (contrast never below 63).
 - Status: tablet/phone layout looks OK; the row-by-row look at B39, B54 and B55 is still the owner's call. No owner approval recorded.
+
+### B20 / B22 final-call frame — 2026-12-08 (laptop 1440×900, production build)
+- Scrolled the Teardown slowly (wheel) to the final call ("Every layer. Every brand. In stock in Deira.").
+- B20: soft, large blurred yellow circles now drift behind the closed phone, after only fine dust in steps 01-08. This is the dust turning into circles at the end.
+- B22: the phone is closed and shows the round Sam Electronics logo and "Find My Part" button, with edge light, depth and a soft shadow on the graphite stage. Phone-closing quality looks right.
+- Evidence file: docs/evidence-b20-b22-final-call.png.
+- Status: laptop done. Tablet/phone not captured (WebGL screenshots take about 16 s each here). Owner approval not recorded.
