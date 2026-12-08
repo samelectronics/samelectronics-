@@ -57,6 +57,10 @@ export default function PrintedForm({ eb, title, fields, init, lines = [], doc =
           <div className="vs-slip-wrap">
             <div className={'vs-slip' + (st === 'tear' ? ' tear wa' : '')} style={{ ['--n' as string]: slip.length } as React.CSSProperties}>
               <span className="vs-perf" />
+              <div className="vs-slip-brand" data-no-i18n="">
+                <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+              </div>
               <div className="vs-slip-h"><b>{T(doc)}</b><span data-no-i18n="">{ref}</span></div>
               {slip.map(([k, x]) => <div key={k} className="vs-line pf-line"><span>{k}</span><b data-no-i18n="">{x}</b></div>)}
               {!slip.length ? <div className="vs-line pf-line pf-empty"><span>{T('Type on the left')}</span><b>…</b></div> : null}
