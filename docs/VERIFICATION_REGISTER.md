@@ -306,3 +306,7 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Compare view (cmp820_view.png): two columns, price/warranty/rating/stock bars, Add to cart, Samsoom's line all fit; Esc closes it; tray Clear works; 0 console errors.
 - BUG: the "Ask Samsoom" pill (bottom right) covered the compare tray's "Compare now" button between 641 and ~1100 px wide. Fix in `shop.css`: tray lifted to `bottom: 88px` in that range. Re-rendered at 820: "Compare now" and "Clear" fully visible above the pill (cmp820_tray.png). Phone (≤640) and laptop unchanged.
 - Customize overlay on tablet: still not opened (820 uses the desktop layout).
+
+## A33 · Customize overlay on tablet (820 × 1180) — checked
+- Opened with the visible Customize chip (`.shop-cz2`): the overlay fills the width with margins, header ("Customize everything", live result count 614, close), left section list, price slider and fields, brand grid, "Reset all" and "Show 614 results" footer all fit. No page overflow and no fixed element past the right edge (cz820.png).
+- The Samsung brand card shows a cream/dark-outline state while the header says "Nothing set yet": the mouse pointer was resting over it after the click, so this is the hover state, not a selection (not separately tested).
