@@ -901,7 +901,7 @@ a:hover > .lm .lm-led .on, .lm:hover .lm-led .on { filter: drop-shadow(0 0 3px #
 .sn2 { position: relative; width: min(420px, calc(100vw - 28px)); box-sizing: border-box; padding: 70px 26px 24px; border-radius: 26px; background: #FFFFFF; color: #26282B; text-align: center; box-shadow: 0 0 0 1px rgba(38,40,43,.06), 0 30px 70px -24px rgba(0,0,0,.55); animation: sn2Pop .45s cubic-bezier(.2,1.2,.3,1) both; }
 .sn2.out { animation: sn2Out .22s ease-in both; }
 .sn2-sam { position: absolute; left: 50%; top: -58px; width: 116px; height: 116px; margin-left: -58px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #FFD566, #F7C032 65%); box-shadow: 0 0 0 6px #FFFFFF, 0 14px 30px -10px rgba(120,86,10,.55); overflow: visible; }
-.sn2-sam > *:not(.sn2-badge) { transform: translateY(4px); }
+.sn2-sam > *:not(.sn2-badge) { transform: translateY(-4px); } /* G3: measured 22px above / 7px below at +4; -4 centres him (probe g3c) */
 .sn2-badge { position: absolute; right: -2px; bottom: 2px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #26282B; color: #F7C032; box-shadow: 0 0 0 3px #FFFFFF; }
 .sn2-badge svg { width: 18px; height: 18px; }
 .sn2-badge.wifi-off { color: #FF8A80; }
