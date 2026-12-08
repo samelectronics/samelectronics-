@@ -325,3 +325,9 @@ Order covered: hero → Teardown (opening, held film, close) → parts families 
 
 ## FINAL PASS — Home tablet 820 (families → visit, page order)
 Status: verified by screenshot (22 shots at 1000 px steps after skipping the held Teardown). Families, repair lab, worldwide, live board, bench test (3 steps), deals, shipment, wholesale, repair estimator, network, Sam Charge cards, firmware-history timeline 2003→2026, Dubai + Madrid branch cards: no clipping, overlap or contrast defects. Reviews/finale tail not captured in this run: unverified at tablet.
+
+## FINAL PASS — Shop /shop laptop 1440, tablet 820, phone 390 (page order: hero → category tiles → ad strip → filters/grid → in-grid ads)
+Status: verified by screenshot at all three sizes (laptop 9 shots, tablet 8, phone 16). Hero, search, quick tiles, category row, rotating ads (One screen / Sam Charge / Repair Lab / Worldwide / Samsung Service Pack), filter rail, product cards, badges, prices, compare/wishlist buttons, Samsoom pill: no overlap, clipping or contrast defects. Not checkable here: live currency, real-device drag, audio.
+
+## FINAL PASS — build
+`npm run build` completes cleanly (all routes generated; Next 16 does not print First Load JS columns). Speed measurements stay as in the earlier "speed measurement" entry. Production deploy remains HELD until the owner says "deploy now".
