@@ -243,3 +243,10 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Amharic, Oromo and Portuguese wrap the headline to four lines (box 337 px instead of 253), which pushes the search box a little lower; nothing is cut.
 - The words inside the hero phone/iPad pictures that are screenshots of the shop stay in English in some languages; the drawn ad text around them is translated.
 - Status: B1 viewed per language on the laptop; tablet and phone not repeated per language (overflow was checked for all languages earlier). Native-speaker review still needed. Owner approval not recorded.
+
+### B42 / B54 / B55 tablet and phone sweep — 2026-12-08 (820×1180 and 390×844, production build)
+- Scrolled the Network, Story (two positions: 2003 and 2016 steps), Request Console / Visit and Reviews sections on both sizes and looked at contact sheets.
+- Tablet: Story branch cards in a 3 + 3 grid (Dubai map cards with pins, Madrid with the "opening soon" ring and "Coming soon" tag); Contact card shows the live clock, weekly hours table, drawn Al Murar map, Directions / Contact us / WhatsApp / WeChat buttons; reviews card with 4.9 and the review strip; Request Console with the printed work-order slip showing the SAM ELECTRONICS logo row (B33 on the Home console confirmed here).
+- Phone: Story branch cards in two columns; Visit/Request Console fits; reviews card and strip fit; no cut-off buttons.
+- Both sizes: page scrollWidth equals the viewport (820 / 390), 0 page errors.
+- Not decided by me: whether every box needs a soft yellow under-glow (B54), a redesigned right side of the Request Console (B55, the handoff asks to show a proposal first), and whether the drawn UAE map and the Story branch cards should be unified (B42). Owner approval not recorded.
