@@ -260,3 +260,6 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Customize panel (opened with the "Customize" chip, the sidebar button is off-canvas on phones): graphite header, count line, ✕, tab strip (Price, Brand, Model, Part, Quality, M…) that scrolls sideways by design, price slider and fields, brand tiles in two columns, footer Reset all / Show 614 results. No page overflow, 0 errors.
 - Compare view with two parts: FOUND AND FIXED — only one and a third columns fitted (92 px label column + 150 px part columns), so the second part was cut off. Phone rule in shop.css now uses a 74 px label column and 112 px part columns: both parts fit in the 390 px screen with nothing outside the viewport (measured). The "AED 35" price was splitting onto two lines next to its LOWEST pill; the price now stays on one line and the pill wraps below it only when needed. Three parts still scroll sideways inside the dialog.
 - Not checked: the same two overlays on a real phone with touch, tablet (820 uses the laptop layout), other languages.
+
+### Shop pages overflow sweep, phone and tablet — 2026-12-08
+- /deals, /shop and /cart at 390×844 and 820×1180: scrollWidth equals the viewport on all six, no element sticks out of the page outside a deliberately scrolling strip, 0 page errors. (/compare is not a page, comparing is an overlay, covered above.)
