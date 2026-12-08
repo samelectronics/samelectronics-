@@ -177,3 +177,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - B22: the phone is closed and shows the round Sam Electronics logo and "Find My Part" button, with edge light, depth and a soft shadow on the graphite stage. Phone-closing quality looks right.
 - Evidence file: docs/evidence-b20-b22-final-call.png.
 - Status: laptop done. Tablet/phone not captured (WebGL screenshots take about 16 s each here). Owner approval not recorded.
+
+### B33 staff job-card prints — 2026-12-08
+- Built: the printed repair ticket (jobcard.tsx printTicket) now has the round Sam Electronics logo beside the name and address; the warranty sticker has a small logo before the name.
+- Checked by rendering the exact ticket markup and CSS at 2x: logo, name and address line up; the sticker name stays on one line (font reduced to fit the 40 mm label). Type-check clean.
+- Not checked: a real print from the staff screen (needs a staff login and a printer), tablet and phone.
