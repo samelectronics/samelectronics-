@@ -250,3 +250,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Phone: Story branch cards in two columns; Visit/Request Console fits; reviews card and strip fit; no cut-off buttons.
 - Both sizes: page scrollWidth equals the viewport (820 / 390), 0 page errors.
 - Not decided by me: whether every box needs a soft yellow under-glow (B54), a redesigned right side of the Request Console (B55, the handoff asks to show a proposal first), and whether the drawn UAE map and the Story branch cards should be unified (B42). Owner approval not recorded.
+
+### B51 level-up show on tablet and phone — 2026-12-08 (production build)
+- Triggered the show the same way as on the laptop (3 medals, then the language event) at 820×1180 and 390×844: it opens with Samsoom celebrating, "LEVEL UP · 2 / Booting / You unlocked: Saved searches and part alerts", 4 bronze tokens, See my bench and Keep going buttons, a ✕ and the timer line. 0 page errors, no sideways overflow.
+- FOUND AND FIXED: the card (.lvs in system.css) was content-box, so its 28 px side padding was added on top of `width: min(540px, 100%)`. On the phone it measured 406 px wide inside a 390 px screen (x −8 to 398, corners cut off); on the tablet 596 px instead of 540. Added `box-sizing: border-box`. Measured after: phone card x 20–370 (350 wide), tablet x 140–680 (540 wide), buttons inside the card on both.
+- Still not verified: sound, the tokens flying in with their names one by one (only checked that 4 tokens exist), and the per-model images the owner still has to upload.
