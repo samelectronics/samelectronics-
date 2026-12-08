@@ -210,3 +210,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - All six scenes of the Shop big ad were seen (SCREENS, One screen. Every grade., Battery week., Trade prices., Worldwide. Every week., Every part. Every grade.). In every one the title sits top-left and the CTA bottom-left, with the same left edge. The logo intro, which used to have its title on the right, now matches (fixed earlier in this session).
 - A20: the Worldwide scene shows the region pills (Middle East, Europe, Africa, Asia) left-aligned in two columns, no icons.
 - Not measured: entry timing per scene (owner asked for similar animations; each scene crossfades), tablet frame-by-frame (phone/tablet reel render was checked earlier). Owner approval not recorded.
+
+### A33 with a filter applied — 2026-12-08 (laptop, tablet 820, phone 390; production build)
+- /shop?cat=SCR: toolbar shows "161 results", the active chip "Screens ×", "Clear all", Hide filters, Sort (Best match), grid/list; the sticky bar shows "161 results" and the filter badge; the context ad switches to "Which screen grade is right for you?". 0 page errors, no sideways overflow at 1440, 820 and 390.
+- FOUND AND FIXED: a shared link with the category spelled by name (/shop?cat=screens) showed a "screens ×" chip and 0 results. The URL reader (Shop.tsx fromUrl) now maps a category's name, singular name or id in any case to its real id. /shop?cat=screens now gives 161 results and the URL becomes ?cat=SCR.
+- Not checked: scope chips for Offers/New/Limited together with other filters; other languages.

@@ -37,6 +37,9 @@ type Scope = 'all' | 'deals' | 'new' | 'limited';
 function fromUrl(): { f: Filters; p: string | null; scope: Scope } {
   const u = new URLSearchParams(location.search), f: Filters = { ...EMPTY, q: u.get('q') || '' };
   LIST_KEYS.forEach((k) => { const v = u.get(URLK[k]); if (v) (f[k] as string[]) = v.split(',').filter(Boolean); });
+  // a shared link may say cat=screens or cat=scr: map a category's name or id (any case) to its real id so the list is never empty by spelling
+  const cats = ((window as unknown as { SE_DATA?: { categories?: { id: string; name: string; one?: string }[] } }).SE_DATA?.categories) || [];
+  if (cats.length) f.cats = f.cats.map((v) => { const l = v.toLowerCase(), c = cats.find((x) => x.id.toLowerCase() === l || x.name.toLowerCase() === l || (x.one || '').toLowerCase() === l); return c ? c.id : v; });
   if (u.get('min')) f.min = +u.get('min')!; if (u.get('max')) f.max = +u.get('max')!;
   if (u.get('stock') === '1') f.inStock = true; if (u.get('deals') === '1') f.deals = true; if (u.get('new') === '1') f.isNew = true;
   if (u.get('rating')) f.rating = +u.get('rating')!; if (u.get('sort')) f.sort = u.get('sort') as Filters['sort'];
