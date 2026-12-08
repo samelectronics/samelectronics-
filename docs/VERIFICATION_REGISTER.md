@@ -310,3 +310,7 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 ## A33 · Customize overlay on tablet (820 × 1180) — checked
 - Opened with the visible Customize chip (`.shop-cz2`): the overlay fills the width with margins, header ("Customize everything", live result count 614, close), left section list, price slider and fields, brand grid, "Reset all" and "Show 614 results" footer all fit. No page overflow and no fixed element past the right edge (cz820.png).
 - The Samsung brand card shows a cream/dark-outline state while the header says "Nothing set yet": the mouse pointer was resting over it after the click, so this is the hover state, not a selection (not separately tested).
+
+## G3 (continued) · empty-cart Samsoom frame measured
+- `.ck-empty-sam` (180 × 180) on /cart at 1440 and 390: Samsoom (pixel diff with and without him) is 36 px from the top and 27 px from the bottom, 47/49 px left/right at 1440 (57/55 at 390). Not touching the edge, close to centred (9 px lower than centre, shadow included).
+- G3 status: 2 of 13 round frames measured (notice frame fixed, empty cart fine). The other 11 need their own trigger (assistant, account, order done, Control Room, tour, etc.) and are still open.
