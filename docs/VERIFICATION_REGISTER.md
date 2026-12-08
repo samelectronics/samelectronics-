@@ -221,3 +221,9 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - Tablet: one column; photo block with the SAMSUNG tag bottom-left, four thumbnails, "About this model" card, grade picker in one row of five, stock line, quantity + Add to cart, Order now, quick actions (Compare, Alert, Share, Report, Save), pickup / delivery rows.
 - Phone: same order; the grade picker wraps to two columns (five grades, none clipped), Add to cart and Order now are full width, the currency switch (AED/EUR/USD) fits, the brand tag sits at the same bottom-left spot.
 - Not checked: other languages on these sizes, real-device touch behaviour (swipe on the gallery).
+
+### Cart / checkout on tablet and phone — 2026-12-08 (production build)
+- Added S24 ULTRA Screen from the product view, opened /cart at 820 and 390. Layout: "Checkout · 1 item" with the three steps (Cart, Your details, Preview & send), cart card (photo, name, Original / Service Pack / warranty tags, Save for later, Star it, Remove, quantity stepper, AED price), delivery options, details form. No sideways overflow, 0 page errors.
+- FOUND AND FIXED (tablet 820): the line price ("AED 575 / AED 575 each") stuck out 20 px past the card's right padding, because `.ck-body .cart-pr` had min-width 150 px inside a 130 px grid column (shop.css). Min-width removed. Measured the price's right edge against the card's content edge at 1440, 1000, 820 and 700: they now match at all four (right edge = card edge − 24 px).
+- Phone: the line stacks (photo, then name/tags, stepper, price) with the price left-aligned as designed.
+- Not checked: filling the form and sending (it would send a real request to staff), other languages.
