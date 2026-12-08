@@ -188,3 +188,8 @@ Phone 390x844 and tablet 820x1180: page scrollWidth equals viewport on /, /shop,
 - The ad canvas itself (se-ipad-ad.js) draws no diagonal bands and no flashes (its header says so, and a search for sheen/glare/beam finds none).
 - The one diagonal light seen on the Samsoom frame of the film is this single sweep caught mid-crossing. It is the intended single glare, not a leftover competing flash.
 - Status: matches the owner's "no competing diagonal flashes". Whether the glare looks right is the owner's call. No approval recorded.
+
+### A29 and A37 re-check — 2026-12-08 (laptop 1440×900, production build)
+- A29 (Customize panel): opened from the toolbar button. Graphite header with a yellow rule, title "Customize everything", the line "Nothing set yet: showing every part", a result pill "614 results", and a round ✕ (aria-label Close, 38×38). Esc closes it. 0 page errors. Left list (Price, Brand, Model, Part, Quality, Manufacturer, Grade, Warranty, Device, Color, Rating, Availability, Sort & view, Saved setups) and the footer buttons "Reset all" / "Show 614 results" are present.
+- A37 (brand tag placement): opened one product for each of Apple, Samsung, Xiaomi, Huawei, Oppo and Google. The brand tag sits at the same spot in all six (x 136, y 632, height 30, bottom-left of the image block, 69-91 px wide), and the image block does not move. No empty gap was found under the Samsung tag.
+- Not checked: tablet and phone, other languages.
