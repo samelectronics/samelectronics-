@@ -58,6 +58,8 @@ export default function MedalWatch() {
 function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
   const g = got(), L = LEVELS[i], earned = MEDALS.filter((x) => g[x.id]).sort((a, b) => XP[b.tier] - XP[a.tier]).slice(0, 14);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
+  // owner (end of home p.25): "a sound effect of each achievement flying in, then they make a show and spread in order": a soft tick as each token lands
+  useEffect(() => { const ts = earned.slice(0, 10).map((_, k) => window.setTimeout(() => play('tab'), 800 + k * 90 + 420)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="lvs-veil" role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="lvs">
@@ -67,7 +69,7 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
         <small className="lvs-k">{T('LEVEL UP')} · {i + 1}</small>
         <b className="lvs-h">{T(L.n)}</b>
         <p className="lvs-p">{T('You unlocked')}: <b>{T(L.reward)}</b></p>
-        <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={38} group={x.group} /></span>)}</span>
+        <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={52} group={x.group} /></span>)}</span>
         <span className="lvs-acts"><a className="lvs-b y" href="/account#medals" onClick={onClose}>{T('See my bench')}</a><button type="button" className="lvs-b" onClick={onClose}>{T('Keep going')}</button></span>
         <EdgeTimer ms={11000} r={28} onEnd={onClose} />
       </div>

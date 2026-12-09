@@ -198,3 +198,13 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .tm-slot.f .tm-band b { font-size: 9px !important; letter-spacing: .05em !important; white-space: nowrap; }
 .tm-slot.f .tm-band span { font-size: 8px !important; letter-spacing: .04em !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
+
+/* Level-complete show (end of home p.25): bigger, heavier tokens that land with a glow, a ring of light behind the row, and a one-off shake of the card as the tokens arrive */
+.lvs-tokens { gap: 12px !important; margin: 26px 0 10px !important; position: relative; }
+.lvs-tokens::before { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 150%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(247,192,50,.45), rgba(247,192,50,.12) 60%, rgba(247,192,50,0)); animation: lvsGlow 1.6s .8s ease-out both; }
+.lvs-tokens > span { filter: drop-shadow(0 8px 10px rgba(110,72,0,.4)); }
+@keyframes lvsGlow { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.lvs { animation: lvsCard .6s cubic-bezier(.2,1.25,.35,1) both, lvsShake .5s 1.1s ease-in-out both; }
+@keyframes lvsShake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lvs { animation: lvsCard .6s both; } .lvs-tokens::before { animation: none; } }
