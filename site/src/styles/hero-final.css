@@ -191,3 +191,9 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .wf .wf-stage3::before { content: ''; position: absolute; left: 12%; right: 10%; bottom: 7%; height: 11%; z-index: 0; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(86,50,0,.55), rgba(86,50,0,.22) 55%, rgba(86,50,0,0)); filter: blur(5px); }
 .wf .wf-stage3 > img { z-index: 1; }
+
+/* Home end-of-doc p.18 (team): the founder badge's band text ran to the very edge of the card ("LEADING SINCE 2003" touching the side); it now has its own
+   side padding and a slightly tighter tracking so nothing is cut at the edges, in every language. */
+.tm-slot.f .tm-band { padding-inline: 22px !important; gap: 8px; }
+.tm-slot.f .tm-band b { font-size: 9px !important; letter-spacing: .05em !important; white-space: nowrap; }
+.tm-slot.f .tm-band span { font-size: 8px !important; letter-spacing: .04em !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }

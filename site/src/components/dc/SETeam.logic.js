@@ -57,7 +57,7 @@ class Component extends DCLogic {
       // owner (15 Nov): the mouse BRUSHES them: a passing pointer gives a push in its direction (by its speed), then they
       // swing freely and settle by themselves. A resting pointer does nothing (they never get stuck pushed aside).
       if (this.mvx && this.mx != null && this.cx) { const dx = this.cx[i] - this.mx, ady = Math.abs(this.my - 300); if (Math.abs(dx) < 180 && ady < 380) b.w += this.mvx * (1 - Math.abs(dx) / 180) * 3.2; }
-      b.w += (-K * b.th - C * b.w + F) * dt; b.th += b.w * dt;
+      b.w += (-K * b.th - C * b.w + F) * dt; b.th += b.w * dt; /* owner (end of home p.18: 'they move like old games, right then suddenly boom left, smooth as liquid'): a fast pointer sweep piled up impulses, so the badge whipped through 24° in 50 ms. Swing speed and angle are now capped like a real card on a cord, and the wind is blended in, so it flows. */ b.w = Math.max(-46, Math.min(46, b.w)); b.th = Math.max(-19, Math.min(19, b.th));
     });
     this.mvx = (this.mvx || 0) * Math.pow(0.0005, dt); // the brush fades within a fraction of a second
   }
