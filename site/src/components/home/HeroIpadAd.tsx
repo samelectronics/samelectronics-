@@ -15,7 +15,7 @@ export default function HeroIpadAd() {
     const size = () => { const d = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), w = Math.round(el.offsetWidth * d), h = Math.round(el.offsetHeight * d); if (w && h && (w !== W || h !== H)) { W = w; H = h; c.width = w; c.height = h; ad = null; } };
     const start = () => { size(); if (ad) return true; if (!W || !(G.SEIpadAd || G.SETdAd) || !G.SE_SHOTS) return false; ad = G.SEIpadAd ? G.SEIpadAd.create(c, { video: vd.current }) : G.SETdAd!.create(c, { reel: 'ipad', video: vd.current }); adRef.current = ad; ad.hold?.(hold.current); return true; };
     // speed: the Shop footage (1.5 MB) is not needed until the film reaches the Shop scene (~27 s), so it starts downloading a few seconds in, not with the page
-    const vt = window.setTimeout(() => { const v = vd.current; if (v && !v.src) { v.preload = 'auto'; v.src = '/assets/film/shop-desktop.mp4'; v.load(); } }, 6000);
+    const vt = window.setTimeout(() => { const v = vd.current; if (v && !v.src) { v.preload = 'auto'; v.src = '/assets/film/shop-desktop.mp4'; v.load(); } }, 1200);
     if (!start()) iv = window.setInterval(() => { if (start()) window.clearInterval(iv); }, 300);
     const ro = new ResizeObserver(() => { size(); start(); }); ro.observe(el);
     // owner (R12b): "it must always start with the same SAM ELECTRONICS entrance": every time the iPad comes back into view
