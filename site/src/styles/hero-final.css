@@ -34,3 +34,18 @@ header .se-nav-right .nb.open .nb-btn { color: #F7C032; }
 .cx2-pv::-webkit-scrollbar-track { background: transparent; margin-block: 6px; }
 .cx2-pv::-webkit-scrollbar-thumb { background: transparent; border-radius: 99px; transition: background .3s; }
 .cx2-pv[data-scrolling]::-webkit-scrollbar-thumb { background: rgba(38, 40, 43, .55); }
+
+/* p.5: status lights (open / closing / closed / stock): a luminous core with two soft waves that ease out, centred in their pill.
+   One light, one colour per state, a real glow: no flat disc, no spread of light, no outline. */
+.se-led { width: 9px !important; height: 9px !important; align-self: center; vertical-align: middle; border-radius: 50%; position: relative; isolation: auto;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 28%, #fff) 0, var(--c) 52%, color-mix(in srgb, var(--c) 86%, #26282B) 100%) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 0 8px 2px color-mix(in srgb, var(--c) 50%, transparent) !important; }
+.se-led::before, .se-led::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, transparent 36%, color-mix(in srgb, var(--c) 46%, transparent) 54%, transparent 72%);
+  animation: seLedRing 3.2s cubic-bezier(.2, .6, .3, 1) infinite; }
+.se-led::before { animation-delay: 1.6s; }
+.se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before, .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::after { animation-duration: 2.4s; }
+.se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before { animation-delay: 1.2s; }
+@keyframes seLedRing { 0% { opacity: .9; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.1); } }
+.se-led.se-launcher-led { box-shadow: 0 0 8px 2px color-mix(in srgb, var(--c) 50%, transparent) !important; } /* Samsoom's launcher light carries no outline */
+@media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none; opacity: 0; } }
