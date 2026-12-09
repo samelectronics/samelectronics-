@@ -73,6 +73,7 @@ if (typeof window !== 'undefined') {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state === 'suspended') ctx.resume().catch(() => { /* */ }); });
 }
 
+let lastTone: Snd | '' = '', lastToneAt = 0;
 export function play(s: Snd, force = false) {
   if (typeof window === 'undefined' || isEmbed()) return;
   const p = prefs().sound;
@@ -81,6 +82,9 @@ export function play(s: Snd, force = false) {
   // R14 (owner: "button and typing sounds?"): sound is not motion. Computers with 'reduce animations' switched on
   // (common on Windows laptops) heard nothing at all; the visitor's own sound switch in Settings is the only gate now
   const now = performance.now(); if (now - last < 35) return; last = now; // never a burst of clicks
+  // Home Hero PDF p.5: the WhatsApp pop-up played its open/close tone twice (once on press, once from the sheet itself).
+  // The same open/close/click tone twice inside half a second is one action, so the second one stays silent.
+  if (s === 'close' || s === 'open' || s === 'click') { if (s === lastTone && now - lastToneAt < 450) return; lastTone = s; lastToneAt = now; }
   try {
     ctx = audio();
     const pk = PACK[(p.pack as string) === 'arcade' ? 'studio' : p.pack] || PACK.classic, t0 = ctx.currentTime + 0.005, master = ctx.createGain(), lp = ctx.createBiquadFilter();

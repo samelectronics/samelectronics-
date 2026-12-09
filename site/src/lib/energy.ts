@@ -46,6 +46,19 @@ function at(tr: Trace, s: number): Pt {
   return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 }
 
+
+/** like at(), but a distance before the start or after the end continues straight along the first / last segment */
+function ext(tr: Trace, s: number): Pt {
+  if (s >= 0 && s <= tr.len) return at(tr, s);
+  const n = tr.pts.length, [a, b] = s < 0 ? [tr.pts[0], tr.pts[1] || tr.pts[0]] : [tr.pts[n - 2] || tr.pts[n - 1], tr.pts[n - 1]];
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d, base = s < 0 ? a : b, o = s < 0 ? s : s - tr.len;
+  return [base[0] + ux * o, base[1] + uy * o];
+}
+/** the corner points of the trace between two distances, so one stroke can follow the bends */
+function visible(tr: Trace, s0: number, s1: number): Pt[] {
+  const out: Pt[] = [at(tr, s0)]; for (let k = 1; k < tr.pts.length - 1; k++) if (tr.cum[k] > s0 && tr.cum[k] < s1) out.push(tr.pts[k]); out.push(at(tr, s1)); return out;
+}
+
 class Gutter {
   cv = document.createElement('canvas'); x: CanvasRenderingContext2D; trs: Trace[]; start: number[] = []; cycle = 0; dpr = Math.min(1.5, window.devicePixelRatio || 1);
   vis = false; t0 = -1; phase: number; done = false; cache: HTMLCanvasElement | null = null; drawTotal: number;
@@ -95,31 +108,37 @@ class Gutter {
     if (!this.cache && !this.s.bare) { const c = document.createElement('canvas'); c.width = this.cv.width; c.height = this.cv.height; const cx = c.getContext('2d')!; cx.scale(this.dpr, this.dpr); this.statics(cx, null); this.cache = c; }
     if (this.cache) x.drawImage(this.cache, 0, 0, this.s.W, this.s.H);
     if (still) { if (this.s.clip) x.restore(); return; }
-    const c = (el + this.phase) % this.cycle; x.lineCap = 'round';
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    const spd = bare ? SPEED * 1.3 : SPEED;
     this.trs.forEach((tr, i) => {
-      const head = (c - this.start[i]) * (bare ? SPEED * 1.3 : SPEED); if (head < 0 || head > tr.len + TAIL) return;
-      const h = Math.min(head, tr.len);
-      // comet: a soft wide copy and a thin hot core, both tapering to nothing along the tail
-      for (let k = 0; k < 22; k++) {
-        const s0 = h - k * (TAIL / 22), s1 = h - (k + 1) * (TAIL / 22); if (s1 > tr.len) continue; const a = at(tr, Math.max(0, s0)), b = at(tr, Math.max(0, s1)); if (s0 < 0) break;
-        const f = 1 - k / 22, fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / TAIL) : 1; const al = f * f * fade;
-        x.strokeStyle = `rgba(${L.glow},${(al * (bare ? 0.13 : 0.2)).toFixed(3)})`; x.lineWidth = (bare ? 4 : 5) * f + 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
-        x.strokeStyle = `rgba(${pulseCore},${(al * 0.95).toFixed(3)})`; x.lineWidth = (bare ? 1.8 : 2.4) * f + 0.4; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+      // Home Hero PDF p.2: every circuit runs on its own loop, all at the same time (each with its own rest and start),
+      // instead of one gutter playing its traces one after another
+      const gap = 0.5 + ((this.s.seed * 7.13 + i * 3.77) % 1) * 1.6, period = (tr.len + TAIL) / spd + gap, off = ((this.s.seed * 2.713 + i * 1.618) % 1) * period;
+      const head = (((el + off) % period)) * spd; if (head > tr.len + TAIL) return;
+      const h = Math.min(head, tr.len), fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / TAIL) : 1;
+      // one continuous comet: a single stroke per layer with a smooth gradient along the tail (no stacked segments, so no beads)
+      const from = ext(tr, head - TAIL), to = ext(tr, head), pts = visible(tr, Math.max(0, head - TAIL), h);
+      if (pts.length > 1 && fade > 0) {
+        const grad = (rgb: string, k: number) => { const g = x.createLinearGradient(from[0], from[1], to[0], to[1]); [[0, 0], [.3, .05], [.55, .2], [.8, .55], [1, 1]].forEach(([o, al]) => g.addColorStop(o, `rgba(${rgb},${(al * k * fade).toFixed(3)})`)); return g; };
+        const line = (st: CanvasGradient, w: number) => { x.strokeStyle = st; x.lineWidth = w; x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) x.lineTo(pts[k][0], pts[k][1]); x.stroke(); };
+        line(grad(L.glow, bare ? .1 : .14), bare ? 8 : 10); // wide soft halo
+        line(grad(L.glow, bare ? .24 : .3), bare ? 4.5 : 5.5);
+        line(grad(pulseCore, .95), bare ? 1.9 : 2.3);       // thin hot core
       }
       if (head <= tr.len) {
-        const [hx, hy] = at(tr, h), radius = bare ? 6 : 8;
+        const [hx, hy] = at(tr, h), radius = bare ? 7 : 9;
         const g = x.createRadialGradient(hx, hy, 0, hx, hy, radius);
         g.addColorStop(0, `rgba(${pulseCore},${bare ? .85 : .9})`);
         g.addColorStop(0.4, `rgba(${L.glow},${bare ? .22 : .35})`);
         g.addColorStop(1, `rgba(${L.glow},0)`);
         x.fillStyle = g;
         x.fillRect(hx - radius, hy - radius, radius * 2, radius * 2);
-      } else { // the pulse has arrived: light the endpoint briefly
-        // UC p.6: the circle at the end of a circuit shines when the current reaches it: a tight ring that eases out, never a wide frozen wave
+      } else { // the pulse has arrived: the endpoint swells with a soft light that eases out (no ring, no stacked layers)
         const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.8));
-        if (k < 1) { const pad = this.s.pads.find((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3), r0 = pad ? pad[2] : 4, a = (1 - k) * (1 - k);
-          x.save(); x.shadowColor = `rgba(${L.glow},${a.toFixed(3)})`; x.shadowBlur = 9; x.strokeStyle = `rgba(${pulseCore},${((bare ? 0.7 : 0.95) * a).toFixed(3)})`; x.lineWidth = 2; x.beginPath(); x.arc(p[0], p[1], r0 + 1, 0, 7); x.stroke();
-          if (!pad) { x.fillStyle = `rgba(${pulseCore},${(0.6 * a).toFixed(3)})`; x.beginPath(); x.arc(p[0], p[1], 3, 0, 7); x.fill(); } x.restore(); } }
+        if (k < 1) { const pad = this.s.pads.find((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3), r0 = pad ? pad[2] : 4, a = (1 - k) * (1 - k), R = r0 + 12;
+          const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], R);
+          g.addColorStop(0, `rgba(${pulseCore},${(0.55 * a).toFixed(3)})`); g.addColorStop(0.35, `rgba(${L.glow},${(0.32 * a).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`);
+          x.fillStyle = g; x.fillRect(p[0] - R, p[1] - R, R * 2, R * 2); } }
     });
     if (this.s.clip) x.restore();
   }

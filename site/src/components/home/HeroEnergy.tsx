@@ -36,9 +36,9 @@ export default function HeroEnergy() {
   const host = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const h = host.current; if (!h) return;
-    const a = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS, pads: [], joints: [], tone: 'dark', seed: 3, bare: true, serial: true, clip: CLIP });
+    const a = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS, pads: [], joints: [], tone: 'dark', seed: 3, bare: true, clip: CLIP });
     // the yellow side: a graphite pulse against the yellow board, played in its own order
-    const b = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS_R, pads: [], joints: [], tone: 'yel', seed: 5, bare: true, serial: true, clip: CLIP_R });
+    const b = registerGutter({ host: h, side: 1, W: 1440, H: 860, paths: PATHS_R, pads: [], joints: [], tone: 'yel', seed: 5, bare: true, clip: CLIP_R });
     return () => { a(); b(); };
   }, []);
   return <span ref={host} aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, width: 1440, height: 860, pointerEvents: 'none' }} />;
