@@ -22,7 +22,7 @@ const LOAD: Record<Other, () => Promise<{ default: Record<string, string> }>> = 
 export async function loadDict(l: Other) {
   if (dicts[l]) return;
   const m = await LOAD[l]();
-  dicts[l] = m.default;
+  dicts[l] = { ...m.default, ...((await import('./extra')).EXTRA[l] || {}) };
   caches[l] = new Map();
 }
 export const hasDict = (l: Other) => !!dicts[l];
