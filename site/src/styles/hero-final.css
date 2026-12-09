@@ -197,3 +197,4 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .tm-slot.f .tm-band { padding-inline: 22px !important; gap: 8px; }
 .tm-slot.f .tm-band b { font-size: 9px !important; letter-spacing: .05em !important; white-space: nowrap; }
 .tm-slot.f .tm-band span { font-size: 8px !important; letter-spacing: .04em !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
