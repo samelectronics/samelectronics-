@@ -142,6 +142,6 @@ html[dir='rtl'] .vs-close { float: left; }
    same studio as the console on its left. */
 #visit .vs-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #FBFAF6 100%); box-shadow: 0 40px 80px -40px rgba(90, 55, 0, .7), 0 0 0 1px rgba(26, 27, 29, .05), 0 -1px 0 rgba(247, 192, 50, .6), 0 0 60px -10px rgba(247, 192, 50, .35); }
 #visit .vs-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, rgba(247, 192, 50, .25), #F7C032 50%, rgba(247, 192, 50, .25)); }
-#visit .vs-card::after { content: ''; position: absolute; top: -5px; left: -140px; width: 140px; height: 13px; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 252, 226, .95), rgba(255, 220, 110, .5) 55%, rgba(255, 214, 90, 0)); animation: vsLedRun 5s linear infinite; }
+#visit .vs-card::after { content: ''; position: absolute; top: -5px; left: -140px; width: 140px; height: 13px; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 210, 74, .95), rgba(247, 192, 50, .5) 55%, rgba(247, 192, 50, 0)); animation: vsLedRun 5s linear infinite; }
 @keyframes vsLedRun { to { left: 100%; } }
 @media (prefers-reduced-motion: reduce) { #visit .vs-card::after { animation: none; left: 45%; } }

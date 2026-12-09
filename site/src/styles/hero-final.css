@@ -92,3 +92,10 @@ html[data-theme="dark"] .sn2 .sn2-sb{box-shadow:0 0 0 3px #2B2D31,0 6px 12px -4p
 /* the section's own pointer shine (.se-tex .sh) is clipped by its section the same way: fade the whole texture layer out over the last 340px at each edge
    (its plates and streaks are only a few percent opaque, so nothing visible changes except that the shine now dissolves instead of ending on a line) */
 .se-tex { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 120px, #000 340px, #000 calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 120px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 120px, #000 340px, #000 calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 120px), transparent 100%); }
+
+/* Home end-of-doc p.24: "the timer under each pop-up must look like part of the pop-up, not separate and alone down there".
+   The timer now sits ON the card's bottom edge (flush, 3px, glowing), spanning the straight part of the edge between the rounded corners,
+   and it drains from the ends toward the middle. Same rule for every popup that carries one (notices, toasts, offers). */
+html body .se-et2 { left: 24px !important; right: 24px !important; bottom: 0 !important; height: 3px !important; overflow: visible !important; }
+html body .se-et2::before { bottom: 0 !important; height: 3px !important; border-radius: 3px 3px 0 0 !important; background: rgba(247,192,50,.22) !important; }
+html body .se-et2 i { bottom: 0 !important; height: 3px !important; border-radius: 3px 3px 0 0 !important; box-shadow: 0 -1px 8px rgba(247,192,50,.75) !important; }
