@@ -39,6 +39,13 @@ function Qr({ text }: { text: string }) {
   return <span className="cx2-code" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
+// Home Hero PDF p.2: the system-message scroll bar appears only while it is being scrolled, then fades away
+let scrollTimer = 0;
+function flashScroll(e: React.UIEvent<HTMLElement>) {
+  const el = e.currentTarget; el.setAttribute('data-scrolling', '');
+  window.clearTimeout(scrollTimer); scrollTimer = window.setTimeout(() => el.removeAttribute('data-scrolling'), 900);
+}
+
 export default function WeChatSheet() {
   const [open, setOpen] = useState(false), [mode, setMode] = useState<Mode>('wa'), [msg, setMsg] = useState(DEF_MSG), [copied, setCopied] = useState(false), [note, setNote] = useState(''), [mcopied, setMcopied] = useState(false), [mid, setMid] = useState(''), [sent, setSent] = useState(false);
   const dismiss = () => { setOpen(false); play('close'); };
@@ -105,7 +112,7 @@ export default function WeChatSheet() {
 
             <div className="cx2-sys" aria-label={t('The message our team receives')}>
               <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{t('Added automatically · cannot be edited')}<InfoTip k="system" side="top" /></small>
-              <div className="cx2-pv">{sys ? fmt(msg) : null}{sys && lock ? <span className="ct-pg" /> : null}{lock ? fmt(lock) : null}</div>
+              <div className="cx2-pv" onScroll={flashScroll}>{sys ? fmt(msg) : null}{sys && lock ? <span className="ct-pg" /> : null}{lock ? fmt(lock) : null}</div>
             </div>
         </div>
         <div className="cx2-acts">

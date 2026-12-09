@@ -1254,7 +1254,7 @@ export default function Hero({ v }: { v: Vals }) {
               whiteSpace: 'nowrap',
             }}
           >
-            <span style={{ width: '34px', height: '2px', background: '#F7C032', boxShadow: '0 0 10px rgba(247,192,50,.8)' }}></span>
+            {/* Home Hero PDF p.1: the extra yellow dash before the eyebrow looked weird, so it is gone */}
             <span style={{ color: '#F7C032', fontWeight: '600' }}>SINCE 2003</span><span>WHOLESALE & RETAIL · SHIPPED WORLDWIDE</span>{/* R16 (owner): the site speaks for the company, not one branch, so Al Murar, Deira is gone */}
           </span>
           {'\n      '}

@@ -1,0 +1,36 @@
+/* Home Hero round (owner PDF "Home Hero Step by Step", newest comments). Loaded last so it wins over older rules. */
+
+/* p.1: every top-right control is white at rest. Only hover / press may change it. */
+header .se-nav-right .se-lm-btn,
+header .se-nav-right .se-lm-gear,
+header .se-nav-right .nb-btn,
+header .se-nav-right .nb-btn.has,
+header .se-nav-right .nb-btn:not(.has),
+header .se-nav-right .se-ico:not([aria-label*='enu']) { color: #fff; }
+header .se-nav-right .se-lm-ic { color: #fff; }
+header .se-nav-right .se-lm-btn:hover, header .se-nav-right .se-lm.open .se-lm-btn,
+header .se-nav-right .nb-btn:hover, header .se-nav-right .nb-btn:focus-visible,
+header .se-nav-right .nb.open .nb-btn { color: #F7C032; }
+
+/* p.1: the notification count is red again; yellow belongs to the cart. A quiet bell shows no badge at all. */
+.nb-n { background: #E5484D !important; color: #fff !important; box-shadow: 0 0 6px rgba(229, 72, 77, .4) !important; }
+.nb-n[data-empty] { display: none !important; }
+.se-cart-n { background: #F7C032; color: #26282B; }
+
+/* p.2: WhatsApp and WeChat sheets wear the real brand green on the header and primary button, with a white logo and title.
+   (WhatsApp #25D366, WeChat #07C160.) One green per brand, no extra shade. */
+.cx2.wa { --contact-main: #25D366; --contact-accent: #fff; }
+.cx2.wc { --contact-main: #07C160; --contact-accent: #fff; }
+.cx2.wa .cx2-mark, .cx2.wc .cx2-mark { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .28); }
+.cx2.wa .cx2-mark { color: #25D366; } .cx2.wc .cx2-mark { color: #07C160; }
+.cx2.wa .cx2-heading .cx2-h, .cx2.wc .cx2-heading .cx2-h { color: #fff; text-shadow: 0 1px 2px rgba(0, 70, 30, .28); }
+.cx2.wa .cx2-acts .cx2-b.go, .cx2.wc .cx2-acts .cx2-b.go { color: #fff; font-weight: 700; text-shadow: 0 1px 1px rgba(0, 70, 30, .25); }
+.cx2.wa .cx2-acts .cx2-b.go:hover { background: #1fbd5b; border-color: #1fbd5b; } .cx2.wc .cx2-acts .cx2-b.go:hover { background: #06ad58; border-color: #06ad58; }
+
+/* p.2: the system message scroll bar is slim, rounded, in our colours (graphite + brand yellow) and only shows while scrolling */
+.cx2-pv { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.cx2-pv[data-scrolling] { scrollbar-color: rgba(247, 192, 50, .85) transparent; }
+.cx2-pv::-webkit-scrollbar { width: 6px; }
+.cx2-pv::-webkit-scrollbar-track { background: transparent; margin-block: 6px; }
+.cx2-pv::-webkit-scrollbar-thumb { background: transparent; border-radius: 99px; transition: background .3s; }
+.cx2-pv[data-scrolling]::-webkit-scrollbar-thumb { background: rgba(38, 40, 43, .55); }

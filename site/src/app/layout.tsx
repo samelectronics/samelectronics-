@@ -44,6 +44,7 @@ import '@/styles/sequence.css';
 import '@/styles/ipad-ad.css';
 import '@/styles/phone.css';
 import '@/styles/dark-popups.css';
+import '@/styles/hero-final.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),

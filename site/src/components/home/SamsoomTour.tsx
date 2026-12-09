@@ -236,7 +236,7 @@ export default function SamsoomTour() {
   if (phase === 'store') return (
     <div className="st-veil" role="dialog" aria-modal="true" aria-label={T('Choose your store')}>
       <div className="st-hello st-store">
-        <span className="st-sam" data-sam-talk=""><LiveSam size={96} mood="idle" play="happy" /></span>
+        <span className="st-sam" data-sam-talk=""><LiveSam fit size={156} mood="idle" play="happy" /></span>
         <b><Typed text={T('Where are you shopping from today?')} /></b>
         <p><Typed delay={Math.round(typeMs(T('Where are you shopping from today?') + ' '))} text={T('Our Deira store in Dubai is open now. Allo Madrid opens soon, and I can let you know the day it does.')} /></p>
         <StoreCards onPick={() => window.setTimeout(() => setPhase('hello'), 500)} />
@@ -247,7 +247,7 @@ export default function SamsoomTour() {
     return (
       <div className="st-veil" role="dialog" aria-modal="true" aria-label={T('Welcome')} onClick={(e) => { if (e.target === e.currentTarget && phase !== 'bye') bye(1); }}>
         <div className={'st-hello' + (phase === 'bye' ? ' bye' : '')}>
-          <span className="st-sam" data-sam-talk=""><LiveSam size={120} mood="idle" play={phase === 'bye' ? byeEmote : phase === 'recall' ? 'happy' : cfg().welcome || 'kiss' /* owner (17 Nov): the welcome blows kisses with both hands */} /></span>
+          <span className="st-sam" data-sam-talk=""><LiveSam fit size={156} mood="idle" play={phase === 'bye' ? byeEmote : phase === 'recall' ? 'happy' : cfg().welcome || 'kiss' /* owner (17 Nov): the welcome blows kisses with both hands */} /></span>
           {phase === 'hello' ? (
             <>
               <b><Typed text={T('Welcome to Sam Electronics!')} /></b>

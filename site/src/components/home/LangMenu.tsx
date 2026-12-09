@@ -8,30 +8,14 @@ import { prefs, setPrefs, type Currency } from '@/lib/prefs';
 
 const CODE: Record<Lang, string> = { en: 'EN', ar: 'ع', es: 'ES', fr: 'FR', fa: 'فا', ru: 'RU', hi: 'हि', ur: 'اُر', tl: 'TL', ml: 'മ', ca: 'CA', de: 'DE', it: 'IT', pt: 'PT', ro: 'RO', zh: '中', gl: 'GL', eu: 'EU', sw: 'SW', am: 'አ', ha: 'HA', yo: 'YO', om: 'OM', ig: 'IG' };
 
-/* Mixed-script globe: six writing systems laid over a lit half-sphere (owner: "NOT JUST 2", UC39). Readable at nav size. */
+/* Smart globe (owner, Home Hero PDF p.1, newest note): a clean white wireframe globe, no writing, no yellow. It inherits the
+   button colour so it stays white at rest and only changes on hover or press. */
 function LangGlobe() {
   return (
-    <svg className="se-lm-ic se-lm-globe" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <radialGradient id="lgS" cx="34%" cy="28%" r="80%"><stop offset="0" stopColor="#FFE08A" /><stop offset=".55" stopColor="#F7C032" /><stop offset="1" stopColor="#B8860B" /></radialGradient>
-        <clipPath id="lgC"><circle cx="16" cy="16" r="14" /></clipPath>
-      </defs>
-      <circle cx="16" cy="16" r="14" fill="url(#lgS)" />
-      <g clipPath="url(#lgC)" fill="none" stroke="#26282B" strokeOpacity=".28" strokeWidth=".7">
-        <ellipse cx="16" cy="16" rx="6.2" ry="14" /><ellipse cx="16" cy="16" rx="11.5" ry="14" />
-        <path d="M2 16h28M3.6 9.5q12.4 3.2 24.8 0M3.6 22.5q12.4-3.2 24.8 0" />
-      </g>
-      <g clipPath="url(#lgC)" fill="#26282B" fontWeight="800" textAnchor="middle" fontFamily="'Space Grotesk','IBM Plex Sans Arabic','Noto Sans','Noto Sans SC','Noto Sans Devanagari','Noto Sans Ethiopic',sans-serif">
-        <text x="7.6" y="14.5" fontSize="9" transform="translate(7.6 14.5) scale(0.8 1.0) translate(-7.6 -14.5)">A</text>
-        <text x="24.6" y="13.5" fontSize="9" transform="translate(24.6 13.5) scale(0.79 0.99) translate(-24.6 -13.5)">ع</text>
-        <text x="16" y="19.5" fontSize="9.5" transform="translate(16 19.5) scale(1.0 0.98) translate(-16 -19.5)">中</text>
-        <text x="9" y="25.5" fontSize="7.2" transform="translate(9 25.5) scale(0.87 0.85) translate(-9 -25.5)">हि</text>
-        <text x="23.6" y="25.2" fontSize="7.6" transform="translate(23.6 25.2) scale(0.84 0.86) translate(-23.6 -25.2)">Я</text>
-        <text x="16" y="8" fontSize="6" opacity=".85" transform="translate(16 8) scale(1.0 0.9) translate(-16 -8)">አ</text>
-        <text x="16" y="27.6" fontSize="5.2" opacity=".8" transform="translate(16 27.6) scale(1.0 0.77) translate(-16 -27.6)">Ж</text>
-      </g>
-      <circle cx="16" cy="16" r="14" fill="none" stroke="#26282B" strokeOpacity=".55" strokeWidth="1" />
-      <ellipse cx="10" cy="5.5" rx="5" ry="2" fill="#fff" opacity=".2" transform="rotate(-32 10 5.5)" />
+    <svg className="se-lm-ic se-lm-globe" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+      <path d="M2.5 12h19M4.2 7.2c2.2 1.1 4.8 1.6 7.8 1.6s5.6-.5 7.8-1.6M4.2 16.8c2.2-1.1 4.8-1.6 7.8-1.6s5.6.5 7.8 1.6" />
     </svg>
   );
 }
