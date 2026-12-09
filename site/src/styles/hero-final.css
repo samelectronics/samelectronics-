@@ -152,3 +152,11 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .mdt3-lv b { font-size: 13px !important; }
 .mdt3-lv .bar { height: 5px !important; }
 @media (prefers-reduced-motion: reduce) { .mdt3-tok::before, .mdt3::after { animation: none; opacity: 0; } }
+
+/* Home end-of-doc, phone review: the repair estimate ("AED 160–185" and "45–90 min") ran past the card edge on 390px phones; the two values now shrink to
+   fit their own column and the pair wraps instead of clipping. */
+@media (max-width: 520px) { .rp-val { font-size: 21px !important; } }
+@media (max-width: 380px) { .rp-val { font-size: 18px !important; } }
+
+/* Live board rows: a long translated item name (Malayalam, Russian…) was cut by the row with no ending; the typed text now ends in an ellipsis inside its own cell */
+.lb-item > .lb-type { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

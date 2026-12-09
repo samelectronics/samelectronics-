@@ -259,6 +259,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   ESTIMATE
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',
@@ -279,6 +280,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   BENCH TIME
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',
