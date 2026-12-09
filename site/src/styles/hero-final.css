@@ -160,3 +160,21 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 
 /* Live board rows: a long translated item name (Malayalam, Russian…) was cut by the row with no ending; the typed text now ends in an ellipsis inside its own cell */
 .lb-item > .lb-type { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Sam Charge steps (p.15): the grey disc itself lights up like a bulb, one after another, then all go dark and start over. Older !important rules pinned the disc's own
+   background and colour, so the lit bulb is an overlay layer (::after) that fades in, and the number turns dark through text-fill-color. */
+@keyframes cxL1 { 0%, 4% { opacity: 0; transform: scale(.7); } 8%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes cxT1 { 0%, 4% { -webkit-text-fill-color: #8C9096; } 8%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
+@keyframes cxL2 { 0%, 22% { opacity: 0; transform: scale(.7); } 26%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes cxT2 { 0%, 22% { -webkit-text-fill-color: #8C9096; } 26%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
+@keyframes cxL3 { 0%, 40% { opacity: 0; transform: scale(.7); } 44%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes cxT3 { 0%, 40% { -webkit-text-fill-color: #8C9096; } 44%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
+#circuit .cx-steps li > i { isolation: isolate; }
+#circuit .cx-steps li > i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); box-shadow: 0 0 0 4px rgba(247,192,50,.18), 0 0 18px rgba(247,192,50,.85); opacity: 0; }
+#circuit .cx-steps li:nth-child(1) > i { animation: cxT1 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(1) > i::after { animation: cxL1 6s .3s infinite both; }
+#circuit .cx-steps li:nth-child(2) > i { animation: cxT2 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(2) > i::after { animation: cxL2 6s .3s infinite both; }
+#circuit .cx-steps li:nth-child(3) > i { animation: cxT3 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(3) > i::after { animation: cxL3 6s .3s infinite both; }
+@media (prefers-reduced-motion: reduce) { #circuit .cx-steps li > i::after { animation: none !important; opacity: 1; } #circuit .cx-steps li > i { animation: none !important; -webkit-text-fill-color: #26282B; } }
