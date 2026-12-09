@@ -2,6 +2,8 @@
  * Chinese (Simplified) (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "零售",
+  "makers": "制造商",
   "Yes": "是",
   "Not now": "暂不",
   "Pick your language and the whole site follows.": "选择语言，整个网站随之切换。",

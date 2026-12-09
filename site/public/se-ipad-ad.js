@@ -46,7 +46,7 @@
     const logo = img((opts && opts.logo) || '/assets/se-logo-512.webp');
     const brands = {}; BR.forEach((b) => { brands[b] = img('/assets/brands/' + b + '.svg'); });
     const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-    const bufA = mk(W, H), bufB = mk(W, H), bufC = mk(W, H), snap = mk(W, H);
+    const bufA = mk(W, H), bufB = mk(W, H), bufC = mk(W, H), bufP = mk(W, H), snap = mk(W, H);
     // the real Samsoom (never a redrawn copy) and poster frames of the Shop recording, shown the moment a scene starts so a slow video never leaves a blank box
     const SAM = ['07', '08', '10', '11', '16', '17'].map((n) => img('/assets/samsoom/sam-' + n + '.webp'));
     const POSTER = { s1: img('/assets/film/poster-s1.webp'), s2: img('/assets/film/poster-s2.webp'), s3: img('/assets/film/poster-s3.webp'), t3: img('/assets/film/poster-t3.webp') };
@@ -249,7 +249,7 @@
       glow(cx, cy, 36 * u, '247,192,50', 0.22 * sm(0.2, 0.7, l));
     }));
     S.push({ id: 'rw', d: 2.2, f: (l, t) => {
-      field('y', t, 17, 1); const a = UP(T('Retail & wholesale')), parts = a.split(/\s*&\s*/), p1 = parts[0] || a, p2 = parts[1] || '', sz = Math.min(wordSize(), fitSize(p1, 15 * u, 86 * u, 800), p2 ? fitSize(p2, 15 * u, 86 * u, 800) : 99 * u), cx = W / 2;
+      field('y', t, 17, 1); const a = UP(T('Retail & wholesale')), parts = a.split(/\s*&\s*/), p1 = parts[0] || a, p2 = parts[1] || '', sz = Math.min(wordSize(), fitSize(p1, 15 * u, 74 * u, 800), p2 ? fitSize(p2, 15 * u, 74 * u, 800) : 99 * u), cx = W / 2;
       if (!p2) { rise(a, sz, G, cx, H * 0.46, l - 0.05, 0.035, 0.4, 800, 0); return; }
       const e1 = eo5(K(l, 0.03, 0.5)), e2 = eo5(K(l, 0.22, 0.5));
       x.save(); x.beginPath(); x.rect(0, 0, W, H * 0.46 + sz * 0.05); x.clip(); txt(p1, sz, G, cx - (1 - e1) * W, H * 0.4, {}); x.restore();
@@ -397,11 +397,15 @@
     let shPane = null; const paneFor = () => { if (shPane) return shPane; shPane = mk(W, H); const old = x; x = shPane.getContext('2d'); endMsg(3.4, 3.4); x = old; return shPane; };
 
     // ---------- timeline ----------
-    const TR = 0.5; let TOT = 0; S.forEach((s) => { s.t0 = TOT; TOT += s.d; });
-    const sceneAt = (t) => { let i = 0; while (i < S.length - 1 && t >= S[i].t0 + S[i].d) i++; return i; };
+    // Owner (end-of-home p.7): "so dead, barely moving, slow; I want the bold techy poom-pam of the Shop and Teardown ads".
+    // Tempo: every scene without a recording plays faster (SP = how many film-seconds pass per real second), cuts are hard
+    // and every scene lands with a punch (zoom settle, shake, glitch slices, flash, shock ring).
+    const SP = { logo: 1.4, rw: 1.35, bcount: 1.5, grades: 1.5, makers: 1.5, samsoom: 1.5, endmsg: 1.35, shatter: 1.0, final: 1.0 };
+    const TR = 0.14; let TOT = 0; S.forEach((s) => { s.sp = SP[s.id] || (s.id.indexOf('w-') === 0 ? 1.35 : s.id.indexOf('b-') === 0 ? 1.4 : 1); s.dd = s.d / s.sp; s.t0 = TOT; TOT += s.dd; });
+    const sceneAt = (t) => { let i = 0; while (i < S.length - 1 && t >= S[i].t0 + S[i].dd) i++; return i; };
     const render = (s, l, t, ctx) => { const old = x; x = ctx; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); if (s.id === 'shatter') paneFor(); s.f(l, t); x.restore(); x = old; };
     function draw(t) {
-      t = ((t % TOT) + TOT) % TOT; const i = sceneAt(t), s = S[i], l = t - s.t0;
+      t = ((t % TOT) + TOT) % TOT; const i = sceneAt(t), s = S[i], r = t - s.t0, l = r * s.sp;
       if (VID && !s.vid && !VID.paused) VID.pause(); if (VID2 && !s.vid && !VID2.paused) VID2.pause();
       // warm up the next recording one second ahead so it is ready on its first frame
       const nx = S[i + 1]; if (VID && nx && nx.vid && !s.vid && l > s.d - 1.5 && VID.readyState >= 1 && !VID.seeking) { const want = nx.id === 'shop1' ? 0.3 : nx.id === 'shop2' ? 7.3 : 8.2; if (Math.abs(VID.currentTime - want) > 0.4) VID.currentTime = want; if (nx.id === 'trade') { const v2 = vid2(); if (v2 && v2.readyState >= 1 && !v2.seeking && Math.abs(v2.currentTime - (CLIP.trade + 8.2)) > 0.4) v2.currentTime = CLIP.trade + 8.2; } }
@@ -412,10 +416,24 @@
         const ko = 1 - sm(0, 0.42, l / TR); k0 = ko; if (prev.vid) { x.globalAlpha = ko; x.drawImage(snap, 0, 0); x.globalAlpha = 1; }
         else { const bc = bufA.getContext('2d'); render(prev, prev.d, t, bc); x.globalAlpha = ko; x.drawImage(bufA, 0, 0); x.globalAlpha = 1; }
       } else s.f(l, t);
+      // the punch: lands on every scene start (not the split reveal, which is its own move)
+      if (s.id !== 'shatter' && r < 0.55) {
+        const pc = bufP.getContext('2d'); pc.setTransform(1, 0, 0, 1, 0, 0); pc.clearRect(0, 0, W, H); pc.drawImage(cv, 0, 0);
+        const k = Math.exp(-r * 11), sh = k * 1.4 * u, sx = Math.sin(r * 140) * sh, sy = Math.cos(r * 170) * sh * 0.7, sc = 1 + (s.vid ? 0.012 : 0.055) * k;
+        x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.translate(W / 2 + sx, H / 2 + sy); x.scale(sc, sc); x.translate(-W / 2, -H / 2); x.drawImage(bufP, 0, 0); x.restore();
+        if (r < 0.16 && !s.vid) { for (let q = 0; q < 4; q++) { const y0 = H * (0.1 + 0.22 * q + hash(i * 7 + q) * 0.1), hh = H * 0.07, off = (hash(i * 13 + q * 3 + Math.floor(r * 60)) - 0.5) * 7 * u * (1 - r / 0.16); x.save(); x.beginPath(); x.rect(0, y0, W, hh); x.clip(); x.drawImage(bufP, off, 0); x.restore(); } }
+        x.save(); x.globalCompositeOperation = 'lighter'; const fa = 0.17 * Math.exp(-r * 30); if (fa > 0.01) { x.fillStyle = 'rgba(255,236,170,' + fa.toFixed(3) + ')'; x.fillRect(0, 0, W, H); }
+        const rr = r * W * 1.9, ra = 0.5 * Math.exp(-r * 6); if (ra > 0.02 && !s.vid) { x.strokeStyle = 'rgba(247,192,50,' + ra.toFixed(3) + ')'; x.lineWidth = (1.4 - r) * u; x.beginPath(); x.arc(W / 2, H / 2, rr, 0, 6.283); x.stroke(); }
+        x.restore();
+      } else if (!s.vid && s.id !== 'shatter' && s.id !== 'final') {
+        // between punches the picture keeps drifting in, so nothing is ever still
+        const pc = bufP.getContext('2d'); pc.setTransform(1, 0, 0, 1, 0, 0); pc.clearRect(0, 0, W, H); pc.drawImage(cv, 0, 0);
+        const sc = 1 + 0.03 * Math.min(1, r / Math.max(0.5, s.dd)); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.translate(W / 2, H / 2); x.scale(sc, sc); x.translate(-W / 2, -H / 2); x.drawImage(bufP, 0, 0); x.restore();
+      }
       if (i === S.length - 1) { const k = sm(s.d - 0.6, s.d, l); if (k > 0) { x.globalAlpha = k; paint('g'); x.globalAlpha = 1; } }
       if (s.vid && l > s.d - 0.8) { const sc = snap.getContext('2d'); sc.clearRect(0, 0, W, H); sc.drawImage(cv, 0, 0); }
     }
-    return { draw, hold: (b) => { held = !!b; if (held) { if (VID) VID.pause(); if (VID2) VID2.pause(); } }, dur: TOT, logoT: 1.3, closeStart: 0, closeLen: S[0].d, scenes: S.map((s) => ({ id: s.id, t0: s.t0, d: s.d })) };
+    return { draw, hold: (b) => { held = !!b; if (held) { if (VID) VID.pause(); if (VID2) VID2.pause(); } }, dur: TOT, logoT: 1.3, closeStart: 0, closeLen: S[0].dd, scenes: S.map((s) => ({ id: s.id, t0: s.t0, d: s.dd })) };
   }
   window.SEIpadAd = { create };
 })();

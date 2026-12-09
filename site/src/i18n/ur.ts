@@ -3,6 +3,8 @@
  * Loaded only when a visitor picks this language. To be reviewed by the owner.
  */
 const DICT: Record<string, string> = {
+  "Retail": "ریٹیل",
+  "makers": "مینوفیکچررز",
   "You are offline": "آپ آف لائن ہیں",
   "What is already open keeps showing. Nothing new can load or be sent until you are back online.": "جو کھلا ہے وہ نظر آتا رہے گا۔ دوبارہ آن لائن ہونے تک کچھ نیا لوڈ یا بھیجا نہیں جا سکتا۔",
   "Slow connection": "سست کنکشن",

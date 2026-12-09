@@ -2,6 +2,8 @@
  * Yoruba (R9). The most visible texts of the site; anything not listed here shows in English until it is added. Marked for review by a native speaker (Control Room › Translations).
  */
 const DICT: Record<string, string> = {
+  "Retail": "Ìtajà kékèèké",
+  "makers": "àwọn olùpèsè",
   "Yes": "Bẹ́ẹ̀ni",
   "Not now": "Kì í ṣe báyìí",
   "Pick your language and the whole site follows.": "Yan èdè rẹ, gbogbo ojú-òpó yóò tẹ̀lé e.",

@@ -2,6 +2,8 @@
  * German (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "Einzelhandel",
+  "makers": "Hersteller",
   "Yes": "Ja",
   "Not now": "Nicht jetzt",
   "Pick your language and the whole site follows.": "Wählen Sie Ihre Sprache, die ganze Seite folgt.",

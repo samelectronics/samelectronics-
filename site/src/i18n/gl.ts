@@ -2,6 +2,8 @@
  * Galician (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "Venda polo miúdo",
+  "makers": "fabricantes",
   "Yes": "Si",
   "Not now": "Agora non",
   "Pick your language and the whole site follows.": "Escolle o teu idioma e toda a web o segue.",

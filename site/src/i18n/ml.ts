@@ -2,6 +2,8 @@
  * Malayalam (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "റീട്ടെയിൽ",
+  "makers": "നിർമ്മാതാക്കൾ",
   "Yes": "അതെ",
   "Not now": "ഇപ്പോൾ വേണ്ട",
   "Pick your language and the whole site follows.": "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കൂ, സൈറ്റ് മുഴുവൻ അതിലാകും.",

@@ -22,7 +22,7 @@ const SHAPES: Record<Snd, Note[]> = {
   skip: [[784, 0, 0.12, 0.7], [659, 0.05, 0.12, 0.7], [523, 0.1, 0.2, 0.75]],
   open: [[880, 0, 0.16, 0.68], [1175, 0.035, 0.18, 0.3]],
   // owner (18 Nov): closing sounds different from opening/clicking: a lower, softer falling fifth that settles down
-  close: [[784, 0, 0.16, 0.6], [523, 0.07, 0.34, 0.55]],
+  close: [[587, 0, 0.3, 0.6], [392, 0.012, 0.34, 0.2]], // one soft falling note (not a pair: a pair reads as a repeated error)
   add: [[659, 0, 0.14, 0.75], [784, 0.07, 0.14, 0.75], [1047, 0.14, 0.3, 0.9]],
   success: [[523, 0, 0.16, 0.7], [659, 0.08, 0.16, 0.75], [784, 0.16, 0.16, 0.8], [1047, 0.24, 0.36, 0.9]],
   send: [[587, 0, 0.12, 0.7], [880, 0.05, 0.12, 0.75], [1175, 0.1, 0.3, 0.8]],

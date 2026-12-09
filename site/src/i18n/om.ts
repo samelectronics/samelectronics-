@@ -2,6 +2,8 @@
  * Oromo (R9). The most visible texts of the site; anything not listed here shows in English until it is added. Marked for review by a native speaker (Control Room › Translations).
  */
 const DICT: Record<string, string> = {
+  "Retail": "Gurgurtaa xiqqaa",
+  "makers": "oomishtoota",
   "Yes": "Eeyyee",
   "Not now": "Amma miti",
   "Pick your language and the whole site follows.": "Afaan kee filadhu, marsariitiin guutuun ni hordofa.",

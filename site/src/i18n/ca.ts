@@ -2,6 +2,8 @@
  * Catalan (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "Detall",
+  "makers": "fabricants",
   "Yes": "Sí",
   "Not now": "Ara no",
   "Pick your language and the whole site follows.": "Tria el teu idioma i tot el web el segueix.",

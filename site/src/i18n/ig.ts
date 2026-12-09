@@ -2,6 +2,8 @@
  * Igbo (R9). The most visible texts of the site; anything not listed here shows in English until it is added. Marked for review by a native speaker (Control Room › Translations).
  */
 const DICT: Record<string, string> = {
+  "Retail": "Ahịa obere",
+  "makers": "ndị na-emepụta",
   "Yes": "Ee",
   "Not now": "Ọ bụghị ugbu a",
   "Pick your language and the whole site follows.": "Họrọ asụsụ gị, saịtị niile ga-agbaso ya.",

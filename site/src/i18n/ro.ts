@@ -2,6 +2,8 @@
  * Romanian (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "Cu amănuntul",
+  "makers": "producători",
   "Yes": "Da",
   "Not now": "Nu acum",
   "Pick your language and the whole site follows.": "Alege limba și tot site-ul o urmează.",

@@ -3,6 +3,8 @@
  * Loaded only when a visitor picks this language. To be reviewed by the owner.
  */
 const DICT: Record<string, string> = {
+  "Retail": "Détail",
+  "makers": "fabricants",
   "You are offline": "Vous êtes hors ligne",
   "What is already open keeps showing. Nothing new can load or be sent until you are back online.": "Ce qui est déjà ouvert reste affiché. Rien de nouveau ne peut se charger ni s’envoyer avant votre retour en ligne.",
   "Slow connection": "Connexion lente",

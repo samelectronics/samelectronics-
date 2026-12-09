@@ -47,31 +47,25 @@ header .se-nav-right .nb.open .nb-btn { color: #F7C032; }
 .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before, .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::after { animation-duration: 2.4s; }
 .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before { animation-delay: 1.2s; }
 @keyframes seLedRing { 0% { opacity: .9; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.1); } }
-.se-led.se-launcher-led { box-shadow: 0 0 8px 2px color-mix(in srgb, var(--c) 50%, transparent) !important; } /* Samsoom's launcher light carries no outline */
+.se-led.se-launcher-led { width: 10px !important; height: 10px !important; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 28%, #fff) 0, var(--c) 52%, color-mix(in srgb, var(--c) 86%, #26282B) 100%) !important;
+  box-shadow: 0 0 0 2.5px #26282B, 0 0 0 3.5px color-mix(in srgb, var(--c) 45%, transparent), 0 0 10px 3px color-mix(in srgb, var(--c) 55%, transparent) !important; }
+.se-led.se-launcher-led::before, .se-led.se-launcher-led::after { inset: -9px; background: radial-gradient(circle, transparent 36%, color-mix(in srgb, var(--c) 70%, #26282B) 54%, transparent 72%); } /* same two waves as the opening-hours light, dark-backed so they read on the yellow pill */
 @media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none; opacity: 0; } }
 
-/* Shop button graphite box: taller, always moving (stock ticks, logos run, grades scroll, progress hairline) */
-html body a.scp-5861bbd1 span.se-hb-info.hb-tk{height:38px!important;min-width:300px!important;width:300px!important;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px rgba(0,0,0,.3)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 60%)!important}
-html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:38px;font-size:13px}
+/* Shop button graphite box: taller, always moving (stock ticks, makers roll one logo at a time, grades roll their full names) */
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk{height:38px!important;min-width:300px!important;width:300px!important;position:relative;overflow:hidden;border:0!important;border-inline-start:0!important;border-radius:12px!important;background:#202225!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.28)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)!important}
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk::before{display:none!important}
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:38px;font-size:13px;gap:8px}
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b{font-size:15px}
 .hb-tk .tk-live{display:inline-block;animation:tkTick .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes tkTick{from{transform:translateY(60%);opacity:.2}to{transform:none;opacity:1}}
-html body .hb-tk .tk-logos2{width:150px!important;height:20px!important}
-html body .hb-tk .tk-logos2 .run{animation:tkRun 7s linear infinite!important;gap:14px!important;top:2px!important}
-html body .hb-tk .tk-logos2 img{height:16px!important;max-width:52px!important}
-.hb-tk .tk-gtrack{position:relative;display:block;width:260px;height:24px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.hb-tk .tk-gtrack .run{position:absolute;left:0;top:2px;display:inline-flex;gap:7px;width:max-content;animation:tkRun 6s linear infinite}
-.hb-tk .tk-gtrack em{font:700 11px/1 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.08em;padding:5px 8px;border-radius:6px;color:#F5F6F7;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);animation:tkGlow 2.4s ease-in-out infinite;animation-delay:calc(var(--gi)*-.24s)}
-@keyframes tkGlow{0%,100%{background:rgba(255,255,255,.1);color:#F5F6F7}50%{background:#F7C032;color:#26282B;box-shadow:0 0 12px rgba(247,192,50,.6)}}
-html body .hb-tk .tk-gr em{animation:tkChipBob 1.6s ease-in-out infinite}.hb-tk .tk-gr em:nth-child(2){animation-delay:.25s}
-@keyframes tkChipBob{0%,100%{transform:none}50%{transform:translateY(-2px);filter:brightness(1.25)}}
-.hb-tk em.tk-bar{display:block;font-style:normal;position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
-.hb-tk .tk-bar u{display:block;text-decoration:none;height:2px;width:100%;background:linear-gradient(90deg,#F7C032,#fff);transform-origin:left;animation:tkBar 3s linear both}
-@keyframes tkBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-html[dir="rtl"] .hb-tk .tk-bar u{transform-origin:right}
-@media(max-width:700px){html body a.scp-5861bbd1 span.se-hb-info.hb-tk{width:auto!important;min-width:0!important;height:32px!important}html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:32px}.hb-tk .tk-gtrack{width:150px}html body .hb-tk .tk-logos2{display:inline-block!important;width:84px!important}}
-@media(prefers-reduced-motion:reduce){.hb-tk .tk-gtrack em,.hb-tk .tk-gr em,.hb-tk .tk-bar u,.hb-tk .tk-live,.hb-tk .run{animation:none!important}}
-html[dir="rtl"] .hb-tk .tk-logos2 .run,html[dir="rtl"] .hb-tk .tk-gtrack .run{left:auto!important;right:0!important;animation-name:tkRunR!important}
+.hb-tk .tk-logo1{position:relative;display:inline-grid;place-items:center;width:84px;height:24px;overflow:hidden}
+.hb-tk .tk-logo1 img{height:17px;width:auto;max-width:78px;filter:brightness(0) invert(1);animation:tkLogoIn .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tkLogoIn{from{opacity:0;transform:translateY(14px) scale(.8);filter:brightness(0) invert(1) blur(3px)}to{opacity:1;transform:none;filter:brightness(0) invert(1)}}
+.hb-tk .tk-gname{display:inline-block;min-width:86px;text-align:center;font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35);transform-origin:50% 100%;animation:tkFlip .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tkFlip{from{opacity:0;transform:perspective(200px) rotateX(-80deg) translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:700px){html body a.scp-5861bbd1 span.se-hb-info.hb-tk{width:auto!important;min-width:0!important;height:32px!important}html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:32px;gap:5px}.hb-tk .tk-logo1{width:56px}.hb-tk .tk-gname{min-width:70px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hb-tk .tk-gname,.hb-tk .tk-logo1 img,.hb-tk .tk-live{animation:none!important}}
 
 /* item 51: one shared badge at the bottom-right of Samsoom's frame on every system notice */
 .sn2 .sn2-sb{position:absolute;left:calc(50% + 26px);top:20px;width:34px;height:34px;margin:0;display:grid;place-items:center;border-radius:50%;background:#26282B;color:#F7C032;box-shadow:0 0 0 3px #fff,0 6px 12px -4px rgba(0,0,0,.5);z-index:2;font-style:normal}

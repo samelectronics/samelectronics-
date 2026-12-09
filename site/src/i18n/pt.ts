@@ -2,6 +2,8 @@
  * Portuguese (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "Varejo",
+  "makers": "fabricantes",
   "Yes": "Sim",
   "Not now": "Agora não",
   "Pick your language and the whole site follows.": "Escolha o seu idioma e todo o site acompanha.",

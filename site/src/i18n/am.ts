@@ -2,6 +2,8 @@
  * Amharic (R9). The most visible texts of the site; anything not listed here shows in English until it is added. Marked for review by a native speaker (Control Room › Translations).
  */
 const DICT: Record<string, string> = {
+  "Retail": "ችርቻሮ",
+  "makers": "አምራቾች",
   "Yes": "አዎ",
   "Not now": "አሁን አይደለም",
   "Pick your language and the whole site follows.": "ቋንቋዎን ይምረጡ፣ መላው ድረ ገጽ ይከተላል።",

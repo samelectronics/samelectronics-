@@ -2,6 +2,8 @@
  * Swahili (R9). The most visible texts of the site; anything not listed here shows in English until it is added.
  */
 const DICT: Record<string, string> = {
+  "Retail": "Rejareja",
+  "makers": "watengenezaji",
   "Yes": "Ndiyo",
   "Not now": "Si sasa",
   "Pick your language and the whole site follows.": "Chagua lugha yako na tovuti nzima itafuata.",

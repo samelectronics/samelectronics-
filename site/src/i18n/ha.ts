@@ -2,6 +2,8 @@
  * Hausa (R9). The most visible texts of the site; anything not listed here shows in English until it is added. Marked for review by a native speaker (Control Room › Translations).
  */
 const DICT: Record<string, string> = {
+  "Retail": "Sayarwa ɗaya-ɗaya",
+  "makers": "masu kera",
   "Yes": "Eh",
   "Not now": "Ba yanzu ba",
   "Pick your language and the whole site follows.": "Zaɓi yarenka kuma duk shafin zai bi shi.",
