@@ -106,3 +106,49 @@ html body .se-et2 i { bottom: 0 !important; height: 3px !important; border-radiu
 footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0 43%, rgba(247,192,50,.10) 45.5%, rgba(247,192,50,.45) 48.6%, #FFD24A 49.7%, rgba(255,210,74,.55) 50.6%, rgba(247,192,50,.12) 52.5%, transparent 55% 100%) !important; background-size: 200% 100% !important; background-repeat: no-repeat !important; -webkit-background-clip: text !important; background-clip: text !important; filter: drop-shadow(0 0 10px rgba(247,192,50,.55)); animation: ftGlint4 9s cubic-bezier(.5,0,.4,1) infinite !important; }
 @keyframes ftGlint4 { 0%, 12% { background-position: 122% 0; } 72%, 100% { background-position: -22% 0; } }
 @media (prefers-reduced-motion: reduce) { footer .ft-mark::after { animation: none !important; opacity: 0; } }
+
+/* Home end-of-doc p.16 (Worldwide): "the carton being packed is cartoonish, not realistic". Same animation hooks, a real-looking box:
+   corrugated front face with flutes and a lit top edge, a darker right side face for depth, rolled flaps with a bevel, matte tape with a sheen,
+   soft contact shadow on the floor. */
+.nwp .pk-all::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 210px; height: 22px; margin-left: -105px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.65), rgba(0,0,0,0)); z-index: 0; }
+.nwp .pk-ctn { width: 150px; height: 84px; margin-left: -85px; border-radius: 2px; background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.07) 18%, rgba(255,255,255,0) 60%, rgba(0,0,0,.16)), linear-gradient(180deg, #DDB57F 0%, #CB9E62 40%, #B98B50 78%, #A67A44 100%); box-shadow: inset 0 1px 0 rgba(255,238,205,.7), inset 0 -12px 16px rgba(80,46,12,.38), inset 0 0 0 1px rgba(95,58,22,.45), 0 3px 5px rgba(0,0,0,.45); }
+.nwp .pk-ctn::before { opacity: .55; background: repeating-linear-gradient(90deg, rgba(95,58,22,.28) 0 1px, rgba(255,235,200,.12) 1px 3px, transparent 3px 6px); }
+.nwp .pk-ctn::after { content: ''; position: absolute; left: 100%; top: 0; width: 22px; height: 100%; transform-origin: left top; transform: skewY(-26deg); background: linear-gradient(90deg, #946A3A, #7B5630); box-shadow: inset 0 0 0 1px rgba(60,35,10,.4); }
+.nwp .pk-flap { top: -26px; height: 26px; background: linear-gradient(0deg, #C99C60, #E3BE8A 70%, #EFD0A0); box-shadow: inset 0 -2px 3px rgba(90,55,20,.35); }
+.nwp .pk-tape { height: 14px; top: -2px; background: linear-gradient(180deg, #FFD24A 0%, #F7C032 55%, #D9A21C 100%); box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+.nwp .pk-sweep { background: linear-gradient(100deg, rgba(255,210,74,0), rgba(255,226,140,.55), rgba(255,210,74,0)); }
+.nwp .pk-lbl { background: linear-gradient(180deg, #FAF8F2, #EDE9DF); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 5px rgba(0,0,0,.4); }
+
+/* Home end-of-doc p.16 (Sam Charge steps, "like the steps in Stock up"): each step is a grey graphite bulb that LIGHTS UP into yellow in turn (1, 2, 3),
+   with the wire between them filling with light, and then all three switch off and start over. No ring. */
+@keyframes cxB1 { 0%, 4% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 8%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
+@keyframes cxB2 { 0%, 22% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 26%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
+@keyframes cxB3 { 0%, 40% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 44%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
+@keyframes cxWire { 0%, 8% { transform: scaleX(0); } 52%, 82% { transform: scaleX(1); } 92%, 100% { transform: scaleX(0); } }
+#circuit .cx-steps li > i { background: #34363A !important; color: #8C9096 !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5) !important; }
+#circuit .cx-steps li:nth-child(1) > i { animation: cxB1 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(2) > i { animation: cxB2 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(3) > i { animation: cxB3 6s .3s infinite both !important; }
+#circuit .cx-steps::before { background: rgba(255,255,255,.14) !important; }
+#circuit .cx-steps::after { content: ''; position: absolute; left: 14px; right: 14px; top: 13px; height: 2px; transform-origin: left; background: linear-gradient(90deg, #F7C032, #FFD24A); box-shadow: 0 0 10px rgba(247,192,50,.85); animation: cxWire 6s .3s infinite both; }
+html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
+@media (prefers-reduced-motion: reduce) { #circuit .cx-steps li > i, #circuit .cx-steps::after { animation: none !important; } #circuit .cx-steps li > i { background: #F7C032 !important; color: #26282B !important; } }
+
+/* Home end-of-doc p.25 (achievements): "the achievement pop-ups are messy and the design is not heavy and wow". Same white system card, but the token is bigger
+   and lands with a tier-coloured burst, a light sweep runs across the card, the type is larger and the layout is one tidy row. */
+.mdt3 { overflow: hidden !important; padding: 10px 24px 12px 10px !important; gap: 16px !important; }
+.mdt3-tok { position: relative; display: grid; place-items: center; width: 58px; height: 58px; flex: none; }
+.mdt3-tok > * { transform: scale(1.38); filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+.mdt3-tok::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.6), rgba(247,192,50,0)); animation: mdt3Burst 1.25s .2s ease-out both; pointer-events: none; }
+.mdt3.t-bronze .mdt3-tok::before { background: radial-gradient(closest-side, rgba(205,127,50,.65), rgba(205,127,50,0)); }
+.mdt3.t-silver .mdt3-tok::before { background: radial-gradient(closest-side, rgba(176,190,208,.7), rgba(176,190,208,0)); }
+.mdt3.t-platinum .mdt3-tok::before { background: radial-gradient(closest-side, rgba(140,215,255,.65), rgba(140,215,255,0)); }
+@keyframes mdt3Burst { 0% { transform: scale(.2); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.mdt3::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 38%, rgba(247,192,50,.3) 50%, transparent 62%); transform: translateX(-120%); animation: mdt3Sweep 1.3s .5s ease-out both; }
+@keyframes mdt3Sweep { to { transform: translateX(120%); } }
+.mdt3-tx { gap: 4px !important; }
+.mdt3-tx small { font-size: 10.5px !important; }
+.mdt3-tx b { font-size: 18px !important; }
+.mdt3-lv b { font-size: 13px !important; }
+.mdt3-lv .bar { height: 5px !important; }
+@media (prefers-reduced-motion: reduce) { .mdt3-tok::before, .mdt3::after { animation: none; opacity: 0; } }
