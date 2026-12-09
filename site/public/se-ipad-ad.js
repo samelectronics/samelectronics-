@@ -282,13 +282,14 @@
     // 5 · grades: all ten of the Shop's own grade tags, two columns, rising in a wave with a light that walks down them
     S.push({ id: 'grades', d: 6.0, f: (l, t) => {
       field('g', t, 61, 1); const cx = W / 2; mono(UP(T('Grades')), cx, 15 * u, Y, { size: 3 * u }); txt(T('Every grade.'), fitSize(T('Every grade.'), 8 * u, 86 * u, 800), '#FFFFFF', cx, 23 * u, { w: 800 });
-      const cw = 41 * u, ch = 11.5 * u, gx = 3.4 * u, gy = 3.6 * u, x0 = cx - cw - gx / 2, y0 = 36 * u, cur = Math.floor(K(l, 2.6, 3.2) * ALLG.length * 0.999);
+      const cw = 41 * u, ch = 11.5 * u, gx = 3.4 * u, gy = 3.6 * u, x0 = cx - cw - gx / 2, y0 = 36 * u, cur = Math.floor(Math.max(0, l - 1.6) / 0.34) % ALLG.length;
       ALLG.forEach(([c, n], i) => {
         const col = i % 2, row = Math.floor(i / 2), k0 = 0.35 + i * 0.16, e = back(K(l, k0, 0.6)); if (e <= 0) return;
-        const co = gradeCol(c), X = x0 + col * (cw + gx), Yy = y0 + row * (ch + gy) + (1 - eo5(K(l, k0, 0.6))) * 6 * u, act = cl(K(l, k0, 0.3)), on = i === cur && l > 2.6 && l < 5.8;
+        const co = gradeCol(c), X = x0 + col * (cw + gx), Yy = y0 + row * (ch + gy) + (1 - eo5(K(l, k0, 0.6))) * 6 * u + (l > 1.6 ? Math.sin(l * 2.6 + i * 0.9) * 0.7 * u * cl((l - 1.6) / 0.6) : 0), act = cl(K(l, k0, 0.3)), on = i === cur && l > 1.6 && l < 5.8;
         x.save(); x.globalAlpha = act; x.translate(X + cw / 2, Yy + ch / 2); x.scale(0.9 + 0.1 * Math.min(1.08, e) + (on ? 0.04 : 0), 0.9 + 0.1 * Math.min(1.08, e) + (on ? 0.04 : 0)); x.translate(-(X + cw / 2), -(Yy + ch / 2));
         if (on) glow(X + cw / 2, Yy + ch / 2, 30 * u, co.c.length === 7 ? hx(co.c) : '247,192,50', 0.35);
         const g = x.createLinearGradient(X, Yy, X + cw, Yy + ch); g.addColorStop(0, co.d); g.addColorStop(0.7, co.c); x.fillStyle = g; rr(X, Yy, cw, ch, ch * 0.28); x.fill();
+        if (l > 1.6) { const sw = ((l * 0.55 + i * 0.13) % 1.6) - 0.3; x.save(); rr(X, Yy, cw, ch, ch * 0.28); x.clip(); const sg = x.createLinearGradient(X + sw * cw - 8 * u, 0, X + sw * cw + 8 * u, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sg; x.fillRect(X, Yy, cw, ch); x.restore(); }
         x.fillStyle = co.i; x.save(); x.translate(X + 5.5 * u, Yy + ch / 2); x.rotate(0.785); x.fillRect(-1 * u, -1 * u, 2 * u, 2 * u); x.restore();
         txt(UP(T(n)), fitSize(UP(T(n)), 4.4 * u, cw - 12 * u, 800), co.i, X + 9.6 * u, Yy + ch / 2 + 0.15 * u, { al: 'left', w: 800 });
         x.restore();
