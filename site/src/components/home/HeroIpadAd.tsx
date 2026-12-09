@@ -30,7 +30,7 @@ export default function HeroIpadAd() {
   return (
     <div className={'hia3 hia5' + (show ? ' ctl-on' : '')} ref={root} onPointerDown={(e) => { if (e.pointerType !== 'mouse') poke(); }}>
       <canvas ref={cv} aria-hidden="true" />
-      <div className="h5-ctl" role="group" aria-label="Video">
+      <div className="h5-ctl" role="group" aria-label={L("Video")}>
         <button type="button" data-sound="tap" aria-label={L(paused ? 'Play' : 'Pause')} onClick={() => flip(!hold.current)} onFocus={poke}>
           {paused ? <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg> : <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.4z" fill="currentColor" /></svg>}
         </button>

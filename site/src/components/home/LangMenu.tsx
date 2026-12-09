@@ -37,7 +37,7 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
   const pick = (l: Lang) => { setOpen(false); if (l !== cur && window.seI18n) window.seI18n.set(l); };
   return (
     <span ref={box} className={'se-lm' + (up ? ' up' : '') + (dark ? ' dark' : '') + (open ? ' open' : '')} data-no-i18n="">
-      <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label="Language" onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
+      <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label={tr("Language")} onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
         <LangGlobe />
         <b lang={cur}>{CODE[cur]}</b>
         <svg className="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -53,7 +53,7 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
             <button type="button" role="tab" aria-selected={tab === 'set'} className={tab === 'set' ? 'on' : ''} onClick={() => setTab('set')}>{tr('Settings')}</button>
           </span>
           {tab === 'lang' ? (
-            <span className="se-qs-langs" role="listbox" aria-label="Language">
+            <span className="se-qs-langs" role="listbox" aria-label={tr("Language")}>
               {ranked.map((l) => (
                 <button key={l.id} type="button" role="option" aria-selected={l.id === cur} className={l.id === cur ? 'on' : ''} lang={l.id} onClick={() => pick(l.id)}>
                   <b dir="auto">{l.name}</b>
