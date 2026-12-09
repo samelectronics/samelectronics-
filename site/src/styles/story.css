@@ -22,7 +22,7 @@
 .st-rail { position: relative; height: 24px; }
 .st-rail::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 2px; border-radius: 1px; background: rgba(26, 27, 29, .1); }
 .st-line { position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 2px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #F7C032, #F7C032); box-shadow: 0 0 10px rgba(247, 192, 50, .55); }
-.st-tip { position: absolute; left: -60px; top: 7px; width: 60px; height: 10px; border-radius: 5px; opacity: 0; background: linear-gradient(90deg, rgba(247, 192, 50, 0), #FFF4D1 80%, #fff); box-shadow: 0 0 16px 4px rgba(247, 192, 50, .6); }
+.st-tip { position: absolute; left: -60px; top: 7px; width: 60px; height: 10px; border-radius: 5px; opacity: 0; background: linear-gradient(90deg, rgba(247, 192, 50, 0), #FFD24A 80%, #fff); box-shadow: 0 0 16px 4px rgba(247, 192, 50, .6); }
 .st-node { position: absolute; top: 3px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px rgba(26, 27, 29, .2), 0 2px 4px rgba(0, 0, 0, .08); transition: background .3s, box-shadow .3s, transform .3s; }
 .st-node.on { background: #F7C032; box-shadow: inset 0 0 0 2px #26282B, 0 0 0 5px rgba(247, 192, 50, .25); transform: scale(1.12); }
 .st-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
@@ -127,7 +127,7 @@
 .st-line { background-image: linear-gradient(90deg, #F7C032 0%, #F7C032 30%, #FFE9A6 45%, #FFFFFF 50%, #FFE9A6 55%, #F7C032 70%, #F7C032 100%) !important; background-size: 320px 4px !important; animation: stShine 1.6s linear infinite; box-shadow: 0 0 12px rgba(247, 192, 50, .75), 0 0 3px rgba(255, 220, 120, 1) !important; }
 @keyframes stShine { from { background-position: 0 0; } to { background-position: 320px 0; } }
 .st-node { background: #E6E8EB !important; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12), 0 1px 0 #fff !important; }
-.st-node.on { background: radial-gradient(circle at 40% 35%, #FFF4D1 0%, #F7C032 45%, #F7C032 100%) !important; box-shadow: 0 0 0 4px rgba(247, 192, 50, .22), 0 0 14px 2px rgba(247, 192, 50, .7) !important; animation: stLed 2.4s ease-in-out infinite; }
+.st-node.on { background: radial-gradient(circle at 40% 35%, #FFD24A 0%, #F7C032 45%, #F7C032 100%) !important; box-shadow: 0 0 0 4px rgba(247, 192, 50, .22), 0 0 14px 2px rgba(247, 192, 50, .7) !important; animation: stLed 2.4s ease-in-out infinite; }
 @keyframes stLed { 0%, 100% { box-shadow: 0 0 0 4px rgba(247, 192, 50, .22), 0 0 14px 2px rgba(247, 192, 50, .7); } 50% { box-shadow: 0 0 0 6px rgba(247, 192, 50, .14), 0 0 22px 4px rgba(247, 192, 50, .85); } }
 @media (prefers-reduced-motion: reduce) { .st-line, .st-node.on { animation: none; } }
 .st-bc { transition: opacity .45s, transform .6s cubic-bezier(.16, 1, .3, 1) !important; } .st-br.in .st-bc + .st-bc { transition-delay: .08s !important; }
@@ -165,7 +165,7 @@ section.st .st-pin-wrap, section.st .st-pin-wrap > *, section.st .st-pin, sectio
 section.st .st-rail::before { height: 6px !important; top: 9px !important; border-radius: 3px !important; background: repeating-linear-gradient(90deg, rgba(38,40,43,.3) 0 22px, rgba(38,40,43,.16) 22px 26px) !important; box-shadow: inset 0 1px 0 rgba(0,0,0,.08), 0 1px 0 rgba(255,255,255,.35) !important; }
 section.st .st-line { top: 9px !important; height: 6px !important; border-radius: 3px !important; background-color: #26282B !important; background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) 38%, rgba(255,244,209,.95) 50%, rgba(255,255,255,0) 62%, rgba(255,255,255,0) 100%), linear-gradient(180deg, transparent 2px, #F7C032 2px, #F7C032 3.5px, transparent 3.5px) !important; background-size: 280px 6px, 100% 6px !important; background-repeat: repeat-x, no-repeat !important; animation: stTrace 1.8s linear infinite !important; box-shadow: 0 0 0 1px rgba(38,40,43,.25), 0 0 16px rgba(255,255,255,.55), 0 4px 10px -4px rgba(38,40,43,.5) !important; }
 @keyframes stTrace { from { background-position: -280px 0, 0 0; } to { background-position: 0 0, 0 0; } }
-section.st .st-tip { top: 6px !important; height: 12px !important; background: radial-gradient(closest-side, #fff, #FFF4D1 45%, rgba(255,244,209,0)) !important; box-shadow: 0 0 18px 6px rgba(255,255,255,.75), 0 0 34px 10px rgba(247,192,50,.5) !important; }
+section.st .st-tip { top: 6px !important; height: 12px !important; background: radial-gradient(closest-side, #FFE27A, #FFD24A 45%, rgba(255,210,74,0)) !important; box-shadow: 0 0 18px 6px rgba(255,255,255,.75), 0 0 34px 10px rgba(247,192,50,.5) !important; }
 @media (prefers-reduced-motion: reduce) { section.st .st-line { animation: none !important; } }
 
 /* R10 · branch cards (owner: graphite, premium, matching): graphite card, yellow accents, brand-coloured chat buttons */

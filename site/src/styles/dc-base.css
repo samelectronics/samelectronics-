@@ -315,7 +315,7 @@ body {
 @media (max-width: 1100px) { .wwo-boxes { grid-template-columns: 1fr; max-width: 560px; } }
 
 /* Issue 4 · a surge: one streak of current brightens for 400ms (src/components/perf/CircuitSurge.tsx) */
-.se-surge { stroke: #FFF4D1 !important; filter: drop-shadow(0 0 5px #F7C032) drop-shadow(0 0 12px rgba(247, 192, 50, .95)); }
+.se-surge { stroke: #FFD24A !important; filter: drop-shadow(0 0 5px #F7C032) drop-shadow(0 0 12px rgba(247, 192, 50, .95)); }
 
 /* 14 Oct · H-G2: a section that fully left the view restarts its CSS animations when it comes back (SectionFX). */
 [data-se-rp] *, [data-se-rp] *::before, [data-se-rp] *::after { animation: none !important; }
@@ -786,9 +786,9 @@ h2[data-se-rise][data-se-on] { animation-name: seSecTitle; animation-duration: .
 @media (prefers-reduced-motion: reduce) { .se-tex-dark .led { animation: none; } }
 /* R8 · the progress line glows again and ends in a circuit pad: a soft moving light runs along the filled part, and the
    head is a small ringed pad with a yellow core (the "Urgent 2" flat line is lifted) */
-[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 0%, #F7C032 35%, #FFF1C2 47%, #F7C032 60%, #F7C032 100%) !important; background-size: 200px 2px !important; animation: seFlowBg 1.6s linear infinite !important; box-shadow: 0 0 8px rgba(247, 192, 50, .75), 0 0 2px rgba(247, 192, 50, .9) !important; }
+[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 0%, #F7C032 35%, #FFD24A 47%, #F7C032 60%, #F7C032 100%) !important; background-size: 200px 2px !important; animation: seFlowBg 1.6s linear infinite !important; box-shadow: 0 0 8px rgba(247, 192, 50, .75), 0 0 2px rgba(247, 192, 50, .9) !important; }
 [data-prog='dot'] { display: block !important; top: -4px !important; width: 10px !important; height: 10px !important; margin-inline-start: -5px !important; box-sizing: border-box; background: #26282B !important; border: 2px solid #F7C032; box-shadow: 0 0 10px 2px rgba(247, 192, 50, .65), inset 0 0 0 2px #F7C032 !important; }
-html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F7C032 0%, #F7C032 35%, #FFF1C2 47%, #F7C032 60%, #F7C032 100%) !important; }
+html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F7C032 0%, #F7C032 35%, #FFD24A 47%, #F7C032 60%, #F7C032 100%) !important; }
 /* R8 · Samsoom's chat menu (src/components/home/sections/SamsoomChat.tsx History) */
 .sc-menu-btn { display: grid; place-items: center; width: 38px; height: 36px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: #fff; cursor: pointer; }
 .sc-menu-btn[aria-expanded='true'] { background: #F7C032; border-color: #F7C032; color: #26282B; }

@@ -73,3 +73,6 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b{font-size:15px}
 .sn2 .sn2-sb svg{width:18px;height:18px}
 html[data-theme="dark"] .sn2 .sn2-sb{box-shadow:0 0 0 3px #2B2D31,0 6px 12px -4px rgba(0,0,0,.6)}
 .sn2 .sn2-wi{display:none}
+
+/* universal rule (end-of-home p.12): yellow energy is a smooth yellow with a real glow and shine, never a white light */
+[data-prog='bar'], html[dir='rtl'] [data-prog='bar'] { box-shadow: 0 0 6px rgba(247,192,50,.85), 0 0 16px rgba(247,192,50,.45) !important; }

@@ -97,7 +97,7 @@ function render(v: Vals) {
             {'\n      '}
             <path
               d="M22 0 V300 L38 340 V700 L22 740 V1000"
-              stroke="#FFF4D1"
+              stroke="#FFD24A"
               strokeWidth="1.5"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
