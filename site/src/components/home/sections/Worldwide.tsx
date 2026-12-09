@@ -37,6 +37,7 @@ export default function Worldwide({ v }: { v: Vals }) {
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
                 letterSpacing: '.18em',
+                fontWeight: 700,
                 color: '#F7C032',
               }}
             >

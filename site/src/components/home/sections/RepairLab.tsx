@@ -29,6 +29,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
                 letterSpacing: '.18em',
+                fontWeight: 700,
                 color: '#F7C032',
               }}
             >

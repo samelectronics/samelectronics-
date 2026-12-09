@@ -68,6 +68,8 @@ class Component extends DCLogic {
   //       11 reassembled · 12 final call (automatic from 11)
   FS = [0.15, 0.185, 0.262, 0.32, 0.375, 0.43, 0.485, 0.54, 0.595, 0.65, 0.668, 0.85, 1];
   yFor(i) { const pin = this.pin(); if (!pin) return window.scrollY; const top = window.scrollY + pin.parentElement.getBoundingClientRect().top; return Math.round(top + Math.min(i, this.S.length - 1) * this.SH() * ((this.S.length - 1) / (this.FS.length - 1))); }
+  /* owner (end of home, p.10): "I took a screenshot and when I was done it had me in the final call already: it should have frozen and waited". Automatic steps wait while the window is not focused (screenshot tools, other windows) and carry on only when the visitor is back. */
+  autoWait(fn, ms) { const run = () => { if (typeof document !== 'undefined' && (document.hidden || !document.hasFocus())) { this.autoT = setTimeout(run, 250); return; } fn(); }; return setTimeout(run, ms); }
   goTo(i, ms) {
     const F = this.FS, last = F.length - 1; i = Math.max(0, Math.min(last, i)); this.idx = i; this.td.faceBack = i === 0;
     const dur = ms || 900; this.tween(F[i], dur);
@@ -116,10 +118,10 @@ class Component extends DCLogic {
     const F = this.FS, last = F.length - 1, cur = this.idx || 0, nx = cur + dir; if (nx < 0 || nx > last) return false;
     const now = performance.now(), k = (this.q && this.q.length) ? 0.42 : 1; // owner (28 Oct): queued steps play quicker
     const goTo0 = this.goTo.bind(this), goTo = (i, ms) => goTo0(i, Math.round(ms * k));
-    if (cur === 0 && nx === 1) { this.busyUntil = now + Math.round(2300 * k); this.tossStart(false); goTo(1, 1100); clearTimeout(this.autoT); this.autoT = setTimeout(() => { if (this.idx === 1 && this.mode === 'film') goTo0(2, 900); }, Math.round(1250 * k)); return true; } // owner (16 Nov): one scroll opens the phone AND shows the first part (the screen), no empty stop in between
-    if (cur === 2 && nx === 1) { this.busyUntil = now + Math.round(2900 * k); goTo(1, 650); clearTimeout(this.autoT); this.autoT = setTimeout(() => { if (this.idx === 1 && this.mode === 'film') { this.tossRev(); goTo0(0, 1300); } }, 700); return true; } // and back up in one scroll too
+    if (cur === 0 && nx === 1) { this.busyUntil = now + Math.round(2300 * k); this.tossStart(false); goTo(1, 1100); clearTimeout(this.autoT); this.autoT = this.autoWait(() => { if (this.idx === 1 && this.mode === 'film') goTo0(2, 900); }, Math.round(1250 * k)); return true; } // owner (16 Nov): one scroll opens the phone AND shows the first part (the screen), no empty stop in between
+    if (cur === 2 && nx === 1) { this.busyUntil = now + Math.round(2900 * k); goTo(1, 650); clearTimeout(this.autoT); this.autoT = this.autoWait(() => { if (this.idx === 1 && this.mode === 'film') { this.tossRev(); goTo0(0, 1300); } }, 700); return true; } // and back up in one scroll too
     if (cur === 1 && nx === 0) { this.busyUntil = now + Math.round(2700 * k); this.tossRev(); goTo(0, 1300); return true; } // the phone flips back to show its back
-    if (nx === last - 1 && dir > 0) { this.busyUntil = now + Math.round(2900 * k); goTo(nx, 1200); clearTimeout(this.autoT); this.autoT = setTimeout(() => { if (this.idx === last - 1 && this.mode === 'film') { this.busyUntil = performance.now() + 1500; goTo(last, 1400); } }, 1300); return true; } // step 13, then 14 automatically
+    if (nx === last - 1 && dir > 0) { this.busyUntil = now + Math.round(2900 * k); goTo(nx, 1200); clearTimeout(this.autoT); this.autoT = this.autoWait(() => { if (this.idx === last - 1 && this.mode === 'film') { this.busyUntil = performance.now() + 1500; goTo(last, 1400); } }, 1300); return true; } // step 13, then 14 automatically
     if (cur === last && dir < 0) { this.busyUntil = now + Math.round(1500 * k); goTo(last - 1, 1400); return true; }
     this.busyUntil = now + Math.round(700 * k); goTo(nx, 900); return true; // 14 Oct §07 A: input opens again once the step has visibly landed
   }

@@ -76,3 +76,19 @@ html[data-theme="dark"] .sn2 .sn2-sb{box-shadow:0 0 0 3px #2B2D31,0 6px 12px -4p
 
 /* universal rule (end-of-home p.12): yellow energy is a smooth yellow with a real glow and shine, never a white light */
 [data-prog='bar'], html[dir='rtl'] [data-prog='bar'] { box-shadow: 0 0 6px rgba(247,192,50,.85), 0 0 16px rgba(247,192,50,.45) !important; }
+
+/* Home end-of-doc rule C / story: a mouse glow is never sliced at a section edge. The light is masked to fade to nothing over its own radius
+   at the top and bottom of every section, so it dissolves into the neighbour instead of ending on a flat line. */
+.se-mglow { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 120px, #000 300px, #000 calc(100% - 300px), rgba(0,0,0,.55) calc(100% - 120px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 120px, #000 300px, #000 calc(100% - 300px), rgba(0,0,0,.55) calc(100% - 120px), transparent 100%); }
+@media (max-height: 700px) { .se-mglow { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%, #000 60%, transparent 100%); } }
+
+/* Home end-of-doc, universal: Samsoom in any round frame is never still. A slow float and tiny lean run all the time on top of his blinks
+   and emotes (a held pose, e.g. in the tutorial, used to stand perfectly still). */
+@keyframes samFloat { 0%, 100% { transform: translateY(1.5%) rotate(-1.2deg); } 50% { transform: translateY(-2.2%) rotate(1.2deg); } }
+@keyframes samFloatR { 0%, 100% { transform: translateY(4.5%) rotate(-1.2deg); } 50% { transform: translateY(0.8%) rotate(1.2deg); } }
+.sam-fit { animation: samFloat 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
+.sam-ring > * { animation: samFloatR 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
+@media (prefers-reduced-motion: reduce) { .sam-fit, .sam-ring > * { animation: none; } }
+/* the section's own pointer shine (.se-tex .sh) is clipped by its section the same way: fade the whole texture layer out over the last 340px at each edge
+   (its plates and streaks are only a few percent opaque, so nothing visible changes except that the shine now dissolves instead of ending on a line) */
+.se-tex { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 120px, #000 340px, #000 calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 120px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 120px, #000 340px, #000 calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 120px), transparent 100%); }
