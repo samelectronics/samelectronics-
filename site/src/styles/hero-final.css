@@ -99,3 +99,10 @@ html[data-theme="dark"] .sn2 .sn2-sb{box-shadow:0 0 0 3px #2B2D31,0 6px 12px -4p
 html body .se-et2 { left: 24px !important; right: 24px !important; bottom: 0 !important; height: 3px !important; overflow: visible !important; }
 html body .se-et2::before { bottom: 0 !important; height: 3px !important; border-radius: 3px 3px 0 0 !important; background: rgba(247,192,50,.22) !important; }
 html body .se-et2 i { bottom: 0 !important; height: 3px !important; border-radius: 3px 3px 0 0 !important; box-shadow: 0 -1px 8px rgba(247,192,50,.75) !important; }
+
+/* Home end-of-doc p.23 (footer): "the shine is a cheap blurred light, not a smooth LED shine on the letters of SAM ELECTRONICS; make it cinematic".
+   The glint that runs through the letters (footer .ft-mark::after) is now one saturated-yellow LED sweep (no white core): a thin hot centre, a soft tail
+   behind it, and a faint yellow edge light on the letters while it passes. */
+footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0 43%, rgba(247,192,50,.10) 45.5%, rgba(247,192,50,.45) 48.6%, #FFD24A 49.7%, rgba(255,210,74,.55) 50.6%, rgba(247,192,50,.12) 52.5%, transparent 55% 100%) !important; background-size: 200% 100% !important; background-repeat: no-repeat !important; -webkit-background-clip: text !important; background-clip: text !important; filter: drop-shadow(0 0 10px rgba(247,192,50,.55)); animation: ftGlint4 9s cubic-bezier(.5,0,.4,1) infinite !important; }
+@keyframes ftGlint4 { 0%, 12% { background-position: 122% 0; } 72%, 100% { background-position: -22% 0; } }
+@media (prefers-reduced-motion: reduce) { footer .ft-mark::after { animation: none !important; opacity: 0; } }
