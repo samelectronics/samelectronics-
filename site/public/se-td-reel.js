@@ -200,7 +200,7 @@
     ];
     // R16 · kinetic type: words slam in from alternating sides, one solid, one yellow, one outline, the last on a yellow bar
     function kin(words, l, th, tag) {
-      fill(th); tech(l, th); const n = words.length, W2 = words.map((w3) => T(w3)), sz = Math.min(17 * u, (W * 1.5) / Math.max(4, ...W2.map((w3) => w3.length))), gap = sz * 1.04, y0 = H / 2 - ((n - 1) * gap) / 2 + 2 * u;
+      fill(th); tech(l, th); const n = words.length, W2 = words.map((w3) => T(w3)), sz = fitSz(W2, Math.min(17 * u, (W * 1.5) / Math.max(4, ...W2.map((w3) => w3.length))), W * 0.86 - 5 * u), gap = sz * 1.04, y0 = H / 2 - ((n - 1) * gap) / 2 + 2 * u;
       x.font = '700 ' + 3 * u + 'px ' + F.jb; x.textAlign = 'center'; x.fillStyle = th === 'dark' ? Y : G; x.fillText(T(tag || 'SAM ELECTRONICS'), W / 2, H * 0.1);
       x.save(); x.globalAlpha = 0.07; big(W2[0], sz * 2.7, inkOf(th), W / 2 - ((l * 14 * u) % (W * 0.6)) + W * 0.2, H * 0.5, 'center', true); x.restore();
       W2.forEach((w3, i) => { const st = i * 0.16, k = eo5(K(l, st, 0.22)); if (k <= 0) return; const dir = i % 2 ? 1 : -1, last = i === n - 1; x.save(); x.translate(W / 2 + dir * (1 - k) * W * 1.1, y0 + i * gap);
@@ -279,9 +279,10 @@
         const hg = x.createLinearGradient(x0 + len * 0.2, 0, x0 + len * 0.8, 0); hg.addColorStop(0, 'rgba(' + hot + ',0)'); hg.addColorStop(0.5, 'rgba(' + hot + ',' + (lightBg ? 0.3 : 0.85) + ')'); hg.addColorStop(1, 'rgba(' + hot + ',0)');
         x.shadowBlur = (lightBg ? 3 : 8) * u * 0.5; x.fillStyle = hg; x.fillRect(x0 + len * 0.2, off - 0.14 * u, len * 0.6, 0.28 * u); }
       x.shadowBlur = 0; x.restore(); };
+    const fitSz = (strs, size, maxW, wt) => { x.font = (wt || 800) + ' ' + size + 'px ' + F.sg; let w = 0; strs.forEach((t3) => { w = Math.max(w, x.measureText(t3).width); }); return w > maxW ? size * maxW / w : size; };
     const big = (str, size, col, X, Yy, al = 'center', stroke = false) => { x.font = '800 ' + size + 'px ' + F.sg; x.textAlign = al; x.textBaseline = 'middle'; if (stroke) { x.lineWidth = 0.45 * u; x.strokeStyle = col; x.strokeText(str, X, Yy); } else { x.fillStyle = col; x.fillText(str, X, Yy); } x.textBaseline = 'alphabetic'; };
     function slam(word, l, th, mode) {
-      fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = Math.min(30 * u, (W * 1.28) / Math.max(3, w2.length));
+      fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = fitSz([w2], Math.min(30 * u, (W * 1.28) / Math.max(3, w2.length)), W * 0.9);
       const [sx, sy] = shake(l - 0.1, 2.2); x.save(); x.translate(W / 2 + sx, H / 2 + sy);
       if (mode === 'zoom') { const s2 = lerp(5, 1, eo5(K(l, 0, 0.22))); x.scale(s2, s2); }
       if (mode === 'side') { x.translate(lerp(-W * 1.2, 0, back(K(l, 0, 0.26))), 0); }
@@ -316,7 +317,7 @@
       // label slams in from the top, the counter rolls at the bottom
       // R11 (owner: "the titles coming in look cheap, bland and too far up"): a small numbered kicker, then the name SLAMS in
       // big (scale 1.7 → 1 with a micro shake) just above the part, a lit rule drawing itself under it
-      const lk0 = K(l, 0.22, 0.26), lk = eo5(lk0), yL = H * 0.255, fsL = Math.min(15 * u, (W * 1.75) / Math.max(4, T(label).length));
+      const lk0 = K(l, 0.22, 0.26), lk = eo5(lk0), yL = H * 0.255, fsL = fitSz([T(label)], Math.min(15 * u, (W * 1.75) / Math.max(4, T(label).length)), W * 0.88);
       if (lk0 > 0) { const kk = eo(K(l, 0.16, 0.25)); x.save(); x.globalAlpha = kk; x.font = '700 ' + 3.2 * u + 'px ' + F.jb; x.fillStyle = acc; x.textAlign = 'center'; x.fillText(String(['SCREENS', 'BATTERIES', 'CAMERAS', 'BACK COVERS', 'FLEX & SMALL'].indexOf(label) + 1).padStart(2, '0') + ' / 05', W / 2, yL - fsL * 0.78); x.restore();
         const sh = lk0 < 1 ? 0 : (K(l, 0.48, 0.12) < 1 ? (Math.random() * 2 - 1) * 0.5 * u : 0);
         x.save(); x.globalAlpha = cl(lk0 * 3); x.translate(W / 2 + sh, yL); x.scale(lerp(1.7, 1, lk), lerp(1.7, 1, lk)); x.shadowColor = th === 'dark' ? 'rgba(247,192,50,.45)' : 'rgba(0,0,0,.22)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 0.5 * u; big(T(label), fsL, ink, 0, 0); x.restore();
