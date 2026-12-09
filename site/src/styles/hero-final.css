@@ -72,3 +72,10 @@ html[dir="rtl"] .hb-tk .tk-bar u{transform-origin:right}
 @media(max-width:700px){html body a.scp-5861bbd1 span.se-hb-info.hb-tk{width:auto!important;min-width:0!important;height:32px!important}html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:32px}.hb-tk .tk-gtrack{width:150px}html body .hb-tk .tk-logos2{display:inline-block!important;width:84px!important}}
 @media(prefers-reduced-motion:reduce){.hb-tk .tk-gtrack em,.hb-tk .tk-gr em,.hb-tk .tk-bar u,.hb-tk .tk-live,.hb-tk .run{animation:none!important}}
 html[dir="rtl"] .hb-tk .tk-logos2 .run,html[dir="rtl"] .hb-tk .tk-gtrack .run{left:auto!important;right:0!important;animation-name:tkRunR!important}
+
+/* item 51: one shared badge at the bottom-right of Samsoom's frame on every system notice */
+.sn2 .sn2-sb{position:absolute;left:calc(50% + 26px);top:20px;width:34px;height:34px;margin:0;display:grid;place-items:center;border-radius:50%;background:#26282B;color:#F7C032;box-shadow:0 0 0 3px #fff,0 6px 12px -4px rgba(0,0,0,.5);z-index:2;font-style:normal}
+.sn2 .sn2-sb.t-stop{color:#FF8A80}.sn2 .sn2-sb.t-ok{color:#4ADE80}
+.sn2 .sn2-sb svg{width:18px;height:18px}
+html[data-theme="dark"] .sn2 .sn2-sb{box-shadow:0 0 0 3px #2B2D31,0 6px 12px -4px rgba(0,0,0,.6)}
+.sn2 .sn2-wi{display:none}
