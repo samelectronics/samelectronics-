@@ -77,6 +77,12 @@ function MapMadrid() {
       <text x="314" y="216" textAnchor="middle" className="st-map-l y">PLAZA MAYOR</text>
       <circle cx="314" cy="150" r="74" className="st-area" />
       <circle cx="314" cy="150" r="74" className="st-area-ring" />
+      <g transform="translate(314 150)">
+        <circle r="10" className="st-pulse" />
+        <circle r="10" className="st-pulse b" />
+        <path d="M0 0 C -4 -10 -14 -16 -14 -27 a14 14 0 0 1 28 0 C 14 -16 4 -10 0 0 Z" fill="#F7C032" stroke="#26282B" strokeWidth="1.5" />
+        <circle cy="-27" r="5" fill="#26282B" />
+      </g>
     </svg>
   );
 }

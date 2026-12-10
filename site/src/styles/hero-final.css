@@ -384,3 +384,12 @@ html body .hero-stock-light { width: 8px; height: 8px; border-radius: 50%; --c: 
 
 /* ── Item 19: no seam between Customers and the graphite finale: Customers settles into the finale's own graphite ── */
 html body #reviews { box-shadow: inset 0 -170px 120px -80px #232528 !important; }
+
+/* ── Item 16: yellow stays bright and consistent. The grain/scan-line overlays used on graphite were also darkening the
+   brand yellow (rendered ~4% below #F7C032); on yellow they are now nearly off and the sheen is a clean white light. ── */
+html body .se-tex-yel .gr { opacity: .1 !important; mix-blend-mode: soft-light; }
+html body .se-tex-yel .pl { opacity: .5; }
+html body .se-tex-yel .lt { background: radial-gradient(60% 520px at 50% 0, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 100%), radial-gradient(40% 380px at 85% 55%, rgba(255, 250, 235, .3), rgba(255, 250, 235, 0) 100%) !important; }
+
+/* Item 19: the light Request Console settles into the graphite Customers section instead of ending on a line */
+html body #visit { box-shadow: inset 0 -190px 120px -110px rgba(46, 48, 51, .55) !important; }

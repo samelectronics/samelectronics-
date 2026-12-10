@@ -149,7 +149,12 @@ export default function SectionLife() {
     // the sections arrive late (the home page renders in the browser): keep checking for the first 30s; already-done
     // sections are skipped, so each pass is cheap
     let n = 0; t1 = window.setInterval(() => { run(); if (++n > 15) clearInterval(t1); }, 2000); t2 = window.setTimeout(run, 600);
-    return () => { clearInterval(t1); clearTimeout(t2); io && io.disconnect(); eio && eio.disconnect(); pio && pio.disconnect(); window.removeEventListener('pointermove', mv); cancelAnimationFrame(rq); };
+    // Item 20: an entrance must never leave content hidden. If the observer is late (rapid scroll, a jump, a return visit),
+    // anything on screen or already scrolled past is shown shortly after scrolling pauses, and a slow backstop repeats it.
+    const reveal = () => { const vh = window.innerHeight; document.querySelectorAll('[data-se-rise]:not([data-se-on])').forEach((el) => { const r = (el as HTMLElement).getBoundingClientRect(); if (r.bottom < vh * 0.98 && r.height > 0 || (r.top < vh * 0.9 && r.bottom > 0)) { el.setAttribute('data-se-on', ''); eio && eio.unobserve(el); } }); };
+    let st = 0; const onScroll = () => { clearTimeout(st); st = window.setTimeout(reveal, 160); };
+    window.addEventListener('scroll', onScroll, { passive: true }); const t3 = window.setInterval(reveal, 1200); window.addEventListener('pageshow', reveal);
+    return () => { clearInterval(t1); clearTimeout(t2); clearInterval(t3); clearTimeout(st); window.removeEventListener('scroll', onScroll); window.removeEventListener('pageshow', reveal); io && io.disconnect(); eio && eio.disconnect(); pio && pio.disconnect(); window.removeEventListener('pointermove', mv); cancelAnimationFrame(rq); };
   }, []);
   return null;
 }

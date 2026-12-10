@@ -241,3 +241,8 @@ section.st .st-bc .st-open { z-index: 3; }
 .st-pin-wrap { height: 250vh !important; } /* R15: shorter, free scrolling story */
 #story .st-vis, .st-stats .st-vis { display: none !important; } /* R15 (owner: "remove their ugly icons; clean like the wholesale numbers") */
 #story > .se-gut { z-index: 3 !important; pointer-events: none; } /* R15: the side circuits run past as you travel through the timeline (they were hidden under the pinned panel) */
+
+/* Item 16: every map card (four Dubai eras + Madrid) uses the same framing, and the map fades gradually into the caption */
+.st-ph-map { -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0,0,0,.78) 52%, rgba(0,0,0,.4) 74%, rgba(0,0,0,.1) 90%, transparent); mask-image: linear-gradient(180deg, #000 30%, rgba(0,0,0,.78) 52%, rgba(0,0,0,.4) 74%, rgba(0,0,0,.1) 90%, transparent); }
+.st-ph-map.m4 svg { left: -60%; top: -45%; width: 200%; height: 200%; }
+.st-ph-map.m4 .st-area, .st-ph-map.m4 .st-area-ring { opacity: .8; }
