@@ -363,3 +363,24 @@ html body #finale.fz5 .fz4-pro em { position: static !important; order: -1; font
 html body #finale.fz5 .fz4-pro b { font: 700 26px/1.1 'Space Grotesk', sans-serif !important; align-self: auto !important; }
 html body #finale.fz5 .fz4-pro small { font: 400 14px/1.55 Inter, sans-serif !important; color: #C3C6CA !important; align-self: auto !important; }
 @media (max-width: 800px) { html body #finale.fz5 .fz4-pro > span { border-inline-start: 0 !important; border-top: 1px solid rgba(255,255,255,.1); padding: 16px 4px !important; } html body #finale.fz5 .fz4-pro > span:first-child { border-top: 0; } }
+
+/* ── Item 19/20: the finale arrives sooner. Logo first, spotlights right behind it, copy never waits more than ~1.7 s ── */
+html body #finale.fz5.fz-on .fz5-logo { animation: fz5Rise 1s .25s cubic-bezier(.2,1.3,.35,1) forwards, fz5Live 1s .4s steps(1, end) forwards !important; }
+html body #finale.fz5.fz-on .fz5-logo img { animation: fzPower .8s ease-out .9s both !important; }
+html body #finale.fz5.fz-on .fz4-flash { animation: fzFlash .7s ease-out .95s both !important; }
+html body #finale.fz5.fz-on .fz6-spot { animation: fzSpotOn .5s ease-out 1s both !important; }
+html body #finale.fz5.fz-on .fz6-spot::before { animation: fzSwingL 1.6s cubic-bezier(.3,1.2,.4,1) 1s both, fzBreathe 6s ease-in-out 2.8s infinite !important; }
+html body #finale.fz5.fz-on .fz6-spot::after { animation: fzSwingR 1.6s cubic-bezier(.3,1.2,.4,1) 1s both, fzBreathe 6s ease-in-out 3.2s infinite !important; }
+html body .fz5 .fz4-h span span { transition-delay: calc(.8s + var(--i, 0) * .06s) !important; }
+html body .fz5 .fz4-acts { transition-delay: 1.2s !important; }
+html body .fz5.fz-on .fz4-pro { transition-delay: 1.4s !important; }
+
+/* ── Item 7: ONE status light (opening hours, Samsoom, stock). Colour-tinted core with no white centre,
+   a glow that falls off softly, and a hint of depth (lit from above, shaded below). ── */
+html body .se-led, html body .se-led.se-launcher-led, html body .hero-stock-light {
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 84%, #fff 16%) 0, var(--c) 46%, color-mix(in srgb, var(--c) 78%, #17181A) 100%) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 38%, transparent), 0 0 5px 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 14px 4px color-mix(in srgb, var(--c) 24%, transparent), inset 0 -1.2px 1.4px rgba(0, 0, 0, .28), inset 0 1px 1px color-mix(in srgb, var(--c) 40%, #fff 25%) !important; }
+html body .hero-stock-light { width: 8px; height: 8px; border-radius: 50%; --c: #5FD49A; }
+
+/* ── Item 19: no seam between Customers and the graphite finale: Customers settles into the finale's own graphite ── */
+html body #reviews { box-shadow: inset 0 -170px 120px -80px #232528 !important; }
