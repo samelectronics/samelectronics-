@@ -10,6 +10,7 @@ import LogoMark from '@/components/site/LogoMark';
 import React from 'react';
 import { type Vals, cssToObj, cx, s, t } from '@/dc/runtime';
 import SEFMPMenu from '../../dc/SEFMPMenu';
+import NavR2 from './NavR2';
 
 export default function Nav({ v }: { v: Vals }) {
   return (
@@ -229,6 +230,7 @@ export default function Nav({ v }: { v: Vals }) {
         </div>
         {'\n  '}
       </div>
+      <NavR2 links={(Array.isArray(v.navLinks) ? v.navLinks : []).map((l: any) => ({ label: l.label, href: l.href }))} />
       {'\n  '}
       <div style={cssToObj(`position:relative;height:2px;background:${s(v.nav?.track)}`)}>
         {'\n    '}

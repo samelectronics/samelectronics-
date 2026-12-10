@@ -459,3 +459,71 @@ html body .cs-cable .flow:nth-child(7n+7) { animation-duration: 0.81s !important
 :root, html body { --mat-yellow: #F7C032; }
 html body section.st, html body section.st .st-pin, html body section.st .st-pin-wrap { background: radial-gradient(70% 80% at 80% 0%, rgba(255, 238, 180, .5), rgba(255, 238, 180, 0) 60%), #F7C032 !important; }
 html body .sp-sec.y { background: radial-gradient(60% 50% at 50% 0, rgba(255, 250, 230, .4), rgba(255, 250, 230, 0) 70%), #F7C032 !important; }
+
+/* ═══ Phone and iPad header (owner approved option A) ═══
+   Phone: row 1 = logo + SAM ELECTRONICS over QUALITY · WARRANTY · PRICE, Search, Cart, Menu (44px targets);
+   row 2 = Shop · Repair · Wholesale · Contact. Graphite carries into the top safe area. Scrolling down tucks row 2 away,
+   scrolling up (or the small tab) brings it back. The header is fixed, so the page never moves. */
+.se-r2, .se-r2-tab { display: none; }
+@media (max-width: 760px) {
+  html body header { background: #26282B !important; border-bottom: 0 !important; padding-top: env(safe-area-inset-top, 0px) !important; box-shadow: 0 8px 18px -12px rgba(0,0,0,.6); backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html body header .se-nav-row { height: 56px !important; padding: 0 10px 0 14px !important; gap: 8px !important; }
+  html body header .se-nav-row > a:first-child { gap: 9px !important; flex: 1 1 auto !important; min-width: 0 !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 38px !important; height: 38px !important; flex: none; }
+  html body header .se-nav-name { display: flex !important; flex-direction: column !important; gap: 4px !important; min-width: 0 !important; overflow: visible !important; }
+  html body header .se-nav-name > span:first-child { font-size: 13.5px !important; letter-spacing: .07em !important; font-weight: 700 !important; }
+  html body header .se-nav-name > span:last-child { display: block !important; font-size: 7.4px !important; letter-spacing: .15em !important; color: #A7ABB1 !important; white-space: nowrap; overflow: visible !important; text-overflow: clip !important; }
+  html body header .se-nav-right { gap: 8px !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 44px !important; height: 44px !important; min-width: 44px !important; border-radius: 12px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 44px !important; min-width: 44px !important; }
+  /* row 2 */
+  .se-r2 { display: flex !important; height: 42px; border-top: 1px solid rgba(255,255,255,.08); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; transition: height .28s cubic-bezier(.2,.8,.2,1), opacity .2s, border-color .2s; -webkit-overflow-scrolling: touch; }
+  .se-r2::-webkit-scrollbar { display: none; }
+  html body header .se-r2 a { flex: 1 0 auto; min-width: 25%; width: auto !important; height: 42px !important; display: flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 10px !important; font: 600 13.5px/1 Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; color: #D8DADD; white-space: nowrap; scroll-snap-align: center; position: relative; box-sizing: border-box; }
+  html body header .se-r2 a:active { color: #F7C032; background: rgba(247,192,50,.08); }
+  html.se-r2-off .se-r2 { height: 0; opacity: 0; border-top-color: transparent; pointer-events: none; }
+  .se-r2-tab { display: grid !important; position: absolute; left: 50%; top: 100%; width: 56px; height: 22px; margin-left: -28px; margin-top: -2px; padding: 0; border: 0; border-radius: 0 0 14px 14px; background: #26282B; color: #F7C032; place-items: center; box-shadow: 0 8px 14px -8px rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .se-r2-tab::after { content: ''; position: absolute; inset: -4px -10px -14px; }
+  html.se-r2-off .se-r2-tab { opacity: 1; pointer-events: auto; }
+  [id] { scroll-margin-top: 112px; }
+}
+@media (max-width: 360px) {
+  html body header .se-nav-name > span:first-child { letter-spacing: .04em !important; }
+  html body header .se-nav-row { gap: 6px !important; padding: 0 8px 0 10px !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 32px !important; height: 32px !important; }
+  html body header .se-nav-name > span:first-child { font-size: 12px !important; }
+  html body header .se-nav-name > span:last-child { display: block !important; font-size: 6.6px !important; }
+  html body header .se-nav-right { gap: 5px !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 40px !important; height: 40px !important; min-width: 40px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 40px !important; min-width: 40px !important; }
+}
+/* Cookie banner: the Samsoom button rises above it; the Hero leaves room at the bottom so its films end above the banner */
+html div:has(> button[data-tour="samsoom"]) { transition: bottom .25s ease; }
+html.se-ck-on div:has(> button[data-tour="samsoom"]) { bottom: calc(var(--se-ck-h, 0px) + 12px) !important; }
+@media (max-width: 760px) { html.se-ck-on #top { padding-bottom: var(--se-ck-h, 0px); } }
+/* iPad: one row. Lockup, Shop · Repair · Wholesale · Contact, status, controls. When a translation is too long the bar tightens
+   (HeaderFit): the status shrinks to its dot, search to its icon, the tagline goes, then Contact and Wholesale move into the menu. */
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body header nav[data-tour="nav"] { gap: 4px !important; margin-inline: auto; }
+  html body header nav[data-tour="nav"] > a { padding: 9px 12px; border-radius: 10px; font-size: 14px !important; font-weight: 600 !important; }
+  html body header nav[data-tour="nav"] > a:hover { background: rgba(247,192,50,.1); }
+  html.hf5 header .se-nav-name > span:last-child { display: none !important; }
+  html.hf5 header nav[data-tour="nav"] > a { padding: 9px 9px; }
+  html.hf6 header nav[data-tour="nav"] > a:nth-last-child(-n+2) { display: none !important; }
+}
+
+@media (max-width: 340px) {
+  html body header .se-nav-name > span:last-child { display: none !important; }
+  html body header .se-nav-name > span:first-child { font-size: 11.5px !important; overflow: visible !important; text-overflow: clip !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 38px !important; height: 38px !important; min-width: 38px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 38px !important; min-width: 38px !important; }
+}
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body header .se-nav-name { display: flex !important; flex-direction: column; gap: 4px; }
+  html body header .se-nav-name > span:first-child { font-size: 14px !important; }
+  html body header .se-nav-name > span:last-child { display: block !important; font-size: 7.6px !important; letter-spacing: .16em !important; }
+  html body header .se-nav-row { height: 60px !important; }
+  html body header .se-nav-row > a:first-child { flex: none !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 38px !important; height: 38px !important; }
+  html body header nav[data-tour="nav"] { flex: 0 1 auto !important; min-width: 0; }
+}

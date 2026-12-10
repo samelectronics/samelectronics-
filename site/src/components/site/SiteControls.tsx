@@ -69,6 +69,18 @@ export default function SiteControls() {
   const [draft, setDraft] = useState({ memory: true, signal: false, booster: false });
   // Samsoom's stock alerts and price watches: compare with the live catalogue once the page settles (rings the bell)
   useEffect(() => { refreshRates(); }, []);
+  // The cookie banner reports its height, so the Samsoom button and the Hero films make room for it instead of sitting behind it.
+  useEffect(() => {
+    const h = document.documentElement;
+    if (!banner || panel) { h.classList.remove('se-ck-on'); h.style.removeProperty('--se-ck-h'); return; }
+    let ro: ResizeObserver | null = null;
+    const raf = requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>('.sc2-banner'); if (!el) return;
+      const set = () => { h.style.setProperty('--se-ck-h', Math.round(el.getBoundingClientRect().height + 16) + 'px'); h.classList.add('se-ck-on'); };
+      set(); if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(set); ro.observe(el); }
+    });
+    return () => { cancelAnimationFrame(raf); ro && ro.disconnect(); h.classList.remove('se-ck-on'); h.style.removeProperty('--se-ck-h'); };
+  }, [banner, panel]);
   useEffect(() => { const t = window.setTimeout(() => { import('@/lib/watch').then((m) => m.checkWatches()).catch(() => {}); }, 5000); return () => window.clearTimeout(t); }, []);
   useEffect(() => {
     installBrandSelects();

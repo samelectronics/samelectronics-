@@ -4,11 +4,11 @@
 // keeps only its dot, the hours still show on hover → Find My Part keeps only its icon) until everything fits.
 import { useEffect } from 'react';
 
-const STEPS = ['hf1', 'hf2', 'hf3', 'hf4'];
+const STEPS = ['hf1', 'hf2', 'hf3', 'hf4', 'hf5', 'hf6'];
 export default function HeaderFit() {
   useEffect(() => {
     let raf = 0;
-    const over = () => { const row = document.querySelector<HTMLElement>('header .se-nav-row'); if (!row) return false; const r = row.querySelector<HTMLElement>('.se-nav-right'); const last = r && Array.from(r.children).filter((c) => (c as HTMLElement).offsetWidth > 0).pop() as HTMLElement | undefined; const edge = last ? last.getBoundingClientRect().right : 0; return row.scrollWidth > row.clientWidth + 1 || edge > window.innerWidth - 8; };
+    const over = () => { const row = document.querySelector<HTMLElement>('header .se-nav-row'); if (!row) return false; const r = row.querySelector<HTMLElement>('.se-nav-right'); const last = r && Array.from(r.children).filter((c) => (c as HTMLElement).offsetWidth > 0).pop() as HTMLElement | undefined; const edge = last ? last.getBoundingClientRect().right : 0; const kids = Array.from(row.children).filter((c) => (c as HTMLElement).offsetWidth > 0) as HTMLElement[]; const cs = getComputedStyle(row); const need = kids.reduce((n, c) => n + Math.max(c.offsetWidth, c.scrollWidth), 0) + (parseFloat(cs.columnGap) || 0) * Math.max(0, kids.length - 1) + (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); return need > row.clientWidth + 1 || row.scrollWidth > row.clientWidth + 1 || edge > window.innerWidth - 8; };
     const fit = () => {
       raf = 0; const h = document.documentElement; STEPS.forEach((c) => h.classList.remove(c));
       for (const c of STEPS) { if (!over()) break; h.classList.add(c); }
