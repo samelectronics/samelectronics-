@@ -13,14 +13,17 @@ export type EnergyTone = 'dark' | 'light' | 'yel';
 export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number; paths: string[]; pads: [number, number, number][]; joints: [number, number][]; tone: EnergyTone; seed: number; bare?: boolean; serial?: boolean; clip?: Pt[] };
 
 const SPEED = 230;        // px per second, the same for every pulse
-const TAIL = 120;         // px, the same for every pulse
+const TAIL = 150;         // px, the same for every pulse
 const DRAW = 520;         // px per second while a trace extends on entry
 const REST = 0.7;         // seconds of calm between two rounds in a gutter
 
-const LOOK: Record<EnergyTone, { trace: string; core: string; glow: string; padFill: string; padStroke: string; node: string }> = {
-  dark: { trace: 'rgba(247,192,50,.24)', core: '255,219,110', glow: '247,192,50', padFill: '#26282B', padStroke: '#F7C032', node: '#F7C032' },
-  light: { trace: 'rgba(38,40,43,.22)', core: '255,214,96', glow: '247,192,50', padFill: '#F2F3F4', padStroke: '#E0A82A', node: '#E0A82A' },
-  yel: { trace: 'rgba(38,40,43,.24)', core: '103,106,108', glow: '61,62,63', padFill: '#F7C032', padStroke: '#26282B', node: '#26282B' },
+// Final Home pass (owner: "the Live Board circuits are the reference"): the same recipe everywhere. A thin, clearly visible trace; solid
+// lit pads with a translucent halo ring and a soft glow (no dark centres); a bright moving point with soft light trailing behind it.
+// Yellow circuits on graphite and on light use the site yellow; circuits on yellow sections use the matching graphite.
+const LOOK: Record<EnergyTone, { trace: string; core: string; glow: string; padFill: string; padStroke: string; node: string; halo: string }> = {
+  dark: { trace: 'rgba(247,192,50,.36)', core: '255,226,130', glow: '247,192,50', padFill: '#F7C032', padStroke: 'rgba(247,192,50,.3)', node: '#F7C032', halo: '247,192,50' },
+  light: { trace: 'rgba(38,40,43,.26)', core: '255,214,96', glow: '247,192,50', padFill: '#F2B722', padStroke: 'rgba(224,168,42,.34)', node: '#E0A82A', halo: '224,168,42' },
+  yel: { trace: 'rgba(38,40,43,.34)', core: '84,86,89', glow: '38,40,43', padFill: '#26282B', padStroke: 'rgba(38,40,43,.3)', node: '#26282B', halo: '38,40,43' },
 };
 
 function parse(d: string): Pt[] {
@@ -77,18 +80,20 @@ class Gutter {
     this.cv.width = Math.round(s.W * this.dpr); this.cv.height = Math.round(s.H * this.dpr); this.x = this.cv.getContext('2d')!; this.x.scale(this.dpr, this.dpr);
   }
   statics(ctx: CanvasRenderingContext2D, reveal: number[] | null) {
-    const L = LOOK[this.s.tone]; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = L.trace; ctx.lineWidth = 2;
+    const L = LOOK[this.s.tone]; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = L.trace; ctx.lineWidth = 1.5;
     this.trs.forEach((tr, i) => {
       const r = reveal ? Math.max(0, Math.min(tr.len, reveal[i])) : tr.len; if (r <= 0) return;
       ctx.beginPath(); const p0 = tr.pts[0]; ctx.moveTo(p0[0], p0[1]); for (let k = 1; k < tr.pts.length && tr.cum[k] <= r; k++) ctx.lineTo(tr.pts[k][0], tr.pts[k][1]);
       if (r < tr.len) { const e = at(tr, r); ctx.lineTo(e[0], e[1]); } ctx.stroke();
     });
     const full = (i: number) => !reveal || reveal[i] >= this.trs[i].len;
-    ctx.lineWidth = 2; ctx.fillStyle = L.padFill; ctx.strokeStyle = L.padStroke;
-    this.s.pads.forEach(([px, py, r]) => { // a pad appears when the trace that ends on it has arrived
+    ctx.fillStyle = L.padFill; ctx.strokeStyle = L.padStroke;
+    this.s.pads.forEach(([px, py, r]) => { // a pad appears when the trace that ends on it has arrived; solid and lit with a halo ring, as on the Live Board
       let ok = true; if (reveal) { ok = this.trs.some((tr, i) => full(i) && Math.hypot(tr.pts[tr.pts.length - 1][0] - px, tr.pts[tr.pts.length - 1][1] - py) < 3); }
-      if (!ok) return; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); ctx.stroke(); });
-    ctx.fillStyle = L.node; this.s.joints.forEach(([jx, jy]) => { ctx.beginPath(); ctx.arc(jx, jy, 3, 0, 7); ctx.fill(); });
+      if (!ok) return; const rr = Math.max(2.6, r * 0.72);
+      ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.stroke();
+      ctx.save(); ctx.shadowColor = `rgba(${L.halo},.75)`; ctx.shadowBlur = 7; ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.fill(); ctx.restore(); });
+    ctx.fillStyle = L.node; this.s.joints.forEach(([jx, jy]) => { ctx.save(); ctx.shadowColor = `rgba(${L.halo},.7)`; ctx.shadowBlur = 5; ctx.beginPath(); ctx.arc(jx, jy, 2.8, 0, 7); ctx.fill(); ctx.restore(); });
   }
   frame(now: number, still: boolean) {
     const x = this.x, L = LOOK[this.s.tone], bare = this.s.bare;
@@ -126,10 +131,10 @@ class Gutter {
         line(grad(pulseCore, .95), bare ? 1.9 : 2.3);       // thin hot core
       }
       if (head <= tr.len) {
-        const [hx, hy] = at(tr, h), radius = bare ? 7 : 9;
+        const [hx, hy] = at(tr, h), radius = bare ? 8 : 12;
         const g = x.createRadialGradient(hx, hy, 0, hx, hy, radius);
-        g.addColorStop(0, `rgba(${pulseCore},${bare ? .85 : .9})`);
-        g.addColorStop(0.4, `rgba(${L.glow},${bare ? .22 : .35})`);
+        g.addColorStop(0, `rgba(${pulseCore},1)`);
+        g.addColorStop(0.35, `rgba(${L.glow},${bare ? .34 : .5})`);
         g.addColorStop(1, `rgba(${L.glow},0)`);
         x.fillStyle = g;
         x.fillRect(hx - radius, hy - radius, radius * 2, radius * 2);

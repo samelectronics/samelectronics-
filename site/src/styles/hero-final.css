@@ -47,9 +47,9 @@ header .se-nav-right .nb.open .nb-btn { color: #F7C032; }
 .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before, .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::after { animation-duration: 2.4s; }
 .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before { animation-delay: 1.2s; }
 @keyframes seLedRing { 0% { opacity: .9; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.1); } }
-.se-led.se-launcher-led { width: 10px !important; height: 10px !important; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 28%, #fff) 0, var(--c) 52%, color-mix(in srgb, var(--c) 86%, #26282B) 100%) !important;
-  box-shadow: 0 0 0 2.5px #26282B, 0 0 0 3.5px color-mix(in srgb, var(--c) 45%, transparent), 0 0 10px 3px color-mix(in srgb, var(--c) 55%, transparent) !important; }
-.se-led.se-launcher-led::before, .se-led.se-launcher-led::after { inset: -9px; background: radial-gradient(circle, transparent 36%, color-mix(in srgb, var(--c) 70%, #26282B) 54%, transparent 72%); } /* same two waves as the opening-hours light, dark-backed so they read on the yellow pill */
+.se-led.se-launcher-led { width: 9px !important; height: 9px !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 0 8px 2px color-mix(in srgb, var(--c) 50%, #26282B 20%) !important; } /* same core, edge and glow as the opening-hours light: no raised ring */
+.se-led.se-launcher-led::before, .se-led.se-launcher-led::after { inset: -5px; background: radial-gradient(circle, transparent 36%, color-mix(in srgb, var(--c) 70%, #26282B) 54%, transparent 72%); } /* same two waves as the opening-hours light, dark-backed so they read on the yellow pill */
 @media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none; opacity: 0; } }
 
 /* Shop button graphite box: taller, always moving (stock ticks, makers roll one logo at a time, grades roll their full names) */
@@ -60,7 +60,7 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b{font-size:15px}
 .hb-tk .tk-live{display:inline-block;animation:tkTick .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes tkTick{from{transform:translateY(60%);opacity:.2}to{transform:none;opacity:1}}
 .hb-tk .tk-logo1{position:relative;display:inline-grid;place-items:center;width:84px;height:24px;overflow:hidden}
-.hb-tk .tk-logo1 img{height:17px;width:auto;max-width:78px;filter:brightness(0) invert(1);animation:tkLogoIn .55s cubic-bezier(.2,.9,.3,1) both}
+.hb-tk .tk-logo1 img{height:19px;width:78px;max-width:none;object-fit:contain;filter:brightness(0) invert(1);animation:tkLogoIn .55s cubic-bezier(.2,.9,.3,1) both}
 @keyframes tkLogoIn{from{opacity:0;transform:translateY(14px) scale(.8);filter:brightness(0) invert(1) blur(3px)}to{opacity:1;transform:none;filter:brightness(0) invert(1)}}
 .hb-tk .tk-gname{display:inline-block;min-width:86px;text-align:center;font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35);transform-origin:50% 100%;animation:tkFlip .42s cubic-bezier(.2,.9,.3,1) both}
 @keyframes tkFlip{from{opacity:0;transform:perspective(200px) rotateX(-80deg) translateY(6px)}to{opacity:1;transform:none}}
@@ -208,3 +208,7 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .lvs { animation: lvsCard .6s cubic-bezier(.2,1.25,.35,1) both, lvsShake .5s 1.1s ease-in-out both; }
 @keyframes lvsShake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lvs { animation: lvsCard .6s both; } .lvs-tokens::before { animation: none; } }
+
+/* Final Home pass · every maker logo sits in the same 78×19 box and is fitted inside it, so wordmarks and emblems read at a comparable size */
+.hb-tk .tk-logo1 { width: 88px; height: 26px; }
+@media (max-width: 700px) { .hb-tk .tk-logo1 { width: 66px; } .hb-tk .tk-logo1 img { width: 60px; height: 17px; } }

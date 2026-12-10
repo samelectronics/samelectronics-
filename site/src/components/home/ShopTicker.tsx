@@ -9,20 +9,23 @@ import { T } from '@/components/site/ui';
 const LOGOS = ['apple', 'samsung', 'xiaomi', 'huawei', 'honor', 'oppo', 'vivo', 'realme', 'oneplus', 'google', 'tecno', 'infinix', 'nokia', 'redmi', 'poco'];
 // Grades keep the Shop's own tag colours; the roller shows the full grade names one after another.
 const GRADES: [string, string, string][] = [['Original', '#F7C032', '#26282B'], ['Compatible', '#F97316', '#fff'], ['Standard', '#C2410C', '#fff'], ['AAA', '#6366F1', '#fff'], ['AA', '#0EA5E9', '#fff'], ['OLED Soft', '#22C55E', '#fff'], ['OLED Big', '#15803D', '#fff'], ['OLED Small', '#84CC16', '#26282B'], ['Incell', '#3B82F6', '#fff'], ['Other', '#64748B', '#fff']];
-const SLIDES = 4, DWELL = 3600;
+// Final Home pass (owner): the makers slide stays until EVERY logo has had its turn, then the next topic follows. One clock (160 ms ticks):
+// stock 22 ticks, makers 3 ticks per logo, models 20, grades 22.
+const TICK = 160, PER_LOGO = 3, SCHED = [22, LOGOS.length * PER_LOGO + 3, 20, 22], CYCLE = SCHED.reduce((a, b) => a + b, 0);
 export default function ShopTicker({ total }: { total: number }) {
   const t = (x: string) => String(T(x));
-  const [i, setI] = useState(0), [n, setN] = useState({ models: 800, brands: 15 }), [live, setLive] = useState(0), [cnt, setCnt] = useState(0), [m, setM] = useState(0), [g, setG] = useState(0);
+  const [c, setC] = useState(0), [n, setN] = useState({ models: 800, brands: 15 }), [live, setLive] = useState(0), [cnt, setCnt] = useState(0), [g, setG] = useState(0);
   useEffect(() => {
     const D = (window as unknown as { SE_DATA?: { models?: unknown[]; brands?: unknown[] } }).SE_DATA;
     if (D) setN({ models: D.models?.length || 800, brands: D.brands?.length || 15 });
   }, []);
   const red = typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches, root = useRef<HTMLSpanElement>(null);
-  useTick(() => setI((x) => (x + 1) % SLIDES), DWELL, root, !red);
+  useTick(() => setC((x) => (x + 1) % CYCLE), TICK, root, !red);
+  let i = 0, k = c; while (i < SCHED.length - 1 && k >= SCHED[i]) { k -= SCHED[i]; i++; }
+  const m = i === 1 ? Math.min(LOGOS.length - 1, Math.floor(k / PER_LOGO)) : 0;
   // Owner: "make sure it is moving, not still": the stock figure ticks like a live counter, makers and grades each roll
   // one after another in their own way, and the models figure counts up each time its slide comes round.
   useTick(() => setLive((x) => (x + 1) % 7), 900, root, !red);
-  useTick(() => setM((x) => (x + 1) % LOGOS.length), 800, root, !red);
   useTick(() => setG((x) => (x + 1) % GRADES.length), 520, root, !red);
   useEffect(() => {
     if (i !== 2 || red) { setCnt(n.models); return; }
