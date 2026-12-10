@@ -24,13 +24,39 @@ export default function NavR2({ links }: { links: L[] }) {
     window.addEventListener('se:header-open', open);
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('se:header-open', open); document.documentElement.classList.remove('se-r2-off'); };
   }, []);
+  const wrap = useRef<HTMLDivElement>(null);
+  const [path, setPath] = useState('');
+  // long translations: tighten (t1, t2), then scroll with an edge fade; focus brings the whole label into view
+  useEffect(() => {
+    const el = ref.current, w = wrap.current; if (!el || !w) return;
+    setPath(location.pathname);
+    const fit = () => {
+      el.classList.remove('t1', 't2', 'sc');
+      for (const c of ['t1', 't2', 't3']) { if (el.scrollWidth <= el.clientWidth + 1) break; el.classList.add(c); }
+      if (el.scrollWidth > el.clientWidth + 1) el.classList.add('sc');
+      more();
+    };
+    const more = () => {
+      const max = el.scrollWidth - el.clientWidth, x = Math.abs(el.scrollLeft);
+      w.classList.toggle('more', max > 1 && x < max - 2);
+    };
+    const ro = new ResizeObserver(fit); ro.observe(el);
+    const mo = new MutationObserver(fit); mo.observe(el, { childList: true, subtree: true, characterData: true });
+    el.addEventListener('scroll', more, { passive: true });
+    el.addEventListener('focusin', (e) => (e.target as HTMLElement).scrollIntoView({ inline: 'nearest', block: 'nearest' }));
+    fit();
+    document.fonts?.ready.then(fit);
+    return () => { ro.disconnect(); mo.disconnect(); el.removeEventListener('scroll', more); };
+  }, [links.length]);
   return (
     <>
+      <div ref={wrap} className="se-r2-wrap">
       <nav ref={ref} className="se-r2" aria-label="Shortcuts">
         {links.map((l) => (
-          <a key={l.href} href={l.href}>{t(l.label)}</a>
+          <a key={l.href} href={l.href} aria-current={path && path.startsWith(l.href) ? 'true' : undefined}>{t(l.label)}</a>
         ))}
       </nav>
+      </div>
       <button type="button" className="se-r2-tab" aria-label="Show shortcuts" aria-hidden={!off} tabIndex={off ? 0 : -1} onClick={() => { document.documentElement.classList.remove('se-r2-off'); setOff(false); }}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
       </button>

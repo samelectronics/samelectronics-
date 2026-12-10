@@ -12,7 +12,8 @@ const WORK = /^\/(shop|cart|samsoom|account|staff|checkout|p\/|m(\/|$)|deals)/;
 
 export default function MouseGlow() {
   useEffect(() => {
-    if (typeof window === 'undefined' || window.matchMedia('(hover: none)').matches) return;
+    if (typeof window === 'undefined') return;
+    const touch = window.matchMedia('(hover: none)').matches;
     let cur: HTMLElement | null = null, raf = 0, px = 0, py = 0;
     const own = (sec: HTMLElement) => sec.id === 'top' || !!sec.querySelector(':scope [data-hero-glow]');
     const ensure = (sec: HTMLElement) => {
@@ -39,10 +40,17 @@ export default function MouseGlow() {
       if (!raf) raf = requestAnimationFrame(place);
     };
     const out = (e: MouseEvent) => { if (!e.relatedTarget) off(); };
-    document.addEventListener('pointermove', move, { passive: true });
-    document.addEventListener('mouseout', out);
+    // touch: the same light follows a finger and fades a moment after it lifts
+    let lift = 0;
+    const tmove = (e: TouchEvent) => {
+      const t = e.touches[0]; if (!t) return; clearTimeout(lift);
+      move({ pointerType: 'mouse', clientX: t.clientX, clientY: t.clientY, target: e.target } as unknown as PointerEvent);
+    };
+    const tend = () => { clearTimeout(lift); lift = window.setTimeout(off, 900); };
+    if (touch) { document.addEventListener('touchstart', tmove, { passive: true }); document.addEventListener('touchmove', tmove, { passive: true }); document.addEventListener('touchend', tend, { passive: true }); document.addEventListener('touchcancel', tend, { passive: true }); }
+    else { document.addEventListener('pointermove', move, { passive: true }); document.addEventListener('mouseout', out); }
     window.addEventListener('blur', off);
-    return () => { document.removeEventListener('pointermove', move); document.removeEventListener('mouseout', out); window.removeEventListener('blur', off); cancelAnimationFrame(raf); };
+    return () => { document.removeEventListener('pointermove', move); document.removeEventListener('mouseout', out); document.removeEventListener('touchstart', tmove); document.removeEventListener('touchmove', tmove); document.removeEventListener('touchend', tend); document.removeEventListener('touchcancel', tend); window.removeEventListener('blur', off); clearTimeout(lift); cancelAnimationFrame(raf); };
   }, []);
   return null;
 }
