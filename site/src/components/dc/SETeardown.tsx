@@ -134,7 +134,7 @@ function render(v: Vals) {
                     {'\n          '}
                     <span
                       style={cssToObj(
-                        `display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.14em;color:#F7C032;white-space:nowrap;opacity:${s(v.op?.e)}`,
+                        `display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.18em;color:#F7C032;white-space:nowrap;opacity:${s(v.op?.e)}`,
                       )}
                     >
                       <span>TEARDOWN</span>

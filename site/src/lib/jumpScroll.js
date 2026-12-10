@@ -36,7 +36,7 @@ if (typeof window !== 'undefined' && !window.__seJumpWatch) {
   window.addEventListener('pointerdown', (e) => { if (e.clientX >= document.documentElement.clientWidth) markJump(1500); }, { capture: true }); // on the scrollbar
   let lastY = 0;
   window.addEventListener('scroll', () => { const y = window.scrollY, dy = Math.abs(y - lastY); lastY = y; if (performance.now() - lastIn > 250 && !window.__seOwnScroll && dy > 40) markJump(500); }, { passive: true });
-  window.seJumpTo = jumpTo;
+  window.seJumpTo = jumpTo; window.__seCancelJump = () => { cancelAnimationFrame(raf); window.__seJumpUntil = 0; window.__seJumpForced = 0; };
 }
 
 /**

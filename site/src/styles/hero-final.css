@@ -212,3 +212,6 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 /* Final Home pass · every maker logo sits in the same 78×19 box and is fitted inside it, so wordmarks and emblems read at a comparable size */
 .hb-tk .tk-logo1 { width: 88px; height: 26px; }
 @media (max-width: 700px) { .hb-tk .tk-logo1 { width: 66px; } .hb-tk .tk-logo1 img { width: 60px; height: 17px; } }
+
+/* final Home (item 11): ONE size for every small title above a main heading: 12px mono, .18em */
+.lb-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .fw-eb, .rv-eb, .fz4-eb, .vs-eb, .sp-eb, .wh-eb { font-size: 12px !important; letter-spacing: .18em !important; }

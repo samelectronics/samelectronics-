@@ -1249,7 +1249,7 @@ export default function Hero({ v }: { v: Vals }) {
               fontFamily: "'JetBrains Mono',monospace",
               fontSize: '12px', /* R16 rule 6: the one small-title size */
               fontWeight: 500,
-              letterSpacing: '.14em',
+              letterSpacing: '.18em',
               color: '#D5D7DA',
               whiteSpace: 'nowrap',
             }}

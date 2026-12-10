@@ -112,7 +112,7 @@ class Component extends DCLogic {
     // owner (R12b): "when it finishes it still pushes me down a lot": going down it only glides until the next section rises
     // into the lower half of the screen (not all the way to its top), slower and softer
     const r = sec.getBoundingClientRect(), y = dir < 0 ? window.scrollY + r.top - Math.round(window.innerHeight * 0.55) : window.scrollY + r.bottom - Math.round(window.innerHeight * 0.55);
-    this.side = dir > 0 ? 'below' : 'above'; jumpTo(Math.max(0, y), 1100);
+    this.side = dir > 0 ? 'below' : 'above'; this.tailUntil = performance.now() + 1100 + 900; this.tailW = performance.now(); this.tailD = (this.lastDy || dir * 100); jumpTo(Math.max(0, y), 1100);
   }
   step(dir) {
     const F = this.FS, last = F.length - 1, cur = this.idx || 0, nx = cur + dir; if (nx < 0 || nx > last) return false;
@@ -138,7 +138,14 @@ class Component extends DCLogic {
       const q = Math.round(this.td.p * 1000) / 1000; if (q !== this.state.p || Math.abs(ent - this.state.ent) > 0.01) this.setState({ p: q, ent }); };
     // one gesture = one step; input while animating (and trackpad inertia) is swallowed; the two ends release the page
     this.gUsed = false; this.lastW = 0;
-    this.onWheel = (e) => { if (this.isMob() || this.props.fw || !e.deltaY) return; if (this.mode !== 'film' || !this.inside()) return;
+    this.onWheel = (e) => { if (this.isMob() || this.props.fw || !e.deltaY) return;
+      /* owner (final Home): the tail of the push that left the show (trackpad momentum, a fast wheel burst) is swallowed for a short window after release,
+         so it cannot carry the page several sections down; a pause or a fresh, stronger push is current input and scrolls the page at once */
+      if (this.mode !== 'film') { const n2 = performance.now(), d2 = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+        if (this.tailUntil && n2 < this.tailUntil) { const g2 = n2 - (this.tailW || 0), p2 = this.tailD || 0, same = Math.sign(p2) === Math.sign(d2) && Math.abs(d2) <= Math.abs(p2) * 1.15 + 4;
+          if (g2 < 140 && same) { e.preventDefault(); this.tailW = n2; this.tailD = d2; return; } this.tailUntil = 0; cancelAnimationFrame(this.sraf); window.__seCancelJump && window.__seCancelJump(); window.__seJumpUntil = 0; window.__seJumpForced = 0; }
+        return; }
+      if (!this.inside()) return;
       const now = performance.now(), dy0 = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
       // a short gap in a same-direction stream whose deltas are not growing is still the old gesture (decaying momentum,
       // or a main thread busy with the step delaying events) — only a real pause or a fresh, stronger push starts a new one
