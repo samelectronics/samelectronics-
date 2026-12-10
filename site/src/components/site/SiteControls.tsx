@@ -8,7 +8,7 @@
 // Styles in src/styles/dc-base.css (.sc2-*).
 import ChatChoice from './ChatChoice';
 import OffscreenPause from './OffscreenPause';
-import Toaster from './Toaster';
+import Toaster, { toast } from './Toaster';
 import MedalWatch from '@/components/account/MedalWatch';
 import MouseGlow from './MouseGlow';
 import CircuitFx from './CircuitFx';
@@ -154,7 +154,7 @@ export default function SiteControls() {
               </section>
             ) : null}
             <section>
-              <h4>{T('Your privacy, your choice')}</h4>
+              <h4 className="sc2-h4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z" /></svg>{T('Your privacy, your choice')}<em className="sc2-sum">{1 + (draft.memory ? 1 : 0) + (draft.signal ? 1 : 0) + (draft.booster ? 1 : 0)} / 4 {T('on')}</em></h4>
               {CATS.map((c) => (
                 <details key={c.k} className="sc2-cat sc2-cat2">
                   <summary>
@@ -166,7 +166,7 @@ export default function SiteControls() {
                 </details>
               ))}
               <a className="sc2-more" href="/cookies">{T('The full cookies page')} →</a>
-              <div className="sc2-pacts"><button type="button" className="st-btn st-grey" onClick={() => { save({ memory: false, signal: false, booster: false }); setPanel(false); }}>{T('Deny all')}</button><button type="button" className="st-btn st-go" data-sound="success" onClick={() => { save(draft); setPanel(false); }}>{T('Save my choice')}</button></div>
+              <div className="sc2-pacts"><button type="button" className="st-btn st-grey" onClick={() => { save({ memory: false, signal: false, booster: false }); setPanel(false); toast(T('Saved: only essential files are on'), 'off'); }}>{T('Deny all')}</button><button type="button" className="st-btn st-go" data-sound="success" onClick={() => { save(draft); setPanel(false); toast(T('Your choice is saved')); }}>{T('Save my choice')}</button></div>
             </section>
             {panel === 'all' ? (
               <section>
