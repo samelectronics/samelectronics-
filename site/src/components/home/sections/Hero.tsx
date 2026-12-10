@@ -18,6 +18,12 @@ function usePhoneHeroLayout() {
     const top = document.getElementById('top'), txt = top?.querySelector<HTMLElement>('[data-hero-text]');
     if (!top || !txt) return;
     const set = () => {
+      if (window.innerWidth > 760 && window.innerWidth < 1240) { // iPad: the 1440px stage is scaled down, so the text would start under the taller header; the stage moves down just enough
+        const cur = parseFloat(top.style.getPropertyValue('--hd-shift')) || 0;
+        const stage = txt.offsetParent as HTMLElement | null, z = stage ? stage.getBoundingClientRect().width / 1440 : 1; // layout position, so the entrance animation cannot skew it
+        const need = Math.max(0, Math.round(112 - txt.offsetTop * z));
+        if (need !== cur) top.style.setProperty('--hd-shift', need + 'px');
+      } else top.style.removeProperty('--hd-shift');
       if (window.innerWidth > 720) { ['--hd-y', '--hd-h', '--hd-scene', '--hd-rail', '--hd-d1', '--hd-d2'].forEach((k) => top.style.removeProperty(k)); return; }
       const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / 0.5; // in scene px
       const devY = end + 84, scene = devY + 540 + 80; // 42px safe gap above the devices, 40px under them

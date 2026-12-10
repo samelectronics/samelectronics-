@@ -608,3 +608,10 @@ html.se-r2-off body header .se-r2 { height: 0 !important; border-top-color: tran
   html body header .se-nav-right { gap: 4px !important; }
 }
 @media (max-width: 1239px) { html body header .se-r2.t3 a { padding: 0 5px !important; font-size: 10.5px !important; } }
+/* the graphite header no longer picks up the yellow behind it (it read olive-brown over the brand yellow) */
+html body header { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
+/* iPad: the scaled Hero stage starts below the taller header (the shift is measured in Hero.tsx), so the text and the ad never sit under it */
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body #top { padding-top: var(--hd-shift, 0px); box-sizing: content-box !important; }
+  html body #top > div:first-of-type { top: var(--hd-shift, 0px) !important; }
+}
