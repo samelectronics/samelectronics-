@@ -453,3 +453,9 @@ html body .cs-cable .flow:nth-child(7n+4) { animation-duration: 1.44s !important
 html body .cs-cable .flow:nth-child(7n+5) { animation-duration: 0.63s !important; animation-delay: -1.3s !important; opacity: 1;  }
 html body .cs-cable .flow:nth-child(7n+6) { animation-duration: 1.03s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
 html body .cs-cable .flow:nth-child(7n+7) { animation-duration: 0.81s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+
+/* Item 16 (cause found): the shared yellow "material" (--mat-yellow) and the Story / sub-page yellows layered a grey noise
+   texture over #F7C032, which rendered the brand yellow ~4% duller. Yellow is now the pure brand colour with one clean light. */
+:root, html body { --mat-yellow: #F7C032; }
+html body section.st, html body section.st .st-pin, html body section.st .st-pin-wrap { background: radial-gradient(70% 80% at 80% 0%, rgba(255, 238, 180, .5), rgba(255, 238, 180, 0) 60%), #F7C032 !important; }
+html body .sp-sec.y { background: radial-gradient(60% 50% at 50% 0, rgba(255, 250, 230, .4), rgba(255, 250, 230, 0) 70%), #F7C032 !important; }
