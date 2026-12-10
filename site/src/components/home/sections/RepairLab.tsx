@@ -47,7 +47,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 color: '#3D3E3F',
               }}
             >
-              <span>Fixed, tested,</span> <span>guaranteed.</span>
+              <span>Repaired on our bench.</span> <span>Tested before it leaves.</span>
             </h2>
             {'\n      '}
           </div>

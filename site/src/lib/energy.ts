@@ -118,20 +118,23 @@ class Gutter {
     this.trs.forEach((tr, i) => {
       // Home Hero PDF p.2: every circuit runs on its own loop, all at the same time (each with its own rest and start),
       // instead of one gutter playing its traces one after another
-      const gap = 0.5 + ((this.s.seed * 7.13 + i * 3.77) % 1) * 1.6, period = (tr.len + TAIL) / spd + gap, off = ((this.s.seed * 2.713 + i * 1.618) % 1) * period;
-      const head = (((el + off) % period)) * spd; if (head > tr.len + TAIL) return;
-      const h = Math.min(head, tr.len), fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / TAIL) : 1;
-      // one continuous comet: a single stroke per layer with a smooth gradient along the tail (no stacked segments, so no beads)
-      const from = ext(tr, head - TAIL), to = ext(tr, head), pts = visible(tr, Math.max(0, head - TAIL), h);
+      // end-of-home rev (item 5): every trace has its own character: a slow soft glow, a medium pulse or a fast bright one,
+      // with its own tail length and intensity, so no two lights ride together like a strap of lasers
+      const hz = (n: number) => { const v = Math.sin((this.s.seed + 1) * 12.9898 + (i + 1) * 78.233 + n * 37.719) * 43758.5453; return v - Math.floor(v); };
+      const sp = spd * (0.5 + hz(1) * 1.0), tail = TAIL * (0.9 + (1.5 - sp / spd) * 0.7), kI = 0.55 + hz(3) * 0.45, soft = sp < spd * 0.8 ? 1.25 : 1;
+      const gap = 0.35 + hz(2) * 1.9, period = (tr.len + tail) / sp + gap, off = hz(4) * period;
+      const head = (((el + off) % period)) * sp; if (head > tr.len + tail) return;
+      const h = Math.min(head, tr.len), fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / tail) : 1;
+      const from = ext(tr, head - tail), to = ext(tr, head), pts = visible(tr, Math.max(0, head - tail), h);
       if (pts.length > 1 && fade > 0) {
-        const grad = (rgb: string, k: number) => { const g = x.createLinearGradient(from[0], from[1], to[0], to[1]); [[0, 0], [.3, .05], [.55, .2], [.8, .55], [1, 1]].forEach(([o, al]) => g.addColorStop(o, `rgba(${rgb},${(al * k * fade).toFixed(3)})`)); return g; };
+        const grad = (rgb: string, k: number) => { const g = x.createLinearGradient(from[0], from[1], to[0], to[1]); [[0, 0], [.3, .05], [.55, .2], [.8, .55], [1, 1]].forEach(([o, al]) => g.addColorStop(o, `rgba(${rgb},${(al * k * fade * kI).toFixed(3)})`)); return g; };
         const line = (st: CanvasGradient, w: number) => { x.strokeStyle = st; x.lineWidth = w; x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) x.lineTo(pts[k][0], pts[k][1]); x.stroke(); };
-        line(grad(L.glow, bare ? .1 : .14), bare ? 8 : 10); // wide soft halo
-        line(grad(L.glow, bare ? .24 : .3), bare ? 4.5 : 5.5);
+        line(grad(L.glow, bare ? .1 : .14), (bare ? 8 : 10) * soft); // wide soft halo
+        line(grad(L.glow, bare ? .24 : .3), (bare ? 4.5 : 5.5) * soft);
         line(grad(pulseCore, .95), bare ? 1.9 : 2.3);       // thin hot core
       }
       if (head <= tr.len) {
-        const [hx, hy] = at(tr, h), radius = bare ? 8 : 12;
+        const [hx, hy] = at(tr, h), radius = (bare ? 8 : 12) * soft;
         const g = x.createRadialGradient(hx, hy, 0, hx, hy, radius);
         g.addColorStop(0, `rgba(${pulseCore},1)`);
         g.addColorStop(0.35, `rgba(${L.glow},${bare ? .34 : .5})`);
@@ -139,7 +142,7 @@ class Gutter {
         x.fillStyle = g;
         x.fillRect(hx - radius, hy - radius, radius * 2, radius * 2);
       } else { // the pulse has arrived: the endpoint swells with a soft light that eases out (no ring, no stacked layers)
-        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (TAIL * 0.8));
+        const p = tr.pts[tr.pts.length - 1], k = Math.min(1, (head - tr.len) / (tail * 0.8));
         if (k < 1) { const pad = this.s.pads.find((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3), r0 = pad ? pad[2] : 4, a = (1 - k) * (1 - k), R = r0 + 12;
           const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], R);
           g.addColorStop(0, `rgba(${pulseCore},${(0.55 * a).toFixed(3)})`); g.addColorStop(0.35, `rgba(${L.glow},${(0.32 * a).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`);

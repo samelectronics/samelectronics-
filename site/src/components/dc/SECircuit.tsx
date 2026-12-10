@@ -1,7 +1,7 @@
 // Sam Charge membership. Owner (R8): THREE cards, each built a different way.
 //   SAM CHARGE · yellow · for customers   · 5 levels · register online, the first purchase activates it, points level it up
-//   SAM VOLT    · graphite · for suppliers  · 5 levels · apply online, our management team verifies and activates it
-//   SAM SURGE  · white · for loyal customers · no levels · by invitation only: ask on WhatsApp, management decides
+//   SAM SUPPLY    · graphite · for suppliers  · 5 levels · apply online, our management team verifies and activates it
+//   SAM PARTNER  · white · for loyal customers · no levels · by invitation only: ask on WhatsApp, management decides
 // The card updates live as you type and pick: its battery fills to the level you choose (the loyalty card carries a seal
 // instead), the store's logo is pressed into it as a tint, and its circuit traces are printed on (fixed, not moving).
 // Styles in src/styles/circuit.css (the .cx block). The section is yellow (white → grey → YELLOW rotation).
@@ -14,7 +14,7 @@ type Kind = 'circuit' | 'grid' | 'circle';
 type Card = { name: string; kind: string; for: string; levels: string[]; req: string[]; perks: string[][]; steps: [string, string][]; cta: string; shop: boolean };
 const CARDS: Record<Kind, Card> = {
   circuit: {
-    name: 'SAM SPARK', kind: 'Member card', for: 'For customers', shop: false,
+    name: 'SAM REWARDS', kind: 'Member card', for: 'For customers', shop: false,
     levels: ['Connected', 'Charged', 'Supercharged', 'Fully Charged', 'Lightning'],
     req: ['Your first purchase', '1,000 points', '5,000 points', '15,000 points', '40,000 points'],
     perks: [['Saved parts and order history', 'Repair status on your phone'], ['Priority stock alerts', 'Early access to deals'], ['Free diagnosis, always first in line', 'Birthday offer'], ['A personal adviser on WhatsApp', 'First pick of new arrivals'], ['Members-only prices', 'Free delivery in the UAE']],
@@ -22,15 +22,15 @@ const CARDS: Record<Kind, Card> = {
     cta: 'Register online',
   },
   grid: {
-    name: 'SAM VOLT', kind: 'Supplier card', for: 'For shops, traders and suppliers', shop: true,
+    name: 'SAM SUPPLY', kind: 'Supplier card', for: 'For shops, traders and suppliers', shop: true,
     levels: ['Node', 'Hub', 'Network', 'Backbone', 'Mainframe'],
     req: ['Approved trade account', 'AED 10,000 a month', 'AED 50,000 a month', 'AED 150,000 a month', 'AED 400,000 a month'],
     perks: [['Trade prices on every grade', 'Bulk lists quoted the same day'], ['Trade price tiers', 'Credit on approved orders'], ['A dedicated account manager', 'Export paperwork handled'], ['First pick of incoming shipments', 'Custom stock reserved for you'], ['Direct line to management', 'Factory-direct allocations']],
     steps: [['Apply online', 'Your trade licence and shop details.'], ['Our management team verifies it', 'We activate your card by hand.'], ['Your monthly volume sets your level', 'The more you trade, the higher you go.']],
-    cta: 'Apply for a Volt card',
+    cta: 'Apply for a Supply card',
   },
   circle: {
-    name: 'SAM SURGE', kind: 'Loyalty card', for: 'For our most loyal customers', shop: false,
+    name: 'SAM PARTNER', kind: 'Loyalty card', for: 'For our most loyal customers', shop: false,
     levels: [], req: [],
     perks: [['Limited offers nobody else gets', 'Made personally for you'], ['First call on rare and new stock', 'A seat at our launches']],
     steps: [['Ask us on WhatsApp', 'Tell us a little about you.'], ['Management decides', 'By invitation only, never automatic.'], ['Personal, limited offers', 'Chosen for you, not for everyone.']],
@@ -71,7 +71,7 @@ export default function SECircuit() {
   const no = useMemo(() => { let h = kind === 'grid' ? 17 : kind === 'circle' ? 29 : 7; for (const ch of (name || 'SAM').toUpperCase()) h = (h * 31 + ch.charCodeAt(0)) % 999983; const s = String(h).padStart(6, '0'); return ({ circuit: 'SC', grid: 'SG', circle: 'SO' } as const)[kind] + ' ' + s.slice(0, 3) + ' ' + s.slice(3) + ' ' + String(2600 + (h % 300)); }, [name, kind]);
   const waNo = (typeof window !== 'undefined' && (window as unknown as { SE_DATA?: { contact?: { wa?: string } } }).SE_DATA?.contact?.wa) || '971503420015';
   const msg = kind === 'circle'
-    ? `*SAM SURGE · LOYALTY CARD*\n\nName: ${name.trim() || '—'}\n\nI would like to be considered for the Sam Surge loyalty card.\nSent from the Sam Electronics website`
+    ? `*SAM PARTNER · LOYALTY CARD*\n\nName: ${name.trim() || '—'}\n\nI would like to be considered for the Sam Partner loyalty card.\nSent from the Sam Electronics website`
     : `*${C.name} · ${C.kind.toUpperCase()}*\n\nName: ${name.trim() || '—'}${shop.trim() ? '\nShop / company: ' + shop.trim() : ''}\nLevel I am aiming for: ${C.levels[lvl]}\n\n${kind === 'grid' ? 'Please send me the Grid card application.' : 'Please help me register.'}\nSent from the Sam Electronics website`;
   const wa = 'https://wa.me/' + waNo + '?text=' + encodeURIComponent(msg);
   const pick = (k: Kind) => { setKind(k); setLvl(0); };
@@ -151,7 +151,7 @@ export default function SECircuit() {
               <span className="nm" data-no-i18n={name ? '' : undefined}>{front ? name || T('Your name here') : T('Your name here')}</span>
               <span className="sh" data-no-i18n="">{CC.shop ? (front && shop) || T('Your shop') : ' '}</span>
               <span className="bot">
-                <span><small>{hl ? T(k === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : T('INVITATION')}</small><b>{hl ? T(CC.levels[front ? lvl : 0]) : T('Sam Surge member')}</b></span>
+                <span><small>{hl ? T(k === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : T('INVITATION')}</small><b>{hl ? T(CC.levels[front ? lvl : 0]) : T('Sam Partner member')}</b></span>
                 <span className="no" data-no-i18n="">{front ? no : 'SC •••• ••••'}</span>
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function SECircuit() {
             </ol>
           ) : null}
           <div className="cx-perks" key={kind + lvl}>
-            <small>{hasLv ? T(C.levels[lvl]) + ' · ' + T(C.req[lvl]) : T('What Surge brings')}</small>
+            <small>{hasLv ? T(C.levels[lvl]) + ' · ' + T(C.req[lvl]) : T('What Partner brings')}</small>
             {(hasLv ? C.perks[lvl] : C.perks.flat()).map((p) => <span key={p}><i />{T(p)}</span>)}
           </div>
         </div>

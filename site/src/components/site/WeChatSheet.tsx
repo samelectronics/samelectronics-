@@ -50,7 +50,7 @@ export default function WeChatSheet() {
   const [open, setOpen] = useState(false), [mode, setMode] = useState<Mode>('wa'), [msg, setMsg] = useState(DEF_MSG), [copied, setCopied] = useState(false), [note, setNote] = useState(''), [mcopied, setMcopied] = useState(false), [mid, setMid] = useState(''), [sent, setSent] = useState(false);
   const dismiss = () => { setOpen(false); play('close'); };
   useEffect(() => {
-    const show = (m: Mode, text?: string) => { setSent(false); setCopied(false); setNote(''); setMcopied(false); setMid(messageId()); setMode(m); setMsg(text || DEF_MSG); setOpen(true); play('click'); };
+    const show = (m: Mode, text?: string) => { setSent(false); setCopied(false); setNote(''); setMcopied(false); setMid(messageId()); setMode(m); setMsg(text || DEF_MSG); setOpen(true); play('open'); };
     const onC = (e: Event) => { const d = (e as CustomEvent).detail || {}; show((['wa', 'wc', 'mail', 'web'].includes(d.mode) ? d.mode : 'wa') as Mode, d.text); };
     const onWc = () => show('wc');
     // any WhatsApp link on the site opens the sheet first (the sheet's own "Open WhatsApp" goes straight through)
@@ -89,7 +89,7 @@ export default function WeChatSheet() {
     <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) dismiss(); }}>
       <div className={'cx2 ' + mode} role="dialog" aria-modal="true" aria-label={t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}>
         <div className="cx2-top">
-          <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-label={t(CH[m])} aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('click'); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
+          <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-label={t(CH[m])} aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
           <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={dismiss}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main">

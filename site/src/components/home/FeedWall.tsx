@@ -184,13 +184,16 @@ export default function FeedWall() {
           {/* owner (R12): "keep the wall and add one phone showing our profile": the chosen network's profile, live */}
           <div className="fw-prof" key={'p' + N.id} aria-hidden="true" style={{ ['--c' as string]: N.c } as React.CSSProperties}>
             <span className="isl" /><span className="gls" /><span className="btn b1" /><span className="btn b2" /><span className="btn b3" />
+            <div className="scr">
             <span className="top"><img loading="lazy" decoding="async" className="av" src="/assets/se-logo-metal-128.webp" alt="" /><span className="nums"><span><b>{POSTS.length * 31}</b><small>{T('posts')}</small></span><span><b>{N.n}</b><small>{T('followers')}</small></span><span><b>{88}</b><small>{T('following')}</small></span></span></span>
             <span className="nm"><b>Sam Electronics</b><img loading="lazy" decoding="async" src={N.icon} alt="" /></span>
             <span className="bio">{T('Phone parts in every grade · Deira, Dubai · since 2003')}</span>
             <span className="fol">{T('Follow')}</span>
             <span className="grid">{WALL.slice(0, 9).map((w, k) => <i key={k}><img src={w} alt="" loading="lazy" /></i>)}</span>
+            <span className="fw-hearts" aria-hidden="true">{hearts.map((h) => <i key={h.id} className={'c' + h.c + (h.L ? ' L' : '')} style={{ ['--x' as string]: h.x + 'px', ['--d' as string]: h.d + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
           </div>
-          <span className="fw-hearts" aria-hidden="true">{hearts.map((h) => <i key={h.id} className={'c' + h.c + (h.L ? ' L' : '')} style={{ ['--x' as string]: h.x + 'px', ['--d' as string]: h.d + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
+            <span className="fw-edge" aria-hidden="true" />
+          </div>
         </div>
       </div>
     </section>

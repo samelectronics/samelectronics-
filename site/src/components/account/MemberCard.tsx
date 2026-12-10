@@ -5,7 +5,7 @@ import React, { useRef } from 'react';
 import CardDetail from './CardDetail';
 
 export type CardKind = 'circuit' | 'grid' | 'circle';
-export const CARD_NAME: Record<CardKind, [string, string]> = { circuit: ['SAM SPARK', 'Member card'], grid: ['SAM VOLT', 'Supplier card'], circle: ['SAM SURGE', 'Loyalty card'] };
+export const CARD_NAME: Record<CardKind, [string, string]> = { circuit: ['SAM REWARDS', 'Member card'], grid: ['SAM SUPPLY', 'Supplier card'], circle: ['SAM PARTNER', 'Loyalty card'] };
 export const LEVELS: Record<CardKind, string[]> = { circuit: ['Connected', 'Charged', 'Supercharged', 'Fully Charged', 'Lightning'], grid: ['Node', 'Hub', 'Network', 'Backbone', 'Mainframe'], circle: [] };
 
 export default function MemberCard({ kind, name, no, level = 0, shop, tilt = true, ghost }: { kind: CardKind; name: string; no: string; level?: number; shop?: string; tilt?: boolean; ghost?: boolean }) {
@@ -37,7 +37,7 @@ export default function MemberCard({ kind, name, no, level = 0, shop, tilt = tru
           <span className="nm" data-no-i18n="">{name}</span>
           <span className="sh" data-no-i18n="">{shop || ' '}</span>
           <span className="bot">
-            <span><small>{lv.length ? (kind === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : 'INVITATION'}</small><b>{lv.length ? lv[level] : 'Sam Surge member'}</b></span>
+            <span><small>{lv.length ? (kind === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : 'INVITATION'}</small><b>{lv.length ? lv[level] : 'Sam Partner member'}</b></span>
             <span className="no" data-no-i18n="">{no}</span>
           </span>
         </div>

@@ -30,7 +30,7 @@ function render(v: Vals) {
           <div ref={v.host} style={{ position: 'absolute', left: '0', top: '0', width: '100%', height: '100vh', overflow: 'hidden' }}></div>
         </div>
         {'\n\n  '}
-        <div data-w="A" style={{ position: 'relative', padding: '120px 0 0' }}>
+        <div data-w="A" style={{ position: 'relative', padding: '28px 0 0' }}>
           {'\n    '}
           {/* R9: no solid panel here: it hid the section's material on the top half only */}
           {'\n    '}

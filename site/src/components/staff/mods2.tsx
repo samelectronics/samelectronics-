@@ -177,7 +177,7 @@ export function Approvals({ me }: P) {
   };
   return (
     <div className="cr-grid">
-      <div className="cr-tabs">{[['all', 'All'], ['wholesale', 'Trade accounts'], ['job', 'Job applications'], ['membership', 'Cards'], ['circle', 'Sam Surge']].map(([k, l]) => <button key={k} type="button" className={type === k ? 'on' : ''} onClick={() => setType(k)}>{l}<small>{k === 'all' ? apps.filter((a) => a.status === 'new').length : apps.filter((a) => a.type === k && a.status === 'new').length}</small></button>)}</div>
+      <div className="cr-tabs">{[['all', 'All'], ['wholesale', 'Trade accounts'], ['job', 'Job applications'], ['membership', 'Cards'], ['circle', 'Sam Partner']].map(([k, l]) => <button key={k} type="button" className={type === k ? 'on' : ''} onClick={() => setType(k)}>{l}<small>{k === 'all' ? apps.filter((a) => a.status === 'new').length : apps.filter((a) => a.type === k && a.status === 'new').length}</small></button>)}</div>
       <Panel t="Applications" d="Approving a trade application also switches on trade prices for the account with the same e-mail." className="span3">
         <Table rows={rows} onRow={setSel} search={(a) => a.name + ' ' + a.email + ' ' + JSON.stringify(a.data)} empty="No applications yet." cols={[
           { k: 't', l: 'Type', get: (a) => <Badge t={a.type} tone="d" /> }, { k: 'n', l: 'Name', get: (a) => <span className="cr-two"><b>{a.name}</b><small>{a.email}</small></span> },

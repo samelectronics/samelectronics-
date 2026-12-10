@@ -241,7 +241,7 @@ function Points({ me, pts, level, lv, refresh }: { me: User; pts: number; level:
       </div>
       <form className="sp-card bn-link" onSubmit={link}>
         <h3 className="sp-h3">{me.card ? T('Change the connected card') : T('Connect your card')}</h3>
-        <div className="au-kind three">{(['circuit', 'grid', 'circle'] as const).map((k) => <label key={k} className={'cart-opt' + (kind === k ? ' on' : '')}><input type="radio" checked={kind === k} onChange={() => setKind(k)} /><i /><span><b>{['Sam Charge', 'Sam Volt', 'Sam Surge'][['circuit', 'grid', 'circle'].indexOf(k)]}</b><small>{T(['For customers', 'For suppliers', 'By invitation'][['circuit', 'grid', 'circle'].indexOf(k)])}</small></span></label>)}</div>
+        <div className="au-kind three">{(['circuit', 'grid', 'circle'] as const).map((k) => <label key={k} className={'cart-opt' + (kind === k ? ' on' : '')}><input type="radio" checked={kind === k} onChange={() => setKind(k)} /><i /><span><b>{['Sam Charge', 'Sam Supply', 'Sam Partner'][['circuit', 'grid', 'circle'].indexOf(k)]}</b><small>{T(['For customers', 'For suppliers', 'By invitation'][['circuit', 'grid', 'circle'].indexOf(k)])}</small></span></label>)}</div>
         <span className="cart-code"><input className="sp-in" value={no} onChange={(e) => setNo(e.target.value)} placeholder="SC 123 456 2700" required /><button type="submit" className="sp-btn sm">{T('Connect')}</button></span>
         {err ? <small style={{ color: '#9B1C20' }}>{err}</small> : null}
         <small className="sp-muted">{T('No card yet?')} <a href="/membership">{T('See the three cards and how to get one')}</a></small>

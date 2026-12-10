@@ -11,17 +11,17 @@ import { waLink, waCard } from '@/lib/catalog';
 import PointsSim from './PointsSim';
 
 const CARDS: { k: CardKind; name: string; for: string; tone: string; intro: string; how: [string, string][]; levels: [string, string, string[]][]; cta: [string, string] }[] = [
-  { k: 'circuit', name: 'Sam Spark', for: 'For customers', tone: 'y', intro: 'The card for everyone who buys parts or repairs with us. Register online, your first purchase activates it, and every dirham you spend charges it up.',
+  { k: 'circuit', name: 'Sam Rewards', for: 'For customers', tone: 'y', intro: 'The card for everyone who buys parts or repairs with us. Register online, your first purchase activates it, and every dirham you spend charges it up.',
     how: [['Register online', 'Create your My Bench account in a minute.'], ['Your first purchase activates it', 'In the shop in Deira or online.'], ['Collect points, level up', 'AED 1 = 1 point, on every part and every repair.']],
     levels: [['Connected', 'Your first purchase', ['Saved parts and order history', 'Repair status on your phone']], ['Charged', '1,000 points', ['Priority stock alerts', 'Early access to deals']], ['Supercharged', '5,000 points', ['Free diagnosis, always first in line', 'Birthday offer']], ['Fully Charged', '15,000 points', ['A personal adviser on WhatsApp', 'First pick of new arrivals']], ['Lightning', '40,000 points', ['Members-only prices', 'Free delivery in the UAE']]],
     cta: ['Register online', '/account'] },
-  { k: 'grid', name: 'Sam Volt', for: 'For shops, traders and suppliers', tone: 'd', intro: 'The trade card. Apply online with your trade licence; our management team checks it and activates the card by hand. Your monthly volume sets your level.',
+  { k: 'grid', name: 'Sam Supply', for: 'For shops, traders and suppliers', tone: 'd', intro: 'The trade card. Apply online with your trade licence; our management team checks it and activates the card by hand. Your monthly volume sets your level.',
     how: [['Apply online', 'Your trade licence and shop details.'], ['Our management team verifies it', 'We activate your card by hand.'], ['Your monthly volume sets your level', 'The more you trade, the higher you go.']],
     levels: [['Node', 'Approved trade account', ['Trade prices on every grade', 'Bulk lists quoted the same day']], ['Hub', 'AED 10,000 a month', ['Trade price tiers', 'Credit on approved orders']], ['Network', 'AED 50,000 a month', ['A dedicated account manager', 'Export paperwork handled']], ['Backbone', 'AED 150,000 a month', ['First pick of incoming shipments', 'Custom stock reserved for you']], ['Mainframe', 'AED 400,000 a month', ['Direct line to management', 'Factory-direct allocations']]],
-    cta: ['Apply for a Volt card', '/wholesale#apply'] },
-  { k: 'circle', name: 'Sam Surge', for: 'For our most loyal customers', tone: 'w', intro: 'By invitation only. No levels and no points: management chooses who receives it, and its offers are made personally for each member.',
+    cta: ['Apply for a Supply card', '/wholesale#apply'] },
+  { k: 'circle', name: 'Sam Partner', for: 'For our most loyal customers', tone: 'w', intro: 'By invitation only. No levels and no points: management chooses who receives it, and its offers are made personally for each member.',
     how: [['Ask us on WhatsApp', 'Tell us a little about you.'], ['Management decides', 'By invitation only, never automatic.'], ['Personal, limited offers', 'Chosen for you, not for everyone.']],
-    levels: [['Sam Surge member', 'By invitation', ['Limited offers nobody else gets', 'Made personally for you', 'First call on rare and new stock', 'A seat at our launches']]],
+    levels: [['Sam Partner member', 'By invitation', ['Limited offers nobody else gets', 'Made personally for you', 'First call on rare and new stock', 'A seat at our launches']]],
     cta: ['Ask on WhatsApp', ''] },
 ];
 
@@ -42,9 +42,9 @@ export default function Membership() {
       <section className="sp-sec w"><div className="sp-wrap">
         <HowTo eb="HOW TO JOIN" title="Your card in three screens." steps={[
           { t: 'Create your account', d: 'My Bench › Create account: your name, e-mail and a password.', url: '/account?signup=1', screen: { h: 'Create your account', rows: ['Full name', 'E-mail', 'Password'], btn: 'Create account' } },
-          { t: 'Confirm your e-mail', d: 'Type the 6-digit code we e-mail you. Your Sam Spark card is ready.', url: '/account', screen: { h: 'Confirm your e-mail', rows: ['6-digit code'], btn: 'Confirm', done: 'Card ready' } },
+          { t: 'Confirm your e-mail', d: 'Type the 6-digit code we e-mail you. Your Sam Rewards card is ready.', url: '/account', screen: { h: 'Confirm your e-mail', rows: ['6-digit code'], btn: 'Confirm', done: 'Card ready' } },
           { t: 'Shop and charge it', d: 'Your first purchase activates it. AED 1 = 1 point, on parts and repairs.', url: '/account#points', screen: { h: 'Points & card', card: 'circuit', btn: 'See my card' } },
-          { t: 'Trade? Get the Volt card', d: 'Apply with your trade licence; management activates it by hand.', url: '/wholesale#apply', screen: { h: 'Apply for a trade account', card: 'grid', rows: ['Trade licence number'], btn: 'Send application' } },
+          { t: 'Trade? Get the Supply card', d: 'Apply with your trade licence; management activates it by hand.', url: '/wholesale#apply', screen: { h: 'Apply for a trade account', card: 'grid', rows: ['Trade licence number'], btn: 'Send application' } },
         ]} />
       </div></section>
 
@@ -84,7 +84,7 @@ function CardSection({ c, ci, name }: { c: (typeof CARDS)[number]; ci: number; n
           <h2 className="sp-h2">{c.name}</h2>
           <p className="sp-p">{T(c.intro)}</p>
           <ol className="ms-how">{c.how.map(([t, d], i) => <li key={t}><i>{i + 1}</i><span><b>{T(t)}</b><small>{T(d)}</small></span></li>)}</ol>
-          <div className="sp-acts">{c.k === 'circle' ? <a className="sp-btn wa" href={waLink(waCard('Sam Surge', [['Request', 'Please consider me for the Sam Surge loyalty card']]))} target="_blank" rel="noopener noreferrer">{T(c.cta[0])}</a> : <a className={'sp-btn ms2-cta' + (tone === 'y' ? ' dark' : '')} href={c.cta[1]}>{T(c.cta[0])} <i>→</i></a>}</div>
+          <div className="sp-acts">{c.k === 'circle' ? <a className="sp-btn wa" href={waLink(waCard('Sam Partner', [['Request', 'Please consider me for the Sam Partner loyalty card']]))} target="_blank" rel="noopener noreferrer">{T(c.cta[0])}</a> : <a className={'sp-btn ms2-cta' + (tone === 'y' ? ' dark' : '')} href={c.cta[1]}>{T(c.cta[0])} <i>→</i></a>}</div>
         </div>
         <div className="ms-r" data-rise>
           <MemberCard kind={c.k} name={name} no={c.k === 'circuit' ? 'SC 214 508 2731' : c.k === 'grid' ? 'SG 771 093 2840' : 'SO 300 112 2903'} level={n > 1 ? lv : 0} />
@@ -124,9 +124,9 @@ function Showroom({ name }: { name: string }) {
   const move = (e: React.PointerEvent) => { const el = ref.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(2) + 'deg'); el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 14).toFixed(2) + 'deg'); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); };
   const leave = () => { const el = ref.current; if (!el) return; el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
   const C: [CardKind, string, string, string, string][] = [
-    ['circuit', 'Sam Spark', 'For customers', 'Register online, your first purchase activates it.', 'SC 214 508 2731'],
-    ['grid', 'Sam Volt', 'For shops and traders', 'Apply with your trade licence; we activate it by hand.', 'SG 771 093 2840'],
-    ['circle', 'Sam Surge', 'For our most loyal customers', 'By invitation only.', 'SO 300 112 2903'],
+    ['circuit', 'Sam Rewards', 'For customers', 'Register online, your first purchase activates it.', 'SC 214 508 2731'],
+    ['grid', 'Sam Supply', 'For shops and traders', 'Apply with your trade licence; we activate it by hand.', 'SG 771 093 2840'],
+    ['circle', 'Sam Partner', 'For our most loyal customers', 'By invitation only.', 'SO 300 112 2903'],
   ];
   return (
     <section className="ms-show" onPointerMove={move} onPointerLeave={leave}>

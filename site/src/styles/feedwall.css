@@ -321,3 +321,25 @@ html[dir="rtl"] #social .fw-prof { transform: translateY(-50%) perspective(1600p
 #social .fw-prof .btn.b1, #social .fw-prof .btn.b2 { left: -6px !important; } #social .fw-prof .btn.b3 { right: -6px !important; }
 #social .fw-prof::after { left: 10% !important; right: 0 !important; bottom: -38px !important; height: 28px !important; }
 #social .fw-prof .grid { margin: 2px -14px -14px !important; border-radius: 0 0 36px 36px !important; }
+
+/* ═════ end-of-home rev (item 17): the profile phone is one real device ═════
+   A titanium frame, a black bezel, and a glass screen that CLIPS everything: the profile, the grid and the hearts. No stacked offset
+   shadows (they read as a flat 2D game); depth comes from the lit frame edges and one long soft shadow. */
+html body #social .fw-prof { display: block !important; padding: 0 !important; border: 0 !important; border-radius: 48px !important; overflow: visible !important; width: 262px !important; height: 524px !important;
+  background: linear-gradient(135deg, #E4E6E9 0%, #9298A0 16%, #EEF0F2 34%, #7A8087 56%, #D6D9DD 76%, #959BA2 100%) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6), inset 0 0 0 2.5px rgba(40,42,46,.28), 0 1px 0 rgba(255,255,255,.35), 0 28px 38px -16px rgba(38,40,43,.5), 0 70px 90px -44px rgba(38,40,43,.5) !important;
+  transform: translateY(-50%) perspective(1600px) rotateY(-9deg) rotateX(3deg) rotateZ(-2deg) !important; }
+html[dir="rtl"] body #social .fw-prof, html[dir="rtl"] #social .fw-prof { transform: translateY(-50%) perspective(1600px) rotateY(9deg) rotateX(3deg) rotateZ(2deg) !important; }
+html body #social .fw-prof::before { content: '' !important; position: absolute; inset: 6px; border-radius: 43px; background: #0B0C0E; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 0 0 1px rgba(0,0,0,.35); z-index: 0; }
+html body #social .fw-prof::after { content: '' !important; position: absolute; left: 8%; right: -3%; bottom: -40px; height: 30px; border-radius: 50%; z-index: -2; background: radial-gradient(closest-side, rgba(38,40,43,.4), rgba(38,40,43,0)); filter: blur(7px); }
+html body #social .fw-prof .scr { position: absolute; inset: 13px; z-index: 2; border-radius: 36px; overflow: hidden; background: #fff; padding: 50px 15px 0; display: flex; flex-direction: column; gap: 9px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+html body #social .fw-prof .isl { z-index: 6 !important; top: 22px !important; width: 74px !important; height: 21px !important; margin-left: -37px !important; }
+html body #social .fw-prof .gls { inset: 13px !important; border-radius: 36px !important; z-index: 7 !important; }
+html body #social .fw-prof .fw-edge { position: absolute; inset: 0; border-radius: 48px; z-index: 8; pointer-events: none; box-shadow: inset 3px 0 4px -1px rgba(255,255,255,.55), inset -3px 0 4px -1px rgba(20,22,26,.4), inset 0 3px 4px -1px rgba(255,255,255,.4), inset 0 -3px 4px -1px rgba(20,22,26,.35); }
+html body #social .fw-prof .btn { z-index: 1; }
+html body #social .fw-prof .scr::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 84px; height: 4px; margin-left: -42px; border-radius: 3px; background: rgba(38,40,43,.72); z-index: 5; }
+html body #social .fw-prof .grid { margin: 2px -15px 0 !important; border-radius: 0 !important; flex: 1; align-content: start; }
+/* the hearts live inside the screen: they rise from its lower corners and the glass clips them, so none can leave the display */
+html body #social .fw-prof .fw-hearts { position: absolute; inset: 0; width: auto; height: auto; z-index: 4; }
+html body #social .fw-prof .fw-hearts i { top: auto; bottom: 62px; left: calc(66% + var(--x) * 2px); }
+html body #social .fw-prof .fw-hearts i.L { left: calc(24% + var(--x) * 2px); }

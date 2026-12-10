@@ -400,7 +400,13 @@ function render(v: Vals) {
                   <span className="ring" aria-hidden="true" />
                 </i>
                 <b>{t}</b>
-                {i < 2 ? <span className="wire" /> : null}
+                {i < 2 ? (
+                  <svg className={'wire w' + (i + 1)} viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                    <path className="base" pathLength="1" vectorEffect="non-scaling-stroke" d="M0 14H30L42 5H66L78 23H92L100 14H120" />
+                    <path className="lit" pathLength="1" vectorEffect="non-scaling-stroke" d="M0 14H30L42 5H66L78 23H92L100 14H120" />
+                    <path className="spark" pathLength="1" vectorEffect="non-scaling-stroke" d="M0 14H30L42 5H66L78 23H92L100 14H120" />
+                  </svg>
+                ) : null}
               </li>
             ))}
             <li className="end" style={{ ['--i' as string]: 3 } as React.CSSProperties}>

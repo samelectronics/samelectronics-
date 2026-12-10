@@ -185,7 +185,7 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
   background:
     radial-gradient(46% 38% at 52% 16%, rgba(255,247,214,.85), rgba(255,247,214,0) 72%),
     radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0) 52%, rgba(142,88,0,.5) 100%),
-    linear-gradient(180deg, rgba(0,0,0,0) 57.4%, rgba(255,244,190,.55) 58%, rgba(168,104,0,.30) 58.6%, rgba(140,86,0,.34) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(190,120,0,.10) 56%, rgba(150,92,0,.22) 78%, rgba(130,80,0,.34) 100%),
     url(/assets/noise/n-c39f7bf612.webp),
     linear-gradient(180deg, #FBD04F 0%, #F7C032 48%, #E4A417 100%) !important; }
 .wf .wf-stage3::before { content: ''; position: absolute; left: 12%; right: 10%; bottom: 7%; height: 11%; z-index: 0; border-radius: 50%; pointer-events: none;
@@ -217,7 +217,7 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .lb-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .fw-eb, .rv-eb, .fz4-eb, .vs-eb, .sp-eb, .wh-eb { font-size: 12px !important; letter-spacing: .18em !important; }
 
 /* final Home (item 2): one clean sheen language. Yellow = a soft top highlight fading to a warmer base; graphite = a controlled diagonal reflection. Text and controls are untouched. */
-:is(a.wo-shop, a.wo-btn, a.wf-btn, a.lb-cta, a.dl-all, button.dl-add, button.dl-notify, a.cx-btn, a.st-btn, button.mt-go, a.vs-btn, button.vs-btn, .scp-5861bbd1.scp-5861bbd1):not(.hb-tk) {
+:is(a.wo-shop, a.wo-btn, a.wf-btn, a.lb-cta, a.dl-all, button.dl-add, button.dl-notify, a.cx-btn, a.st-btn, button.mt-go, a.vs-btn, button.vs-btn):not(.hb-tk) {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .30) 0, rgba(255, 255, 255, .06) 44%, rgba(150, 100, 0, .10) 100%) !important;
   background-blend-mode: soft-light, normal; }
 :is(.wo-card, .nwb, .cx-perks, .mt-compose, .rs-ticket, .tr) {
@@ -309,3 +309,33 @@ html body section#reviews::after { display: none; }
 .lpv-rate .st { display: none; }
 .lpv-rate small { font: 500 13px Inter, sans-serif; color: #6B6F75; }
 html body section#reviews::before { display: none; }
+
+/* end-of-home rev (item 9): the Hero WhatsApp / WeChat buttons keep a soft top light only, no hard reflection */
+html body #top a.scp-5861bbd1:not(.hb-tk) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .07) 0, rgba(255, 255, 255, .015) 46%, rgba(0, 0, 0, .10) 100%) !important; }
+
+/* end-of-home rev (item 13): every "Read more" link shares one colour and one body size, checked on both the light and dark popups */
+.sc2-panel .sc2-ct u, .sc2-panel .sc2-cat2[open] .sc2-ct u, .ck-more, .se-itp .se-itp-m { color: #26282B !important; font: 650 13px Inter, sans-serif !important; text-decoration: none; }
+.sc2-panel .sc2-ct u { text-decoration: underline; text-decoration-color: #F7C032; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+html[data-theme="dark"] .sc2-panel .sc2-ct u, html[data-theme="dark"] .sc2-panel .sc2-cat2[open] .sc2-ct u, html[data-theme="dark"] .ck-more, html[data-theme="dark"] .se-itp .se-itp-m { color: #F2F3F5 !important; }
+
+/* end-of-home rev (item 19): Quality / Warranty / Price are pure type: no icon tiles and no underline; a clear number, a strong title, a readable line */
+html body .fz4-pro .fz6-ic { display: none !important; }
+html body .fz4-pro b::after { display: none !important; }
+html body .fz4-pro > span { gap: 8px; padding: 22px 22px 24px; }
+html body .fz4-pro em { font-size: 11px; letter-spacing: .22em; color: #F7C032; opacity: .9; }
+html body .fz4-pro b { font: 700 24px/1.1 'Space Grotesk', sans-serif; letter-spacing: -.01em; padding-bottom: 0; }
+html body .fz4-pro small { font-size: 14px; line-height: 1.55; }
+.st-end span { margin-top: 8px; font: 700 clamp(18px, 2vw, 24px)/1.25 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #26282B; }
+
+/* end-of-home rev (item 11): the pallet floor has no horizon line any more: the yellow wall melts into a soft floor, and the pallet sits on a
+   two-part contact shadow (a tight dark core right under the feet plus a wide soft cast) */
+.wf .wf-stage3::after { content: ''; position: absolute; left: 22%; right: 20%; bottom: 10.5%; height: 5%; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(60,34,0,.62), rgba(60,34,0,.25) 60%, rgba(60,34,0,0)); filter: blur(3px); }
+
+/* end-of-home rev (item 18): the Request Console's right card matches the console's height: the map takes the spare room, every block keeps an even gap, and the
+   WhatsApp / WeChat buttons use their own brand greens */
+#visit .vs-in { align-items: stretch !important; }
+#visit .vs-card { height: 100%; justify-content: space-between; gap: 16px; }
+#visit .vs-map-live { flex: 1 1 auto; min-height: 210px; height: auto; }
+#visit .vs-acts a[href*="wa.me"], #visit .vs-acts button.wa { background: #25D366; }
+#visit .vs-acts a[href*="weixin"], #visit .vs-acts button.wc { background: #07C160; }

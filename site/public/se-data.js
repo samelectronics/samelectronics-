@@ -106,7 +106,7 @@
   const countries = F ? [{ name: 'UAE', geo: 'United Arab Emirates', region: 'me' }].concat(F.countries) : [
     ['UAE', 'United Arab Emirates', 'me'], ['Saudi Arabia', 'Saudi Arabia', 'me'], ['Oman', 'Oman', 'me'], ['Iraq', 'Iraq', 'me'], ['Iran', 'Iran', 'me'],
     ['Syria', 'Syria', 'me'], ['Lebanon', 'Lebanon', 'me'], ['Yemen', 'Yemen', 'me'], ['Türkiye', 'Turkey', 'me'],
-    ['Egypt', 'Egypt', 'af'], ['Libya', 'Libya', 'af'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Ethiopia', 'Ethiopia', 'af'], ['Uganda', 'Uganda', 'af'],
+    ['Egypt', 'Egypt', 'af'], ['Libya', 'Libya', 'af'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Somalia', 'Somalia', 'af'], ['Ethiopia', 'Ethiopia', 'af'], ['Uganda', 'Uganda', 'af'],
     ['Nigeria', 'Nigeria', 'af'], ['Morocco', 'Morocco', 'af'], ['Algeria', 'Algeria', 'af'], ['Tunisia', 'Tunisia', 'af'],
     ['UK', 'United Kingdom', 'eu'], ['Spain', 'Spain', 'eu'], ['Romania', 'Romania', 'eu'], ['Russia', 'Russia', 'eu'],
     ['Azerbaijan', 'Azerbaijan', 'as'], ['Ukraine', 'Ukraine', 'eu'], ['India', 'India', 'as'], ['Pakistan', 'Pakistan', 'as'], ['Burkina Faso', 'Burkina Faso', 'af'], ['Senegal', 'Senegal', 'af'] /* R6 §13 */
@@ -169,7 +169,7 @@
 
   window.SE_DATA = { brands, brandGroups: CAT.groups, models, categories, grades, gradeNames, makerNames, qualities, manufacturers, colours, screens: CAT.screens, products, deals, events, shipments, preorders, regions, countries, hours, branches, history, teamRoles, team, customerTypes, tiers, requestTypes, orderStatus, repairs, contact,
     // SAMPLE: owner to confirm (same-day repairs, minimum trade order, number of countries)
-    serviceStats: F ? F.serviceStats : { repairs: 'Same day', tradeMin: 10, countries: 24, sample: true },
+    serviceStats: F ? F.serviceStats : { repairs: 'Same day', tradeMin: 10, countries: 25, sample: true },
     // R6 §08 · SAMPLE: 'Today on the rig' counters, to be set from the Control Room
     benchToday: (F && F.benchToday) || { tested: 1294, passed: 1271, returned: 23, stickers: 1271, sample: true } };
 })();

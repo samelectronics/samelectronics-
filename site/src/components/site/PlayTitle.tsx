@@ -30,7 +30,7 @@ export const HERO_MSGS: Record<string, [string, string?][]> = {
   wholesale: [['Both prices.', 'On every part.'], ['Invoiced.', 'To your company.']],
   worldwide: [['Packed in Deira.', 'Tracked to you.'], ['Four regions.', 'One counter.']],
   story: [['Syria Tell.', 'Since 2003.'], ['Same family.', 'Same street.']],
-  membership: [['Points.', 'On every part.'], ['Spark. Volt.', 'Surge.']],
+  membership: [['Points.', 'On every part.'], ['Rewards. Supply.', 'Partner.']],
   brands: [['Original.', 'Explained.'], ['Every grade.', 'Side by side.']],
   contact: [['WhatsApp.', 'WeChat. Or here.'], ['Real people.', 'In Deira.']],
   faq: [['Ask anything.', 'We answer.']],

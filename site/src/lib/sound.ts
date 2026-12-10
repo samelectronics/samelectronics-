@@ -74,7 +74,7 @@ if (typeof window !== 'undefined') {
 }
 
 let lastTone: Snd | '' = '', lastToneAt = 0, lastUi = 0;
-const UI_TONES = new Set<string>(['open', 'close', 'click', 'tab', 'menu', 'bell', 'cart']);
+const UI_TONES = new Set<string>(['open', 'close', 'click', 'tab', 'menu', 'bell', 'cart', 'link', 'send']);
 export function play(s: Snd, force = false) {
   if (typeof window === 'undefined' || isEmbed()) return;
   const p = prefs().sound;
@@ -87,7 +87,7 @@ export function play(s: Snd, force = false) {
   // The same open/close/click tone twice inside half a second is one action, so the second one stays silent.
   if (s === 'close' || s === 'open' || s === 'click') { if (s === lastTone && now - lastToneAt < 450) return; lastTone = s; lastToneAt = now; }
   // one tap = one tone: a different UI tone (press handler + the sheet's own) inside 140 ms is the same action
-  if (UI_TONES.has(s)) { if (now - lastUi < 140) return; lastUi = now; }
+  if (UI_TONES.has(s)) { if (now - lastUi < 520) return; lastUi = now; }
   try {
     ctx = audio();
     const pk = PACK[(p.pack as string) === 'arcade' ? 'studio' : p.pack] || PACK.classic, t0 = ctx.currentTime + 0.005, master = ctx.createGain(), lp = ctx.createBiquadFilter();

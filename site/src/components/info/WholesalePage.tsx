@@ -1,7 +1,7 @@
 'use client';
 // P4 · WHOLESALE (/wholesale): information and invitation only (owner). Buying happens in the shop: approved trade
 // accounts simply see both prices on every part. This page explains who it is for, what you get, how approval works,
-// the Sam Volt card, bulk quotes and export, and takes the application (#apply → backend.apply, reviewed in the Control Room).
+// the Sam Supply card, bulk quotes and export, and takes the application (#apply → backend.apply, reviewed in the Control Room).
 import React, { useEffect, useState } from 'react';
 import { backend, useMe } from '@/lib/backend';
 import { products, aed, waLink, waCard } from '@/lib/catalog';
@@ -58,7 +58,7 @@ export default function WholesalePage() {
           <span><b><CountUp to={28} /></b><small>{T('countries we ship to')}</small></span>
           <span><b>{T('Same day')}</b><small>{T('bulk quotes')}</small></span>
           <span><b><CountUp to={20} />+</b><small>{T('years in the trade')}</small></span>
-          <span><b>SAM VOLT</b><small>{T('your trade card')} · <a href="/membership#grid">{T('levels')}</a></small></span>
+          <span><b>SAM SUPPLY</b><small>{T('your trade card')} · <a href="/membership#grid">{T('levels')}</a></small></span>
         </div>
       </div></section>
 
@@ -67,7 +67,7 @@ export default function WholesalePage() {
           { t: 'Create your account', d: 'In My Bench, with your company profile.', url: '/account?signup=1', screen: { h: 'Create your account', rows: ['Company name', 'E-mail', 'Password'], btn: 'Create account' } },
           { t: 'Apply here', d: 'Trade licence and a few details.', url: '/wholesale#apply', screen: { h: 'Apply for a trade account', rows: ['Trade licence number', 'Monthly volume'], btn: 'Send application' } },
           { t: 'We verify and approve', d: 'Usually within one working day, by e-mail and WhatsApp.', url: '/account', screen: { h: 'Your application', btn: 'Approved', done: 'Trade prices on' } },
-          { t: 'Shop with your price', d: 'Both prices on every part, and your Sam Volt card.', url: '/shop', screen: { h: 'Sam Volt', card: 'grid', btn: 'Shop with trade prices' } },
+          { t: 'Shop with your price', d: 'Both prices on every part, and your Sam Supply card.', url: '/shop', screen: { h: 'Sam Supply', card: 'grid', btn: 'Shop with trade prices' } },
         ]} />
       </div></section>
 

@@ -282,7 +282,6 @@ function render(v: Vals) {
         </div>
         <div className="st-end" aria-hidden="false">
           <i className="st-end-line" aria-hidden="true" />
-          <b>From one counter in Deira, to workbenches in every region.</b>
           <span>Same hands, same standards, since 2003.</span>
         </div>
       </div>
