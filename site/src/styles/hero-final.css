@@ -295,3 +295,17 @@ html[dir='rtl'] #finale .fz4-pro b::after { background: linear-gradient(270deg, 
 /* final Home (item 15): What Customers Say uses the Hero's graphite: one continuous gradient with the same warm key light, no band seam */
 html body section#reviews { background: radial-gradient(70% 60% at 14% 0%, rgba(247, 192, 50, .13), rgba(247, 192, 50, 0) 70%), linear-gradient(160deg, #36383C 0%, #2A2C2F 45%, #1F2023 100%) !important; }
 html body section#reviews::after { display: none; }
+
+/* final Home (item 14): Directions and Google Reviews pop-ups follow the Contact sheet: switch bar, then the supplied Google logos, a lit chip on the map, a proper rating block */
+.lpv-view { position: relative; }
+.lpv-chip { position: absolute; z-index: 2; left: 12px; top: 12px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 20px -8px rgba(38, 40, 43, .5), inset 0 0 0 1px rgba(38, 40, 43, .06); pointer-events: none; }
+.lpv-chip img { width: 30px; height: auto; display: block; }
+.lpv-chip b { display: block; font: 700 13px 'Space Grotesk', sans-serif; color: #26282B; }
+.lpv-chip small { display: block; font: 500 11.5px Inter, sans-serif; color: #6B6F75; }
+.lpv-rev2 { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 20px 22px; background: radial-gradient(70% 60% at 50% 0%, #fff, #F4F5F6); }
+.lpv-rlogo { width: min(260px, 70%); height: auto; display: block; }
+.lpv-rate { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.lpv-rate b { font: 700 34px 'Space Grotesk', sans-serif; color: #26282B; }
+.lpv-rate .st { color: #F7B500; letter-spacing: 2px; font-size: 18px; }
+.lpv-rate small { font: 500 13px Inter, sans-serif; color: #6B6F75; }
+html body section#reviews::before { display: none; }

@@ -18,7 +18,7 @@ const Q = new URLSearchParams(location.search), LAYER = Q.get('layer') || 'all',
 const PI = Math.PI, deg = (d) => (d * PI) / 180;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0x000000, 0);
-renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
@@ -27,9 +27,10 @@ scene.environmentIntensity = 0.32;
 const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 40); cam.position.set(0.0, 2.35, 1.75); cam.lookAt(0.02, 0, 0.06);
 
 // warm overhead bench light + cool fill
-const key = new THREE.SpotLight(0xffd9a6, 70, 9, deg(36), 0.75, 1.6); key.position.set(-0.6, 3.2, 0.9); key.target.position.set(0, 0, 0); key.castShadow = true;
+const key = new THREE.SpotLight(0xfff3e0, 66, 9, deg(30), 0.95, 1.5); key.position.set(-0.6, 3.2, 0.9); key.target.position.set(0, 0, 0); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0003; scene.add(key, key.target);
-const fill = new THREE.DirectionalLight(0xcfe0ff, 0.5); fill.position.set(2.5, 1.6, 2.2); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 0.55); rim.position.set(1.8, 1.2, -2.4); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xcfe0ff, 0.42); fill.position.set(2.5, 1.6, 2.2); scene.add(fill);
 scene.add(new THREE.HemisphereLight(0xfff4e0, 0x202124, 0.16));
 
 const cv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -38,7 +39,7 @@ const rr = (x, X, Y, w, h, r) => { x.beginPath(); x.roundRect(X, Y, w, h, r); };
 
 // ---------- the ESD mat: graphite rubber, fine grid, faint traces, the brand corner mark; the heat plate on it ----------
 const matTex = cv(2048, 1408, (x, w, h) => {
-  x.fillStyle = '#25272a'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#26282b'; x.fillRect(0, 0, w, h);
   const id = x.getImageData(0, 0, w, h), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 9; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0);
   x.strokeStyle = 'rgba(255,255,255,.045)'; x.lineWidth = 1; for (let i = 0; i < w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j < h; j += 32) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
   // Urgent 4: no printed words on the mat (they would be English inside Arabic) and no drawn traces; a small brand dot only
@@ -68,7 +69,7 @@ const plate = new THREE.Group();
   const lcd = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.012, 0.1, 2, 0.008), new THREE.MeshPhysicalMaterial({ color: 0x07080a, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 })); lcd.position.set(0.66, PY - 0.002, PZ + PD / 2 - 0.1); plate.add(lcd);
   const ledMat = new THREE.MeshStandardMaterial({ color: 0x3a2a12, emissive: 0x000000, roughness: 0.3 }); const led = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.01, 24), ledMat); led.position.set(0.88, PY + 0.002, PZ + PD / 2 - 0.1); plate.add(led); plate.userData.led = ledMat; plate.userData.lcd = lcd;
   [0.42, 0.5].forEach((bx) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.012, 32), new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: 0.6 })); b.position.set(bx, PY + 0.003, PZ + PD / 2 - 0.1); plate.add(b); }); }
-const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.45 })); shadowFloor.rotation.x = -PI / 2; shadowFloor.position.y = PY + 0.0005; shadowFloor.receiveShadow = true;
+const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.6 })); shadowFloor.rotation.x = -PI / 2; shadowFloor.position.y = PY + 0.0005; shadowFloor.receiveShadow = true;
 
 // ---------- the phone, lying on the plate, screen side up, long side across ----------
 const L = 1.5, Wd = 0.72, Hh = 0.07, Y0 = PY + 0.001;

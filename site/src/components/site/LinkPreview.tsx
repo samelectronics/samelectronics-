@@ -71,8 +71,9 @@ export default function LinkPreview() {
         <div className="lpv-top lpv-top2"><b dir="auto">{head}</b></div>
         <p className="lpv-sub" dir="auto">{sub}</p>
         <div className="lpv-view">
+          {p.kind === 'map' ? <span className="lpv-chip"><img src="/assets/google/maps-lockup.webp" alt="Google Maps" width="44" height="46" /><span><b>Sam Electronics</b><small>Al Murar, Deira</small></span></span> : null}
           {p.kind === 'map' ? <iframe title="Map" src={'https://www.google.com/maps?q=' + site.contact.mapsQuery + '&z=17&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : null}
-          {p.kind === 'review' ? <span className="lpv-rev"><b>4.9</b><span className="st" aria-hidden="true">★★★★★</span><small>{t('Google reviews')}</small></span> : null}
+          {p.kind === 'review' ? <span className="lpv-rev lpv-rev2"><img className="lpv-rlogo" src="/assets/google/reviews-lockup.webp" alt="Google Reviews" width="260" height="104" /><span className="lpv-rate"><b>4.9</b><span className="st" aria-hidden="true">★★★★★</span><small>128 {t('Google reviews')}</small></span></span> : null}
           {p.kind === 'tel' ? <span className="lpv-big" dir="ltr">{p.label.replace(/^\+971(\d)(\d{3})(\d{4})$/, '+971 $1 $2 $3')}</span> : null}
           {p.kind === 'mail' ? <span className="lpv-mail"><span className="lpv-big sm" dir="ltr">{p.label}</span>{subj ? <small dir="auto">{t('Subject')}: {subj}</small> : null}</span> : null}
           {p.kind === 'social' || p.kind === 'web' ? <span className="lpv-link">{['Instagram', 'TikTok', 'Facebook'].includes(p.net || '') ? <img className="lpv-netimg" src={'/icons/' + (p.net || '').toLowerCase() + '.svg'} alt="" aria-hidden="true" /> : <i className={'lpv-net n-' + (p.net || 'web').toLowerCase()} aria-hidden="true">{(p.net || p.label).slice(0, 1)}</i>}<span dir="ltr">{p.href.replace(/^https?:\/\//, '').slice(0, 60)}</span></span> : null}

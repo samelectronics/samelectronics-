@@ -190,7 +190,7 @@
       x.restore();
       // where we are in the Shop: search, compare, cart
       const steps = [UP(T('Search')), UP(T('Compare')), UP(T('Add to cart'))], cur = step === undefined ? 0 : step + (n > 1 ? idx : 0), yy = fy + fh + 36 * u;
-      steps.forEach((st, i) => { const cx = W * (0.2 + i * 0.3), on = i === cur; x.save(); x.globalAlpha = sm(0.5, 1.0, l); x.fillStyle = on ? Y : 'rgba(244,242,238,.3)'; x.beginPath(); x.arc(cx, yy, (on ? 1.5 : 1) * u, 0, 6.283); x.fill(); mono(st, cx, yy + 4.6 * u, on ? Y : 'rgba(244,242,238,.45)', { size: 2.3 * u }); x.restore(); });
+      (step === -1 ? [] : steps).forEach((st, i) => { const cx = W * (0.2 + i * 0.3), on = i === cur; x.save(); x.globalAlpha = sm(0.5, 1.0, l); x.fillStyle = on ? Y : 'rgba(244,242,238,.3)'; x.beginPath(); x.arc(cx, yy, (on ? 1.5 : 1) * u, 0, 6.283); x.fill(); mono(st, cx, yy + 4.6 * u, on ? Y : 'rgba(244,242,238,.45)', { size: 2.3 * u }); x.restore(); });
     };
 
     // ---------- scene helpers: big words ----------
@@ -352,7 +352,12 @@
       const hh = h * 1.34, ww = hh * f.naturalWidth / f.naturalHeight, bob = Math.sin(t * 2.2) * 0.8 * u;
       x.save(); x.translate(cx + look * 0.6 * u, cy + bob); x.rotate(Math.sin(t * 1.4) * 0.025 + look * 0.03); x.drawImage(f, -ww / 2, -hh / 2, ww, hh); x.restore();
     };
-    S.push(featScene('ask', 4, 'Ask', 'Samsoom', 'g'));
+    // real recordings of the Shop's own Customize panel and Add-a-device sheet (appended to shop-desktop.mp4 at 30.42 s and 39.18 s)
+    S.push(featScene('custom', 4, 'Customize', 'your search', 'g'));
+    S.push({ id: 'custom', d: 8.7, vid: true, f: (l, t) => shopScene(l, t, 8.7, 30.42, [UP(T('Customize')) + ' · 04'], [[T('Customize your search'), '']], -1, null) });
+    S.push(featScene('device', 5, 'Add', 'your device', 'y'));
+    S.push({ id: 'device', d: 7.5, vid: true, f: (l, t) => shopScene(l, t, 7.5, 39.18, [UP(T('Add a device')) + ' · 05'], [[T('Add your device'), '']], -1, null) });
+    S.push(featScene('ask', 6, 'Ask', 'Samsoom', 'g'));
     S.push({ id: 'samsoom', d: 10, f: (l0, t) => {
       field('g', t, 91, 0.9); const cx = W / 2; let l = l0;
       if (l0 < 1.5) { // native-script phrases enter from opposite sides, then Samsoom is revealed
@@ -427,7 +432,7 @@
       t = ((t % TOT) + TOT) % TOT; const i = sceneAt(t), s = S[i], r = t - s.t0, l = r * s.sp;
       if (VID && !s.vid && !VID.paused) VID.pause(); if (VID2 && !s.vid && !VID2.paused) VID2.pause();
       // warm up the next recording one second ahead so it is ready on its first frame
-      const nx = S[i + 1]; if (VID && nx && nx.vid && !s.vid && l > s.d - 1.5 && VID.readyState >= 1 && !VID.seeking) { const want = nx.id === 'shop1' ? 0.3 : nx.id === 'shop2' ? 7.3 : 8.2; if (Math.abs(VID.currentTime - want) > 0.4) VID.currentTime = want; if (nx.id === 'trade') { const v2 = vid2(); if (v2 && v2.readyState >= 1 && !v2.seeking && Math.abs(v2.currentTime - (CLIP.trade + 8.2)) > 0.4) v2.currentTime = CLIP.trade + 8.2; } }
+      const nx = S[i + 1]; if (VID && nx && nx.vid && !s.vid && l > s.d - 1.5 && VID.readyState >= 1 && !VID.seeking) { const want = nx.id === 'shop1' ? 0.3 : nx.id === 'shop2' ? 7.3 : nx.id === 'custom' ? 30.42 : nx.id === 'device' ? 39.18 : 8.2; if (Math.abs(VID.currentTime - want) > 0.4) VID.currentTime = want; if (nx.id === 'trade') { const v2 = vid2(); if (v2 && v2.readyState >= 1 && !v2.seeking && Math.abs(v2.currentTime - (CLIP.trade + 8.2)) > 0.4) v2.currentTime = CLIP.trade + 8.2; } }
       const prev = i > 0 ? S[i - 1] : null, inTr = prev && l < TR;
       x = main; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
       if (inTr) { // a smooth crossfade, nothing else
