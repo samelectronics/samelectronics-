@@ -476,6 +476,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "Bumili ng maliliit na piyesa",
   "Parts for every brand you fix.": "Piyesa para sa bawat brand na inaayos mo.",
   "Hover a brand · live stock": "Itapat sa isang brand · live na stock",
+  "Tap a brand · live stock": "I-tap ang brand · live na stock",
   "in stock": "available",
   "parts in stock": "piyesang available",
   "View all brands": "Tingnan lahat ng brand",

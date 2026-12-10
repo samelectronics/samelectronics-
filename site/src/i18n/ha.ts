@@ -538,6 +538,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "Sayi ƙananan kayan gyara",
   "Parts for every brand you fix.": "Kayan gyara ga kowane kamfani da kuke gyarawa.",
   "Hover a brand · live stock": "Ka tsaya kan kamfani · kaya kai tsaye",
+  "Tap a brand · live stock": "Taɓa kamfani · kaya kai tsaye",
   "in stock": "akwai",
   "parts in stock": "kayan gyara akwai",
   "View all brands": "Duba duk kamfanoni",

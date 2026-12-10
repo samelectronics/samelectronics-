@@ -539,6 +539,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "选购小配件",
   "Parts for every brand you fix.": "您维修的每个品牌都有配件。",
   "Hover a brand · live stock": "悬停品牌 · 实时库存",
+  "Tap a brand · live stock": "点按品牌 · 实时库存",
   "in stock": "件有货",
   "parts in stock": "件配件有货",
   "View all brands": "查看所有品牌",

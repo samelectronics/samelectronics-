@@ -534,6 +534,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "Compra peces petites",
   "Parts for every brand you fix.": "Peces per a cada marca que repares.",
   "Hover a brand · live stock": "Passa per una marca · estoc en directe",
+  "Tap a brand · live stock": "Toca una marca · estoc en directe",
   "in stock": "en estoc",
   "parts in stock": "peces en estoc",
   "models": "models",

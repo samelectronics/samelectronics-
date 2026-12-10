@@ -67,6 +67,7 @@ const DICT: Record<string, string> = {
   "Black": "Noir",
   "Steel": "Acier",
   "Hover a brand · live stock": "Survolez une marque · stock en direct",
+  "Tap a brand · live stock": "Touchez une marque · stock en direct",
   "events today": "événements aujourd’hui",
   "Test your screen on our rig": "Testez votre écran sur notre banc",
   "This is a preview of our trade tools. For the full trade catalogue and live trade prices,": "Ceci est un aperçu de nos outils pro. Pour le catalogue pro complet et les prix pro en direct,",

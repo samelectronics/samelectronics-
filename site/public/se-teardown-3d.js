@@ -17,6 +17,11 @@ export async function mount(host, state) {
   const PI = Math.PI;
   const canvas = host.querySelector('canvas'); if (canvas) canvas.style.pointerEvents = 'none'; /* R10: the scene never takes clicks (the Skip button and links stay clickable) */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false, logarithmicDepthBuffer: true }); renderer.debug.checkShaderErrors = false; /* owner (28 Oct, lag): no buffer copy each frame, no shader-log stalls */ // R6 §05 A: no depth fighting on the back-cover edge at any distance
+  /* Three's own compileAsync polls with setTimeout and throws, uncaught, if a material's program is gone (scene disposed or a fast scroll away mid-compile): "Cannot read properties of undefined (reading 'isReady')". Same behaviour, but the poll is guarded and gives up when the program is gone or after ~3 s. */
+  renderer.compileAsync = function (sc, cm) {
+    let set; try { set = renderer.compile(sc, cm); } catch (e) { return Promise.resolve(); }
+    return new Promise((res) => { let n = 0; const tick = () => { try { set.forEach((m) => { const pr = renderer.properties.get(m).currentProgram; if (!pr || pr.isReady()) set.delete(m); }); } catch (e) { return res(); } if (set.size && ++n < 300) setTimeout(tick, 10); else res(); }; tick(); });
+  };
   // R10 perf: a browser drawing 3D without a graphics card (software WebGL) renders at a lower density so the page never stalls
   const SWGL = (() => { try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software/i.test(e ? String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''); } catch (x) { return false; } })();
   renderer.setPixelRatio(SWGL ? 0.6 : Math.min(window.devicePixelRatio || 1, 1.25) /* R12 speed: 1.25× max */);

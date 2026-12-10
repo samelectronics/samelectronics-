@@ -615,3 +615,6 @@ html body header { backdrop-filter: blur(8px) !important; -webkit-backdrop-filte
   html body #top { padding-top: var(--hd-shift, 0px); box-sizing: content-box !important; }
   html body #top > div:first-of-type { top: var(--hd-shift, 0px) !important; }
 }
+/* the brand strip hint: "Hover" with a mouse, "Tap" on touch */
+.se-hint-touch { display: none; }
+@media (hover: none) { .se-hint-hover { display: none; } .se-hint-touch { display: inline; } }

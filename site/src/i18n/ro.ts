@@ -531,6 +531,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "Cumpără piese mici",
   "Parts for every brand you fix.": "Piese pentru fiecare marcă pe care o repari.",
   "Hover a brand · live stock": "Treci peste o marcă · stoc live",
+  "Tap a brand · live stock": "Atinge un brand · stoc în direct",
   "in stock": "în stoc",
   "parts in stock": "piese în stoc",
   "View all brands": "Vezi toate mărcile",

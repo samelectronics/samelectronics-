@@ -1761,6 +1761,7 @@ export const R7: Record<string, string> = {
   'Black': 'أسود',
   'Steel': 'فولاذي',
   'Hover a brand · live stock': 'مرّر على علامة · مخزون مباشر',
+  'Tap a brand · live stock': 'المس علامة تجارية · مخزون مباشر',
   'events today': 'حدث اليوم',
   'Test your screen on our rig': 'اختبر شاشتك على جهازنا',
   'This is a preview of our trade tools. For the full trade catalogue and live trade prices,': 'هذه معاينة لأدواتنا التجارية. للكتالوج التجاري الكامل وأسعار الجملة المباشرة،',

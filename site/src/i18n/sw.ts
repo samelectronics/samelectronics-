@@ -538,6 +538,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "Nunua vipuri vidogo",
   "Parts for every brand you fix.": "Vipuri kwa kila chapa unayotengeneza.",
   "Hover a brand · live stock": "Weka kipanya juu ya chapa · hisa ya moja kwa moja",
+  "Tap a brand · live stock": "Gusa chapa · hisa ya moja kwa moja",
   "in stock": "zipo",
   "parts in stock": "vipuri vipo",
   "View all brands": "Tazama chapa zote",

@@ -539,6 +539,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "ትናንሽ መለዋወጫዎችን ይግዙ",
   "Parts for every brand you fix.": "ለሚጠግኑት ለእያንዳንዱ ብራንድ መለዋወጫዎች።",
   "Hover a brand · live stock": "ብራንድ ላይ ያንዣብቡ · ቀጥታ ክምችት",
+  "Tap a brand · live stock": "ብራንድ ይንኩ · ቀጥታ ክምችት",
   "in stock": "በክምችት",
   "parts in stock": "መለዋወጫዎች በክምችት",
   "View all brands": "ሁሉንም ብራንዶች ይመልከቱ",

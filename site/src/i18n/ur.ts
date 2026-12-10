@@ -67,6 +67,7 @@ const DICT: Record<string, string> = {
   "Black": "سیاہ",
   "Steel": "اسٹیل",
   "Hover a brand · live stock": "برانڈ پر ہوور کریں · لائیو اسٹاک",
+  "Tap a brand · live stock": "کسی برانڈ کو چھوئیں · لائیو اسٹاک",
   "events today": "آج کے ایونٹس",
   "Test your screen on our rig": "ہمارے رِگ پر اپنی اسکرین ٹیسٹ کریں",
   "This is a preview of our trade tools. For the full trade catalogue and live trade prices,": "یہ ہمارے ٹریڈ ٹولز کی جھلک ہے۔ مکمل ٹریڈ کیٹلاگ اور لائیو ہول سیل قیمتوں کے لیے،",

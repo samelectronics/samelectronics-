@@ -538,6 +538,7 @@ const DICT: Record<string, string> = {
   "Shop small parts": "Ra ẹ̀yà kékeré",
   "Parts for every brand you fix.": "Ẹ̀yà ara fún gbogbo búrándì tí o ń tún ṣe.",
   "Hover a brand · live stock": "Gbé àsin lé búrándì · ọjà láàyè",
+  "Tap a brand · live stock": "Tẹ ami-ọja kan · ọjà ní àkókò gidi",
   "in stock": "wà",
   "parts in stock": "ẹ̀yà ara wà",
   "View all brands": "Wo gbogbo búrándì",

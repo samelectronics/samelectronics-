@@ -1475,7 +1475,7 @@ export default function Hero({ v }: { v: Vals }) {
               Parts for every brand you fix.
             </span>
             {'\n        '}
-            <span style={{ fontSize: '13px', color: '#C9CBCE' }}>Hover a brand · live stock</span>
+            <span style={{ fontSize: '13px', color: '#C9CBCE' }}><span className="se-hint-hover">Hover a brand · live stock</span><span className="se-hint-touch">Tap a brand · live stock</span></span>
             {'\n      '}
           </div>
           {'\n      '}
