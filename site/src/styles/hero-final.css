@@ -306,6 +306,6 @@ html body section#reviews::after { display: none; }
 .lpv-rlogo { width: min(260px, 70%); height: auto; display: block; }
 .lpv-rate { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .lpv-rate b { font: 700 34px 'Space Grotesk', sans-serif; color: #26282B; }
-.lpv-rate .st { color: #F7B500; letter-spacing: 2px; font-size: 18px; }
+.lpv-rate .st { display: none; }
 .lpv-rate small { font: 500 13px Inter, sans-serif; color: #6B6F75; }
 html body section#reviews::before { display: none; }
