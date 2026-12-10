@@ -232,7 +232,7 @@ function render(v: Vals) {
               <h3>Madrid · Plaza Mayor</h3>
               <p>Our first branch in Europe, in the Plaza Mayor district of Madrid, Spain.</p>
               <span className="st-today">
-                <span>Opening</span> <span>{String(F.madrid?.opening ?? 'Date to be announced')}</span>
+                <span>{String(F.madrid?.opening ?? 'Opening date to be announced')}</span>
               </span>
               <div className="st-acts st-acts4">
                 <button type="button" className="st-btn dark" onClick={v.notify}>
