@@ -81,9 +81,10 @@ export default function SECircuit() {
     <section id="circuit" data-tone="yel" data-screen-label="Sam Charge" className="cx">
       <div className="cx-in">
         <div className="cx-l">
-          <span className="cx-eb">SAM CHARGE · MEMBERSHIP</span>
-          <h2 className="cx-h"><span>Three cards.</span> <span>One is yours.</span></h2>
+          <span className="cx-eb">SAM CIRCUIT · MEMBERSHIP</span>
+          <h2 className="cx-h"><span>Choose your card.</span> <span>Make it yours.</span></h2>
           <p className="cx-p">One for customers, one for suppliers, and one we give to our most loyal customers. Each is earned its own way.</p>
+          <span className="cx-sl"><i>1</i>{T('Choose your card')}</span>
           <div className="cx-pick" role="tablist">
             {ORDER.map((k) => (
               <button key={k} type="button" role="tab" aria-selected={kind === k} className={'k-' + k + (kind === k ? ' on' : '')} onClick={() => pick(k)}>
@@ -95,11 +96,11 @@ export default function SECircuit() {
           </div>
 
           <div className="cx-form">
-            <label><span>{T('Your name')}</span><input value={name} onChange={(e) => setName(e.target.value)} maxLength={22} placeholder={T('Type your name')} /></label>
+            <label><span className="cx-sl"><i>2</i>{T('Name on the card')}</span><input value={name} onChange={(e) => setName(e.target.value)} maxLength={22} placeholder={T('Type your name')} /></label>
             {C.shop ? <label><span>{T('Shop or company')}</span><input value={shop} onChange={(e) => setShop(e.target.value)} maxLength={28} placeholder="e.g. Al Murar Mobiles" /></label> : null}
             {hasLv ? (
               <div className="cx-lvl">
-                <span className="cx-lvl-h"><b>{T('Level')}</b><em>{T(C.levels[lvl])} · {T(C.req[lvl])}</em></span>
+                <span className="cx-lvl-h"><b className="cx-sl"><i>3</i>{T('Level')}</b><em>{T(C.levels[lvl])} · {T(C.req[lvl])}</em></span>
                 {/* the level picker IS a battery: tap a cell to charge the card to that level */}
                 <span className="cx-lvl-bat" role="radiogroup" aria-label={T('Level')} style={{ ['--lv' as string]: String((lvl + 1) / C.levels.length) }}>
                   <span className="charge" aria-hidden="true"><i /></span>

@@ -121,6 +121,11 @@ function render(v: Vals) {
                   {sending ? <span className="vs-sent">SENT</span> : null}
                 </div>
               </div>
+              <ol className="vs-next">
+                <li><i>1</i><span><b>Send it</b><small>On WhatsApp or by email.</small></span></li>
+                <li><i>2</i><span><b>We confirm</b><small>A reply with price and stock.</small></span></li>
+                <li><i>3</i><span><b>Collect or ship</b><small>From Deira, or worldwide.</small></span></li>
+              </ol>
             </div>
           </div>
         </div>

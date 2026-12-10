@@ -231,13 +231,25 @@ function render(v: Vals) {
               </span>
               <h3>Madrid · Plaza Mayor</h3>
               <p>Our first branch in Europe, in the Plaza Mayor district of Madrid, Spain.</p>
-              <span className="st-today">{String(F.madrid?.opening ?? 'Opening date to be announced')}</span>
-              <div className="st-acts">
+              <span className="st-today">
+                <span>Opening</span> <span>{String(F.madrid?.opening ?? 'Date to be announced')}</span>
+              </span>
+              <div className="st-acts st-acts4">
                 <button type="button" className="st-btn dark" onClick={v.notify}>
-                  Tell me when it opens
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4" />
                   </svg>
+                  Notify me
+                </button>
+                <a href={v.mapsMad} target="_blank" rel="noopener noreferrer" className="st-btn line">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.4" /></svg>
+                  Area map
+                </a>
+                <button type="button" className="st-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
+                  <i className="ct-ic wa" />WhatsApp
+                </button>
+                <button type="button" className="st-btn wc" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
+                  <i className="ct-ic wc" />WeChat
                 </button>
               </div>
             </div>
@@ -267,6 +279,11 @@ function render(v: Vals) {
             </b>
             <span>Shipped from Deira</span>
           </div>
+        </div>
+        <div className="st-end" aria-hidden="false">
+          <i className="st-end-line" aria-hidden="true" />
+          <b>From one counter in Deira, to workbenches in every region.</b>
+          <span>Same hands, same standards, since 2003.</span>
         </div>
       </div>
     </section>

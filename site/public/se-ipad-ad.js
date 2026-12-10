@@ -31,8 +31,8 @@
   const JOINED = /[֐-ࣿऀ-෿฀-໿ሀ-፿぀-ヿ一-鿿가-힯]/;
   const units = (s) => (JOINED.test(s) ? s.split(/(\s+)/).filter((p) => p.trim()) : Array.from(s));
   const BR = ['apple', 'samsung', 'xiaomi', 'huawei', 'google', 'oppo', 'honor', 'vivo', 'redmi', 'poco', 'oneplus', 'realme', 'infinix', 'tecno', 'nokia'];
-  const BRC = { apple: '#A6ABB2', samsung: '#1428A0', xiaomi: '#FF6900', huawei: '#CF0A2C', google: '#4285F4', oppo: '#1D9B56', honor: '#0A8CE9', vivo: '#415FFF' };
-  const SHOW = ['apple', 'samsung', 'xiaomi', 'huawei', 'google', 'oppo', 'honor', 'vivo'];
+  const BRC = { apple: '#A6ABB2', samsung: '#1428A0', xiaomi: '#FF6900', huawei: '#CF0A2C', google: '#4285F4', oppo: '#1D9B56', honor: '#0A8CE9', vivo: '#415FFF', redmi: '#FF6900', poco: '#FFD500', oneplus: '#F5010C', realme: '#FFC915', infinix: '#00A859', tecno: '#1E6BFF', nokia: '#2F6BFF' };
+  const SHOW = BR.slice(); /* all 15 makers, none cut */
   const ALLG = [['OR', 'Original'], ['CO', 'Compatible'], ['ST', 'Standard'], ['AQ', 'AAA'], ['AA', 'AA'], ['OL', 'OLED Soft'], ['OB', 'OLED Big'], ['OS', 'OLED Small'], ['IN', 'Incell'], ['OT', 'Other']];
   const MAKERS = [['sp', 'Service Pack'], ['oem', 'OEM'], ['ro', 'Repaired OLED'], ['gx', 'GX'], ['zy', 'ZY'], ['yk', 'YK'], ['tw', 'Taiwan']];
   // clip layout inside shop-desktop.mp4 (1280x800): retail recording 0-15.2 s, trade-account recording 15.2-30.4 s
@@ -259,7 +259,7 @@
     } });
     // 3 · brands, one at a time. ONE premium reveal for all of them: a bloom of the brand's own colour, the logo rises out of a soft mask,
     // a band of light sweeps across it, and a hairline in the brand colour draws out from the middle.
-    SHOW.forEach((name, i) => S.push({ id: 'b-' + name, d: 1.3, f: (l, t) => {
+    SHOW.forEach((name, i) => S.push({ id: 'b-' + name, d: 1.05, f: (l, t) => {
       field('g', t, 41 + i, 1); const cx = W / 2, cy = H * 0.46, bc = BRC[name] || Y, im = tinted(name, '#FFFFFF'); if (!im) return;
       const w = Math.min(64 * u, 26 * u * im.width / im.height), h = w * im.height / im.width, X = cx - w / 2, Yy = cy - h / 2, e = eo5(K(l, 0.06, 0.55));
       glow(cx, cy, 52 * u * eo5(K(l, 0, 0.8)), hx(bc), 0.34 * sm(0, 0.35, l) * (1 - sm(1.0, 1.3, l)));
@@ -276,8 +276,20 @@
       txt(ctr(n, k), sz, G, cx, H * 0.43, { w: 800 }); x.save(); x.globalAlpha = sm(0.6, 1.2, l); mono(UP(T('Brands')), cx, H * 0.43 + sz * 0.62, G, { size: 4 * u, w: 700 }); x.restore();
       const r = K(l, 1.4, 1.2); if (r > 0 && r < 1) { x.save(); x.globalAlpha = (1 - r) * 0.55; x.strokeStyle = G; x.lineWidth = 0.4 * u; x.beginPath(); x.arc(cx, H * 0.43, 20 * u + r * 50 * u, 0, 6.283); x.stroke(); x.restore(); }
     } });
+    // owner (final Home): each Shop feature is introduced by bold animated type, then shown in use
+    const featScene = (id, num, a, b, tone) => ({ id: 'ft-' + id, d: 1.5, f: (l, t) => {
+      field(tone, t, 120 + num, 1); const A = UP(T(a)), B = b ? UP(T(b)) : '', cx = W / 2, cy = H * 0.46, fg = tone === 'g' ? '#FFFFFF' : G, hot = tone === 'g' ? Y : '#FFFFFF';
+      const sz = Math.min(fitSize(A, 13 * u, 76 * u, 800), B ? fitSize(B, 13 * u, 76 * u, 800) : 99 * u), e = eo5(K(l, 0.03, 0.5)), e2 = eo5(K(l, 0.16, 0.5));
+      mono(String(num).padStart(2, '0') + ' · ' + UP(T('Shop')), cx, cy - sz * 1.25, tone === 'g' ? Y : G, { size: 3 * u, a: cl(e * 2) });
+      x.save(); x.beginPath(); x.rect(0, 0, W, B ? cy + sz * 0.05 : H); x.clip(); txt(A, sz, B ? fg : fg, cx - (1 - e) * W * 0.8, B ? cy - sz * 0.45 : cy, { a: cl(e * 3), w: 800 }); x.restore();
+      if (B) { x.save(); x.beginPath(); x.rect(0, cy + sz * 0.05, W, H); x.clip(); txt(B, sz, tone === 'g' ? Y : fg, cx + (1 - e2) * W * 0.8, cy + sz * 0.62, { a: cl(e2 * 3), w: 800 }); x.restore(); }
+      const g = eio(K(l, 0.55, 0.5)); x.fillStyle = hot; x.fillRect(cx - 30 * u * g, cy + sz * (B ? 1.25 : 0.7), 60 * u * g, 0.9 * u);
+      glow(cx, cy, 48 * u, tone === 'g' ? '247,192,50' : '255,255,255', 0.3 * Math.exp(-Math.pow((l - 0.25) * 5, 2)));
+    } });
     // 4 · the real Shop (retail recording)
+    S.push(featScene('search', 1, 'Search', 'any part', 'y'));
     S.push({ id: 'shop1', d: 7.0, vid: true, f: (l, t) => shopScene(l, t, 7.0, 0.3, [UP(T('Search')) + ' · 01'], [[T('Search any part'), '']], 0, POSTER.s1) });
+    S.push(featScene('compare', 2, 'Compare', 'and add to cart', 'g'));
     S.push({ id: 'shop2', d: 7.9, vid: true, f: (l, t) => shopScene(l, t, 7.9, 7.3, [UP(T('Compare')) + ' · 02', UP(T('Add to cart')) + ' · 03'], [[T('Compare'), ''], [T('Add to cart'), '']], 1, POSTER.s2) });
     // 5 · grades: all ten of the Shop's own grade tags, two columns, rising in a wave with a light that walks down them
     S.push({ id: 'grades', d: 6.0, f: (l, t) => {
@@ -314,6 +326,7 @@
       }
     } });
     // 7 · the same Shop screen for everyone and for an approved trade account
+    S.push(featScene('trade', 3, 'Unlock', 'wholesale prices', 'y'));
     S.push({ id: 'trade', d: 7.0, vid: true, f: (l, t) => {
       field('g', t, 81, 0.8); const cx = W / 2, v2 = vid2(), pw = 45 * u, ph = 80 * u, Y0 = 25 * u;
       const A = 8.2 + l * 0.8, rdA = seek(VID, A, 'a'), rdB = v2 ? seek(v2, CLIP.trade + A, 'b') : false; // the same moment in both recordings
@@ -339,8 +352,14 @@
       const hh = h * 1.34, ww = hh * f.naturalWidth / f.naturalHeight, bob = Math.sin(t * 2.2) * 0.8 * u;
       x.save(); x.translate(cx + look * 0.6 * u, cy + bob); x.rotate(Math.sin(t * 1.4) * 0.025 + look * 0.03); x.drawImage(f, -ww / 2, -hh / 2, ww, hh); x.restore();
     };
-    S.push({ id: 'samsoom', d: 8.5, f: (l, t) => {
-      field('g', t, 91, 0.9); const cx = W / 2;
+    S.push(featScene('ask', 4, 'Ask', 'Samsoom', 'g'));
+    S.push({ id: 'samsoom', d: 10, f: (l0, t) => {
+      field('g', t, 91, 0.9); const cx = W / 2; let l = l0;
+      if (l0 < 1.5) { // native-script phrases enter from opposite sides, then Samsoom is revealed
+        const pa = eo5(K(l0, 0, 0.55)), out = sm(1.15, 1.5, l0), c1 = '你好!', c2 = 'مرحباً', z = fitSize(c1, 22 * u, 60 * u, 800), z2 = fitSize(c2, 22 * u, 60 * u, 800);
+        txt(c1, z, Y, cx - (1 - pa) * W * 0.9 - out * W * 0.4, H * 0.36, { a: cl(pa * 2) * (1 - out), w: 800 }); txt(c2, z2, '#FFFFFF', cx + (1 - pa) * W * 0.9 + out * W * 0.4, H * 0.56, { a: cl(pa * 2) * (1 - out), w: 800 });
+        mono(UP(T('Ask Samsoom')), cx, 9 * u, Y, { size: 3 * u }); return; }
+      l = l0 - 1.5;
       // faded multilingual lettering drifting behind everything
       x.save(); LANGS.forEach(([s], i) => { const dir = i % 2 ? 1 : -1, y = (22 + i * 20) * u, sz = fitSize(s, 9 * u, 70 * u, 800), off = Math.sin(l * 0.35 + i) * 4 * u; txt(s, sz, '#FFFFFF', cx + dir * off, y, { a: 0.07 + 0.04 * Math.sin(l + i), w: 800 }); }); x.restore();
       mono(UP(T('Ask Samsoom')), cx, 9 * u, Y, { size: 3 * u });
@@ -354,7 +373,7 @@
         const tx = side < 0 ? bx + w * 0.72 : bx + w * 0.28; x.beginPath(); x.moveTo(tx - 1.6 * u, by + h - 0.4 * u); x.lineTo(tx + (side < 0 ? 2.6 : -2.6) * u, by + h + 2.2 * u); x.lineTo(tx + 1.6 * u, by + h - 0.4 * u); x.closePath(); x.fill();
         txt(s, sz, G, bx + w / 2, by + h / 2 + 0.2 * u, { w: 700 }); x.restore();
       });
-      samoom(cx, sy, sh, t, look, emote);
+      { const rv = back(K(l, 0, 0.5)); x.save(); x.translate(cx, sy); x.scale(0.5 + 0.5 * rv, 0.5 + 0.5 * rv); x.translate(-cx, -sy); samoom(cx, sy, sh, t, look, emote); x.restore(); }
       x.save(); x.globalAlpha = sm(5.2, 6.0, l); txt('24 ' + UP(T('LANGUAGES')), 5 * u, '#FFFFFF', cx, H * 0.955, { w: 800 }); x.restore();
     } });
     // 9 · the ending: a statement, the yellow flood, the glass breaks, the final lockup
@@ -401,7 +420,7 @@
     // Tempo: every scene without a recording plays faster (SP = how many film-seconds pass per real second), cuts are hard
     // and every scene lands with a punch (zoom settle, shake, glitch slices, flash, shock ring).
     const SP = { logo: 1.4, rw: 1.35, bcount: 1.5, grades: 1.5, makers: 1.5, samsoom: 1.5, endmsg: 1.35, shatter: 1.0, final: 1.0 };
-    const TR = 0.14; let TOT = 0; S.forEach((s) => { s.sp = SP[s.id] || (s.id.indexOf('w-') === 0 ? 1.35 : s.id.indexOf('b-') === 0 ? 1.4 : 1); s.dd = s.d / s.sp; s.t0 = TOT; TOT += s.dd; });
+    const TR = 0.14; let TOT = 0; S.forEach((s) => { s.sp = SP[s.id] || (s.id.indexOf('w-') === 0 ? 1.35 : s.id.indexOf('b-') === 0 ? 1.9 : 1); s.dd = s.d / s.sp; s.t0 = TOT; TOT += s.dd; });
     const sceneAt = (t) => { let i = 0; while (i < S.length - 1 && t >= S[i].t0 + S[i].dd) i++; return i; };
     const render = (s, l, t, ctx) => { const old = x; x = ctx; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); if (s.id === 'shatter') paneFor(); s.f(l, t); x.restore(); x = old; };
     function draw(t) {

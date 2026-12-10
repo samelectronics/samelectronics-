@@ -71,7 +71,7 @@ class Component extends DCLogic {
     const obsAll = () => { const r = this.rootRef.current; if (r) r.querySelectorAll('section, footer').forEach((el) => { if (!el.__seObs) { el.__seObs = 1; this.playIO.observe(el); } }); };
     obsAll(); setTimeout(obsAll, 600); setTimeout(obsAll, 2000);
     // owner (p.18): a very fast scroll must never leave a section blank: any section on screen that the observer has not marked yet is marked here
-    this._safeIv = setInterval(() => { if (document.hidden) return; const vh = window.innerHeight; document.querySelectorAll('section:not([data-in]), footer:not([data-in])').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) el.setAttribute('data-in', ''); }); }, 600);
+    this._safeIv = setInterval(() => { if (document.hidden) return; const vh = window.innerHeight; document.querySelectorAll('section:not([data-in]), footer:not([data-in])').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) el.setAttribute('data-in', ''); }); }, 160);
     // owner (28 Oct): the sections below the teardown load in their own chunk, often after 2s (slow line, the loading
     // screen); they were never watched, so they never got data-in and every animation in them stayed PAUSED. Now any section
     // that appears (or is re-mounted) is watched at once.

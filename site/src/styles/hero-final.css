@@ -215,3 +215,83 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 
 /* final Home (item 11): ONE size for every small title above a main heading: 12px mono, .18em */
 .lb-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .fw-eb, .rv-eb, .fz4-eb, .vs-eb, .sp-eb, .wh-eb { font-size: 12px !important; letter-spacing: .18em !important; }
+
+/* final Home (item 2): one clean sheen language. Yellow = a soft top highlight fading to a warmer base; graphite = a controlled diagonal reflection. Text and controls are untouched. */
+:is(a.wo-shop, a.wo-btn, a.wf-btn, a.lb-cta, a.dl-all, button.dl-add, button.dl-notify, a.cx-btn, a.st-btn, button.mt-go, a.vs-btn, button.vs-btn, .scp-5861bbd1.scp-5861bbd1):not(.hb-tk) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .30) 0, rgba(255, 255, 255, .06) 44%, rgba(150, 100, 0, .10) 100%) !important;
+  background-blend-mode: soft-light, normal; }
+:is(.wo-card, .nwb, .cx-perks, .mt-compose, .rs-ticket, .tr) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .075) 0, rgba(255, 255, 255, .02) 34%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .16) 100%); }
+.tm-band { background-image: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 50%, rgba(150, 100, 0, .08)); }
+
+/* final Home (item 8): the Packed carton is a three-face object: lit top with folding flaps and a taped seam, front with flutes and the label, darker right side, contact + soft cast shadow. */
+.nwp .pk-back, .nwp .pk-front { position: absolute; left: 50%; bottom: 12px; margin-left: -110px; overflow: visible; }
+.nwp .pk-back { z-index: 0; } .nwp .pk-front { z-index: 2; }
+.nwp .pk-item { z-index: 1; bottom: 74px; left: calc(50% - 22px); margin-left: -32px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
+.nwp .pk-all::after, .nwp .pk-ctn { display: none !important; }
+.nwp .pk-lbl { left: calc(50% - 62px); margin-left: 0; bottom: 36px; width: 76px; z-index: 3; }
+
+/* final Home (item 10): both branch cards share one skeleton (map, status label, title, line, today row, 4 actions) and equal height; a clear ending under the stats */
+.st-br-g { align-items: stretch; }
+.st-bc .st-bc-in { flex: 1; }
+.st-bc .st-today { min-height: 24px; }
+.st-bc .st-acts4 { margin-top: auto; padding-top: 6px; }
+.st-end { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 56px auto 8px; text-align: center; max-width: 640px; }
+.st-end-line { display: block; width: 1px; height: 56px; background: linear-gradient(180deg, rgba(247,192,50,0), #F7C032); position: relative; }
+.st-end-line::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 12px 3px rgba(247, 192, 50, .6); }
+.st-end b { margin-top: 10px; font: 700 clamp(20px, 2.4vw, 28px)/1.25 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #fff; }
+.st-end span { font: 500 15px Inter, sans-serif; color: #B9BCC1; }
+
+/* final Home (item 9): building a real card, step by step; the three cards share one medallion (same logo size, inset depth, pattern strength) */
+.cx-sl { display: flex; align-items: center; gap: 10px; margin: 18px 0 8px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #F7C032; }
+.cx-sl i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-style: normal; font-size: 11px; letter-spacing: 0; color: #26282B; background: #F7C032; box-shadow: 0 0 10px rgba(247, 192, 50, .5); }
+.cx-form label > .cx-sl { margin-top: 6px; }
+.cx-lvl-h b.cx-sl { margin: 0; }
+.cx-card .cx-med .coin img { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .35)) drop-shadow(0 -1px 1px rgba(0, 0, 0, .55)); }
+.cx-card .cx-guil { opacity: .85; }
+
+/* final Home (item 12): the wall-mount flanges sat half outside the clipped stage; they now sit fully inside, identical at both ends */
+.tm-rail::before { left: -6px !important; } .tm-rail::after { right: -6px !important; }
+.tm-rail { left: 12px !important; right: 12px !important; }
+
+/* final Home (item 13): the hearts rise inside the phone screen (right and left action rails), never over the bezel; the screen clips everything else */
+.fw-hearts i { left: calc(54px + var(--x)); }
+.fw-hearts i.L { left: calc(-94px + var(--x)); }
+@media (max-width: 640px) { .fw-hearts i { left: calc(40px + var(--x)); } .fw-hearts i.L { left: calc(-76px + var(--x)); } }
+.fw-phone .fw-screen { overflow: hidden; clip-path: inset(0 round 32px); }
+
+/* final Home (item 14): the Request Console's right side is a complete column: the printed work order, then what happens next, level with the form */
+.vs-printer { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.vs-next { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 230px; position: relative; }
+.vs-next::before { content: ''; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, #F7C032, rgba(247, 192, 50, .15)); }
+.vs-next li { position: relative; display: flex; gap: 12px; align-items: flex-start; }
+.vs-next i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 12px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 60%, #D99F1C); box-shadow: 0 0 12px rgba(247, 192, 50, .55); animation: vsNx 4.5s ease-in-out infinite; }
+.vs-next li:nth-child(2) i { animation-delay: 1.5s; } .vs-next li:nth-child(3) i { animation-delay: 3s; }
+@keyframes vsNx { 0%, 100% { box-shadow: 0 0 5px rgba(247, 192, 50, .25); filter: saturate(.7); } 20%, 45% { box-shadow: 0 0 14px 2px rgba(247, 192, 50, .7); filter: none; } }
+.vs-next b { display: block; font: 600 14px 'Space Grotesk', sans-serif; color: #fff; }
+.vs-next small { display: block; margin-top: 2px; font: 400 12.5px/1.4 Inter, sans-serif; color: #B9BCC1; }
+@media (prefers-reduced-motion: reduce) { .vs-next i { animation: none; } }
+
+/* final Home (item 15): the finale lights come sooner (spotlights ~1.5 s, logo power-on ~1.4 s) and the three promises are one graphite family with a Teardown-style dust drift */
+#finale.fz5.fz-on .fz5-logo img { animation: fzPower .9s ease-out 1.4s both; }
+#finale.fz5.fz-on .fz6-spot { animation: fzSpotOn .6s ease-out 1.5s both; }
+#finale.fz5.fz-on .fz6-spot::before { animation: fzSwingL 2.2s cubic-bezier(.3,1.2,.4,1) 1.5s both, fzBreathe 6s ease-in-out 3.7s infinite; }
+#finale.fz5.fz-on .fz6-spot::after { animation: fzSwingR 2.2s cubic-bezier(.3,1.2,.4,1) 1.5s both, fzBreathe 6s ease-in-out 4.2s infinite; }
+.fz5 .fz4-acts { transition-delay: 1.8s !important; } .fz5.fz-on .fz4-pro { transition-delay: 2.0s !important; }
+#finale .fz4-pro > span { position: relative; overflow: hidden; gap: 6px; padding: 20px 20px 22px; border-radius: 18px; background: linear-gradient(155deg, #3A3C41 0%, #2B2D31 52%, #222326 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 24px 36px -26px rgba(0, 0, 0, .7) !important; }
+#finale .fz4-pro > span::before { content: ''; position: absolute; inset: -20% -10%; pointer-events: none; opacity: .6; background: radial-gradient(circle, rgba(255, 226, 150, .55) 0 1px, transparent 1.6px) 0 0 / 38px 44px, radial-gradient(circle, rgba(255, 255, 255, .35) 0 .8px, transparent 1.3px) 14px 22px / 29px 33px; animation: fzDust 14s linear infinite; }
+#finale .fz4-pro > span::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 56%; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0)); }
+@keyframes fzDust { from { transform: translateY(0); } to { transform: translateY(-44px); } }
+#finale .fz4-pro > span > * { position: relative; z-index: 1; }
+#finale .fz4-pro b { color: #fff; font-size: 18px; padding-bottom: 10px; }
+#finale .fz4-pro b::after { width: 100%; height: 1px; border-radius: 0; background: linear-gradient(90deg, #F7C032, rgba(247, 192, 50, .25) 45%, rgba(247, 192, 50, 0)); }
+html[dir='rtl'] #finale .fz4-pro b::after { background: linear-gradient(270deg, #F7C032, rgba(247, 192, 50, .25) 45%, rgba(247, 192, 50, 0)); }
+#finale .fz4-pro small { color: #B9BCC1; }
+#finale .fz4-pro em { color: #8C9096; }
+#finale .fz4-pro .fz6-ic { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(247, 192, 50, .3), 0 0 18px rgba(247, 192, 50, .22) !important; }
+#finale .fz4-pro .fz6-ic svg { stroke-width: 1.6; }
+@media (prefers-reduced-motion: reduce) { #finale .fz4-pro > span::before { animation: none; } }
+
+/* final Home (item 15): What Customers Say uses the Hero's graphite: one continuous gradient with the same warm key light, no band seam */
+html body section#reviews { background: radial-gradient(70% 60% at 14% 0%, rgba(247, 192, 50, .13), rgba(247, 192, 50, 0) 70%), linear-gradient(160deg, #36383C 0%, #2A2C2F 45%, #1F2023 100%) !important; }
+html body section#reviews::after { display: none; }
