@@ -393,3 +393,64 @@ html body .se-tex-yel .lt { background: radial-gradient(60% 520px at 50% 0, rgba
 
 /* Item 19: the light Request Console settles into the graphite Customers section instead of ending on a line */
 html body #visit { box-shadow: inset 0 -190px 120px -110px rgba(46, 48, 51, .55) !important; }
+
+/* ── Item 14: the four Worldwide boxes share one studio standard — a soft top light, a graphite floor that fades out,
+   a contact shadow under whatever stands in the box, and real depth on every object (globe, carton, quote, regions). ── */
+html body .nwb-art { position: relative; background: radial-gradient(72% 58% at 50% 0%, rgba(255, 236, 190, .13), rgba(255, 236, 190, 0) 72%), linear-gradient(180deg, #1F2123 0%, #1B1C1E 58%, #151618 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 -26px 30px -22px rgba(0, 0, 0, .55); overflow: hidden; }
+html body .nwb-art::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 10px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); pointer-events: none; z-index: 0; }
+html body .nwb-art > * { position: relative; z-index: 1; }
+html body .nwq .qs { filter: drop-shadow(0 16px 12px rgba(0, 0, 0, .5)) drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+html body .nwt .nwt-globe, html body .nwr canvas, html body .nwr svg:first-child { filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .55)); }
+html body .nwp .pk-all .pk-tape { box-shadow: 0 1px 1px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .4); }
+html body .nwp .pk-ctn { box-shadow: inset 0 1px 0 rgba(255, 238, 205, .75), inset 0 -14px 18px rgba(80, 46, 12, .4), inset 0 0 0 1px rgba(95, 58, 22, .5), 0 4px 6px rgba(0, 0, 0, .45), 0 20px 22px -8px rgba(0, 0, 0, .6); }
+
+/* Item 12: What We Offer art gets the same studio standard as the Repair Lab: a floor contact shadow and a soft light on the part */
+html body #families .wo-stage::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 62%; height: 14px; margin-left: -31%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); pointer-events: none; }
+html body #families .wo-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 0%, rgba(255, 236, 190, .1), rgba(255, 236, 190, 0) 70%); pointer-events: none; }
+html body #families .wo-pose { filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .45)); }
+html body #repair .rl-sub { margin: 14px 0 0; max-width: 520px; font: 500 16px/1.5 Inter, sans-serif; color: #4A4D52; }
+
+/* ── Item 5: the SVG circuits are no longer in lockstep. Every path keeps the Live Board look but gets its own speed, start time and
+   intensity: some run slow with a soft glow, some quick and bright. (Canvas gutter circuits are varied in energy.ts.) ── */
+html body .cx-trace path:nth-child(7n+1) { animation-duration: 4s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .cx-trace path:nth-child(7n+2) { animation-duration: 5.4s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cx-trace path:nth-child(7n+3) { animation-duration: 3.2s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .cx-trace path:nth-child(7n+4) { animation-duration: 6.4s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cx-trace path:nth-child(7n+5) { animation-duration: 2.8s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .cx-trace path:nth-child(7n+6) { animation-duration: 4.6s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .cx-trace path:nth-child(7n+7) { animation-duration: 3.6s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .rp-trace .f:nth-child(7n+1) { animation-duration: 9s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .rp-trace .f:nth-child(7n+2) { animation-duration: 12.15s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .rp-trace .f:nth-child(7n+3) { animation-duration: 7.2s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .rp-trace .f:nth-child(7n+4) { animation-duration: 14.4s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .rp-trace .f:nth-child(7n+5) { animation-duration: 6.3s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .rp-trace .f:nth-child(7n+6) { animation-duration: 10.35s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .rp-trace .f:nth-child(7n+7) { animation-duration: 8.1s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .lb-deco-pulse:nth-child(7n+1) { animation-duration: 4.2s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .lb-deco-pulse:nth-child(7n+2) { animation-duration: 5.67s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-deco-pulse:nth-child(7n+3) { animation-duration: 3.36s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .lb-deco-pulse:nth-child(7n+4) { animation-duration: 6.72s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-deco-pulse:nth-child(7n+5) { animation-duration: 2.94s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .lb-deco-pulse:nth-child(7n+6) { animation-duration: 4.83s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .lb-deco-pulse:nth-child(7n+7) { animation-duration: 3.78s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .lb-sflow:nth-child(7n+1) { animation-duration: 3.6s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .lb-sflow:nth-child(7n+2) { animation-duration: 4.86s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-sflow:nth-child(7n+3) { animation-duration: 2.88s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .lb-sflow:nth-child(7n+4) { animation-duration: 5.76s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-sflow:nth-child(7n+5) { animation-duration: 2.52s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .lb-sflow:nth-child(7n+6) { animation-duration: 4.14s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .lb-sflow:nth-child(7n+7) { animation-duration: 3.24s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .dl-route-flow:nth-child(7n+1) { animation-duration: 2.4s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .dl-route-flow:nth-child(7n+2) { animation-duration: 3.24s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .dl-route-flow:nth-child(7n+3) { animation-duration: 1.92s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .dl-route-flow:nth-child(7n+4) { animation-duration: 3.84s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .dl-route-flow:nth-child(7n+5) { animation-duration: 1.68s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .dl-route-flow:nth-child(7n+6) { animation-duration: 2.76s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .dl-route-flow:nth-child(7n+7) { animation-duration: 2.16s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .cs-cable .flow:nth-child(7n+1) { animation-duration: 0.9s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .cs-cable .flow:nth-child(7n+2) { animation-duration: 1.22s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cs-cable .flow:nth-child(7n+3) { animation-duration: 0.72s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .cs-cable .flow:nth-child(7n+4) { animation-duration: 1.44s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cs-cable .flow:nth-child(7n+5) { animation-duration: 0.63s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .cs-cable .flow:nth-child(7n+6) { animation-duration: 1.03s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .cs-cable .flow:nth-child(7n+7) { animation-duration: 0.81s !important; animation-delay: -0.2s !important; opacity: 0.65;  }

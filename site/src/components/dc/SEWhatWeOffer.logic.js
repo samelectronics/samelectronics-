@@ -6,6 +6,14 @@ import React from 'react';
 import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { registerScene, loseContexts } from '@/dc/gl-budget';
 
+// Speed (Item 1): the 3D scenes (three.js, ~670 KB) used to start at page load, competing with the Hero for the main thread.
+// They now wait until the opening loader has handed over and the browser is idle (hard cap 9 s), so the Hero stays first.
+const seQuiet = () => new Promise((res) => { let done = false; const fin = () => { if (!done) { done = true; res(); } };
+  const go = () => { const ric = window.requestIdleCallback || ((f) => setTimeout(f, 300)); ric(() => setTimeout(fin, 500), { timeout: 2500 }); };
+  if (window.__seBooted) go(); else window.addEventListener('se:booted', go, { once: true }); setTimeout(fin, 9000); });
+const seNear = (el, margin) => new Promise((res) => { if (!el || !window.IntersectionObserver) return res(); const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); res(); } }, { rootMargin: margin }); io.observe(el); setTimeout(() => { io.disconnect(); res(); }, 60000); });
+
+
 class Component extends DCLogic {
   state = { data: window.SE_DATA || null };
   root = React.createRef(); host = React.createRef();
@@ -32,7 +40,7 @@ class Component extends DCLogic {
   async mountShelf() {
     const h = this.host.current; if (!h) return; const cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; h.appendChild(cv);
     this.fbT = setTimeout(() => { if (!this.api) this.fallback(); }, 30000);
-    try { const mod = await import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', location.href).href); const st = { shelf: true, p: 0.185, snap: true, mob: false, oT: null, lib: true }; st.onShelf = (api) => { this.api = api; };
+    try { await seQuiet(); await seNear(h, '1600px 0px 1600px 0px'); const mod = await import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', location.href).href); const st = { shelf: true, p: 0.185, snap: true, mob: false, oT: null, lib: true }; st.onShelf = (api) => { this.api = api; };
       this.disp = await mod.mount(h, st); this.api = this.api || st.shelfApi;
       const keep = () => { const cs = Array.from(h.querySelectorAll('canvas')); this.glCanvas = cs.find((c) => { try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }) || cv; Array.from(h.children).forEach((c) => { if (c !== this.glCanvas) c.style.display = 'none'; }); this.glCanvas.style.display = 'block'; };
       keep(); this.mo = new MutationObserver(keep); this.mo.observe(h, { childList: true });

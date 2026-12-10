@@ -49,6 +49,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
             >
               <span>Repaired on our bench.</span> <span>Tested before it leaves.</span>
             </h2>
+            <p className="rl-sub">Every repair comes with a written warranty, honoured at our Deira counter.</p>
             {'\n      '}
           </div>
           {'\n      \n    '}
