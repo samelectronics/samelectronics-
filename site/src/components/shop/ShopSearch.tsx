@@ -48,7 +48,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
       </div>
       {open ? (
         <div className="ss-drop" role="listbox">
-          {fx && fx.changed && v.trim() ? <button type="button" className="ss-fix" onClick={() => go(fx.fixed)}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null}
+          {fx && fx.changed && fx.fixed.trim() && v.trim() ? <button type="button" className="ss-fix" onClick={() => go(fx.fixed)}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null}
           {!v.trim() && st.recent.length ? <span className="ss-h">{T('Recent searches')}<button type="button" onClick={() => store.forget()}>{T('Clear all')}</button></span> : null}
           {v.trim()
             ? (() => {
