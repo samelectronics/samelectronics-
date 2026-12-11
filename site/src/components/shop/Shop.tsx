@@ -18,6 +18,7 @@ import ProductView from './ProductView';
 import Customize, { type View } from './Customize';
 import SortMenu from './SortMenu';
 import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
+import DeviceArt from './DeviceArt';
 import { ReportHost } from './ShareSheets';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
@@ -32,6 +33,18 @@ import DevicePicker, { DevIcon, kindOf } from './DevicePicker';
 
 const LIST_KEYS = ['brands', 'models', 'cats', 'parts', 'grades', 'makers', 'qualities', 'warranty', 'device', 'colours'] as const;
 const URLK: Record<(typeof LIST_KEYS)[number], string> = { brands: 'brand', models: 'model', cats: 'cat', parts: 'part', grades: 'grade', makers: 'maker', qualities: 'quality', warranty: 'warranty', device: 'device', colours: 'colour' };
+// owner (CC 47–49): six part families, then Accessories (screen protectors, later covers) and Tools; whole logic boards are not sold, so they have no tile.
+// A family groups the catalogue categories behind it; tapping it filters to all of them.
+const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?: 'req' | 'soon' }[] = [
+  { id: 'display', name: 'Display', cats: ['SCR'], img: 'samsung-sp' },
+  { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-bat' },
+  { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-bcv' },
+  { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam' },
+  { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req' },
+  { id: 'small', name: 'Flex & small parts', cats: ['SML'], img: 'part-sml' },
+  { id: 'acc', name: 'Accessories', cats: [], soon: 'soon' },
+  { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'bench-phone', soon: 'soon' },
+];
 const CAT_IMG: Record<string, string> = { SCR: 'samsung-sp', BAT: 'part-bat', FLX: 'part-flx', BCV: 'part-bcv', FRM: 'part-frm', CAM: 'part-cam', SML: 'part-sml', TLS: 'part-board' };
 const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Top rated'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
 type Scope = 'all' | 'deals' | 'new' | 'limited';
@@ -212,7 +225,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             {st.devices.length ? (() => { const ids = st.devices.map((d) => d.model_id), on = ids.every((m) => f.models.includes(m)) && f.models.length === ids.length; return (
               <button type="button" role="switch" aria-checked={on} className={'fit-sw' + (on ? ' on' : '')} onClick={() => set({ models: on ? [] : ids })}><i aria-hidden="true" />{T(st.devices.length > 1 ? 'Only parts that fit my devices' : 'Only parts that fit my device')}</button>
             ); })() : null}
-            {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}>{hasModelPhoto(d.model_id) ? <span className="sd-ph"><ModelPhoto id={d.model_id} h={34} /></span> : <DevIcon kind={k} size={28} />}<span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
+            {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}>{hasModelPhoto(d.model_id) ? <span className="sd-ph"><ModelPhoto id={d.model_id} h={34} /></span> : <span className="sd-ph sd-art"><DeviceArt kind={k} brand={D.models.find((m) => m.id === d.model_id)?.brand_id} h={34} /></span>}<span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
             <DevicePicker have={st.devices.map((d) => d.model_id)} onPick={(m) => store.device({ model_id: m.id, name: m.name })} />
           </div>
         </div>
@@ -228,11 +241,14 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
       <div className="sp-wrap">
         {/* the categories, as big tiles with the part on its carton */}
         <div className="shop-cats" data-tour-step="4" data-tour-title="Shop by part" data-tour-text="Tap a part to see every model and grade we have of it.">
-          {cats.map((c) => (
-            <button key={c.id} type="button" className={'shop-cat' + (f.cats.includes(c.id) ? ' on' : '') + (c.soon ? ' soon' : '')} disabled={c.soon} onClick={() => tog('cats', c.id)}>
-              <img src={'/assets/pose/' + CAT_IMG[c.id] + '-240.webp'} alt="" loading="lazy" /><b>{T(c.name)}</b><small>{c.soon ? T('Coming soon') : c.n + ' ' + T('parts')}</small>
+          {FAMILIES.map((fm) => { const n = cats.filter((c) => fm.cats.includes(c.id)).reduce((a, c) => a + c.n, 0), on = fm.cats.length > 0 && fm.cats.every((c) => f.cats.includes(c)), off = !!fm.soon || !fm.cats.length;
+            return (
+            <button key={fm.id} type="button" className={'shop-cat' + (on ? ' on' : '') + (off ? ' soon' : '')} disabled={off}
+              onClick={() => set({ cats: on ? f.cats.filter((c) => !fm.cats.includes(c)) : [...f.cats.filter((c) => !fm.cats.includes(c)), ...fm.cats] })}>
+              {fm.img ? <img src={'/assets/pose/' + fm.img + '-240.webp'} alt="" loading="lazy" /> : <span className="shop-cat-ic" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M24 5l15 5v11c0 10-6.5 17-15 21C15.5 38 9 31 9 21V10z" /><path d="M17 24l5 5 9-11" /></svg></span>}
+              <b>{T(fm.name)}</b><small>{fm.soon === 'soon' ? T('Coming soon') : fm.soon === 'req' ? T('On request') : n + ' ' + T('parts')}</small>
             </button>
-          ))}
+          ); })}
         </div>
         {/* owner (18 Nov): every filter has its ads: mixed for everything, the topic's own commercial for a tab, a part family or a brand */}
         <Banners onDeals={() => setScope('deals')} onCat={(c) => set({ cats: [c] })} onGo={() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -266,13 +282,13 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             <div className="shop-scope" aria-live="polite">
               <div className="ssc-l">
                 <small>{T('Showing')}</small>
-                <h2>{(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : pick('cats'); const sub = pick('models').length && pick('cats').length ? ' · ' + pick('cats').slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
+                <h2>{(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const fam = FAMILIES.filter((x) => x.cats.length && x.cats.every((c) => f.cats.includes(c))); const famCats = new Set(fam.flatMap((x) => x.cats)); const catNames = f.cats.filter((c) => !famCats.has(c)).map((c) => String(name('cats', c) || c)); const partNames = [...fam.map((x) => T(x.name)), ...catNames]; const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : partNames; const sub = (pick('models').length || pick('brands').length) && partNames.length ? ' · ' + partNames.slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
                 {(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null; })()}
               </div>
               <dl className="ssc-st">
                 <div><dt>{T('results')}</dt><dd>{fmt(res.length)}</dd></div>
                 <div><dt>{T('In stock')}</dt><dd>{fmt(res.filter((p) => p.stock_qty > 0).length)}</dd></div>
-                <div><dt>{T('From')}</dt><dd>{res.length ? <><i>AED</i> {fmt(Math.min(...res.map((p) => p.price)))}</> : '—'}</dd></div>
+                <div><dt>{T('From')}{trade ? ' · ' + T('Trade') : ''}</dt><dd>{res.length ? <><i>AED</i> {fmt(Math.min(...res.map((p) => (trade ? p.wholesale_price : p.price))))}</> : '—'}</dd></div>
               </dl>
             </div>
             {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}

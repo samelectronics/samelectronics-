@@ -21,7 +21,7 @@ export const buyable = (_p?: unknown, _trade = false) => true; // R9: everything
 export const fixedPrice = (p: { price_mode?: PriceMode; price?: number; retail_price?: number; stock_qty?: number }, trade = false) => (!p.price_mode || p.price_mode === 'exact' || (p.price_mode === 'trade' && trade)) && (p.price ?? p.retail_price ?? 0) > 0 && (p.stock_qty ?? 1) > 0;
 export type Product = Raw & {
   brand: string; brandName: string; modelName: string; series: string; device: string; catName: string; gradeName: string;
-  makerName: string; qualityName: string; img: string; imgBig: string; deal: number; dealEnds: number; price: number;
+  makerName: string; rawMaker?: string; qualityName: string; img: string; imgBig: string; deal: number; dealEnds: number; price: number;
   rating: number; reviews: number; warranty: string; hay: string; isNew: boolean; best: boolean;
 };
 type D = {
@@ -81,9 +81,11 @@ export function products(): Product[] {
     // sample offers on ~1 in 9 parts (besides the deals in the data), ending at the end of the week, until the team sets real ones
     const r = hash(p.id), rd = hash(p.id + 'deal'), wk = (() => { const t = new Date(); t.setHours(23, 59, 59, 0); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return t.getTime(); })();
     const deal = dl ? dl.discount : rd < 0.11 ? 5 + Math.round(rd * 180) : 0;
+    // owner (CC 47): Service Pack and GX are screen labels; no other part wears them (the carton already follows this)
+    const hideMk = p.category !== 'SCR' && (p.manufacturer === 'service-pack' || p.manufacturer === 'gx');
     const out: Product = {
-      ...p, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
-      catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer,
+      ...p, manufacturer: hideMk ? '' : p.manufacturer, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
+      catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: hideMk ? '' : MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer, rawMaker: p.manufacturer,
       qualityName: Q.get(p.quality) || p.quality, img: S ? S.url(pose, 480) : '', imgBig: S ? S.url(pose, 960) : '',
       deal, dealEnds: dl ? dl.ends : deal ? wk : 0, price: Math.round(p.retail_price * (1 - deal / 100)),
       rating: Math.round((3.9 + r * 1.1) * 10) / 10, reviews: Math.round(4 + r * 180), warranty: warrantyOf(p.grade),

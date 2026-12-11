@@ -231,7 +231,7 @@ export function think(q: string, ctx: Ctx): Answer {
     if (want(['cheapest'])) list = [...list].sort((a, b) => a.price - b.price).slice(0, 1);
     const fee = (p: Product) => repairFee(p.price);
     const rep = (d as unknown as { repairs?: { cat: string; time: string }[] }).repairs?.find((r) => r.cat === cat);
-    const lines = list.map((p) => '• ' + T(p.gradeName) + ' (' + p.makerName + '): ' + aed(p.price) + (repair ? ' + ' + T('fitting') + ' ' + aed(fee(p)) + ' = ' + aed(p.price + fee(p)) : '') + ' · ' + (p.stock_qty > 0 ? T('in stock') : T('ask us')) + ' · ' + T('warranty') + ' ' + W(p.warranty));
+    const lines = list.map((p) => '• ' + T(p.gradeName) + (p.makerName ? ' (' + p.makerName + ')' : '') + ': ' + aed(p.price) + (repair ? ' + ' + T('fitting') + ' ' + aed(fee(p)) + ' = ' + aed(p.price + fee(p)) : '') + ' · ' + (p.stock_qty > 0 ? T('in stock') : T('ask us')) + ' · ' + T('warranty') + ' ' + W(p.warranty));
     const head = T(one?.one || list[0].catName) + ' · ' + model.name + (repair ? ' · ' + T('fitted in Deira') + (rep ? ' (' + rep.time + ')' : '') : '');
     const tail = tone === 'hurry' ? '' : '\n' + T(pick('tail', ['Tap + to add one to your cart.', 'Want it fitted? Ask me for the repair price.']));
     return say(head + ':\n' + lines.join('\n') + tail, { parts: list.slice(0, 4).map((p) => p.id), act: repair ? 'repair' : 'fmp', emote: repair ? 'tool' : 'found' });

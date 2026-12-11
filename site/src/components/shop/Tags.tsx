@@ -20,6 +20,7 @@ export function GradeTag({ g, name, size }: { g: string; name: string; size?: 's
   return <span className={'tq q-' + gradeKey(g) + (size ? ' ' + size : '')}>{name}</span>;
 }
 export function MakerTag({ m, name, size }: { m: string; name: string; size?: 'sm' | 'lg' }) {
+  if (!name) return null;
   return <span className={'tmk k-' + makerKey(m || name) + (size ? ' ' + size : '')}>{name}</span>;
 }
 export function DealTag({ pct }: { pct: number }) {

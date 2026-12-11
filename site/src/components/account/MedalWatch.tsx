@@ -24,9 +24,14 @@ export default function MedalWatch() {
     ];
     on.forEach(([k, f]) => window.addEventListener(k, f));
     let t = 0;
-    const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t); setShow(id); play('tada');
+    // the Find My Part panel is a working screen: the medal waits until it is closed so the list stays usable
+    const busy = () => !!document.querySelector('.fp-scrim');
+    const run = (id: string) => { setShow(id); play('tada');
       // owner (doc 1): when a level is completed, a big, quick, fun pop-up: the tokens fly in and spread, the level, the reward, buttons and a cross
       const md = MEDALS.find((x) => x.id === id), L0 = level(); if (md && L0.i > 0 && L0.xp - XP[md.tier] < LEVELS_AT(L0.i)) window.setTimeout(() => { setLv(L0.i); play('success'); }, 900); };
+    const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t);
+      // the panel mounts a moment after its event, so look again before deciding
+      window.setTimeout(() => { if (!busy()) { run(id); return; } const iv = window.setInterval(() => { if (!busy()) { window.clearInterval(iv); run(id); } }, 500); window.setTimeout(() => window.clearInterval(iv), 180000); }, 700); };
     window.addEventListener('se:medal', got2);
     return () => { on.forEach(([k, f]) => window.removeEventListener(k, f)); window.removeEventListener('se:medal', got2); window.clearTimeout(t); };
   }, []);

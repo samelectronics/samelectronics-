@@ -2,6 +2,7 @@
 // R9 · "+ Add a device": the branded picker (no grey browser dropdown). Search a model, or pick a brand then a model; the
 // models with parts in the shop come first. Styles: shop.css (.dp-*).
 import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
+import DeviceArt from './DeviceArt';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import LiveSam from '@/components/samsoom/LiveSam';
@@ -61,7 +62,7 @@ export default function DevicePicker({ onPick, have }: { onPick: (m: { id: strin
           <span className="dp-list">
             {list.length ? list.map((m) => { const on = have.includes(m.id); return (
               <button key={m.id} type="button" className={'dp-it' + (on ? ' on' : '')} onClick={() => { onPick({ id: m.id, name: m.name }); setOpen(false); setQ(''); }}>
-                {hasModelPhoto(m.id) ? <span className="dp-bk dp-ph"><ModelPhoto id={m.id} h={64} /></span> : m.device === 'phone' || !m.device ? <span className="dp-bk"><DevBack brand={m.brand_id} size={40} /></span> : <DevIcon kind={m.device} size={30} />}<b>{m.name}</b><small>{D.brands.find((b) => b.id === m.brand_id)?.name}{stocked.has(m.id) ? '' : ' · ' + T('ask us')}</small>{on ? <i>✓</i> : null}
+                {hasModelPhoto(m.id) ? <span className="dp-bk dp-ph"><ModelPhoto id={m.id} h={64} /></span> : <span className="dp-bk dp-ph dp-art"><DeviceArt kind={m.device || 'phone'} brand={m.brand_id} h={46} /></span>}<span className="dp-tx"><b>{m.name}</b><small>{D.brands.find((b) => b.id === m.brand_id)?.name}{stocked.has(m.id) ? '' : ' · ' + T('ask us')}</small></span>{on ? <i>✓</i> : null}
               </button>); }) : <span className="dp-none">{T('No model matches. Ask Samsoom and we will check.')}</span>}
           </span>
         </div>

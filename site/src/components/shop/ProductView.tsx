@@ -96,7 +96,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const avg = rv.length ? rv.reduce((a, r) => a + r.stars, 0) / rv.length : p.rating, nRev = rv.length || p.reviews;
   const hist = [5, 4, 3, 2, 1].map((s) => (rv.length ? rv.filter((r) => r.stars === s).length / rv.length : [0.62, 0.24, 0.08, 0.04, 0.02][5 - s]));
   const link = typeof location !== 'undefined' ? location.origin + '/shop?p=' + encodeURIComponent(p.id) : '';
-  const wa = waLink(waCard('Order request', [['Part', p.title], ['Grade', p.gradeName + ' (' + p.makerName + ')'], ['Quantity', qty], ['Ref', p.id], ['Link', link], ['Please', 'confirm stock and price']]));
+  const wa = waLink(waCard('Order request', [['Part', p.title], ['Grade', p.gradeName + (p.makerName ? ' (' + p.makerName + ')' : '')], ['Quantity', qty], ['Ref', p.id], ['Link', link], ['Please', 'confirm stock and price']]));
   const kitIds = [p.id, ...kit], kitSum = kitIds.reduce((a, k) => a + (byId(k)?.price || 0), 0);
   const share = async () => { try { if (navigator.share) await navigator.share({ title: p.title, url: link }); else { await navigator.clipboard.writeText(link); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } } catch { /* cancelled */ } };
   const submit = async (e: React.FormEvent) => { e.preventDefault(); const r = await backend.addReview({ product: p.id, ...form }); if (r.ok) { setRv([r.data, ...rv]); setForm({ stars: 5, title: '', text: '' }); setMsg(T('Thank you! Your review is live.')); } else setMsg(T(r.error)); };
@@ -137,7 +137,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
           </div>
 
           <div className="pv-info">
-            <span className="pv-meta"><GradeTag g={p.grade} name={p.gradeName} /><a href={'/brands#maker-' + p.manufacturer} className="pv-mkl"><MakerTag m={p.manufacturer} name={p.makerName} /></a><span className="pv-ref" data-no-i18n="">{p.id}</span></span>
+            <span className="pv-meta"><GradeTag g={p.grade} name={p.gradeName} />{p.makerName ? <a href={'/brands#maker-' + p.manufacturer} className="pv-mkl"><MakerTag m={p.manufacturer} name={p.makerName} /></a> : null}<span className="pv-ref" data-no-i18n="">{p.id}</span></span>
             <h2 className="pv-t">{ptitle(p)}</h2>
             <span className="pv-rate"><Stars v={avg} n={nRev} /><button type="button" onClick={() => setTab('Reviews')}>{T('Read reviews')}</button></span>
             {fits ? <span className="pv-fits ok">✓ {T('Fits your')} {fits.nick || fits.name}</span> : model ? <button type="button" className="pv-fits" onClick={() => store.device({ model_id: model.id, name: model.name })}>+ {T('Add')} {model.name} {T('to My devices')}</button> : null}
@@ -206,17 +206,17 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
           </div>
         </div>
 
-        <div className="pv-tabs" role="tablist">{TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{T(t)}{t === 'Reviews' ? ' · ' + nRev : ''}</button>)}</div>
+        <div className="pv-tabs" role="tablist">{TABS.filter((t) => t !== 'Manufacturer' || p.makerName).map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{T(t)}{t === 'Reviews' ? ' · ' + nRev : ''}</button>)}</div>
         <div className="pv-tab">
           {tab === 'Description' ? (
             <div className="pv-desc">
-              <p>{T('{part} for the {model}, {grade} grade, made by {maker}.').replace('{part}', T(p.part_name)).replace('{model}', p.brandName + ' ' + p.modelName).replace('{grade}', T(p.gradeName)).replace('{maker}', T(p.makerName))} {T(GRADE_INFO[p.grade]?.[1] || '')}</p>
+              <p>{T(p.makerName ? '{part} for the {model}, {grade} grade, made by {maker}.' : '{part} for the {model}, {grade} grade.').replace('{part}', T(p.part_name)).replace('{model}', p.brandName + ' ' + p.modelName).replace('{grade}', T(p.gradeName)).replace('{maker}', T(p.makerName))} {T(GRADE_INFO[p.grade]?.[1] || '')}</p>
               <p>{T('Every part is checked on our bench before it leaves the shop, and comes with a')} {p.warranty} {T('warranty')}. {T('Not sure it is the right one? Send us your model number on WhatsApp and we will check it for you.')}</p>
               
             </div>
           ) : tab === 'Specifications' ? (
             <table className="sp-table pv-spec"><tbody>
-              {([['Brand', p.brandName], ['Model', p.modelName], ['Model numbers', (model as unknown as { model_numbers?: string[] })?.model_numbers?.join(', ') || '—'], ['Part', p.part_name], ['Category', p.catName], ['Grade', p.gradeName], ['Quality', p.qualityName], ['Manufacturer', p.makerName], ['Warranty', p.warranty], ['Color', p.colour || '—'], ['Reference', p.id]] as [string, string][]).map(([k, v]) => <tr key={k}><th>{T(k)}</th><td>{v}</td></tr>)}
+              {([['Brand', p.brandName], ['Model', p.modelName], ['Model numbers', (model as unknown as { model_numbers?: string[] })?.model_numbers?.join(', ') || '—'], ['Part', p.part_name], ['Category', p.catName], ['Grade', p.gradeName], ['Quality', p.qualityName], ...(p.makerName ? [['Manufacturer', p.makerName]] : []), ['Warranty', p.warranty], ['Color', p.colour || '—'], ['Reference', p.id]] as [string, string][]).map(([k, v]) => <tr key={k}><th>{T(k)}</th><td>{v}</td></tr>)}
             </tbody></table>
           ) : tab === 'Manufacturer' ? (
             <div className="pv-maker">
