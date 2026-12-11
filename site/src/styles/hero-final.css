@@ -833,3 +833,13 @@ html body .dp-it .dp-tx small { white-space: normal; overflow: visible; text-ove
 html body .fp-head { background: #fff !important; color: #26282B !important; }
 html body .fp-head .fp-title b { display: block !important; color: #26282B !important; }
 html body .fp-head .fp-title small, html body .fp-head .fp-title span { color: #B8860B !important; }
+
+/* Batch 12 · product view, stacked screens: the same order as the laptop's two columns (picture, then title, price and buying, then the model card) */
+@media (max-width: 900px) {
+  html body .pv-top { display: flex !important; flex-direction: column; gap: 16px; }
+  html body .pv-gal { display: contents !important; }
+  html body .pv-gal > * { order: 1; }
+  html body .pv-info { order: 2; }
+  html body .pv-gal > .pv-about { order: 3; margin-top: 4px; }
+}
+@media (max-width: 900px) { html body .pv-gal > * { flex: none; } html body .pv-gal > .pv-stage { width: 100%; box-sizing: border-box; } }

@@ -15,7 +15,7 @@ function Sheet({ title, sub, onClose, children }: { title: string; sub?: string;
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
   // rendered on the page itself (the product view scrolls and animates, which would trap a fixed layer inside it)
   return createPortal(
-    <div className="shs-veil" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="shs-veil" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} onFocus={(e) => { const t = e.target as HTMLElement; if (/^(TEXTAREA|INPUT)$/.test(t.tagName)) window.setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 280); }}>
       <div className="shs">
         <div className="shs-h"><span><b>{title}</b>{sub ? <small>{sub}</small> : null}</span>
           <button type="button" className="shs-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
