@@ -618,3 +618,12 @@ html body header { backdrop-filter: blur(8px) !important; -webkit-backdrop-filte
 /* the brand strip hint: "Hover" with a mouse, "Tap" on touch */
 .se-hint-touch { display: none; }
 @media (hover: none) { .se-hint-hover { display: none; } .se-hint-touch { display: inline; } }
+/* inner pages (Shop, Repair, Wholesale, Contact, ...): the page starts below the compact two-bar header on phone and iPad */
+@media (max-width: 760px) { html body .sp-main { padding-top: 92px !important; } }
+@media (min-width: 761px) and (max-width: 1239px) { html body .sp-main { padding-top: 98px !important; } }
+/* Shop quick filters: the title never runs under the count badge (it wrapped into it at 820px: "Limited stoc|k 111") */
+html body .deals-tabs .dt b { padding-inline-end: 46px; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
+/* Shop part pages (/p/...): the page already starts below the header, so the hero no longer adds its old 100px; on iPad the image and the buy box sit side by side so the title and price are on the first screen */
+@media (max-width: 1239px) { html body .sx-hero { padding-top: 28px !important; } }
+@media (min-width: 700px) and (max-width: 1239px) { html body .sx-pgrid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; gap: 32px !important; align-items: start; } }
+@media (max-width: 699px) { html body .sx-pimg { aspect-ratio: 5 / 4; } html body .sx-pimg img { width: 70%; } }
