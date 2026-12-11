@@ -753,7 +753,7 @@ html body *::-webkit-scrollbar-corner { background: transparent; }
 html body .pv-tabs::-webkit-scrollbar, html body .pv-row::-webkit-scrollbar, html body .rcv-list::-webkit-scrollbar { display: none; }
 
 /* the open product owns the scroll: the page behind is locked, so only the product's own bar shows (UC p.19, A34) */
-html:has(.pv-veil), body:has(.pv-veil) { overflow: hidden !important; }
+/* (no overflow:hidden on the root: it dropped the page to the top and lost the reader's place on close; scrollLock.js stops the wheel/touch/keys and hides the page bar) */
 
 /* ===== Customize everything, redesigned (CC p.38 / UC p.19: "a graphite top that is not matching … the yellow results circle and the x look cheap") =====
    A light header like the rest of the shop, the title and what is set on the left, a quiet result count, a plain round close. */
