@@ -263,8 +263,20 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
           </aside>
 
           <div className="shop-main">
+            <div className="shop-scope" aria-live="polite">
+              <div className="ssc-l">
+                <small>{T('Showing')}</small>
+                <h2>{(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : pick('cats'); const sub = pick('models').length && pick('cats').length ? ' · ' + pick('cats').slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
+                {(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null; })()}
+              </div>
+              <dl className="ssc-st">
+                <div><dt>{T('results')}</dt><dd>{fmt(res.length)}</dd></div>
+                <div><dt>{T('In stock')}</dt><dd>{fmt(res.filter((p) => p.stock_qty > 0).length)}</dd></div>
+                <div><dt>{T('From')}</dt><dd>{res.length ? <><i>AED</i> {fmt(Math.min(...res.map((p) => p.price)))}</> : '—'}</dd></div>
+              </dl>
+            </div>
+            {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
             <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
-              <span className="shop-n"><b>{fmt(res.length)}</b> {T('results')}{f.q ? <> {T('for')} “<b>{f.q}</b>”</> : null}{(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null; })()}</span>
               <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
               <button type="button" className="sp-chip shop-sidebtn" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
               <button type="button" className="sp-chip y shop-cz2" onClick={() => setCz(true)}>{T('Customize')}</button>
@@ -274,7 +286,6 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <button type="button" className={view.list ? 'on' : ''} onClick={() => setView({ ...view, list: true })} aria-label={T('List')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5" /><rect x="3" y="10" width="18" height="4" rx="1.5" /><rect x="3" y="16" width="18" height="4" rx="1.5" /></svg></button>
               </span>
             </div>
-            {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
             {!trade ? <div className="sp-note shop-tradenote" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Prices shown are for everyone. Approved trade accounts see their trade price on every part.')} <a href="/wholesale">{T('How to get trade prices')}</a></span></div> : null}
 
             {f.cats.length === 1 && f.cats[0] === 'SCR' ? <ScreenGrades items={base.filter((p) => p.category === 'SCR')} on={f.grades} onPick={(g) => tog('grades', g)} /> : null}
