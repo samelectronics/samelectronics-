@@ -8,6 +8,7 @@ import { GradeTag, MakerTag } from './Tags';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { type Filters, EMPTY, apply, data, facets, priceRange, fmt } from '@/lib/catalog';
 import { useScrollLock } from '@/lib/scrollLock';
+import { SUB_FAMILIES, partName, requestPart } from '@/lib/subparts';
 import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
 
@@ -89,7 +90,12 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
           <section id="cz-part" className="cz-sec">
             <h3>{T('Part')}</h3>
             <div className="cz-opts">{D.categories.filter((c) => !c.soon).map((c) => <Opt key={c.id} k="cats" v={c.id} label={T(c.name)} cnt={count('cats', c.id)} />)}</div>
-            {parts.length ? <div className="cz-opts sub">{parts.map(([pid, nm]) => <Opt key={pid} k="parts" v={pid} label={T(nm)} cnt={count('parts', pid)} />)}</div> : null}
+            {SUB_FAMILIES.map((sf) => (
+              <div key={sf.id} className="cz-opts sub cz-fam"><h4>{T(sf.name)}</h4>
+                {sf.parts.map((pid) => { const n = (fc.parts as Record<string, number>)[pid] || 0; return n || has('parts', pid) ? <Opt key={pid} k="parts" v={pid} label={T(partName(pid))} cnt={count('parts', pid)} />
+                  : <button key={pid} type="button" className="cz-opt req" onClick={() => requestPart({ part: partName(pid) })}><i className="cz-box" /><span>{T(partName(pid))}</span><small>{T('On request')}</small></button>; })}
+              </div>
+            ))}
           </section>
           <section id="cz-quality" className="cz-sec">
             <h3>{T('Quality')}<InfoTip k="quality" /></h3>

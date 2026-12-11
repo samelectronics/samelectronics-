@@ -2,6 +2,7 @@
 // P2 · The shop's search: free typing like the home hero, forgiving typos ("iphon 13 scren" → iPhone 13 screen), with
 // suggestions (models, brands, parts) as you type and your recent searches (kept on this device, removable).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { matchSubParts } from '@/lib/subparts';
 import { suggest, fix, products, aed, byId, data } from '@/lib/catalog';
 import { GradeTag } from './Tags';
 import { reportThis } from './ShareSheets';
@@ -23,7 +24,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
   useEffect(() => { const out = (e: PointerEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); }; document.addEventListener('pointerdown', out); return () => document.removeEventListener('pointerdown', out); }, []);
   // "/" focuses the search from anywhere in the shop
   useEffect(() => { if (compact) return; const k = (e: KeyboardEvent) => { if (e.key === '/' && !(e.target as HTMLElement).closest('input,textarea')) { e.preventDefault(); inp.current?.focus(); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
-  const sug = useMemo(() => (v.trim() ? suggest(v, 9) : []), [v]);
+  const sug = useMemo(() => { if (!v.trim()) return []; const base: ReturnType<typeof suggest> = suggest(v, 9); const have = new Set(base.map((x) => x.label.toLowerCase())); const subs = matchSubParts(v).filter((x) => !have.has(x.name.toLowerCase())).slice(0, 3).map((x) => ({ kind: 'part' as const, label: x.name, sub: x.n ? x.n + ' ' + T('in stock') : T('On request'), q: x.name })); return [...base, ...subs].slice(0, 12) as ReturnType<typeof suggest>; }, [v]);
   const fx = useMemo(() => (v.trim().length > 2 ? fix(v) : null), [v]);
   const go = (s: string) => { store.searched(s); onQ(s); setV(s); setOpen(false); inp.current?.blur(); };
   const items = v.trim() ? sug.map((s) => s.q) : [...st.recent, ...TRY.filter((t) => !st.recent.includes(t)).slice(0, 4)];

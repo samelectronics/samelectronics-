@@ -19,7 +19,8 @@ import Customize, { type View } from './Customize';
 import SortMenu from './SortMenu';
 import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 import DeviceArt from './DeviceArt';
-import { ReportHost } from './ShareSheets';
+import { ReportHost, RequestPartHost } from './ShareSheets';
+import { SUB_FAMILIES, partName, partStock, requestPart, matchSubParts } from '@/lib/subparts';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
 /* in-grid ad cap per result list. 0 = no cap (today's behaviour). The owner has yet to choose 3 or 5: set NEXT_PUBLIC_SHOP_AD_CAP */
@@ -35,14 +36,14 @@ const LIST_KEYS = ['brands', 'models', 'cats', 'parts', 'grades', 'makers', 'qua
 const URLK: Record<(typeof LIST_KEYS)[number], string> = { brands: 'brand', models: 'model', cats: 'cat', parts: 'part', grades: 'grade', makers: 'maker', qualities: 'quality', warranty: 'warranty', device: 'device', colours: 'colour' };
 // owner (CC 47–49): six part families, then Accessories (screen protectors, later covers) and Tools; whole logic boards are not sold, so they have no tile.
 // A family groups the catalogue categories behind it; tapping it filters to all of them.
-const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?: 'req' | 'soon' }[] = [
-  { id: 'display', name: 'Display', cats: ['SCR'], img: 'samsung-sp' },
-  { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-bat' },
-  { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-bcv' },
-  { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam' },
-  { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req' },
-  { id: 'small', name: 'Flex & small parts', cats: ['SML'], img: 'part-sml' },
-  { id: 'acc', name: 'Accessories', cats: [], soon: 'soon' },
+const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?: 'req' | 'soon'; sub?: string }[] = [
+  { id: 'display', name: 'Display', cats: ['SCR'], img: 'samsung-sp', sub: 'display' },
+  { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-bat', sub: 'power' },
+  { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-bcv', sub: 'housing' },
+  { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam', sub: 'cameras' },
+  { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req', sub: 'audio' },
+  { id: 'small', name: 'Flex & small parts', cats: ['SML'], img: 'part-sml', sub: 'flex' },
+  { id: 'acc', name: 'Accessories', cats: [], soon: 'req', sub: 'accessories' },
   { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'bench-phone', soon: 'soon' },
 ];
 const CAT_IMG: Record<string, string> = { SCR: 'samsung-sp', BAT: 'part-bat', FLX: 'part-flx', BCV: 'part-bcv', FRM: 'part-frm', CAM: 'part-cam', SML: 'part-sml', TLS: 'part-board' };
@@ -152,7 +153,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   // sticky bar's height left free), so nobody waits on the header wondering if anything happened
   // owner (doc 2): "should we add an option to close the quick filters as a side bar so the customer sees the products bigger and more
   // comfortably?": yes, on a desktop. The choice is remembered on this device.
-  const [sideOff, setSideOff] = useState(false);
+  const [sideOff, setSideOff] = useState(false), [famOpen, setFam] = useState<string | null>(null);
   useEffect(() => { try { setSideOff(localStorage.getItem('se-shop-side') === 'off'); } catch { /* private mode */ } }, []);
   const toggleSide = () => setSideOff((v) => { const n = !v; try { localStorage.setItem('se-shop-side', n ? 'off' : 'on'); } catch { /* */ } return n; });
   const armed = useRef(false);
@@ -241,15 +242,25 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
       <div className="sp-wrap">
         {/* the categories, as big tiles with the part on its carton */}
         <div className="shop-cats" data-tour-step="4" data-tour-title="Shop by part" data-tour-text="Tap a part to see every model and grade we have of it.">
-          {FAMILIES.map((fm) => { const n = cats.filter((c) => fm.cats.includes(c.id)).reduce((a, c) => a + c.n, 0), on = fm.cats.length > 0 && fm.cats.every((c) => f.cats.includes(c)), off = !!fm.soon || !fm.cats.length;
+          {FAMILIES.map((fm) => { const n = cats.filter((c) => fm.cats.includes(c.id)).reduce((a, c) => a + c.n, 0), on = fm.cats.length > 0 && fm.cats.every((c) => f.cats.includes(c)), off = fm.soon === 'soon';
             return (
-            <button key={fm.id} type="button" className={'shop-cat' + (on ? ' on' : '') + (off ? ' soon' : '')} disabled={off}
-              onClick={() => set({ cats: on ? f.cats.filter((c) => !fm.cats.includes(c)) : [...f.cats.filter((c) => !fm.cats.includes(c)), ...fm.cats] })}>
+            <button key={fm.id} type="button" className={'shop-cat' + (on || famOpen === fm.id ? ' on' : '') + (off ? ' soon' : '')} disabled={off}
+              onClick={() => { setFam(famOpen === fm.id && (on || !fm.cats.length) ? null : fm.id); if (fm.cats.length) set({ cats: on ? f.cats.filter((c) => !fm.cats.includes(c)) : [...f.cats.filter((c) => !fm.cats.includes(c)), ...fm.cats] }); }}>
               {fm.img ? <img src={'/assets/pose/' + fm.img + '-240.webp'} alt="" loading="lazy" /> : <span className="shop-cat-ic" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M24 5l15 5v11c0 10-6.5 17-15 21C15.5 38 9 31 9 21V10z" /><path d="M17 24l5 5 9-11" /></svg></span>}
               <b>{T(fm.name)}</b><small>{fm.soon === 'soon' ? T('Coming soon') : fm.soon === 'req' ? T('On request') : n + ' ' + T('parts')}</small>
             </button>
           ); })}
         </div>
+        {(() => { const fm = FAMILIES.find((x) => x.id === famOpen), sf = SUB_FAMILIES.find((x) => x.id === fm?.sub); if (!fm || !sf) return null; const sst = partStock();
+          return (
+            <div className="shop-subs" role="group" aria-label={T(fm.name)}>
+              <span className="ss-lab">{T(fm.name)}</span>
+              {sf.parts.map((id) => { const n = sst[id] || 0, on = f.parts.includes(id);
+                return n ? <button key={id} type="button" className={'ss-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => set({ parts: on ? f.parts.filter((x) => x !== id) : [...f.parts, id] })}>{T(partName(id))}<em>{n}</em></button>
+                  : <button key={id} type="button" className="ss-chip req" onClick={() => requestPart({ part: partName(id) })}>{T(partName(id))}<em>{T('On request')}</em></button>; })}
+              {sf.soon ? <small className="ss-soon">{T(sf.soon)}</small> : null}
+            </div>
+          ); })()}
         {/* owner (18 Nov): every filter has its ads: mixed for everything, the topic's own commercial for a tab, a part family or a brand */}
         <Banners onDeals={() => setScope('deals')} onCat={(c) => set({ cats: [c] })} onGo={() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           ctx={scope !== 'all' ? { kind: scope as 'deals' | 'new' | 'limited', items: res } : f.cats.length === 1 ? { kind: 'cat', id: f.cats[0], items: res } : f.brands.length === 1 ? { kind: 'brand', id: f.brands[0], items: res } : null} />
@@ -335,6 +346,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <LiveSam circle size={96} mood="think" />
                 <b>{T('Nothing matches all of that.')}</b>
                 <span>{T('Remove a filter, try another spelling, or ask me: we may have it in the back.')}</span>
+                {(() => { const ms = f.q ? matchSubParts(f.q).filter((x) => !x.n) : []; return ms.length ? <span className="sp-acts" style={{ justifyContent: 'center' }}>{ms.slice(0, 3).map((x) => <button key={x.id} type="button" className="sp-btn sm" onClick={() => requestPart({ part: x.name, q: f.q })}>{T('Ask for')} {T(x.name)}</button>)}</span> : null; })()}
                 <span className="sp-acts" style={{ justifyContent: 'center' }}><button type="button" className="sp-btn sm" onClick={() => setF({ ...EMPTY })}>{T('Clear filters')}</button><button type="button" className="sp-btn sm ghost" onClick={() => window.dispatchEvent(new CustomEvent('se:chat', { detail: { q: f.q || 'Do you have this part?' } }))}>{T('Ask Samsoom')}</button></span>
               </div>
             )}
@@ -374,6 +386,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
       <Customize open={cz} f={f} view={view} onClose={() => setCz(false)} onApply={(nf, nv) => { setF(nf); setView(nv); setCz(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <ProductView id={pid} me={me} onClose={close} onOpen={open} />
       <ReportHost />
+      <RequestPartHost />
     </div>
   );
 }

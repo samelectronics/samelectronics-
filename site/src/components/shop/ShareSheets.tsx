@@ -168,3 +168,35 @@ export function ReportHost() {
     </Sheet>
   );
 }
+
+/* A part we do not list yet (every sub-part of the owner's families is findable; those without stock are "On request"):
+   the customer asks for it in a few words and sends it through the same channels as Report. */
+export function RequestPartHost() {
+  const [d, setD] = useState<{ part: string; model?: string; q?: string } | null>(null), [dev, setDev] = useState(''), [qty, setQty] = useState(1), [own, setOwn] = useState('');
+  useEffect(() => { const on = (e: Event) => { const x = (e as CustomEvent).detail as { part: string; model?: string; q?: string }; setDev(x.model || ''); setQty(1); setOwn(''); setD(x); }; window.addEventListener('se:request-part', on); return () => window.removeEventListener('se:request-part', on); }, []);
+  if (!d) return null;
+  const text = '*Part request*\n*Part:* ' + d.part + '\n*Device:* ' + (dev.trim() || '-') + '\n*Quantity:* ' + qty + (own.trim() ? '\n*Notes:* ' + own.trim() : '') + '\n' + (typeof location !== 'undefined' ? location.href : '');
+  const close = () => setD(null);
+  const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
+  return (
+    <Sheet title={T('Ask for this part')} sub={T('We do not list it yet. Tell us the device and we will confirm stock and price.')} onClose={close}>
+      <div className="shs-card"><span><b>{T(d.part)}</b><small>{T('On request')}</small></span></div>
+      <label className="shs-l" htmlFor="shs-rq-dev">{T('Which device is it for?')}</label>
+      <input id="shs-rq-dev" className="shs-in" maxLength={80} value={dev} onChange={(e) => setDev(e.target.value)} placeholder={T('e.g. iPhone 13 Pro or Galaxy A54')} />
+      <label className="shs-l">{T('How many?')}</label>
+      <div className="rq-qty"><button type="button" aria-label="-" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="+" onClick={() => setQty(Math.min(99, qty + 1))}>+</button></div>
+      <label className="shs-l" htmlFor="shs-rq-n">{T('Add the details (optional)')}</label>
+      <textarea id="shs-rq-n" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. original quality, with frame')} />
+      <label className="shs-l">{T('The message')}</label>
+      <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
+      <label className="shs-l">{T('Send it with')}</label>
+      <div className="shs-acts rp-chan">
+        {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
+          <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} onClick={() => go(m)}>
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+          </button>
+        ))}
+      </div>
+    </Sheet>
+  );
+}

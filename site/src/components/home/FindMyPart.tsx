@@ -7,6 +7,7 @@
 'use client';
 import DeviceIcon from './DeviceIcon';
 import DeviceArt from '@/components/shop/DeviceArt';
+import { SUB_FAMILIES } from '@/lib/subparts';
 import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
@@ -36,15 +37,7 @@ const DEV: { id: Model['device']; name: string; one: string }[] = [
   { id: 'watch', name: 'Watches', one: 'watch' },
 ];
 // the Excel's 30 parts, grouped the way a technician looks for them
-const PART_GROUPS: [string, string[]][] = [
-  ['Display', ['p01', 'p02', 'p28', 'p27']],
-  ['Power & charging', ['p03', 'p07', 'p08', 'p09']],
-  ['Housing', ['p04', 'p05', 'p06', 'p29', 'p26']],
-  ['Cameras', ['p10', 'p11', 'p12', 'p13', 'p14']],
-  ['Audio & sensors', ['p15', 'p16', 'p17', 'p18', 'p21']],
-  ['Flex & small parts', ['p19', 'p20', 'p22', 'p23', 'p24', 'p25']],
-  ['Accessories', ['p30']],
-];
+const PART_GROUPS: [string, string[]][] = SUB_FAMILIES.map((f) => [f.name, f.parts]);
 const SWATCH: Record<string, string> = { black: '#1d1d1f', white: '#f4f4f2', blue: '#3a6ea5', gold: '#d9b77a', green: '#4c7a5a', violet: '#7d5ba6', silver: '#c9ccd1', lavender: '#b9a7d9', 'lavender-lilac': '#c8a9d8', 'yellow-lemon': '#f2dc5d', 'mint-green': '#9ed9c0', 'blue-ice': '#bcd8ec', red: '#c8302f', ping: '#f2b8c6', pink: '#f2b8c6', mint: '#a8e0c8', navy: '#25335a', orange: '#f08a24', graphite: '#4a4c50', burgundy: '#6e1f2f', cream: '#efe6d2', 'cream-beige': '#e8dcc0', bronza: '#9a6b3f', bronze: '#9a6b3f' };
 
 const Icon = ({ d, s = 22 }: { d: string; s?: number }) => (

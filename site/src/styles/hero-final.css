@@ -850,3 +850,20 @@ html body .dp-kinds .dp-kph img{max-height:30px;width:auto;object-fit:contain}
 html body .dp-kinds button{align-items:center}
 html body .fp-dev .fp-dev-ic{display:flex;align-items:flex-end;justify-content:center;height:92px}
 html body .fp-dev .fp-dev-ic img{max-height:92px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+
+/* sub-parts of the open family (Shop tiles) and the request sheet */
+html body .shop-subs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid rgba(29,29,31,.12)}
+html body .shop-subs .ss-lab{font:700 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#6b5400;margin-inline-end:4px}
+html body .shop-subs .ss-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;color:#1d1d1f;border:1.5px solid #1d1d1f;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+html body .shop-subs .ss-chip em{font-style:normal;font-size:11px;font-weight:700;color:#6b5400;background:#fff3c4;border-radius:999px;padding:2px 7px}
+html body .shop-subs .ss-chip.on{background:#fff3c4;border-color:#d99c00}
+html body .shop-subs .ss-chip.req{border-style:dashed;border-color:rgba(29,29,31,.45);color:#444}
+html body .shop-subs .ss-chip.req em{background:#efefec;color:#555}
+html body .shop-subs .ss-soon{flex-basis:100%;color:#666;font-size:12px}
+html body .cz-fam h4{flex-basis:100%;margin:10px 0 2px;font:700 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#6b5400}
+html body .cz-opt.req small{margin-inline-start:auto;font-size:11px;color:#777}
+html body .cz-opt.req{opacity:.9}
+html body .rq-qty{display:inline-flex;align-items:center;gap:14px;border:1.5px solid #1d1d1f;border-radius:12px;padding:4px 6px;background:#fff}
+html body .rq-qty button{width:34px;height:34px;border-radius:9px;border:0;background:#fff3c4;color:#1d1d1f;font-size:18px;font-weight:700;cursor:pointer}
+html body .rq-qty b{min-width:24px;text-align:center}
+@media (max-width:640px){html body .shop-subs{padding:10px;gap:6px}html body .shop-subs .ss-chip{font-size:12.5px;padding:7px 10px}}
