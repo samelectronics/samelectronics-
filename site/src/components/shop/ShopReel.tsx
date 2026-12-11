@@ -44,6 +44,8 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
     const text = (s: string, X: number, Yy: number, f: string, col: string, al: CanvasTextAlign = 'left', alpha = 1) => { x.globalAlpha = alpha; x.font = f;
       { const mx = al === 'left' ? (X >= W * 0.4 ? W * 0.96 - X : (W < 640 ? W * 0.88 : W * 0.5)) : al === 'center' ? W * 0.9 : W * 0.5, w0 = x.measureText(s).width;
         if (w0 > mx) { const m = f.match(/(\d+(?:\.\d+)?)px/); if (m) { x.font = f.replace(m[0], Math.max(8, Math.floor(+m[1] * mx / w0)) + 'px'); } } } x.fillStyle = col; x.textAlign = al; x.textBaseline = 'alphabetic'; x.fillText(s, X, Yy); x.globalAlpha = 1; };
+    /* one ghost word for every scene: same size, height, drift and strength (dark ink on the yellow scene) */
+    const ghost = (w: string, l: number, dark = false) => { x.save(); x.globalAlpha = dark ? 0.07 : 0.07; x.font = font(900, Math.round(H * 0.56)); x.fillStyle = dark ? '#26282B' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(T(w), W / 2 + (0.5 - l) * W * 0.28, H * 0.78); x.restore(); };
     const pic = (k: string, cx: number, cy: number, h: number, rot = 0, a = 1, shadow = true) => { const i = im[k]; if (!ok(i)) return; const w = (h * i.naturalWidth) / i.naturalHeight; x.save(); x.globalAlpha = a; x.translate(cx, cy); x.rotate(rot);
       if (shadow) { x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 30; x.shadowOffsetY = 18; } x.drawImage(i, -w / 2, -h / 2, w, h); x.restore(); };
     const flash = (l: number, col = '#fff') => { if (l < 0.08) { x.globalAlpha = (1 - l / 0.08) * 0.75; x.fillStyle = col; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } };
@@ -56,7 +58,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
 
     const scenes: ((l: number, k: number) => void)[] = [
       // 0 · open: the logo lands in a ring of light, the line tracks in
-      (l) => { fill('#2E3034', D); spot(W / 2, H * 0.45, H * 0.9, 'rgba(247,192,50,.18)'); beams(l * 0.4, '255,214,120', 0.35);
+      (l) => { fill('#2E3034', D); spot(W / 2, H * 0.45, H * 0.9, 'rgba(247,192,50,.18)'); beams(l * 0.4, '255,214,120', 0.35); ghost('SAM', l);
         const s = u(), cx = narrow() ? W * 0.5 : W * 0.74, cy = narrow() ? H * 0.645 : H * 0.5, R = Math.min(H * (narrow() ? 0.135 : 0.3), 22 * s); x.save(); x.strokeStyle = Y; x.lineWidth = 3; x.shadowColor = Y; x.shadowBlur = 16; x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * eo(l * 1.6)); x.stroke(); x.restore();
         if (ok(im.logo)) { const k2 = back(l * 2 - 0.3), r2 = R * 0.86 * k2; x.save(); x.beginPath(); x.arc(cx, cy, Math.max(0.1, r2), 0, Math.PI * 2); x.clip(); x.fillStyle = '#fff'; x.fillRect(cx - r2, cy - r2, r2 * 2, r2 * 2); x.drawImage(im.logo, cx - r2, cy - r2, r2 * 2, r2 * 2); x.restore(); }
         // A22: same place as every other scene: the title sits top-left on the shared margin and title line, the logo ring sits on the right
@@ -65,7 +67,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
       // 1 · SCREENS: the word slams, the screen whips in on a light floor, a price ticker counts
       (l) => { fill('#2A2C2F'); const s = u(); beams(l, '255,214,120', 0.55); spot(W * 0.62, H * 0.62, H * 0.9, 'rgba(247,192,50,.12)');
         const sh = l < 0.18 ? (1 - l / 0.18) * 6 : 0, dx = (Math.random() * 2 - 1) * sh; x.save(); x.translate(dx, 0);
-        x.globalAlpha = 0.09; x.font = font(900, Math.round(H * 0.62)); x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(T('SCREENS'), W / 2 - l * W * 0.25, H * 0.78); x.globalAlpha = 1;
+        ghost('SCREENS', l);
         const k = back(l * 2.4), px = narrow() ? W * 0.68 : W * 0.66, py = narrow() ? H * 0.6 : H * 0.52; pic('scr', px + (1 - k) * W * 0.6, py, H * (narrow() ? 0.5 : 0.82) * (0.9 + 0.1 * k), -0.06 * (1 - k));
         x.restore(); flash(l);
         const a = eo((l - 0.25) * 2.5), tx = narrow() ? W * 0.06 : W * 0.08; text(T('Screens').toUpperCase(), tx, H * 0.36, font(800, Math.round(7 * s)), '#fff', 'left', a);
@@ -75,7 +77,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
       // 2 · ONE SCREEN, EVERY GRADE (owner CC p.37 / UC p.9-12: "bland graphite background, white text nearly touching the progress bar, cheap tags not
       //     matching the website, doesn't even cover all the qualities"). All nine qualities in the catalogue appear together as one graphite ladder
       //     in the brand colours; a yellow highlight steps down it while the screen floats beside it. Same left margin and title line as the other scenes.
-      (l) => { fill('#34363A', '#26282B'); const s = u(), nw = narrow(); spot(W * (nw ? 0.7 : 0.74), H * 0.5, H * 1.1, 'rgba(247,192,50,.18)'); beams(l, '255,214,120', 0.5);
+      (l) => { fill('#34363A', '#26282B'); const s = u(), nw = narrow(); spot(W * (nw ? 0.7 : 0.74), H * 0.5, H * 1.1, 'rgba(247,192,50,.18)'); beams(l, '255,214,120', 0.5); ghost('GRADES', l);
         const GR = ['Original', 'Compatible', 'Standard', 'AAA', 'AA', 'OLED Soft', 'OLED Big', 'OLED Small', 'Incell'], tx = nw ? W * 0.06 : W * 0.08, ty = nw ? H * 0.28 : H * 0.27;
         const ta = eo(l * 4); text(T('One screen.'), tx, ty, font(800, Math.round((nw ? 5.4 : 6.2) * s)), '#fff', 'left', ta); text(T('Every grade.'), tx, ty + (nw ? 6.2 : 7) * s, font(800, Math.round((nw ? 5.4 : 6.2) * s)), Y, 'left', eo((l - 0.06) * 4));
         const act = Math.min(GR.length - 1, Math.max(0, Math.floor((l - 0.1) * 1.12 * GR.length))), ca = eo(l * 5), cols = 3, cw = (nw ? W * 0.29 : W * 0.15), chh = nw ? 3.2 * s : 2.7 * s, gap = nw ? 0.8 * s : 0.7 * s, gy = nw ? H * 0.5 : ty + 9.6 * s;
@@ -85,7 +87,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
         const k = back(l * 2.6), px = nw ? W * 0.8 : W * 0.74, py = (nw ? H * 0.27 : H * 0.5) + Math.sin(l * 5) * 4; pic('scr', px + (1 - k) * W * 0.4, py, H * (nw ? 0.36 : 0.8), -0.05 * (1 - k) + Math.sin(l * 3) * 0.012, Math.min(1, k * 1.4));
         flash(l, '#fff'); },
       // 3 · battery week: yellow, the battery spins in, a -15% stamp slams with a shake
-      (l) => { fill('#F7C032', '#E8A912'); const s = u(); spot(W * 0.6, H * 0.5, H, 'rgba(255,255,255,.35)'); beams(l, '255,250,232', 0.7);
+      (l) => { fill('#F7C032', '#E8A912'); const s = u(); spot(W * 0.6, H * 0.5, H, 'rgba(255,255,255,.35)'); beams(l, '255,250,232', 0.7); ghost('BATTERY', l, true);
         const k = eo(l * 2), cx = narrow() ? W * 0.5 : W * 0.62; pic('bat', cx, narrow() ? H * 0.62 : H * 0.55, H * (narrow() ? 0.42 : 0.78), (1 - k) * 1.2, k);
         const tx = narrow() ? W * 0.06 : W * 0.08; text(T('Battery week.'), tx, H * 0.36, font(800, Math.round(6.4 * s)), G, 'left', eo((l - 0.1) * 3));
         text(T('Genuine cells, tested before they ship.'), tx, H * 0.36 + 4.6 * s, '500 ' + Math.round(1.9 * s) + 'px Inter, sans-serif', '#4A3A00', 'left', eo((l - 0.2) * 3));
@@ -93,7 +95,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
           x.fillStyle = G; x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 2; x.setLineDash([4, 3]); x.beginPath(); x.arc(0, 0, r * 0.84, 0, Math.PI * 2); x.stroke(); x.setLineDash([]);
           text('-15%', 0, r * 0.22, font(800, Math.round(4.6 * s)), Y, 'center'); x.restore(); if (st < 0.06) { x.globalAlpha = 0.25; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } } },
       // 4 · trade prices: the retail price is struck through, the trade price counts in
-      (l) => { fill('#2E3034', D); const s = u(); beams(l, '255,214,120', 0.4); spot(W * 0.7, H * 0.5, H, 'rgba(247,192,50,.12)');
+      (l) => { fill('#2E3034', D); const s = u(); beams(l, '255,214,120', 0.4); spot(W * 0.7, H * 0.5, H, 'rgba(247,192,50,.12)'); ghost('TRADE', l);
         const cx = narrow() ? W * 0.5 : W * 0.7; pic('tmp', narrow() ? W * 0.72 : cx, (narrow() ? H * 0.72 : H * 0.55) - Math.sin(l * 3) * 6, H * (narrow() ? 0.3 : 0.7), 0.05, eo(l * 2.5));
         const tx = narrow() ? W * 0.06 : W * 0.08; text(T('FOR REPAIR SHOPS'), tx, H * 0.36 - 7 * s, '600 ' + Math.round(1.6 * s) + "px 'JetBrains Mono', monospace", Y, 'left', eo(l * 3));
         text(T('Trade prices.'), tx, H * 0.36, font(800, Math.round(6.2 * s)), '#fff', 'left', eo((l - 0.08) * 3));
@@ -103,7 +105,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
       // 5 · owner (18 Nov): no "in stock" ad. WORLDWIDE: the word slams with a shake, the pallet whips in, the regions pop
       (l) => { fill('#2E3033', '#1F2023'); const s = u(); beams(l, '247,192,50', 0.3); spot(W * 0.68, H * 0.55, H, 'rgba(247,192,50,.14)');
         const sh = l < 0.16 ? (1 - l / 0.16) * 7 : 0; x.save(); x.translate((Math.random() * 2 - 1) * sh, 0);
-        x.globalAlpha = 0.08; x.font = font(900, Math.round(H * 0.5)); x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(T('WORLDWIDE'), W / 2 + (0.5 - l) * W * 0.3, H * 0.74); x.globalAlpha = 1;
+        ghost('WORLDWIDE', l);
         const k = back(l * 2.2); pic('pal', (narrow() ? W * 0.7 : W * 0.7) + (1 - k) * W * 0.5, narrow() ? H * 0.66 : H * 0.58, H * (narrow() ? 0.36 : 0.6), (1 - k) * 0.3); x.restore(); flash(l);
         const tx = narrow() ? W * 0.06 : W * 0.08; text(T('Worldwide.'), tx, H * 0.36, font(800, Math.round(6.6 * s)), '#fff', 'left', eo((l - 0.08) * 3)); text(T('Every week.'), tx, H * 0.36 + 7 * s, font(800, Math.round(6.6 * s)), Y, 'left', eo((l - 0.18) * 3));
         ['MIDDLE EAST', 'AFRICA', 'EUROPE', 'ASIA'].forEach((r, n) => { const a = back((l - 0.4 - n * 0.08) * 4); if (a <= 0) return; x.font = '600 ' + Math.round(1.6 * s) + 'px Inter, system-ui, sans-serif'; const tw = x.measureText(T(r)).width + 2.4 * s; tag(T(r), tx + (n % 2) * 16 * s + tw / 2, H * 0.62 + Math.floor(n / 2) * 4.2 * s, '#3A3D42', '#26282B', '#F7C032', a, s); }); },

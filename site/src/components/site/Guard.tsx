@@ -29,6 +29,7 @@ export default function Guard() {
   const [now, setNow] = useState('');
   useEffect(() => { import('@/lib/ids').then((m) => setRefId(m.customerId())).catch(() => {}); const tick = () => setNow(new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })); tick(); const iv = window.setInterval(tick, 30000); return () => window.clearInterval(iv); }, []);
   useEffect(() => { const v = readOk(); if (v) setWm(v); }, []);
+  useEffect(() => { const id = window.setTimeout(() => { import('@/i18n/lang').then((m) => m.markHydrated()); }, 0); return () => window.clearTimeout(id); }, []);
   // owner (R10): the agreement lasts 10 minutes; after that the next screenshot asks for it again (one tap)
   // owner (R12): "once they agreed they should never get that notice again, unless we changed our terms". The agreement is
   // kept on the device and tied to the terms version (TERMS_V); bump TERMS_V when the screenshot terms change.

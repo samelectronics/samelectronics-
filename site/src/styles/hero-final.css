@@ -662,3 +662,10 @@ html body .shs-acts.tri .shs-b { padding: 0 10px; font-size: 14.5px; min-width: 
 /* Shop dock: the results panel hangs below the search bar, so the bar's reveal clip must not cut it off */
 html body .shop-dock.on .ss, html body .shop-dock.on .ss.open, html body .shop-dock.on .ss.open.sm { clip-path: inset(-30px -30px -700px -30px round 18px) !important; }
 html body .shop-dock.shop-dock.on { clip-path: inset(-30px -30px -700px -30px round 16px) !important; }
+
+/* Dock results: the preview's "Show results" button kept graphite text on its graphite fill (empty-looking bar) */
+html body .shop-dock .ss-prev-go { background: #26282B !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .shop-dock .ss-prev-go:hover { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+
+/* Find My Part is a modal: the medal toast must not sit on its header, so it drops to the bottom while the modal is open */
+html body:has(.fp-scrim) .md-toast, html body:has(.fp-scrim) .mdt-dock { top: auto !important; bottom: 120px !important; }
