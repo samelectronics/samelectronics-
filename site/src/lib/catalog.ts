@@ -140,6 +140,8 @@ export function fix(q: string): { terms: string[]; fixed: string; changed: boole
 export function search(q: string, list = products()): Product[] {
   if (!norm(q)) return list;
   const { terms } = fix(q);
+  // words we do not know at all (nothing close in the catalogue) must not turn into "show everything"
+  if (!terms.length && norm(q).split(' ').some((w) => w && !STOP.has(w))) return [];
   return list.map((p) => {
     let sc = 0; for (const t of terms) { if (p.hay.includes(' ' + t + ' ') || p.hay.startsWith(t + ' ')) sc += 3; else if (p.hay.includes(t)) sc += 1; else return null; }
     if (norm(p.modelName) === terms.filter((t) => !['screen', 'battery', 'camera', 'flex', 'frame', 'back'].includes(t)).join(' ')) sc += 4;
@@ -151,7 +153,7 @@ export function suggest(q: string, n = 8) {
   const d = data(); if (!d || !norm(q)) return [];
   const { terms } = fix(q), t = terms.join(' ');
   const out: { kind: 'model' | 'brand' | 'part'; label: string; sub: string; q: string; brand?: string; id?: string; img?: string; price?: number; model?: string }[] = [];
-  d.brands.forEach((b) => { if (norm(b.name).startsWith(terms[0] || '')) out.push({ kind: 'brand', label: b.name, sub: d.models.filter((m) => m.brand_id === b.id).length + ' models', q: b.name, brand: b.id }); });
+  if (terms[0]) d.brands.forEach((b) => { if (norm(b.name).startsWith(terms[0])) out.push({ kind: 'brand', label: b.name, sub: d.models.filter((m) => m.brand_id === b.id).length + ' models', q: b.name, brand: b.id }); });
   const ms = d.models.filter((m) => terms.every((x) => norm(m.name + ' ' + m.series).includes(x) || norm(d.brands.find((b) => b.id === m.brand_id)?.name || '').includes(x)));
   const has = new Set(products().map((p) => p.model_id));
   ms.sort((a, b) => +has.has(b.id) - +has.has(a.id)).slice(0, 5).forEach((m) => out.push({ kind: 'model', label: m.name, sub: has.has(m.id) ? 'in stock' : 'ask us', q: m.name, brand: m.brand_id, model: m.id }));
