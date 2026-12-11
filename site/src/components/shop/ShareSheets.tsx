@@ -47,10 +47,11 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
       <textarea id="shs-own" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} />
       <label className="shs-l">{T('Link')}</label>
       <div className="shs-link"><input readOnly dir="ltr" value={link} onFocus={(e) => e.currentTarget.select()} /><button type="button" className={copied ? 'ok' : ''} onClick={async () => { await copy(link, T('Link copied')); setCopied(true); window.setTimeout(() => setCopied(false), 1600); }}>{copied ? '✓ ' + T('Copied') : T('Copy')}</button></div>
-      <div className="shs-acts tri">
+      <div className="shs-acts quad">
         <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
         <button type="button" className="shs-b wc" onClick={async () => { await copy(text, T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
         <MailChoices subject={p.title} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
+        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />{T('Website chat')}</button>
       </div>
       <div className="shs-more">
         {typeof navigator !== 'undefined' && 'share' in navigator ? <button type="button" onClick={async () => { try { await navigator.share({ title: p.title, text: own.trim() || p.title, url: link }); } catch { /* cancelled */ } onClose(); }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" />{T('More…')}</button> : null}
@@ -117,10 +118,10 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
       </div>
       <label className="shs-l" htmlFor="shs-own2">{T('Add your own message (optional)')}</label>
       <textarea id="shs-own2" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. Please confirm stock and price')} />
-      <div className="shs-acts">
+      <div className="shs-acts quad">
         <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
         <button type="button" className="shs-b wc" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
-        <a className="shs-b ml" href={'mailto:?subject=' + encodeURIComponent(T('Parts list') + ': ' + name) + '&body=' + encodeURIComponent(text.replace(/[*_]/g, ''))}><Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />{T('E-mail')}</a>
+        <MailChoices subject={T('Parts list') + ': ' + name} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
         <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />{T('Website chat')}</button>
       </div>
       <div className="shs-more">

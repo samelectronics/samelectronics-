@@ -669,3 +669,26 @@ html body .shop-dock .ss-prev-go:hover { background: #F7C032 !important; color: 
 
 /* Find My Part is a modal: the medal toast must not sit on its header, so it drops to the bottom while the modal is open */
 html body:has(.fp-scrim) .md-toast, html body:has(.fp-scrim) .mdt-dock { top: auto !important; bottom: 120px !important; }
+
+/* A40/A64 · ONE palette for every grade tag (cards, part page, search, compare, ads, filters): ten grades, ten distinct hues, one pill style.
+   Original keeps the brand yellow with graphite text; OLED Soft is no longer yellow. */
+html body .pc-gr.g-OR, html body .hi-gr.g-OR, html body .tq.q-OR, html body .gt.q-OR { background: linear-gradient(135deg, #FFD45A, #E8A200) !important; color: #26282B !important; --qc: #E8A200; --qd: #FFD45A; --qi: #26282B; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-CO, html body .hi-gr.g-CO, html body .tq.q-CO, html body .gt.q-CO { background: linear-gradient(135deg, #FB923C, #EA6A0C) !important; color: #fff !important; --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-ST, html body .hi-gr.g-ST, html body .tq.q-ST, html body .gt.q-ST { background: linear-gradient(135deg, #A8A29E, #78716C) !important; color: #fff !important; --qc: #78716C; --qd: #A8A29E; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-AQ, html body .hi-gr.g-AQ, html body .tq.q-AQ, html body .gt.q-AQ { background: linear-gradient(135deg, #818CF8, #4F46E5) !important; color: #fff !important; --qc: #4F46E5; --qd: #818CF8; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-AA, html body .hi-gr.g-AA, html body .tq.q-AA, html body .gt.q-AA { background: linear-gradient(135deg, #FB7185, #E11D48) !important; color: #fff !important; --qc: #E11D48; --qd: #FB7185; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OL, html body .hi-gr.g-OL, html body .tq.q-OL, html body .gt.q-OL { background: linear-gradient(135deg, #34D399, #059669) !important; color: #fff !important; --qc: #059669; --qd: #34D399; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OB, html body .hi-gr.g-OB, html body .tq.q-OB, html body .gt.q-OB { background: linear-gradient(135deg, #A78BFA, #7C3AED) !important; color: #fff !important; --qc: #7C3AED; --qd: #A78BFA; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OS, html body .hi-gr.g-OS, html body .tq.q-OS, html body .gt.q-OS { background: linear-gradient(135deg, #38BDF8, #0369A1) !important; color: #fff !important; --qc: #0369A1; --qd: #38BDF8; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-IN, html body .hi-gr.g-IN, html body .tq.q-IN, html body .gt.q-IN { background: linear-gradient(135deg, #60A5FA, #1D4ED8) !important; color: #fff !important; --qc: #1D4ED8; --qd: #60A5FA; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OT, html body .hi-gr.g-OT, html body .tq.q-OT, html body .gt.q-OT { background: linear-gradient(135deg, #94A3B8, #475569) !important; color: #fff !important; --qc: #475569; --qd: #94A3B8; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+
+/* UC86 · button rule: a graphite button wears yellow text (yellow buttons wear graphite text); no white-on-graphite primaries */
+html body .ss-go, html body .shop-dock .ss-prev-go, html body .ss-prev-go { background: #26282B !important; color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; }
+html body .ss-go:hover, html body .ss-prev-go:hover, html body .shop-dock .ss-prev-go:hover { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+
+/* Share sheets: WhatsApp · WeChat · E-mail · Website chat, one equal 2×2 block; Website chat is graphite with yellow text */
+html body .shs-acts.quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+html body .shs-acts.quad .shs-b { min-width: 0; font-size: 14.5px; }
+html body .shs-acts.quad .shs-b.wb { background: #26282B; color: #F7C032; box-shadow: none; }
+html body .shs-acts.quad .shs-b.wb svg { stroke: #F7C032; }
