@@ -25,6 +25,8 @@ JOBS['line-or'] = { item: 'line', boxes: 'bbk-sp,huawei-sp,xiaomi-sp,svc-yellow,
 JOBS['line-all'] = { item: 'line', boxes: 'zy,gx,xiaomi-sp,huawei-sp,apple-sp,samsung-sp', box: 'samsung-sp', lcd: 'plain', label: '', aspect: '2' };
 // owner (27 Oct): every part on its own, no carton (solo-<kind>), same stage and size
 for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board']) JOBS['solo-' + it] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1' };
+// owner (CC 49): three more angles of every part on its own: <id>-back / -side / -tilt (same stage), for the product gallery
+for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board']) for (const v of ['back', 'side', 'tilt']) JOBS['solo-' + it + '-' + v] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1', view: v };
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
 for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
 // owner (28 Oct): the repair film, 48 frames of one continuous 3D repair (crack → open → swap → close → boot); no text, no Arabic twin

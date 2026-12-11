@@ -348,6 +348,8 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film')
   const sc2 = new THREE.Group(); sc2.add(cup, stem, ring); sc2.scale.setScalar(1.3); sc2.position.set(-SIDE * 1.15, 0, 0.1); sc2.rotation.y = 0.4; tools.add(sc2);
   tools.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(tools); }
 stand.rotation.set(-5 * PI / 180, -SIDE * 20 * PI / 180, 0);
+// owner (CC 49): 3-4 real angles of a product: view=back (turned round), side (edge-on 3/4) and tilt (leaning towards you, seen from above); same stage, light and camera
+{ const V = Q.get('view'); if (V === 'back') stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
 stand.updateMatrixWorld(true); { const bb = new THREE.Box3().setFromObject(stand); stand.position.y -= bb.min.y; }
 if (prod.userData.film) prod.userData.film(+(Q.get('f') || 0), stand); // after sizing and grounding: the frame never changes the scale
 // the fixed camera: same for every render

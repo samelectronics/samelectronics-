@@ -88,9 +88,10 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const sib = useMemo(() => (p ? grades(p) : []), [p]), also = useMemo(() => (p ? alsoFor(p) : []), [p]), need = useMemo(() => (p ? needWith(p, 4) : []), [p]), sim = useMemo(() => (p ? sameElsewhere(p, 5) : []), [p]);
   if (!p || !D) return null;
   const model = D.models.find((m) => m.id === p.model_id), [sl, sk] = stockLabel(p.stock_qty), fits = st.devices.find((d) => d.model_id === p.model_id);
-  // three views: in its box, the part on its own, and the other side
+  // four real angles (owner, CC 49: "3-4 images ... back, front"): in its box, the part itself from the front, from behind and turned towards you
   const SOLO: Record<string, string> = { SCR: 'scr', BAT: 'bat', FLX: 'flx', BCV: 'bcv', FRM: 'frm', CAM: 'cam', SML: 'sml' };
-  const shots = p.imgBig ? [p.imgBig, '/assets/pose/solo-' + (SOLO[p.category] || 'sml') + '-960.webp', p.imgBig.includes('-ar-') ? p.imgBig.replace('-ar-', '-') : p.imgBig.replace(/-960\.webp$/, '-ar-960.webp')].concat(hasModelPhoto(p.model_id) ? ['/assets/models/' + p.model_id + '.webp'] : []) : [];
+  const soloK = '/assets/pose/solo-' + (SOLO[p.category] || 'sml');
+  const shots = p.imgBig ? [p.imgBig, soloK + '-960.webp', soloK + '-back-960.webp', soloK + '-tilt-960.webp'].concat(hasModelPhoto(p.model_id) ? ['/assets/models/' + p.model_id + '.webp'] : []) : [];
   // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
   const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 6) as Product[];
   const avg = rv.length ? rv.reduce((a, r) => a + r.stars, 0) / rv.length : p.rating, nRev = rv.length || p.reviews;
