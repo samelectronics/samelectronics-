@@ -163,7 +163,6 @@ export const facts = {
       { family: 'Screens', stock: 2211, brands: 15, from: 70 },
       { family: 'Frames', stock: 464, brands: 15, from: 60 },
       { family: 'Flex cables', stock: 1629, brands: 15, from: 25 },
-      { family: 'Logic boards', stock: 461, brands: 15, from: 25 },
       { family: 'Batteries', stock: 1760, brands: 15, from: 35 },
       { family: 'Cameras', stock: 566, brands: 11, from: 130 },
       { family: 'Small parts', stock: 377, brands: 15, from: 25 },
