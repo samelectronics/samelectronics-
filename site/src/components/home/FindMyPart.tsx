@@ -10,6 +10,7 @@ import ModelPhoto, { hasModelPhoto } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import SEBrandLogo from '../dc/SEBrandLogo';
+import { GradeTag, MakerTag } from '@/components/shop/Tags';
 
 type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch' };
 type Product = { id: string; model_id: string; part: string; quality: string; manufacturer: string; stock_qty: number; retail_price: number };
@@ -257,13 +258,13 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
               <section>
                 <h4>{T('Quality')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.qualities : []).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}>{T(x.name)}{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.qualities : []).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}><GradeTag g={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>
                 <h4>{T('Manufacturer')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.manufacturers : []).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}>{T(x.name)}{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.manufacturers : []).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}><MakerTag m={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>

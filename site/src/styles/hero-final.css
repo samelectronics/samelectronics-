@@ -787,3 +787,21 @@ html body .shop-scope .ssc-st > div:first-child dd { color: #26282B; box-shadow:
 html body .shop-chips { margin: 0 0 12px; }
 @media (max-width: 640px) { html body .shop-scope { padding: 14px 14px 14px 16px; } html body .shop-scope .ssc-st { width: 100%; } html body .shop-scope .ssc-st > div { flex: 1 1 0; min-width: 0; padding: 8px 10px; } html body .shop-scope .ssc-st dd { font-size: 16px; } }
 html body .shop-main .shop-bar { justify-content: flex-end; }
+
+/* Batch 9 · Find My Part on a phone: a light header that matches the laptop one, and a footer whose buttons all fit */
+@media (max-width: 640px) {
+  html body .fp-head { background: #fff !important; color: #26282B !important; padding: 14px 16px 12px !important; gap: 10px !important; }
+  html body .fp-head .fp-title small, html body .fp-head .fp-title span { color: #B8860B !important; }
+  html body .fp-head .fp-title b { display: block !important; font-size: 16px; line-height: 1.2; color: #26282B !important; }
+  html body .fp-head .fp-steps { gap: 6px; }
+  html body .fp-foot { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) !important; }
+  html body .fp-foot .fp-sel { min-width: 0; }
+  html body .fp-foot .fp-act { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+  html body .fp-foot .fp-count { flex: 1 1 auto; margin: 0; }
+  html body .fp-foot .fp-act > button:last-child { flex: 1 1 100%; order: 5; justify-content: center; white-space: normal; }
+}
+
+/* Batch 9 · Find My Part spec chips wear the same grade and maker tags as the cards, filters and Compare */
+html body .fp-specs .fp-chip:has(.tq, .tmk) { background: #fff !important; padding: 6px 12px 6px 6px !important; gap: 8px; box-shadow: 0 0 0 1px #E4E6E8 !important; }
+html body .fp-specs .fp-chip:has(.tq, .tmk).on { background: #FFF3CC !important; box-shadow: 0 0 0 2px #F7C032 !important; color: #26282B !important; }
+html body .fp-specs .fp-chip:has(.tq, .tmk) .tq, html body .fp-specs .fp-chip:has(.tq, .tmk) .tmk { margin: 0; }
