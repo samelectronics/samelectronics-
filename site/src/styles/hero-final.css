@@ -843,3 +843,10 @@ html body .fp-head .fp-title small, html body .fp-head .fp-title span { color: #
   html body .pv-gal > .pv-about { order: 3; margin-top: 4px; }
 }
 @media (max-width: 900px) { html body .pv-gal > * { flex: none; } html body .pv-gal > .pv-stage { width: 100%; box-sizing: border-box; } }
+
+/* device-type choices wear one real model each (Find My Part, Add a device) */
+html body .dp-kinds .dp-kph{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;margin-inline-end:6px;flex:none}
+html body .dp-kinds .dp-kph img{max-height:30px;width:auto;object-fit:contain}
+html body .dp-kinds button{align-items:center}
+html body .fp-dev .fp-dev-ic{display:flex;align-items:flex-end;justify-content:center;height:92px}
+html body .fp-dev .fp-dev-ic img{max-height:92px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
