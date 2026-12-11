@@ -692,3 +692,16 @@ html body .shs-acts.quad { display: grid; grid-template-columns: repeat(2, minma
 html body .shs-acts.quad .shs-b { min-width: 0; font-size: 14.5px; }
 html body .shs-acts.quad .shs-b.wb { background: #26282B; color: #F7C032; box-shadow: none; }
 html body .shs-acts.quad .shs-b.wb svg { stroke: #F7C032; }
+
+/* A34 · the related-part rows still scroll and snap, but they no longer show a scrollbar of their own */
+html body .pv-row { scrollbar-width: none; } html body .pv-row::-webkit-scrollbar { display: none; }
+
+/* UC82 · My devices is as big as the search: same width, same 64px height and radius, label on the left, the phones in the middle, Add on the right */
+html body .shop-hd .shop-devs { display: flex !important; flex-wrap: nowrap; align-items: center; gap: 12px !important; width: 100%; min-height: 64px; margin-top: 12px; padding: 0 12px 0 22px; border-radius: 18px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.45); }
+html body .shop-hd .shop-devs .sd-lab { font-size: 12px; margin-inline-end: 8px; white-space: nowrap; }
+html body .shop-hd .shop-devs .dp-btn { margin-inline-start: auto; height: 44px; padding: 0 20px; border-radius: 12px; border: 0 !important; background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; font-weight: 700; }
+html body .shop-hd .shop-devs .sp-chip { height: 40px; }
+@media (max-width: 760px) { html body .shop-hd .shop-devs { flex-wrap: wrap; padding: 10px 12px; min-height: 64px; } html body .shop-hd .shop-devs .dp-btn { margin-inline-start: 0; flex: 1 1 100%; justify-content: center; } }
+html body .shop-hd .shop-devs { box-sizing: border-box; max-width: 100%; }
+html body .shop-hd .shop-devs .dp { margin-inline-start: auto; }
+html body .shop-hd .shop-devs .dp .dp-btn { margin-inline-start: 0; }
