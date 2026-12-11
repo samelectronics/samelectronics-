@@ -705,3 +705,68 @@ html body .shop-hd .shop-devs .sp-chip { height: 40px; }
 html body .shop-hd .shop-devs { box-sizing: border-box; max-width: 100%; }
 html body .shop-hd .shop-devs .dp { margin-inline-start: auto; }
 html body .shop-hd .shop-devs .dp .dp-btn { margin-inline-start: 0; }
+
+/* ===== Button rule, corrected (UC p.19 + p.23): no graphite buttons at all (graphite + yellow/grey text "looks cheap").
+   Primary = yellow with graphite text. Secondary = white with graphite text and a graphite outline. Selected = soft yellow. ===== */
+html body .ss-go, html body .shop-dock .ss-go { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: 0 8px 16px -10px rgba(247,192,50,.9) !important; }
+html body .ss-go svg, html body .ss-go svg * { stroke: #26282B !important; }
+html body .ss-go:hover { background: linear-gradient(180deg, #FFE08A, #F7C032) !important; }
+html body .ss-prev-go, html body .shop-dock .ss-prev-go { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .ss-prev-go:hover, html body .shop-dock .ss-prev-go:hover { background: #FFE08A !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .sp-btn.dark, html body .pv-ordnow, html body .shs-b.wb, html body .shs-acts.quad .shs-b.wb { background: #fff !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: inset 0 0 0 2px #26282B !important; }
+html body .sp-btn.dark:hover, html body .pv-ordnow:hover, html body .shs-b.wb:hover { background: #FFF3CC !important; }
+html body .shs-acts.quad .shs-b.wb svg, html body .shs-b.wb svg { stroke: #26282B; }
+html body .shs-b.ml, html body .shs-b.lead { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .shs-b.ml svg, html body .shs-b.lead svg { stroke: #26282B; }
+html body .shop-vw button.on, html body .cn-seg button.on { background: #F7C032 !important; color: #26282B !important; box-shadow: none !important; }
+html body .shop-vw button.on svg, html body .shop-vw button.on svg * { stroke: #26282B !important; fill: none; } html body .shop-vw button.on svg rect { fill: #26282B; stroke: none !important; }
+html body .dt.on { background: #FFF3CC !important; box-shadow: inset 0 0 0 2px #F7C032 !important; }
+html body .dt.on, html body .dt.on b, html body .dt.on small { color: #26282B !important; }
+html body .dt.on span { background: #F7C032 !important; color: #26282B !important; }
+
+/* My devices is clearly secondary to Search: same left edge, a narrower 48px strip, no yellow ring, a white Add button; Search stays the only yellow-framed thing here */
+html body .shop-hd .shop-devs { min-height: 48px !important; width: min(100%, 560px) !important; margin-top: 10px !important; padding: 0 8px 0 16px !important; border-radius: 14px !important; background: rgba(255,255,255,.05) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16) !important; }
+html body .shop-hd .shop-devs .sd-lab { font-size: 11px !important; color: #C9CBCE !important; }
+html body .shop-hd .shop-devs .dp .dp-btn, html body .shop-hd .shop-devs .dp-btn { height: 34px !important; padding: 0 14px !important; border-radius: 10px !important; background: #fff !important; color: #26282B !important; font: 600 13px Inter, sans-serif !important; box-shadow: none !important; }
+html body .shop-hd .shop-devs .dp-btn:hover { background: #FFF3CC !important; }
+@media (max-width: 760px) { html body .shop-hd .shop-devs { width: 100% !important; } html body .shop-hd .shop-devs .dp-btn { width: 100%; } }
+
+/* UC19 · Sort is quiet: a hairline, not a yellow frame; the menu is a soft white card; the chosen row is a light grey, not a yellow block */
+html body .shop-bar .shop-sort.sm-wrap, html body .shop-bar .shop-sort.sm-wrap.open { box-shadow: inset 0 0 0 1px rgba(38,40,43,.14) !important; }
+html body .shop-bar .shop-sort:hover { box-shadow: inset 0 0 0 1px rgba(38,40,43,.3) !important; }
+html body .sm-btn svg { color: #8A8E94; }
+html body .sm-sheet { box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 22px 44px -20px rgba(38,40,43,.35) !important; }
+html body .sm-opt.on, html body .sm-opt.hi { background: #F4F5F6 !important; color: #26282B !important; }
+html body .sm-opt.on { font-weight: 600; } html body .sm-opt.on svg, html body .sm-opt.on svg * { stroke: #26282B !important; color: #26282B !important; }
+
+/* ===== A34 · ONE scrollbar for the whole site: rounded, graphite thumb on a soft track, yellow on hover (UC p.19: "so sharp in terms of edges").
+   The standard scrollbar-width/color properties made Chrome ignore our rounded ::-webkit-scrollbar, and each list picked its own colour. ===== */
+@supports not (-moz-appearance: none) {
+  html, html *, html *::before, html *::after { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+  html body #deals .dl-tabs, html body #deals .dl-track, html body .ak-topics, html body .dp-modal .dp-brands, html body .fp-cats, html body .lb-tabs, html body .pv-tabs, html body .rcv-list, html body .se-r2, html body .sp-crumb, html body .pv-row, html.se-embed, html.se-scroll-locked { scrollbar-width: none !important; }
+}
+html body *::-webkit-scrollbar { width: 11px; height: 11px; }
+html body *::-webkit-scrollbar-track { background: rgba(38,40,43,.07) !important; border-radius: 11px; }
+html body *::-webkit-scrollbar-thumb { background: #3D3E3F !important; border: 2.5px solid transparent !important; border-radius: 11px !important; background-clip: padding-box !important; box-shadow: none; }
+html body *::-webkit-scrollbar-thumb:hover { background: #F7C032 !important; background-clip: padding-box !important; box-shadow: none; }
+html body *::-webkit-scrollbar-corner { background: transparent; }
+html body .pv-tabs::-webkit-scrollbar, html body .pv-row::-webkit-scrollbar, html body .rcv-list::-webkit-scrollbar { display: none; }
+
+/* the open product owns the scroll: the page behind is locked, so only the product's own bar shows (UC p.19, A34) */
+html:has(.pv-veil), body:has(.pv-veil) { overflow: hidden !important; }
+
+/* ===== Customize everything, redesigned (CC p.38 / UC p.19: "a graphite top that is not matching … the yellow results circle and the x look cheap") =====
+   A light header like the rest of the shop, the title and what is set on the left, a quiet result count, a plain round close. */
+html body .cz .cz-top { background: #fff !important; border-bottom: 1px solid #ECEDEF !important; padding: 20px 26px !important; }
+html body .cz .cz-top::after { display: none !important; }
+html body .cz .cz-top b, html body .cz .cz-tt b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .cz .cz-top small { color: #6B6E73 !important; }
+html body .cz .cz-live { background: #F4F5F6 !important; color: #5D6166 !important; -webkit-text-fill-color: #5D6166 !important; box-shadow: none !important; border-radius: 10px !important; padding: 7px 12px !important; font: 500 13px Inter, sans-serif !important; }
+html body .cz .cz-live b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; font: 700 14px Inter, sans-serif !important; }
+html body .cz .cz-live i { width: 7px; height: 7px; box-shadow: none; animation: none; }
+html body .cz .cz-top button[aria-label] { background: #F4F5F6 !important; color: #26282B !important; width: 36px; height: 36px; border-radius: 50%; box-shadow: none !important; }
+html body .cz .cz-top button[aria-label]:hover { background: #FFF3CC !important; }
+
+/* Batch 7 · hover: the product-view tool buttons change colour only, no stacked lift (no twitch) */
+html body .pv-tools button:not(#a):not(#b):hover, html body .pv-tools button:not(#a):not(#b):active { translate: 0 0; transform: none !important; filter: none !important; }
+html body .pv-tools button { transition: color .18s ease, background-color .18s ease !important; }
