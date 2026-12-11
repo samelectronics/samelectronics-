@@ -16,7 +16,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (
 global.window = {}; require(path.join(ROOT, 'public/se-shots.js'));
 const JOBS = {};
 for (const [id, s] of Object.entries(window.SE_SHOTS.shots)) JOBS[id] = { item: 'scr', box: s.box, lcd: s.lcd, label: s.label || '' };
-for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board']) JOBS['part-' + it] = { item: it, box: 'white', lcd: 'plain', label: '' };
+for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) JOBS['part-' + it] = { item: it, box: 'white', lcd: 'plain', label: '' };
 JOBS['rep-crack'] = { item: 'crack', box: 'white', lcd: 'plain', label: '' };
 JOBS['rep-fixed'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '' };
 JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '' };
@@ -24,9 +24,9 @@ JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '' };
 JOBS['line-or'] = { item: 'line', boxes: 'bbk-sp,huawei-sp,xiaomi-sp,svc-yellow,apple-sp,samsung-sp', box: 'samsung-sp', lcd: 'plain', label: '', aspect: '2' }; // every Original (Service Pack) box we carry
 JOBS['line-all'] = { item: 'line', boxes: 'zy,gx,xiaomi-sp,huawei-sp,apple-sp,samsung-sp', box: 'samsung-sp', lcd: 'plain', label: '', aspect: '2' };
 // owner (27 Oct): every part on its own, no carton (solo-<kind>), same stage and size
-for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board']) JOBS['solo-' + it] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1' };
+for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) JOBS['solo-' + it] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1' };
 // owner (CC 49): three more angles of every part on its own: <id>-back / -side / -tilt (same stage), for the product gallery
-for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board']) for (const v of ['back', 'side', 'tilt']) JOBS['solo-' + it + '-' + v] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1', view: v };
+for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) for (const v of ['back', 'side', 'tilt']) JOBS['solo-' + it + '-' + v] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1', view: v };
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
 for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
 // owner (28 Oct): the repair film, 48 frames of one continuous 3D repair (crack → open → swap → close → boot); no text, no Arabic twin

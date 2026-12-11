@@ -31,3 +31,7 @@ export function matchSubParts(q: string) {
     .filter((x) => { const nm = norm(x.name + ' ' + x.family); return t.every((w) => nm.includes(w) || (w.length > 3 && nm.includes(w.replace(/s$/, '')))); });
 }
 export const requestPart = (d: { part: string; model?: string; q?: string }) => window.dispatchEvent(new CustomEvent('se:request-part', { detail: d }));
+
+// which rendered part stands for each sub-part (solo-<kind> in /assets/pose): the family's representative art, with their own for glass, pen and screws
+const ART: Record<string, string> = { p01: 'scr', p02: 'scr', p28: 'scr', p27: 'glass', p30: 'glass', p03: 'bat', p04: 'bcv', p05: 'bcv', p06: 'bcv', p07: 'flx', p08: 'flx', p09: 'flx', p10: 'cam', p11: 'cam', p12: 'cam', p13: 'cam', p14: 'cam', p15: 'aud', p16: 'aud', p17: 'aud', p18: 'aud', p21: 'aud', p19: 'sml', p20: 'sml', p22: 'sml', p23: 'flx', p24: 'flx', p25: 'flx', p26: 'pen', p29: 'screws' };
+export const partArt = (id: string, w: 240 | 480 = 240) => '/assets/pose/solo-' + (ART[id] || 'sml') + '-' + w + '.webp';

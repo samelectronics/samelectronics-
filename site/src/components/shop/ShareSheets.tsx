@@ -171,6 +171,9 @@ export function ReportHost() {
 
 /* A part we do not list yet (every sub-part of the owner's families is findable; those without stock are "On request"):
    the customer asks for it in a few words and sends it through the same channels as Report. */
+import { PARTS } from '@/content/catalog';
+import { partArt } from '@/lib/subparts';
+const partIdOf = (name: string) => PARTS.find((x) => x.name === name.split(', ')[0])?.id || '';
 export function RequestPartHost() {
   const [d, setD] = useState<{ part: string; model?: string; q?: string } | null>(null), [dev, setDev] = useState(''), [qty, setQty] = useState(1), [own, setOwn] = useState('');
   useEffect(() => { const on = (e: Event) => { const x = (e as CustomEvent).detail as { part: string; model?: string; q?: string }; setDev(x.model || ''); setQty(1); setOwn(''); setD(x); }; window.addEventListener('se:request-part', on); return () => window.removeEventListener('se:request-part', on); }, []);
@@ -180,7 +183,7 @@ export function RequestPartHost() {
   const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
   return (
     <Sheet title={T('Ask for this part')} sub={T('We do not list it yet. Tell us the device and we will confirm stock and price.')} onClose={close}>
-      <div className="shs-card"><span><b>{T(d.part)}</b><small>{T('On request')}</small></span></div>
+      <div className="shs-card">{partIdOf(d.part) ? <img className="shs-art" src={partArt(partIdOf(d.part))} alt="" /> : null}<span><b>{T(d.part)}</b><small>{T('On request')}</small></span></div>
       <label className="shs-l" htmlFor="shs-rq-dev">{T('Which device is it for?')}</label>
       <input id="shs-rq-dev" className="shs-in" maxLength={80} value={dev} onChange={(e) => setDev(e.target.value)} placeholder={T('e.g. iPhone 13 Pro or Galaxy A54')} />
       <label className="shs-l">{T('How many?')}</label>

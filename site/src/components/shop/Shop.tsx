@@ -20,7 +20,7 @@ import SortMenu from './SortMenu';
 import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 import DeviceArt from './DeviceArt';
 import { ReportHost } from './ShareSheets';
-import { SUB_FAMILIES, partName, partStock, requestPart, matchSubParts } from '@/lib/subparts';
+import { SUB_FAMILIES, partName, partStock, requestPart, matchSubParts, partArt } from '@/lib/subparts';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
 /* in-grid ad cap per result list. 0 = no cap (today's behaviour). The owner has yet to choose 3 or 5: set NEXT_PUBLIC_SHOP_AD_CAP */
@@ -256,8 +256,8 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             <div className="shop-subs" role="group" aria-label={T(fm.name)}>
               <span className="ss-lab">{T(fm.name)}</span>
               {sf.parts.map((id) => { const n = sst[id] || 0, on = f.parts.includes(id);
-                return n ? <button key={id} type="button" className={'ss-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => set({ parts: on ? f.parts.filter((x) => x !== id) : [...f.parts, id] })}>{T(partName(id))}<em>{n}</em></button>
-                  : <button key={id} type="button" className="ss-chip req" onClick={() => requestPart({ part: partName(id) })}>{T(partName(id))}<em>{T('On request')}</em></button>; })}
+                return n ? <button key={id} type="button" className={'ss-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => set({ parts: on ? f.parts.filter((x) => x !== id) : [...f.parts, id] })}><img src={partArt(id)} alt="" loading="lazy" />{T(partName(id))}<em>{n}</em></button>
+                  : <button key={id} type="button" className="ss-chip req" onClick={() => requestPart({ part: partName(id) })}><img src={partArt(id)} alt="" loading="lazy" />{T(partName(id))}<em>{T('On request')}</em></button>; })}
               {sf.soon ? <small className="ss-soon">{T(sf.soon)}</small> : null}
             </div>
           ); })()}
