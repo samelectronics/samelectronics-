@@ -21,6 +21,8 @@ import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 import { ReportHost } from './ShareSheets';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
+/* in-grid ad cap per result list. 0 = no cap (today's behaviour). The owner has yet to choose 3 or 5: set NEXT_PUBLIC_SHOP_AD_CAP */
+const AD_CAP = Math.max(0, parseInt(process.env.NEXT_PUBLIC_SHOP_AD_CAP || '0', 10) || 0);
 import { isEmbed } from '@/lib/embed';
 import CompareView from './CompareView';
 import LogoMark from '@/components/site/LogoMark';
@@ -185,7 +187,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   return (
     <div className={'shop' + (mode === 'deals' ? ' is-deals' : '')}>
       {/* header: the hero's language — graphite, live circuits, the search, Samsoom ready to help */}
-      <section className="shop-hd shop-cine" data-tone="dark" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--gx', (e.clientX - r.left) + 'px'); e.currentTarget.style.setProperty('--gy', (e.clientY - r.top) + 'px'); e.currentTarget.classList.add('glow-on'); }} onPointerLeave={(e) => e.currentTarget.classList.remove('glow-on')}>
+      <section className="shop-hd shop-cine" data-tone="dark">
         <div className="cine-bg" aria-hidden="true"><i className="cine-wall" /><i className="shd-glow" /><i className="cine-beam" /><span className="cine-bokeh">{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} />)}</span><i className="cine-floor" /><i className="cine-grain" /><HeroBack word={mode === 'deals' ? 'DEALS' : 'PARTS'} /></div>
         <span className="shd-mq" aria-hidden="true" data-no-i18n="">{[0, 1].map((r) => <span key={r} className={'shd-row r' + r}>{[0, 1].map((x) => <span key={x}>{(r ? [...MQ].reverse() : MQ).map((w) => <b key={w}>{T(w)}<i /></b>)}</span>)}</span>)}</span>
         <div className="sp-wrap">
@@ -298,7 +300,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                   const row = view.list ? 1 : Math.max(1, +view.cols || 4), first = row * 2, every = row * 3, n = k + 1;
                   const mid = n === first ? 1 : n > first && (n - first) % every === 0 ? 1 + (n - first) / every : 0;
                   const slot = mid && n < shown.length ? mid : n === shown.length && shown.length >= 3 && shown.length < first + every ? (mid || Math.floor(Math.max(0, n - first) / every) + 1) + (n >= first ? 1 : 0) : 0;
-                  return <React.Fragment key={p.id}><ProductCard p={p} st={st} trade={trade} open={open} list={view.list} fits={myModels.get(p.model_id)} tour={k === 0} />{slot && !emb ? <InlineAd slot={slot} lastCat={f.cats[0]} /> : null}</React.Fragment>;
+                  return <React.Fragment key={p.id}><ProductCard p={p} st={st} trade={trade} open={open} list={view.list} fits={myModels.get(p.model_id)} tour={k === 0} />{slot && !emb && (!AD_CAP || slot <= AD_CAP) ? <InlineAd slot={slot} lastCat={f.cats[0]} /> : null}</React.Fragment>;
                 })}
               </div>
             ) : (

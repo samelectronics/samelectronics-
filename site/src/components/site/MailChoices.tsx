@@ -5,6 +5,8 @@ import { createPortal } from 'react-dom';
 import { T } from '@/components/site/ui';
 
 type Draft = { subject: string; body: string; to?: string };
+// the message is written with WhatsApp markup (*bold*): an e-mail shows it as plain text, so the asterisks go
+const plain = (b: string) => b.replace(/\*([^*\n]+)\*/g, '$1').replace(/\*{2,}/g, '').replace(/[ \t]+\n/g, '\n');
 type Mail = { id: string; name: string; logo: string; endpoint: string; subjectParam?: string };
 
 const MAILS: Mail[] = [
@@ -29,7 +31,7 @@ function draftLink(mail: Mail, draft: Draft) {
 const providerLogo = (name: string) => <img className="mc-provider-logo" src={'/assets/mail/' + name + '.webp'} alt="" />;
 const arrow = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>;
 
-export function MailChoices({ subject, body, to, onDone, triggerClassName }: Draft & { onDone?: () => void; triggerClassName?: string }) {
+export function MailChoices({ subject, body, to, onDone, triggerClassName, label }: Draft & { onDone?: () => void; triggerClassName?: string; label?: string }) {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [other, setOther] = useState(false);
   const [pick, setPick] = useState<Mail | null>(null);
@@ -70,9 +72,9 @@ export function MailChoices({ subject, body, to, onDone, triggerClassName }: Dra
 
   return (
     <>
-      <button ref={trigger} type="button" className={triggerClassName || 'mc-btn'} onClick={() => setDraft({ subject, body, to })} aria-haspopup="dialog">
+      <button ref={trigger} type="button" className={triggerClassName || 'mc-btn'} onClick={() => setDraft({ subject, body: plain(body), to })} aria-haspopup="dialog">
         <i className="ct-ic mail" aria-hidden="true" />
-        <b>{T(triggerClassName ? 'Choose your e-mail' : 'E-mail')}</b>
+        <b>{T(label || (triggerClassName ? 'Choose your e-mail' : 'E-mail'))}</b>
       </button>
       {draft ? createPortal(
         <div className="mc-veil" role="dialog" aria-modal="true" aria-label={T('Choose your e-mail')} onClick={(event) => { if (event.target === event.currentTarget) close(); }}>

@@ -31,9 +31,9 @@ export default function ContextAd({ ctx, onGo }: { ctx: Ctx; onGo: () => void })
   const ends = ctx.kind === 'deals' ? Math.min(...it.map((p) => p.dealEnds || Infinity)) : Infinity;
   const top = ctx.kind === 'deals' ? Math.max(0, ...it.map((p) => p.deal || 0)) : 0;
   const M: Record<Ctx['kind'], { k: string; a: string; b: string; word: string; ac: string; cta: string }> = {
-    deals: { k: 'OFFERS · ENDING SOON', a: 'Deals that', b: 'end soon.', word: 'DEALS', ac: '#FF5A5F', cta: 'Shop every deal' },
-    new: { k: 'NEW ARRIVALS · THIS WEEK', a: 'Fresh stock.', b: 'Just landed.', word: 'NEW', ac: '#38BDF8', cta: 'See what is new' },
-    limited: { k: 'LIMITED STOCK', a: 'Last pieces.', b: 'Gone soon.', word: 'LAST', ac: '#F59E0B', cta: 'Grab them now' },
+    deals: { k: 'OFFERS · ENDING SOON', a: 'Deals that', b: 'end soon.', word: 'DEALS', ac: '#F7C032', cta: 'Shop every deal' },
+    new: { k: 'NEW ARRIVALS · THIS WEEK', a: 'Fresh stock.', b: 'Just landed.', word: 'NEW', ac: '#F7C032', cta: 'See what is new' },
+    limited: { k: 'LIMITED STOCK', a: 'Last pieces.', b: 'Gone soon.', word: 'LAST', ac: '#F7C032', cta: 'Grab them now' },
     cat: { k: (cat?.name || '').toUpperCase() + ' · ' + T('EVERY GRADE'), a: 'Every ' + (cat?.one || 'part').toLowerCase() + '.', b: 'Every grade.', word: (cat?.name || 'PARTS').toUpperCase(), ac: '#F7C032', cta: 'Show them all' },
     brand: { k: (brand?.name || '').toUpperCase() + ' · ' + T('PARTS'), a: 'Every ' + (brand?.name || '') + '.', b: 'Every part.', word: (brand?.name || 'BRAND').toUpperCase(), ac: brand ? brandInk(brand.id) : '#F7C032', cta: 'Show them all' },
   };

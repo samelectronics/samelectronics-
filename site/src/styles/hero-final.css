@@ -627,3 +627,38 @@ html body .deals-tabs .dt b { padding-inline-end: 46px; white-space: normal; ove
 @media (max-width: 1239px) { html body .sx-hero { padding-top: 28px !important; } }
 @media (min-width: 700px) and (max-width: 1239px) { html body .sx-pgrid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; gap: 32px !important; align-items: start; } }
 @media (max-width: 699px) { html body .sx-pimg { aspect-ratio: 5 / 4; } html body .sx-pimg img { width: 70%; } }
+
+/* ── Shop pass: the trail is plain text now (owner, UC p.10: the boxed rail is "cheap and taking too much space"). A small chevron + Home is the way back,
+   the page you are on is the strongest word. No box, no fill, no LED dot. ── */
+html body .sp-crumb, html body .sp-crumb.dark {
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; gap: 8px !important;
+  font: 500 13px/1.2 Inter, system-ui, sans-serif !important; letter-spacing: .01em !important; text-transform: none !important; color: #6B6E73;
+}
+html body .sp-cine .sp-crumb, html body .shop-hd .sp-crumb, html body .sx-hero .sp-crumb, html body .sp-crumb.dark { color: rgba(255,255,255,.62); }
+html body .sp-crumb a, html body .sp-crumb.dark a { color: inherit !important; background: none !important; box-shadow: none !important; padding: 6px 4px !important; margin: -6px 0 -6px -4px !important; border-radius: 6px !important; gap: 6px !important; font-weight: 500; transform: none !important; }
+html body .sp-crumb a:first-child::before { width: 6px; height: 6px; border-width: 1.6px 0 0 1.6px; }
+html body .sp-crumb a:hover, html body .sp-crumb a:focus-visible { color: #F7C032 !important; background: none !important; transform: none !important; box-shadow: none !important; }
+html body .sp-crumb i { width: 1px !important; height: 11px !important; opacity: .35; transform: rotate(18deg) !important; }
+html body .sp-crumb > span:last-child, html body .sp-crumb:not(.dark) > span:last-child { color: #26282B; font-weight: 700; gap: 0; }
+html body .sp-cine .sp-crumb > span:last-child, html body .shop-hd .sp-crumb > span:last-child, html body .sx-hero .sp-crumb > span:last-child, html body .sp-crumb.dark > span:last-child { color: #fff; }
+html body .sp-crumb > span:last-child::before { display: none !important; }
+html body .shop-hd .sp-crumb { margin-bottom: 14px; }
+
+/* Shop pass: no cursor glow, no drifting spotlight in the Shop header (owner: "a serious place for focus, not fun") */
+html body .shop-cine .shd-glow, html body .shop-hd .shd-glow { display: none !important; }
+
+/* Shop pass: the website-chat sheet says plainly when a message did not go */
+html body .cx2-fail { display: block; margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: #FBE9E7; color: #8A1F11; font: 600 12.5px/1.35 Inter, sans-serif; }
+html body .cx2-b.web[disabled] { opacity: .7; cursor: progress; }
+
+/* Shop pass: WhatsApp, WeChat and E-mail in the Share sheet are one row of three equal buttons (owner UC p.1: "same style … no difference") */
+html body .shs-acts.tri { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html body .shs-b.em { color: #26282B; background: linear-gradient(180deg, #FFD566, #F7C032); box-shadow: 0 10px 20px -12px rgba(247,192,50,.8); }
+html body .shs-b.em .ct-ic { filter: none; }
+html body .shs-b.wa, html body .shs-b.wc { background: linear-gradient(180deg, #25D366, #128C4A); }
+html body .shs-acts.tri .shs-b { padding: 0 10px; font-size: 14.5px; min-width: 0; }
+
+/* Shop dock: the results panel hangs below the search bar, so the bar's reveal clip must not cut it off */
+html body .shop-dock.on .ss, html body .shop-dock.on .ss.open, html body .shop-dock.on .ss.open.sm { clip-path: inset(-30px -30px -700px -30px round 18px) !important; }
+html body .shop-dock.shop-dock.on { clip-path: inset(-30px -30px -700px -30px round 16px) !important; }

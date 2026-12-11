@@ -12,7 +12,7 @@ import { siteRaw as _sr } from '@/lib/catalog';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { openContact } from '@/components/site/WeChatSheet';
-import { type Product, aed, alsoFor, byId, data, grades, similar, waLink, waCard, fmt, VAT } from '@/lib/catalog';
+import { type Product, aed, alsoFor, byId, data, grades, needWith, sameElsewhere, waLink, waCard, fmt, VAT } from '@/lib/catalog';
 import { store, useStore } from '@/lib/store';
 import CurrencyNote from './CurrencyNote';
 import { backend, type Review, type User } from '@/lib/backend';
@@ -85,7 +85,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   useEffect(() => { if (!p) return; store.view(p.id); setQty(1); setShot(0); setTab('Description'); setMsg(''); setKit([]); (sheet.current?.closest('.pv-veil') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); /* R16 (owner: opening a related product must take you up to it) */ backend.reviews(p.id).then(setRv); backend.myOrders().then((os) => setCanRate(os.some((o) => ['Confirmed', 'Ready', 'Collected / Shipped', 'Closed'].includes(o.status) && o.lines.some((l) => l.id === p.id)))).catch(() => setCanRate(false)); }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!p) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [p, onClose]);
   const D = data();
-  const sib = useMemo(() => (p ? grades(p) : []), [p]), also = useMemo(() => (p ? alsoFor(p) : []), [p]), sim = useMemo(() => (p ? similar(p, 8) : []), [p]);
+  const sib = useMemo(() => (p ? grades(p) : []), [p]), also = useMemo(() => (p ? alsoFor(p) : []), [p]), need = useMemo(() => (p ? needWith(p, 4) : []), [p]), sim = useMemo(() => (p ? sameElsewhere(p, 5) : []), [p]);
   if (!p || !D) return null;
   const model = D.models.find((m) => m.id === p.model_id), [sl, sk] = stockLabel(p.stock_qty), fits = st.devices.find((d) => d.model_id === p.model_id);
   // three views: in its box, the part on its own, and the other side
@@ -260,8 +260,10 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
           </section>
         ) : null}
 
-        <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{T('Similar parts')}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('You may also need')}</h3></div></div>
-          <div className="pv-row">{sim.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section>
+        {need.length ? <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{p.modelName}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('You may also need')}</h3></div></div>
+          <div className="pv-row">{need.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section> : null}
+        {sim.length ? <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{p.part_name}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('Similar parts')}</h3></div></div>
+          <div className="pv-row">{sim.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section> : null}
         {viewed.length ? <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{T('Recently viewed')}</span></div></div><div className="pv-row">{viewed.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section> : null}
         <p className="pv-foot sp-sample">{fmt(p.stock_qty)} {T('units (estimate)')}</p>
       </div>

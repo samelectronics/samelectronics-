@@ -187,6 +187,27 @@ export function facets(f: Filters) {
 }
 export const priceRange = () => { const l = products(); return l.length ? [Math.min(...l.map((p) => p.price)), Math.max(...l.map((p) => p.price))] : [0, 1000]; };
 export const similar = (p: Product, n = 8) => products().filter((x) => x.id !== p.id && (x.model_id === p.model_id || (x.category === p.category && x.brand === p.brand))).sort((a, b) => +(b.model_id === p.model_id) - +(a.model_id === p.model_id) || a.price - b.price).slice(0, n);
+/** what a repair usually needs next, by the part being viewed (category ids: SCR screen, BAT battery, BCV back cover, FLX flex, CAM camera, FRM frame, SML small parts) */
+const NEXT: Record<string, string[]> = { SCR: ['FRM', 'BAT', 'CAM', 'BCV'], BAT: ['BCV', 'FLX', 'SML', 'SCR'], BCV: ['CAM', 'FRM', 'BAT', 'SML'], FLX: ['BAT', 'SML', 'SCR', 'BCV'], CAM: ['SCR', 'FLX', 'BCV', 'FRM'], FRM: ['SCR', 'BCV', 'BAT', 'SML'], SML: ['SCR', 'BAT', 'BCV', 'FLX'] };
+/** "You may also need": one part per other family for the same model, in the order a repair needs them, in the same grade tier where we have it, in stock first */
+export const needWith = (p: Product, n = 4): Product[] => {
+  const all = products().filter((x) => x.model_id === p.model_id && x.category !== p.category && x.visible !== false);
+  const order = [...(NEXT[p.category] || []), ...[...new Set(all.map((x) => x.category))].filter((c) => !(NEXT[p.category] || []).includes(c))];
+  const out: Product[] = [];
+  for (const c of order) {
+    const pool = all.filter((x) => x.category === c); if (!pool.length) continue;
+    const pick = [...pool].sort((a, b) => +(b.stock_qty > 0) - +(a.stock_qty > 0) || +(b.grade === p.grade) - +(a.grade === p.grade) || +(b.manufacturer === p.manufacturer) - +(a.manufacturer === p.manufacturer) || a.price - b.price)[0];
+    out.push(pick); if (out.length >= n) break;
+  }
+  return out;
+};
+/** "Similar parts": the same part and grade for other models of the same brand (never the part itself, never the same model) */
+export const sameElsewhere = (p: Product, n = 6): Product[] => {
+  const pool = products().filter((x) => x.id !== p.id && x.model_id !== p.model_id && x.category === p.category && x.brand === p.brand && x.visible !== false);
+  const seen = new Set<string>();
+  return pool.sort((a, b) => +(b.grade === p.grade) - +(a.grade === p.grade) || +(b.stock_qty > 0) - +(a.stock_qty > 0) || a.price - b.price)
+    .filter((x) => (seen.has(x.model_id) ? false : (seen.add(x.model_id), true))).slice(0, n);
+};
 export const alsoFor = (p: Product) => products().filter((x) => x.model_id === p.model_id && x.category !== p.category);
 export const grades = (p: Product) => products().filter((x) => x.model_id === p.model_id && x.category === p.category);
 export const waLink = (text: string) => 'https://wa.me/' + (data()?.contact.wa || '971503420015') + '?text=' + encodeURIComponent(text);

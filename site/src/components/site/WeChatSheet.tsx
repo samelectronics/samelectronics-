@@ -47,10 +47,11 @@ function flashScroll(e: React.UIEvent<HTMLElement>) {
 }
 
 export default function WeChatSheet() {
+  const [sending, setSending] = useState(false), [fail, setFail] = useState(false);
   const [open, setOpen] = useState(false), [mode, setMode] = useState<Mode>('wa'), [msg, setMsg] = useState(DEF_MSG), [copied, setCopied] = useState(false), [note, setNote] = useState(''), [mcopied, setMcopied] = useState(false), [mid, setMid] = useState(''), [sent, setSent] = useState(false);
   const dismiss = () => { setOpen(false); play('close'); };
   useEffect(() => {
-    const show = (m: Mode, text?: string) => { setSent(false); setCopied(false); setNote(''); setMcopied(false); setMid(messageId()); setMode(m); setMsg(text || DEF_MSG); setOpen(true); play('open'); };
+    const show = (m: Mode, text?: string) => { setSent(false); setFail(false); setCopied(false); setNote(''); setMcopied(false); setMid(messageId()); setMode(m); setMsg(text || DEF_MSG); setOpen(true); play('open'); };
     const onC = (e: Event) => { const d = (e as CustomEvent).detail || {}; show((['wa', 'wc', 'mail', 'web'].includes(d.mode) ? d.mode : 'wa') as Mode, d.text); };
     const onWc = () => show('wc');
     // any WhatsApp link on the site opens the sheet first (the sheet's own "Open WhatsApp" goes straight through)
@@ -73,7 +74,16 @@ export default function WeChatSheet() {
   const has = /\*Message ID:\*|\*SYSTEM DETAILS\*/.test(full0), lock = has ? '' : sysBlock(CH[mode], mid);
   const full = lock ? full0 + '\n\n' + lock : full0;
   const waUrl = 'https://wa.me/' + WHATSAPP.raw + '?text=' + encodeURIComponent(full);
-  const sendWeb = () => { backend.me().then((u) => backend.send({ name: u?.name || 'Website visitor', email: u?.email || undefined, topic: 'Website · ' + location.pathname, text: full })).catch(() => { /* offline */ }).finally(() => { setSent(true); play('success'); }); };
+  // only a message the backend accepted counts as sent; a failure says so and offers a retry (never a false "Sent")
+  const sendWeb = () => {
+    if (sending) return;
+    setSending(true); setFail(false);
+    const topic = (/^\*Report a problem\*/.test(full) ? 'Report' : 'Website') + ' · ' + location.pathname;
+    backend.me().then((u) => backend.send({ name: u?.name || 'Website visitor', email: u?.email || undefined, topic, text: full }))
+      .then((r) => { if (r && r.ok) { setSent(true); play('success'); } else { setFail(true); play('error'); } })
+      .catch(() => { setFail(true); play('error'); })
+      .finally(() => setSending(false));
+  };
   const copyMsg = async () => { try { await navigator.clipboard.writeText(full); setMcopied(true); } catch { /* leave the original action available */ } };
   const fmt = (x: string) => x.split('\n').map((ln, i) => ln.trim() ? <span key={i} className="ct-pl">{ln.split(/(\*[^*]+\*)/g).map((p2, j) => p2.length > 2 && p2.startsWith('*') && p2.endsWith('*') ? <b key={j}>{p2.slice(1, -1)}</b> : p2.length > 2 && /^_[^_]+_$/.test(p2.trim()) ? <i key={j}>{p2.trim().slice(1, -1)}</i> : p2)}</span> : <span key={i} className="ct-pg" />);
   // Nov (doc 4): one phone-friendly code on EVERY channel. WhatsApp and e-mail open with the customer's words and the short reference already in the
@@ -118,7 +128,7 @@ export default function WeChatSheet() {
         <div className="cx2-acts">
           <button type="button" className="cx2-b" onClick={copyMsg}>{mcopied ? t('Message copied') + ' ✓' : t('Copy message')}</button>
           {mode === 'mail' ? <MailChoices subject={'Sam Electronics · ' + (mid || 'Inquiry')} body={full} to={site.contact.email} onDone={() => logTap('mail', full)} triggerClassName="cx2-b go mail" />
-            : mode === 'web' ? (sent ? <span className="cx2-sent">✓ {t('Sent. Our team will reply soon.')}</span> : <button type="button" className="cx2-b go web" onClick={sendWeb}><i className="ct-ic web" />{t('Send on the website')}</button>)
+            : mode === 'web' ? (sent ? <span className="cx2-sent">✓ {t('Sent. Our team will reply soon.')}</span> : <><button type="button" className="cx2-b go web" disabled={sending} onClick={sendWeb}><i className="ct-ic web" />{sending ? t('Sending…') : fail ? t('Try again') : t('Send on the website')}</button>{fail ? <span className="cx2-fail" role="alert">{t('We could not send it. Check your connection and try again, or send it on WhatsApp.')}</span> : null}</>)
             : mode === 'wa' ? <a className="cx2-b go wa" href={waUrl} target="_blank" rel="noopener" onClick={() => { logTap('wa', full); window.setTimeout(() => setOpen(false), 300); }}><i className="ct-ic wa" />{t('Open WhatsApp')}</a>
             : <a className="cx2-b go wc" href="weixin://" onClick={() => { logTap('wc', full); copyMsg(); }}><i className="ct-ic wc" />{t('Open WeChat')}</a>}
         </div>
