@@ -5,7 +5,7 @@
 // Every brand is its own card (Honor is a brand of its own; no family headings), every logo has the same optical size.
 // Stock and prices are sample data from SE_DATA; a model with nothing in stock says "On request", never "0 in stock".
 'use client';
-import DeviceIcon from './DeviceIcon';
+import DeviceIcon, { DevicePair } from './DeviceIcon';
 import ModelPhoto, { hasModelPhoto } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
@@ -223,7 +223,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                     return (
                       <button key={m.id} type="button" className={'fp-model' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMs(toggle(ms, m.id))}>
                         <span className="fp-ck">{on ? <Icon d={CHECK} s={12} /> : null}</span>
-                        <span className={'fp-mic' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={44} /> : <DeviceIcon kind={m.device} size={20} />}</span>
+                        <span className={'fp-mic' + (' ph')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={44} /> : <DevicePair kind={m.device} h={40} />}</span>
                         <span className="fp-mt">
                           <b data-no-i18n="">{m.name}</b>
                           <small className={st ? 'in' : ''}>{st ? st + ' ' + T('parts in stock') : T('On request')}</small>
