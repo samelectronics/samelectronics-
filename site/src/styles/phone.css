@@ -67,7 +67,7 @@
 
   /* ── Worldwide: map on top, shipments under it ── */
   #network .ww-grid { grid-template-columns: 1fr !important; }
-  /* ── Sam Circuit: the card first, then the form ── */
+  /* ── Sam Charge: the card first, then the form ── */
   .cx-r { order: -1; padding: 0 0 4px; gap: 16px; }
   .cx-h { font-size: 34px; }
   /* ── Feed ── */
@@ -213,7 +213,7 @@
   #top [data-hero-text] > div:last-child { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px 12px !important; }
 }
 @media (max-width: 720px) {
-  .se-hb-info > span:nth-child(2) { display: none !important; }
+  .se-hb-info:not(.hb-tk) > span:nth-child(2) { display: none !important; }
   #top [data-hero-text] > div:last-child > * { white-space: normal !important; min-width: 0 !important; }
   #top [data-hero-text] > div:last-child { grid-template-columns: 1fr 1fr !important; }
   html body header .se-help, html body header .se-nav-bench, html[dir] body header .se-help, html[dir] body header .se-nav-bench { display: none !important; }
@@ -243,8 +243,8 @@
 .smd-bell { display: none; }
 @media (max-width: 760px) {
   html body header .se-nav-name { display: flex !important; gap: 3px !important; }
-  html body header .se-nav-name > span:first-child { font-size: 13px !important; letter-spacing: .1em !important; }
-  html body header .se-nav-name > span:last-child { font-size: 7.5px !important; letter-spacing: .18em !important; }
+  html body header .se-nav-name > span:first-child { font-size: 13px !important; letter-spacing: .06em !important; }
+  html body header .se-nav-name > span:last-child { font-size: 7.5px !important; letter-spacing: .1em !important; overflow: visible !important; text-overflow: clip !important; }
   html body header .se-nav-right .nb { display: none !important; }
   .smd-bell { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
   html body header a:first-child { gap: 10px !important; }
@@ -328,20 +328,25 @@
    instead of running past the button */
 @media (max-width: 700px) {
   .se-hb-info { flex: none; max-width: 52%; }
-  .se-hb-info > span:first-child { display: inline-block; max-width: 100%; box-sizing: border-box; padding: 4px 9px; white-space: normal; line-height: 1.15; font-size: 10.5px; text-align: center; border-radius: 10px; }
+  .se-hb-info:not(.hb-tk) > span:first-child { display: inline-block; max-width: 100%; box-sizing: border-box; padding: 4px 9px; white-space: normal; line-height: 1.15; font-size: 10.5px; text-align: center; border-radius: 10px; }
   .se-hb-info b { font-size: 12px; }
+  /* R16: the rotating ticker in "Open the shop" is one pill, not two chips: the chip rules above must not touch its slides */
+  html body a.scp-5861bbd1 .hb-tk { min-width: 0; max-width: 58%; flex: 1 1 auto; }
+  .hb-tk .tk-s { padding: 0 8px; font-size: 11px; }
+  .hb-tk .tk-s b { font-size: 12px; }
+  .hb-tk .tk-logos, .hb-tk .tk-gr { display: none; }
 }
 /* owner (16 Nov): the hero WhatsApp / WeChat buttons may take two lines in long languages (accurate "message us on…") */
 @media (max-width: 720px) { #top [data-hero-text] > div:last-child > a, #top [data-hero-text] > div:last-child > button { white-space: normal !important; line-height: 1.15 !important; min-height: 44px; height: auto !important; padding-block: 6px !important; } }
 /* owner (16 Nov): safe side spacing for the hero text on phone and tablet (never close to the edge) */
 @media (max-width: 720px) { html[dir] #top [data-hero-text] { left: 20px !important; width: calc(100vw - 40px) !important; } }
-/* Home round 2 · phone: Sam Circuit shows the picked card only (the other two would spill off the screen), after the text */
+/* Home round 2 · phone: Sam Charge shows the picked card only (the other two would spill off the screen), after the text */
 @media (max-width: 700px) {
   section.cx .cx-r { order: 0 !important; padding-top: 250px !important; }
   section.cx .cx-r > .cx-card.back-l, section.cx .cx-r > .cx-card.back-r { display: none !important; }
   section.cx .cx-r > .cx-card { width: min(92%, 330px) !important; margin-left: calc(min(92%, 330px) / -2); top: 12px; }
   section.cx .cx-dock { top: 200px; width: 300px; margin-left: -150px; }
-  section.cx .cx-ladder li small { display: none; } section.cx .cx-ladder li b { font-size: 10.5px; }
+  section.cx .cx-ladder li small { display: none; } section.cx .cx-ladder li b { font-size: 9.5px; letter-spacing: -.01em; overflow-wrap: anywhere; text-align: center; }
   .mt-right { padding-top: 64px !important; } .mt-right .mt-bot { width: 84px !important; inset-inline-end: 14px !important; } .mt-chat-h .ct { display: none; }
 }
 /* 17 Nov · phone bar fits every phone: logo + name, a round search button, cart, menu. Nothing runs off the edge. */
@@ -364,3 +369,33 @@
   html body header .scp-90837cfd { width: auto !important; min-width: 0 !important; padding: 0 14px !important; }
   html body header .scp-90837cfd > svg:last-child { display: none !important; }
 }
+
+/* ── owner (Nov, doc 4): the phone and tablet bar. "The logo on phones is huge and takes so much space: a longer bar with smaller
+   components, the unimportant kept out; and a small gap at the top so the bar stays visible without the island in the way."
+   Bar 72px → 54px; logo 46 → 32; the name 17 → 13px (the tagline stays only on a tablet); every button 36px with a 44px tap area;
+   and the bar sits below the notch / island / status bar (env(safe-area-inset-top), with viewport-fit=cover). ── */
+@media (max-width: 1100px) {
+  header { padding-top: env(safe-area-inset-top, 0px); }
+  header .se-nav-row { height: 54px !important; padding: 0 12px !important; gap: 8px !important; }
+  header .se-nav-row > a:first-child { gap: 7px !important; }
+  header .se-nav-row > a:first-child > :first-child { width: 30px !important; height: 30px !important; }
+  header .se-nav-name { gap: 3px !important; }
+  header .se-nav-name > span:first-child { font-size: 13.5px !important; letter-spacing: .06em !important; }
+  header .se-nav-name > span:last-child { font-size: 8px !important; letter-spacing: .16em !important; }
+  header .se-nav-right button:not([aria-describedby="se-status-pop"]), header .se-lm-btn { width: 36px !important; height: 36px !important; border-radius: 10px !important; position: relative; }
+  header [data-tour="fmp"] > button { height: 36px !important; }
+  header .se-nav-right button:not([aria-describedby="se-status-pop"])::after, header .se-lm-btn::after { content: ''; position: absolute; inset: -4px; }
+  .sp-main { padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
+  .shop-dock { top: calc(54px + env(safe-area-inset-top, 0px)) !important; }
+  .shop-pin { top: calc(56px + env(safe-area-inset-top, 0px)) !important; }
+  .se-ann { top: calc(56px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 760px) { header .se-nav-name > span:last-child { display: none !important; } header .se-nav-name > span:first-child { font-size: 13px !important; } }
+/* a tablet with a long language (Russian, German, Malayalam…): below 900px the Find My Part button is the search icon only, so the bar never collides */
+@media (min-width: 761px) and (max-width: 900px) {
+  html body header [data-tour="fmp"] > button, html body header .scp-90837cfd { width: 36px !important; min-width: 0 !important; max-width: 36px !important; padding: 0 !important; justify-content: center !important; gap: 0 !important; }
+  html body header [data-tour="fmp"] > button > svg:last-child, html body header .se-fmp-t, html body header .scp-90837cfd .se-fmp-q { display: none !important; }
+}
+
+/* the two Google review buttons stack on a phone instead of running off the card (owner: nothing may leave its frame) */
+@media (max-width: 640px) { .rv-g-acts { flex-wrap: wrap; } .rv-g-acts > * { flex: 1 1 100%; min-width: 0; } }

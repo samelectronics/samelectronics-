@@ -12,7 +12,7 @@
   const eo = (x) => 1 - Math.pow(1 - cl(x), 3), eo5 = (x) => 1 - Math.pow(1 - cl(x), 5), eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   const back = (x) => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
   const F = { sg: '"Space Grotesk","IBM Plex Sans Arabic",sans-serif', in: 'Inter,"IBM Plex Sans Arabic",sans-serif', jb: '"JetBrains Mono","IBM Plex Sans Arabic",monospace' };
-  const T = (s) => (window.seI18n ? window.seI18n.t(s) : s), AR = () => !!(window.seI18n && (window.seI18n.rtl ? window.seI18n.rtl() : window.seI18n.lang() === 'ar')); // right-to-left: Arabic and Persian
+  const T0 = (s) => (window.seI18n ? window.seI18n.t(s) : s), /* the reel shows words in CAPITALS: look the phrase up in sentence case and upper-case the translation */ T = (s) => { const r = T0(s); if (r !== s || !/^[A-Z0-9 &.·,'’–-]+$/.test(s) || s.length < 3) return r; const tc = s.charAt(0) + s.slice(1).toLowerCase(), r2 = T0(tc); return r2 !== tc ? r2.toLocaleUpperCase(window.seI18n && window.seI18n.lang ? window.seI18n.lang() : undefined) : s; }, AR = () => !!(window.seI18n && (window.seI18n.rtl ? window.seI18n.rtl() : window.seI18n.lang() === 'ar')); // right-to-left: Arabic and Persian
   // the three looks of the hero phone ads
   const TH = {
     yel: { bg: ['#FFE291', Y, Y], ink: G, sub: G, kick: 'rgba(38,40,43,.7)', cta: G, ctaInk: '#FFFFFF', dot: 'rgba(38,40,43,.18)', glow: 'rgba(255,250,228,.75)' },
@@ -188,7 +188,7 @@
     }
     // owner (R12): the iPad reel was "a bit too quick" and "like the teardown ad": it is slower and tells the SHOP story:
     // the brand slams, then search → pick a grade → add to cart → order on WhatsApp/WeChat, the brands, every grade, close
-    const GSTEP = REEL === 'ipad' ? 0.3 : REEL === 'rig' ? 0.34 : 0.22;
+    const GSTEP = REEL === 'ipad' ? 0.22 : REEL === 'rig' ? 0.34 : 0.22;
     // owner (R12): the rig's own reel: what the bench proves (tested, graded), every grade, the brands, the close
     const RIG = [
       { d: 0.7, f: (l) => slam('TESTED.', l, 'dark', 'zoom') },
@@ -198,20 +198,39 @@
       { d: 3.0, f: (l) => brands(l) },
       { d: 2.0, f: (l) => finale(l) },
     ];
+    // R16 · kinetic type: words slam in from alternating sides, one solid, one yellow, one outline, the last on a yellow bar
+    function kin(words, l, th, tag) {
+      fill(th); tech(l, th); const n = words.length, W2 = words.map((w3) => T(w3)), sz = fitSz(W2, Math.min(17 * u, (W * 1.5) / Math.max(4, ...W2.map((w3) => w3.length))), W * 0.86 - 5 * u), gap = sz * 1.04, y0 = H / 2 - ((n - 1) * gap) / 2 + 2 * u;
+      x.font = '700 ' + 3 * u + 'px ' + F.jb; x.textAlign = 'center'; x.fillStyle = th === 'dark' ? Y : G; x.fillText(T(tag || 'SAM ELECTRONICS'), W / 2, H * 0.1);
+      x.save(); x.globalAlpha = 0.07; big(W2[0], sz * 2.7, inkOf(th), W / 2 - ((l * 14 * u) % (W * 0.6)) + W * 0.2, H * 0.5, 'center', true); x.restore();
+      W2.forEach((w3, i) => { const st = i * 0.16, k = eo5(K(l, st, 0.22)); if (k <= 0) return; const dir = i % 2 ? 1 : -1, last = i === n - 1; x.save(); x.translate(W / 2 + dir * (1 - k) * W * 1.1, y0 + i * gap);
+        if (last) { x.font = '800 ' + sz + 'px ' + F.sg; const mw = x.measureText(w3).width + 5 * u, wk = eo5(K(l, st + 0.22, 0.3)); x.fillStyle = Y; x.fillRect(-mw / 2, -sz * 0.52, mw * wk, sz * 1.0); big(w3, sz, wk > 0.55 ? G : inkOf(th), 0, 0); }
+        else if (i % 3 === 1) big(w3, sz, Y, 0, 0); else if (i % 3 === 2) big(w3, sz, inkOf(th), 0, 0, 'center', true); else big(w3, sz, inkOf(th), 0, 0);
+        x.restore(); if (l - st > 0 && l - st < 0.06) { x.globalAlpha = 0.18; x.fillStyle = th === 'dark' ? Y : '#FFFFFF'; x.fillRect(FULL[0], FULL[1], FULL[2], FULL[3]); x.globalAlpha = 1; } });
+    }
+    // R16 · the numbers: they count up, row by row
+    function stats(l) {
+      fill('dark'); tech(l, 'dark'); const rows = [[614, 'PARTS'], [801, 'MODELS'], [15, 'BRANDS'], [24, 'LANGUAGES']], rh = H * 0.17, y0 = H * 0.5 - (rows.length - 1) * rh / 2, ar = AR();
+      x.font = '700 ' + 3 * u + 'px ' + F.jb; x.textAlign = 'center'; x.fillStyle = Y; x.fillText(T('IN THE SHOP TODAY'), W / 2, H * 0.1);
+      rows.forEach(([nv, lb], i) => { const st = i * 0.18, k = eo5(K(l, st, 0.3)); if (k <= 0) return; const c = Math.round(nv * eo5(K(l, st + 0.05, 0.7)));
+        x.save(); x.translate((1 - k) * W * 0.9 * (ar ? 1 : -1), 0); x.font = '800 ' + 15 * u + 'px ' + F.sg; x.textAlign = ar ? 'left' : 'right'; x.textBaseline = 'middle'; x.fillStyle = i % 2 ? '#FFFFFF' : Y; x.fillText(String(c), ar ? W * 0.5 + 4 * u : W * 0.5 - 4 * u, y0 + i * rh);
+        x.font = '700 ' + 4.2 * u + 'px ' + F.jb; x.textAlign = ar ? 'right' : 'left'; x.fillStyle = '#D5D7DA'; x.fillText(T(lb), ar ? W * 0.5 - 1 * u : W * 0.5 + 1 * u, y0 + i * rh + 1.2 * u); x.textBaseline = 'alphabetic'; x.restore(); });
+    }
     const BEATS = REEL === 'rig' ? RIG : REEL === 'ipad' ? [
       // always opens on the same entrance, then bold word → the real shop, four times, then the close
       // R15 (owner: "so sped up; the writing and the boom-pams too fast"): every word holds longer, the shop clips breathe
-      { d: 1.3, f: (l) => slam('SAM', l, 'dark', 'zoom') },
-      { d: 1.4, f: (l) => slam('ELECTRONICS', l, 'yel', 'side') },
-      { d: 1.15, f: (l) => slam('SEARCH.', l, 'light', 'spin') },
-      { d: 5.5, c: 1, f: (l) => clip(0, 0, l, 'Any part. Any model.') },
-      { d: 1.15, f: (l) => slam('15 BRANDS.', l, 'dark', 'split') },
-      { d: 3.4, f: (l) => brands2(l) },
-      { d: 5.5, c: 1, f: (l) => clip(5.5, 1, l, 'Every brand, on the shelf.') },
-      { d: 1.15, f: (l) => slam('EVERY GRADE.', l, 'yel', 'zoom') },
-      { d: 5.5, c: 1, f: (l) => clip(11.0, 1, l, 'Pick the grade. See the price.') },
-      { d: 1.25, f: (l) => slam('ORDER IN SECONDS.', l, 'dark', 'side') },
-      { d: 5.5, c: 1, f: (l) => clip(16.5, 3, l, 'Cart. WhatsApp. Done.') },
+      { d: 0.9, f: (l) => slam('SAM', l, 'dark', 'zoom') },
+      { d: 1.0, f: (l) => slam('ELECTRONICS', l, 'yel', 'side') },
+      { d: 1.9, f: (l) => kin(['EVERY', 'PART.', 'EVERY', 'MODEL.'], l, 'dark') },
+      { d: 3.8, c: 1, f: (l) => clip(0, 0, l, 'Any part. Any model.', 1.45) },
+      { d: 2.4, f: (l) => stats(l) },
+      { d: 2.6, f: (l) => brands2(l) },
+      { d: 3.8, c: 1, f: (l) => clip(5.5, 1, l, 'Every brand, on the shelf.', 1.45) },
+      { d: 2.0, f: (l) => grades(l) },
+      { d: 3.8, c: 1, f: (l) => clip(11.0, 1, l, 'Pick the grade. See the price.', 1.45) },
+      { d: 1.9, f: (l) => kin(['TESTED.', 'GRADED.', 'SHIPPED.'], l, 'yel') },
+      { d: 3.8, c: 1, f: (l) => clip(16.5, 3, l, 'Cart. WhatsApp. Done.', 1.45) },
+      { d: 1.0, f: (l) => slam('ORDER IN SECONDS.', l, 'dark', 'side') },
       { d: 3.0, f: (l) => finale(l) },
     ] : [
       { d: 0.55, f: (l) => slam('TAKE', l, 'dark', 'zoom') },
@@ -225,6 +244,7 @@
       { d: 1.0, f: (l) => prod(5, l, 'dark', 'drop', 'FLEX & SMALL', '331', 'FLEX · SIM TRAYS · BUTTONS · SPEAKERS') },
       { d: 0.72, f: (l) => strobe(l) },
       { d: 9 * 0.22, f: (l) => grades(l) },
+      { d: 7 * 0.24, f: (l) => makers(l) },
       { d: 1.7, f: (l) => finale(l) },
     ];
     const BT = BEATS.reduce((a2, b2) => a2 + b2.d, 0);
@@ -238,7 +258,16 @@
     // background (screen on dark/yellow, multiply on light) so it never looks like a flat bar
     // owner (16 Nov, 2nd): the beams must be glowing lines of light, not flat linear bands. Each beam is now a thin bright
     // line that fades out at both ends, with a real glow (blur) around it, drifting diagonally; same colours as before.
-    const streaks = (l, th, ang) => { x.save(); if (REEL === 'ipad') { x.globalAlpha = 0.32; x.filter = 'blur(' + (1.2 * u).toFixed(1) + 'px)'; } /* R15: softer, real light, not neon bars */ x.translate(W / 2, H / 2); x.rotate(ang); const lightBg = th === 'light'; x.globalCompositeOperation = lightBg ? 'multiply' : 'screen';
+    // R16 (owner, again: "the iPad video is still not the energy I complained about; light rays coming diagonally from both sides at once"):
+    // on the iPad there are NO diagonal beams. The background is a graphite/yellow tech field: a fine dot grid that drifts, two thin
+    // data lines that run through and a pulse on the grid, all one direction, so every word and every shop clip carries the energy.
+    const tech = (l, th) => { const lightBg = th === 'light', ink = lightBg ? '38,40,43' : th === 'yel' ? '38,40,43' : '255,255,255'; x.save();
+      const st = 6 * u, ox = (l * 5 * u) % st; x.fillStyle = 'rgba(' + ink + ',' + (lightBg ? 0.1 : th === 'yel' ? 0.12 : 0.1) + ')';
+      for (let gx = -st + ox; gx < W + st; gx += st) for (let gy = -st; gy < H + st; gy += st) x.fillRect(gx, gy + ((l * 3 * u) % st), 0.5 * u, 0.5 * u);
+      x.globalAlpha = 1; x.fillStyle = th === 'yel' ? 'rgba(38,40,43,.5)' : 'rgba(247,192,50,.75)';
+      for (let k2 = 0; k2 < 2; k2++) { const yy = ((((l * (0.55 + k2 * 0.2)) + k2 * 0.5) % 1) * (H + 20 * u)) - 10 * u; x.fillRect(0, yy, W, 0.35 * u); x.fillRect(W * (0.12 + k2 * 0.7), 0, 0.35 * u, H); }
+      x.restore(); };
+    const streaks = (l, th, ang) => { if (REEL === 'ipad') { tech(l, th); return; } x.save(); if (REEL === 'ipad') { x.globalAlpha = 0.32; x.filter = 'blur(' + (1.2 * u).toFixed(1) + 'px)'; } /* R15: softer, real light, not neon bars */ x.translate(W / 2, H / 2); x.rotate(ang); const lightBg = th === 'light'; x.globalCompositeOperation = lightBg ? 'multiply' : 'screen';
       const base = lightBg ? '232,200,120' : th === 'yel' ? '255,250,232' : '255,214,120', hot = lightBg ? '214,150,20' : '255,255,255';
       for (let k2 = 0; k2 < 3; k2++) { const sp = 1.05 + k2 * 0.12, off = (((l * sp + k2 * 0.27) % 1) - 0.5) * H * 2.4, len = W * (1.1 + (k2 % 2) * 0.5), x0 = -len / 2 + Math.sin(l * 2 + k2) * W * 0.15;
         const a = (lightBg ? 0.35 : th === 'yel' ? 0.6 : 0.7) * (k2 % 2 ? 0.75 : 1);
@@ -250,9 +279,10 @@
         const hg = x.createLinearGradient(x0 + len * 0.2, 0, x0 + len * 0.8, 0); hg.addColorStop(0, 'rgba(' + hot + ',0)'); hg.addColorStop(0.5, 'rgba(' + hot + ',' + (lightBg ? 0.3 : 0.85) + ')'); hg.addColorStop(1, 'rgba(' + hot + ',0)');
         x.shadowBlur = (lightBg ? 3 : 8) * u * 0.5; x.fillStyle = hg; x.fillRect(x0 + len * 0.2, off - 0.14 * u, len * 0.6, 0.28 * u); }
       x.shadowBlur = 0; x.restore(); };
+    const fitSz = (strs, size, maxW, wt) => { x.font = (wt || 800) + ' ' + size + 'px ' + F.sg; let w = 0; strs.forEach((t3) => { w = Math.max(w, x.measureText(t3).width); }); return w > maxW ? size * maxW / w : size; };
     const big = (str, size, col, X, Yy, al = 'center', stroke = false) => { x.font = '800 ' + size + 'px ' + F.sg; x.textAlign = al; x.textBaseline = 'middle'; if (stroke) { x.lineWidth = 0.45 * u; x.strokeStyle = col; x.strokeText(str, X, Yy); } else { x.fillStyle = col; x.fillText(str, X, Yy); } x.textBaseline = 'alphabetic'; };
     function slam(word, l, th, mode) {
-      fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = Math.min(30 * u, (W * 1.5) / Math.max(3, w2.length));
+      fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = fitSz([w2], Math.min(30 * u, (W * 1.28) / Math.max(3, w2.length)), W * 0.9);
       const [sx, sy] = shake(l - 0.1, 2.2); x.save(); x.translate(W / 2 + sx, H / 2 + sy);
       if (mode === 'zoom') { const s2 = lerp(5, 1, eo5(K(l, 0, 0.22))); x.scale(s2, s2); }
       if (mode === 'side') { x.translate(lerp(-W * 1.2, 0, back(K(l, 0, 0.26))), 0); }
@@ -287,7 +317,7 @@
       // label slams in from the top, the counter rolls at the bottom
       // R11 (owner: "the titles coming in look cheap, bland and too far up"): a small numbered kicker, then the name SLAMS in
       // big (scale 1.7 → 1 with a micro shake) just above the part, a lit rule drawing itself under it
-      const lk0 = K(l, 0.22, 0.26), lk = eo5(lk0), yL = H * 0.255, fsL = Math.min(15 * u, (W * 1.75) / Math.max(4, T(label).length));
+      const lk0 = K(l, 0.22, 0.26), lk = eo5(lk0), yL = H * 0.255, fsL = fitSz([T(label)], Math.min(15 * u, (W * 1.75) / Math.max(4, T(label).length)), W * 0.88);
       if (lk0 > 0) { const kk = eo(K(l, 0.16, 0.25)); x.save(); x.globalAlpha = kk; x.font = '700 ' + 3.2 * u + 'px ' + F.jb; x.fillStyle = acc; x.textAlign = 'center'; x.fillText(String(['SCREENS', 'BATTERIES', 'CAMERAS', 'BACK COVERS', 'FLEX & SMALL'].indexOf(label) + 1).padStart(2, '0') + ' / 05', W / 2, yL - fsL * 0.78); x.restore();
         const sh = lk0 < 1 ? 0 : (K(l, 0.48, 0.12) < 1 ? (Math.random() * 2 - 1) * 0.5 * u : 0);
         x.save(); x.globalAlpha = cl(lk0 * 3); x.translate(W / 2 + sh, yL); x.scale(lerp(1.7, 1, lk), lerp(1.7, 1, lk)); x.shadowColor = th === 'dark' ? 'rgba(247,192,50,.45)' : 'rgba(0,0,0,.22)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 0.5 * u; big(T(label), fsL, ink, 0, 0); x.restore();
@@ -304,6 +334,13 @@
       big(T(['SCREENS', 'BATTERIES', 'CAMERAS', 'COVERS', 'FLEX', 'BOARDS'][n % 6]), 9 * u, inkOf(th), W / 2, H * 0.16); flash((l % 0.09) * 0.8, th === 'dark' ? Y : '#FFFFFF');
     }
     // owner (R12): "we have more qualities now, the ad must list ALL of them, same style": every grade in the shop flashes
+    // R16 (owner, doc 1 §B: "the manufacturers must all be covered too, in a fast boom-pam mode"): every maker flashes by name
+    function makers(l) {
+      const M7 = [['SERVICE PACK', "THE MAKER'S OWN BOX"], ['OEM', 'FACTORY ORIGINAL'], ['GX', 'TESTED, GRADED'], ['ZY', 'TESTED, GRADED'], ['YK', 'TESTED, GRADED'], ['TAIWAN', 'TAIWAN-MADE PANELS'], ['REFURBISHED', 'REPAIRED & RE-TESTED']], st = 0.24, n = Math.min(M7.length - 1, Math.floor(l / st)), th = ['yel', 'dark', 'light'][n % 3], ll = l - n * st; fill(th); streaks(ll, th, -0.5);
+      const k = back(K(ll, 0, 0.16)), sz = Math.min(20 * u, (W * 1.45) / M7[n][0].length); x.save(); x.translate(W / 2, H * 0.46); x.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); big(T(M7[n][0]), sz, th === 'dark' ? Y : inkOf(th), 0, 0); x.restore();
+      x.font = '700 ' + 3 * u + 'px ' + F.jb; x.textAlign = 'center'; x.fillStyle = th === 'dark' ? '#9DA1A6' : 'rgba(38,40,43,.6)'; x.fillText(String(n + 1).padStart(2, '0') + ' / ' + M7.length, W / 2, H * 0.33);
+      x.font = '600 ' + 3.4 * u + 'px ' + F.jb; x.fillStyle = th === 'dark' ? '#D5D7DA' : G; x.fillText(T(M7[n][1]), W / 2, H * 0.62); x.fillText(T('EVERY MAKER · BY NAME'), W / 2, H * 0.7); flash(ll);
+    }
     function grades(l) {
       const G9 = ['ORIGINAL', 'OLED SOFT', 'OLED BIG', 'OLED SMALL', 'INCELL', 'AAA', 'AA', 'COMPATIBLE', 'STANDARD'], st = GSTEP, n = Math.min(G9.length - 1, Math.floor(l / st)), th = ['dark', 'yel', 'light'][n % 3], ll = l - n * st; fill(th); streaks(ll, th, 0.5);
       const k = back(K(ll, 0, 0.16)), sz = Math.min(24 * u, (W * 1.45) / G9[n].length); x.save(); x.translate(W / 2, H * 0.46); x.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); big(T(G9[n]), sz, n % 3 === 0 ? Y : inkOf(th), 0, 0); x.restore();
@@ -317,16 +354,16 @@
     // The real shop was recorded at tablet size (public/assets/film/shop-film.mp4: search, brands, grades, order); a clip beat
     // plays its part of that film full-screen with a slow push-in, a vignette and a short caption.
     const VID = opts && opts.video;
-    function clip(from, step, l, cap) {
+    function clip(from, step, l, cap, sp = 1) {
       const v = VID, ready = v && v.readyState >= 2;
       if (!ready) { shop(step, l); return; }
-      const want = from + Math.min(l, 5.45); if (v.paused) { try { v.play(); } catch (e) { /* autoplay */ } } if (Math.abs(v.currentTime - want) > 0.35) { try { v.currentTime = want; } catch (e) { /* */ } }
-      const [fx, fy, fw, fh] = FULL, vw = v.videoWidth || 900, vh = v.videoHeight || 1232, push = 1.0 + 0.03 * eio(K(l, 0, 5.5)), sc = (REEL === 'ipad' ? Math.max(W / vw, H / vh) : Math.max(fw / vw, fh / vh)) * push /* R15: the whole shop width, never cropped */, dw = vw * sc, dh = vh * sc;
+      const want = from + Math.min(l * sp, 5.45); if (v.playbackRate !== sp) v.playbackRate = sp; if (v.paused) { try { v.play(); } catch (e) { /* autoplay */ } } if (Math.abs(v.currentTime - want) > 0.35) { try { v.currentTime = want; } catch (e) { /* */ } }
+      const [fx, fy, fw, fh] = FULL, vw = v.videoWidth || 900, vh = v.videoHeight || 1232, push = REEL === 'ipad' ? 1 : 1.0 + 0.03 * eio(K(l, 0, 5.5)), sc = (REEL === 'ipad' ? Math.max(W / vw, H / vh) : Math.max(fw / vw, fh / vh)) * push /* R15: the whole shop width, never cropped */, dw = vw * sc, dh = vh * sc;
       const k = eo5(K(l, 0, 0.35)); x.save(); x.globalAlpha = cl(k * 1.4); x.drawImage(v, fx + (fw - dw) / 2, fy + (fh - dh) / 2 - (1 - k) * 4 * u, dw, dh); x.restore();
-      { const ar0 = AR(), g = x.createRadialGradient(ar0 ? fx + fw : fx, fy + fh, 0, ar0 ? fx + fw : fx, fy + fh, fw * 0.95); g.addColorStop(0, 'rgba(30,31,33,.9)'); g.addColorStop(0.55, 'rgba(30,31,33,.55)'); g.addColorStop(1, 'rgba(30,31,33,0)'); x.fillStyle = g; x.fillRect(fx, fy, fw, fh); } /* R15: a graphite shade from the bottom corner, on the side away from the phone */
-      const vg = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(20,21,23,.35)'); x.fillStyle = vg; x.fillRect(fx, fy, fw, fh);
-      const ck = back(K(l, 0.35, 0.4)), ar = AR(); if (ck > 0) { x.save(); x.globalAlpha = cl(ck); x.translate(0, (1 - ck) * 5 * u); x.font = '700 ' + 2.6 * u + 'px ' + F.jb; x.textAlign = ar ? 'right' : 'left'; x.fillStyle = Y; /* R15: the caption stays on the side away from the phone (max 58 % of the screen), wrapping onto two lines */
-        const maxW = REEL === 'ipad' ? W * 0.58 : W - 14 * u, cs = 6 * u, words = T(cap).split(' '), lines = []; x.font = '800 ' + cs + 'px ' + F.sg; let ln = '';
+      if (REEL !== 'ipad') { const ar0 = AR(), g = x.createRadialGradient(ar0 ? fx + fw : fx, fy + fh, 0, ar0 ? fx + fw : fx, fy + fh, fw * 0.95); g.addColorStop(0, 'rgba(30,31,33,.9)'); g.addColorStop(0.55, 'rgba(30,31,33,.55)'); g.addColorStop(1, 'rgba(30,31,33,0)'); x.fillStyle = g; x.fillRect(fx, fy, fw, fh); } /* R15: a graphite shade from the bottom corner, on the side away from the phone */
+      const vg = REEL === 'ipad' ? null : x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); if (vg) { vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(20,21,23,.35)'); x.fillStyle = vg; x.fillRect(fx, fy, fw, fh); }
+      const ck = REEL === 'ipad' ? 0 : back(K(l, 0.35, 0.4)), ar = AR(); /* R16 (owner: "the tinted space for captions is horrible"): on the iPad the shop fills the screen with no caption; the bold word before each clip says it */ if (ck > 0) { x.save(); x.globalAlpha = cl(ck); x.translate(0, (1 - ck) * 5 * u); x.font = '700 ' + 2.6 * u + 'px ' + F.jb; x.textAlign = ar ? 'right' : 'left'; x.fillStyle = Y; /* R15: the caption stays on the side away from the phone (max 58 % of the screen), wrapping onto two lines */
+        const maxW = REEL === 'ipad' ? W * 0.88 : W - 14 * u, cs = (REEL === 'ipad' ? 5.2 : 6) * u, words = T(cap).split(' '), lines = []; x.font = '800 ' + cs + 'px ' + F.sg; let ln = '';
         words.forEach((w2) => { const tst = ln ? ln + ' ' + w2 : w2; if (x.measureText(tst).width > maxW && ln) { lines.push(ln); ln = w2; } else ln = tst; }); if (ln) lines.push(ln);
         const lh = cs * 1.08, by0 = H * 0.93 - (lines.length - 1) * lh; x.fillText(T('THE SHOP') + ' · 0' + (step + 1), ar ? W - 7 * u : 7 * u, by0 - cs * 1.05);
         x.font = '800 ' + cs + 'px ' + F.sg; x.fillStyle = '#FFFFFF'; lines.forEach((t2, i2) => x.fillText(t2, ar ? W - 7 * u : 7 * u, by0 + i2 * lh)); x.restore(); }
@@ -389,7 +426,7 @@
       x.setTransform(1, 0, 0, 1, 0, 0);
       // owner (16 Nov): crystal clear and shiny: a punchier colour pass, then a soft glass reflection drifting across
       if ('filter' in x) { x.save(); x.filter = 'saturate(1.22) contrast(1.07) brightness(1.03)'; x.globalCompositeOperation = 'copy'; x.drawImage(cv, 0, 0); x.restore(); }
-      { const p = ((t * 0.12) % 1.6) - 0.3, gx = x.createLinearGradient(W * (p - 0.35), 0, W * (p + 0.35), H); gx.addColorStop(0, 'rgba(255,255,255,0)'); gx.addColorStop(0.47, 'rgba(255,255,255,0)'); gx.addColorStop(0.5, 'rgba(255,255,255,.07)'); gx.addColorStop(0.53, 'rgba(255,255,255,0)'); gx.addColorStop(1, 'rgba(255,255,255,0)');
+      if (REEL !== 'ipad') { const p = ((t * 0.12) % 1.6) - 0.3, gx = x.createLinearGradient(W * (p - 0.35), 0, W * (p + 0.35), H); gx.addColorStop(0, 'rgba(255,255,255,0)'); gx.addColorStop(0.47, 'rgba(255,255,255,0)'); gx.addColorStop(0.5, 'rgba(255,255,255,.07)'); gx.addColorStop(0.53, 'rgba(255,255,255,0)'); gx.addColorStop(1, 'rgba(255,255,255,0)');
         x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = gx; x.fillRect(0, 0, W, H); x.restore(); }
       status(dark);
     }

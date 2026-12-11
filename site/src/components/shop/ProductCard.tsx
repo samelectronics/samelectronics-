@@ -12,6 +12,7 @@ import { Stars, flyToCart, T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { GradeTag, MakerTag, DealTag, BestTag, NewTag } from './Tags';
 import { CompareIcon } from './Icons';
+import { reportThis } from './ShareSheets';
 
 export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock · request it', 'out'] : q < 4 ? ['Only ' + q + ' left (estimate)', 'low'] : q < 15 ? ['In stock (estimate)', 'ok'] : ['Plenty in stock (estimate)', 'ok']);
 
@@ -33,29 +34,33 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
         <span className="pc-quick">{T('Quick view')}</span>
       </button>
       <div className="pc-side" {...(tour ? { 'data-tour-step': '8', 'data-tour-title': 'Star and compare', 'data-tour-text': 'Star a part to keep it in My Bench. The two-cards button adds it to Compare: up to three parts side by side.' } : {})}>
-        <button type="button" className={'pc-ic' + (fav ? ' on' : '')} onClick={() => store.fav(p.id)} aria-pressed={fav} title={fav ? T('Starred') : T('Star it')}>
-          <svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 16.8 6.1 20.1l1.3-6.6L2.5 8.9l6.6-.8z" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+        <button type="button" className={'pc-ic' + (fav ? ' on' : '')} onClick={() => store.fav(p.id)} aria-pressed={fav} title={fav ? T('Saved') : T('Save')} aria-label={fav ? T('Saved') : T('Save')}>
+          <svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.6 5 6.6 5c2 0 3.6 1.2 5.4 3.1C13.8 6.2 15.4 5 17.4 5c3 0 5 2.9 3.8 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
         </button>
         <button type="button" className={'pc-ic' + (cmp ? ' on' : '')} onClick={() => store.cmp(p.id)} aria-pressed={cmp} title={T('Compare')} aria-label={T('Compare')}>
           <CompareIcon />
+        </button>
+        {/* owner (doc 1): a report button on any product or search result: a small flag that appears when you hover or focus the card (always there on a touch screen) */}
+        <button type="button" className="pc-ic pc-rep" onClick={(e) => { e.stopPropagation(); reportThis({ id: p.id, title: ptitle(p), price: aed(p.price, false), link: (typeof location !== 'undefined' ? location.origin : '') + '/shop?p=' + p.id }); }} title={T('Report a problem')} aria-label={T('Report a problem')}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
         </button>
       </div>
       <div className="pc-body">
         <span className="pc-meta" {...(tour ? { 'data-tour-step': '7', 'data-tour-title': 'Grade and maker', 'data-tour-text': 'The coloured tag is the quality (Original, OLED, Incell, AAA and more). The dark tag with a light is who made it.' } : {})}><GradeTag g={p.grade} name={p.gradeName} size="sm" /><MakerTag m={p.manufacturer || ''} name={p.makerName} size="sm" />{fits ? <span className="pc-fits">✓ {T('Fits your')} {fits}</span> : null}</span>
         <button type="button" className="pc-t" onClick={() => open(p)}>{ptitle(p)}</button>
         <span className="pc-sub">{p.brandName} · {p.part_name}</span>
-        <span className="pc-rate"><Stars v={p.rating} n={p.reviews} /><span className="sp-sample">sample</span></span>
+        <span className="pc-rate"><Stars v={p.rating} n={p.reviews} /></span>
         <span className="pc-price">
           <PriceTag p={p} trade={trade} />
         </span>
         <span className={'pc-trade' + (trade ? ' on' : '')}>
-          {trade ? <>{T('Trade')} <b>{aed(p.wholesale_price, false)}</b> <span className="sp-sample">· sample</span></> : <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Trade price for approved accounts')}</>}
+          {trade ? <>{T('Trade')} <b>{aed(p.wholesale_price, false)}</b></> : <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Trade price for approved accounts')}</>}
         </span>
         <span className={'pc-stock s-' + sk}><i />{sk === 'low' ? T('Only {n} left (estimate)').replace('{n}', String(p.stock_qty)) : T(sl)}</span>
         <span className="pc-acts">
           <button type="button" className={'pc-add' + (inCart ? ' in' : '')} disabled={!buyable(p, trade)} onClick={(e) => flyToCart(img.current, p.id, e)}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
-            {p.stock_qty <= 0 ? (inCart ? T('Requested') + ' · ' + inCart.qty : T('Request it')) : inCart ? T('Add another') + ' · ' + inCart.qty : T('Add to cart')}
+            {p.stock_qty <= 0 ? (inCart ? T('Pre-ordered') + ' · ' + inCart.qty : T('Pre-order')) : inCart ? T('Add another') + ' · ' + inCart.qty : T('Add to cart')}
           </button>
           {/* owner (18 Nov): trade accounts buy in bulk: +5 and +10 straight from the card */}
           {trade && buyable(p, trade) ? <span className="pc-bulk">{[5, 10].map((n) => <button key={n} type="button" data-sound="add" aria-label={T('Add') + ' ' + n} onClick={() => { store.add(p.id, n); toast(T('Added to cart') + ' · +' + n); }}>+{n}</button>)}</span> : null}

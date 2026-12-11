@@ -97,11 +97,11 @@ function Reel({ net, k }: { net: (typeof NET)[number]; k: number }) {
         <span className="pf-sb rl-sb"><b>9:41</b><i /></span>
         <span className="rl-top">{net.id === 'tt' ? <><small>{T('Following')}</small><b>{T('For You')}</b></> : <b>{T('Reels')}</b>}</span>
         <span className="rl-side">
-          <span className="rl-av"><img src="/assets/se-logo-128.webp" alt="" /><i>+</i></span>
+          <span className="rl-av"><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /><i>+</i></span>
           <span className="rl-ic"><i className="h" /><small>{fmt(likes)}</small></span>
           <span className="rl-ic"><i className="c" /><small>{fmt(Math.round(p.likes / 3))}</small></span>
           <span className="rl-ic"><i className="s" /><small>{fmt(Math.round(p.likes / 5))}</small></span>
-          {net.id === 'tt' ? <span className="rl-disc"><img src="/assets/se-logo-128.webp" alt="" /></span> : null}
+          {net.id === 'tt' ? <span className="rl-disc"><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /></span> : null}
         </span>
         <span className={'rl-cap' + (dark ? '' : ' lt')}><b>@samelectronics.uae</b><small>{T(p.t)} · {T(p.m)}</small><span className="rl-snd"><i>♫</i><span><em>{T('original sound')} · samelectronics.uae · {T('original sound')} · samelectronics.uae</em></span></span></span>
         <span className="rl-pop" key={'p' + k} />
@@ -123,7 +123,7 @@ const Wall = React.memo(function Wall({ id, icon, c }: { id: string; icon: strin
                 <div className="fw-run">
                   {[0, 1].map((rep) => WALL.slice(col * 4, col * 4 + 4).concat(WALL.slice(((col + 1) % 3) * 4, ((col + 1) % 3) * 4 + 2)).map((w, k) => { const p = POSTS[(k + col) % POSTS.length]; return (
                     <span key={rep + '-' + k} className={'fw-tile t' + ((k + col) % 3)}>
-                      <span className="hd"><img className="av" src="/assets/se-logo-metal-128.webp" alt="" /><b>samelectronics.uae</b><img className="nt" src={N.icon} alt="" /></span>
+                      <span className="hd"><img loading="lazy" decoding="async" className="av" src="/assets/se-logo-metal-128.webp" alt="" /><b>samelectronics.uae</b><img loading="lazy" decoding="async" className="nt" src={N.icon} alt="" /></span>
                       <span className="ph"><img src={w} alt="" loading="lazy" />{(k + col) % 4 === 1 ? <i className="pl" /> : null}<em>{T(p.tag)}</em></span>
                       <span className="ft"><small>♥ {(p.likes + k * 23 + col * 41).toLocaleString('en-US')}</small><b>{T(p.t)}</b></span>
                     </span>); }))}
@@ -184,13 +184,16 @@ export default function FeedWall() {
           {/* owner (R12): "keep the wall and add one phone showing our profile": the chosen network's profile, live */}
           <div className="fw-prof" key={'p' + N.id} aria-hidden="true" style={{ ['--c' as string]: N.c } as React.CSSProperties}>
             <span className="isl" /><span className="gls" /><span className="btn b1" /><span className="btn b2" /><span className="btn b3" />
-            <span className="top"><img className="av" src="/assets/se-logo-metal-128.webp" alt="" /><span className="nums"><span><b>{POSTS.length * 31}</b><small>{T('posts')}</small></span><span><b>{N.n}</b><small>{T('followers')}</small></span><span><b>{88}</b><small>{T('following')}</small></span></span></span>
-            <span className="nm"><b>Sam Electronics</b><img src={N.icon} alt="" /></span>
+            <div className="scr">
+            <span className="top"><img loading="lazy" decoding="async" className="av" src="/assets/se-logo-metal-128.webp" alt="" /><span className="nums"><span><b>{POSTS.length * 31}</b><small>{T('posts')}</small></span><span><b>{N.n}</b><small>{T('followers')}</small></span><span><b>{88}</b><small>{T('following')}</small></span></span></span>
+            <span className="nm"><b>Sam Electronics</b><img loading="lazy" decoding="async" src={N.icon} alt="" /></span>
             <span className="bio">{T('Phone parts in every grade · Deira, Dubai · since 2003')}</span>
             <span className="fol">{T('Follow')}</span>
             <span className="grid">{WALL.slice(0, 9).map((w, k) => <i key={k}><img src={w} alt="" loading="lazy" /></i>)}</span>
+            <span className="fw-hearts" aria-hidden="true">{hearts.map((h) => <i key={h.id} className={'c' + h.c + (h.L ? ' L' : '')} style={{ ['--x' as string]: h.x + 'px', ['--d' as string]: h.d + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
           </div>
-          <span className="fw-hearts" aria-hidden="true">{hearts.map((h) => <i key={h.id} className={'c' + h.c + (h.L ? ' L' : '')} style={{ ['--x' as string]: h.x + 'px', ['--d' as string]: h.d + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
+            <span className="fw-edge" aria-hidden="true" />
+          </div>
         </div>
       </div>
     </section>

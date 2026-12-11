@@ -83,7 +83,7 @@ export default function BootIntro({ v }: { v: Vals }) {
     // mounted; the line cadence shrinks if the mount came late, so all five lines and the wake-up still fit
     const m0 = performance.now() / 1000, timers: number[] = [];
     // real loading: each task flips to done; the ring eases toward the done fraction
-    const tasks = { fonts: false, page: false, globe: false, parts: false };
+    const tasks = { fonts: false, page: false, globe: false, parts: false, hero: false };
     const W = window as unknown as { SE_GLOBE?: unknown; seParts?: { peek?: () => unknown } };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => (tasks.fonts = true));
     const onLoad = () => (tasks.page = true);
@@ -91,10 +91,15 @@ export default function BootIntro({ v }: { v: Vals }) {
     else window.addEventListener('load', onLoad, { once: true });
     const onLib = () => (tasks.parts = true);
     window.addEventListener('se:parts-lib', onLib, { once: true });
-    let shown = 0, raf = 0, exitAt = 0, lineN = 0, wakeAt = 0, readyAt = 0, leaveAt = 0;
+    // Item 2: the ring only completes once the Hero is really ready (heading rendered, its visible images decoded),
+    // so "All set" is followed by an entrance that starts on a finished picture. A 3 s cap keeps a slow image from holding the screen.
+    const heroReady = () => { const top = document.getElementById('top'); if (!top || !top.querySelector('h1')) return false; return Array.from(top.querySelectorAll('img')).filter((im) => { const r = im.getBoundingClientRect(); return r.width > 40 && r.top < innerHeight && r.bottom > 0; }).every((im) => im.complete); };
+    timers.push(window.setTimeout(() => (tasks.hero = true), 3000));
+    let lastT = 0, shown = 0, raf = 0, exitAt = 0, lineN = 0, wakeAt = 0, readyAt = 0, leaveAt = 0;
     const C = 2 * Math.PI * R;
     const frame = (now: number) => {
       const t = now / 1000, tm = t - m0;
+      if (!tasks.hero && heroReady()) tasks.hero = true;
       if (!tasks.globe && W.SE_GLOBE) tasks.globe = true;
       if (!tasks.parts && W.seParts && W.seParts.peek && W.seParts.peek()) tasks.parts = true;
       const vals = Object.values(tasks), frac = vals.filter(Boolean).length / vals.length;
@@ -111,7 +116,9 @@ export default function BootIntro({ v }: { v: Vals }) {
       if (!exitAt && woke && tm >= MIN - 0.4) exitAt = t;
       // ring: follows loading, never sits at 0, completes on exit
       const target = exitAt ? 1 : Math.min(0.94, 0.08 + frac * 0.86);
-      shown = exitAt ? Math.min(1, shown + Math.max(0.012, (1 - shown) * 0.09)) : shown + (target - shown) * 0.06;
+      // Speed pass: the ring's easing was per frame, so on a slow phone (5 fps) the loading screen dragged on for ~10 s; it is now per second (60 steps/s) and identical at 60 fps
+      const k = Math.min(12, Math.max(1, (t - (lastT || t)) * 60)); lastT = t;
+      shown = exitAt ? Math.min(1, shown + Math.max(0.012, (1 - shown) * 0.09) * k) : shown + (target - shown) * Math.min(1, 0.06 * k);
       const off = String(C * (1 - shown));
       if (ring.current) ring.current.style.strokeDashoffset = off;
       if (ringG.current) ringG.current.style.strokeDashoffset = off;

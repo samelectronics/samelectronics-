@@ -73,13 +73,13 @@ export default function CartPage() {
   // own ID, Dubai date and time to the second, the customer's time zone, device, language, channel, page)
   const CH: Record<Via, Channel> = { wa: 'WhatsApp', wc: 'WeChat', mail: 'E-mail', web: 'Website' };
   const listMsg = (no: string, ch: Via = via, id: string = qid) => {
-    const rows = lines.map(({ l, p }, i) => [`*${i + 1}. ${p.title}*`, `   Model: ${p.modelName || '—'} · Part: ${p.part_name}`, `   Grade: ${p.gradeName} · Maker: ${p.makerName}${p.colour ? ' · Colour: ' + p.colour : ''}`, `   Qty: ${l.qty}${p.stock_qty <= 0 ? ' · out of stock, please check' : ''} · ${fixed(p) ? 'Price: ' + aed(unit(p), false) + ' each' : 'Price: to confirm' + (hint(p) ? ' (' + hint(p) + ')' : '')}`, `   Ref: ${p.id}`].join('\n'));
+    const rows = lines.map(({ l, p }, i) => [`*${i + 1}. ${p.title}*`, `   Model: ${p.modelName || '—'} · Part: ${p.part_name}`, `   Grade: ${p.gradeName}${p.makerName ? ' · Maker: ' + p.makerName : ''}${p.colour ? ' · Colour: ' + p.colour : ''}`, `   Qty: ${l.qty}${p.stock_qty <= 0 ? ' · out of stock, please check' : ''} · ${fixed(p) ? 'Price: ' + aed(unit(p), false) + ' each' : 'Price: to confirm' + (hint(p) ? ' (' + hint(p) + ')' : '')}`, `   Ref: ${p.id}`].join('\n'));
     const body = `*SAM ELECTRONICS · ORDER REQUEST*\n*Order no:* ${no}\n━━━━━━━━━━━━━━━━\n${rows.join('\n\n')}\n━━━━━━━━━━━━━━━━\n*Subtotal:* ${aed(sub, false)}${disc > 0 ? '\n*Coupon:* ' + cp!.code + ' −' + aed(disc, false) : ''}\n*VAT 5%:* ${aed(vat, false)}\n*Total:* ${aed(total, false)}${toConfirm ? ' + ' + toConfirm + ' item(s) to confirm' : ''}\n*Delivery:* ${({ pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide (quote)' } as const)[del]}${del !== 'pickup' && form.address ? '\n*Address:* ' + form.address + (form.country ? ', ' + form.country : '') : ''}\n\n*Customer:* ${form.name || '—'}\n*Phone:* ${form.phone || '—'}${form.email ? '\n*E-mail:* ' + form.email : ''}${form.company ? '\n*Company:* ' + form.company : ''}${form.note ? '\n*Note:* ' + form.note : ''}`;
     return withSys(body, CH[ch], id);
   };
   const waMsg = (o: Order) => waCard('Order ' + o.no, [['Parts', '\n' + o.lines.map((x) => `• ${x.qty} × ${x.title} · ${x.grade}`).join('\n')], ['Total', aed(o.total, false) + ' incl. VAT'], ['Delivery', o.delivery], ['Please', 'confirm stock and price']], { name: form.name });
 
-  const chIcon = (k: Via) => (k === 'wa' || k === 'wc' ? <i className={'ct-ic ' + k} /> : k === 'mail' ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg> : <img src="/assets/se-logo-metal-128.webp" alt="" />);
+  const chIcon = (k: Via) => (k === 'wa' || k === 'wc' ? <i className={'ct-ic ' + k} /> : k === 'mail' ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg> : <img loading="lazy" decoding="async" src="/assets/se-logo-metal-128.webp" alt="" />);
   const chBar = (cur: Via, pick: (k: Via) => void) => <div className="ck-sw" role="radiogroup" aria-label={T('Send by')}>{VIA.map(([k, n]) => <button key={k} type="button" role="radio" aria-checked={cur === k} className={'ck-sw-b v-' + k + (cur === k ? ' on' : '')} onClick={() => pick(k)}><span className="ic">{chIcon(k)}</span>{k === 'wa' || k === 'wc' ? n : T(n)}</button>)}</div>;
   const resend = (k: Via) => { const m = lastMsg.replace(/\*Channel:\* .*/, '*Channel:* ' + CH[k] + ' (re-sent)'); if (k === 'wa') window.open(waLink(m), '_blank', 'noopener'); else if (k === 'wc') window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc', text: m } })); else if (k === 'mail') location.href = 'mailto:' + (data()?.contact.email || 'samelectronics.uae@gmail.com') + '?subject=' + encodeURIComponent('Order ' + (done?.no || '')) + '&body=' + encodeURIComponent(m.replace(/\*/g, '')); else window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text: m } })); setSentVia(k); };
   const fmtMsg = (x: string) => x.split('\n').map((ln, i) => ln.trim() ? <span key={i} className="ck-ml">{ln.split(/(\*[^*]+\*)/g).map((p2, j) => p2.length > 2 && p2.startsWith('*') && p2.endsWith('*') ? <b key={j}>{p2.slice(1, -1)}</b> : p2)}</span> : <span key={i} className="ck-mg" />);
@@ -106,7 +106,7 @@ export default function CartPage() {
       <section className="ck"><div className="sp-wrap">
         <div className="ck-top">
           <a className="ck-back" href="/shop">← {T('Keep shopping')}</a>
-          <h1 className="ck-title">{T('Checkout')}{lines.length ? <span className="ck-n">{lines.reduce((a, x) => a + x.l.qty, 0)} {T('items')}</span> : null}</h1>
+          <h1 className="ck-title">{T('Checkout')}{lines.length ? <span className="ck-n">{lines.reduce((a, x) => a + x.l.qty, 0)} {T(lines.reduce((a, x) => a + x.l.qty, 0) === 1 ? 'item' : 'items')}</span> : null}</h1>
           {lines.length ? steps(pv ? 2 : 1) : null}
         </div>
       </div></section>
@@ -117,17 +117,17 @@ export default function CartPage() {
               <div className="cart-h"><h3 className="sp-h3">{T('Cart')} · {lines.length}</h3><button type="button" className="shop-clear" onClick={() => store.clear()}>{T('Empty the cart')}</button></div>
               {lines.map(({ l, p }) => (
                 <div key={p.id} className="cart-ln">
-                  <a href={'/shop?p=' + p.id} className="cart-img"><img src={p.img} alt="" /></a>
+                  <a href={'/shop?p=' + p.id} className="cart-img"><img loading="lazy" decoding="async" src={p.img} alt="" /></a>
                   <div className="cart-info">
                     <a href={'/shop?p=' + p.id}><b>{ptitle(p)}</b></a>
-                    <span className="pc-meta"><span className={'pc-gr g-' + p.grade}>{p.gradeName}</span><span>{p.makerName}</span><span>{p.warranty} {T('warranty')}</span></span>
+                    <span className="pc-meta"><span className={'pc-gr g-' + p.grade}>{p.gradeName}</span>{p.makerName ? <span>{p.makerName}</span> : null}<span>{p.warranty} {T('warranty')}</span></span>
                     <span className="cart-acts"><button type="button" onClick={() => store.later(p.id)}>{T('Save for later')}</button><button type="button" onClick={() => store.fav(p.id)}>{st.favs.includes(p.id) ? '★ ' + T('Starred') : '☆ ' + T('Star it')}</button><button type="button" onClick={() => store.remove(p.id)}>{T('Remove')}</button></span>
                   </div>
                   <span className="pv-qty sm"><button type="button" onClick={() => store.qty(p.id, l.qty - 1)}>−</button><input value={l.qty} onChange={(e) => store.qty(p.id, Math.max(1, +e.target.value || 1))} aria-label={T('Quantity')} /><button type="button" onClick={() => store.qty(p.id, l.qty + 1)}>+</button></span>
                   {fixed(p) ? <span className="cart-pr"><b>{aed(unit(p) * l.qty, false)}</b><small>{aed(unit(p), false)} {T('each')}{trade ? ' · ' + T('trade') : ''}</small></span> : <span className="cart-pr cart-tbc"><b>{p.stock_qty <= 0 ? T('Requested: we check stock on WhatsApp') : T('Price confirmed on WhatsApp')}</b>{hint(p) ? <small>{hint(p)}</small> : null}</span>}
                 </div>
               ))}
-              <span className="sp-sample">{T('All prices are samples until the owner’s prices are in.')}</span>
+              <span className="sp-sample">{T('Nothing is charged now. Our team confirms stock and the final price with you first.')}</span>
             </div>
           ) : (
             <div className="sp-card sp-empty ck-empty" data-rise><span className="ck-empty-sam"><LiveSam fit size={150} mood="idle" play="wave" /></span><b className="sp-h3">{T('Nothing here yet')}</b><span>{T('Find your part in seconds and it will wait here.')}</span><span className="sp-acts" style={{ justifyContent: 'center' }}><a className="sp-btn" href="/shop">{T('Go to the shop')}</a><button type="button" className="sp-btn ghost" onClick={() => window.dispatchEvent(new CustomEvent('se:fmp', { detail: {} }))}>Find My Part</button></span></div>
@@ -186,7 +186,7 @@ export default function CartPage() {
               {toConfirm ? <span className="cart-plus">+ {toConfirm} {toConfirm === 1 ? T('item to confirm') : T('items to confirm')}</span> : null}
             </div>}
             {del === 'uae' && sub < FREE && sub > 0 ? <div className="cart-free"><small>{T('Add')} {aed(FREE - sub, false)} {T('more for free UAE delivery')}</small><i><em style={{ width: Math.min(100, (sub / FREE) * 100) + '%' }} /></i></div> : null}
-            <span className="sp-sample" style={{ color: '#9DA1A6' }}>{T('Sample prices · TRN shown on the invoice')}</span>
+            <span className="sp-sample" style={{ color: '#9DA1A6' }}>{T('TRN shown on the invoice')}</span>
           </div>
           <ul className="cart-trust" data-rise>
             <li><b>{T('Tested before it ships')}</b><span>{T('Every part, on our bench')}</span></li>
@@ -199,9 +199,9 @@ export default function CartPage() {
       {saved.length || favs.length ? (
         <section className="sp-sec w"><div className="sp-wrap">
           {saved.length ? <><div className="sp-head"><div><span className="sp-eb">{T('Saved for later')}</span><h2 className="sp-h2">{fmt(saved.length)} {T('parts waiting')}</h2></div></div>
-            <div className="pv-row">{saved.map((p) => <div key={p.id} className="cart-saved"><img src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Move to cart')}</button></div>)}</div></> : null}
+            <div className="pv-row">{saved.map((p) => <div key={p.id} className="cart-saved"><img loading="lazy" decoding="async" src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Move to cart')}</button></div>)}</div></> : null}
           {favs.length ? <><div className="sp-head" style={{ marginTop: 40 }}><div><span className="sp-eb">{T('Your stars')}</span><h2 className="sp-h2">{T('Parts you starred')}</h2></div></div>
-            <div className="pv-row">{favs.map((p) => <div key={p.id} className="cart-saved"><img src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Add to cart')}</button></div>)}</div></> : null}
+            <div className="pv-row">{favs.map((p) => <div key={p.id} className="cart-saved"><img loading="lazy" decoding="async" src={p.img} alt="" /><b>{p.title}</b><small>{p.gradeName} · {priceText(p.price)}</small><button type="button" className="sp-btn sm" onClick={() => store.add(p.id)}>{T('Add to cart')}</button></div>)}</div></> : null}
         </div></section>
       ) : null}
       {pv ? (
@@ -209,10 +209,10 @@ export default function CartPage() {
           {/* the preview, laid out like the invoice the team will issue (owner, 19 Nov: "the preview before anything is sent") */}
           <div className="ck-inv" role="dialog" aria-modal="true" aria-label={T('Preview your order')}>
             <div className="ck-inv-sw"><small>{T('Send by')}</small>{chBar(via, setVia)}</div>
-            <div className="ck-inv-h"><img src="/assets/se-logo-metal-128.webp" alt="" /><span><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span><span className="ck-inv-no"><small>{T('ORDER REQUEST')}</small><b>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</b></span></div>
+            <div className="ck-inv-h"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-128.webp" alt="" /><span><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span><span className="ck-inv-no"><small>{T('ORDER REQUEST')}</small><b>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</b></span></div>
             <div className="ck-inv-to"><span><small>{T('For')}</small><b>{form.name || '—'}</b><em dir="ltr">{form.phone}{form.email ? ' · ' + form.email : ''}</em></span><span><small>{T('Delivery')}</small><b>{T(({ pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide' } as const)[del])}</b>{del !== 'pickup' ? <em>{form.address}</em> : null}</span><span><small>{T('Sent by')}</small><b>{viaName(via)}</b></span></div>
             <table className="ck-inv-t"><thead><tr><th>#</th><th>{T('Part')}</th><th>{T('Qty')}</th><th>{T('Unit')}</th><th>{T('Total')}</th></tr></thead>
-              <tbody>{lines.map(({ l, p }, n) => <tr key={p.id}><td>{n + 1}</td><td><b>{ptitle(p)}</b><small>{p.gradeName} · {p.makerName}{p.colour ? ' · ' + p.colour : ''}</small></td><td>{l.qty}</td><td>{fixed(p) ? aed(unit(p), false) : T('To confirm')}</td><td>{fixed(p) ? aed(unit(p) * l.qty, false) : '—'}</td></tr>)}</tbody></table>
+              <tbody>{lines.map(({ l, p }, n) => <tr key={p.id}><td>{n + 1}</td><td><b>{ptitle(p)}</b><small>{p.gradeName}{p.makerName ? ' · ' + p.makerName : ''}{p.colour ? ' · ' + p.colour : ''}</small></td><td>{l.qty}</td><td>{fixed(p) ? aed(unit(p), false) : T('To confirm')}</td><td>{fixed(p) ? aed(unit(p) * l.qty, false) : '—'}</td></tr>)}</tbody></table>
             <div className="ck-inv-sum"><span>{T('Subtotal')}<b>{aed(sub, false)}</b></span>{disc > 0 ? <span>{T('Coupon')} {cp!.code}<b>−{aed(disc, false)}</b></span> : null}<span>{T('Delivery')}<b>{del === 'world' ? T('Quoted') : ship ? aed(ship, false) : T('Free')}</b></span><span>{T('VAT 5%')}<b>{aed(vat, false)}</b></span><span className="tot">{T('Total')}<b>{aed(total, false)}</b></span>{toConfirm ? <em>+ {toConfirm} {toConfirm === 1 ? T('item to confirm') : T('items to confirm')}</em> : null}</div>
             {form.note ? <p className="ck-inv-note"><small>{T('Note')}</small>{form.note}</p> : null}
             <div className={'ck-msg' + (showMsg ? ' open' : '')}><button type="button" className="ck-msg-t" onClick={() => setShowMsg((x) => !x)}>{T('The message our team receives')}<span aria-hidden="true">{showMsg ? '−' : '+'}</span></button>{showMsg ? <div className="ck-msg-b" dir="ltr">{fmtMsg(listMsg(T('given when sent')))}</div> : null}</div>

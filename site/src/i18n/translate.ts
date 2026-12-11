@@ -6,7 +6,8 @@
 import { DAYS, ENGINE, EXACT, GRADES, PARTS, PLACES, R7, R8, TIERS } from './ar';
 
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
-const DICT: Record<string, string> = { ...ENGINE, ...EXACT, ...PLACES, ...R7, ...R8 };
+import { EXTRA } from './extra';
+const DICT: Record<string, string> = { ...ENGINE, ...EXACT, ...PLACES, ...R7, ...R8, ...EXTRA.ar };
 
 const MODEL_RE =
   /^(?:iPhone|iPad|Apple Watch|Galaxy|Redmi|POCO|Poco|Pixel|Google|Realme|Oppo|OPPO|RENO|Reno|Vivo|Huawei|Honor|OnePlus|Nokia|Tecno|Infinix|Xiaomi|Mi |SM-|S\d{2}|A\d{2,4}|M\d{3}|J\d|Z |F\d{3}|Note|Magic|Camon|Spark|Nova|P\d{2})/; // R6 Part E: the Excel's model names

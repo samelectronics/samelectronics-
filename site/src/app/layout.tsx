@@ -44,6 +44,7 @@ import '@/styles/sequence.css';
 import '@/styles/ipad-ad.css';
 import '@/styles/phone.css';
 import '@/styles/dark-popups.css';
+import '@/styles/hero-final.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),
@@ -63,11 +64,12 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#26282B' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#26282B' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // R16: the boot script sets the language, direction and loading classes on <html> before React starts, on purpose
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* R11b: e-mail links (password reset, sign-up confirm) that land on any page are forwarded to My Bench with their sign-in code */}
         <script dangerouslySetInnerHTML={{ __html: "(function(){try{var h=location.hash||'',q=location.search||'';if(location.pathname!=='/account'&&/type=(recovery|signup|email|invite|magiclink)|access_token=|error_code=/.test(h+q)){var r=/type=recovery/.test(h+q)?'?reset=1':'?verified=1';location.replace('/account'+r+h);}}catch(e){}})();" }} />
@@ -89,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         {/* Data + engine globals the design components read from window (files in public/, unchanged from the design). */}
         {DC_SCRIPTS.map((src) => (
-          <Script key={src} src={'/' + src} strategy={src === 'image-slot.js' ? 'lazyOnload' : 'beforeInteractive'} /* R6 Part A: only Find My Part uses it */ />
+          <Script key={src} src={'/' + src} strategy={src === 'image-slot.js' ? 'lazyOnload' : src === 'se-td-reel.js' || src === 'se-ipad-ad.js' ? 'afterInteractive' : 'beforeInteractive'} /* R6 Part A: only Find My Part uses image-slot. Speed pass: the two ad engines (about 105 KB) load after hydration; their canvases already retry until the engine exists */ />
         ))}
         {children}
         <Guard />

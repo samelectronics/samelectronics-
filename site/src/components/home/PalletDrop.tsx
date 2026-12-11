@@ -14,8 +14,8 @@ function frames(n: number) {
   let css = '';
   for (let i = 0; i < n; i++) {
     const d0 = 0.15 + i * 0.09, d1 = d0 + 0.42, c0 = 2.75 + (n - 1 - i) * 0.045, c1 = c0 + 0.24;
-    const up = 'translate(var(--x), calc(var(--y) - 30%))', at = 'translate(var(--x), var(--y))', lift = 'translate(var(--x), calc(var(--y) - 4%))';
-    css += `@keyframes sePd${i}{0%,${pc(d0)}{transform:${up};opacity:0;animation-timing-function:cubic-bezier(.55,0,.85,.4)}${pc(d0 + 0.05)}{opacity:1}${pc(d1)}{transform:translate(var(--x), calc(var(--y) + .7%));animation-timing-function:ease-out}${pc(d1 + 0.1)},${pc(c0)}{transform:${at};opacity:1;animation-timing-function:ease-in}${pc(c1)},100%{transform:${lift};opacity:0}}`;
+    const up = 'translate(var(--x), calc(var(--y) - 9%))' /* Nov (doc 1): a carton never starts outside its frame: it appears already inside it and settles the last few percent */, at = 'translate(var(--x), var(--y))', lift = 'translate(var(--x), calc(var(--y) - 4%))';
+    css += `@keyframes sePd${i}{0%,${pc(d0)}{transform:${up};opacity:0;animation-timing-function:cubic-bezier(.55,0,.85,.4)}${pc(d0 + 0.03)}{opacity:1}${pc(d1)}{transform:translate(var(--x), calc(var(--y) + .7%));animation-timing-function:ease-out}${pc(d1 + 0.1)},${pc(c0)}{transform:${at};opacity:1;animation-timing-function:ease-in}${pc(c1)},100%{transform:${lift};opacity:0}}`;
     css += `.se-pd>.se-pd-c:nth-of-type(${i + 2}){animation-name:sePd${i}}`;
   }
   return css;

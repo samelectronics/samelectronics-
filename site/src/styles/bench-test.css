@@ -56,7 +56,7 @@
 .bt-pix { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 6px), linear-gradient(90deg, #FFFFFF 0 15%, #F7C032 15% 29%, #2BB673 29% 43%, #3B82F6 43% 57%, #E5484D 57% 71%, #8B5CF6 71% 85%, #26282B 85%); }
 .bt-scan { position: absolute; left: 0; right: 0; top: -24px; height: 100%; opacity: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 252, 230, .95) 22px, rgba(255, 255, 255, 0) 24px); box-shadow: 0 0 0 0 transparent; filter: drop-shadow(0 0 8px rgba(255, 236, 170, .9)); z-index: 2; }
 .bt-trace { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
-.bt-trace path { fill: none; stroke: #F7C032; stroke-width: .9; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(247, 192, 50, .8)); }
+.bt-trace path { fill: none; stroke: #FFC53A; stroke-width: 1.25; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #FFB000) drop-shadow(0 0 5px rgba(247, 176, 30, .95)) drop-shadow(0 0 14px rgba(247, 150, 20, .6)); } /* owner (Nov): yellow energy never takes a white light: a warm amber core with a layered glow */
 .bt-tap { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); z-index: 3; transition: background .2s, box-shadow .2s; }
 .bt-tap.on { background: #F7C032; box-shadow: 0 0 0 4px rgba(247, 192, 50, .25), 0 0 12px rgba(247, 192, 50, .8); }
 .bt-tone { position: absolute; inset: 0; opacity: 0; z-index: 4; }
@@ -92,8 +92,8 @@
 .bt-tile.pass .bt-ok { display: inline-flex; animation: btFlip .35s cubic-bezier(.2, .8, .2, 1); }
 .bt-sub { font: 500 11.5px 'JetBrains Mono', monospace; color: #9DA1A6; }
 .bt-sub b { color: #5FD49A; font-weight: 600; }
-.bt-bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.bt-bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #F7C032, #F7C032 60%, #F7C032); }
+.bt-bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+.bt-bar i { position: absolute; inset: 0; border-radius: 4px; transform-origin: left; transform: scaleX(0); background: linear-gradient(180deg, #FFD96A 0%, #F7B52A 45%, #E09A10 100%); box-shadow: 0 0 6px rgba(247, 176, 30, .9), 0 0 16px rgba(247, 150, 20, .5), inset 0 1px 0 rgba(255, 236, 170, .6); }
 .bt-bar.b i { background: linear-gradient(90deg, #2BB673, #5FD49A); }
 .bt-mini { width: 100%; height: 22px; }
 .bt-mini path { fill: none; stroke: #F7C032; stroke-width: 2.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; }
@@ -110,6 +110,7 @@
 .bt-tag b { font: 700 22px 'Space Grotesk', sans-serif; }
 .bt-slot { position: absolute; left: 180px; width: 280px; bottom: 14px; height: 10px; border-radius: 5px; background: #26282B; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .7); }
 .bt-orderwrap { position: absolute; left: 190px; top: 602px; width: 260px; height: 200px; overflow: hidden; }
+.bt-o-brand { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed rgba(38, 40, 43, .28); } .bt-o-brand img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; } .bt-o-brand span { display: flex; flex-direction: column; line-height: 1.15; } .bt-o-brand b { font: 700 11px 'Space Grotesk', sans-serif; letter-spacing: .08em; color: #26282B; } .bt-o-brand small { font: 500 7.5px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #6B6F75; } /* owner (Nov): every receipt carries the shop's logo and name, like a real one */
 .bt-order { position: relative; width: 260px; padding: 14px 16px 22px; box-sizing: border-box; background: linear-gradient(180deg, #F4F2EC, #FFFFFF 20%, #FAF9F5); font: 500 12px/1.6 'JetBrains Mono', monospace; color: #26282B; box-shadow: 0 8px 14px rgba(110, 72, 0, .25); transform: translateY(-100%); transform-origin: top center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px), 75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px), 55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px), 35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px), 15% 100%, 10% calc(100% - 6px), 5% 100%, 0 calc(100% - 6px)); }
 .bt-o-h { display: flex; justify-content: space-between; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px dashed rgba(38, 40, 43, .4); }
 .bt-o-r { display: flex; justify-content: space-between; gap: 10px; }
@@ -437,3 +438,11 @@ html body .bt-ok, html body .bt-stamp { border-radius: 4px !important; font: 600
 html body .bt-leds i { width: 7px !important; height: 7px !important; box-shadow: 0 0 6px currentColor !important; }
 html body .bt-cnt, html body .bt-cnts { border-radius: 4px !important; }
 html body .bt-cable { filter: grayscale(.4) brightness(.8); }
+
+/* ── B29 (owner CC p.17: "colors I felt they're black, not graphite… no details, shadows or depth, studio-like background"):
+   every dark surface of the rig is lifted from near-black (#17-#20) to the brand graphite (#26282B family) with a lit
+   top edge, and the rig sits in a soft spotlight pool on the yellow so it reads as a lit studio object, not a flat panel. */
+html body .bt-bay { background: radial-gradient(90% 70% at 50% 8%, #3B3E43, #2C2E32 55%, #26282B) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.14), inset 0 -10px 18px -10px rgba(0,0,0,.35), inset 0 4px 14px rgba(0,0,0,.35) !important; }
+html body .bt-tile { background-color: #2C2E32 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 8px) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.07), 0 6px 12px -6px rgba(0,0,0,.45) !important; }
+html body .bt-screen { background: linear-gradient(160deg, #34373C, #26282B 55%, #202225) !important; }
+html body .bt-tiles .bt-tile, html body .bt-top { background: linear-gradient(125deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 34%, rgba(255,255,255,0) 35%), linear-gradient(180deg, #34373C, #2A2C30 55%, #26282B) !important; }

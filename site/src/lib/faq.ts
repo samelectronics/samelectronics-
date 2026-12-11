@@ -7,7 +7,7 @@ export const TOPICS: { id: Topic; name: string; theme: string; icon: string }[] 
   { id: 'wholesale', name: 'Trade & wholesale', theme: 'pallet', icon: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6' },
   { id: 'worldwide', name: 'Shipping worldwide', theme: 'ship', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10' },
   { id: 'payments', name: 'Payments', theme: 'card', icon: 'M2 6h20v12H2zM2 10h20M6 15h4' },
-  { id: 'membership', name: 'Sam Circuit cards', theme: 'chip', icon: 'M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4' },
+  { id: 'membership', name: 'Sam Rewards cards', theme: 'chip', icon: 'M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4' },
   { id: 'visit', name: 'Visiting us', theme: 'ticket', icon: 'M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
   { id: 'account', name: 'Your account', theme: 'bench', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
 ];
@@ -16,7 +16,7 @@ export const FAQ: Record<Topic, [string, string][]> = {
   // delivery, returns, payment, alerts, compare, trade lists and stock really work
   shop: [
     ['What do the grades mean?', 'Original is the part the phone maker fits. Compatible is made by a third party to fit and work like it. Standard is everyday quality at a fair price. AAA is a high-grade copy close to the original, and AA a step under it. OLED Soft, OLED Big and OLED Small are OLED screens (flexible, full-size or compact panels). Incell is an LCD with the touch built in, the budget choice. Other means a quality we source on request. Every part shows its grade as a coloured tag.'],
-    ['What do the manufacturer names mean?', 'The dark tag with a light shows who made the part: Service Pack (the maker\'s own service box), OEM, Repaired OLED (an original OLED panel restored and tested), GX, ZY, YK and Taiwan (trusted aftermarket factories), or Other.'],
+    ['What do the manufacturer names mean?', 'On screens, the outlined tag shows who made the panel: Service Pack (the maker\'s own service box), OEM, Repaired OLED (an original OLED panel restored and tested), GX, ZY, YK and Taiwan (trusted aftermarket factories), or Other. Other parts show their grade only.'],
     ['Is every part tested?', 'Yes. Screens, batteries, cameras and flex cables are tested on the bench before they ship or are fitted.'],
     ['How do I know a part fits my phone?', 'Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use Find My Part, ask Samsoom, or send him a photo of Settings → About.'],
     ['How do I order?', 'Add parts to the cart and send the order, or tap Order on WhatsApp or WeChat on any part. The team confirms stock and the final price before you pay.'],
@@ -28,7 +28,7 @@ export const FAQ: Record<Topic, [string, string][]> = {
     ['Can I be told when a part is back or cheaper?', 'Yes. Tap the bell on any part, or use Stock alert and Price watch in Samsoom. The bell at the top rings when it happens.'],
     ['How does Compare work?', 'Tap the two-cards button on up to three parts, then Compare now: price, warranty, rating and stock side by side, with the best value marked.'],
     ['Is the stock number exact?', 'It is an estimate that updates through the day. The team confirms it on WhatsApp before you pay.'],
-    ['Are the prices on the site final?', 'Prices shown now are samples while the shop is being set up. Final prices come from our stock system and appear here automatically.'],
+    ['Are the prices on the site final?', 'Prices come straight from our stock system. Our team confirms stock and the final price before any order is charged.'],
   ],
   repair: [
     ['How long does a repair take?', 'Most screen and battery fits take under an hour while you wait in Deira. Board work can take a day or more; we tell you before we start.'],
@@ -55,10 +55,10 @@ export const FAQ: Record<Topic, [string, string][]> = {
     ['Can I pay cash in the shop?', 'Yes, cash and card are accepted in our Deira shop.'],
   ],
   membership: [
-    ['What is Sam Circuit?', 'Our membership: one card for customers, one for repair shops and suppliers, and an invitation-only card for our most loyal customers.'],
+    ['What is Sam Charge?', 'Our membership: one card for customers, one for repair shops and suppliers, and an invitation-only card for our most loyal customers.'],
     ['Do repairs earn points?', 'Yes. The part and the fitting fee both count.'],
     ['How do I join?', 'Create an account. The customer card is yours at once; the trade card follows trade approval.'],
-    ['Can I have more than one card?', 'Yes. A repair shop owner can hold a Sam Grid card for the business and a Sam Circuit card for personal purchases. Both show in My Bench.'],
+    ['Can I have more than one card?', 'Yes. A repair shop owner can hold a Sam Supply card for the business and a Sam Rewards card for personal purchases. Both show in My Bench.'],
     ['Do points expire?', 'Points stay as long as your account is active (at least one purchase a year). The exact rules are confirmed by the owner before launch.'],
     ['I already have a physical card. How do I connect it?', 'Sign in to My Bench, open Points & card and type the number printed on your card (it looks like SC 123 456 2700).'],
     ['How is the Grid level calculated?', 'From your approved trade orders in the last 30 days. It is reviewed every month; you never drop more than one level at a time.'],

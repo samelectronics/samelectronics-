@@ -6,7 +6,7 @@ import { HeroTitle, HeroBack } from '@/components/site/HeroType';
 // mode="deals" is the Deals page: the same shop engine showing offers, new arrivals and limited stock.
 // Everything reads the URL, so any view can be shared: /shop?q=a54&cat=BAT&sort=price-asc
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type Filters, type Product, EMPTY, apply, data, products, fmt, aed, byId, facets, shots , priceText, ptitle } from '@/lib/catalog';
+import { type Filters, type Product, EMPTY, apply, data, products, fmt, aed, byId, facets, shots , priceText, ptitle, fix } from '@/lib/catalog';
 import { store, useStore } from '@/lib/store';
 import { useMe } from '@/lib/backend';
 import { T, CountUp, Stars } from '@/components/site/ui';
@@ -16,8 +16,15 @@ import ScreenGrades from './ScreenGrades';
 import ProductCard from './ProductCard';
 import ProductView from './ProductView';
 import Customize, { type View } from './Customize';
+import SortMenu from './SortMenu';
+import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
+import DeviceArt from './DeviceArt';
+import { ReportHost } from './ShareSheets';
+import { SUB_FAMILIES, partName, partStock, requestPart, matchSubParts, partArt } from '@/lib/subparts';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
+/* in-grid ad cap per result list. 0 = no cap (today's behaviour). The owner has yet to choose 3 or 5: set NEXT_PUBLIC_SHOP_AD_CAP */
+const AD_CAP = Math.max(0, parseInt(process.env.NEXT_PUBLIC_SHOP_AD_CAP || '0', 10) || 0);
 import { isEmbed } from '@/lib/embed';
 import CompareView from './CompareView';
 import LogoMark from '@/components/site/LogoMark';
@@ -27,6 +34,18 @@ import DevicePicker, { DevIcon, kindOf } from './DevicePicker';
 
 const LIST_KEYS = ['brands', 'models', 'cats', 'parts', 'grades', 'makers', 'qualities', 'warranty', 'device', 'colours'] as const;
 const URLK: Record<(typeof LIST_KEYS)[number], string> = { brands: 'brand', models: 'model', cats: 'cat', parts: 'part', grades: 'grade', makers: 'maker', qualities: 'quality', warranty: 'warranty', device: 'device', colours: 'colour' };
+// owner (CC 47–49): six part families, then Accessories (screen protectors, later covers) and Tools; whole logic boards are not sold, so they have no tile.
+// A family groups the catalogue categories behind it; tapping it filters to all of them.
+const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?: 'req' | 'soon'; sub?: string }[] = [
+  { id: 'display', name: 'Display', cats: ['SCR'], img: 'samsung-sp', sub: 'display' },
+  { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-bat', sub: 'power' },
+  { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-bcv', sub: 'housing' },
+  { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam', sub: 'cameras' },
+  { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req', sub: 'audio' },
+  { id: 'small', name: 'Flex & small parts', cats: ['SML'], img: 'part-sml', sub: 'flex' },
+  { id: 'acc', name: 'Accessories', cats: [], soon: 'req', sub: 'accessories' },
+  { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'bench-phone', soon: 'soon' },
+];
 const CAT_IMG: Record<string, string> = { SCR: 'samsung-sp', BAT: 'part-bat', FLX: 'part-flx', BCV: 'part-bcv', FRM: 'part-frm', CAM: 'part-cam', SML: 'part-sml', TLS: 'part-board' };
 const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Top rated'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
 type Scope = 'all' | 'deals' | 'new' | 'limited';
@@ -34,6 +53,9 @@ type Scope = 'all' | 'deals' | 'new' | 'limited';
 function fromUrl(): { f: Filters; p: string | null; scope: Scope } {
   const u = new URLSearchParams(location.search), f: Filters = { ...EMPTY, q: u.get('q') || '' };
   LIST_KEYS.forEach((k) => { const v = u.get(URLK[k]); if (v) (f[k] as string[]) = v.split(',').filter(Boolean); });
+  // a shared link may say cat=screens or cat=scr: map a category's name or id (any case) to its real id so the list is never empty by spelling
+  const cats = ((window as unknown as { SE_DATA?: { categories?: { id: string; name: string; one?: string }[] } }).SE_DATA?.categories) || [];
+  if (cats.length) f.cats = f.cats.map((v) => { const l = v.toLowerCase(), c = cats.find((x) => x.id.toLowerCase() === l || x.name.toLowerCase() === l || (x.one || '').toLowerCase() === l); return c ? c.id : v; });
   if (u.get('min')) f.min = +u.get('min')!; if (u.get('max')) f.max = +u.get('max')!;
   if (u.get('stock') === '1') f.inStock = true; if (u.get('deals') === '1') f.deals = true; if (u.get('new') === '1') f.isNew = true;
   if (u.get('rating')) f.rating = +u.get('rating')!; if (u.get('sort')) f.sort = u.get('sort') as Filters['sort'];
@@ -76,7 +98,10 @@ const MQ = ['SCREENS', 'BATTERIES', 'FLEX CABLES', 'BACK COVERS', 'CAMERAS', 'FR
 export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   const scanRef = useRef<HTMLDivElement>(null), [dock, setDock] = useState(false);
   // owner: once the big search scrolls away, a slim one follows you smoothly under the bar (search, results, Customize)
-  useEffect(() => { const el = scanRef.current; if (!el || typeof IntersectionObserver === 'undefined') return; const io = new IntersectionObserver(([e]) => setDock(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-72px 0px 0px 0px' }); io.observe(el); return () => io.disconnect(); });
+  // R16 (owner: "the bar that must appear as soon as you leave the header and ads is not always working, sometimes it doesn't show"): the old
+  // observer could miss a jump or a restored scroll position. The dock now follows the real position of the big search on every scroll frame (and
+  // once on load and resize), so it is there whenever the big search is above the bar, and gone the moment it is back.
+  useEffect(() => { let raf = 0; const chk = () => { raf = 0; const el = scanRef.current; if (!el) return; setDock(el.getBoundingClientRect().bottom < 78); }; const on = () => { if (!raf) raf = requestAnimationFrame(chk); }; window.addEventListener('scroll', on, { passive: true, capture: true }); window.addEventListener('resize', on); const t = window.setTimeout(chk, 120); chk(); return () => { window.removeEventListener('scroll', on, true); window.removeEventListener('resize', on); window.clearTimeout(t); if (raf) cancelAnimationFrame(raf); }; }, []);
   useEffect(() => { const o = () => setCmpOpen(true); window.addEventListener('se:open-compare', o); return () => window.removeEventListener('se:open-compare', o); }, []);
   useEffect(() => { document.documentElement.toggleAttribute('data-shop-dock', dock); return () => document.documentElement.removeAttribute('data-shop-dock'); }, [dock]);
   // owner (18 Nov night): the site bar itself turns into the shop bar. The shop tools sit exactly between the site
@@ -126,10 +151,19 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   const res = useMemo(() => (ready ? apply(f, base) : []), [f, base, ready]);
   // owner (18 Nov night): a search, a filter, a tab or a category takes you straight to the results (smoothly, with the
   // sticky bar's height left free), so nobody waits on the header wondering if anything happened
+  // owner (doc 2): "should we add an option to close the quick filters as a side bar so the customer sees the products bigger and more
+  // comfortably?": yes, on a desktop. The choice is remembered on this device.
+  const [sideOff, setSideOff] = useState(false), [famOpen, setFam] = useState<string | null>(null);
+  useEffect(() => { try { setSideOff(localStorage.getItem('se-shop-side') === 'off'); } catch { /* private mode */ } }, []);
+  const toggleSide = () => setSideOff((v) => { const n = !v; try { localStorage.setItem('se-shop-side', n ? 'off' : 'on'); } catch { /* */ } return n; });
   const armed = useRef(false);
   useEffect(() => { if (!ready) return; const t = window.setTimeout(() => { armed.current = true; }, 800); return () => window.clearTimeout(t); }, [ready]);
   useEffect(() => {
     if (!armed.current) return; // never on page load or when a shared link opens with filters already set
+    // owner (doc 1): clearing a search with the X (or removing the last filter) must NOT kick you down to the shop; it goes
+    // down only when something is searched or selected
+    const hasSel = !!(f.q || '').trim() || LIST_KEYS.some((k) => f[k].length > 0) || f.min != null || f.max != null || !!f.inStock || !!f.deals || !!f.isNew || !!f.rating || scope !== 'all';
+    if (!hasSel) return;
     const t = window.setTimeout(() => {
       const el = document.querySelector('.shop-body'); if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY - 92;
@@ -167,7 +201,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   return (
     <div className={'shop' + (mode === 'deals' ? ' is-deals' : '')}>
       {/* header: the hero's language — graphite, live circuits, the search, Samsoom ready to help */}
-      <section className="shop-hd shop-cine" data-tone="dark" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--gx', (e.clientX - r.left) + 'px'); e.currentTarget.style.setProperty('--gy', (e.clientY - r.top) + 'px'); e.currentTarget.classList.add('glow-on'); }} onPointerLeave={(e) => e.currentTarget.classList.remove('glow-on')}>
+      <section className="shop-hd shop-cine" data-tone="dark">
         <div className="cine-bg" aria-hidden="true"><i className="cine-wall" /><i className="shd-glow" /><i className="cine-beam" /><span className="cine-bokeh">{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} />)}</span><i className="cine-floor" /><i className="cine-grain" /><HeroBack word={mode === 'deals' ? 'DEALS' : 'PARTS'} /></div>
         <span className="shd-mq" aria-hidden="true" data-no-i18n="">{[0, 1].map((r) => <span key={r} className={'shd-row r' + r}>{[0, 1].map((x) => <span key={x}>{(r ? [...MQ].reverse() : MQ).map((w) => <b key={w}>{T(w)}<i /></b>)}</span>)}</span>)}</span>
         <div className="sp-wrap">
@@ -178,7 +212,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               {mode === 'deals' ? <HeroTitle key={mode} a={T('Deals that')} b={T('end soon.')} /> : <ShopHeadline />}
             </div>
             <div className="shop-stats">
-              <span><b><CountUp to={products().length} /></b><small>{T('parts')}</small></span>
+              <span><b><CountUp to={products().length} /></b><small>{T('products')}</small></span>{/* R16: listings are products; "parts" always means units in stock */}
               <span><b><CountUp to={D.models.length} /></b><small>{T('models')}</small></span>
               <span><b>{D.brands.length}</b><small>{T('brands')}</small></span>
             </div>
@@ -192,7 +226,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             {st.devices.length ? (() => { const ids = st.devices.map((d) => d.model_id), on = ids.every((m) => f.models.includes(m)) && f.models.length === ids.length; return (
               <button type="button" role="switch" aria-checked={on} className={'fit-sw' + (on ? ' on' : '')} onClick={() => set({ models: on ? [] : ids })}><i aria-hidden="true" />{T(st.devices.length > 1 ? 'Only parts that fit my devices' : 'Only parts that fit my device')}</button>
             ); })() : null}
-            {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}><DevIcon kind={k} size={28} /><span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
+            {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}>{hasModelPhoto(d.model_id) ? <span className="sd-ph"><ModelPhoto id={d.model_id} h={34} /></span> : <span className="sd-ph sd-art"><DeviceArt kind={k} brand={D.models.find((m) => m.id === d.model_id)?.brand_id} h={34} /></span>}<span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
             <DevicePicker have={st.devices.map((d) => d.model_id)} onPick={(m) => store.device({ model_id: m.id, name: m.name })} />
           </div>
         </div>
@@ -208,17 +242,30 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
       <div className="sp-wrap">
         {/* the categories, as big tiles with the part on its carton */}
         <div className="shop-cats" data-tour-step="4" data-tour-title="Shop by part" data-tour-text="Tap a part to see every model and grade we have of it.">
-          {cats.map((c) => (
-            <button key={c.id} type="button" className={'shop-cat' + (f.cats.includes(c.id) ? ' on' : '') + (c.soon ? ' soon' : '')} disabled={c.soon} onClick={() => tog('cats', c.id)}>
-              <img src={'/assets/pose/' + CAT_IMG[c.id] + '-240.webp'} alt="" loading="lazy" /><b>{T(c.name)}</b><small>{c.soon ? T('Coming soon') : c.n + ' ' + T('parts')}</small>
+          {FAMILIES.map((fm) => { const n = cats.filter((c) => fm.cats.includes(c.id)).reduce((a, c) => a + c.n, 0), on = fm.cats.length > 0 && fm.cats.every((c) => f.cats.includes(c)), off = fm.soon === 'soon';
+            return (
+            <button key={fm.id} type="button" className={'shop-cat' + (on || famOpen === fm.id ? ' on' : '') + (off ? ' soon' : '')} disabled={off}
+              onClick={() => { setFam(famOpen === fm.id && (on || !fm.cats.length) ? null : fm.id); if (fm.cats.length) set({ cats: on ? f.cats.filter((c) => !fm.cats.includes(c)) : [...f.cats.filter((c) => !fm.cats.includes(c)), ...fm.cats] }); }}>
+              {fm.img ? <img src={'/assets/pose/' + fm.img + '-240.webp'} alt="" loading="lazy" /> : <span className="shop-cat-ic" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M24 5l15 5v11c0 10-6.5 17-15 21C15.5 38 9 31 9 21V10z" /><path d="M17 24l5 5 9-11" /></svg></span>}
+              <b>{T(fm.name)}</b><small>{fm.soon === 'soon' ? T('Coming soon') : fm.soon === 'req' ? T('On request') : n + ' ' + T('parts')}</small>
             </button>
-          ))}
+          ); })}
         </div>
+        {(() => { const fm = FAMILIES.find((x) => x.id === famOpen), sf = SUB_FAMILIES.find((x) => x.id === fm?.sub); if (!fm || !sf) return null; const sst = partStock();
+          return (
+            <div className="shop-subs" role="group" aria-label={T(fm.name)}>
+              <span className="ss-lab">{T(fm.name)}</span>
+              {sf.parts.map((id) => { const n = sst[id] || 0, on = f.parts.includes(id);
+                return n ? <button key={id} type="button" className={'ss-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => set({ parts: on ? f.parts.filter((x) => x !== id) : [...f.parts, id] })}><img src={partArt(id)} alt="" loading="lazy" />{T(partName(id))}<em>{n}</em></button>
+                  : <button key={id} type="button" className="ss-chip req" onClick={() => requestPart({ part: partName(id) })}><img src={partArt(id)} alt="" loading="lazy" />{T(partName(id))}<em>{T('On request')}</em></button>; })}
+              {sf.soon ? <small className="ss-soon">{T(sf.soon)}</small> : null}
+            </div>
+          ); })()}
         {/* owner (18 Nov): every filter has its ads: mixed for everything, the topic's own commercial for a tab, a part family or a brand */}
         <Banners onDeals={() => setScope('deals')} onCat={(c) => set({ cats: [c] })} onGo={() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           ctx={scope !== 'all' ? { kind: scope as 'deals' | 'new' | 'limited', items: res } : f.cats.length === 1 ? { kind: 'cat', id: f.cats[0], items: res } : f.brands.length === 1 ? { kind: 'brand', id: f.brands[0], items: res } : null} />
 
-        <div className="shop-body">
+        <div className={'shop-body' + (sideOff ? ' side-off' : '')}>
           {/* quick filters on the left; the full panel is one tap away */}
           <aside className={'shop-side' + (side ? ' open' : '')} aria-label={T('Filters')}>
             <div className="shop-side-in">
@@ -232,7 +279,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               </div>
               <div className="sf"><b>{T('Brand')}</b>{D.brands.filter((b) => fc.brands[b.id] || f.brands.includes(b.id)).map((b) => <label key={b.id} className="sf-o"><input type="checkbox" checked={f.brands.includes(b.id)} onChange={() => tog('brands', b.id)} /><i /><span>{b.name}</span><small>{fc.brands[b.id] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Grade')}</b>{Object.entries(D.gradeNames).map(([g, n]) => <label key={g} className="sf-o"><input type="checkbox" checked={f.grades.includes(g)} onChange={() => tog('grades', g)} /><i /><span><span className={'pc-gr g-' + g}>{n}</span></span><small>{fc.grades[g] || 0}</small></label>)}</div>
-              <div className="sf"><b>{T('Price')} <span className="sp-sample">AED · sample</span></b>
+              <div className="sf"><b>{T('Price')} <span className="sp-sample">AED</span></b>
                 <div className="sf-pr"><input type="number" placeholder={T('Min')} value={f.min ?? ''} onChange={(e) => set({ min: e.target.value === '' ? null : +e.target.value })} /><i>–</i><input type="number" placeholder={T('Max')} value={f.max ?? ''} onChange={(e) => set({ max: e.target.value === '' ? null : +e.target.value })} /></div>
                 <div className="sf-q">{[[0, 50], [50, 150], [150, 400], [400, null]].map(([a, b]) => <button key={String(a)} type="button" className={'sp-chip' + (f.min === a && f.max === b ? ' on' : '')} onClick={() => set({ min: a, max: b })}>{b ? a + '–' + b : a + '+'}</button>)}</div>
               </div>
@@ -243,17 +290,29 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
           </aside>
 
           <div className="shop-main">
+            <div className="shop-scope" aria-live="polite">
+              <div className="ssc-l">
+                <small>{T('Showing')}</small>
+                <h2>{(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const fam = FAMILIES.filter((x) => x.cats.length && x.cats.every((c) => f.cats.includes(c))); const famCats = new Set(fam.flatMap((x) => x.cats)); const catNames = f.cats.filter((c) => !famCats.has(c)).map((c) => String(name('cats', c) || c)); const partNames = [...fam.map((x) => T(x.name)), ...catNames]; const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : partNames; const sub = (pick('models').length || pick('brands').length) && partNames.length ? ' · ' + partNames.slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
+                {(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed && fx.fixed.trim() ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null; })()}
+              </div>
+              <dl className="ssc-st">
+                <div><dt>{T('results')}</dt><dd>{fmt(res.length)}</dd></div>
+                <div><dt>{T('In stock')}</dt><dd>{fmt(res.filter((p) => p.stock_qty > 0).length)}</dd></div>
+                <div><dt>{T('From')}{trade ? ' · ' + T('Trade') : ''}</dt><dd>{res.length ? <><i>AED</i> {fmt(Math.min(...res.map((p) => (trade ? p.wholesale_price : p.price))))}</> : '—'}</dd></div>
+              </dl>
+            </div>
+            {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
             <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
-              <span className="shop-n"><b>{fmt(res.length)}</b> {T('results')}{f.q ? <> {T('for')} “<b>{f.q}</b>”</> : null}</span>
               <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
-              <button type="button" className="sp-chip y" onClick={() => setCz(true)}>{T('Customize')}</button>
-              <label className="shop-sort"><span>{T('Sort')}</span><select value={f.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>{SORTS.map(([k, l]) => <option key={k} value={k}>{T(l)}</option>)}</select></label>
+              <button type="button" className="sp-chip shop-sidebtn" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
+              <button type="button" className="sp-chip y shop-cz2" onClick={() => setCz(true)}>{T('Customize')}</button>
+              <SortMenu value={f.sort} options={SORTS} onChange={(k) => set({ sort: k })} />
               <span className="shop-vw">
                 <button type="button" className={!view.list ? 'on' : ''} onClick={() => setView({ ...view, list: false })} aria-label={T('Grid')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" /></svg></button>
                 <button type="button" className={view.list ? 'on' : ''} onClick={() => setView({ ...view, list: true })} aria-label={T('List')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5" /><rect x="3" y="10" width="18" height="4" rx="1.5" /><rect x="3" y="16" width="18" height="4" rx="1.5" /></svg></button>
               </span>
             </div>
-            {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
             {!trade ? <div className="sp-note shop-tradenote" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Prices shown are for everyone. Approved trade accounts see their trade price on every part.')} <a href="/wholesale">{T('How to get trade prices')}</a></span></div> : null}
 
             {f.cats.length === 1 && f.cats[0] === 'SCR' ? <ScreenGrades items={base.filter((p) => p.category === 'SCR')} on={f.grades} onPick={(g) => tog('grades', g)} /> : null}
@@ -279,7 +338,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                   const row = view.list ? 1 : Math.max(1, +view.cols || 4), first = row * 2, every = row * 3, n = k + 1;
                   const mid = n === first ? 1 : n > first && (n - first) % every === 0 ? 1 + (n - first) / every : 0;
                   const slot = mid && n < shown.length ? mid : n === shown.length && shown.length >= 3 && shown.length < first + every ? (mid || Math.floor(Math.max(0, n - first) / every) + 1) + (n >= first ? 1 : 0) : 0;
-                  return <React.Fragment key={p.id}><ProductCard p={p} st={st} trade={trade} open={open} list={view.list} fits={myModels.get(p.model_id)} tour={k === 0} />{slot && !emb ? <InlineAd slot={slot} lastCat={f.cats[0]} /> : null}</React.Fragment>;
+                  return <React.Fragment key={p.id}><ProductCard p={p} st={st} trade={trade} open={open} list={view.list} fits={myModels.get(p.model_id)} tour={k === 0} />{slot && !emb && (!AD_CAP || slot <= AD_CAP) ? <InlineAd slot={slot} lastCat={f.cats[0]} /> : null}</React.Fragment>;
                 })}
               </div>
             ) : (
@@ -287,6 +346,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <LiveSam circle size={96} mood="think" />
                 <b>{T('Nothing matches all of that.')}</b>
                 <span>{T('Remove a filter, try another spelling, or ask me: we may have it in the back.')}</span>
+                {(() => { const ms = f.q ? matchSubParts(f.q).filter((x) => !x.n) : []; return ms.length ? <span className="sp-acts" style={{ justifyContent: 'center' }}>{ms.slice(0, 3).map((x) => <button key={x.id} type="button" className="sp-btn sm" onClick={() => requestPart({ part: x.name, q: f.q })}>{T('Ask for')} {T(x.name)}</button>)}</span> : null; })()}
                 <span className="sp-acts" style={{ justifyContent: 'center' }}><button type="button" className="sp-btn sm" onClick={() => setF({ ...EMPTY })}>{T('Clear filters')}</button><button type="button" className="sp-btn sm ghost" onClick={() => window.dispatchEvent(new CustomEvent('se:chat', { detail: { q: f.q || 'Do you have this part?' } }))}>{T('Ask Samsoom')}</button></span>
               </div>
             )}
@@ -316,7 +376,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
       {cmp.length ? (
         <div className="cmp-tray">
           <span className="cmp-l"><b>{T('Compare')}</b><small>{cmp.length < 2 ? T('Pick another part to compare') : cmp.length + ' / 3'}</small></span>
-          <span className="cmp-items">{cmp.map((p) => <span key={p.id} className="cmp-it"><img src={p.img} alt="" /><span className="cmp-it-t"><small>{p.title}</small><GradeTag g={p.grade} name={p.gradeName} size="sm" /></span><button type="button" onClick={() => store.cmp(p.id)} aria-label={T('Remove')}>×</button></span>)}</span>
+          <span className="cmp-items">{cmp.map((p) => <span key={p.id} className="cmp-it"><img loading="lazy" decoding="async" src={p.img} alt="" /><span className="cmp-it-t"><small>{p.title}</small><GradeTag g={p.grade} name={p.gradeName} size="sm" /></span><button type="button" onClick={() => store.cmp(p.id)} aria-label={T('Remove')}>×</button></span>)}</span>
           <button type="button" className="sp-btn sm" disabled={cmp.length < 2} onClick={() => { close(); setCmpOpen(true); }}>{T('Compare now')}</button>
           <button type="button" className="cmp-clr" onClick={() => cmp.forEach((p) => store.cmp(p.id))}>{T('Clear')}</button>
         </div>
@@ -325,6 +385,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
 
       <Customize open={cz} f={f} view={view} onClose={() => setCz(false)} onApply={(nf, nv) => { setF(nf); setView(nv); setCz(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <ProductView id={pid} me={me} onClose={close} onOpen={open} />
+      <ReportHost />
     </div>
   );
 }

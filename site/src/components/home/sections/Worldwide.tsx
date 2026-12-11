@@ -36,7 +36,8 @@ export default function Worldwide({ v }: { v: Vals }) {
                 gap: '10px',
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
-                letterSpacing: '.14em',
+                letterSpacing: '.18em',
+                fontWeight: 700,
                 color: '#F7C032',
               }}
             >
@@ -137,7 +138,7 @@ export default function Worldwide({ v }: { v: Vals }) {
               display: 'flex',
               flexDirection: 'column',
               borderRadius: '24px',
-              background: '#0B0C0D',
+              background: '#1E2023',
               boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.08)',
               overflow: 'hidden',
             }}

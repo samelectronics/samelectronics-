@@ -70,24 +70,36 @@ function Packed() {
   const ref = useRef<HTMLDivElement>(null);
   useClock(ref, 7, React.useCallback((t: number) => {
     const R = ref.current; if (!R) return;
-    const set = (q: string, s: Partial<CSSStyleDeclaration>) => { const e = R.querySelector<HTMLElement>(q); if (e) Object.assign(e.style, s); };
-    const inn = eio(seg(t, 0.3, 1.1)), pad = seg(t, 1.5, 0.8), tape = eio(seg(t, 2.4, 0.7)), lab = eio(seg(t, 3.3, 0.6)), stick = seg(t, 3.9, 0.25), out = seg(t, 6.4, 0.5);
+    const set = (q: string, s: Partial<CSSStyleDeclaration>) => { R.querySelectorAll<HTMLElement>(q).forEach((e) => Object.assign(e.style, s)); };
+    const fl = eio(seg(t, 1.7, 0.7)), inn = eio(seg(t, 0.3, 1.1)), pad = seg(t, 1.5, 0.8), tape = eio(seg(t, 2.4, 0.7)), lab = eio(seg(t, 3.3, 0.6)), stick = seg(t, 3.9, 0.25), out = seg(t, 6.4, 0.5);
     set('.pk-item', { transform: `translateY(${(-70 + inn * 70).toFixed(1)}%)`, opacity: String(1 - seg(t, 1.3, 0.3)) });
     set('.pk-pad', { opacity: String(pad), transform: `scaleY(${(0.3 + 0.7 * pad).toFixed(3)})` });
-    set('.pk-flap', { transform: `scaleY(${(1 - tape * 0.92).toFixed(3)})` });
-    set('.pk-tape', { transform: `scaleX(${tape.toFixed(3)})` }); set('.pk-sweep', { transform: `translateX(${(-120 + seg(t, 2.6, 0.8) * 340).toFixed(0)}%)` });
+    set('.pk-flap', { transform: `scaleY(${(-1.7 + 2.7 * fl).toFixed(3)})` });
+    set('.pk-tape', { transform: `scaleX(${tape.toFixed(3)})` }); set('.pk-sweep', { transform: `translateX(${(-120 + seg(t, 2.6, 0.8) * 340).toFixed(0)}%)`, opacity: '1' });
     set('.pk-lbl', { transform: `translateY(${(-60 + lab * 60).toFixed(1)}px) rotate(${(-6 + stick * 6).toFixed(1)}deg) scale(${(1.08 - stick * 0.08).toFixed(3)})`, opacity: String(lab) });
     set('.pk-all', { opacity: String(1 - out) });
   }, []));
   return (
     <div className="nwp" ref={ref} aria-hidden="true">
       <div className="pk-all">
+        <svg className="pk-back" viewBox="0 0 220 150" width="220" height="150"><defs><radialGradient id="pkSh" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#000" stopOpacity=".7" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient><linearGradient id="pkIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2E2012" /><stop offset="1" stopColor="#5A4228" /></linearGradient></defs>
+          <ellipse cx="128" cy="126" rx="104" ry="11" fill="url(#pkSh)" /><ellipse cx="96" cy="124" rx="64" ry="3.2" fill="rgba(0,0,0,.55)" />
+          <polygon points="38,58 72,44 174,44 140,58" fill="url(#pkIn)" /></svg>
         <img loading="lazy" decoding="async" className="pk-item" src="/assets/shots/sc-or-box-480.webp" alt="" />
-        <span className="pk-ctn">
-          <span className="pk-pad" />
-          <span className="pk-flap" />
-          <span className="pk-tape"><i className="pk-sweep" /></span>
-        </span>
+        <svg className="pk-front" viewBox="0 0 220 150" width="220" height="150"><defs>
+          <linearGradient id="pkF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D7AE75" /><stop offset=".55" stopColor="#C29555" /><stop offset="1" stopColor="#AB7F45" /></linearGradient>
+          <linearGradient id="pkR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#92683A" /><stop offset="1" stopColor="#76512B" /></linearGradient>
+          <linearGradient id="pkT" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#E6C48F" /><stop offset="1" stopColor="#F2DAB0" /></linearGradient>
+          <linearGradient id="pkTp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFD965" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#D49C1A" /></linearGradient>
+          <pattern id="pkFl" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="none" /><rect width="1.2" height="6" fill="rgba(95,58,22,.16)" /><rect x="1.2" width="1.6" height="6" fill="rgba(255,235,200,.09)" /></pattern></defs>
+          <polygon points="34,60 142,60 142,124 34,124" fill="url(#pkF)" /><polygon points="34,60 142,60 142,124 34,124" fill="url(#pkFl)" />
+          <polygon points="34,60 142,60 142,66 34,66" fill="rgba(255,255,255,.12)" /><polygon points="34,112 142,112 142,124 34,124" fill="rgba(74,44,12,.2)" /><rect x="34" y="60" width="2" height="64" fill="rgba(255,255,255,.18)" />
+          <polygon points="142,60 178,42 178,106 142,124" fill="url(#pkR)" /><polygon points="142,60 178,42 178,106 142,124" fill="url(#pkFl)" opacity=".6" />
+          <line x1="142" y1="60" x2="142" y2="124" stroke="#2E1B07" strokeOpacity=".35" strokeWidth="1" /><polyline points="34,124 142,124 178,106" fill="none" stroke="#2E1B07" strokeOpacity=".4" strokeWidth="1" />
+          <g className="pk-flap" style={{ transformOrigin: '50% 0%', transformBox: 'fill-box' }}><polygon points="72,44 174,44 158,51.5 54,51.5" fill="url(#pkT)" /><polygon points="72,44 174,44 173,45.4 71,45.4" fill="rgba(255,255,255,.5)" /></g>
+          <g className="pk-flap" style={{ transformOrigin: '50% 100%', transformBox: 'fill-box' }}><polygon points="34,60 142,60 158,51.5 54,51.5" fill="url(#pkT)" /><polygon points="34,60 142,60 142,58.6 34,58.6" fill="rgba(138,93,43,.35)" /></g>
+          <g className="pk-tape" style={{ transformOrigin: '0% 50%', transformBox: 'fill-box' }}><polygon points="60,47 168,47 152,55 46,55" fill="url(#pkTp)" /><polygon points="60,47 168,47 167,48.4 59,48.4" fill="rgba(255,255,255,.45)" /><polygon points="46,55 152,55 152,56.6 46,56.6" fill="rgba(138,93,0,.35)" /><g style={{ clipPath: 'polygon(60px 47px,168px 47px,152px 55px,46px 55px)' }}><rect className="pk-sweep" x="40" y="46" width="34" height="10" fill="rgba(255,255,255,.55)" style={{ transform: 'skewX(-28deg)' }} /></g></g>
+        </svg>
         <span className="pk-lbl"><b data-no-i18n="">SE-4544</b><em /><small>DXB → LOS · 2.4 kg</small></span>
       </div>
     </div>

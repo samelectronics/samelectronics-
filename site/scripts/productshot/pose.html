@@ -192,6 +192,31 @@ function product() {
     // owner (27 Oct): the shop's logo built into the glass (as on the teardown phone) and the purple protective film every new back cover ships with on its lenses
     const film = new THREE.MeshPhysicalMaterial({ color: 0x8a5cf0, transparent: true, opacity: 0.55, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.6, envMapIntensity: 1.6, side: THREE.DoubleSide });
     (S.LENS || []).forEach(([lx, ly, lr]) => { const f = new THREE.Mesh(new THREE.CircleGeometry(lr * 1.18, 48), film); f.position.set(lx, ly, -0.052); f.rotation.y = PI; b.add(f); const tab = RB(0.1, 0.05, 0.002, 0.01, film); tab.position.set(lx + lr * 1.2, ly - lr * 0.4, -0.052); tab.rotation.z = -0.5; b.add(tab); }); }
+  else if (ITEM === 'glass') { // owner (CC 47): screen protector / tempered glass: a thin bevelled sheet with a printed black border, a peel tab and the camera cut-out
+    const w = PW * 0.96, h = PH * 0.97;
+    const sh = new THREE.Shape(); sh.moveTo(-w / 2 + 0.07, -h / 2); sh.lineTo(w / 2 - 0.07, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + 0.07); sh.lineTo(w / 2, h / 2 - 0.07); sh.quadraticCurveTo(w / 2, h / 2, w / 2 - 0.07, h / 2); sh.lineTo(-w / 2 + 0.07, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - 0.07); sh.lineTo(-w / 2, -h / 2 + 0.07); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + 0.07, -h / 2);
+    const gm = new THREE.MeshPhysicalMaterial({ color: 0xcfe8f7, transparent: true, opacity: 0.34, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 2.6, iridescence: 0.25, side: THREE.DoubleSide });
+    const sheet = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.014, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 16 }), gm); sheet.position.z = -0.007; g.add(sheet);
+    const bd = new THREE.Shape(); const bw = w - 0.01, bh = h - 0.01; bd.moveTo(-bw / 2, -bh / 2); bd.lineTo(bw / 2, -bh / 2); bd.lineTo(bw / 2, bh / 2); bd.lineTo(-bw / 2, bh / 2); bd.lineTo(-bw / 2, -bh / 2);
+    const hole = new THREE.Path(); const iw = w - 0.13, ih = h - 0.16; hole.moveTo(-iw / 2, -ih / 2); hole.lineTo(-iw / 2, ih / 2); hole.lineTo(iw / 2, ih / 2); hole.lineTo(iw / 2, -ih / 2); hole.lineTo(-iw / 2, -ih / 2); bd.holes.push(hole);
+    const border = new THREE.Mesh(new THREE.ShapeGeometry(bd), new THREE.MeshPhysicalMaterial({ color: 0x0d0e10, roughness: 0.25, clearcoat: 0.8 })); border.position.z = 0.0215; g.add(border);
+    const tab = RB(0.3, 0.1, 0.006, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x2f7de1, roughness: 0.4, clearcoat: 0.5 })); tab.position.set(0.0, h / 2 + 0.03, 0.02); tab.rotation.x = -0.25; g.add(tab);
+    const cam1 = CY(0.05, 0.004, mBlack(0.3), 24); cam1.rotation.x = PI / 2; cam1.position.set(-w * 0.2, h / 2 - 0.16, 0.024); g.add(cam1);
+    g.userData.size = [PW, PH]; }
+  else if (ITEM === 'pen') { // stylus: knurled metal barrel, soft tip, yellow clicker band
+    const prof = [[0, -1.05], [0.012, -1.0], [0.03, -0.9], [0.045, -0.72], [0.05, -0.6], [0.05, 0.78], [0.046, 0.82], [0.046, 0.9], [0.04, 0.95], [0, 0.97]].map(([r, y]) => new THREE.Vector2(r, y));
+    const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), new THREE.MeshPhysicalMaterial({ color: 0x1a1b1e, metalness: 0.55, roughness: 0.3, clearcoat: 0.7, envMapIntensity: 1.5 })); g.add(body);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0515, 0.0515, 0.07, 48), new THREE.MeshPhysicalMaterial({ color: 0xf7c032, metalness: 0.5, roughness: 0.3, clearcoat: 0.6 })); band.position.y = 0.7; g.add(band);
+    const tipM = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.1, 24), mMetal(0xd4d7db, 0.2)); tipM.rotation.x = PI; tipM.position.y = -1.08; g.add(tipM);
+    const clip = RB(0.02, 0.5, 0.02, 0.008, mMetal(0xc2c6cb, 0.25)); clip.position.set(0.06, 0.45, 0); g.add(clip);
+    g.rotation.z = -0.12; g.userData.size = [0.5, 2.1]; }
+  else if (ITEM === 'screws') { // screw set: eight screws in two sizes and two brackets on a small tray
+    const tray = RB(1.3, 0.7, 0.05, 0.05, new THREE.MeshPhysicalMaterial({ color: 0xe9e9e4, roughness: 0.6 })); g.add(tray);
+    const scr = (r, l, col) => { const s = new THREE.Group(); const head = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, 0.02, 24), mMetal(col, 0.2)); head.rotation.x = PI / 2; s.add(head); const slot1 = RB(r * 1.5, r * 0.28, 0.01, 0.003, mBlack(0.8)); slot1.position.z = 0.012; s.add(slot1); const slot2 = RB(r * 0.28, r * 1.5, 0.01, 0.003, mBlack(0.8)); slot2.position.z = 0.012; s.add(slot2); const sh2 = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r * 0.38, l, 16), mMetal(col, 0.28)); sh2.rotation.x = PI / 2; sh2.position.z = -l / 2; s.add(sh2); return s; };
+    for (let i = 0; i < 8; i++) { const sc = scr(i < 4 ? 0.055 : 0.04, i < 4 ? 0.08 : 0.06, i % 2 ? 0xbfc3c8 : 0x9ea3a9); sc.position.set(-0.45 + (i % 4) * 0.3, i < 4 ? 0.17 : -0.05, 0.035); sc.rotation.y = (i * 0.5); g.add(sc); }
+    const bk = (w) => { const b = RB(w, 0.09, 0.014, 0.02, mMetal(0xb9bdc3, 0.25)); const h1 = CY(0.02, 0.016, mBlack(0.9), 16); h1.rotation.x = PI / 2; h1.position.set(-w * 0.3, 0, 0.008); b.add(h1); const h2 = h1.clone(); h2.position.x = w * 0.3; b.add(h2); return b; };
+    const b1 = bk(0.5); b1.position.set(-0.28, -0.24, 0.04); g.add(b1); const b2 = bk(0.34); b2.position.set(0.3, -0.24, 0.04); b2.rotation.z = 0.12; g.add(b2);
+    g.rotation.x = -0.35; g.userData.size = [0.95, 0.62]; g.userData.maxK = 2.2; }
   else if (ITEM === 'frm') { g.add(take(S.L[1])); g.userData.size = [PW, PH]; }
   else if (ITEM === 'bat') { const b = take(S.L[4]); b.position.y = 0.51; g.add(b); g.userData.size = [1.06, 1.6]; }
   else if (ITEM === 'board') { const b = take(S.L[3]); b.position.set(0.23, -0.81, 0); g.add(b); g.userData.size = [0.9, 1.24]; }
@@ -264,12 +289,24 @@ async function carton(prodW, prodH, BX = BOX) {
     ar = CW0 / CH0; depth = 0.42; side = '#EEEEEB'; topC = '#F2F2EF';
     const fw = 900, fh = Math.round(900 / ar);
     faceTex = cv(fw, fh, (x, w, h) => { paper(x, w, h, '#F6F6F3', 5); if (SIDE > 0) { x.translate(w * 0.25, h * 0.02); x.scale(0.8, 0.8); } // Arabic: the print sits on the visible (right) part
-      const u = w / 900, lr = 62 * u; if (LOGO) { x.save(); x.beginPath(); x.arc(w * 0.13 + lr, h * 0.08 + lr, lr, 0, 7); x.clip(); x.drawImage(LOGO, w * 0.13, h * 0.08, lr * 2, lr * 2); x.restore(); x.strokeStyle = 'rgba(38,40,43,.18)'; x.lineWidth = 2 * u; x.beginPath(); x.arc(w * 0.13 + lr, h * 0.08 + lr, lr, 0, 7); x.stroke(); }
-      x.fillStyle = '#26282B'; x.font = `600 ${Math.round(44 * u)}px ${SG}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(7 * u)}px`; x.fillText('SAM ELECTRONICS', w * 0.13 + lr * 2 + 26 * u, h * 0.08 + lr - 4 * u);
-      x.fillStyle = '#6B6E73'; x.font = `500 ${Math.round(19 * u)}px ${IN}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(4 * u)}px`; x.fillText('QUALITY · WARRANTY · PRICE', w * 0.13 + lr * 2 + 28 * u, h * 0.08 + lr + 30 * u); if ('letterSpacing' in x) x.letterSpacing = '0px';
-      x.fillStyle = '#F7C032'; x.fillRect(w * 0.13, h * 0.08 + lr * 2 + 34 * u, w * 0.74, 6 * u);
-      x.fillStyle = '#26282B'; x.font = `700 ${Math.round(64 * u)}px ${SG}`; x.fillText(({ bat: 'BATTERY', bcv: 'BACK COVER', flx: 'CHARGING FLEX', cam: 'CAMERA', sml: 'SMALL PARTS', aud: 'AUDIO PARTS', frm: 'FRAME', board: 'BOARD', scr: 'DISPLAY' })[ITEM] || 'MOBILE PART', w * 0.13, h * 0.08 + lr * 2 + 120 * u);
-      x.fillStyle = '#6B6E73'; x.font = `500 ${Math.round(24 * u)}px ${IN}`; x.fillText('Genuine · tested before it ships', w * 0.13, h * 0.08 + lr * 2 + 160 * u); });
+      // owner (CC 49): the Sam Electronics carton, clean and bold: a graphite header with the round logo, a yellow slash, the part name set big, fold creases and a lit edge
+      const u = w / 900, lr = 56 * u, hh = h * 0.3;
+      x.fillStyle = '#26282B'; x.fillRect(0, 0, w, hh);
+      const hg = x.createLinearGradient(0, 0, w, hh); hg.addColorStop(0, 'rgba(255,255,255,.10)'); hg.addColorStop(0.5, 'rgba(255,255,255,0)'); x.fillStyle = hg; x.fillRect(0, 0, w, hh);
+      x.fillStyle = '#F7C032'; x.beginPath(); x.moveTo(w * 0.7, 0); x.lineTo(w, 0); x.lineTo(w, hh); x.lineTo(w * 0.6, hh); x.closePath(); x.fill();
+      x.fillStyle = '#26282B'; x.beginPath(); x.moveTo(w * 0.84, 0); x.lineTo(w, 0); x.lineTo(w, hh * 0.5); x.closePath(); x.fill();
+      if (LOGO) { x.save(); x.beginPath(); x.arc(w * 0.1 + lr, hh / 2, lr, 0, 7); x.clip(); x.drawImage(LOGO, w * 0.1, hh / 2 - lr, lr * 2, lr * 2); x.restore(); x.strokeStyle = '#F7C032'; x.lineWidth = 4 * u; x.beginPath(); x.arc(w * 0.1 + lr, hh / 2, lr + 3 * u, 0, 7); x.stroke(); }
+      x.fillStyle = '#FFFFFF'; x.font = `700 ${Math.round(38 * u)}px ${SG}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(3 * u)}px`; x.fillText('SAM', w * 0.1 + lr * 2 + 26 * u, hh / 2 - 2 * u);
+      x.fillStyle = '#F7C032'; x.fillText('ELECTRONICS', w * 0.1 + lr * 2 + 26 * u, hh / 2 + 46 * u);
+      x.fillStyle = 'rgba(255,255,255,.62)'; x.font = `500 ${Math.round(17 * u)}px ${JB}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(3 * u)}px`; x.fillText('QUALITY · WARRANTY · PRICE', w * 0.1 + lr * 2 + 28 * u, hh / 2 + 84 * u); if ('letterSpacing' in x) x.letterSpacing = '0px';
+      let fz = 96 * u; const T0 = ({ bat: 'BATTERY', bcv: 'BACK COVER', flx: 'CHARGING FLEX', cam: 'CAMERA', sml: 'SMALL PARTS', aud: 'AUDIO PARTS', frm: 'FRAME', board: 'BOARD', scr: 'DISPLAY', glass: 'SCREEN GLASS', pen: 'STYLUS PEN', screws: 'SCREW SET' })[ITEM] || 'MOBILE PART';
+      x.fillStyle = '#26282B'; x.font = `800 ${fz}px ${SG}`; const tw0 = x.measureText(T0).width; if (tw0 > w * 0.5) { fz *= (w * 0.5) / tw0; x.font = `800 ${fz}px ${SG}`; } x.fillText(T0, w * 0.1, hh + 128 * u);
+      x.fillStyle = '#F7C032'; x.fillRect(w * 0.1, hh + 158 * u, w * 0.22, 12 * u);
+      x.fillStyle = '#5A5D62'; x.font = `500 ${Math.round(26 * u)}px ${IN}`; x.fillText('Genuine · tested before it ships', w * 0.1, hh + 214 * u);
+      // the fold: a crease under the header, a faint flap line at the top, and a lit edge all round
+      const cg = x.createLinearGradient(0, hh, 0, hh + 14 * u); cg.addColorStop(0, 'rgba(0,0,0,.28)'); cg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = cg; x.fillRect(0, hh, w, 14 * u);
+      x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, hh - 2 * u, w, 2 * u); x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(0, h * 0.045, w, 2 * u);
+      x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 5 * u; x.strokeRect(2 * u, 2 * u, w - 4 * u, h - 4 * u); });
   }
   // owner (27 Oct): ONE carton size for every part (height CH0; photo boxes keep their own proportions)
   const bh = CH0, bw = bh * ar;
@@ -348,6 +385,8 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film')
   const sc2 = new THREE.Group(); sc2.add(cup, stem, ring); sc2.scale.setScalar(1.3); sc2.position.set(-SIDE * 1.15, 0, 0.1); sc2.rotation.y = 0.4; tools.add(sc2);
   tools.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(tools); }
 stand.rotation.set(-5 * PI / 180, -SIDE * 20 * PI / 180, 0);
+// owner (CC 49): 3-4 real angles of a product: view=back (turned round), side (edge-on 3/4) and tilt (leaning towards you, seen from above); same stage, light and camera
+{ const V = Q.get('view'); if (V === 'back') stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
 stand.updateMatrixWorld(true); { const bb = new THREE.Box3().setFromObject(stand); stand.position.y -= bb.min.y; }
 if (prod.userData.film) prod.userData.film(+(Q.get('f') || 0), stand); // after sizing and grounding: the frame never changes the scale
 // the fixed camera: same for every render

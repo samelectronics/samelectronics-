@@ -8,9 +8,13 @@
 // Styles in src/styles/dc-base.css (.sc2-*).
 import ChatChoice from './ChatChoice';
 import OffscreenPause from './OffscreenPause';
-import Toaster from './Toaster';
+import Toaster, { toast } from './Toaster';
 import MedalWatch from '@/components/account/MedalWatch';
+import { RequestPartHost } from '@/components/shop/ShareSheets';
 import MouseGlow from './MouseGlow';
+import CircuitFx from './CircuitFx';
+import BrandSelect from './BrandSelect';
+import { refreshRates } from '@/lib/prefs';
 import LinkPreview from './LinkPreview';
 import HeaderFit from './HeaderFit';
 import CmpFull from '@/components/shop/CmpFull';
@@ -65,6 +69,19 @@ export default function SiteControls() {
   const [inst, setInst] = useState<null | { prompt: () => void }>(null);
   const [draft, setDraft] = useState({ memory: true, signal: false, booster: false });
   // Samsoom's stock alerts and price watches: compare with the live catalogue once the page settles (rings the bell)
+  useEffect(() => { refreshRates(); }, []);
+  // The cookie banner reports its height, so the Samsoom button and the Hero films make room for it instead of sitting behind it.
+  useEffect(() => {
+    const h = document.documentElement;
+    if (!banner || panel) { h.classList.remove('se-ck-on'); h.style.removeProperty('--se-ck-h'); return; }
+    let ro: ResizeObserver | null = null;
+    const raf = requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>('.sc2-banner'); if (!el) return;
+      const set = () => { h.style.setProperty('--se-ck-h', Math.round(el.getBoundingClientRect().height + 16) + 'px'); h.classList.add('se-ck-on'); };
+      set(); if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(set); ro.observe(el); }
+    });
+    return () => { cancelAnimationFrame(raf); ro && ro.disconnect(); h.classList.remove('se-ck-on'); h.style.removeProperty('--se-ck-h'); };
+  }, [banner, panel]);
   useEffect(() => { const t = window.setTimeout(() => { import('@/lib/watch').then((m) => m.checkWatches()).catch(() => {}); }, 5000); return () => window.clearTimeout(t); }, []);
   useEffect(() => {
     installBrandSelects();
@@ -84,7 +101,13 @@ export default function SiteControls() {
     if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('/sw.js').catch(() => {});
     const bip = (e: Event) => { e.preventDefault(); setInst(e as unknown as { prompt: () => void }); }; window.addEventListener('beforeinstallprompt', bip);
     // every click gives its own quiet sound (buttons and links; the element can name one with data-sound)
-    const click = (e: MouseEvent) => { const el = (e.target as Element | null)?.closest?.('button, a, [role="button"], [role="tab"], [role="option"]') as HTMLElement | null; if (!el || el.closest('[data-no-sound]')) return; const s = (el.closest('[data-sound]') as HTMLElement | null)?.dataset.sound as Snd | undefined;
+    // R16 rule 11 (owner: "the sounds take time before playing"): with a mouse or pen the sound plays the moment the
+    // button is PRESSED, not when it is released; touch keeps the click (a finger that starts a scroll must stay silent)
+    let pressed: Element | null = null, pressedAt = 0;
+    const press = (e: PointerEvent) => { if (e.pointerType === 'touch' || e.button !== 0) return; const el = (e.target as Element | null)?.closest?.('button, a, [role="button"], [role="tab"], [role="option"]'); if (!el) return; pressed = el; pressedAt = performance.now(); click(e as unknown as MouseEvent, true); };
+    const click = (e: MouseEvent, early = false) => { const el = (e.target as Element | null)?.closest?.('button, a, [role="button"], [role="tab"], [role="option"]') as HTMLElement | null; if (!el || el.closest('[data-no-sound]')) return;
+      if (!early && el === pressed && performance.now() - pressedAt < 1500) { pressed = null; return; } // already played on press
+      const s = (el.closest('[data-sound]') as HTMLElement | null)?.dataset.sound as Snd | undefined;
       // owner (16 Nov): one family, each function its own touch
       const lbl = ((el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + el.className.toString() + ' ' + (el.dataset.en || '')).toLowerCase(), txt = (el.textContent || '').trim();
       // owner (18 Nov): closing has its own tone (a soft falling pair), not the same click as opening
@@ -102,8 +125,8 @@ export default function SiteControls() {
     if (signed) import('@/lib/backend').then(async ({ backend }) => { const me = await backend.me().catch(() => null); setWaCustomer(me ? { name: me.name, email: me.email, phone: (me as { phone?: string }).phone } : null); }).catch(() => {});
     const cart = () => play('add');
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPanel(false); }; document.addEventListener('keydown', esc);
-    window.addEventListener('se:prefs', onP); window.addEventListener('se:settings', onOpen); window.addEventListener('se:lang', onLang); document.addEventListener('click', click, true); window.addEventListener('se:cart', cart);
-    return () => { window.clearInterval(iv); window.removeEventListener('se:prefs', onP); window.removeEventListener('se:settings', onOpen); window.removeEventListener('se:lang', onLang); document.removeEventListener('click', click, true); document.removeEventListener('click', waLog, true); window.removeEventListener('se:cart', cart); window.removeEventListener('beforeinstallprompt', bip); document.removeEventListener('keydown', esc); };
+    window.addEventListener('se:prefs', onP); window.addEventListener('se:settings', onOpen); window.addEventListener('se:lang', onLang); document.addEventListener('click', click as (e: MouseEvent) => void, true); document.addEventListener('pointerdown', press, true); window.addEventListener('se:cart', cart);
+    return () => { window.clearInterval(iv); window.removeEventListener('se:prefs', onP); window.removeEventListener('se:settings', onOpen); window.removeEventListener('se:lang', onLang); document.removeEventListener('click', click as (e: MouseEvent) => void, true); document.removeEventListener('pointerdown', press, true); document.removeEventListener('click', waLog, true); window.removeEventListener('se:cart', cart); window.removeEventListener('beforeinstallprompt', bip); document.removeEventListener('keydown', esc); };
   }, []);
   if (!p) return null;
   const save = (c: { memory: boolean; signal: boolean; booster: boolean }) => { setPrefs({ consent: { ...c, at: Date.now() } }); setBanner(false); };
@@ -116,7 +139,10 @@ export default function SiteControls() {
       <OffscreenPause />
       <Toaster />
       <MedalWatch />
+      <RequestPartHost />
       <MouseGlow />
+      <CircuitFx />
+      <BrandSelect />
       <LinkPreview />
       <HeaderFit />
       <CmpFull />
@@ -142,7 +168,7 @@ export default function SiteControls() {
               </section>
             ) : null}
             <section>
-              <h4>{T('Your privacy, your choice')}</h4>
+              <h4 className="sc2-h4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z" /></svg>{T('Your privacy, your choice')}<em className="sc2-sum">{1 + (draft.memory ? 1 : 0) + (draft.signal ? 1 : 0) + (draft.booster ? 1 : 0)} / 4 {T('on')}</em></h4>
               {CATS.map((c) => (
                 <details key={c.k} className="sc2-cat sc2-cat2">
                   <summary>
@@ -154,7 +180,7 @@ export default function SiteControls() {
                 </details>
               ))}
               <a className="sc2-more" href="/cookies">{T('The full cookies page')} →</a>
-              <div className="sc2-pacts"><button type="button" className="st-btn st-grey" onClick={() => { save({ memory: false, signal: false, booster: false }); setPanel(false); }}>{T('Deny all')}</button><button type="button" className="st-btn st-go" data-sound="success" onClick={() => { save(draft); setPanel(false); }}>{T('Save my choice')}</button></div>
+              <div className="sc2-pacts"><button type="button" className="st-btn st-grey" onClick={() => { save({ memory: false, signal: false, booster: false }); setPanel(false); toast(T('Saved: only essential files are on'), 'off'); }}>{T('Deny all')}</button><button type="button" className="st-btn st-go" data-sound="success" onClick={() => { save(draft); setPanel(false); toast(T('Your choice is saved')); }}>{T('Save my choice')}</button></div>
             </section>
             {panel === 'all' ? (
               <section>

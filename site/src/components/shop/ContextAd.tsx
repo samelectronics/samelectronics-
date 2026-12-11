@@ -3,7 +3,8 @@
 // should be specific to that option". When the visitor is on Offers, New arrivals, Limited stock, one part family or one
 // brand, the big advert becomes that topic's own commercial in the teardown style: the word slams in with a shake, the
 // real parts of that topic whip in one after another, the numbers count, the grade tags drop; it loops calmly.
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTick } from '@/lib/useTick';
 import { type Product, priceText, data } from '@/lib/catalog';
 import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
@@ -14,24 +15,25 @@ export type Ctx = { kind: 'deals' | 'new' | 'limited' | 'cat' | 'brand'; id?: st
 
 function Countdown({ to }: { to: number }) {
   const [n, setN] = useState(Date.now());
-  useEffect(() => { const t = window.setInterval(() => setN(Date.now()), 1000); return () => window.clearInterval(t); }, []);
+  const cdRoot = useRef<HTMLSpanElement>(null);
+  useTick(() => setN(Date.now()), 1000, cdRoot);
   const d = Math.max(0, to - n), h = Math.floor(d / 36e5), m = Math.floor((d % 36e5) / 6e4), s = Math.floor((d % 6e4) / 1e3), p = (x: number) => String(x).padStart(2, '0');
-  return <span className="cad-cd" data-no-i18n=""><b>{p(h)}</b><i>:</i><b>{p(m)}</b><i>:</i><b>{p(s)}</b></span>;
+  return <span ref={cdRoot} className="cad-cd" data-no-i18n=""><b>{p(h)}</b><i>:</i><b>{p(m)}</b><i>:</i><b>{p(s)}</b></span>;
 }
 
 export default function ContextAd({ ctx, onGo }: { ctx: Ctx; onGo: () => void }) {
   const D = data(), it = ctx.items.filter((p) => p.img);
   const [k, setK] = useState(0);
-  useEffect(() => { const t = window.setInterval(() => setK((v) => v + 1), 2600); return () => window.clearInterval(t); }, []);
+  useTick(() => setK((v) => v + 1), 2600);
   const cat = ctx.kind === 'cat' ? D?.categories.find((c) => c.id === ctx.id) : null, brand = ctx.kind === 'brand' ? D?.brands.find((b) => b.id === ctx.id) : null;
   const from = it.length ? Math.min(...it.map((p) => p.price).filter((x) => x > 0)) : 0;
   const grades = Array.from(new Map(it.map((p) => [p.grade, p.gradeName])).entries());
   const ends = ctx.kind === 'deals' ? Math.min(...it.map((p) => p.dealEnds || Infinity)) : Infinity;
   const top = ctx.kind === 'deals' ? Math.max(0, ...it.map((p) => p.deal || 0)) : 0;
   const M: Record<Ctx['kind'], { k: string; a: string; b: string; word: string; ac: string; cta: string }> = {
-    deals: { k: 'OFFERS · ENDING SOON', a: 'Deals that', b: 'end soon.', word: 'DEALS', ac: '#FF5A5F', cta: 'Shop every deal' },
-    new: { k: 'NEW ARRIVALS · THIS WEEK', a: 'Fresh stock.', b: 'Just landed.', word: 'NEW', ac: '#38BDF8', cta: 'See what is new' },
-    limited: { k: 'LIMITED STOCK', a: 'Last pieces.', b: 'Gone soon.', word: 'LAST', ac: '#F59E0B', cta: 'Grab them now' },
+    deals: { k: 'OFFERS · ENDING SOON', a: 'Deals that', b: 'end soon.', word: 'DEALS', ac: '#F7C032', cta: 'Shop every deal' },
+    new: { k: 'NEW ARRIVALS · THIS WEEK', a: 'Fresh stock.', b: 'Just landed.', word: 'NEW', ac: '#F7C032', cta: 'See what is new' },
+    limited: { k: 'LIMITED STOCK', a: 'Last pieces.', b: 'Gone soon.', word: 'LAST', ac: '#F7C032', cta: 'Grab them now' },
     cat: { k: (cat?.name || '').toUpperCase() + ' · ' + T('EVERY GRADE'), a: 'Every ' + (cat?.one || 'part').toLowerCase() + '.', b: 'Every grade.', word: (cat?.name || 'PARTS').toUpperCase(), ac: '#F7C032', cta: 'Show them all' },
     brand: { k: (brand?.name || '').toUpperCase() + ' · ' + T('PARTS'), a: 'Every ' + (brand?.name || '') + '.', b: 'Every part.', word: (brand?.name || 'BRAND').toUpperCase(), ac: brand ? brandInk(brand.id) : '#F7C032', cta: 'Show them all' },
   };
@@ -55,7 +57,7 @@ export default function ContextAd({ ctx, onGo }: { ctx: Ctx; onGo: () => void })
       <div className="cad-r" aria-hidden="true">
         {show.map((p, n) => p ? (
           <span key={p.id + '-' + k + '-' + n} className={'cad-p p' + n}>
-            <img src={p.img} alt="" />
+            <img loading="lazy" decoding="async" src={p.img} alt="" />
             <span className="cad-pl"><GradeTag g={p.grade} name={p.gradeName} size="sm" /><b>{p.modelName}</b><em>{priceText(p.price)}</em></span>
           </span>) : null)}
         <i className="cad-flash" key={'f' + k} />

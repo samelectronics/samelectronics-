@@ -10,7 +10,7 @@ export default function DotGlobe({ size = 240, speed = 6, className, style }: { 
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current; if (!cv) return; const x = cv.getContext('2d'); if (!x) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), N = Math.round(size * dpr); cv.width = cv.height = N;
+    const dpr = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), N = Math.round(size * dpr); cv.width = cv.height = N;
     let raf = 0, vis = false, last = 0; const t0 = performance.now() / 1000;
     const D = Math.PI / 180, R = N / 2 - 5 * dpr, C = N / 2, p0 = 22 * D, sp0 = Math.sin(p0), cp0 = Math.cos(p0);
     const v3 = (lon: number, lat: number) => [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)];

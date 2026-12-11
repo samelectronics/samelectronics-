@@ -8,6 +8,14 @@ import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { registerScene } from '@/dc/gl-budget';
 import { jumping, jumpTo } from '@/lib/jumpScroll';
 
+// Speed (Item 1): the 3D scenes (three.js, ~670 KB) used to start at page load, competing with the Hero for the main thread.
+// They now wait until the opening loader has handed over and the browser is idle (hard cap 9 s), so the Hero stays first.
+const seQuiet = () => new Promise((res) => { let done = false; const fin = () => { if (!done) { done = true; res(); } };
+  const go = () => { const ric = window.requestIdleCallback || ((f) => setTimeout(f, 300)); ric(() => setTimeout(fin, 500), { timeout: 2500 }); };
+  if (window.__seBooted) go(); else window.addEventListener('se:booted', go, { once: true }); setTimeout(fin, 9000); });
+const seNear = (el, margin) => new Promise((res) => { if (!el || !window.IntersectionObserver) return res(); const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); res(); } }, { rootMargin: margin }); io.observe(el); setTimeout(() => { io.disconnect(); res(); }, 60000); });
+
+
 class Component extends DCLogic {
   state = { pre: (() => { const w = document.documentElement.clientWidth || 1440, h = window.innerHeight || 900; return !(w < 768 || (w < 1100 && h > w * 1.1)); })(), p: 0, data: window.SE_DATA || null, loading: true, vw: document.documentElement.clientWidth || 1440, vh: window.innerHeight || 900, fs: 1, ft: 0, fo: false, si: 0, ps: -1, cT: 1, ent: 0, thumbs: null, oT: 3.4, ck: 0, mag: [0, 0], fmpH: false, shopH: false, hov: -1, lib: null };
   secRef = React.createRef(); h2Ref = React.createRef(); opDone = false; opSp = 1; tl = null; hostRef = React.createRef(); finRef = React.createRef(); td = { p: 0.15, hover: null };
@@ -68,6 +76,8 @@ class Component extends DCLogic {
   //       11 reassembled · 12 final call (automatic from 11)
   FS = [0.15, 0.185, 0.262, 0.32, 0.375, 0.43, 0.485, 0.54, 0.595, 0.65, 0.668, 0.85, 1];
   yFor(i) { const pin = this.pin(); if (!pin) return window.scrollY; const top = window.scrollY + pin.parentElement.getBoundingClientRect().top; return Math.round(top + Math.min(i, this.S.length - 1) * this.SH() * ((this.S.length - 1) / (this.FS.length - 1))); }
+  /* owner (end of home, p.10): "I took a screenshot and when I was done it had me in the final call already: it should have frozen and waited". Automatic steps wait while the window is not focused (screenshot tools, other windows) and carry on only when the visitor is back. */
+  autoWait(fn, ms) { const run = () => { if (typeof document !== 'undefined' && (document.hidden || !document.hasFocus())) { this.autoT = setTimeout(run, 250); return; } fn(); }; return setTimeout(run, ms); }
   goTo(i, ms) {
     const F = this.FS, last = F.length - 1; i = Math.max(0, Math.min(last, i)); this.idx = i; this.td.faceBack = i === 0;
     const dur = ms || 900; this.tween(F[i], dur);
@@ -110,16 +120,16 @@ class Component extends DCLogic {
     // owner (R12b): "when it finishes it still pushes me down a lot": going down it only glides until the next section rises
     // into the lower half of the screen (not all the way to its top), slower and softer
     const r = sec.getBoundingClientRect(), y = dir < 0 ? window.scrollY + r.top - Math.round(window.innerHeight * 0.55) : window.scrollY + r.bottom - Math.round(window.innerHeight * 0.55);
-    this.side = dir > 0 ? 'below' : 'above'; jumpTo(Math.max(0, y), 1100);
+    this.side = dir > 0 ? 'below' : 'above'; this.tailUntil = performance.now() + 1100 + 900; this.tailW = performance.now(); this.tailD = (this.lastDy || dir * 100); jumpTo(Math.max(0, y), 1100);
   }
   step(dir) {
     const F = this.FS, last = F.length - 1, cur = this.idx || 0, nx = cur + dir; if (nx < 0 || nx > last) return false;
     const now = performance.now(), k = (this.q && this.q.length) ? 0.42 : 1; // owner (28 Oct): queued steps play quicker
     const goTo0 = this.goTo.bind(this), goTo = (i, ms) => goTo0(i, Math.round(ms * k));
-    if (cur === 0 && nx === 1) { this.busyUntil = now + Math.round(2300 * k); this.tossStart(false); goTo(1, 1100); clearTimeout(this.autoT); this.autoT = setTimeout(() => { if (this.idx === 1 && this.mode === 'film') goTo0(2, 900); }, Math.round(1250 * k)); return true; } // owner (16 Nov): one scroll opens the phone AND shows the first part (the screen), no empty stop in between
-    if (cur === 2 && nx === 1) { this.busyUntil = now + Math.round(2900 * k); goTo(1, 650); clearTimeout(this.autoT); this.autoT = setTimeout(() => { if (this.idx === 1 && this.mode === 'film') { this.tossRev(); goTo0(0, 1300); } }, 700); return true; } // and back up in one scroll too
+    if (cur === 0 && nx === 1) { this.busyUntil = now + Math.round(2300 * k); this.tossStart(false); goTo(1, 1100); clearTimeout(this.autoT); this.autoT = this.autoWait(() => { if (this.idx === 1 && this.mode === 'film') goTo0(2, 900); }, Math.round(1250 * k)); return true; } // owner (16 Nov): one scroll opens the phone AND shows the first part (the screen), no empty stop in between
+    if (cur === 2 && nx === 1) { this.busyUntil = now + Math.round(2900 * k); goTo(1, 650); clearTimeout(this.autoT); this.autoT = this.autoWait(() => { if (this.idx === 1 && this.mode === 'film') { this.tossRev(); goTo0(0, 1300); } }, 700); return true; } // and back up in one scroll too
     if (cur === 1 && nx === 0) { this.busyUntil = now + Math.round(2700 * k); this.tossRev(); goTo(0, 1300); return true; } // the phone flips back to show its back
-    if (nx === last - 1 && dir > 0) { this.busyUntil = now + Math.round(2900 * k); goTo(nx, 1200); clearTimeout(this.autoT); this.autoT = setTimeout(() => { if (this.idx === last - 1 && this.mode === 'film') { this.busyUntil = performance.now() + 1500; goTo(last, 1400); } }, 1300); return true; } // step 13, then 14 automatically
+    if (nx === last - 1 && dir > 0) { this.busyUntil = now + Math.round(2900 * k); goTo(nx, 1200); clearTimeout(this.autoT); this.autoT = this.autoWait(() => { if (this.idx === last - 1 && this.mode === 'film') { this.busyUntil = performance.now() + 1500; goTo(last, 1400); } }, 1300); return true; } // step 13, then 14 automatically
     if (cur === last && dir < 0) { this.busyUntil = now + Math.round(1500 * k); goTo(last - 1, 1400); return true; }
     this.busyUntil = now + Math.round(700 * k); goTo(nx, 900); return true; // 14 Oct §07 A: input opens again once the step has visibly landed
   }
@@ -136,7 +146,14 @@ class Component extends DCLogic {
       const q = Math.round(this.td.p * 1000) / 1000; if (q !== this.state.p || Math.abs(ent - this.state.ent) > 0.01) this.setState({ p: q, ent }); };
     // one gesture = one step; input while animating (and trackpad inertia) is swallowed; the two ends release the page
     this.gUsed = false; this.lastW = 0;
-    this.onWheel = (e) => { if (this.isMob() || this.props.fw || !e.deltaY) return; if (this.mode !== 'film' || !this.inside()) return;
+    this.onWheel = (e) => { if (this.isMob() || this.props.fw || !e.deltaY) return;
+      /* owner (final Home): the tail of the push that left the show (trackpad momentum, a fast wheel burst) is swallowed for a short window after release,
+         so it cannot carry the page several sections down; a pause or a fresh, stronger push is current input and scrolls the page at once */
+      if (this.mode !== 'film') { const n2 = performance.now(), d2 = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+        if (this.tailUntil && n2 < this.tailUntil) { const g2 = n2 - (this.tailW || 0), p2 = this.tailD || 0, same = Math.sign(p2) === Math.sign(d2) && Math.abs(d2) <= Math.abs(p2) * 1.15 + 4;
+          if (g2 < 140 && same) { e.preventDefault(); this.tailW = n2; this.tailD = d2; return; } this.tailUntil = 0; cancelAnimationFrame(this.sraf); window.__seCancelJump && window.__seCancelJump(); window.__seJumpUntil = 0; window.__seJumpForced = 0; }
+        return; }
+      if (!this.inside()) return;
       const now = performance.now(), dy0 = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
       // a short gap in a same-direction stream whose deltas are not growing is still the old gesture (decaying momentum,
       // or a main thread busy with the step delaying events) — only a real pause or a fresh, stronger push starts a new one
@@ -195,7 +212,7 @@ class Component extends DCLogic {
     const quiet = () => { const W = window; const sp = W.__seSpoken; return W.__seTourIdle !== false && !(sp && (sp.active || sp.pending)) && !document.querySelector('.st-veil, .st-card, .tq-card, .lp, .se-bootv'); };
     let calm = 0; const onScroll = () => { if (near()) go(); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    const poll = setInterval(() => { if (this._built || !this.alive0) { clearInterval(poll); return; } if (quiet()) calm += 400; else calm = 0; if (calm >= 2000) { clearInterval(poll); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 50)); idle(go, { timeout: 1500 }); } }, 400);
+    const poll = setInterval(() => { if (this._built || !this.alive0) { clearInterval(poll); return; } if (quiet()) calm += 400; else calm = 0; if (calm >= 3500) { clearInterval(poll); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 50)); idle(go, { timeout: 1500 }); } }, 400);
     const _go = go; go = () => { clearInterval(poll); window.removeEventListener('scroll', onScroll); _go(); };
     this.measureCol();
   }
@@ -203,8 +220,9 @@ class Component extends DCLogic {
   setup() {
     const mob = this.isMob(); this._mob = mob; this.td.mob = mob;
     this.dispose && this.dispose(); this.dispose = null; this.io && this.io.disconnect(); this.stopAuto();
+    /* a re-run of setup (layout flipped between phone and desktop) restarts the intro: without this the show stayed at step 0 and the page stayed held */ this.played = false; this.relHold && this.relHold(); this.relHold = null;
     const tok = (this._tok = (this._tok || 0) + 1);
-    const boot = (n) => { const host = this.hostRef.current; if (tok !== this._tok) return; if (!host) { if (n < 80) setTimeout(() => boot(n + 1), 100); else { this.setState({ loading: false }); this.opShow('3D host never mounted'); } return; } import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', document.baseURI).href).then((m) => m.mount(host, this.td)).then((d) => { if (tok !== this._tok) { d(); return; } this.dispose = d; this.ready3d = true; this.setState({ loading: false }); setTimeout(() => this.opCheck(), 30); }).catch((e) => { this.failed3d = true; this.setState({ loading: false }); this.opShow('3D failed to load: ' + (e && e.message)); }); }; /* R12 (owner: entrance froze): the heavy 3D is built only after the loading screen has finished its fade */ const go = () => setTimeout(() => boot(0), 60); if (window.__seBooted || performance.now() > 12000) go(); else { let fired = false; const once = () => { if (fired) return; fired = true; window.removeEventListener('se:booted', once); go(); }; window.addEventListener('se:booted', once); setTimeout(once, 12000); }
+    const boot = (n) => { const host = this.hostRef.current; if (tok !== this._tok) return; if (!host) { if (n < 80) setTimeout(() => boot(n + 1), 100); else { this.setState({ loading: false }); this.opShow('3D host never mounted'); } return; } seQuiet().then(() => import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', document.baseURI).href)).then((m) => m.mount(host, this.td)).then((d) => { if (tok !== this._tok) { d(); return; } this.dispose = d; this.ready3d = true; this.setState({ loading: false }); setTimeout(() => this.opCheck(), 30); }).catch((e) => { this.failed3d = true; this.setState({ loading: false }); this.opShow('3D failed to load: ' + (e && e.message)); }); }; /* R12 (owner: entrance froze): the heavy 3D is built only after the loading screen has finished its fade */ const go = () => setTimeout(() => boot(0), window.scrollY > 300 ? 60 : 1600); /* speed (Nov): the 3D phone loads after the hero has painted, not in competition with it; if the visitor is already down the page it starts at once */ if (window.__seBooted || performance.now() > 12000) go(); else { let fired = false; const once = () => { if (fired) return; fired = true; window.removeEventListener('se:booted', once); go(); }; window.addEventListener('se:booted', once); setTimeout(once, 12000); }
     if (mob) { this.at(0.02); setTimeout(() => { const el = this.secRef.current; if (!el) return; this.io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!this.played) { this.played = true; this.play(); const down = e.boundingClientRect.top > 0; if (down && !this.props.fw) { const hold = () => import('@/lib/scrollHold').then((m) => { if (!this.played || this.relHold || (window.__seJumpForced || 0) > performance.now()) return; const r = el.getBoundingClientRect(); if (r.bottom < 120 || r.top > window.innerHeight * 0.85) return; this.relHold = m.holdAt(el, { onSwipe: (d) => this.stepTo(d), onRelease: () => { this.relHold = null; } }); }).catch(() => {});
               // owner (19 Nov): "it forces you to scroll from where you were": on a tablet the teardown is already in view when
               // the page opens; the page is only held once the visitor scrolls down themselves, never on its own
@@ -254,7 +272,7 @@ class Component extends DCLogic {
 
     const cntK = mob ? sm((p - 0.93) / 0.04) : 1 - Math.pow(1 - cl((s.ft - 0.5) / 1.0), 3);
     const cIn = (k) => (mob ? 1 : sm((s.ft - 0.55 - k * 0.08) / 0.35));
-    const counts = [[8, '', 'LAYERS IN STOCK'], [((this.state.data && this.state.data.brands) || []).length || 15, '', 'BRANDS'], [9000, '+', 'PARTS']].map(([n, plus, t], k) => { const rk = mob ? 1 : eoF((s.ft - 0.75 - k * 0.18) / 0.45); return { v: fmt(Math.max(1, n * rk)) + plus, t, o: cIn(k).toFixed(3), y: Math.round((1 - cIn(k)) * 12), ry: ((1 - rk) * 90).toFixed(1), rb: rk >= 0.99 ? 'none' : 'blur(' + ((1 - rk) * 3).toFixed(1) + 'px)', pl: k ? 22 : 0, dv: 'none' /* Urgent 3: no outlines or dividers around the stats */ }; });
+    const counts = [[8, '', 'LAYERS IN STOCK'], [((this.state.data && this.state.data.brands) || []).length || 15, '', 'BRANDS'], [(() => { const P = (this.state.data && this.state.data.products) || []; const u = P.reduce((a, x) => a + Math.max(0, x.stock_qty || 0), 0); return u ? Math.floor(u / 100) * 100 : 9000; })(), '+', 'PARTS']] /* R16: the same live count as the finale and footer */.map(([n, plus, t], k) => { const rk = mob ? 1 : eoF((s.ft - 0.75 - k * 0.18) / 0.45); return { v: fmt(Math.max(1, n * rk)) + plus, t, o: cIn(k).toFixed(3), y: Math.round((1 - cIn(k)) * 12), ry: ((1 - rk) * 90).toFixed(1), rb: rk >= 0.99 ? 'none' : 'blur(' + ((1 - rk) * 3).toFixed(1) + 'px)', pl: k ? 22 : 0, dv: 'none' /* Urgent 3: no outlines or dividers around the stats */ }; });
     const thumbs = window.SE_SHOTS ? (this._poseTh = this._poseTh || [0, 1, 2, 3, 4, 5, 6, 7].map((i) => window.SE_SHOTS.byIndex(i, 240))) : (s.lib && s.lib.thumb) || s.thumbs, /* Urgent 1: the pose */ chIn = (i) => (mob ? 1 : sm((s.ft - 1.0 - i * 0.04) / 0.3));
     const mxS = Math.max(1, ...this.L.map(([, cd]) => stat(cd).stock));
     const chips = this.L.map(([t, cd, , , kind], i) => { const on = s.hov === i, k = chIn(i); return { t, kind, stock: fmt(stat(cd).stock) + ' in stock', img: thumbs ? thumbs[i] : '', hasImg: !!thumbs, noImg: !thumbs, o: k.toFixed(3), y: on ? -4 : Math.round((1 - k) * 14), rt: on ? 'perspective(240px) rotateY(-18deg) rotateZ(-3deg) scale(1.07)' : 'none', ln: on ? 1 : 0, sh: on ? '0 18px 36px rgba(0,0,0,.34)' : '0 10px 24px rgba(0,0,0,.18)', bd: on ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.1)', go: go('models'), enter: () => { if (performance.now() - (this.lastMM || 0) > 200) return; this.td.hover = i; this.setState({ hov: i }); }, leave: () => { if (this.td.hover === i) this.td.hover = null; if (this.state.hov === i) this.setState({ hov: -1 }); } }; });
@@ -292,7 +310,7 @@ class Component extends DCLogic {
         if (fam && fam[4] === 'board') { const D2 = this.state.data; window.open('https://wa.me/' + ((D2 && D2.contact && D2.contact.wa) || '971503420015') + '?text=' + encodeURIComponent('Hi Sam Electronics, do you have logic board parts for my phone?'), '_blank', 'noopener'); return; }
         window.dispatchEvent(new CustomEvent('se:shop', { detail: catId ? { cat: catId } : {} })); }; // R9: the shop is live
       return { ...c, key: 'c' + k + (live ? 'L' : 'O'), go: shopGo, out: live ? 'none' : 'tdCardOut .2s cubic-bezier(.4,0,1,1) both', a0: anim(0), a1: anim(1), a2: anim(2), a3: anim(3), a4: anim(4) }; };
-    const cmI = (i) => Math.max(0, i - 1), cards = (s.ps >= 0 && cmI(s.ps) !== cmI(si) && s.ps < last && cmI(s.ps) > 0 ? [cardFor(cmI(s.ps), false)] : []).concat(si < last && oT >= 3.0 && cmI(si) > 0 ? [cardFor(cmI(si), true)] : []); /* R12 (owner): nothing but the phone before the show starts: no 'Every part on the shelf' card */ if (cards.length) cards[cards.length - 1].key = cards[cards.length - 1].key + '-' + (s.ck || 0);
+    const cmI = (i) => (i < 1 ? 0 : Math.max(1, i - 1)) /* owner (Nov): the opened phone starts with the first highlight already, never an empty box */, cards = (s.ps >= 0 && cmI(s.ps) !== cmI(si) && s.ps < last && cmI(s.ps) > 0 ? [cardFor(cmI(s.ps), false)] : []).concat(si < last && oT >= 3.0 && cmI(si) > 0 ? [cardFor(cmI(si), true)] : []); /* R12 (owner): nothing but the phone before the show starts: no 'Every part on the shelf' card */ if (cards.length) cards[cards.length - 1].key = cards[cards.length - 1].key + '-' + (s.ck || 0);
     const actR = si >= 2 && si <= 9 ? si - 2 : -1;
     const rowsD = this.L.map(([t], i) => { const on = i === actR, dn = si >= 10 || (actR >= 0 && i < actR);
       return { idx: i, i: String(i + 1).padStart(2, '0'), t, done: dn, tx: (rtl ? -1 : 1) * ((on ? -8 : 0) + (1 - oe((oU - 2.75 - i * 0.05) / 0.25)) * 12), o: Math.min(1, oe((oU - 2.75 - i * 0.05) / 0.25) * 1.6).toFixed(3), led: oU > 2.75 + i * 0.05 && oU < 2.87 + i * 0.05, tr: oT < 3.4 ? 'none' : 'transform .45s cubic-bezier(.2,.8,.2,1)', num: on ? '#F7C032' : dn ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.4)', ink: on ? '#FFFFFF' : dn ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.4)',

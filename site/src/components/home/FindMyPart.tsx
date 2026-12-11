@@ -6,9 +6,13 @@
 // Stock and prices are sample data from SE_DATA; a model with nothing in stock says "On request", never "0 in stock".
 'use client';
 import DeviceIcon from './DeviceIcon';
+import DeviceArt from '@/components/shop/DeviceArt';
+import { SUB_FAMILIES, partName, requestPart } from '@/lib/subparts';
+import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import SEBrandLogo from '../dc/SEBrandLogo';
+import { GradeTag, MakerTag } from '@/components/shop/Tags';
 
 type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch' };
 type Product = { id: string; model_id: string; part: string; quality: string; manufacturer: string; stock_qty: number; retail_price: number };
@@ -33,14 +37,7 @@ const DEV: { id: Model['device']; name: string; one: string }[] = [
   { id: 'watch', name: 'Watches', one: 'watch' },
 ];
 // the Excel's 30 parts, grouped the way a technician looks for them
-const PART_GROUPS: [string, string[]][] = [
-  ['Display', ['p01', 'p02', 'p28', 'p27', 'p30']],
-  ['Power & charging', ['p03', 'p07', 'p08', 'p09']],
-  ['Housing', ['p04', 'p05', 'p06', 'p29', 'p26']],
-  ['Cameras', ['p10', 'p11', 'p12', 'p13', 'p14']],
-  ['Audio & sensors', ['p15', 'p16', 'p17', 'p18', 'p21']],
-  ['Flex & small parts', ['p19', 'p20', 'p22', 'p23', 'p24', 'p25']],
-];
+const PART_GROUPS: [string, string[]][] = SUB_FAMILIES.map((f) => [f.name, f.parts]);
 const SWATCH: Record<string, string> = { black: '#1d1d1f', white: '#f4f4f2', blue: '#3a6ea5', gold: '#d9b77a', green: '#4c7a5a', violet: '#7d5ba6', silver: '#c9ccd1', lavender: '#b9a7d9', 'lavender-lilac': '#c8a9d8', 'yellow-lemon': '#f2dc5d', 'mint-green': '#9ed9c0', 'blue-ice': '#bcd8ec', red: '#c8302f', ping: '#f2b8c6', pink: '#f2b8c6', mint: '#a8e0c8', navy: '#25335a', orange: '#f08a24', graphite: '#4a4c50', burgundy: '#6e1f2f', cream: '#efe6d2', 'cream-beige': '#e8dcc0', bronza: '#9a6b3f', bronze: '#9a6b3f' };
 
 const Icon = ({ d, s = 22 }: { d: string; s?: number }) => (
@@ -170,13 +167,13 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
               {(D ? D.brands : []).map((x) => (
                 idx && !idx.brandModels[x.id] ? (
                   <a key={x.id} className="fp-brand fp-brand-soon" href={'https://wa.me/971503420015?text=' + encodeURIComponent('Hello Sam Electronics, I need a ' + x.name + ' part.')} target="_blank" rel="noreferrer">
-                    <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color="#FFFFFF" /></span>
+                    <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color="currentColor" /></span>
                     <span className="fp-bm">{T('Models coming soon')}</span>
                     <span className="fp-bs">{T('Ask us on WhatsApp')}</span>
                   </a>
                 ) : (
                 <button key={x.id} type="button" className={'fp-brand' + (x.id === b ? ' on' : '')} onClick={() => { if (x.id !== b) { setDev(null); setSer(null); setMs([]); } setB(x.id); go(1); }}>
-                  <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color={x.id === b ? '#F7C032' : '#FFFFFF'} /></span>
+                  <span className={'fp-logo' + (x.id === b ? ' sel' : '')}><SEBrandLogo brand={x.id} h="30" fit="132x30" color="currentColor" /></span>
                   <span className="fp-bm">{idx ? idx.brandModels[x.id] || 0 : 0} {T('models')}</span>
                   <span className="fp-bs">{idx && idx.brandStock[x.id] ? k(idx.brandStock[x.id]) + ' ' + T('in stock') : T('On request')}</span>
                 </button>
@@ -189,7 +186,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                 const n = devCount(d.id), sers = [...new Set(bModels.filter((m) => m.device === d.id).map((m) => m.series).filter(Boolean))];
                 return (
                   <button key={d.id} type="button" className={'fp-dev' + (dev === d.id ? ' on' : '')} disabled={!n} onClick={() => { if (d.id !== dev) { setSer(null); setMs([]); } setDev(d.id); go(2); }}>
-                    <span className="fp-dev-ic"><DeviceIcon kind={d.id} size={92} /></span>
+                    <span className="fp-dev-ic">{KIND_MODEL[d.id] ? <KindPhoto kind={d.id} h={84} /> : <DeviceArt kind={d.id} h={84} />}</span>
                     <b>{T(d.name)}</b>
                     <span>{n ? n + ' ' + T('models') : T('None listed')}</span>
                     {sers.length ? <small>{sers.join(' · ')}</small> : null}
@@ -221,7 +218,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                     return (
                       <button key={m.id} type="button" className={'fp-model' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMs(toggle(ms, m.id))}>
                         <span className="fp-ck">{on ? <Icon d={CHECK} s={12} /> : null}</span>
-                        <span className="fp-mic"><DeviceIcon kind={m.device} size={20} /></span>
+                        <span className={'fp-mic' + (' ph')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={44} /> : <DeviceArt kind={m.device} brand={m.brand_id} h={44} />}</span>
                         <span className="fp-mt">
                           <b data-no-i18n="">{m.name}</b>
                           <small className={st ? 'in' : ''}>{st ? st + ' ' + T('parts in stock') : T('On request')}</small>
@@ -256,13 +253,13 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
               <section>
                 <h4>{T('Quality')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.qualities : []).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}>{T(x.name)}{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.qualities : []).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}><GradeTag g={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>
                 <h4>{T('Manufacturer')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.manufacturers : []).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}>{T(x.name)}{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.manufacturers : []).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}><MakerTag m={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>
@@ -290,6 +287,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
             {step < 4 && c0.detailed ? (
               <button type="button" className="fp-btn" disabled={!canNext} onClick={() => go(step + 1)}>{T('Next')}</button>
             ) : null}
+            {ps.some((id) => !partCount(id)) ? <button type="button" className="fp-ghost" onClick={() => requestPart({ part: ps.filter((id) => !partCount(id)).map(partName).join(', '), model: ms[0] ? (D?.models.find((m) => m.id === ms[0])?.name || '') : '' })}>{T('Ask for the missing parts')}</button> : null}
             <button type="button" className={step === 4 ? 'fp-btn' : 'fp-ghost'} onClick={shop}>{T('Open in Shop with these filters')}</button>
           </div>
         </footer>

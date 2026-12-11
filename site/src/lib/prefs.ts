@@ -27,3 +27,24 @@ export function setPrefs(p: Partial<Prefs>) {
 }
 /** May this kind of data be kept? Core is always allowed; the rest only after the visitor said yes. */
 export const allowed = (k: 'memory' | 'signal' | 'booster') => !!prefs().consent?.[k];
+
+/**
+ * R16 · live rates (owner: "AED and Euros for now with live conversion rates, is that possible?"). The fixed rates above stay as the fallback.
+ * One request to the European Central Bank's published daily rates (frankfurter.dev, free, no key) fetched at most every 12 hours, remembered in
+ * this browser; when it answers, RATES is updated in place and 'se:prefs' fires so every visible price redraws. If the network or the service
+ * is unavailable nothing changes. The date of the rates is kept for the small "rates of <date>" note.
+ */
+export const ratesInfo: { date: string; live: boolean } = { date: '', live: false };
+export function refreshRates() {
+  if (typeof window === 'undefined') return;
+  const K = 'se-rates', now = Date.now();
+  const apply = (r: { AED?: number; USD?: number; EUR?: number; date?: string }) => {
+    if (!r || !r.USD || !r.EUR) return; RATES.USD = r.USD; RATES.EUR = r.EUR; ratesInfo.date = r.date || ''; ratesInfo.live = true;
+    window.dispatchEvent(new CustomEvent('se:prefs', { detail: prefs() }));
+  };
+  try { const c = JSON.parse(localStorage.getItem(K) || 'null'); if (c && now - c.at < 12 * 36e5) { apply(c.r); return; } } catch { /* */ }
+  fetch('https://api.frankfurter.dev/v1/latest?base=AED&symbols=USD,EUR').then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j || !j.rates) return; const r = { USD: j.rates.USD, EUR: j.rates.EUR, date: j.date };
+    try { localStorage.setItem(K, JSON.stringify({ at: now, r })); } catch { /* */ } apply(r);
+  }).catch(() => { /* offline: the fixed rates stand */ });
+}

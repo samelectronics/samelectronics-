@@ -34,7 +34,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <p className="sx-sub">{p.name} for the {p.modelName}. {p.gradeName} grade by {p.maker}, tested on our bench before it ships, with a {p.warranty} warranty.</p>
               <BuyBox id={p.id} price={p.price} stock={p.stock} title={p.title + ' ' + p.gradeName} wa={site.contact.whatsapp} />
               <dl className="sx-spec">{spec.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-              {p.sample ? <p className="sx-note">Price and stock are samples until our live stock system is connected.</p> : null}
             </div>
           </div>
         </section>

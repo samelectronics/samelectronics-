@@ -1,0 +1,879 @@
+/* Home Hero round (owner PDF "Home Hero Step by Step", newest comments). Loaded last so it wins over older rules. */
+
+/* p.1: every top-right control is white at rest. Only hover / press may change it. */
+header .se-nav-right .se-lm-btn,
+header .se-nav-right .se-lm-gear,
+header .se-nav-right .nb-btn,
+header .se-nav-right .nb-btn.has,
+header .se-nav-right .nb-btn:not(.has),
+header .se-nav-right .se-ico:not([aria-label*='enu']) { color: #fff; }
+header .se-nav-right .se-lm-ic { color: #fff; }
+header .se-nav-right .se-lm-btn:hover, header .se-nav-right .se-lm.open .se-lm-btn,
+header .se-nav-right .nb-btn:hover, header .se-nav-right .nb-btn:focus-visible,
+header .se-nav-right .nb.open .nb-btn { color: #F7C032; }
+
+/* p.1: the notification count is red again; yellow belongs to the cart. A quiet bell shows no badge at all. */
+.nb-n { background: #E5484D !important; color: #fff !important; box-shadow: 0 0 6px rgba(229, 72, 77, .4) !important; }
+.nb-n[data-empty] { display: none !important; }
+.se-cart-n { background: #F7C032; color: #26282B; }
+
+/* p.2: WhatsApp and WeChat sheets wear the real brand green on the header and primary button, with a white logo and title.
+   (WhatsApp #25D366, WeChat #07C160.) One green per brand, no extra shade. */
+.cx2.wa { --contact-main: #25D366; --contact-accent: #fff; }
+.cx2.wc { --contact-main: #07C160; --contact-accent: #fff; }
+.cx2.wa .cx2-mark, .cx2.wc .cx2-mark { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .28); }
+.cx2.wa .cx2-mark { color: #25D366; } .cx2.wc .cx2-mark { color: #07C160; }
+.cx2.wa .cx2-heading .cx2-h, .cx2.wc .cx2-heading .cx2-h { color: #fff; text-shadow: 0 1px 2px rgba(0, 70, 30, .28); }
+.cx2.wa .cx2-acts .cx2-b.go, .cx2.wc .cx2-acts .cx2-b.go { color: #fff; font-weight: 700; text-shadow: 0 1px 1px rgba(0, 70, 30, .25); }
+.cx2.wa .cx2-acts .cx2-b.go:hover { background: #1fbd5b; border-color: #1fbd5b; } .cx2.wc .cx2-acts .cx2-b.go:hover { background: #06ad58; border-color: #06ad58; }
+
+/* p.2: the system message scroll bar is slim, rounded, in our colours (graphite + brand yellow) and only shows while scrolling */
+.cx2-pv { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.cx2-pv[data-scrolling] { scrollbar-color: rgba(247, 192, 50, .85) transparent; }
+.cx2-pv::-webkit-scrollbar { width: 6px; }
+.cx2-pv::-webkit-scrollbar-track { background: transparent; margin-block: 6px; }
+.cx2-pv::-webkit-scrollbar-thumb { background: transparent; border-radius: 99px; transition: background .3s; }
+.cx2-pv[data-scrolling]::-webkit-scrollbar-thumb { background: rgba(38, 40, 43, .55); }
+
+/* p.5: status lights (open / closing / closed / stock): a luminous core with two soft waves that ease out, centred in their pill.
+   One light, one colour per state, a real glow: no flat disc, no spread of light, no outline. */
+.se-led { width: 9px !important; height: 9px !important; align-self: center; vertical-align: middle; border-radius: 50%; position: relative; isolation: auto;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 28%, #fff) 0, var(--c) 52%, color-mix(in srgb, var(--c) 86%, #26282B) 100%) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 0 8px 2px color-mix(in srgb, var(--c) 50%, transparent) !important; }
+.se-led::before, .se-led::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, transparent 36%, color-mix(in srgb, var(--c) 46%, transparent) 54%, transparent 72%);
+  animation: seLedRing 3.2s cubic-bezier(.2, .6, .3, 1) infinite; }
+.se-led::before { animation-delay: 1.6s; }
+.se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before, .se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::after { animation-duration: 2.4s; }
+.se-led:is([data-s="closing"], [data-s="opening"], [data-s="low"])::before { animation-delay: 1.2s; }
+@keyframes seLedRing { 0% { opacity: .9; transform: scale(.55); } 100% { opacity: 0; transform: scale(2.1); } }
+.se-led.se-launcher-led { width: 9px !important; height: 9px !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 0 8px 2px color-mix(in srgb, var(--c) 50%, #26282B 20%) !important; } /* same core, edge and glow as the opening-hours light: no raised ring */
+.se-led.se-launcher-led::before, .se-led.se-launcher-led::after { inset: -5px; background: radial-gradient(circle, transparent 36%, color-mix(in srgb, var(--c) 70%, #26282B) 54%, transparent 72%); } /* same two waves as the opening-hours light, dark-backed so they read on the yellow pill */
+@media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none; opacity: 0; } }
+
+/* Shop button graphite box: taller, always moving (stock ticks, makers roll one logo at a time, grades roll their full names) */
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk{height:38px!important;min-width:300px!important;width:300px!important;position:relative;overflow:hidden;border:0!important;border-inline-start:0!important;border-radius:12px!important;background:#202225!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.28)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)!important}
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk::before{display:none!important}
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:38px;font-size:13px;gap:8px}
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b{font-size:15px}
+.hb-tk .tk-live{display:inline-block;animation:tkTick .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tkTick{from{transform:translateY(60%);opacity:.2}to{transform:none;opacity:1}}
+.hb-tk .tk-logo1{position:relative;display:inline-grid;place-items:center;width:84px;height:24px;overflow:hidden}
+.hb-tk .tk-logo1 img{height:19px;width:78px;max-width:none;object-fit:contain;filter:brightness(0) invert(1);animation:tkLogoIn .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tkLogoIn{from{opacity:0;transform:translateY(14px) scale(.8);filter:brightness(0) invert(1) blur(3px)}to{opacity:1;transform:none;filter:brightness(0) invert(1)}}
+.hb-tk .tk-gname{display:inline-block;min-width:86px;text-align:center;font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35);transform-origin:50% 100%;animation:tkFlip .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tkFlip{from{opacity:0;transform:perspective(200px) rotateX(-80deg) translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:700px){html body a.scp-5861bbd1 span.se-hb-info.hb-tk{width:auto!important;min-width:0!important;height:32px!important}html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:32px;gap:5px}.hb-tk .tk-logo1{width:56px}.hb-tk .tk-gname{min-width:70px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hb-tk .tk-gname,.hb-tk .tk-logo1 img,.hb-tk .tk-live{animation:none!important}}
+
+/* item 51: one shared badge at the bottom-right of Samsoom's frame on every system notice */
+.sn2 .sn2-sb{position:absolute;left:calc(50% + 26px);top:20px;width:34px;height:34px;margin:0;display:grid;place-items:center;border-radius:50%;background:#26282B;color:#F7C032;box-shadow:0 0 0 3px #fff,0 6px 12px -4px rgba(0,0,0,.5);z-index:2;font-style:normal}
+.sn2 .sn2-sb.t-stop{color:#FF8A80}.sn2 .sn2-sb.t-ok{color:#4ADE80}
+.sn2 .sn2-sb svg{width:18px;height:18px}
+html[data-theme="dark"] .sn2 .sn2-sb{box-shadow:0 0 0 3px #2B2D31,0 6px 12px -4px rgba(0,0,0,.6)}
+.sn2 .sn2-wi{display:none}
+
+/* universal rule (end-of-home p.12): yellow energy is a smooth yellow with a real glow and shine, never a white light */
+[data-prog='bar'], html[dir='rtl'] [data-prog='bar'] { box-shadow: 0 0 6px rgba(247,192,50,.85), 0 0 16px rgba(247,192,50,.45) !important; }
+
+/* Home end-of-doc rule C / story: a mouse glow is never sliced at a section edge. The light is masked to fade to nothing over its own radius
+   at the top and bottom of every section, so it dissolves into the neighbour instead of ending on a flat line. */
+.se-mglow { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 120px, #000 300px, #000 calc(100% - 300px), rgba(0,0,0,.55) calc(100% - 120px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 120px, #000 300px, #000 calc(100% - 300px), rgba(0,0,0,.55) calc(100% - 120px), transparent 100%); }
+@media (max-height: 700px) { .se-mglow { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%, #000 60%, transparent 100%); } }
+
+/* Home end-of-doc, universal: Samsoom in any round frame is never still. A slow float and tiny lean run all the time on top of his blinks
+   and emotes (a held pose, e.g. in the tutorial, used to stand perfectly still). */
+@keyframes samFloat { 0%, 100% { transform: translateY(1.5%) rotate(-1.2deg); } 50% { transform: translateY(-2.2%) rotate(1.2deg); } }
+@keyframes samFloatR { 0%, 100% { transform: translateY(4.5%) rotate(-1.2deg); } 50% { transform: translateY(0.8%) rotate(1.2deg); } }
+.sam-fit { animation: samFloat 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
+.sam-ring > * { animation: samFloatR 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
+@media (prefers-reduced-motion: reduce) { .sam-fit, .sam-ring > * { animation: none; } }
+/* the section's own pointer shine (.se-tex .sh) is clipped by its section the same way: fade the whole texture layer out over the last 340px at each edge
+   (its plates and streaks are only a few percent opaque, so nothing visible changes except that the shine now dissolves instead of ending on a line) */
+.se-tex { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 120px, #000 340px, #000 calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 120px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 120px, #000 340px, #000 calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 120px), transparent 100%); }
+
+/* Home end-of-doc p.24: "the timer under each pop-up must look like part of the pop-up, not separate and alone down there".
+   The timer now sits ON the card's bottom edge (flush, 3px, glowing), spanning the straight part of the edge between the rounded corners,
+   and it drains from the ends toward the middle. Same rule for every popup that carries one (notices, toasts, offers). */
+html body .se-et2 { left: 24px !important; right: 24px !important; bottom: 0 !important; height: 3px !important; overflow: visible !important; }
+html body .se-et2::before { bottom: 0 !important; height: 3px !important; border-radius: 3px 3px 0 0 !important; background: rgba(247,192,50,.22) !important; }
+html body .se-et2 i { bottom: 0 !important; height: 3px !important; border-radius: 3px 3px 0 0 !important; box-shadow: 0 -1px 8px rgba(247,192,50,.75) !important; }
+
+/* Home end-of-doc p.23 (footer): "the shine is a cheap blurred light, not a smooth LED shine on the letters of SAM ELECTRONICS; make it cinematic".
+   The glint that runs through the letters (footer .ft-mark::after) is now one saturated-yellow LED sweep (no white core): a thin hot centre, a soft tail
+   behind it, and a faint yellow edge light on the letters while it passes. */
+footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0 43%, rgba(247,192,50,.10) 45.5%, rgba(247,192,50,.45) 48.6%, #FFD24A 49.7%, rgba(255,210,74,.55) 50.6%, rgba(247,192,50,.12) 52.5%, transparent 55% 100%) !important; background-size: 200% 100% !important; background-repeat: no-repeat !important; -webkit-background-clip: text !important; background-clip: text !important; filter: drop-shadow(0 0 10px rgba(247,192,50,.55)); animation: ftGlint4 9s cubic-bezier(.5,0,.4,1) infinite !important; }
+@keyframes ftGlint4 { 0%, 12% { background-position: 122% 0; } 72%, 100% { background-position: -22% 0; } }
+@media (prefers-reduced-motion: reduce) { footer .ft-mark::after { animation: none !important; opacity: 0; } }
+
+/* Home end-of-doc p.16 (Worldwide): "the carton being packed is cartoonish, not realistic". Same animation hooks, a real-looking box:
+   corrugated front face with flutes and a lit top edge, a darker right side face for depth, rolled flaps with a bevel, matte tape with a sheen,
+   soft contact shadow on the floor. */
+.nwp .pk-all::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 210px; height: 22px; margin-left: -105px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.65), rgba(0,0,0,0)); z-index: 0; }
+.nwp .pk-ctn { width: 150px; height: 84px; margin-left: -85px; border-radius: 2px; background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.07) 18%, rgba(255,255,255,0) 60%, rgba(0,0,0,.16)), linear-gradient(180deg, #DDB57F 0%, #CB9E62 40%, #B98B50 78%, #A67A44 100%); box-shadow: inset 0 1px 0 rgba(255,238,205,.7), inset 0 -12px 16px rgba(80,46,12,.38), inset 0 0 0 1px rgba(95,58,22,.45), 0 3px 5px rgba(0,0,0,.45); }
+.nwp .pk-ctn::before { opacity: .55; background: repeating-linear-gradient(90deg, rgba(95,58,22,.28) 0 1px, rgba(255,235,200,.12) 1px 3px, transparent 3px 6px); }
+.nwp .pk-ctn::after { content: ''; position: absolute; left: 100%; top: 0; width: 22px; height: 100%; transform-origin: left top; transform: skewY(-26deg); background: linear-gradient(90deg, #946A3A, #7B5630); box-shadow: inset 0 0 0 1px rgba(60,35,10,.4); }
+.nwp .pk-flap { top: -26px; height: 26px; background: linear-gradient(0deg, #C99C60, #E3BE8A 70%, #EFD0A0); box-shadow: inset 0 -2px 3px rgba(90,55,20,.35); }
+.nwp .pk-tape { height: 14px; top: -2px; background: linear-gradient(180deg, #FFD24A 0%, #F7C032 55%, #D9A21C 100%); box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+.nwp .pk-sweep { background: linear-gradient(100deg, rgba(255,210,74,0), rgba(255,226,140,.55), rgba(255,210,74,0)); }
+.nwp .pk-lbl { background: linear-gradient(180deg, #FAF8F2, #EDE9DF); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 5px rgba(0,0,0,.4); }
+
+/* Home end-of-doc p.16 (Sam Charge steps, "like the steps in Stock up"): each step is a grey graphite bulb that LIGHTS UP into yellow in turn (1, 2, 3),
+   with the wire between them filling with light, and then all three switch off and start over. No ring. */
+@keyframes cxB1 { 0%, 4% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 8%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
+@keyframes cxB2 { 0%, 22% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 26%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
+@keyframes cxB3 { 0%, 40% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 44%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
+@keyframes cxWire { 0%, 8% { transform: scaleX(0); } 52%, 82% { transform: scaleX(1); } 92%, 100% { transform: scaleX(0); } }
+#circuit .cx-steps li > i { background: #34363A !important; color: #8C9096 !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5) !important; }
+#circuit .cx-steps li:nth-child(1) > i { animation: cxB1 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(2) > i { animation: cxB2 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(3) > i { animation: cxB3 6s .3s infinite both !important; }
+#circuit .cx-steps::before { background: rgba(255,255,255,.14) !important; }
+#circuit .cx-steps::after { content: ''; position: absolute; left: 14px; right: 14px; top: 13px; height: 2px; transform-origin: left; background: linear-gradient(90deg, #F7C032, #FFD24A); box-shadow: 0 0 10px rgba(247,192,50,.85); animation: cxWire 6s .3s infinite both; }
+html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
+@media (prefers-reduced-motion: reduce) { #circuit .cx-steps li > i, #circuit .cx-steps::after { animation: none !important; } #circuit .cx-steps li > i { background: #F7C032 !important; color: #26282B !important; } }
+
+/* Home end-of-doc p.25 (achievements): "the achievement pop-ups are messy and the design is not heavy and wow". Same white system card, but the token is bigger
+   and lands with a tier-coloured burst, a light sweep runs across the card, the type is larger and the layout is one tidy row. */
+.mdt3 { overflow: hidden !important; padding: 10px 24px 12px 10px !important; gap: 16px !important; }
+.mdt3-tok { position: relative; display: grid; place-items: center; width: 58px; height: 58px; flex: none; }
+.mdt3-tok > * { transform: scale(1.38); filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+.mdt3-tok::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.6), rgba(247,192,50,0)); animation: mdt3Burst 1.25s .2s ease-out both; pointer-events: none; }
+.mdt3.t-bronze .mdt3-tok::before { background: radial-gradient(closest-side, rgba(205,127,50,.65), rgba(205,127,50,0)); }
+.mdt3.t-silver .mdt3-tok::before { background: radial-gradient(closest-side, rgba(176,190,208,.7), rgba(176,190,208,0)); }
+.mdt3.t-platinum .mdt3-tok::before { background: radial-gradient(closest-side, rgba(140,215,255,.65), rgba(140,215,255,0)); }
+@keyframes mdt3Burst { 0% { transform: scale(.2); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.mdt3::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 38%, rgba(247,192,50,.3) 50%, transparent 62%); transform: translateX(-120%); animation: mdt3Sweep 1.3s .5s ease-out both; }
+@keyframes mdt3Sweep { to { transform: translateX(120%); } }
+.mdt3-tx { gap: 4px !important; }
+.mdt3-tx small { font-size: 10.5px !important; }
+.mdt3-tx b { font-size: 18px !important; }
+.mdt3-lv b { font-size: 13px !important; }
+.mdt3-lv .bar { height: 5px !important; }
+@media (prefers-reduced-motion: reduce) { .mdt3-tok::before, .mdt3::after { animation: none; opacity: 0; } }
+
+/* Home end-of-doc, phone review: the repair estimate ("AED 160–185" and "45–90 min") ran past the card edge on 390px phones; the two values now shrink to
+   fit their own column and the pair wraps instead of clipping. */
+@media (max-width: 520px) { .rp-val { font-size: 21px !important; } }
+@media (max-width: 380px) { .rp-val { font-size: 18px !important; } }
+
+/* Live board rows: a long translated item name (Malayalam, Russian…) was cut by the row with no ending; the typed text now ends in an ellipsis inside its own cell */
+.lb-item > .lb-type { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Sam Charge steps (p.15): the grey disc itself lights up like a bulb, one after another, then all go dark and start over. Older !important rules pinned the disc's own
+   background and colour, so the lit bulb is an overlay layer (::after) that fades in, and the number turns dark through text-fill-color. */
+@keyframes cxL1 { 0%, 4% { opacity: 0; transform: scale(.7); } 8%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes cxT1 { 0%, 4% { -webkit-text-fill-color: #8C9096; } 8%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
+@keyframes cxL2 { 0%, 22% { opacity: 0; transform: scale(.7); } 26%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes cxT2 { 0%, 22% { -webkit-text-fill-color: #8C9096; } 26%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
+@keyframes cxL3 { 0%, 40% { opacity: 0; transform: scale(.7); } 44%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes cxT3 { 0%, 40% { -webkit-text-fill-color: #8C9096; } 44%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
+#circuit .cx-steps li > i { isolation: isolate; }
+#circuit .cx-steps li > i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); box-shadow: 0 0 0 4px rgba(247,192,50,.18), 0 0 18px rgba(247,192,50,.85); opacity: 0; }
+#circuit .cx-steps li:nth-child(1) > i { animation: cxT1 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(1) > i::after { animation: cxL1 6s .3s infinite both; }
+#circuit .cx-steps li:nth-child(2) > i { animation: cxT2 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(2) > i::after { animation: cxL2 6s .3s infinite both; }
+#circuit .cx-steps li:nth-child(3) > i { animation: cxT3 6s .3s infinite both !important; }
+#circuit .cx-steps li:nth-child(3) > i::after { animation: cxL3 6s .3s infinite both; }
+@media (prefers-reduced-motion: reduce) { #circuit .cx-steps li > i::after { animation: none !important; opacity: 1; } #circuit .cx-steps li > i { animation: none !important; -webkit-text-fill-color: #26282B; } }
+
+/* Home end-of-doc p.14 ("the yellow in the pallet builder looks dead and cheap"): the stage was one flat gold gradient with the pallet floating in it.
+   It now has a studio floor: a lit horizon, a soft floor plane that darkens toward the viewer, and a real contact shadow under the pallet. */
+.wf .wf-floor {
+  background:
+    radial-gradient(46% 38% at 52% 16%, rgba(255,247,214,.85), rgba(255,247,214,0) 72%),
+    radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0) 52%, rgba(142,88,0,.5) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(190,120,0,.10) 56%, rgba(150,92,0,.22) 78%, rgba(130,80,0,.34) 100%),
+    url(/assets/noise/n-c39f7bf612.webp),
+    linear-gradient(180deg, #FBD04F 0%, #F7C032 48%, #E4A417 100%) !important; }
+.wf .wf-stage3::before { content: ''; position: absolute; left: 12%; right: 10%; bottom: 7%; height: 11%; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(86,50,0,.55), rgba(86,50,0,.22) 55%, rgba(86,50,0,0)); filter: blur(5px); }
+.wf .wf-stage3 > img { z-index: 1; }
+
+/* Home end-of-doc p.18 (team): the founder badge's band text ran to the very edge of the card ("LEADING SINCE 2003" touching the side); it now has its own
+   side padding and a slightly tighter tracking so nothing is cut at the edges, in every language. */
+.tm-slot.f .tm-band { padding-inline: 22px !important; gap: 8px; }
+.tm-slot.f .tm-band b { font-size: 9px !important; letter-spacing: .05em !important; white-space: nowrap; }
+.tm-slot.f .tm-band span { font-size: 8px !important; letter-spacing: .04em !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+
+/* Level-complete show (end of home p.25): bigger, heavier tokens that land with a glow, a ring of light behind the row, and a one-off shake of the card as the tokens arrive */
+.lvs-tokens { gap: 12px !important; margin: 26px 0 10px !important; position: relative; }
+.lvs-tokens::before { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 150%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(247,192,50,.45), rgba(247,192,50,.12) 60%, rgba(247,192,50,0)); animation: lvsGlow 1.6s .8s ease-out both; }
+.lvs-tokens > span { filter: drop-shadow(0 8px 10px rgba(110,72,0,.4)); }
+@keyframes lvsGlow { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.lvs { animation: lvsCard .6s cubic-bezier(.2,1.25,.35,1) both, lvsShake .5s 1.1s ease-in-out both; }
+@keyframes lvsShake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lvs { animation: lvsCard .6s both; } .lvs-tokens::before { animation: none; } }
+
+/* Final Home pass · every maker logo sits in the same 78×19 box and is fitted inside it, so wordmarks and emblems read at a comparable size */
+.hb-tk .tk-logo1 { width: 88px; height: 26px; }
+@media (max-width: 700px) { .hb-tk .tk-logo1 { width: 66px; } .hb-tk .tk-logo1 img { width: 60px; height: 17px; } }
+
+/* final Home (item 11): ONE size for every small title above a main heading: 12px mono, .18em */
+.lb-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .fw-eb, .rv-eb, .fz4-eb, .vs-eb, .sp-eb, .wh-eb { font-size: 12px !important; letter-spacing: .18em !important; }
+
+/* final Home (item 2): one clean sheen language. Yellow = a soft top highlight fading to a warmer base; graphite = a controlled diagonal reflection. Text and controls are untouched. */
+:is(a.wo-shop, a.wo-btn, a.wf-btn, a.lb-cta, a.dl-all, button.dl-add, button.dl-notify, a.cx-btn, a.st-btn, button.mt-go, a.vs-btn, button.vs-btn):not(.hb-tk) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .30) 0, rgba(255, 255, 255, .06) 44%, rgba(150, 100, 0, .10) 100%) !important;
+  background-blend-mode: soft-light, normal; }
+:is(.wo-card, .nwb, .cx-perks, .mt-compose, .rs-ticket, .tr) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .075) 0, rgba(255, 255, 255, .02) 34%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .16) 100%); }
+.tm-band { background-image: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 50%, rgba(150, 100, 0, .08)); }
+
+/* final Home (item 8): the Packed carton is a three-face object: lit top with folding flaps and a taped seam, front with flutes and the label, darker right side, contact + soft cast shadow. */
+.nwp .pk-back, .nwp .pk-front { position: absolute; left: 50%; bottom: 12px; margin-left: -110px; overflow: visible; }
+.nwp .pk-back { z-index: 0; } .nwp .pk-front { z-index: 2; }
+.nwp .pk-item { z-index: 1; bottom: 74px; left: calc(50% - 22px); margin-left: -32px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
+.nwp .pk-all::after, .nwp .pk-ctn { display: none !important; }
+.nwp .pk-lbl { left: calc(50% - 62px); margin-left: 0; bottom: 36px; width: 76px; z-index: 3; }
+
+/* final Home (item 10): both branch cards share one skeleton (map, status label, title, line, today row, 4 actions) and equal height; a clear ending under the stats */
+.st-br-g { align-items: stretch; }
+.st-bc .st-bc-in { flex: 1; }
+.st-bc .st-today { min-height: 24px; }
+.st-bc .st-acts4 { margin-top: auto; padding-top: 6px; }
+.st-end { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 56px auto 8px; text-align: center; max-width: 640px; }
+.st-end-line { display: block; width: 1px; height: 56px; background: linear-gradient(180deg, rgba(38,40,43,0), #26282B); position: relative; }
+.st-end-line::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #26282B; box-shadow: 0 0 10px 2px rgba(38, 40, 43, .35); }
+.st-end b { margin-top: 10px; font: 700 clamp(20px, 2.4vw, 28px)/1.25 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #26282B; }
+.st-end span { font: 500 15px Inter, sans-serif; color: #4A4D52; }
+
+/* final Home (item 9): building a real card, step by step; the three cards share one medallion (same logo size, inset depth, pattern strength) */
+.cx-sl { display: flex; align-items: center; gap: 10px; margin: 18px 0 8px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #F7C032; }
+.cx-sl i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-style: normal; font-size: 11px; letter-spacing: 0; color: #26282B; background: #F7C032; box-shadow: 0 0 10px rgba(247, 192, 50, .5); }
+.cx-form label > .cx-sl { margin-top: 6px; }
+.cx-lvl-h b.cx-sl { margin: 0; }
+.cx-card .cx-med .coin img { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .35)) drop-shadow(0 -1px 1px rgba(0, 0, 0, .55)); }
+.cx-card .cx-guil { opacity: .85; }
+
+/* final Home (item 12): the wall-mount flanges sat half outside the clipped stage; they now sit fully inside, identical at both ends */
+.tm-rail::before { left: -6px !important; } .tm-rail::after { right: -6px !important; }
+.tm-rail { left: 12px !important; right: 12px !important; }
+
+/* final Home (item 13): the hearts rise inside the phone screen (right and left action rails), never over the bezel; the screen clips everything else */
+.fw-hearts i { left: calc(54px + var(--x)); }
+.fw-hearts i.L { left: calc(-94px + var(--x)); }
+@media (max-width: 640px) { .fw-hearts i { left: calc(40px + var(--x)); } .fw-hearts i.L { left: calc(-76px + var(--x)); } }
+.fw-phone .fw-screen { overflow: hidden; clip-path: inset(0 round 32px); }
+
+/* final Home (item 14): the Request Console's right side is a complete column: the printed work order, then what happens next, level with the form */
+.vs-printer { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.vs-next { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 230px; position: relative; }
+.vs-next::before { content: ''; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, #F7C032, rgba(247, 192, 50, .15)); }
+.vs-next li { position: relative; display: flex; gap: 12px; align-items: flex-start; }
+.vs-next i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 12px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 60%, #D99F1C); box-shadow: 0 0 12px rgba(247, 192, 50, .55); animation: vsNx 4.5s ease-in-out infinite; }
+.vs-next li:nth-child(2) i { animation-delay: 1.5s; } .vs-next li:nth-child(3) i { animation-delay: 3s; }
+@keyframes vsNx { 0%, 100% { box-shadow: 0 0 5px rgba(247, 192, 50, .25); filter: saturate(.7); } 20%, 45% { box-shadow: 0 0 14px 2px rgba(247, 192, 50, .7); filter: none; } }
+.vs-next b { display: block; font: 600 14px 'Space Grotesk', sans-serif; color: #fff; }
+.vs-next small { display: block; margin-top: 2px; font: 400 12.5px/1.4 Inter, sans-serif; color: #B9BCC1; }
+@media (prefers-reduced-motion: reduce) { .vs-next i { animation: none; } }
+
+/* final Home (item 15): the finale lights come sooner (spotlights ~1.5 s, logo power-on ~1.4 s) and the three promises are one graphite family with a Teardown-style dust drift */
+#finale.fz5.fz-on .fz5-logo img { animation: fzPower .9s ease-out 1.4s both; }
+#finale.fz5.fz-on .fz6-spot { animation: fzSpotOn .6s ease-out 1.5s both; }
+#finale.fz5.fz-on .fz6-spot::before { animation: fzSwingL 2.2s cubic-bezier(.3,1.2,.4,1) 1.5s both, fzBreathe 6s ease-in-out 3.7s infinite; }
+#finale.fz5.fz-on .fz6-spot::after { animation: fzSwingR 2.2s cubic-bezier(.3,1.2,.4,1) 1.5s both, fzBreathe 6s ease-in-out 4.2s infinite; }
+.fz5 .fz4-acts { transition-delay: 1.8s !important; } .fz5.fz-on .fz4-pro { transition-delay: 2.0s !important; }
+#finale .fz4-pro > span { position: relative; overflow: hidden; gap: 6px; padding: 20px 20px 22px; border-radius: 18px; background: linear-gradient(155deg, #3A3C41 0%, #2B2D31 52%, #222326 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 24px 36px -26px rgba(0, 0, 0, .7) !important; }
+#finale .fz4-pro > span::before { content: ''; position: absolute; inset: -20% -10%; pointer-events: none; opacity: .6; background: radial-gradient(circle, rgba(255, 226, 150, .55) 0 1px, transparent 1.6px) 0 0 / 38px 44px, radial-gradient(circle, rgba(255, 255, 255, .35) 0 .8px, transparent 1.3px) 14px 22px / 29px 33px; animation: fzDust 14s linear infinite; }
+#finale .fz4-pro > span::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 56%; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0)); }
+@keyframes fzDust { from { transform: translateY(0); } to { transform: translateY(-44px); } }
+#finale .fz4-pro > span > * { position: relative; z-index: 1; }
+#finale .fz4-pro b { color: #fff; font-size: 18px; padding-bottom: 10px; }
+#finale .fz4-pro b::after { width: 100%; height: 1px; border-radius: 0; background: linear-gradient(90deg, #F7C032, rgba(247, 192, 50, .25) 45%, rgba(247, 192, 50, 0)); }
+html[dir='rtl'] #finale .fz4-pro b::after { background: linear-gradient(270deg, #F7C032, rgba(247, 192, 50, .25) 45%, rgba(247, 192, 50, 0)); }
+#finale .fz4-pro small { color: #B9BCC1; }
+#finale .fz4-pro em { color: #8C9096; }
+#finale .fz4-pro .fz6-ic { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(247, 192, 50, .3), 0 0 18px rgba(247, 192, 50, .22) !important; }
+#finale .fz4-pro .fz6-ic svg { stroke-width: 1.6; }
+@media (prefers-reduced-motion: reduce) { #finale .fz4-pro > span::before { animation: none; } }
+
+/* final Home (item 15): What Customers Say uses the Hero's graphite: one continuous gradient with the same warm key light, no band seam */
+html body section#reviews { background: radial-gradient(70% 60% at 14% 0%, rgba(247, 192, 50, .13), rgba(247, 192, 50, 0) 70%), linear-gradient(160deg, #36383C 0%, #2A2C2F 45%, #1F2023 100%) !important; }
+html body section#reviews::after { display: none; }
+
+/* final Home (item 14): Directions and Google Reviews pop-ups follow the Contact sheet: switch bar, then the supplied Google logos, a lit chip on the map, a proper rating block */
+.lpv-view { position: relative; }
+.lpv-chip { position: absolute; z-index: 2; left: 12px; top: 12px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 20px -8px rgba(38, 40, 43, .5), inset 0 0 0 1px rgba(38, 40, 43, .06); pointer-events: none; }
+.lpv-chip img { width: 30px; height: auto; display: block; }
+.lpv-chip b { display: block; font: 700 13px 'Space Grotesk', sans-serif; color: #26282B; }
+.lpv-chip small { display: block; font: 500 11.5px Inter, sans-serif; color: #6B6F75; }
+.lpv-rev2 { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 20px 22px; background: radial-gradient(70% 60% at 50% 0%, #fff, #F4F5F6); }
+.lpv-rlogo { width: min(260px, 70%); height: auto; display: block; }
+.lpv-rate { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.lpv-rate b { font: 700 34px 'Space Grotesk', sans-serif; color: #26282B; }
+.lpv-rate .st { display: none; }
+.lpv-rate small { font: 500 13px Inter, sans-serif; color: #6B6F75; }
+html body section#reviews::before { display: none; }
+
+/* end-of-home rev (item 9): the Hero WhatsApp / WeChat buttons keep a soft top light only, no hard reflection */
+html body #top a.scp-5861bbd1:not(.hb-tk) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .07) 0, rgba(255, 255, 255, .015) 46%, rgba(0, 0, 0, .10) 100%) !important; }
+
+/* end-of-home rev (item 13): every "Read more" link shares one colour and one body size, checked on both the light and dark popups */
+.sc2-panel .sc2-ct u, .sc2-panel .sc2-cat2[open] .sc2-ct u, .ck-more, .se-itp .se-itp-m { color: #26282B !important; font: 650 13px Inter, sans-serif !important; text-decoration: none; }
+.sc2-panel .sc2-ct u { text-decoration: underline; text-decoration-color: #F7C032; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+html[data-theme="dark"] .sc2-panel .sc2-ct u, html[data-theme="dark"] .sc2-panel .sc2-cat2[open] .sc2-ct u, html[data-theme="dark"] .ck-more, html[data-theme="dark"] .se-itp .se-itp-m { color: #F2F3F5 !important; }
+
+/* end-of-home rev (item 19): Quality / Warranty / Price are pure type: no icon tiles and no underline; a clear number, a strong title, a readable line */
+html body .fz4-pro .fz6-ic { display: none !important; }
+html body .fz4-pro b::after { display: none !important; }
+html body .fz4-pro > span { gap: 8px; padding: 22px 22px 24px; }
+html body .fz4-pro em { font-size: 11px; letter-spacing: .22em; color: #F7C032; opacity: .9; }
+html body .fz4-pro b { font: 700 24px/1.1 'Space Grotesk', sans-serif; letter-spacing: -.01em; padding-bottom: 0; }
+html body .fz4-pro small { font-size: 14px; line-height: 1.55; }
+.st-end span { margin-top: 8px; font: 700 clamp(18px, 2vw, 24px)/1.25 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #26282B; }
+
+/* end-of-home rev (item 11): the pallet floor has no horizon line any more: the yellow wall melts into a soft floor, and the pallet sits on a
+   two-part contact shadow (a tight dark core right under the feet plus a wide soft cast) */
+.wf .wf-stage3::after { content: ''; position: absolute; left: 22%; right: 20%; bottom: 10.5%; height: 5%; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(60,34,0,.62), rgba(60,34,0,.25) 60%, rgba(60,34,0,0)); filter: blur(3px); }
+
+/* end-of-home rev (item 18): the Request Console's right card matches the console's height: the map takes the spare room, every block keeps an even gap, and the
+   WhatsApp / WeChat buttons use their own brand greens */
+#visit .vs-in { align-items: stretch !important; }
+#visit .vs-card { height: 100%; justify-content: space-between; gap: 16px; }
+#visit .vs-map-live { flex: 1 1 auto; min-height: 210px; height: auto; }
+#visit .vs-acts a[href*="wa.me"], #visit .vs-acts button.wa { background: #25D366; }
+#visit .vs-acts a[href*="weixin"], #visit .vs-acts button.wc { background: #07C160; }
+
+/* end-of-home rev (item 6): the Shop box has three different entrances, one per category, each finishing before the next starts.
+   Makers: a brisk sideways wipe from the right. Grades: a top-to-bottom roll like a tag dropping into place. Counters (stock, models): a staggered rise. */
+@keyframes tkSide { from { opacity: 0; transform: translateX(70%); clip-path: inset(0 0 0 100%); } 60% { opacity: 1; } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@keyframes tkRoll { from { opacity: 0; transform: translateY(-120%) rotateX(80deg); transform-origin: 50% 0; } 55% { opacity: 1; transform: translateY(8%) rotateX(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes tkRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hb-tk .tk-logo1 img { animation: tkSide .32s cubic-bezier(.2, .9, .2, 1) both !important; }
+.hb-tk .tk-gname { animation: tkRoll .34s cubic-bezier(.3, 1.3, .4, 1) both !important; perspective: 200px; }
+.hb-tk .tk-s.on > * { animation: tkRise .32s cubic-bezier(.2, .9, .2, 1) both; }
+.hb-tk .tk-s.on > *:nth-child(2) { animation-delay: .07s; } .hb-tk .tk-s.on > *:nth-child(3) { animation-delay: .14s; } .hb-tk .tk-s.on > *:nth-child(4) { animation-delay: .21s; }
+.hb-tk .tk-s.tk-mk.on > b, .hb-tk .tk-s.tk-gd.on > b { animation-name: tkRise; }
+@media (prefers-reduced-motion: reduce) { .hb-tk .tk-s.on > *, .hb-tk .tk-logo1 img, .hb-tk .tk-gname { animation: none !important; } }
+
+/* end-of-home rev (item 8): the cookie choice panel: a clear heading with a live count, and a saved confirmation */
+.sc2-panel .sc2-h4 { display: flex; align-items: center; gap: 8px; }
+.sc2-panel .sc2-h4 svg { color: #E0A82A; flex: none; }
+.sc2-panel .sc2-sum { margin-inline-start: auto; font: 700 11px 'JetBrains Mono', monospace; font-style: normal; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; background: rgba(247,192,50,.18); color: #26282B; }
+html[data-theme="dark"] .sc2-panel .sc2-sum { color: #F7C032; }
+html body #finale.fz5 .fz4-pro > span { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; padding: 8px 26px !important; border-inline-start: 1px solid rgba(255,255,255,.1) !important; }
+html body #finale.fz5 .fz4-pro > span:first-child { border-inline-start: 0 !important; }
+html body #finale.fz5 .fz4-pro em { position: static !important; order: -1; font: 600 11px 'JetBrains Mono', monospace !important; letter-spacing: .24em; color: #F7C032 !important; opacity: .9; }
+html body #finale.fz5 .fz4-pro b { font: 700 26px/1.1 'Space Grotesk', sans-serif !important; align-self: auto !important; }
+html body #finale.fz5 .fz4-pro small { font: 400 14px/1.55 Inter, sans-serif !important; color: #C3C6CA !important; align-self: auto !important; }
+@media (max-width: 800px) { html body #finale.fz5 .fz4-pro > span { border-inline-start: 0 !important; border-top: 1px solid rgba(255,255,255,.1); padding: 16px 4px !important; } html body #finale.fz5 .fz4-pro > span:first-child { border-top: 0; } }
+
+/* ── Item 19/20: the finale arrives sooner. Logo first, spotlights right behind it, copy never waits more than ~1.7 s ── */
+html body #finale.fz5.fz-on .fz5-logo { animation: fz5Rise 1s .25s cubic-bezier(.2,1.3,.35,1) forwards, fz5Live 1s .4s steps(1, end) forwards !important; }
+html body #finale.fz5.fz-on .fz5-logo img { animation: fzPower .8s ease-out .9s both !important; }
+html body #finale.fz5.fz-on .fz4-flash { animation: fzFlash .7s ease-out .95s both !important; }
+html body #finale.fz5.fz-on .fz6-spot { animation: fzSpotOn .5s ease-out 1s both !important; }
+html body #finale.fz5.fz-on .fz6-spot::before { animation: fzSwingL 1.6s cubic-bezier(.3,1.2,.4,1) 1s both, fzBreathe 6s ease-in-out 2.8s infinite !important; }
+html body #finale.fz5.fz-on .fz6-spot::after { animation: fzSwingR 1.6s cubic-bezier(.3,1.2,.4,1) 1s both, fzBreathe 6s ease-in-out 3.2s infinite !important; }
+html body .fz5 .fz4-h span span { transition-delay: calc(.8s + var(--i, 0) * .06s) !important; }
+html body .fz5 .fz4-acts { transition-delay: 1.2s !important; }
+html body .fz5.fz-on .fz4-pro { transition-delay: 1.4s !important; }
+
+/* ── Item 7: ONE status light (opening hours, Samsoom, stock). Colour-tinted core with no white centre,
+   a glow that falls off softly, and a hint of depth (lit from above, shaded below). ── */
+html body .se-led, html body .se-led.se-launcher-led, html body .hero-stock-light {
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 84%, #fff 16%) 0, var(--c) 46%, color-mix(in srgb, var(--c) 78%, #17181A) 100%) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 38%, transparent), 0 0 5px 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 14px 4px color-mix(in srgb, var(--c) 24%, transparent), inset 0 -1.2px 1.4px rgba(0, 0, 0, .28), inset 0 1px 1px color-mix(in srgb, var(--c) 40%, #fff 25%) !important; }
+html body .hero-stock-light { width: 8px; height: 8px; border-radius: 50%; --c: #5FD49A; }
+
+/* ── Item 19: no seam between Customers and the graphite finale: Customers settles into the finale's own graphite ── */
+html body #reviews { box-shadow: inset 0 -170px 120px -80px #232528 !important; }
+
+/* ── Item 16: yellow stays bright and consistent. The grain/scan-line overlays used on graphite were also darkening the
+   brand yellow (rendered ~4% below #F7C032); on yellow they are now nearly off and the sheen is a clean white light. ── */
+html body .se-tex-yel .gr { opacity: .1 !important; mix-blend-mode: soft-light; }
+html body .se-tex-yel .pl { opacity: .5; }
+html body .se-tex-yel .lt { background: radial-gradient(60% 520px at 50% 0, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 100%), radial-gradient(40% 380px at 85% 55%, rgba(255, 250, 235, .3), rgba(255, 250, 235, 0) 100%) !important; }
+
+/* Item 19: the light Request Console settles into the graphite Customers section instead of ending on a line */
+html body #visit { box-shadow: inset 0 -190px 120px -110px rgba(46, 48, 51, .55) !important; }
+
+/* ── Item 14: the four Worldwide boxes share one studio standard — a soft top light, a graphite floor that fades out,
+   a contact shadow under whatever stands in the box, and real depth on every object (globe, carton, quote, regions). ── */
+html body .nwb-art { position: relative; isolation: isolate; background: radial-gradient(72% 58% at 50% 0%, rgba(255, 236, 190, .13), rgba(255, 236, 190, 0) 72%), linear-gradient(180deg, #1F2123 0%, #1B1C1E 58%, #151618 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 -26px 30px -22px rgba(0, 0, 0, .55); overflow: hidden; }
+html body .nwb-art::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 10px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); pointer-events: none; z-index: -1; }
+html body .nwq .qs { filter: drop-shadow(0 16px 12px rgba(0, 0, 0, .5)) drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+html body .nwt .nwt-globe, html body .nwr canvas, html body .nwr svg:first-child { filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .55)); }
+html body .nwp .pk-all .pk-tape { box-shadow: 0 1px 1px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .4); }
+html body .nwp .pk-ctn { box-shadow: inset 0 1px 0 rgba(255, 238, 205, .75), inset 0 -14px 18px rgba(80, 46, 12, .4), inset 0 0 0 1px rgba(95, 58, 22, .5), 0 4px 6px rgba(0, 0, 0, .45), 0 20px 22px -8px rgba(0, 0, 0, .6); }
+
+/* Item 12: What We Offer art gets the same studio standard as the Repair Lab: a floor contact shadow and a soft light on the part */
+html body #families .wo-stage::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 62%; height: 14px; margin-left: -31%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); pointer-events: none; }
+html body #families .wo-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 0%, rgba(255, 236, 190, .1), rgba(255, 236, 190, 0) 70%); pointer-events: none; }
+html body #families .wo-pose { filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .45)); }
+html body #repair .rl-sub { margin: 14px 0 0; max-width: 520px; font: 500 16px/1.5 Inter, sans-serif; color: #4A4D52; }
+
+/* ── Item 5: the SVG circuits are no longer in lockstep. Every path keeps the Live Board look but gets its own speed, start time and
+   intensity: some run slow with a soft glow, some quick and bright. (Canvas gutter circuits are varied in energy.ts.) ── */
+html body .cx-trace path:nth-child(7n+1) { animation-duration: 4s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .cx-trace path:nth-child(7n+2) { animation-duration: 5.4s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cx-trace path:nth-child(7n+3) { animation-duration: 3.2s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .cx-trace path:nth-child(7n+4) { animation-duration: 6.4s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cx-trace path:nth-child(7n+5) { animation-duration: 2.8s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .cx-trace path:nth-child(7n+6) { animation-duration: 4.6s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .cx-trace path:nth-child(7n+7) { animation-duration: 3.6s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .rp-trace .f:nth-child(7n+1) { animation-duration: 9s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .rp-trace .f:nth-child(7n+2) { animation-duration: 12.15s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .rp-trace .f:nth-child(7n+3) { animation-duration: 7.2s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .rp-trace .f:nth-child(7n+4) { animation-duration: 14.4s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .rp-trace .f:nth-child(7n+5) { animation-duration: 6.3s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .rp-trace .f:nth-child(7n+6) { animation-duration: 10.35s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .rp-trace .f:nth-child(7n+7) { animation-duration: 8.1s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .lb-deco-pulse:nth-child(7n+1) { animation-duration: 4.2s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .lb-deco-pulse:nth-child(7n+2) { animation-duration: 5.67s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-deco-pulse:nth-child(7n+3) { animation-duration: 3.36s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .lb-deco-pulse:nth-child(7n+4) { animation-duration: 6.72s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-deco-pulse:nth-child(7n+5) { animation-duration: 2.94s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .lb-deco-pulse:nth-child(7n+6) { animation-duration: 4.83s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .lb-deco-pulse:nth-child(7n+7) { animation-duration: 3.78s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .lb-sflow:nth-child(7n+1) { animation-duration: 3.6s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .lb-sflow:nth-child(7n+2) { animation-duration: 4.86s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-sflow:nth-child(7n+3) { animation-duration: 2.88s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .lb-sflow:nth-child(7n+4) { animation-duration: 5.76s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .lb-sflow:nth-child(7n+5) { animation-duration: 2.52s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .lb-sflow:nth-child(7n+6) { animation-duration: 4.14s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .lb-sflow:nth-child(7n+7) { animation-duration: 3.24s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .dl-route-flow:nth-child(7n+1) { animation-duration: 2.4s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .dl-route-flow:nth-child(7n+2) { animation-duration: 3.24s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .dl-route-flow:nth-child(7n+3) { animation-duration: 1.92s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .dl-route-flow:nth-child(7n+4) { animation-duration: 3.84s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .dl-route-flow:nth-child(7n+5) { animation-duration: 1.68s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .dl-route-flow:nth-child(7n+6) { animation-duration: 2.76s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .dl-route-flow:nth-child(7n+7) { animation-duration: 2.16s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+html body .cs-cable .flow:nth-child(7n+1) { animation-duration: 0.9s !important; animation-delay: -0s !important; opacity: 1;  }
+html body .cs-cable .flow:nth-child(7n+2) { animation-duration: 1.22s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cs-cable .flow:nth-child(7n+3) { animation-duration: 0.72s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
+html body .cs-cable .flow:nth-child(7n+4) { animation-duration: 1.44s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
+html body .cs-cable .flow:nth-child(7n+5) { animation-duration: 0.63s !important; animation-delay: -1.3s !important; opacity: 1;  }
+html body .cs-cable .flow:nth-child(7n+6) { animation-duration: 1.03s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
+html body .cs-cable .flow:nth-child(7n+7) { animation-duration: 0.81s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
+
+/* Item 16 (cause found): the shared yellow "material" (--mat-yellow) and the Story / sub-page yellows layered a grey noise
+   texture over #F7C032, which rendered the brand yellow ~4% duller. Yellow is now the pure brand colour with one clean light. */
+:root, html body { --mat-yellow: #F7C032; }
+html body section.st, html body section.st .st-pin, html body section.st .st-pin-wrap { background: radial-gradient(70% 80% at 80% 0%, rgba(255, 238, 180, .5), rgba(255, 238, 180, 0) 60%), #F7C032 !important; }
+html body .sp-sec.y { background: radial-gradient(60% 50% at 50% 0, rgba(255, 250, 230, .4), rgba(255, 250, 230, 0) 70%), #F7C032 !important; }
+
+/* ═══ Phone and iPad header (owner approved option A) ═══
+   Phone: row 1 = logo + SAM ELECTRONICS over QUALITY · WARRANTY · PRICE, Search, Cart, Menu (44px targets);
+   row 2 = Shop · Repair · Wholesale · Contact. Graphite carries into the top safe area. Scrolling down tucks row 2 away,
+   scrolling up (or the small tab) brings it back. The header is fixed, so the page never moves. */
+.se-r2, .se-r2-tab { display: none; }
+@media (max-width: 760px) {
+  html body header { background: #26282B !important; border-bottom: 0 !important; padding-top: env(safe-area-inset-top, 0px) !important; box-shadow: 0 8px 18px -12px rgba(0,0,0,.6); backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html body header .se-nav-row { height: 56px !important; padding: 0 10px 0 14px !important; gap: 8px !important; }
+  html body header .se-nav-row > a:first-child { gap: 9px !important; flex: 1 1 auto !important; min-width: 0 !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 38px !important; height: 38px !important; flex: none; }
+  html body header .se-nav-name { display: flex !important; flex-direction: column !important; gap: 4px !important; min-width: 0 !important; overflow: visible !important; }
+  html body header .se-nav-name > span:first-child { font-size: 13.5px !important; letter-spacing: .07em !important; font-weight: 700 !important; }
+  html body header .se-nav-name > span:last-child { display: block !important; font-size: 7.4px !important; letter-spacing: .15em !important; color: #A7ABB1 !important; white-space: nowrap; overflow: visible !important; text-overflow: clip !important; }
+  html body header .se-nav-right { gap: 8px !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 44px !important; height: 44px !important; min-width: 44px !important; border-radius: 12px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 44px !important; min-width: 44px !important; }
+  /* row 2 */
+  .se-r2 { display: flex !important; height: 42px; border-top: 1px solid rgba(255,255,255,.08); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; transition: height .28s cubic-bezier(.2,.8,.2,1), opacity .2s, border-color .2s; -webkit-overflow-scrolling: touch; }
+  .se-r2::-webkit-scrollbar { display: none; }
+  html body header .se-r2 a { flex: 1 0 auto; min-width: 25%; width: auto !important; height: 42px !important; display: flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 10px !important; font: 600 13.5px/1 Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; color: #D8DADD; white-space: nowrap; scroll-snap-align: center; position: relative; box-sizing: border-box; }
+  html body header .se-r2 a:active { color: #F7C032; background: rgba(247,192,50,.08); }
+  html.se-r2-off .se-r2 { height: 0; opacity: 0; border-top-color: transparent; pointer-events: none; }
+  .se-r2-tab { display: grid !important; position: absolute; left: 50%; top: 100%; width: 56px; height: 22px; margin-left: -28px; margin-top: -2px; padding: 0; border: 0; border-radius: 0 0 14px 14px; background: #26282B; color: #F7C032; place-items: center; box-shadow: 0 8px 14px -8px rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .se-r2-tab::after { content: ''; position: absolute; inset: -4px -10px -14px; }
+  html.se-r2-off .se-r2-tab { opacity: 1; pointer-events: auto; }
+  [id] { scroll-margin-top: 112px; }
+}
+@media (max-width: 360px) {
+  html body header .se-nav-name > span:first-child { letter-spacing: .04em !important; }
+  html body header .se-nav-row { gap: 6px !important; padding: 0 8px 0 10px !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 32px !important; height: 32px !important; }
+  html body header .se-nav-name > span:first-child { font-size: 12px !important; }
+  html body header .se-nav-name > span:last-child { display: block !important; font-size: 6.6px !important; }
+  html body header .se-nav-right { gap: 5px !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 40px !important; height: 40px !important; min-width: 40px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 40px !important; min-width: 40px !important; }
+}
+/* Cookie banner: the Samsoom button rises above it; the Hero leaves room at the bottom so its films end above the banner */
+html div:has(> button[data-tour="samsoom"]) { transition: bottom .25s ease; }
+html.se-ck-on div:has(> button[data-tour="samsoom"]) { bottom: calc(var(--se-ck-h, 0px) + 12px) !important; }
+@media (max-width: 760px) { html.se-ck-on #top { padding-bottom: var(--se-ck-h, 0px); } }
+/* iPad: one row. Lockup, Shop · Repair · Wholesale · Contact, status, controls. When a translation is too long the bar tightens
+   (HeaderFit): the status shrinks to its dot, search to its icon, the tagline goes, then Contact and Wholesale move into the menu. */
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body header nav[data-tour="nav"] { gap: 4px !important; margin-inline: auto; }
+  html body header nav[data-tour="nav"] > a { padding: 9px 12px; border-radius: 10px; font-size: 14px !important; font-weight: 600 !important; }
+  html body header nav[data-tour="nav"] > a:hover { background: rgba(247,192,50,.1); }
+  html.hf5 header .se-nav-name > span:last-child { display: none !important; }
+  html.hf5 header nav[data-tour="nav"] > a { padding: 9px 9px; }
+  html.hf6 header nav[data-tour="nav"] > a:nth-last-child(-n+2) { display: none !important; }
+}
+
+@media (max-width: 340px) {
+  html body header .se-nav-name > span:last-child { display: none !important; }
+  html body header .se-nav-name > span:first-child { font-size: 11.5px !important; overflow: visible !important; text-overflow: clip !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 38px !important; height: 38px !important; min-width: 38px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 38px !important; min-width: 38px !important; }
+}
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body header .se-nav-name { display: flex !important; flex-direction: column; gap: 4px; }
+  html body header .se-nav-name > span:first-child { font-size: 14px !important; }
+  html body header .se-nav-name > span:last-child { display: block !important; font-size: 7.6px !important; letter-spacing: .16em !important; }
+  html body header .se-nav-row { height: 60px !important; }
+  html body header .se-nav-row > a:first-child { flex: none !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 38px !important; height: 38px !important; }
+  html body header nav[data-tour="nav"] { flex: 0 1 auto !important; min-width: 0; }
+}
+html body header .se-r2 a > *, html body header .se-r2 a:first-child > span:first-child { width: auto !important; height: auto !important; display: inline !important; }
+@media (max-width: 340px) {
+  html body header .se-nav-name > span:first-child { font-size: 10.5px !important; letter-spacing: .02em !important; }
+  html body header .se-nav-row > a:first-child { gap: 6px !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 28px !important; height: 28px !important; }
+}
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { flex: none !important; width: auto !important; min-width: 36px !important; }
+}
+/* phone: the Hero text starts below both header rows */
+@media (max-width: 760px) { html body #top [data-hero-text] { top: calc(112px + env(safe-area-inset-top, 0px)) !important; } }
+/* the Skip chip lives at the top right, clear of the cookie banner, Samsoom and the show's own buttons */
+html body .sh-skip { top: calc(env(safe-area-inset-top, 0px) + 74px); bottom: auto; left: auto; right: 14px; transform: none; }
+@media (max-width: 760px) { html body .sh-skip { top: calc(env(safe-area-inset-top, 0px) + 112px); } }
+/* phone: the studio art in the What We Offer cards ends before the label starts (the label used to sit on the art's bottom edge) */
+@media (max-width: 760px) { html body .wwo-boxes [data-w='Rscene'], html body .wwo-boxes [data-w='Wscene'], html body .wwo-boxes [data-w='Gscene'] { margin-bottom: 90px !important; } }
+@media (max-width: 760px) { html body .wwo-boxes [data-w='Rscene']::after, html body .wwo-boxes [data-w='Wscene']::after, html body .wwo-boxes [data-w='Gscene']::after { content: none !important; } }
+/* ═══ Header revision: shorter bars, a dedicated shortcut bar under the main header on phone AND iPad ═══
+   Typography, colour and effects follow the laptop navigation (15px / 500, opacity .92, yellow #F7C032 glow on hover, focus and press,
+   scale .95 while pressed). Row 1 is 50px, the shortcut bar 36px. */
+@media (max-width: 1239px) {
+  .se-r2 { display: flex !important; }
+  html body header nav[data-tour="nav"] > a { display: none !important; }
+  html body header .se-r2 { height: 36px; border-top: 1px solid rgba(255,255,255,.07); background: #26282B; overflow-x: auto; overflow-y: hidden; scroll-snap-type: none; padding-inline: 4px; gap: 0; }
+  html body header .se-r2 a { flex: 1 0 auto; min-width: 0; height: 36px !important; padding: 0 12px !important; font: 500 14px/1 Inter, system-ui, sans-serif !important; color: #F2F2F2; opacity: .92; letter-spacing: 0 !important; transition: color .2s, opacity .2s, text-shadow .25s, transform .15s; scroll-snap-align: none; }
+  html body header .se-r2 a:is(:hover,:focus-visible),
+  html body header .se-r2 a:active { opacity: 1; color: #F7C032 !important; background: transparent; text-shadow: 0 0 10px rgba(247,192,50,.65), 0 0 22px rgba(247,192,50,.35); outline: 0; }
+  html body header .se-r2 a:active { transform: scale(.95); }
+  html body header .se-r2 a[aria-current="true"] { opacity: 1; color: #F7C032; }
+  html body header .se-r2 a[aria-current="true"]::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 2px; border-radius: 2px; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.7); }
+  /* long translations: the bar tightens first, then scrolls with a fade at the edge; focus scrolls the full label into view */
+  html body header .se-r2.t1 a { padding: 0 8px !important; font-size: 12.5px !important; }
+  html body header .se-r2.t2 a { padding: 0 6px !important; font-size: 11.5px !important; }
+  html body header .se-r2.sc { padding-inline-end: 18px; }
+  .se-r2-wrap { position: relative; }
+  .se-r2-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: 22px; pointer-events: none; background: linear-gradient(to right, rgba(38,40,43,0), #26282B); opacity: 0; transition: opacity .2s; }
+  [dir="rtl"] .se-r2-wrap::after { background: linear-gradient(to left, rgba(38,40,43,0), #26282B); }
+  .se-r2-wrap.more::after { opacity: 1; }
+  html.se-r2-off .se-r2-wrap { height: 0; overflow: hidden; }
+}
+@media (max-width: 760px) {
+  html body header .se-nav-row { height: 50px !important; padding: 0 8px 0 12px !important; gap: 6px !important; }
+  html body header .se-nav-row > a:first-child { gap: 8px !important; align-items: center !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 36px !important; height: 36px !important; }
+  html body header .se-nav-name { gap: 3px !important; justify-content: center; }
+  html body header .se-nav-name > span:first-child { font-size: 13px !important; letter-spacing: .06em !important; line-height: 1.05 !important; }
+  html body header .se-nav-name > span:last-child { font-size: 6.9px !important; letter-spacing: .13em !important; line-height: 1 !important; }
+  html body header .se-nav-right { gap: 6px !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 42px !important; height: 42px !important; min-width: 42px !important; border-radius: 11px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 42px !important; min-width: 42px !important; }
+  [id] { scroll-margin-top: 92px; }
+  html body #top [data-hero-text] { top: calc(94px + env(safe-area-inset-top, 0px)) !important; }
+  html body .sh-skip { top: calc(env(safe-area-inset-top, 0px) + 96px); }
+}
+@media (max-width: 360px) {
+  html body header .se-nav-row > a:first-child > :first-child { width: 30px !important; height: 30px !important; }
+  html body header .se-nav-name > span:first-child { font-size: 11.5px !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn { width: 38px !important; height: 38px !important; min-width: 38px !important; }
+  html body header .sc-host:has(.scp-90837cfd), html body header .sc-host:has(.scp-90837cfd) > div { width: 38px !important; min-width: 38px !important; }
+}
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body header .se-nav-row { height: 54px !important; }
+  html body header .se-r2 { justify-content: center; }
+  html body header .se-r2 a { flex: 0 0 auto; padding: 0 22px !important; font-size: 15px !important; }
+  html body header .se-r2.t1 a, html body header .se-r2.t2 a { padding: 0 14px !important; }
+  html body header nav[data-tour="nav"] { margin-inline: auto; }
+  html body header { background: #26282B !important; }
+  [id] { scroll-margin-top: 100px; }
+}
+html.se-r2-off body header .se-r2 { height: 0 !important; border-top-color: transparent !important; }
+@media (min-width: 761px) and (max-width: 1239px) {
+  .se-r2-tab { display: grid !important; position: absolute; left: 50%; top: 100%; width: 56px; height: 22px; margin-left: -28px; margin-top: -2px; padding: 0; border: 0; border-radius: 0 0 14px 14px; background: #26282B; color: #F7C032; place-items: center; box-shadow: 0 8px 14px -8px rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  html.se-r2-off .se-r2-tab { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 340px) {
+  html body header .se-nav-name > span:first-child { font-size: 10px !important; letter-spacing: .02em !important; }
+  html body header .se-nav-row > a:first-child { gap: 6px !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: 28px !important; height: 28px !important; }
+  html body header .se-nav-right { gap: 4px !important; }
+}
+@media (max-width: 1239px) { html body header .se-r2.t3 a { padding: 0 5px !important; font-size: 10.5px !important; } }
+/* the graphite header no longer picks up the yellow behind it (it read olive-brown over the brand yellow) */
+html body header { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
+/* iPad: the scaled Hero stage starts below the taller header (the shift is measured in Hero.tsx), so the text and the ad never sit under it */
+@media (min-width: 761px) and (max-width: 1239px) {
+  html body #top { padding-top: var(--hd-shift, 0px); box-sizing: content-box !important; }
+  html body #top > div:first-of-type { top: var(--hd-shift, 0px) !important; }
+}
+/* the brand strip hint: "Hover" with a mouse, "Tap" on touch */
+.se-hint-touch { display: none; }
+@media (hover: none) { .se-hint-hover { display: none; } .se-hint-touch { display: inline; } }
+/* inner pages (Shop, Repair, Wholesale, Contact, ...): the page starts below the compact two-bar header on phone and iPad */
+@media (max-width: 760px) { html body .sp-main { padding-top: 92px !important; } }
+@media (min-width: 761px) and (max-width: 1239px) { html body .sp-main { padding-top: 98px !important; } }
+/* Shop quick filters: the title never runs under the count badge (it wrapped into it at 820px: "Limited stoc|k 111") */
+html body .deals-tabs .dt b { padding-inline-end: 46px; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
+/* Shop part pages (/p/...): the page already starts below the header, so the hero no longer adds its old 100px; on iPad the image and the buy box sit side by side so the title and price are on the first screen */
+@media (max-width: 1239px) { html body .sx-hero { padding-top: 28px !important; } }
+@media (min-width: 700px) and (max-width: 1239px) { html body .sx-pgrid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; gap: 32px !important; align-items: start; } }
+@media (max-width: 699px) { html body .sx-pimg { aspect-ratio: 5 / 4; } html body .sx-pimg img { width: 70%; } }
+
+/* ── Shop pass: the trail is plain text now (owner, UC p.10: the boxed rail is "cheap and taking too much space"). A small chevron + Home is the way back,
+   the page you are on is the strongest word. No box, no fill, no LED dot. ── */
+html body .sp-crumb, html body .sp-crumb.dark {
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; gap: 8px !important;
+  font: 500 13px/1.2 Inter, system-ui, sans-serif !important; letter-spacing: .01em !important; text-transform: none !important; color: #6B6E73;
+}
+html body .sp-cine .sp-crumb, html body .shop-hd .sp-crumb, html body .sx-hero .sp-crumb, html body .sp-crumb.dark { color: rgba(255,255,255,.62); }
+html body .sp-crumb a, html body .sp-crumb.dark a { color: inherit !important; background: none !important; box-shadow: none !important; padding: 6px 4px !important; margin: -6px 0 -6px -4px !important; border-radius: 6px !important; gap: 6px !important; font-weight: 500; transform: none !important; }
+html body .sp-crumb a:first-child::before { width: 6px; height: 6px; border-width: 1.6px 0 0 1.6px; }
+html body .sp-crumb a:hover, html body .sp-crumb a:focus-visible { color: #F7C032 !important; background: none !important; transform: none !important; box-shadow: none !important; }
+html body .sp-crumb i { width: 1px !important; height: 11px !important; opacity: .35; transform: rotate(18deg) !important; }
+html body .sp-crumb > span:last-child, html body .sp-crumb:not(.dark) > span:last-child { color: #26282B; font-weight: 700; gap: 0; }
+html body .sp-cine .sp-crumb > span:last-child, html body .shop-hd .sp-crumb > span:last-child, html body .sx-hero .sp-crumb > span:last-child, html body .sp-crumb.dark > span:last-child { color: #fff; }
+html body .sp-crumb > span:last-child::before { display: none !important; }
+html body .shop-hd .sp-crumb { margin-bottom: 14px; }
+
+/* Shop pass: no cursor glow, no drifting spotlight in the Shop header (owner: "a serious place for focus, not fun") */
+html body .shop-cine .shd-glow, html body .shop-hd .shd-glow { display: none !important; }
+
+/* Shop pass: the website-chat sheet says plainly when a message did not go */
+html body .cx2-fail { display: block; margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: #FBE9E7; color: #8A1F11; font: 600 12.5px/1.35 Inter, sans-serif; }
+html body .cx2-b.web[disabled] { opacity: .7; cursor: progress; }
+
+/* Shop pass: WhatsApp, WeChat and E-mail in the Share sheet are one row of three equal buttons (owner UC p.1: "same style … no difference") */
+html body .shs-acts.tri { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html body .shs-b.em { color: #26282B; background: linear-gradient(180deg, #FFD566, #F7C032); box-shadow: 0 10px 20px -12px rgba(247,192,50,.8); }
+html body .shs-b.em .ct-ic { filter: none; }
+html body .shs-b.wa, html body .shs-b.wc { background: linear-gradient(180deg, #25D366, #128C4A); }
+html body .shs-acts.tri .shs-b { padding: 0 10px; font-size: 14.5px; min-width: 0; }
+
+/* Shop dock: the results panel hangs below the search bar, so the bar's reveal clip must not cut it off */
+html body .shop-dock.on .ss, html body .shop-dock.on .ss.open, html body .shop-dock.on .ss.open.sm { clip-path: inset(-30px -30px -700px -30px round 18px) !important; }
+html body .shop-dock.shop-dock.on { clip-path: inset(-30px -30px -700px -30px round 16px) !important; }
+
+/* Dock results: the preview's "Show results" button kept graphite text on its graphite fill (empty-looking bar) */
+html body .shop-dock .ss-prev-go { background: #26282B !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .shop-dock .ss-prev-go:hover { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+
+/* Find My Part is a modal: the medal toast must not sit on its header, so it drops to the bottom while the modal is open */
+html body:has(.fp-scrim) .md-toast, html body:has(.fp-scrim) .mdt-dock { top: auto !important; bottom: 120px !important; }
+
+/* A40/A64 · ONE palette for every grade tag (cards, part page, search, compare, ads, filters): ten grades, ten distinct hues, one pill style.
+   Original keeps the brand yellow with graphite text; OLED Soft is no longer yellow. */
+html body .pc-gr.g-OR, html body .hi-gr.g-OR, html body .tq.q-OR, html body .gt.q-OR { background: linear-gradient(135deg, #FFD45A, #E8A200) !important; color: #26282B !important; --qc: #E8A200; --qd: #FFD45A; --qi: #26282B; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-CO, html body .hi-gr.g-CO, html body .tq.q-CO, html body .gt.q-CO { background: linear-gradient(135deg, #FB923C, #EA6A0C) !important; color: #fff !important; --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-ST, html body .hi-gr.g-ST, html body .tq.q-ST, html body .gt.q-ST { background: linear-gradient(135deg, #A8A29E, #78716C) !important; color: #fff !important; --qc: #78716C; --qd: #A8A29E; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-AQ, html body .hi-gr.g-AQ, html body .tq.q-AQ, html body .gt.q-AQ { background: linear-gradient(135deg, #818CF8, #4F46E5) !important; color: #fff !important; --qc: #4F46E5; --qd: #818CF8; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-AA, html body .hi-gr.g-AA, html body .tq.q-AA, html body .gt.q-AA { background: linear-gradient(135deg, #FB7185, #E11D48) !important; color: #fff !important; --qc: #E11D48; --qd: #FB7185; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OL, html body .hi-gr.g-OL, html body .tq.q-OL, html body .gt.q-OL { background: linear-gradient(135deg, #34D399, #059669) !important; color: #fff !important; --qc: #059669; --qd: #34D399; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OB, html body .hi-gr.g-OB, html body .tq.q-OB, html body .gt.q-OB { background: linear-gradient(135deg, #A78BFA, #7C3AED) !important; color: #fff !important; --qc: #7C3AED; --qd: #A78BFA; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OS, html body .hi-gr.g-OS, html body .tq.q-OS, html body .gt.q-OS { background: linear-gradient(135deg, #38BDF8, #0369A1) !important; color: #fff !important; --qc: #0369A1; --qd: #38BDF8; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-IN, html body .hi-gr.g-IN, html body .tq.q-IN, html body .gt.q-IN { background: linear-gradient(135deg, #60A5FA, #1D4ED8) !important; color: #fff !important; --qc: #1D4ED8; --qd: #60A5FA; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+html body .pc-gr.g-OT, html body .hi-gr.g-OT, html body .tq.q-OT, html body .gt.q-OT { background: linear-gradient(135deg, #94A3B8, #475569) !important; color: #fff !important; --qc: #475569; --qd: #94A3B8; --qi: #fff; box-shadow: none !important; text-shadow: none !important; border-color: transparent !important; }
+
+/* UC86 · button rule: a graphite button wears yellow text (yellow buttons wear graphite text); no white-on-graphite primaries */
+html body .ss-go, html body .shop-dock .ss-prev-go, html body .ss-prev-go { background: #26282B !important; color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; }
+html body .ss-go:hover, html body .ss-prev-go:hover, html body .shop-dock .ss-prev-go:hover { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+
+/* Share sheets: WhatsApp · WeChat · E-mail · Website chat, one equal 2×2 block; Website chat is graphite with yellow text */
+html body .shs-acts.quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+html body .shs-acts.quad .shs-b { min-width: 0; font-size: 14.5px; }
+html body .shs-acts.quad .shs-b.wb { background: #26282B; color: #F7C032; box-shadow: none; }
+html body .shs-acts.quad .shs-b.wb svg { stroke: #F7C032; }
+
+/* A34 · the related-part rows still scroll and snap, but they no longer show a scrollbar of their own */
+html body .pv-row { scrollbar-width: none; } html body .pv-row::-webkit-scrollbar { display: none; }
+
+/* UC82 · My devices is as big as the search: same width, same 64px height and radius, label on the left, the phones in the middle, Add on the right */
+html body .shop-hd .shop-devs { display: flex !important; flex-wrap: nowrap; align-items: center; gap: 12px !important; width: 100%; min-height: 64px; margin-top: 12px; padding: 0 12px 0 22px; border-radius: 18px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.45); }
+html body .shop-hd .shop-devs .sd-lab { font-size: 12px; margin-inline-end: 8px; white-space: nowrap; }
+html body .shop-hd .shop-devs .dp-btn { margin-inline-start: auto; height: 44px; padding: 0 20px; border-radius: 12px; border: 0 !important; background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; font-weight: 700; }
+html body .shop-hd .shop-devs .sp-chip { height: 40px; }
+@media (max-width: 760px) { html body .shop-hd .shop-devs { flex-wrap: wrap; padding: 10px 12px; min-height: 64px; } html body .shop-hd .shop-devs .dp-btn { margin-inline-start: 0; flex: 1 1 100%; justify-content: center; } }
+html body .shop-hd .shop-devs { box-sizing: border-box; max-width: 100%; }
+html body .shop-hd .shop-devs .dp { margin-inline-start: auto; }
+html body .shop-hd .shop-devs .dp .dp-btn { margin-inline-start: 0; }
+
+/* ===== Button rule, corrected (UC p.19 + p.23): no graphite buttons at all (graphite + yellow/grey text "looks cheap").
+   Primary = yellow with graphite text. Secondary = white with graphite text and a graphite outline. Selected = soft yellow. ===== */
+html body .ss-go, html body .shop-dock .ss-go { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: 0 8px 16px -10px rgba(247,192,50,.9) !important; }
+html body .ss-go svg, html body .ss-go svg * { stroke: #26282B !important; }
+html body .ss-go:hover { background: linear-gradient(180deg, #FFE08A, #F7C032) !important; }
+html body .ss-prev-go, html body .shop-dock .ss-prev-go { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .ss-prev-go:hover, html body .shop-dock .ss-prev-go:hover { background: #FFE08A !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .sp-btn.dark, html body .pv-ordnow, html body .shs-b.wb, html body .shs-acts.quad .shs-b.wb { background: #fff !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: inset 0 0 0 2px #26282B !important; }
+html body .sp-btn.dark:hover, html body .pv-ordnow:hover, html body .shs-b.wb:hover { background: #FFF3CC !important; }
+html body .shs-acts.quad .shs-b.wb svg, html body .shs-b.wb svg { stroke: #26282B; }
+html body .shs-b.ml, html body .shs-b.lead { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .shs-b.ml svg, html body .shs-b.lead svg { stroke: #26282B; }
+html body .shop-vw button.on, html body .cn-seg button.on { background: #F7C032 !important; color: #26282B !important; box-shadow: none !important; }
+html body .shop-vw button.on svg, html body .shop-vw button.on svg * { stroke: #26282B !important; fill: none; } html body .shop-vw button.on svg rect { fill: #26282B; stroke: none !important; }
+html body .dt.on { background: #FFF3CC !important; box-shadow: inset 0 0 0 2px #F7C032 !important; }
+html body .dt.on, html body .dt.on b, html body .dt.on small { color: #26282B !important; }
+html body .dt.on span { background: #F7C032 !important; color: #26282B !important; }
+
+/* My devices is clearly secondary to Search: same left edge, a narrower 48px strip, no yellow ring, a white Add button; Search stays the only yellow-framed thing here */
+html body .shop-hd .shop-devs { min-height: 48px !important; width: min(100%, 560px) !important; margin-top: 10px !important; padding: 0 8px 0 16px !important; border-radius: 14px !important; background: rgba(255,255,255,.05) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16) !important; }
+html body .shop-hd .shop-devs .sd-lab { font-size: 11px !important; color: #C9CBCE !important; }
+html body .shop-hd .shop-devs .dp .dp-btn, html body .shop-hd .shop-devs .dp-btn { height: 34px !important; padding: 0 14px !important; border-radius: 10px !important; background: #fff !important; color: #26282B !important; font: 600 13px Inter, sans-serif !important; box-shadow: none !important; }
+html body .shop-hd .shop-devs .dp-btn:hover { background: #FFF3CC !important; }
+@media (max-width: 760px) { html body .shop-hd .shop-devs { width: 100% !important; } html body .shop-hd .shop-devs .dp-btn { width: 100%; } }
+
+/* UC19 · Sort is quiet: a hairline, not a yellow frame; the menu is a soft white card; the chosen row is a light grey, not a yellow block */
+html body .shop-bar .shop-sort.sm-wrap, html body .shop-bar .shop-sort.sm-wrap.open { box-shadow: inset 0 0 0 1px rgba(38,40,43,.14) !important; }
+html body .shop-bar .shop-sort:hover { box-shadow: inset 0 0 0 1px rgba(38,40,43,.3) !important; }
+html body .sm-btn svg { color: #8A8E94; }
+html body .sm-sheet { box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 22px 44px -20px rgba(38,40,43,.35) !important; }
+html body .sm-opt.on, html body .sm-opt.hi { background: #F4F5F6 !important; color: #26282B !important; }
+html body .sm-opt.on { font-weight: 600; } html body .sm-opt.on svg, html body .sm-opt.on svg * { stroke: #26282B !important; color: #26282B !important; }
+
+/* ===== A34 · ONE scrollbar for the whole site: rounded, graphite thumb on a soft track, yellow on hover (UC p.19: "so sharp in terms of edges").
+   The standard scrollbar-width/color properties made Chrome ignore our rounded ::-webkit-scrollbar, and each list picked its own colour. ===== */
+@supports not (-moz-appearance: none) {
+  html, html *, html *::before, html *::after { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+  html body #deals .dl-tabs, html body #deals .dl-track, html body .ak-topics, html body .dp-modal .dp-brands, html body .fp-cats, html body .lb-tabs, html body .pv-tabs, html body .rcv-list, html body .se-r2, html body .sp-crumb, html body .pv-row, html.se-embed, html.se-scroll-locked { scrollbar-width: none !important; }
+}
+html body *::-webkit-scrollbar { width: 11px; height: 11px; }
+html body *::-webkit-scrollbar-track { background: rgba(38,40,43,.07) !important; border-radius: 11px; }
+html body *::-webkit-scrollbar-thumb { background: #3D3E3F !important; border: 2.5px solid transparent !important; border-radius: 11px !important; background-clip: padding-box !important; box-shadow: none; }
+html body *::-webkit-scrollbar-thumb:hover { background: #F7C032 !important; background-clip: padding-box !important; box-shadow: none; }
+html body *::-webkit-scrollbar-corner { background: transparent; }
+html body .pv-tabs::-webkit-scrollbar, html body .pv-row::-webkit-scrollbar, html body .rcv-list::-webkit-scrollbar { display: none; }
+
+/* the open product owns the scroll: the page behind is locked, so only the product's own bar shows (UC p.19, A34) */
+/* (no overflow:hidden on the root: it dropped the page to the top and lost the reader's place on close; scrollLock.js stops the wheel/touch/keys and hides the page bar) */
+
+/* ===== Customize everything, redesigned (CC p.38 / UC p.19: "a graphite top that is not matching … the yellow results circle and the x look cheap") =====
+   A light header like the rest of the shop, the title and what is set on the left, a quiet result count, a plain round close. */
+html body .cz .cz-top { background: #fff !important; border-bottom: 1px solid #ECEDEF !important; padding: 20px 26px !important; }
+html body .cz .cz-top::after { display: none !important; }
+html body .cz .cz-top b, html body .cz .cz-tt b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .cz .cz-top small { color: #6B6E73 !important; }
+html body .cz .cz-live { background: #F4F5F6 !important; color: #5D6166 !important; -webkit-text-fill-color: #5D6166 !important; box-shadow: none !important; border-radius: 10px !important; padding: 7px 12px !important; font: 500 13px Inter, sans-serif !important; }
+html body .cz .cz-live b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; font: 700 14px Inter, sans-serif !important; }
+html body .cz .cz-live i { width: 7px; height: 7px; box-shadow: none; animation: none; }
+html body .cz .cz-top button[aria-label] { background: #F4F5F6 !important; color: #26282B !important; width: 36px; height: 36px; border-radius: 50%; box-shadow: none !important; }
+html body .cz .cz-top button[aria-label]:hover { background: #FFF3CC !important; }
+
+/* Batch 7 · hover: the product-view tool buttons change colour only, no stacked lift (no twitch) */
+html body .pv-tools button:not(#a):not(#b):hover, html body .pv-tools button:not(#a):not(#b):active { translate: 0 0; transform: none !important; filter: none !important; }
+html body .pv-tools button { transition: color .18s ease, background-color .18s ease !important; }
+
+/* Batch 8 · the area above the products: one compact scope card (what you're looking at, the three numbers that matter, the active filters) */
+html body .shop-scope { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; padding: 16px 20px; margin: 0 0 12px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 10px 26px -18px rgba(38,40,43,.28); position: relative; overflow: hidden; }
+html body .shop-scope::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: #F7C032; }
+html body .shop-scope .ssc-l { min-width: 0; flex: 1 1 260px; padding-inline-start: 6px; }
+html body .shop-scope .ssc-l small { display: block; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .12em; text-transform: uppercase; color: #8B8E92; margin-bottom: 6px; }
+html body .shop-scope .ssc-l h2 { margin: 0; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.15; font-weight: 800; color: #26282B; letter-spacing: -.01em; overflow-wrap: anywhere; }
+html body .shop-scope .shop-dym { margin-top: 8px; }
+html body .shop-scope .ssc-st { display: flex; gap: 8px; margin: 0; }
+html body .shop-scope .ssc-st > div { min-width: 92px; padding: 9px 14px; border-radius: 13px; background: #F6F7F8; }
+html body .shop-scope .ssc-st dt { font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #8B8E92; margin: 0 0 5px; }
+html body .shop-scope .ssc-st dd { margin: 0; font-size: 19px; font-weight: 800; color: #26282B; font-variant-numeric: tabular-nums; }
+html body .shop-scope .ssc-st dd i { font-style: normal; font-size: 11px; font-weight: 700; color: #8B8E92; margin-inline-end: 2px; }
+html body .shop-scope .ssc-st > div:first-child dd { color: #26282B; box-shadow: inset 0 -3px 0 #F7C032; display: inline-block; }
+html body .shop-chips { margin: 0 0 12px; }
+@media (max-width: 640px) { html body .shop-scope { padding: 14px 14px 14px 16px; } html body .shop-scope .ssc-st { width: 100%; } html body .shop-scope .ssc-st > div { flex: 1 1 0; min-width: 0; padding: 8px 10px; } html body .shop-scope .ssc-st dd { font-size: 16px; } }
+html body .shop-main .shop-bar { justify-content: flex-end; }
+
+/* Batch 9 · Find My Part on a phone: a light header that matches the laptop one, and a footer whose buttons all fit */
+@media (max-width: 640px) {
+  html body .fp-head { background: #fff !important; color: #26282B !important; padding: 14px 16px 12px !important; gap: 10px !important; }
+  html body .fp-head .fp-title small, html body .fp-head .fp-title span { color: #B8860B !important; }
+  html body .fp-head .fp-title b { display: block !important; font-size: 16px; line-height: 1.2; color: #26282B !important; }
+  html body .fp-head .fp-steps { gap: 6px; }
+  html body .fp-foot { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) !important; }
+  html body .fp-foot .fp-sel { min-width: 0; }
+  html body .fp-foot .fp-act { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+  html body .fp-foot .fp-count { flex: 1 1 auto; margin: 0; }
+  html body .fp-foot .fp-act > button:last-child { flex: 1 1 100%; order: 5; justify-content: center; white-space: normal; }
+}
+
+/* Batch 9 · Find My Part spec chips wear the same grade and maker tags as the cards, filters and Compare */
+html body .fp-specs .fp-chip:has(.tq, .tmk) { background: #fff !important; padding: 6px 12px 6px 6px !important; gap: 8px; box-shadow: 0 0 0 1px #E4E6E8 !important; }
+html body .fp-specs .fp-chip:has(.tq, .tmk).on { background: #FFF3CC !important; box-shadow: 0 0 0 2px #F7C032 !important; color: #26282B !important; }
+html body .fp-specs .fp-chip:has(.tq, .tmk) .tq, html body .fp-specs .fp-chip:has(.tq, .tmk) .tmk { margin: 0; }
+
+/* Batch 11 · part families: the icon tile for Accessories matches the carton tiles */
+html body .shop-cat .shop-cat-ic { display: grid; place-items: center; width: 74px; height: 74px; margin: 0 auto; border-radius: 22px; background: linear-gradient(145deg, #FFF3CC, #FBE08A); color: #26282B; box-shadow: 0 10px 18px -12px rgba(38,40,43,.5), inset 0 0 0 1px rgba(247,192,50,.5); }
+
+/* Batch 11 · FAQ "More questions": yellow with graphite text (button rule), same lift as the other buttons */
+html body .fq-more { background: #F7C032 !important; color: #26282B !important; box-shadow: 0 10px 22px -14px rgba(247,192,50,.9); }
+html body .fq-more:hover { background: #FFD45A !important; box-shadow: 0 14px 26px -14px rgba(247,192,50,1); }
+
+/* Batch 11 · device imagery: photos and the drawn fallbacks sit in the same fixed box, so rows align and nothing jumps while an image loads */
+html body .fp-mic.ph { width: 64px !important; height: 52px !important; }
+html body .fp-mic.ph .mdl-photo, html body .fp-mic.ph .dv-art { max-width: 64px; max-height: 50px; width: auto; height: auto; object-fit: contain; }
+html body .fp-mic.ph .dv-art { width: 59px; height: 44px; }
+html body .dp-it .dp-bk.dp-ph { display: grid; place-items: center; flex: none; width: 66px; height: 56px; }
+html body .dp-it .dp-bk.dp-ph .mdl-photo { max-width: 66px; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+html body .dp-it .dp-bk.dp-art .dv-art { width: 61px; height: 46px; }
+html body .sd-dev .sd-ph { display: grid; place-items: center; flex: none; width: 48px; height: 38px; }
+html body .sd-dev .sd-ph .mdl-photo { max-width: 48px; max-height: 38px; width: auto; height: auto; object-fit: contain; }
+html body .sd-dev .sd-art .dv-art { width: 45px; height: 34px; }
+html body .fp-dev-ic { display: grid; place-items: center; height: 100px; }
+html body .fp-dev-ic .dv-art { width: 112px; height: 84px; }
+html body .dp-it .dp-tx { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; flex: 1 1 auto; text-align: start; }
+html body .dp-it .dp-tx b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.22; overflow-wrap: anywhere; }
+html body .dp-it .dp-tx small { white-space: normal; overflow: visible; text-overflow: clip; margin: 0; }
+
+/* Batch 11 · Find My Part header: the light laptop header on every screen (iPad used to get the dark one) */
+html body .fp-head { background: #fff !important; color: #26282B !important; }
+html body .fp-head .fp-title b { display: block !important; color: #26282B !important; }
+html body .fp-head .fp-title small, html body .fp-head .fp-title span { color: #B8860B !important; }
+
+/* Batch 12 · product view, stacked screens: the same order as the laptop's two columns (picture, then title, price and buying, then the model card) */
+@media (max-width: 900px) {
+  html body .pv-top { display: flex !important; flex-direction: column; gap: 16px; }
+  html body .pv-gal { display: contents !important; }
+  html body .pv-gal > * { order: 1; }
+  html body .pv-info { order: 2; }
+  html body .pv-gal > .pv-about { order: 3; margin-top: 4px; }
+}
+@media (max-width: 900px) { html body .pv-gal > * { flex: none; } html body .pv-gal > .pv-stage { width: 100%; box-sizing: border-box; } }
+
+/* device-type choices wear one real model each (Find My Part, Add a device) */
+html body .dp-kinds .dp-kph{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;margin-inline-end:6px;flex:none}
+html body .dp-kinds .dp-kph img{max-height:30px;width:auto;object-fit:contain}
+html body .dp-kinds button{align-items:center}
+html body .fp-dev .fp-dev-ic{display:flex;align-items:flex-end;justify-content:center;height:92px}
+html body .fp-dev .fp-dev-ic img{max-height:92px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+
+/* sub-parts of the open family (Shop tiles) and the request sheet */
+html body .shop-subs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid rgba(29,29,31,.12)}
+html body .shop-subs .ss-lab{font:700 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#6b5400;margin-inline-end:4px}
+html body .shop-subs .ss-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;color:#1d1d1f;border:1.5px solid #1d1d1f;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+html body .shop-subs .ss-chip em{font-style:normal;font-size:11px;font-weight:700;color:#6b5400;background:#fff3c4;border-radius:999px;padding:2px 7px}
+html body .shop-subs .ss-chip.on{background:#fff3c4;border-color:#d99c00}
+html body .shop-subs .ss-chip.req{border-style:dashed;border-color:rgba(29,29,31,.45);color:#444}
+html body .shop-subs .ss-chip.req em{background:#efefec;color:#555}
+html body .shop-subs .ss-soon{flex-basis:100%;color:#666;font-size:12px}
+html body .cz-fam h4{flex-basis:100%;margin:10px 0 2px;font:700 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#6b5400}
+html body .cz-opt.req small{margin-inline-start:auto;font-size:11px;color:#777}
+html body .cz-opt.req{opacity:.9}
+html body .rq-qty{display:inline-flex;align-items:center;gap:14px;border:1.5px solid #1d1d1f;border-radius:12px;padding:4px 6px;background:#fff}
+html body .rq-qty button{width:34px;height:34px;border-radius:9px;border:0;background:#fff3c4;color:#1d1d1f;font-size:18px;font-weight:700;cursor:pointer}
+html body .rq-qty b{min-width:24px;text-align:center}
+@media (max-width:640px){html body .shop-subs{padding:10px;gap:6px}html body .shop-subs .ss-chip{font-size:12.5px;padding:7px 10px}}
+html body .shop-subs .ss-chip img{width:26px;height:26px;object-fit:contain;margin-inline-start:-4px}
+html body .shs-card .shs-art{width:52px;height:52px;object-fit:contain;flex:none}
+
+/* "One screen. Every grade.": the four cartons above, then every other grade, so all ten show and nothing sits under the button */
+html body .ia3-grades{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+html body .ia3-grades .ia3-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html body .ia3-grades .ia3-g4 > span{display:flex;flex-direction:column;align-items:center;gap:6px;animation:ia3Drop .6s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(.2s + var(--i) * .12s)}
+html body .ia3-grades .ia3-g4 img{height:92px !important;max-height:none !important}
+html body .ia3-grades .ia3-gall{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-bottom:6px}
+html body .ia3-grades .ia3-gall > span{animation:ia3Drop .6s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(.2s + var(--i) * .1s)}

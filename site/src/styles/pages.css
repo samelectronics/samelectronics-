@@ -708,3 +708,47 @@ html[dir='rtl'] .ht3-ri + .ht3-ri { box-shadow: inset -1px 0 0 rgba(255,255,255,
 @keyframes ht4Glitch { 0% { opacity: .9; transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); } 20% { transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); } 40% { transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); } 60% { opacity: .6; transform: translate(2px, 1px); clip-path: inset(75% 0 2% 0); } 80%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ht4-w > span, .ht4.on .ht4-w > span { animation: none !important; opacity: 1; transform: none; filter: none; } .ht4.on { animation: none; } }
 .ht3-scan { display: none !important; }
+
+/* owner (doc 1, Shop): "the part up in each section showing where you are, with an easy way back: it does not look right, and the
+   circle used is not relevant". The dot between the steps is a thin chevron now, and Home is a clear way back with an arrow;
+   the page you are on is the strongest word. Same on every page. */
+.sp-crumb { gap: 10px; }
+.sp-crumb i { width: 6px !important; height: 6px !important; border-radius: 0 !important; background: none !important; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); opacity: .5; margin-inline: 2px; }
+html[dir='rtl'] .sp-crumb i { transform: rotate(135deg); }
+.sp-crumb a:first-child { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; margin-inline-start: -8px; border-radius: 999px; transition: background .2s, color .2s; }
+.sp-crumb a:first-child::before { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 1.8px 0 0 1.8px; transform: rotate(-45deg); }
+html[dir='rtl'] .sp-crumb a:first-child::before { transform: rotate(135deg); }
+.sp-crumb a:first-child:hover { background: rgba(247,192,50,.14); }
+.sp-crumb > span:last-child { color: #fff; font-weight: 600; }
+.sp-crumb:not(.dark) > span:last-child { color: inherit; }
+
+/* ── owner (Nov 21): "where you are" and the way back, redone. One graphite rail: a BACK button that looks like a button (arrow in a yellow-edged pill),
+   then the trail in small mono capitals separated by slashes (no dots or circles), the page you are on marked by a small live LED. ── */
+.sp-crumb { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 999px; font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(38,40,43,.62); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 6px 18px -8px rgba(0,0,0,.5); color: rgba(255,255,255,.62); }
+.sp-crumb a, .sp-crumb.dark a { color: rgba(255,255,255,.72); }
+.sp-crumb i { width: 1px !important; height: 13px !important; border: 0 !important; border-radius: 0 !important; background: currentColor !important; opacity: .3; transform: rotate(18deg) !important; margin-inline: 0 !important; }
+html[dir='rtl'] .sp-crumb i { transform: rotate(-18deg) !important; }
+.sp-crumb a:first-child { margin-inline-start: 0; padding: 6px 12px 6px 9px; gap: 7px; border-radius: 999px; color: #26282B; background: linear-gradient(180deg, #FFD24D, #F7C032); box-shadow: 0 0 0 1px rgba(255,224,138,.5), 0 4px 10px -3px rgba(247,192,50,.5); transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s; }
+.sp-crumb a:first-child::before { width: 6px; height: 6px; border-width: 2px 0 0 2px; transition: transform .25s; }
+.sp-crumb a:first-child:hover { background: linear-gradient(180deg, #FFDC6B, #F7C032); color: #26282B; transform: translateX(-2px); box-shadow: 0 0 0 1px #FFE08A, 0 6px 16px -3px rgba(247,192,50,.65); }
+html[dir='rtl'] .sp-crumb a:first-child:hover { transform: translateX(2px); }
+.sp-crumb > span:last-child, .sp-crumb:not(.dark) > span:last-child { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; }
+.sp-crumb > span:last-child::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 0 0 rgba(247,192,50,.6); animation: crumbLed 2.2s ease-in-out infinite; }
+@keyframes crumbLed { 0%, 100% { box-shadow: 0 0 0 0 rgba(247,192,50,.55); } 50% { box-shadow: 0 0 0 5px rgba(247,192,50,0); } }
+@media (prefers-reduced-motion: reduce) { .sp-crumb > span:last-child::before { animation: none; } }
+/* on light pages the rail stays graphite so it reads the same everywhere; long trails (product view) scroll instead of wrapping */
+.sp-crumb { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sp-crumb::-webkit-scrollbar { display: none; }
+.sp-crumb > * { white-space: nowrap; flex: none; }
+@media (max-width: 600px) { .sp-crumb { font-size: 10.5px; letter-spacing: .1em; gap: 8px; } }
+/* the rail is solid graphite wherever it sits (a light product page made the trail unreadable) */
+.sp-crumb, .sp-crumb.dark { background: #2B2D30 !important; border-color: rgba(255,255,255,.1) !important; }
+.sp-crumb > a:not(:first-child), .sp-crumb.dark > a:not(:first-child), .sp-crumb > span:not(:last-child) { color: rgba(255,255,255,.78) !important; }
+.sp-crumb > a:not(:first-child):hover { color: #FFD24D !important; }
+
+/* owner (CC 18): every printed receipt carries the shop's logo and name, like the bench-test work order */
+.vs-slip-brand { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed rgba(38, 40, 43, .28); }
+.vs-slip-brand img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+.vs-slip-brand span { display: flex; flex-direction: column; line-height: 1.15; }
+.vs-slip-brand b { font: 700 11px 'Space Grotesk', sans-serif; letter-spacing: .08em; color: #26282B; }
+.vs-slip-brand small { font: 500 8px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #6B6F75; }

@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <>
       <TabTitle page="Shop" ar="المتجر" />
-      <SitePage><Shop /><Faq topic="shop" /></SitePage>
+      <SitePage><Shop /><Faq topic="shop" limit={6} /></SitePage>
     </>
   );
 }

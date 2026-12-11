@@ -9,12 +9,13 @@ import { store } from '@/lib/store';
 import { toast } from '@/components/site/Toaster';
 import { T } from '@/components/site/ui';
 import { GradeTag } from './Tags';
+import { MailChoices } from '@/components/site/MailChoices';
 
 function Sheet({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
   // rendered on the page itself (the product view scrolls and animates, which would trap a fixed layer inside it)
   return createPortal(
-    <div className="shs-veil" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="shs-veil" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} onFocus={(e) => { const t = e.target as HTMLElement; if (/^(TEXTAREA|INPUT)$/.test(t.tagName)) window.setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 280); }}>
       <div className="shs">
         <div className="shs-h"><span><b>{title}</b>{sub ? <small>{sub}</small> : null}</span>
           <button type="button" className="shs-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
@@ -30,7 +31,7 @@ const Ic = ({ d }: { d: string }) => <svg width="17" height="17" viewBox="0 0 24
 
 export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onClose: () => void }) {
   // owner (R10): a friendly message between customers (the formal system block is only for messages to our team)
-  const sys = T('Hey there! Look what I found at Sam Electronics 👀') + '\n\n*' + ptitle(p) + '*\n' + p.gradeName + ' · ' + aed(p.price, false) + '\n' + link;
+  const sys = T('Hey! Look what I was browsing at the Sam Electronics shop 👀') + '\n\n*' + ptitle(p) + '*\n' + T('Brand') + ': ' + p.brandName + ' · ' + T('Model') + ': ' + p.modelName + ' · ' + T('Type') + ': ' + p.catName + ' · ' + p.gradeName + '\n' + aed(p.price, false) + '\n' + link;
   const [own, setOwn] = useState(''), [copied, setCopied] = useState(false);
   const text = (own.trim() ? own.trim() + '\n\n' : '') + sys;
   const copy = async (s: string, msg: string) => { try { await navigator.clipboard.writeText(s); } catch { /* */ } toast(msg); };
@@ -40,28 +41,39 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
       <label className="shs-l">{T('The message')}</label>
       <div className="shs-msg">
         {own.trim() ? <p className="own">{own.trim()}</p> : null}
-        <p className="sys">{p.title}<br />{p.gradeName} · {aed(p.price, false)}<br /><span dir="ltr">{link}</span></p>
+        <p className="sys" style={{ whiteSpace: 'pre-line' }}>{sys.replace(/\*/g, '')}</p>
       </div>
       <label className="shs-l" htmlFor="shs-own">{T('Add your own message (optional)')}</label>
       <textarea id="shs-own" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} />
       <label className="shs-l">{T('Link')}</label>
       <div className="shs-link"><input readOnly dir="ltr" value={link} onFocus={(e) => e.currentTarget.select()} /><button type="button" className={copied ? 'ok' : ''} onClick={async () => { await copy(link, T('Link copied')); setCopied(true); window.setTimeout(() => setCopied(false), 1600); }}>{copied ? '✓ ' + T('Copied') : T('Copy')}</button></div>
-      <div className="shs-acts">
+      <div className="shs-acts quad">
         <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
         <button type="button" className="shs-b wc" onClick={async () => { await copy(text, T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
+        <MailChoices subject={p.title} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
+        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />{T('Website chat')}</button>
       </div>
       <div className="shs-more">
-        <a href={'mailto:?subject=' + encodeURIComponent(p.title) + '&body=' + encodeURIComponent(text)} onClick={onClose}><Ic d="M4 6h16v12H4zM4 7l8 6 8-6" />{T('E-mail')}</a>
         {typeof navigator !== 'undefined' && 'share' in navigator ? <button type="button" onClick={async () => { try { await navigator.share({ title: p.title, text: own.trim() || p.title, url: link }); } catch { /* cancelled */ } onClose(); }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" />{T('More…')}</button> : null}
       </div>
     </Sheet>
   );
 }
 
-export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: string; ids: string[] }[]; onClose: () => void }) {
-  const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null);
+// owner (CC p.58): a list can be given its own icon, so the long-term lists are easy to tell apart
+export const LIST_ICONS: Record<string, string> = {
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', wrench: 'M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z',
+  box: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', truck: 'M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18a1.5 1.5 0 1 0 0 .01M17 18a1.5 1.5 0 1 0 0 .01',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', tag: 'M3 12V3h9l9 9-9 9zM7.5 7.5h.01',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5', home: 'M3 11l9-8 9 8M5 10v10h14V10',
+};
+export function ListIcon({ k, size = 16 }: { k?: string; size?: number }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={LIST_ICONS[k || 'tag'] || LIST_ICONS.tag} /></svg>; }
+export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: string; ids: string[]; icon?: string; note?: string }[]; onClose: () => void }) {
+  const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null), [ic, setIc] = useState('bolt'), [ds, setDs] = useState('');
   const shk = sh ? kits.find((k) => k.name === sh) : null;
   if (shk) return <ListShareSheet name={shk.name} ids={shk.ids} onClose={() => setSh(null)} />;
+  // owner (CC p.47, A54): a list left without a name is named automatically with the date, so it can be found later
+  const autoName = (T('Parts list') + ' · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })).slice(0, 40);
   const flip = (name: string) => { const had = kits.find((k) => k.name === name)?.ids.includes(p.id); store.toList(name, p.id); toast((had ? T('Removed from') : T('Added to')) + ' ' + name, had ? 'off' : 'ok'); };
   return (
     <Sheet title={T('Save to a list')} sub={ptitle(p)} onClose={onClose}>
@@ -69,16 +81,18 @@ export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: stri
         <div className="shs-lists">
           {kits.map((k) => { const on = k.ids.includes(p.id); return (
             <button type="button" key={k.name} className={'shs-row' + (on ? ' on' : '')} aria-pressed={on} onClick={() => flip(k.name)}>
-              <i aria-hidden="true">{on ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
-              <span><b>{k.name}</b><small>{k.ids.length} {T(k.ids.length === 1 ? 'part' : 'parts')}</small></span>
+              <em className="shs-ico"><ListIcon k={k.icon} /></em><i aria-hidden="true">{on ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
+              <span><b>{k.name}</b>{k.note ? <small className="shs-note">{k.note}</small> : null}<small>{k.ids.length} {T(k.ids.length === 1 ? 'part' : 'parts')}</small></span>
               {k.ids.length ? <span role="button" tabIndex={0} className="shs-rsh" aria-label={T('Share this list')} title={T('Share this list')} onClick={(e) => { e.stopPropagation(); setSh(k.name); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); setSh(k.name); } }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /></span> : null}
             </button>
           ); })}
         </div>
       ) : <p className="shs-none">{T('No lists yet. Make one for each job or order, e.g. “Shop order June”.')}</p>}
-      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim(); if (!n) return; store.toList(n, p.id); toast(T('Added to') + ' ' + n); setNm(''); }}>
-        <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={T('New list name')} maxLength={40} />
-        <button type="submit" className="shs-b y" disabled={!nm.trim()}>{T('Create')}</button>
+      <div className="shs-icons" role="radiogroup" aria-label={T('Pick an icon for the list')}>{Object.keys(LIST_ICONS).map((k) => <button type="button" key={k} role="radio" aria-checked={ic === k} className={ic === k ? 'on' : ''} onClick={() => setIc(k)}><ListIcon k={k} size={18} /></button>)}</div>
+      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim() || autoName; store.toList(n, p.id, ic, ds); toast(T('Added to') + ' ' + n); setNm(''); setDs(''); }}>
+        <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={autoName} aria-label={T('New list name')} maxLength={40} />
+        <input className="shs-in" value={ds} onChange={(e) => setDs(e.target.value)} placeholder={T('Short description (optional)')} aria-label={T('Short description (optional)')} maxLength={80} />
+        <button type="submit" className="shs-b y" >{T('Create')}</button>
       </form>
       <a className="shs-all" href="/account#saved">{T('See my lists')} →</a>
     </Sheet>
@@ -104,15 +118,87 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
       </div>
       <label className="shs-l" htmlFor="shs-own2">{T('Add your own message (optional)')}</label>
       <textarea id="shs-own2" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. Please confirm stock and price')} />
-      <div className="shs-acts">
+      <div className="shs-acts quad">
         <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
         <button type="button" className="shs-b wc" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
-        <a className="shs-b ml" href={'mailto:?subject=' + encodeURIComponent(T('Parts list') + ': ' + name) + '&body=' + encodeURIComponent(text.replace(/[*_]/g, ''))}><Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />{T('E-mail')}</a>
+        <MailChoices subject={T('Parts list') + ': ' + name} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
         <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />{T('Website chat')}</button>
       </div>
       <div className="shs-more">
         <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied')); }}><Ic d="M9 9h10v12H9zM5 15V3h10" />{T('Copy')}</button>
         <button type="button" onClick={() => { ps.forEach((p) => store.add(p.id)); toast(T('Added to cart') + ' · ' + ps.length); onClose(); }}><Ic d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />{T('Add all to cart')}</button>
+      </div>
+    </Sheet>
+  );
+}
+
+// owner (doc 1, Shop): "a report button must be available for any search result or product, and a full continue pop-up for the
+// details, like the one we did before". One host listens for `se:report` (from a product, a search result or a card) and opens a
+// sheet in the same family as Share: what you are reporting, the reason, your own words, and then the contact sheet sends it.
+export type ReportDetail = { id?: string; title: string; price?: string; link?: string; kind?: string };
+const REASONS = ['Wrong price', 'Wrong photo', 'Wrong model or fit', 'Out of stock but shown', 'Wrong description', 'Something else'];
+export const reportThis = (d: ReportDetail) => window.dispatchEvent(new CustomEvent('se:report', { detail: d }));
+
+export function ReportHost() {
+  const [d, setD] = useState<ReportDetail | null>(null), [why, setWhy] = useState<string[]>([]), [own, setOwn] = useState('');
+  useEffect(() => { const on = (e: Event) => { setWhy([]); setOwn(''); setD((e as CustomEvent).detail as ReportDetail); }; window.addEventListener('se:report', on); return () => window.removeEventListener('se:report', on); }, []);
+  if (!d) return null;
+  const link = d.link || (typeof location !== 'undefined' ? location.href : '');
+  // the message goes to our team, so its labels are always English (the customer's own words stay as typed)
+  const text = '*Report a problem*\n*About:* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*Price shown:* ' + d.price : '') + '\n*Reason:* ' + (why.length ? why.join(', ') : '-') + (own.trim() ? '\n*Details:* ' + own.trim() : '') + '\n' + link;
+  const close = () => setD(null);
+  const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
+  return (
+    <Sheet title={T('Report a problem')} sub={T('Tell us what looks wrong and we will check it.')} onClose={close}>
+      <div className="shs-card"><span><b>{d.title}</b>{d.price ? <small>{d.price}</small> : null}</span></div>
+      <label className="shs-l">{T('What is wrong?')}</label>
+      <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>
+      <label className="shs-l" htmlFor="shs-rep">{T('Add the details (optional)')}</label>
+      <textarea id="shs-rep" className="shs-in" rows={3} maxLength={400} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This part fits the A54 5G, not the 4G')} />
+      <label className="shs-l">{T('The message')}</label>
+      <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
+      <label className="shs-l">{T('Send it with')}</label>
+      <div className="shs-acts rp-chan">
+        {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
+          <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} disabled={!why.length && !own.trim()} onClick={() => go(m)}>
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+          </button>
+        ))}
+      </div>
+    </Sheet>
+  );
+}
+
+/* A part we do not list yet (every sub-part of the owner's families is findable; those without stock are "On request"):
+   the customer asks for it in a few words and sends it through the same channels as Report. */
+import { PARTS } from '@/content/catalog';
+import { partArt } from '@/lib/subparts';
+const partIdOf = (name: string) => PARTS.find((x) => x.name === name.split(', ')[0])?.id || '';
+export function RequestPartHost() {
+  const [d, setD] = useState<{ part: string; model?: string; q?: string } | null>(null), [dev, setDev] = useState(''), [qty, setQty] = useState(1), [own, setOwn] = useState('');
+  useEffect(() => { const on = (e: Event) => { const x = (e as CustomEvent).detail as { part: string; model?: string; q?: string }; setDev(x.model || ''); setQty(1); setOwn(''); setD(x); }; window.addEventListener('se:request-part', on); return () => window.removeEventListener('se:request-part', on); }, []);
+  if (!d) return null;
+  const text = '*Part request*\n*Part:* ' + d.part + '\n*Device:* ' + (dev.trim() || '-') + '\n*Quantity:* ' + qty + (own.trim() ? '\n*Notes:* ' + own.trim() : '') + '\n' + (typeof location !== 'undefined' ? location.href : '');
+  const close = () => setD(null);
+  const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
+  return (
+    <Sheet title={T('Ask for this part')} sub={T('We do not list it yet. Tell us the device and we will confirm stock and price.')} onClose={close}>
+      <div className="shs-card">{partIdOf(d.part) ? <img className="shs-art" src={partArt(partIdOf(d.part))} alt="" /> : null}<span><b>{T(d.part)}</b><small>{T('On request')}</small></span></div>
+      <label className="shs-l" htmlFor="shs-rq-dev">{T('Which device is it for?')}</label>
+      <input id="shs-rq-dev" className="shs-in" maxLength={80} value={dev} onChange={(e) => setDev(e.target.value)} placeholder={T('e.g. iPhone 13 Pro or Galaxy A54')} />
+      <label className="shs-l">{T('How many?')}</label>
+      <div className="rq-qty"><button type="button" aria-label="-" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="+" onClick={() => setQty(Math.min(99, qty + 1))}>+</button></div>
+      <label className="shs-l" htmlFor="shs-rq-n">{T('Add the details (optional)')}</label>
+      <textarea id="shs-rq-n" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. original quality, with frame')} />
+      <label className="shs-l">{T('The message')}</label>
+      <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
+      <label className="shs-l">{T('Send it with')}</label>
+      <div className="shs-acts rp-chan">
+        {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
+          <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} onClick={() => go(m)}>
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+          </button>
+        ))}
       </div>
     </Sheet>
   );

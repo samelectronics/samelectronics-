@@ -53,7 +53,7 @@ class Component extends DCLogic {
     else { const want = (target - this.sp) * (1 - Math.exp(-dt * 4)), cap = 0.2 * dt; this.sp += Math.max(-cap * 3, Math.min(cap, want)); }
     { const pinned = r.top <= 1 && r.bottom > vh + 2; window.__seRigHold = pinned && target - this.sp > 0.12; }
     this.p = this.ov != null ? this.ov : el >= 0 ? (el < 0.6 ? 0.1 * (el / 0.6) : el < 3.2 ? 0.1 + 0.75 * ((el - 0.6) / 2.6) : Math.min(1, 0.85 + 0.15 * ((el - 3.2) / 0.8))) : this.sp;
-    const p = this.p, t = now / 1000;
+    const p = this.p, t = now / 1000; window.__seRigP = p;
     // Today on the rig: rolls up on arrival, then every pass adds one test, one pass and one sticker (the unit on the rig)
     { const ck = this.cT0 == null ? 0 : eo((now - this.cT0 - 300) / 1400), T = this.today || {}, add = { tested: p >= 0.965 ? 1 : 0, passed: p >= 0.965 ? 1 : 0, stickers: p >= 0.88 ? 1 : 0, returned: 1 };
       ['tested', 'passed', 'returned', 'stickers'].forEach((k) => { const e = this.q('tc-' + k); if (!e) return; const n = (T[k] || 0) - 1, tx = Math.round(ck < 1 ? n * ck : n + (k === 'returned' ? 1 : this.pass + add[k])).toLocaleString('en-US'); if (e.textContent !== tx) e.textContent = tx; }); }

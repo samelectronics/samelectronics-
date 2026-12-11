@@ -1,6 +1,6 @@
 'use client';
 // Owner (18 Nov): "yes, I agree with your suggestions and love them". Samsoom's tools, opened from the composer's "+":
-// Fit check (my devices), Track my order, Stock alert, Price watch, Book a repair, and the Trade list for Sam Grid holders.
+// Fit check (my devices), Track my order, Stock alert, Price watch, Book a repair, and the Trade list for Sam Supply holders.
 // Each tool is a small form in the chat dock. The result lands in the chat as Samsoom's answer, and every request that
 // needs a person (bookings, order questions, alerts, trade lists) is sent to the team's Control Room inbox at once.
 import React, { useEffect, useMemo, useState } from 'react';
@@ -20,7 +20,7 @@ export const TOOLS: [ToolKey, string, string, string][] = [
   ['stock', 'Stock alert', 'Tell me when a part is back', '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'],
   ['price', 'Price watch', 'Tell me when the price drops', '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.4"/><path d="M12 15l3-3"/>'],
   ['book', 'Book a repair', 'Pick a day and a time at the counter', '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2 2 4-4"/>'],
-  ['trade', 'Trade list', 'Paste a parts list, get a priced order (Sam Grid)', '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'],
+  ['trade', 'Trade list', 'Paste a parts list, get a priced order (Sam Supply)', '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'],
 ];
 export function ToolIcon({ k, size = 18 }: { k: ToolKey; size?: number }) {
   const d = TOOLS.find((x) => x[0] === k)?.[3] || '';
@@ -110,7 +110,7 @@ export default function ToolPanel({ k, who, close, out, setMood }: { k: ToolKey;
     setBusy(false); setBooked({ ref: r, at, model: model.trim() }); setMood && setMood('celebrate');
     out({ t: T('Your repair is booked') + ':\n• ' + T('Booking') + ': ' + r + '\n• ' + T('Phone') + ': ' + model.trim() + '\n• ' + T('Problem') + ': ' + T(issue) + '\n• ' + T('When') + ': ' + at.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + slot + '\n• ' + T('Where') + ': ' + T('the counter in Al Murar, Deira') + '\n' + T('The team will confirm on WhatsApp. Bring the phone with some battery so we can test it.'), emote: 'celebrate', act: 'visit' });
   };
-  // ── Trade list (Sam Grid) ──
+  // ── Trade list (Sam Supply) ──
   const grid = who?.kind === 'grid';
   const rows = useMemo(() => list.split(/\n+/).map((l) => l.trim()).filter(Boolean).slice(0, 60).map((l) => {
     const mq = l.match(/^(\d{1,4})\s*(?:x|×|pcs|pc)?\s+(.+)$/i) || l.match(/^(.+?)\s*(?:x|×|-|,)?\s*(\d{1,4})\s*(?:pcs|pc)?$/i);
@@ -124,7 +124,7 @@ export default function ToolPanel({ k, who, close, out, setMood }: { k: ToolKey;
     const txt = 'Trade list ' + r + '\n' + rows.map((x) => (x.p ? '• ' + x.qty + ' × ' + label(x.p) + ' · ' + priceText(x.p.price * x.qty) + (x.p.stock_qty < x.qty ? ' (stock ' + x.p.stock_qty + ')' : '') : '• ' + x.line + ' · not matched')).join('\n') + '\nTotal (retail): ' + priceText(total);
     await team('Trade list · ' + found.length + ' lines', txt);
     window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa', text: txt } }));
-    out({ t: T('Your trade list is with the team') + ':\n• ' + T('List') + ': ' + r + '\n• ' + T('Lines matched') + ': ' + found.length + ' ' + T('of') + ' ' + rows.length + '\n• ' + T('Total at retail') + ': ' + priceText(total) + '\n' + T('Your Sam Grid trade prices are applied when the team confirms it.'), emote: 'happy' });
+    out({ t: T('Your trade list is with the team') + ':\n• ' + T('List') + ': ' + r + '\n• ' + T('Lines matched') + ': ' + found.length + ' ' + T('of') + ' ' + rows.length + '\n• ' + T('Total at retail') + ': ' + priceText(total) + '\n' + T('Your Sam Supply trade prices are applied when the team confirms it.'), emote: 'happy' });
   };
 
   const H: Record<ToolKey, string> = { photo: '', fit: 'Fit check', track: 'Track my order', stock: 'Stock alert', price: 'Price watch', book: 'Book a repair', trade: 'Trade list' };
@@ -194,7 +194,7 @@ export default function ToolPanel({ k, who, close, out, setMood }: { k: ToolKey;
           </div>
         ) : (
           <div className="stl-b stl-lock">
-            <b>{T('For Sam Grid trade accounts')}</b>
+            <b>{T('For Sam Supply trade accounts')}</b>
             <small>{T('Repair shops and traders paste a whole parts list and get it priced and checked against stock in one go, with trade prices.')}</small>
             <div className="stl-a"><a className="stl-go" href="/wholesale">{T('Get a trade account')}</a>{!who ? <a className="stl-ghost" href="/account">{T('Sign in')}</a> : null}</div>
           </div>
@@ -208,7 +208,7 @@ export default function ToolPanel({ k, who, close, out, setMood }: { k: ToolKey;
 export function cardLine(price: number, who: Who): string {
   if (!(price > 0)) return '';
   const pts = Math.round(price);
-  if (who && who.kind === 'grid') return T('Sam Grid') + ' · ' + T('trade price at checkout') + ' · +' + pts.toLocaleString('en-US') + ' ' + T('points');
+  if (who && who.kind === 'grid') return T('Sam Supply') + ' · ' + T('trade price at checkout') + ' · +' + pts.toLocaleString('en-US') + ' ' + T('points');
   if (who && who.kind) return '+' + pts.toLocaleString('en-US') + ' ' + T('points on your card');
-  return T('Earns') + ' ' + pts.toLocaleString('en-US') + ' ' + T('points with a Sam Circuit card');
+  return T('Earns') + ' ' + pts.toLocaleString('en-US') + ' ' + T('points with a Sam Rewards card');
 }

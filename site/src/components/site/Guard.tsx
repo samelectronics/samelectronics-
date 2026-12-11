@@ -14,22 +14,10 @@ import { logWarning } from '@/lib/warnings';
 
 const tr = (s: string) => (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (x: string) => string } }).seI18n?.t(s)) || s;
 
+/** R16: the VPN notice's sound, the site's polite "attention" chime (it was a referee's whistle). Follows Sounds on/off. */
 function whistle() {
-  try {
-    const p = prefs().sound; if (!p.on) return;
-    const c = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)(), t = c.currentTime, g = c.createGain(); g.gain.value = 0.0001; g.connect(c.destination);
-    const o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; lfo.frequency.value = 38; lg.gain.value = 70; lfo.connect(lg); lg.connect(o.frequency);
-    o.frequency.setValueAtTime(2300, t); o.frequency.setValueAtTime(2300, t + 0.32); o.frequency.linearRampToValueAtTime(2900, t + 0.42); o.frequency.setValueAtTime(2900, t + 0.95);
-    g.gain.exponentialRampToValueAtTime(0.12 * Math.max(0.3, p.vol), t + 0.03); g.gain.setValueAtTime(0.12 * Math.max(0.3, p.vol), t + 0.3); g.gain.exponentialRampToValueAtTime(0.02, t + 0.36); g.gain.exponentialRampToValueAtTime(0.14 * Math.max(0.3, p.vol), t + 0.42); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
-    o.connect(g); o.start(t); lfo.start(t); o.stop(t + 1.05); lfo.stop(t + 1.05); window.setTimeout(() => c.close(), 1400);
-  } catch { /* no audio */ }
+  if (prefs().sound.on) import('@/lib/sound').then((m) => m.play('notice', true)).catch(() => {});
 }
-
-/** a short, soft system "error" double beep (screenshot notice) */
-function errBeep() {
-  try { const p = prefs().sound; if (!p.on) return; const c = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)(), t = c.currentTime;
-    [0, 0.16].forEach((d, i) => { const o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'square'; o.frequency.value = i ? 392 : 523; f.type = 'lowpass'; f.frequency.value = 1800; g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.05 * Math.max(0.3, p.vol), t + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.14); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t + d); o.stop(t + d + 0.16); });
-    window.setTimeout(() => c.close(), 600); } catch { /* */ } }
 
 const TERMS_V = 1;
 const readOk = (): { ref: string; at: number } | null => { try { const v = JSON.parse(localStorage.getItem('se-shot-ok') || 'null'); return v && v.ref && v.tv === TERMS_V ? v : null; } catch { return null; } };
@@ -41,6 +29,7 @@ export default function Guard() {
   const [now, setNow] = useState('');
   useEffect(() => { import('@/lib/ids').then((m) => setRefId(m.customerId())).catch(() => {}); const tick = () => setNow(new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })); tick(); const iv = window.setInterval(tick, 30000); return () => window.clearInterval(iv); }, []);
   useEffect(() => { const v = readOk(); if (v) setWm(v); }, []);
+  useEffect(() => { const id = window.setTimeout(() => { import('@/i18n/lang').then((m) => m.markHydrated()); }, 0); return () => window.clearTimeout(id); }, []);
   // owner (R10): the agreement lasts 10 minutes; after that the next screenshot asks for it again (one tap)
   // owner (R12): "once they agreed they should never get that notice again, unless we changed our terms". The agreement is
   // kept on the device and tied to the terms version (TERMS_V); bump TERMS_V when the screenshot terms change.
@@ -97,8 +86,8 @@ export default function Guard() {
     window.addEventListener('keydown', arm, true); window.addEventListener('blur', lost);
     window.addEventListener('keydown', pre, true);
     const seen = () => {
-      flashWm(true); import('@/lib/sound').then((m) => m.play('warn', true)).catch(() => {});
-      if (okNow()) { logWarning('screenshot', 'screenshot taken under the screenshot terms'); return; }
+      flashWm(true); const agreed = okNow(); import('@/lib/sound').then((m) => m.play(agreed ? 'activate' : 'warn', true)).catch(() => {});
+      if (agreed) { logWarning('screenshot', 'screenshot taken under the screenshot terms'); return; }
       setShot(true);
       logWarning('screenshot', 'keys pressed on ' + (navigator.platform || 'computer'));
     };
@@ -109,14 +98,14 @@ export default function Guard() {
   }, []);
   return (
     <>
-      {vpn ? <SysNote tone="warn" snd="none" role="alert" sam={{ mood: 'stop' }} kicker={tr('SAMSOOM · HOLD ON')} title={tr('Hey! Is that a VPN?')} text={tr('Prices and delivery depend on where you really are. Please switch the VPN off.')} ms={20000} onClose={() => setVpn(false)}
+      {vpn ? <SysNote tone="warn" snd="none" role="alert" sam={{ mood: 'stop', badge: 'shield' }} kicker={tr('SAMSOOM · HOLD ON')} title={tr('Hey! Is that a VPN?')} text={tr('Prices and delivery depend on where you really are. Please switch the VPN off.')} ms={20000} onClose={() => setVpn(false)}
         acts={[{ label: tr('OK, I will switch it off'), primary: true }, { label: tr('I am travelling, carry on'), on: () => { try { sessionStorage.setItem('se-vpn-ok', '1'); } catch { /* */ } } }, { label: tr('Why am I seeing this?'), href: '/notices#vpn', link: true }]} /> : null}
-      {shot ? <SysNote tone="stop" role="alert" sam={{ mood: 'nono' }} kicker={tr('COPYRIGHT NOTICE')} title={tr('This content is protected.')} text={tr('Keeping it for yourself is fine; sharing or publishing it needs our permission.')} ms={30000} onClose={() => setShot(false)}
+      {shot ? <SysNote tone="stop" role="alert" sam={{ mood: 'nono', badge: 'camera' }} kicker={tr('COPYRIGHT NOTICE')} title={tr('This content is protected.')} text={tr('Keeping it for yourself is fine; sharing or publishing it needs our permission.')} ms={30000} onClose={() => setShot(false)}
         acts={[{ label: tr('I understand'), primary: true }, { label: tr('Allow screenshots'), on: () => setTerms(true) }, { label: tr('Read the full notice'), href: '/notices#copyright', link: true }]} /> : null}
       {terms ? (
         <div className="sn2-veil" onClick={(e) => { if (e.target === e.currentTarget) setTerms(false); }}>
           <div className="sn2 sn2-warn shot-terms" role="dialog" aria-modal="true" aria-label={tr('Screenshot terms')}>
-            <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={92} pose="think" /></span>
+            <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={92} pose="think" /></span><i className="sn2-sb t-warn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.4" /></svg></i>
             <b className="sn2-h">{tr('Screenshot terms')}</b>
             {/* owner (19 Nov): a short overview; the full terms are one small yellow link away */}
             <p className="sn2-p st-sum">{tr('Screenshots are for your own use, and every one carries our watermark. Sharing or publishing them needs our permission.')} <a className="sn2-ln y" href="/notices#copyright" target="_blank" rel="noopener">{tr('Read the full terms')}</a></p>

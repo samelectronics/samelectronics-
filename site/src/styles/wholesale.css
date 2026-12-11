@@ -263,7 +263,7 @@ html[dir='rtl'] .wf-seen .wf-tape-t { animation-direction: reverse; }
 .wf-hits em { font: 600 12px 'JetBrains Mono', monospace; font-style: normal; color: #B9BCC0; }
 .wf-hits .none { padding: 10px; color: #B9BCC0; font: 500 13px Inter, sans-serif; }
 /* the real pallet stage (isometric renders; cartons placed on their cells) */
-.wf-stage3 { position: relative; z-index: 2; width: min(100%, 560px); aspect-ratio: 1200 / 1008; margin: 0 auto 8px; opacity: 0; }
+.wf-stage3 { position: relative; z-index: 2; width: min(100%, 700px); aspect-ratio: 1200 / 1008; margin: 0 auto 8px; opacity: 0; }
 .wf-seen .wf-stage3 { animation: lbFade .4s 1.1s both; }
 .wf-stage3[data-roll] { animation: wfRollIn .9s .55s cubic-bezier(.2, .8, .2, 1) both !important; }
 @keyframes wfRollIn { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }
@@ -278,7 +278,7 @@ html[dir='rtl'] .wf-seen .wf-tape-t { animation-direction: reverse; }
 /* the warehouse row behind: full pallets that glided back */
 .wf-row { position: absolute; left: 8%; right: 8%; top: 7%; height: 26%; z-index: 1; pointer-events: none; }
 .wf-row img { position: absolute; top: 0; height: 100%; left: calc(var(--i) * 15%); opacity: .55; filter: saturate(.8) brightness(.9) blur(.4px); }
-.wf-going { position: absolute; z-index: 3; left: 50%; bottom: 60px; width: min(90%, 520px); transform: translateX(-50%); pointer-events: none; animation: wfGoing 1.5s cubic-bezier(.45, 0, .2, 1) both; }
+.wf-going { position: absolute; z-index: 3; left: 50%; bottom: 60px; width: min(92%, 650px); transform: translateX(-50%); pointer-events: none; animation: wfGoing 1.5s cubic-bezier(.45, 0, .2, 1) both; }
 @keyframes wfGoing { 0% { opacity: 1; transform: translateX(-50%) scale(1); } 100% { opacity: 0; transform: translateX(10%) translateY(-60%) scale(.32); } }
 .wf-fork { position: absolute; z-index: 4; bottom: 40px; left: -40%; width: 46%; height: 70px; border-radius: 40% 40% 30% 30%; background: radial-gradient(closest-side, rgba(40, 34, 26, .45), rgba(40, 34, 26, 0)); filter: blur(6px); pointer-events: none; animation: wfFork3 1.6s .2s ease-in-out both; }
 @keyframes wfFork3 { from { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translateX(330%); opacity: 0; } }
@@ -409,3 +409,34 @@ html[dir='rtl'] .wf-real > svg:last-child { transform: scaleX(-1); }
 .mt-go2.duo { display: inline-flex; align-items: center; }
 .wf-send2.more { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .wf-send2.more { grid-column: 1 / -1; }
+
+/* R16 (owner, doc 1: "for the steps of obtaining a trading account I didn't mean a ring: make the graphite itself become yellow, light up
+   like a bulb, the first step, then the second, then the third, before they all turn off and start over; like the three ticks in the Home
+   hero"): no ring any more. Each node is a dark glass bulb that switches ON (a warm yellow filament-bright core with a real glow) in turn;
+   its wire fills with light; all of them switch off together and it begins again. */
+.wf .wf-steps .node .ring { display: none !important; }
+.wf .wf-steps li .node { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .1), inset 0 3px 7px rgba(0, 0, 0, .5); } /* (no !important: an animation cannot beat it) */
+.wf .wf-steps .wire { background: rgba(255, 255, 255, .12) !important; }
+.wf .wf-steps .wire::after { background: linear-gradient(90deg, #F7C032, #FFE08A) !important; box-shadow: 0 0 10px rgba(247, 192, 50, .85); }
+.wf.wf-seen .wf-steps li:nth-child(1) .node { animation: wfB1 6s .3s infinite both !important; }
+.wf.wf-seen .wf-steps li:nth-child(2) .node { animation: wfB2 6s .3s infinite both !important; }
+.wf.wf-seen .wf-steps li:nth-child(3) .node { animation: wfB3 6s .3s infinite both !important; }
+@keyframes wfB1 { 0%, 4% { background: #34363A; color: #8C9096; } 8%, 82% { background: radial-gradient(circle at 38% 30%, #FFEBB0, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), 0 0 14px 3px rgba(247, 192, 50, .75), 0 0 42px 10px rgba(247, 192, 50, .32); } 92%, 100% { background: #34363A; color: #8C9096; } }
+@keyframes wfB2 { 0%, 22% { background: #34363A; color: #8C9096; } 26%, 82% { background: radial-gradient(circle at 38% 30%, #FFEBB0, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), 0 0 14px 3px rgba(247, 192, 50, .75), 0 0 42px 10px rgba(247, 192, 50, .32); } 92%, 100% { background: #34363A; color: #8C9096; } }
+@keyframes wfB3 { 0%, 40% { background: #34363A; color: #8C9096; } 44%, 82% { background: radial-gradient(circle at 38% 30%, #FFEBB0, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), 0 0 14px 3px rgba(247, 192, 50, .75), 0 0 42px 10px rgba(247, 192, 50, .32); } 92%, 100% { background: #34363A; color: #8C9096; } }
+
+/* end-of-home rev (item 11): the connector between the three trade steps is a circuit trace with bends. Each stretch lights up as its point activates:
+   a soft yellow current fills it and a bright head travels along it, then everything switches off together and the loop restarts. */
+.wf .wf-steps svg.wire { flex: 1; height: 30px; min-width: 70px; margin: 0 12px; overflow: visible; background: none !important; }
+.wf .wf-steps svg.wire path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wf .wf-steps svg.wire .base { stroke: rgba(255, 255, 255, .2); stroke-width: 2; }
+.wf .wf-steps svg.wire .lit { stroke: #F7C032; stroke-width: 2.4; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px rgba(247, 192, 50, .8)); }
+.wf .wf-steps svg.wire .spark { stroke: #FFF1BF; stroke-width: 3.4; stroke-dasharray: .1 2; stroke-dashoffset: .1; opacity: 0; filter: drop-shadow(0 0 6px rgba(255, 214, 90, .95)); }
+.wf.wf-seen .wf-steps svg.wire.w1 .lit { animation: wfL1 6s .3s infinite both; } .wf.wf-seen .wf-steps svg.wire.w1 .spark { animation: wfS1 6s .3s infinite both; }
+.wf.wf-seen .wf-steps svg.wire.w2 .lit { animation: wfL2 6s .3s infinite both; } .wf.wf-seen .wf-steps svg.wire.w2 .spark { animation: wfS2 6s .3s infinite both; }
+@keyframes wfL1 { 0%, 8% { stroke-dashoffset: 1; opacity: 1; } 24%, 82% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes wfL2 { 0%, 26% { stroke-dashoffset: 1; opacity: 1; } 42%, 82% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes wfS1 { 0%, 8% { stroke-dashoffset: .1; opacity: 0; } 9% { opacity: 1; } 23% { stroke-dashoffset: -1; opacity: 1; } 24%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes wfS2 { 0%, 26% { stroke-dashoffset: .1; opacity: 0; } 27% { opacity: 1; } 41% { stroke-dashoffset: -1; opacity: 1; } 42%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wf .wf-steps svg.wire .lit { animation: none !important; stroke-dashoffset: 0; } .wf .wf-steps svg.wire .spark { display: none; } }
+@media (max-width: 700px) { .wf .wf-steps svg.wire { flex-basis: 100%; height: 22px; margin: 4px 0; } }

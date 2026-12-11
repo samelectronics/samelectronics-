@@ -1,7 +1,7 @@
-// Sam Circuit membership. Owner (R8): THREE cards, each built a different way.
-//   SAM CIRCUIT · yellow · for customers   · 5 levels · register online, the first purchase activates it, points level it up
-//   SAM GRID    · graphite · for suppliers  · 5 levels · apply online, our management team verifies and activates it
-//   SAM CIRCLE  · white · for loyal customers · no levels · by invitation only: ask on WhatsApp, management decides
+// Sam Charge membership. Owner (R8): THREE cards, each built a different way.
+//   SAM CHARGE · yellow · for customers   · 5 levels · register online, the first purchase activates it, points level it up
+//   SAM SUPPLY    · graphite · for suppliers  · 5 levels · apply online, our management team verifies and activates it
+//   SAM PARTNER  · white · for loyal customers · no levels · by invitation only: ask on WhatsApp, management decides
 // The card updates live as you type and pick: its battery fills to the level you choose (the loyalty card carries a seal
 // instead), the store's logo is pressed into it as a tint, and its circuit traces are printed on (fixed, not moving).
 // Styles in src/styles/circuit.css (the .cx block). The section is yellow (white → grey → YELLOW rotation).
@@ -14,7 +14,7 @@ type Kind = 'circuit' | 'grid' | 'circle';
 type Card = { name: string; kind: string; for: string; levels: string[]; req: string[]; perks: string[][]; steps: [string, string][]; cta: string; shop: boolean };
 const CARDS: Record<Kind, Card> = {
   circuit: {
-    name: 'SAM CIRCUIT', kind: 'Member card', for: 'For customers', shop: false,
+    name: 'SAM REWARDS', kind: 'Member card', for: 'For customers', shop: false,
     levels: ['Connected', 'Charged', 'Supercharged', 'Fully Charged', 'Lightning'],
     req: ['Your first purchase', '1,000 points', '5,000 points', '15,000 points', '40,000 points'],
     perks: [['Saved parts and order history', 'Repair status on your phone'], ['Priority stock alerts', 'Early access to deals'], ['Free diagnosis, always first in line', 'Birthday offer'], ['A personal adviser on WhatsApp', 'First pick of new arrivals'], ['Members-only prices', 'Free delivery in the UAE']],
@@ -22,15 +22,15 @@ const CARDS: Record<Kind, Card> = {
     cta: 'Register online',
   },
   grid: {
-    name: 'SAM GRID', kind: 'Supplier card', for: 'For shops, traders and suppliers', shop: true,
+    name: 'SAM SUPPLY', kind: 'Supplier card', for: 'For shops, traders and suppliers', shop: true,
     levels: ['Node', 'Hub', 'Network', 'Backbone', 'Mainframe'],
     req: ['Approved trade account', 'AED 10,000 a month', 'AED 50,000 a month', 'AED 150,000 a month', 'AED 400,000 a month'],
     perks: [['Trade prices on every grade', 'Bulk lists quoted the same day'], ['Trade price tiers', 'Credit on approved orders'], ['A dedicated account manager', 'Export paperwork handled'], ['First pick of incoming shipments', 'Custom stock reserved for you'], ['Direct line to management', 'Factory-direct allocations']],
     steps: [['Apply online', 'Your trade licence and shop details.'], ['Our management team verifies it', 'We activate your card by hand.'], ['Your monthly volume sets your level', 'The more you trade, the higher you go.']],
-    cta: 'Apply for a Grid card',
+    cta: 'Apply for a Supply card',
   },
   circle: {
-    name: 'SAM CIRCLE', kind: 'Loyalty card', for: 'For our most loyal customers', shop: false,
+    name: 'SAM PARTNER', kind: 'Loyalty card', for: 'For our most loyal customers', shop: false,
     levels: [], req: [],
     perks: [['Limited offers nobody else gets', 'Made personally for you'], ['First call on rare and new stock', 'A seat at our launches']],
     steps: [['Ask us on WhatsApp', 'Tell us a little about you.'], ['Management decides', 'By invitation only, never automatic.'], ['Personal, limited offers', 'Chosen for you, not for everyone.']],
@@ -71,19 +71,20 @@ export default function SECircuit() {
   const no = useMemo(() => { let h = kind === 'grid' ? 17 : kind === 'circle' ? 29 : 7; for (const ch of (name || 'SAM').toUpperCase()) h = (h * 31 + ch.charCodeAt(0)) % 999983; const s = String(h).padStart(6, '0'); return ({ circuit: 'SC', grid: 'SG', circle: 'SO' } as const)[kind] + ' ' + s.slice(0, 3) + ' ' + s.slice(3) + ' ' + String(2600 + (h % 300)); }, [name, kind]);
   const waNo = (typeof window !== 'undefined' && (window as unknown as { SE_DATA?: { contact?: { wa?: string } } }).SE_DATA?.contact?.wa) || '971503420015';
   const msg = kind === 'circle'
-    ? `*SAM CIRCLE · LOYALTY CARD*\n\nName: ${name.trim() || '—'}\n\nI would like to be considered for the Sam Circle loyalty card.\nSent from the Sam Electronics website`
+    ? `*SAM PARTNER · LOYALTY CARD*\n\nName: ${name.trim() || '—'}\n\nI would like to be considered for the Sam Partner loyalty card.\nSent from the Sam Electronics website`
     : `*${C.name} · ${C.kind.toUpperCase()}*\n\nName: ${name.trim() || '—'}${shop.trim() ? '\nShop / company: ' + shop.trim() : ''}\nLevel I am aiming for: ${C.levels[lvl]}\n\n${kind === 'grid' ? 'Please send me the Grid card application.' : 'Please help me register.'}\nSent from the Sam Electronics website`;
   const wa = 'https://wa.me/' + waNo + '?text=' + encodeURIComponent(msg);
   const pick = (k: Kind) => { setKind(k); setLvl(0); };
   const tilt = (e: React.PointerEvent) => { const c = card.current; if (!c) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.transform = `rotateX(${((0.5 - y) * 16).toFixed(2)}deg) rotateY(${((x - 0.5) * 22).toFixed(2)}deg)`; c.style.setProperty('--lx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--ly', (y * 100).toFixed(1) + '%'); };
   const untilt = () => { const c = card.current; if (c) { c.style.transform = ''; c.style.setProperty('--lx', '30%'); c.style.setProperty('--ly', '20%'); } };
   return (
-    <section id="circuit" data-tone="yel" data-screen-label="Sam Circuit" className="cx">
+    <section id="circuit" data-tone="yel" data-screen-label="Sam Charge" className="cx">
       <div className="cx-in">
         <div className="cx-l">
           <span className="cx-eb">SAM CIRCUIT · MEMBERSHIP</span>
-          <h2 className="cx-h"><span>Three cards.</span> <span>One is yours.</span></h2>
+          <h2 className="cx-h"><span>Choose your card.</span> <span>Make it yours.</span></h2>
           <p className="cx-p">One for customers, one for suppliers, and one we give to our most loyal customers. Each is earned its own way.</p>
+          <span className="cx-sl"><i>1</i>{T('Choose your card')}</span>
           <div className="cx-pick" role="tablist">
             {ORDER.map((k) => (
               <button key={k} type="button" role="tab" aria-selected={kind === k} className={'k-' + k + (kind === k ? ' on' : '')} onClick={() => pick(k)}>
@@ -95,11 +96,11 @@ export default function SECircuit() {
           </div>
 
           <div className="cx-form">
-            <label><span>{T('Your name')}</span><input value={name} onChange={(e) => setName(e.target.value)} maxLength={22} placeholder={T('Type your name')} /></label>
+            <label><span className="cx-sl"><i>2</i>{T('Name on the card')}</span><input value={name} onChange={(e) => setName(e.target.value)} maxLength={22} placeholder={T('Type your name')} /></label>
             {C.shop ? <label><span>{T('Shop or company')}</span><input value={shop} onChange={(e) => setShop(e.target.value)} maxLength={28} placeholder="e.g. Al Murar Mobiles" /></label> : null}
             {hasLv ? (
               <div className="cx-lvl">
-                <span className="cx-lvl-h"><b>{T('Level')}</b><em>{T(C.levels[lvl])} · {T(C.req[lvl])}</em></span>
+                <span className="cx-lvl-h"><b className="cx-sl"><i>3</i>{T('Level')}</b><em>{T(C.levels[lvl])} · {T(C.req[lvl])}</em></span>
                 {/* the level picker IS a battery: tap a cell to charge the card to that level */}
                 <span className="cx-lvl-bat" role="radiogroup" aria-label={T('Level')} style={{ ['--lv' as string]: String((lvl + 1) / C.levels.length) }}>
                   <span className="charge" aria-hidden="true"><i /></span>
@@ -137,7 +138,7 @@ export default function SECircuit() {
             <span className="cx-metal" aria-hidden="true" />
             <svg className="cx-guil" viewBox="0 0 400 252" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path className="f" d={GUIL.field} /><path d={GUIL.rose} /><path className="n" d={GUIL.fine} /></svg>
             {/* the medallion: our real logo struck in metal inside a fine radial disc with a beaded rim, our LED arc above it */}
-            <span className="cx-med" aria-hidden="true"><svg className="arc" viewBox="0 0 100 100"><path d="M14 50a36 36 0 0 1 72 0" /></svg><span className="disc"><span className="coin"><img src="/assets/se-logo-metal-320.webp" alt="" /></span></span></span>
+            <span className="cx-med" aria-hidden="true"><svg className="arc" viewBox="0 0 100 100"><path d="M14 50a36 36 0 0 1 72 0" /></svg><span className="disc"><span className="coin"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-320.webp" alt="" /></span></span></span>
             <span className="cx-line" aria-hidden="true" />
             <span className="cx-sheen" aria-hidden="true" />
             <CardDetail kind={k} />
@@ -150,7 +151,7 @@ export default function SECircuit() {
               <span className="nm" data-no-i18n={name ? '' : undefined}>{front ? name || T('Your name here') : T('Your name here')}</span>
               <span className="sh" data-no-i18n="">{CC.shop ? (front && shop) || T('Your shop') : ' '}</span>
               <span className="bot">
-                <span><small>{hl ? T(k === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : T('INVITATION')}</small><b>{hl ? T(CC.levels[front ? lvl : 0]) : T('Sam Circle member')}</b></span>
+                <span><small>{hl ? T(k === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : T('INVITATION')}</small><b>{hl ? T(CC.levels[front ? lvl : 0]) : T('Sam Partner member')}</b></span>
                 <span className="no" data-no-i18n="">{front ? no : 'SC •••• ••••'}</span>
               </span>
             </div>
@@ -162,7 +163,7 @@ export default function SECircuit() {
             </ol>
           ) : null}
           <div className="cx-perks" key={kind + lvl}>
-            <small>{hasLv ? T(C.levels[lvl]) + ' · ' + T(C.req[lvl]) : T('What the Circle brings')}</small>
+            <small>{hasLv ? T(C.levels[lvl]) + ' · ' + T(C.req[lvl]) : T('What Partner brings')}</small>
             {(hasLv ? C.perks[lvl] : C.perks.flat()).map((p) => <span key={p}><i />{T(p)}</span>)}
           </div>
         </div>

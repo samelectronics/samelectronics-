@@ -77,6 +77,12 @@ function MapMadrid() {
       <text x="314" y="216" textAnchor="middle" className="st-map-l y">PLAZA MAYOR</text>
       <circle cx="314" cy="150" r="74" className="st-area" />
       <circle cx="314" cy="150" r="74" className="st-area-ring" />
+      <g transform="translate(314 150)">
+        <circle r="10" className="st-pulse" />
+        <circle r="10" className="st-pulse b" />
+        <path d="M0 0 C -4 -10 -14 -16 -14 -27 a14 14 0 0 1 28 0 C 14 -16 4 -10 0 0 Z" fill="#F7C032" stroke="#26282B" strokeWidth="1.5" />
+        <circle cy="-27" r="5" fill="#26282B" />
+      </g>
     </svg>
   );
 }
@@ -205,7 +211,7 @@ function render(v: Vals) {
                   Directions
                 </a>
                 <button type="button" className="st-btn line" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith'))}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
                   Contact us
                 </button>
                 <button type="button" className="st-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
@@ -231,13 +237,25 @@ function render(v: Vals) {
               </span>
               <h3>Madrid · Plaza Mayor</h3>
               <p>Our first branch in Europe, in the Plaza Mayor district of Madrid, Spain.</p>
-              <span className="st-today">{String(F.madrid?.opening ?? 'Opening date to be announced')}</span>
-              <div className="st-acts">
+              <span className="st-today">
+                <span>{String(F.madrid?.opening ?? 'Opening date to be announced')}</span>
+              </span>
+              <div className="st-acts st-acts4">
                 <button type="button" className="st-btn dark" onClick={v.notify}>
-                  Tell me when it opens
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4" />
                   </svg>
+                  Notify me
+                </button>
+                <a href={v.mapsMad} target="_blank" rel="noopener noreferrer" className="st-btn line">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.4" /></svg>
+                  Area map
+                </a>
+                <button type="button" className="st-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
+                  <i className="ct-ic wa" />WhatsApp
+                </button>
+                <button type="button" className="st-btn wc" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
+                  <i className="ct-ic wc" />WeChat
                 </button>
               </div>
             </div>
@@ -267,6 +285,10 @@ function render(v: Vals) {
             </b>
             <span>Shipped from Deira</span>
           </div>
+        </div>
+        <div className="st-end" aria-hidden="false">
+          <i className="st-end-line" aria-hidden="true" />
+          <span>Same hands, same standards, since 2003.</span>
         </div>
       </div>
     </section>

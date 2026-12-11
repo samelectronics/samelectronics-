@@ -18,7 +18,7 @@ const Q = new URLSearchParams(location.search), LAYER = Q.get('layer') || 'all',
 const PI = Math.PI, deg = (d) => (d * PI) / 180;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0x000000, 0);
-renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
@@ -27,9 +27,10 @@ scene.environmentIntensity = 0.32;
 const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 40); cam.position.set(0.0, 2.35, 1.75); cam.lookAt(0.02, 0, 0.06);
 
 // warm overhead bench light + cool fill
-const key = new THREE.SpotLight(0xffd9a6, 70, 9, deg(36), 0.75, 1.6); key.position.set(-0.6, 3.2, 0.9); key.target.position.set(0, 0, 0); key.castShadow = true;
+const key = new THREE.SpotLight(0xfff3e0, 66, 9, deg(30), 0.95, 1.5); key.position.set(-0.6, 3.2, 0.9); key.target.position.set(0, 0, 0); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0003; scene.add(key, key.target);
-const fill = new THREE.DirectionalLight(0xcfe0ff, 0.5); fill.position.set(2.5, 1.6, 2.2); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 0.55); rim.position.set(1.8, 1.2, -2.4); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xcfe0ff, 0.42); fill.position.set(2.5, 1.6, 2.2); scene.add(fill);
 scene.add(new THREE.HemisphereLight(0xfff4e0, 0x202124, 0.16));
 
 const cv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -38,7 +39,7 @@ const rr = (x, X, Y, w, h, r) => { x.beginPath(); x.roundRect(X, Y, w, h, r); };
 
 // ---------- the ESD mat: graphite rubber, fine grid, faint traces, the brand corner mark; the heat plate on it ----------
 const matTex = cv(2048, 1408, (x, w, h) => {
-  x.fillStyle = '#25272a'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#26282b'; x.fillRect(0, 0, w, h);
   const id = x.getImageData(0, 0, w, h), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 9; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0);
   x.strokeStyle = 'rgba(255,255,255,.045)'; x.lineWidth = 1; for (let i = 0; i < w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j < h; j += 32) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
   // Urgent 4: no printed words on the mat (they would be English inside Arabic) and no drawn traces; a small brand dot only
@@ -68,7 +69,7 @@ const plate = new THREE.Group();
   const lcd = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.012, 0.1, 2, 0.008), new THREE.MeshPhysicalMaterial({ color: 0x07080a, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 })); lcd.position.set(0.66, PY - 0.002, PZ + PD / 2 - 0.1); plate.add(lcd);
   const ledMat = new THREE.MeshStandardMaterial({ color: 0x3a2a12, emissive: 0x000000, roughness: 0.3 }); const led = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.01, 24), ledMat); led.position.set(0.88, PY + 0.002, PZ + PD / 2 - 0.1); plate.add(led); plate.userData.led = ledMat; plate.userData.lcd = lcd;
   [0.42, 0.5].forEach((bx) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.012, 32), new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: 0.6 })); b.position.set(bx, PY + 0.003, PZ + PD / 2 - 0.1); plate.add(b); }); }
-const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.45 })); shadowFloor.rotation.x = -PI / 2; shadowFloor.position.y = PY + 0.0005; shadowFloor.receiveShadow = true;
+const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.6 })); shadowFloor.rotation.x = -PI / 2; shadowFloor.position.y = PY + 0.0005; shadowFloor.receiveShadow = true;
 
 // ---------- the phone, lying on the plate, screen side up, long side across ----------
 const L = 1.5, Wd = 0.72, Hh = 0.07, Y0 = PY + 0.001;
@@ -169,8 +170,29 @@ const screen = (kind) => { const s = rshape(L - 0.012, Wd - 0.012, 0.115), g = n
   const glass = new THREE.MeshPhysicalMaterial({ map: screenTex(kind), emissiveMap: lit ? screenTex(kind) : null, emissive: lit ? 0xffffff : 0x000000, emissiveIntensity: lit ? 0.9 : 0, roughness: cr ? 0.12 : 0.05, bumpMap: bumpTex, bumpScale: cr ? 3.2 : 0, clearcoat: cr ? 0.35 : 1, clearcoatRoughness: 0.03, envMapIntensity: cr ? 1.6 : 1.2 });
   const m = new THREE.Mesh(g, [glass, new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.5 })]); m.position.y = Hh + 0.006; m.castShadow = true; const grp = new THREE.Group(); grp.add(m); return grp; };
 // tools
-const cup = (() => { const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: 0x8a8e94, roughness: 0.35, transmission: 0.35, thickness: 0.02, transparent: true, opacity: 0.92 }); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.13, 0.05, 48), m); c.position.y = 0.025; const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.08, 24), new THREE.MeshStandardMaterial({ color: 0x2b2c2f, roughness: 0.5 })); stem.position.y = 0.09; const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 16, 48), new THREE.MeshStandardMaterial({ color: 0xF7C032, roughness: 0.4 })); ring2.position.y = 0.15; ring2.rotation.y = PI / 2; g.add(c, stem, ring2); g.position.set(0.35, Hh + 0.03, 0.12); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g; })();
-const pick = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(0.22, 0.06); s.quadraticCurveTo(0.26, 0.0, 0.22, -0.06); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: 0.006, bevelEnabled: false }); g.rotateX(-PI / 2); const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0x2f7be6, roughness: 0.25, transmission: 0.4, thickness: 0.01, transparent: true, opacity: 0.9 })); m.position.set(-0.05, Hh + 0.004, Wd / 2 - 0.02); m.rotation.y = deg(-95); m.castShadow = true; return m; })();
+const cup = (() => { // a real iFixing suction cup: clear ribbed rubber dome, a graphite grip and a yellow pull ring
+  const g = new THREE.Group();
+  const rub = new THREE.MeshPhysicalMaterial({ color: 0x2a2c30, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.35 });
+  const pts = [[0.135, 0], [0.135, 0.006], [0.12, 0.016], [0.09, 0.03], [0.055, 0.042], [0.03, 0.05], [0.026, 0.06]].map(([r, y]) => new THREE.Vector2(r, y));
+  const dome = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), rub); g.add(dome);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.133, 0.006, 12, 64), rub); lip.rotation.x = PI / 2; lip.position.y = 0.006; g.add(lip);
+  const steel = new THREE.MeshStandardMaterial({ color: 0xb9bdc3, metalness: 1, roughness: 0.28 }), grip = new THREE.MeshPhysicalMaterial({ color: 0x1f2124, roughness: 0.5, clearcoat: 0.3 });
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.026, 40), steel); hub.position.y = 0.072; g.add(hub);
+  for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.0035, 8, 40), steel); r.rotation.x = PI / 2; r.position.y = 0.06 + k * 0.008; g.add(r); }
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.017, 0.13, 28), grip); arm.position.y = 0.15; g.add(arm);
+  for (let k = 0; k < 7; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.0175, 0.0028, 8, 28), grip); r.rotation.x = PI / 2; r.position.y = 0.1 + k * 0.016; g.add(r); }
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.02, 28, 20), new THREE.MeshPhysicalMaterial({ color: 0xF7C032, roughness: 0.3, clearcoat: 0.7 })); cap.position.y = 0.222; cap.scale.y = 0.8; g.add(cap);
+  g.position.set(0.35, Hh + 0.003, 0.12); g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; })();
+const pick = (() => { // a steel opening pick on a graphite grip: thin polished tip, knurled handle, one yellow ring
+  const g = new THREE.Group(), s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(0.2, 0.052); s.quadraticCurveTo(0.245, 0.0, 0.2, -0.052); s.closePath();
+  const steel = new THREE.MeshStandardMaterial({ color: 0xc4c8ce, metalness: 1, roughness: 0.22 });
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: true, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2 }), steel); blade.rotation.x = -PI / 2; blade.position.y = 0.0015; g.add(blade);
+  const grip = new THREE.MeshPhysicalMaterial({ color: 0x1f2124, roughness: 0.48, clearcoat: 0.3 });
+  const hnd = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.016, 0.16, 32), grip); hnd.rotation.z = PI / 2; hnd.position.set(0.335, 0.022, 0); g.add(hnd);
+  for (let k = 0; k < 6; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.0195 - k * 0.0003, 0.0026, 8, 28), grip); r.rotation.y = PI / 2; r.position.set(0.285 + k * 0.022, 0.022, 0); g.add(r); }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0205, 0.0045, 12, 36), new THREE.MeshPhysicalMaterial({ color: 0xF7C032, roughness: 0.3, clearcoat: 0.7 })); ring.rotation.y = PI / 2; ring.position.set(0.255, 0.022, 0); g.add(ring);
+  const fer = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.05, 28), steel); fer.rotation.z = PI / 2; fer.position.set(0.225, 0.022, 0); g.add(fer);
+  g.position.set(-0.05, Hh + 0.004, Wd / 2 - 0.02); g.rotation.y = deg(-95); g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; })();
 
 // Urgent 4 · the warranty sticker: a real round decal on the new glass (a tick, no words)
 const sticker = (() => { const t = cv(256, 256, (x, w, h) => { x.fillStyle = '#F7C032'; x.beginPath(); x.arc(128, 128, 126, 0, 7); x.fill(); x.strokeStyle = '#26282B'; x.lineWidth = 6; x.beginPath(); x.arc(128, 128, 104, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(128, 128, 90, 0, 7); x.stroke(); x.fillStyle = '#26282B'; x.beginPath(); x.arc(128, 128, 30, 0, 7); x.fill(); x.fillStyle = '#F7C032'; x.beginPath(); x.arc(128, 128, 12, 0, 7); x.fill(); });

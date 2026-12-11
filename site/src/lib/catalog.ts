@@ -4,7 +4,7 @@
 // typo-tolerant search with suggestions, every filter of the "customize" panel, facet counts and sorting.
 // When Supabase is connected (src/lib/backend), products come from the `products` table instead, in the same shape.
 //
-// Prices: everything in the data is a SAMPLE until the owner sends real prices, so every price label carries "· sample".
+// Prices: the data stays the owner's working catalogue until real prices arrive; the public site never labels it "sample" (R16).
 
 export type Raw = {
   id: string; model_id: string; category: string; part: string; part_name: string; grade: string; quality: string; manufacturer: string;
@@ -21,7 +21,7 @@ export const buyable = (_p?: unknown, _trade = false) => true; // R9: everything
 export const fixedPrice = (p: { price_mode?: PriceMode; price?: number; retail_price?: number; stock_qty?: number }, trade = false) => (!p.price_mode || p.price_mode === 'exact' || (p.price_mode === 'trade' && trade)) && (p.price ?? p.retail_price ?? 0) > 0 && (p.stock_qty ?? 1) > 0;
 export type Product = Raw & {
   brand: string; brandName: string; modelName: string; series: string; device: string; catName: string; gradeName: string;
-  makerName: string; qualityName: string; img: string; imgBig: string; deal: number; dealEnds: number; price: number;
+  makerName: string; rawMaker?: string; qualityName: string; img: string; imgBig: string; deal: number; dealEnds: number; price: number;
   rating: number; reviews: number; warranty: string; hay: string; isNew: boolean; best: boolean;
 };
 type D = {
@@ -39,9 +39,12 @@ export const data = (): D | null => (typeof window !== 'undefined' && W().SE_DAT
 export const VAT = 0.05; // UAE VAT (owner: 5%)
 export const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 // R9: prices can be shown in USD or EUR (the visitor's choice in Settings); orders and invoices stay in AED
-import { prefs, RATES } from './prefs';
+import { prefs, RATES, type Currency } from './prefs';
+// owner (CC 47): choosing a currency on one product changes only that product; the "show all prices in…" tick makes it the site-wide choice
+export const curOv: { c: Currency | null } = { c: null };
 import { swapPart } from '@/i18n/parts';
-export const aed = (n: number, sample = true) => { const c = typeof window === 'undefined' ? 'AED' : prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + (sample ? ' · sample' : ''); };
+// R16 (owner rule): the public site never labels a price "sample". The second argument is kept so existing calls stay valid.
+export const aed = (n: number, _sample = true) => { const c: Currency = typeof window === 'undefined' ? 'AED' : curOv.c || prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }; // eslint-disable-line @typescript-eslint/no-unused-vars
 
 /** R9 · a product's price as text: never “AED 0” — no price means we confirm it */
 export const priceText = (n: number, sample = false) => (n > 0 ? aed(n, sample) : (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n?.t('Ask for price')) || 'Ask for price');
@@ -78,9 +81,11 @@ export function products(): Product[] {
     // sample offers on ~1 in 9 parts (besides the deals in the data), ending at the end of the week, until the team sets real ones
     const r = hash(p.id), rd = hash(p.id + 'deal'), wk = (() => { const t = new Date(); t.setHours(23, 59, 59, 0); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return t.getTime(); })();
     const deal = dl ? dl.discount : rd < 0.11 ? 5 + Math.round(rd * 180) : 0;
+    // owner (CC 47): Service Pack and GX are screen labels; no other part wears them (the carton already follows this)
+    const hideMk = p.category !== 'SCR' && (p.manufacturer === 'service-pack' || p.manufacturer === 'gx');
     const out: Product = {
-      ...p, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
-      catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer,
+      ...p, manufacturer: hideMk ? '' : p.manufacturer, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
+      catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: hideMk ? '' : MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer, rawMaker: p.manufacturer,
       qualityName: Q.get(p.quality) || p.quality, img: S ? S.url(pose, 480) : '', imgBig: S ? S.url(pose, 960) : '',
       deal, dealEnds: dl ? dl.ends : deal ? wk : 0, price: Math.round(p.retail_price * (1 - deal / 100)),
       rating: Math.round((3.9 + r * 1.1) * 10) / 10, reviews: Math.round(4 + r * 180), warranty: warrantyOf(p.grade),
@@ -135,6 +140,8 @@ export function fix(q: string): { terms: string[]; fixed: string; changed: boole
 export function search(q: string, list = products()): Product[] {
   if (!norm(q)) return list;
   const { terms } = fix(q);
+  // words we do not know at all (nothing close in the catalogue) must not turn into "show everything"
+  if (!terms.length && norm(q).split(' ').some((w) => w && !STOP.has(w))) return [];
   return list.map((p) => {
     let sc = 0; for (const t of terms) { if (p.hay.includes(' ' + t + ' ') || p.hay.startsWith(t + ' ')) sc += 3; else if (p.hay.includes(t)) sc += 1; else return null; }
     if (norm(p.modelName) === terms.filter((t) => !['screen', 'battery', 'camera', 'flex', 'frame', 'back'].includes(t)).join(' ')) sc += 4;
@@ -146,11 +153,11 @@ export function suggest(q: string, n = 8) {
   const d = data(); if (!d || !norm(q)) return [];
   const { terms } = fix(q), t = terms.join(' ');
   const out: { kind: 'model' | 'brand' | 'part'; label: string; sub: string; q: string; brand?: string; id?: string; img?: string; price?: number; model?: string }[] = [];
-  d.brands.forEach((b) => { if (norm(b.name).startsWith(terms[0] || '')) out.push({ kind: 'brand', label: b.name, sub: d.models.filter((m) => m.brand_id === b.id).length + ' models', q: b.name, brand: b.id }); });
-  const ms = d.models.filter((m) => terms.every((x) => norm(m.name + ' ' + m.series).includes(x) || norm(d.brands.find((b) => b.id === m.brand_id)?.name || '').includes(x)));
+  if (terms[0]) d.brands.forEach((b) => { if (norm(b.name).startsWith(terms[0])) out.push({ kind: 'brand', label: b.name, sub: d.models.filter((m) => m.brand_id === b.id).length + ' models', q: b.name, brand: b.id }); });
+  const ms = !terms.length ? [] : d.models.filter((m) => terms.every((x) => norm(m.name + ' ' + m.series).includes(x) || norm(d.brands.find((b) => b.id === m.brand_id)?.name || '').includes(x)));
   const has = new Set(products().map((p) => p.model_id));
   ms.sort((a, b) => +has.has(b.id) - +has.has(a.id)).slice(0, 5).forEach((m) => out.push({ kind: 'model', label: m.name, sub: has.has(m.id) ? 'in stock' : 'ask us', q: m.name, brand: m.brand_id, model: m.id }));
-  search(t).slice(0, 5).forEach((p) => out.push({ kind: 'part', label: ptitle(p) + ' · ' + p.gradeName, sub: p.makerName, q: p.title, brand: p.brand, id: p.id, img: p.img, price: p.price, model: p.model_id }));
+  (terms.length ? search(t) : []).slice(0, 5).forEach((p) => out.push({ kind: 'part', label: ptitle(p) + ' · ' + p.gradeName, sub: p.makerName, q: p.title, brand: p.brand, id: p.id, img: p.img, price: p.price, model: p.model_id }));
   const seen = new Set<string>(); return out.filter((x) => (seen.has(x.label) ? false : (seen.add(x.label), true))).slice(0, n);
 }
 
@@ -184,6 +191,27 @@ export function facets(f: Filters) {
 }
 export const priceRange = () => { const l = products(); return l.length ? [Math.min(...l.map((p) => p.price)), Math.max(...l.map((p) => p.price))] : [0, 1000]; };
 export const similar = (p: Product, n = 8) => products().filter((x) => x.id !== p.id && (x.model_id === p.model_id || (x.category === p.category && x.brand === p.brand))).sort((a, b) => +(b.model_id === p.model_id) - +(a.model_id === p.model_id) || a.price - b.price).slice(0, n);
+/** what a repair usually needs next, by the part being viewed (category ids: SCR screen, BAT battery, BCV back cover, FLX flex, CAM camera, FRM frame, SML small parts) */
+const NEXT: Record<string, string[]> = { SCR: ['FRM', 'BAT', 'CAM', 'BCV'], BAT: ['BCV', 'FLX', 'SML', 'SCR'], BCV: ['CAM', 'FRM', 'BAT', 'SML'], FLX: ['BAT', 'SML', 'SCR', 'BCV'], CAM: ['SCR', 'FLX', 'BCV', 'FRM'], FRM: ['SCR', 'BCV', 'BAT', 'SML'], SML: ['SCR', 'BAT', 'BCV', 'FLX'] };
+/** "You may also need": one part per other family for the same model, in the order a repair needs them, in the same grade tier where we have it, in stock first */
+export const needWith = (p: Product, n = 4): Product[] => {
+  const all = products().filter((x) => x.model_id === p.model_id && x.category !== p.category && x.visible !== false);
+  const order = [...(NEXT[p.category] || []), ...[...new Set(all.map((x) => x.category))].filter((c) => !(NEXT[p.category] || []).includes(c))];
+  const out: Product[] = [];
+  for (const c of order) {
+    const pool = all.filter((x) => x.category === c); if (!pool.length) continue;
+    const pick = [...pool].sort((a, b) => +(b.stock_qty > 0) - +(a.stock_qty > 0) || +(b.grade === p.grade) - +(a.grade === p.grade) || +(b.manufacturer === p.manufacturer) - +(a.manufacturer === p.manufacturer) || a.price - b.price)[0];
+    out.push(pick); if (out.length >= n) break;
+  }
+  return out;
+};
+/** "Similar parts": the same part and grade for other models of the same brand (never the part itself, never the same model) */
+export const sameElsewhere = (p: Product, n = 6): Product[] => {
+  const pool = products().filter((x) => x.id !== p.id && x.model_id !== p.model_id && x.category === p.category && x.brand === p.brand && x.visible !== false);
+  const seen = new Set<string>();
+  return pool.sort((a, b) => +(b.grade === p.grade) - +(a.grade === p.grade) || +(b.stock_qty > 0) - +(a.stock_qty > 0) || a.price - b.price)
+    .filter((x) => (seen.has(x.model_id) ? false : (seen.add(x.model_id), true))).slice(0, n);
+};
 export const alsoFor = (p: Product) => products().filter((x) => x.model_id === p.model_id && x.category !== p.category);
 export const grades = (p: Product) => products().filter((x) => x.model_id === p.model_id && x.category === p.category);
 export const waLink = (text: string) => 'https://wa.me/' + (data()?.contact.wa || '971503420015') + '?text=' + encodeURIComponent(text);

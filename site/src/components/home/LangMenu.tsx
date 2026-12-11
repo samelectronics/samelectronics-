@@ -8,6 +8,18 @@ import { prefs, setPrefs, type Currency } from '@/lib/prefs';
 
 const CODE: Record<Lang, string> = { en: 'EN', ar: 'ع', es: 'ES', fr: 'FR', fa: 'فا', ru: 'RU', hi: 'हि', ur: 'اُر', tl: 'TL', ml: 'മ', ca: 'CA', de: 'DE', it: 'IT', pt: 'PT', ro: 'RO', zh: '中', gl: 'GL', eu: 'EU', sw: 'SW', am: 'አ', ha: 'HA', yo: 'YO', om: 'OM', ig: 'IG' };
 
+/* Smart globe (owner, Home Hero PDF p.1, newest note): a clean white wireframe globe, no writing, no yellow. It inherits the
+   button colour so it stays white at rest and only changes on hover or press. */
+function LangGlobe() {
+  return (
+    <svg className="se-lm-ic se-lm-globe" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+      <path d="M2.5 12h19M4.2 7.2c2.2 1.1 4.8 1.6 7.8 1.6s5.6-.5 7.8-1.6M4.2 16.8c2.2-1.1 4.8-1.6 7.8-1.6s5.6.5 7.8 1.6" />
+    </svg>
+  );
+}
+
 export default function LangMenu({ up = false, dark = false }: { up?: boolean; dark?: boolean }) {
   const [cur, setCur] = useState<Lang>('en'), [open, setOpen] = useState(false), [tab, setTab] = useState<'lang' | 'set'>('lang'), [, bump] = useState(0), box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -25,9 +37,8 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
   const pick = (l: Lang) => { setOpen(false); if (l !== cur && window.seI18n) window.seI18n.set(l); };
   return (
     <span ref={box} className={'se-lm' + (up ? ' up' : '') + (dark ? ' dark' : '') + (open ? ' open' : '')} data-no-i18n="">
-      <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label="Language" onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
-        {/* R12 (owner): language has its own clean globe; settings got their own gear button next to it */}
-        <svg className="se-lm-ic se-lm-ic5" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{/* R15 (owner: "not smooth, broken looking, where is the Arabic letter, messy from far"): ONE speech bubble, Latin A and Arabic ع side by side, a hairline between them */}<path d="M5.5 3.5h13a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8.2L6 21v-3.5h-.5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" /><path d="M5.9 14.2 8.4 7.3l2.5 6.9M6.8 11.9h3.2" strokeWidth="1.6" /><path d="M12.6 7.6v6" strokeWidth="1" opacity=".45" /><text x="16.9" y="14.1" fontSize="9.6" fontWeight="700" textAnchor="middle" stroke="none" fill="currentColor" fontFamily="'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', sans-serif">ع</text></svg>
+      <button type="button" className="se-lm-btn" aria-haspopup="dialog" aria-expanded={open} aria-label={tr("Language")} onClick={() => { setOpen((o) => !o); setTab('lang'); }}>
+        <LangGlobe />
         <b lang={cur}>{CODE[cur]}</b>
         <svg className="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
@@ -42,7 +53,7 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
             <button type="button" role="tab" aria-selected={tab === 'set'} className={tab === 'set' ? 'on' : ''} onClick={() => setTab('set')}>{tr('Settings')}</button>
           </span>
           {tab === 'lang' ? (
-            <span className="se-qs-langs" role="listbox" aria-label="Language">
+            <span className="se-qs-langs" role="listbox" aria-label={tr("Language")}>
               {ranked.map((l) => (
                 <button key={l.id} type="button" role="option" aria-selected={l.id === cur} className={l.id === cur ? 'on' : ''} lang={l.id} onClick={() => pick(l.id)}>
                   <b dir="auto">{l.name}</b>

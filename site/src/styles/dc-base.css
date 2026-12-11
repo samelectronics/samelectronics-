@@ -315,7 +315,7 @@ body {
 @media (max-width: 1100px) { .wwo-boxes { grid-template-columns: 1fr; max-width: 560px; } }
 
 /* Issue 4 · a surge: one streak of current brightens for 400ms (src/components/perf/CircuitSurge.tsx) */
-.se-surge { stroke: #FFF4D1 !important; filter: drop-shadow(0 0 5px #F7C032) drop-shadow(0 0 12px rgba(247, 192, 50, .95)); }
+.se-surge { stroke: #FFD24A !important; filter: drop-shadow(0 0 5px #F7C032) drop-shadow(0 0 12px rgba(247, 192, 50, .95)); }
 
 /* 14 Oct · H-G2: a section that fully left the view restarts its CSS animations when it comes back (SectionFX). */
 [data-se-rp] *, [data-se-rp] *::before, [data-se-rp] *::after { animation: none !important; }
@@ -441,8 +441,6 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 @media (prefers-reduced-motion: reduce) { .ipf-feat, .ipf-msg, .ipf-note, .ipf-stage img { animation-duration: 0s; } }
 /* R6 §03 · the hero film. Arrive (power-on, 1.6s): circuits draw in from the edges (0–700ms), the screens switch on with a
    soft white flash, the title lines rise 80ms apart, then the search bar, the buttons and the ticks. */
-#top[data-in] [data-hero-scene] > svg { animation: heroCircuits .7s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes heroCircuits { from { clip-path: inset(0 50% 0 50%); opacity: .3; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 #top[data-in] [data-hero-dev] .se-glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: heroPower .9s .55s ease-out both; }
 @keyframes heroPower { 0% { background: rgba(8, 9, 10, 1); } 45% { background: rgba(255, 255, 255, .55); } 100% { background: rgba(255, 255, 255, 0); } }
 #top[data-in] [data-hero-text] h1 > span { animation: heroRise .7s cubic-bezier(.16, 1, .3, 1) both; }
@@ -475,7 +473,7 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 .wo-spots i { position: absolute; top: -120px; width: 34%; height: 760px; background: radial-gradient(50% 60% at 50% 0%, rgba(255, 248, 230, .95), rgba(255, 248, 230, 0) 70%); mix-blend-mode: soft-light; }
 .wo-spots i:nth-child(1) { left: 2%; } .wo-spots i:nth-child(2) { left: 24%; } .wo-spots i:nth-child(3) { left: 46%; } .wo-spots i:nth-child(4) { left: 68%; }
 /* R6 §06 B · family cards: graphite, a lit stage (yellow rim light at the back, glossy black floor), chips with "i" */
-.wo-card { background: linear-gradient(180deg, #303236 0%, #232427 58%, #1E1F22 100%); }
+.wo-card { background: linear-gradient(180deg, #44474C 0%, #34363A 52%, #2A2C2F 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.04), 0 24px 40px -20px rgba(20,22,26,.55), 0 4px 10px -2px rgba(20,22,26,.25); } /* owner (Nov): graphite, never black: lit edge and a real contact shadow */
 .wo-stage { position: absolute; left: 0; right: 0; top: 0; height: 190px; border-radius: 16px 16px 0 0; overflow: hidden;
   background: radial-gradient(90% 70% at 50% 18%, #2F3135 0%, #1A1B1D 70%); }
 .wo-rim { position: absolute; left: 50%; top: -40px; width: 300px; height: 190px; margin-left: -150px; opacity: 0;
@@ -560,11 +558,11 @@ html[dir='rtl'] .ipb { padding: 14px 16px 14px 10px; }
 @media (max-width: 700px) { .se-poster { --pw: 92vw; height: auto !important; grid-template-columns: 1fr !important; } .se-poster .se-poster-art { height: 40vw !important; } }
 .se-poster::after { display: none !important; } /* Urgent: no light bands */
 .se-chamfer { display: none !important; } /* Urgent 2: no vertical light band on the devices (one diagonal sweep only) */
-/* Urgent 2 · the progress line: one smooth, straight, thin #F7C032 line that fills as you scroll. No pads, no head dot, no end
-   ring, no flowing highlight. It stays clickable / draggable (the invisible .se-scrub hit area) with its section tooltip. */
+/* Keep the progress light in the same yellow family as the Hero circuits. */
 .se-scrub > i { display: none !important; }
 [data-prog='dot'], [data-prog='end'] { display: none !important; }
-[data-prog='bar'] { background-image: linear-gradient(90deg, #E9A91C 0%, #F7C032 30%, #FFE8A3 44%, #FFFFFF 50%, #FFE8A3 56%, #F7C032 70%, #E9A91C 100%) !important; background-size: 260px 2px !important; animation: seFlowBg 1.1s linear infinite !important; box-shadow: 0 0 10px rgba(247, 192, 50, .85), 0 0 3px rgba(255, 220, 120, 1) !important; }
+[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 28%, #FFDB6E 50%, #F7C032 72%) !important; background-size: 260px 2px !important; animation: seFlowBg 2.2s linear infinite !important; box-shadow: 0 0 6px rgba(247,192,50,.55) !important; }
+@media (prefers-reduced-motion: reduce) { [data-prog='bar'] { animation: none !important; } }
 [dir='rtl'] [data-prog='bar'] { animation-direction: reverse !important; }
 
 /* Urgent 3 · What we offer: Fog background, clean graphite cards, #F7C032 accents only. No glowing ovals, no muddy
@@ -788,9 +786,9 @@ h2[data-se-rise][data-se-on] { animation-name: seSecTitle; animation-duration: .
 @media (prefers-reduced-motion: reduce) { .se-tex-dark .led { animation: none; } }
 /* R8 · the progress line glows again and ends in a circuit pad: a soft moving light runs along the filled part, and the
    head is a small ringed pad with a yellow core (the "Urgent 2" flat line is lifted) */
-[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 0%, #F7C032 35%, #FFF1C2 47%, #F7C032 60%, #F7C032 100%) !important; background-size: 200px 2px !important; animation: seFlowBg 1.6s linear infinite !important; box-shadow: 0 0 8px rgba(247, 192, 50, .75), 0 0 2px rgba(247, 192, 50, .9) !important; }
+[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 0%, #F7C032 35%, #FFD24A 47%, #F7C032 60%, #F7C032 100%) !important; background-size: 200px 2px !important; animation: seFlowBg 1.6s linear infinite !important; box-shadow: 0 0 8px rgba(247, 192, 50, .75), 0 0 2px rgba(247, 192, 50, .9) !important; }
 [data-prog='dot'] { display: block !important; top: -4px !important; width: 10px !important; height: 10px !important; margin-inline-start: -5px !important; box-sizing: border-box; background: #26282B !important; border: 2px solid #F7C032; box-shadow: 0 0 10px 2px rgba(247, 192, 50, .65), inset 0 0 0 2px #F7C032 !important; }
-html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F7C032 0%, #F7C032 35%, #FFF1C2 47%, #F7C032 60%, #F7C032 100%) !important; }
+html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F7C032 0%, #F7C032 35%, #FFD24A 47%, #F7C032 60%, #F7C032 100%) !important; }
 /* R8 · Samsoom's chat menu (src/components/home/sections/SamsoomChat.tsx History) */
 .sc-menu-btn { display: grid; place-items: center; width: 38px; height: 36px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: #fff; cursor: pointer; }
 .sc-menu-btn[aria-expanded='true'] { background: #F7C032; border-color: #F7C032; color: #26282B; }
@@ -1189,9 +1187,9 @@ html[data-sam-done] [data-sam-talk] [data-sm-mouth] > span:first-child { width: 
 
 /* owner (19 Nov): "the welcome bubble feels cheap and 3D next to Samsoom's graphics": a real speech bubble now: flat
    white, a soft shadow, graphite text, a small curved tail pointing at him, set beside his head like a chat message */
-.st-veil-lang .st-l2-bubble { width: auto !important; max-width: 210px !important; min-height: 0 !important; margin: 0 0 6px 34px; padding: 11px 16px !important; border-radius: 18px 18px 18px 6px !important; background: #FFFFFF !important; color: #26282B !important; font: 600 16px/1.3 'Space Grotesk', Inter, sans-serif !important; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.04) !important; animation: stBub .45s cubic-bezier(.2,1.2,.4,1) both, stBubF 4s 1s ease-in-out infinite !important; transform-origin: 0% 100%; }
+.st-veil-lang .st-l2-bubble { width: auto !important; max-width: 210px !important; min-height: 0 !important; margin: 0 0 6px 34px; padding: 11px 16px !important; border-radius: 18px 18px 18px 6px; background: #FFFFFF !important; color: #26282B !important; font: 600 16px/1.3 'Space Grotesk', Inter, sans-serif !important; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.04) !important; animation: stBub .45s cubic-bezier(.2,1.2,.4,1) both, stBubF 4s 1s ease-in-out infinite !important; transform-origin: 0% 100%; }
 .st-veil-lang .st-l2-bubble::after { left: -6px !important; bottom: 0 !important; width: 16px !important; height: 14px !important; margin: 0 !important; transform: none !important; border-radius: 0 !important; background: #FFFFFF !important; clip-path: path('M16 0 C14 8 9 12 0 14 C6 14 12 13 16 10 Z'); }
-html[dir="rtl"] .st-veil-lang .st-l2-bubble { margin: 0 34px 6px 0; border-radius: 18px 18px 6px 18px !important; transform-origin: 100% 100%; }
+html[dir="rtl"] .st-veil-lang .st-l2-bubble { margin: 0 34px 6px 0; border-radius: 18px 18px 6px 18px; transform-origin: 100% 100%; }
 @keyframes stBub { from { opacity: 0; transform: scale(.7) translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes stBubF { 50% { transform: translateY(-3px); } }
 /* Samsoom's concentration tongue (mood 'fix'): pokes out at the side of the smile and wiggles */
@@ -1201,9 +1199,9 @@ html[dir="rtl"] .st-veil-lang .st-l2-bubble { margin: 0 34px 6px 0; border-radiu
 .lp3 .lp3-jump { animation: none; }
 /* R10 (owner: "make it more matching, not change its colour or direction; keep it coming from Samsoom"): the yellow
    bubble again, centred over Samsoom with its tail pointing down at him; only the finish is refined */
-html body .st-veil-lang .st-l2-bubble { width: auto !important; max-width: 220px !important; min-height: 0 !important; margin: 0 auto 14px !important; padding: 12px 18px !important; border-radius: 20px !important; background: linear-gradient(180deg, #FFD566, #F7C032 70%) !important; color: #26282B !important; font: 700 17px/1.25 'Space Grotesk', Inter, sans-serif !important; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 18px 40px -16px rgba(247,192,50,.6) !important; transform-origin: 50% 100% !important; }
+html body .st-veil-lang .st-l2-bubble { width: auto !important; max-width: 220px !important; min-height: 0 !important; margin: 0 auto 14px !important; padding: 12px 18px !important; border-radius: 20px; background: linear-gradient(180deg, #FFD566, #F7C032 70%) !important; color: #26282B !important; font: 700 17px/1.25 'Space Grotesk', Inter, sans-serif !important; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 18px 40px -16px rgba(247,192,50,.6) !important; transform-origin: 50% 100% !important; }
 html body .st-veil-lang .st-l2-bubble::after { left: 50% !important; bottom: -8px !important; width: 18px !important; height: 18px !important; margin: 0 0 0 -9px !important; transform: rotate(45deg) !important; border-radius: 3px !important; background: #F7C032 !important; clip-path: none !important; }
-html[dir="rtl"] body .st-veil-lang .st-l2-bubble { margin: 0 auto 14px !important; border-radius: 20px !important; }
+html[dir="rtl"] body .st-veil-lang .st-l2-bubble { margin: 0 auto 14px !important; border-radius: 20px; }
 @media (max-width: 680px) { html body .st-veil-lang .st-l2-bubble { margin: 0 !important; font-size: 15px !important; } html body .st-veil-lang .st-l2-bubble::after { left: auto !important; right: -7px !important; bottom: auto !important; top: 50% !important; margin: -9px 0 0 0 !important; } html[dir="rtl"] body .st-veil-lang .st-l2-bubble::after { right: auto !important; left: -7px !important; } }
 /* R12 (owner: "his tongue looks like something red on his cheeks"): a clear cartoon tongue: outlined in graphite like his
    mouth, a centre groove, hanging from the lip and poking out a little to one side, wiggling as he concentrates */
@@ -1216,3 +1214,69 @@ html[dir="rtl"] body .st-veil-lang .st-l2-bubble { margin: 0 auto 14px !importan
 @keyframes seSecTitle { 0% { opacity: 0; translate: 0 70px; clip-path: inset(0 0 100% 0); letter-spacing: .04em; } 100% { opacity: 1; translate: 0 0; clip-path: inset(-20% -5% -20% -5%); letter-spacing: normal; } }
 [data-se-rise][data-se-on] { animation-duration: 1s !important; animation-delay: calc(min(var(--i, 0), 8) * 110ms + 60ms) !important; }
 h2[data-se-rise][data-se-on] { animation-duration: 1.1s !important; }
+
+/* owner (Nov, doc 4): the cookie bar's icon and buttons were too big and each button a different width. One scale: a 38px mark and
+   three buttons of the same height AND width (a quiet grey, the graphite one, the yellow one), the same weight. */
+.sc2-cookie { width: 38px !important; height: 38px !important; } .sc2-cookie svg { width: 22px; height: 22px; }
+.sc2-bacts .st-btn { height: 40px !important; width: 108px; min-width: 108px; padding: 0 12px !important; font-size: 13.5px !important; font-weight: 650 !important; border-radius: 11px !important; justify-content: center; }
+.sc2-banner { padding: 12px 16px !important; gap: 14px !important; }
+@media (max-width: 760px) { .sc2-bacts .st-btn { width: auto; min-width: 0; height: 36px !important; } }
+
+/* Keep the tail outside the bubble and the sheen inside its rounded surface. */
+html body .st-veil-lang .st-l2-bubble { background: linear-gradient(165deg, #FFE69A 0%, #F7C032 62%, #EFB623 100%) !important; color: #26282B !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4); overflow: visible; isolation: isolate;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 -3px 7px rgba(145,95,0,.2), 0 18px 32px -14px rgba(0,0,0,.7) !important;
+  animation: stBubIn .45s cubic-bezier(.22,1,.36,1) both, stBubFloat 4.2s ease-in-out .45s infinite !important; }
+html body .st-veil-lang .st-l2-bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%) -100% 0 / 220% 100% no-repeat;
+  animation: stBubShine 1.1s ease-out .25s both; }
+html body .st-veil-lang .st-l2-bubble::after { z-index: -1; background: #EFB623 !important;
+  transform: none !important; clip-path: polygon(0 0, 100% 0, 50% 100%) !important; }
+@media (max-width: 680px) {
+  html body .st-veil-lang .st-l2-bubble::after { clip-path: polygon(0 0, 100% 50%, 0 100%) !important; }
+  html[dir="rtl"] body .st-veil-lang .st-l2-bubble::after { clip-path: polygon(100% 0, 0 50%, 100% 100%) !important; }
+}
+@keyframes stBubIn {
+  from { opacity: 0; transform: scale(.88, .78); border-radius: 6px; }
+  to { opacity: 1; transform: none; border-radius: 20px; }
+}
+@keyframes stBubFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes stBubShine { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { html body .st-veil-lang .st-l2-bubble, html body .st-veil-lang .st-l2-bubble::before { animation: none !important; } }
+@media (max-width: 380px) { .sc2-bacts { flex-wrap: wrap; } .sc2-bacts .st-btn { flex: 1 1 28% !important; min-width: 0 !important; padding: 0 6px !important; font-size: 12px !important; overflow-wrap: anywhere; line-height: 1.1; height: auto !important; min-height: 36px; } }
+
+/* owner (Nov, doc 1, What we offer, the three boxes): "the frame given to each scene: nothing may go outside it or touch anything outside; the cartons drop in
+   from outside the frame; the background is not a real studio; the three subjects are not placed alike". Each scene is now exactly the frame (clipped to its
+   rounded corners), the subjects sit on the same centre line with a soft contact shadow on a lit studio floor that fades into shade. */
+.wwo-boxes [data-w='Rscene'], .wwo-boxes [data-w='Wscene'], .wwo-boxes [data-w='Gscene'] { width: 760px !important; height: 528px !important; margin: 28px -24px 0 !important; overflow: hidden !important; border-radius: 36px !important; isolation: isolate; flex: none; }
+.wwo-boxes [data-w='Rscene']::after, .wwo-boxes [data-w='Wscene']::after, .wwo-boxes [data-w='Gscene']::after { content: '' !important; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: -1; pointer-events: none; }
+.wwo-boxes [data-w='Rscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(0,0,0,.5), rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(0,0,0,.4)); }
+.wwo-boxes [data-w='Wscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(120,70,0,.4), rgba(120,70,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(120,80,0,.28)); }
+.wwo-boxes [data-w='Gscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(38,40,43,.28), rgba(38,40,43,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(38,40,43,.12)); }
+.wwo-boxes [data-w='Rscene'] > *, .wwo-boxes [data-w='Wscene'] > *, .wwo-boxes [data-w='Gscene'] > * { max-width: none; }
+
+/* R16: the language chooser is never a trap — a quiet × in its corner (Esc works too) */
+.st-l2-x { position: absolute; top: 10px; right: 10px; z-index: 3; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #8C9096; cursor: pointer; transition: background .15s, color .15s; }
+.st-l2-x:hover { background: #F2F3F4; color: #26282B; }
+.st-l2-x:focus-visible { outline: 2px solid #F7C032; outline-offset: 2px; }
+html[dir='rtl'] .st-l2-x { right: auto; left: 10px; }
+html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  #top .hero-board-trace {
+    stroke-dasharray: 1;
+    animation: heroBoardTrace .9s ease-out backwards;
+  }
+  #top .hero-board-trace:nth-of-type(even) { animation-delay: .18s; }
+  #top .hero-board-trace:nth-of-type(3n) { animation-delay: .3s; }
+  #top .hero-board-pads { animation: heroBoardPads .5s .55s both; }
+  @keyframes heroBoardPads { from { opacity: 0; } to { opacity: .8; } }
+  @keyframes heroBoardTrace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+#top .hero-board-pads { opacity: .8; }
+#top .hero-board-pads[fill="#f7c032"] { filter: drop-shadow(0 0 2px #f7c03280); }

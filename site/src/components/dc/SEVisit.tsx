@@ -94,6 +94,10 @@ function render(v: Vals) {
               <div className="vs-slip-wrap">
                 <div key={'s' + v.sentN} className={'vs-slip' + (sending ? ' tear ' + v.sent : '')} style={{ ['--n' as string]: v.lines.length } as React.CSSProperties}>
                   <span className="vs-perf" aria-hidden="true" />
+                  <div className="vs-slip-brand" data-no-i18n="">
+                    <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                    <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+                  </div>
                   <div className="vs-slip-h">
                     <b>WORK ORDER</b>
                     <span data-no-i18n="">{v.no}</span>
@@ -117,6 +121,11 @@ function render(v: Vals) {
                   {sending ? <span className="vs-sent">SENT</span> : null}
                 </div>
               </div>
+              <ol className="vs-next">
+                <li><i>1</i><span><b>Send it</b><small>On WhatsApp or by email.</small></span></li>
+                <li><i>2</i><span><b>We confirm</b><small>A reply with price and stock.</small></span></li>
+                <li><i>3</i><span><b>Collect or ship</b><small>From Deira, or worldwide.</small></span></li>
+              </ol>
             </div>
           </div>
         </div>
@@ -176,7 +185,7 @@ function render(v: Vals) {
               Directions
             </a>
             <button type="button" className="vs-btn line dk" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith'))}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
               Contact us
             </button>
             <button type="button" className="vs-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>

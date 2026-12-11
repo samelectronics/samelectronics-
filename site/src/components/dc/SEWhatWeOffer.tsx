@@ -20,7 +20,7 @@ function render(v: Vals) {
           position: 'relative',
           isolation: 'isolate',
           zIndex: '0',
-          background: '#F2F3F4',
+          background: 'radial-gradient(120% 70% at 50% 0%, #FFFFFF 0%, #F2F3F4 38%, #DDE0E3 100%)',
           color: '#26282B',
           fontFamily: 'Inter,sans-serif',
         }}
@@ -30,7 +30,7 @@ function render(v: Vals) {
           <div ref={v.host} style={{ position: 'absolute', left: '0', top: '0', width: '100%', height: '100vh', overflow: 'hidden' }}></div>
         </div>
         {'\n\n  '}
-        <div data-w="A" style={{ position: 'relative', padding: '120px 0 0' }}>
+        <div data-w="A" style={{ position: 'relative', padding: '28px 0 0' }}>
           {'\n    '}
           {/* R9: no solid panel here: it hid the section's material on the top half only */}
           {'\n    '}
@@ -97,7 +97,7 @@ function render(v: Vals) {
             {'\n      '}
             <path
               d="M22 0 V300 L38 340 V700 L22 740 V1000"
-              stroke="#FFF4D1"
+              stroke="#FFD24A"
               strokeWidth="1.5"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"

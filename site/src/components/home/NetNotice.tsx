@@ -34,13 +34,13 @@ export default function NetNotice() {
       try {
         const r = await fetch('/assets/se-logo-metal-1024.webp?probe=' + Date.now(), { cache: 'no-store' }); const b = await r.blob(); const ms = performance.now() - t0;
         const kbps = (b.size * 8) / Math.max(1, ms), cl = c as unknown as { downlink?: number; rtt?: number; effectiveType?: string } | undefined;
-        const slow = (b.size > 20000 && kbps < 300) || ms > 4000 || (!!cl && (/(^|-)2g$/.test(cl.effectiveType || '') || ((cl.downlink ?? 10) > 0 && (cl.downlink ?? 10) < 0.35)));
+        const slow = (b.size > 20000 && kbps < 1500) || ms > 2500 || (!!cl && (/(^|-)2g$/.test(cl.effectiveType || '') || ((cl.downlink ?? 10) > 0 && (cl.downlink ?? 10) < 1)));
         strikes = slow ? strikes + 1 : 0;
         if (strikes >= 2) { slowSeen.current = true; setShut(false); setSt('slow'); setK((n) => n + 1); import('@/lib/warnings').then((m) => m.logWarning('slow', Math.round(kbps) + ' kbit/s · ' + Math.round(ms) + ' ms for ' + Math.round(b.size / 1024) + ' KB')).catch(() => {}); }
-        else if (slow) window.setTimeout(probe, 8000);
+        else if (slow) window.setTimeout(probe, 4000); // end of home p.23: slow wifi gave no warning; the line now counts as slow under ~1.5 Mbit/s (it was 0.3) and the second reading comes sooner
       } catch { /* offline is handled by the events */ }
     };
-    const p0 = window.setTimeout(probe, 12000), piv = window.setInterval(probe, 120000);
+    const p0 = window.setTimeout(probe, 8000), piv = window.setInterval(probe, 120000);
     window.addEventListener('online', check); window.addEventListener('offline', check); c?.addEventListener?.('change', check);
     return () => { window.clearTimeout(p0); window.clearInterval(piv); window.removeEventListener('online', check); window.removeEventListener('offline', check); c?.removeEventListener?.('change', check); clearTimeout(backT.current); };
   }, []);

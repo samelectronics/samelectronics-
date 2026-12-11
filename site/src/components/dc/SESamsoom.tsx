@@ -66,8 +66,8 @@ function render(v: Vals) {
                   fill="none"
                   strokeLinecap="round"
                 >
-                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#1A1C1F" strokeWidth="6.4" />
-                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#3A3D42" strokeWidth="4.6" />
+                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#1A1C1F" strokeWidth="5.6" />
+                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#3A3D42" strokeWidth="4.1" />
                   <path d="M16 4 C 4 18, 20 30, 8 48" stroke="rgba(255,255,255,.26)" strokeWidth="1.1" transform="translate(-1.1 -0.6)" />
                 </svg>
                 {'\n          '}
@@ -132,8 +132,8 @@ function render(v: Vals) {
                   fill="none"
                   strokeLinecap="round"
                 >
-                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#1A1C1F" strokeWidth="6.4" />
-                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#3A3D42" strokeWidth="4.6" />
+                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#1A1C1F" strokeWidth="5.6" />
+                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#3A3D42" strokeWidth="4.1" />
                   <path d="M4 4 C 16 18, 0 30, 12 48" stroke="rgba(255,255,255,.26)" strokeWidth="1.1" transform="translate(-1.1 -0.6)" />
                 </svg>
                 {'\n          '}
@@ -411,7 +411,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '14px',
                                 boxSizing: 'border-box',
-                                border: '5px solid #26282B',
+                                border: '4.4px solid #26282B',
                                 borderBottom: 'none',
                                 borderRadius: '14px 14px 0 0',
                               }}
@@ -419,7 +419,7 @@ function render(v: Vals) {
                             {'\n                    '}
                             <span
                               style={cssToObj(
-                                `position:absolute;right:14px;top:12px;width:24px;height:14px;box-sizing:border-box;border:5px solid #26282B;border-bottom:none;border-radius:14px 14px 0 0;;opacity:${s(v.rArcO)}`,
+                                `position:absolute;right:14px;top:12px;width:24px;height:14px;box-sizing:border-box;border:4.4px solid #26282B;border-bottom:none;border-radius:14px 14px 0 0;;opacity:${s(v.rArcO)}`,
                               )}
                             ></span>
                             {'\n                    '}
@@ -510,7 +510,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '4px solid #26282B',
+                                border: '3.5px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -525,7 +525,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '4px solid #26282B',
+                                border: '3.5px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -589,7 +589,7 @@ function render(v: Vals) {
                         <>
                           <span
                             style={cssToObj(
-                              `width:${s(v.mW)}px;height:${s(v.mHh)}px;box-sizing:border-box;border:3.5px solid #26282B;border-top:none;border-radius:0 0 16px 16px;;transition:width .35s,height .35s`,
+                              `width:${s(v.mW)}px;height:${s(v.mHh)}px;box-sizing:border-box;border:3.1px solid #26282B;border-top:none;border-radius:0 0 16px 16px;;transition:width .35s,height .35s`,
                             )}
                           ></span>
                         </>
@@ -992,7 +992,7 @@ function CuteHand({ point }: { point: boolean }) {
       <defs>
         <linearGradient id="samCute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
       </defs>
-      <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.6" strokeLinecap="round" />
+      <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.1" strokeLinecap="round" />
       {point ? <>{f(8.3, 14.6)}{f(12.2, 23.2)}{f(15.9, 14.2)}</> : <>{f(8.1, 18.2)}{f(12, 19.2)}{f(15.9, 18.2)}</>}
       <rect x="15.6" y="5.2" width="3.7" height="7.4" rx="1.85" transform="rotate(-38 17.45 8.9)" fill="url(#samCute)" {...st} />
       <ellipse cx="12" cy="9" rx="6.3" ry="5.4" fill="url(#samCute)" {...st} />
