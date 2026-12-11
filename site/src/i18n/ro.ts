@@ -4193,5 +4193,13 @@ const DICT: Record<string, string> = {
   "IN STOCK IN DEIRA": "ÎN STOC ÎN DEIRA",
   "Show all prices in": "Afișează toate prețurile în",
   "Only this product": "Doar acest produs",
+  "Ask for this part": "Cere această piesă",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "Încă nu este listată. Spune-ne dispozitivul și confirmăm stocul și prețul.",
+  "Which device is it for?": "Pentru ce dispozitiv?",
+  "e.g. iPhone 13 Pro or Galaxy A54": "ex. iPhone 13 Pro sau Galaxy A54",
+  "How many?": "Câte?",
+  "e.g. original quality, with frame": "ex. calitate originală, cu ramă",
+  "Ask for": "Cere",
+  "Ask for the missing parts": "Cere piesele lipsă",
 };
 export default DICT;

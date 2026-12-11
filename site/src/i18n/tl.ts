@@ -4171,5 +4171,13 @@ const DICT: Record<string, string> = {
   "Trade": "Pakyawan",
   "Show all prices in": "Ipakita ang lahat ng presyo sa",
   "Only this product": "Ang produktong ito lang",
+  "Ask for this part": "Hilingin ang piyesang ito",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "Wala pa ito sa listahan. Sabihin ang device at kukumpirmahin namin ang stock at presyo.",
+  "Which device is it for?": "Para sa anong device?",
+  "e.g. iPhone 13 Pro or Galaxy A54": "hal. iPhone 13 Pro o Galaxy A54",
+  "How many?": "Ilan?",
+  "e.g. original quality, with frame": "hal. orihinal na kalidad, may frame",
+  "Ask for": "Hilingin ang",
+  "Ask for the missing parts": "Hilingin ang mga kulang na piyesa",
 };
 export default DICT;

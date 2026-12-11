@@ -19,7 +19,7 @@ import Customize, { type View } from './Customize';
 import SortMenu from './SortMenu';
 import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 import DeviceArt from './DeviceArt';
-import { ReportHost, RequestPartHost } from './ShareSheets';
+import { ReportHost } from './ShareSheets';
 import { SUB_FAMILIES, partName, partStock, requestPart, matchSubParts } from '@/lib/subparts';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
@@ -386,7 +386,6 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
       <Customize open={cz} f={f} view={view} onClose={() => setCz(false)} onApply={(nf, nv) => { setF(nf); setView(nv); setCz(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <ProductView id={pid} me={me} onClose={close} onOpen={open} />
       <ReportHost />
-      <RequestPartHost />
     </div>
   );
 }

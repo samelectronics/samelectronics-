@@ -7,7 +7,7 @@
 'use client';
 import DeviceIcon from './DeviceIcon';
 import DeviceArt from '@/components/shop/DeviceArt';
-import { SUB_FAMILIES } from '@/lib/subparts';
+import { SUB_FAMILIES, partName, requestPart } from '@/lib/subparts';
 import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
@@ -287,6 +287,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
             {step < 4 && c0.detailed ? (
               <button type="button" className="fp-btn" disabled={!canNext} onClick={() => go(step + 1)}>{T('Next')}</button>
             ) : null}
+            {ps.some((id) => !partCount(id)) ? <button type="button" className="fp-ghost" onClick={() => requestPart({ part: ps.filter((id) => !partCount(id)).map(partName).join(', '), model: ms[0] ? (D?.models.find((m) => m.id === ms[0])?.name || '') : '' })}>{T('Ask for the missing parts')}</button> : null}
             <button type="button" className={step === 4 ? 'fp-btn' : 'fp-ghost'} onClick={shop}>{T('Open in Shop with these filters')}</button>
           </div>
         </footer>

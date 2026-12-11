@@ -5083,4 +5083,12 @@ export const R8: Record<string, string> = {
   "IN STOCK IN DEIRA": "متوفر في ديرة",
   "Show all prices in": "عرض كل الأسعار بـ",
   "Only this product": "هذا المنتج فقط",
+  "Ask for this part": "اطلب هذه القطعة",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "لم نعرضها بعد. أخبرنا بالجهاز وسنؤكد التوفر والسعر.",
+  "Which device is it for?": "لأي جهاز؟",
+  "e.g. iPhone 13 Pro or Galaxy A54": "مثال: iPhone 13 Pro أو Galaxy A54",
+  "How many?": "كم العدد؟",
+  "e.g. original quality, with frame": "مثال: جودة أصلية، مع إطار",
+  "Ask for": "اطلب",
+  "Ask for the missing parts": "اطلب القطع غير المتوفرة",
 };

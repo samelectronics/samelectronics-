@@ -4194,5 +4194,13 @@ const DICT: Record<string, string> = {
   "IN STOCK IN DEIRA": "STOCKEAN DEIRAN",
   "Show all prices in": "Erakutsi prezio guztiak hemen:",
   "Only this product": "Produktu hau bakarrik",
+  "Ask for this part": "Eskatu pieza hau",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "Oraindik ez dago zerrendan. Esan gailua eta stocka eta prezioa baieztatuko dizkizugu.",
+  "Which device is it for?": "Zein gailutarako?",
+  "e.g. iPhone 13 Pro or Galaxy A54": "adib. iPhone 13 Pro edo Galaxy A54",
+  "How many?": "Zenbat?",
+  "e.g. original quality, with frame": "adib. jatorrizko kalitatea, markoarekin",
+  "Ask for": "Eskatu",
+  "Ask for the missing parts": "Eskatu falta diren piezak",
 };
 export default DICT;

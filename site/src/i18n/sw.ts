@@ -4194,5 +4194,13 @@ const DICT: Record<string, string> = {
   "IN STOCK IN DEIRA": "ZIPO DEIRA",
   "Show all prices in": "Onyesha bei zote kwa",
   "Only this product": "Bidhaa hii pekee",
+  "Ask for this part": "Omba sehemu hii",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "Bado hatujaiorodhesha. Tuambie kifaa na tutathibitisha akiba na bei.",
+  "Which device is it for?": "Ni kwa kifaa gani?",
+  "e.g. iPhone 13 Pro or Galaxy A54": "mf. iPhone 13 Pro au Galaxy A54",
+  "How many?": "Ngapi?",
+  "e.g. original quality, with frame": "mf. ubora halisi, na fremu",
+  "Ask for": "Omba",
+  "Ask for the missing parts": "Omba sehemu zinazokosekana",
 };
 export default DICT;

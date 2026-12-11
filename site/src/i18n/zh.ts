@@ -4196,5 +4196,13 @@ const DICT: Record<string, string> = {
   "IN STOCK IN DEIRA": "迪拉现货",
   "Show all prices in": "以下列货币显示所有价格：",
   "Only this product": "仅此商品",
+  "Ask for this part": "询问此配件",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "暂未上架。告诉我们机型，我们会确认库存和价格。",
+  "Which device is it for?": "用于哪款设备？",
+  "e.g. iPhone 13 Pro or Galaxy A54": "例如 iPhone 13 Pro 或 Galaxy A54",
+  "How many?": "数量？",
+  "e.g. original quality, with frame": "例如 原厂品质，带边框",
+  "Ask for": "询问",
+  "Ask for the missing parts": "询问缺货配件",
 };
 export default DICT;

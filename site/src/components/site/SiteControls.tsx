@@ -10,6 +10,7 @@ import ChatChoice from './ChatChoice';
 import OffscreenPause from './OffscreenPause';
 import Toaster, { toast } from './Toaster';
 import MedalWatch from '@/components/account/MedalWatch';
+import { RequestPartHost } from '@/components/shop/ShareSheets';
 import MouseGlow from './MouseGlow';
 import CircuitFx from './CircuitFx';
 import BrandSelect from './BrandSelect';
@@ -138,6 +139,7 @@ export default function SiteControls() {
       <OffscreenPause />
       <Toaster />
       <MedalWatch />
+      <RequestPartHost />
       <MouseGlow />
       <CircuitFx />
       <BrandSelect />

@@ -4196,5 +4196,13 @@ const DICT: Record<string, string> = {
   "IN STOCK IN DEIRA": "በዴይራ በክምችት",
   "Show all prices in": "ሁሉንም ዋጋዎች አሳይ በ",
   "Only this product": "ይህ ምርት ብቻ",
+  "Ask for this part": "ይህን ክፍል ይጠይቁ",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "ገና አልተዘረዘረም። መሳሪያውን ይንገሩን፣ ክምችቱን እና ዋጋውን እናረጋግጣለን።",
+  "Which device is it for?": "ለየትኛው መሳሪያ?",
+  "e.g. iPhone 13 Pro or Galaxy A54": "ለምሳሌ iPhone 13 Pro ወይም Galaxy A54",
+  "How many?": "ስንት?",
+  "e.g. original quality, with frame": "ለምሳሌ ኦሪጅናል ጥራት፣ ከፍሬም ጋር",
+  "Ask for": "ጠይቅ",
+  "Ask for the missing parts": "የጎደሉትን ክፍሎች ይጠይቁ",
 };
 export default DICT;

@@ -4512,5 +4512,13 @@ const DICT: Record<string, string> = {
   "IN STOCK IN DEIRA": "В НАЛИЧИИ В ДЕЙРЕ",
   "Show all prices in": "Показывать все цены в",
   "Only this product": "Только этот товар",
+  "Ask for this part": "Запросить эту деталь",
+  "We do not list it yet. Tell us the device and we will confirm stock and price.": "Её пока нет в каталоге. Назовите устройство, и мы подтвердим наличие и цену.",
+  "Which device is it for?": "Для какого устройства?",
+  "e.g. iPhone 13 Pro or Galaxy A54": "напр. iPhone 13 Pro или Galaxy A54",
+  "How many?": "Сколько?",
+  "e.g. original quality, with frame": "напр. оригинальное качество, с рамкой",
+  "Ask for": "Запросить",
+  "Ask for the missing parts": "Запросить недостающие детали",
 };
 export default DICT;
