@@ -888,3 +888,9 @@ html body .ia3-grades .ia3-gall > span{animation:ia3Drop .6s cubic-bezier(.2,1.3
 .nwp .pk-shine { position: absolute; left: 50%; bottom: 14px; width: 186px; aspect-ratio: 465 / 337; margin-left: -96px; z-index: 5; pointer-events: none; opacity: 0;
   -webkit-mask: url(/assets/pallet/single-600.webp) center / 100% 100% no-repeat; mask: url(/assets/pallet/single-600.webp) center / 100% 100% no-repeat;
   background: linear-gradient(105deg, rgba(255,240,190,0) 35%, rgba(255,240,190,.55) 50%, rgba(255,240,190,0) 65%) 140% 0 / 260% 100% no-repeat; mix-blend-mode: screen; }
+/* H.11.1g (obs, 3× zoom): the lit wire was painted over the bulbs and ran through every number; it now passes behind them,
+   and step titles balance their lines (no single word left on its own line) */
+#circuit .cx-steps { isolation: isolate; }
+#circuit .cx-steps::before, #circuit .cx-steps::after { z-index: -1; }
+#circuit .cx-steps li > i { position: relative; z-index: 2; }
+#circuit .cx-steps li b { text-wrap: balance; }

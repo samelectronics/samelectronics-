@@ -185,12 +185,12 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 
 ### H.11 Membership (CC 16)
 | H.11.1a | "better name" CC16 | Name | Fix (obs: "SAM CIRCUIT · MEMBERSHIP" eyebrow + "Sam Charge" in footer + "SAM REWARDS" card — three names) · Owner |
-| H.11.1b | "cards not the same… colourful logo… heavy logo" CC16 | Same logo treatment | Open |
-| H.11.1c (B40) | "logo dug in… Citibank layers" CC16 | Recessed emblem | Open |
-| H.11.1d | "pattern strength not constant" CC16 | Equal pattern contrast | Open |
+| H.11.1b | "cards not the same… colourful logo… heavy logo" CC16 | Same logo treatment | OK (obs, each card in front: one recessed ring emblem on all three, toned to the card material) · minor: the patch beside the chip is a foil on graphite but a flat "SE" box on yellow/white — Open |
+| H.11.1c (B40) | "logo dug in… Citibank layers" CC16 | Recessed emblem | OK (obs: ring bevel + inner shadow reads as set into the card) |
+| H.11.1d | "pattern strength not constant" CC16 | Equal pattern contrast | OK (obs: guilloche visible at a similar strength on graphite, yellow and white) |
 | H.11.1e | "material… real card" CC16 | Real card material | Open |
 | H.11.1f (B41) | "select your card buttons cheap" CC16 | Picker redesign | Open |
-| H.11.1g | "steps like stock up bulbs" CC16 | Bulbs | Open |
+| H.11.1g | "steps like stock up bulbs" CC16 | Bulbs | **Done** (obs, timed frames: 1 → 2 → 3 → all off; fixed at 3× zoom: the lit wire was painted over the bulbs and ran through every number — now behind them; step titles balanced, no orphan "it") |
 | H.11.1h | "whole page not fun… just boxes" CC16 | Section redesign | Redesign |
 
 ### H.12 Our Story (CC 16–17)
