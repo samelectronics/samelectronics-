@@ -880,3 +880,11 @@ html body .ia3-grades .ia3-g4 > span{display:flex;flex-direction:column;align-it
 html body .ia3-grades .ia3-g4 img{height:92px !important;max-height:none !important}
 html body .ia3-grades .ia3-gall{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-bottom:6px}
 html body .ia3-grades .ia3-gall > span{animation:ia3Drop .6s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(.2s + var(--i) * .1s)}
+/* H.10.1a: the sealed carton is the real render (see WorldwideBoxes Packed) */
+.nwp .pk-real { position: absolute; left: 50%; bottom: 8px; width: 186px; margin-left: -96px; z-index: 4; opacity: 0; pointer-events: none; user-select: none; }
+.nwp .pk-front polygon[fill='url(#pkFl)'] { opacity: .3; } /* the open carton: fine flutes, not cartoon stripes */
+.nwp .pk-back, .nwp .pk-front, .nwp .pk-item, .nwp .pk-lbl, .nwp .pk-sweep { display: none !important; }
+.nwp .pk-real { bottom: 14px; }
+.nwp .pk-shine { position: absolute; left: 50%; bottom: 14px; width: 186px; aspect-ratio: 465 / 337; margin-left: -96px; z-index: 5; pointer-events: none; opacity: 0;
+  -webkit-mask: url(/assets/pallet/single-600.webp) center / 100% 100% no-repeat; mask: url(/assets/pallet/single-600.webp) center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, rgba(255,240,190,0) 35%, rgba(255,240,190,.55) 50%, rgba(255,240,190,0) 65%) 140% 0 / 260% 100% no-repeat; mix-blend-mode: screen; }

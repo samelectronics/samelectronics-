@@ -147,6 +147,8 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.4.4a (new, obs) | handoff: "remove sample claims" | Service cards show 24h same-day repairs · 10 units trade minimum · 29+ countries from sample serviceStats | **Owner** — confirm or remove each figure |
 | H.4.4b (new, obs) | round-3 §0: one data source | Teardown/What We Offer count raw SE_DATA (Display 3,369) while the Shop uses the filtered catalogue | Open · resolves with the real SKU list |
 
+| H.3.2a (new, obs) | "none of them may go outside of that frame" CC12 | What We Offer stages | **Done** (obs: full carton stack cut by the stage top → pallet smaller and lower; a stale 2 px border drew a hard horizon through all three stages and across the globe → removed) |
+
 ### H.5 Live Board (CC 13)
 | H.5.1a | "no more green circle" CC13 | Eyebrow dot removed | OK (obs) |
 | H.5.1b (new, obs) | CC12 universal circuit rule ("smooth yellow, like an energy light with shine") + U.1a–f | Live Board side circuits | OK (obs 1440, 6 frames × 500 ms: yellow comet heads with soft halo on several traces at staggered times; pads light on arrival; no white or orange light) — site-wide U.1 still checked per section |
@@ -174,11 +176,11 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.8.1d | entry visible on fast scroll | — | **Done** (obs: fast jump — headline rising at 100 ms, in place by 300 ms; the pallet now fades in 0.25 s after the section is seen instead of 1.1 s, so the stage is never an empty yellow wall) |
 
 ### H.9 Repair Lab (CC 15)
-| H.9.1a (B38) | "improvements… tools placement… graphite… studio floor/shadow/light" CC15 | Repair stage | Fix (obs: stage near-black, phone barely visible) |
+| H.9.1a (B38) | "improvements… tools placement… graphite… studio floor/shadow/light" CC15 | Repair stage | OK (obs 1440: graphite set with top light; phone mid-repair, screwdriver and suction cup on the floor) + **Done** in What We Offer: the repair film was cut by its own 560 px canvas (the open screen half showed as a clipped black slab); canvas now spans the stage, every frame inside the frame |
 
 ### H.10 Worldwide (CC 16)
-| H.10.1a (B39) | "carton being packed is cartoonish" CC16 | Realistic packing | Open |
-| H.10.1b | "check all boxes… improvements" CC16 | Four boxes | Open |
+| H.10.1a (B39) | "carton being packed is cartoonish" CC16 | Realistic packing | **Done** (obs, 7 timed frames: the drawn SVG box with stripes is gone; the real branded carton render lands, settles and a band of light runs along its seal) |
+| H.10.1b | "check all boxes… improvements" CC16 | Four boxes | OK (obs: Tracked globe + status list, Quoted receipt, Regions globe; one card size, one stage, one type scale) |
 | H.10.1c | handoff: route map incl. Somalia | Map | OK (obs label "SOMALIA") |
 
 ### H.11 Membership (CC 16)

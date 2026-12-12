@@ -77,6 +77,12 @@ function Packed() {
     set('.pk-flap', { transform: `scaleY(${(-1.7 + 2.7 * fl).toFixed(3)})` });
     set('.pk-tape', { transform: `scaleX(${tape.toFixed(3)})` }); set('.pk-sweep', { transform: `translateX(${(-120 + seg(t, 2.6, 0.8) * 340).toFixed(0)}%)`, opacity: '1' });
     set('.pk-lbl', { transform: `translateY(${(-60 + lab * 60).toFixed(1)}px) rotate(${(-6 + stick * 6).toFixed(1)}deg) scale(${(1.08 - stick * 0.08).toFixed(3)})`, opacity: String(lab) });
+    // H.10.1a (owner CC16: "the carton being packed is cartoonish, not realistic"): the drawn open box is gone. The real
+    // branded carton (Sam Electronics tape, barcode label, SE stamp) lands on the bench, settles, and a band of light runs
+    // along its seal; then it leaves and the next one comes in.
+    const land = eio(seg(t, 0.2, 0.7)), bump = seg(t, 0.85, 0.3);
+    set('.pk-real', { opacity: String(seg(t, 0.2, 0.3)), transform: `translateY(${(-(1 - land) * 30 + Math.sin(bump * Math.PI) * -2).toFixed(1)}px)` });
+    set('.pk-shine', { opacity: String(seg(t, 1.5, 0.1) * (1 - seg(t, 2.7, 0.2))), backgroundPosition: `${(140 - seg(t, 1.5, 1.2) * 180).toFixed(0)}% 0` });
     set('.pk-all', { opacity: String(1 - out) });
   }, []));
   return (
@@ -100,6 +106,8 @@ function Packed() {
           <g className="pk-flap" style={{ transformOrigin: '50% 100%', transformBox: 'fill-box' }}><polygon points="34,60 142,60 158,51.5 54,51.5" fill="url(#pkT)" /><polygon points="34,60 142,60 142,58.6 34,58.6" fill="rgba(138,93,43,.35)" /></g>
           <g className="pk-tape" style={{ transformOrigin: '0% 50%', transformBox: 'fill-box' }}><polygon points="60,47 168,47 152,55 46,55" fill="url(#pkTp)" /><polygon points="60,47 168,47 167,48.4 59,48.4" fill="rgba(255,255,255,.45)" /><polygon points="46,55 152,55 152,56.6 46,56.6" fill="rgba(138,93,0,.35)" /><g style={{ clipPath: 'polygon(60px 47px,168px 47px,152px 55px,46px 55px)' }}><rect className="pk-sweep" x="40" y="46" width="34" height="10" fill="rgba(255,255,255,.55)" style={{ transform: 'skewX(-28deg)' }} /></g></g>
         </svg>
+        <span className="pk-shine" />
+        <img className="pk-real" src="/assets/pallet/single-600.webp" alt="" loading="lazy" decoding="async" />
         <span className="pk-lbl"><b data-no-i18n="">SE-4544</b><em /><small>DXB → LOS · 2.4 kg</small></span>
       </div>
     </div>
