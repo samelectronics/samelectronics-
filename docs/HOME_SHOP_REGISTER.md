@@ -88,7 +88,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.1.4a (B6) | "THE AD NEEDS FULL REDESIGN" CC5-6 | iPad film rebuilt | Partly (prior rebuild) |
 | H.1.4b (B11) | "light ray diagonally… shine… all at same time" CC5 | No competing diagonal flashes | **Done** (code + emulation frames: one circuit light at a time, handed trace to trace; shock rings removed) |
 | H.1.4c (B52) | "TURTLE SPEED and effects RABBIT SPEED" CC5 | Fast cuts, controlled effects | Open |
-| H.1.4d | "bold text behind, tinted/different colours in words, strong filling, moving stuff" CC5 | Kinetic type system | Open |
+| H.1.4d | "bold text behind, tinted/different colours in words, strong filling, moving stuff" CC5 | Kinetic type system | Partly (ending beats use tinted type wall + slam + accent fill; earlier word scenes unchanged) |
 | H.1.4e (B8) | "show the shop… features… dives in details" CC5; handoff: Compare, wholesale pricing, Customize, Add a device, Ask Samsoom | Real shop features in use | OK (emulation: Search, Compare + cart, Trade prices, Customize, Add a device, Ask Samsoom scenes all present) |
 | H.1.4f (B7) | "keep playing until language is picked… first time start with logo then show; returning play immediately" CC5 | Boot order rule | OK (obs first visit 1440: film holds on the logo while the language picker is open) |
 | H.1.4g | "shop playing… not resized… crashed into edges… tinted space below for captions horrible… font" CC5-6 | Shop footage fits safe margins; native captions | Open |
@@ -100,7 +100,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.1.4m | "grades show… not all grades" CC7 red | All 10 grades | OK (emulation: all 10 tags shown, 2 columns, inside the frame) |
 | H.1.4n | "every maker… subheading irrelevant… design not professional" CC7 red | Makers scene redesign | **Done** (emulation: one centred column of all 7 maker tags, whole, inside safe margins; no drifting lanes, no subheading; light walks down) |
 | H.1.4o | "ask samsoom… weird scary samsoom… slide improved" CC7 red | Correct Samsoom art + chat in use | Open |
-| H.1.4p | "ending messages… not powerful" CC7 red | Stronger closers | Open |
+| H.1.4p | "ending messages… not powerful" CC7 red | Stronger closers | **Done** (emulation 79.7–83.2 s: three slammed beats EVERY PART./MODEL./GRADE. on yellow/graphite/white with tinted type wall, then the statement; flood rim and ring removed) |
 | H.1.4q | "screen shatter shows a weird square" CC7 red | Clean shatter | **Done** (emulation frames 81.8–84.4 s: cracks from one impact, irregular shards fall away under gravity; no split band/box) |
 | H.1.4r | "logo reveal weak… much stronger" CC7 red | Strong logo reveal | Partly (glitch slices through the lockup removed; stronger reveal design still open) |
 | H.1.4s | handoff 4.2: brand colours, camera island, safe margins, all brands same scale with time, native-script typography | Film spec | Partly: brands now one optical size (emulation). Rest Owner: iPad PDF not attached |

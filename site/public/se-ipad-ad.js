@@ -388,14 +388,28 @@
     const endMsg = (l, t) => {
       field('g', t, 101, 1); const cx = W / 2, words = UP(T('Tested before it ships.')).split(' '), half = Math.ceil(words.length / 2), A = words.slice(0, half).join(' '), B = words.slice(half).join(' ');
       const sz = Math.min(fitSize(A, 15.5 * u, 88 * u, 800), fitSize(B, 15.5 * u, 88 * u, 800)), e = eio(K(l, 1.3, 0.8)), R = e * Math.hypot(W, H) * 0.9;
-      if (e > 0) { x.save(); x.fillStyle = Y; x.beginPath(); x.arc(cx, H * 0.5, R, 0, 6.283); x.fill(); x.strokeStyle = 'rgba(255,236,170,.75)'; x.lineWidth = 1.1 * u; x.stroke(); x.restore(); }
+      if (e > 0) { x.save(); x.fillStyle = Y; x.beginPath(); x.arc(cx, H * 0.5, R, 0, 6.283); x.fill(); x.restore(); } // no outline rim: it read as a bubble (H.1.4i)
       [[A, 0.4, 0.04], [B, 0.55, 0.26]].forEach(([w, yy, k0]) => {
         const k = eo5(K(l, k0, 0.5)), sc = lerp(1.45, 1, k), covered = R > Math.abs(yy - 0.5) * H + sz * 0.55;
         x.save(); x.translate(cx, H * yy); x.scale(sc, sc); txt(w, sz, covered ? G : '#FFFFFF', 0, 0, { a: cl(k * 2.2) }); x.restore();
       });
-      const sk = K(l, 0.1, 0.5); if (sk > 0 && sk < 1) { x.save(); x.globalAlpha = (1 - sk) * 0.6; x.strokeStyle = '#FFFFFF'; x.lineWidth = 0.5 * u; x.beginPath(); x.arc(cx, H * 0.47, 10 * u + eo5(sk) * 60 * u, 0, 6.283); x.stroke(); x.restore(); }
       x.save(); x.globalAlpha = sm(2.0, 2.6, l); mono(UP(T('Trusted since 2003')), cx, H * 0.7, G, { size: 3.4 * u, w: 700 }); x.restore();
     };
+    // H.1.4p / H.1.4d (owner CC5, CC7 red: "ending messages… not powerful"; "bold text behind, tinted… strong filling"): three hard
+    // beats before the statement. Each slams in on its own colour with the word repeated huge and tinted behind it.
+    S.push({ id: 'beats', d: 1.62, f: (l, t) => {
+      const B = ['Every part.', 'Every model.', 'Every grade.'], per = 0.54, i = Math.min(2, Math.floor(l / per)), ll = l - i * per, tone = ['y', 'g', 'w'][i];
+      field(tone, t, 140 + i, 0.6); const cx = W / 2, cy = H * 0.48, w = UP(T(B[i])), fg = tone === 'g' ? Y : G, sz = fitSize(w, 19 * u, 88 * u, 800);
+      // the tinted wall of type behind
+      x.save(); const bz = sz * 1.9, drift = (ll * 9 + i * 17) * u; x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left';
+      for (let r = -2; r <= 2; r++) { const yy = cy + r * bz * 0.92, off = (r % 2 ? 1 : -1) * drift - W * 0.5; x.globalAlpha = tone === 'g' ? 0.07 : 0.09; x.fillStyle = tone === 'g' ? Y : tone === 'y' ? '#FFFFFF' : Y; x.fillText(w + '  ' + w + '  ' + w, off, yy); }
+      x.restore();
+      // the slam: big, fast, settles in 180 ms; a bar of accent colour fills under it
+      const k = eo5(K(ll, 0, 0.18)), sc = lerp(1.7, 1, k);
+      x.save(); x.translate(cx, cy); x.scale(sc, sc); txt(w, sz, fg, 0, 0, { a: cl(k * 3), w: 800 }); x.restore();
+      const bk = eio(K(ll, 0.12, 0.25)); x.fillStyle = tone === 'g' ? '#FFFFFF' : tone === 'y' ? G : Y; x.fillRect(cx - 34 * u * bk, cy + sz * 0.66, 68 * u * bk, 1.1 * u);
+      glow(cx, cy, 50 * u, tone === 'g' ? '247,192,50' : '255,255,255', 0.35 * Math.exp(-ll * 9));
+    } });
     S.push({ id: 'endmsg', d: 3.4, f: endMsg });
     const finalLock = (l, t) => {
       field('g', t, 5, 1); const cx = W / 2, cy = H * 0.37, k = eo5(K(l, 0, 0.9)); glow(cx, cy, 34 * u, '247,192,50', 0.45 * k + 0.1 * Math.sin(t * 2));
