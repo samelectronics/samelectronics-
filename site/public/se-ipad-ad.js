@@ -234,6 +234,10 @@
     const wordScene = (key, tone, d, entrance, extra) => ({ id: 'w-' + key, d, f: (l, t) => {
       field(tone, t, 11 + key.length, 1); const s = UP(T(key)) + '.', sz = wordSize(), fg = tone === 'g' ? Y : G, cx = W / 2, cy = H * 0.46;
       glow(cx, cy, 52 * u, tone === 'g' ? '247,192,50' : '255,255,255', (tone === 'g' ? 0.32 : 0.45) * Math.exp(-Math.pow((l - 0.22) * 5, 2)));
+      // H.1.4k (owner CC7 red: "boom pam silenced… quality warranty price"): the word repeated huge and tinted behind, drifting
+      x.save(); const bz = sz * 1.7, dr = (l * 10) * u; x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = tone === 'g' ? Y : tone === 'y' ? '#FFFFFF' : Y;
+      for (let r = -3; r <= 3; r++) { if (r === 0) continue; x.globalAlpha = (tone === 'g' ? 0.06 : 0.1) * sm(0, 0.25, l); x.fillText(s + ' ' + s + ' ' + s, (r % 2 ? dr : -dr) - W * 0.4, cy + r * bz * 0.95); }
+      x.restore();
       const pz = 1 + 0.05 * (1 - eo5(K(l, 0.02, 0.4)));
       x.save(); x.translate(cx, cy); x.scale(pz, pz); x.translate(-cx, -cy);
       entrance(s, sz, fg, cx, cy, l * 1.5);
