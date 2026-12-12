@@ -31,6 +31,7 @@
   .lb-board { height: auto; max-height: 460px; }
   .lb-bh { padding-inline: 12px; }
   .lb-tabs { overflow-x: auto; scrollbar-width: none; }
+  .lb-row .lb-s { display: none; }
   .lb-row { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px; height: 52px; padding: 0 12px; }
   .lb-row .lb-tag, .lb-row .lb-th { display: none; }
   .lb-row .lb-t { font-size: 11px; }

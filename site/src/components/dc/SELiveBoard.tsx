@@ -161,11 +161,11 @@ function render(v: Vals) {
             <div className="lb-rows" key={v.filt}>
               {rows.map((r, i) => (
                 <button key={r.key} type="button" className={'lb-row' + (r.isNew ? ' new' : '')} style={{ animationDelay: r.d }} onClick={r.go}>
-                  <span className="lb-t">{r.t}</span>
+                  <span className="lb-t">{r.t}<span className="lb-s">{r.ts}</span></span>
                   <span className="lb-tag" style={{ background: r.tagBg, color: r.tagInk }}>
                     {r.tag}
                   </span>
-                  <span className="lb-th">{r.hasTh ? <img loading="lazy" decoding="async" src={r.th} alt="" /> : r.hasCc ? <span className="lb-cc" data-no-i18n="">{r.cc}</span> : null}</span>
+                  <span className={'lb-th' + (r.hasTh ? ' ph' : '')}>{r.hasTh ? <img loading="lazy" decoding="async" src={r.th} alt="" /> : r.hasCc ? <span className="lb-cc" data-no-i18n="">{r.cc}</span> : null}</span>
                   <span className="lb-item" data-i18n-part={r.hasCc ? undefined : ''}>
                     <span className="lb-type">{r.text}</span>
                   </span>

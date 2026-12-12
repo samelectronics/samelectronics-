@@ -149,6 +149,10 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 
 ### H.5 Live Board (CC 13)
 | H.5.1a | "no more green circle" CC13 | Eyebrow dot removed | OK (obs) |
+| H.5.1b (new, obs) | CC12 universal circuit rule ("smooth yellow, like an energy light with shine") + U.1a–f | Live Board side circuits | OK (obs 1440, 6 frames × 500 ms: yellow comet heads with soft halo on several traces at staggered times; pads light on arrival; no white or orange light) — site-wide U.1 still checked per section |
+| H.5.1c (new, obs) | "feel real" (handoff: realistic, not cheap) | Live feed timestamps | **Done** (obs: each row keeps the second it landed; before, every new row re-timed the rows below it and the board ended with six rows at the same minute) |
+| H.5.1d (new, obs) | "I don't see details in the presentation of products" CC12 | Part thumbnails in rows | **Done** (obs: 34 px studio tile, part cropped to fill it; before, a dark part on a dark 34 px box was unreadable) |
+| H.5.1e (new, obs) | catalogue accuracy | "S24 ULTRA Screen" casing comes from sample product titles | Open · real SKU list |
 
 ### H.6 Bench test (CC 13–14)
 | H.6.1a (B30) | "rig real from the top… shadow" CC13 | Top shading | Open |
