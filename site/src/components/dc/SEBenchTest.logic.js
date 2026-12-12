@@ -72,7 +72,7 @@ class Component extends DCLogic {
     // display: a scan light sweeps down; the pixel grid fills behind it
     const dk = seg(p, 0.12, 0.26);
     this.set('scan', { transform: 'translateY(' + (dk * 100).toFixed(2) + '%)', opacity: dk > 0 && dk < 1 ? '1' : '0' });
-    this.set('pix', { clipPath: 'inset(0 0 ' + ((1 - dk) * 100).toFixed(2) + '% 0)' });
+    this.set('pix', { clipPath: 'inset(0 0 ' + ((1 - dk) * 100).toFixed(2) + '% 0)', opacity: (1 - seg(p, 0.27, 0.31)).toFixed(3) }); // H.6.1b: the test grid clears once the display check passes (it used to stay over the ending ad)
     this.set('dbar', { transform: 'scaleX(' + dk.toFixed(3) + ')' });
     // touch: the probe taps the points one by one (its fine stylus never covers the screen content); a trace draws
     const tk = seg(p, 0.3, 0.42), tn = TAPS.length, fi = tk * tn, ti = Math.min(tn - 1, Math.floor(fi)), tf = fi - ti;
@@ -83,7 +83,7 @@ class Component extends DCLogic {
     this.set('carriage', { left: (14 + hx * 0.72).toFixed(2) + '%' });
     TAPS.forEach((_, i) => this.q('tap' + i)?.classList.toggle('on', p >= 0.3 && (i < ti || (i === ti && tf > 0.6) || tk >= 1)));
     TAPS.forEach((_, i) => this.q('tap' + i)?.classList.toggle('live', p >= 0.28 && p < 0.46)); // owner (15 Nov): the targets only show during the touch test
-    this.set('trace', { strokeDashoffset: (1 - cl((ti + (tf > 0.6 ? 1 : 0)) / tn) * (tk > 0 ? 1 : 0)).toFixed(3) });
+    this.set('trace', { strokeDashoffset: (1 - cl((ti + (tf > 0.6 ? 1 : 0)) / tn) * (tk > 0 ? 1 : 0)).toFixed(3), opacity: (1 - seg(p, 0.44, 0.48)).toFixed(3) }); // the touch line clears after the touch check
     this.set('tline', { strokeDashoffset: (1 - tk).toFixed(3) });
     // True Tone: warm → cool, the needle settles
     const wk = seg(p, 0.46, 0.58), nk = seg(p, 0.47, 0.6), needle = -60 + 120 * eo(nk) + (nk > 0 && nk < 1 ? Math.sin(nk * 18) * 6 * (1 - nk) : 0);

@@ -23,7 +23,7 @@ export default function RigAd() {
     const done = () => { const st = el.closest('.bt-phone')?.parentElement?.querySelector('.bt-sticker') as HTMLElement | null; return !!st && parseFloat(getComputedStyle(st).opacity) > 0.5; };
     const loop = (n: number) => {
       raf = requestAnimationFrame(loop); if (!vis || document.hidden || !W) return;
-      const pp = (window as unknown as { __seRigP?: number }).__seRigP, fin = done(), want = fin || pp == null || pp < 0.04, now = n / 1000; strong = fin;
+      const pp = (window as unknown as { __seRigP?: number }).__seRigP, fin = done(), want = fin || pp == null || pp < 0.115 /* H.6.1b: the rig arrives at p 0.1 with the phone clamped: the ad plays there until the visitor scrolls */, now = n / 1000; strong = fin;
       if (want && (mode === 'off' || mode === 'glitch')) { mode = 'boot'; mt = now; }
       if (!want && (mode === 'on' || mode === 'boot')) { mode = 'glitch'; mt = now; }
       const k = now - mt; x.setTransform(1, 0, 0, 1, 0, 0);

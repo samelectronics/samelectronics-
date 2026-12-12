@@ -155,11 +155,11 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.5.1e (new, obs) | catalogue accuracy | "S24 ULTRA Screen" casing comes from sample product titles | Open · real SKU list |
 
 ### H.6 Bench test (CC 13–14)
-| H.6.1a (B30) | "rig real from the top… shadow" CC13 | Top shading | Open |
-| H.6.1b | "where is the ad play… before you scroll… glitches… shuts off… ad plays stronger" CC13 | Intro ad → test → outro ad | Open |
+| H.6.1a (B30) | "rig real from the top… shadow" CC13 | Top shading | **Done** (obs zoom: lit 5 px top face + machined highlight + top-lit gradient; deeper base + contact shadow on the wall) |
+| H.6.1b | "where is the ad play… before you scroll… glitches… shuts off… ad plays stronger" CC13 | Intro ad → test → outro ad | **Done** (obs, timed frames: ad plays on arrival — grade, brands, 15-brand grid — then on the first scroll it glitches off for the test; after the warranty sticker the phone boots (logo + loading bar) and the ad returns faster with a sweeping sheen. Root cause: the ad only ran below p 0.04 while the rig arrives at p 0.1, so the screen was black; the touch trace and test grid also stayed over the ending ad) |
 | H.6.1c (B32) | "slow down the scroll" CC13 | Section length | OK (B32) |
 | H.6.1d (B33) | "receipt prints as user scrolls… branding… all receipts" CC13-14 | Scroll-printed receipt | OK (obs) |
-| H.6.1e | "graphite not black text" CC13 | Text colour | Open |
+| H.6.1e | "graphite not black text" CC13 | Text colour | OK (computed: every text node in #quality is #26282B / #3D3E3F graphite, white or brand; no black) |
 
 ### H.7 Deals & arrivals (CC 14)
 | H.7.1a (B34) | "shine… no sequence" CC14 | Ordered sweep | Open |

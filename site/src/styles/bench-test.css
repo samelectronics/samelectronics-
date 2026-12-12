@@ -423,6 +423,11 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
    like an oscilloscope: thin lines, small type, no big rounded blocks. */
 html body .bt-rig { background: radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 45%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), linear-gradient(180deg, #3A3D42, #2A2C30 55%, #232528) !important; border-radius: 18px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.06), 0 1px 0 #4A4D52, 0 3px 0 #1C1D20, 0 30px 50px -16px rgba(0,0,0,.55) !important; }
 html body .bt-rig::before, html body .bt-rig::after { opacity: .25 !important; }
+/* H.6.1a (owner CC13: "real from the bottom… from the top it doesn't at all, no proper shadow or details"): the rig now has a
+   top face catching the studio light (a lighter 5 px lip with a bright machined edge), a top-lit front gradient, a deeper
+   base and a contact shadow on the wall, so it reads as a solid instrument from every edge */
+html body .bt-rig { background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,0) 16%), radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 45%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), linear-gradient(180deg, #3A3D42, #2A2C30 55%, #232528) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.06), 0 -5px 0 -1px #50535A, 0 -6px 0 -1px rgba(255,255,255,.34), 0 -7px 6px -3px rgba(60,42,0,.22), 0 1px 0 #4A4D52, 0 3px 0 #1C1D20, 0 6px 0 #141517, 0 9px 10px -4px rgba(40,28,0,.5), 0 34px 60px -18px rgba(0,0,0,.5) !important; }
 html body .bt-bay { border-radius: 10px !important; background: #17181A !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 4px 14px rgba(0,0,0,.6) !important; }
 html body .bt-pix { background:
   linear-gradient(90deg, transparent calc(50% - .5px), rgba(255,255,255,.35) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
