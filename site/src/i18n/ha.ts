@@ -4202,5 +4202,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "misali ingancin asali, da firam",
   "Ask for": "Nemi",
   "Ask for the missing parts": "Nemi kayan da babu",
+  "Every named part": "Kowane kayan gyara da sunansa",
+  "Shop displays": "Sayi allon waya",
+  "Shop power parts": "Sayi kayan wuta",
+  "Shop housings": "Sayi murfi",
+  "Ask for a part": "Nemi kayan gyara",
+  "named parts": "kayan gyara masu suna",
+  "families": "rukunoni",
+  "We source it for you": "Za mu nemo maka",
+  "Accessories": "Kayan haɗi",
 };
 export default DICT;

@@ -4202,5 +4202,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "fún àpẹẹrẹ dídára àtilẹ̀wá, pẹ̀lú férémù",
   "Ask for": "Beere",
   "Ask for the missing parts": "Beere àwọn apá tí ó sọnù",
+  "Every named part": "Gbogbo ẹ̀yà pẹ̀lú orúkọ rẹ̀",
+  "Shop displays": "Ra àwọn ojú-ìbòjú",
+  "Shop power parts": "Ra ẹ̀yà agbára",
+  "Shop housings": "Ra àwọn ìbòrí",
+  "Ask for a part": "Béèrè ẹ̀yà kan",
+  "named parts": "ẹ̀yà tó ní orúkọ",
+  "families": "ẹbí",
+  "We source it for you": "A ó wá a fún ọ",
+  "Accessories": "Àwọn ẹ̀yà àfikún",
 };
 export default DICT;

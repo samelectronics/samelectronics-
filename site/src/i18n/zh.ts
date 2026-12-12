@@ -4204,5 +4204,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "例如 原厂品质，带边框",
   "Ask for": "询问",
   "Ask for the missing parts": "询问缺货配件",
+  "Every named part": "每个配件，按名称",
+  "Shop displays": "选购屏幕",
+  "Shop power parts": "选购电源配件",
+  "Shop housings": "选购外壳",
+  "Ask for a part": "询问配件",
+  "named parts": "种配件",
+  "families": "个类别",
+  "We source it for you": "我们为您采购",
+  "Accessories": "配件",
 };
 export default DICT;

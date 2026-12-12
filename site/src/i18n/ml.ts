@@ -4204,5 +4204,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "ഉദാ. ഒറിജിനൽ ക്വാളിറ്റി, ഫ്രെയിമോടെ",
   "Ask for": "ആവശ്യപ്പെടുക",
   "Ask for the missing parts": "ലഭ്യമല്ലാത്ത ഭാഗങ്ങൾ ആവശ്യപ്പെടുക",
+  "Every named part": "ഓരോ പാർട്ടും പേരോടെ",
+  "Shop displays": "ഡിസ്‌പ്ലേകൾ വാങ്ങുക",
+  "Shop power parts": "പവർ പാർട്ടുകൾ വാങ്ങുക",
+  "Shop housings": "ഹൗസിങ്ങുകൾ വാങ്ങുക",
+  "Ask for a part": "ഒരു പാർട്ട് ചോദിക്കുക",
+  "named parts": "പേരുള്ള പാർട്ടുകൾ",
+  "families": "കുടുംബങ്ങൾ",
+  "We source it for you": "ഞങ്ങൾ നിങ്ങൾക്കായി എത്തിക്കും",
+  "Accessories": "ആക്സസറികൾ",
 };
 export default DICT;

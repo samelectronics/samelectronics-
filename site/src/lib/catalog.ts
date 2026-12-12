@@ -68,6 +68,14 @@ export function rawProducts(): Raw[] {
   const { over, added } = overrides();
   return [...d.products, ...added].map((p) => (over[p.id] ? { ...p, ...over[p.id] } : p));
 }
+const SCREEN_MAKERS = new Set(['service-pack', 'gx', 'yk', 'zy', 'repaied']);
+const OTHER_MAKERS = new Set(['anther', 'other', '']);
+/** Owner (CC 46): "apple only has original, GX and incell" — screens for Apple are Original, GX (AAA by GX) or Incell.
+ *  Every product is still sample data (`sample: true`); this keeps the shop truthful until the real list is imported. */
+function appleScreenOk(p: Raw, M: Map<string, { brand_id: string }>) {
+  if (p.category !== 'SCR' || M.get(p.model_id)?.brand_id !== 'apple') return true;
+  return p.grade === 'OR' || p.grade === 'IN' || p.manufacturer === 'gx';
+}
 export function products(): Product[] {
   const d = data(); if (!d) return [];
   if (cache && cache.d === d && cache.v === ver) return cache.list;
@@ -75,14 +83,16 @@ export function products(): Product[] {
   const Q = new Map(d.qualities.map((q) => [q.id, q.name])), MK = new Map(d.manufacturers.map((q) => [q.id, q.name]));
   const now = Date.now(), DL = new Map(d.deals.filter((x) => x.ends > now - 864e5 * 30).map((x) => [x.product_id, x]));
   const S = shots();
-  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title)).map((p, i) => { // R9: Daftra's cancelled items never show
+  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M)).map((p, i) => { // R9: Daftra's cancelled items never show
     const m = M.get(p.model_id), b = m ? B.get(m.brand_id) : undefined, brand = b ? b.id : 'other', dl = DL.get(p.id);
     const pose = S ? S.forCat(p.category, brand, p.manufacturer) : p.shot;
     // sample offers on ~1 in 9 parts (besides the deals in the data), ending at the end of the week, until the team sets real ones
     const r = hash(p.id), rd = hash(p.id + 'deal'), wk = (() => { const t = new Date(); t.setHours(23, 59, 59, 0); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return t.getTime(); })();
     const deal = dl ? dl.discount : rd < 0.11 ? 5 + Math.round(rd * 180) : 0;
     // owner (CC 47): Service Pack and GX are screen labels; no other part wears them (the carton already follows this)
-    const hideMk = p.category !== 'SCR' && (p.manufacturer === 'service-pack' || p.manufacturer === 'gx');
+    // Opus pass (S.13e, S.5i): screen factories (YK, ZY, refurbished OLED) are screen labels too, and an unknown maker
+    // ("Other") is never shown, so a part never reads "Other · Other". Batteries/backs keep a real origin (Taiwan, OEM).
+    const hideMk = (p.category !== 'SCR' && SCREEN_MAKERS.has(p.manufacturer)) || OTHER_MAKERS.has(p.manufacturer);
     const out: Product = {
       ...p, manufacturer: hideMk ? '' : p.manufacturer, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
       catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: hideMk ? '' : MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer, rawMaker: p.manufacturer,

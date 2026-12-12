@@ -8,7 +8,8 @@ import { T } from '@/components/site/ui';
 
 const LOGOS = ['apple', 'samsung', 'xiaomi', 'huawei', 'honor', 'oppo', 'vivo', 'realme', 'oneplus', 'google', 'tecno', 'infinix', 'nokia', 'redmi', 'poco'];
 // Grades keep the Shop's own tag colours; the roller shows the full grade names one after another.
-const GRADES: [string, string, string][] = [['Original', '#F7C032', '#26282B'], ['Compatible', '#F97316', '#fff'], ['Standard', '#C2410C', '#fff'], ['AAA', '#6366F1', '#fff'], ['AA', '#0EA5E9', '#fff'], ['OLED Soft', '#22C55E', '#fff'], ['OLED Big', '#15803D', '#fff'], ['OLED Small', '#84CC16', '#26282B'], ['Incell', '#3B82F6', '#fff'], ['Other', '#64748B', '#fff']];
+// H.1.9a / U.4: the same tag colours as the Shop (src/styles/tags5.css .q-XX: light stop, colour, ink), never a second palette
+const GRADES: [string, string, string, string][] = [['Original', '#FFCB3D', '#E8A200', '#26282B'], ['Compatible', '#FB923C', '#EA6A0C', '#fff'], ['Standard', '#E0742B', '#B84A0A', '#fff'], ['AAA', '#8B85F5', '#4F46E5', '#fff'], ['AA', '#38BDF8', '#0284C7', '#fff'], ['OLED Soft', '#4ADE80', '#16A34A', '#fff'], ['OLED Big', '#34B36B', '#0F7A3D', '#fff'], ['OLED Small', '#8BD13A', '#4D9A12', '#fff'], ['Incell', '#60A5FA', '#2563EB', '#fff'], ['Other', '#64748B', '#475569', '#fff']];
 // Final Home pass (owner): the makers slide stays until EVERY logo has had its turn, then the next topic follows. One clock (160 ms ticks):
 // stock 22 ticks, makers 3 ticks per logo, models 20, grades 22.
 const TICK = 160, PER_LOGO = 3, PER_GRADE = 3, SCHED = [22, LOGOS.length * PER_LOGO + 3, 20, GRADES.length * PER_GRADE + 2], CYCLE = SCHED.reduce((a, b) => a + b, 0);
@@ -36,9 +37,9 @@ export default function ShopTicker({ total }: { total: number }) {
   return (
     <span ref={root} className="se-hb-info hb-tk" aria-label={total.toLocaleString('en-US') + ' ' + t('parts in stock')}>
       <span className={'tk-s' + (i === 0 ? ' on' : '')}><i className="hero-stock-light" aria-hidden="true" /><b className="tk-live" key={live}>{shown.toLocaleString('en-US')}</b> {t('parts in stock')}</span>
-      <span className={'tk-s tk-mk' + (i === 1 ? ' on' : '')} aria-hidden="true"><b>{n.brands}</b> {t('makers')}<span className="tk-logo1"><img key={m} src={'/assets/brands/' + LOGOS[m] + '.svg'} alt="" /></span></span>
+      <span className={'tk-s tk-mk' + (i === 1 ? ' on' : '')} aria-hidden="true"><b>{n.brands}</b> {t('brands')}{/* H.1.9a: these are phone brands; makers (Service Pack, GX…) are a different thing in the Shop */}<span className="tk-logo1"><img key={m} src={'/assets/brands/' + LOGOS[m] + '.svg'} alt="" /></span></span>
       <span className={'tk-s' + (i === 2 ? ' on' : '')} aria-hidden="true"><b>{cnt}+</b> {t('phone models')}</span>
-      <span className={'tk-s tk-gd' + (i === 3 ? ' on' : '')} aria-hidden="true"><b>{GRADES.length}</b> {t('grades')}<span className="tk-gname" key={g} style={{ background: gr[1], color: gr[2] }}>{t(gr[0])}</span></span>
+      <span className={'tk-s tk-gd' + (i === 3 ? ' on' : '')} aria-hidden="true"><b>{GRADES.length}</b> {t('grades')}<span className="tk-gname" key={g} style={{ background: 'linear-gradient(135deg, ' + gr[1] + ', ' + gr[2] + ' 60%)', color: gr[3] }}>{t(gr[0])}</span></span>
     </span>
   );
 }

@@ -1,0 +1,302 @@
+# Home + Shop working register (Opus pass, started 11 Dec 2026)
+
+Branch `mazen/gracious-dijkstra-pf71o1`, base `d26d6d2` (remote tip, includes `788cdf8`). Nothing pushed.
+
+Sources: **CC** = *Step by Step – Complete Comments (3)(1).pdf*, viewer pages 1–53 (Home pp 1–25, Shop pp 26–53, stop at `END OF SHOP!!!`). **UC** = *Updated Comments in reference to Complete Comments (1).pdf*, all 23 pages. Black = original request, red = later verdict (applied to the request it answers; the rest of the paragraph still counts).
+Old IDs kept: `B#` = Home rows and `A#` = Shop rows of `docs/VERIFICATION_REGISTER.md`; `P#` = preamble rows of `docs/COMMENT_REGISTER.md`. Not available in the repo or uploads: the 214-item register, Shop v2/v3, `Models-needing-photos.md`, the Home Hero iPad PDF (asked for in chat).
+
+Status words: **OK** seen meeting the words · **Fix** built but looks/behaves wrong · **Missing** not built · **Redesign** execution falls short, new design proposed · **Open** not yet observed · **Owner** needs an owner decision/asset · **Done** changed in this pass with evidence. Evidence kinds: *obs* (browser, scripted), *code* (source read), *emu* (device emulation), *phys* (real device — none so far).
+
+Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, returning visitor (language + consent stored), real wheel input, 1 screenshot per ~900 px (`scratchpad/shots/home`, `shots/shop`).
+
+---
+
+## U. Shared rules (apply on Home and Shop)
+
+| ID | Owner words (source) | Requirement / sub-items | Where | Check | Status · evidence |
+|---|---|---|---|---|---|
+| U.1a (P5,B53) | "every circuit work at same time almost… not one grey and one yellow" CC2 red; "ALL CIRCUITS TO BE WORKING… NOT JUST 2 AT A TIME" UC6 red | Every circuit carries current; staggered, some frequent, some rare | all circuit SVGs | count active pulses over 10 s per section | Open |
+| U.1b | "more natural glow… not LED strap… not multiple laser lights" CC2 red | One continuous soft glow per pulse, no segmented streaks | CircuitField, StoryCircuits | frame zoom | Open |
+| U.1c | "circles at end… shine when the current reach them… now weird faded wave frozen" UC6 red | Pad flashes when current arrives; no frozen halo | pads | frame sequence | Open |
+| U.1d | "currents… not too bold and bigger than the circuit" UC6 red | Pulse width ≤ trace width + soft halo | pulses | zoom measure | Open |
+| U.1e | "circuits just appear… extending from corner like real circuits" UC5 | Entry: traces draw on from their origin | all | entry frames | Open |
+| U.1f | "yellow circuits can't have a white light" CC12; "no orange" UC6 | Yellow-only energy on yellow traces; graphite shine on graphite traces | all | colour sample | Open |
+| U.2a (B53) | "bar progress bar… bland colour… electricity" CC12 | Nav progress line glows like energy | NavR2 | obs | OK (obs: glowing line + pad) |
+| U.3a (P18) | "green circle shine… cheap… spread of light" CC5; "glow… waves… smooth" UC4 | Status dots: spotless glow with slow waves, no outline | nav hours chip | 4× zoom | Open |
+| U.3b | "SAMSOOM'S GREEN CIRCLE IS NOT MATCHING… 2D" UC4 red | Samsoom launcher online dot uses same wave glow | launcher | zoom | Open |
+| U.3c | "hours time box… not even centered" CC5 | Hours chip text centred | nav | measure | OK (obs) |
+| U.4a | "all buttons to right top must be white" CC1 red | Top-right icons white at rest | nav | obs | OK (obs) |
+| U.4b | "notification… red… yellow for cart" CC1 red | Bell badge red, cart badge yellow | nav | obs | OK (obs red badge) |
+| U.4c | "ugly black outline to the notification count… number circle so big" UC8; "made it smaller… can be better sized" UC8 red | Badge: no dark outline, balanced size | nav | 4× zoom | Open |
+| U.4d | "none of the buttons are same size" UC4, UC8 | Equal hit size/weight for nav icons | nav | measure | Open |
+| U.4e | "buttons in middle… plain yellow not the cool glow" UC8 | Find My Part/Shop/Repair links share the glow hover | nav | hover obs | Open |
+| U.5a (B?) | "language icon… calligraphy… letters on half a SPHERE" UC8; earlier "smart globe" CC1 red | Language icon: globe with many scripts wrapped on a hemisphere; premium | nav, footer | zoom | Redesign (obs: plain outline globe) |
+| U.6a | "phones/tablet bar… logo huge… make bar longer, components smaller… gap at top for the island" UC5; "NOT CONFIRMED… WEIRD AND UGLY" UC5 red | Compact mobile/tablet bar, safe-area gap | nav ≤1024 | emu 390/820 | Open |
+| U.7a (P7,A50) | "contact pop ups… preview of system message and a place to write" CC2 | Sheet: preview + note box | ContactSheet | obs | Open |
+| U.7b | "QR… huge… doesn't scan… only WhatsApp shows a QR" CC2 | Scannable QR on every channel tab | ContactSheet | decode QR | Open |
+| U.7c | "green… much darker… real brand… logo and title white, header right green" CC2 red; "green isn't that dark" UC1 | WhatsApp #25D366 / WeChat #07C160 headers, white logo+title | ContactSheet | colour sample | Open |
+| U.7d | "boxes at different levels… message & copy number same level, QR & system message same level" UC1 | Balanced 2×2 grid, same style on every channel | ContactSheet | layout | Open |
+| U.7e | "text under title keep it simple" UC1 | One short line under title | ContactSheet | copy | Open |
+| U.7f | "remove that ugly option of the yahoo gmail outlook" UC1 (overrides CC44 idea) | One E-mail action, provider logos inside, plus Other (handoff wording) | email tab | obs | Open · Owner note: UC1 says remove the provider row; handoff asks "one Email action with provider logos and Other" — I will put logos inside the single Email action's picker, not as a separate row |
+| U.7g | "website and email… same style… no difference" UC1 | Email + Website tabs identical layout | ContactSheet | obs | Open |
+| U.7h | "scroll bar for the system message… bulky… only appear when scrolling" CC2-3 red | Thin brand scrollbar, auto-hide | ContactSheet | obs | Open |
+| U.7i | "website chat icon… 3 different designs… unique and strong" CC2 | One custom website-chat icon everywhere | icons | grep + obs | Open |
+| U.7j | "selected app receives exact subject and edited message incl. line breaks" handoff 4.6 | mailto/wa/wechat payload = preview text | all send flows | URL decode test | Open |
+| U.8a (P11) | "sounds so slow to respond" CC3 | Sound < 30 ms after press | sound lib | timing probe | Open |
+| U.8b | "din din sound… x should always be different from the click" UC1; "repeats the same sound twice" CC5 red | One sound per action; distinct close; no double on open/close/switch | sheets | event log | Open |
+| U.8c | "unique sounds for heart, report… matching current" UC1 | Heart and Report own cues | product actions | code | Open |
+| U.9a (P10,B57) | "info button… Samsoom… read more… safe side" CC2; "STILL CHEAP… title barely taking space… button below cheap" UC9 red | Info card redesign: full use of space, strong title, proper Read more | InfoTip | obs + flip test near edges | Redesign |
+| U.9b | "i infos same size as the text" CC11 | (i) scales with adjacent text | InfoTip | measure | Open |
+| U.10a (P16) | "Samsoom… every circle sized differently… bulb into frame… tiny" CC4 red; "STILL AN ISSUE SAMSOOM IS DISTANT" UC4 red | One framing rule: centred, top/bottom clear, large | all Samsoom circles | measure every frame | Open |
+| U.10b | "ALWAYS MOVING… ACTIVE NOT PASSIVE" CC24 | Idle float in every circle | all | obs | Open |
+| U.10c | "hate that emote… hand behind his back… mouth 3 dots" UC3 | Remove that emote | samsoom emotes | code | Open |
+| U.10d | "cuter tiny baby hands" UC3 red | Smaller rounder hands | Samsoom art | obs | Open |
+| U.10e | "reducing the black outline just a tiny bit… same for green" CC41 | Slightly thinner outlines | Samsoom art | compare | Open |
+| U.10f | "same limited emotes every time" CC41 | Wider emote rotation | samsoom | code | Open |
+| U.11a | "rule for all pop ups (screenshot, wifi, no wifi, slow, vpn)… frame not altered… small circle bottom-right with moving icon… same sizing… read more same boldness" CC9 red | Shared notice template | NetNotice etc | obs each | Open |
+| U.11b | "timer under each pop up… part of the pop up" CC24 red | Timer is a yellow energy strip attached to the card | notices | obs | Open |
+| U.11c | "wifi icon… inside the frame of Samsoom cut" CC24 | Badge never clipped | notices | obs | Open |
+| U.11d (A1) | "slow wifi… no warning" CC24 | Slow-connection notice fires | NetNotice | emulate slow | Open |
+| U.12a | "click bounce too fun" CC3 → "great job" red | Keep current press effect | buttons | — | OK (owner) |
+| U.13a | "rich depth… mouse glow… some pages don't work" CC3 | Soft yellow cursor glow on Home sections | MouseGlow | obs | Open |
+| U.13b (A30) | "remove the mouse glow… serious place" CC39, CC36 | No cursor glow anywhere in Shop/product/filters | MouseGlow | obs | Open |
+| U.13c (B26) | "mouse glow… smoothly continue or fade before being cut" CC12, CC17 | Glow fades at section seams | MouseGlow | obs | Open |
+| U.14a | "small titles before the big titles… same font size" CC20 | One eyebrow size site-wide | all | computed style | Open (prior: 12 px audit) |
+| U.14b | "no more green circle (title placer)" CC13 | No dot on eyebrows | eyebrows | obs | Fix (obs: Live Board "LIVE" dot belongs to board panel, eyebrow ok — recheck) |
+| U.14c | "graphite not BLACK" CC13, CC14, CC15 | No #000-ish text/panels | all | colour sample | Fix (obs: families cards and Repair stage read near-black) |
+| U.14d | "no buttons graphite with grey text" UC23 | Yellow/graphite text or graphite/yellow text only | all buttons | scan | Open |
+| U.15a | "entry animations… page just blank" CC18 | Content visible when scrolled to, even fast | all | fast-scroll test | **Fix** (obs: Wholesale area blank graphite at y≈15.5k after 900 ms; Repair stage empty) |
+| U.16a | "scrollbars… one colour… not Windows default" CC37; "sharp edges" UC19 | One rounded brand scrollbar, all scroll areas | global CSS | obs | Open |
+| U.17a | "cookies pop up… sizing" UC4 → DONE red | Keep | cookie bar | — | OK (owner) |
+| U.18a | "3 errors… in vercel… STILL SHOWING" CC4 red, UC3 red | Clean Vercel build log (npm cache-dir warn, tesseract install-scripts) | build | build log | Open |
+| U.19a | "speed… engineer how the website loads… remove duplicates… reduce sizes" CC3 red; "freezing… heavy… look at google" UC2 | See P.1–P.7 | perf | trace | Open |
+| U.20a | "location button → branches?" CC9 red (question) | Answer: proposal | nav | — | Owner question |
+
+## H. Home (page order)
+
+### H.1 Hero, first visit, iPad film
+| ID | Owner words (source) | Sub-items | Status · evidence |
+|---|---|---|---|
+| H.1.1a (B1,P2) | "remove al murrar deira… keep est" CC1 | Eyebrow without Al Murar | OK (obs "SINCE 2003 WHOLESALE & RETAIL · SHIPPED WORLDWIDE") |
+| H.1.1b | "keep that new dash… looks a bit weird" CC1 red | Remove/replace the dash | OK (code: dash removed in Hero.tsx; obs 1440 none) — iPad/phone check in final sweep |
+| H.1.2a (B2) | "preserve the bubble… looks cheap and 2D" UC2 | Bubble richer, still a bubble | OK — UC2 red: "DONE" |
+| H.1.2b | "sharp shape that smoothly turns into the bubble" UC2 red | Morph animation | OK — UC2 red: "DONE" |
+| H.1.2d | "would be nice if we replace samsoom's hands with cuter tiny baby hands" UC2 red | Language-picker Samsoom with tiny baby hands | Open · needs new Samsoom art (asset) |
+| H.1.2c (B3) | "spams them quickly… freezing" UC2 | Even cadence, no burst | Done earlier (B3 evidence) — recheck |
+| H.1.3a (B4) | "search… max 3-4 then scroll" UC7 → DONE | Keep | OK (owner) — recheck no overlap with cookie bar |
+| H.1.3b (B5,P6) | "home search = shop search… iphone 14 screen" CC2 | Same engine/results | OK (code review: HeroSearch and ShopSearch both call catalog.suggest) — runtime check in final sweep |
+| H.1.4a (B6) | "THE AD NEEDS FULL REDESIGN" CC5-6 | iPad film rebuilt | Partly (prior rebuild) |
+| H.1.4b (B11) | "light ray diagonally… shine… all at same time" CC5 | No competing diagonal flashes | **Done** (code + emulation frames: one circuit light at a time, handed trace to trace; shock rings removed) |
+| H.1.4c (B52) | "TURTLE SPEED and effects RABBIT SPEED" CC5 | Fast cuts, controlled effects | Open |
+| H.1.4d | "bold text behind, tinted/different colours in words, strong filling, moving stuff" CC5 | Kinetic type system | Open |
+| H.1.4e (B8) | "show the shop… features… dives in details" CC5; handoff: Compare, wholesale pricing, Customize, Add a device, Ask Samsoom | Real shop features in use | OK (emulation: Search, Compare + cart, Trade prices, Customize, Add a device, Ask Samsoom scenes all present) |
+| H.1.4f (B7) | "keep playing until language is picked… first time start with logo then show; returning play immediately" CC5 | Boot order rule | OK (obs first visit 1440: film holds on the logo while the language picker is open) |
+| H.1.4g | "shop playing… not resized… crashed into edges… tinted space below for captions horrible… font" CC5-6 | Shop footage fits safe margins; native captions | Open |
+| H.1.4h (B10) | "mouse like Google's iconic one not fat circle" CC6 | Arrow cursor | OK earlier (B10) — recheck |
+| H.1.4i | "background… a bit cheap… circles look cheap like bubbles… take idea from the page before the footer" CC6-7 red | Finale-style circuit background, faded small bokeh | **Done** (emulation 376×532: outline rings replaced by soft drifting specks; brand/slogan/count shock rings removed) |
+| H.1.4j | "brand reveals… follow a similar effect… special touch of the brand colour" CC7 red | One reveal pattern, brand-colour accent | OK (emulation: one reveal for all 15, brand-colour bloom + hairline) |
+| H.1.4k | "boom pam silenced… quality warranty price" CC7 red | Hard-hitting QWP beats | Open |
+| H.1.4l | "website part… sometimes blank graphite box… cut… not aligned… a bit empty" CC7 red | Footage always loaded, framed, fuller | Partly (emulation: Customize + Add-a-device now have real poster frames and a last-good-frame fallback, the empty graphite box is gone; 'fuller' framing in portrait still open) |
+| H.1.4m | "grades show… not all grades" CC7 red | All 10 grades | OK (emulation: all 10 tags shown, 2 columns, inside the frame) |
+| H.1.4n | "every maker… subheading irrelevant… design not professional" CC7 red | Makers scene redesign | **Done** (emulation: one centred column of all 7 maker tags, whole, inside safe margins; no drifting lanes, no subheading; light walks down) |
+| H.1.4o | "ask samsoom… weird scary samsoom… slide improved" CC7 red | Correct Samsoom art + chat in use | Open |
+| H.1.4p | "ending messages… not powerful" CC7 red | Stronger closers | Open |
+| H.1.4q | "screen shatter shows a weird square" CC7 red | Clean shatter | **Done** (emulation frames 81.8–84.4 s: cracks from one impact, irregular shards fall away under gravity; no split band/box) |
+| H.1.4r | "logo reveal weak… much stronger" CC7 red | Strong logo reveal | Partly (glitch slices through the lockup removed; stronger reveal design still open) |
+| H.1.4s | handoff 4.2: brand colours, camera island, safe margins, all brands same scale with time, native-script typography | Film spec | Partly: brands now one optical size (emulation). Rest Owner: iPad PDF not attached |
+| H.1.5a (B12) | "phone ads… improvements… what we advertise" CC8 | Review reel content | Open |
+| H.1.5b (B13) | "shadow… straight line… 25% cartoon dark grey" CC8; "still an issue" red | Fix reel product shadow | **Done (rendering)** — cause: pose renderer used PCFSoftShadowMap, which ignores radius → hard flat grey slab. Now VSM, radius 36, floor 20%. Before/after checked on part-frm + part-cam; all 477 pose images re-rendering |
+| H.1.6a (B15) | "notification yellow/grey… rules… should we use different colours?" CC8 red | Rule proposal | Owner question (proposal pending) |
+| H.1.7a (B14) | ticker "moving live news" UC5/8/9 | Keep | OK (B14) |
+| H.1.8a | handoff: loader ring completes, "All set", smooth hand-off; P.2 | Boot | OK (obs: ring → "Inspecting every part…" → "Waking Samsoom up…" → "All set" → page at 3.8 s unthrottled) — throttled timing in P.2 |
+| H.1.9a | Shop button distinct brands/grades/makers transitions (handoff) | "Open the shop" roller | **Done** (code: roller said "15 makers" over phone-brand logos → now "15 brands"; grade chips now use the Shop's own tag colours/gradient) — visual check after rebuild |
+
+### H.2 Teardown (CC 9–12, UC 9)
+| ID | Owner words | Sub-items | Status |
+|---|---|---|---|
+| H.2.1a (B16) | "vacuum… drum… repeating" CC9; "waves hitting the beach… bell… whale" UC9; "NO DISTANT SUSPENSE BACKGROUND MUSIC ANYMORE?" UC9 red | Dramatic entry cue once; distant adventurous ambient bed after phone opens; no repeating hits | Open (cannot hear here; code review) |
+| H.2.1b | "why does it stop when u leave website" UC9 | (praised as great) keep stop-on-leave | OK |
+| H.2.2a (B17) | "title weird in other languages… not centred… y cut" CC9 | All 24 languages centred, no descender clip | Open |
+| H.2.3a (B18) | "screenshot… final call already… should freeze" CC10 | Pause on blur/screenshot | OK (B18) |
+| H.2.4a (B19) | "start with the first highlight… not blank" CC10 | Step 01 filled immediately | OK (obs: Screen panel filled) |
+| H.2.4b | "any improvements… creativity?" CC10 | Proposal | Owner question |
+| H.2.5a (B20) | "dust… realive… circles… different fade spots moving" CC10; "dust too shiny" UC9 | Living soft dust, not shiny | Open |
+| H.2.5b | "yellowish circles appearing before the transition… dust turn into them at final call" UC9 | Bokeh only at final call | Fix (obs: large bokeh visible from the intro frame) |
+| H.2.6a (B21) | "sliding sound and a beep… real moving air" CC11 | Physical sounds | Open |
+| H.2.7a (B22) | "background… depth, light… quality" CC11 | Studio realism | Open |
+| H.2.8a (B24) | "teardown ad independent… don't slow… all qualities & manufacturers… fast boom pam" CC11 | Grade + maker coverage per step | Fix (obs: step 04 "Logic board" still sold; must follow 6 families) |
+| H.2.9a (B25) | "phone closes… quality… no kicking me down… scroll gently" CC12 | Smooth close/exit | Open |
+| H.2.9b | "blurred moving yellow circles not like the shop header… barely moving" CC12 | Same living bokeh as Shop header | Open |
+| H.2.10a (B23) | "phone going up… lags… jumping up and down" UC9 | No vertical jitter | Open |
+| H.2.11a (P.6) | handoff: Teardown returns scroll control promptly | Scroll hold | **Fix** (obs: 900 px of wheel = 1,485–1,980 px jumps) |
+
+### H.3 Teardown → What We Offer (CC 12)
+| H.3.1a (B26) | "smooth fade… mouse glow cut in an ugly way" CC12 | Glow fades | Open |
+| H.3.1b | handoff: no seam, no oversized spacer | Transition | Open (obs: tall empty pre-roll frame above teardown at y=900) |
+
+### H.4 What We Offer (CC 12–13)
+| H.4.1a | "bland… cover more details… suggestions" CC12 | Richer section | Redesign |
+| H.4.1b (B27) | "black not graphite… no details, shadows, depth, studio background" CC12 | Graphite studio cards | Fix |
+| H.4.2a (B28) | "none may go outside that frame" CC12 | Contained animations | Open |
+| H.4.2b | "backgrounds… studio ground disappears into shade" CC12 | Studio floor | Open |
+| H.4.2c | "phone centred… not the same placement as others" CC12 | Consistent placement | Open |
+| H.4.2d (B29) | "tools… cheap" CC12 | Better tools | Open |
+| H.4.2e | "white could combine yellow and graphite" CC13 | Mixed palettes | OK (obs: graphite/yellow/white trio) |
+| H.4.3a | S-cat: families must follow 6 families + Accessories, no logic boards | Home family grid | **Fix** (obs: 8 old families incl. "Logic boards · Ask us") |
+
+### H.5 Live Board (CC 13)
+| H.5.1a | "no more green circle" CC13 | Eyebrow dot removed | OK (obs) |
+
+### H.6 Bench test (CC 13–14)
+| H.6.1a (B30) | "rig real from the top… shadow" CC13 | Top shading | Open |
+| H.6.1b | "where is the ad play… before you scroll… glitches… shuts off… ad plays stronger" CC13 | Intro ad → test → outro ad | Open |
+| H.6.1c (B32) | "slow down the scroll" CC13 | Section length | OK (B32) |
+| H.6.1d (B33) | "receipt prints as user scrolls… branding… all receipts" CC13-14 | Scroll-printed receipt | OK (obs) |
+| H.6.1e | "graphite not black text" CC13 | Text colour | Open |
+
+### H.7 Deals & arrivals (CC 14)
+| H.7.1a (B34) | "shine… no sequence" CC14 | Ordered sweep | Open |
+| H.7.1b | "background… realistic" CC14 | Studio backdrop | Open |
+| H.7.1c (B35) | "boxes appear top to bottom" CC14 | Ordered entry | Open |
+| H.7.1d | "tags must resemble our shop" CC14 | Shared grade tag component | Fix (obs: outlined yellow chips differ from Shop tags) |
+
+### H.8 Wholesale / Stock up (CC 14–15)
+| H.8.1a (B36) | "light up as a bulb… then all off" CC15 | Bulb sequence | Open (obs: all three yellow at capture) |
+| H.8.1b (B37) | "yellow in the pallet builder dead and cheap" CC15 | Pallet stage lighting | **Redesign** (obs: blob-shaped light behind cartons) |
+| H.8.1c (B54) | "flow behind them… yellow LED… everywhere" CC15 | Under-glow on boxes site-wide | Open |
+| H.8.1d | entry visible on fast scroll | — | **Fix** (obs: blank 900 px at section top) |
+
+### H.9 Repair Lab (CC 15)
+| H.9.1a (B38) | "improvements… tools placement… graphite… studio floor/shadow/light" CC15 | Repair stage | Fix (obs: stage near-black, phone barely visible) |
+
+### H.10 Worldwide (CC 16)
+| H.10.1a (B39) | "carton being packed is cartoonish" CC16 | Realistic packing | Open |
+| H.10.1b | "check all boxes… improvements" CC16 | Four boxes | Open |
+| H.10.1c | handoff: route map incl. Somalia | Map | OK (obs label "SOMALIA") |
+
+### H.11 Membership (CC 16)
+| H.11.1a | "better name" CC16 | Name | Fix (obs: "SAM CIRCUIT · MEMBERSHIP" eyebrow + "Sam Charge" in footer + "SAM REWARDS" card — three names) · Owner |
+| H.11.1b | "cards not the same… colourful logo… heavy logo" CC16 | Same logo treatment | Open |
+| H.11.1c (B40) | "logo dug in… Citibank layers" CC16 | Recessed emblem | Open |
+| H.11.1d | "pattern strength not constant" CC16 | Equal pattern contrast | Open |
+| H.11.1e | "material… real card" CC16 | Real card material | Open |
+| H.11.1f (B41) | "select your card buttons cheap" CC16 | Picker redesign | Open |
+| H.11.1g | "steps like stock up bulbs" CC16 | Bulbs | Open |
+| H.11.1h | "whole page not fun… just boxes" CC16 | Section redesign | Redesign |
+
+### H.12 Our Story (CC 16–17)
+| H.12.1a | "mouse glow cut off" CC16 | Seam fade | Open |
+| H.12.1b (B42) | "Madrid map not same structure as UAE" CC17 | Same card | OK (obs: Dubai + Madrid same card) |
+| H.12.1c | "bottom after them… more professional" CC17 | Stats/footer band | Open |
+
+### H.13 Team (CC 18)
+| H.13.1a (B43) | "metal thing on sides cut off" CC18 | Rail caps visible | Open |
+| H.13.1b | "lanyards boxy… jump left… smooth as liquid" CC18 | Physics swing | Open |
+
+### H.14 Meet Samsoom (between Team and Feed) — no owner comment in CC; shared Samsoom rules U.10 apply.
+
+### H.15 Social feed (CC 18–19)
+| H.15.1a (B44) | "phone some 2D game… screen broken… contents outside the phone… 4th time" CC18 | Real phone, content clipped inside | Fix (obs: phone ok, posts float outside by design — owner said "contents going outside of the phone") |
+
+### H.16 Request console + Visit (CC 19–20)
+| H.16.1a (B45,B55) | "right side… can be improved" CC19 | Visit panel redesign | Open |
+| H.16.1b (B46) | "directions pop up and google review… follow contact sheet… why phone here… logos" CC19-20 | Same sheet; no Call tab; real Maps/Reviews logos | Open |
+
+### H.17 Reviews (CC 21)
+| H.17.1a (B47,B56) | "material for grey not right… compare home hero" CC21 | Hero graphite material | Open |
+
+### H.18 Finale (CC 21–22)
+| H.18.1a (B48) | "entry animation always works not just once… a bit late… spotlights" CC21-22 | Replays, earlier trigger | Open |
+| H.18.1b (B49) | "QUALITY WARRANTY PRICE don't match… weird line… icons cheap… add dust" CC22 | QWP band redesign | Open (obs: icons now removed, numbered columns) |
+
+### H.19 Footer (CC 22)
+| H.19.1a (B50) | "shine… cheap blurred light… smooth LED real shine on the letters… cinematic" CC22 | Light travels across letterforms | Open |
+
+### H.20 Achievements (CC 25)
+| H.20.1a (B51) | "pop ups messy… each achievement not heavy… plan levels" CC25 | Medal design + levels | Open |
+| H.20.1b | "collect all of a level → huge show… each flies in… music… buttons and x at end… quick" CC25 | Level-up show | Open |
+
+## S. Shop (page order, CC 26–53)
+
+| ID | Owner words (source) | Sub-items | Status |
+|---|---|---|---|
+| S.1a (A2) | "each model the real look… instead of cheap drawn ones in Find My Part and my device list" CC26 | Real model photos in FMP + My devices | Partly (712/801 per branch) |
+| S.1b (A6) | "backcover behind then front screen to the right and in front… same as the parts" CC26-27 | Tilted pair pose | Open |
+| S.1c (A5) | "phone tablet watch icons remade according to real looks" CC26 | Device-type art | Open |
+| S.1d | handoff: dedupe by model/variant; report exact gaps | Missing-photo list | Open |
+| S.2a (A7) | "no proper entry animations… where the crazy bold entry" CC27 | Shop entry | Open |
+| S.3a (A8) | "part showing where you are… circle not relevant" CC27; "box… cheap… too much space… smaller, simple text" UC10 red | Compact text breadcrumb | OK? (obs "‹ Home / Shop" small text) — check other routes + phone |
+| S.4a (A9) | "my devices / add a device… edges, frames, cuts… redesign" CC28 | Redesign | Open |
+| S.4b | "Add my device… as big as search… fit button squared in a frame" UC22 | Smaller; fit toggle unframed | Open (obs: fit toggle absent until a device is saved) |
+| S.5a (A10) | "click x… takes me to shop" CC28 | Clear stays put outside Shop | Open |
+| S.5b (A11) | "white extension… broken… two parts stuck together… share border" CC28 | One outline | Open |
+| S.5c (A12) | "shine… not a race… constant… random" CC28 | Slow random shine | Open |
+| S.5d (A13) | "huawei… brand first, then models, then parts" CC29 | Ranking | Open |
+| S.5e (A14) | "did you mean" CC29 | Typo suggestions | Open |
+| S.5f (A15) | "report button… for any search results" CC29 | Report in results | Open |
+| S.5g | "full continue pop up for full details" CC29 | Continue to results | Open |
+| S.5h (A16) | "quick view… confusion" CC30 | Quick view redesign | Open |
+| S.5i (A17) | "shows original twice" CC31 | No duplicate tags | **Fix** (obs grid: "Other · Other" on SIM trays) |
+| S.5j (A18) | "hover… yellowish word… ugly" CC31 | Clean hover | Open |
+| S.6a (A19) | "big ad wrong colour (cyan)" CC32, UC11 | Brand colours only | Open |
+| S.6b (A20) | "ugly tag icons middle east africa" CC32 | Remove | Open |
+| S.6c (A21) | "different qualities ad… bland white… title position… diagonal light… progress bar" CC32; UC11 "every grade… touching progress… doesn't cover all qualities… creative" | Grades ad redesign | Open |
+| S.6d (A22) | "rules: same title place, same safe distance, same animations, bold techy" CC32, UC11 | Ad system | Open |
+| S.6e (A23) | "side ads always grey… diversify… tag bigger than title" CC33; UC11 "tags huge, applet empty" | Side ads | Open |
+| S.6f (A24) | "components uneven size… fill the space… see all ads first" CC34 | Consistent art scale; show full inventory | Open |
+| S.6g | "ALL ADS SIMILAR STYLE, BOLD WORDS BEHIND, MOVEMENT" CC34 red | Unified style | Open |
+| S.6h (A25) | "limit 3 max or 5 max" UC11 | Cap | Owner (3 vs 5) |
+| S.6i (A26) | "stop including motherboards' ads" UC11 | No board art | Open (obs: Ask Samsoom side ad showed a board in UC12; recheck) |
+| S.6j | "ads between products… mouse… become blackish" UC11 | Hover stability | Open |
+| S.6k | "animations slow… come in effectively not element by element" UC11 | Fast unified entry | Open |
+| S.7a (A27) | "sort… two frames… native options" CC33-34 | Custom dropdown | Open |
+| S.8a (A28) | "Customize Everything… where… graphite top… results yellow circle cheap… tags black… stats below cheap… live data" CC35 | Customize panel redesign | Open |
+| S.8b (A31,A32) | "quick filters useful? parts types… collapse sidebar" CC51 | Useful quick filters; collapse | Open |
+| S.8c (A33,A56) | "part above products empty… sort highlighted too boldly" UC19 | Above-results area | Open (obs scope card present) |
+| S.9a (A34) | "scrollbars… rounded… remove useless tab scroller… hide website scrollbar while product open" UC19-20 | — | Open |
+| S.10a (A35) | "dedicated place per product… model info, specs, learn more, brands page" CC38 | Model info | Open |
+| S.10b (A36) | "request it / order now… add to cart" CC38 | Buttons | Open |
+| S.10c | "educational… what other stuff" CC38 | Proposal | Owner question |
+| S.10d (A37) | "Samsung icon placement… empty space below" CC39 | Fix | Open |
+| S.10e (A38) | "where's the email and website chat icon" CC39 | Icons | Open |
+| S.10f (A39) | "you may also need… trackpad sideways" CC40 | Horizontal wheel | Open |
+| S.10g (A42) | "click a related product… must scroll to top" CC41 | Scroll to top | Open |
+| S.10h | "related products relevant to what you searched" CC41 | Relevance | Open |
+| S.10i (A43) | "scan QR codes, promotions… nicer design" CC41 | Promo/QR | Open |
+| S.10j (A44,A53) | "price note… AED not tax… change currency… AED + Euros live… tick show all prices in…" CC42 | Currency | Open (USD also per handoff) |
+| S.10k (A45,A46,A54) | "heart vs save… save → list with optional icon/title/description, default name list 1 + date" CC42; UC21 | Favorite vs Save | Open |
+| S.10l (A47,A55) | "send/share… one consistent sheet… 'hey look what I have browsed…'" CC43 | Share sheet | Open |
+| S.10m (A49) | "compare icon… scale everywhere" CC45 | Icon | Open |
+| S.10n (A51,A57) | "button twitching on hover" UC21 | No twitch | Open |
+| S.10o (A50) | "report… same-sized pop-up… website chat preferred" UC13-14 | Report sheet | Open |
+| S.10p | "mouse leaves glow in the product selected" CC39 | No glow | Open |
+| S.11a (A40) | "tags OLED soft/Original colours differ… better ideas" CC40 | One tag system | Open |
+| S.11b (A64) | "quality colours planned… different family for makers" CC50 | Colour plan | Open |
+| S.12a (A41) | "sticky bar not always showing… no smooth animation… boxy… send icon not aligned… cut white extension… buttons not working" CC40-41; "STILL BROKEN… doesn't open" UC22 | Sticky dock | Open |
+| S.13a (A58) | "components more real and 3D… cartons… broken edges" CC46 | Part art | Open |
+| S.13b (A59) | "blue incell only iPhone incell" CC46 | Packaging rule | Open |
+| S.13c | "GX black only GX; GX only Apple" CC46 | Rule | Open |
+| S.13d | "Apple only Original, GX, Incell" CC46 | Assortment | **Fix** (obs grid: iPhone 14 Pro Screen "OLED Soft · YK", iPhone 16 Pro Max Screen "OLED Big · Repaired OLED", iPhone 14 Pro Screen "Original · Service Pack") — validate against Products.xlsx before relabelling |
+| S.13e | "other parts… no GX, service pack, incell — only for screens" CC46 | Screen-only labels | **Fix** (obs grid: batteries/backs "Compatible · Taiwan", flex "AA · YK") |
+| S.13f (A60) | 6 families + every named sub-part, stock / on request CC46-47 | Catalogue | Partly (obs: family tiles present) |
+| S.13g | "designed realistic part for each with carton… generic per category" CC47 | Art per family | Open |
+| S.13h | "remove sample saying… real info based on research" CC47 | No "sample" | Open |
+| S.13i (A61) | "remove logic boards" CC47 | No boards | **Fix** on Home (families + teardown) |
+| S.13j | "screen protector… accessories own family… update website and ads… admin" CC47 red | Accessories everywhere | Partly (Shop tile "Accessories · On request") |
+| S.13k (A62) | "3-4 images per product… angles" CC47 | 4 angles | Open |
+| S.13l | "change looks by year?" CC47-48 | Proposal | Owner question |
+| S.13m | "improve Sam Electronics packaging… cooler, more professional" CC48 | Carton | Open |
+| S.14a (B59,A63) | Find My Part "organisation horrible… colours… light must be default not dark… quick drop needs fixing… easy and quick" CC48 | FMP full + quick | Open |
+| S.15a (A52) | "questions & answers cheap… limit min/max… read more… creative" CC48 | FAQ | Open |
+| S.16a | "FOR THE OTHER SECTIONS…" CC51-52 | Out of scope for this pass (later sections) | Deferred by owner |
+
+## P. Performance (handoff §5)
+| ID | Lead | Status |
+|---|---|---|
+| P.1 | Home client-only; no `<h1>` in prerender | Open |
+| P.2 | BootIntro readiness waits on globe/parts/images | Open |
+| P.3 | 41 global stylesheets + 6 beforeInteractive scripts | Open |
+| P.4 | HomeRest mounts all below-fold scenes at once | Open |
+| P.5 | Offscreen rAF loops (Team, WhatWeOffer, Story, iPad, ShopReel) | Open |
+| P.6 | Teardown/Showcase wheel interception | Fix (obs: multi-section jumps) |
+| P.7 | catalog.apply() fuzzy + 10× facets; remote `select('*').limit(20000)` | Open |

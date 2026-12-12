@@ -309,12 +309,16 @@ function render(v: Vals) {
                         <div data-w={`slot${s(v.f?.i)}`} style={{ position: 'absolute', left: '40px', right: '40px', top: '4px', height: '162px' }}></div>
                         <div className="wo-body">
                           <span className="wo-name">{t(v.f?.name)}</span>
-                          <span className="wo-meta">
-                            <span data-w={`n${s(v.f?.i)}`}>{t(v.f?.stock)}</span>
-                            {' in stock · '}
-                            {t(v.f?.models)}
-                            {' models'}
-                          </span>
+                          {v.f?.req ? (
+                            <span className="wo-meta">{t(v.f?.req)}</span>
+                          ) : (
+                            <span className="wo-meta">
+                              <span data-w={`n${s(v.f?.i)}`}>{t(v.f?.stock)}</span>
+                              {' in stock · '}
+                              {t(v.f?.models)}
+                              {' models'}
+                            </span>
+                          )}
                           <span data-w={`ch${s(v.f?.i)}`} className="wo-chips">
                             {(Array.isArray(v.f?.chips) ? v.f?.chips : []).map((c: any, j: number) => (
                               <span key={j} className={'wo-chip' + (c.k === 'maker' ? ' m' : '')}>
@@ -325,11 +329,17 @@ function render(v: Vals) {
                           </span>
                           <span className="wo-foot">
                             <span className="wo-from">
-                              {'from '}
-                              <b>
-                                {'AED '}
-                                {t(v.f?.min)}
-                              </b>
+                              {v.f?.req ? (
+                                <b>{t(v.f?.subs)}</b>
+                              ) : (
+                                <>
+                                  {'from '}
+                                  <b>
+                                    {'AED '}
+                                    {t(v.f?.min)}
+                                  </b>
+                                </>
+                              )}
                             </span>
                             <a href="#shop" className="wo-shop" onClick={v.f?.go}>
                               {t(v.f?.shop)}

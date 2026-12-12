@@ -4179,5 +4179,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "hal. orihinal na kalidad, may frame",
   "Ask for": "Hilingin ang",
   "Ask for the missing parts": "Hilingin ang mga kulang na piyesa",
+  "Every named part": "Bawat piyesa, ayon sa pangalan",
+  "Shop displays": "Mamili ng display",
+  "Shop power parts": "Mamili ng power parts",
+  "Shop housings": "Mamili ng housing",
+  "Ask for a part": "Humingi ng piyesa",
+  "named parts": "pinangalanang piyesa",
+  "families": "pamilya",
+  "We source it for you": "Kami ang hahanap para sa iyo",
+  "Accessories": "Mga aksesorya",
 };
 export default DICT;

@@ -34,7 +34,7 @@ const SG = '"Space Grotesk", Arial', IN = 'Inter, Arial', JB = '"JetBrains Mono"
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0x000000, 0);
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap; // H.1.5b (owner CC8): PCFSoft ignores radius, which gave a hard, flat grey shadow; VSM blurs it
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 { const pmrem = new THREE.PMREMGenerator(renderer), envS = new THREE.Scene();
@@ -46,13 +46,13 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(20, W / H, 0.1, 80);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3b3e, 0.55));
 const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-2.6, 12, 5.0); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 12; key.shadow.blurSamples = 25; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 36; key.shadow.blurSamples = 32; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
 Object.assign(key.shadow.camera, { left: -6, right: 6, top: 7, bottom: -3, near: 0.5, far: 30 }); scene.add(key);
 const rimR = new THREE.DirectionalLight(0xfff0dc, 1.6); rimR.position.set(6, 3, -3); scene.add(rimR);
 const rimL = new THREE.DirectionalLight(0xffffff, 0.9); rimL.position.set(-6, 2.5, -2); scene.add(rimL);
 const fill = new THREE.DirectionalLight(0xe8eef5, 0.45); fill.position.set(2, 1.5, 6); scene.add(fill);
 // seamless floor: the shadow only, so the shot sits on any section background
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.3 })); floor.rotation.x = -PI / 2; floor.receiveShadow = true; scene.add(floor);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.rotation.x = -PI / 2; floor.receiveShadow = true; scene.add(floor);
 
 // ---------- helpers ----------
 const cv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };

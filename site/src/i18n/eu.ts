@@ -4202,5 +4202,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "adib. jatorrizko kalitatea, markoarekin",
   "Ask for": "Eskatu",
   "Ask for the missing parts": "Eskatu falta diren piezak",
+  "Every named part": "Pieza bakoitza, bere izenez",
+  "Shop displays": "Erosi pantailak",
+  "Shop power parts": "Erosi energia eta karga",
+  "Shop housings": "Erosi karkasak",
+  "Ask for a part": "Eskatu pieza bat",
+  "named parts": "pieza izendun",
+  "families": "familia",
+  "We source it for you": "Guk lortuko dizugu",
+  "Accessories": "Osagarriak",
 };
 export default DICT;

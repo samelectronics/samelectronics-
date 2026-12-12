@@ -5091,4 +5091,13 @@ export const R8: Record<string, string> = {
   "e.g. original quality, with frame": "مثال: جودة أصلية، مع إطار",
   "Ask for": "اطلب",
   "Ask for the missing parts": "اطلب القطع غير المتوفرة",
+  "Every named part": "كل القطع بأسمائها",
+  "Shop displays": "تسوّق الشاشات",
+  "Shop power parts": "تسوّق قطع الطاقة",
+  "Shop housings": "تسوّق الهياكل",
+  "Ask for a part": "اطلب قطعة",
+  "named parts": "قطعة مسمّاة",
+  "families": "عائلات",
+  "We source it for you": "نؤمّنها لك",
+  "Accessories": "الإكسسوارات",
 };

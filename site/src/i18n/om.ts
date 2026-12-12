@@ -4202,5 +4202,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "fkn qulqullina jalqabaa, fireemiin",
   "Ask for": "Gaafadhu",
   "Ask for the missing parts": "Kutaalee hafan gaafadhu",
+  "Every named part": "Meeshaa hunda maqaa isaatiin",
+  "Shop displays": "Daawwannaa bitadhu",
+  "Shop power parts": "Meeshaa humnaa bitadhu",
+  "Shop housings": "Haguuggii bitadhu",
+  "Ask for a part": "Meeshaa gaafadhu",
+  "named parts": "meeshaalee maqaa qaban",
+  "families": "maatii",
+  "We source it for you": "Isinii barbaanna",
+  "Accessories": "Meeshaalee dabalataa",
 };
 export default DICT;

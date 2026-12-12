@@ -49,7 +49,7 @@
     const bufA = mk(W, H), bufB = mk(W, H), bufC = mk(W, H), bufP = mk(W, H), snap = mk(W, H);
     // the real Samsoom (never a redrawn copy) and poster frames of the Shop recording, shown the moment a scene starts so a slow video never leaves a blank box
     const SAM = ['07', '08', '10', '11', '16', '17'].map((n) => img('/assets/samsoom/sam-' + n + '.webp'));
-    const POSTER = { s1: img('/assets/film/poster-s1.webp'), s2: img('/assets/film/poster-s2.webp'), s3: img('/assets/film/poster-s3.webp'), t3: img('/assets/film/poster-t3.webp') };
+    const POSTER = { s1: img('/assets/film/poster-s1.webp'), s2: img('/assets/film/poster-s2.webp'), s3: img('/assets/film/poster-s3.webp'), t3: img('/assets/film/poster-t3.webp'), cu: img('/assets/film/poster-custom.webp'), dv: img('/assets/film/poster-device.webp') };
     const hx = (c) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255); };
     let VID2 = null;
     const vid2 = () => { if (VID2 || !VID) return VID2; VID2 = document.createElement('video'); VID2.muted = true; VID2.playsInline = true; VID2.preload = 'auto'; VID2.src = VID.currentSrc || VID.src; return VID2; };
@@ -110,7 +110,8 @@
         const P = c.map(([a, b]) => [a * u, b * u]), L = polyLen(P), per = 2.4 + hash(seed + i * 3) * 1.6, ph = hash(seed + i * 7) * per;
         x.strokeStyle = 'rgba(' + rgb + ',' + (0.2 * A).toFixed(3) + ')'; x.lineWidth = 0.3 * u; x.beginPath(); P.forEach((q, j) => (j ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.stroke();
         const e = P[P.length - 1]; x.fillStyle = 'rgba(' + rgb + ',' + (0.5 * A).toFixed(3) + ')'; x.beginPath(); x.arc(e[0], e[1], 0.7 * u, 0, 6.283); x.fill();
-        const q = ((t + ph) % per) / per, d = q * (L + 0.5 * L) ; comet(P, d, L * 0.55, rgb, A);
+        // H.1.4b: one light at a time, handed from trace to trace, never all at once
+        const slot = 1.25, cur = Math.floor((t + seed * 0.37) / slot) % CIRC.length; if (i === cur) { const q = ((t + seed * 0.37) % slot) / slot; comet(P, eio(q) * (L + 0.5 * L), L * 0.55, rgb, A); }
       });
       x.restore();
       // a few tiny, very faint rings, only out at the edges
@@ -119,7 +120,9 @@
         const px = hash(seed + i) * W, py = hash(seed + i * 2.3) * H, r = (0.7 + hash(seed + i * 5) * 1.9) * u;
         const m = sm(0.3, 0.62, Math.hypot((px - W / 2) / W, (py - H / 2) / H)); if (m <= 0.01) continue;
         const pulse = 0.5 + 0.5 * Math.sin(t * (0.4 + hash(seed + i * 7) * 0.6) + hash(seed + i * 11) * 6.283);
-        x.strokeStyle = tn.ring; x.globalAlpha = m * (0.12 + 0.16 * pulse) * A; x.lineWidth = 0.18 * u; x.beginPath(); x.arc(px, py, r, 0, 6.283); x.stroke(); x.globalAlpha = 1;
+        // H.1.4i: soft out-of-focus specks (no outlines), drifting slowly like the finale's light
+        const dx = Math.sin(t * 0.21 + i) * 1.6 * u, dy = Math.cos(t * 0.17 + i * 1.3) * 1.2 * u, rb = r * 1.6, gb = x.createRadialGradient(px + dx, py + dy, 0, px + dx, py + dy, rb);
+        gb.addColorStop(0, 'rgba(' + tn.rgb + ',' + (m * (0.10 + 0.10 * pulse) * A).toFixed(3) + ')'); gb.addColorStop(1, 'rgba(' + tn.rgb + ',0)'); x.fillStyle = gb; x.fillRect(px + dx - rb, py + dy - rb, rb * 2, rb * 2);
       }
       x.restore();
       const v = x.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.85); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,' + (tone === 'g' ? 0.35 : 0.1) + ')'); x.fillStyle = v; x.fillRect(0, 0, W, H);
@@ -162,9 +165,11 @@
       if (held) { if (!v.paused) v.pause(); } else if (v.paused) v.play().catch(() => {});
       tracked[key] = want; return v.readyState >= 2;
     };
+    const lastV = { c: mk(640, 400), k: 0.5, ok: false, at: 0 };
     const vdraw = (v, sx, sy, sw, sh, X, Yy, w, h, ready, poster) => {
-      if (ready) { x.drawImage(v, sx, sy, sw, sh, X, Yy, w, h); return; }
+      if (ready) { x.drawImage(v, sx, sy, sw, sh, X, Yy, w, h); if (v === VID && (!lastV.at || performance.now() - lastV.at > 500)) { lastV.at = performance.now(); lastV.c.getContext('2d').drawImage(v, 0, 0, lastV.c.width, lastV.c.height); lastV.ok = true; } return; }
       if (poster && ok(poster)) { const k = poster.naturalWidth / CLIP.w; x.drawImage(poster, sx * k, sy * k, sw * k, sh * k, X, Yy, w, h); return; } // a poster frame, never a blank box
+      if (lastV.ok) { x.drawImage(lastV.c, sx * lastV.k, sy * lastV.k, sw * lastV.k, sh * lastV.k, X, Yy, w, h); return; } // H.1.4l: the last good frame, never a blank box
       x.fillStyle = '#2E3033'; x.fillRect(X, Yy, w, h);
     };
     const frame = (X, Yy, w, h, r, draw) => {
@@ -234,7 +239,6 @@
       entrance(s, sz, fg, cx, cy, l * 1.5);
       if (extra) extra(l * 1.5, cx, cy, sz, fg);
       x.restore();
-      const sk = K(l, 0.1, 0.55); if (sk > 0 && sk < 1) { x.save(); x.globalAlpha = (1 - sk) * 0.75; x.strokeStyle = tone === 'g' ? Y : G; x.lineWidth = 0.55 * u; x.beginPath(); x.arc(cx, cy, 8 * u + eo5(sk) * 58 * u, 0, 6.283); x.stroke(); x.restore(); }
     } });
     S.push(wordScene('Quality', 'y', 1.35, (s, sz, fg, cx, cy, l) => {
       rise(s, sz, fg, cx, cy, l - 0.05, 0.05, 0.4, 800, 0); const e = eio(K(l, 0.6, 0.45)); x.fillStyle = G; x.fillRect(cx - 38 * u * e, cy + sz * 0.62, 76 * u * e, 0.9 * u);
@@ -261,7 +265,7 @@
     // a band of light sweeps across it, and a hairline in the brand colour draws out from the middle.
     SHOW.forEach((name, i) => S.push({ id: 'b-' + name, d: 1.05, f: (l, t) => {
       field('g', t, 41 + i, 1); const cx = W / 2, cy = H * 0.46, bc = BRC[name] || Y, im = tinted(name, '#FFFFFF'); if (!im) return;
-      const w = Math.min(64 * u, 26 * u * im.width / im.height), h = w * im.height / im.width, X = cx - w / 2, Yy = cy - h / 2, e = eo5(K(l, 0.06, 0.55));
+      const ar = im.width / im.height, w0 = Math.sqrt(400 * u * u * ar), w = Math.min(64 * u, w0, 30 * u * ar), h = w / ar, /* H.1.4s: every brand at the same optical size */ X = cx - w / 2, Yy = cy - h / 2, e = eo5(K(l, 0.06, 0.55));
       glow(cx, cy, 52 * u * eo5(K(l, 0, 0.8)), hx(bc), 0.34 * sm(0, 0.35, l) * (1 - sm(1.0, 1.3, l)));
       const tb = bufC.getContext('2d'); tb.setTransform(1, 0, 0, 1, 0, 0); tb.clearRect(0, 0, W, H); tb.globalCompositeOperation = 'source-over'; tb.drawImage(im, X, Yy, w, h);
       const sw = lerp(X - w * 0.3, X + w * 1.3, eio(K(l, 0.4, 0.6))), sg = tb.createLinearGradient(sw - w * 0.2, 0, sw + w * 0.2, 0);
@@ -274,7 +278,6 @@
     S.push({ id: 'bcount', d: 3.0, f: (l, t) => {
       field('y', t, 53, 1); const n = facts().brands, cx = W / 2, k = K(l, 0.1, 1.4), sz = 40 * u;
       txt(ctr(n, k), sz, G, cx, H * 0.43, { w: 800 }); x.save(); x.globalAlpha = sm(0.6, 1.2, l); mono(UP(T('Brands')), cx, H * 0.43 + sz * 0.62, G, { size: 4 * u, w: 700 }); x.restore();
-      const r = K(l, 1.4, 1.2); if (r > 0 && r < 1) { x.save(); x.globalAlpha = (1 - r) * 0.55; x.strokeStyle = G; x.lineWidth = 0.4 * u; x.beginPath(); x.arc(cx, H * 0.43, 20 * u + r * 50 * u, 0, 6.283); x.stroke(); x.restore(); }
     } });
     // owner (final Home): each Shop feature is introduced by bold animated type, then shown in use
     const featScene = (id, num, a, b, tone) => ({ id: 'ft-' + id, d: 1.5, f: (l, t) => {
@@ -308,22 +311,22 @@
       });
       x.save(); x.globalAlpha = sm(1.8, 2.4, l); mono(ALLG.length + ' ' + UP(T('Grades')), cx, 36 * u + 5 * (11.5 + 3.6) * u + 3 * u, 'rgba(244,242,238,.8)', { size: 3 * u }); x.restore();
     } });
-    // 6 · makers: lanes of the real maker tags drifting in opposite directions at one shared speed
-    S.push({ id: 'makers', d: 5.0, f: (l, t) => {
-      field('y', t, 71, 1); const cx = W / 2; txt(T('Every maker.'), fitSize(T('Every maker.'), 8 * u, 86 * u, 800), G, cx, 23 * u, { w: 800 });
-      const pw = 34 * u, ph = 11 * u, sp = 9 * u;
-      for (let ln = 0; ln < 4; ln++) {
-        const y = (42 + ln * 17) * u, dir = ln % 2 ? 1 : -1, e = eo5(K(l, 0.3 + ln * 0.2, 0.8)), off = ((l * sp * dir) % (pw * MAKERS.length) + pw * MAKERS.length) % (pw * MAKERS.length);
-        x.save(); x.globalAlpha = e;
-        for (let k = -1; k < MAKERS.length + 1; k++) {
-          const idx = ((k + ln * 2) % MAKERS.length + MAKERS.length) % MAKERS.length, X = k * pw - off + (1 - e) * dir * W * 0.4, c = makerCol(MAKERS[idx][0]);
-          x.save(); x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 1.6 * u; x.shadowOffsetY = 0.5 * u; x.fillStyle = '#FFFFFF'; rr(X, y - ph / 2, pw - 3 * u, ph, ph / 2); x.fill(); x.restore();
-          x.strokeStyle = c; x.globalAlpha = e * 0.7; x.lineWidth = 0.35 * u; rr(X, y - ph / 2, pw - 3 * u, ph, ph / 2); x.stroke(); x.globalAlpha = e;
-          x.save(); x.shadowColor = c; x.shadowBlur = 1.4 * u; x.fillStyle = c; x.beginPath(); x.arc(X + 4.2 * u, y, 1.4 * u, 0, 6.283); x.fill(); x.restore();
-          txt(T(MAKERS[idx][1]), fitSize(T(MAKERS[idx][1]), 4.3 * u, pw - 12 * u, 700), c, X + 7.4 * u, y + 0.2 * u, { al: 'left', w: 700 });
-        }
+    // 6 · makers (H.1.4n, owner CC7: "every maker… subheading irrelevant… not professional"): every maker tag once, whole, inside the
+    // safe margins; each drops into a centred column with its own small delay, then a light walks down the column
+    S.push({ id: 'makers', d: 4.2, f: (l, t) => {
+      field('y', t, 71, 1); const cx = W / 2, n = MAKERS.length, top = Math.min(30 * u, H * 0.2);
+      txt(T('Every maker.'), fitSize(T('Every maker.'), 8 * u, 86 * u, 800), G, cx, top - 8 * u, { w: 800, a: cl(eo5(K(l, 0, 0.4)) * 2) });
+      const gap = 2.6 * u, ph = Math.min(10.5 * u, (H - top - 8 * u) / n - gap), pw = Math.min(62 * u, W - 16 * u), cur = Math.floor(Math.max(0, l - 1.3) / 0.3) % n;
+      MAKERS.forEach(([k, name], i) => {
+        const k0 = 0.2 + i * 0.09, e = eo5(K(l, k0, 0.5)); if (e <= 0) return;
+        const c = makerCol(k), X = cx - pw / 2, Yy = top + i * (ph + gap) + (1 - e) * 4 * u, on = l > 1.3 && i === cur;
+        x.save(); x.globalAlpha = cl(e * 1.6);
+        x.save(); x.shadowColor = 'rgba(38,40,43,.22)'; x.shadowBlur = 2.2 * u; x.shadowOffsetY = 0.7 * u; x.fillStyle = '#FFFFFF'; rr(X, Yy, pw, ph, ph / 2); x.fill(); x.restore();
+        x.strokeStyle = c; x.lineWidth = (on ? 0.6 : 0.3) * u; rr(X, Yy, pw, ph, ph / 2); x.stroke();
+        x.save(); x.shadowColor = c; x.shadowBlur = (on ? 2.4 : 1.2) * u; x.fillStyle = c; x.beginPath(); x.arc(X + ph * 0.55, Yy + ph / 2, ph * 0.16, 0, 6.283); x.fill(); x.restore();
+        txt(T(name), fitSize(T(name), ph * 0.42, pw - ph * 1.6, 700), c, X + ph * 0.95, Yy + ph / 2 + 0.15 * u, { al: 'left', w: 700 });
         x.restore();
-      }
+      });
     } });
     // 7 · the same Shop screen for everyone and for an approved trade account
     S.push(featScene('trade', 3, 'Unlock', 'wholesale prices', 'y'));
@@ -354,9 +357,9 @@
     };
     // real recordings of the Shop's own Customize panel and Add-a-device sheet (appended to shop-desktop.mp4 at 30.42 s and 39.18 s)
     S.push(featScene('custom', 4, 'Customize', 'your search', 'g'));
-    S.push({ id: 'custom', d: 8.7, vid: true, f: (l, t) => shopScene(l, t, 8.7, 30.42, [UP(T('Customize')) + ' · 04'], [[T('Customize your search'), '']], -1, null) });
+    S.push({ id: 'custom', d: 8.7, vid: true, f: (l, t) => shopScene(l, t, 8.7, 30.42, [UP(T('Customize')) + ' · 04'], [[T('Customize your search'), '']], -1, POSTER.cu) });
     S.push(featScene('device', 5, 'Add', 'your device', 'y'));
-    S.push({ id: 'device', d: 7.5, vid: true, f: (l, t) => shopScene(l, t, 7.5, 39.18, [UP(T('Add a device')) + ' · 05'], [[T('Add your device'), '']], -1, null) });
+    S.push({ id: 'device', d: 7.5, vid: true, f: (l, t) => shopScene(l, t, 7.5, 39.18, [UP(T('Add a device')) + ' · 05'], [[T('Add your device'), '']], -1, POSTER.dv) });
     S.push(featScene('ask', 6, 'Ask', 'Samsoom', 'g'));
     S.push({ id: 'samsoom', d: 10, f: (l0, t) => {
       field('g', t, 91, 0.9); const cx = W / 2; let l = l0;
@@ -409,13 +412,30 @@
     };
     // the glass breaks: cracks run out from the impact, then the pane lets go in shards and the lockup is revealed behind
     // the pane (the closing statement) splits in two along the middle and slides away, revealing the lockup. No glass, no stray shapes.
+    // H.1.4q (owner CC7 red: "screen shatter shows a weird square"): a real break. Cracks race out from one impact point, then the
+    // pane lets go in irregular shards that tip and fall away under gravity, revealing the lockup behind. No bands, no box.
+    let SHARDS = null;
+    const shards = () => { if (SHARDS) return SHARDS; const ix = W * 0.56, iy = H * 0.46, N = 13, R0 = Math.hypot(W, H), A = [];
+      for (let i = 0; i < N; i++) A.push((i + 0.35 * (hash(i * 3.1) - 0.5)) / N * 6.2832);
+      const rad = (i, ring) => (ring === 0 ? (9 + hash(i * 7.7) * 9) * u : ring === 1 ? (26 + hash(i * 5.3) * 16) * u : R0);
+      const pt = (i, ring) => { const a = A[i % N] + (ring ? 0.06 * (hash(i * 9.1 + ring) - 0.5) : 0), r = rad(i % N, ring); return [ix + Math.cos(a) * r, iy + Math.sin(a) * r]; };
+      SHARDS = { ix, iy, N, pt, list: [] };
+      for (let i = 0; i < N; i++) { SHARDS.list.push({ p: [[ix, iy], pt(i, 0), pt(i + 1, 0)], d: 0 }); SHARDS.list.push({ p: [pt(i, 0), pt(i, 1), pt(i + 1, 1), pt(i + 1, 0)], d: 1 }); SHARDS.list.push({ p: [pt(i, 1), pt(i, 2), pt(i + 1, 2), pt(i + 1, 1)], d: 2 }); }
+      SHARDS.list.forEach((sh, j) => { const c = sh.p.reduce((m, q) => [m[0] + q[0] / sh.p.length, m[1] + q[1] / sh.p.length], [0, 0]); sh.c = c; sh.vx = (c[0] - ix) * (0.5 + hash(j * 2.7)) * 0.9; sh.vy = (c[1] - iy) * 0.35 - (6 + hash(j * 4.1) * 10) * u; sh.rot = (hash(j * 6.3) - 0.5) * 2.2; sh.del = sh.d * 0.06 + hash(j * 8.9) * 0.08; });
+      return SHARDS; };
     S.push({ id: 'shatter', d: 2.2, f: (l, t) => {
-      const k = eio(K(l, 0.45, 1.1)), pane = paneFor(), mid = Math.round(H * 0.5);
-      x.save(); x.translate(W / 2, H / 2); const sc = lerp(1.06, 1, eo5(K(l, 0.45, 1.2))); x.scale(sc, sc); x.translate(-W / 2, -H / 2); finalLock(0.3 + Math.max(0, l - 0.45), t); x.restore();
-      if (k >= 1) return;
-      x.save(); x.beginPath(); x.rect(0, 0, W, mid - k * H * 0.56); x.clip(); x.drawImage(pane, 0, -k * H * 0.56); x.restore();
-      x.save(); x.beginPath(); x.rect(0, mid + k * H * 0.56, W, H); x.clip(); x.drawImage(pane, 0, k * H * 0.56); x.restore();
-      const gl = 1 - k; x.save(); x.fillStyle = 'rgba(255,236,170,' + 0.9 * gl + ')'; x.fillRect(0, mid - 0.25 * u * (1 + k * 3), W, 0.5 * u * (1 + k * 6)); x.restore();
+      const pane = paneFor(), D = shards(), brk = 0.55, k = l - brk;
+      x.save(); x.translate(W / 2, H / 2); const sc = lerp(1.05, 1, eo5(K(l, brk, 1.3))); x.scale(sc, sc); x.translate(-W / 2, -H / 2); finalLock(0.3 + Math.max(0, l - brk), t); x.restore();
+      if (k <= 0) { // the impact and the cracks racing out over the closing statement
+        x.drawImage(pane, 0, 0); const c = eo5(K(l, 0.08, 0.4)); x.save(); x.lineCap = 'round';
+        for (let i = 0; i < D.N; i++) { const p0 = [D.ix, D.iy], p1 = D.pt(i, 0), p2 = D.pt(i, 1), seg = [[p0, p1], [p1, p2]];
+          seg.forEach(([A1, B1], j) => { const kk = cl(c * 2 - j); if (kk <= 0) return; x.strokeStyle = 'rgba(38,40,43,.55)'; x.lineWidth = (0.42 - j * 0.15) * u; x.beginPath(); x.moveTo(A1[0], A1[1]); x.lineTo(lerp(A1[0], B1[0], kk), lerp(A1[1], B1[1], kk)); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 0.14 * u; x.stroke(); });
+          if (c > 0.5) { const a = D.pt(i, 0), b2 = D.pt(i + 1, 0); x.strokeStyle = 'rgba(38,40,43,' + (0.4 * (c - 0.5) * 2).toFixed(3) + ')'; x.lineWidth = 0.2 * u; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b2[0], b2[1]); x.stroke(); } }
+        glow(D.ix, D.iy, 14 * u, '255,255,255', 0.5 * Math.exp(-l * 9)); x.restore(); return; }
+      D.list.forEach((sh) => { const q = Math.max(0, k - sh.del); if (q > 1.5) return; const g = 70 * u, dx = sh.vx * q * 0.9, dy = sh.vy * q + 0.5 * g * q * q, rt = sh.rot * q, a = 1 - sm(0.6, 1.2, q);
+        if (a <= 0) return; x.save(); x.globalAlpha = a; x.translate(sh.c[0] + dx, sh.c[1] + dy); x.rotate(rt); x.translate(-sh.c[0], -sh.c[1]);
+        x.beginPath(); sh.p.forEach((pp, j) => (j ? x.lineTo(pp[0], pp[1]) : x.moveTo(pp[0], pp[1]))); x.closePath(); x.save(); x.clip(); x.drawImage(pane, 0, 0); x.restore();
+        x.strokeStyle = 'rgba(255,255,255,' + (0.55 * a).toFixed(3) + ')'; x.lineWidth = 0.18 * u; x.stroke(); x.restore(); });
     } });
     S.push({ id: 'final', d: 4.2, f: (l, t) => finalLock(l + 2.05, t) });
     let shPane = null; const paneFor = () => { if (shPane) return shPane; shPane = mk(W, H); const old = x; x = shPane.getContext('2d'); endMsg(3.4, 3.4); x = old; return shPane; };
@@ -445,9 +465,8 @@
         const pc = bufP.getContext('2d'); pc.setTransform(1, 0, 0, 1, 0, 0); pc.clearRect(0, 0, W, H); pc.drawImage(cv, 0, 0);
         const k = Math.exp(-r * 11), sh = k * 1.4 * u, sx = Math.sin(r * 140) * sh, sy = Math.cos(r * 170) * sh * 0.7, sc = 1 + (s.vid ? 0.012 : 0.055) * k;
         x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.translate(W / 2 + sx, H / 2 + sy); x.scale(sc, sc); x.translate(-W / 2, -H / 2); x.drawImage(bufP, 0, 0); x.restore();
-        if (r < 0.16 && !s.vid) { for (let q = 0; q < 4; q++) { const y0 = H * (0.1 + 0.22 * q + hash(i * 7 + q) * 0.1), hh = H * 0.07, off = (hash(i * 13 + q * 3 + Math.floor(r * 60)) - 0.5) * 7 * u * (1 - r / 0.16); x.save(); x.beginPath(); x.rect(0, y0, W, hh); x.clip(); x.drawImage(bufP, off, 0); x.restore(); } }
+        if (r < 0.16 && !s.vid && s.id !== 'final') { /* H.1.4r: no glitch slices through the logo lockup */ for (let q = 0; q < 4; q++) { const y0 = H * (0.1 + 0.22 * q + hash(i * 7 + q) * 0.1), hh = H * 0.07, off = (hash(i * 13 + q * 3 + Math.floor(r * 60)) - 0.5) * 7 * u * (1 - r / 0.16); x.save(); x.beginPath(); x.rect(0, y0, W, hh); x.clip(); x.drawImage(bufP, off, 0); x.restore(); } }
         x.save(); x.globalCompositeOperation = 'lighter'; const fa = 0.17 * Math.exp(-r * 30); if (fa > 0.01) { x.fillStyle = 'rgba(255,236,170,' + fa.toFixed(3) + ')'; x.fillRect(0, 0, W, H); }
-        const rr = r * W * 1.9, ra = 0.5 * Math.exp(-r * 6); if (ra > 0.02 && !s.vid) { x.strokeStyle = 'rgba(247,192,50,' + ra.toFixed(3) + ')'; x.lineWidth = (1.4 - r) * u; x.beginPath(); x.arc(W / 2, H / 2, rr, 0, 6.283); x.stroke(); }
         x.restore();
       } else if (!s.vid && s.id !== 'shatter' && s.id !== 'final') {
         // between punches the picture keeps drifting in, so nothing is ever still

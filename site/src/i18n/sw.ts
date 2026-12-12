@@ -4202,5 +4202,14 @@ const DICT: Record<string, string> = {
   "e.g. original quality, with frame": "mf. ubora halisi, na fremu",
   "Ask for": "Omba",
   "Ask for the missing parts": "Omba sehemu zinazokosekana",
+  "Every named part": "Kila kipuri kwa jina lake",
+  "Shop displays": "Nunua skrini",
+  "Shop power parts": "Nunua vipuri vya nguvu",
+  "Shop housings": "Nunua makasha",
+  "Ask for a part": "Omba kipuri",
+  "named parts": "vipuri vyenye majina",
+  "families": "familia",
+  "We source it for you": "Tunakutafutia",
+  "Accessories": "Vifaa vya ziada",
 };
 export default DICT;
