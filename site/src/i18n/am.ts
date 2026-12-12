@@ -4213,5 +4213,9 @@ const DICT: Record<string, string> = {
   "families": "ቤተሰቦች",
   "We source it for you": "እኛ እናመጣልዎታለን",
   "Accessories": "ተጨማሪ መገልገያዎች",
+  "EARPIECE": "የጆሮ ድምጽ ማጉያ",
+  "MICROPHONE": "ማይክሮፎን",
+  "SENSORS": "ሴንሰሮች",
+  "ON REQUEST": "በጥያቄ",
 };
 export default DICT;

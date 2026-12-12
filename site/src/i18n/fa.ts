@@ -4530,5 +4530,9 @@ const DICT: Record<string, string> = {
   "families": "خانواده",
   "We source it for you": "برایتان تهیه می‌کنیم",
   "Accessories": "لوازم جانبی",
+  "EARPIECE": "گوشی مکالمه",
+  "MICROPHONE": "میکروفون",
+  "SENSORS": "حسگرها",
+  "ON REQUEST": "با سفارش",
 };
 export default DICT;

@@ -50,7 +50,7 @@ function render(v: Vals) {
                   ></div>
                   {'\n        '}
                   {/* (a grain layer whose data URL was cut at its ';' never drew anything and logged a console error; removed 14 Oct 2026, no visual change) */}
-                  <TdAtmosphere />
+                  <TdAtmosphere gated />
                   {'\n        '}
                   <div
                     style={cssToObj(

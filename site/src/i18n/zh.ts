@@ -4213,5 +4213,9 @@ const DICT: Record<string, string> = {
   "families": "个类别",
   "We source it for you": "我们为您采购",
   "Accessories": "配件",
+  "EARPIECE": "听筒",
+  "MICROPHONE": "麦克风",
+  "SENSORS": "传感器",
+  "ON REQUEST": "按需订购",
 };
 export default DICT;

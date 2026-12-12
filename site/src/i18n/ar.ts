@@ -5100,4 +5100,8 @@ export const R8: Record<string, string> = {
   "families": "عائلات",
   "We source it for you": "نؤمّنها لك",
   "Accessories": "الإكسسوارات",
+  "EARPIECE": "سماعة الأذن",
+  "MICROPHONE": "الميكروفون",
+  "SENSORS": "الحساسات",
+  "ON REQUEST": "عند الطلب",
 };

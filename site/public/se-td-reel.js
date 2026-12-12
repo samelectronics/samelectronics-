@@ -331,7 +331,7 @@
     function strobe(l) { // every part, 0.09s each, colours swapping
       const n = Math.floor(l / 0.09), th = ['yel', 'dark', 'light'][n % 3]; fill(th); const im = imgs[n % imgs.length], S = W * (0.8 + 0.25 * ((n * 37) % 7) / 7);
       x.save(); x.translate(W / 2, H * 0.48); x.rotate(((n * 53) % 9 - 4) * 0.06); if (ok(im)) x.drawImage(im, -S / 2, -S / 2, S, S); x.restore();
-      big(T(['SCREENS', 'BATTERIES', 'CAMERAS', 'COVERS', 'FLEX', 'BOARDS'][n % 6]), 9 * u, inkOf(th), W / 2, H * 0.16); flash((l % 0.09) * 0.8, th === 'dark' ? Y : '#FFFFFF');
+      big(T(['SCREENS', 'BATTERIES', 'CAMERAS', 'COVERS', 'FLEX', 'SENSORS'] /* H.2.8a: no boards */[n % 6]), 9 * u, inkOf(th), W / 2, H * 0.16); flash((l % 0.09) * 0.8, th === 'dark' ? Y : '#FFFFFF');
     }
     // owner (R12): "we have more qualities now, the ad must list ALL of them, same style": every grade in the shop flashes
     // R16 (owner, doc 1 §B: "the manufacturers must all be covered too, in a fast boom-pam mode"): every maker flashes by name

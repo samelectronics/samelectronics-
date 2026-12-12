@@ -121,14 +121,14 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.2.4a (B19) | "start with the first highlight… not blank" CC10 | Step 01 filled immediately | OK (obs: Screen panel filled) |
 | H.2.4b | "any improvements… creativity?" CC10 | Proposal | Owner question |
 | H.2.5a (B20) | "dust… realive… circles… different fade spots moving" CC10; "dust too shiny" UC9 | Living soft dust, not shiny | Open |
-| H.2.5b | "yellowish circles appearing before the transition… dust turn into them at final call" UC9 | Bokeh only at final call | Fix (obs: large bokeh visible from the intro frame) |
+| H.2.5b | "yellowish circles appearing before the transition… dust turn into them at final call" UC9 | Bokeh only at final call | **Done** — cause: TdAtmosphere drew 9 lights + 16 outlined rings on every step (from CC10) and the dust had ringed specks; UC9 (later) wins: in the Teardown both follow the final stand (window.__tdStand), ringed specks removed, rings now soft discs. Obs: intro + steps clean |
 | H.2.6a (B21) | "sliding sound and a beep… real moving air" CC11 | Physical sounds | Open |
 | H.2.7a (B22) | "background… depth, light… quality" CC11 | Studio realism | Open |
-| H.2.8a (B24) | "teardown ad independent… don't slow… all qualities & manufacturers… fast boom pam" CC11 | Grade + maker coverage per step | Fix (obs: step 04 "Logic board" still sold; must follow 6 families) |
-| H.2.9a (B25) | "phone closes… quality… no kicking me down… scroll gently" CC12 | Smooth close/exit | Open |
+| H.2.8a (B24) | "teardown ad independent… don't slow… all qualities & manufacturers… fast boom pam" CC11 | Grade + maker coverage per step | **Done (boards)** — obs 1440 after rebuild: step 04 = "Audio & sensors · ON REQUEST · 5 named parts · Ask for a part" (opens the request sheet, not WhatsApp), 3D layer now has earpiece + grille, proximity/light sensors and microphone with matching callouts; final-call chip "Audio & sensors · On request" with the audio pose; teardown ad montage BOARDS→SENSORS. Grade/maker coverage in the ad still Open |
+| H.2.9a (B25) | "phone closes… quality… no kicking me down… scroll gently" CC12 | Smooth close/exit | Partly (exit glide fixed, see H.2.11a; close animation unchanged) |
 | H.2.9b | "blurred moving yellow circles not like the shop header… barely moving" CC12 | Same living bokeh as Shop header | Open |
 | H.2.10a (B23) | "phone going up… lags… jumping up and down" UC9 | No vertical jitter | Open |
-| H.2.11a (P.6) | handoff: Teardown returns scroll control promptly | Scroll hold | **Fix** (obs: 900 px of wheel = 1,485–1,980 px jumps) |
+| H.2.11a (P.6) | handoff: Teardown returns scroll control promptly | Scroll hold | **Done (exit)** — measured: one gesture = one step (495 px, all 10 steps); exit after final call was a 1,240 px throw → now the held stretch is skipped invisibly and the page glides 0.33 screen (≈300 px visible). Entry 990 px = the opening (by design) |
 
 ### H.3 Teardown → What We Offer (CC 12)
 | H.3.1a (B26) | "smooth fade… mouse glow cut in an ugly way" CC12 | Glow fades | Open |

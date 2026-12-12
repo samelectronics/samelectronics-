@@ -4210,5 +4210,9 @@ const DICT: Record<string, string> = {
   "families": "ezinụlọ",
   "We source it for you": "Anyị ga-achọtara gị ya",
   "Accessories": "Ngwa mgbakwunye",
+  "EARPIECE": "EKWE NTỊ",
+  "MICROPHONE": "IGWE OKWU",
+  "SENSORS": "IHE NCHỌPỤTA",
+  "ON REQUEST": "NA ARỊRỊỌ",
 };
 export default DICT;
