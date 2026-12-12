@@ -8,7 +8,7 @@
 // Sound design, generated live (no files), close to the old rules (follows Sounds on/off and volume, starts only after the
 // visitor has touched the page, stops completely off screen):
 //  · ENTRY, once: a short rising swell into a deep impact with a soft metal ring. It never repeats while the visitor stays.
-//  · MUSIC, from the moment the phone opens: a quiet, distant, adventurous cue in D minor: a slow pad on four chords, a soft
+//  · MUSIC (revised H.2.1a, see playBar), from the moment the phone opens: a quiet, distant, adventurous cue in D minor: a slow pad on four chords, a soft
 //    plucked arpeggio that echoes, a low root and, every few bars, one long heroic note. No drums, no heartbeat, no swells.
 //    The chords alternate between two eight-bar phrases and the arpeggio is varied each bar, so it never loops audibly.
 //  · EACH STEP, real: a small latch "tick" and a low thud as the part unlocks, with a short breath of moved air. No sweep.
@@ -51,22 +51,14 @@ export default function TdAmbience() {
     // MUSIC: one bar = 4 beats at 84 bpm
     const BARLEN = (4 * 60) / 84;
     const playBar = (at: number) => {
-      // Nov (doc 4: "it sounds like music; I love the background sound effects, something in the distance, not musical, relaxing, cinematic"):
-      // no chords, no plucks, no melody. A bed of texture: a deep drone that breathes, a slow wash of distant air, a sub swell now and then, and
-      // every few bars one far-off metallic ring (inharmonic, so it is a sound and not a note), all heavily in the distance.
-      const t0 = at, rnd = (n: number) => hash(bar * 7 + n);
-      // drone: root, fifth and a soft octave, so low it is felt; the filter opens and closes with the bar
-      [[HZ(38), 0.1, 'sine'], [HZ(45), 0.05, 'triangle'], [HZ(50), 0.03, 'sine']].forEach(([f, am, ty], i) => tone(t0, f as number, BARLEN + 1.6, am as number, ty as OscillatorType, BARLEN * 0.85, 380 + 220 * Math.sin(bar * 0.7 + i), 0.55, i ? 5 : 0));
-      // distant air: a slow band of noise that drifts up and back down
-      if (c) { const n = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(); n.buffer = noise(c, BARLEN + 1.2); bp.type = 'bandpass'; bp.Q.value = 1.1;
-        bp.frequency.setValueAtTime(220 + rnd(1) * 160, t0); bp.frequency.linearRampToValueAtTime(520 + rnd(2) * 380, t0 + BARLEN * 0.55); bp.frequency.linearRampToValueAtTime(240 + rnd(3) * 140, t0 + BARLEN + 1);
-        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.045 + prog * 0.02, t0 + BARLEN * 0.5); g.gain.linearRampToValueAtTime(0.0001, t0 + BARLEN + 1.1);
-        n.connect(bp); bp.connect(g); send(g, 0.8); n.start(t0); n.stop(t0 + BARLEN + 1.3); nodes.push(n); }
-      // sub swell: felt in the chest every fourth bar
-      if (bar % 4 === 0) tone(t0, HZ(26 + (rnd(4) > 0.5 ? 2 : 0)), BARLEN * 1.8, 0.11, 'sine', BARLEN * 0.9, 160, 0.1);
-      // one far-off metallic ring now and then (inharmonic partials: a sound, not a note)
-      if (bar % 3 === 1) { const f0 = [HZ(62), HZ(65), HZ(69), HZ(58)][Math.floor(rnd(5) * 4)], at2 = t0 + rnd(6) * BARLEN * 0.6;
-        [[1, 0.03, 3.2], [2.76, 0.016, 2.2], [5.4, 0.008, 1.4]].forEach(([r, am, len]) => tone(at2, f0 * r, len, am, 'sine', 0.01, 6000, 0.95)); }
+      // H.2.1a (owner UC9: the old bed sounded "like waves hitting the beach… a bell ringing every time… a whale, spooky"; red:
+      // "THERE ISN'T ANY KIND OF DISTANT SUSPENSE BACKGROUND MUSIC ANYMORE?"): distant suspense music again, but calm. A soft
+      // string-like pad on a slow minor progression (two bars per chord), a low root, and a muted pulse on each beat a long way off.
+      // No noise wash (the "waves"), no metallic ring (the "bell"), no sub swell (the "whale").
+      const t0 = at, CH = [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52]], ch = CH[Math.floor(bar / 2) % 4], first = bar % 2 === 0;
+      if (first) ch.forEach((n, i) => [-6, 6].forEach((det) => tone(t0, HZ(n + 12), BARLEN * 2 + 1.8, 0.016, 'sawtooth', BARLEN * 0.7, 900 + 120 * i, 0.85, det)));
+      if (first) tone(t0, HZ(ch[0] - 12), BARLEN * 2 + 1.2, 0.05, 'sine', BARLEN * 0.6, 300, 0.4);
+      for (let b = 0; b < 4; b++) { const tb = t0 + (b * BARLEN) / 4; tone(tb, HZ(ch[0] - 12), 0.32, b === 0 ? 0.03 : 0.018, 'triangle', 0.01, 420, 0.5); }
       bar++;
     };
     const build = () => {

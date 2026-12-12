@@ -114,9 +114,9 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 ### H.2 Teardown (CC 9–12, UC 9)
 | ID | Owner words | Sub-items | Status |
 |---|---|---|---|
-| H.2.1a (B16) | "vacuum… drum… repeating" CC9; "waves hitting the beach… bell… whale" UC9; "NO DISTANT SUSPENSE BACKGROUND MUSIC ANYMORE?" UC9 red | Dramatic entry cue once; distant adventurous ambient bed after phone opens; no repeating hits | Open (cannot hear here; code review) |
+| H.2.1a (B16) | "vacuum… drum… repeating" CC9; "waves hitting the beach… bell… whale" UC9; "NO DISTANT SUSPENSE BACKGROUND MUSIC ANYMORE?" UC9 red | Dramatic entry cue once; distant suspense music after the phone opens; no repeating hits | **Done (code review only — needs your ear)**: entry cue once (unchanged); bed rewritten: noise wash (the "waves"), metallic ring (the "bell") and sub swell (the "whale") removed; quiet distant minor pad Dm–B♭–Gm–A, low root, muted far pulse |
 | H.2.1b | "why does it stop when u leave website" UC9 | (praised as great) keep stop-on-leave | OK |
-| H.2.2a (B17) | "title weird in other languages… not centred… y cut" CC9 | All 24 languages centred, no descender clip | Open |
+| H.2.2a (B17) | "title weird in other languages… not centred… y cut" CC9 | All 24 languages centred, no descender clip | Partly — obs 1440: ar, hi, ur, am centred, no clipped descenders; rest in final 24-language sweep |
 | H.2.3a (B18) | "screenshot… final call already… should freeze" CC10 | Pause on blur/screenshot | OK (B18) |
 | H.2.4a (B19) | "start with the first highlight… not blank" CC10 | Step 01 filled immediately | OK (obs: Screen panel filled) |
 | H.2.4b | "any improvements… creativity?" CC10 | Proposal | Owner question |
@@ -127,7 +127,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.2.8a (B24) | "teardown ad independent… don't slow… all qualities & manufacturers… fast boom pam" CC11 | Grade + maker coverage per step | **Done (boards)** — obs 1440 after rebuild: step 04 = "Audio & sensors · ON REQUEST · 5 named parts · Ask for a part" (opens the request sheet, not WhatsApp), 3D layer now has earpiece + grille, proximity/light sensors and microphone with matching callouts; final-call chip "Audio & sensors · On request" with the audio pose; teardown ad montage BOARDS→SENSORS. Grade/maker coverage in the ad still Open |
 | H.2.9a (B25) | "phone closes… quality… no kicking me down… scroll gently" CC12 | Smooth close/exit | Partly (exit glide fixed, see H.2.11a; close animation unchanged) |
 | H.2.9b | "blurred moving yellow circles not like the shop header… barely moving" CC12 | Same living bokeh as Shop header | Open |
-| H.2.10a (B23) | "phone going up… lags… jumping up and down" UC9 | No vertical jitter | Open |
+| H.2.10a (B23) | "phone going up… lags… jumping up and down" UC9 | No vertical jitter | Open — trace (headless, 165 frames): during the 3 s opening scroll stays 1030 and p stays 0.15 (nothing fights the rise; it is clock-driven); headless runs ~20 fps so the jitter can't be reproduced here → recheck on iPad step / owner device |
 | H.2.11a (P.6) | handoff: Teardown returns scroll control promptly | Scroll hold | **Done (exit)** — measured: one gesture = one step (495 px, all 10 steps); exit after final call was a 1,240 px throw → now the held stretch is skipped invisibly and the page glides 0.33 screen (≈300 px visible). Entry 990 px = the opening (by design) |
 
 ### H.3 Teardown → What We Offer (CC 12)
