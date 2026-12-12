@@ -162,10 +162,10 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.6.1e | "graphite not black text" CC13 | Text colour | OK (computed: every text node in #quality is #26282B / #3D3E3F graphite, white or brand; no black) |
 
 ### H.7 Deals & arrivals (CC 14)
-| H.7.1a (B34) | "shine… no sequence" CC14 | Ordered sweep | Open |
-| H.7.1b | "background… realistic" CC14 | Studio backdrop | Open |
-| H.7.1c (B35) | "boxes appear top to bottom" CC14 | Ordered entry | Open |
-| H.7.1d | "tags must resemble our shop" CC14 | Shared grade tag component | Fix (obs: outlined yellow chips differ from Shop tags) |
+| H.7.1a (B34) | "shine… no sequence" CC14 | Ordered sweep | OK (code: one light band crosses the whole row on one clock, replacing 26 per-card shines at random delays) |
+| H.7.1b | "background… realistic" CC14 | Studio backdrop | OK (obs: key light from above, cyclorama sweep and floor shadow behind every part) |
+| H.7.1c (B35) | "boxes appear top to bottom" CC14 | Ordered entry | OK (code: pre-order rows enter in order top → bottom, 0.15–0.8 s) |
+| H.7.1d | "tags must resemble our shop" CC14 | Shared grade tag component | **Done** (obs: the Shop GradeTag on the spotlight and every card; plus the drifting row now fades at both edges instead of cutting a card through its text) |
 
 ### H.8 Wholesale / Stock up (CC 14–15)
 | H.8.1a (B36) | "light up as a bulb… then all off" CC15 | Bulb sequence | Open (obs: all three yellow at capture) |

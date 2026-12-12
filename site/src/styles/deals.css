@@ -230,3 +230,8 @@ html[dir='rtl'] .dl-new, html[dir='rtl'] .dl-flaps, html[dir='rtl'] .dl-ship-clo
 .dl-pre li:nth-child(1) { animation-delay: .15s; } .dl-pre li:nth-child(2) { animation-delay: .32s; } .dl-pre li:nth-child(3) { animation-delay: .49s; } .dl-pre li:nth-child(4) { animation-delay: .66s; } .dl-pre li:nth-child(n+5) { animation-delay: .8s; }
 @keyframes dlPreIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .dl-pre li { animation: none; } }
+
+/* H.7.1d: grades use the Shop's tag (.tq); keep its own look inside the card */
+#deals .tq { align-self: flex-start; }
+/* the drifting row fades out at both edges instead of cutting a card through its text */
+.dl-track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); }
