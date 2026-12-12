@@ -440,3 +440,19 @@ html[dir='rtl'] .wf-real > svg:last-child { transform: scaleX(-1); }
 @keyframes wfS2 { 0%, 26% { stroke-dashoffset: .1; opacity: 0; } 27% { opacity: 1; } 41% { stroke-dashoffset: -1; opacity: 1; } 42%, 100% { stroke-dashoffset: -1; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .wf .wf-steps svg.wire .lit { animation: none !important; stroke-dashoffset: 0; } .wf .wf-steps svg.wire .spark { display: none; } }
 @media (max-width: 700px) { .wf .wf-steps svg.wire { flex-basis: 100%; height: 22px; margin: 4px 0; } }
+
+/* H.8.1a (obs): the wire's light is revealed with a clip instead of a pathLength dash. On a stretched SVG with a non-scaling
+   stroke Chrome measures that dash in the wrong units, so the light stopped about two-thirds along the wire and a lit stub
+   showed while every bulb was off. Now each wire fills completely, edge to edge, as its next bulb switches on. */
+.wf .wf-steps svg.wire .lit { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; clip-path: inset(-6px 100% -6px 0); }
+.wf .wf-steps svg.wire .spark { display: none !important; }
+.wf.wf-seen .wf-steps svg.wire.w1 .lit { animation: wfC1 6s .3s infinite both !important; }
+.wf.wf-seen .wf-steps svg.wire.w2 .lit { animation: wfC2 6s .3s infinite both !important; }
+@keyframes wfC1 { 0%, 8% { clip-path: inset(-6px 100% -6px 0); opacity: 1; } 24%, 82% { clip-path: inset(-6px 0 -6px 0); opacity: 1; } 92%, 100% { clip-path: inset(-6px 0 -6px 0); opacity: 0; } }
+@keyframes wfC2 { 0%, 26% { clip-path: inset(-6px 100% -6px 0); opacity: 1; } 42%, 82% { clip-path: inset(-6px 0 -6px 0); opacity: 1; } 92%, 100% { clip-path: inset(-6px 0 -6px 0); opacity: 0; } }
+html[dir='rtl'] .wf .wf-steps svg.wire .lit { clip-path: inset(-6px 0 -6px 100%); }
+@keyframes wfC1r { 0%, 8% { clip-path: inset(-6px 0 -6px 100%); opacity: 1; } 24%, 82% { clip-path: inset(-6px 0 -6px 0); opacity: 1; } 92%, 100% { clip-path: inset(-6px 0 -6px 0); opacity: 0; } }
+@keyframes wfC2r { 0%, 26% { clip-path: inset(-6px 0 -6px 100%); opacity: 1; } 42%, 82% { clip-path: inset(-6px 0 -6px 0); opacity: 1; } 92%, 100% { clip-path: inset(-6px 0 -6px 0); opacity: 0; } }
+html[dir='rtl'] .wf.wf-seen .wf-steps svg.wire.w1 .lit { animation-name: wfC1r !important; }
+html[dir='rtl'] .wf.wf-seen .wf-steps svg.wire.w2 .lit { animation-name: wfC2r !important; }
+@media (prefers-reduced-motion: reduce) { .wf .wf-steps svg.wire .lit { animation: none !important; clip-path: none; } }

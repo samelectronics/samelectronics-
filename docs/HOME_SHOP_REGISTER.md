@@ -168,10 +168,10 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.7.1d | "tags must resemble our shop" CC14 | Shared grade tag component | **Done** (obs: the Shop GradeTag on the spotlight and every card; plus the drifting row now fades at both edges instead of cutting a card through its text) |
 
 ### H.8 Wholesale / Stock up (CC 14–15)
-| H.8.1a (B36) | "light up as a bulb… then all off" CC15 | Bulb sequence | Open (obs: all three yellow at capture) |
-| H.8.1b (B37) | "yellow in the pallet builder dead and cheap" CC15 | Pallet stage lighting | **Redesign** (obs: blob-shaped light behind cartons) |
-| H.8.1c (B54) | "flow behind them… yellow LED… everywhere" CC15 | Under-glow on boxes site-wide | Open |
-| H.8.1d | entry visible on fast scroll | — | **Fix** (obs: blank 900 px at section top) |
+| H.8.1a (B36) | "light up as a bulb… then all off" CC15 | Bulb sequence | **Done** (obs, 6 timed frames: all off → 1 → wire fills edge to edge → 2 → 3 → all off together; no ring. Fixed: the wire light stopped ⅔ along and a lit stub showed with every bulb off — a pathLength dash on a stretched non-scaling SVG; now a clip reveal, RTL mirrored) |
+| H.8.1b (B37) | "yellow in the pallet builder dead and cheap" CC15 | Pallet stage lighting | **Done** (obs before/after: a soft beam from the key light now lands on the pallet and a pool of light sits on the floor where it stands; no horizon line, per the earlier owner note; three stacked earlier overrides found — the live one is hero-final.css) · owner to judge on device |
+| H.8.1c (B54) | "flow behind them… yellow LED… everywhere" CC15 | Under-glow on boxes site-wide | Partly (Wholesale: LED strip along the floor with light running through it; applied per section as I reach them — tracked under each section) |
+| H.8.1d | entry visible on fast scroll | — | **Done** (obs: fast jump — headline rising at 100 ms, in place by 300 ms; the pallet now fades in 0.25 s after the section is seen instead of 1.1 s, so the stage is never an empty yellow wall) |
 
 ### H.9 Repair Lab (CC 15)
 | H.9.1a (B38) | "improvements… tools placement… graphite… studio floor/shadow/light" CC15 | Repair stage | Fix (obs: stage near-black, phone barely visible) |

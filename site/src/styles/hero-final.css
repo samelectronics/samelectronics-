@@ -180,10 +180,13 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 @media (prefers-reduced-motion: reduce) { #circuit .cx-steps li > i::after { animation: none !important; opacity: 1; } #circuit .cx-steps li > i { animation: none !important; -webkit-text-fill-color: #26282B; } }
 
 /* Home end-of-doc p.14 ("the yellow in the pallet builder looks dead and cheap"): the stage was one flat gold gradient with the pallet floating in it.
+   H.8.1b: plus a soft beam from the key light onto the pallet and a pool of light on the floor where it stands (no horizon line, owner).
    It now has a studio floor: a lit horizon, a soft floor plane that darkens toward the viewer, and a real contact shadow under the pallet. */
 .wf .wf-floor {
   background:
-    radial-gradient(46% 38% at 52% 16%, rgba(255,247,214,.85), rgba(255,247,214,0) 72%),
+    radial-gradient(38% 8% at 52% 85%, rgba(255,250,228,.55), rgba(255,250,228,0) 100%),
+    conic-gradient(from 166deg at 52% -8%, rgba(255,248,222,0) 0deg, rgba(255,248,222,.3) 14deg, rgba(255,248,222,0) 28deg),
+    radial-gradient(46% 38% at 52% 16%, rgba(255,247,214,.7), rgba(255,247,214,0) 72%),
     radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0) 52%, rgba(142,88,0,.5) 100%),
     linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(190,120,0,.10) 56%, rgba(150,92,0,.22) 78%, rgba(130,80,0,.34) 100%),
     url(/assets/noise/n-c39f7bf612.webp),
