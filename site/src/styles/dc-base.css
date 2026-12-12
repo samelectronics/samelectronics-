@@ -1286,3 +1286,14 @@ html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); colo
 
 #top .hero-board-pads { opacity: .8; }
 #top .hero-board-pads[fill="#f7c032"] { filter: drop-shadow(0 0 2px #f7c03280); }
+
+/* H.9.1a (obs): the repair film opens the phone like a book; its open screen half was cut by the edge of a 560 px square
+   canvas (it looked like a black slab clipped at the left of the stage). The canvas now spans the whole 760 px stage, so
+   every frame of the repair stays inside the frame.
+   H.3 / H.10 (obs): an old 2 px border-top on the stage floor drew a hard grey horizon across all three stages, through
+   the globe; the floor now melts into the wall as the newer rule intends. */
+.wwo-boxes .wo-rflip { width: 760px !important; }
+.wwo-boxes [data-w='Rscene']::after, .wwo-boxes [data-w='Wscene']::after, .wwo-boxes [data-w='Gscene']::after { border-top: 0 !important; }
+/* H.3 rule ("none of them may go outside of that frame or touch anything outside"): the full carton stack touched and was
+   cut by the top of the Wholesale stage; the pallet is a little smaller and sits lower, so the tallest stack keeps clear air */
+.wwo-boxes .wo-pd { width: 520px !important; transform: translate(-50%, -40%) !important; }
