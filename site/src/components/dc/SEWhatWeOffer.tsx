@@ -253,7 +253,7 @@ function render(v: Vals) {
                   inset: '0',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4,minmax(0,300px))',
-                  gridTemplateRows: '410px 410px',
+                  gridTemplateRows: '436px 436px', /* H.4: room for three full tag rows */
                   gap: '24px',
                   justifyContent: 'space-between',
                 }}
@@ -289,7 +289,7 @@ function render(v: Vals) {
                   zIndex: '2',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4,minmax(0,300px))',
-                  gridTemplateRows: '410px 410px',
+                  gridTemplateRows: '436px 436px', /* H.4: room for three full tag rows */
                   gap: '24px',
                   justifyContent: 'space-between',
                 }}
