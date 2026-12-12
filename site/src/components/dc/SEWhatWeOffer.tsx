@@ -3,6 +3,7 @@
 import RepairFlip from '../home/RepairFlip';
 import React from 'react';
 import InfoTip from '@/components/home/InfoTip';
+import { GradeTag, MakerTag } from '@/components/shop/Tags';
 import PalletDrop from '@/components/home/PalletDrop';
 import DotGlobe from '@/components/home/DotGlobe';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
@@ -238,7 +239,7 @@ function render(v: Vals) {
                 data-w="intro"
                 style={{ margin: '0 0 6px', maxWidth: '360px', fontSize: '16px', lineHeight: '1.5', color: '#3D3E3F', textWrap: 'pretty' }}
               >
-                Eight part families in every grade, plus repairs, trade prices and shipping worldwide.
+                Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.
               </p>
               {'\n      '}
             </div>
@@ -321,8 +322,9 @@ function render(v: Vals) {
                           )}
                           <span data-w={`ch${s(v.f?.i)}`} className="wo-chips">
                             {(Array.isArray(v.f?.chips) ? v.f?.chips : []).map((c: any, j: number) => (
-                              <span key={j} className={'wo-chip' + (c.k === 'maker' ? ' m' : '')}>
-                                {String(c.n)}
+                              <span key={j} className="wo-tagw">
+                                {/* H.4 / U: the Shop's own grade and maker tags (one tag look on Home and Shop) */}
+                                {c.k === 'maker' ? <MakerTag m="" name={String(c.n)} size="sm" /> : <GradeTag g={String(c.n)} name={String(c.n)} size="sm" />}
                                 <InfoTip name={c.n} kind={c.k} />
                               </span>
                             ))}

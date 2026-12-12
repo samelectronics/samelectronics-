@@ -4215,5 +4215,7 @@ const DICT: Record<string, string> = {
   "MICROPHONE": "MAIKROFONI",
   "SENSORS": "VIHISI",
   "ON REQUEST": "KWA OMBI",
+  "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Familia sita za vipuri na vifaa vya ziada kwa kila daraja, pamoja na matengenezo, bei za jumla na usafirishaji duniani kote.",
+  "Screen protectors": "Vilinda skrini",
 };
 export default DICT;

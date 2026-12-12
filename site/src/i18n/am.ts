@@ -4217,5 +4217,7 @@ const DICT: Record<string, string> = {
   "MICROPHONE": "ማይክሮፎን",
   "SENSORS": "ሴንሰሮች",
   "ON REQUEST": "በጥያቄ",
+  "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "በሁሉም ደረጃ ስድስት የመለዋወጫ ቤተሰቦች እና ተጨማሪ ዕቃዎች፣ ከጥገና፣ ከጅምላ ዋጋ እና ከዓለም አቀፍ መላኪያ ጋር።",
+  "Screen protectors": "የስክሪን መከላከያዎች",
 };
 export default DICT;

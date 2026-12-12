@@ -5104,4 +5104,6 @@ export const R8: Record<string, string> = {
   "MICROPHONE": "الميكروفون",
   "SENSORS": "الحساسات",
   "ON REQUEST": "عند الطلب",
+  "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "ست فئات من القطع والإكسسوارات بكل الدرجات، مع الصيانة وأسعار الجملة والشحن لكل العالم.",
+  "Screen protectors": "واقيات الشاشة",
 };

@@ -4192,5 +4192,7 @@ const DICT: Record<string, string> = {
   "MICROPHONE": "MIKROPONO",
   "SENSORS": "MGA SENSOR",
   "ON REQUEST": "KAPAG HINILING",
+  "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Anim na pamilya ng piyesa at mga accessory sa bawat grado, kasama ang repair, presyong pakyawan at pagpapadala sa buong mundo.",
+  "Screen protectors": "Mga screen protector",
 };
 export default DICT;

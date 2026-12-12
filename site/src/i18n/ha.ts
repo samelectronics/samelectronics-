@@ -4215,5 +4215,7 @@ const DICT: Record<string, string> = {
   "MICROPHONE": "MAKIRUFO",
   "SENSORS": "NA'URORIN JI",
   "ON REQUEST": "BISA BUƘATA",
+  "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Rukunin kayan gyara shida da kayan haɗi a kowane mataki, tare da gyara, farashin jumla da jigilar kaya a duk duniya.",
+  "Screen protectors": "Masu kare allo",
 };
 export default DICT;

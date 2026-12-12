@@ -4215,5 +4215,7 @@ const DICT: Record<string, string> = {
   "MICROPHONE": "MICRÓFONO",
   "SENSORS": "SENSORES",
   "ON REQUEST": "BAIXO PEDIDO",
+  "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Seis familias de pezas e accesorios en todas as calidades, ademais de reparacións, prezos por xunto e envíos a todo o mundo.",
+  "Screen protectors": "Protectores de pantalla",
 };
 export default DICT;

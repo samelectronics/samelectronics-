@@ -4217,5 +4217,7 @@ const DICT: Record<string, string> = {
   "MICROPHONE": "麦克风",
   "SENSORS": "传感器",
   "ON REQUEST": "按需订购",
+  "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "六大配件类别和配件周边，涵盖所有品质，另有维修、批发价和全球配送。",
+  "Screen protectors": "屏幕保护膜",
 };
 export default DICT;

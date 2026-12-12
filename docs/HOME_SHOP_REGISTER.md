@@ -131,18 +131,21 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.2.11a (P.6) | handoff: Teardown returns scroll control promptly | Scroll hold | **Done (exit)** — measured: one gesture = one step (495 px, all 10 steps); exit after final call was a 1,240 px throw → now the held stretch is skipped invisibly and the page glides 0.33 screen (≈300 px visible). Entry 990 px = the opening (by design) |
 
 ### H.3 Teardown → What We Offer (CC 12)
-| H.3.1a (B26) | "smooth fade… mouse glow cut in an ugly way" CC12 | Glow fades | Open |
-| H.3.1b | handoff: no seam, no oversized spacer | Transition | Open (obs: tall empty pre-roll frame above teardown at y=900) |
+| H.3.1a (B26) | "smooth fade… mouse glow cut in an ugly way" CC12 | Glow fades | **Done** (code: section pointer shine + grain now fade out over the last 220 px of every section instead of a hard cut) — visual on device in sweep |
+| H.3.1b | handoff: no seam, no oversized spacer | Transition | **Done** (obs: the 340 px empty graphite→white band below the teardown is now a 160 px fade; mobile 96 px) |
 
 ### H.4 What We Offer (CC 12–13)
 | H.4.1a | "bland… cover more details… suggestions" CC12 | Richer section | Redesign |
-| H.4.1b (B27) | "black not graphite… no details, shadows, depth, studio background" CC12 | Graphite studio cards | Fix |
+| H.4.1b (B27) | "black not graphite… no details, shadows, depth, studio background" CC12 | Graphite studio cards | OK (obs 1440: graphite cards on studio floor with shadow; repair/wholesale/worldwide each its own material) |
 | H.4.2a (B28) | "none may go outside that frame" CC12 | Contained animations | Open |
 | H.4.2b | "backgrounds… studio ground disappears into shade" CC12 | Studio floor | Open |
-| H.4.2c | "phone centred… not the same placement as others" CC12 | Consistent placement | Open |
-| H.4.2d (B29) | "tools… cheap" CC12 | Better tools | Open |
+| H.4.2c | "phone centred… not the same placement as others" CC12 | Consistent placement | OK (obs: repair phone, pallet, globe all centred on the same stage line) |
+| H.4.2d (B29) | "tools… cheap" CC12 | Better tools | OK — tools card no longer shown (families follow the Shop; Tools = Shop 'coming soon') |
 | H.4.2e | "white could combine yellow and graphite" CC13 | Mixed palettes | OK (obs: graphite/yellow/white trio) |
-| H.4.3a | S-cat: families must follow 6 families + Accessories, no logic boards | Home family grid | **Fix** (obs: 8 old families incl. "Logic boards · Ask us") |
+| H.4.3a | S-cat: families must follow 6 families + Accessories, no logic boards | Home family grid | **Done** — obs 1440 after rebuild: Display · Power & charging · Housing · Cameras · Audio & sensors (on request, 5 named parts, Ask for a part) · Flex & small parts · Accessories (on request, Screen protectors) · Every named part (30 · 7 families → Find My Part); grade/maker chips are the Shop's own tags; buttons never wrap; intro copy 'Six part families and accessories…' in 24 languages |
+
+| H.4.4a (new, obs) | handoff: "remove sample claims" | Service cards show 24h same-day repairs · 10 units trade minimum · 29+ countries from sample serviceStats | **Owner** — confirm or remove each figure |
+| H.4.4b (new, obs) | round-3 §0: one data source | Teardown/What We Offer count raw SE_DATA (Display 3,369) while the Shop uses the filtered catalogue | Open · resolves with the real SKU list |
 
 ### H.5 Live Board (CC 13)
 | H.5.1a | "no more green circle" CC13 | Eyebrow dot removed | OK (obs) |

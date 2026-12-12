@@ -502,6 +502,10 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 .wo-chip .se-info { width: 14px; height: 14px; font-size: 9px; }
 .wo-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
 .wo-from { color: #B9BBBF; white-space: nowrap; line-height: 1.15; }
+/* H.4: buttons never wrap (equal buttons, UC3); a long note on the left wraps instead */
+.wo-shop { white-space: nowrap; flex: none; }
+.wo-from:has(> b:only-child) { white-space: normal; font-size: 13px; }
+.wo-tagw { display: inline-flex; align-items: center; gap: 3px; }
 .wo-from b { font-weight: 600; color: #FFFFFF; }
 .wo-from em { display: block; margin-top: 2px; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: #8C9096; }
 .wo-shop { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; background: #F7C032; color: #26282B;
@@ -571,7 +575,7 @@ html[dir='rtl'] .ipb { padding: 14px 16px 14px 10px; }
 .wo-card { background: #26282B !important; box-shadow: 0 1px 2px rgba(38, 40, 43, .08), 0 18px 34px -20px rgba(38, 40, 43, .45) !important; }
 .wo-stage { position: absolute; left: 10px; right: 10px; top: 10px; height: 182px; border-radius: 12px; background: #2E3034; }
 .wo-pose { position: absolute; left: 50%; top: 14px; width: 176px; height: 176px; margin-left: -88px; object-fit: contain; display: block; }
-.wo-chips { gap: 6px !important; max-height: 56px !important; }
+.wo-chips { gap: 6px !important; max-height: 70px !important; /* H.4: three full rows of Shop tags (Display has 4 grades + a maker); never a half-cut row */ }
 .wo-chip { height: 22px; box-sizing: border-box; padding: 0 4px 0 8px !important; gap: 5px !important; font-size: 10px !important; border-radius: 6px !important; }
 .wo-chip .se-info { width: 13px !important; height: 13px !important; font-size: 8.5px !important; margin: 0 !important; }
 
@@ -671,9 +675,10 @@ html.se-intro-done #top [data-hero-text] > *, html.se-intro-done #top [data-hero
    so the fade below starts from exactly the same colour: one continuous floor running into the showroom, no cut */
 .td-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; z-index: 40; pointer-events: none;
   background: linear-gradient(180deg, rgba(31, 32, 35, 0) 0%, rgba(31, 32, 35, .55) 55%, #1F2023 100%); }
-#teardown::after { content: ''; display: block; height: 340px; pointer-events: none;
+/* H.3.1b (handoff: no seam, no oversized spacer): the same smooth floor-to-showroom fade, 160 px instead of a 340 px empty band */
+#teardown::after { content: ''; display: block; height: 160px; pointer-events: none;
   background: linear-gradient(180deg, #1F2023 0%, #202124 8%, #232427 16%, #2A2C2F 24%, #36383B 32%, #4A4C50 40%, #66686C 48%, #86888C 56%, #A6A8AB 64%, #C3C5C7 72%, #D9DBDD 80%, #E8E9EA 88%, #F2F3F4 100%); }
-@media (max-width: 860px) { #teardown::after { height: 160px; } }
+@media (max-width: 860px) { #teardown::after { height: 96px; } }
 
 /* owner (27 Oct) · site-wide entry: every section's eyebrow, title, text and cards rise in, one after another, each time
    the section comes into view (SectionFX toggles data-se-vis; leaving resets it so it replays) */
@@ -774,7 +779,8 @@ h2[data-se-rise][data-se-on] { animation-name: seSecTitle; animation-duration: .
 @keyframes seLed { 0% { transform: translate(0, 0); } 50% { transform: translate(28vw, 30%); } 100% { transform: translate(8vw, 60%); } }
 .se-tex-yel .pl { inset: 0; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 4px); }
 /* R9 · materials: grain fades in from the top (never starts halfway), soft studio light, pointer shine */
-.se-tex { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 320px); mask-image: linear-gradient(180deg, transparent 0, #000 320px); }
+/* H.3.1a (owner CC12: "mouse glow cut in an ugly way"): the pointer shine and grain fade out at the bottom edge too, never a hard cut */
+.se-tex { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 320px, #000 calc(100% - 220px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 320px, #000 calc(100% - 220px), transparent 100%); }
 .se-tex .gr { inset: 0; opacity: .5; background-image: url(/assets/noise/n-c39f7bf612.webp); }
 .se-tex-dark .gr { opacity: .9; filter: invert(1); }
 .se-tex-light .lt, .se-tex-yel .lt { left: 0; right: 0; top: 0; height: 100%; width: auto; margin: 0; border-radius: 0; background: radial-gradient(60% 520px at 50% 0, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 100%), radial-gradient(40% 380px at 85% 55%, rgba(255, 250, 235, .45), rgba(255, 250, 235, 0) 100%); }
