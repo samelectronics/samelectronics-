@@ -48,15 +48,15 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | U.9a (P10,B57) | "info button… Samsoom… read more… safe side" CC2; "STILL CHEAP… title barely taking space… button below cheap" UC9 red | Info card redesign: full use of space, strong title, proper Read more | InfoTip | obs + flip test near edges | Redesign |
 | U.9b | "i infos same size as the text" CC11 | (i) scales with adjacent text | InfoTip | measure | Open |
 | U.10a (P16) | "Samsoom… every circle sized differently… bulb into frame… tiny" CC4 red; "STILL AN ISSUE SAMSOOM IS DISTANT" UC4 red | One framing rule: centred, top/bottom clear, large | all Samsoom circles | measure every frame | Open |
-| U.10b | "ALWAYS MOVING… ACTIVE NOT PASSIVE" CC24 | Idle float in every circle | all | obs | Open |
+| U.10b | "ALWAYS MOVING… ACTIVE NOT PASSIVE" CC24 | Idle float in every circle | all | obs | Verified — float+tilt measured moving in the notice circle (transform sampled 5× over 3 s) |
 | U.10c | "hate that emote… hand behind his back… mouth 3 dots" UC3 | Remove that emote | samsoom emotes | code | Open |
 | U.10d | "cuter tiny baby hands" UC3 red | Smaller rounder hands | Samsoom art | obs | Open |
 | U.10e | "reducing the black outline just a tiny bit… same for green" CC41 | Slightly thinner outlines | Samsoom art | compare | Open |
 | U.10f | "same limited emotes every time" CC41 | Wider emote rotation | samsoom | code | Open |
 | U.11a | "rule for all pop ups (screenshot, wifi, no wifi, slow, vpn)… frame not altered… small circle bottom-right with moving icon… same sizing… read more same boldness" CC9 red | Shared notice template | NetNotice etc | obs each | Open |
-| U.11b | "timer under each pop up… part of the pop up" CC24 red | Timer is a yellow energy strip attached to the card | notices | obs | Open |
-| U.11c | "wifi icon… inside the frame of Samsoom cut" CC24 | Badge never clipped | notices | obs | Open |
-| U.11d (A1) | "slow wifi… no warning" CC24 | Slow-connection notice fires | NetNotice | emulate slow | Open |
+| U.11b | "timer under each pop up… part of the pop up" CC24 red | Timer is a yellow energy strip attached to the card | notices | obs | Fixed — the card's own lit bottom rim (follows the rounded corners), burns down like a fuse end→start, never to the middle; RTL mirrored (obs 1440 EN/AR, 390) |
+| U.11c | "wifi icon… inside the frame of Samsoom cut" CC24 | Badge never clipped | notices | obs | Verified — badge sits on the frame's bottom-right edge, fully drawn (obs offline/slow/back) |
+| U.11d (A1) | "slow wifi… no warning" CC24 | Slow-connection notice fires | NetNotice | emulate slow | Fixed — first reading at 5 s, a slow page load counts as one reading; fires under emulated slow 3G (emulation) |
 | U.12a | "click bounce too fun" CC3 → "great job" red | Keep current press effect | buttons | — | OK (owner) |
 | U.13a | "rich depth… mouse glow… some pages don't work" CC3 | Soft yellow cursor glow on Home sections | MouseGlow | obs | Open |
 | U.13b (A30) | "remove the mouse glow… serious place" CC39, CC36 | No cursor glow anywhere in Shop/product/filters | MouseGlow | obs | Open |

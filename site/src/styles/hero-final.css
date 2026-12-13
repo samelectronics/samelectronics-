@@ -1024,3 +1024,16 @@ html body footer .ft-mark::before { content: attr(data-t) !important; position: 
 html body footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0 48.2%, rgba(255,200,80,0) 48.4%, rgba(255,210,90,.6) 49.4%, #FFF8E2 50%, rgba(255,210,90,.6) 50.6%, rgba(255,200,80,0) 51.6%, transparent 51.8% 100%) !important; background-size: 300% 100% !important; background-repeat: no-repeat !important; background-position: 120% 0; -webkit-background-clip: text !important; background-clip: text !important; filter: none !important; animation: ftLight 4.5s cubic-bezier(.45,0,.25,1) infinite !important; }
 @keyframes ftLight { 0% { background-position: 120% 0; } 53%, 100% { background-position: -20% 0; } }
 @media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after { animation: none !important; opacity: 0; } }
+
+/* U.11b (CC24 red: "the timer under each pop-up is unacceptable, I wanted it to look part of the pop-up, not separate and alone down there";
+   "a smooth circuit, Sam Electronics yellow, running right under the box but stuck to it… I don't like how it ends at the middle").
+   The timer is now the card's own lit bottom edge: a 3px yellow LED rim that follows the card's rounded bottom corners, and burns down
+   like a fuse from the far end to the start (never toward the middle). A brighter spark rides the burning end. Mirrored in RTL. */
+html body .se-et2 { left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important; height: min(calc(var(--et-r, 22px) + 2px), 100%) !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; pointer-events: none; z-index: 5; }
+html body .se-et2::before, html body .se-et2 i { position: absolute; left: 0 !important; right: 0 !important; bottom: 0 !important; top: 0 !important; height: auto !important; background: none !important; box-sizing: border-box; border: 0 solid transparent; border-bottom-width: 3px; border-radius: 0 0 var(--et-r, 22px) var(--et-r, 22px) !important; }
+html body .se-et2::before { border-bottom-color: rgba(247,192,50,.2); box-shadow: none !important; }
+html body .se-et2 i { border-bottom-color: #F7C032; box-shadow: none !important; filter: drop-shadow(0 1px 3px rgba(247,192,50,.85)) drop-shadow(0 2px 8px rgba(247,192,50,.4)); transform: none !important; clip-path: inset(-12px 0 -12px 0); animation: seEt3 var(--et-ms, 8s) linear forwards !important; }
+@keyframes seEt3 { from { clip-path: inset(-12px 0 -12px 0); } to { clip-path: inset(-12px 100% -12px 0); } }
+html[dir="rtl"] body .se-et2 i, html[dir="rtl"] body .se-et2 i:is(*) { animation-name: seEt3r !important; background: none !important; transform: none !important; transform-origin: center !important; }
+@keyframes seEt3r { from { clip-path: inset(-12px 0 -12px 0); } to { clip-path: inset(-12px 0 -12px 100%); } }
+:is(.sn2, .se-toast, .mdt, .mdt3, .tq-offer):is(:hover, .hold, :focus-within) .se-et2 i { animation-play-state: paused !important; }
