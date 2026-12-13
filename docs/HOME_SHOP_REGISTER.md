@@ -216,8 +216,8 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.17.1a (B47,B56) | "material for grey not right… compare home hero" CC21 | Hero graphite material | **Fixed** · Reviews now uses the hero's exact layers (135° base, 6 px carbon weave fading from the start side, 28° sheen band, warm top-corner light); 4 px scanlines and full-width weave removed; RTL mirrored. obs 1440 side by side with hero |
 
 ### H.18 Finale (CC 21–22)
-| H.18.1a (B48) | "entry animation always works not just once… a bit late… spotlights" CC21-22 | Replays, earlier trigger | Open |
-| H.18.1b (B49) | "QUALITY WARRANTY PRICE don't match… weird line… icons cheap… add dust" CC22 | QWP band redesign | Open (obs: icons now removed, numbered columns) |
+| H.18.1a (B48) | "entry animation always works not just once… a bit late… spotlights" CC21-22 | Replays, earlier trigger | **Fixed** · replays on every re-entry (checked: leave → off, return → plays); the one-time entrance now runs 1.7× (loops untouched) so circuits, spotlights and the lit logo land as the visitor arrives (lit ≈1 s after arrival at a brisk scroll; was still dark). obs frames 0/0.5/1/1.8/2.8/4.2 s |
+| H.18.1b (B49) | "QUALITY WARRANTY PRICE don't match… weird line… icons cheap… add dust" CC22 | QWP band redesign | **Fixed** · full-width 1 px horizon hairline through the paragraph removed; eyebrow dashes removed; ghost logo reflection behind the eyebrow removed; promises are three equal centred glass tiles with a lit number ring (no icons, no underline) matching the centred headline and stats; dust already present (TdAtmosphere). obs 1440 |
 
 ### H.19 Footer (CC 22)
 | H.19.1a (B50) | "shine… cheap blurred light… smooth LED real shine on the letters… cinematic" CC22 | Light travels across letterforms | Open |

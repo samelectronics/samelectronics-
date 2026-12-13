@@ -997,3 +997,17 @@ html body section#reviews.rv::after { content: '' !important; display: block !im
 html[dir="rtl"] body section#reviews.rv::after { left: auto; right: 25%; transform: rotate(-28deg); }
 #reviews .rv-fade { display: none !important; }
 #reviews .rv-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+
+/* H.18 (CC21-22): no horizon hairline across the finale, no dashes on the eyebrow, no ghost reflection behind it;
+   the three promises are three equal, centred glass tiles that match the centred headline and numbers (the owner:
+   "QUALITY WARRANTY PRICE don't match a lot… that weird line under each one… icons cheap") */
+html body #finale.fz4::before { content: none !important; display: none !important; }
+html body #finale .fz4-eb i { display: none !important; }
+html body #finale.fz5 .fz5-logo img { -webkit-box-reflect: unset !important; }
+html body #finale.fz4.fz5 .fz4-pro { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; max-width: 980px; margin: 30px auto 0 !important; }
+html body #finale.fz4.fz5 .fz4-pro > span { display: flex !important; flex-direction: column; align-items: center !important; text-align: center; gap: 8px !important; padding: 24px 22px 24px !important; border: 0 !important; border-inline-start: 0 !important; border-radius: 18px !important; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.07), 0 24px 40px -28px rgba(0,0,0,.7) !important; }
+html body #finale.fz4.fz5 .fz4-pro > span::before, html body #finale.fz4.fz5 .fz4-pro > span::after, html body #finale.fz4.fz5 .fz4-pro b::after { content: none !important; display: none !important; }
+html body #finale.fz4.fz5 .fz4-pro em { display: grid !important; place-items: center; order: 0 !important; opacity: 1 !important; width: 34px; height: 34px; border-radius: 50%; color: #F7C032 !important; font: 700 12px 'JetBrains Mono', monospace !important; letter-spacing: 0 !important; box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.55), 0 0 18px rgba(247,192,50,.18); }
+html body #finale.fz4.fz5 .fz4-pro b { padding: 0 !important; font: 700 20px 'Space Grotesk', sans-serif !important; color: #fff !important; }
+html body #finale.fz4.fz5 .fz4-pro small { max-width: 30ch; color: #B9BCC1 !important; font-size: 13.5px !important; }
+@media (max-width: 760px) { html body #finale.fz4.fz5 .fz4-pro { grid-template-columns: 1fr !important; } }
