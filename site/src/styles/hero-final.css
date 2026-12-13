@@ -986,3 +986,14 @@ html body #visit .vs-card .vs-acts { display: grid !important; grid-template-col
 #visit .vs-week2 li .d { flex: 1 1 auto; min-width: 0; }
 #visit .vs-week2 li b { margin-inline-start: 0; padding-inline-start: 0; flex: none; }
 @media (max-width: 520px) { #visit .vs-week2 li { padding: 7px 8px; font-size: 12px; } #visit .vs-week2 li b { font-size: 10.5px; letter-spacing: -.02em; } }
+
+/* H.17.1a (CC21: "the material used for grey is not right at all, compare it to the home hero"): Reviews wears the hero's
+   graphite exactly: the same 135° base, the same fine 6 px carbon weave fading out from the start side, the same 28° sheen
+   band and the same warm light from the top corner. The 4 px scanlines and the full-width weave (the blotchy look) are gone. */
+html body section#reviews.rv { position: relative; isolation: isolate; background: radial-gradient(680px 680px at 14% 12%, rgba(255,219,110,.2), rgba(247,192,50,.1) 42%, rgba(247,192,50,.04) 70%, rgba(247,192,50,0)), linear-gradient(135deg, #3D3E3F 0%, #26282B 48%, #1A1B1D 100%) !important; }
+html body section#reviews.rv::before { content: '' !important; display: block !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .6; background: none !important; background-image: linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.03) 75%), linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.03) 75%) !important; background-size: 6px 6px !important; background-position: 0 0, 3px 3px !important; -webkit-mask-image: linear-gradient(90deg, #000, transparent 55%); mask-image: linear-gradient(90deg, #000, transparent 55%); }
+html[dir="rtl"] body section#reviews.rv::before { -webkit-mask-image: linear-gradient(270deg, #000, transparent 55%); mask-image: linear-gradient(270deg, #000, transparent 55%); }
+html body section#reviews.rv::after { content: '' !important; display: block !important; position: absolute; z-index: -1; inset: auto; left: 25%; top: -30%; width: 240px; height: 170%; transform: rotate(28deg); pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent) !important; }
+html[dir="rtl"] body section#reviews.rv::after { left: auto; right: 25%; transform: rotate(-28deg); }
+#reviews .rv-fade { display: none !important; }
+#reviews .rv-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }

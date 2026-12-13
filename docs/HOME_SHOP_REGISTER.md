@@ -213,7 +213,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.16.1b (B46) | "directions pop up and google review… follow contact sheet… why phone here… logos" CC19-20 | Same sheet; no Call tab; real Maps/Reviews logos | **Fixed** · Maps, Google reviews, social, call, e-mail and outside-link previews now use the WhatsApp/WeChat sheet frame: logos in the top tab bar, brand header, value + copy and QR on the left, live view on the right (street-map fallback under the live Google map; real customer reviews instead of a logo), same two buttons. No phone tab. obs 1440 EN · 390 AR. Rating 4.9/128 is the Reviews section's placeholder → owner to confirm (sample claims) |
 
 ### H.17 Reviews (CC 21)
-| H.17.1a (B47,B56) | "material for grey not right… compare home hero" CC21 | Hero graphite material | Open |
+| H.17.1a (B47,B56) | "material for grey not right… compare home hero" CC21 | Hero graphite material | **Fixed** · Reviews now uses the hero's exact layers (135° base, 6 px carbon weave fading from the start side, 28° sheen band, warm top-corner light); 4 px scanlines and full-width weave removed; RTL mirrored. obs 1440 side by side with hero |
 
 ### H.18 Finale (CC 21–22)
 | H.18.1a (B48) | "entry animation always works not just once… a bit late… spotlights" CC21-22 | Replays, earlier trigger | Open |
