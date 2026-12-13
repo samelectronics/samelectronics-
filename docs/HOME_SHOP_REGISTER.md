@@ -205,7 +205,8 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 ### H.14 Meet Samsoom (between Team and Feed) — no owner comment in CC; shared Samsoom rules U.10 apply.
 
 ### H.15 Social feed (CC 18–19)
-| H.15.1a (B44) | "phone some 2D game… screen broken… contents outside the phone… 4th time" CC18 | Real phone, content clipped inside | Fix (obs: phone ok, posts float outside by design — owner said "contents going outside of the phone") |
+| H.15.1a (B44) | "phone some 2D game… screen broken… contents outside the phone… 4th time" CC18 | Real phone, content clipped inside | **Fixed** · floating post wall removed; one titanium phone with side edge and bezel, turned toward the text; IG / TikTok / Facebook profile scrolls under fixed app and tab bars, new post drops into tile 1, hearts rise and fade inside the glass. obs 1440/820/390 · EN/AR(RTL)/DE; 24 languages × 3 widths: no text past its row (script) |
+| H.15.2 (universal, CC18) | "ALL SMALL TITLES BEFORE THE BIG TITLES… SAME FONT SIZE" | One eyebrow style | **Fixed** · What We Offer was 13px/600, Teardown labels 600 → all Home eyebrows now 12px / 700 / .18em (measured on all 16). Shop/inner pages checked in S-pass |
 
 ### H.16 Request console + Visit (CC 19–20)
 | H.16.1a (B45,B55) | "right side… can be improved" CC19 | Visit panel redesign | Open |

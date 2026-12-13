@@ -196,9 +196,9 @@ function render(v: Vals) {
                   style={{
                     height: '14px',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: '13px',
-                    fontWeight: '600',
-                    letterSpacing: '.14em',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    letterSpacing: '.18em',
                     color: '#F7C032',
                     whiteSpace: 'nowrap',
                   }}
