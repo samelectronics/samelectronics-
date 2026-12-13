@@ -209,7 +209,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.15.2 (universal, CC18) | "ALL SMALL TITLES BEFORE THE BIG TITLES… SAME FONT SIZE" | One eyebrow style | **Fixed** · What We Offer was 13px/600, Teardown labels 600 → all Home eyebrows now 12px / 700 / .18em (measured on all 16). Shop/inner pages checked in S-pass |
 
 ### H.16 Request console + Visit (CC 19–20)
-| H.16.1a (B45,B55) | "right side… can be improved" CC19 | Visit panel redesign | Open |
+| H.16.1a (B45,B55) | "right side… can be improved" CC19 | Visit panel redesign | **Fixed** · Visit panel is the console's graphite twin; week grouped Mon–Thu / Fri / Sat / Sun with today lit; map fills the free height with the address card on it; one action row (Directions, Contact us, WhatsApp/WeChat brand squares); height matches the console. Also: "Opens tomorrow at 10:30" was left in English in every language (pattern lacked "at") → fixed in AR + 22 others. obs 1440 EN · 820 ML · 390 AR |
 | H.16.1b (B46) | "directions pop up and google review… follow contact sheet… why phone here… logos" CC19-20 | Same sheet; no Call tab; real Maps/Reviews logos | **Fixed** · Maps, Google reviews, social, call, e-mail and outside-link previews now use the WhatsApp/WeChat sheet frame: logos in the top tab bar, brand header, value + copy and QR on the left, live view on the right (street-map fallback under the live Google map; real customer reviews instead of a logo), same two buttons. No phone tab. obs 1440 EN · 390 AR. Rating 4.9/128 is the Reviews section's placeholder → owner to confirm (sample claims) |
 
 ### H.17 Reviews (CC 21)

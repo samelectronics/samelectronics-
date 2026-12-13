@@ -951,3 +951,38 @@ html[dir="rtl"] .lp2-pin { left: auto; right: 10px; }
 .lp2-rh i { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #26282B; color: #F7C032; font: 700 12px Inter, sans-serif; font-style: normal; }
 .lp2-rh span { display: flex; flex-direction: column; } .lp2-rh b { font: 700 12.5px Inter, sans-serif; } .lp2-rh small { font-size: 11px; color: var(--contact-muted); } .lp2-rh em { font-style: normal; color: #FBBC04; letter-spacing: .5px; }
 .lp2-rc q { quotes: none; font: 450 12.5px/1.4 Inter, sans-serif; color: #3A3D42; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* H.16.1a (CC19: "the right side… can be improved, not ready"): the Visit panel is the console's twin in the same graphite
+   material, so the two halves read as one piece. Week grouped into four rows, the map takes the free height with the
+   address on it, one row of actions: Directions, Contact us, and WhatsApp / WeChat as brand squares. */
+html body #visit .vs-card { background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; gap: 14px; box-shadow: 0 40px 80px -36px rgba(90, 55, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+html body #visit .vs-card::before { opacity: .9; }
+#visit .vs-card .vs-clock { color: #fff; font-size: 30px; }
+#visit .vs-card .vs-status { color: #C9CCD1; } #visit .vs-card .vs-status b { color: #fff; }
+#visit .vs-card .vs-status em { background: rgba(255,255,255,.08); color: #F7C032; }
+#visit .vs-card .vs-tl-bar { background: rgba(255,255,255,.08); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
+#visit .vs-card .vs-tl-bar .now, #visit .vs-card .vs-tl-bar .now::before { background: #fff; }
+#visit .vs-card .vs-tl-bar .now::before { box-shadow: 0 0 0 3px #2A2C2F; }
+#visit .vs-card .vs-tl-bar .fill { opacity: .35; }
+#visit .vs-card .vs-tl-l { color: #8C9096; }
+#visit .vs-week2 { gap: 2px; padding: 6px; border-radius: 12px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+#visit .vs-week2 li { display: flex; align-items: baseline; justify-content: flex-start; gap: 0; padding: 7px 10px; color: #C9CCD1; font-size: 13px; }
+#visit .vs-week2 li .to { white-space: pre; color: #8C9096; }
+#visit .vs-week2 li b { margin-inline-start: auto; padding-inline-start: 12px; color: #fff; font-size: 12px; }
+#visit .vs-week2 li.on { background: rgba(247, 192, 50, .16); color: #fff; box-shadow: inset 3px 0 0 #F7C032; }
+html[dir="rtl"] #visit .vs-week2 li.on { box-shadow: inset -3px 0 0 #F7C032; }
+#visit .vs-week2 li.on b { color: #F7C032; }
+#visit .vs-card .vs-map-live { border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); min-height: 190px; }
+.vs-addr2 { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 11px; background: rgba(255,255,255,.96); color: #26282B; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.vs-addr2 img { width: 22px; height: 22px; flex: none; } .vs-addr2 > span { display: flex; flex-direction: column; min-width: 0; }
+.vs-addr2 b { font: 700 13px Inter, sans-serif; } .vs-addr2 small { font: 500 11.5px Inter, sans-serif; color: #5A5E64; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body #visit .vs-card .vs-acts { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 48px 48px !important; gap: 8px !important; }
+#visit .vs-card .vs-btn { height: 48px; padding: 0 12px; }
+#visit .vs-card .vs-btn.line.dk { color: #fff; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+#visit .vs-card .vs-btn.sq { width: 48px; padding: 0; }
+#visit .vs-card .vs-btn.sq .ct-ic { width: 22px; height: 22px; color: #fff; }
+@media (max-width: 420px) { html body #visit .vs-card .vs-acts { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; } #visit .vs-card .vs-btn.sq { width: auto; } #visit .vs-acts > .vs-btn { flex: initial; } }
+#visit .vs-week2 li { gap: 12px; align-items: center; }
+#visit .vs-week2 li .d { flex: 1 1 auto; min-width: 0; }
+#visit .vs-week2 li b { margin-inline-start: 0; padding-inline-start: 0; flex: none; }
+@media (max-width: 520px) { #visit .vs-week2 li { padding: 7px 8px; font-size: 12px; } #visit .vs-week2 li b { font-size: 10.5px; letter-spacing: -.02em; } }

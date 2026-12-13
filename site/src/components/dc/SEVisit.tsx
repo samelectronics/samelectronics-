@@ -161,10 +161,10 @@ function render(v: Vals) {
               <span>24</span>
             </span>
           </div>
-          <ul className="vs-week">
-            {(v.week || []).map((w: any) => (
-              <li key={w.day} className={w.on ? 'on' : ''}>
-                <span>{w.day}</span>
+          <ul className="vs-week vs-week2">
+            {(v.weekG || []).map((w: any) => (
+              <li key={w.from} className={w.on ? 'on' : ''}>
+                <span className="d"><span>{w.from}</span>{w.to ? <><span className="to" aria-hidden="true"> – </span><span>{w.to}</span></> : null}</span>
                 <b className="se-ltr" data-no-i18n={w.h === 'Closed' ? undefined : ''}>{w.h}</b>
               </li>
             ))}
@@ -173,10 +173,8 @@ function render(v: Vals) {
           <div className="vs-map vs-map-live">
             <MapDubai />
             <iframe title="Sam Electronics · Al Murar, Deira" src={'https://www.google.com/maps?q=' + encodeURIComponent('78G4+3H2 Dubai') + '&z=17&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <span className="vs-addr2"><img src="/icons/google-maps.svg" alt="" aria-hidden="true" /><span><b>Sam Electronics</b><small>{v.address} · <span data-no-i18n="">{v.plus}</span></small></span></span>
           </div>
-          <p className="vs-addr">
-            {v.address} · <span data-no-i18n="">{v.plus}</span>
-          </p>
           {/* owner (R10, the rule for every contact block): Directions and Contact us first (Contact us opens every way to
               reach us), WhatsApp and WeChat on their own row below; each opens a preview before leaving the website */}
           <div className="vs-acts">
@@ -188,13 +186,11 @@ function render(v: Vals) {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
               Contact us
             </button>
-            <button type="button" className="vs-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
+            <button type="button" className="vs-btn wa sq" aria-label="WhatsApp" title="WhatsApp" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
               <i className="ct-ic wa" aria-hidden="true" />
-              WhatsApp
             </button>
-            <button type="button" className="vs-btn wc" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
+            <button type="button" className="vs-btn wc sq" aria-label="WeChat" title="WeChat" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
               <i className="ct-ic wc" aria-hidden="true" />
-              WeChat
             </button>
           </div>
         </div>

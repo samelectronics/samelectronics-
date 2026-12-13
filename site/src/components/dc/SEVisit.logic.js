@@ -67,6 +67,9 @@ class Component extends DCLogic {
     const status = { open: 'Open now', closing: 'Closing soon', opening: 'Opening soon', closed: 'Closed now' }[SS.state], sub = cur ? 'Closes at ' + hm(cur[1]) : nxt ? 'Opens at ' + hm(nxt[0]) : 'Opens ' + (day === 6 ? 'Monday' : 'tomorrow') + ' at 10:30';
     const count = cur ? 'Closes in ' + dur(left) : nxt ? 'Opens in ' + dur(left) : '';
     const week = [1, 2, 3, 4, 5, 6, 0].map((x) => ({ day: DAYS[x], on: x === day, h: (H[x] || []).length ? H[x].map(([a, b]) => hm(a) + '–' + hm(b)).join(' · ') : 'Closed' }));
+    // H.16.1a (owner CC19: "the right side can be improved"): neighbouring days with the same hours share one row
+    // (Mon – Thu, Fri, Sat, Sun) so the week reads at a glance; today's row is lit
+    const weekG = week.reduce((g, w) => { const L = g[g.length - 1]; if (L && L.h === w.h) { L.to = w.day; L.on = L.on || w.on; } else g.push({ from: w.day, to: null, h: w.h, on: w.on }); return g; }, []);
     return { secRef: this.secRef, seen: s.seen,
       types: RT.map((t) => ({ name: t, on: t === rt, pick: () => this.setState({ type: t }) })), rt, fields: s.full ? fields : fields.slice(0, 3), filled, total: fields.length, no, note, setNote, full: !!s.full, more: fields.length > 3, openFull: () => this.setState({ full: true }), closeFull: () => this.setState({ full: false }), // owner (28 Oct): the home shows the first questions; the full form opens on its own
       lines: fields.filter((f) => f.val.trim()).map((f) => ({ k: f.label.toUpperCase(), v: f.val })).concat(note.trim() ? [{ k: 'COMMENT', v: note.trim() }] : []), sent: s.sent, sentN: s.sentN, need: s.need && Date.now() - s.need < 8000, complete: filled >= fields.length,
@@ -75,7 +78,7 @@ class Component extends DCLogic {
       sendWa: (e) => { e.preventDefault(); if (filled < fields.length) return this.needAll(); this.send('wa', wa + '?text=' + encodeURIComponent(body)); },
       sendMail: (e) => { e.preventDefault(); if (filled < fields.length) return this.needAll(); this.send('mail', 'mailto:' + email + '?subject=' + encodeURIComponent(no + ' · ' + rt) + '&body=' + encodeURIComponent(body)); },
       clock: hm(m) + ':' + pad(sec), open: !!cur, soon, dot: SS.dot, state: SS.state, status, sub, count, today: DAYS[day],
-      shifts: sh.map(([a, b]) => ({ l: ((a / 1440) * 100).toFixed(2) + '%', w: (((b - a) / 1440) * 100).toFixed(2) + '%', t: hm(a) + '–' + hm(b) })), nowAt: (((m + sec / 60) / 1440) * 100).toFixed(3) + '%', week,
+      shifts: sh.map(([a, b]) => ({ l: ((a / 1440) * 100).toFixed(2) + '%', w: (((b - a) / 1440) * 100).toFixed(2) + '%', t: hm(a) + '–' + hm(b) })), nowAt: (((m + sec / 60) / 1440) * 100).toFixed(3) + '%', week, weekG,
       address: C.address || 'Al Murar, Deira, Dubai, UAE', plus: C.plus || '78G4+3H2', phone: C.phone || '+971 4 273 3031', tel: 'tel:' + (C.tel || '+97142733031'),
       wa: wa + '?text=' + encodeURIComponent('Hi Sam Electronics, I found you on your website.'),
       dir: 'https://maps.app.goo.gl/EsZiUQy8HmzfJg6QA' /* R10 G2 */ };
