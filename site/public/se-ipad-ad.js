@@ -223,6 +223,20 @@
       const rk = eio(K(l, 0.5, 1.1)), flare = Math.exp(-Math.pow((l - 1.45) * 3.2, 2));
       glow(cx, cy, R * 2.3, '247,192,50', 0.1 * rk + 0.4 * flare);
       x.save(); x.lineCap = 'round'; [[2.6 * u, 0.1], [1.3 * u, 0.28], [0.55 * u, 0.95]].forEach(([w, a]) => { x.strokeStyle = 'rgba(255,214,96,' + (a * (0.6 + 0.4 * rk + 0.5 * flare)) + ')'; x.lineWidth = w; x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 6.2832 * rk); x.stroke(); }); x.restore();
+      // H.1.4r (CC7 red: "the logo reveal is weak, it should be much stronger… it's the first thing customers see"): the moment the ring
+      // closes is an impact: a white-gold flash fills the screen, two shock rings race out from the ring, and slow light rays turn
+      // behind the logo for the rest of the scene, so the brand lands with weight instead of fading in.
+      const hit = l - 1.45, rays = sm(1.35, 1.9, l) * (1 - 0.35 * sm(3.4, 4.8, l));
+      if (rays > 0.01) { x.save(); x.globalCompositeOperation = 'lighter'; x.translate(cx, cy); x.rotate(t * 0.12);
+        for (let i = 0; i < 14; i++) { const a0 = i * 6.2832 / 14, g = x.createRadialGradient(0, 0, R * 0.9, 0, 0, Math.max(W, H) * 0.75);
+          g.addColorStop(0, 'rgba(255,214,96,' + (0.2 * rays) + ')'); g.addColorStop(1, 'rgba(255,214,96,0)'); x.fillStyle = g;
+          x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, Math.max(W, H), a0 - 0.045, a0 + 0.045); x.closePath(); x.fill(); }
+        x.restore(); }
+      if (hit > -0.05 && hit < 1.1) { x.save(); x.globalCompositeOperation = 'lighter';
+        x.fillStyle = 'rgba(255,236,190,' + (0.42 * Math.exp(-Math.pow(hit * 7, 2))) + ')'; x.fillRect(0, 0, W, H);
+        [0, 0.14].forEach((dl) => { const h2 = hit - dl; if (h2 <= 0 || h2 >= 0.95) return; const fa = Math.pow(1 - h2 / 0.95, 2);
+          x.strokeStyle = 'rgba(255,220,120,' + (0.85 * fa) + ')'; x.lineWidth = (1.8 - h2 * 1.5) * u; x.beginPath(); x.arc(cx, cy, R * (1 + eo5(h2 / 0.95) * 5.5), 0, 6.2832); x.stroke(); });
+        x.restore(); }
       const k = eo5(K(l, 1.25, 0.75)), sc = 0.72 + 0.28 * back(K(l, 1.25, 0.8));
       x.save(); x.translate(cx, cy); x.scale(sc, sc); x.translate(-cx, -cy); logoAt(cx, cy, 25 * u, k); x.restore();
       const wm = 'SAM ELECTRONICS', sz = fitSize(wm, 9.4 * u, 86 * u, 800);
