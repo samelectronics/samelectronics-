@@ -51,7 +51,7 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
         <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
         <button type="button" className="shs-b wc" onClick={async () => { await copy(text, T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
         <MailChoices subject={p.title} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
-        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />{T('Website chat')}</button>
+        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" />{T('Website chat')}</button>
       </div>
       <div className="shs-more">
         {typeof navigator !== 'undefined' && 'share' in navigator ? <button type="button" onClick={async () => { try { await navigator.share({ title: p.title, text: own.trim() || p.title, url: link }); } catch { /* cancelled */ } onClose(); }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" />{T('More…')}</button> : null}
@@ -122,7 +122,7 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
         <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
         <button type="button" className="shs-b wc" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
         <MailChoices subject={T('Parts list') + ': ' + name} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
-        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />{T('Website chat')}</button>
+        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" />{T('Website chat')}</button>
       </div>
       <div className="shs-more">
         <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied')); }}><Ic d="M9 9h10v12H9zM5 15V3h10" />{T('Copy')}</button>
@@ -161,7 +161,7 @@ export function ReportHost() {
       <div className="shs-acts rp-chan">
         {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
           <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} disabled={!why.length && !own.trim()} onClick={() => go(m)}>
-            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
           </button>
         ))}
       </div>
@@ -196,7 +196,7 @@ export function RequestPartHost() {
       <div className="shs-acts rp-chan">
         {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
           <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} onClick={() => go(m)}>
-            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
           </button>
         ))}
       </div>
