@@ -89,7 +89,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                         })()}</span>
                         <span className="ss-prev-n">{rel.length} {T('parts')}</span>
                         <button type="button" className="ss-prev-go" onClick={() => go(cur.q)}>{T('Show results')} →</button>
-                        <button type="button" className="ss-prev-rep" onClick={() => reportThis({ id: cur.id, title: cur.label, kind: cur.kind })}>{T('Report a problem with this result')}</button>
+                        <button type="button" data-sound="report" className="ss-prev-rep" onClick={() => reportThis({ id: cur.id, title: cur.label, kind: cur.kind })}>{T('Report a problem with this result')}</button>
                       </div>
                     ) : null}
                   </div>

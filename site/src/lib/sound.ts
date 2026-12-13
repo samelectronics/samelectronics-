@@ -5,7 +5,7 @@ import { isEmbed } from '@/lib/embed';
 // silent in the Control Room and when the visitor asked the system for reduced motion.
 import { prefs } from './prefs';
 
-export type Snd = 'msg' | 'warn' | 'oops' | 'tada' | 'click' | 'add' | 'next' | 'back' | 'skip' | 'toggle' | 'open' | 'close' | 'error' | 'success' | 'send' | 'notify' | 'bell' | 'tab' | 'link' | 'menu' | 'cart' | 'activate' | 'notice';
+export type Snd = 'msg' | 'warn' | 'oops' | 'tada' | 'click' | 'add' | 'next' | 'back' | 'skip' | 'toggle' | 'open' | 'close' | 'error' | 'success' | 'send' | 'notify' | 'bell' | 'tab' | 'link' | 'menu' | 'cart' | 'activate' | 'notice' | 'heart' | 'report';
 // owner (16 Nov): every sound is one family. One instrument for all of them: a soft wooden mallet (a warm sine with a
 // quick bright overtone and a tiny felt attack), like a small marimba. Each action is a short phrase on it; the click is
 // one clear note (loud enough to feel), the others are 2–3 notes. Same body, same decay, similar loudness.
@@ -31,6 +31,9 @@ const SHAPES: Record<Snd, Note[]> = {
   error: [[392, 0, 0.2, 0.85], [370, 0.12, 0.3, 0.85]],
   notify: [[880, 0, 0.3, 0.8], [1319, 0.12, 0.45, 0.75]],
   bell: [[1175, 0, 0.42, 0.8]],
+  // U.8c (UC1: "unique sounds for heart, report… matching the current ones"): a heart is a quick double beat that lifts; a report is a calm low two-step
+  heart: [[784, 0, 0.1, 0.62], [1175, 0.075, 0.24, 0.72]],
+  report: [[523, 0, 0.14, 0.62], [440, 0.09, 0.26, 0.55]],
   tab: [[659, 0, 0.09, 0.5]],
   link: [[932, 0, 0.15, 0.7]],
   menu: [[784, 0, 0.17, 0.72]],
