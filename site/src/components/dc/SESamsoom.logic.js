@@ -22,7 +22,7 @@ class Component extends DCLogic {
     const lx = Math.max(-1, Math.min(1, Number(p.lookX) || 0)), ly = Math.max(-1, Math.min(1, Number(p.lookY) || 0));
     const A = (s) => (still ? 'none' : s);
     const arc = m === 'happy' || m === 'wave' || m === 'celebrate' || m === 'kiss' || m === 'dabke';
-    const L = { idle: [24, -10], think: [-120, -10], happy: [24, -150], found: [24, -96], low: [36, 14], wave: [24, -150], kiss: [24, -116] /* owner (R10): ONE kiss, with one hand (the right); the left arm rests */, celebrate: [150, -150], sleep: [44, -36], blink: [24, -10], dabke: [-38, -160] }[m] || [24, -10];
+    const L = { idle: [24, -10], think: [24, -10] /* U.10c (UC3: "hate that emote, hand behind his back, mouth 3 dots"): thinking keeps both arms in front */, happy: [24, -150], found: [24, -96], low: [36, 14], wave: [24, -150], kiss: [24, -116] /* owner (R10): ONE kiss, with one hand (the right); the left arm rests */, celebrate: [150, -150], sleep: [44, -36], blink: [24, -10], dabke: [-38, -160] }[m] || [24, -10];
     if (item) { L[0] = 24; L[1] = -150; }
     // R10 (owner, language switch): 'reach' tucks one arm behind his back as if rummaging for a tool
     const reach = p.reach === 'L' || p.reach === 'R' ? p.reach : ''; if (reach === 'L') L[0] = -40; if (reach === 'R') L[1] = 40;
@@ -32,7 +32,7 @@ class Component extends DCLogic {
     if (m0 === 'nono') { L[0] = 10; L[1] = -124; }
     if (m0 === 'yawn') { L[0] = 150; L[1] = -36; } // stretches one arm up while yawning
     if (m0 === 'type') { L[0] = -60; L[1] = 60; } // both hands forward, typing
-    if (pt) { L[1] = Number(p.pointA) || -128; L[0] = pt === 'blush' || pt === 'think' ? -40 : 20; } // the left arm tucks behind him; a front hand sits at the chin
+    if (pt) { L[1] = Number(p.pointA) || -128; L[0] = pt === 'blush' ? -40 : 20; } // the left arm tucks behind him; a front hand sits at the chin
     const hold = p.hold || (m0 === 'part' ? 'scr' : '');
     return {
       W: size, H: Math.round(size * 1.25), k: k.toFixed(4),
@@ -42,7 +42,7 @@ class Component extends DCLogic {
       eCaps: m === 'idle' || m === 'think' || m === 'low' || m === 'blink', eArc: arc, eRound: m === 'found', eLine: m === 'sleep',
       eHL: m === 'think' ? 18 : m === 'low' ? 22 : 28, eHR: m === 'think' ? 28 : m === 'low' ? 14 : 28, eTopL: m === 'think' ? 10 : m === 'low' ? 6 : 4, eTopR: m === 'low' ? 14 : 4,
       blinkAnim: A(m === 'blink' ? 'smSlowBlink 1.3s cubic-bezier(.45,0,.55,1) 1 both' : m === 'idle' || m === 'think' || m === 'low' ? 'smBlink 4.2s infinite' : 'none'), rArcO: m0 === 'wink' ? 0 : 1, winkR: m0 === 'wink', /* owner (18 Nov): both eyes shut happily while he blows the kiss */
-      blush: pt === 'blush' || m === 'kiss' || m === 'celebrate' || m === 'happy', mSmile: m !== 'kiss' && m0 !== 'stop' && m0 !== 'nono' && (m === 'idle' || m === 'blink' || (arc && m0 !== 'yawn') || m === 'found'), mW: m === 'idle' || m === 'blink' ? 18 : 26, mHh: m === 'idle' || m === 'blink' ? 8 : 12, mO: m === 'sleep' || m === 'kiss', kissH: m0 === 'kiss' && !still, armZ: m === 'kiss' || m0 === 'stop' ? 5 : 'auto', yawnO: m0 === 'yawn', mWavy: m === 'low', mDots: m === 'think' && m0 !== 'type' && !pt,
+      blush: pt === 'blush' || m === 'kiss' || m === 'celebrate' || m === 'happy', mSmile: m !== 'kiss' && m0 !== 'stop' && m0 !== 'nono' && (m === 'idle' || m === 'blink' || (arc && m0 !== 'yawn') || m === 'found'), mW: m === 'idle' || m === 'blink' ? 18 : 26, mHh: m === 'idle' || m === 'blink' ? 8 : 12, mO: m === 'sleep' || m === 'kiss', kissH: m0 === 'kiss' && !still, armZ: m === 'kiss' || m0 === 'stop' ? 5 : 'auto', yawnO: m0 === 'yawn', mWavy: m === 'low', mDots: false,
       armLx: 36, armRx: 144, armLa: L[0], armRa: L[1],
       armLanim: A(reach === 'L' ? 'smRummage .32s ease-in-out infinite alternate' : m0 === 'stop' ? 'smHoldWh 2s ease-in-out infinite' : m === 'celebrate' ? 'smWave .5s ease-in-out infinite' : m0 === 'type' ? 'smTap .3s ease-in-out infinite' : m === 'think' ? 'smTap .8s ease-in-out infinite' : 'none'),
       armRanim: A(reach === 'R' ? 'smRummage .32s ease-in-out infinite alternate' : m0 === 'stop' ? 'smStopHand .5s ease-in-out infinite alternate' : m0 === 'nono' ? 'smWag .42s ease-in-out infinite alternate' : pt ? 'smPoint 1.6s cubic-bezier(.45,0,.55,1) infinite' : m0 === 'type' ? 'smTap .3s .15s ease-in-out infinite' : item ? 'smShow 3s cubic-bezier(.2,.8,.2,1) 1 both' : m === 'wave' ? 'smWaveOnce 2.4s cubic-bezier(.45,0,.55,1) 1 both' : m === 'dabke' ? 'smWave .45s cubic-bezier(.45,0,.55,1) infinite' : m === 'kiss' ? 'smKissR 2.8s cubic-bezier(.45,0,.55,1) 1 both' : m === 'celebrate' ? 'smWave .5s .25s ease-in-out infinite' : 'none'),

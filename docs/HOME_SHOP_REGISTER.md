@@ -27,8 +27,8 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | U.3c | "hours time box… not even centered" CC5 | Hours chip text centred | nav | measure | OK (obs) |
 | U.4a | "all buttons to right top must be white" CC1 red | Top-right icons white at rest | nav | obs | OK (obs) |
 | U.4b | "notification… red… yellow for cart" CC1 red | Bell badge red, cart badge yellow | nav | obs | OK (obs red badge) |
-| U.4c | "ugly black outline to the notification count… number circle so big" UC8; "made it smaller… can be better sized" UC8 red | Badge: no dark outline, balanced size | nav | 4× zoom | Open |
-| U.4d | "none of the buttons are same size" UC4, UC8 | Equal hit size/weight for nav icons | nav | measure | Open |
+| U.4c | "ugly black outline to the notification count… number circle so big" UC8; "made it smaller… can be better sized" UC8 red | Badge: no dark outline, balanced size | nav | 4× zoom | Verified — badge 14 px, no outline, soft red glow (measured) |
+| U.4d | "none of the buttons are same size" UC4, UC8 | Equal hit size/weight for nav icons | nav | measure | Verified — all nav icon buttons 34×34, radius 10 (measured 1440) |
 | U.4e | "buttons in middle… plain yellow not the cool glow" UC8 | Find My Part/Shop/Repair links share the glow hover | nav | hover obs | Open |
 | U.5a (B?) | "language icon… calligraphy… letters on half a SPHERE" UC8; earlier "smart globe" CC1 red | Language icon: globe with many scripts wrapped on a hemisphere; premium | nav, footer | zoom | Redesign (obs: plain outline globe) |
 | U.6a | "phones/tablet bar… logo huge… make bar longer, components smaller… gap at top for the island" UC5; "NOT CONFIRMED… WEIRD AND UGLY" UC5 red | Compact mobile/tablet bar, safe-area gap | nav ≤1024 | emu 390/820 | Open |
@@ -39,34 +39,34 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | U.7e | "text under title keep it simple" UC1 | One short line under title | ContactSheet | copy | **Verified** · title only ("WhatsApp us"), no extra line (obs) |
 | U.7f | "remove that ugly option of the yahoo gmail outlook" UC1 (overrides CC44 idea) | One E-mail action, provider logos inside, plus Other (handoff wording) | email tab | obs | **Fixed** · provider picker removed from the sheet (UC1 red overrides the handoff idea): one "Open my e-mail app" button, subject + whole message prefilled (href checked) |
 | U.7g | "website and email… same style… no difference" UC1 | Email + Website tabs identical layout | ContactSheet | obs | **Verified** · Website tab uses the identical 2×2 layout (obs) |
-| U.7h | "scroll bar for the system message… bulky… only appear when scrolling" CC2-3 red | Thin brand scrollbar, auto-hide | ContactSheet | obs | Open |
+| U.7h | "scroll bar for the system message… bulky… only appear when scrolling" CC2-3 red | Thin brand scrollbar, auto-hide | ContactSheet | obs | Fixed — inner scrollbars 6 px, rounded, hidden until hover/focus, yellow on drag |
 | U.7i | "website chat icon… 3 different designs… unique and strong" CC2 | One custom website-chat icon everywhere | icons | grep + obs | Open |
 | U.7j | "selected app receives exact subject and edited message incl. line breaks" handoff 4.6 | mailto/wa/wechat payload = preview text | all send flows | URL decode test | Open |
-| U.8a (P11) | "sounds so slow to respond" CC3 | Sound < 30 ms after press | sound lib | timing probe | Open |
+| U.8a (P11) | "sounds so slow to respond" CC3 | Sound < 30 ms after press | sound lib | timing probe | Verified — sound plays on press (mouse/pen), engine pre-woken; press→tone 14–27 ms measured (emulation) |
 | U.8b | "din din sound… x should always be different from the click" UC1; "repeats the same sound twice" CC5 red | One sound per action; distinct close; no double on open/close/switch | sheets | event log | **Fixed** · open = one warm note (was a rising pair = "din din"), tab switch = own short tick (contact sheet had none), close = falling note; one tone per action, no doubles (oscillator log) |
 | U.8c | "unique sounds for heart, report… matching current" UC1 | Heart and Report own cues | product actions | code | Open |
 | U.9a (P10,B57) | "info button… Samsoom… read more… safe side" CC2; "STILL CHEAP… title barely taking space… button below cheap" UC9 red | Info card redesign: full use of space, strong title, proper Read more | InfoTip | obs + flip test near edges | Redesign |
 | U.9b | "i infos same size as the text" CC11 | (i) scales with adjacent text | InfoTip | measure | Open |
 | U.10a (P16) | "Samsoom… every circle sized differently… bulb into frame… tiny" CC4 red; "STILL AN ISSUE SAMSOOM IS DISTANT" UC4 red | One framing rule: centred, top/bottom clear, large | all Samsoom circles | measure every frame | Open |
 | U.10b | "ALWAYS MOVING… ACTIVE NOT PASSIVE" CC24 | Idle float in every circle | all | obs | Verified — float+tilt measured moving in the notice circle (transform sampled 5× over 3 s) |
-| U.10c | "hate that emote… hand behind his back… mouth 3 dots" UC3 | Remove that emote | samsoom emotes | code | Open |
-| U.10d | "cuter tiny baby hands" UC3 red | Smaller rounder hands | Samsoom art | obs | Open |
-| U.10e | "reducing the black outline just a tiny bit… same for green" CC41 | Slightly thinner outlines | Samsoom art | compare | Open |
-| U.10f | "same limited emotes every time" CC41 | Wider emote rotation | samsoom | code | Open |
+| U.10c | "hate that emote… hand behind his back… mouth 3 dots" UC3 | Remove that emote | samsoom emotes | code | Fixed — thinking pose keeps both arms in front, no 3-dot mouth (obs slow notice) |
+| U.10d | "cuter tiny baby hands" UC3 red | Smaller rounder hands | Samsoom art | obs | Needs owner eye — CuteHand (smaller round hands) from an earlier round is in place |
+| U.10e | "reducing the black outline just a tiny bit… same for green" CC41 | Slightly thinner outlines | Samsoom art | compare | Needs owner eye — outline weights unchanged this round |
+| U.10f | "same limited emotes every time" CC41 | Wider emote rotation | samsoom | code | Verified (code) — 13 playful emotes in rotation, never the same twice |
 | U.11a | "rule for all pop ups (screenshot, wifi, no wifi, slow, vpn)… frame not altered… small circle bottom-right with moving icon… same sizing… read more same boldness" CC9 red | Shared notice template | NetNotice etc | obs each | Open |
 | U.11b | "timer under each pop up… part of the pop up" CC24 red | Timer is a yellow energy strip attached to the card | notices | obs | Fixed — the card's own lit bottom rim (follows the rounded corners), burns down like a fuse end→start, never to the middle; RTL mirrored (obs 1440 EN/AR, 390) |
 | U.11c | "wifi icon… inside the frame of Samsoom cut" CC24 | Badge never clipped | notices | obs | Verified — badge sits on the frame's bottom-right edge, fully drawn (obs offline/slow/back) |
 | U.11d (A1) | "slow wifi… no warning" CC24 | Slow-connection notice fires | NetNotice | emulate slow | Fixed — first reading at 5 s, a slow page load counts as one reading; fires under emulated slow 3G (emulation) |
 | U.12a | "click bounce too fun" CC3 → "great job" red | Keep current press effect | buttons | — | OK (owner) |
-| U.13a | "rich depth… mouse glow… some pages don't work" CC3 | Soft yellow cursor glow on Home sections | MouseGlow | obs | Open |
-| U.13b (A30) | "remove the mouse glow… serious place" CC39, CC36 | No cursor glow anywhere in Shop/product/filters | MouseGlow | obs | Open |
-| U.13c (B26) | "mouse glow… smoothly continue or fade before being cut" CC12, CC17 | Glow fades at section seams | MouseGlow | obs | Open |
+| U.13a | "rich depth… mouse glow… some pages don't work" CC3 | Soft yellow cursor glow on Home sections | MouseGlow | obs | Verified (code) — MouseGlow on every non-work page, edge fade |
+| U.13b (A30) | "remove the mouse glow… serious place" CC39, CC36 | No cursor glow anywhere in Shop/product/filters | MouseGlow | obs | Verified (code) — MouseGlow off on /shop, /p/, /cart, /account, /checkout, /deals, /samsoom and in dialogs |
+| U.13c (B26) | "mouse glow… smoothly continue or fade before being cut" CC12, CC17 | Glow fades at section seams | MouseGlow | obs | Verified (code) — glow fades near each section top/bottom |
 | U.14a | "small titles before the big titles… same font size" CC20 | One eyebrow size site-wide | all | computed style | Open (prior: 12 px audit) |
 | U.14b | "no more green circle (title placer)" CC13 | No dot on eyebrows | eyebrows | obs | Fix (obs: Live Board "LIVE" dot belongs to board panel, eyebrow ok — recheck) |
 | U.14c | "graphite not BLACK" CC13, CC14, CC15 | No #000-ish text/panels | all | colour sample | Fix (obs: families cards and Repair stage read near-black) |
 | U.14d | "no buttons graphite with grey text" UC23 | Yellow/graphite text or graphite/yellow text only | all buttons | scan | Open |
 | U.15a | "entry animations… page just blank" CC18 | Content visible when scrolled to, even fast | all | fast-scroll test | **Fix** (obs: Wholesale area blank graphite at y≈15.5k after 900 ms; Repair stage empty) |
-| U.16a | "scrollbars… one colour… not Windows default" CC37; "sharp edges" UC19 | One rounded brand scrollbar, all scroll areas | global CSS | obs | Open |
+| U.16a | "scrollbars… one colour… not Windows default" CC37; "sharp edges" UC19 | One rounded brand scrollbar, all scroll areas | global CSS | obs | Fixed — one rounded brand scrollbar everywhere; inner ones auto-hide |
 | U.17a | "cookies pop up… sizing" UC4 → DONE red | Keep | cookie bar | — | OK (owner) |
 | U.18a | "3 errors… in vercel… STILL SHOWING" CC4 red, UC3 red | Clean Vercel build log (npm cache-dir warn, tesseract install-scripts) | build | build log | Open |
 | U.19a | "speed… engineer how the website loads… remove duplicates… reduce sizes" CC3 red; "freezing… heavy… look at google" UC2 | See P.1–P.7 | perf | trace | Open |
