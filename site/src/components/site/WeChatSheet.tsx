@@ -11,7 +11,6 @@ import { T as t } from '@/components/site/ui';
 import { backend, wasSent } from '@/lib/backend';
 import { messageId, sysBlock } from '@/lib/ids';
 import { site } from '@/content/facts';
-import { MailChoices } from '@/components/site/MailChoices';
 
 // every tap on "Open WhatsApp" / "Open WeChat" also lands in the Control Room inbox with the page and the message,
 // unless a form already sent that same card. Visitors stay anonymous unless they signed in.
@@ -99,7 +98,7 @@ export default function WeChatSheet() {
     <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) dismiss(); }}>
       <div className={'cx2 ' + mode} role="dialog" aria-modal="true" aria-label={t(mode === 'wa' ? 'WhatsApp us' : mode === 'wc' ? 'WeChat us' : mode === 'mail' ? 'E-mail us' : 'Send it on the website')}>
         <div className="cx2-top">
-          <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-label={t(CH[m])} aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
+          <span className="ct-switch" role="tablist">{(['wa', 'wc', 'mail', 'web'] as Mode[]).map((m) => <button key={m} type="button" role="tab" aria-label={t(CH[m])} aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('tab'); } }}><i className={'ct-ic ' + m} />{t(CH[m])}</button>)}</span>
           <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={dismiss}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main">
@@ -127,7 +126,8 @@ export default function WeChatSheet() {
         </div>
         <div className="cx2-acts">
           <button type="button" className="cx2-b" onClick={copyMsg}>{mcopied ? t('Message copied') + ' ✓' : t('Copy message')}</button>
-          {mode === 'mail' ? <MailChoices subject={'Sam Electronics · ' + (mid || 'Inquiry')} body={full} to={site.contact.email} onDone={() => logTap('mail', full)} triggerClassName="cx2-b go mail" />
+          {/* owner (UC1, red): "remove that ugly option of the yahoo gmail outlook… same style like WhatsApp and WeChat": one button that opens the e-mail app with the subject and the whole message */}
+          {mode === 'mail' ? <a className="cx2-b go mail" href={'mailto:' + site.contact.email + '?subject=' + encodeURIComponent('Sam Electronics · ' + (mid || 'Inquiry')) + '&body=' + encodeURIComponent(full.replace(/\*([^*\n]+)\*/g, '$1'))} data-direct="" onClick={() => { logTap('mail', full); window.setTimeout(() => setOpen(false), 300); }}><i className="ct-ic mail" />{t('Open my e-mail app')}</a>
             : mode === 'web' ? (sent ? <span className="cx2-sent">✓ {t('Sent. Our team will reply soon.')}</span> : <><button type="button" className="cx2-b go web" disabled={sending} onClick={sendWeb}><i className="ct-ic web" />{sending ? t('Sending…') : fail ? t('Try again') : t('Send on the website')}</button>{fail ? <span className="cx2-fail" role="alert">{t('We could not send it. Check your connection and try again, or send it on WhatsApp.')}</span> : null}</>)
             : mode === 'wa' ? <a className="cx2-b go wa" href={waUrl} target="_blank" rel="noopener" onClick={() => { logTap('wa', full); window.setTimeout(() => setOpen(false), 300); }}><i className="ct-ic wa" />{t('Open WhatsApp')}</a>
             : <a className="cx2-b go wc" href="weixin://" onClick={() => { logTap('wc', full); copyMsg(); }}><i className="ct-ic wc" />{t('Open WeChat')}</a>}

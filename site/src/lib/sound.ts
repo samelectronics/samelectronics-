@@ -20,7 +20,9 @@ const SHAPES: Record<Snd, Note[]> = {
   next: [[659, 0, 0.14, 0.75], [988, 0.06, 0.2, 0.8]],
   back: [[988, 0, 0.14, 0.75], [659, 0.06, 0.2, 0.8]],
   skip: [[784, 0, 0.12, 0.7], [659, 0.05, 0.12, 0.7], [523, 0.1, 0.2, 0.75]],
-  open: [[880, 0, 0.16, 0.68], [1175, 0.035, 0.18, 0.3]],
+  // owner (UC1: "the din din sound when clicking WhatsApp us… or switching, it doesn't match"): opening a sheet is ONE warm
+  // note (no rising pair); switching a tab is its own short, low tick; closing stays the soft falling note
+  open: [[784, 0, 0.24, 0.62]],
   // owner (18 Nov): closing sounds different from opening/clicking: a lower, softer falling fifth that settles down
   close: [[587, 0, 0.3, 0.6], [392, 0.012, 0.34, 0.2]], // one soft falling note (not a pair: a pair reads as a repeated error)
   add: [[659, 0, 0.14, 0.75], [784, 0.07, 0.14, 0.75], [1047, 0.14, 0.3, 0.9]],
@@ -29,7 +31,7 @@ const SHAPES: Record<Snd, Note[]> = {
   error: [[392, 0, 0.2, 0.85], [370, 0.12, 0.3, 0.85]],
   notify: [[880, 0, 0.3, 0.8], [1319, 0.12, 0.45, 0.75]],
   bell: [[1175, 0, 0.42, 0.8]],
-  tab: [[880, 0, 0.14, 0.7]],
+  tab: [[659, 0, 0.09, 0.5]],
   link: [[932, 0, 0.15, 0.7]],
   menu: [[784, 0, 0.17, 0.72]],
   cart: [[1047, 0, 0.3, 0.75], [1568, 0.045, 0.34, 0.35]],
