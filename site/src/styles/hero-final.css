@@ -894,3 +894,6 @@ html body .ia3-grades .ia3-gall > span{animation:ia3Drop .6s cubic-bezier(.2,1.3
 #circuit .cx-steps::before, #circuit .cx-steps::after { z-index: -1; }
 #circuit .cx-steps li > i { position: relative; z-index: 2; }
 #circuit .cx-steps li b { text-wrap: balance; }
+/* H.12 (obs): "Open in Maps" read as a disabled chip (dim grey on graphite); it is a live link, so it reads as one */
+#story .st-open { color: #F2F3F4 !important; background: rgba(38,40,43,.72) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) !important; backdrop-filter: blur(6px); }
+#story .st-open:hover { color: #26282B !important; background: #F7C032 !important; box-shadow: none !important; }

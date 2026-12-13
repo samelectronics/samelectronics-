@@ -194,13 +194,13 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.11.1h | "whole page not fun… just boxes" CC16 | Section redesign | Redesign |
 
 ### H.12 Our Story (CC 16–17)
-| H.12.1a | "mouse glow cut off" CC16 | Seam fade | Open |
+| H.12.1a | "mouse glow cut off" CC16 | Seam fade | **Done** (code: the pointer shine fades over the last 220 px of every section, H.3 fix, site-wide) |
 | H.12.1b (B42) | "Madrid map not same structure as UAE" CC17 | Same card | OK (obs: Dubai + Madrid same card) |
-| H.12.1c | "bottom after them… more professional" CC17 | Stats/footer band | Open |
+| H.12.1c | "bottom after them… more professional" CC17 | Stats/footer band | OK (obs: ruled stats row + closing line) + **Done** "Open in Maps" no longer reads as a disabled chip |
 
 ### H.13 Team (CC 18)
-| H.13.1a (B43) | "metal thing on sides cut off" CC18 | Rail caps visible | Open |
-| H.13.1b | "lanyards boxy… jump left… smooth as liquid" CC18 | Physics swing | Open |
+| H.13.1a (B43) | "metal thing on sides cut off" CC18 | Rail caps visible | OK (obs 1440: both end caps inside the frame) |
+| H.13.1b | "lanyards boxy… jump left… smooth as liquid" CC18 | Physics swing | Code review: damped pendulum (~2 s, settles by itself, late-frame capped) · needs a real-device check (headless runs ~20 fps) |
 
 ### H.14 Meet Samsoom (between Team and Feed) — no owner comment in CC; shared Samsoom rules U.10 apply.
 
