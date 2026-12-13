@@ -47,7 +47,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | U.8c | "unique sounds for heart, report… matching current" UC1 | Heart and Report own cues | product actions | code | Fixed — own "heart" (lifting double beat) and "report" (calm low two-step) tones on cards, product page and search preview |
 | U.9a (P10,B57) | "info button… Samsoom… read more… safe side" CC2; "STILL CHEAP… title barely taking space… button below cheap" UC9 red | Info card redesign: full use of space, strong title, proper Read more | InfoTip | obs + flip test near edges | Redesign |
 | U.9b | "i infos same size as the text" CC11 | (i) scales with adjacent text | InfoTip | measure | Verified (code) — (i) is 1.2em, scales with its text |
-| U.10a (P16) | "Samsoom… every circle sized differently… bulb into frame… tiny" CC4 red; "STILL AN ISSUE SAMSOOM IS DISTANT" UC4 red | One framing rule: centred, top/bottom clear, large | all Samsoom circles | measure every frame | Open |
+| U.10a (P16) | "Samsoom… every circle sized differently… bulb into frame… tiny" CC4 red; "STILL AN ISSUE SAMSOOM IS DISTANT" UC4 red | One framing rule: centred, top/bottom clear, large | all Samsoom circles | measure every frame | Verified (obs) — notice, level-up and launcher circles: Samsoom centred, large, bulb and shadow clear (LiveSam fit rule) |
 | U.10b | "ALWAYS MOVING… ACTIVE NOT PASSIVE" CC24 | Idle float in every circle | all | obs | Verified — float+tilt measured moving in the notice circle (transform sampled 5× over 3 s) |
 | U.10c | "hate that emote… hand behind his back… mouth 3 dots" UC3 | Remove that emote | samsoom emotes | code | Fixed — thinking pose keeps both arms in front, no 3-dot mouth (obs slow notice) |
 | U.10d | "cuter tiny baby hands" UC3 red | Smaller rounder hands | Samsoom art | obs | Needs owner eye — CuteHand (smaller round hands) from an earlier round is in place |
@@ -63,12 +63,12 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | U.13c (B26) | "mouse glow… smoothly continue or fade before being cut" CC12, CC17 | Glow fades at section seams | MouseGlow | obs | Verified (code) — glow fades near each section top/bottom |
 | U.14a | "small titles before the big titles… same font size" CC20 | One eyebrow size site-wide | all | computed style | Verified on Home — all 16 eyebrows 12 px / 700 / .18em (measured eb.mjs); Shop audit with Shop |
 | U.14b | "no more green circle (title placer)" CC13 | No dot on eyebrows | eyebrows | obs | Fix (obs: Live Board "LIVE" dot belongs to board panel, eyebrow ok — recheck) |
-| U.14c | "graphite not BLACK" CC13, CC14, CC15 | No #000-ish text/panels | all | colour sample | Fix (obs: families cards and Repair stage read near-black) |
-| U.14d | "no buttons graphite with grey text" UC23 | Yellow/graphite text or graphite/yellow text only | all buttons | scan | Open |
+| U.14c | "graphite not BLACK" CC13, CC14, CC15 | No #000-ish text/panels | all | colour sample | Verified (scan 1440) — only near-black boxes are the iPad/phone screen glass in the hero |
+| U.14d | "no buttons graphite with grey text" UC23 | Yellow/graphite text or graphite/yellow text only | all buttons | scan | Verified (scan 1440) — no graphite button with grey text on Home |
 | U.15a | "entry animations… page just blank" CC18 | Content visible when scrolled to, even fast | all | fast-scroll test | **Fix** (obs: Wholesale area blank graphite at y≈15.5k after 900 ms; Repair stage empty) |
 | U.16a | "scrollbars… one colour… not Windows default" CC37; "sharp edges" UC19 | One rounded brand scrollbar, all scroll areas | global CSS | obs | Fixed — one rounded brand scrollbar everywhere; inner ones auto-hide |
 | U.17a | "cookies pop up… sizing" UC4 → DONE red | Keep | cookie bar | — | OK (owner) |
-| U.18a | "3 errors… in vercel… STILL SHOWING" CC4 red, UC3 red | Clean Vercel build log (npm cache-dir warn, tesseract install-scripts) | build | build log | Open |
+| U.18a | "3 errors… in vercel… STILL SHOWING" CC4 red, UC3 red | Clean Vercel build log (npm cache-dir warn, tesseract install-scripts) | build | build log | Fix staged — Vercel log (dpl_ECtdye…, read-only) shows 3 warnings: "cache-dir" ×2 (set by the build image, not a project variable) and tesseract.js postinstall. vercel.json now unsets that variable for install/build; package.json allowScripts denies tesseract.js's banner-only postinstall. Confirm on the next preview build |
 | U.19a | "speed… engineer how the website loads… remove duplicates… reduce sizes" CC3 red; "freezing… heavy… look at google" UC2 | See P.1–P.7 | perf | trace | Open |
 | U.20a | "location button → branches?" CC9 red (question) | Answer: proposal | nav | — | Owner question |
 
