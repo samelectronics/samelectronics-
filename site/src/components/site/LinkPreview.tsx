@@ -3,15 +3,22 @@
 // e-mail, social-media and outside link opens this white pop-up: what it is, a live preview where possible (a real
 // Google map you can move, the number, the address, the profile), a one-tap Copy, and only then "Open" (in a new tab,
 // or the phone / e-mail app). WhatsApp and WeChat keep their own contact sheet (WeChatSheet). Staff pages are skipped.
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import qrcode from 'qrcode-generator';
 import { play } from '@/lib/sound';
 import { T as t } from '@/components/site/ui';
 import { site } from '@/content/facts';
+import { REVIEWS, RATING, COUNT } from '@/content/reviews';
 
 type Kind = 'map' | 'tel' | 'mail' | 'social' | 'web' | 'review';
 type P = { kind: Kind; href: string; label: string; net?: string };
 const SOC: [RegExp, string][] = [[/instagram\.com/i, 'Instagram'], [/facebook\.com|fb\.com/i, 'Facebook'], [/tiktok\.com/i, 'TikTok'], [/youtube\.com|youtu\.be/i, 'YouTube'], [/(^|\.)x\.com|twitter\.com/i, 'X'], [/snapchat\.com/i, 'Snapchat'], [/linkedin\.com/i, 'LinkedIn']];
 const isMap = (u: URL) => /maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.|google\.[a-z.]+\/maps|maps\.apple\.com/i.test(u.href);
+
+function Qr({ text }: { text: string }) {
+  const svg = useMemo(() => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 5, margin: 0, scalable: true }); }, [text]);
+  return <span className="cx2-code" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
+}
 
 export const previewLink = (href: string) => window.dispatchEvent(new CustomEvent('se:preview', { detail: { href } }));
 
@@ -35,7 +42,7 @@ export default function LinkPreview() {
     const click = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-      if (!a || a.closest('.lpv-card, [data-direct]')) return;
+      if (!a || a.closest('.lp2, .lpv-card, [data-direct]')) return;
       const x = classify(a.getAttribute('href') || ''); if (!x) return;
       e.preventDefault(); e.stopPropagation(); show(x);
     };
@@ -59,30 +66,48 @@ export default function LinkPreview() {
   const copy = async () => { try { await navigator.clipboard.writeText(copyTxt); } catch { /* */ } setCopied(true); play('success'); };
   const open = () => { play('link'); if (p.kind === 'tel' || p.kind === 'mail') location.href = p.href; else window.open(p.href, '_blank', 'noopener'); window.setTimeout(close, 250); };
   const head = { review: t('Review Sam Electronics on Google'), map: t('Directions to Sam Electronics'), tel: t('Call Sam Electronics'), mail: t('E-mail Sam Electronics'), social: (p.net || '') + ' · @' + p.label, web: t('You are leaving Sam Electronics') }[p.kind];
-  const sub = { review: t('Tell other shops how we did. Your review helps us keep every part honest.'), map: site.contact.address + ' · ' + site.contact.plusCode, tel: t('We answer during opening hours. Outside them, WhatsApp is fastest.'), mail: t('We reply to every e-mail, usually the same day.'), social: t('This opens our page on') + ' ' + (p.net || '') + ' ' + t('in a new tab.'), web: t('This opens in a new tab') + ': ' + p.label }[p.kind];
   const go = { review: t('Write a review'), map: t('Open in Google Maps'), tel: t('Call now'), mail: t('Open my e-mail app'), social: t('Open') + ' ' + (p.net || ''), web: t('Open the page') }[p.kind];
   const subj = p.kind === 'mail' ? new URLSearchParams(p.href.split('?')[1] || '').get('subject') || '' : '';
+  // owner (CC19-20): "directions and Google review must follow the updated contact sheet… the icons and logos aren't right".
+  // Every preview now wears the contact sheet's own frame: the same tab bar, a brand-colour header with the real logo in a
+  // white disc, the value with its Copy on the left, a scannable code under it, the live preview on the right, and the
+  // same two buttons at the bottom. No phone tab here: the phone lives in the contact sheet.
+  const logo = p.kind === 'social' ? '/icons/' + (p.net || '').toLowerCase() + '.svg' : p.kind === 'map' ? '/icons/google-maps.svg' : p.kind === 'review' ? '/icons/google.svg' : '';
+  const tabLogo = (x: P) => x.kind === 'social' ? '/icons/' + (x.net || '').toLowerCase() + '.svg' : x.kind === 'map' ? '/icons/google-maps.svg' : '/icons/google.svg';
+  const val = { map: { l: t('Address'), v: site.contact.address + ' · ' + site.contact.plusCode }, review: { l: t('Google reviews'), v: 'Sam Electronics · Al Murar, Deira' }, tel: { l: t('Phone'), v: p.label.replace(/^\+971(\d)(\d{3})(\d{4})$/, '+971 $1 $2 $3') }, mail: { l: t('E-mail'), v: p.label }, social: { l: p.net || t('Link'), v: '@' + p.label }, web: { l: t('Link'), v: p.label } }[p.kind];
+  const qrNote = { map: 'Scan for directions on your phone', review: 'Scan to write a review on your phone', tel: 'Scan to call from your phone', mail: 'Scan to open on your phone', social: 'Scan to open on your phone', web: 'Scan to open on your phone' }[p.kind];
+  const known = ['Instagram', 'TikTok', 'Facebook'].includes(p.net || '');
   return (
-    <div className="lpv-veil" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div className={'lpv-card k-' + p.kind} role="dialog" aria-modal="true" aria-label={head}>
-        <button type="button" className="lpv-x" aria-label={t('Close')} onClick={close}>✕</button>
-        {group ? <span className="ct-switch lpv-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? <i className="lpv-ti2 tel" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></i> : <img className="lpv-ti2" src={x.kind === 'social' ? '/icons/' + (x.net || '').toLowerCase() + '.svg' : x.kind === 'map' ? '/icons/google-maps.svg' : '/icons/google.svg'} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : null}
-        {/* R14 (owner: "like the WhatsApp and WeChat sheets: why a PREVIEW title and Samsoom?"): the switch bar, then the plain title */}
-        <div className="lpv-top lpv-top2"><b dir="auto">{head}</b></div>
-        <p className="lpv-sub" dir="auto">{sub}</p>
-        <div className="lpv-view">
-          {p.kind === 'map' ? <span className="lpv-chip"><img src="/assets/google/maps-lockup.webp" alt="Google Maps" width="44" height="46" /><span><b>Sam Electronics</b><small>Al Murar, Deira</small></span></span> : null}
-          {p.kind === 'map' ? <iframe title="Map" src={'https://www.google.com/maps?q=' + site.contact.mapsQuery + '&z=17&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : null}
-          {p.kind === 'review' ? <span className="lpv-rev lpv-rev2"><img className="lpv-rlogo" src="/assets/google/reviews-lockup.webp" alt="Google Reviews" width="260" height="104" /><span className="lpv-rate"><b>4.9</b><span className="st" aria-hidden="true">★★★★★</span><small>128 {t('Google reviews')}</small></span></span> : null}
-          {p.kind === 'tel' ? <span className="lpv-big" dir="ltr">{p.label.replace(/^\+971(\d)(\d{3})(\d{4})$/, '+971 $1 $2 $3')}</span> : null}
-          {p.kind === 'mail' ? <span className="lpv-mail"><span className="lpv-big sm" dir="ltr">{p.label}</span>{subj ? <small dir="auto">{t('Subject')}: {subj}</small> : null}</span> : null}
-          {p.kind === 'social' || p.kind === 'web' ? <span className="lpv-link">{['Instagram', 'TikTok', 'Facebook'].includes(p.net || '') ? <img className="lpv-netimg" src={'/icons/' + (p.net || '').toLowerCase() + '.svg'} alt="" aria-hidden="true" /> : <i className={'lpv-net n-' + (p.net || 'web').toLowerCase()} aria-hidden="true">{(p.net || p.label).slice(0, 1)}</i>}<span dir="ltr">{p.href.replace(/^https?:\/\//, '').slice(0, 60)}</span></span> : null}
+    <div className="wc-veil ct-veil lp2-veil" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <div className={'cx2 lp2 k-' + p.kind + (p.net ? ' n-' + p.net.toLowerCase() : '')} role="dialog" aria-modal="true" aria-label={head}>
+        <div className="cx2-top">
+          {group ? <span className="ct-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? null : <img className="lp2-ti" src={tabLogo(x)} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : <span />}
+          <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={close}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
-        {/* R15 (owner: "the link must always be there, with copy and open, like WhatsApp") */}
-        {p.kind !== 'social' && p.kind !== 'web' ? <span className="lpv-url" dir="ltr">{p.kind === 'tel' || p.kind === 'mail' ? p.href : p.href.replace(/^https?:\/\//, '').slice(0, 70)}</span> : null}
-        <div className="lpv-acts">
-          <button type="button" className="lpv-btn" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>
-          <button type="button" className="lpv-btn go" onClick={open}>{go} <span aria-hidden="true">↗</span></button>
+        <div className="cx2-main lp2-main">
+          <div className="cx2-heading">
+            <span className="cx2-mark lp2-mark" aria-hidden="true">{logo ? <img src={logo} alt="" /> : p.kind === 'tel' ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg> : <i className={'ct-ic ' + (p.kind === 'mail' ? 'mail' : 'web')} />}</span>
+            <h2 className="cx2-h" dir="auto">{head}</h2>
+          </div>
+          <div className="cx2-destination">
+            <div className="cx2-val">
+              <small>{val.l}</small>
+              <b dir={p.kind === 'map' || p.kind === 'review' ? 'auto' : 'ltr'}>{val.v}</b>
+              {subj ? <small dir="auto">{t('Subject')}: {subj}</small> : null}
+              <button type="button" className="cx2-copy" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>
+            </div>
+          </div>
+          <div className="lp2-view">
+            {p.kind === 'map' ? <><svg className="lp2-street" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="#F1F3F4" /><path d="M-10 214c60-14 120-6 170 18s120 30 250 2v40H-10z" fill="#AADAFF" /><g fill="#E6E8EB"><rect x="24" y="30" width="78" height="54" rx="4" /><rect x="128" y="24" width="96" height="40" rx="4" /><rect x="250" y="34" width="70" height="66" rx="4" /><rect x="40" y="112" width="64" height="58" rx="4" /><rect x="268" y="128" width="92" height="44" rx="4" /><rect x="150" y="150" width="70" height="30" rx="4" /></g><rect x="128" y="86" width="96" height="44" rx="4" fill="#CEEAD6" /><g stroke="#fff" strokeLinecap="round" fill="none"><path d="M-10 98h420" strokeWidth="14" /><path d="M116 -10v240" strokeWidth="12" /><path d="M238 -10l-12 220" strokeWidth="10" /><path d="M-10 190c80-10 160-6 230 0s130 2 190-8" strokeWidth="9" /><path d="M330 -10v200" strokeWidth="7" /><path d="M10 14h390" strokeWidth="6" /></g><path d="M-10 98h420" stroke="#FDE293" strokeWidth="6" /><g transform="translate(176 104)"><ellipse cx="0" cy="26" rx="8" ry="3" fill="rgba(0,0,0,.25)" /><path d="M0 26C-4 16-13 8-13-2a13 13 0 0 1 26 0C13 8 4 16 0 26z" fill="#EA4335" /><circle r="4.6" cy="-2" fill="#A50E0E" /></g></svg><iframe title="Map" src={'https://www.google.com/maps?q=' + site.contact.mapsQuery + '&z=17&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><span className="lp2-pin"><img src="/icons/google-maps.svg" alt="" aria-hidden="true" /><span><b>Sam Electronics</b><small>Al Murar, Deira</small></span></span></> : null}
+            {p.kind === 'review' ? <span className="lp2-revs"><span className="lp2-rate"><b>{RATING}</b><span className="st" aria-hidden="true">★★★★★</span><small>{COUNT} {t('Google reviews')}</small></span><span className="lp2-rlist">{REVIEWS.filter((r) => r[0] && r[0].length > 40).slice(0, 4).map(([txt, who, when]) => <span key={who} className="lp2-rc"><span className="lp2-rh"><i aria-hidden="true">{who.slice(0, 1).toUpperCase()}</i><span><b>{who}</b><small><em aria-hidden="true">★★★★★</em> {when}</small></span></span><q dir="auto">{txt}</q></span>)}</span></span> : null}
+            {p.kind === 'tel' || p.kind === 'mail' ? <span className="lp2-big" dir="ltr">{val.v}</span> : null}
+            {p.kind === 'social' || p.kind === 'web' ? <span className="lp2-prof">{known ? <img className="lp2-pnet" src={logo} alt="" aria-hidden="true" /> : <i className="lp2-pweb" aria-hidden="true">{(p.net || p.label).slice(0, 1).toUpperCase()}</i>}<span className="lp2-pava"><img src="/assets/se-logo-128.webp" alt="" aria-hidden="true" /></span><b>Sam Electronics</b><small dir="ltr">{p.href.replace(/^https?:\/\//, '').replace(/^www\./, '').slice(0, 48)}</small></span> : null}
+          </div>
+          <div className="cx2-qr"><Qr text={p.href} /><small>{t(qrNote)}</small></div>
+        </div>
+        <div className="cx2-acts">
+          <button type="button" className="cx2-b" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>
+          <button type="button" className="cx2-b go" onClick={open}>{go} <span aria-hidden="true">↗</span></button>
         </div>
       </div>
     </div>

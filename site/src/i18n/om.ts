@@ -4217,5 +4217,9 @@ const DICT: Record<string, string> = {
   "ON REQUEST": "GAAFFII IRRATTI",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Maatii meeshaalee jaha fi meeshaalee dabalataa sadarkaa hundaan, akkasumas suphaa, gatii jumlaa fi ergaa addunyaa guutuu.",
   "Screen protectors": "Eegumsa iskiriinii",
+  "Scan to open on your phone": "Bilbila keessan irratti banuuf iskaan godhaa",
+  "Scan for directions on your phone": "Kallattii bilbila keessan irratti argachuuf iskaan godhaa",
+  "Scan to write a review on your phone": "Bilbila keessaniin yaada barreessuuf iskaan godhaa",
+  "Scan to call from your phone": "Bilbila keessaniin bilbiluuf iskaan godhaa",
 };
 export default DICT;

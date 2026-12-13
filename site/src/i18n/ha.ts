@@ -4217,5 +4217,9 @@ const DICT: Record<string, string> = {
   "ON REQUEST": "BISA BUƘATA",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Rukunin kayan gyara shida da kayan haɗi a kowane mataki, tare da gyara, farashin jumla da jigilar kaya a duk duniya.",
   "Screen protectors": "Masu kare allo",
+  "Scan to open on your phone": "Duba don buɗewa a wayarka",
+  "Scan for directions on your phone": "Duba don samun hanya a wayarka",
+  "Scan to write a review on your phone": "Duba don rubuta bita a wayarka",
+  "Scan to call from your phone": "Duba don kira daga wayarka",
 };
 export default DICT;

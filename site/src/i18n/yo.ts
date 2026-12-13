@@ -4217,5 +4217,9 @@ const DICT: Record<string, string> = {
   "ON REQUEST": "NÍ ÌBÉÈRÈ",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Ìdílé ẹ̀yà mẹ́fà àti àwọn ohun àfikún ní gbogbo ìpele, pẹ̀lú àtúnṣe, iye owó ọ̀pọ̀ àti fífiránṣẹ́ kárí ayé.",
   "Screen protectors": "Àwọn aṣọ ààbò iboju",
+  "Scan to open on your phone": "Ṣayẹwo láti ṣí i lórí fóònù rẹ",
+  "Scan for directions on your phone": "Ṣayẹwo fún ìtọ́sọ́nà lórí fóònù rẹ",
+  "Scan to write a review on your phone": "Ṣayẹwo láti kọ àyẹ̀wò lórí fóònù rẹ",
+  "Scan to call from your phone": "Ṣayẹwo láti pè láti fóònù rẹ",
 };
 export default DICT;

@@ -4219,5 +4219,9 @@ const DICT: Record<string, string> = {
   "ON REQUEST": "按需订购",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "六大配件类别和配件周边，涵盖所有品质，另有维修、批发价和全球配送。",
   "Screen protectors": "屏幕保护膜",
+  "Scan to open on your phone": "扫码在手机上打开",
+  "Scan for directions on your phone": "扫码在手机上查看路线",
+  "Scan to write a review on your phone": "扫码在手机上写评价",
+  "Scan to call from your phone": "扫码用手机拨打",
 };
 export default DICT;

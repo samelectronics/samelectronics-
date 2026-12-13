@@ -5106,4 +5106,8 @@ export const R8: Record<string, string> = {
   "ON REQUEST": "عند الطلب",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "ست فئات من القطع والإكسسوارات بكل الدرجات، مع الصيانة وأسعار الجملة والشحن لكل العالم.",
   "Screen protectors": "واقيات الشاشة",
+  "Scan to open on your phone": "امسح لفتحه على هاتفك",
+  "Scan for directions on your phone": "امسح للحصول على الاتجاهات على هاتفك",
+  "Scan to write a review on your phone": "امسح لكتابة تقييم من هاتفك",
+  "Scan to call from your phone": "امسح للاتصال من هاتفك",
 };

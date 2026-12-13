@@ -210,7 +210,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 
 ### H.16 Request console + Visit (CC 19–20)
 | H.16.1a (B45,B55) | "right side… can be improved" CC19 | Visit panel redesign | Open |
-| H.16.1b (B46) | "directions pop up and google review… follow contact sheet… why phone here… logos" CC19-20 | Same sheet; no Call tab; real Maps/Reviews logos | Open |
+| H.16.1b (B46) | "directions pop up and google review… follow contact sheet… why phone here… logos" CC19-20 | Same sheet; no Call tab; real Maps/Reviews logos | **Fixed** · Maps, Google reviews, social, call, e-mail and outside-link previews now use the WhatsApp/WeChat sheet frame: logos in the top tab bar, brand header, value + copy and QR on the left, live view on the right (street-map fallback under the live Google map; real customer reviews instead of a logo), same two buttons. No phone tab. obs 1440 EN · 390 AR. Rating 4.9/128 is the Reviews section's placeholder → owner to confirm (sample claims) |
 
 ### H.17 Reviews (CC 21)
 | H.17.1a (B47,B56) | "material for grey not right… compare home hero" CC21 | Hero graphite material | Open |

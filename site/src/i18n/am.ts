@@ -4219,5 +4219,9 @@ const DICT: Record<string, string> = {
   "ON REQUEST": "በጥያቄ",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "በሁሉም ደረጃ ስድስት የመለዋወጫ ቤተሰቦች እና ተጨማሪ ዕቃዎች፣ ከጥገና፣ ከጅምላ ዋጋ እና ከዓለም አቀፍ መላኪያ ጋር።",
   "Screen protectors": "የስክሪን መከላከያዎች",
+  "Scan to open on your phone": "በስልክዎ ለመክፈት ይቃኙ",
+  "Scan for directions on your phone": "በስልክዎ አቅጣጫ ለማግኘት ይቃኙ",
+  "Scan to write a review on your phone": "በስልክዎ ግምገማ ለመጻፍ ይቃኙ",
+  "Scan to call from your phone": "ከስልክዎ ለመደወል ይቃኙ",
 };
 export default DICT;

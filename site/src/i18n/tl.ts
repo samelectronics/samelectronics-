@@ -4194,5 +4194,9 @@ const DICT: Record<string, string> = {
   "ON REQUEST": "KAPAG HINILING",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Anim na pamilya ng piyesa at mga accessory sa bawat grado, kasama ang repair, presyong pakyawan at pagpapadala sa buong mundo.",
   "Screen protectors": "Mga screen protector",
+  "Scan to open on your phone": "I-scan para buksan sa iyong phone",
+  "Scan for directions on your phone": "I-scan para sa direksyon sa iyong phone",
+  "Scan to write a review on your phone": "I-scan para magsulat ng review sa iyong phone",
+  "Scan to call from your phone": "I-scan para tumawag mula sa iyong phone",
 };
 export default DICT;

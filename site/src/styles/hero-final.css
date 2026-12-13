@@ -897,3 +897,57 @@ html body .ia3-grades .ia3-gall > span{animation:ia3Drop .6s cubic-bezier(.2,1.3
 /* H.12 (obs): "Open in Maps" read as a disabled chip (dim grey on graphite); it is a live link, so it reads as one */
 #story .st-open { color: #F2F3F4 !important; background: rgba(38,40,43,.72) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) !important; backdrop-filter: blur(6px); }
 #story .st-open:hover { color: #26282B !important; background: #F7C032 !important; box-shadow: none !important; }
+
+/* H.16.1b (CC19-20): directions, Google reviews, social and outside-link previews wear the contact sheet's frame.
+   Brand header per destination, real logo in a white disc, value + copy and a scannable code on the left, the live view on the right. */
+.cx2.lp2 { --contact-main: #26282B; --contact-accent: #fff; }
+.cx2.lp2.k-map { --contact-main: #1A73E8; }
+.cx2.lp2.k-review { --contact-main: #26282B; }
+.cx2.lp2.n-instagram { --contact-main: #D62976; }
+.cx2.lp2.n-instagram .cx2-heading { background: linear-gradient(90deg, #F58529, #DD2A7B 45%, #8134AF); }
+.cx2.lp2.n-tiktok { --contact-main: #111111; }
+.cx2.lp2.n-facebook { --contact-main: #1877F2; }
+.cx2.lp2.k-review .cx2-acts .cx2-b.go { background: #F7C032; border-color: #F7C032; color: #26282B; }
+.cx2.lp2.k-review .cx2-acts .cx2-b.go:hover { background: #ffcd4a; }
+.cx2.lp2 .cx2-acts .cx2-b.go { color: #fff; font-weight: 700; }
+.cx2.lp2 .cx2-heading .cx2-h { color: #fff; }
+.cx2.lp2 .cx2-mark { background: #fff; color: var(--contact-main); box-shadow: 0 0 0 3px rgba(255,255,255,.28); }
+.cx2.lp2 .cx2-mark img { width: 20px; height: 20px; object-fit: contain; }
+.cx2.lp2.n-tiktok .cx2-mark img, .cx2.lp2.n-tiktok .lp2-pnet { filter: none; }
+.cx2.lp2 .ct-swb .lp2-ti { width: 16px; height: 16px; object-fit: contain; flex: none; }
+.lp2-main { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) !important; }
+.lp2-main .cx2-destination { grid-column: 1; grid-row: 2; }
+.lp2-main .cx2-qr { grid-column: 1; grid-row: 3; display: grid; align-items: center; gap: 12px; }
+.lp2-view { grid-column: 2; grid-row: 2 / span 2; position: relative; min-height: 250px; border: 1px solid var(--contact-line); border-radius: 10px; overflow: hidden; background: var(--contact-soft); display: grid; place-items: center; }
+.lp2-view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lp2-pin { position: absolute; left: 10px; top: 10px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 7px 11px 7px 8px; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(20,22,26,.16); }
+.lp2-pin img { width: 20px; height: 20px; } .lp2-pin span { display: flex; flex-direction: column; } .lp2-pin b { font: 700 12.5px Inter, sans-serif; } .lp2-pin small { font-size: 11px; color: var(--contact-muted); }
+html[dir="rtl"] .lp2-pin { left: auto; right: 10px; }
+.lp2-rev { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; }
+.lp2-rev img { width: min(220px, 100%); height: auto; }
+.lp2-rate { display: flex; align-items: baseline; gap: 8px; } .lp2-rate b { font: 750 34px/1 'Space Grotesk', sans-serif; } .lp2-rate .st { color: #FBBC04; letter-spacing: 1px; } .lp2-rate small { font-size: 12.5px; color: var(--contact-muted); }
+.lp2-big { padding: 18px; font: 750 26px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.01em; text-align: center; overflow-wrap: anywhere; }
+.lp2-prof { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px; text-align: center; }
+.lp2-pava { width: 74px; height: 74px; border-radius: 50%; padding: 3px; background: var(--contact-main); } .cx2.lp2.n-instagram .lp2-pava { background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF); }
+.lp2-pava img { width: 100%; height: 100%; border-radius: 50%; border: 3px solid #fff; box-sizing: border-box; background: #fff; display: block; }
+.lp2-pnet { position: absolute; right: 12px; top: 12px; width: 22px; height: 22px; } html[dir="rtl"] .lp2-pnet { right: auto; left: 12px; }
+.lp2-pweb { position: absolute; right: 12px; top: 12px; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: #26282B; color: #F7C032; font: 700 12px Inter, sans-serif; font-style: normal; }
+.lp2-prof b { font: 700 16px 'Space Grotesk', sans-serif; } .lp2-prof small { font-size: 12px; color: var(--contact-muted); overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .lp2-main { grid-template-columns: minmax(0, 1fr) !important; }
+  .lp2-main .cx2-destination, .lp2-main .cx2-qr, .lp2-view { grid-column: 1; grid-row: auto; }
+  .lp2-view { min-height: 180px; order: 2; }
+  .lp2-main .cx2-destination { order: 1; } .lp2-main .cx2-qr { order: 3; }
+  .cx2.lp2 .ct-swb { padding: 0 9px; font-size: 12px; }
+}
+.lp2-street { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lp2-view iframe { z-index: 0; background: transparent; }
+.lp2-revs { align-self: stretch; justify-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 14px; min-height: 0; background: #fff; }
+.lp2-revs .lp2-rate { padding-bottom: 8px; border-bottom: 1px solid var(--contact-line); }
+.lp2-revs .lp2-rate b { font-size: 28px; }
+.lp2-rlist { position: relative; flex: 1; min-height: 0; max-height: 230px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+.lp2-rc { display: flex; flex-direction: column; gap: 5px; padding: 10px 11px; border-radius: 10px; background: var(--contact-soft); text-align: start; }
+.lp2-rh { display: flex; align-items: center; gap: 8px; }
+.lp2-rh i { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #26282B; color: #F7C032; font: 700 12px Inter, sans-serif; font-style: normal; }
+.lp2-rh span { display: flex; flex-direction: column; } .lp2-rh b { font: 700 12.5px Inter, sans-serif; } .lp2-rh small { font-size: 11px; color: var(--contact-muted); } .lp2-rh em { font-style: normal; color: #FBBC04; letter-spacing: .5px; }
+.lp2-rc q { quotes: none; font: 450 12.5px/1.4 Inter, sans-serif; color: #3A3D42; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

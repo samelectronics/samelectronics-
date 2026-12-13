@@ -4217,5 +4217,9 @@ const DICT: Record<string, string> = {
   "ON REQUEST": "AUF ANFRAGE",
   "Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.": "Sechs Teilefamilien und Zubehör in jeder Qualität, dazu Reparaturen, Großhandelspreise und weltweiter Versand.",
   "Screen protectors": "Displayschutz",
+  "Scan to open on your phone": "Scannen, um es auf dem Handy zu öffnen",
+  "Scan for directions on your phone": "Scannen für die Route auf dem Handy",
+  "Scan to write a review on your phone": "Scannen, um auf dem Handy eine Bewertung zu schreiben",
+  "Scan to call from your phone": "Scannen, um vom Handy anzurufen",
 };
 export default DICT;
