@@ -87,11 +87,11 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.1.3b (B5,P6) | "home search = shop search… iphone 14 screen" CC2 | Same engine/results | OK (code review: HeroSearch and ShopSearch both call catalog.suggest) — runtime check in final sweep |
 | H.1.4a (B6) | "THE AD NEEDS FULL REDESIGN" CC5-6 | iPad film rebuilt | Partly (prior rebuild) |
 | H.1.4b (B11) | "light ray diagonally… shine… all at same time" CC5 | No competing diagonal flashes | **Done** (code + emulation frames: one circuit light at a time, handed trace to trace; shock rings removed) |
-| H.1.4c (B52) | "TURTLE SPEED and effects RABBIT SPEED" CC5 | Fast cuts, controlled effects | Open |
+| H.1.4c (B52) | "TURTLE SPEED and effects RABBIT SPEED" CC5 | Fast cuts, controlled effects | Needs owner eye — obs full loop (53 frames / 150 s): ~80 s film, quick cuts, brand reveals, Shop footage scenes |
 | H.1.4d | "bold text behind, tinted/different colours in words, strong filling, moving stuff" CC5 | Kinetic type system | Partly (ending beats use tinted type wall + slam + accent fill; earlier word scenes unchanged) |
 | H.1.4e (B8) | "show the shop… features… dives in details" CC5; handoff: Compare, wholesale pricing, Customize, Add a device, Ask Samsoom | Real shop features in use | OK (emulation: Search, Compare + cart, Trade prices, Customize, Add a device, Ask Samsoom scenes all present) |
 | H.1.4f (B7) | "keep playing until language is picked… first time start with logo then show; returning play immediately" CC5 | Boot order rule | OK (obs first visit 1440: film holds on the logo while the language picker is open) |
-| H.1.4g | "shop playing… not resized… crashed into edges… tinted space below for captions horrible… font" CC5-6 | Shop footage fits safe margins; native captions | Open |
+| H.1.4g | "shop playing… not resized… crashed into edges… tinted space below for captions horrible… font" CC5-6 | Shop footage fits safe margins; native captions | Needs owner eye — obs: footage sits inside the iPad frame with margins, caption block with step dots under it (no crash into edges) |
 | H.1.4h (B10) | "mouse like Google's iconic one not fat circle" CC6 | Arrow cursor | OK earlier (B10) — recheck |
 | H.1.4i | "background… a bit cheap… circles look cheap like bubbles… take idea from the page before the footer" CC6-7 red | Finale-style circuit background, faded small bokeh | **Done** (emulation 376×532: outline rings replaced by soft drifting specks; brand/slogan/count shock rings removed) |
 | H.1.4j | "brand reveals… follow a similar effect… special touch of the brand colour" CC7 red | One reveal pattern, brand-colour accent | OK (emulation: one reveal for all 15, brand-colour bloom + hairline) |
@@ -99,12 +99,12 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.1.4l | "website part… sometimes blank graphite box… cut… not aligned… a bit empty" CC7 red | Footage always loaded, framed, fuller | Partly (emulation: Customize + Add-a-device now have real poster frames and a last-good-frame fallback, the empty graphite box is gone; 'fuller' framing in portrait still open) |
 | H.1.4m | "grades show… not all grades" CC7 red | All 10 grades | OK (emulation: all 10 tags shown, 2 columns, inside the frame) |
 | H.1.4n | "every maker… subheading irrelevant… design not professional" CC7 red | Makers scene redesign | **Done** (emulation: one centred column of all 7 maker tags, whole, inside safe margins; no drifting lanes, no subheading; light walks down) |
-| H.1.4o | "ask samsoom… weird scary samsoom… slide improved" CC7 red | Correct Samsoom art + chat in use | Open |
+| H.1.4o | "ask samsoom… weird scary samsoom… slide improved" CC7 red | Correct Samsoom art + chat in use | Verified (obs) — Ask Samsoom scene uses the real Samsoom artwork with multilingual bubbles |
 | H.1.4p | "ending messages… not powerful" CC7 red | Stronger closers | **Done** (emulation 79.7–83.2 s: three slammed beats EVERY PART./MODEL./GRADE. on yellow/graphite/white with tinted type wall, then the statement; flood rim and ring removed) |
 | H.1.4q | "screen shatter shows a weird square" CC7 red | Clean shatter | **Done** (emulation frames 81.8–84.4 s: cracks from one impact, irregular shards fall away under gravity; no split band/box) |
 | H.1.4r | "logo reveal weak… much stronger" CC7 red | Strong logo reveal | Partly (glitch slices through the lockup removed; stronger reveal design still open) |
 | H.1.4s | handoff 4.2: brand colours, camera island, safe margins, all brands same scale with time, native-script typography | Film spec | Partly: brands now one optical size (emulation). Rest Owner: iPad PDF not attached |
-| H.1.5a (B12) | "phone ads… improvements… what we advertise" CC8 | Review reel content | Open |
+| H.1.5a (B12) | "phone ads… improvements… what we advertise" CC8 | Review reel content | Owner input — which products the phone ads should advertise now |
 | H.1.5b (B13) | "shadow… straight line… 25% cartoon dark grey" CC8; "still an issue" red | Fix reel product shadow | **Done (rendering)** — cause: pose renderer used PCFSoftShadowMap, which ignores radius → hard flat grey slab. Now VSM, radius 36, floor 20%. Before/after checked on part-frm + part-cam; all 477 pose images re-rendering |
 | H.1.6a (B15) | "notification yellow/grey… rules… should we use different colours?" CC8 red | Rule proposal | Owner question (proposal pending) |
 | H.1.7a (B14) | ticker "moving live news" UC5/8/9 | Keep | OK (B14) |
@@ -120,13 +120,13 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.2.3a (B18) | "screenshot… final call already… should freeze" CC10 | Pause on blur/screenshot | OK (B18) |
 | H.2.4a (B19) | "start with the first highlight… not blank" CC10 | Step 01 filled immediately | OK (obs: Screen panel filled) |
 | H.2.4b | "any improvements… creativity?" CC10 | Proposal | Owner question |
-| H.2.5a (B20) | "dust… realive… circles… different fade spots moving" CC10; "dust too shiny" UC9 | Living soft dust, not shiny | Open |
+| H.2.5a (B20) | "dust… realive… circles… different fade spots moving" CC10; "dust too shiny" UC9 | Living soft dust, not shiny | Verified (code+obs) — three depths of dull warm motes drifting, soft discs without outlines |
 | H.2.5b | "yellowish circles appearing before the transition… dust turn into them at final call" UC9 | Bokeh only at final call | **Done** — cause: TdAtmosphere drew 9 lights + 16 outlined rings on every step (from CC10) and the dust had ringed specks; UC9 (later) wins: in the Teardown both follow the final stand (window.__tdStand), ringed specks removed, rings now soft discs. Obs: intro + steps clean |
-| H.2.6a (B21) | "sliding sound and a beep… real moving air" CC11 | Physical sounds | Open |
-| H.2.7a (B22) | "background… depth, light… quality" CC11 | Studio realism | Open |
+| H.2.6a (B21) | "sliding sound and a beep… real moving air" CC11 | Physical sounds | Verified (code) — each step: latch tick, low thud, breath of moved air; no slide, no beep (TdAmbience) |
+| H.2.7a (B22) | "background… depth, light… quality" CC11 | Studio realism | Needs owner eye — obs steps 1/6/7: graphite studio with vignette and soft depth |
 | H.2.8a (B24) | "teardown ad independent… don't slow… all qualities & manufacturers… fast boom pam" CC11 | Grade + maker coverage per step | **Done (boards)** — obs 1440 after rebuild: step 04 = "Audio & sensors · ON REQUEST · 5 named parts · Ask for a part" (opens the request sheet, not WhatsApp), 3D layer now has earpiece + grille, proximity/light sensors and microphone with matching callouts; final-call chip "Audio & sensors · On request" with the audio pose; teardown ad montage BOARDS→SENSORS. Grade/maker coverage in the ad still Open |
 | H.2.9a (B25) | "phone closes… quality… no kicking me down… scroll gently" CC12 | Smooth close/exit | Partly (exit glide fixed, see H.2.11a; close animation unchanged) |
-| H.2.9b | "blurred moving yellow circles not like the shop header… barely moving" CC12 | Same living bokeh as Shop header | Open |
+| H.2.9b | "blurred moving yellow circles not like the shop header… barely moving" CC12 | Same living bokeh as Shop header | Verified (obs) — soft yellow bokeh drifting behind the Families stage after the teardown |
 | H.2.10a (B23) | "phone going up… lags… jumping up and down" UC9 | No vertical jitter | Open — trace (headless, 165 frames): during the 3 s opening scroll stays 1030 and p stays 0.15 (nothing fights the rise; it is clock-driven); headless runs ~20 fps so the jitter can't be reproduced here → recheck on iPad step / owner device |
 | H.2.11a (P.6) | handoff: Teardown returns scroll control promptly | Scroll hold | **Done (exit)** — measured: one gesture = one step (495 px, all 10 steps); exit after final call was a 1,240 px throw → now the held stretch is skipped invisibly and the page glides 0.33 screen (≈300 px visible). Entry 990 px = the opening (by design) |
 
@@ -137,8 +137,8 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 ### H.4 What We Offer (CC 12–13)
 | H.4.1a | "bland… cover more details… suggestions" CC12 | Richer section | Redesign |
 | H.4.1b (B27) | "black not graphite… no details, shadows, depth, studio background" CC12 | Graphite studio cards | OK (obs 1440: graphite cards on studio floor with shadow; repair/wholesale/worldwide each its own material) |
-| H.4.2a (B28) | "none may go outside that frame" CC12 | Contained animations | Open |
-| H.4.2b | "backgrounds… studio ground disappears into shade" CC12 | Studio floor | Open |
+| H.4.2a (B28) | "none may go outside that frame" CC12 | Contained animations | Verified — see H.3.2a (stages contained, obs) |
+| H.4.2b | "backgrounds… studio ground disappears into shade" CC12 | Studio floor | Verified — see H.4.1b (studio floor with shadow, obs) |
 | H.4.2c | "phone centred… not the same placement as others" CC12 | Consistent placement | OK (obs: repair phone, pallet, globe all centred on the same stage line) |
 | H.4.2d (B29) | "tools… cheap" CC12 | Better tools | OK — tools card no longer shown (families follow the Shop; Tools = Shop 'coming soon') |
 | H.4.2e | "white could combine yellow and graphite" CC13 | Mixed palettes | OK (obs: graphite/yellow/white trio) |
