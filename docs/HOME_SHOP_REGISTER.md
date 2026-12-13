@@ -220,7 +220,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.18.1b (B49) | "QUALITY WARRANTY PRICE don't match… weird line… icons cheap… add dust" CC22 | QWP band redesign | **Fixed** · full-width 1 px horizon hairline through the paragraph removed; eyebrow dashes removed; ghost logo reflection behind the eyebrow removed; promises are three equal centred glass tiles with a lit number ring (no icons, no underline) matching the centred headline and stats; dust already present (TdAtmosphere). obs 1440 |
 
 ### H.19 Footer (CC 22)
-| H.19.1a (B50) | "shine… cheap blurred light… smooth LED real shine on the letters… cinematic" CC22 | Light travels across letterforms | Open |
+| H.19.1a (B50) | "shine… cheap blurred light… smooth LED real shine on the letters… cinematic" CC22 | Light travels across letterforms | Fixed — one crisp white-gold band clipped to the letters, no blur; faint LED rim on every letter edge; base glint stopped so only one light moves (obs 1440, frames) |
 
 ### H.20 Achievements (CC 25)
 | H.20.1a (B51) | "pop ups messy… each achievement not heavy… plan levels" CC25 | Medal design + levels | Open |
