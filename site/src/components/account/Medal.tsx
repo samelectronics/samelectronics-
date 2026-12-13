@@ -17,6 +17,7 @@ const EMBLEM: Record<string, string> = {
   teardown: 'M6 5h12v4H6zM5 10.5h14v3.5H5zM6 15.5h12V19H6z',
   rank: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z',
 };
+const PIPS: Record<string, number> = { bronze: 1, silver: 2, gold: 3, platinum: 4 };
 // rim light → face → face shadow → deep edge
 const METAL: Record<string, [string, string, string, string]> = {
   bronze: ['#FFD2AE', '#D08A55', '#9A5A2C', '#5E3214'],
@@ -36,14 +37,19 @@ export default function Medal({ tier, on = true, size = 72, group = 'explore' }:
         <defs>
           <linearGradient id={'r' + id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset=".45" stopColor={b} /><stop offset=".75" stopColor={c} /><stop offset="1" stopColor={d} /></linearGradient>
           <radialGradient id={'f' + id} cx=".35" cy=".3" r=".85"><stop offset="0" stopColor={a} /><stop offset=".55" stopColor={b} /><stop offset="1" stopColor={c} /></radialGradient>
+          <linearGradient id={'b' + id} x1="1" y1="1" x2="0" y2="0"><stop offset="0" stopColor={a} /><stop offset=".5" stopColor={c} /><stop offset="1" stopColor={d} /></linearGradient>
           <clipPath id={'c' + id}><circle cx="32" cy="32" r="30" /></clipPath>
         </defs>
+        {/* H.20 (CC25: "not heavy and wow looking, it's cheap"): a minted coin has weight: a dark milled edge under the rim (its thickness),
+            a bevel between rim and face, and the tier stamped as pips (1 bronze … 4 platinum) */}
+        <circle cx="32.6" cy="33.4" r="30.6" fill={d} />
         {plat ? <circle cx="32" cy="32" r="31.2" fill="none" stroke="#F7C032" strokeWidth="1.6" className="md3-led" /> : null}
         {/* the rim with its notches (a minted chip edge) */}
         <circle cx="32" cy="32" r="29.5" fill={'url(#r' + id + ')'} />
         <g fill={on ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.08)'}>{notches.map((r) => <rect key={r} x="30.6" y="2.8" width="2.8" height="5" rx="1" transform={`rotate(${r} 32 32)`} />)}</g>
         <circle cx="32" cy="32" r="23.5" fill={'url(#f' + id + ')'} stroke={on ? 'rgba(0,0,0,.28)' : 'rgba(0,0,0,.4)'} strokeWidth=".8" />
         <circle cx="32" cy="32" r="23" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth=".5" strokeDasharray="1 1.4" />
+        <circle cx="32" cy="32" r="24.6" fill="none" stroke={'url(#b' + id + ')'} strokeWidth="1.6" />
         {/* the engraved circuit ring */}
         <g fill="none" stroke={ink} strokeOpacity={on ? 0.45 : 1} strokeWidth=".7" strokeLinecap="round">
           <circle cx="32" cy="32" r="18.5" strokeDasharray="6 2 1 2" />
@@ -54,6 +60,7 @@ export default function Medal({ tier, on = true, size = 72, group = 'explore' }:
           <path d={EMBLEM[group] || EMBLEM.explore} stroke={on ? 'rgba(255,255,255,.7)' : 'transparent'} strokeWidth="2.6" transform="translate(.4 .6)" />
           <path d={EMBLEM[group] || EMBLEM.explore} stroke={ink} strokeWidth="2.2" />
         </g>
+        {on ? <g fill={ink} opacity=".7">{Array.from({ length: PIPS[tier] }, (_, i) => <circle key={i} cx={32 + (i - (PIPS[tier] - 1) / 2) * 3.4} cy="48.6" r="1.05" />)}</g> : null}
         {on ? <g clipPath={'url(#c' + id + ')'}><rect className="md3-sheen" x="-30" y="-10" width="12" height="90" fill="rgba(255,255,255,.55)" transform="rotate(25)" /></g> : null}
       </svg>
     </span>

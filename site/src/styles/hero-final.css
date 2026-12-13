@@ -1037,3 +1037,44 @@ html body .se-et2 i { border-bottom-color: #F7C032; box-shadow: none !important;
 html[dir="rtl"] body .se-et2 i, html[dir="rtl"] body .se-et2 i:is(*) { animation-name: seEt3r !important; background: none !important; transform: none !important; transform-origin: center !important; }
 @keyframes seEt3r { from { clip-path: inset(-12px 0 -12px 0); } to { clip-path: inset(-12px 0 -12px 100%); } }
 :is(.sn2, .se-toast, .mdt, .mdt3, .tq-offer):is(:hover, .hold, :focus-within) .se-et2 i { animation-play-state: paused !important; }
+
+/* H.20.1b (CC25: "achievement pop-ups aren't nice, messy, not professional… when you collect all of one level a huge pop-up… each
+   achievement flies in… a show… then some buttons and an X appear on top at the end; quick, fun, cool, not empty or cheap").
+   The level-up show is now a graphite stage (the hero's material) with a yellow LED edge: Samsoom celebrates on top, LEVEL UP and the
+   level's name, then the six levels as nodes on one circuit (the line runs to the new level, which lights and pulses), then the
+   tokens fly in from both sides with a tick each and a light sweeps across them. The X and the buttons only appear at the end (1.9 s). */
+html body .lvs { width: min(600px, 100%) !important; color: #fff !important; padding: 92px 30px 28px !important;
+  background: radial-gradient(70% 50% at 50% 0, rgba(247,192,50,.22), rgba(247,192,50,0) 70%), linear-gradient(135deg, #3D3E3F, #26282B 48%, #1A1B1D) !important;
+  box-shadow: 0 0 0 1.5px #F7C032, 0 0 40px -6px rgba(247,192,50,.55), 0 50px 100px -30px rgba(0,0,0,.8) !important; overflow: visible; }
+html body .lvs::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .5;
+  background: repeating-conic-gradient(rgba(255,255,255,.035) 0 25%, rgba(0,0,0,.05) 0 50%) 0 0 / 6px 6px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 0, #000, transparent 75%); mask-image: radial-gradient(80% 70% at 50% 0, #000, transparent 75%); }
+html body .lvs-sam { box-shadow: 0 0 0 6px #26282B, 0 0 0 7.5px #F7C032, 0 0 34px rgba(247,192,50,.6), 0 18px 30px -10px rgba(0,0,0,.6) !important; }
+html body .lvs-k { color: #F7C032 !important; }
+html body .lvs-h { color: #fff !important; font-size: 44px !important; text-shadow: 0 0 26px rgba(247,192,50,.35); }
+html body .lvs-p { color: #C9CCD1 !important; } html body .lvs-p b { color: #FFD24A; }
+html body .lvs-x { background: rgba(255,255,255,.1) !important; color: #fff !important; animation: lvsUp .4s 1.9s both; }
+html body .lvs-b { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+html body .lvs-b.y { background: #F7C032 !important; color: #26282B !important; }
+.lvs-rail { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); margin: 24px -6px 0; animation: lvsUp .45s .7s both; }
+.lvs-trk { position: absolute; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: 13px; height: 2px; background: rgba(255,255,255,.14); border-radius: 2px; }
+.lvs-trk em { position: absolute; inset: 0 auto 0 0; width: calc(100% * var(--i) / (var(--n) - 1)); background: #F7C032; box-shadow: 0 0 8px #F7C032; border-radius: 2px; transform-origin: left; animation: lvsTrk .7s .9s cubic-bezier(.3,0,.2,1) both; }
+html[dir="rtl"] .lvs-trk em { inset: 0 0 0 auto; transform-origin: right; }
+@keyframes lvsTrk { from { transform: scaleX(0); } }
+.lvs-nd { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; }
+.lvs-nd b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 700 12px 'JetBrains Mono', monospace; color: rgba(255,255,255,.45); background: #2A2C30; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); }
+.lvs-nd small { font: 600 10.5px/1.2 Inter, sans-serif; color: rgba(255,255,255,.42); text-align: center; overflow-wrap: anywhere; }
+.lvs-nd.done b { background: #F7C032; color: #26282B; box-shadow: none; }
+.lvs-nd.now b { background: #F7C032; color: #26282B; box-shadow: 0 0 0 4px rgba(247,192,50,.25), 0 0 18px #F7C032; animation: lvsNow .5s 1.5s cubic-bezier(.2,1.8,.4,1) both, lvsPulse 1.8s 2s ease-in-out infinite; }
+.lvs-nd.now small { color: #FFD24A; font-weight: 700; }
+@keyframes lvsNow { from { transform: scale(.5); background: #2A2C30; color: rgba(255,255,255,.45); box-shadow: none; } }
+@keyframes lvsPulse { 50% { box-shadow: 0 0 0 8px rgba(247,192,50,.1), 0 0 26px #F7C032; } }
+html body .lvs-tokens { margin: 24px 0 8px !important; gap: 10px !important; }
+html body .lvs-tokens::before { background: radial-gradient(closest-side, rgba(247,192,50,.28), rgba(247,192,50,.06) 60%, rgba(247,192,50,0)) !important; }
+html body .lvs-tokens > span { filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)) !important; animation: lvsFly2 .6s calc(1s + var(--k) * .08s) cubic-bezier(.2,1.25,.35,1) both !important; }
+html body .lvs-tokens > span:nth-child(even) { animation-name: lvsFly2b !important; }
+@keyframes lvsFly2 { from { opacity: 0; transform: translate(-260px, -40px) rotate(-260deg) scale(.3); } }
+@keyframes lvsFly2b { from { opacity: 0; transform: translate(260px, -40px) rotate(260deg) scale(.3); } }
+html body .lvs-acts { animation: lvsUp .45s 1.9s both !important; }
+@media (max-width: 520px) { html body .lvs { padding: 86px 16px 22px !important; } html body .lvs-h { font-size: 34px !important; } .lvs-nd small { font-size: 9px; } .lvs-nd b { width: 24px; height: 24px; } .lvs-trk { top: 11px; } html body .lvs-tokens .md3, html body .lvs-tokens svg { width: 48px !important; height: 48px !important; } }
+@media (prefers-reduced-motion: reduce) { .lvs-rail, .lvs-trk em, .lvs-nd.now b, html body .lvs-tokens > span, html body .lvs-x, html body .lvs-acts { animation: none !important; } }

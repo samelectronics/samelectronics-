@@ -223,8 +223,8 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.19.1a (B50) | "shine… cheap blurred light… smooth LED real shine on the letters… cinematic" CC22 | Light travels across letterforms | Fixed — one crisp white-gold band clipped to the letters, no blur; faint LED rim on every letter edge; base glint stopped so only one light moves (obs 1440, frames) |
 
 ### H.20 Achievements (CC 25)
-| H.20.1a (B51) | "pop ups messy… each achievement not heavy… plan levels" CC25 | Medal design + levels | Open |
-| H.20.1b | "collect all of a level → huge show… each flies in… music… buttons and x at end… quick" CC25 | Level-up show | Open |
+| H.20.1a (B51) | "pop ups messy… each achievement not heavy… plan levels" CC25 | Medal design + levels | Fixed — coins gain a milled edge (thickness), bevel ring and tier pips; the six levels shown as a circuit rail in the level-up show (obs 1440 EN, 820 ML, 390 AR) |
+| H.20.1b | "collect all of a level → huge show… each flies in… music… buttons and x at end… quick" CC25 | Level-up show | Fixed — graphite stage with LED edge, tokens fly in from both sides with a tick each, rail lights the new level, X and buttons appear only at 1.9 s; whole show about 2 s (obs frames 0.3/1/1.5/2.6 s) |
 
 ## S. Shop (page order, CC 26–53)
 

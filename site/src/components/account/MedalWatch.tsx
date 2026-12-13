@@ -74,7 +74,12 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
         <small className="lvs-k">{T('LEVEL UP')} · {i + 1}</small>
         <b className="lvs-h">{T(L.n)}</b>
         <p className="lvs-p">{T('You unlocked')}: <b>{T(L.reward)}</b></p>
-        <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={52} group={x.group} /></span>)}</span>
+        {/* H.20.1a (CC25: "plan the levels"): the six levels as nodes on one circuit; the line runs up to the new level and it lights */}
+        <span className="lvs-rail" aria-hidden="true" style={{ ['--n' as string]: LEVELS.length, ['--i' as string]: i } as React.CSSProperties}>
+          <span className="lvs-trk"><em /></span>
+          {LEVELS.map((l, k) => <span key={l.n} className={'lvs-nd' + (k < i ? ' done' : k === i ? ' now' : '')}><b>{k + 1}</b><small>{T(l.n)}</small></span>)}
+        </span>
+        <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={60} group={x.group} /></span>)}</span>
         <span className="lvs-acts"><a className="lvs-b y" href="/account#medals" onClick={onClose}>{T('See my bench')}</a><button type="button" className="lvs-b" onClick={onClose}>{T('Keep going')}</button></span>
         <EdgeTimer ms={11000} r={28} onEnd={onClose} />
       </div>
