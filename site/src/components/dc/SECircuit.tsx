@@ -137,7 +137,6 @@ function CardBack({ k, name, lvl }: { k: Kind; name: string; lvl: number }) {
   return (
     <>
       <span className="cx-metal" aria-hidden="true" />
-      <span className="mx-wm" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-320.webp" alt="" /></span>
       <span className="mx-stripe" aria-hidden="true" />
       <span className="mx-sigl">{T('Authorised signature')}</span>
       <span className="mx-sig"><i data-no-i18n={name ? '' : undefined}>{name || T('Your name here')}</i></span>
@@ -147,9 +146,15 @@ function CardBack({ k, name, lvl }: { k: Kind; name: string; lvl: number }) {
         <small>{hl ? T(k === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : T('INVITATION')}</small>
         <b>{hl ? T(CC.levels[lvl]) : T('Sam Partner member')}</b>
         <em>{hl ? T(CC.req[lvl]) : T('By invitation only')}</em>
+      </span>
+      {hl ? (
+        <span className="mx-meter" aria-hidden="true"><small data-no-i18n="">{String(lvl + 1).padStart(2, '0')}<i>/{String(CC.levels.length).padStart(2, '0')}</i></small><span>{CC.levels.map((l, i) => <b key={l} className={i <= lvl ? 'on' : ''} />)}</span></span>
+      ) : <span className="mx-meter inv" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M12 2.5l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 16.4l-5.4 2.9 1-6.1-4.4-4.3 6.1-.8z" /></svg></span>}
+      <span className="mx-bk2">
         <span className="mx-pk">{(hl ? CC.perks[lvl] : CC.perks.flat().slice(0, 4)).map((p) => <span key={p}><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{T(p)}</span>)}</span>
       </span>
       <span className="mx-fine" data-no-i18n="">SAM ELECTRONICS L.L.C. · DEIRA · DUBAI · {no}</span>
+      <span className="mx-mark" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-320.webp" alt="" /></span>
     </>
   );
 }
@@ -241,8 +246,10 @@ export default function SECircuit() {
             })}
           </div>
           <span className="mx-floor" aria-hidden="true" />
+          <span className="mx-plinth" aria-hidden="true"><i /></span>
+          <small className="mx-hint mx-pill"><i aria-hidden="true" /><span>{flip ? T('Tap the card to turn it back') : T('Tap the card to flip it')}</span><em aria-hidden="true">·</em><span>{T('Tap a card behind to bring it forward')}</span></small>
         </div>
-          <div className="mx-cap" key={'c' + kind}><b data-no-i18n="">{C.name}</b><span>{T(C.for)}</span><small className="mx-hint"><i aria-hidden="true" /><span>{flip ? T('Tap the card to turn it back') : T('Tap the card to flip it')}</span><em aria-hidden="true">·</em><span>{T('Tap a card behind to bring it forward')}</span></small></div>
+          <div className="mx-cap" key={'c' + kind}><b data-no-i18n="">{C.name}</b><span>{T(C.for)}</span></div>
           <ol className="mx-steps" key={'s' + kind}>{C.steps.map(([t, d], i) => <li key={t}><i>{i + 1}</i><b>{T(t)}</b><em>{T(d)}</em></li>)}</ol>
         </div>
       </div>

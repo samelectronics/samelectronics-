@@ -1435,3 +1435,84 @@ html body #circuit.mx .mx-face { box-shadow:
 #circuit.mx .mx-track button.on { background: #E0B23C; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 3px #2A2C30; }
 #circuit.mx .mx-track button[aria-checked="true"] { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 3px #2A2C30, 0 0 0 4.5px rgba(224,178,60,.45); }
 #circuit.mx .mx-panel > * { order: 0 !important; }
+/* ---- H.11.1h round 4: the brand in the metal, a back worth turning over, a display the cards stand on ---- */
+/* brand yellow as the inlay on every card: a hairline frame, the medallion bezel, the edge of the graphite card */
+#circuit.mx .k-circuit .mx-frame { box-shadow: inset 0 0 0 .7px rgba(247,192,50,.38), 0 0 0 .6px rgba(0,0,0,.4); }
+#circuit.mx .k-grid .mx-frame { box-shadow: inset 0 0 0 .7px rgba(90,62,8,.45), 0 0 0 .6px rgba(255,240,200,.5); }
+#circuit.mx .k-circle .mx-frame { box-shadow: inset 0 0 0 .7px rgba(201,150,30,.6), 0 0 0 .6px rgba(255,255,255,.7); }
+#circuit.mx .k-circuit .cx-med .arc path { stroke: #D9A62A !important; }
+#circuit.mx .k-circle .cx-med .arc path { stroke: #C9961E !important; }
+#circuit.mx .mx-face.k-circuit { --edge1: #C9982A; --edge2: #6E5418; --edge3: #1A1B1E; }
+#circuit.mx .mx-face.k-circle { --edge1: #F2F2F0; --edge2: #C9A350; --edge3: #5F6266; }
+#circuit.mx .k-circuit .mx-trace .hl path { stroke: rgba(247,192,50,.28); }
+#circuit.mx .k-circuit .mx-trace .p, #circuit.mx .k-circle .mx-trace .p { stroke: #F7C032 !important; }
+
+/* the back */
+#circuit.mx .mx-rear .mx-stripe { top: 20px; height: 40px; box-shadow: 0 1.5px 0 #F7C032, 0 3px 0 rgba(0,0,0,.25) !important; }
+#circuit.mx .mx-rear .mx-sigl { top: 74px; }
+#circuit.mx .mx-rear .mx-sig { top: 85px; height: 28px; width: 240px; background: repeating-linear-gradient(-45deg, rgba(247,192,50,.22) 0 1px, transparent 1px 5px), repeating-linear-gradient(45deg, rgba(247,192,50,.14) 0 1px, transparent 1px 5px), #FBF8EF !important; box-shadow: inset 0 0 0 .6px rgba(0,0,0,.18) !important; }
+#circuit.mx .mx-rear .mx-sig i { color: #1E2023; font-size: 15px; }
+#circuit.mx .mx-rear .mx-cvv { left: 270px; top: 85px; height: 28px; width: 42px; font-size: 12px; }
+#circuit.mx .mx-rear .mx-holo { top: 80px; right: 24px; width: 70px; height: 38px; border-radius: 6px; filter: saturate(.5) brightness(1); box-shadow: inset 0 0 0 .6px rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.3); }
+#circuit.mx .mx-rear .mx-holo img { width: 28px; opacity: .45; }
+#circuit.mx .mx-rear .mx-bk { top: 132px; right: 150px; }
+#circuit.mx .mx-rear .mx-bk > small { color: #F7C032; letter-spacing: .22em; }
+#circuit.mx .mx-rear.k-grid .mx-bk > small, #circuit.mx .mx-rear.k-circle .mx-bk > small { color: #6E5418; }
+#circuit.mx .mx-rear .mx-bk > b { font-size: 24px; margin-top: 5px; }
+#circuit.mx .mx-rear .mx-bk > em { color: inherit; opacity: .62; font-weight: 500; }
+#circuit.mx .mx-rear .mx-meter { position: absolute; right: 24px; top: 134px; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+#circuit.mx .mx-rear .mx-meter small { font: 700 20px/1 'Space Grotesk', sans-serif; letter-spacing: -.01em; }
+#circuit.mx .mx-rear .mx-meter small i { font-style: normal; font-size: 11px; opacity: .45; margin-left: 2px; }
+#circuit.mx .mx-rear .mx-meter > span { display: flex; gap: 3px; }
+#circuit.mx .mx-rear .mx-meter b { width: 15px; height: 6px; border-radius: 1.5px; background: currentColor; opacity: .16; }
+#circuit.mx .mx-rear .mx-meter b.on { background: #F7C032; opacity: 1; box-shadow: 0 0 0 .5px rgba(0,0,0,.25); }
+#circuit.mx .mx-rear .mx-meter.inv { color: #C9961E; top: 136px; }
+#circuit.mx .mx-rear .mx-bk2 { position: absolute; left: 24px; right: 24px; top: 196px; padding-top: 10px; border-top: .6px solid currentColor; border-top-color: rgba(127,127,127,.28); }
+#circuit.mx .mx-rear .mx-pk { margin-top: 0; }
+#circuit.mx .mx-rear .mx-pk svg { color: #F7C032; }
+#circuit.mx .mx-rear.k-grid .mx-pk svg, #circuit.mx .mx-rear.k-circle .mx-pk svg { color: #8C6A1C; }
+#circuit.mx .mx-rear .mx-fine { left: 24px; bottom: 13px; opacity: .5; }
+#circuit.mx .mx-rear .mx-mark { position: absolute; right: 22px; bottom: 9px; width: 20px; height: 20px; border-radius: 50%; overflow: hidden; opacity: .55; box-shadow: 0 0 0 .7px rgba(247,192,50,.7); }
+#circuit.mx .mx-rear .mx-mark img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+#circuit.mx .mx-rear .mx-wm { display: none; }
+
+/* the display: a dark surface the cards hover above, with the brand light along its front edge */
+#circuit.mx .mx-stage { isolation: isolate; }
+#circuit.mx .mx-plinth { position: absolute; left: 50%; bottom: 26px; width: 78%; height: 120px; translate: -50% 0; z-index: -1; pointer-events: none; transform: perspective(700px) rotateX(62deg); transform-origin: 50% 100%; border-radius: 50%; background: radial-gradient(60% 70% at 50% 45%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%), radial-gradient(closest-side, #2E3034, rgba(38,40,43,0)); }
+#circuit.mx .mx-plinth i { position: absolute; left: 12%; right: 12%; bottom: 14%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(247,192,50,0), #F7C032 30%, #FFE39A 50%, #F7C032 70%, rgba(247,192,50,0)); box-shadow: 0 0 14px 2px rgba(247,192,50,.45), 0 0 40px 8px rgba(247,192,50,.18); }
+#circuit.mx .mx-floor { z-index: 0; }
+#circuit.mx .mx-glow { opacity: .3 !important; }
+/* the hint becomes a small pill in the corner of the display */
+#circuit.mx .mx-pill { position: absolute !important; left: auto !important; right: 8px; top: 8px; translate: none !important; display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; font: 500 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .06em; color: rgba(255,255,255,.62); background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); white-space: nowrap; }
+#circuit.mx .mx-pill em { display: inline !important; opacity: .4; }
+#circuit.mx .mx-cap { margin-top: -6px; }
+#circuit.mx .mx-cap > b { color: #F7C032; }
+@media (max-width: 760px) {
+  #circuit.mx .mx-pill { position: static !important; margin: 4px auto 0; flex-wrap: wrap; justify-content: center; white-space: normal; text-align: center; }
+  #circuit.mx .mx-stage { display: flex; flex-direction: column; justify-content: flex-end; }
+  #circuit.mx .mx-plinth { bottom: 6px; height: 80px; width: 92%; }
+}
+html body #circuit.mx .mx-pill { bottom: auto !important; top: 6px !important; right: 6px !important; }
+html body #circuit.mx .mx-plinth { position: absolute !important; inset: auto auto 34px 50% !important; width: 74% !important; height: 64px !important; translate: -50% 0 !important; transform: none !important; margin: 0 !important; border-radius: 50% !important;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.06), rgba(255,255,255,.02) 60%, rgba(255,255,255,0) 100%) !important; box-shadow: none !important; }
+html body #circuit.mx .mx-plinth i { left: 18% !important; right: 18% !important; bottom: 6px !important; top: auto !important; height: 1.5px !important; width: auto !important; }
+@media (max-width: 760px) { html body #circuit.mx .mx-plinth { bottom: 10px !important; height: 44px !important; width: 90% !important; } html body #circuit.mx .mx-pill { position: static !important; } }
+html body #circuit.mx .mx-plinth { left: 13% !important; width: 74% !important; }
+@media (max-width: 760px) { html body #circuit.mx .mx-plinth { left: 5% !important; width: 90% !important; } }
+html body #circuit.mx .mx-r > .mx-stage { order: 0 !important; } html body #circuit.mx .mx-r > .mx-cap { order: 1 !important; } html body #circuit.mx .mx-r > .mx-steps { order: 2 !important; }
+@media (max-width: 760px) {
+  html body #circuit.mx .mx-r > .mx-stage { height: 300px; }
+  html body #circuit.mx .mx-pill { position: absolute !important; top: auto !important; bottom: 0 !important; left: 50% !important; right: auto !important; translate: -50% 0 !important; padding: 6px 12px; font-size: 10px; white-space: nowrap; }
+  html body #circuit.mx .mx-pill em, html body #circuit.mx .mx-pill span:last-of-type { display: none !important; }
+  html body #circuit.mx .mx-pill span:first-of-type { display: inline !important; }
+  html body #circuit.mx .mx-plinth { bottom: 40px !important; }
+  html body #circuit.mx .mx-cap { margin-top: 14px; }
+}
+/* tablet and phone: cards, caption, then build it (panel + button), then how it works */
+@media (max-width: 1100px) {
+  html body #circuit.mx .mx-r { display: contents !important; }
+  html body #circuit.mx .mx-r > .mx-stage { order: 4 !important; } html body #circuit.mx .mx-r > .mx-cap { order: 5 !important; }
+  html body #circuit.mx .mx-panel { order: 6 !important; } html body #circuit.mx .mx-cta { order: 7 !important; }
+  html body #circuit.mx .mx-r > .mx-steps { order: 8 !important; }
+}
+@media (max-width: 760px) { html body #circuit.mx .mx-pill { width: auto !important; } }
