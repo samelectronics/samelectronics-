@@ -365,3 +365,9 @@ html body .se-lm.up .se-lm-btn, html body .smd-quick .se-lm-btn { width: auto !i
 
 /* notices: a button keeps its label on one line; when two do not fit side by side they stack (never a 2-line label) */
 html body .sn2-b { flex: 1 1 max-content; height: auto; min-height: 46px; padding: 11px 18px; line-height: 1.25; text-wrap: balance; }
+
+/* speed (owner: "I don't want my laptop overheating"): the lit words used to repaint 168px text every frame for their
+   light sweep. They now carry a still, soft brand-yellow fill; the rows keep moving (a GPU-only transform). */
+#top .hk b.lit { animation: none !important; background: none !important; color: rgba(247,192,50,.06) !important; -webkit-text-stroke: 1.4px rgba(247,192,50,.24) !important; }
+@keyframes ssxChev { 30% { opacity: 1; } 60% { opacity: .25; } }
+#top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *), #top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *)::before, #top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *)::after { animation-play-state: paused !important; }

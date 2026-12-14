@@ -69,7 +69,7 @@ class Component extends DCLogic {
     ['se:cart', 'se:flash', 'se:go', 'se:fmp', 'se:shop', 'se:chat', 'se:search'].forEach((n) => window.addEventListener(n, this.bus));
     this.playIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.setAttribute('data-in', ''); e.target.querySelectorAll('iframe[data-src]').forEach((f) => { if (!f.src) f.src = f.getAttribute('data-src'); }); } else e.target.removeAttribute('data-in'); }), { rootMargin: '600px 0px' });
     const obsAll = () => { const r = this.rootRef.current; if (r) r.querySelectorAll('section, footer').forEach((el) => { if (!el.__seObs) { el.__seObs = 1; this.playIO.observe(el); } }); };
-    obsAll(); setTimeout(obsAll, 600); setTimeout(obsAll, 2000);
+    obsAll(); [600, 2000, 3500, 5500, 8000, 12000, 20000].forEach((t) => setTimeout(obsAll, t)); /* speed: sections below the teardown are now built one by one while idle */
     // owner (p.18): a very fast scroll must never leave a section blank: any section on screen that the observer has not marked yet is marked here
     this._safeIv = setInterval(() => { if (document.hidden) return; const vh = window.innerHeight; document.querySelectorAll('section:not([data-in]), footer:not([data-in])').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) el.setAttribute('data-in', ''); }); }, 160);
     // owner (28 Oct): the sections below the teardown load in their own chunk, often after 2s (slow line, the loading
