@@ -374,3 +374,7 @@ html body .sn2-b { flex: 1 1 max-content; height: auto; min-height: 46px; paddin
 /* step button: in the corner opposite Samsoom, never over the section content in the middle */
 html body .ssx { left: auto; inset-inline-start: 22px; bottom: 22px; transform: none; }
 html body .ssx.end { transform: translateY(16px); }
+/* owner rule (v4: "nothing crosses text or buttons"): the drifting words stay faint behind the headline, search and buttons
+   (left column) and reach full strength only in the open space toward the devices */
+#top .hk { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; }
+html[dir="rtl"] #top .hk { -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; mask-image: linear-gradient(270deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; }

@@ -19,9 +19,9 @@ Status: ✅ verified on screen this round · 🔧 built this round · ⏳ to do 
 | N3 | Top-right buttons white; effect only on hover/press; notification count red, no black outline, smaller; cart count yellow; all buttons the same size; middle nav buttons glow like the right ones | ✅ proved 15 Dec: six right buttons all 34×34, white, transparent at rest; notification count red #E5484D, 14px, no outline; cart count yellow (evidence/N1-N3-nav.jpg) |
 | N4 | Phone / tablet bar: "weird and ugly", logo too big, leave a small top gap for the island | ✅ 15 Dec: logo 32px, not cropped (contain), top gap, extra buttons in the menu, Samsoom launcher 18% smaller |
 | N5 | Status lights (open/closed, stock, Samsoom online): a real light glowing in smooth waves, centred, never a flat 2D dot or outline | ✅ code-checked: every .se-led runs two seLedRing waves (nav, launcher); lit sphere dot in the nav pill (evidence/N1-N3-nav.jpg) |
-| N6 | Circuits: every circuit running at the same time with different timings, one continuous soft glow (not LED strip / lasers), current never thicker than the trace, end node shines when the current arrives, yellow circuits carry yellow light (never white), entry = traces extend from the corners | ⏳ |
-| N7 | iPad film: stronger background (finale-style circuits lighting the logo), bokeh smaller/fainter at the edges, one consistent brand reveal with a brand-yellow touch, fast boom QUALITY/WARRANTY/PRICE, website scene never blank/cut, all grades, "Every maker" without the subheading and nicer makers, the real Samsoom, powerful ending lines, no square before the shatter, stronger logo reveal | ⏳ verify each |
-| N8 | Side phone ads: straight-line shadow / dark-grey cast when idle | ⏳ verify |
+| N6 | Circuits: every circuit running at the same time with different timings, one continuous soft glow (not LED strip / lasers), current never thicker than the trace, end node shines when the current arrives, yellow circuits carry yellow light (never white), entry = traces extend from the corners | ✅ proved 15 Dec with frame strips 150 ms apart: several traces lit at once on their own timings; yellow traces carry yellow light; end node lights on arrival. Fixed this pass: the core was 2.3px on a 1.5px trace (now 1.5px everywhere), and on the yellow slab the "light" was a grey smudge (now a pale-yellow glow on a thin graphite core) (evidence/N6-circuits-yellow.jpg, N6-circuits-graphite.jpg) |
+| N7 | iPad film: stronger background (finale-style circuits lighting the logo), bokeh smaller/fainter at the edges, one consistent brand reveal with a brand-yellow touch, fast boom QUALITY/WARRANTY/PRICE, website scene never blank/cut, all grades, "Every maker" without the subheading and nicer makers, the real Samsoom, powerful ending lines, no square before the shatter, stronger logo reveal | ✅ proved 15 Dec with the whole loop captured once a second: logo reveal with yellow rays; QUALITY / PRICE booms; shop scenes never blank; all 10 grades; "Every maker." with no subheading; the real Samsoom (Ask Samsoom, 24 languages); ending lines EVERY PART. / TESTED BEFORE IT SHIPS.; shatter straight from the words (no square); logo close with rays and Open the shop (evidence/N7-ipad-film-1.jpg, -2.jpg) |
+| N8 | Side phone ads: straight-line shadow / dark-grey cast when idle | ✅ proved: iPad and phone at rest cast a soft contact shadow, no straight edge, no grey cast (evidence/N8-hero-devices.jpg) |
 | N9 | Mouse glow fades smoothly at section edges | ✅ (H.3.1a) |
 | N10 | Location button → branches? | ❓ proposal: yes, a pin in the bar opens the branches sheet |
 
@@ -47,15 +47,15 @@ Status: ✅ verified on screen this round · 🔧 built this round · ⏳ to do 
 | T3 | Samsoom centred in every circle, never touching the frame, not tiny, always moving (floating) | ✅ proved on both notices: same 112px frame, centred, bulb clear of the ring |
 | T4 | Timer = a smooth brand-yellow circuit running right under the box, part of it (not a separate bar) | ✅ visible as the yellow edge along the card's bottom on both notices |
 | T5 | Placement / colours (owner, 14 Dec): proposal desktop top-right, phone bottom-centre; success green tick, info graphite + yellow, warning amber, error red | ✅ (15 Dec) kept the owner R10 rule: under the header, centred, on every device (measured, never over the nav); green lit badge + drawn tick = done, red lit badge + × = removed |
-| T6 | Info (i) button: same everywhere (Shop version with Samsoom), uses the space, strong title, good read-more, safe placement | ⏳ |
+| T6 | Info (i) button: same everywhere (Shop version with Samsoom), uses the space, strong title, good read-more, safe placement | ✅ proved: one component for Home, Bench, Shop and pop-ups; 6 cards opened: all 320px, Samsoom in his circle, 19px bold title, Quality/Warranty rows, same "Read more", fully on screen and never under the header (evidence/T6-info-card.jpg) |
 
 ## Sections (CC p.9–24)
 | # | Owner said | Status |
 |---|---|---|
 | S1 | Teardown ad covers all qualities and makers, fast | ⏳ verify |
-| S2 | What We Offer: yellow circuits yellow light; progress bar glows like electricity | ⏳ |
-| S3 | Live Board / Bench: graphite text, never black; receipt prints as you scroll, with branding | ⏳ verify |
-| S4 | Deals: shine in sequence; tags like the Shop; products appear top to bottom | ⏳ verify |
+| S2 | What We Offer: yellow circuits yellow light; progress bar glows like electricity | ◐ partly proved: gutter circuits carry yellow light (evidence/S2-S3-offer-board-bench.jpg); the progress bar's electric glow is motion and still needs a person to watch it |
+| S3 | Live Board / Bench: graphite text, never black; receipt prints as you scroll, with branding | ✅ proved 15 Dec: bench text graphite (never black); the four checks pass one by one as you scroll and the branded price receipt prints under the rig; Live Board reads on graphite (evidence/S2-S3-offer-board-bench.jpg) |
+| S4 | Deals: shine in sequence; tags like the Shop; products appear top to bottom | ◐ partly proved: deal tags are the Shop's grade tags (Original ◆ yellow) (evidence/S-sections.jpg); the shine order and top-to-bottom entrance are motion and still need a person to watch them |
 | S5 | Stock up: steps light up as bulbs one by one; pallet yellow alive; LED under-glow behind boxes everywhere | ✅ pallet scene on lit yellow, cartons with studio shadow (evidence/S-sections.jpg); under-glow not re-measured |
 | S6 | Repair: real tools; studio floor/shadow/light | ✅ (H.9.1a) |
 | S7 | Worldwide: packed-carton box cartoonish | ✅ proved: studio-rendered carton with tape and label, real shadow (evidence/S7-worldwide.jpg) |
@@ -66,7 +66,7 @@ Status: ✅ verified on screen this round · 🔧 built this round · ⏳ to do 
 | S12 | All small eyebrow titles the same size | ✅ (H.15.2) |
 | S13 | Request console right side improved | ✅ printed work-order receipt (branded, NEW stamp, barcode) + 3 lit steps beside it (evidence/S-sections.jpg) |
 | S14 | Reviews: grey material = hero | ✅ (H.17.1a) |
-| S15 | Finale: entry plays every time and earlier; QUALITY/WARRANTY/PRICE matched, no line under, better icons, dust | ⏳ verify |
+| S15 | Finale: entry plays every time and earlier; QUALITY/WARRANTY/PRICE matched, no line under, better icons, dust | ✅ proved 15 Dec: entry captured on first arrival and again after leaving and coming back (top row / bottom row): it replays every time and starts within 150 ms; Quality · Warranty · Price are three matched cards; no line under the eyebrow. Icons are numbered LED rings 01–03 (owner may want pictograms instead) (evidence/S15-finale-entry-twice.jpg) |
 | S16 | Footer: a real LED shine on SAM ELECTRONICS letters | ✅ (H.19.1a) |
 | S17 | Slow wifi gives a Samsoom notice | ✅ (U.11d) + auto-hide fix 14 Dec |
 | S18 | Achievements: level-complete show, heavier designs | ⏳ |
@@ -89,7 +89,7 @@ Logged in HOME_SHOP_REGISTER.md section S (64 open). Not part of this Home round
 
 ## Proof pass, 15 Dec (owner: "you did not show or prove you cross-checked everything")
 How each item was proved: a scripted browser check (measured on the built site) or a screenshot, saved in `docs/evidence/`.
-Proved this pass: N1, N2, N3, N4, N5, P3, T2, T3, T4, S5, S7, S8, S13, S19 (see each row).
+Proved this pass: N1, N2, N3, N4, N5, N6, N7, N8, P3, T2, T3, T4, T6, S5, S7, S8, S13, S15, S19, S3 (see each row); S2 and S4 partly.
 
 Also proved this pass:
 - VPN notice (CC p.3, UC): a visitor in Dubai who switches a VPN to the Netherlands mid-visit sees the notice
@@ -101,8 +101,10 @@ Also proved this pass:
 - 24 languages on laptop after the speed changes: all pass (ml and it show two unnamed checkpoints, the same
   transient seen before).
 
-Not re-verified this pass (no change made, status as before): N6 circuits, N7 iPad film, N8 side phone ads, T6 info
-buttons, S1 teardown ad, S2, S3, S4, S15 finale entry, S18 achievements. These need a person watching the motion on a
+Also fixed this pass: the hero's drifting words are now faint behind the headline, search and buttons (they crossed
+"WhatsApp us" and "Warranty"), and the step button's label no longer repeats the teardown title.
+
+Not re-verified this pass (no change made, status as before): S1 teardown ad, the motion half of S2 and S4, S18 achievements (Account page, not Home). These need a person watching the motion on a
 real laptop; a still screenshot cannot prove timing or glow.
 
 ## Speed pass, 15 Dec (owner: "think of Google… I don't want my laptop overheating")

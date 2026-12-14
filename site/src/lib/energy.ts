@@ -23,7 +23,9 @@ const REST = 0.7;         // seconds of calm between two rounds in a gutter
 const LOOK: Record<EnergyTone, { trace: string; core: string; glow: string; padFill: string; padStroke: string; node: string; halo: string }> = {
   dark: { trace: 'rgba(247,192,50,.36)', core: '255,226,130', glow: '247,192,50', padFill: '#F7C032', padStroke: 'rgba(247,192,50,.3)', node: '#F7C032', halo: '247,192,50' },
   light: { trace: 'rgba(38,40,43,.26)', core: '255,214,96', glow: '247,192,50', padFill: '#F2B722', padStroke: 'rgba(224,168,42,.34)', node: '#E0A82A', halo: '224,168,42' },
-  yel: { trace: 'rgba(38,40,43,.34)', core: '84,86,89', glow: '38,40,43', padFill: '#26282B', padStroke: 'rgba(38,40,43,.3)', node: '#26282B', halo: '38,40,43' },
+  // owner (HH p.2, CC p.3): on the yellow slab the current is LIGHT, not a grey smudge: a thin graphite core (so it reads on
+  // yellow) inside a soft pale-yellow glow; pads glow pale yellow instead of casting a dark blur
+  yel: { trace: 'rgba(38,40,43,.34)', core: '52,54,57', glow: '255,240,178', padFill: '#26282B', padStroke: 'rgba(38,40,43,.3)', node: '#26282B', halo: '255,240,178' },
 };
 
 function parse(d: string): Pt[] {
@@ -131,7 +133,7 @@ class Gutter {
         const line = (st: CanvasGradient, w: number) => { x.strokeStyle = st; x.lineWidth = w; x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) x.lineTo(pts[k][0], pts[k][1]); x.stroke(); };
         line(grad(L.glow, bare ? .1 : .14), (bare ? 8 : 10) * soft); // wide soft halo
         line(grad(L.glow, bare ? .24 : .3), (bare ? 4.5 : 5.5) * soft);
-        line(grad(pulseCore, .95), bare ? 1.9 : 2.3);       // thin hot core
+        line(grad(pulseCore, .95), 1.5);                    // thin hot core: never thicker than the 1.5px trace (owner, HH p.2)
       }
       if (head <= tr.len) {
         const [hx, hy] = at(tr, h), radius = (bare ? 8 : 12) * soft;
