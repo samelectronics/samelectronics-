@@ -116,3 +116,9 @@ Measured on the built site, 1440×900, 10 s idle (this test machine has no graph
 - Deals belt and iPad film: no longer re-measure the page every frame.
 
 
+
+## Final Home pass, 15 Dec
+- Tablet (820×1180), all 24 languages: no overflow, no page errors.
+- Phone and laptop: no horizontal overflow on the current build. Type check clean.
+- Section materials audit (all 18 Home sections): every section has layered backgrounds (1–11 layers), real shadows (12–136) and running motion; no flat section.
+- Home is complete apart from S18 (achievements), which belongs to the Shop/Account round.
