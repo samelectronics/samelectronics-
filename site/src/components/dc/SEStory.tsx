@@ -4,6 +4,7 @@
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic, { CX } from './SEStory.logic.js';
+import BrandLogo from '@/components/site/BrandLogo';
 
 const ARROW = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
@@ -215,10 +216,10 @@ function render(v: Vals) {
                   Contact us
                 </button>
                 <button type="button" className="st-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
-                  <i className="ct-ic wa" />WhatsApp
+                  <BrandLogo k="wa" />WhatsApp
                 </button>
                 <button type="button" className="st-btn wc" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
-                  <i className="ct-ic wc" />WeChat
+                  <BrandLogo k="wc" />WeChat
                 </button>
               </div>
             </div>
@@ -252,10 +253,10 @@ function render(v: Vals) {
                   Area map
                 </a>
                 <button type="button" className="st-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
-                  <i className="ct-ic wa" />WhatsApp
+                  <BrandLogo k="wa" />WhatsApp
                 </button>
                 <button type="button" className="st-btn wc" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
-                  <i className="ct-ic wc" />WeChat
+                  <BrandLogo k="wc" />WeChat
                 </button>
               </div>
             </div>

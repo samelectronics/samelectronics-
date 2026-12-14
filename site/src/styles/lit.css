@@ -191,3 +191,24 @@ html body .cx2.lit.wc .cx2-qr { grid-template-columns: auto minmax(0, 1fr); }
 html body #circuit .cx-card .chip, html body .cx-chiprow .chip { background: linear-gradient(135deg, #F4F5F6 0%, #C9CCD0 38%, #EEF0F2 58%, #A9ADB3 100%) !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.3), 0 1px 1px rgba(0,0,0,.25) !important; }
 html body #circuit .cx-card .chip i, html body #circuit .cx-card .chip span { background: rgba(247,192,50,.55) !important; }
 html body #circuit.mx .mx-slot.p1, html body #circuit.mx .mx-slot.p2 { filter: saturate(.92) contrast(.94) !important; opacity: .86; }
+
+/* ── Notifications (owner final round: "where do they appear, which colours, green ticks?")
+   ONE rule for every message on every page: under the header, centred, newest at the bottom, max 3.
+   Green lit badge + drawn tick = done · red lit badge + × = removed/failed. Pearl card, rim light, spring entrance. ── */
+html body .se-toasts .se-toast { padding: 7px 7px 9px 7px !important; border-radius: 16px !important; background: linear-gradient(180deg, #FFFFFF, #F2F3F5) !important; color: #26282B !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(38,40,43,.08), 0 2px 6px -2px rgba(20,22,26,.25), 0 18px 34px -16px rgba(20,22,26,.6) !important; animation: litToastIn .5s cubic-bezier(.2,1.25,.35,1) both; }
+html body .se-toasts .se-toast.out { animation: tstOut .25s ease both; }
+html body .se-toasts .se-toast > i { position: relative; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; color: #fff;
+  background: radial-gradient(circle at 35% 28%, #7BF0A6, #22B865 55%, #178A4B) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.18), 0 0 0 3px rgba(34,184,101,.14), 0 0 16px rgba(34,184,101,.5) !important; }
+html body .se-toasts .se-toast.off > i { background: radial-gradient(circle at 35% 28%, #FF9A9A, #E5484D 55%, #B8343A) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 4px rgba(0,0,0,.18), 0 0 0 3px rgba(229,72,77,.14), 0 0 16px rgba(229,72,77,.45) !important; }
+html body .se-toasts .se-toast > i::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(34,184,101,.5); animation: litPing 1s .15s ease-out both; }
+html body .se-toasts .se-toast.off > i::after { border-color: rgba(229,72,77,.5); }
+html body .se-toasts .se-toast > i svg { width: 14px; height: 14px; }
+html body .se-toasts .se-toast > i path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: litTick .42s .16s cubic-bezier(.6,0,.3,1) forwards; }
+html body .se-toasts .se-toast > span { font: 600 13.5px/1.3 Inter, sans-serif; padding-inline-end: 2px; }
+@keyframes litToastIn { from { opacity: 0; transform: translateY(-18px) scale(.92); } 60% { opacity: 1; } }
+@keyframes litTick { to { stroke-dashoffset: 0; } }
+@keyframes litPing { from { opacity: 1; transform: scale(.85); } to { opacity: 0; transform: scale(1.6); } }
+html body .se-toasts { top: var(--tt, 84px) !important; }
+@media (max-width: 600px) { html body .se-toasts { top: var(--tt, 99px) !important; width: calc(100vw - 24px); } html body .se-toasts .se-toast > span { max-width: calc(100vw - 110px); } }
+@media (prefers-reduced-motion: reduce) { html body .se-toasts .se-toast, html body .se-toasts .se-toast > i::after, html body .se-toasts .se-toast > i path { animation: none !important; stroke-dashoffset: 0; } }

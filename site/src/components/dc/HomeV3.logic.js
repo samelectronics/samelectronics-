@@ -270,7 +270,7 @@ class Component extends DCLogic {
     setTimeout(() => this.setState({ cartPop: false }), 320); clearTimeout(this.toastT2); this.toastT2 = setTimeout(() => this.setState({ toast: '' }), 2600);
   }
   spark(x, y) { const id = Date.now() + Math.random(); this.setState((s) => ({ sparks: [...(s.sparks || []), { id, x, y }] })); setTimeout(() => this.setState((s) => ({ sparks: (s.sparks || []).filter((k) => k.id !== id) })), 700); }
-  flash(t) { clearTimeout(this.toastT2); this.setState({ toast: t }); this.toastT2 = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  flash(t) { if (t) window.dispatchEvent(new CustomEvent('se:toast', { detail: { text: t } })); } // one notification system for the whole site (Toaster)
   extA(s, D, P, fmt, cl, pad, bars, KIND) {
     const GN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.gradeNames) || {}) /* R6 Part E: Excel qualities */;
     const byId = (id) => P.find((p) => p.id === id);

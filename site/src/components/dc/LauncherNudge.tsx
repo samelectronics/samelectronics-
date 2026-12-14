@@ -7,6 +7,7 @@
 import React, { useEffect, useState } from 'react';
 import { T as t } from '@/components/site/ui';
 import { openContact } from '@/components/site/WeChatSheet';
+import BrandLogo from '@/components/site/BrandLogo';
 
 type K = '' | 'note' | 'wa' | 'wc';
 const busy = () => !!document.querySelector('.st-veil, .st-walk, .st-menu, .wc-veil, [aria-modal="true"], .sc2-banner, .sc2-veil, .st-offer2') || document.hidden;
@@ -39,8 +40,8 @@ export function LauncherNudgeOld() {
       <small>{t('Need a person?')}</small>
       <b>{t('Talk to our team')}</b>
       <span className="ln-acts">
-        <button type="button" className="ln-b wa" onClick={go('wa')}><i className="ct-ic wa" />{t('WhatsApp us')}</button>
-        <button type="button" className="ln-b wc" onClick={go('wc')}><i className="ct-ic wc" />{t('WeChat us')}</button>
+        <button type="button" className="ln-b wa" onClick={go('wa')}><BrandLogo k="wa" />{t('WhatsApp us')}</button>
+        <button type="button" className="ln-b wc" onClick={go('wc')}><BrandLogo k="wc" />{t('WeChat us')}</button>
       </span>
       <i className="ln-hands" aria-hidden="true"><u /><u /></i>
     </div>

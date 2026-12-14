@@ -5,6 +5,7 @@ import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEVisit.logic.js';
 import SESamsoom from './SESamsoom';
 import { MapDubai } from './SEStory';
+import BrandLogo from '@/components/site/BrandLogo';
 
 const WA = <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z" fill="currentColor" />;
 const PHONE = <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" strokeWidth="2" />;
@@ -187,10 +188,10 @@ function render(v: Vals) {
               Contact us
             </button>
             <button type="button" className="vs-btn wa sq" aria-label="WhatsApp" title="WhatsApp" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
-              <i className="ct-ic wa" aria-hidden="true" />
+              <BrandLogo k="wa" />
             </button>
             <button type="button" className="vs-btn wc sq" aria-label="WeChat" title="WeChat" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
-              <i className="ct-ic wc" aria-hidden="true" />
+              <BrandLogo k="wc" />
             </button>
           </div>
         </div>
