@@ -120,8 +120,8 @@ export default function WeChatSheet() {
     <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) dismiss(); }}>
       <div className={'cx2 lit ' + mode} role="dialog" aria-modal="true" aria-label={t(title)}>
         <div className="cx2-top">
-          <span className="ct-switch" role="tablist">{MODES.map((m) => <button key={m} type="button" role="tab" aria-label={t(CH[m])} aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('tab'); } }}><BrandLogo k={m} />{t(CH[m])}</button>)}</span>
-          <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={dismiss}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+          <span className="ct-switch" role="tablist">{MODES.map((m) => <button key={m} type="button" role="tab" data-no-sound="" aria-label={t(CH[m])} aria-selected={m === mode} className={'ct-swb ' + m + (m === mode ? ' on' : '')} onClick={() => { if (m !== mode) { setMode(m); setSent(false); setCopied(false); setMcopied(false); play('tab'); } }}><BrandLogo k={m} />{t(CH[m])}</button>)}</span>
+          <button type="button" className="cx2-x no-fx" data-no-sound="" aria-label={t('Close')} onClick={dismiss}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main">
           <div className="cx2-heading">
@@ -132,7 +132,7 @@ export default function WeChatSheet() {
               <div className="cx2-val">
                 <small>{t(val.l)}</small>
                 <b dir="ltr">{mode === 'mail' ? <>{val.v.split('@')[0]}@<wbr />{val.v.split('@')[1]}</> : val.v}</b>
-                {mode !== 'web' ? <button type="button" className="cx2-copy" onClick={copyVal}>{copied ? t('Copied') + ' ✓' : t(mode === 'mail' ? 'Copy address' : 'Copy number')}</button> : null}
+                {mode !== 'web' ? <button type="button" className="cx2-copy" data-no-sound="" onClick={copyVal}>{copied ? t('Copied') + ' ✓' : t(mode === 'mail' ? 'Copy address' : 'Copy number')}</button> : null}
               </div>
             </div>
             {mode === 'call' ? <div className="cx2-note cx2-hours"><small>{t('Today')}</small><b>{st ? t(st.open ? 'Open now' : 'Closed now') : ''}</b><span dir="ltr">{H && st ? ((H[st.day] || []).map(([a, b]) => hhmm(a) + '–' + hhmm(b)).join(' · ') || t('Closed')) : ''}</span></div> : <label className="cx2-note"><small>{t(sys ? 'Add a personal note (optional)' : 'Write your message')}</small><textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} /></label>}
@@ -147,10 +147,10 @@ export default function WeChatSheet() {
             </div>}
         </div>
         <div className="cx2-acts">
-          {mode === 'call' ? <button type="button" className="cx2-b" onClick={copyVal}>{copied ? t('Copied') + ' ✓' : t('Copy number')}</button> : <button type="button" className="cx2-b" onClick={copyMsg}>{mcopied ? t('Message copied') + ' ✓' : t('Copy message')}</button>}
+          {mode === 'call' ? <button type="button" className="cx2-b" data-no-sound="" onClick={copyVal}>{copied ? t('Copied') + ' ✓' : t('Copy number')}</button> : <button type="button" className="cx2-b" onClick={copyMsg}>{mcopied ? t('Message copied') + ' ✓' : t('Copy message')}</button>}
           {/* owner (UC1, red): "remove that ugly option of the yahoo gmail outlook… same style like WhatsApp and WeChat": one button that opens the e-mail app with the subject and the whole message */}
-          {mode === 'call' ? <a className="cx2-b go call" href={'tel:' + site.contact.storeTel} data-direct="" onClick={() => { import('@/lib/sound').then((m) => m.play('send')).catch(() => {}); }}><BrandLogo k="call" />{t('Call the store')}</a>
-            : mode === 'mail' ? <span className="cx2-mailgo"><button type="button" className="cx2-b go mail" aria-expanded={pick} onClick={() => { setPick((x) => !x); play('tab'); }}><BrandLogo k="mail" />{t('Send the e-mail')}</button>{pick ? <span className="cx2-mails" role="menu">{MAILERS.map(([n, lg, url]) => <a key={lg} role="menuitem" href={url(site.contact.email, subj, mailBody)} target={lg === 'mail-app' ? undefined : '_blank'} rel="noopener noreferrer" data-direct="" onClick={() => { logTap('mail', full); window.setTimeout(() => setOpen(false), 300); }}><img src={'/assets/mail/' + lg + '.webp'} alt="" aria-hidden="true" /><b>{t(n)}</b></a>)}</span> : null}</span>
+          {mode === 'call' ? <a className="cx2-b go call" data-no-sound="" href={'tel:' + site.contact.storeTel} data-direct="" onClick={() => { import('@/lib/sound').then((m) => m.play('send')).catch(() => {}); }}><BrandLogo k="call" />{t('Call the store')}</a>
+            : mode === 'mail' ? <span className="cx2-mailgo"><button type="button" className="cx2-b go mail" data-no-sound="" aria-expanded={pick} onClick={() => { setPick((x) => !x); play('tab'); }}><BrandLogo k="mail" />{t('Send the e-mail')}</button>{pick ? <span className="cx2-mails" role="menu">{MAILERS.map(([n, lg, url]) => <a key={lg} role="menuitem" href={url(site.contact.email, subj, mailBody)} target={lg === 'mail-app' ? undefined : '_blank'} rel="noopener noreferrer" data-direct="" onClick={() => { logTap('mail', full); window.setTimeout(() => setOpen(false), 300); }}><img src={'/assets/mail/' + lg + '.webp'} alt="" aria-hidden="true" /><b>{t(n)}</b></a>)}</span> : null}</span>
             : mode === 'web' ? (sent ? <span className="cx2-sent">✓ {t('Sent. Our team will reply soon.')}</span> : <><button type="button" className="cx2-b go web" disabled={sending} onClick={sendWeb}><BrandLogo k="web" />{sending ? t('Sending…') : fail ? t('Try again') : t('Send on the website')}</button>{fail ? <span className="cx2-fail" role="alert">{t('We could not send it. Check your connection and try again, or send it on WhatsApp.')}</span> : null}</>)
             : mode === 'wa' ? <a className="cx2-b go wa" href={waUrl} target="_blank" rel="noopener" onClick={() => { logTap('wa', full); window.setTimeout(() => setOpen(false), 300); }}><BrandLogo k="wa" />{t('Open WhatsApp')}</a>
             : <a className="cx2-b go wc" href="weixin://" onClick={() => { logTap('wc', full); copyMsg(); }}><BrandLogo k="wc" />{t('Open WeChat')}</a>}

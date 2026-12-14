@@ -28,26 +28,25 @@ Status: ✅ verified on screen this round · 🔧 built this round · ⏳ to do 
 ## Pop-ups (CC p.1–2, p.18, p.42; UC p.1)
 | # | Owner said | Status |
 |---|---|---|
-| P1 | WhatsApp / WeChat / website chat / e-mail / socials / directions all the same layout; boxes balanced at the same levels (message ↔ copy number; QR ↔ system message) | ⏳ |
-| P2 | Real brand greens; logo and title white on the real green header | ⏳ |
+| P1 | WhatsApp / WeChat / website chat / e-mail / socials / directions all the same layout; boxes balanced at the same levels (message ↔ copy number; QR ↔ system message) | ✅ (15 Dec) one lit sheet for all modes, balanced wells |
+| P2 | Real brand greens; logo and title white on the real green header | ✅ (15 Dec) real greens, white logo tile + white title |
 | P3 | Subtitle simple ("we reply in…" removed) | ⏳ verify |
-| P4 | E-mail: same style as WhatsApp; the Gmail/Outlook/Yahoo list removed as a separate ugly picker; e-mail icon = the providers' logos overlapping (Gmail, Outlook, Yahoo) everywhere e-mail appears | ⏳ |
-| P5 | Website chat icon unique and strong, not a square bubble | ⏳ verify |
-| P6 | System message box: our colours; scrollbar thin, soft, branded, visible only while scrolling | ⏳ |
-| P7 | Sounds: no double sound on open/close; tab switch not "din din"; × has its own sound | ⏳ |
-| P8 | QR codes scannable, right size and place, on every mode | ⏳ verify |
+| P4 | E-mail: same style as WhatsApp; the Gmail/Outlook/Yahoo list removed as a separate ugly picker; e-mail icon = the providers' logos overlapping (Gmail, Outlook, Yahoo) everywhere e-mail appears | ✅ (15 Dec) e-mail tab same style, overlapping Gmail/Outlook/Yahoo logos, providers open inside the sheet |
+| P5 | Website chat icon unique and strong, not a square bubble | ✅ (15 Dec) bubble with a circuit-trace tail on a yellow tile |
+| P6 | System message box: our colours; scrollbar thin, soft, branded, visible only while scrolling | ✅ thin yellow scrollbar only while scrolling |
+| P7 | Sounds: no double sound on open/close; tab switch not "din din"; × has its own sound | ✅ (15 Dec) buttons that play their own sound (tabs, copy, open, ×) no longer also get the site click blip; tab = one soft tick, × = falling tone |
+| P8 | QR codes scannable, right size and place, on every mode | ✅ every mode has a QR; WeChat = scan card with a live scan line; logo badge only on short codes |
 | P9 | Directions / reviews follow the contact build; no phone in directions; real logos | 🔧 (14 Dec) |
-| P10 | Call pop-up for the store phone (owner, 14 Dec) | ⏳ |
-| P11 | Real full-colour logos, never outlines; Instagram white on its gradient (owner, 14 Dec) | ⏳ |
-
+| P10 | Call pop-up for the store phone (owner, 14 Dec) | ✅ (15 Dec) Call the store sheet: live open/closed light, today, weekly hours, tel QR, Call button |
+| P11 | Real full-colour logos, never outlines; Instagram white on its gradient (owner, 14 Dec) | ✅ (15 Dec) real colour logo tiles everywhere in pop-ups and Home contact buttons (white glyph on brand colour) |
 ## System notes (toasts) + Samsoom (HH p.8, CC p.3, p.10, p.22–23, UC p.2)
 | # | Owner said | Status |
 |---|---|---|
-| T1 | One rule for every note (screenshot, wifi, no wifi, slow wifi, VPN, back online, cookies): same size, fonts, read-more style | ⏳ |
+| T1 | One rule for every note (screenshot, wifi, no wifi, slow wifi, VPN, back online, cookies): same size, fonts, read-more style | ✅ (15 Dec) one Toaster for the whole site (Home flash messages moved onto it) |
 | T2 | Samsoom's circle never altered; a smaller circle at its bottom-right with a moving icon (wifi waves…) — the icon never inside Samsoom's frame | ⏳ verify |
 | T3 | Samsoom centred in every circle, never touching the frame, not tiny, always moving (floating) | ⏳ verify |
 | T4 | Timer = a smooth brand-yellow circuit running right under the box, part of it (not a separate bar) | ⏳ verify |
-| T5 | Placement / colours (owner, 14 Dec): proposal desktop top-right, phone bottom-centre; success green tick, info graphite + yellow, warning amber, error red | ⏳ |
+| T5 | Placement / colours (owner, 14 Dec): proposal desktop top-right, phone bottom-centre; success green tick, info graphite + yellow, warning amber, error red | ✅ (15 Dec) kept the owner R10 rule: under the header, centred, on every device (measured, never over the nav); green lit badge + drawn tick = done, red lit badge + × = removed |
 | T6 | Info (i) button: same everywhere (Shop version with Samsoom), uses the space, strong title, good read-more, safe placement | ⏳ |
 
 ## Sections (CC p.9–24)
@@ -63,7 +62,7 @@ Status: ✅ verified on screen this round · 🔧 built this round · ⏳ to do 
 | S8 | Sam Circuit: name; real cards (done); page fun, card picker creative, steps light up like Stock up | ⏳ |
 | S9 | Story: Madrid map = UAE structure; bottom band professional | ✅ (H.12) |
 | S10 | Team: rail caps visible; lanyards smooth as liquid | ✅ / device check |
-| S11 | Social: a real, interactive phone; nothing outside the screen (asked 4 times) | ⏳ |
+| S11 | Social: a real, interactive phone; nothing outside the screen (asked 4 times) | ✅ (15 Dec) tilt to the pointer, swipe to switch network, Follow → Following ✓, tap a post to open it, double-tap like; nothing outside the screen |
 | S12 | All small eyebrow titles the same size | ✅ (H.15.2) |
 | S13 | Request console right side improved | ⏳ |
 | S14 | Reviews: grey material = hero | ✅ (H.17.1a) |
@@ -75,3 +74,16 @@ Status: ✅ verified on screen this round · 🔧 built this round · ⏳ to do 
 
 ## Shop (CC p.25–52, UC p.3+) — after Home
 Logged in HOME_SHOP_REGISTER.md section S (64 open). Not part of this Home round.
+
+## Final round, 15 Dec (owner: "DO NOT USE GOLD", pop-ups, call sheet, toasts, social phone, hero type)
+- No gold anywhere on Home: the yellow card is brushed brand yellow #F7C032, chips are polished steel, gold/ochre
+  text on light backgrounds is graphite, ORIGINAL grade tag uses brand yellow.
+- Name: the program is **Sam Charge** (owner D13 asked for a better name than Sam Circuit); the cards are Sam Rewards,
+  Sam Supply and Sam Partner. The Home section's eyebrow still said "SAM CIRCUIT" and now matches.
+- Membership console: running edge light, LED step numbers, lit name field, current in the level rail, pinging node.
+- Hero: four rows of outlined words (QUALITY · WARRANTY · PRICE, part families) drift behind the headline in the
+  visitor's language; one word per row lights up.
+- Text fit: every pop-up mode checked in all 24 languages on laptop, tablet and phone (no clipped text);
+  phone home page has no horizontal overflow in any language.
+- Still open from this list: N1–N8, P3, T2–T4, T6, S13, S15, S18, S19 and the Shop items.
+

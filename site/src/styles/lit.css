@@ -263,3 +263,12 @@ html body #circuit.mx .mx-cta::after { content: ''; position: absolute; top: -30
 @keyframes hkLit { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0% 0; } }
 html[dir="rtl"] #top .hk-track { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) { #top .hk-track, #top .hk b.lit { animation: none !important; } }
+html[dir="rtl"] body .cx2.lit .cx2-b.go::after { left: auto; right: -40%; transition: right .6s cubic-bezier(.3,.7,.2,1); transform: skewX(18deg); }
+html[dir="rtl"] body .cx2.lit .cx2-b.go:hover::after { right: 120%; }
+html[dir="rtl"] body #circuit.mx .mx-cta::after { animation-name: mxSweepR; }
+@keyframes mxSweepR { 0%, 70% { left: 130%; } 100% { left: -50%; } }
+/* phone hero: "WhatsApp us" / "WeChat us" fit on one line (the arrow goes, the logo tile stays) */
+@media (max-width: 600px) {
+  html body #top a.se-wa-pulse, html body #top a.se-wa-pulse ~ :is(a, button) { gap: 8px !important; padding: 0 10px !important; font-size: 14px !important; line-height: 1.15; }
+  html body #top a.se-wa-pulse > :last-child:is(svg, i, span:empty), html body #top a.se-wa-pulse ~ :is(a, button) > :last-child:is(svg, i, span:empty) { display: none !important; }
+}

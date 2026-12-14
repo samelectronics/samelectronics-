@@ -93,7 +93,7 @@ export default function LinkPreview() {
     <div className="wc-veil ct-veil lp2-veil" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className={'cx2 lit lp2 k-' + p.kind + (p.net ? ' n-' + p.net.toLowerCase() : '')} role="dialog" aria-modal="true" aria-label={head}>
         <div className="cx2-top">
-          {group ? <span className="ct-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? <BrandLogo k="call" /> : x.kind === 'social' ? <BrandLogo k={(x.net || '').toLowerCase()} /> : <img className="lp2-ti" src={tabLogo(x)} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : <span />}
+          {group ? <span className="ct-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" data-no-sound="" aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? <BrandLogo k="call" /> : x.kind === 'social' ? <BrandLogo k={(x.net || '').toLowerCase()} /> : <img className="lp2-ti" src={tabLogo(x)} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : <span />}
           <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={close}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main lp2-main">
@@ -106,7 +106,7 @@ export default function LinkPreview() {
               <small>{val.l}</small>
               <b dir={p.kind === 'map' || p.kind === 'review' ? 'auto' : 'ltr'}>{val.v}</b>
               {subj ? <small dir="auto">{t('Subject')}: {subj}</small> : null}
-              <button type="button" className="cx2-copy" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>
+              <button type="button" className="cx2-copy" data-no-sound="" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>
             </div>
           </div>
           <div className="lp2-view">
@@ -119,8 +119,8 @@ export default function LinkPreview() {
           <div className="cx2-qr"><Qr text={p.href} /><small>{t(qrNote)}</small></div>
         </div>
         <div className="cx2-acts">
-          <button type="button" className="cx2-b" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>
-          <button type="button" className="cx2-b go" onClick={open}>{go} <span aria-hidden="true">↗</span></button>
+          <button type="button" className="cx2-b" data-no-sound="" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>
+          <button type="button" className="cx2-b go" data-no-sound="" onClick={open}>{go} <span aria-hidden="true">↗</span></button>
         </div>
       </div>
     </div>
