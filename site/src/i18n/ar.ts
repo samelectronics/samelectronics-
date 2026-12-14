@@ -5150,4 +5150,5 @@ export const R8: Record<string, string> = {
   "Tap the card to turn it back": "اضغط على البطاقة لإعادتها",
   "Tap a card behind to bring it forward": "اضغط على بطاقة خلفية لتقديمها",
   "Authorised signature": "التوقيع المعتمد",
+  "Write with": "اكتب عبر",
 };

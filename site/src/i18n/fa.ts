@@ -4579,5 +4579,6 @@ const DICT: Record<string, string> = {
   "Tap the card to turn it back": "برای برگشت روی کارت بزنید",
   "Tap a card behind to bring it forward": "روی کارت پشتی بزنید تا جلو بیاید",
   "Authorised signature": "امضای مجاز",
+  "Write with": "نوشتن با",
 };
 export default DICT;

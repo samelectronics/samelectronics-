@@ -4262,5 +4262,6 @@ const DICT: Record<string, string> = {
   "Tap the card to turn it back": "点按翻回正面",
   "Tap a card behind to bring it forward": "点按后面的卡把它移到前面",
   "Authorised signature": "授权签名",
+  "Write with": "使用以下方式撰写",
 };
 export default DICT;

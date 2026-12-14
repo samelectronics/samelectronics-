@@ -4262,5 +4262,6 @@ const DICT: Record<string, string> = {
   "Tap the card to turn it back": "ለመመለስ ካርዱን ይንኩ",
   "Tap a card behind to bring it forward": "ከኋላ ያለውን ካርድ ወደፊት ለማምጣት ይንኩ",
   "Authorised signature": "የተፈቀደ ፊርማ",
+  "Write with": "በዚህ ይጻፉ",
 };
 export default DICT;

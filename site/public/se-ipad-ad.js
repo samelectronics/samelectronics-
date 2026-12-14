@@ -55,7 +55,7 @@
     const vid2 = () => { if (VID2 || !VID) return VID2; VID2 = document.createElement('video'); VID2.muted = true; VID2.playsInline = true; VID2.preload = 'auto'; VID2.src = VID.currentSrc || VID.src; return VID2; };
 
     // ---------- live facts (read from the data the Shop reads, so they update themselves) ----------
-    const facts = () => { const c = window.SE_CATALOG || {}; return { brands: (c.brands && c.brands.length) || BR.length, models: (c.models && c.models.length) || 0 }; };
+    const facts = () => { const c = window.SE_CATALOG || {}; return { brands: Math.max(BR.length, (c.brands && c.brands.length) || 0), models: (c.models && c.models.length) || 0 }; };
 
     // ---------- the Shop's real tag colours (read from its own stylesheet) ----------
     const tagCache = {};

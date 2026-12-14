@@ -4259,5 +4259,6 @@ const DICT: Record<string, string> = {
   "Tap the card to turn it back": "Pịa ka ịtụghachi ya",
   "Tap a card behind to bring it forward": "Pịa kaadị dị n'azụ ka iweta ya n'ihu",
   "Authorised signature": "Mbinye aka akwadoro",
+  "Write with": "Dee site na",
 };
 export default DICT;

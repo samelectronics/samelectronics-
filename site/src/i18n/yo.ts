@@ -4260,5 +4260,6 @@ const DICT: Record<string, string> = {
   "Tap the card to turn it back": "Tẹ láti yí i padà sí iwájú",
   "Tap a card behind to bring it forward": "Tẹ káàdì ẹ̀yìn láti mú un wá síwájú",
   "Authorised signature": "Ìbuwọ́lù tí a fọwọ́ sí",
+  "Write with": "Kọ pẹlu",
 };
 export default DICT;

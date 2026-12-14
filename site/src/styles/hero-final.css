@@ -1586,3 +1586,77 @@ html body #circuit.mx .mx-hint i { box-shadow: none !important; animation: none 
 #circuit.mx .k-grid .mx-trace .b path { stroke: rgba(80,52,0,.5); }
 #circuit.mx .k-grid .mx-trace .hl path { stroke: rgba(255,238,180,.75); }
 #circuit.mx .k-grid .mx-trace .p { stroke: rgba(255,250,232,.9) !important; stroke-width: .9; }
+/* H.1 phone: the live roller inside "Open the shop" shares the row with the label and the arrow, never past the button's edge */
+@media (max-width: 560px) {
+  html body a.scp-5861bbd1 span.se-hb-info.hb-tk { min-width: 0 !important; flex: 1 1 auto !important; width: auto !important; max-width: none !important; overflow: hidden !important; }
+  html body a.scp-5861bbd1 { overflow: hidden; }
+  html body a.scp-5861bbd1 > svg { flex: none !important; width: 16px !important; height: 16px !important; display: block !important; }
+  html body a.scp-5861bbd1 .hb-lb { flex: none; }
+}
+
+/* U.21a natural shine: a slow, soft light passes over the branded headers of every contact / link sheet (not everywhere) */
+.cx2 .cx2-heading { position: relative; overflow: hidden; isolation: isolate; }
+.cx2 .cx2-heading::after { content: ''; position: absolute; inset: -40% auto -40% -60%; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.0) 20%, rgba(255,255,255,.22) 50%, rgba(255,255,255,0) 80%, transparent 100%);
+  transform: skewX(-18deg); animation: cxShine 7s cubic-bezier(.45,0,.2,1) 1.2s infinite; }
+.cx2 .cx2-heading::before { content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 55%), radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.14), transparent 60%); }
+@keyframes cxShine { 0% { left: -60%; } 38%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .cx2 .cx2-heading::after { animation: none; display: none; } }
+
+/* U.7l Google Maps: real lockup on the place badge; the live map fades softly into the sheet on every edge (drag / zoom stay live) */
+.cx2.lp2.k-map .cx2-heading { background: linear-gradient(100deg, #1967D2, #1A73E8 55%, #4285F4); }
+.cx2.lp2.k-map .lp2-view { border: 0; background: #F1F3F4;
+  -webkit-mask-image: radial-gradient(130% 120% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(130% 120% at 50% 50%, #000 58%, transparent 100%); }
+.cx2.lp2.k-map .lp2-view iframe { z-index: 0; }
+.cx2.lp2.k-map .lp2-pin { top: 12px; left: 12px; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 12px; box-shadow: 0 8px 22px -8px rgba(20,22,26,.35), 0 0 0 1px rgba(20,22,26,.06); }
+.cx2.lp2 .lp2-pin img.lp2-lock { width: 34px; height: 34px; object-fit: contain; }
+
+/* U.7l Google reviews: a white, Google-style header carrying the real "Google Reviews" lockup; graphite text, gold action */
+.cx2.lp2.k-review .cx2-heading { background: #fff; color: #26282B; box-shadow: inset 0 0 0 1px rgba(38,40,43,.10), 0 6px 18px -12px rgba(20,22,26,.35); }
+.cx2.lp2.k-review .cx2-heading::after { background: linear-gradient(100deg, transparent, rgba(66,133,244,.10) 35%, rgba(251,188,4,.16) 50%, rgba(52,168,83,.10) 65%, transparent); }
+.cx2.lp2.k-review .cx2-heading::before { background: linear-gradient(90deg, #4285F4 0 25%, #EA4335 25% 50%, #FBBC04 50% 75%, #34A853 75%) bottom / 100% 3px no-repeat; }
+.cx2.lp2.k-review .cx2-heading .cx2-h { color: #26282B; }
+.cx2.lp2.k-review .cx2-mark { box-shadow: 0 0 0 1px rgba(38,40,43,.12), 0 3px 8px -3px rgba(20,22,26,.3); }
+.cx2.lp2 .lp2-revs > img.lp2-rlock { display: block; width: min(170px, 58%); height: auto; margin: 2px auto 4px; }
+
+/* U.7m e-mail: provider tiles (Gmail, Outlook, Yahoo, Mail app) in the sheet's own build */
+.cx2.lp2.k-mail .cx2-heading { background: linear-gradient(100deg, #1F2023, #34363A); }
+.cx2.lp2.k-mail .cx2-mark { background: #F7C032; color: #26282B; }
+.lp2-mail { display: flex; flex-direction: column; gap: 8px; width: 100%; align-self: stretch; padding: 14px; }
+.lp2-mail > small { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--contact-muted, #8A8E94); }
+.lp2-mt { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--contact-paper, #fff); color: var(--contact-ink, #26282B); text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--contact-line, rgba(38,40,43,.1)), 0 2px 6px -4px rgba(20,22,26,.3); transition: transform .18s ease, box-shadow .18s ease, background .18s; }
+.lp2-mt img { width: 30px; height: 30px; object-fit: contain; flex: none; padding: 4px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgba(38,40,43,.08); box-sizing: content-box; }
+.lp2-mt b { flex: 1; font: 650 15px Inter, sans-serif; }
+.lp2-mt svg { color: #8A8E94; flex: none; transition: transform .18s, color .18s; }
+.lp2-mt:hover, .lp2-mt:focus-visible { transform: translateY(-1px); box-shadow: inset 0 0 0 1.5px #F7C032, 0 10px 20px -14px rgba(247,192,50,.9); }
+.lp2-mt:hover svg { color: #26282B; transform: translateX(3px); }
+html[dir='rtl'] .lp2-mt svg { transform: scaleX(-1); } html[dir='rtl'] .lp2-mt:hover svg { transform: scaleX(-1) translateX(3px); }
+.cx2.lp2.k-mail .lp2-view { place-items: stretch; }
+
+/* U.7m the "Choose your e-mail" chooser (cart, quotes, forms) wears the same branded sheet: graphite header band with shine, tiles, gold focus */
+.mc-veil .mc { padding: 0 0 18px; gap: 12px; border-radius: 22px; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 40px 90px -30px rgba(0,0,0,.75); overflow-x: hidden; }
+.mc-veil .mc > *:not(.mc-x):not(h2) { margin-inline: 18px; }
+.mc-veil .mc h2.mc-h { position: relative; overflow: hidden; isolation: isolate; margin: 0; padding: 14px 60px 14px 18px; min-height: 0; line-height: 1.2; color: #fff; font-size: 19px;
+  background: linear-gradient(100deg, #1F2023, #34363A); border-radius: 22px 22px 0 0; }
+.mc-veil .mc h2.mc-h::before { content: ''; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #F7C032 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326282B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.mc-veil .mc h2.mc-h:has(.mc-provider-logo)::before { display: none; }
+.mc-veil .mc h2.mc-h .mc-provider-logo { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: #fff; margin: 0; }
+.mc-veil .mc h2.mc-h::after { content: ''; position: absolute; inset: -40% auto -40% -60%; width: 45%; z-index: -1; pointer-events: none; transform: skewX(-18deg);
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.2) 50%, transparent); animation: cxShine 7s cubic-bezier(.45,0,.2,1) 1s infinite; }
+.mc-veil .mc-x { z-index: 2; top: 15px; right: 16px; background: rgba(255,255,255,.14); color: #fff; }
+.mc-veil .mc-x:hover { background: #F7C032; color: #26282B; }
+html[dir='rtl'] .mc-veil .mc-x { right: auto; left: 16px; }
+html[dir="rtl"] .mc-veil .mc h2.mc-h { padding: 14px 18px 14px 60px; }
+.mc-veil .mc-list { gap: 8px; }
+.mc-veil .mc-row { padding: 11px 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(38,40,43,.1), 0 2px 6px -4px rgba(20,22,26,.3); transition: transform .18s, box-shadow .18s; }
+.mc-veil .mc-row:hover, .mc-veil .mc-row:focus-visible { background: #fff; transform: translateY(-1px); box-shadow: inset 0 0 0 1.5px #F7C032, 0 10px 20px -14px rgba(247,192,50,.9); }
+.mc-veil .mc-row .mc-provider-logo { width: 30px; height: 30px; padding: 4px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgba(38,40,43,.08); box-sizing: content-box; }
+.mc-veil .mc-row > .ct-ic { width: 38px; height: 22px; }
+.mc-veil .mc-row:hover svg { color: #26282B; }
+.mc-veil .mc-msg { border: 1px solid rgba(38,40,43,.08); background: #F7F8F9; }
+.mc-veil .mc-b { border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); }
+.mc-veil .mc-b.y { box-shadow: 0 10px 20px -12px rgba(247,192,50,.9); }
+@media (prefers-reduced-motion: reduce) { .mc-veil .mc h2.mc-h::after { animation: none; display: none; } }

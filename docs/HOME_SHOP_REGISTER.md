@@ -71,6 +71,11 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | U.18a | "3 errors… in vercel… STILL SHOWING" CC4 red, UC3 red | Clean Vercel build log (npm cache-dir warn, tesseract install-scripts) | build | build log | Fix staged — Vercel log (dpl_ECtdye…, read-only) shows 3 warnings: "cache-dir" ×2 (set by the build image, not a project variable) and tesseract.js postinstall. vercel.json now unsets that variable for install/build; package.json allowScripts denies tesseract.js's banner-only postinstall. Confirm on the next preview build |
 | U.19a | "speed… engineer how the website loads… remove duplicates… reduce sizes" CC3 red; "freezing… heavy… look at google" UC2 | See P.1–P.7 | perf | trace | Open |
 | U.20a | "location button → branches?" CC9 red (question) | Answer: proposal | nav | — | Owner question |
+| U.21a | "colours feel more premium… natural shines across… not everything… some background… pop-up headers, WhatsApp, Instagram, TikTok" (owner, 14 Dec) | A slow natural light sweep on chosen surfaces only: contact-sheet headers, selected section backgrounds; never on everything | sheets, chosen bgs | obs | Open (new) |
+| U.7k | "pop-ups for Instagram and social media use the logo of the brand, same structure and build as the WhatsApp one" (owner, 14 Dec) | Instagram + TikTok sheets: brand header colour, real logo, same layout as WhatsApp | ContactSheet family | obs | Open (new) |
+| U.7l | "Google Maps and Google Reviews… use the logos I gave… map preview you can move… smooth fade gradient… same build as WhatsApp/WeChat" (owner, 14 Dec) | Maps sheet with draggable map preview fading into the sheet; Reviews sheet; real lockups (`assets/google/*-lockup.webp`); no Call tab | Visit, footer | obs | Open (new) |
+| U.7m | "the pop-up that asks which email is cheap and doesn't match branding" (owner, 14 Dec) | Email picker rebuilt in the sheet family: provider logos inside one Email action + Other | email | obs | Open (new) |
+| U.22a | "any suggestions for the pop-ups… buttons" (owner, 14 Dec) | Proposal list | — | — | Owner question |
 
 ## H. Home (page order)
 
@@ -191,7 +196,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | H.11.1e | "material… real card" CC16 | Real card material | Needs owner eye — cards already carry brushed metal, guilloche, chip and recessed emblem; picker mini-cards now match each material |
 | H.11.1f (B41) | "select your card buttons cheap" CC16 | Picker redesign | Fixed — each choice is a mini real card (material, chip, emblem) on a glass tile; chosen tile gets the LED edge + check and its card tilts up; text never cut (obs 1440 EN, 390 EN/AR) |
 | H.11.1g | "steps like stock up bulbs" CC16 | Bulbs | **Done** (obs, timed frames: 1 → 2 → 3 → all off; fixed at 3× zoom: the lit wire was painted over the bulbs and ran through every number — now behind them; step titles balanced, no orphan "it") |
-| H.11.1h | "whole page not fun… just boxes" CC16 | Section redesign | Redesign |
+| H.11.1h | "whole page not fun… just boxes" CC16 | Section redesign | Done (obs 1440/820/390: build-your-card showcase, routed etched tracks, silver recessed logos, level path on back; owner approved direction 14 Dec) |
 
 ### H.12 Our Story (CC 16–17)
 | H.12.1a | "mouse glow cut off" CC16 | Seam fade | **Done** (code: the pointer shine fades over the last 220 px of every section, H.3 fix, site-wide) |

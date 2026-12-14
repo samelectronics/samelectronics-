@@ -4260,5 +4260,6 @@ const DICT: Record<string, string> = {
   "Tap the card to turn it back": "Ukitu atzera itzultzeko",
   "Tap a card behind to bring it forward": "Ukitu atzeko txartel bat aurrera ekartzeko",
   "Authorised signature": "Sinadura baimendua",
+  "Write with": "Idatzi honekin",
 };
 export default DICT;
