@@ -141,23 +141,28 @@ function CardBack({ k, name, lvl }: { k: Kind; name: string; lvl: number }) {
       <span className="mx-sigl">{T('Authorised signature')}</span>
       <span className="mx-sig"><i data-no-i18n={name ? '' : undefined}>{name || T('Your name here')}</i></span>
       <span className="mx-cvv" data-no-i18n="">{no.slice(-3)}</span>
-      <span className="mx-holo" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-320.webp" alt="" /></span>
+      <span className="mx-holo" aria-hidden="true">
+        <svg viewBox="0 0 72 40"><g fill="none" strokeWidth=".45">{Array.from({ length: 9 }, (_, i) => <circle key={i} cx="36" cy="20" r={4 + i * 3.4} />)}{Array.from({ length: 12 }, (_, i) => <ellipse key={'e' + i} cx="36" cy="20" rx="30" ry="9" transform={'rotate(' + i * 15 + ' 36 20)'} />)}</g><text x="36" y="23.5" textAnchor="middle">SE</text></svg>
+      </span>
       <span className="mx-bk">
         <small>{hl ? T(k === 'grid' ? 'TRADE LEVEL' : 'LEVEL') : T('INVITATION')}</small>
         <b>{hl ? T(CC.levels[lvl]) : T('Sam Partner member')}</b>
         <em>{hl ? T(CC.req[lvl]) : T('By invitation only')}</em>
       </span>
       {hl ? (
-        <span className="mx-meter" aria-hidden="true"><small data-no-i18n="">{String(lvl + 1).padStart(2, '0')}<i>/{String(CC.levels.length).padStart(2, '0')}</i></small><span>{CC.levels.map((l, i) => <b key={l} className={i <= lvl ? 'on' : ''} />)}</span></span>
-      ) : <span className="mx-meter inv" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M12 2.5l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 16.4l-5.4 2.9 1-6.1-4.4-4.3 6.1-.8z" /></svg></span>}
-      <span className="mx-bk2">
+        <span className="mx-path" aria-hidden="true">{CC.levels.map((l, i) => <span key={l} className={i < lvl ? 'done' : i === lvl ? 'on' : ''}><b /><small>{T(l)}</small></span>)}</span>
+      ) : null}
+      <span className={'mx-bk2' + (hl ? '' : ' inv')}>
         <span className="mx-pk">{(hl ? CC.perks[lvl] : CC.perks.flat().slice(0, 4)).map((p) => <span key={p}><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{T(p)}</span>)}</span>
       </span>
-      <span className="mx-fine" data-no-i18n="">SAM ELECTRONICS L.L.C. · DEIRA · DUBAI · {no}</span>
-      <span className="mx-mark" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-320.webp" alt="" /></span>
+      <span className="mx-fine" data-no-i18n="">{no} · DEIRA, DUBAI</span>
+      <span className="mx-wmk" data-no-i18n="" aria-hidden="true">SAM ELECTRONICS</span>
     </>
   );
 }
+
+/** the metal each card is made of: platinum white for everyone, graphite for the trade, gold for the invitation */
+const MAT: Record<Kind, Kind> = { circuit: 'circle', grid: 'circuit', circle: 'grid' };
 
 export default function SECircuit() {
   const [order, setOrder] = useState<Kind[]>(ORDER), [name, setName] = useState(''), [shop, setShop] = useState(''), [lvl, setLvl] = useState(0), [flip, setFlip] = useState(false);
@@ -200,7 +205,7 @@ export default function SECircuit() {
             <span className="mx-ph"><i>01</i>{T('Choose your card')}</span>
             <div className="mx-seg" role="tablist" aria-label={T('Choose your card')}>
               {ORDER.map((k) => (
-                <button key={k} type="button" role="tab" aria-selected={kind === k} className={'k-' + k + (kind === k ? ' on' : '')} onClick={() => pick(k)} data-sound="tab">
+                <button key={k} type="button" role="tab" aria-selected={kind === k} className={'k-' + MAT[k] + (kind === k ? ' on' : '')} onClick={() => pick(k)} data-sound="tab">
                   <i aria-hidden="true" /><b data-no-i18n="">{CARDS[k].name.replace('SAM ', '')}</b>
                 </button>
               ))}
@@ -225,7 +230,7 @@ export default function SECircuit() {
         </div>
 
         <div className="mx-r">
-        <div className={'mx-stage k-' + kind} ref={stage} onPointerMove={tilt} onPointerLeave={untilt}>
+        <div className={'mx-stage k-' + MAT[kind]} ref={stage} onPointerMove={tilt} onPointerLeave={untilt}>
           <span className="mx-glow" aria-hidden="true" />
           <div className="mx-stack" ref={stack}>
             {order.slice().reverse().map((k) => {
@@ -234,11 +239,11 @@ export default function SECircuit() {
                 <div key={k} className={'mx-slot p' + at + (front && flip ? ' flipped' : '')} onClick={() => (front ? setFlip((f) => !f) : pick(k))} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (front) setFlip((f) => !f); else pick(k); } }} role="button" tabIndex={0} aria-label={front ? T('Tap the card to flip it') : CARDS[k].name + ' · ' + T(CARDS[k].for)} data-sound={front ? 'toggle' : undefined}>
                   <div className="mx-tilt">
                     <div className="mx-flip">
-                      <div className={'cx-card k-' + k + ' mx-face'}>
+                      <div className={'cx-card k-' + MAT[k] + ' mx-face'}>
                         <CardFace k={k} name={front ? nm : ''} shop={front ? shop.trim() : ''} lvl={front ? lvl : 0} engrave={front} />
                         <span className="mx-glare" aria-hidden="true" />
                       </div>
-                      {front ? <div className={'cx-card k-' + k + ' mx-face mx-rear'}><CardBack k={k} name={nm} lvl={lvl} /><span className="mx-glare" aria-hidden="true" /></div> : null}
+                      {front ? <div className={'cx-card k-' + MAT[k] + ' mx-face mx-rear'}><CardBack k={k} name={nm} lvl={lvl} /><span className="mx-glare" aria-hidden="true" /></div> : null}
                     </div>
                   </div>
                 </div>
