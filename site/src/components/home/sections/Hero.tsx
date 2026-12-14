@@ -2,6 +2,7 @@
 // Home v3 section "Hero". Renders against the home page's values (`v`, from HomeV3's logic class).
 'use client';
 import HeroEnergy from '../HeroEnergy';
+import HeroKinetic from '../HeroKinetic';
 import PalletDrop from '../PalletDrop';
 import React from 'react';
 import { type Vals, cssToObj, cx, s, t } from '@/dc/runtime';
@@ -57,6 +58,7 @@ export default function Hero({ v }: { v: Vals }) {
           <div
             style={{ position: 'absolute', inset: '0', background: 'linear-gradient(135deg,#3D3E3F 0%,#26282B 48%,#1A1B1D 100%)' /* R6 §03 D: the pre-14 Oct contrast, restored */ }}
           ></div>
+          <HeroKinetic />
           {'\n      '}
           <div
             style={{

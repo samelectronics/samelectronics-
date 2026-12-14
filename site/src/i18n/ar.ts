@@ -5165,4 +5165,5 @@ export const R8: Record<string, string> = {
   "likes": "إعجاب",
   "Double-tap to like": "انقر مرتين للإعجاب",
   "Tap a post · double-tap to like · swipe to switch": "انقر منشورًا · انقر مرتين للإعجاب · اسحب للتبديل",
+  "Cameras": "كاميرات",
 };

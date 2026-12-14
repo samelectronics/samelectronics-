@@ -212,3 +212,54 @@ html body .se-toasts .se-toast > span { font: 600 13.5px/1.3 Inter, sans-serif; 
 html body .se-toasts { top: var(--tt, 84px) !important; }
 @media (max-width: 600px) { html body .se-toasts { top: var(--tt, 99px) !important; width: calc(100vw - 24px); } html body .se-toasts .se-toast > span { max-width: calc(100vw - 110px); } }
 @media (prefers-reduced-motion: reduce) { html body .se-toasts .se-toast, html body .se-toasts .se-toast > i::after, html body .se-toasts .se-toast > i path { animation: none !important; stroke-dashoffset: 0; } }
+
+/* ── Membership console (owner final round: "the left side is still meh… effects, glows, animations") ──
+   brushed graphite console with a light that runs around its edge, LED step numbers, a lit field,
+   current flowing through the level rail, every reached node lit, the chosen one pinging. Brand yellow only. */
+@property --mxa { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+html body #circuit.mx .mx-panel { position: relative; isolation: isolate; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, rgba(0,0,0,.02) 1px 2px, transparent 2px 3px),
+  linear-gradient(160deg, #34363A, #2A2C30 45%, #232528) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 0 0 1px rgba(255,255,255,.06), 0 24px 44px -26px rgba(0,0,0,.8) !important; }
+html body #circuit.mx .mx-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--mxa), transparent 0 64%, rgba(247,192,50,0) 66%, rgba(247,192,50,.85) 78%, #FFF4C8 80%, rgba(247,192,50,.85) 82%, rgba(247,192,50,0) 92%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: mxRun 7s linear infinite; }
+@keyframes mxRun { to { --mxa: 360deg; } }
+html body #circuit.mx .mx-ph i { display: inline-grid; place-items: center; min-width: 26px; height: 18px; margin-inline-end: 8px; border-radius: 5px; color: #26282B !important;
+  background: linear-gradient(180deg, #FFDB6E, #F7C032 55%, #E0A814); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 10px rgba(247,192,50,.45); font-weight: 800; }
+html body #circuit.mx .mx-panel .mx-seg button { position: relative; overflow: hidden; }
+html body #circuit.mx .mx-panel .mx-seg button.on { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05)) !important; }
+html body #circuit.mx .mx-panel .mx-seg button.on::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 2px; border-radius: 2px; background: #F7C032; box-shadow: 0 0 8px 1px rgba(247,192,50,.8); animation: litLed 2.4s ease-in-out infinite; }
+@keyframes litLed { 50% { opacity: .55; box-shadow: 0 0 4px rgba(247,192,50,.5); } }
+html body #circuit.mx .mx-f input { transition: box-shadow .25s, background .25s; font-weight: 600; letter-spacing: .02em; }
+html body #circuit.mx .mx-f input:focus { outline: none; background: rgba(0,0,0,.3); box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 0 4px rgba(247,192,50,.16), 0 0 18px rgba(247,192,50,.22); caret-color: #F7C032; }
+html body #circuit.mx .mx-fill { height: 4px; margin-top: -2px; overflow: hidden; background: linear-gradient(90deg, #E0A814, #F7C032 60%, #FFDB6E) !important; box-shadow: 0 0 10px rgba(247,192,50,.55) !important; transition: width .6s cubic-bezier(.2,.9,.2,1); }
+html body #circuit.mx .mx-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.95) 50%, transparent) 0 0 / 40px 100% no-repeat; animation: mxCur 1.6s linear infinite; }
+@keyframes mxCur { from { background-position: -40px 0; } to { background-position: calc(100% + 40px) 0; } }
+html body #circuit.mx .mx-track button.on { background: radial-gradient(circle at 40% 35%, #FFF1B8, #F7C032 55%, #E0A814) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 3px #2A2C30, 0 0 12px rgba(247,192,50,.75) !important; }
+html body #circuit.mx .mx-track button[aria-checked="true"]::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(247,192,50,.7); animation: mxPing 1.8s ease-out infinite; }
+@keyframes mxPing { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+html body #circuit.mx .mx-cta { position: relative; overflow: hidden; }
+html body #circuit.mx .mx-cta::after { content: ''; position: absolute; top: -30%; bottom: -30%; width: 34%; left: -50%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: mxSweep 4.5s ease-in-out 1s infinite; pointer-events: none; }
+@keyframes mxSweep { 0%, 70% { left: -50%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { html body #circuit.mx .mx-panel::before, html body #circuit.mx .mx-fill::after, html body #circuit.mx .mx-track button::after, html body #circuit.mx .mx-cta::after, html body #circuit.mx .mx-panel .mx-seg button.on::after { animation: none !important; } }
+
+/* ── Hero kinetic type (owner final round): huge outlined words drifting behind the headline ── */
+#top .hk { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  -webkit-mask-image: radial-gradient(120% 90% at 30% 50%, #000 30%, rgba(0,0,0,.55) 70%, transparent 100%); mask-image: radial-gradient(120% 90% at 30% 50%, #000 30%, rgba(0,0,0,.55) 70%, transparent 100%); }
+#top .hk-row { white-space: nowrap; transform: rotate(-4deg); }
+#top .hk-track { display: inline-flex; animation: hkL 48s linear infinite; will-change: transform; }
+#top .hk-row.r1 .hk-track, #top .hk-row.r3 .hk-track { animation-name: hkR; animation-duration: 56s; }
+#top .hk-row.r2 .hk-track { animation-duration: 40s; }
+#top .hk-set { display: inline-flex; }
+#top .hk b { font: 800 168px/1 'Space Grotesk', sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.4px rgba(255,255,255,.075); padding-inline-end: 34px; }
+#top .hk b i { font-style: normal; padding-inline-start: 34px; -webkit-text-stroke: 1.4px rgba(247,192,50,.12); }
+#top .hk b.lit { -webkit-text-stroke: 1.4px rgba(247,192,50,.2); background: linear-gradient(90deg, transparent 0 35%, rgba(247,192,50,.22) 48%, rgba(255,230,150,.3) 50%, rgba(247,192,50,.22) 52%, transparent 65%) 0 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; animation: hkLit 5s ease-in-out infinite; }
+#top .hk-row.r1 b.lit { animation-delay: 1.6s; } #top .hk-row.r2 b.lit { animation-delay: 3.1s; } #top .hk-row.r3 b.lit { animation-delay: .8s; }
+@keyframes hkL { to { transform: translateX(-50%); } }
+@keyframes hkR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes hkLit { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0% 0; } }
+html[dir="rtl"] #top .hk-track { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { #top .hk-track, #top .hk b.lit { animation: none !important; } }
