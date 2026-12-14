@@ -378,3 +378,19 @@ html body .ssx.end { transform: translateY(16px); }
    (left column) and reach full strength only in the open space toward the devices */
 #top .hk { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; }
 html[dir="rtl"] #top .hk { -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; mask-image: linear-gradient(270deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; }
+/* owner (CC "What we offer"): energy light has shine, never a flat 2D colour, and is never thicker than its trace */
+html body .wo-flow { stroke-width: 1.5px !important; stroke: #FFD24A !important; opacity: .95 !important; filter: drop-shadow(0 0 2px rgba(247,192,50,.95)) drop-shadow(0 0 7px rgba(247,192,50,.5)); }
+/* deals pre-orders: the top-to-bottom entrance plays when the section is actually seen (it could finish off screen
+   now that lower sections are built while the browser is idle) */
+@supports (animation-timeline: view()) {
+  /* each row rises in as IT scrolls into view, so they arrive top to bottom with the visitor's scroll (owner's words) */
+  /* the list scrolls inside its own box, so the timeline is the LIST's own entry into the page, shared by its rows */
+  #deals.dl { overflow: clip !important; } /* clip crops like hidden but is not a scroll box, so the timeline follows the page */
+  #deals .dl-pre { view-timeline: --dlpre block; }
+  #deals .dl-pre li { animation: dlPreIn linear both !important; animation-timeline: --dlpre !important; animation-delay: 0s !important; animation-range: entry 0% entry 45% !important; }
+  #deals .dl-pre li:nth-child(2) { animation-range: entry 12% entry 57% !important; }
+  #deals .dl-pre li:nth-child(3) { animation-range: entry 24% entry 69% !important; }
+  #deals .dl-pre li:nth-child(4) { animation-range: entry 36% entry 81% !important; }
+  #deals .dl-pre li:nth-child(n+5) { animation-range: entry 48% entry 93% !important; }
+}
+@supports not (animation-timeline: view()) { #deals:not(.dl-seen) .dl-pre li { animation: none !important; opacity: 0; transform: translateY(18px); } }

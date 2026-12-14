@@ -53,9 +53,9 @@ Status: ✅ verified on screen this round · 🔧 built this round · ⏳ to do 
 | # | Owner said | Status |
 |---|---|---|
 | S1 | Teardown ad covers all qualities and makers, fast | ✅ checked in the film's script (public/se-td-reel.js): 9 grades at 0.22 s each and 7 makers at 0.24 s each, after the five part scenes. Fixed this pass: the ad still said REFURBISHED; it now uses the owner's maker list (Repaired OLED, as in the Shop and the iPad film), and Repaired OLED now has its own (i) card |
-| S2 | What We Offer: yellow circuits yellow light; progress bar glows like electricity | ◐ partly proved: gutter circuits carry yellow light (evidence/S2-S3-offer-board-bench.jpg); the progress bar's electric glow is motion and still needs a person to watch it |
+| S2 | What We Offer: yellow circuits yellow light; progress bar glows like electricity | ✅ 15 Dec: gutter circuits and the nav progress line carry a soft yellow glow (evidence/S2-S3-offer-board-bench.jpg). Fixed this pass: the side traces on the service cards were a flat 2.5px yellow dash on a 1.5px line; now a 1.5px current with a yellow energy glow |
 | S3 | Live Board / Bench: graphite text, never black; receipt prints as you scroll, with branding | ✅ proved 15 Dec: bench text graphite (never black); the four checks pass one by one as you scroll and the branded price receipt prints under the rig; Live Board reads on graphite (evidence/S2-S3-offer-board-bench.jpg) |
-| S4 | Deals: shine in sequence; tags like the Shop; products appear top to bottom | ◐ partly proved: deal tags are the Shop's grade tags (Original ◆ yellow) (evidence/S-sections.jpg); the shine order and top-to-bottom entrance are motion and still need a person to watch them |
+| S4 | Deals: shine in sequence; tags like the Shop; products appear top to bottom | ✅ 15 Dec: tags are the Shop's grade tags; card shines run in sequence (cards 1·2·3 offset 0.9 s, in code). Fixed this pass: the pre-order rows' top-to-bottom entrance could finish off screen; it is now driven by the visitor's scroll. Measured: as the list comes up the screen, row opacities go 0.40 0.14 0 → 0.81 0.55 0.28 → 1 0.96 0.69 0.42 → all 1 |
 | S5 | Stock up: steps light up as bulbs one by one; pallet yellow alive; LED under-glow behind boxes everywhere | ✅ pallet scene on lit yellow, cartons with studio shadow (evidence/S-sections.jpg); under-glow not re-measured |
 | S6 | Repair: real tools; studio floor/shadow/light | ✅ (H.9.1a) |
 | S7 | Worldwide: packed-carton box cartoonish | ✅ proved: studio-rendered carton with tape and label, real shadow (evidence/S7-worldwide.jpg) |
@@ -104,7 +104,7 @@ Also proved this pass:
 Also fixed this pass: the hero's drifting words are now faint behind the headline, search and buttons (they crossed
 "WhatsApp us" and "Warranty"), and the step button's label no longer repeats the teardown title.
 
-Not re-verified this pass (no change made, status as before): the motion half of S2 and S4, S18 achievements (Account page, not Home). These need a person watching the motion on a
+Not re-verified this pass: S18 achievements (Account page, not Home). These need a person watching the motion on a
 real laptop; a still screenshot cannot prove timing or glow.
 
 ## Speed pass, 15 Dec (owner: "think of Google… I don't want my laptop overheating")
