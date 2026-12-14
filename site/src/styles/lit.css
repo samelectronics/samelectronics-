@@ -371,3 +371,6 @@ html body .sn2-b { flex: 1 1 max-content; height: auto; min-height: 46px; paddin
 #top .hk b.lit { animation: none !important; background: none !important; color: rgba(247,192,50,.06) !important; -webkit-text-stroke: 1.4px rgba(247,192,50,.24) !important; }
 @keyframes ssxChev { 30% { opacity: 1; } 60% { opacity: .25; } }
 #top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *), #top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *)::before, #top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *)::after { animation-play-state: paused !important; }
+/* step button: in the corner opposite Samsoom, never over the section content in the middle */
+html body .ssx { left: auto; inset-inline-start: 22px; bottom: 22px; transform: none; }
+html body .ssx.end { transform: translateY(16px); }

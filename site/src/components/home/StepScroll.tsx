@@ -24,7 +24,7 @@ export default function StepScroll() {
   const [on, setOn] = useState(false), [end, setEnd] = useState(false), [label, setLabel] = useState('');
   const tm = useRef(0);
   useEffect(() => {
-    const upd = () => { const ss = list(); const n = ss.find((e) => e.getBoundingClientRect().top > NAV + 12); setEnd(ss.length > 3 && !n && !inTeardown()); setLabel(n ? ((n.querySelector('h2')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 44)) : ''); };
+    const upd = () => { const ss = list(); const n = ss.find((e) => e.getBoundingClientRect().top > NAV + 12); setEnd(ss.length > 3 && !n && !inTeardown()); setLabel(n ? (((n.querySelector('h2') as HTMLElement | null)?.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 44)) : ''); };
     upd(); const iv = window.setInterval(upd, 1500); window.addEventListener('scroll', upd, { passive: true }); return () => { window.clearInterval(iv); window.removeEventListener('scroll', upd); };
   }, []);
   useEffect(() => {
