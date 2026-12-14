@@ -60,7 +60,7 @@ textarea.cr-in { height: auto; padding: 9px 11px; resize: vertical; line-height:
 .cr-table td { padding: 9px 10px; border-bottom: 1px solid #F4F4F5; vertical-align: middle; } .cr-table tr.click { cursor: pointer; } .cr-table tr.click:hover td { background: #FFFAEB; }
 .cr-table td.num, .cr-lines td.num { text-align: end; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 .cr-empty { text-align: center; color: #9DA1A6; padding: 30px 10px !important; } .cr-empty.big { display: grid; place-items: center; height: 100%; }
-.cr-more { align-self: center; border: 0; background: none; color: #C98A12; font: 600 13px Inter, sans-serif; cursor: pointer; padding: 8px; }
+.cr-more { align-self: center; border: 0; background: none; color: #26282B; font: 600 13px Inter, sans-serif; cursor: pointer; padding: 8px; }
 .cr-two { display: flex; flex-direction: column; } .cr-two small { color: #8C9096; }
 .cr-thumb { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; background: #F6F6F7; }
 .pos { color: #157A4A; } .neg { color: #C2272D; }
@@ -121,11 +121,11 @@ textarea.cr-in { height: auto; padding: 9px 11px; resize: vertical; line-height:
 .cr-login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(70% 60% at 50% 0%, rgba(247,192,50,.2), rgba(247,192,50,0) 60%), linear-gradient(180deg, #2E3033, #1F2023); }
 .cr-lcard { position: relative; width: min(420px, 100%); display: flex; flex-direction: column; gap: 16px; padding: 70px 28px 24px; border-radius: 24px; background: #fff; box-shadow: 0 40px 100px -30px rgba(0,0,0,.7); }
 .cr-lsam { position: absolute; left: 50%; top: -54px; margin-left: -54px; width: 108px; height: 108px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #FFD566, #F7C032 65%); box-shadow: 0 0 0 6px #fff, 0 18px 40px -10px rgba(0,0,0,.5); overflow: hidden; }
-.cr-lcard .cr-brand { color: #26282B; border-color: #ECEDEF; justify-content: center; } .cr-lcard .cr-brand small { color: #C98A12; letter-spacing: .14em; font-family: 'JetBrains Mono', monospace; }
+.cr-lcard .cr-brand { color: #26282B; border-color: #ECEDEF; justify-content: center; } .cr-lcard .cr-brand small { color: #26282B; letter-spacing: .14em; font-family: 'JetBrains Mono', monospace; }
 .cr-lcard form { display: flex; flex-direction: column; gap: 12px; } .cr-lcard label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: #5E6064; } .cr-lcard .cr-in { height: 46px; }
 .cr-demo { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: #FFF6DA; font-size: 12.5px; color: #5A4200; }
 .cr-demo button { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border: 0; border-radius: 8px; background: rgba(255,255,255,.7); cursor: pointer; font: 500 12.5px Inter, sans-serif; color: #26282B; } .cr-demo button:hover { background: #fff; } .cr-demo button small { color: #8C9096; }
-.cr-back { text-align: center; color: #8C9096; font-size: 13px; text-decoration: none; } .cr-back:hover { color: #C98A12; }
+.cr-back { text-align: center; color: #8C9096; font-size: 13px; text-decoration: none; } .cr-back:hover { color: #26282B; }
 @media (max-width: 1100px) { .cr-grid { grid-template-columns: 1fr 1fr; } .cr-grid > .span3, .cr-grid > .span2 { grid-column: 1 / -1; } }
 @media (max-width: 860px) {
   .cr { grid-template-columns: 1fr; } .cr-side { position: fixed; z-index: 95; left: 0; width: 260px; transform: translateX(-105%); transition: transform .3s; box-shadow: 20px 0 60px rgba(0,0,0,.4); } .cr-side.open { transform: none; }

@@ -1693,7 +1693,7 @@ html body section#reviews.rv::before { content: '' !important; position: absolut
 .se-it-pop::before { content: ''; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; box-shadow: -1px -1px 0 rgba(38,40,43,.05); }
 .se-it.s-top .se-it-pop { top: auto; bottom: calc(100% + 12px); } .se-it.s-top .se-it-pop::before { top: auto; bottom: -6px; }
 .se-it-sam { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 30%, #FFD566, #F7C032 65%); overflow: hidden; }
-.se-it-tx a { color: #B07D00; font-weight: 600; text-decoration: none; white-space: nowrap; } .se-it-tx a:hover { color: #26282B; }
+.se-it-tx a { color: #26282B; font-weight: 700; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; } .se-it-tx a:hover { color: #26282B; }
 @keyframes seItIn { from { opacity: 0; translate: -50% 6px; scale: .96; } }
 html[data-theme="dark"] .se-it-pop { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 22px 44px -18px rgba(0,0,0,.8); }
 html[data-theme="dark"] .se-it-b { background: rgba(255,255,255,.08); color: #C9CCD1; } html[data-theme="dark"] .se-it-tx a { color: #F7C032; }

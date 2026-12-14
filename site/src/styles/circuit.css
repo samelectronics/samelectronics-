@@ -217,15 +217,15 @@ html[dir='rtl'] .cx-pick button { padding: 14px 46px 14px 14px !important; }
 /* the cards */
 .cx-card.k-circuit { background: radial-gradient(120% 120% at 0% 0%, #FFE59A 0%, #F7C032 42%, #E2A923 78%, #F2BC3A 100%); color: #26282B; }
 .cx-card.k-grid { background: radial-gradient(120% 120% at 0% 0%, #55585E 0%, #34363A 40%, #222326 78%, #2C2E32 100%); color: #FFFFFF; }
-.cx-card.k-circle { background: radial-gradient(120% 120% at 0% 0%, #FFFFFF 0%, #F6F4EF 45%, #E6E1D6 80%, #F2EEE6 100%); color: #26282B; box-shadow: 0 40px 60px -26px rgba(60, 35, 0, .55), inset 0 0 0 1px rgba(201, 138, 18, .35), inset 0 1px 0 #fff; }
-.cx-card.k-circle::after { content: ''; position: absolute; inset: 9px; border-radius: 15px; box-shadow: inset 0 0 0 1px rgba(201, 138, 18, .45); pointer-events: none; }
+.cx-card.k-circle { background: radial-gradient(120% 120% at 0% 0%, #FFFFFF 0%, #F6F4EF 45%, #E6E1D6 80%, #F2EEE6 100%); color: #26282B; box-shadow: 0 40px 60px -26px rgba(60, 35, 0, .55), inset 0 0 0 1px rgba(224, 168, 20, .35), inset 0 1px 0 #fff; }
+.cx-card.k-circle::after { content: ''; position: absolute; inset: 9px; border-radius: 15px; box-shadow: inset 0 0 0 1px rgba(224, 168, 20, .45); pointer-events: none; }
 /* printed traces: still, crisp, part of the card */
 svg.cx-trace { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; pointer-events: none; }
 svg.cx-trace path { fill: none; stroke-width: 1.4; stroke-dasharray: none !important; animation: none !important; stroke-linecap: round; stroke-linejoin: round; }
 svg.cx-trace circle { stroke-width: 1.4; }
 .k-circuit svg.cx-trace path { stroke: rgba(38, 40, 43, .22); } .k-circuit svg.cx-trace circle { fill: #F7C032; stroke: rgba(38, 40, 43, .4); }
 .k-grid svg.cx-trace path { stroke: rgba(247, 192, 50, .4); } .k-grid svg.cx-trace circle { fill: #26282B; stroke: #F7C032; }
-.k-circle svg.cx-trace path { stroke: rgba(201, 138, 18, .38); } .k-circle svg.cx-trace circle { fill: #FFFFFF; stroke: #C98A12; }
+.k-circle svg.cx-trace path { stroke: rgba(224, 168, 20, .38); } .k-circle svg.cx-trace circle { fill: #FFFFFF; stroke: #E0A814; }
 /* the store's logo pressed into the card as a tint */
 .cx-logo { position: absolute; inset-inline-end: 18px; top: 50%; width: 132px; height: 132px; margin-top: -58px; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.4); opacity: .16; mix-blend-mode: multiply; pointer-events: none; }
 .k-grid .cx-logo { filter: grayscale(1) invert(1) contrast(1.2); mix-blend-mode: screen; opacity: .13; }
@@ -256,7 +256,7 @@ html[dir='rtl'] .cx-lvl-bat .nub { border-radius: 4px 0 0 4px; }
 .cx-lvl-bat button small { font: 600 10px Inter, sans-serif; line-height: 1.15; text-align: center; }
 .cx-lvl-bat button.on { background: linear-gradient(180deg, #FFD566, #F7C032); color: #26282B; box-shadow: 0 0 12px rgba(247, 192, 50, .45); }
 .cx-lvl-bat button:hover:not(.on) { background: #4A4C51; color: #fff; }
-.cx-inv { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(201, 138, 18, .35); }
+.cx-inv { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(224, 168, 20, .35); }
 .cx-inv b { font: 700 15px 'Space Grotesk', sans-serif; color: #26282B; } .cx-inv span { font: 400 13.5px/1.45 Inter, sans-serif; color: rgba(38, 40, 43, .75); }
 /* how you build yours: three steps, different for every card */
 .cx-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 0; padding: 0; }
@@ -279,7 +279,7 @@ html[dir='rtl'] .cx-lvl-bat .nub { border-radius: 4px 0 0 4px; }
 .cx-card .brand > span { display: flex; flex-direction: column; gap: 3px; }
 .cx-badge { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(1.05); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2), 0 1px 0 rgba(255, 255, 255, .55), 0 -1px 0 rgba(0, 0, 0, .2); opacity: .9; }
 .k-grid .cx-badge { filter: grayscale(1) brightness(1.2); box-shadow: 0 0 0 1px rgba(247, 192, 50, .5), 0 1px 0 rgba(255, 255, 255, .15); }
-.k-circle .cx-badge { filter: sepia(.6) saturate(1.4); box-shadow: 0 0 0 1px rgba(201, 138, 18, .55); }
+.k-circle .cx-badge { filter: sepia(.6) saturate(1.4); box-shadow: 0 0 0 1px rgba(224, 168, 20, .55); }
 .cx-chiprow { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .cx-chiprow .chip { margin-top: 0 !important; background: linear-gradient(135deg, #F8E7B4 0%, #D9B054 35%, #F4D88A 55%, #B98C2E 100%) !important; }
 .cx-nfc { opacity: .6; }
@@ -407,7 +407,7 @@ section.cx .cx-lvl { display: none !important; } /* the ladder under the cards i
 .mc .k-circuit .cx-logo { display: block !important; position: absolute; top: auto !important; bottom: 18px; inset-inline-end: 24px; width: 34px !important; height: 34px !important; margin: 0 !important; border-radius: 50%; mix-blend-mode: normal !important; opacity: 1 !important; filter: sepia(1) saturate(2.2) hue-rotate(-6deg) brightness(.95) contrast(1.1) !important; box-shadow: 0 0 0 1px rgba(214,174,82,.6), 0 1px 2px rgba(0,0,0,.5); }
 .mc .k-circuit .no { margin-inline-end: 50px; }
 .mc .k-circuit .nm { background: linear-gradient(180deg, #F4F5F6 0%, #C3C7CC 55%, #9A9EA4 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.9)) drop-shadow(0 -1px 0 rgba(255,255,255,.12)) !important; letter-spacing: .12em; }
-.mc .k-circuit .top b { background: linear-gradient(180deg, #F6E3A6, #CFA64A 60%, #A07A22) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; font-size: 16px; letter-spacing: .22em; }
+.mc .k-circuit .top b { background: linear-gradient(180deg, #FFE7A0, #F7C032 55%, #E0A814) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; font-size: 16px; letter-spacing: .22em; }
 .mc .k-circuit .bot b { color: #E8D39A !important; }
 .mc .k-circuit .mc-meter i.on { box-shadow: none !important; }
 /* owner (18 Nov, "try again"): minimal like a real titanium card. Engraved name and emblem, no level bars, the circuit
@@ -677,9 +677,9 @@ html body .cx-card .cr-micro { font-size: 1.05cqw; }
    Spark is gold on graphite, Volt is yellow on graphite, Surge is amber on pearl. */
 .mc .k-grid svg.cx-trace path, .mc .k-circle svg.cx-trace path { stroke-width: 1.5; opacity: .9; }
 .mc .k-grid svg.cx-trace path { stroke: #C9A24A; filter: drop-shadow(0 0 2px rgba(247,192,50,.45)); }
-.mc .k-circle svg.cx-trace path { stroke: #C98A12; filter: drop-shadow(0 0 2px rgba(201,138,18,.35)); }
+.mc .k-circle svg.cx-trace path { stroke: #E0A814; filter: drop-shadow(0 0 2px rgba(224,168,20,.35)); }
 .mc .k-grid svg.cx-trace circle { fill: #F7C032; stroke: #8A6516; filter: drop-shadow(0 0 4px rgba(247,192,50,.8)); }
-.mc .k-circle svg.cx-trace circle { fill: #F7C032; stroke: #A06A08; filter: drop-shadow(0 0 3px rgba(201,138,18,.6)); }
+.mc .k-circle svg.cx-trace circle { fill: #F7C032; stroke: #A06A08; filter: drop-shadow(0 0 3px rgba(224,168,20,.6)); }
 .mc .k-grid svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #FFE7A3; }
 .mc .k-circle svg.cx-trace path:nth-child(odd) { stroke-dasharray: 18 220 !important; animation: mcCurrent 3.2s linear infinite !important; stroke: #F2B53A; }
 

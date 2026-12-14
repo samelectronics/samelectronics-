@@ -414,7 +414,7 @@ html[dir="rtl"] .ms2-track b { left: auto; right: calc(var(--p) * 100%); margin-
 .ms2-perks li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
 .ms2-perks li::before { content: '⚡'; font-size: 13px; }
 .ms2-seal { margin-top: 40px; display: flex; gap: 26px; align-items: center; max-width: 720px; }
-.ms2-wax { flex: none; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font: 800 26px Georgia, serif; color: #F7E3A8; background: radial-gradient(circle at 35% 30%, #E8B93A, #B07D12 70%); box-shadow: inset 0 -6px 12px rgba(0,0,0,.25), inset 0 4px 8px rgba(255,255,255,.3), 0 14px 26px -10px rgba(120,80,0,.55); transform: rotate(-12deg); animation: msWax 4s ease-in-out infinite; }
+.ms2-wax { flex: none; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font: 800 26px Georgia, serif; color: #26282B; background: radial-gradient(circle at 35% 30%, #FFDB6E, #F7C032 55%, #E0A814); box-shadow: inset 0 -6px 12px rgba(0,0,0,.25), inset 0 4px 8px rgba(255,255,255,.3), 0 14px 26px -10px rgba(120,80,0,.55); transform: rotate(-12deg); animation: msWax 4s ease-in-out infinite; }
 @keyframes msWax { 50% { transform: rotate(-6deg) scale(1.04); } }
 .ms2-seal b { font: 700 22px 'Space Grotesk', sans-serif; } .ms2-seal small { display: block; color: #5D6166; margin-top: 2px; }
 .ms2-seal ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }

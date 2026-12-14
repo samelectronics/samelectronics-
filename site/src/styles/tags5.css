@@ -30,17 +30,17 @@ html[data-theme="dark"] .tq { background: color-mix(in srgb, var(--qt) 22%, #232
    different, and make the tags a bit more unique". Qualities = solid chips in their own vivid colour with a notched
    corner and a small diamond; makers = a different shape: white with a coloured outline, coloured text and a glowing dot ── */
 /* owner (Nov): "plan the quality colours, don't assign random ones". One rule, one colour family per tier, best to budget:
-   ORIGINAL = gold (nothing else is gold) · OLED family = green (Soft emerald, Big deep green, Small lime) · MID replacements = blue
+   ORIGINAL = brand yellow (nothing else is yellow) · OLED family = green (Soft emerald, Big deep green, Small lime) · MID replacements = blue
    family (Incell blue, AAA indigo, AA sky) · BUDGET = orange family (Compatible orange, Standard burnt orange) · OTHER = slate.
    Red is never a quality: it is reserved for discounts and alerts. */
-.q-OR { --qc: #E8A200; --qd: #FFCB3D; --qi: #26282B; }
+.q-OR { --qc: #F7C032; --qd: #FFDB6E; --qi: #26282B; }
 .q-OL { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .q-OB { --qc: #0F7A3D; --qd: #34B36B; --qi: #fff; } .q-OS { --qc: #4D9A12; --qd: #8BD13A; --qi: #fff; }
 .q-IN { --qc: #2563EB; --qd: #60A5FA; --qi: #fff; } .q-AQ { --qc: #4F46E5; --qd: #8B85F5; --qi: #fff; } .q-AA { --qc: #0284C7; --qd: #38BDF8; --qi: #fff; }
 .q-CO { --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; } .q-ST { --qc: #B84A0A; --qd: #E0742B; --qi: #fff; } .q-OT { --qc: #475569; --qd: #64748B; --qi: #fff; }
 .tq, .pc-gr, .hi-gr { position: relative; gap: 5px; color: var(--qi) !important; background: linear-gradient(135deg, var(--qd), var(--qc) 60%) !important; border: 0 !important; border-radius: 5px !important; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); font-weight: 700 !important; letter-spacing: .01em !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 1px 0 rgba(0,0,0,.12); padding-inline-end: 10px !important; }
 .q-OR.tq, .pc-gr.g-OR, .hi-gr.g-OR { text-shadow: none; }
 .tq::before { content: ''; width: 6px; height: 6px; flex: none; background: currentColor; transform: rotate(45deg); opacity: .9; }
-.pc-gr.g-OR, .hi-gr.g-OR { --qc: #E8A200; --qd: #FFCB3D; --qi: #26282B; } .pc-gr.g-OL, .hi-gr.g-OL { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .pc-gr.g-OB, .hi-gr.g-OB { --qc: #0F7A3D; --qd: #34B36B; --qi: #fff; }
+.pc-gr.g-OR, .hi-gr.g-OR { --qc: #F7C032; --qd: #FFDB6E; --qi: #26282B; } .pc-gr.g-OL, .hi-gr.g-OL { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .pc-gr.g-OB, .hi-gr.g-OB { --qc: #0F7A3D; --qd: #34B36B; --qi: #fff; }
 .pc-gr.g-OS, .hi-gr.g-OS { --qc: #4D9A12; --qd: #8BD13A; --qi: #fff; } .pc-gr.g-IN, .hi-gr.g-IN { --qc: #2563EB; --qd: #60A5FA; --qi: #fff; } .pc-gr.g-AQ, .hi-gr.g-AQ { --qc: #4F46E5; --qd: #8B85F5; --qi: #fff; }
 .pc-gr.g-AA, .hi-gr.g-AA { --qc: #0284C7; --qd: #38BDF8; --qi: #fff; } .pc-gr.g-CO, .hi-gr.g-CO { --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; } .pc-gr.g-ST, .hi-gr.g-ST { --qc: #B84A0A; --qd: #E0742B; --qi: #fff; } .pc-gr.g-OT, .hi-gr.g-OT { --qc: #475569; --qd: #64748B; --qi: #fff; }
 html[data-theme="dark"] .tq { background: color-mix(in srgb, var(--qt) 22%, #232427); color: color-mix(in srgb, var(--qb) 85%, #fff); border-color: color-mix(in srgb, var(--qt) 45%, transparent); }
@@ -57,19 +57,19 @@ html[data-theme="dark"] .tq { background: color-mix(in srgb, var(--qt) 22%, #232
    different, and make the tags a bit more unique". Qualities = solid chips in their own vivid colour with a notched
    corner and a small diamond; makers = a different shape: white with a coloured outline, coloured text and a glowing dot ── */
 /* owner (Nov): "plan the quality colours, don't assign random ones". One rule, one colour family per tier, best to budget:
-   ORIGINAL = gold (nothing else is gold) · OLED family = green (Soft emerald, Big deep green, Small lime) · MID replacements = blue
+   ORIGINAL = brand yellow (nothing else is yellow) · OLED family = green (Soft emerald, Big deep green, Small lime) · MID replacements = blue
    family (Incell blue, AAA indigo, AA sky) · BUDGET = orange family (Compatible orange, Standard burnt orange) · OTHER = slate.
    Red is never a quality: it is reserved for discounts and alerts. */
-.q-OR { --qc: #E8A200; --qd: #FFCB3D; --qi: #26282B; }
+.q-OR { --qc: #F7C032; --qd: #FFDB6E; --qi: #26282B; }
 .q-OL { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .q-OB { --qc: #0F7A3D; --qd: #34B36B; --qi: #fff; } .q-OS { --qc: #4D9A12; --qd: #8BD13A; --qi: #fff; }
 .q-IN { --qc: #2563EB; --qd: #60A5FA; --qi: #fff; } .q-AQ { --qc: #4F46E5; --qd: #8B85F5; --qi: #fff; } .q-AA { --qc: #0284C7; --qd: #38BDF8; --qi: #fff; }
 .q-CO { --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; } .q-ST { --qc: #B84A0A; --qd: #E0742B; --qi: #fff; } .q-OT { --qc: #475569; --qd: #64748B; --qi: #fff; }
 .tq, .pc-gr, .hi-gr { position: relative; gap: 5px; color: var(--qi) !important; background: linear-gradient(135deg, var(--qd), var(--qc) 60%) !important; border: 0 !important; border-radius: 5px !important; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); font-weight: 700 !important; letter-spacing: .01em !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 1px 0 rgba(0,0,0,.12); padding-inline-end: 10px !important; }
 .q-OR.tq, .pc-gr.g-OR, .hi-gr.g-OR { text-shadow: none; }
 .tq::before { content: ''; width: 6px; height: 6px; flex: none; background: currentColor; transform: rotate(45deg); opacity: .9; }
-.pc-gr.g-OR, .hi-gr.g-OR { --qc: #E8A200; --qd: #FFCB3D; --qi: #26282B; } .pc-gr.g-OL, .hi-gr.g-OL { --qc: #D6336C; --qd: #F06595; --qi: #fff; } .pc-gr.g-OB, .hi-gr.g-OB { --qc: #7C3AED; --qd: #A78BFA; --qi: #fff; }
+.pc-gr.g-OR, .hi-gr.g-OR { --qc: #F7C032; --qd: #FFDB6E; --qi: #26282B; } .pc-gr.g-OL, .hi-gr.g-OL { --qc: #D6336C; --qd: #F06595; --qi: #fff; } .pc-gr.g-OB, .hi-gr.g-OB { --qc: #7C3AED; --qd: #A78BFA; --qi: #fff; }
 .pc-gr.g-OS, .hi-gr.g-OS { --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; } .pc-gr.g-IN, .hi-gr.g-IN { --qc: #2563EB; --qd: #60A5FA; --qi: #fff; } .pc-gr.g-AQ, .hi-gr.g-AQ { --qc: #0D9488; --qd: #2DD4BF; --qi: #fff; }
-.pc-gr.g-AA, .hi-gr.g-AA { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .pc-gr.g-CO, .hi-gr.g-CO { --qc: #E11D48; --qd: #FB7185; --qi: #fff; } .pc-gr.g-ST, .hi-gr.g-ST { --qc: #A16207; --qd: #CA8A04; --qi: #fff; } .pc-gr.g-OT, .hi-gr.g-OT { --qc: #475569; --qd: #64748B; --qi: #fff; }
+.pc-gr.g-AA, .hi-gr.g-AA { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .pc-gr.g-CO, .hi-gr.g-CO { --qc: #E11D48; --qd: #FB7185; --qi: #fff; } .pc-gr.g-ST, .hi-gr.g-ST { --qc: #B84A0A; --qd: #E0742B; --qi: #fff; } .pc-gr.g-OT, .hi-gr.g-OT { --qc: #475569; --qd: #64748B; --qi: #fff; }
 html[data-theme="dark"] .tq { background: linear-gradient(135deg, var(--qd), var(--qc) 60%) !important; color: var(--qi) !important; }
 /* makers live in their own cool-berry family (teal, cyan, purple, magenta, plum, rose, wine): no hue is shared with a quality, and red stays for discounts */
 /* A64: every maker gets its own hue family (teal, blue, orange, purple, olive, crimson, brown, slate) so no two read alike */

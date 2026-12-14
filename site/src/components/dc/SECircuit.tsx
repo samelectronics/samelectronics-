@@ -197,7 +197,7 @@ export default function SECircuit() {
           over and read what your level gets you on the back. */}
       <div className="mx-grid">
         <div className="mx-l">
-          <span className="cx-eb">SAM CIRCUIT · MEMBERSHIP</span>
+          <span className="cx-eb">SAM CHARGE · MEMBERSHIP</span>
           <h2 className="cx-h"><span>Choose your card.</span> <span>Make it yours.</span></h2>
           <p className="cx-p">One for customers, one for suppliers, and one we give to our most loyal customers. Each is earned its own way.</p>
 

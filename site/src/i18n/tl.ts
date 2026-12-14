@@ -4242,5 +4242,6 @@ const DICT: Record<string, string> = {
   "Store phone": "Telepono ng tindahan",
   "Scan to call the store from your phone": "I-scan para tawagan ang tindahan mula sa phone mo",
   "Send the e-mail": "Ipadala ang e-mail",
+  "SAM CHARGE · MEMBERSHIP": "SAM CHARGE · MEMBERSHIP",
 };
 export default DICT;
