@@ -26,7 +26,7 @@ class Component extends DCLogic {
   // reach it". The one-time entrance (circuits, ring, spotlights, logo, words, buttons) plays 1.7x faster, so it lands
   // as the section arrives; the endless loops (dust, light sweeps) keep their own pace
   componentDidUpdate(_, prev) {
-    if (!this.state.on || prev.on || this.capture) return;
+    if (!prev || !this.state.on || prev.on || this.capture) return; // a wrapper may call this without the previous state
     const R = this.secRef.current; if (!R || !R.getAnimations) return;
     const fast = () => R.getAnimations({ subtree: true }).forEach((a) => { const t = a.effect && a.effect.getTiming ? a.effect.getTiming() : null; if (t && t.iterations !== Infinity && a.playbackRate === 1) a.playbackRate = 1.7; });
     requestAnimationFrame(() => { fast(); requestAnimationFrame(fast); });

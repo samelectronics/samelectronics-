@@ -469,7 +469,7 @@ html body .sp-sec.y { background: radial-gradient(60% 50% at 50% 0, rgba(255, 25
    scrolling up (or the small tab) brings it back. The header is fixed, so the page never moves. */
 .se-r2, .se-r2-tab { display: none; }
 @media (max-width: 760px) {
-  html body header { background: #26282B !important; border-bottom: 0 !important; padding-top: env(safe-area-inset-top, 0px) !important; box-shadow: 0 8px 18px -12px rgba(0,0,0,.6); backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html body header:not(:is(section, article, aside, dialog, [role="dialog"]) header) { background: #26282B !important; border-bottom: 0 !important; padding-top: env(safe-area-inset-top, 0px) !important; box-shadow: 0 8px 18px -12px rgba(0,0,0,.6); backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   html body header .se-nav-row { height: 56px !important; padding: 0 10px 0 14px !important; gap: 8px !important; }
   html body header .se-nav-row > a:first-child { gap: 9px !important; flex: 1 1 auto !important; min-width: 0 !important; }
   html body header .se-nav-row > a:first-child > :first-child { width: 38px !important; height: 38px !important; flex: none; }
@@ -596,7 +596,7 @@ html body .sh-skip { top: calc(env(safe-area-inset-top, 0px) + 74px); bottom: au
   html body header .se-r2 a { flex: 0 0 auto; padding: 0 22px !important; font-size: 15px !important; }
   html body header .se-r2.t1 a, html body header .se-r2.t2 a { padding: 0 14px !important; }
   html body header nav[data-tour="nav"] { margin-inline: auto; }
-  html body header { background: #26282B !important; }
+  html body header:not(:is(section, article, aside, dialog, [role="dialog"]) header) { background: #26282B !important; }
   [id] { scroll-margin-top: 100px; }
 }
 html.se-r2-off body header .se-r2 { height: 0 !important; border-top-color: transparent !important; }
@@ -612,7 +612,7 @@ html.se-r2-off body header .se-r2 { height: 0 !important; border-top-color: tran
 }
 @media (max-width: 1239px) { html body header .se-r2.t3 a { padding: 0 5px !important; font-size: 10.5px !important; } }
 /* the graphite header no longer picks up the yellow behind it (it read olive-brown over the brand yellow) */
-html body header { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
+html body header:not(:is(section, article, aside, dialog, [role="dialog"]) header) { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
 /* iPad: the scaled Hero stage starts below the taller header (the shift is measured in Hero.tsx), so the text and the ad never sit under it */
 @media (min-width: 761px) and (max-width: 1239px) {
   html body #top { padding-top: var(--hd-shift, 0px); box-sizing: content-box !important; }
