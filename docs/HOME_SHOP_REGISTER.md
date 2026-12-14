@@ -121,7 +121,7 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 |---|---|---|---|
 | H.2.1a (B16) | "vacuum… drum… repeating" CC9; "waves hitting the beach… bell… whale" UC9; "NO DISTANT SUSPENSE BACKGROUND MUSIC ANYMORE?" UC9 red | Dramatic entry cue once; distant suspense music after the phone opens; no repeating hits | **Done (code review only — needs your ear)**: entry cue once (unchanged); bed rewritten: noise wash (the "waves"), metallic ring (the "bell") and sub swell (the "whale") removed; quiet distant minor pad Dm–B♭–Gm–A, low root, muted far pulse |
 | H.2.1b | "why does it stop when u leave website" UC9 | (praised as great) keep stop-on-leave | OK |
-| H.2.2a (B17) | "title weird in other languages… not centred… y cut" CC9 | All 24 languages centred, no descender clip | Partly — obs 1440: ar, hi, ur, am centred, no clipped descenders; rest in final 24-language sweep |
+| H.2.2a (B17) | "title weird in other languages… not centred… y cut" CC9 | All 24 languages centred, no descender clip | **Done** (final sweep 14 Dec: all 24 languages on phone 390 and laptop 1440, hero titles centred, no clipped descenders, no text past the screen edge, no page errors) |
 | H.2.3a (B18) | "screenshot… final call already… should freeze" CC10 | Pause on blur/screenshot | OK (B18) |
 | H.2.4a (B19) | "start with the first highlight… not blank" CC10 | Step 01 filled immediately | OK (obs: Screen panel filled) |
 | H.2.4b | "any improvements… creativity?" CC10 | Proposal | Owner question |
@@ -315,3 +315,9 @@ Baseline observation run: production build of `d26d6d2`, Chromium, 1440×900, re
 | P.5 | Offscreen rAF loops (Team, WhatWeOffer, Story, iPad, ShopReel) | Open |
 | P.6 | Teardown/Showcase wheel interception | Fix (obs: multi-section jumps) |
 | P.7 | catalog.apply() fuzzy + 10× facets; remote `select('*').limit(20000)` | Open |
+
+### Final Home sweep (14 Dec)
+- Devices: phone 390, tablet 820, laptop 1440, real wheel scroll top to bottom: every section draws; fixed the Our Story heading painted as a black box on phone/tablet (nav-bar rule hit every `<header>`), a Finale update error, and the slow-connection notice that stayed until closed.
+- Languages: 24 × phone + laptop, hero + full scroll: no overflow, no errors (two one-off timing errors in de/yo did not repeat).
+- Still needs a real device: H.2.10a teardown rise jitter, H.13.1b lanyard swing (headless runs ~20 fps).
+
