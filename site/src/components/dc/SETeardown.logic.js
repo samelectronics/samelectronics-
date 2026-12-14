@@ -199,6 +199,8 @@ class Component extends DCLogic {
     window.seOp = (t) => { cancelAnimationFrame(this.oraf); const oT = Math.max(0, Math.min(3.4, t)); this.td.oT = oT >= 3.4 ? null : oT; this.td.lt = this.lightAt(oT); this.setState({ oT, cT: oT >= 3.0 ? Math.min(1, (oT - 3.0) / 0.35) : 0 }); const r = this.td.renderNow; if (r) for (let k = 0; k < 6; k++) r(); };
     this.td.op = 1; this.opScroll = () => { if (this._opR || !this.tdNear) return; this._opR = requestAnimationFrame(() => { this._opR = 0; this.opCheck(); }); }; window.addEventListener('scroll', this.opScroll, { passive: true }); this.opPoll = setInterval(() => { if (this.tdNear) this.opCheck(); }, 200); setTimeout(() => this.opCheck(), 120);
     window.seStep = (i) => { this.manual = true; this.goTo(i); };
+    // owner (15 Dec): the laptop step button walks the teardown one layer per press, exactly like one wheel gesture
+    window.seTdNext = () => { if (this.mode !== 'film' || !this.inside()) return false; if (this.busy()) return true; this.gesture(1); return true; };
     // capture: jump to an exact frame without animation (step i, finale text clock ft)
     window.__td = this.td; window.__tdc = this;
     window.seToss = (el) => { this.capToss = true; this.tossOn = true; cancelAnimationFrame(this.graf); this.td.tossAt = el; this.setState({ gT: Math.max(0, Math.min(1.1, el - 2.25)) }); const r = this.td.renderNow; if (r) for (let k = 0; k < 6; k++) r(); };

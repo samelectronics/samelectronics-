@@ -272,3 +272,93 @@ html[dir="rtl"] body #circuit.mx .mx-cta::after { animation-name: mxSweepR; }
   html body #top a.se-wa-pulse, html body #top a.se-wa-pulse ~ :is(a, button) { gap: 8px !important; padding: 0 10px !important; font-size: 14px !important; line-height: 1.15; }
   html body #top a.se-wa-pulse > :last-child:is(svg, i, span:empty), html body #top a.se-wa-pulse ~ :is(a, button) > :last-child:is(svg, i, span:empty) { display: none !important; }
 }
+
+/* ── Refinement (owner, 15 Dec: "slightly cheap… a cartoonish touch… less cartoonish"): calmer, product-grade finish.
+   No glossy stickers, no white rings, no glowing underlines. Logos sit as the real apps do: a white symbol on the
+   brand colour in headers and buttons; colour tiles only in the small tabs. E-mail providers float without plates. ── */
+.blg::after { display: none !important; }                                   /* no glossy sticker highlight */
+.blg { border-radius: 24% !important; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); }
+.blg-stack img { background: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; filter: drop-shadow(0 1px 1.5px rgba(20,22,26,.28)); }
+.blg-stack img + img { margin-inline-start: -5px !important; }
+/* header: the logo is a white symbol straight on the brand band (no raised white tile) */
+html body .cx2.lit .cx2-mark { flex: none !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+html body .cx2.lit .cx2-mark .blg { --s: 34px; background: none !important; box-shadow: none !important; }
+html body .cx2.lit .cx2-mark .blg::before { width: 100% !important; height: 100% !important; background: currentColor !important; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
+html body .cx2.lit .cx2-mark { color: #fff; }
+html body .cx2.lit.call .cx2-mark, html body .cx2.lit.web .cx2-mark, html body .cx2.lit.lp2.k-review .cx2-mark { color: #26282B; }
+html body .cx2.lit .cx2-mark .blg-stack img { width: 26px !important; height: 26px !important; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+html body .cx2.lit .cx2-mark .blg-stack { padding: 6px 8px; border-radius: 12px; background: rgba(255,255,255,.95); }
+/* primary button: white symbol, no tile, no ring */
+html body .cx2.lit .cx2-b.go .blg { --s: 20px; background: none !important; box-shadow: none !important; }
+html body .cx2.lit .cx2-b.go .blg::before { width: 100% !important; height: 100% !important; background: currentColor !important; }
+html body .cx2.lit .cx2-b.go .blg-stack img { width: 20px !important; height: 20px !important; }
+html body .cx2.lit .cx2-b.go { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 18px -12px rgba(0,0,0,.5) !important; }
+html body .cx2.lit .cx2-b.go::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent) !important; }
+/* tabs: flat and quiet; active = white chip + hairline, a thin yellow rule without glow */
+html body .cx2.lit .ct-swb { box-shadow: none !important; }
+html body .cx2.lit .ct-swb.on, html body .cx2.lit .ct-swb[aria-selected="true"] { background: #fff !important; box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 1px 2px rgba(20,22,26,.08) !important; }
+html body .cx2.lit .ct-swb::after { box-shadow: none !important; height: 2px !important; }
+/* header band: softer depth, no heavy drop shadow */
+html body .cx2.lit .cx2-heading { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 16px -12px rgba(0,0,0,.45) !important; }
+/* wells and secondary buttons: hairline + soft shadow only */
+html body .cx2.lit :is(.cx2-destination, .cx2-note, .cx2-qr, .cx2-sys) { box-shadow: inset 0 0 0 1px rgba(38,40,43,.07) !important; background: #F7F8F9 !important; }
+html body .cx2.lit .cx2-b:not(.go) { background: #fff !important; box-shadow: 0 0 0 1px rgba(38,40,43,.12), 0 1px 2px rgba(20,22,26,.06) !important; }
+/* WeChat scan card: thin green frame instead of a thick sticker border */
+html body .cx2.lit.wc .cx2-qrw { padding: 3px !important; box-shadow: 0 6px 16px -10px rgba(7,120,60,.6) !important; }
+html body .cx2.lit .cx2-qrw .qr-c { box-shadow: 0 0 0 2px #fff !important; }
+html body .cx2.lit .cx2-qrw .qr-c::after { display: none !important; }
+/* Google: Maps and Reviews headers blend Google's own colours, deep enough for white type (like Instagram's gradient) */
+html body .cx2.lit.lp2.k-map, html body .cx2.lit.lp2.k-review { --hb: linear-gradient(112deg, #1A73E8 0%, #1A73E8 30%, #188038 58%, #E8A100 80%, #D93025 100%); }
+html body .cx2.lit.lp2.k-review .cx2-heading, html body .cx2.lit.lp2.k-map .cx2-heading { background: var(--hb) !important; color: #fff !important; }
+html body .cx2.lit.lp2.k-review .cx2-heading *, html body .cx2.lit.lp2.k-map .cx2-heading * { color: #fff !important; }
+html body .cx2.lit.lp2.k-review .cx2-mark { color: #fff !important; }
+html body .cx2.lit.lp2.k-review .cx2-heading::after { display: none !important; }
+/* the map is the real Google map: no drawn placeholder; a soft loading tint until it arrives */
+html body .cx2.lp2.k-map .lp2-street { display: none !important; }
+html body .cx2.lp2.k-map .lp2-view { background: linear-gradient(110deg, #EEF1F4 30%, #F7F8FA 50%, #EEF1F4 70%) 0 0 / 300% 100% !important; animation: lpLoad 1.4s linear infinite; -webkit-mask-image: none !important; mask-image: none !important; }
+@keyframes lpLoad { to { background-position: -300% 0; } }
+html body .cx2.lit .cx2-mark.lp2-mark:has(> img) { display: grid; place-items: center; width: 42px !important; height: 42px !important; border-radius: 50% !important; background: #fff !important; box-shadow: 0 4px 12px -6px rgba(0,0,0,.45) !important; }
+html body .cx2.lit .cx2-mark.lp2-mark > img { width: 24px; height: 24px; object-fit: contain; }
+html body .cx2.lit.lp2.k-map, html body .cx2.lit.lp2.k-review { --hb: #1A73E8; --gmesh: radial-gradient(70% 160% at 100% -10%, rgba(234,67,53,.92), rgba(234,67,53,0) 60%), radial-gradient(55% 150% at 80% 120%, rgba(251,188,5,.9), rgba(251,188,5,0) 60%), radial-gradient(45% 140% at 55% 130%, rgba(52,168,83,.75), rgba(52,168,83,0) 62%), linear-gradient(110deg, #1557C0, #1A73E8 40%, #4285F4); }
+html body .cx2.lit.lp2.k-review .cx2-heading, html body .cx2.lit.lp2.k-map .cx2-heading { background: var(--gmesh) !important; }
+html body .cx2.lit.lp2.k-review .cx2-heading::before { display: none !important; }
+html body .cx2.lit.lp2.k-map .cx2-b.go { background: linear-gradient(180deg, #2B7FF0, #1A73E8) !important; }
+
+/* ── Phone / tablet bar (owner 15 Dec: "logo is like cut… you can do better"; N4 "logo too big, leave a small gap") ──
+   the whole round logo, banner included, never cropped; a slimmer bar with a small top gap; quieter link row */
+html body header .lm2-face { background: #fff !important; }
+html body header .lm2-face img { transform: scale(.94) !important; object-fit: contain !important; width: 100% !important; height: 100% !important; }
+@media (max-width: 1024px) {
+  html body header .se-nav-row { padding-top: 4px !important; }
+  html body header .lm2, html body header .lm2-face { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+  html body header .se-r2 a { font-size: 14px !important; letter-spacing: .01em; }
+}
+/* System Map (phone menu): the language button is a proper pill (globe + code), never squeezed into a 40px square */
+html body .se-lm.up .se-lm-btn, html body .smd-quick .se-lm-btn { width: auto !important; min-width: 64px; padding: 0 12px !important; gap: 6px; border-radius: 12px !important; }
+/* Samsoom launcher on phones (owner: "I don't want Samsoom taking 1/4 of the screen"): 46px circle, 14px from the
+   edges, and the talking pill never wider than 190px, so it never covers the page's content */
+@media (max-width: 600px) {
+  html body div:has(> button[data-tour="samsoom"]) { zoom: .82; inset-inline-end: 14px !important; bottom: 14px !important; }
+  html body button[data-tour="samsoom"] { max-width: 232px; }
+}
+
+/* ── Step scroll (laptop/desktop): glass pill bottom-centre, chevrons light downward, ▶ plays the page as a tour ── */
+.ssx { position: fixed; left: 50%; bottom: 22px; z-index: 9000; display: none; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; transform: translateX(-50%);
+  background: rgba(38,40,43,.72); backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(255,255,255,.08), 0 14px 30px -14px rgba(0,0,0,.7);
+  transition: opacity .35s, transform .35s; }
+@media (min-width: 1025px) and (hover: hover) { .ssx { display: flex; } }
+.ssx.end { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
+.ssx button { border: 0; cursor: pointer; color: #fff; font: inherit; background: none; }
+.ssx-next { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; transition: background .2s; }
+.ssx-next:hover { background: rgba(255,255,255,.08); }
+.ssx-t { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; max-width: 190px; }
+.ssx-t small { font: 700 9.5px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #F7C032; }
+.ssx-t b { font: 600 13px Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.ssx-chev { display: grid; gap: 0; width: 14px; }
+.ssx-chev i { display: block; width: 8px; height: 8px; margin: -3px auto 0; border-right: 2px solid #F7C032; border-bottom: 2px solid #F7C032; transform: rotate(45deg); opacity: .25; animation: ssxChev 1.6s ease-in-out infinite; }
+.ssx-chev i:nth-child(2) { animation-delay: .18s; } .ssx-chev i:nth-child(3) { animation-delay: .36s; }
+@keyframes ssxChev { 30% { opacity: 1; filter: drop-shadow(0 0 3px rgba(247,192,50,.9)); } 60% { opacity: .25; } }
+.ssx-play { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #26282B !important; background: linear-gradient(180deg, #FFD95E, #F7C032) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); transition: transform .15s; }
+.ssx-play:hover { transform: scale(1.06); } .ssx-play:active { transform: scale(.94); }
+.ssx.on .ssx-play { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 3px rgba(247,192,50,.25), 0 0 16px rgba(247,192,50,.55); }
+@media (prefers-reduced-motion: reduce) { .ssx-chev i { animation: none; opacity: .8; } }

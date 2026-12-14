@@ -4586,5 +4586,9 @@ const DICT: Record<string, string> = {
   "likes": "отметок «Нравится»",
   "Double-tap to like": "Нажмите дважды, чтобы отметить",
   "Tap a post · double-tap to like · swipe to switch": "Нажмите на пост · дважды — лайк · листайте для смены",
+  "Next section": "Следующий раздел",
+  "Play the tour": "Запустить обзор",
+  "Stop the tour": "Остановить обзор",
+  "Scroll through the page": "Пролистать страницу",
 };
 export default DICT;

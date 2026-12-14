@@ -4246,5 +4246,9 @@ const DICT: Record<string, string> = {
   "likes": "likes",
   "Double-tap to like": "I-double tap para i-like",
   "Tap a post · double-tap to like · swipe to switch": "I-tap ang post · double tap para i-like · i-swipe para lumipat",
+  "Next section": "Susunod na seksyon",
+  "Play the tour": "I-play ang tour",
+  "Stop the tour": "Ihinto ang tour",
+  "Scroll through the page": "Mag-scroll sa pahina",
 };
 export default DICT;

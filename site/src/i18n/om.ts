@@ -4268,5 +4268,9 @@ const DICT: Record<string, string> = {
   "likes": "jaalala",
   "Double-tap to like": "Jaallachuuf al lama tuqi",
   "Tap a post · double-tap to like · swipe to switch": "Maxxansa tuqi · jaallachuuf al lama · jijjiiruuf harkisi",
+  "Next section": "Kutaa itti aanu",
+  "Play the tour": "Daawwannaa taphachiisi",
+  "Stop the tour": "Daawwannaa dhaabi",
+  "Scroll through the page": "Fuula keessa darbi",
 };
 export default DICT;

@@ -4270,5 +4270,9 @@ const DICT: Record<string, string> = {
   "likes": "ലൈക്കുകൾ",
   "Double-tap to like": "ലൈക്ക് ചെയ്യാൻ രണ്ടുതവണ ടാപ്പ് ചെയ്യുക",
   "Tap a post · double-tap to like · swipe to switch": "പോസ്റ്റ് ടാപ്പ് ചെയ്യുക · ലൈക്കിന് രണ്ടുതവണ · മാറാൻ സ്വൈപ്പ്",
+  "Next section": "അടുത്ത ഭാഗം",
+  "Play the tour": "ടൂർ പ്ലേ ചെയ്യുക",
+  "Stop the tour": "ടൂർ നിർത്തുക",
+  "Scroll through the page": "പേജ് സ്ക്രോൾ ചെയ്യുക",
 };
 export default DICT;

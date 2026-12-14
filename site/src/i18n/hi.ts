@@ -4587,5 +4587,9 @@ const DICT: Record<string, string> = {
   "likes": "लाइक",
   "Double-tap to like": "लाइक करने के लिए दो बार टैप करें",
   "Tap a post · double-tap to like · swipe to switch": "पोस्ट टैप करें · लाइक के लिए दो बार · बदलने के लिए स्वाइप",
+  "Next section": "अगला भाग",
+  "Play the tour": "टूर चलाएँ",
+  "Stop the tour": "टूर रोकें",
+  "Scroll through the page": "पेज पर आगे बढ़ें",
 };
 export default DICT;

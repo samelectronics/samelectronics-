@@ -4270,5 +4270,9 @@ const DICT: Record<string, string> = {
   "likes": "መውደዶች",
   "Double-tap to like": "ለመውደድ ሁለቴ ይንኩ",
   "Tap a post · double-tap to like · swipe to switch": "ልጥፍ ይንኩ · ለመውደድ ሁለቴ · ለመቀየር ያንሸራትቱ",
+  "Next section": "ቀጣዩ ክፍል",
+  "Play the tour": "ጉብኝቱን አጫውት",
+  "Stop the tour": "ጉብኝቱን አቁም",
+  "Scroll through the page": "ገጹን ይሸብልሉ",
 };
 export default DICT;

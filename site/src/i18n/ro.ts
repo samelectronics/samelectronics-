@@ -4267,5 +4267,9 @@ const DICT: Record<string, string> = {
   "likes": "aprecieri",
   "Double-tap to like": "Atinge de două ori pentru apreciere",
   "Tap a post · double-tap to like · swipe to switch": "Atinge o postare · dublu pentru apreciere · glisează pentru schimbare",
+  "Next section": "Secțiunea următoare",
+  "Play the tour": "Pornește turul",
+  "Stop the tour": "Oprește turul",
+  "Scroll through the page": "Derulează pagina",
 };
 export default DICT;

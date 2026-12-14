@@ -4268,5 +4268,9 @@ const DICT: Record<string, string> = {
   "likes": "walioipenda",
   "Double-tap to like": "Gusa mara mbili kupenda",
   "Tap a post · double-tap to like · swipe to switch": "Gusa chapisho · mara mbili kupenda · telezesha kubadili",
+  "Next section": "Sehemu inayofuata",
+  "Play the tour": "Cheza ziara",
+  "Stop the tour": "Simamisha ziara",
+  "Scroll through the page": "Pitia ukurasa",
 };
 export default DICT;

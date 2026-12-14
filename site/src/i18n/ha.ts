@@ -4268,5 +4268,9 @@ const DICT: Record<string, string> = {
   "likes": "so",
   "Double-tap to like": "Taɓa sau biyu don so",
   "Tap a post · double-tap to like · swipe to switch": "Taɓa saƙo · sau biyu don so · goge don sauyawa",
+  "Next section": "Sashe na gaba",
+  "Play the tour": "Kunna rangadin",
+  "Stop the tour": "Dakatar da rangadin",
+  "Scroll through the page": "Gungura shafin",
 };
 export default DICT;

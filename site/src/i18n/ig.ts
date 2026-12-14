@@ -4267,5 +4267,9 @@ const DICT: Record<string, string> = {
   "likes": "mmasị",
   "Double-tap to like": "Pịa ugboro abụọ ka ịmasị",
   "Tap a post · double-tap to like · swipe to switch": "Pịa post · ugboro abụọ ka ịmasị · swipe ịgbanwe",
+  "Next section": "Ngalaba ọzọ",
+  "Play the tour": "Kpọọ njem",
+  "Stop the tour": "Kwụsị njem",
+  "Scroll through the page": "Pịgharịa ibe",
 };
 export default DICT;

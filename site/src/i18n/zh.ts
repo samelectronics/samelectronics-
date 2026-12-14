@@ -4270,5 +4270,9 @@ const DICT: Record<string, string> = {
   "likes": "次赞",
   "Double-tap to like": "双击点赞",
   "Tap a post · double-tap to like · swipe to switch": "点帖子 · 双击点赞 · 滑动切换",
+  "Next section": "下一部分",
+  "Play the tour": "播放导览",
+  "Stop the tour": "停止导览",
+  "Scroll through the page": "浏览页面",
 };
 export default DICT;
