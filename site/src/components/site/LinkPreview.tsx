@@ -9,6 +9,7 @@ import { play } from '@/lib/sound';
 import { T as t } from '@/components/site/ui';
 import { site } from '@/content/facts';
 import { REVIEWS, RATING, COUNT } from '@/content/reviews';
+import BrandLogo from '@/components/site/BrandLogo';
 
 type Kind = 'map' | 'tel' | 'mail' | 'social' | 'web' | 'review';
 type P = { kind: Kind; href: string; label: string; net?: string };
@@ -47,7 +48,9 @@ export default function LinkPreview() {
   const [p, setP] = useState<P | null>(null), [copied, setCopied] = useState(false);
   useEffect(() => {
     if (location.pathname.startsWith('/staff')) return;
-    const show = (x: P) => { setCopied(false); setP(x); play('open'); };
+    const digits = (v: string) => v.replace(/\D/g, '').slice(-7);
+    // final round: the store phone and the store e-mail open the contact sheet's own Call / E-mail tabs (one build, owner CC p.18)
+    const show = (x: P) => { if (x.kind === 'tel' && digits(x.label) === digits(site.contact.storeTel)) { window.dispatchEvent(new CustomEvent('se:call')); return; } if (x.kind === 'mail' && x.label.toLowerCase() === String(site.contact.email).toLowerCase()) { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'mail' } })); return; } setCopied(false); setP(x); play('open'); };
     const click = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
@@ -88,14 +91,14 @@ export default function LinkPreview() {
   const known = ['Instagram', 'TikTok', 'Facebook'].includes(p.net || '');
   return (
     <div className="wc-veil ct-veil lp2-veil" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div className={'cx2 lp2 k-' + p.kind + (p.net ? ' n-' + p.net.toLowerCase() : '')} role="dialog" aria-modal="true" aria-label={head}>
+      <div className={'cx2 lit lp2 k-' + p.kind + (p.net ? ' n-' + p.net.toLowerCase() : '')} role="dialog" aria-modal="true" aria-label={head}>
         <div className="cx2-top">
-          {group ? <span className="ct-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? null : <img className="lp2-ti" src={tabLogo(x)} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : <span />}
+          {group ? <span className="ct-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? <BrandLogo k="call" /> : x.kind === 'social' ? <BrandLogo k={(x.net || '').toLowerCase()} /> : <img className="lp2-ti" src={tabLogo(x)} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : <span />}
           <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={close}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main lp2-main">
           <div className="cx2-heading">
-            <span className="cx2-mark lp2-mark" aria-hidden="true">{logo ? <img src={logo} alt="" /> : p.kind === 'tel' ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg> : <i className={'ct-ic ' + (p.kind === 'mail' ? 'mail' : 'web')} />}</span>
+            <span className="cx2-mark lp2-mark" aria-hidden="true">{p.kind === 'social' && known ? <BrandLogo k={(p.net || '').toLowerCase()} /> : logo ? <img src={logo} alt="" /> : p.kind === 'tel' ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg> : <i className={'ct-ic ' + (p.kind === 'mail' ? 'mail' : 'web')} />}</span>
             <h2 className="cx2-h" dir="auto">{head}</h2>
           </div>
           <div className="cx2-destination">

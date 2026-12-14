@@ -4263,5 +4263,9 @@ const DICT: Record<string, string> = {
   "Tap a card behind to bring it forward": "ከኋላ ያለውን ካርድ ወደፊት ለማምጣት ይንኩ",
   "Authorised signature": "የተፈቀደ ፊርማ",
   "Write with": "በዚህ ይጻፉ",
+  "Call the store": "ወደ መደብሩ ይደውሉ",
+  "Store phone": "የመደብሩ ስልክ",
+  "Scan to call the store from your phone": "ከስልክዎ ወደ መደብሩ ለመደወል ይቃኙ",
+  "Send the e-mail": "ኢሜይሉን ይላኩ",
 };
 export default DICT;

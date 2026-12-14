@@ -4238,5 +4238,9 @@ const DICT: Record<string, string> = {
   "Tap a card behind to bring it forward": "I-tap ang card sa likod para iharap",
   "Authorised signature": "Awtorisadong lagda",
   "Write with": "Sumulat gamit ang",
+  "Call the store": "Tawagan ang tindahan",
+  "Store phone": "Telepono ng tindahan",
+  "Scan to call the store from your phone": "I-scan para tawagan ang tindahan mula sa phone mo",
+  "Send the e-mail": "Ipadala ang e-mail",
 };
 export default DICT;

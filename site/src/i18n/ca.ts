@@ -4261,5 +4261,9 @@ const DICT: Record<string, string> = {
   "Tap a card behind to bring it forward": "Toca una targeta de darrere per portar-la",
   "Authorised signature": "Signatura autoritzada",
   "Write with": "Escriu amb",
+  "Call the store": "Truca a la botiga",
+  "Store phone": "Telèfon de la botiga",
+  "Scan to call the store from your phone": "Escaneja per trucar a la botiga des del mòbil",
+  "Send the e-mail": "Envia el correu",
 };
 export default DICT;

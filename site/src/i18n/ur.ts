@@ -4580,5 +4580,9 @@ const DICT: Record<string, string> = {
   "Tap a card behind to bring it forward": "پیچھے والا کارڈ آگے لانے کے لیے ٹیپ کریں",
   "Authorised signature": "مجاز دستخط",
   "Write with": "اس سے لکھیں",
+  "Call the store": "اسٹور کو کال کریں",
+  "Store phone": "اسٹور فون",
+  "Scan to call the store from your phone": "اپنے فون سے اسٹور کو کال کرنے کے لیے اسکین کریں",
+  "Send the e-mail": "ای میل بھیجیں",
 };
 export default DICT;

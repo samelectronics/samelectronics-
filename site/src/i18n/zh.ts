@@ -4263,5 +4263,9 @@ const DICT: Record<string, string> = {
   "Tap a card behind to bring it forward": "点按后面的卡把它移到前面",
   "Authorised signature": "授权签名",
   "Write with": "使用以下方式撰写",
+  "Call the store": "致电门店",
+  "Store phone": "门店电话",
+  "Scan to call the store from your phone": "扫码用手机致电门店",
+  "Send the e-mail": "发送邮件",
 };
 export default DICT;

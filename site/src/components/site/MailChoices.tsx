@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { T } from '@/components/site/ui';
+import BrandLogo from '@/components/site/BrandLogo';
 
 type Draft = { subject: string; body: string; to?: string };
 // the message is written with WhatsApp markup (*bold*): an e-mail shows it as plain text, so the asterisks go
@@ -73,7 +74,7 @@ export function MailChoices({ subject, body, to, onDone, triggerClassName, label
   return (
     <>
       <button ref={trigger} type="button" className={triggerClassName || 'mc-btn'} onClick={() => setDraft({ subject, body: plain(body), to })} aria-haspopup="dialog">
-        <i className="ct-ic mail" aria-hidden="true" />
+        <BrandLogo k="mail" />
         <b>{T(label || (triggerClassName ? 'Choose your e-mail' : 'E-mail'))}</b>
       </button>
       {draft ? createPortal(
@@ -103,7 +104,7 @@ export function MailChoices({ subject, body, to, onDone, triggerClassName, label
               </>
             ) : (
               <>
-                <h2 ref={heading} tabIndex={-1} className="mc-h">{T(other ? 'Other' : 'Choose your e-mail')}</h2>
+                <h2 ref={heading} tabIndex={-1} className="mc-h"><span className="mc-mark"><BrandLogo k="mail" /></span>{T(other ? 'Other' : 'Choose your e-mail')}</h2>
                 <span className="mc-list">
                   {(other ? OTHER_MAILS : MAILS).map((mail) => (
                     <button key={mail.id} type="button" className="mc-row" onClick={() => setPick(mail)}>
