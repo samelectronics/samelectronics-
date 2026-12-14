@@ -104,8 +104,7 @@ Also proved this pass:
 Also fixed this pass: the hero's drifting words are now faint behind the headline, search and buttons (they crossed
 "WhatsApp us" and "Warranty"), and the step button's label no longer repeats the teardown title.
 
-Not re-verified this pass: S18 achievements (Account page, not Home). These need a person watching the motion on a
-real laptop; a still screenshot cannot prove timing or glow.
+Not re-verified this pass: S18 achievements (Account page, not Home; it belongs to the Shop/Account round).
 
 ## Speed pass, 15 Dec (owner: "think of Google… I don't want my laptop overheating")
 Measured on the built site, 1440×900, 10 s idle (this test machine has no graphics card, so absolute numbers run high):
