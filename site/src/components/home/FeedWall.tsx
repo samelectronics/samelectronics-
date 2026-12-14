@@ -32,12 +32,13 @@ function Qr({ text }: { text: string }) {
 // tab bar stay put, the profile and its grid scroll slowly underneath, a new post drops into the first tile, and the
 // hearts rise from the bottom corner and fade before the screen edge. Nothing is drawn outside the device.
 const TILES = WALL.concat(WALL.slice(0, 3));
-function Device({ net, k, hearts }: { net: (typeof NET)[number]; k: number; hearts: { id: number; x: number; s: number; r: number; c: number }[] }) {
+type Act = { post: number | null; setPost: (n: number | null) => void; liked: Record<string, boolean>; like: (key: string, on?: boolean) => void; followed: boolean; follow: () => void; burst: () => void; pop: number };
+function Device({ net, k, hearts, a }: { net: (typeof NET)[number]; k: number; hearts: { id: number; x: number; s: number; r: number; c: number }[]; a: Act }) {
   const tt = net.id === 'tt', fb = net.id === 'fb';
   const first = TILES[k % TILES.length];
   const grid = TILES.map((w, i) => (i === 0 ? first : TILES[(i + k) % TILES.length]));
   return (
-    <div className={'fx n-' + net.id} style={{ ['--c' as string]: net.c } as React.CSSProperties} aria-hidden="true">
+    <div className={'fx n-' + net.id + (a.post !== null ? ' open' : '')} style={{ ['--c' as string]: net.c } as React.CSSProperties} aria-hidden="true">
       <span className="fx-floor" />
       <div className="fx-tilt">
         <span className="fx-back" />
@@ -60,17 +61,28 @@ function Device({ net, k, hearts }: { net: (typeof NET)[number]; k: number; hear
                     </span>
                   </span>
                   <span className={'fx-bio' + (tt ? ' c' : '')}><b>Sam Electronics</b><small>{T('Phone parts in every grade · Deira, Dubai · since 2003')}</small></span>
-                  <span className="fx-btns"><i className="go">{T('Follow')}</i><i>{T('Message')}</i></span>
+                  <span className="fx-btns"><i className={'go' + (a.followed ? ' done' : '')} onClick={a.follow}>{a.followed ? T('Following') + ' ✓' : T('Follow')}</i><i onClick={() => window.open(net.href, '_blank', 'noopener')}>{T('Message')}</i></span>
                   {!tt && !fb ? <span className="fx-hl">{['Stock', 'Repairs', 'Offers'].map((h, i) => <span key={h}><i><img src={WALL[i * 2 + 1]} alt="" loading="lazy" decoding="async" /></i><small>{T(h)}</small></span>)}</span> : null}
                   <span className="fx-tabs"><i className="on" /><i /><i /></span>
                   <span className={'fx-grid' + (tt ? ' tt' : '')}>
                     {grid.map((w, i) => (
-                      <span key={i === 0 ? 'n' + k : i} className={'fx-t' + (i === 0 ? ' new' : '')}><img src={w} alt="" loading="lazy" decoding="async" />{tt ? <em>▶ {((i * 37 + 11) % 90 + 4) + '.' + (i % 9) + 'K'}</em> : null}</span>
+                      <span key={i === 0 ? 'n' + k : i} className={'fx-t' + (i === 0 ? ' new' : '')} onClick={() => a.setPost(i)}><img src={w} alt="" loading="lazy" decoding="async" />{tt ? <em>▶ {((i * 37 + 11) % 90 + 4) + '.' + (i % 9) + 'K'}</em> : null}</span>
                     ))}
                   </span>
                 </div>
                 <span className="fx-nav"><i className="h" /><i className="s" /><i className="p" /><i className="r" /><i className="me"><img src="/assets/se-logo-128.webp" alt="" loading="lazy" decoding="async" /></i></span>
               </div>
+              {a.post !== null ? (() => { const P = POSTS[a.post % POSTS.length], img = grid[a.post] || P.img, key = net.id + a.post, on = !!a.liked[key]; let lastTap = 0; return (
+                <div className="fx-post" key={key}>
+                  <span className="fx-post-h"><i className="bk" onClick={() => a.setPost(null)}>‹</i><span className="fx-ava"><img src="/assets/se-logo-metal-128.webp" alt="" /></span><b>{tt || fb ? 'Sam Electronics' : 'samelectronics.uae'}</b><em>{T(P.tag)}</em></span>
+                  <span className="fx-post-img" style={{ ['--bg' as string]: P.bg } as React.CSSProperties} onClick={() => { const n = Date.now(); if (n - lastTap < 320) { a.like(key, true); a.burst(); } lastTap = n; }} onDoubleClick={() => { a.like(key, true); a.burst(); }}>
+                    <img src={img} alt="" />{a.pop ? <i className="big" key={a.pop} /> : null}
+                  </span>
+                  <span className="fx-post-acts"><i className={'lk' + (on ? ' on' : '')} onClick={() => { a.like(key); if (!on) a.burst(); }} /><i className="cm" /><i className="sh" /></span>
+                  <b className="fx-post-n">{(P.likes + (on ? 1 : 0)).toLocaleString()} {T('likes')}</b>
+                  <span className="fx-post-c"><b>{tt || fb ? 'Sam Electronics' : 'samelectronics.uae'}</b> {T(P.t)} · {T(P.m)}</span>
+                  <small className="fx-post-hint">{T('Double-tap to like')}</small>
+                </div>); })() : null}
               <span className="fx-hearts">{hearts.map((h) => <i key={h.id} className={'c' + h.c} style={{ ['--x' as string]: h.x + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
               <span className="fx-home" />
               <span className="fx-glare" />
@@ -98,7 +110,19 @@ export default function FeedWall() {
     const t = window.setInterval(() => { if (document.hidden) return; const id = ++n + Date.now(); setHearts((h) => [...h.slice(-10), { id, x: Math.random() * 28 - 14, s: 0.6 + Math.random() * 0.5, r: Math.random() * 40 - 20, c: Math.random() < 0.72 ? 0 : Math.random() < 0.5 ? 1 : 2 }]); window.setTimeout(() => setHearts((h) => h.filter((x) => x.id !== id)), 3200); }, 640);
     return () => window.clearInterval(t);
   }, [live]);
+  // owner (final round): "make the phone really interactive": tilt to the pointer, swipe to change network,
+  // Follow → Following ✓, tap a post to open it inside the phone, double-tap to like with a big heart.
+  const [post, setPost] = useState<number | null>(null), [liked, setLiked] = useState<Record<string, boolean>>({}), [followed, setFollowed] = useState<Record<string, boolean>>({}), [pop, setPop] = useState(0);
+  const burst = () => { setPop(Date.now()); const b = Date.now(); setHearts((h) => [...h.slice(-6), ...[0, 1, 2, 3, 4].map((j) => ({ id: b + j, x: Math.random() * 60 - 30, s: 0.7 + Math.random() * 0.6, r: Math.random() * 50 - 25, c: j % 3 }))]); window.setTimeout(() => setHearts((h) => h.filter((x) => x.id < b || x.id > b + 4)), 2600); };
+  useEffect(() => { setPost(null); }, [net]);
+  useEffect(() => { if (post !== null) setHold(true); }, [post]);
+  const stage = useRef<HTMLDivElement>(null), sw = useRef<{ x: number; y: number } | null>(null);
+  const tilt = (e: React.PointerEvent) => { const el = stage.current; if (!el || e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5; el.style.setProperty('--py', (dx * 16).toFixed(2) + 'deg'); el.style.setProperty('--px', (-dy * 10).toFixed(2) + 'deg'); };
+  const untilt = () => { const el = stage.current; if (!el) return; el.style.setProperty('--py', '0deg'); el.style.setProperty('--px', '0deg'); };
+  const down = (e: React.PointerEvent) => { sw.current = { x: e.clientX, y: e.clientY }; };
+  const up = (e: React.PointerEvent) => { const s0 = sw.current; sw.current = null; if (!s0 || post !== null) return; const dx = e.clientX - s0.x; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - s0.y) * 1.4) { setHold(true); const dir = (document.documentElement.dir === 'rtl' ? -1 : 1) * (dx < 0 ? 1 : -1); setNet((n) => (n + dir + NET.length) % NET.length); } };
   const N = NET[net];
+  const act: Act = { post, setPost, liked, like: (key, on) => setLiked((l) => ({ ...l, [key]: on === undefined ? !l[key] : on })), followed: !!followed[N.id], follow: () => { setFollowed((f) => ({ ...f, [N.id]: !f[N.id] })); if (!followed[N.id]) burst(); }, burst, pop };
   return (
     <section id="social" ref={ref} className={'fw' + (live ? ' on' : '')} data-tone="yellow" data-screen-label="The Feed">
       <div className="fw-in">
@@ -118,9 +142,10 @@ export default function FeedWall() {
             <span><small>{T('Scan with your phone')}</small><b>{N.name}</b><a className="fw-follow" href={N.href} target="_blank" rel="noopener noreferrer" style={{ ['--c' as string]: N.c } as React.CSSProperties}>{T('Follow')} <i>→</i></a></span>
           </div>
         </div>
-        <div className="fw-stage" aria-label={T('Our latest posts')}>
+        <div className="fw-stage" ref={stage} aria-label={T('Our latest posts')} onPointerMove={tilt} onPointerLeave={() => { untilt(); if (post === null) setHold(false); }} onPointerEnter={() => setHold(true)} onPointerDown={down} onPointerUp={up}>
           <span className="fw-glow" aria-hidden="true" />
-          <Device net={N} k={k} hearts={hearts} />
+          <Device net={N} k={k} hearts={hearts} a={act} />
+          <small className="fw-try">{T('Tap a post · double-tap to like · swipe to switch')}</small>
         </div>
       </div>
     </section>

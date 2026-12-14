@@ -4267,5 +4267,8 @@ const DICT: Record<string, string> = {
   "Store phone": "门店电话",
   "Scan to call the store from your phone": "扫码用手机致电门店",
   "Send the e-mail": "发送邮件",
+  "likes": "次赞",
+  "Double-tap to like": "双击点赞",
+  "Tap a post · double-tap to like · swipe to switch": "点帖子 · 双击点赞 · 滑动切换",
 };
 export default DICT;

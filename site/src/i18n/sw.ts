@@ -4265,5 +4265,8 @@ const DICT: Record<string, string> = {
   "Store phone": "Simu ya duka",
   "Scan to call the store from your phone": "Changanua ili kupiga simu dukani kwa simu yako",
   "Send the e-mail": "Tuma barua pepe",
+  "likes": "walioipenda",
+  "Double-tap to like": "Gusa mara mbili kupenda",
+  "Tap a post · double-tap to like · swipe to switch": "Gusa chapisho · mara mbili kupenda · telezesha kubadili",
 };
 export default DICT;

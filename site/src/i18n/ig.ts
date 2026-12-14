@@ -4264,5 +4264,8 @@ const DICT: Record<string, string> = {
   "Store phone": "Ekwentị ụlọ ahịa",
   "Scan to call the store from your phone": "Nyochaa ka ịkpọọ ụlọ ahịa site na ekwentị gị",
   "Send the e-mail": "Zipu ozi-e",
+  "likes": "mmasị",
+  "Double-tap to like": "Pịa ugboro abụọ ka ịmasị",
+  "Tap a post · double-tap to like · swipe to switch": "Pịa post · ugboro abụọ ka ịmasị · swipe ịgbanwe",
 };
 export default DICT;

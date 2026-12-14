@@ -4265,5 +4265,8 @@ const DICT: Record<string, string> = {
   "Store phone": "Telefon des Ladens",
   "Scan to call the store from your phone": "Scannen, um den Laden vom Handy anzurufen",
   "Send the e-mail": "E-Mail senden",
+  "likes": "Gefällt mir",
+  "Double-tap to like": "Zum Liken doppelt tippen",
+  "Tap a post · double-tap to like · swipe to switch": "Post antippen · doppelt tippen zum Liken · wischen zum Wechseln",
 };
 export default DICT;

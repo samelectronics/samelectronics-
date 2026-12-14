@@ -5162,4 +5162,7 @@ export const R8: Record<string, string> = {
   "Friday": "الجمعة",
   "Saturday": "السبت",
   "Sunday": "الأحد",
+  "likes": "إعجاب",
+  "Double-tap to like": "انقر مرتين للإعجاب",
+  "Tap a post · double-tap to like · swipe to switch": "انقر منشورًا · انقر مرتين للإعجاب · اسحب للتبديل",
 };

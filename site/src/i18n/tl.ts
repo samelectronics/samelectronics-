@@ -4243,5 +4243,8 @@ const DICT: Record<string, string> = {
   "Scan to call the store from your phone": "I-scan para tawagan ang tindahan mula sa phone mo",
   "Send the e-mail": "Ipadala ang e-mail",
   "SAM CHARGE · MEMBERSHIP": "SAM CHARGE · MEMBERSHIP",
+  "likes": "likes",
+  "Double-tap to like": "I-double tap para i-like",
+  "Tap a post · double-tap to like · swipe to switch": "I-tap ang post · double tap para i-like · i-swipe para lumipat",
 };
 export default DICT;

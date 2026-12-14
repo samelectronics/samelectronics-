@@ -4267,5 +4267,8 @@ const DICT: Record<string, string> = {
   "Store phone": "የመደብሩ ስልክ",
   "Scan to call the store from your phone": "ከስልክዎ ወደ መደብሩ ለመደወል ይቃኙ",
   "Send the e-mail": "ኢሜይሉን ይላኩ",
+  "likes": "መውደዶች",
+  "Double-tap to like": "ለመውደድ ሁለቴ ይንኩ",
+  "Tap a post · double-tap to like · swipe to switch": "ልጥፍ ይንኩ · ለመውደድ ሁለቴ · ለመቀየር ያንሸራትቱ",
 };
 export default DICT;
