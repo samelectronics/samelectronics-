@@ -77,7 +77,7 @@ class Component extends DCLogic {
   FS = [0.15, 0.185, 0.262, 0.32, 0.375, 0.43, 0.485, 0.54, 0.595, 0.65, 0.668, 0.85, 1];
   yFor(i) { const pin = this.pin(); if (!pin) return window.scrollY; const top = window.scrollY + pin.parentElement.getBoundingClientRect().top; return Math.round(top + Math.min(i, this.S.length - 1) * this.SH() * ((this.S.length - 1) / (this.FS.length - 1))); }
   /* owner (end of home, p.10): "I took a screenshot and when I was done it had me in the final call already: it should have frozen and waited". Automatic steps wait while the window is not focused (screenshot tools, other windows) and carry on only when the visitor is back. */
-  autoWait(fn, ms) { const run = () => { if (typeof document !== 'undefined' && (document.hidden || !document.hasFocus())) { this.autoT = setTimeout(run, 250); return; } fn(); }; return setTimeout(run, ms); }
+  autoWait(fn, ms) { const run = () => { if (typeof document !== 'undefined' && (document.hidden || !document.hasFocus() || document.documentElement.classList.contains('shot-on'))) { this.autoT = setTimeout(run, 250); return; } fn(); }; return setTimeout(run, ms); }
   goTo(i, ms) {
     const F = this.FS, last = F.length - 1; i = Math.max(0, Math.min(last, i)); this.idx = i; this.td.faceBack = i === 0;
     const dur = ms || 900; this.tween(F[i], dur);

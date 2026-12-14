@@ -362,3 +362,6 @@ html body .se-lm.up .se-lm-btn, html body .smd-quick .se-lm-btn { width: auto !i
 .ssx-play:hover { transform: scale(1.06); } .ssx-play:active { transform: scale(.94); }
 .ssx.on .ssx-play { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 3px rgba(247,192,50,.25), 0 0 16px rgba(247,192,50,.55); }
 @media (prefers-reduced-motion: reduce) { .ssx-chev i { animation: none; opacity: .8; } }
+
+/* notices: a button keeps its label on one line; when two do not fit side by side they stack (never a 2-line label) */
+html body .sn2-b { flex: 1 1 max-content; height: auto; min-height: 46px; padding: 11px 18px; line-height: 1.25; text-wrap: balance; }

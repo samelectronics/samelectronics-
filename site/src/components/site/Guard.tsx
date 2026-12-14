@@ -38,7 +38,7 @@ export default function Guard() {
   useEffect(() => {
     if (isEmbed()) return;
     // 1. VPN check (owner, 19 Nov: "not detected, not instantly and not even after a long wait"). It runs ~1s after load,
-    //    again whenever the visitor comes back to the tab or the connection returns, and every 45s, so switching a VPN
+    //    again whenever the visitor comes back to the tab, the network changes or the connection returns, and every 10s, so switching a VPN
     //    on mid-visit is caught too. Any real gap of an hour or more between the connection's time zone and the device's
     //    clock counts. One notice per detected location; "I am travelling" silences it for the visit. Never in the Control Room.
     let vpnTimer = 0, busy = false;
@@ -47,8 +47,18 @@ export default function Guard() {
       if (busy || location.pathname.startsWith('/staff') || document.visibilityState === 'hidden') return;
       let quiet = false; try { quiet = sessionStorage.getItem('se-vpn-ok') === '1'; } catch { /* */ } if (quiet) return;
       busy = true;
-      fetch('/api/geo', { cache: 'no-store' }).then((r) => r.json()).then((g: { tz: string | null; cc?: string | null }) => {
-        if (!g || !g.tz) return; const here = Intl.DateTimeFormat().resolvedOptions().timeZone; if (!here || here === g.tz) return;
+      fetch('/api/geo', { cache: 'no-store' }).then((r) => r.json()).then((g: { tz: string | null; cc?: string | null; net?: string | null }) => {
+        if (!g || !g.tz) return; const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        // owner (15 Dec): the moment a VPN is switched on, the connection's COUNTRY changes mid-visit: that alone is enough,
+        // even when the VPN server sits in a time zone with the same clock (a neighbouring country)
+        let first: { cc?: string | null; net?: string | null } | null = null; try { first = JSON.parse(sessionStorage.getItem('se-net0') || 'null'); } catch { /* */ }
+        if (!first) { try { sessionStorage.setItem('se-net0', JSON.stringify({ cc: g.cc, net: g.net })); } catch { /* */ } }
+        else if (g.cc && first.cc && g.cc !== first.cc) {
+          const key = 'cc:' + g.cc; let last0 = ''; try { last0 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ }
+          if (last0 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'connection moved ' + first.cc + ' → ' + g.cc + ' mid-visit'); }
+          return;
+        }
+        if (!here || here === g.tz) return;
         const ipOff = offAt(g.tz), dev = -new Date().getTimezoneOffset() / 60; if (ipOff == null) return;
         if (Math.abs(ipOff - dev) < 1) return; // same clock, a neighbouring zone name: not a VPN
         let last = ''; try { last = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ } if (last === g.tz) return;
@@ -57,8 +67,10 @@ export default function Guard() {
       }).catch(() => { /* offline or not on Vercel */ }).finally(() => { busy = false; });
     };
     const vis = () => { if (document.visibilityState === 'visible') check(); };
+    const nc = (navigator as unknown as { connection?: EventTarget }).connection;
     if (!location.pathname.startsWith('/staff')) {
-      window.setTimeout(check, 1200); vpnTimer = window.setInterval(check, 45000);
+      window.setTimeout(check, 1200); vpnTimer = window.setInterval(check, 10000); /* every 10 s while the tab is visible (a tiny edge reply) */
+      nc?.addEventListener?.('change', check);
       document.addEventListener('visibilitychange', vis); window.addEventListener('online', check); window.addEventListener('focus', check);
     }
     // 2. screenshot keys
@@ -94,7 +106,7 @@ export default function Guard() {
     const down = (e: KeyboardEvent) => { if (e.key === 'Escape') { setShot(false); setVpn(false); return; } const k = e.key.toLowerCase(); if ((e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes(k)) || (e.ctrlKey && e.shiftKey && k === 's' && navigator.platform.startsWith('Win'))) seen(); };
     const up = (e: KeyboardEvent) => { if (e.key === 'PrintScreen' || e.code === 'PrintScreen') seen(); };
     window.addEventListener('keydown', down, true); window.addEventListener('keyup', up, true);
-    return () => { window.removeEventListener('keydown', pre, true); ['pointermove', 'focus', 'keyup'].forEach((ev) => window.removeEventListener(ev, clearHold)); window.removeEventListener('keydown', arm, true); window.removeEventListener('blur', lost); window.clearTimeout(ft); window.clearTimeout(ht); window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up, true); window.clearInterval(vpnTimer); document.removeEventListener('visibilitychange', vis); window.removeEventListener('online', check); window.removeEventListener('focus', check); };
+    return () => { window.removeEventListener('keydown', pre, true); ['pointermove', 'focus', 'keyup'].forEach((ev) => window.removeEventListener(ev, clearHold)); window.removeEventListener('keydown', arm, true); window.removeEventListener('blur', lost); window.clearTimeout(ft); window.clearTimeout(ht); window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up, true); window.clearInterval(vpnTimer); document.removeEventListener('visibilitychange', vis); window.removeEventListener('online', check); window.removeEventListener('focus', check); nc?.removeEventListener?.('change', check); };
   }, []);
   return (
     <>
