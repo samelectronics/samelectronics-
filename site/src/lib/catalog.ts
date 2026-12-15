@@ -75,6 +75,22 @@ function appleScreenOk(p: Raw, M: Map<string, { brand_id: string }>) {
   if (p.category !== 'SCR' || M.get(p.model_id)?.brand_id !== 'apple') return true;
   return p.grade === 'OR' || p.grade === 'IN' || p.manufacturer === 'gx';
 }
+/** R17 (owner CC 46, S-10b/c): every product a shop rule keeps off the shelf, with the reason, for the Admin list
+ *  (/admin/hidden). The shop never shows these; the team fixes the grade or maker and they come back by themselves. */
+export function hiddenByRules(): { id: string; title: string; brand: string; model: string; grade: string; maker: string; why: string }[] {
+  const d = data(); if (!d) return [];
+  const M = new Map(d.models.map((m) => [m.id, m]));
+  const out: { id: string; title: string; brand: string; model: string; grade: string; maker: string; why: string }[] = [];
+  for (const p of rawProducts()) {
+    const m = M.get(p.model_id), brand = m?.brand_id || 'other';
+    const row = (why: string) => out.push({ id: p.id, title: p.title, brand, model: m?.name || p.model_id, grade: d.gradeNames[p.grade] || p.grade, maker: p.manufacturer, why });
+    if (p.visible === false || /CANCEL/i.test(p.title)) continue;
+    if (!appleScreenOk(p, M)) row('Apple screens are only Original, GX or Incell');
+    else if (p.category === 'SCR' && p.manufacturer === 'gx' && brand !== 'apple') row('GX is for Apple screens only');
+    else if (p.category !== 'SCR' && p.grade === 'IN') row('Incell is a screen grade only');
+  }
+  return out;
+}
 export function products(): Product[] {
   const d = data(); if (!d) return [];
   if (cache && cache.d === d && cache.v === ver) return cache.list;
@@ -82,7 +98,7 @@ export function products(): Product[] {
   const Q = new Map(d.qualities.map((q) => [q.id, q.name])), MK = new Map(d.manufacturers.map((q) => [q.id, q.name]));
   const now = Date.now(), DL = new Map(d.deals.filter((x) => x.ends > now - 864e5 * 30).map((x) => [x.product_id, x]));
   const S = shots();
-  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M)).map((p) => { // R9: Daftra's cancelled items never show
+  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M) && !(p.category === 'SCR' && p.manufacturer === 'gx' && M.get(p.model_id)?.brand_id !== 'apple') && !(p.category !== 'SCR' && p.grade === 'IN')).map((p) => { // R9: Daftra's cancelled items never show
     const m = M.get(p.model_id), b = m ? B.get(m.brand_id) : undefined, brand = b ? b.id : 'other', dl = DL.get(p.id);
     const pose = S ? S.forCat(p.category, brand, p.manufacturer) : p.shot;
     // R17 (owner CC p.48: "remove the sample, real info, finalize the website for real use"): offers come only from the deals the
