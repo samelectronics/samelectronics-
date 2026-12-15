@@ -25,7 +25,8 @@ const LOOK: Record<EnergyTone, { trace: string; core: string; glow: string; padF
   light: { trace: 'rgba(38,40,43,.26)', core: '255,214,96', glow: '247,192,50', padFill: '#F2B722', padStroke: 'rgba(224,168,42,.34)', node: '#E0A82A', halo: '224,168,42' },
   // owner (HH p.2, CC p.3): on the yellow slab the current is LIGHT, not a grey smudge: a thin graphite core (so it reads on
   // yellow) inside a soft pale-yellow glow; pads glow pale yellow instead of casting a dark blur
-  yel: { trace: 'rgba(38,40,43,.34)', core: '52,54,57', glow: '255,240,178', padFill: '#26282B', padStroke: 'rgba(38,40,43,.3)', node: '#26282B', halo: '255,240,178' },
+  // owner R18 #3: "the graphite lines are white now?? I asked them graphite": on yellow the current is graphite with a graphite glow
+  yel: { trace: 'rgba(38,40,43,.34)', core: '38,40,43', glow: '38,40,43', padFill: '#26282B', padStroke: 'rgba(38,40,43,.3)', node: '#26282B', halo: '38,40,43' },
 };
 
 function parse(d: string): Pt[] {
@@ -67,6 +68,8 @@ function visible(tr: Trace, s0: number, s1: number): Pt[] {
 class Gutter {
   cv = document.createElement('canvas'); x: CanvasRenderingContext2D; trs: Trace[]; start: number[] = []; cycle = 0; dpr = Math.min(1.5, window.devicePixelRatio || 1);
   vis = false; t0 = -1; phase: number; done = false; cache: HTMLCanvasElement | null = null; drawTotal: number;
+  // owner R18 #3: every trace runs its own endless laps, each lap a new random speed and a near-zero pause
+  laps: { t: number; sp: number; tail: number; k: number }[] = [];
   constructor(public s: GutterSpec) {
     this.trs = s.paths.map(trace);
     // one after the other: the next trace starts when the previous pulse is more than half way along it
@@ -117,17 +120,21 @@ class Gutter {
     if (still) { if (this.s.clip) x.restore(); return; }
     x.lineCap = 'round'; x.lineJoin = 'round';
     const spd = bare ? SPEED * 1.3 : SPEED;
+    const glowy = this.s.tone !== 'yel';
     this.trs.forEach((tr, i) => {
-      // Home Hero PDF p.2: every circuit runs on its own loop, all at the same time (each with its own rest and start),
-      // instead of one gutter playing its traces one after another
-      // end-of-home rev (item 5): every trace has its own character: a slow soft glow, a medium pulse or a fast bright one,
-      // with its own tail length and intensity, so no two lights ride together like a strap of lasers
-      const hz = (n: number) => { const v = Math.sin((this.s.seed + 1) * 12.9898 + (i + 1) * 78.233 + n * 37.719) * 43758.5453; return v - Math.floor(v); };
-      const sp = spd * (0.5 + hz(1) * 1.0), tail = TAIL * (0.9 + (1.5 - sp / spd) * 0.7), kI = 0.55 + hz(3) * 0.45, soft = sp < spd * 0.8 ? 1.25 : 1;
-      const gap = 0.35 + hz(2) * 1.9, period = (tr.len + tail) / sp + gap, off = hz(4) * period;
-      const head = (((el + off) % period)) * sp; if (head > tr.len + tail) return;
+      // owner R18 #3 ("so robotic, 3 go at once then stop … all go randomly, continuously, no circuit empty for a pause,
+      // different speeds"): each trace keeps its own lap; when a pulse leaves, the next one starts almost at once at a new
+      // random speed (0.45x–1.7x), with its own tail and brightness. The first lap starts part-way so nothing is in step.
+      let L0 = this.laps[i];
+      const roll = (t: number) => { const sp = spd * (0.45 + Math.random() * 1.25); return { t, sp, tail: TAIL * (0.7 + Math.random() * 0.8), k: 0.6 + Math.random() * 0.4 }; };
+      if (!L0) { L0 = roll(el); const span = (tr.len + L0.tail) / L0.sp; L0.t = el - Math.random() * span; this.laps[i] = L0; }
+      let head = (el - L0.t) * L0.sp;
+      if (head > tr.len + L0.tail) { L0 = roll(el + Math.random() * 0.18); this.laps[i] = L0; head = (el - L0.t) * L0.sp; }
+      if (head < 0) return;
+      const sp = L0.sp, tail = L0.tail, kI = L0.k, soft = sp < spd * 0.8 ? 1.25 : 1;
       const h = Math.min(head, tr.len), fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / tail) : 1;
       const from = ext(tr, head - tail), to = ext(tr, head), pts = visible(tr, Math.max(0, head - tail), h);
+      if (glowy) x.globalCompositeOperation = 'lighter'; // light adds up like real light: a glow, not a flat colour
       if (pts.length > 1 && fade > 0) {
         const grad = (rgb: string, k: number) => { const g = x.createLinearGradient(from[0], from[1], to[0], to[1]); [[0, 0], [.3, .05], [.55, .2], [.8, .55], [1, 1]].forEach(([o, al]) => g.addColorStop(o, `rgba(${rgb},${(al * k * fade * kI).toFixed(3)})`)); return g; };
         const line = (st: CanvasGradient, w: number) => { x.strokeStyle = st; x.lineWidth = w; x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) x.lineTo(pts[k][0], pts[k][1]); x.stroke(); };
@@ -149,6 +156,7 @@ class Gutter {
           const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], R);
           g.addColorStop(0, `rgba(${pulseCore},${(0.55 * a).toFixed(3)})`); g.addColorStop(0.35, `rgba(${L.glow},${(0.32 * a).toFixed(3)})`); g.addColorStop(1, `rgba(${L.glow},0)`);
           x.fillStyle = g; x.fillRect(p[0] - R, p[1] - R, R * 2, R * 2); } }
+      x.globalCompositeOperation = 'source-over';
     });
     if (this.s.clip) x.restore();
   }
