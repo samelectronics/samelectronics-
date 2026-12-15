@@ -49,7 +49,6 @@ export const aed = (n: number, _sample = true) => { const c: Currency = typeof w
 /** R9 · a product's price as text: never “AED 0” — no price means we confirm it */
 export const priceText = (n: number, sample = false) => (n > 0 ? aed(n, sample) : (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n?.t('Ask for price')) || 'Ask for price');
 // a stable pseudo-random number per id (placeholder ratings until account holders rate)
-const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) / 4294967295; };
 const WARRANTY: Record<string, string> = { OR: '6 months', OL: '3 months', IN: '1 month', AQ: '1 month' };
 export const warrantyOf = (grade: string) => WARRANTY[grade] || '1 month';
 
@@ -83,12 +82,12 @@ export function products(): Product[] {
   const Q = new Map(d.qualities.map((q) => [q.id, q.name])), MK = new Map(d.manufacturers.map((q) => [q.id, q.name]));
   const now = Date.now(), DL = new Map(d.deals.filter((x) => x.ends > now - 864e5 * 30).map((x) => [x.product_id, x]));
   const S = shots();
-  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M)).map((p, i) => { // R9: Daftra's cancelled items never show
+  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M)).map((p) => { // R9: Daftra's cancelled items never show
     const m = M.get(p.model_id), b = m ? B.get(m.brand_id) : undefined, brand = b ? b.id : 'other', dl = DL.get(p.id);
     const pose = S ? S.forCat(p.category, brand, p.manufacturer) : p.shot;
-    // sample offers on ~1 in 9 parts (besides the deals in the data), ending at the end of the week, until the team sets real ones
-    const r = hash(p.id), rd = hash(p.id + 'deal'), wk = (() => { const t = new Date(); t.setHours(23, 59, 59, 0); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return t.getTime(); })();
-    const deal = dl ? dl.discount : rd < 0.11 ? 5 + Math.round(rd * 180) : 0;
+    // R17 (owner CC p.48: "remove the sample, real info, finalize the website for real use"): offers come only from the deals the
+    // team sets (data / Control Room). The generated "1 in 9 parts" sample discounts are gone.
+    const deal = dl ? dl.discount : 0;
     // owner (CC 47): Service Pack and GX are screen labels; no other part wears them (the carton already follows this)
     // Opus pass (S.13e, S.5i): screen factories (YK, ZY, refurbished OLED) are screen labels too, and an unknown maker
     // ("Other") is never shown, so a part never reads "Other · Other". Batteries/backs keep a real origin (Taiwan, OEM).
@@ -97,11 +96,13 @@ export function products(): Product[] {
       ...p, manufacturer: hideMk ? '' : p.manufacturer, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
       catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: hideMk ? '' : MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer, rawMaker: p.manufacturer,
       qualityName: Q.get(p.quality) || p.quality, img: S ? S.url(pose, 480) : '', imgBig: S ? S.url(pose, 960) : '',
-      deal, dealEnds: dl ? dl.ends : deal ? wk : 0, price: Math.round(p.retail_price * (1 - deal / 100)),
-      rating: Math.round((3.9 + r * 1.1) * 10) / 10, reviews: Math.round(4 + r * 180), warranty: warrantyOf(p.grade),
-      hay: '', isNew: i % 11 === 3, best: r > 0.82,
-      // back covers and frames come in colors (sample until the Excel lists them per product)
-      colour: p.colour || (p.category === 'BCV' || p.category === 'FRM' ? d.colours[Math.floor(hash(p.id + 'c') * Math.min(8, d.colours.length))].id : ''),
+      deal, dealEnds: dl ? dl.ends : 0, price: Math.round(p.retail_price * (1 - deal / 100)),
+      // R17: no generated stars, review counts, "new" or "best seller". Stars come only from real customer reviews (the product
+      // view reads them from the backend); "new" and "best seller" only from the badges the team sets on the product.
+      rating: 0, reviews: 0, warranty: warrantyOf(p.grade),
+      hay: '', isNew: (p.badges || []).some((x) => /^new/i.test(x)), best: (p.badges || []).some((x) => /best/i.test(x)),
+      // R17: a colour shows only when the product really has one (set in the data / Control Room); never a guessed one
+      colour: p.colour || '',
     };
     out.hay = norm([out.title, out.brandName, out.modelName, out.series, out.catName, out.part_name, out.gradeName, out.makerName, out.qualityName, p.id].join(' '));
     return out;

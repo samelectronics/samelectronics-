@@ -4250,5 +4250,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "I-play ang tour",
   "Stop the tour": "Ihinto ang tour",
   "Scroll through the page": "Mag-scroll sa pahina",
+  "Every review here comes from a confirmed order.": "Bawat review dito ay mula sa kumpirmadong order.",
+  "Part type": "Uri ng piyesa",
 };
 export default DICT;

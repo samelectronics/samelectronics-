@@ -4272,5 +4272,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "Daawwannaa taphachiisi",
   "Stop the tour": "Daawwannaa dhaabi",
   "Scroll through the page": "Fuula keessa darbi",
+  "Every review here comes from a confirmed order.": "Yaadni asii jiru hundi ajaja mirkanaa'e irraa dhufa.",
+  "Part type": "Gosa kutaa",
 };
 export default DICT;

@@ -4272,5 +4272,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "Cheza ziara",
   "Stop the tour": "Simamisha ziara",
   "Scroll through the page": "Pitia ukurasa",
+  "Every review here comes from a confirmed order.": "Kila maoni hapa yanatoka kwa oda iliyothibitishwa.",
+  "Part type": "Aina ya kipuri",
 };
 export default DICT;

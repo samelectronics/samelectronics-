@@ -47,7 +47,7 @@ const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?:
   { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'bench-phone', soon: 'soon' },
 ];
 const CAT_IMG: Record<string, string> = { SCR: 'samsung-sp', BAT: 'part-bat', FLX: 'part-flx', BCV: 'part-bcv', FRM: 'part-frm', CAM: 'part-cam', SML: 'part-sml', TLS: 'part-board' };
-const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Top rated'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
+const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
 type Scope = 'all' | 'deals' | 'new' | 'limited';
 
 function fromUrl(): { f: Filters; p: string | null; scope: Scope } {
@@ -75,7 +75,7 @@ const WMONTHS = (w: string) => { const m = /(\d+)\s*(month|year)/i.exec(w || '')
 // compare rows: label, value, and (when one is better) a score where higher wins
 const CMP_ROWS: [string, (p: Product) => string, ((p: Product) => number)?][] = [
   ['Price', (p) => priceText(p.price), (p) => -p.price], ['Grade', (p) => p.gradeName], ['Manufacturer', (p) => p.makerName], ['Quality', (p) => p.qualityName],
-  ['Warranty', (p) => p.warranty, (p) => WMONTHS(p.warranty)], ['Rating', (p) => p.rating + ' ★', (p) => p.rating], ['Stock (estimate)', (p) => String(p.stock_qty), (p) => p.stock_qty], ['Model', (p) => p.modelName],
+  ['Warranty', (p) => p.warranty, (p) => WMONTHS(p.warranty)], ['Stock (estimate)', (p) => String(p.stock_qty), (p) => p.stock_qty], ['Model', (p) => p.modelName],
 ];
 
 /** owner (18 Nov): "the bold writing in the shop header should be more fun, like the ads: moving, crazy, techy". The
@@ -277,6 +277,8 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               <div className="sf"><b>{T('Availability')}</b>
                 {([['inStock', 'In stock'], ['deals', 'On offer'], ['isNew', 'New arrivals']] as const).map(([k, l]) => <label key={k} className="sf-tg"><input type="checkbox" checked={f[k]} onChange={(e) => set({ [k]: e.target.checked })} /><i /><span>{T(l)}</span></label>)}
               </div>
+              {/* R17 · S-6c (owner CC p.52: "is rating the most useful? what kind of parts he wants"): Part type replaces Rating */}
+              <div className="sf"><b>{T('Part type')}</b>{D.categories.filter((c) => fc.cats[c.id] || f.cats.includes(c.id)).map((c) => <label key={c.id} className="sf-o"><input type="checkbox" checked={f.cats.includes(c.id)} onChange={() => tog('cats', c.id)} /><i /><span>{T(c.name)}</span><small>{fc.cats[c.id] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Brand')}</b>{D.brands.filter((b) => fc.brands[b.id] || f.brands.includes(b.id)).map((b) => <label key={b.id} className="sf-o"><input type="checkbox" checked={f.brands.includes(b.id)} onChange={() => tog('brands', b.id)} /><i /><span>{b.name}</span><small>{fc.brands[b.id] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Grade')}</b>{Object.entries(D.gradeNames).map(([g, n]) => <label key={g} className="sf-o"><input type="checkbox" checked={f.grades.includes(g)} onChange={() => tog('grades', g)} /><i /><span><span className={'pc-gr g-' + g}>{n}</span></span><small>{fc.grades[g] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Price')} <span className="sp-sample">AED</span></b>
@@ -284,7 +286,6 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <div className="sf-q">{[[0, 50], [50, 150], [150, 400], [400, null]].map(([a, b]) => <button key={String(a)} type="button" className={'sp-chip' + (f.min === a && f.max === b ? ' on' : '')} onClick={() => set({ min: a, max: b })}>{b ? a + '–' + b : a + '+'}</button>)}</div>
               </div>
               <div className="sf"><b>{T('Manufacturer')}</b>{D.manufacturers.filter((m) => fc.makers[m.id] || f.makers.includes(m.id)).map((m) => <label key={m.id} className="sf-o"><input type="checkbox" checked={f.makers.includes(m.id)} onChange={() => tog('makers', m.id)} /><i /><span><MakerTag m={m.id} name={m.name} size="sm" /></span><small>{fc.makers[m.id] || 0}</small></label>)}</div>
-              <div className="sf"><b>{T('Rating')}</b>{[4.5, 4, 3].map((r) => <button key={r} type="button" className={'sf-r' + (f.rating === r ? ' on' : '')} onClick={() => set({ rating: f.rating === r ? 0 : r })}><Stars v={r} /> {T('& up')}</button>)}</div>
               <button type="button" className="sp-btn sm dark shop-side-done" onClick={() => setSide(false)}>{T('Show')} {fmt(res.length)} {T('results')}</button>
             </div>
           </aside>

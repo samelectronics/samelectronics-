@@ -1,0 +1,25 @@
+/* ==========================================================================
+   SHOP ROUND 17 (owner: Complete Comments p.26–56 + Updated Comments).
+   Loaded last. Every Shop fix of this round lives here, grouped by plan ID
+   (docs/SHOP_PLAN_R17.md).
+   ========================================================================== */
+
+/* S-9a / S-4j · Sticky bar search on phone + tablet: the search was squeezed to 63 px (phone) with a
+   193 px results list, so it looked cut and you could not search. When it is used it now opens over the
+   whole bar (logo and icons step back), and its results use the full width. */
+@media (max-width: 1100px) {
+  /* the bar sits in the gap between the site logo and the top-right buttons (193 px on a phone), so the open
+     search is placed against the whole bar (.shop-dock is fixed, full width) instead of that gap */
+  html body .shop-dock:has(.ss.open) .shop-dock-in,
+  html body .shop-dock:has(.ss.open) .dk-led { position: static !important; }
+  html body .shop-dock:has(.ss.open) { z-index: 120 !important; left: 0 !important; right: 0 !important; transition: left .22s cubic-bezier(.2,.8,.2,1), right .22s cubic-bezier(.2,.8,.2,1); }
+  html body .shop-dock .ss.open {
+    position: absolute !important; inset-inline: 12px !important; top: 50% !important; transform: translateY(-50%);
+    z-index: 5; max-width: none !important; min-width: 0 !important; width: auto !important;
+  }
+  html body .shop-dock .ss.open .ss-bar { width: 100%; }
+  html body .shop-dock .ss.open .ss-drop { inset-inline: 0 !important; width: auto !important; max-width: none !important; }
+  html body .shop-dock:has(.ss.open) .shop-dock-logo,
+  html body .shop-dock:has(.ss.open) .shop-dock-ic,
+  html body .shop-dock:has(.ss.open) .shop-dock-f { opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+}

@@ -5170,4 +5170,6 @@ export const R8: Record<string, string> = {
   "Play the tour": "شغّل الجولة",
   "Stop the tour": "أوقف الجولة",
   "Scroll through the page": "تصفّح الصفحة",
+  "Every review here comes from a confirmed order.": "كل تقييم هنا يأتي من طلب مؤكد.",
+  "Part type": "نوع القطعة",
 };

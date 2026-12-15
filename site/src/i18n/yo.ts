@@ -4272,5 +4272,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "Bẹ̀rẹ̀ ìrìn àjò",
   "Stop the tour": "Dá ìrìn àjò dúró",
   "Scroll through the page": "Yí ojú-ìwé",
+  "Every review here comes from a confirmed order.": "Gbogbo àgbéyẹ̀wò níbí wá láti inú àṣẹ tí a ti fìdí rẹ̀ múlẹ̀.",
+  "Part type": "Irú ẹ̀yà",
 };
 export default DICT;

@@ -4274,5 +4274,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "ጉብኝቱን አጫውት",
   "Stop the tour": "ጉብኝቱን አቁም",
   "Scroll through the page": "ገጹን ይሸብልሉ",
+  "Every review here comes from a confirmed order.": "እዚህ ያለው እያንዳንዱ ግምገማ ከተረጋገጠ ትዕዛዝ የመጣ ነው።",
+  "Part type": "የክፍል ዓይነት",
 };
 export default DICT;

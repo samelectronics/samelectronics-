@@ -94,8 +94,9 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const shots = p.imgBig ? [p.imgBig, soloK + '-960.webp', soloK + '-back-960.webp', soloK + '-tilt-960.webp'].concat(hasModelPhoto(p.model_id) ? ['/assets/models/' + p.model_id + '.webp'] : []) : [];
   // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
   const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 6) as Product[];
-  const avg = rv.length ? rv.reduce((a, r) => a + r.stars, 0) / rv.length : p.rating, nRev = rv.length || p.reviews;
-  const hist = [5, 4, 3, 2, 1].map((s) => (rv.length ? rv.filter((r) => r.stars === s).length / rv.length : [0.62, 0.24, 0.08, 0.04, 0.02][5 - s]));
+  // R17: real reviews only (no generated stars or counts); before the first review the product says so plainly
+  const avg = rv.length ? rv.reduce((a, r) => a + r.stars, 0) / rv.length : 0, nRev = rv.length;
+  const hist = [5, 4, 3, 2, 1].map((s) => (rv.length ? rv.filter((r) => r.stars === s).length / rv.length : 0));
   const link = typeof location !== 'undefined' ? location.origin + '/shop?p=' + encodeURIComponent(p.id) : '';
   const wa = waLink(waCard('Order request', [['Part', p.title], ['Grade', p.gradeName + (p.makerName ? ' (' + p.makerName + ')' : '')], ['Quantity', qty], ['Ref', p.id], ['Link', link], ['Please', 'confirm stock and price']]));
   const kitIds = [p.id, ...kit], kitSum = kitIds.reduce((a, k) => a + (byId(k)?.price || 0), 0);
@@ -140,7 +141,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
           <div className="pv-info">
             <span className="pv-meta"><GradeTag g={p.grade} name={p.gradeName} />{p.makerName ? <a href={'/brands#maker-' + p.manufacturer} className="pv-mkl"><MakerTag m={p.manufacturer} name={p.makerName} /></a> : null}<span className="pv-ref" data-no-i18n="">{p.id}</span></span>
             <h2 className="pv-t">{ptitle(p)}</h2>
-            <span className="pv-rate"><Stars v={avg} n={nRev} /><button type="button" onClick={() => setTab('Reviews')}>{T('Read reviews')}</button></span>
+            <span className="pv-rate">{nRev ? <><Stars v={avg} n={nRev} /><button type="button" onClick={() => setTab('Reviews')}>{T('Read reviews')}</button></> : <button type="button" className="pv-rate-none" onClick={() => setTab('Reviews')}>{T('No reviews yet')}</button>}</span>
             {fits ? <span className="pv-fits ok">✓ {T('Fits your')} {fits.nick || fits.name}</span> : model ? <button type="button" className="pv-fits" onClick={() => store.device({ model_id: model.id, name: model.name })}>+ {T('Add')} {model.name} {T('to My devices')}</button> : null}
 
             <div className="pv-price">
@@ -191,6 +192,8 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <PvCode id={p.id} cat={p.category} />
             {/* R10 P2: one clean icon set; parts go into the visitor's own named lists */}
             <div className="pv-tools">
+              {/* R17 · S-7l (owner UC p.22: "Save is not the same as the heart"): the heart is the quick favourite, Save files it into a list */}
+              <button type="button" data-sound="heart" className={'pv-fav' + (st.favs.includes(p.id) ? ' on' : '')} aria-pressed={st.favs.includes(p.id)} onClick={() => { const on = st.favs.includes(p.id); store.fav(p.id); toast(on ? 'Removed from favourites' : 'Added to favourites', on ? 'off' : 'ok'); }}><svg width="17" height="17" viewBox="0 0 24 24" fill={st.favs.includes(p.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.6 5 6.6 5c2 0 3.6 1.2 5.4 3.1C13.8 6.2 15.4 5 17.4 5c3 0 5 2.9 3.8 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" /></svg>{T('Favourite')}</button>
               <button type="button" className={st.compare.includes(p.id) ? 'on' : ''} onClick={() => { const had = st.compare.includes(p.id); store.cmp(p.id); if (had) return; const n = Math.min(3, st.compare.length + 1); onClose(); if (n >= 2) window.setTimeout(() => window.dispatchEvent(new CustomEvent('se:cmp-open')), 120); }}><CompareIcon />{T('Compare')}</button>
               <button type="button" className={st.alerts.includes(p.id) ? 'on' : ''} onClick={() => { const on = st.alerts.includes(p.id); store.alert(p.id); toast(on ? 'Alert removed' : 'We will tell you when it changes', on ? 'off' : 'ok'); }}><PvIc k="bell" />{st.alerts.includes(p.id) ? T('Alert on') : T('Alert')}</button>
               <button type="button" onClick={() => setShareOpen(true)}><PvIc k="share" />{T('Share')}</button>
@@ -207,7 +210,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
           </div>
         </div>
 
-        <div className="pv-tabs" role="tablist">{TABS.filter((t) => t !== 'Manufacturer' || p.makerName).map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{T(t)}{t === 'Reviews' ? ' · ' + nRev : ''}</button>)}</div>
+        <div className="pv-tabs" role="tablist">{TABS.filter((t) => t !== 'Manufacturer' || p.makerName).map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{T(t)}{t === 'Reviews' && nRev ? ' · ' + nRev : ''}</button>)}</div>
         <div className="pv-tab">
           {tab === 'Description' ? (
             <div className="pv-desc">
@@ -231,8 +234,8 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             </div>
           ) : (
             <div className="pv-rev">
-              <div className="pv-rsum"><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}</small>
-                {hist.map((h, i) => <span key={i} className="pv-hb"><small>{5 - i}★</small><i><em style={{ width: Math.round(h * 100) + '%' }} /></i><small>{Math.round(h * 100)}%</small></span>)}
+              <div className={'pv-rsum' + (nRev ? '' : ' none')}>{nRev ? <><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}</small></> : <><b className="pv-rsum-0">{T('No reviews yet')}</b><small>{T('Every review here comes from a confirmed order.')}</small></>}
+                {nRev ? hist.map((h, i) => <span key={i} className="pv-hb"><small>{5 - i}★</small><i><em style={{ width: Math.round(h * 100) + '%' }} /></i><small>{Math.round(h * 100)}%</small></span>) : null}
               </div>
               <div className="pv-rlist">
                 {me && !canRate ? <div className="sp-note">{T('Reviews open once we have confirmed your order of this part, so every review is a verified purchase.')}</div> : me ? (

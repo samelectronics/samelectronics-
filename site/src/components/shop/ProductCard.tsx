@@ -49,7 +49,7 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
         <span className="pc-meta" {...(tour ? { 'data-tour-step': '7', 'data-tour-title': 'Grade and maker', 'data-tour-text': 'The coloured tag is the quality (Original, OLED, Incell, AAA and more). The dark tag with a light is who made it.' } : {})}><GradeTag g={p.grade} name={p.gradeName} size="sm" /><MakerTag m={p.manufacturer || ''} name={p.makerName} size="sm" />{fits ? <span className="pc-fits">✓ {T('Fits your')} {fits}</span> : null}</span>
         <button type="button" className="pc-t" onClick={() => open(p)}>{ptitle(p)}</button>
         <span className="pc-sub">{p.brandName} · {p.part_name}</span>
-        <span className="pc-rate"><Stars v={p.rating} n={p.reviews} /></span>
+        {p.reviews ? <span className="pc-rate"><Stars v={p.rating} n={p.reviews} /></span> : null}
         <span className="pc-price">
           <PriceTag p={p} trade={trade} />
         </span>

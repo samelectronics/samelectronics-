@@ -4272,5 +4272,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "Kunna rangadin",
   "Stop the tour": "Dakatar da rangadin",
   "Scroll through the page": "Gungura shafin",
+  "Every review here comes from a confirmed order.": "Kowane sharhi a nan ya fito daga oda da aka tabbatar.",
+  "Part type": "Nau'in sashe",
 };
 export default DICT;

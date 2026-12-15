@@ -4272,5 +4272,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "Erreproduzitu ibilbidea",
   "Stop the tour": "Gelditu ibilbidea",
   "Scroll through the page": "Korritu orria",
+  "Every review here comes from a confirmed order.": "Hemengo iritzi bakoitza berretsitako eskaera batetik dator.",
+  "Part type": "Pieza mota",
 };
 export default DICT;

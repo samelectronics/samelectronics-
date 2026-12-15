@@ -4272,5 +4272,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "Tour abspielen",
   "Stop the tour": "Tour stoppen",
   "Scroll through the page": "Durch die Seite scrollen",
+  "Every review here comes from a confirmed order.": "Jede Bewertung hier stammt aus einer bestätigten Bestellung.",
+  "Part type": "Teiletyp",
 };
 export default DICT;

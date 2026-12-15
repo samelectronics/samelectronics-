@@ -13,8 +13,8 @@ import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
 
 export type View = { cols: 3 | 4 | 5; list: boolean; trade: boolean; per: 24 | 48 | 96 };
-const SECS: [string, string][] = [['price', 'Price'], ['brand', 'Brand'], ['model', 'Model'], ['part', 'Part'], ['quality', 'Quality'], ['maker', 'Manufacturer'], ['grade', 'Grade'], ['warranty', 'Warranty'], ['device', 'Device'], ['colour', 'Color'], ['rating', 'Rating'], ['avail', 'Availability'], ['sort', 'Sort & view'], ['saved', 'Saved setups']];
-const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Top rated'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
+const SECS: [string, string][] = [['price', 'Price'], ['brand', 'Brand'], ['model', 'Model'], ['part', 'Part'], ['quality', 'Quality'], ['maker', 'Manufacturer'], ['grade', 'Grade'], ['warranty', 'Warranty'], ['device', 'Device'], ['colour', 'Color'], ['avail', 'Availability'], ['sort', 'Sort & view'], ['saved', 'Saved setups']];
+const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
 const DEVS: [string, string][] = [['phone', 'Phones'], ['tablet', 'Tablets'], ['watch', 'Watches'], ['laptop', 'Laptops']];
 const SW: Record<string, string> = { black: '#1d1d1f', white: '#f5f5f2', blue: '#3a6fd8', gold: '#d9b36a', green: '#4a8f5a', violet: '#7a5ac8', silver: '#c9ccd1', lavender: '#b9a7e6' };
 const PKEY = 'se-shop-presets';
@@ -122,10 +122,6 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
           <section id="cz-colour" className="cz-sec">
             <h3>{T('Color')} <small>{T('back covers and frames')}</small></h3>
             <div className="cz-opts">{D.colours.slice(0, 8).map((c) => <Opt key={c.id} k="colours" v={c.id} label={T(c.name)} sw={SW[c.id] || '#999'} cnt={count('colours', c.id)} />)}</div>
-          </section>
-          <section id="cz-rating" className="cz-sec">
-            <h3>{T('Rating')}</h3>
-            <div className="cz-opts">{[0, 3, 4, 4.5].map((r) => <button key={r} type="button" className={'cz-opt' + (x.rating === r ? ' on' : '')} onClick={() => setX({ ...x, rating: r })}><i className="cz-rad" /><span>{r ? '★ ' + r + ' ' + T('& up') : T('Any rating')}</span></button>)}</div>
           </section>
           <section id="cz-avail" className="cz-sec">
             <h3>{T('Availability')}</h3>

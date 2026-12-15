@@ -4274,5 +4274,7 @@ const DICT: Record<string, string> = {
   "Play the tour": "播放导览",
   "Stop the tour": "停止导览",
   "Scroll through the page": "浏览页面",
+  "Every review here comes from a confirmed order.": "这里的每条评价都来自已确认的订单。",
+  "Part type": "配件类型",
 };
 export default DICT;
