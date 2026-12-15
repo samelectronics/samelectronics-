@@ -9,7 +9,9 @@ import { onReplay } from '@/components/perf/SectionFX';
 
 const GN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.gradeNames) || {}) /* R6 Part E: Excel qualities */;
 const LK = { SCR: 0, FRM: 1, FLX: 2, BAT: 4, CAM: 5, SML: 6, BCV: 7 };
-const TABS = [['all', 'All'], ['SCR', 'Screens'], ['BAT', 'Batteries'], ['BCV', 'Back covers'], ['CAM', 'Cameras']];
+// owner R18 #25: the tabs follow the Shop's part families (a family can hold several catalogue categories)
+const TABS = [['all', 'All'], ['display', 'Display'], ['power', 'Power & charging'], ['housing', 'Housing'], ['cameras', 'Cameras'], ['flex', 'Flex & small parts']];
+const FAM = { display: ['SCR'], power: ['BAT', 'FLX'], housing: ['BCV', 'FRM'], cameras: ['CAM'], flex: ['SML'] };
 export const STAGES = ['Packed', 'Departed Shenzhen', 'In flight', 'Customs Dubai', 'Arrived Deira'];
 const TRANSIT = 7 * 86400e3; // the sample shipment's door-to-door time
 
@@ -70,7 +72,8 @@ class Component extends DCLogic {
   step() { const c = this.beltRef.current && this.beltRef.current.querySelector('.dl-card'); return c ? c.getBoundingClientRect().width + 16 : 300; }
   renderVals() {
     const s = this.state, D = s.data, lib = s.lib, pad = (n) => String(n).padStart(2, '0'), fmt = (n) => Math.round(n).toLocaleString('en-US');
-    const img = (p) => (window.SE_SHOTS ? window.SE_SHOTS.url(p.shot || window.SE_SHOTS.forCat(p.category), 480) /* owner (27 Oct): every part is its standard pose */ : lib && lib.large && LK[p.category] != null ? lib.large[LK[p.category]] : '');
+    const brandOf = (p) => { const m = D && D.models ? D.models.find((x) => x.id === p.model_id) : null; return m ? m.brand_id : 'other'; };
+    const img = (p) => (window.SE_SHOTS ? window.SE_SHOTS.url(window.SE_SHOTS.forCat(p.category, brandOf(p), p.manufacturer) /* owner R18 #25: the same picture the Shop shows for this product */, 480) /* owner (27 Oct): every part is its standard pose */ : lib && lib.large && LK[p.category] != null ? lib.large[LK[p.category]] : '');
     const pool = this.pool(), since = s.seen ? (s.now - s.seenAt) / 1000 : 0;
     const hms = (ms) => { const x = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(x / 3600), Math.floor((x % 3600) / 60), x % 60]; };
     // the flip clock lands digit by digit: each tile shows a few other digits before its real one (entrance)
@@ -82,7 +85,7 @@ class Component extends DCLogic {
       spot = { title: p.title, grade: GN[p.grade] || p.grade, gk: p.grade, img: img(p), old: 'AED ' + fmt(p.retail_price), price: String(now).split('').map((d, i) => ({ d, i, dl: (1.25 + i * 0.08).toFixed(2) + 's' })), pct: '−' + sp.discount + '%', clock: flipDigits([Math.min(99, h), m, sec], 0.3),
         left: s.left, of: 50, stock: s.left + ' of 50 left', bar: (s.left / 50).toFixed(3), add: (ev) => this.fly(ev, ev.currentTarget.closest('[data-deal]')?.querySelector('img'), p.id) }; }
     // ---- carousel
-    const cards = pool.filter((d) => d !== sp && (s.tab === 'all' || d.p.category === s.tab)).map((d, i) => { const p = d.p, [h, m, sec] = hms(d.ends - s.now), b = s.bump[d.id], off = d.discount + (b ? b.extra : 0), dropping = !!(b && s.now - b.at < 2600);
+    const cards = pool.filter((d) => d !== sp && (s.tab === 'all' || (FAM[s.tab] || []).includes(d.p.category))).map((d, i) => { const p = d.p, [h, m, sec] = hms(d.ends - s.now), b = s.bump[d.id], off = d.discount + (b ? b.extra : 0), dropping = !!(b && s.now - b.at < 2600);
       return { key: d.id + s.tab, title: p.title, grade: GN[p.grade] || p.grade, gk: p.grade, img: img(p), price: 'AED ' + fmt(p.retail_price * (1 - off / 100)), old: 'AED ' + fmt(p.retail_price), was: dropping ? 'AED ' + fmt(p.retail_price * (1 - (d.discount + b.prev) / 100)) : '', dropping, pct: '−' + off + '%', ends: (h >= 24 ? Math.floor(h / 24) + 'd ' + pad(h % 24) : pad(h)) + ':' + pad(m) + ':' + pad(sec), stock: p.stock_qty >= 4 ? 'In stock' : p.stock_qty ? 'Only ' + p.stock_qty + ' left' : 'Restocking', low: p.stock_qty < 4, dl: (0.6 + i * 0.07).toFixed(2) + 's',
         add: (ev) => this.fly(ev, ev.currentTarget.closest('[data-deal]')?.querySelector('img'), p.id) }; });
     const loop = cards.length > 3; this._n = cards.length; this._loop = loop;
