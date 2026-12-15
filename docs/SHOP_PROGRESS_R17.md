@@ -80,3 +80,16 @@ Nothing here is pushed or live until the owner says so.
 - **Model photos:** 70 models still without a photo (list in `MODEL_GAPS_R17.md`).
 - **Model specs:** 30 of 801 models have checked specs; more need a source this session can reach.
 - **Real prices and stock:** from Daftra; the shop still shows sample prices.
+
+## Cross-check after going live (15 Dec)
+Re-read both PDFs line by line (CC p.26–56, UC all pages) against the code, not just this table:
+- Confirmed in code: no mouse glow anywhere in the Shop or in pop-ups (`MouseGlow` skips /shop, product pages, dialogs);
+  the disliked "three-dot mouth" emote is off for every mood; Save to a list has an icon, an optional description
+  and an automatic "Parts list · date" name; the share message reads "Look what I was browsing…" with brand, model,
+  type and grade; the currency note offers "Show all prices in …" or only this product.
+- **Speed fix:** with nobody touching the page, 58 tag shines and the header lights kept animating on cards that were
+  scrolled off screen. Product cards, in-grid ads, banner tiles and the Shop header now pause one by one while
+  off screen. Off-screen animations: 37 → 3 at the top, 94 → 26 deep in the grid. All cards still come in fully on
+  scroll at 1440 / 820 / 390, no page errors.
+- What remains on screen is the intended motion (tag shines, ads, Samsoom). Script time at rest is ~1% of the CPU.
+- Still later or for the owner: S-7c brands page, the Samsoom AI chat (CC p.53–56), 70 model photos, specs, Daftra prices.
