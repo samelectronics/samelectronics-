@@ -136,3 +136,58 @@ html body .rs-floor::before { content: ''; position: absolute; left: -40%; right
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent); mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent); }
 html body .rs-floor::after { content: ''; position: absolute; left: 0; right: 0; bottom: 14px; height: 3px; background: linear-gradient(90deg, rgba(247, 192, 50, 0), rgba(247, 192, 50, .55) 20%, rgba(247, 192, 50, .55) 80%, rgba(247, 192, 50, 0)); box-shadow: 0 0 14px rgba(247, 192, 50, .35); }
 html body .rs-stage canvas { filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .55)) drop-shadow(0 0 30px rgba(255, 226, 150, .08)); }
+
+/* R18 #7 · Samsoom at the language switch: the tongue comes out of an open grin and wiggles from its root; the tool he
+   pulls from behind his back pops out with an overshoot and a small glint at the tip */
+.sm-mouthT .sm-tongueG { transform-box: view-box; transform-origin: 19px 10px; animation: smTongue3 .8s ease-in-out infinite; }
+@keyframes smTongue3 { 0%, 100% { transform: rotate(-9deg) scaleY(.94); } 50% { transform: rotate(9deg) scaleY(1.06); } }
+.sm-pull { scale: 1.3; animation: smPull .5s cubic-bezier(.2,1.5,.35,1) both; }
+@keyframes smPull { 0% { opacity: 0; transform: translate(14px, 18px) scale(.25) rotate(-70deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.sm-pull .sm-glint { transform-box: fill-box; transform-origin: 50% 50%; animation: smGlint .5s .38s ease-out both; }
+@keyframes smGlint { 0% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1.3) rotate(45deg); } 100% { opacity: 0; transform: scale(.6) rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) { .sm-mouthT .sm-tongueG, .sm-pull, .sm-pull .sm-glint { animation: none; } .sm-pull .sm-glint { opacity: 0; } }
+
+/* R18 #22 (owner: "more glow and shine behind certain boxes … beautiful high quality glows and more real, high resolution
+   material backgrounds"): the flat sections get a lit material. Light sections: a white key light from the top, a warm
+   yellow glow pooled behind the content, a cool fill at the foot and a fine paper grain. Yellow sections: a lighter
+   centre, deeper amber edges and the same grain, so the yellow reads as a printed, lit surface instead of a flat fill. */
+html:not([data-theme="dark"]) body :is(section#deals, section#network, section#team, section#visit) {
+  background:
+    radial-gradient(55% 42% at 50% 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+    radial-gradient(38% 34% at 50% 56%, rgba(247,192,50,.20), rgba(247,192,50,0) 72%),
+    radial-gradient(30% 30% at 12% 82%, rgba(247,192,50,.10), rgba(247,192,50,0) 70%),
+    radial-gradient(34% 34% at 90% 30%, rgba(196,206,216,.28), rgba(196,206,216,0) 70%),
+    url(/assets/noise/n-d6cb514b42.webp),
+    linear-gradient(180deg, #F4F5F6, #ECEDEF) !important;
+}
+html body :is(section#quality, section#repair) {
+  background:
+    radial-gradient(60% 55% at 50% 38%, rgba(255,236,170,.62), rgba(255,236,170,0) 70%),
+    radial-gradient(40% 30% at 50% 0%, rgba(255,255,255,.35), rgba(255,255,255,0) 70%),
+    radial-gradient(120% 90% at 50% 50%, rgba(214,150,20,0) 55%, rgba(214,150,20,.32) 100%),
+    url(/assets/noise/n-d6cb514b42.webp),
+    #F7C032 !important;
+}
+
+/* R18 batch F (owner: "the options in the menu on phone are crowded"): language, alerts, Help and My Bench sit on ONE
+   even row; on the narrowest phones the two chips drop their text padding rather than wrap */
+html body .smd-quick { flex-wrap: nowrap !important; gap: 8px !important; }
+html body .smd-quick .smd-chip { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 0 10px !important; white-space: nowrap; }
+@media (max-width: 360px) { html body .smd-quick { gap: 6px !important; } html body .smd-quick .smd-chip { padding: 0 8px !important; font-size: 13px; } }
+
+/* R18 batch F · phone: the offer card rows are taller (the fixed 292px rows pushed "Find My Part" out of the
+   "Every named part" card); chips are a size smaller so two sit on one line */
+@media (max-width: 640px) {
+  html body #families .wo-grid { grid-template-rows: 300px 300px 300px 448px !important; height: auto !important; }
+  html body #families .wo-chips { max-height: none !important; gap: 4px !important; }
+  html body #families .wo-tagw > :first-child { font-size: 10.5px !important; padding: 2px 6px !important; }
+  html body #families .wo-tagw .se-i { width: 14px !important; height: 14px !important; min-width: 14px !important; margin-left: 2px !important; }
+}
+
+/* R18 batch F · phone: the three Samsoom facts ran off the right edge ("12,200+" is wide); each column may shrink and
+   the figures step down a size */
+@media (max-width: 700px) {
+  html body .mt-left .mt-facts span { flex: 1 1 0 !important; min-width: 0 !important; padding: 0 8px !important; }
+  html body .mt-left .mt-facts b { font-size: clamp(17px, 5.4vw, 22px) !important; white-space: nowrap; }
+  html body .mt-left .mt-facts small { font-size: 11.5px !important; overflow-wrap: anywhere; }
+}

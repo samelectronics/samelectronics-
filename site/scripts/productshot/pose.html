@@ -289,23 +289,36 @@ async function carton(prodW, prodH, BX = BOX) {
     ar = CW0 / CH0; depth = 0.42; side = '#EEEEEB'; topC = '#F2F2EF';
     const fw = 900, fh = Math.round(900 / ar);
     faceTex = cv(fw, fh, (x, w, h) => { paper(x, w, h, '#F6F6F3', 5); if (SIDE > 0) { x.translate(w * 0.25, h * 0.02); x.scale(0.8, 0.8); } // Arabic: the print sits on the visible (right) part
-      // owner (CC 49): the Sam Electronics carton, clean and bold: a graphite header with the round logo, a yellow slash, the part name set big, fold creases and a lit edge
-      const u = w / 900, lr = 56 * u, hh = h * 0.3;
-      x.fillStyle = '#26282B'; x.fillRect(0, 0, w, hh);
-      const hg = x.createLinearGradient(0, 0, w, hh); hg.addColorStop(0, 'rgba(255,255,255,.10)'); hg.addColorStop(0.5, 'rgba(255,255,255,0)'); x.fillStyle = hg; x.fillRect(0, 0, w, hh);
-      x.fillStyle = '#F7C032'; x.beginPath(); x.moveTo(w * 0.7, 0); x.lineTo(w, 0); x.lineTo(w, hh); x.lineTo(w * 0.6, hh); x.closePath(); x.fill();
-      x.fillStyle = '#26282B'; x.beginPath(); x.moveTo(w * 0.84, 0); x.lineTo(w, 0); x.lineTo(w, hh * 0.5); x.closePath(); x.fill();
-      if (LOGO) { x.save(); x.beginPath(); x.arc(w * 0.1 + lr, hh / 2, lr, 0, 7); x.clip(); x.drawImage(LOGO, w * 0.1, hh / 2 - lr, lr * 2, lr * 2); x.restore(); x.strokeStyle = '#F7C032'; x.lineWidth = 4 * u; x.beginPath(); x.arc(w * 0.1 + lr, hh / 2, lr + 3 * u, 0, 7); x.stroke(); }
-      x.fillStyle = '#FFFFFF'; x.font = `700 ${Math.round(38 * u)}px ${SG}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(3 * u)}px`; x.fillText('SAM', w * 0.1 + lr * 2 + 26 * u, hh / 2 - 2 * u);
-      x.fillStyle = '#F7C032'; x.fillText('ELECTRONICS', w * 0.1 + lr * 2 + 26 * u, hh / 2 + 46 * u);
-      x.fillStyle = 'rgba(255,255,255,.62)'; x.font = `500 ${Math.round(17 * u)}px ${JB}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(3 * u)}px`; x.fillText('QUALITY · WARRANTY · PRICE', w * 0.1 + lr * 2 + 28 * u, hh / 2 + 84 * u); if ('letterSpacing' in x) x.letterSpacing = '0px';
-      let fz = 96 * u; const T0 = ({ bat: 'BATTERY', bcv: 'BACK COVER', flx: 'CHARGING FLEX', cam: 'CAMERA', sml: 'SMALL PARTS', aud: 'AUDIO PARTS', frm: 'FRAME', board: 'BOARD', scr: 'DISPLAY', glass: 'SCREEN GLASS', pen: 'STYLUS PEN', screws: 'SCREW SET' })[ITEM] || 'MOBILE PART';
-      x.fillStyle = '#26282B'; x.font = `800 ${fz}px ${SG}`; const tw0 = x.measureText(T0).width; if (tw0 > w * 0.5) { fz *= (w * 0.5) / tw0; x.font = `800 ${fz}px ${SG}`; } x.fillText(T0, w * 0.1, hh + 128 * u);
-      x.fillStyle = '#F7C032'; x.fillRect(w * 0.1, hh + 158 * u, w * 0.22, 12 * u);
-      x.fillStyle = '#5A5D62'; x.font = `500 ${Math.round(26 * u)}px ${IN}`; x.fillText('Genuine · tested before it ships', w * 0.1, hh + 214 * u);
-      // the fold: a crease under the header, a faint flap line at the top, and a lit edge all round
-      const cg = x.createLinearGradient(0, hh, 0, hh + 14 * u); cg.addColorStop(0, 'rgba(0,0,0,.28)'); cg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = cg; x.fillRect(0, hh, w, 14 * u);
-      x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, hh - 2 * u, w, 2 * u); x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(0, h * 0.045, w, 2 * u);
+      // R18 #15 (owner: "I hate the packaging … something professional, keep the white, more real, Sam Electronics spirit"):
+      // a service-pack carton like the makers' own: matte white board, lots of air, a small wordmark, the part name set
+      // light and large, a debossed SE mark, one slim yellow band at the foot, care icons and the QC label. No heavy header.
+      const u = w / 900, mx = w * 0.09, G = '#26282B', lr = 36 * u;
+      // the debossed SE mark, large and faint on the right (a shadow and a highlight offset, like a blind emboss)
+      if (LOGO) { const R = w * 0.3, cx = w * 0.8, cy = h * 0.47; x.save(); x.globalAlpha = 0.05; x.beginPath(); x.arc(cx + 3 * u, cy + 3 * u, R, 0, 7); x.clip(); x.filter = 'grayscale(1)'; x.drawImage(LOGO, cx - R + 3 * u, cy - R + 3 * u, R * 2, R * 2); x.restore();
+        x.save(); x.lineWidth = 3 * u; x.strokeStyle = 'rgba(0,0,0,.07)'; x.beginPath(); x.arc(cx + 2 * u, cy + 2 * u, R, 0, 7); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(cx - 2 * u, cy - 2 * u, R, 0, 7); x.stroke(); x.restore(); }
+      // wordmark: the round logo small, SAM ELECTRONICS in graphite, the promise under it in grey mono
+      const ty = h * 0.085;
+      if (LOGO) { x.save(); x.beginPath(); x.arc(mx + lr, ty + lr, lr, 0, 7); x.clip(); x.drawImage(LOGO, mx, ty, lr * 2, lr * 2); x.restore(); }
+      x.fillStyle = G; x.font = `700 ${Math.round(32 * u)}px ${SG}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(4 * u)}px`; x.fillText('SAM ELECTRONICS', mx + lr * 2 + 18 * u, ty + lr + 3 * u);
+      x.fillStyle = '#8A8D92'; x.font = `500 ${Math.round(14 * u)}px ${JB}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(3 * u)}px`; x.fillText('DUBAI · SINCE 2003', mx + lr * 2 + 18 * u, ty + lr + 28 * u);
+      x.textAlign = 'right'; x.fillText('SERVICE PART', w - mx, ty + lr + 3 * u); x.textAlign = 'left';
+      x.fillStyle = 'rgba(38,40,43,.14)'; x.fillRect(mx, ty + lr * 2 + 34 * u, w - mx * 2, 1.5 * u); if ('letterSpacing' in x) x.letterSpacing = '0px';
+      // the part name, light and large, with a short yellow rule and a quiet line under it
+      const T0 = ({ bat: 'Battery', bcv: 'Back Cover', flx: 'Charging Flex', cam: 'Camera', sml: 'Small Parts', aud: 'Audio Parts', frm: 'Frame', board: 'Board', scr: 'Display', glass: 'Screen Glass', pen: 'Stylus Pen', screws: 'Screw Set' })[ITEM] || 'Mobile Part';
+      let fz = 104 * u; x.fillStyle = G; x.font = `500 ${fz}px ${SG}`; const tw0 = x.measureText(T0).width; if (tw0 > w * 0.6) { fz *= (w * 0.6) / tw0; x.font = `500 ${fz}px ${SG}`; }
+      if ('letterSpacing' in x) x.letterSpacing = `${Math.round(-2 * u)}px`; x.fillText(T0, mx - 4 * u, h * 0.42); if ('letterSpacing' in x) x.letterSpacing = '0px';
+      x.fillStyle = '#F7C032'; x.fillRect(mx, h * 0.42 + 30 * u, 64 * u, 7 * u);
+      x.fillStyle = '#6A6D72'; x.font = `400 ${Math.round(24 * u)}px ${IN}`; x.fillText('Tested · Graded · Warranty', mx, h * 0.42 + 80 * u);
+      // care icons (line art, grey): keep dry, fragile, recycle
+      { const iy = h * 0.42 + 122 * u, is = 30 * u; x.strokeStyle = '#8A8D92'; x.lineWidth = 2.4 * u; x.lineCap = 'round'; x.lineJoin = 'round';
+        let ix = mx; x.beginPath(); x.moveTo(ix, iy + is * 0.55); x.quadraticCurveTo(ix + is / 2, iy - is * 0.15, ix + is, iy + is * 0.55); x.moveTo(ix + is / 2, iy + is * 0.5); x.lineTo(ix + is / 2, iy + is); x.quadraticCurveTo(ix + is / 2, iy + is * 1.15, ix + is * 0.3, iy + is * 1.05); x.stroke();
+        ix += is * 1.7; x.beginPath(); x.moveTo(ix + is * 0.2, iy); x.lineTo(ix + is * 0.8, iy); x.lineTo(ix + is * 0.75, iy + is * 0.45); x.quadraticCurveTo(ix + is / 2, iy + is * 0.65, ix + is * 0.25, iy + is * 0.45); x.closePath(); x.moveTo(ix + is / 2, iy + is * 0.6); x.lineTo(ix + is / 2, iy + is); x.moveTo(ix + is * 0.28, iy + is); x.lineTo(ix + is * 0.72, iy + is); x.stroke();
+        ix += is * 1.7; for (let k = 0; k < 3; k++) { const a0 = -PI / 2 + k * (2 * PI / 3); x.beginPath(); x.arc(ix + is / 2, iy + is / 2, is * 0.45, a0 + 0.35, a0 + 1.75); x.stroke(); const ae = a0 + 1.75, px = ix + is / 2 + Math.cos(ae) * is * 0.45, py = iy + is / 2 + Math.sin(ae) * is * 0.45; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(ae - 2.2) * 8 * u, py + Math.sin(ae - 2.2) * 8 * u); x.stroke(); } }
+      // one slim yellow band at the foot with a graphite hairline, printed (a touch of grain over it)
+      const by = h * 0.93; x.fillStyle = '#F7C032'; x.fillRect(0, by, w, h * 0.028); x.fillStyle = G; x.fillRect(0, by + h * 0.028, w, 2.5 * u);
+      x.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 900; i++) x.fillRect(Math.random() * w, by + Math.random() * h * 0.028, 1.2 * u, 1.2 * u);
+      // fold: a faint tuck-flap line at the top and a soft lit edge
+      x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(0, h * 0.04, w, 1.5 * u); x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(0, h * 0.04 + 1.5 * u, w, 1.5 * u);
       x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 5 * u; x.strokeRect(2 * u, 2 * u, w - 4 * u, h - 4 * u); });
   }
   // owner (27 Oct): ONE carton size for every part (height CH0; photo boxes keep their own proportions)
@@ -329,7 +342,7 @@ async function carton(prodW, prodH, BX = BOX) {
     const lt = cv(840, 352, (x, w, h) => { paper(x, w, h, '#FFFFFF', 3); barcode(x, w * 0.06, h * 0.12, w * 0.56, h * 0.4, 19); qr(x, w * 0.7, h * 0.1, h * 0.6, 7);
       x.fillStyle = '#1d1e20'; x.font = `600 ${Math.round(h * 0.12)}px ${SG}`; x.fillText(LABEL || 'SAM ELECTRONICS', w * 0.06, h * 0.7); x.font = `500 ${Math.round(h * 0.085)}px ${JB}`; x.fillStyle = '#55585c'; x.fillText('MOBILE PART · 1 PC · QC PASSED', w * 0.06, h * 0.86);
       x.fillStyle = '#F7C032'; x.fillRect(0, 0, w * 0.018, h); });
-    if (!B) { const st = sticker(lw, lh, lt); st.position.set(0, -bh * 0.5 + lh * 0.5 + bh * 0.1, depth / 2 + 0.0022); box.add(st); } } // the owner's box photos already carry their real printed label
+    if (!B) { const st = sticker(lw * 0.72, lh * 0.72, lt); st.position.set(SIDE > 0 ? bw * 0.5 - lw * 0.36 - bw * 0.09 : -bw * 0.5 + lw * 0.36 + bw * 0.09, -bh * 0.5 + lh * 0.36 + bh * 0.1, depth / 2 + 0.0022); box.add(st); } } // the owner's box photos already carry their real printed label
   { const sw = Math.min(bw * 0.26, 0.34), sl = 0.17, seal = new THREE.MeshPhysicalMaterial({ map: cv(256, 128, (x, w, h) => { x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(30,30,30,.55)'; x.font = `600 20px ${SG}`; x.textAlign = 'center'; x.fillText('SEALED', w / 2, h * 0.45); x.font = `500 12px ${JB}`; x.fillText('SAM ELECTRONICS', w / 2, h * 0.72); }), transparent: true, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.2 });
     const f = new THREE.Mesh(new THREE.PlaneGeometry(sw, sl), seal); f.position.set(0, bh / 2 - sl / 2 - 0.006, depth / 2 + 0.0012); box.add(f);
     const tl = Math.min(sl, depth * 0.7), t = new THREE.Mesh(new THREE.PlaneGeometry(sw, tl), seal); t.rotation.x = -PI / 2; t.position.set(0, bh / 2 + 0.0012, depth / 2 - tl / 2 - 0.006); box.add(t); }

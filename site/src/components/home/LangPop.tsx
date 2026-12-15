@@ -42,16 +42,16 @@ const TXT: Record<string, { eb: string; load: string; done: string; sub: string;
 // (the right one time, the left another) while dust puffs up behind him, then comes back with the screwdriver; his eyes
 // roll left, down, right, never at the visitor, and now and then his tongue pokes out in concentration. Only when the
 // language is ready does he look at you and celebrate (that part is the 'celebrate' pose above).
-type Fx = { mood: string; reach?: 'L' | 'R'; lx: number; ly: number; tongue?: boolean; dust?: boolean };
+type Fx = { mood: string; reach?: 'L' | 'R'; lx: number; ly: number; tongue?: boolean; dust?: boolean; prop?: string };
 const FIX: Fx[] = [
   { mood: 'idle', reach: 'R', lx: -0.9, ly: -0.5, tongue: true, dust: true },
-  { mood: 'fix', lx: 0.25, ly: 0.95 },
+  { mood: 'fix', lx: 0.25, ly: 0.95, prop: 'drv' },
   { mood: 'idle', reach: 'L', lx: 0.95, ly: -0.35, dust: true },
-  { mood: 'tool', lx: -0.85, ly: 0.7 },
+  { mood: 'tool', lx: -0.85, ly: 0.7, prop: 'pick' },
   { mood: 'idle', reach: 'R', lx: 0.85, ly: 0.85, dust: true },
-  { mood: 'fix', lx: -0.7, ly: -0.75 },
+  { mood: 'fix', lx: -0.7, ly: -0.75, prop: 'cup' },
   { mood: 'idle', reach: 'L', lx: -0.95, ly: 0.2, tongue: true, dust: true },
-  { mood: 'tool', lx: 0.6, ly: -0.9 },
+  { mood: 'tool', lx: 0.6, ly: -0.9, prop: 'twz' },
 ];
 function FixSam() {
   const [k, setK] = React.useState(() => (Math.random() * 2) | 0);
@@ -60,7 +60,7 @@ function FixSam() {
   return (
     <span className="fx-sam">
       {f.dust ? <span className={'fx-dust ' + (f.reach === 'L' ? 'l' : 'r')} key={k} aria-hidden="true"><i /><i /><i /><i /></span> : null}
-      <SESamsoom mood={f.mood} reach={f.reach} tongue={f.tongue} lookX={f.lx} lookY={f.ly} size={88} />
+      <SESamsoom mood={f.mood} reach={f.reach} tongue={f.tongue} prop={f.prop} lookX={f.lx} lookY={f.ly} size={88} />
     </span>
   );
 }
