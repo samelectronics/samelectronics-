@@ -5221,4 +5221,11 @@ export const R8: Record<string, string> = {
   "Price quoted before you pay": "السعر واضح قبل الدفع",
   "Packed by hand in Deira": "مغلّف يدوياً في ديرة",
   "Same shop · same hands": "نفس المحل · نفس الأيدي",
+  "412 likes": "412 إعجاباً",
+  "Stock drop · iPhone 15 Pro OLED": "وصول جديد · شاشات OLED آيفون 15 برو",
+  "New follower": "متابع جديد",
+  "“Price for 20 × A54?”": "«كم سعر 20 × A54؟»",
+  "Answered in 4 min": "تمّ الرد خلال 4 دقائق",
+  "Saved 86 times": "حُفظ 86 مرة",
+  "Battery week · −15%": "أسبوع البطاريات · −15%",
 };

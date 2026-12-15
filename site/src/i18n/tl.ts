@@ -4300,5 +4300,12 @@ const DICT: Record<string, string> = {
   "Price quoted before you pay": "Presyo bago ka magbayad",
   "Packed by hand in Deira": "Inimpake sa kamay sa Deira",
   "Same shop · same hands": "Parehong tindahan · parehong kamay",
+  "412 likes": "412 likes",
+  "Stock drop · iPhone 15 Pro OLED": "Bagong stock · iPhone 15 Pro OLED",
+  "New follower": "Bagong follower",
+  "“Price for 20 × A54?”": "“Presyo ng 20 × A54?”",
+  "Answered in 4 min": "Sinagot sa 4 min",
+  "Saved 86 times": "Na-save nang 86 beses",
+  "Battery week · −15%": "Battery week · −15%",
 };
 export default DICT;

@@ -4322,5 +4322,12 @@ const DICT: Record<string, string> = {
   "Price quoted before you pay": "Preu clar abans de pagar",
   "Packed by hand in Deira": "Embalat a mà a Deira",
   "Same shop · same hands": "Mateixa botiga · mateixes mans",
+  "412 likes": "412 m'agrada",
+  "Stock drop · iPhone 15 Pro OLED": "Arribada · OLED iPhone 15 Pro",
+  "New follower": "Nou seguidor",
+  "“Price for 20 × A54?”": "«Preu per 20 × A54?»",
+  "Answered in 4 min": "Resposta en 4 min",
+  "Saved 86 times": "Desat 86 vegades",
+  "Battery week · −15%": "Setmana de bateries · −15%",
 };
 export default DICT;

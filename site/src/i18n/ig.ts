@@ -4321,5 +4321,12 @@ const DICT: Record<string, string> = {
   "Price quoted before you pay": "A na-ekwu ọnụahịa tupu ịkwụ ụgwọ",
   "Packed by hand in Deira": "Ejiri aka kwakọọ na Deira",
   "Same shop · same hands": "Otu ụlọ ahịa · otu aka",
+  "412 likes": "Mmasị 412",
+  "Stock drop · iPhone 15 Pro OLED": "Ngwa ọhụrụ · iPhone 15 Pro OLED",
+  "New follower": "Onye na-eso ọhụrụ",
+  "“Price for 20 × A54?”": "“Ọnụahịa 20 × A54?”",
+  "Answered in 4 min": "Azara n'ime nkeji 4",
+  "Saved 86 times": "Echekwara ugboro 86",
+  "Battery week · −15%": "Izu batrị · −15%",
 };
 export default DICT;

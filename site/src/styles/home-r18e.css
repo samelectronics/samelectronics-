@@ -44,3 +44,44 @@ html body #deals :is(.dl-spot, .dl-card) { background: linear-gradient(180deg, r
 html body #deals :is(.dl-spot, .dl-card)::before { background: linear-gradient(90deg, rgba(247, 192, 50, 0) 8%, rgba(247, 192, 50, .55) 50%, rgba(247, 192, 50, 0) 92%) top / 100% 1px no-repeat !important; }
 html body #deals .dl-track::after { display: none !important; }
 html body #deals .dl-carwrap { background: linear-gradient(180deg, #2E3033, #26282B) !important; }
+
+/* #33 The Feed: a real 3D phone in a lit stage, a running wall of the handle behind it, live activity cards around it */
+html body #social .fw-stage { position: relative; overflow: visible; }
+html body #social .fw-wall { position: absolute; inset: -40px -10vw -40px -6vw; display: flex; flex-direction: column; justify-content: center; gap: 6px; pointer-events: none; z-index: 0; overflow: hidden;
+  -webkit-mask-image: radial-gradient(70% 60% at 55% 50%, #000 30%, transparent 78%); mask-image: radial-gradient(70% 60% at 55% 50%, #000 30%, transparent 78%); }
+html body #social .fw-wall b { display: block; white-space: nowrap; font: 800 74px/1 'Space Grotesk', sans-serif; letter-spacing: -.03em; color: rgba(38, 40, 43, .07); animation: fwRun 60s linear infinite; }
+html body #social .fw-wall b:nth-child(even) { color: transparent; -webkit-text-stroke: 1.2px rgba(38, 40, 43, .12); animation-direction: reverse; animation-duration: 75s; }
+html body #social .fw-wall b.r2 { color: rgba(255, 255, 255, .28); }
+@keyframes fwRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* the phone turns further toward the text and stands on a real contact shadow with a long soft shade */
+html body #social .fx-tilt { transform: rotateY(-24deg) rotateX(7deg) rotateZ(1.5deg); }
+html[dir="rtl"] body #social .fx-tilt { transform: rotateY(24deg) rotateX(7deg) rotateZ(-1.5deg); }
+html body #social .fx-floor { bottom: -54px; height: 64px; background: radial-gradient(closest-side, rgba(38, 40, 43, .55), rgba(38, 40, 43, .18) 55%, rgba(38, 40, 43, 0)); filter: blur(8px); }
+html body #social .fx-body { box-shadow: 30px 40px 60px -20px rgba(70, 48, 0, .45), 60px 80px 120px -40px rgba(70, 48, 0, .35); }
+html body #social .fw-glow { background: radial-gradient(closest-side, rgba(255, 255, 255, .7), rgba(255, 244, 214, .25) 50%, rgba(255, 255, 255, 0)) !important; }
+/* live activity cards: frosted glass, one slides in while the last one leaves */
+html body #social .fw-notes { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+html body #social .fw-note { position: absolute; display: flex; align-items: center; gap: 10px; min-width: 210px; padding: 10px 14px 10px 10px; border-radius: 16px; background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 18px 40px -16px rgba(70, 48, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(255, 255, 255, .5);
+  opacity: 0; transform: translateY(18px) scale(.92); transition: opacity .6s, transform .7s cubic-bezier(.2, .9, .25, 1.15); color: #26282B; }
+html body #social .fw-note.on { opacity: 1; transform: none; }
+html body #social .fw-note.was { opacity: 0; transform: translateY(-16px) scale(.96); }
+html body #social .fw-note > i { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: #26282B; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15); }
+html body #social .fw-note > i::before { content: ''; width: 16px; height: 16px; background: #F7C032; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+html body #social .fw-note.k-like > i::before { background: #FF3B5C; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E"); }
+html body #social .fw-note.k-follow > i::before { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='8' r='4'/%3E%3Cpath d='M2 20c0-4 3.6-6 8-6s8 2 8 6z'/%3E%3Cpath d='M19 7v6M16 10h6' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+html body #social .fw-note.k-comment > i::before { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E"); }
+html body #social .fw-note.k-save > i::before { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
+html body #social .fw-note b { display: block; font: 700 14px/1.2 'Space Grotesk', sans-serif; }
+html body #social .fw-note small { display: block; font-size: 11.5px; color: #5F6368; margin-top: 2px; }
+html body #social .fw-note.p0 { left: -4%; top: 18%; } html body #social .fw-note.p1 { right: -6%; top: 30%; }
+html body #social .fw-note.p2 { left: -10%; top: 62%; } html body #social .fw-note.p3 { right: -2%; top: 72%; }
+/* the QR follows the contact sheets' rounded, logo-centred style */
+html body #social .fw-qr-svg { padding: 6px; } html body #social .fw-qr-svg .se-qr { width: 100%; height: 100%; display: block; }
+@media (max-width: 760px) { html body #social .fw-wall b { font-size: 44px; } html body #social .fw-note { min-width: 0; padding: 8px 10px 8px 8px; transform-origin: center; }
+  html body #social .fw-note.p0, html body #social .fw-note.p2 { left: 0; } html body #social .fw-note.p1, html body #social .fw-note.p3 { right: 0; } html body #social .fw-note b { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { html body #social .fw-wall b { animation: none; } }
+html body #social.on .fx-tilt { animation: fxIn .9s cubic-bezier(.2,.9,.25,1) both, fxSway2 11s ease-in-out .9s infinite; }
+html[dir="rtl"] body #social.on .fx-tilt { animation: fxIn .9s cubic-bezier(.2,.9,.25,1) both, fxSway2R 11s ease-in-out .9s infinite; }
+@keyframes fxSway2 { 50% { transform: rotateY(-17deg) rotateX(5deg) rotateZ(.8deg) translateY(-8px); } }
+@keyframes fxSway2R { 50% { transform: rotateY(17deg) rotateX(5deg) rotateZ(-.8deg) translateY(-8px); } }

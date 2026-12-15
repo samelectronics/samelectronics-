@@ -3,9 +3,9 @@
 // each playing our posts (stock drops, restocks, offers, bench tests) with story bars, likes and captions; one row of
 // the three networks in their own colours with ONE QR code that follows the chosen network; and a slim moving strip
 // with the next landing and this week's drops. Yellow section in the page's colour order.
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import qrcode from 'qrcode-generator';
+import React, { useEffect, useRef, useState } from 'react';
 import { T } from '@/components/site/ui';
+import QrCode from '@/components/site/QrCode';
 
 const NET = [
   { id: 'ig', name: 'Instagram', href: 'https://instagram.com/samelectronics.uae', n: '12.4K', c: 'linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)', icon: '/icons/instagram.svg' },
@@ -21,10 +21,18 @@ const POSTS = [
 const STEP = 3200;
 const WALL = ['samsung-sp', 'solo-bat', 'solo-bcv', 'solo-cam', 'apple-sp', 'solo-scr', 'xiaomi-sp', 'solo-flx', 'google-sp', 'solo-board', 'huawei-sp', 'rep-fixed'].map((n) => '/assets/pose/' + n + '-480.webp');
 
-function Qr({ text }: { text: string }) {
-  const svg = useMemo(() => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }, [text]);
-  return <span className="fw-qr-svg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
+// owner R18 #33: the same rounded, logo-centred QR as the contact sheets, with the network's own mark in the middle
+function Qr({ text, icon }: { text: string; icon: string }) {
+  return <span className="fw-qr-svg" aria-hidden="true"><QrCode text={text} logo={<img src={icon} alt="" />} /></span>;
 }
+// owner R18 #33 ("so dead and empty, just the phone sitting there"): live activity cards drift in around the phone, one at a time,
+// like the notifications a shop sees on its own account (sample texts; nothing is drawn inside the phone's glass)
+const NOTE = [
+  { k: 'like', t: '412 likes', s: 'Stock drop · iPhone 15 Pro OLED' },
+  { k: 'follow', t: 'New follower', s: '@deira.fix.center' },
+  { k: 'comment', t: '“Price for 20 × A54?”', s: 'Answered in 4 min' },
+  { k: 'save', t: 'Saved 86 times', s: 'Battery week · −15%' },
+];
 
 // owner (CC18, 4th ask): "the phone is some 2D game, the screen is broken, contents going outside of the phone itself".
 // The wall of floating cards and the flat phone are gone. One real phone, turned slightly toward the text, with a titanium
@@ -138,12 +146,14 @@ export default function FeedWall() {
             ))}
           </div>
           <div className="fw-qr" key={N.id}>
-            <Qr text={N.href} />
+            <Qr text={N.href} icon={N.icon} />
             <span><small>{T('Scan with your phone')}</small><b>{N.name}</b><a className="fw-follow" href={N.href} target="_blank" rel="noopener noreferrer" style={{ ['--c' as string]: N.c } as React.CSSProperties}>{T('Follow')} <i>→</i></a></span>
           </div>
         </div>
         <div className="fw-stage" ref={stage} aria-label={T('Our latest posts')} onPointerMove={tilt} onPointerLeave={() => { untilt(); if (post === null) setHold(false); }} onPointerEnter={() => setHold(true)} onPointerDown={down} onPointerUp={up}>
           <span className="fw-glow" aria-hidden="true" />
+          <span className="fw-wall" aria-hidden="true">{[0, 1, 2, 3, 4].map((r) => <b key={r} className={'r' + r}><bdi>{'@SAMELECTRONICS.UAE · '.repeat(6)}</bdi></b>)}</span>
+          <span className="fw-notes" aria-hidden="true">{NOTE.map((n, i) => <span key={n.k} className={'fw-note k-' + n.k + ' p' + i + (k % NOTE.length === i ? ' on' : (k + NOTE.length - 1) % NOTE.length === i ? ' was' : '')}><i /><span><b>{T(n.t)}</b><small>{T(n.s)}</small></span></span>)}</span>
           <Device net={N} k={k} hearts={hearts} a={act} />
           <small className="fw-try">{T('Tap a post · double-tap to like · swipe to switch')}</small>
         </div>

@@ -4322,5 +4322,12 @@ const DICT: Record<string, string> = {
   "Price quoted before you pay": "Bei inajulikana kabla ya kulipa",
   "Packed by hand in Deira": "Hufungwa kwa mkono Deira",
   "Same shop · same hands": "Duka lilelile · mikono ileile",
+  "412 likes": "Vipendwa 412",
+  "Stock drop · iPhone 15 Pro OLED": "Mzigo mpya · iPhone 15 Pro OLED",
+  "New follower": "Mfuasi mpya",
+  "“Price for 20 × A54?”": "“Bei ya 20 × A54?”",
+  "Answered in 4 min": "Imejibiwa kwa dakika 4",
+  "Saved 86 times": "Imehifadhiwa mara 86",
+  "Battery week · −15%": "Wiki ya betri · −15%",
 };
 export default DICT;
