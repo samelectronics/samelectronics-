@@ -116,3 +116,19 @@ html body .shop-hd .sp-crumb i { width: auto !important; height: auto !important
 html body .shop-hd .sp-crumb i::before { content: '/'; color: rgba(255,255,255,.35); }
 html body .shop-hd .sp-crumb .crb-back { display: none; }
 @media (max-width: 640px) { html body .shop-hd .sp-crumb .crb-full, html body .shop-hd .sp-crumb i, html body .shop-hd .sp-crumb [aria-current="page"] { display: none !important; } html body .shop-hd .sp-crumb .crb-back { display: inline; } }
+
+/* S-4b (CC28, CC40): the bar and its drop-down are ONE shape: the same solid 2px yellow outline runs down both sides,
+   no line where they meet, one soft shadow under the whole thing. The bar's ring is cut at its bottom edge, the list's at its top. */
+html body .shop-scan .ss.open .ss-bar { box-shadow: 0 0 40px -10px rgba(247,192,50,.45) !important; }
+html body .shop-scan .ss.open .ss-bar::before { background: #F7C032 !important; bottom: 0; padding-bottom: 0; }
+html body .shop-scan .ss.open .ss-drop { box-shadow: 0 0 0 2px #F7C032, 0 40px 70px -24px rgba(0,0,0,.55) !important; clip-path: inset(0 -6px -90px -6px) !important; border-top: 1px solid #EEF0F2; }
+/* S-4b, sticky bar: same single shape. The list hangs straight off the bar (no gap on phones) and neither ring crosses the join */
+html body .shop-dock .ss.open .ss-drop { top: 100% !important; margin-top: 0 !important; clip-path: inset(0 -30px -90px -30px) !important; border-top: 1px solid #EEF0F2; }
+html body .shop-dock .ss.open .ss-bar { clip-path: inset(-30px -30px 0 -30px); }
+html body .shop-dock .ss.open { height: auto !important; min-height: 0 !important; }
+/* S-4b, Home hero search: the same single shape as the Shop search. While suggestions are open the form loses its
+   bottom corners, the list hangs straight off it, and one solid yellow outline wraps both (no ring across the join). */
+.se-search-glow:has(.se-hs-list) { border-radius: 10px 10px 0 0 !important; box-shadow: 0 0 40px -10px rgba(247,192,50,.45) !important; }
+.se-search-glow:has(.se-hs-list)::before { content: ''; position: absolute; inset: -2px -2px 0 -2px; border: 2px solid #F7C032; border-bottom: 0; border-radius: 12px 12px 0 0; pointer-events: none; }
+.se-search-glow:has(.se-hs-list)::after { display: none; }
+.se-search-glow .se-hs-list { top: 100%; border-radius: 0 0 12px 12px; border-top: 1px solid #EEF0F2; box-shadow: 0 0 0 2px #F7C032, 0 30px 60px -20px rgba(0,0,0,.45); clip-path: inset(0 -30px -90px -30px); transform-origin: top; }
