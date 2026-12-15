@@ -42,3 +42,9 @@ html body .shs-col .rp-chan .shs-b { width: 100%; min-height: 48px; justify-cont
   html body .shs { width: calc(100vw - 24px) !important; padding: 18px !important; }
   html body .shs-h b { font-size: 21px !important; line-height: 24px !important; }
 }
+/* S-5e side ads: kicker 11px mono under a 22px title, everything enters at once (0.5s), no gold link on the white tile */
+html body .sxp-tile .sxp-k { font-size: 11px !important; }
+html body .sxp-tile b { font-size: 22px !important; line-height: 1.12 !important; }
+html body .sxp-tile b, html body .sxp-tile small, html body .sxp-tile .clip-pic { animation-duration: .5s !important; animation-delay: 0s !important; }
+html body .sxp-side .sxp-tile.w .sxp-go { color: #26282B !important; }
+html body .sxp-side { grid-auto-rows: 1fr; }

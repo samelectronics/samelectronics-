@@ -4274,5 +4274,6 @@ const DICT: Record<string, string> = {
   "Scroll through the page": "Recorre la pàgina",
   "Every review here comes from a confirmed order.": "Cada ressenya d’aquí ve d’una comanda confirmada.",
   "Part type": "Tipus de peça",
+  "Pallets to every country": "Palets a qualsevol país",
 };
 export default DICT;

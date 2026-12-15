@@ -5172,4 +5172,5 @@ export const R8: Record<string, string> = {
   "Scroll through the page": "تصفّح الصفحة",
   "Every review here comes from a confirmed order.": "كل تقييم هنا يأتي من طلب مؤكد.",
   "Part type": "نوع القطعة",
+  "Pallets to every country": "منصّات إلى كل بلد",
 };

@@ -4593,5 +4593,6 @@ const DICT: Record<string, string> = {
   "Scroll through the page": "पेज पर आगे बढ़ें",
   "Every review here comes from a confirmed order.": "यहाँ हर समीक्षा एक पुष्ट ऑर्डर से आती है।",
   "Part type": "पार्ट का प्रकार",
+  "Pallets to every country": "हर देश तक पैलेट",
 };
 export default DICT;

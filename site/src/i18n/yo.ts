@@ -4274,5 +4274,6 @@ const DICT: Record<string, string> = {
   "Scroll through the page": "Yí ojú-ìwé",
   "Every review here comes from a confirmed order.": "Gbogbo àgbéyẹ̀wò níbí wá láti inú àṣẹ tí a ti fìdí rẹ̀ múlẹ̀.",
   "Part type": "Irú ẹ̀yà",
+  "Pallets to every country": "Àwọn pálẹ̀ẹ̀tì sí gbogbo orílẹ̀-èdè",
 };
 export default DICT;

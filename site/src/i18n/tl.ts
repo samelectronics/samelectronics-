@@ -4252,5 +4252,6 @@ const DICT: Record<string, string> = {
   "Scroll through the page": "Mag-scroll sa pahina",
   "Every review here comes from a confirmed order.": "Bawat review dito ay mula sa kumpirmadong order.",
   "Part type": "Uri ng piyesa",
+  "Pallets to every country": "Mga pallet sa bawat bansa",
 };
 export default DICT;

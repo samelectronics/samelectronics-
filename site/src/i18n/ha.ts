@@ -4274,5 +4274,6 @@ const DICT: Record<string, string> = {
   "Scroll through the page": "Gungura shafin",
   "Every review here comes from a confirmed order.": "Kowane sharhi a nan ya fito daga oda da aka tabbatar.",
   "Part type": "Nau'in sashe",
+  "Pallets to every country": "Fallet zuwa kowace ƙasa",
 };
 export default DICT;
