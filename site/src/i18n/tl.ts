@@ -4258,5 +4258,10 @@ const DICT: Record<string, string> = {
   "You are here": "Nandito ka",
   "Fits my device": "Kasya sa aking device",
   "Fits my devices": "Kasya sa aking mga device",
+  "Still stuck? Samsoom answers in seconds, any time.": "May tanong pa? Sumasagot si Samsoom sa ilang segundo, anumang oras.",
+  "Can I see prices in another currency?": "Puwede ko bang makita ang presyo sa ibang currency?",
+  "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Oo. Nakatakda sa AED ang presyo, at ipinapakita ng switch sa itaas ng mga piyesa ang bawat presyo sa EUR o USD ayon sa kasalukuyang palitan. Lagi mong babayaran ang halagang AED na kinukumpirma namin sa iyo.",
+  "Can I save the phones I repair most?": "Puwede ko bang i-save ang mga phone na madalas kong ayusin?",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Oo. Idagdag sila sa My devices sa Shop o sa iyong account, at mamarkahan para sa iyo ang bawat piyesang kasya sa kanila.",
 };
 export default DICT;

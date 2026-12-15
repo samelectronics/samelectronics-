@@ -5178,4 +5178,9 @@ export const R8: Record<string, string> = {
   "You are here": "أنت هنا",
   "Fits my device": "يناسب جهازي",
   "Fits my devices": "يناسب أجهزتي",
+  "Still stuck? Samsoom answers in seconds, any time.": "ما زلت محتارًا؟ سمسوم يجيب في ثوانٍ، في أي وقت.",
+  "Can I see prices in another currency?": "هل يمكنني رؤية الأسعار بعملة أخرى؟",
+  "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "نعم. الأسعار محددة بالدرهم، والمفتاح فوق القطع يعرض كل سعر باليورو أو الدولار بسعر الصرف الحالي. تدفع دائمًا المبلغ بالدرهم الذي نؤكده معك.",
+  "Can I save the phones I repair most?": "هل يمكنني حفظ الهواتف التي أصلحها أكثر؟",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "نعم. أضفها في «أجهزتي» في المتجر أو في حسابك، وسنميّز لك كل قطعة تناسبها.",
 };

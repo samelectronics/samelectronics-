@@ -53,6 +53,7 @@ export const FAQ: Record<Topic, [string, string][]> = {
     ['Which payment methods do you accept?', 'The methods available today are listed on the Payments page. The owner switches methods on and off, so the list is always current.'],
     ['Is VAT included?', 'Prices for UAE customers include 5% VAT, shown separately at checkout. Export orders are zero-rated.'],
     ['Can I pay cash in the shop?', 'Yes, cash and card are accepted in our Deira shop.'],
+    ['Can I see prices in another currency?', 'Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.'],
   ],
   membership: [
     ['What is Sam Charge?', 'Our membership: one card for customers, one for repair shops and suppliers, and an invitation-only card for our most loyal customers.'],
@@ -66,6 +67,7 @@ export const FAQ: Record<Topic, [string, string][]> = {
   account: [
     ['Do I need an account to order?', 'No. You can check out as a guest. An account keeps your orders, devices, saved parts and points in one place.'],
     ['When can I write a review?', 'After staff confirm your order. Reviews are marked Verified purchase so other buyers can trust them.'],
+    ['Can I save the phones I repair most?', 'Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.'],
     ['How do I delete my data?', 'Use the privacy form on the Contact page. We answer within 30 days.'],
   ],
   visit: [

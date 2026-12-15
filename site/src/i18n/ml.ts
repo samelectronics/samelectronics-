@@ -4282,5 +4282,10 @@ const DICT: Record<string, string> = {
   "You are here": "നിങ്ങൾ ഇവിടെയാണ്",
   "Fits my device": "എന്റെ ഉപകരണത്തിന് യോജിക്കുന്നത്",
   "Fits my devices": "എന്റെ ഉപകരണങ്ങൾക്ക് യോജിക്കുന്നത്",
+  "Still stuck? Samsoom answers in seconds, any time.": "ഇനിയും സംശയമുണ്ടോ? Samsoom നിമിഷങ്ങൾക്കുള്ളിൽ, എപ്പോൾ വേണമെങ്കിലും മറുപടി നൽകും.",
+  "Can I see prices in another currency?": "വിലകൾ മറ്റൊരു കറൻസിയിൽ കാണാമോ?",
+  "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "അതെ. വിലകൾ AED-യിലാണ്, പാർട്ടുകൾക്ക് മുകളിലുള്ള സ്വിച്ച് ഓരോ വിലയും ഇപ്പോഴത്തെ നിരക്കിൽ EUR അല്ലെങ്കിൽ USD-യിൽ കാണിക്കും. ഞങ്ങൾ നിങ്ങളുമായി ഉറപ്പിക്കുന്ന AED തുകയാണ് നിങ്ങൾ എപ്പോഴും അടയ്ക്കുക.",
+  "Can I save the phones I repair most?": "ഞാൻ ഏറ്റവും കൂടുതൽ നന്നാക്കുന്ന ഫോണുകൾ സേവ് ചെയ്യാമോ?",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "അതെ. ഷോപ്പിലോ അക്കൗണ്ടിലോ My devices-ൽ ചേർക്കൂ, അവയ്ക്ക് യോജിക്കുന്ന ഓരോ പാർട്ടും നിങ്ങൾക്കായി അടയാളപ്പെടുത്തും.",
 };
 export default DICT;

@@ -28,13 +28,18 @@ function List({ topic, items }: { topic: Topic; items: [string, string][] }) {
 export default function Faq({ topic, all = false, limit }: { topic?: Topic; all?: boolean; limit?: number }) {
   const D = useMemo(data, []); const [tab, setTab] = useState<Topic>(topic || 'shop'), [q, setQ] = useState('');
   if (!all && topic) {
-    const tp = TOPICS.find((x) => x.id === topic)!;
+    const tp = TOPICS.find((x) => x.id === topic)!, n = Math.min(8, Math.max(4, limit ?? 6));
     return (
       <section className="sp-sec w fq-sec" id="faq" data-tour-step="11" data-tour-title="Good to know" data-tour-text="The questions people ask most, answered in one place. Still stuck? Ask Samsoom.">
         <div className="sp-wrap fq-wrap">
           <div className="fq-head"><span className={'fq-ico fq-' + tp.theme}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={tp.icon} /></svg></span><div><span className="sp-eb">{T('QUESTIONS')} · {T(tp.name)}</span><h2 className="sp-h2">{T('Good to know')}</h2></div><a className="fq-all" href={'/faq#' + topic}>{T('All questions')} →</a></div>
-          <List topic={topic} items={limit ? D[topic].slice(0, limit) : D[topic]} />
-          {limit && D[topic].length > limit ? <a className="fq-more" href="/faq">{T('More questions')} <span aria-hidden="true">→</span></a> : null}
+          {/* S-11b (CC49): 6 questions per section by default (never fewer than 4 or more than 8), the most asked first,
+              then "More questions" and a Samsoom tip */}
+          <List topic={topic} items={D[topic].slice(0, n)} />
+          <div className="fq-foot">
+            {D[topic].length > n ? <a className="fq-more" href="/faq">{T('More questions')} <span aria-hidden="true">→</span></a> : null}
+            <p className="fq-tip"><span>{T('Still stuck? Samsoom answers in seconds, any time.')}</span><button type="button" className="sp-btn sm" onClick={() => window.dispatchEvent(new CustomEvent('se:chat', { detail: {} }))}>{T('Ask Samsoom')}</button></p>
+          </div>
         </div>
       </section>
     );

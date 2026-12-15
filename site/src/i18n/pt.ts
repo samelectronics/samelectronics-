@@ -4280,5 +4280,10 @@ const DICT: Record<string, string> = {
   "You are here": "Você está aqui",
   "Fits my device": "Compatível com o meu aparelho",
   "Fits my devices": "Compatível com os meus aparelhos",
+  "Still stuck? Samsoom answers in seconds, any time.": "Ainda com dúvidas? O Samsoom responde em segundos, a qualquer hora.",
+  "Can I see prices in another currency?": "Posso ver os preços noutra moeda?",
+  "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Sim. Os preços estão em AED e o seletor acima das peças mostra cada preço em EUR ou USD à taxa atual. Paga sempre o valor em AED que confirmamos consigo.",
+  "Can I save the phones I repair most?": "Posso guardar os telemóveis que mais reparo?",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Sim. Adicione-os em Os meus aparelhos, na Loja ou na sua conta, e cada peça compatível fica assinalada.",
 };
 export default DICT;

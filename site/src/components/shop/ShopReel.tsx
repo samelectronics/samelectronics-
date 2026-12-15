@@ -74,17 +74,35 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
         text(T('Original, OLED, Incell, AAA'), tx, H * 0.36 + 4.6 * s, '500 ' + Math.round(1.9 * s) + 'px Inter, sans-serif', '#C9CBCE', 'left', a);
         const n = Math.round(25 + 0 * l); text(T('from'), tx, H * 0.545, '500 ' + Math.round(1.8 * s) + 'px Inter, sans-serif', '#9DA1A6', 'left', eo((l - 0.45) * 3));
         text('AED ' + Math.round(n * eo((l - 0.45) * 2.2)), tx, H * 0.545 + 6 * s, font(800, Math.round(6 * s)), Y, 'left', eo((l - 0.45) * 3)); },
-      // 2 · ONE SCREEN, EVERY GRADE (owner CC p.37 / UC p.9-12: "bland graphite background, white text nearly touching the progress bar, cheap tags not
-      //     matching the website, doesn't even cover all the qualities"). All nine qualities in the catalogue appear together as one graphite ladder
-      //     in the brand colours; a yellow highlight steps down it while the screen floats beside it. Same left margin and title line as the other scenes.
-      (l) => { fill('#34363A', '#26282B'); const s = u(), nw = narrow(); spot(W * (nw ? 0.7 : 0.74), H * 0.5, H * 1.1, 'rgba(247,192,50,.18)'); beams(l, '255,214,120', 0.5); ghost('GRADES', l);
-        const GR = ['Original', 'Compatible', 'Standard', 'AAA', 'AA', 'OLED Soft', 'OLED Big', 'OLED Small', 'Incell'], tx = nw ? W * 0.06 : W * 0.08, ty = nw ? H * 0.28 : H * 0.27;
-        const ta = eo(l * 4); text(T('One screen.'), tx, ty, font(800, Math.round((nw ? 5.4 : 6.2) * s)), '#fff', 'left', ta); text(T('Every grade.'), tx, ty + (nw ? 6.2 : 7) * s, font(800, Math.round((nw ? 5.4 : 6.2) * s)), Y, 'left', eo((l - 0.06) * 4));
-        const act = Math.min(GR.length - 1, Math.max(0, Math.floor((l - 0.1) * 1.12 * GR.length))), ca = eo(l * 5), cols = 3, cw = (nw ? W * 0.29 : W * 0.15), chh = nw ? 3.2 * s : 2.7 * s, gap = nw ? 0.8 * s : 0.7 * s, gy = nw ? H * 0.5 : ty + 9.6 * s;
-        GR.forEach((g, i) => { const cx = tx + (i % cols) * (cw + gap), cy = gy + Math.floor(i / cols) * (chh + gap), on = i === act; x.save(); x.globalAlpha = ca; x.beginPath(); x.roundRect(cx, cy, cw, chh, 0.8 * s);
-          if (on) { x.shadowColor = 'rgba(247,192,50,.55)'; x.shadowBlur = 14; x.fillStyle = Y; } else x.fillStyle = i < act ? '#3A3C41' : '#2C2E32'; x.fill(); x.shadowBlur = 0; x.lineWidth = Math.max(1, 0.1 * s); x.strokeStyle = on ? Y : i < act ? 'rgba(247,192,50,.45)' : 'rgba(255,255,255,.12)'; x.stroke();
-          x.font = '600 ' + Math.round(1.55 * s) + "px Inter, system-ui, sans-serif"; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = on ? G : i < act ? '#F4F5F6' : '#9DA1A6'; x.fillText(T(g), cx + 1.3 * s, cy + chh / 2 + 0.08 * s); x.restore(); });
-        const k = back(l * 2.6), px = nw ? W * 0.8 : W * 0.74, py = (nw ? H * 0.27 : H * 0.5) + Math.sin(l * 5) * 4; pic('scr', px + (1 - k) * W * 0.4, py, H * (nw ? 0.36 : 0.8), -0.05 * (1 - k) + Math.sin(l * 3) * 0.012, Math.min(1, k * 1.4));
+      // 2 · ONE SCREEN, EVERY GRADE · R17 S-5c (CC32, UC11 "STILL AN ISSUE"): the screen part sits centred and every one of the
+      //     10 grades sweeps across it in turn (~0.25 s each), its tag in the approved grade colour, a soft vertical light in that
+      //     colour passing over the glass. The big OUTLINED word sits behind. No diagonal light, no progress bar.
+      (l) => { fill('#34363A', '#26282B'); const s = u(), nw = narrow(); spot(W * 0.5, H * 0.56, H * 0.95, 'rgba(247,192,50,.14)');
+        // the outlined word behind (stroke only), drifting slowly
+        x.save(); x.globalAlpha = 0.16; x.font = font(900, Math.round(H * (nw ? 0.34 : 0.56))); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = Math.max(1, H * 0.004); x.strokeStyle = '#fff'; x.strokeText(T('GRADES'), W / 2 + (0.5 - l) * W * 0.06, H * 0.56); x.restore();
+        const GR: [string, string, string, string][] = [['Original', '#26282B', '#F7C032', '#F7C032'], ['OLED Soft', '#0A5F35', '#fff', '#21B36B'], ['OLED Big', '#0B6B3C', '#fff', '#21B36B'], ['OLED Small', '#117A45', '#fff', '#2BC47A'], ['Incell', '#1F56C8', '#fff', '#4C86F0'], ['AAA', '#994708', '#fff', '#E07A1E'], ['AA', '#B0530B', '#fff', '#F08A2A'], ['Compatible', '#3D4146', '#fff', '#C9CCD0'], ['Standard', '#5A5E64', '#fff', '#D7DADE'], ['Other', '#71757B', '#fff', '#E4E6E8']];
+        const tx = nw ? W * 0.06 : W * 0.08, ty = nw ? H * 0.2 : H * 0.27, fz = Math.round((nw ? 5 : 6.2) * s);
+        text(T('One screen.'), tx, ty, font(800, fz), '#fff', 'left', eo(l * 4)); text(T('Every grade.'), tx, ty + (nw ? 5.8 : 7) * s, font(800, fz), Y, 'left', eo((l - 0.06) * 4));
+        // the screen, centred
+        // centred, but never under the title: on wide screens the part moves right just enough to clear the longest title line
+        x.font = font(800, fz); const tw = Math.max(x.measureText(T('One screen.')).width, x.measureText(T('Every grade.')).width);
+        const k = back(l * 2.6), sh = H * (nw ? 0.5 : 0.74), cx = nw ? W * 0.5 : Math.min(W * 0.66, Math.max(W * 0.5, tx + tw + sh * 0.34 + 3 * s)), cy = (nw ? H * 0.62 : H * 0.55) + Math.sin(l * 5) * 3;
+        pic('scr', cx, cy + (1 - k) * H * 0.3, sh, Math.sin(l * 3) * 0.01, Math.min(1, k * 1.4));
+        // the sweep: 10 grades between l = 0.18 and 0.92
+        const t0 = 0.18, span = 0.74, g = (l - t0) / span;
+        if (g > 0 && g < 1) { const i = Math.min(GR.length - 1, Math.floor(g * GR.length)), q = g * GR.length - i, [name, bg, fg, glow] = GR[i];
+          // the glass of the screen in the pose shot: a little right of centre, about a quarter as wide as the shot
+          const gx = cx + sh * 0.05, gw = sh * 0.26, gy = cy + sh * 0.045, gh = sh * 0.52, sw = gw, bx = gx - gw / 2 + q * gw; // a soft vertical band of the grade colour passes over the glass
+          const band = x.createLinearGradient(bx - sw * 0.35, 0, bx + sw * 0.35, 0); band.addColorStop(0, 'rgba(0,0,0,0)'); band.addColorStop(0.5, glow); band.addColorStop(1, 'rgba(0,0,0,0)');
+          x.save(); x.globalAlpha = 0.45 * Math.sin(q * Math.PI); x.globalCompositeOperation = 'screen'; x.fillStyle = band; x.beginPath(); x.roundRect(gx - gw / 2, gy - gh / 2, gw, gh, gw * 0.12); x.clip(); x.fillRect(gx - gw / 2, gy - gh / 2, gw, gh); x.restore();
+          // the tag slides in, holds centred on the screen, slides out
+          const e = q < 0.28 ? eo(q / 0.28) - 1 : q > 0.72 ? eo((q - 0.72) / 0.28) : 0, tagX = gx + e * sh * 0.3, tagY = gy + gh * 0.36, a = 1 - Math.abs(e);
+          x.save(); x.globalAlpha = a; x.font = '700 ' + Math.round(1.9 * s) + "px 'JetBrains Mono', monospace"; const lab = T(name).toUpperCase(), tw = x.measureText(lab).width + 3.2 * s, th = 3.6 * s;
+          x.shadowColor = glow; x.shadowBlur = 18; x.fillStyle = bg; x.beginPath(); x.roundRect(tagX - tw / 2, tagY - th / 2, tw, th, th / 2); x.fill(); x.shadowBlur = 0;
+          if (name === 'Original') { x.lineWidth = Math.max(1.5, 0.16 * s); x.strokeStyle = Y; x.stroke(); }
+          x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, tagX, tagY + 0.1 * s); x.restore();
+          // the count: which grade of ten
+          text(String(i + 1).padStart(2, '0') + ' / 10', tx, ty + (nw ? 10.4 : 12.2) * s, '600 ' + Math.round(1.6 * s) + "px 'JetBrains Mono', monospace", 'rgba(255,255,255,.62)', 'left', eo((l - 0.15) * 6)); }
         flash(l, '#fff'); },
       // 3 · battery week: yellow, the battery spins in, a -15% stamp slams with a shake
       (l) => { fill('#F7C032', '#E8A912'); const s = u(); spot(W * 0.6, H * 0.5, H, 'rgba(255,255,255,.35)'); beams(l, '255,250,232', 0.7); ghost('BATTERY', l, true);

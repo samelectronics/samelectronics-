@@ -4280,5 +4280,10 @@ const DICT: Record<string, string> = {
   "You are here": "O wà níbí",
   "Fits my device": "Ó bá ẹ̀rọ mi mu",
   "Fits my devices": "Ó bá àwọn ẹ̀rọ mi mu",
+  "Still stuck? Samsoom answers in seconds, any time.": "Ṣé o ṣì ní ìbéèrè? Samsoom máa ń dáhùn láàárín ìṣẹ́jú-àáyá, nígbàkigbà.",
+  "Can I see prices in another currency?": "Ṣé mo lè rí iye owó ní owó mìíràn?",
+  "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Bẹ́ẹ̀ni. A ṣètò iye owó ní AED, ìyípadà tó wà lókè àwọn ẹ̀yà náà sì máa ń fi iye owó kọ̀ọ̀kan hàn ní EUR tàbí USD ní ìwọ̀n pàṣípààrọ̀ ìsinsìnyí. Iye AED tí a fìdí rẹ̀ múlẹ̀ pẹ̀lú rẹ ni o máa ń san nígbà gbogbo.",
+  "Can I save the phones I repair most?": "Ṣé mo lè fi àwọn fóònù tí mo máa ń tún jù pamọ́?",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Bẹ́ẹ̀ni. Fi wọ́n kún My devices nínú Ṣọ́ọ̀bù tàbí àkáǹtì rẹ, a ó sì sàmì sí gbogbo ẹ̀yà tó bá wọn mu fún ọ.",
 };
 export default DICT;

@@ -4280,5 +4280,10 @@ const DICT: Record<string, string> = {
   "You are here": "Asii jirtu",
   "Fits my device": "Meeshaa koof ni mijata",
   "Fits my devices": "Meeshaalee koof ni mijata",
+  "Still stuck? Samsoom answers in seconds, any time.": "Ammas gaaffii qabdaa? Samsoom sekondii keessatti, yeroo kamiyyuu deebisa.",
+  "Can I see prices in another currency?": "Gatii maallaqa biraatiin arguu nan danda’aa?",
+  "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Eeyyee. Gatiin AED tiin kaa’ame, furtuun kutaalee irratti jiru gatii hunda EUR ykn USD tiin gatii jijjiirraa ammaatiin agarsiisa. Yeroo hunda maallaqa AED nu waliin mirkaneessinu kaffalta.",
+  "Can I save the phones I repair most?": "Bilbilota baay’ee suphu olkaa’uu nan danda’aa?",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Eeyyee. Daldala ykn herrega kee keessatti Meeshaalee koo jalatti dabaladhu, kutaan isaan waliin mijatu hundi siif mallattoo godhama.",
 };
 export default DICT;

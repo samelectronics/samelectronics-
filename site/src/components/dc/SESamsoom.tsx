@@ -411,7 +411,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '14px',
                                 boxSizing: 'border-box',
-                                border: '4.4px solid #26282B',
+                                border: '3.9px solid #26282B',
                                 borderBottom: 'none',
                                 borderRadius: '14px 14px 0 0',
                               }}
@@ -510,7 +510,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '3.5px solid #26282B',
+                                border: '3.1px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -525,7 +525,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '3.5px solid #26282B',
+                                border: '3.1px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -600,8 +600,8 @@ function render(v: Vals) {
                           <span
                             style={
                               v.yawnO
-                                ? { width: '16px', height: '20px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%', background: '#5A2E1E', animation: 'smYawn 3s ease-in-out 1 both' }
-                                : v.kissH ? { width: '11px', height: '11px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%', background: '#E9707A', marginTop: '2px', animation: 'smPucker 2.8s ease-in-out infinite' } : { width: '10px', height: '12px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%' }
+                                ? { width: '16px', height: '20px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%', background: '#5A2E1E', animation: 'smYawn 3s ease-in-out 1 both' }
+                                : v.kissH ? { width: '11px', height: '11px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%', background: '#E9707A', marginTop: '2px', animation: 'smPucker 2.8s ease-in-out infinite' } : { width: '10px', height: '12px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%' }
                             }
                           ></span>
                         </>
@@ -985,7 +985,7 @@ export default SESamsoom;
  *  (the right hand is the mirror). `point`: the index finger stretches out and the others curl in, for "no no" and
  *  pointing at things. Drawn fingers-down in a 24x26 box; the wrist meets the arm cable at the top. */
 function CuteHand({ point }: { point: boolean }) {
-  const st = { stroke: '#26282B', strokeWidth: 1.15, strokeLinejoin: 'round' as const };
+  const st = { stroke: '#26282B', strokeWidth: 1.15 / .86 * .88, strokeLinejoin: 'round' as const };
   const f = (x: number, y2: number) => <rect x={x - 1.85} y={9.5} width={3.7} height={y2 - 9.5} rx={1.85} fill="url(#samCute)" {...st} />;
   return (
     <g>
@@ -993,11 +993,14 @@ function CuteHand({ point }: { point: boolean }) {
         <linearGradient id="samCute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
       </defs>
       <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.1" strokeLinecap="round" />
-      {point ? <>{f(8.3, 14.6)}{f(12.2, 23.2)}{f(15.9, 14.2)}</> : <>{f(8.1, 18.2)}{f(12, 19.2)}{f(15.9, 18.2)}</>}
+      {/* X-2 (UC3 red): cuter tiny baby hands: the whole hand ~14% smaller, a rounder palm and short chubby fingers */}
+      <g transform="translate(12 6) scale(.86) translate(-12 -6)">
+      {point ? <>{f(8.4, 14)}{f(12.2, 21)}{f(15.8, 13.8)}</> : <>{f(8.3, 15.8)}{f(12, 16.6)}{f(15.7, 15.8)}</>}
       <rect x="15.6" y="5.2" width="3.7" height="7.4" rx="1.85" transform="rotate(-38 17.45 8.9)" fill="url(#samCute)" {...st} />
-      <ellipse cx="12" cy="9" rx="6.3" ry="5.4" fill="url(#samCute)" {...st} />
+      <ellipse cx="12" cy="9.4" rx="6.2" ry="5.9" fill="url(#samCute)" {...st} />
       <path d="M8.2 6.6c1.2-1.3 3-1.9 4.8-1.7" stroke="rgba(255,255,255,.75)" strokeWidth="1.1" strokeLinecap="round" fill="none" />
       {point ? <path d="M7.4 12.4c1.2.8 2.4.8 3.2.2M13.9 12.3c.8.6 2 .7 3.1-.1" stroke="rgba(38,40,43,.45)" strokeWidth=".7" strokeLinecap="round" fill="none" /> : null}
+      </g>
     </g>
   );
 }

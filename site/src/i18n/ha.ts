@@ -4280,5 +4280,10 @@ const DICT: Record<string, string> = {
   "You are here": "Kuna nan",
   "Fits my device": "Ya dace da na'urata",
   "Fits my devices": "Ya dace da na'urori na",
+  "Still stuck? Samsoom answers in seconds, any time.": "Har yanzu kana da tambaya? Samsoom yana amsawa cikin daƙiƙoƙi, kowane lokaci.",
+  "Can I see prices in another currency?": "Zan iya ganin farashi da wani kuɗi?",
+  "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Eh. An saita farashi da AED, kuma maɓallin da ke saman kayan yana nuna kowane farashi da EUR ko USD a farashin musaya na yanzu. Kullum kana biyan adadin AED da muka tabbatar da kai.",
+  "Can I save the phones I repair most?": "Zan iya ajiye wayoyin da na fi gyarawa?",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Eh. Ƙara su a ƙarƙashin Na’urori na a Shago ko a asusunka, kuma za a yi maka alama a kowane sashi da ya dace da su.",
 };
 export default DICT;
