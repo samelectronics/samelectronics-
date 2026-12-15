@@ -76,7 +76,7 @@ function render(v: Vals) {
                   viewBox="0 0 24 26"
                   width="19"
                   height="20.6"
-                  style={{ position: 'absolute', left: '-0.7px', top: '46.2px', overflow: 'visible', transform: 'rotate(33.7deg) scaleX(-1) scale(' + v.handS + ')', transformOrigin: '9.5px 0', /* owner (18 Nov): each hand is the mirror of the other, both thumbs pointing outward */ /* owner (15 Nov): the connector sits ON the cable end, along its direction */ filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
+                  style={{ position: 'absolute', left: '-0.7px', top: '46.2px', overflow: 'visible', zIndex: 3, transform: 'rotate(33.7deg) scaleX(-1) scale(' + v.handS + ')', transformOrigin: '9.5px 0', /* owner (18 Nov): each hand is the mirror of the other, both thumbs pointing outward */ /* owner (15 Nov): the connector sits ON the cable end, along its direction */ filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
                 >
                   
                   <defs>
@@ -142,7 +142,7 @@ function render(v: Vals) {
                   viewBox="0 0 24 26"
                   width="19"
                   height="20.6"
-                  style={{ position: 'absolute', left: '1.7px', top: '46.2px', overflow: 'visible', transform: 'rotate(-33.7deg) scale(' + v.handS + ')', transformOrigin: '9.5px 0', filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
+                  style={{ position: 'absolute', left: '1.7px', top: '46.2px', overflow: 'visible', zIndex: 3, transform: 'rotate(-33.7deg) scale(' + v.handS + ')', transformOrigin: '9.5px 0', filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
                 >
                   
                   <defs>
@@ -956,11 +956,12 @@ function SamsoomItem({ v }: { v: Vals }) {
     // R18 (owner: "the stuff he gets from his back must be improved"): real bench tools, not one toy screwdriver. Each
     // pull brings out a different one: precision driver, opening pick + spudger, suction cup, tweezers, a fresh battery.
     // It pops out from behind him with an overshoot and a small glint at the tip.
-    const k = v.toolKind === 'spud' ? 'spud' : 'drv';
+    const k = 'drv'; // R19 (owner: "how does that look realistic"): the spudger read as a black stick; only the real screwdriver
     return (
+      // owner (R19): smaller, and IN his hand: the handle's middle sits on the palm, the yellow fingers (drawn above) wrap it
       <span className="sm-pull" key={k} style={{ position: 'absolute', left: 0, top: 0 }}>
         {/* R19 (owner: "the tools he holds are awfully fake"): the real bench tools, rendered from the same 3D rig as the repair lab */}
-        <img src={'/assets/pose/tool-' + k + '-240.webp'} alt="" draggable={false} style={{ position: 'absolute', left: '-26px', top: '-104px', height: '104px', width: 'auto', transformOrigin: '50% 95%', animation: v.itemAnim, filter: 'drop-shadow(0 2px 2px rgba(0,0,0,.35))', pointerEvents: 'none' }} />
+        <img src={'/assets/pose/tool-' + k + '-480.webp'} alt="" draggable={false} style={{ position: 'absolute', left: '-22px', top: '-46px', height: '80px', width: 'auto', transform: 'rotate(12deg)', transformOrigin: '50% 65%', zIndex: 1, animation: v.itemAnim, filter: 'drop-shadow(0 2px 2px rgba(0,0,0,.35))', pointerEvents: 'none' }} />
       </span>
     );
   }
@@ -1001,22 +1002,28 @@ export default SESamsoom;
  *  (the right hand is the mirror). `point`: the index finger stretches out and the others curl in, for "no no" and
  *  pointing at things. Drawn fingers-down in a 24x26 box; the wrist meets the arm cable at the top. */
 function CuteHand({ point }: { point: boolean }) {
-  const st = { stroke: '#26282B', strokeWidth: 1.15 / .86 * .88, strokeLinejoin: 'round' as const };
-  const f = (x: number, y2: number) => <rect x={x - 1.85} y={9.5} width={3.7} height={y2 - 9.5} rx={1.85} fill="url(#samCute)" {...st} />;
+  // owner (R19): small, cute and PROPER — a little rounded palm, four fingers that together are as wide as the palm,
+  // and a thumb; drawn as one silhouette with one outline (the dark pass underneath), fine creases between fingers
+  const X = [8.55, 11.05, 13.55, 16.05];
+  const L = point ? [13.1, 13.6, 13.4, 20.2] : [16.3, 17.3, 17.0, 15.6];
+  const parts = (fill: string, stroke?: string) => (
+    <g fill={fill} stroke={stroke || 'none'} strokeWidth={stroke ? 2.1 : 0} strokeLinejoin="round">
+      <rect x="7.1" y="3.2" width="10.4" height="9.6" rx="3.6" />
+      {X.map((x, k) => <rect key={k} x={x - 1.3} y={9.4} width={2.6} height={L[k] - 9.4} rx={1.3} />)}
+      <rect x="16.2" y="5.4" width="2.9" height="6.6" rx="1.45" transform="rotate(-36 17.65 8.7)" />
+    </g>
+  );
   return (
     <g>
       <defs>
         <linearGradient id="samCute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
       </defs>
       <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.1" strokeLinecap="round" />
-      {/* X-2 (UC3 red): cuter tiny baby hands: the whole hand ~14% smaller, a rounder palm and short chubby fingers */}
-      <g transform="translate(12 6) scale(.86) translate(-12 -6)">
-      {point ? <>{f(8.4, 14)}{f(12.2, 21)}{f(15.8, 13.8)}</> : <>{f(8.3, 15.8)}{f(12, 16.6)}{f(15.7, 15.8)}</>}
-      <rect x="15.6" y="5.2" width="3.7" height="7.4" rx="1.85" transform="rotate(-38 17.45 8.9)" fill="url(#samCute)" {...st} />
-      <ellipse cx="12" cy="9.4" rx="6.2" ry="5.9" fill="url(#samCute)" {...st} />
-      <path d="M8.2 6.6c1.2-1.3 3-1.9 4.8-1.7" stroke="rgba(255,255,255,.75)" strokeWidth="1.1" strokeLinecap="round" fill="none" />
-      {point ? <path d="M7.4 12.4c1.2.8 2.4.8 3.2.2M13.9 12.3c.8.6 2 .7 3.1-.1" stroke="rgba(38,40,43,.45)" strokeWidth=".7" strokeLinecap="round" fill="none" /> : null}
-      </g>
+      {parts('#26282B', '#26282B')}
+      {parts('url(#samCute)')}
+      <path d={X.slice(0, 3).map((x, k) => 'M' + (x + 1.25) + ' 11.6V' + (Math.min(L[k], L[k + 1]) - 1.2)).join('')} stroke="rgba(38,40,43,.5)" strokeWidth=".55" strokeLinecap="round" fill="none" />
+      <path d="M8.6 5.6c1.1-1.1 2.6-1.5 4.2-1.3" stroke="rgba(255,255,255,.8)" strokeWidth="1" strokeLinecap="round" fill="none" />
+      {point ? <path d="M7.6 12.6c1.6.7 3.6.8 6.9.1" stroke="rgba(38,40,43,.4)" strokeWidth=".6" strokeLinecap="round" fill="none" /> : null}
     </g>
   );
 }

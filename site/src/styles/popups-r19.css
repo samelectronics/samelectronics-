@@ -1,0 +1,94 @@
+/* R19 · owner: "the pop-ups are still cheap", "the text next to the QR is stuck to it", "the progress-bar glow is
+   sometimes not on the actual edges", "the VPN options are too long". */
+
+/* ---------- contact sheets: no flat saturated banner. A calm white header: the channel's glossy app tile, the title in
+   graphite, a hairline under it. Colour lives in the tile and the main button only. ---------- */
+html body .cx2.lit .cx2-heading {
+  background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+  padding: 4px 2px 18px !important; min-height: 0 !important; margin-bottom: 2px !important;
+  border-bottom: 1px solid rgba(38,40,43,.08) !important; gap: 16px !important; color: #26282B !important;
+}
+html body .cx2.lit .cx2-heading::before, html body .cx2.lit .cx2-heading::after, html body .cx2.lit .cx2-heading svg.cx2-circ { display: none !important; }
+html body .cx2.lit .cx2-heading .cx2-h, html body .cx2.lit.call .cx2-heading .cx2-h { color: #26282B !important; text-shadow: none !important; font: 700 26px/1.15 'Space Grotesk', Inter, sans-serif !important; letter-spacing: -.01em; }
+html body .cx2.lit .cx2-mark {
+  width: 56px !important; height: 56px !important; flex: none; display: grid !important; place-items: center; border-radius: 16px !important;
+  background: var(--hb, linear-gradient(160deg, #3D3E3F, #26282B)) !important; color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -10px 18px -10px rgba(0,0,0,.25), 0 10px 22px -12px rgba(20,22,26,.55), 0 0 0 1px rgba(38,40,43,.06) !important;
+  position: relative; overflow: hidden;
+}
+html body .cx2.lit .cx2-mark::after { content: ''; position: absolute; inset: 0 0 50% 0; background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0)); pointer-events: none; }
+html body .cx2.lit .cx2-mark .blg { --s: 30px; }
+html[data-theme="dark"] body .cx2.lit .cx2-heading { border-bottom-color: rgba(255,255,255,.08) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-heading .cx2-h { color: #F2F3F5 !important; }
+@media (max-width: 600px) { html body .cx2.lit .cx2-mark { width: 46px !important; height: 46px !important; border-radius: 13px !important; } html body .cx2.lit .cx2-heading .cx2-h { font-size: 21px !important; } }
+
+/* ---------- QR: room between the code and its words, and the words set as a title + one line ---------- */
+html body .cx2.lit .cx2-qr { column-gap: 20px !important; gap: 10px 20px !important; padding: 14px 18px 14px 14px !important; align-items: center !important; }
+html body .cx2.lit .cx2-qr .cx2-qrt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+html body .cx2.lit .cx2-qr .cx2-qrt b { font: 700 14px/1.3 'Space Grotesk', Inter, sans-serif; color: #26282B; }
+html body .cx2.lit .cx2-qr .cx2-qrt small { font: 500 12.5px/1.45 Inter, sans-serif !important; color: #6A6D72 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-qr .cx2-qrt b { color: #F2F3F5; }
+@media (max-width: 600px) { html body .cx2.lit .cx2-qr { column-gap: 14px !important; } }
+
+/* ---------- the timer glow: the layer covers the whole card and takes the card's OWN corners, so its bottom line sits
+   exactly on the card's edge and curves up into the corners, whatever the card's size or radius ---------- */
+html body .se-et2, html body .se-et2[data-pill] {
+  position: absolute !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important;
+  height: auto !important; width: auto !important; border-radius: inherit !important; overflow: visible !important;
+  -webkit-mask-image: none !important; mask-image: none !important; pointer-events: none; z-index: 5;
+}
+html body .se-et2::before, html body .se-et2 i, html body .se-et2[data-pill]::before, html body .se-et2[data-pill] i {
+  content: ''; position: absolute !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; height: auto !important;
+  box-sizing: border-box !important; background: none !important; border: 0 solid transparent !important; border-bottom-width: 3px !important; border-radius: inherit !important;
+}
+html body .se-et2 i, html body .se-et2[data-pill] i { width: auto !important; display: block !important; }
+html body .se-et2::before, html body .se-et2[data-pill]::before { border-bottom-color: rgba(247,192,50,.18) !important; }
+html body .se-et2 i, html body .se-et2[data-pill] i { border-bottom-color: #F7C032 !important; }
+/* e-mail: the four app logos sit INSIDE a white tile (they overflowed the dark one) */
+html body .cx2.lit.mail .cx2-mark { background: linear-gradient(180deg, #FFFFFF, #F1F2F4) !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack { --ms: 19px !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack img { width: 19px !important; height: 19px !important; }
+
+/* ---------- e-mail apps: each logo on its own, side by side — no white discs, no overlap, no graphite slab ---------- */
+html body .blg-stack { gap: 6px !important; }
+html body .blg-stack img, html body .cx2.lit .blg-stack img { padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; filter: none !important; position: static !important; }
+html body .blg-stack img + img { margin-inline-start: 0 !important; }
+html body .cx2.lit .cx2-mark .blg-stack, html body .mc-veil .mc-mark .blg-stack { padding: 0 !important; background: none !important; border-radius: 0 !important; }
+/* the 56px tile: the four apps as a neat 2×2 set */
+html body .cx2.lit.mail .cx2-mark .blg-stack { display: grid !important; grid-template-columns: 18px 18px; gap: 5px !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack img { width: 18px !important; height: 18px !important; }
+html body .cx2.lit .ct-swb .blg-stack { gap: 4px !important; }
+html body .cx2.lit .ct-swb .blg-stack img { width: 16px !important; height: 16px !important; }
+/* the send button on e-mail: light, with the apps in a row, instead of the graphite slab */
+html body .cx2.lit.mail .cx2-b.go { background: #FFFFFF !important; color: #26282B !important; border: 1.5px solid #26282B !important; box-shadow: 0 6px 18px -10px rgba(38,40,43,.45) !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack { gap: 6px !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack img { width: 18px !important; height: 18px !important; }
+html body .cx2.lit.mail .cx2-b.go:hover { background: #FFF8E1 !important; }
+html[data-theme="dark"] body .cx2.lit.mail .cx2-b.go { background: #F2F3F5 !important; border-color: #F2F3F5 !important; }
+
+/* ---------- copy: a real pill button, not an underlined link ---------- */
+html body .cx2.lit .cx2-copy { display: inline-flex !important; align-items: center; gap: 7px; margin-top: 12px; padding: 8px 14px 8px 12px !important; border-radius: 999px !important;
+  background: #FFFFFF !important; border: 1px solid rgba(38,40,43,.14) !important; color: #26282B !important; font: 600 14px/1 var(--font-sans, inherit) !important;
+  text-decoration: none !important; box-shadow: 0 1px 2px rgba(38,40,43,.08); cursor: pointer; transition: border-color .15s, background .15s; }
+html body .cx2.lit .cx2-copy:hover { border-color: #F7C032 !important; background: #FFFBEF !important; }
+html body .cx2.lit .cx2-copy.ok { border-color: #22B45A !important; color: #178A43 !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-copy { background: #26282B !important; color: #F2F3F5 !important; border-color: rgba(255,255,255,.16) !important; }
+
+/* ---------- the automatic details: a calm label and a tidy two-column list ---------- */
+html body .cx2.lit .cx2-sys .cx2-sys-h { letter-spacing: .02em !important; text-transform: none !important; font: 600 12.5px/1.3 var(--font-sans, inherit) !important; color: #6B6E73 !important; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+html body .cx2.lit .cx2-sys .cx2-sys-h .se-it { margin-inline-start: auto; }
+html body .cx2-kvl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; row-gap: 7px; padding-top: 2px; }
+html body .cx2-kv { display: contents; }
+html body .cx2-kv em { font-style: normal; font-size: 12.5px; color: #8A8D92; white-space: nowrap; }
+html body .cx2-kv b { font: 500 12.5px/1.35 var(--font-mono, ui-monospace, monospace); color: #26282B; overflow-wrap: anywhere; }
+html[data-theme="dark"] body .cx2-kv b { color: #E9EAEC; }
+html body .cx2.lit .cx2-sys .cx2-pv { -webkit-mask-image: none !important; mask-image: none !important; }
+/* stronger hold over the older sheet text rules */
+html body .cx2.lit .cx2-sys small.cx2-sys-h { font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: .01em !important; color: #6B6E73 !important; }
+html body .cx2.lit .cx2-sys .cx2-pv .cx2-kv em { font: 400 12.5px/1.35 var(--font-sans, inherit) !important; color: #8A8D92 !important; }
+html body .cx2.lit .cx2-sys .cx2-pv .cx2-kv b { font: 500 12px/1.35 var(--font-mono, ui-monospace, monospace) !important; color: #26282B !important; letter-spacing: 0 !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-sys .cx2-pv .cx2-kv b { color: #E9EAEC !important; }
+html body .cx2.lit .cx2-sys .cx2-pv { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent) !important; mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent) !important; padding-bottom: 14px; }
+html body .cx2.lit button.cx2-copy { font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+/* QR centre on e-mail: one clean mark (Gmail), not two half logos */
+html body .cx2.lit .cx2-qrw .blg-stack img:not(:first-child) { display: none !important; }

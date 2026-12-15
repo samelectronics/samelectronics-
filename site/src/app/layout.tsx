@@ -49,7 +49,8 @@ import '@/styles/lit.css';
 import '@/styles/shop-r17.css'; // Shop round 17 (owner CC 26-56 + UC): one place for every Shop rule
 import '@/styles/tags6.css'; // R17 approved tag colours (best-to-basic tiers), last so it wins
 import '@/styles/popups-r18.css'; // owner R18 pop-ups, last so it wins
-import '@/styles/home-r18e.css'; // owner R18 batch E section visuals, last
+import '@/styles/home-r18e.css'; // owner R18 batch E section visuals
+import '@/styles/popups-r19.css'; // owner R19 pop-ups, last so it wins
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),
