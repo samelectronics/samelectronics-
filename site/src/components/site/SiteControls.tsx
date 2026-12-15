@@ -98,7 +98,16 @@ export default function SiteControls() {
     const onLang = () => force((n) => n + 1);
     try { const th = localStorage.getItem('se-theme'); if (th === 'dark') document.documentElement.dataset.theme = 'dark'; } catch { /* */ }
     // PWA: the service worker (production only) and the install offer shown in Settings
-    if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('/sw.js').catch(() => {});
+    // owner (R18: "the phone and tablet are stuck on a very old version"): the worker is fetched past every cache, checked
+    // again whenever the tab comes back, and when a new one takes over the page reloads once so the visitor sees the new site
+    if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+      const had = !!navigator.serviceWorker.controller; let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      }).catch(() => {});
+    }
     const bip = (e: Event) => { e.preventDefault(); setInst(e as unknown as { prompt: () => void }); }; window.addEventListener('beforeinstallprompt', bip);
     // every click gives its own quiet sound (buttons and links; the element can name one with data-sound)
     // R16 rule 11 (owner: "the sounds take time before playing"): with a mouse or pen the sound plays the moment the
