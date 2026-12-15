@@ -151,12 +151,12 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             {model ? (() => { const sp = specOf(model.id), n = D.products.filter((x) => x.model_id === model.id).length, rows = ([['Released', sp?.year ? String(sp.year) : ''], ['Display', sp?.display || ''], ['Chip', sp?.chip || ''], ['Battery', sp?.battery || ''], ['Storage', sp?.storage?.join(' · ') || '']] as [string, string][]).filter((r) => r[1]);
               return (
                 <aside className="pv-about" aria-label={T('About this model')}>
-                  {hasModelPhoto(model.id) ? <span className="pv-about-ph"><ModelPhoto id={model.id} h={96} /></span> : null}
+                  {hasModelPhoto(model.id) ? <span className="pv-about-ph"><ModelPhoto id={model.id} h={168} /></span> : null}
                   <div className="pv-about-b">
                     <small>{T('ABOUT THIS MODEL')}</small>
                     <b>{model.name}</b>
                     <span>{p.brandName}{model.series ? ' · ' + model.series : ''} · {T(model.device === 'tablet' ? 'Tablet' : model.device === 'watch' ? 'Watch' : 'Phone')}</span>
-                    {rows.length ? <dl>{rows.map(([k, v]) => <React.Fragment key={k}><dt>{T(k)}</dt><dd>{v}</dd></React.Fragment>)}</dl> : null}
+                    {rows.length ? <dl>{rows.map(([k, v]) => <div key={k} className={'pv-spc' + (k === 'Storage' ? ' w' : '')}><dt>{T(k)}</dt><dd>{v}</dd></div>)}</dl> : null}
                     <a href={'/brands#' + model.id}>{n} {T(n === 1 ? 'part for this model' : 'parts for this model')} →</a>
                   </div>
                 </aside>
@@ -281,7 +281,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
         {also.length ? (
           <section className="pv-kit">
             <div className="sp-head"><div><span className="sp-eb">{T('Repair kit builder')}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('Everything else for the')} {p.modelName}</h3></div>
-              <div className="pv-kitsum"><span>{kitIds.length} {T('parts')} · <b>{aed(kitSum, false)}</b> </span><button type="button" className="sp-btn sm" onClick={(e) => { kitIds.forEach((k, i) => (i === 0 ? flyToCart(img.current, k, e) : store.add(k))); store.kit(p.modelName + ' kit', kitIds); }}>{T('Add the kit to cart')}</button></div>
+              <div className="pv-kitsum"><span>{kitIds.length} {T(kitIds.length === 1 ? 'part' : 'parts')} · <b>{aed(kitSum, false)}</b> </span><button type="button" className="sp-btn sm" onClick={(e) => { kitIds.forEach((k, i) => (i === 0 ? flyToCart(img.current, k, e) : store.add(k))); store.kit(p.modelName + ' kit', kitIds); }}>{T('Add the kit to cart')}</button></div>
             </div>
             <div className="pv-kitrow">{also.filter((a, i, l) => l.findIndex((b) => b.category === a.category) === i).map((a) => (
               <label key={a.id} className={'pv-ki' + (kit.includes(a.id) ? ' on' : '')}><input type="checkbox" checked={kit.includes(a.id)} onChange={() => setKit(kit.includes(a.id) ? kit.filter((k) => k !== a.id) : [...kit, a.id])} /><img src={a.img} alt="" loading="lazy" /><span><b>{a.part_name}</b><small>{a.gradeName} · {aed(a.price, false)}</small></span></label>

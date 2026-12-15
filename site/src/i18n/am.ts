@@ -4347,5 +4347,8 @@ const DICT: Record<string, string> = {
   "Website level": "የድረ-ገጽ ደረጃ",
   "Channel": "መንገድ",
   "Guest, this device": "እንግዳ፣ ይህ መሣሪያ",
+  "All prices in this currency": "ሁሉም ዋጋዎች በዚህ ምንዛሪ",
+  "Every price on the site": "በድረ-ገጹ ያለ እያንዳንዱ ዋጋ",
+  "Just this listing": "ይህ ዝርዝር ብቻ",
 };
 export default DICT;

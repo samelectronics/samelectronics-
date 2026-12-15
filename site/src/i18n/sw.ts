@@ -4345,5 +4345,8 @@ const DICT: Record<string, string> = {
   "Website level": "Kiwango cha tovuti",
   "Channel": "Njia",
   "Guest, this device": "Mgeni, kifaa hiki",
+  "All prices in this currency": "Bei zote kwa sarafu hii",
+  "Every price on the site": "Kila bei kwenye tovuti",
+  "Just this listing": "Bidhaa hii tu",
 };
 export default DICT;

@@ -145,7 +145,9 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   // owner (R12): "the ads still don't show when I scroll": the list stopped at 24 parts until "Show more" was pressed, so
   // only two ads ever appeared. The next page now loads by itself as the end comes near, and the ads keep coming.
   const moreRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { const el = moreRef.current; if (!el) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setPage((n) => n + 1); }, { rootMargin: '900px 0px' }); io.observe(el); return () => io.disconnect(); });
+  // owner (R19): "the Q&A updated while I scrolled and kicked me back up": endless auto-loading kept pushing the Q&A away.
+  // Only the first two extra pages load by themselves (and only when the visitor scrolls DOWN onto the bar); after that the button does it.
+  useEffect(() => { const el = moreRef.current; if (!el || page >= 3) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && e.boundingClientRect.top > 0) setPage((n) => Math.min(n + 1, 3)); }, { rootMargin: '0px 0px 400px 0px' }); io.observe(el); return () => io.disconnect(); }, [page]);
   useEffect(() => { try { localStorage.setItem('se-shop-view', JSON.stringify(view)); } catch { /* */ } }, [view]);
   const open = useCallback((p: Product) => setPid(p.id), []);
   const close = useCallback(() => setPid(null), []);
@@ -298,7 +300,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               <div className="ssc-l">
                 <small>{T('Showing')}</small>
                 <h2>{(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const fam = FAMILIES.filter((x) => x.cats.length && x.cats.every((c) => f.cats.includes(c))); const famCats = new Set(fam.flatMap((x) => x.cats)); const catNames = f.cats.filter((c) => !famCats.has(c)).map((c) => String(name('cats', c) || c)); const partNames = [...fam.map((x) => T(x.name)), ...catNames]; const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : partNames; const sub = (pick('models').length || pick('brands').length) && partNames.length ? ' · ' + partNames.slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
-                {(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed && fx.fixed.trim() ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{prettyQuery(fx.fixed)}</b>?</button> : null; })()}
+                {(() => { const fx = f.q && f.q.trim().length > 2 && res.length < 3 ? fix(f.q) : null; /* R19: only offer a correction when the search finds (almost) nothing */ return fx && fx.changed && fx.fixed.trim() ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{prettyQuery(fx.fixed)}</b>?</button> : null; })()}
               </div>
               <dl className="ssc-st">
                 <div><dt>{T('results')}</dt><dd>{fmt(res.length)}</dd></div>

@@ -4345,5 +4345,8 @@ const DICT: Record<string, string> = {
   "Website level": "Ìpele ojú òpó",
   "Channel": "Ọ̀nà",
   "Guest, this device": "Àlejò, ẹ̀rọ yìí",
+  "All prices in this currency": "Gbogbo iye owó ní owó yìí",
+  "Every price on the site": "Gbogbo iye lórí ojú òpó",
+  "Just this listing": "Ọjà yìí nìkan",
 };
 export default DICT;

@@ -4345,5 +4345,8 @@ const DICT: Record<string, string> = {
   "Website level": "Nível no site",
   "Channel": "Canal",
   "Guest, this device": "Convidado, este dispositivo",
+  "All prices in this currency": "Todos os preços nesta moeda",
+  "Every price on the site": "Cada preço do site",
+  "Just this listing": "Só este anúncio",
 };
 export default DICT;

@@ -4347,5 +4347,8 @@ const DICT: Record<string, string> = {
   "Website level": "网站等级",
   "Channel": "渠道",
   "Guest, this device": "访客，本设备",
+  "All prices in this currency": "所有价格使用此货币",
+  "Every price on the site": "网站上的每个价格",
+  "Just this listing": "仅此商品",
 };
 export default DICT;

@@ -4345,5 +4345,8 @@ const DICT: Record<string, string> = {
   "Website level": "Matakin shafi",
   "Channel": "Hanya",
   "Guest, this device": "Baƙo, wannan na'ura",
+  "All prices in this currency": "Duk farashi a wannan kuɗi",
+  "Every price on the site": "Kowane farashi a shafin",
+  "Just this listing": "Wannan kaya kawai",
 };
 export default DICT;

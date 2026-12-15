@@ -4345,5 +4345,8 @@ const DICT: Record<string, string> = {
   "Website level": "Sadarkaa marsariitii",
   "Channel": "Karaa",
   "Guest, this device": "Keessummaa, meeshaa kana",
+  "All prices in this currency": "Gatii hunda maallaqa kanaan",
+  "Every price on the site": "Gatii marsariitii irra jiru hunda",
+  "Just this listing": "Tarree kana qofa",
 };
 export default DICT;

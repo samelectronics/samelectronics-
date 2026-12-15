@@ -10,6 +10,7 @@ import { store, useStore } from '@/lib/store';
 import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { brandInk } from '@/lib/brandInk';
+import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 
 const TRY = ['iPhone 13 screen', 'A54 battery', 'Redmi Note 12 charging flex', 'S23 back cover', 'Pixel 7 camera'];
 
@@ -75,7 +76,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                         <div key={g} className="ss-grp"><span className="ss-gh">{T(g)}<i>{xs.length}</i></span>
                           {xs.map((s) => { n++; const i = n; return (
                             <button key={s.kind + s.label} type="button" role="option" aria-selected={hi === i} className={'ss-it' + (hi === i ? ' hi' : '')} onMouseEnter={() => setHi(i)} onClick={() => go(s.q)}>
-                              <span className="ss-thumb">{s.img ? <img src={s.img.replace(/-480\.webp$/, '-240.webp')} alt="" /> : s.brand ? <SEBrandLogo brand={s.brand} h={14} fit="56x16" color={brandInk(s.brand)} /> : null}</span>
+                              <span className={'ss-thumb' + (s.kind === 'model' && s.model && hasModelPhoto(s.model) ? ' mdl' : '')}>{s.kind === 'model' && s.model && hasModelPhoto(s.model) ? <ModelPhoto id={s.model} h={40} /> : s.img ? <img src={s.img.replace(/-480\.webp$/, '-240.webp')} alt="" /> : s.brand ? <SEBrandLogo brand={s.brand} h={14} fit="56x16" color={brandInk(s.brand)} /> : null}</span>
                               <span className="ss-txt"><b>{mark(s.kind === 'part' ? s.label.split(' · ')[0] : s.label)}</b><small>{s.brand && s.img ? <SEBrandLogo brand={s.brand} h={10} fit="44x12" color={brandInk(s.brand)} /> : null}{T(s.sub)}</small></span>
                               {s.kind === 'part' && s.id && byId(s.id) ? <GradeTag g={byId(s.id)!.grade} name={byId(s.id)!.gradeName} size="sm" /> : null}
                               {s.price ? <span className="ss-pr">{aed(s.price, false)}</span> : (() => { const ps = products().filter((p) => (s.kind === 'model' ? p.model_id === s.model : p.brand === s.brand)); return ps.length ? <span className="ss-cnt"><b>{ps.length} {T('parts')}</b><small>{T('from')} {aed(Math.min(...ps.map((p) => p.price)), false)}</small></span> : <span className="ss-cnt"><small>{T('ask us')}</small></span>; })()}
@@ -85,7 +86,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                     </div>
                     {cur ? (
                       <div className="ss-prev" key={cur.label}>
-                        <span className="ss-prev-img">{pic ? <img src={pic} alt="" /> : null}</span>
+                        <span className={'ss-prev-img' + (cur.kind === 'model' && cur.model && hasModelPhoto(cur.model) ? ' mdl' : '')}>{cur.kind === 'model' && cur.model && hasModelPhoto(cur.model) ? <ModelPhoto id={cur.model} h={150} /> : pic ? <img src={pic} alt="" /> : null}</span>
                         <span className="ss-prev-k">{cur.brand ? <SEBrandLogo brand={cur.brand} h={14} fit="64x16" color={brandInk(cur.brand)} /> : null}<i>{cur.kind === 'part' ? T('Part') : cur.kind === 'model' ? T('Model') : T('Brand')}</i></span>
                         {/* S-4g (CC30-31): the grade is listed once, in the price-per-grade list below, never again in the title */}
                         <b className="ss-prev-t">{cur.kind === 'part' ? cur.label.replace(/ · [^·]+$/, '') : cur.label}</b>

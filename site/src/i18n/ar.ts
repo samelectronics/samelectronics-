@@ -5244,4 +5244,7 @@ export const R8: Record<string, string> = {
   "Website level": "المستوى في الموقع",
   "Channel": "القناة",
   "Guest, this device": "زائر، هذا الجهاز",
+  "All prices in this currency": "كل الأسعار بهذه العملة",
+  "Every price on the site": "كل سعر في الموقع",
+  "Just this listing": "هذا المنتج فقط",
 };

@@ -4345,5 +4345,8 @@ const DICT: Record<string, string> = {
   "Website level": "Webguneko maila",
   "Channel": "Kanala",
   "Guest, this device": "Gonbidatua, gailu hau",
+  "All prices in this currency": "Prezio guztiak moneta honetan",
+  "Every price on the site": "Webguneko prezio guztiak",
+  "Just this listing": "Iragarki hau bakarrik",
 };
 export default DICT;
