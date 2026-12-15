@@ -137,3 +137,7 @@ html[data-theme="dark"] body .cx2.lit .cx2-qrw { box-shadow: 0 0 0 1px rgba(255,
 html[data-theme="dark"] body .cx2.lit .cx2-destination { background: #2F3135 !important; border-color: rgba(255,255,255,.07) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important; }
 html[data-theme="dark"] body .cx2.lit .cx2-destination .cx2-val { background: none !important; box-shadow: none !important; }
 html[data-theme="dark"] body .cx2.lit .cx2-hours span { color: #C4C7CB !important; }
+
+/* owner R18 #13: Find My Part hover menu, device tabs show real device photos */
+.fmq-devs .fmq-dph { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; }
+.fmq-devs .fmq-dph img { max-width: 30px; max-height: 30px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(20,22,26,.25)); }
