@@ -4277,5 +4277,7 @@ const DICT: Record<string, string> = {
   "Every review here comes from a confirmed order.": "እዚህ ያለው እያንዳንዱ ግምገማ ከተረጋገጠ ትዕዛዝ የመጣ ነው።",
   "Part type": "የክፍል ዓይነት",
   "Pallets to every country": "ፓሌቶች ወደ ሁሉም ሀገር",
+  "Prices in": "ዋጋዎች በ",
+  "excl. 5% VAT": "5% ተ.እ.ታ ሳይጨምር",
 };
 export default DICT;

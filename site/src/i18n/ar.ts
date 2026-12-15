@@ -5173,4 +5173,6 @@ export const R8: Record<string, string> = {
   "Every review here comes from a confirmed order.": "كل تقييم هنا يأتي من طلب مؤكد.",
   "Part type": "نوع القطعة",
   "Pallets to every country": "منصّات إلى كل بلد",
+  "Prices in": "الأسعار بـ",
+  "excl. 5% VAT": "بدون ضريبة القيمة المضافة 5%",
 };

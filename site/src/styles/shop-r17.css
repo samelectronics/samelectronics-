@@ -48,3 +48,8 @@ html body .sxp-tile b { font-size: 22px !important; line-height: 1.12 !important
 html body .sxp-tile b, html body .sxp-tile small, html body .sxp-tile .clip-pic { animation-duration: .5s !important; animation-delay: 0s !important; }
 html body .sxp-side .sxp-tile.w .sxp-go { color: #26282B !important; }
 html body .sxp-side { grid-auto-rows: 1fr; }
+/* S-6d: thin info row above the products + a quiet outline on Sort */
+html body .shop-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 2px 0 12px; padding: 0 2px; font: 500 13px/1.4 Inter, sans-serif; color: #5A5E64; }
+html body .shop-info b { color: #26282B; font-weight: 700; }
+html body .shop-bar .sm-btn { box-shadow: inset 0 0 0 1.5px #D7DADE !important; background: #fff !important; border-radius: 999px !important; }
+html body .shop-bar .sm-btn:hover { box-shadow: inset 0 0 0 1.5px #26282B !important; }

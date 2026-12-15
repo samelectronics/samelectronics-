@@ -4275,5 +4275,7 @@ const DICT: Record<string, string> = {
   "Every review here comes from a confirmed order.": "Jede Bewertung hier stammt aus einer bestätigten Bestellung.",
   "Part type": "Teiletyp",
   "Pallets to every country": "Paletten in jedes Land",
+  "Prices in": "Preise in",
+  "excl. 5% VAT": "ohne 5 % MwSt.",
 };
 export default DICT;

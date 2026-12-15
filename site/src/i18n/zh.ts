@@ -4277,5 +4277,7 @@ const DICT: Record<string, string> = {
   "Every review here comes from a confirmed order.": "这里的每条评价都来自已确认的订单。",
   "Part type": "配件类型",
   "Pallets to every country": "整托发往各国",
+  "Prices in": "价格单位",
+  "excl. 5% VAT": "不含5%增值税",
 };
 export default DICT;

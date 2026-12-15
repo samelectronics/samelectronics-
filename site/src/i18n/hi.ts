@@ -4594,5 +4594,7 @@ const DICT: Record<string, string> = {
   "Every review here comes from a confirmed order.": "यहाँ हर समीक्षा एक पुष्ट ऑर्डर से आती है।",
   "Part type": "पार्ट का प्रकार",
   "Pallets to every country": "हर देश तक पैलेट",
+  "Prices in": "कीमतें",
+  "excl. 5% VAT": "5% वैट के बिना",
 };
 export default DICT;

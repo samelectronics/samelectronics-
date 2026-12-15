@@ -7,6 +7,7 @@ import { HeroTitle, HeroBack } from '@/components/site/HeroType';
 // Everything reads the URL, so any view can be shared: /shop?q=a54&cat=BAT&sort=price-asc
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type Filters, type Product, EMPTY, apply, data, products, fmt, aed, byId, facets, shots , priceText, ptitle, fix } from '@/lib/catalog';
+import { prefs, setPrefs, type Currency } from '@/lib/prefs';
 import { store, useStore } from '@/lib/store';
 import { useMe } from '@/lib/backend';
 import { T, CountUp, Stars } from '@/components/site/ui';
@@ -96,6 +97,9 @@ function ShopHeadline() {
 const MQ = ['SCREENS', 'BATTERIES', 'FLEX CABLES', 'BACK COVERS', 'CAMERAS', 'FRAMES', 'SMALL PARTS'];
 
 export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
+  // S-6d: a currency change anywhere re-prices every card here
+  const [cur, setCur] = useState<Currency>('AED');
+  useEffect(() => { const r = () => setCur(prefs().currency); r(); window.addEventListener('se:prefs', r); return () => window.removeEventListener('se:prefs', r); }, []);
   const scanRef = useRef<HTMLDivElement>(null), [dock, setDock] = useState(false);
   // owner: once the big search scrolls away, a slim one follows you smoothly under the bar (search, results, Customize)
   // R16 (owner: "the bar that must appear as soon as you leave the header and ads is not always working, sometimes it doesn't show"): the old
@@ -300,7 +304,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               <dl className="ssc-st">
                 <div><dt>{T('results')}</dt><dd>{fmt(res.length)}</dd></div>
                 <div><dt>{T('In stock')}</dt><dd>{fmt(res.filter((p) => p.stock_qty > 0).length)}</dd></div>
-                <div><dt>{T('From')}{trade ? ' · ' + T('Trade') : ''}</dt><dd>{res.length ? <><i>AED</i> {fmt(Math.min(...res.map((p) => (trade ? p.wholesale_price : p.price))))}</> : '—'}</dd></div>
+                <div><dt>{T('From')}{trade ? ' · ' + T('Trade') : ''}</dt><dd>{res.length ? aed(Math.min(...res.map((p) => (trade ? p.wholesale_price : p.price)))) : '—'}</dd></div>
               </dl>
             </div>
             {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
@@ -313,6 +317,11 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <button type="button" className={!view.list ? 'on' : ''} onClick={() => setView({ ...view, list: false })} aria-label={T('Grid')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" /></svg></button>
                 <button type="button" className={view.list ? 'on' : ''} onClick={() => setView({ ...view, list: true })} aria-label={T('List')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5" /><rect x="3" y="10" width="18" height="4" rx="1.5" /><rect x="3" y="16" width="18" height="4" rx="1.5" /></svg></button>
               </span>
+            </div>
+            {/* S-6d (UC19): a thin, honest info row above the products: the currency in use, VAT, and a one-tap switch */}
+            <div className="shop-info" data-cur={cur}>
+              <span>{T('Prices in')} <b>{cur}</b> · {T('excl. 5% VAT')}</span>
+              <span className="cn-seg" role="group" aria-label={T('Currency')}>{(['AED', 'EUR', 'USD'] as Currency[]).map((x) => <button key={x} type="button" className={x === cur ? 'on' : ''} aria-pressed={x === cur} onClick={() => setPrefs({ currency: x })}>{x}</button>)}</span>
             </div>
             {!trade ? <div className="sp-note shop-tradenote" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Prices shown are for everyone. Approved trade accounts see their trade price on every part.')} <a href="/wholesale">{T('How to get trade prices')}</a></span></div> : null}
 

@@ -4274,5 +4274,7 @@ const DICT: Record<string, string> = {
   "Every review here comes from a confirmed order.": "Nyocha ọ bụla ebe a si n'usoro e kwadoro.",
   "Part type": "Ụdị akụkụ",
   "Pallets to every country": "Pallet gaa mba ọ bụla",
+  "Prices in": "Ọnụahịa na",
+  "excl. 5% VAT": "na-agụnyeghị VAT 5%",
 };
 export default DICT;
