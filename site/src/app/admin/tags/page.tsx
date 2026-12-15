@@ -52,18 +52,18 @@ export default function Page() {
     <main className="tgp">
       <style>{css}</style>
       <div className="tgp-in">
-        <h1>Tag colours: please approve</h1>
+        <h1>Tag colours: approved</h1>
         <p className="tgp-lead">Today every quality has its own unrelated colour, so the tags look busy and say nothing about quality. The proposal gives one colour per quality level, from best to basic, and keeps makers as quiet outlined labels. The name is always written inside, so the colour is never the only clue.</p>
         <div className="tgp-grid">
           <section className="tgp-card">
-            <span className="tgp-k">TODAY ON THE SITE</span>
+            <span className="tgp-k">LIVE ON THE SITE (APPROVED)</span>
             <h2>Qualities</h2>
             <div className="tgp-row">{GRADES.map(([g, n]) => <GradeTag key={g} g={g} name={n} />)}</div>
             <h2>Makers</h2>
             <div className="tgp-row">{MAKERS.map(([m, n]) => <MakerTag key={m} m={m} name={n} />)}</div>
           </section>
           <section className="tgp-card">
-            <span className="tgp-k">PROPOSED · BEST TO BASIC</span>
+            <span className="tgp-k">APPROVED · BEST TO BASIC</span>
             {TIERS.map((t) => (
               <div className="tgp-tier" key={t.n}>
                 <div><b>{t.n}</b><small>{t.note}</small></div>
@@ -75,13 +75,13 @@ export default function Page() {
         </div>
         {[false, true].map((dk) => (
           <section className={'tgp-card' + (dk ? ' dk' : '')} style={{ marginTop: 20 }} key={String(dk)}>
-            <span className="tgp-k">PROPOSED ON PRODUCT CARDS · {dk ? 'DARK' : 'LIGHT'}</span>
+            <span className="tgp-k">ON PRODUCT CARDS · {dk ? 'DARK' : 'LIGHT'}</span>
             <div className="tgp-pc">{CARDS.map(([t, k, n, m, pr]) => (
               <div className="tgp-p" key={t}><strong>{t}</strong><span className="tgp-row" style={{ marginBottom: 0 }}><Nt k={k} n={n} /><span className="nm">{m}</span></span><em>{pr}</em></div>
             ))}</div>
           </section>
         ))}
-        <p className="tgp-ok">To approve, tell Claude “approve the tag colours”. To change one, say which tier and which colour.</p>
+        <p className="tgp-ok">Approved by the owner on 15 December. To change a tier later, say which tier and which colour.</p>
       </div>
     </main>
   );
