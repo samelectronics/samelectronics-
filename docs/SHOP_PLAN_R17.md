@@ -181,3 +181,34 @@ Planned as the **next block after the Shop is deployed**, unless you want it soo
 5. Find My Part, Q&A, Achievements, Models page.
 6. Parts and cartons re-render.
 7. Checks: laptop → all 24 languages → tablet → phone → final review → deploy each device step → Admin list.
+
+---
+
+## Part F — Your answers (15 Dec) and the second cross-check
+
+### Your answers
+| Q | Answer | What it means for the build |
+|---|---|---|
+| C1 Real products | "What's Products.xlsx?" | It's **your own brand → series → model tree** (Arabic, "level 3: products of each brand / groups"): Samsung 368 rows, Huawei 72, MI 88, Oppo 61, Apple 51… It has **no prices or stock**. So: the model tree comes from it; real prices and stock come from Daftra (the shop's stock system, already wired at `/api/daftra`) or a price list from Dad. Until then, prices stay marked as estimates and **the generated stars, review counts and "best seller" are removed** (no fake data in a real shop). |
+| C2 Model photos | Your files arrive now; do them in order | 713 model photos already exist (added 1 Dec, 611 of 801 models, one photo each, no back/front). Your new back + front files replace them model by model, in brand order, in the tilted pose (S-1b). Missing models get listed for you. |
+| C3 Ads between products | **3 max** | 3 on laptop; tablet/phone use the same 3 spread further apart. |
+| C4 Tag colours | "What's the tag colour?" | Plain words: the little coloured labels on every part (Original, OLED Soft, Incell, AAA… and makers like GX, Service Pack). Today they use random colours. I'll make one planned set and **show you all the tags on one page to approve before it goes everywhere**. |
+| C5 Currencies | **AED, EUR and USD** | Picker with all three, live rates, "show every price in…" tick box. |
+| C6 Learning extras | "What do you think? Shop shouldn't be super detailed" | Agreed. Shop gets only: a short **About this model** card (year, screen type, colours, what fits) + a **"Which grade should I buy?"** mini guide. **Learn more →** goes to the dedicated models/brands section we build later (base already exists: `/brands`, `/m/…`). |
+| C7 Looks | Not by year — **by brand** | One classic look per brand family (e.g. all iPhones share the Apple-style back and screen, all Samsungs the Samsung style). Accurate, and far less work than per year. |
+| C8 Samsoom chat | **Not now** | Stays planned after the Shop (Part B §13). |
+
+### Second cross-check — items added that the first breakdown missed
+| ID | Source | Item | Plan |
+|---|---|---|---|
+| X-1 | CC41 | Samsoom's black outline a tiny bit thinner, green ring a tiny bit thinner ("very very little") | Thin both by ~10–15% site-wide; side-by-side for your eye. |
+| X-2 | UC3 red | Cuter tiny baby hands for Samsoom | New hand art (smaller, rounder), used in every pose. |
+| X-3 | UC3 red | "Errors showing in Vercel" | Checked today's build log: the old warnings are gone. Only an npm note remains ("8 vulnerabilities, 6 moderate 2 high") → update the packages safely in step 1. |
+| X-4 | CC35 | "check Customize everything and tell me if we're missing anything" | Review list (to propose): a saved-setups name field, a clear "what changed" summary, reset per section, and count per option that updates live. |
+| X-5 | CC52 | Later sections: the Shop header style on every content page; functional pages (sign-in, cart, checkout) stay direct, no show; real recorded Samsoom tutorials; achievements that train you | Logged for the "other sections" round, not this one. |
+| X-6 | CC43 → UC1 | Share/Report/Contact/Social/Directions all one pop-up style | Covered by P-items already done on Home; the Shop's Share and Report move onto that same pop-up (S-7m, S-7q). |
+| X-7 | CC23–25 | End of Home | Done and proven (OWNER_CROSSCHECK) except Achievements → S-12a in this round. |
+| X-8 | UC2–9 | Language picker, nav buttons, status lights, circuits, hero search, teardown sound/dust, info card | Done in the Home round (OWNER_CROSSCHECK N/P/T/S items). Re-checked in the final review of this round. |
+
+### Count
+Shop items: 60 (S-1a … S-12a, S-13h) + 8 cross-check additions (X-1 … X-8) — nothing from CC 23–56 or UC 1–23 is left unmapped.
