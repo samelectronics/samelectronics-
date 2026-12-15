@@ -54,7 +54,7 @@ function render(v: Vals) {
               {'\n        '}
               <div
                 style={cssToObj(
-                  `position:absolute;left:${s(v.armLx)}px;top:136px;width:20px;height:60px;transform-origin:16px 4px;--a:${s(v.armLa)}deg;transform:rotate(${s(v.armLa)}deg);animation:${s(v.armLanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}`,
+                  `position:absolute;left:${s(v.armLx)}px;top:136px;width:20px;height:60px;transform-origin:16px 4px;--a:${s(v.armLa)}deg;transform:rotate(${s(v.armLa)}deg);animation:${s(v.armLanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}${v.chin ? ';visibility:hidden' : ''}`, /* owner R18 #38: with a hand at the chin, that IS the left hand (no third hand) */
                 )}
               >
                 {'\n          '}

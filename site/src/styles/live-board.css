@@ -154,3 +154,8 @@
 .lb-node, .lb-snode { fill: #F7C032 !important; stroke: rgba(247, 192, 50, .28) !important; stroke-width: 5 !important; filter: drop-shadow(0 0 3px rgba(247, 192, 50, .7)); }
 .lb-deco-pulse { stroke-dasharray: 140 860 !important; stroke-width: 3 !important; filter: drop-shadow(0 0 5px rgba(255, 219, 110, .95)) drop-shadow(0 0 10px rgba(247, 192, 50, .5)) !important; animation-duration: 3.2s !important; }
 .lb-deco-pulse.b { animation-duration: 4s !important; }
+/* owner R18 #23: a shipped order shows the destination country's real flag (flag-icons, MIT) above its code */
+.lb-cc { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1; }
+.lb-flag { display: block; width: 24px; height: 18px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 2px 5px -2px rgba(0,0,0,.5); }
+.lb-th .lb-flag { position: static; transform: none; width: 22px; height: 16.5px; max-width: none; filter: none; }
+.lb-th .lb-cc { gap: 2px; font-size: 9px; }

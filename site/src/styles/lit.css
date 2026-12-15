@@ -261,7 +261,10 @@ html body #circuit.mx .mx-cta::after { content: ''; position: absolute; top: -30
 @keyframes hkL { to { transform: translateX(-50%); } }
 @keyframes hkR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @keyframes hkLit { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0% 0; } }
-html[dir="rtl"] #top .hk-track { animation-direction: reverse; }
+/* owner R18 #4 ("in Arabic there was nothing, then a bit showed, then it disappeared"): in RTL the strip started on the
+   right and slid out of the hero. The strip itself always runs left-to-right; each word still reads in its own direction */
+html[dir="rtl"] #top .hk-row { direction: ltr; }
+html[dir="rtl"] #top .hk b { direction: rtl; unicode-bidi: isolate; }
 @media (prefers-reduced-motion: reduce) { #top .hk-track, #top .hk b.lit { animation: none !important; } }
 html[dir="rtl"] body .cx2.lit .cx2-b.go::after { left: auto; right: -40%; transition: right .6s cubic-bezier(.3,.7,.2,1); transform: skewX(18deg); }
 html[dir="rtl"] body .cx2.lit .cx2-b.go:hover::after { right: 120%; }

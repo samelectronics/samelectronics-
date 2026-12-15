@@ -409,3 +409,10 @@ html[dir="rtl"] .h4-layers { right: auto; left: 5%; }
 .hia5 .h5-ctl button:hover { background: #FFDB6E; transform: scale(1.06); }
 .hia5 .h5-ctl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .hia5 .h5-ctl button:active { transform: scale(.94); }
+/* owner R18 #11: "the iPad's camera island isn't right, it's stuck to the frame". A real iPad has no island: an even
+   black glass border around the display and a small front camera centred in the top border, clear of the metal edge and
+   of the screen. The display sits 9px inside the glass; the lens is drawn on the glass itself. */
+[data-ipad] [data-hero-screen] > .hia3 { inset: 9px !important; border-radius: 20px !important; }
+.hia3 .h3-cam { display: none !important; }
+[data-ipad] [data-hero-screen]::before { content: ''; position: absolute; z-index: 7; left: 50%; top: 2.5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4A5C80 0, #141A28 55%, #05070B 100%); box-shadow: 0 0 0 .8px #1A1C20, 0 0 2px rgba(110,150,255,.25); }

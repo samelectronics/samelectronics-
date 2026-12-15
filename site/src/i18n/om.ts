@@ -4288,5 +4288,8 @@ const DICT: Record<string, string> = {
   "NEW IN": "HAARAA",
   "MEDALS": "MEEDAALIYAA",
   "SAMSOOM": "SAMSOOM",
+  "Pick any of 24 languages here, any time.": "Afaanota 24 keessaa kamiyyuu asitti yeroo barbaaddanitti filadhaa.",
+  "Your settings": "Qindaa'ina kee",
+  "Sounds, currency and display, all in one place.": "Sagalee, maallaqa fi agarsiisa, hunda iddoo tokkotti.",
 };
 export default DICT;

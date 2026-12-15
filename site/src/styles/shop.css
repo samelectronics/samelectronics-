@@ -1014,7 +1014,8 @@ html[data-theme="dark"] .cv-col { background: #323539; } html[data-theme="dark"]
 .shd-row.r0 b:nth-child(3n+1) { -webkit-text-stroke-color: rgba(247,192,50,.16); }
 .shd-row b i { width: 14px; height: 14px; border-radius: 50%; background: rgba(247,192,50,.18); }
 @keyframes shdMq { to { transform: translateX(-50%); } }
-html[dir='rtl'] .shd-row { animation-direction: reverse; } html[dir='rtl'] .shd-row.r1 { animation-direction: normal; }
+/* owner R18 #4: in RTL the strip slid out and the header emptied; the strip runs left-to-right, each word reads in its own direction */
+html[dir='rtl'] .shd-row { direction: ltr; } html[dir='rtl'] .shd-row b { direction: rtl; unicode-bidi: isolate; }
 .shop-hd .sp-wrap { position: relative; z-index: 1; }
 .shop-hd .cine-word { display: none !important; }
 /* tabs: graphite, never black */
@@ -2119,3 +2120,5 @@ html.se-scroll-locked::-webkit-scrollbar { width: 0; height: 0; }
 
 /* touch screens have no hover: hide the "Hover to zoom" hint */
 @media (hover: none) { .pv-zoomhint { display: none; } }
+/* R18: the strip's clip box runs left-to-right too, or in Arabic the row is anchored right and slides out of view */
+html[dir='rtl'] .shd-mq { direction: ltr; }

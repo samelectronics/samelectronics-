@@ -676,9 +676,10 @@ html.se-intro-done #top [data-hero-text] > *, html.se-intro-done #top [data-hero
 .td-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; z-index: 40; pointer-events: none;
   background: linear-gradient(180deg, rgba(31, 32, 35, 0) 0%, rgba(31, 32, 35, .55) 55%, #1F2023 100%); }
 /* H.3.1b (handoff: no seam, no oversized spacer): the same smooth floor-to-showroom fade, 160 px instead of a 340 px empty band */
-#teardown::after { content: ''; display: block; height: 160px; pointer-events: none;
-  background: linear-gradient(180deg, #1F2023 0%, #202124 8%, #232427 16%, #2A2C2F 24%, #36383B 32%, #4A4C50 40%, #66686C 48%, #86888C 56%, #A6A8AB 64%, #C3C5C7 72%, #D9DBDD 80%, #E8E9EA 88%, #F2F3F4 100%); }
-@media (max-width: 860px) { #teardown::after { height: 96px; } }
+/* owner R18 #19: longer, eased (smootherstep) graphite-to-fog fade that lands exactly on the colour What we offer starts with */
+#teardown::after { content: ''; display: block; height: 320px; pointer-events: none;
+  background: linear-gradient(180deg, #1F2023 0%, #1F2023 5%, #212225 10%, #252629 15%, #2B2C2F 20%, #353639 25%, #414245 30%, #515254 35%, #626365 40%, #757678 45%, #888A8C 50%, #9C9D9F 55%, #AFB0B2 60%, #C0C1C3 65%, #D0D1D2 70%, #DCDDDE 75%, #E6E7E8 80%, #ECEDEE 85%, #F0F1F2 90%, #F2F3F4 95%, #F2F3F4 100%); }
+@media (max-width: 860px) { #teardown::after { height: 200px; } }
 
 /* owner (27 Oct) · site-wide entry: every section's eyebrow, title, text and cards rise in, one after another, each time
    the section comes into view (SectionFX toggles data-se-vis; leaving resets it so it replays) */
@@ -1257,7 +1258,9 @@ html body .st-veil-lang .st-l2-bubble::after { z-index: -1; background: #EFB623 
 .wwo-boxes [data-w='Rscene'], .wwo-boxes [data-w='Wscene'], .wwo-boxes [data-w='Gscene'] { width: 760px !important; height: 528px !important; margin: 28px -24px 0 !important; overflow: hidden !important; border-radius: 36px !important; isolation: isolate; flex: none; }
 .wwo-boxes [data-w='Rscene']::after, .wwo-boxes [data-w='Wscene']::after, .wwo-boxes [data-w='Gscene']::after { content: '' !important; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: -1; pointer-events: none; }
 .wwo-boxes [data-w='Rscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(0,0,0,.5), rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(0,0,0,.4)); }
-.wwo-boxes [data-w='Wscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(120,70,0,.4), rgba(120,70,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(120,80,0,.28)); }
+/* owner R18 #28: one shadow only. The pallet render carries its own contact shadow on the floor, so the extra brown pool
+   behind it (which made it look like it floated) is gone; only the soft floor tone stays. */
+.wwo-boxes [data-w='Wscene']::after { background: linear-gradient(180deg, rgba(255,255,255,0), rgba(120,80,0,.22)); }
 .wwo-boxes [data-w='Gscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(38,40,43,.28), rgba(38,40,43,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(38,40,43,.12)); }
 .wwo-boxes [data-w='Rscene'] > *, .wwo-boxes [data-w='Wscene'] > *, .wwo-boxes [data-w='Gscene'] > * { max-width: none; }
 
@@ -1297,3 +1300,7 @@ html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); colo
 /* H.3 rule ("none of them may go outside of that frame or touch anything outside"): the full carton stack touched and was
    cut by the top of the Wholesale stage; the pallet is a little smaller and sits lower, so the tallest stack keeps clear air */
 .wwo-boxes .wo-pd { width: 520px !important; transform: translate(-50%, -40%) !important; }
+/* owner R18 #10: the title never runs along the X / Skip / mute row. The small step counter shares that row (and stops
+   short of the buttons); the title and the text always start on the line below it, full width. */
+.st-btx { padding-inline-end: 0 !important; }
+.st-btx small { display: flex; align-items: center; min-height: 30px; margin-top: -6px; padding-inline-end: 132px; }

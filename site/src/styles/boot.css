@@ -24,3 +24,31 @@ html.se-boot body::after { content: ''; position: fixed; left: 50%; top: calc(50
 .se-bootv:has(.se-boot-txt.ready) .se-boot-ringg { stroke: rgba(247, 192, 50, .45); transition: stroke .3s; }
 
 @keyframes bootLogo2 { 0% { transform: scale(.94) } 100% { transform: none } }
+
+/* owner R18 #1: bolder, techy loading screen. Outlined words drift behind the logo (one lights up in yellow), circuit
+   traces from both edges carry a soft current into the ring. Transform / stroke-dashoffset only; nothing over the logo. */
+.se-boot-c { position: relative; z-index: 1; }
+.se-boot-bg { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: center; gap: 4vh;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.25) 0, rgba(0,0,0,.25) 26%, #000 60%); mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.25) 0, rgba(0,0,0,.25) 26%, #000 60%);
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(247,192,50,.07), transparent 70%), linear-gradient(180deg, #2B2D31, #222427); }
+.sbk-row { white-space: nowrap; direction: ltr; transform: rotate(-4deg); opacity: 0; animation: sbkIn .6s ease-out forwards; }
+.sbk-row.k1 { animation-delay: .1s; } .sbk-row.k2 { animation-delay: .2s; }
+.sbk-track { display: inline-flex; animation: sbkL 30s linear infinite; will-change: transform; }
+.sbk-row.k1 .sbk-track { animation-name: sbkR; animation-duration: 36s; }
+.sbk-row.k2 .sbk-track { animation-duration: 26s; }
+.sbk-track > span { display: inline-flex; }
+.sbk-row b { direction: rtl; unicode-bidi: isolate; font: 800 clamp(72px, 12vw, 176px)/1 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.4px rgba(255,255,255,.07); display: inline-flex; align-items: center; }
+html:not([dir="rtl"]) .sbk-row b { direction: ltr; }
+.sbk-row b i { display: inline-block; width: 12px; height: 12px; margin: 0 40px; border-radius: 50%; background: rgba(247,192,50,.16); }
+.sbk-row b.lit { -webkit-text-stroke-color: rgba(247,192,50,.28); text-shadow: 0 0 28px rgba(247,192,50,.12); }
+@keyframes sbkIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sbkL { to { transform: translateX(-50%); } }
+@keyframes sbkR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.sbt { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sbt path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sbt .b { stroke: rgba(255,255,255,.06); stroke-width: 2; }
+.sbt .r { stroke: #F7C032; stroke-width: 2.2; stroke-dasharray: 14 86; stroke-dashoffset: 100; filter: drop-shadow(0 0 4px rgba(247,192,50,.8)); opacity: .9;
+  animation: sbtRun calc(1.3s + var(--k) * .23s) cubic-bezier(.45, 0, .3, 1) calc(var(--k) * .17s) infinite; }
+@keyframes sbtRun { to { stroke-dashoffset: 0; } }
+@media (max-width: 700px) { .sbt { display: none; } .se-boot-bg { gap: 3vh; } }
+@media (prefers-reduced-motion: reduce) { .sbk-track, .sbt .r { animation: none !important; } }

@@ -92,7 +92,7 @@ function render(v: Vals) {
   const F = v.$facts || {};
   return (
     <section id="story" className="st">
-      <div className="st-pin-wrap" ref={v.secRef}>
+      <div className="st-pin-wrap" ref={v.secRef} data-steps="0,0.15,0.2625,0.375,0.4875,0.6,0.72,1">
         <div className="st-pin">
           {/* R10: the shared gutter circuits (SectionLife) replace the old ones that crossed the text */}
           <div className="st-sun" aria-hidden="true" />
@@ -287,10 +287,7 @@ function render(v: Vals) {
             <span>Shipped from Deira</span>
           </div>
         </div>
-        <div className="st-end" aria-hidden="false">
-          <i className="st-end-line" aria-hidden="true" />
-          <span>Same hands, same standards, since 2003.</span>
-        </div>
+        {/* owner R18 #31: the closing line "Same hands, same standards, since 2003." and the rule above it are removed */}
       </div>
     </section>
   );

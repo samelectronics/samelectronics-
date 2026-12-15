@@ -4288,5 +4288,8 @@ const DICT: Record<string, string> = {
   "NEW IN": "TUNTUN",
   "MEDALS": "ÀMÌ Ẹ̀YẸ",
   "SAMSOOM": "SAMSOOM",
+  "Pick any of 24 languages here, any time.": "Yan èdè èyíkéyìí nínú èdè 24 níbí, nígbàkúùgbà.",
+  "Your settings": "Ètò rẹ",
+  "Sounds, currency and display, all in one place.": "Àwọn ohùn, owó àti ìfihàn, gbogbo rẹ̀ ní ibì kan.",
 };
 export default DICT;

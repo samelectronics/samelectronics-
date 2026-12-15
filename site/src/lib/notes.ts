@@ -8,7 +8,7 @@ export const notes = (): Note[] => (typeof window === 'undefined' ? [] : read())
 export function notify(n: Omit<Note, 'id' | 'at'> & { id?: string }) { const l = read(); if (n.id && l.some((x) => x.id === n.id)) return; write([{ ...n, id: n.id || 'n' + Date.now().toString(36), at: Date.now() }, ...l]); if (n.id !== 'welcome') import('./sound').then((m) => m.play('msg')).catch(() => {}); }
 
 /** R11: the browser tab's icon shows a blinking yellow dot while there are unread notifications (seen from other tabs too). */
-let fvBase: string | null = null, fvIv = 0, fvImg: HTMLImageElement | null = null;
+let fvBase: string | null = null, fvIv = 0, fvImg: HTMLImageElement | null = null, fvWant: (() => void) | null = null;
 export function tabDot(unread: number) {
   if (typeof document === 'undefined') return;
   const links = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]'));
@@ -25,7 +25,11 @@ export function tabDot(unread: number) {
        re-encode a PNG every 140 ms for as long as the page was open */
     const fr = Array.from({ length: 8 }, (_, i) => draw(true, (i / 8) * Math.PI * 2 - Math.PI / 2) || ''); let i = 0;
     fvIv = window.setInterval(() => { if (document.hidden) return; i = (i + 1) % fr.length; if (fr[i]) set(fr[i]); }, 350); };
-  if (!fvImg) { fvImg = new Image(); fvImg.crossOrigin = 'anonymous'; fvImg.onload = go; fvImg.src = '/assets/se-logo-128.webp'; } else go();
+  // owner R18 #37 ("sometimes the tab icon loses the logo, only a yellow circle"): never draw before the logo has really
+  // loaded; the latest call wins once it has, and if the logo cannot load the site's own favicon is kept as it is
+  fvWant = go;
+  if (!fvImg) { fvImg = new Image(); fvImg.crossOrigin = 'anonymous'; fvImg.onload = () => fvWant && fvWant(); fvImg.onerror = () => { window.clearInterval(fvIv); if (fvBase) set(fvBase); }; fvImg.src = '/assets/se-logo-128.webp'; }
+  else if (fvImg.complete && fvImg.naturalWidth > 0) go();
 }
 export const markRead = (id?: string) => write(read().map((x) => (!id || x.id === id ? { ...x, read: true } : x)));
 export const clearNotes = () => write([]);

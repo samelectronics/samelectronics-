@@ -1,50 +1,89 @@
 'use client';
-// Owner (15 Dec): "a scroll button on laptop: press it and the website scrolls to the next part by itself, step by
-// step, smoothly". Laptop/desktop only. ↓ = next section (inside the teardown, the next layer, through the teardown's
-// own step engine); ▶ = a guided tour that steps on its own every few seconds and stops the moment the visitor
-// scrolls, types or touches. Hidden at the very end of the page.
-import React, { useEffect, useRef, useState } from 'react';
-import { T } from '@/components/site/ui';
+// Owner (R18 #2): "I never asked for this box at the bottom left; I asked that the scroll (the mouse wheel) on laptops
+// plays the show part by part, smoothly; a button eats up space". No button any more: on laptops and desktops one turn
+// of the wheel (or one touchpad swipe) glides the page to the next stop. A stop is the top of each Home section, plus
+// in-between stops inside a section taller than the screen, so nothing is skipped. The teardown and the Showcase keep
+// their own step engines while they are pinned; lists, pop-ups and anything with its own scroll keep the wheel; zoom
+// (ctrl + wheel), keyboard and the scrollbar are untouched. Phones and tablets scroll normally.
+import { useEffect } from 'react';
 
-const IDS = ['top', 'teardown', 'families', 'board', 'quality', 'deals', 'wholesale', 'repair', 'network', 'circuit', 'story', 'team', 'samsoom', 'social', 'visit', 'reviews', 'finale'];
-const NAV = 76;
+const IDS = ['top', 'teardown', 'families', 'showcase', 'board', 'quality', 'deals', 'wholesale', 'repair', 'network', 'circuit', 'story', 'team', 'samsoom', 'social', 'visit', 'reviews', 'finale'];
+const OWN = ['teardown', 'showcase']; // pinned stages with their own wheel steps
+const NAV = 76, DUR = 720, QUIET = 220;
+type W = Window & { __seOwnScroll?: boolean; __seRigHold?: boolean; __seCalmUntil?: number };
 
-function list() { return IDS.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e && e.offsetHeight > 0); }
-function inTeardown() { const td = document.getElementById('teardown'); if (!td) return false; const r = td.getBoundingClientRect(); return r.top <= NAV + 4 && r.bottom > innerHeight + 40; }
-function next() {
-  const w = window as unknown as { seTdNext?: () => boolean };
-  if (inTeardown() && w.seTdNext && w.seTdNext()) return true;
-  const s = list().find((e) => e.getBoundingClientRect().top > NAV + 12);
-  if (!s) return false;
-  window.scrollTo({ top: window.scrollY + s.getBoundingClientRect().top - NAV + 2, behavior: 'smooth' });
-  return true;
+function innerScroller(t: EventTarget | null) {
+  let el = t as HTMLElement | null, n = 0;
+  while (el && el !== document.body && n++ < 14) {
+    if (el.matches?.('[role="dialog"], [aria-modal="true"], [role="listbox"], textarea, select, input, .ss-drop, .nb-list, .shs, .sn2, [data-own-wheel]')) return true;
+    const st = getComputedStyle(el);
+    if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 2) return true;
+    if ((st.overflowX === 'auto' || st.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true;
+    el = el.parentElement;
+  }
+  return false;
+}
+
+function stops() {
+  const out: number[] = [], vh = innerHeight - NAV, y0 = scrollY;
+  IDS.forEach((id) => {
+    const s = document.getElementById(id); if (!s || !s.offsetHeight) return;
+    const r = s.getBoundingClientRect(), top = Math.round(y0 + r.top - NAV), bot = Math.round(y0 + r.bottom - innerHeight);
+    out.push(Math.max(0, top));
+    if (OWN.includes(id)) return; // the pinned stage steps itself; the stepper only brings you to its top
+    // a pinned film that lists its own stops (owner R18 #30, the Story: one scroll = one year, never 70% at once)
+    const film = s.querySelector<HTMLElement>('[data-steps]');
+    if (film) { const fr = film.getBoundingClientRect(), ft = y0 + fr.top, range = Math.max(1, film.offsetHeight - innerHeight); (film.dataset.steps || '').split(',').map(Number).forEach((f) => out.push(Math.round(ft + range * f))); out.push(bot); return; }
+    for (let y = top + vh * 0.82; y < bot - vh * 0.3; y += vh * 0.82) out.push(Math.round(y));
+    if (bot > top + vh * 0.35) out.push(bot); // a section only a little taller than the screen gets no tiny extra stop
+  });
+  const max = document.documentElement.scrollHeight - innerHeight;
+  return Array.from(new Set(out.map((y) => Math.min(max, y)))).sort((a, b) => a - b);
+}
+
+function inOwn() {
+  return OWN.some((id) => { const s = document.getElementById(id); if (!s) return false; const r = s.getBoundingClientRect(); return r.top <= NAV + 6 && r.bottom > innerHeight + 6; });
 }
 
 export default function StepScroll() {
-  const [on, setOn] = useState(false), [end, setEnd] = useState(false), [label, setLabel] = useState('');
-  const tm = useRef(0);
   useEffect(() => {
-    const upd = () => { const ss = list(); const n = ss.find((e) => e.getBoundingClientRect().top > NAV + 12); setEnd(ss.length > 3 && !n && !inTeardown()); setLabel(n ? (((n.querySelector('h2') as HTMLElement | null)?.innerText || '').replace(/\s+/g, ' ').trim().replace(/^(.+?)\s+\1(?=\s|$)/, '$1').slice(0, 44)) /* the teardown title carries an outline copy: say it once */ : ''); };
-    upd(); const iv = window.setInterval(upd, 1500); window.addEventListener('scroll', upd, { passive: true }); return () => { window.clearInterval(iv); window.removeEventListener('scroll', upd); };
+    const w = window as W;
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let raf = 0, busyUntil = 0, lastW = 0, used = false;
+    const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const glide = (to: number) => {
+      cancelAnimationFrame(raf);
+      const from = scrollY, d = to - from, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : DUR;
+      w.__seOwnScroll = true; busyUntil = t0 + dur;
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, from + d * ease(k));
+        if (k < 1) raf = requestAnimationFrame(step); else { w.__seOwnScroll = false; }
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (location.pathname !== '/' || innerWidth < 1024 || e.ctrlKey || e.defaultPrevented || !e.deltaY) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // a sideways swipe belongs to a row
+      if (innerScroller(e.target) || document.documentElement.classList.contains('se-boot')) return;
+      if ((w.__seCalmUntil || 0) > performance.now()) return;
+      if (inOwn()) return; // the teardown / Showcase stage is pinned: its own steps
+      const now = performance.now();
+      if (now - lastW > QUIET) used = false; // a pause = a new gesture
+      lastW = now;
+      e.preventDefault();
+      if (used || now < busyUntil) return; // the rest of this gesture (touchpad momentum) is swallowed
+      const dir = Math.sign(e.deltaY), y = scrollY, list = stops();
+      const to = dir > 0 ? list.find((s) => s > y + 8) : [...list].reverse().find((s) => s < y - 8);
+      if (to === undefined) return;
+      if (w.__seRigHold && dir > 0) return;
+      used = true; glide(to);
+    };
+    const stop = () => { cancelAnimationFrame(raf); w.__seOwnScroll = false; busyUntil = 0; };
+    // registered a moment after the sections, so their own wheel handlers (teardown, Showcase, rig) run first
+    const t = window.setTimeout(() => { window.addEventListener('wheel', onWheel, { passive: false }); }, 1200);
+    window.addEventListener('keydown', stop); window.addEventListener('mousedown', stop);
+    return () => { window.clearTimeout(t); window.removeEventListener('wheel', onWheel); window.removeEventListener('keydown', stop); window.removeEventListener('mousedown', stop); stop(); };
   }, []);
-  useEffect(() => {
-    if (!on) return;
-    const stop = (e: Event) => { if (e.isTrusted) setOn(false); };
-    const go = () => { if (!next()) { setOn(false); return; } tm.current = window.setTimeout(go, inTeardown() ? 2600 : 4200); };
-    tm.current = window.setTimeout(go, 400);
-    window.addEventListener('wheel', stop, { passive: true }); window.addEventListener('keydown', stop); window.addEventListener('touchstart', stop, { passive: true });
-    return () => { window.clearTimeout(tm.current); window.removeEventListener('wheel', stop); window.removeEventListener('keydown', stop); window.removeEventListener('touchstart', stop); };
-  }, [on]);
-  return (
-    <div className={'ssx' + (end ? ' end' : '') + (on ? ' on' : '')} role="group" aria-label={T('Scroll through the page')}>
-      <button type="button" className="ssx-next" onClick={() => { setOn(false); next(); }} aria-label={T('Next section')}>
-        <span className="ssx-chev" aria-hidden="true"><i /><i /><i /></span>
-        <span className="ssx-t"><small>{T('Next')}</small><b dir="auto">{label}</b></span>
-      </button>
-      <button type="button" className="ssx-play" onClick={() => setOn((x) => !x)} aria-pressed={on} aria-label={on ? T('Stop the tour') : T('Play the tour')} title={on ? T('Stop the tour') : T('Play the tour')}>
-        {on ? <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
-          : <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>}
-      </button>
-    </div>
-  );
+  return null;
 }

@@ -15,7 +15,8 @@ function tone(sec: HTMLElement): 'dark' | 'light' | 'yel' {
   const els = [sec, ...Array.from(sec.children).slice(0, 3)] as HTMLElement[];
   for (const e of els) {
     const cs = getComputedStyle(e), s = cs.backgroundColor + ' ' + cs.backgroundImage;
-    if (/247, 192, 50/.test(s)) return 'yel';
+    // owner R18 #35: only a solid brand-yellow surface is a yellow section; a faint yellow light (rgba) on graphite is not
+    if (/rgb\(247, 192, 50\)/.test(s)) return 'yel';
     const m = cs.backgroundColor.match(/\d+/g);
     if (m && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') { const l = (+m[0] * 0.3 + +m[1] * 0.59 + +m[2] * 0.11); return l < 110 ? 'dark' : 'light'; }
     const g = cs.backgroundImage.match(/rgb\((\d+), (\d+), (\d+)\)/); if (g) { const l = (+g[1] * 0.3 + +g[2] * 0.59 + +g[3] * 0.11); return l < 110 ? 'dark' : 'light'; }

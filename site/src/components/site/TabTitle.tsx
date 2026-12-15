@@ -12,7 +12,9 @@ export default function TabTitle({ page, ar }: { page: string; ar: string }) {
     let cur: L = (['ar', 'es', 'fr', 'fa', 'ru', 'hi', 'ur'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en') as L;
     const set = (e?: Event) => { const d = e && (e as CustomEvent).detail; if (d && d in NAME) cur = d; else { const L = window.seI18n && window.seI18n.lang(); cur = (L && L in NAME ? L : "en") as L; } const l = cur; document.title = NAME[l] + ' - ' + (document.hidden ? WAIT[l] : l === 'ar' ? ar : l === 'en' || !window.seI18n ? page : window.seI18n.t(page)); };
     const icons = () => [...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')];
-    const dim = () => icons().forEach((l) => { if (!l.dataset.on) l.dataset.on = l.href; l.href = document.hidden ? '/favicon-dim-32.png' : l.dataset.on; });
+    // owner R18 #37: the icon in use is remembered each time the tab is left (not once forever), so coming back never
+    // restores an old snapshot
+    const dim = () => icons().forEach((l) => { if (document.hidden) { if (!l.href.includes('favicon-dim')) l.dataset.on = l.href; l.href = '/favicon-dim-32.png'; } else if (l.dataset.on) l.href = l.dataset.on; });
     const vis = () => { set(); dim(); };
     set(); const t0 = window.setTimeout(() => set(), 600); // after the language layer is up
     document.addEventListener('visibilitychange', vis);

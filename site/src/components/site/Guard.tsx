@@ -93,12 +93,18 @@ export default function Guard() {
     // the focus before the page ever sees the S. So: the shortcut's first keys (Win/⌘ + Shift), then the page losing focus
     // within 1.5 s, IS a screenshot. A plain window switch (no shortcut keys first) never counts.
     let combo = 0;
-    const arm = (e: KeyboardEvent) => { if ((e.metaKey || e.key === 'Meta' || e.key === 'OS') && (e.shiftKey || e.key === 'Shift')) combo = performance.now(); };
+    // owner R18 #16 ("the screenshot pop-up is really slow; it used to interrupt immediately, with the warning sound, before you
+    // can even take it"): macOS keeps ⌘⇧3/4/5 for itself, so the page never sees the number key. The warning now fires the
+    // instant ⌘ / Win + Shift are held together, and the sound module is loaded in advance (it used to load on the spot).
+    const arm = (e: KeyboardEvent) => { if ((e.metaKey || e.key === 'Meta' || e.key === 'OS') && (e.shiftKey || e.key === 'Shift')) { combo = performance.now(); if (!e.repeat) seen(); } };
     const lost = () => { if (combo && performance.now() - combo < 1500) { combo = 0; seen(); } };
     window.addEventListener('keydown', arm, true); window.addEventListener('blur', lost);
     window.addEventListener('keydown', pre, true);
+    let lastSeen = 0, snd: { play: (k: string, f?: boolean) => void } | null = null;
+    import('@/lib/sound').then((m) => { snd = m as unknown as typeof snd; }).catch(() => {});
     const seen = () => {
-      flashWm(true); const agreed = okNow(); import('@/lib/sound').then((m) => m.play(agreed ? 'activate' : 'warn', true)).catch(() => {});
+      const now = performance.now(); if (now - lastSeen < 1500) { flashWm(true); return; } lastSeen = now; // one warning per screenshot
+      flashWm(true); const agreed = okNow(); if (snd) snd.play(agreed ? 'activate' : 'warn', true); else import('@/lib/sound').then((m) => m.play(agreed ? 'activate' : 'warn', true)).catch(() => {});
       if (agreed) { logWarning('screenshot', 'screenshot taken under the screenshot terms'); return; }
       setShot(true);
       logWarning('screenshot', 'keys pressed on ' + (navigator.platform || 'computer'));

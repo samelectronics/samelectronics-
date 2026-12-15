@@ -123,7 +123,7 @@ function Carton({ c }: { c: any }) {
 function render(v: Vals) {
   const tape = (
     <span className="wf-tape-t">
-      {Array.from({ length: 12 }, (_, i) => (
+      {Array.from({ length: 20 }, (_, i) => ( /* R18: 20 copies so half the strip always covers the tape, even with short translations */
         <React.Fragment key={i}>
           <b>{v.tape || TAPE}</b>
           <i>◆</i>

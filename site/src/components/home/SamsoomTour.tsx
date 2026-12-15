@@ -28,11 +28,13 @@ import { siteRaw } from '@/lib/catalog';
 const cfg = () => siteRaw<{ tour?: boolean; greeting?: string; welcome?: string }>('samsoom', {});
 
 const T = (s: string) => (typeof window !== 'undefined' && window.seI18n ? window.seI18n.t(s) : s);
-type Step = { sel?: string; el?: HTMLElement; mood: string; t: string; d: string; open?: string };
+type Step = { sel?: string; el?: HTMLElement; mood: string; t: string; d: string; open?: string; tab?: number };
 const NAV: Step[] = [
   { sel: '[data-tour="fmp"]', mood: 'pt-smile', t: 'Find My Part', d: 'Brand, model, part: every grade in seconds.' },
   { sel: '[data-tour="nav"]', mood: 'pt-happy', t: 'Jump anywhere', d: 'Shop, repairs, trade prices and contact.' },
-  { sel: '.se-lm', mood: 'pt-blush', t: 'Language and settings', d: 'Change the language, sounds and currency here.', open: '.se-lm-btn' },
+  // owner R18 #10: Samsoom opens the menu on the language list, then on its Settings tab
+  { sel: '.se-lm', mood: 'pt-blush', t: 'Your language', d: 'Pick any of 24 languages here, any time.', open: '.se-lm-btn', tab: 0 },
+  { sel: '.se-lm', mood: 'pt-wink', t: 'Your settings', d: 'Sounds, currency and display, all in one place.', open: '.se-lm-btn', tab: 1 },
   { sel: '.nb', mood: 'pt-wink', t: 'Your notifications', d: 'Orders, repairs and offers land here.' },
   { sel: '[data-tour="hours"]', mood: 'pt-wink', t: 'Open right now?', d: 'Live hours, in Dubai time.' },
   { sel: '[data-tour="cart"]', mood: 'pt-smile', t: 'Your cart', d: 'Add your parts, then send the list your way: WhatsApp, WeChat, e-mail or right here on the website.' },
@@ -175,6 +177,8 @@ export default function SamsoomTour() {
     const e0 = el();
     if (s.el && e0) { const r = e0.getBoundingClientRect(); const ph = innerWidth < 700, clear = ph ? innerHeight * 0.58 : innerHeight - 40; if (r.top < (ph ? 110 : 90) || r.bottom > clear) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: ph ? r.top + scrollY - 120 : r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
     if (s.open) { const b = document.querySelector(s.open) as HTMLElement | null; if (b && !document.querySelector('.se-lm.open')) b.click(); } else closeLang();
+    // the step's tab (Language / Settings) is chosen once the menu has opened
+    let tabT = 0; if (s.open && s.tab !== undefined) { const pick = (n: number) => { const tb = document.querySelectorAll<HTMLElement>('.se-lm.open .se-qs-tabs [role="tab"]')[s.tab!]; if (tb) { if (tb.getAttribute('aria-selected') !== 'true') tb.click(); } else if (n < 20) tabT = window.setTimeout(() => pick(n + 1), 60); }; tabT = window.setTimeout(() => pick(0), s.tab ? 500 : 60); }
     const tick = () => {
       const e = el(); let r: DOMRect | null = e ? e.getBoundingClientRect() : null;
       if (e && s.open) { const l = e.querySelector('.se-lm-list') as HTMLElement | null; if (l) { const a = r!, b = l.getBoundingClientRect(); r = new DOMRect(Math.min(a.left, b.left), Math.min(a.top, b.top), Math.max(a.right, b.right) - Math.min(a.left, b.left), Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top)); } }
@@ -182,7 +186,7 @@ export default function SamsoomTour() {
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(tabT); };
   }, [phase, i, steps]);
 
   const next = () => { if (i >= steps.length - 1) { if (lesson.current) { const id = lesson.current; lesson.current = null; import('@/lib/achievements').then((a) => a.unlock('lesson-' + id)).catch(() => {}); } tourEnd(); setJump(true); window.setTimeout(() => bye(3200), 650); } else setI(i + 1); };

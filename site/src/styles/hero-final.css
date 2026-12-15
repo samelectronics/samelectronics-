@@ -53,7 +53,7 @@ header .se-nav-right .nb.open .nb-btn { color: #F7C032; }
 @media (prefers-reduced-motion: reduce) { .se-led::before, .se-led::after { animation: none; opacity: 0; } }
 
 /* Shop button graphite box: taller, always moving (stock ticks, makers roll one logo at a time, grades roll their full names) */
-html body a.scp-5861bbd1 span.se-hb-info.hb-tk{height:38px!important;min-width:300px!important;width:300px!important;position:relative;overflow:hidden;border:0!important;border-inline-start:0!important;border-radius:12px!important;background:#202225!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.28)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)!important}
+html body a.scp-5861bbd1 span.se-hb-info.hb-tk{height:38px!important;min-width:300px!important;width:300px!important;position:relative;overflow:hidden;border:0!important;border-inline-start:0!important;border-radius:12px!important;background:#3D3E3F!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.28)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)!important}
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk::before{display:none!important}
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s{height:38px;font-size:13px;gap:8px}
 html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b{font-size:15px}

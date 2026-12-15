@@ -40,7 +40,7 @@ function render(v: Vals) {
           <div className="tm-row">
             {(v.badges || []).map((b: any) => (
               <div key={b.code} className={'tm-slot' + (b.founder ? ' f' : '')}>
-                <div className="tm-swing" data-g={b.i}>
+                <div className="tm-swing" data-g={b.i} onClick={(e) => { /* owner R18 #32: the strap and clip flip the badge too */ const t = e.target as HTMLElement; if (t.closest('.tm-card') || t.closest('a')) return; (e.currentTarget.querySelector('.tm-card') as HTMLElement | null)?.click(); }}>
                   <span className="tm-ring" aria-hidden="true" />
                   <span className="tm-lan" aria-hidden="true">
                     <span>SAM ELECTRONICS · SAM ELECTRONICS</span>

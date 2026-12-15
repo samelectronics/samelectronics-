@@ -4606,5 +4606,8 @@ const DICT: Record<string, string> = {
   "NEW IN": "НОВИНКИ",
   "MEDALS": "МЕДАЛИ",
   "SAMSOOM": "SAMSOOM",
+  "Pick any of 24 languages here, any time.": "Выберите любой из 24 языков здесь в любое время.",
+  "Your settings": "Ваши настройки",
+  "Sounds, currency and display, all in one place.": "Звуки, валюта и отображение — всё в одном месте.",
 };
 export default DICT;
