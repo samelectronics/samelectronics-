@@ -95,11 +95,11 @@ function Vis3({ a, live }: { a: Ad; live: boolean }) {
   if (a.fx === 'card') return <span className="ia3-card"><span className="cd"><b>SAM CHARGE</b><i className="chip" /><span className="med"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-128.webp" alt="" /></span><small>CONNECTED → LIGHTNING</small></span></span>;
   if (a.fx === 'chips') return <span className="ia3-chipset">{(['bronze', 'silver', 'gold'] as const).map((t, k) => <span key={t} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={t} size={86} group={(['explore', 'shop', 'train'] as const)[k]} /></span>)}</span>;
   if (a.fx === 'stack') return <span className="ia3-stack">{['solo-scr', 'solo-bat', 'solo-cam'].map((n, k) => <img loading="lazy" decoding="async" key={n} src={'/assets/pose/' + n + '-480.webp'} alt="" style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span>;
-  // owner (18 Nov night): no drawn route lines; the pallet, with the four regions as clean pills
+  // owner (18 Nov night): no drawn route lines; the pallet, with the delivery steps as clean pills (no region tags, CC32)
   if (a.fx === 'ship') return (
     <span className="ia3-ship2">
       <img loading="lazy" decoding="async" className="pal" src="/assets/pallet/full-600.webp" alt="" />
-      <span className="regs">{['MIDDLE EAST', 'AFRICA', 'EUROPE', 'ASIA'].map((r, k) => <i key={r} style={{ ['--k' as string]: k } as React.CSSProperties}>{T(r)}</i>)}</span>
+      <span className="regs">{['Packed', 'Dispatched', 'In transit', 'Delivered'].map((r, k) => <i key={r} style={{ ['--k' as string]: k } as React.CSSProperties}>{T(r)}</i>)}</span>
     </span>
   );
   // the repair: the cracked phone, a light passes over it, and it comes out fixed

@@ -8,7 +8,6 @@ import { useTick } from '@/lib/useTick';
 import { type Product, priceText, data } from '@/lib/catalog';
 import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
-import { brandInk } from '@/lib/brandInk';
 import { GradeTag, DealTag } from './Tags';
 
 export type Ctx = { kind: 'deals' | 'new' | 'limited' | 'cat' | 'brand'; id?: string; items: Product[] };
@@ -35,7 +34,7 @@ export default function ContextAd({ ctx, onGo }: { ctx: Ctx; onGo: () => void })
     new: { k: 'NEW ARRIVALS · THIS WEEK', a: 'Fresh stock.', b: 'Just landed.', word: 'NEW', ac: '#F7C032', cta: 'See what is new' },
     limited: { k: 'LIMITED STOCK', a: 'Last pieces.', b: 'Gone soon.', word: 'LAST', ac: '#F7C032', cta: 'Grab them now' },
     cat: { k: (cat?.name || '').toUpperCase() + ' · ' + T('EVERY GRADE'), a: 'Every ' + (cat?.one || 'part').toLowerCase() + '.', b: 'Every grade.', word: (cat?.name || 'PARTS').toUpperCase(), ac: '#F7C032', cta: 'Show them all' },
-    brand: { k: (brand?.name || '').toUpperCase() + ' · ' + T('PARTS'), a: 'Every ' + (brand?.name || '') + '.', b: 'Every part.', word: (brand?.name || 'BRAND').toUpperCase(), ac: brand ? brandInk(brand.id) : '#F7C032', cta: 'Show them all' },
+    brand: { k: (brand?.name || '').toUpperCase() + ' · ' + T('PARTS'), a: 'Every ' + (brand?.name || '') + '.', b: 'Every part.', word: (brand?.name || 'BRAND').toUpperCase(), ac: '#F7C032', cta: 'Show them all' },
   };
   const m = M[ctx.kind], ac = m.ac === '#000000' || m.ac === '#111111' ? '#F7C032' : m.ac;
   const show = it.length ? [0, 1, 2].map((n) => it[(k + n) % it.length]) : [];

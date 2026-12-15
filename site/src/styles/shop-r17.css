@@ -23,3 +23,22 @@
   html body .shop-dock:has(.ss.open) .shop-dock-ic,
   html body .shop-dock:has(.ss.open) .shop-dock-f { opacity: 0; pointer-events: none; transition: opacity .18s ease; }
 }
+
+/* S-7q / UC p.4 + p.15 · Report, Ask for a part, Share and Save-to-list sheets use the Contact pop-up's frame:
+   708 px wide, the same 25 px title, and (where the sheet has a message to send) the same two columns:
+   what you choose on the left, the message preview and the send buttons on the right. One column on a phone. */
+html body .shs { width: min(708px, calc(100vw - 32px)) !important; padding: 24px !important; }
+html body .shs-h b { font: 750 25px/28px 'Space Grotesk', Inter, sans-serif !important; letter-spacing: -.01em; }
+html body .shs-h small { font: 400 13.5px/1.4 Inter, sans-serif !important; }
+html body .shs-body:has(> .shs-col) { display: grid; grid-template-columns: minmax(0, 293fr) minmax(0, 345fr); gap: 4px 20px; align-items: start; }
+html body .shs-col { min-width: 0; display: flex; flex-direction: column; }
+html body .shs-col > .shs-l:first-child { margin-top: 0; }
+html body .shs-col .shs-msg { flex: none; }
+html body .shs-col .rp-chan { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+html body .shs-col .rp-chan .shs-b { width: 100%; min-height: 48px; justify-content: center; border-radius: 13px; font: 700 14px Inter, sans-serif; }
+@media (max-width: 720px) { html body .shs-body:has(> .shs-col) { grid-template-columns: 1fr; } }
+/* phone: same frame as the Contact pop-up (366 wide, 21px title) */
+@media (max-width: 720px) {
+  html body .shs { width: calc(100vw - 24px) !important; padding: 18px !important; }
+  html body .shs-h b { font-size: 21px !important; line-height: 24px !important; }
+}

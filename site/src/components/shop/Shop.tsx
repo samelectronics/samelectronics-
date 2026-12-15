@@ -23,8 +23,8 @@ import { ReportHost } from './ShareSheets';
 import { SUB_FAMILIES, partName, partStock, requestPart, matchSubParts, partArt } from '@/lib/subparts';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
-/* in-grid ad cap per result list. 0 = no cap (today's behaviour). The owner has yet to choose 3 or 5: set NEXT_PUBLIC_SHOP_AD_CAP */
-const AD_CAP = Math.max(0, parseInt(process.env.NEXT_PUBLIC_SHOP_AD_CAP || '0', 10) || 0);
+/* in-grid ad cap per result list: the owner chose 3 (R17). NEXT_PUBLIC_SHOP_AD_CAP can override; 0 = no cap */
+const AD_CAP = Math.max(0, parseInt(process.env.NEXT_PUBLIC_SHOP_AD_CAP || '3', 10));
 import { isEmbed } from '@/lib/embed';
 import CompareView from './CompareView';
 import LogoMark from '@/components/site/LogoMark';

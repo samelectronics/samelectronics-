@@ -1,7 +1,7 @@
 'use client';
 // Owner (16 Nov): the shop's ads must play like real video commercials, not a phone again. ShopReel is a widescreen
 // commercial drawn live on a canvas (no video file): six scenes cut together with whips, slams, flashes and light,
-// using our real product renders. Screens · the four grades · battery week · trade prices · in stock in Deira.
+// using our real product renders. Screens · every grade · battery week · trade prices · in stock in Deira.
 // The button under it always matches the scene. Pauses off screen and in a hidden tab; reduced motion shows a still.
 import React, { useEffect, useRef, useState } from 'react';
 import { T } from '@/components/site/ui';
@@ -9,7 +9,7 @@ import { T } from '@/components/site/ui';
 const Y = '#F7C032', G = '#26282B', D = '#26282B'; // owner (17 Nov): graphite, never black
 const IMG: Record<string, string> = {
   scr: '/assets/pose/samsung-sp-960.webp', sp: '/assets/pose/apple-sp-960.webp', gx: '/assets/pose/apple-gx-960.webp', zy: '/assets/pose/apple-zy-960.webp',
-  tmp: '/assets/pose/apple-temp-960.webp', pal: '/assets/pallet/pallet-600.webp', bat: '/assets/pose/solo-bat-960.webp', board: '/assets/pose/solo-board-960.webp', cam: '/assets/pose/solo-cam-960.webp', logo: '/assets/se-logo-320.webp',
+  tmp: '/assets/pose/apple-temp-960.webp', pal: '/assets/pallet/pallet-600.webp', bat: '/assets/pose/solo-bat-960.webp', cam: '/assets/pose/solo-cam-960.webp', logo: '/assets/se-logo-320.webp',
 };
 type Cta = { t: string; go: () => void };
 const DUR = [2.6, 3.4, 3.6, 3.2, 3.4, 3.4]; // seconds per scene
@@ -108,7 +108,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
         ghost('WORLDWIDE', l);
         const k = back(l * 2.2); pic('pal', (narrow() ? W * 0.7 : W * 0.7) + (1 - k) * W * 0.5, narrow() ? H * 0.66 : H * 0.58, H * (narrow() ? 0.36 : 0.6), (1 - k) * 0.3); x.restore(); flash(l);
         const tx = narrow() ? W * 0.06 : W * 0.08; text(T('Worldwide.'), tx, H * 0.36, font(800, Math.round(6.6 * s)), '#fff', 'left', eo((l - 0.08) * 3)); text(T('Every week.'), tx, H * 0.36 + 7 * s, font(800, Math.round(6.6 * s)), Y, 'left', eo((l - 0.18) * 3));
-        ['MIDDLE EAST', 'AFRICA', 'EUROPE', 'ASIA'].forEach((r, n) => { const a = back((l - 0.4 - n * 0.08) * 4); if (a <= 0) return; x.font = '600 ' + Math.round(1.6 * s) + 'px Inter, system-ui, sans-serif'; const tw = x.measureText(T(r)).width + 2.4 * s; tag(T(r), tx + (n % 2) * 16 * s + tw / 2, H * 0.62 + Math.floor(n / 2) * 4.2 * s, '#3A3D42', '#26282B', '#F7C032', a, s); }); },
+        ['Packed', 'Dispatched', 'In transit', 'Delivered'].forEach((r, n) => { const a = back((l - 0.4 - n * 0.08) * 4); if (a <= 0) return; x.font = '600 ' + Math.round(1.6 * s) + 'px Inter, system-ui, sans-serif'; const tw = x.measureText(T(r)).width + 2.4 * s; tag(T(r), tx + (n % 2) * 16 * s + tw / 2, H * 0.62 + Math.floor(n / 2) * 4.2 * s, '#3A3D42', '#26282B', '#F7C032', a, s); }); },
     ];
     const draw = (tt: number) => { const t = ((tt % TOTAL) + TOTAL) % TOTAL; let i = 0; while (i < DUR.length - 1 && t >= START[i] + DUR[i]) i++; const l = (t - START[i]) / DUR[i];
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);

@@ -1577,8 +1577,8 @@ html[dir="rtl"] .pv-ask-sam { right: auto; left: 18px; }
 .ia3-chips i { font-size: 9px !important; padding: 3px 7px !important; }
 .ia3, .ia3 * { transition: box-shadow .3s ease, transform .3s ease; }
 .ia3:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px rgba(247,192,50,.7), 0 0 34px -6px rgba(247,192,50,.55), 0 26px 50px -30px rgba(0,0,0,.5) !important; }
-.ia3:hover .ia3-t, .ia3:hover .ia3-t *, .ia3:hover .ia3-d, .ia3:hover .ia3-k { color: inherit !important; -webkit-text-fill-color: currentColor; }
-.ia3[data-tone="d"]:hover .ia3-t, .ia3[data-tone="d"]:hover .ia3-d { color: #fff !important; }
+/* UC11: hover only lifts the ad; colours never change (the global a:hover { color: inherit } used to repaint it graphite) */
+.ia3[data-tone="d"]:hover { color: #fff; } .ia3[data-tone="w"]:hover, .ia3[data-tone="y"]:hover { color: #26282B; }
 .ia3-logos { position: absolute; left: 0; top: 50%; display: flex; gap: 70px; white-space: nowrap; transform: translateY(-50%); opacity: .14; animation: ia3Logos 26s linear infinite; pointer-events: none; }
 .ia3-logos > span { display: flex; gap: 70px; flex: none; }
 .ia3-logos svg, .ia3-logos img { height: 64px !important; width: auto !important; }

@@ -20,7 +20,8 @@ function Sheet({ title, sub, onClose, children }: { title: string; sub?: string;
         <div className="shs-h"><span><b>{title}</b>{sub ? <small>{sub}</small> : null}</span>
           <button type="button" className="shs-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
-        {children}
+        {/* R17 (owner UC p.4 + p.15): every sheet is the Contact pop-up's size, title and two-column layout */}
+        <div className="shs-body">{children}</div>
       </div>
     </div>,
     document.body,
@@ -150,11 +151,14 @@ export function ReportHost() {
   const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
   return (
     <Sheet title={T('Report a problem')} sub={T('Tell us what looks wrong and we will check it.')} onClose={close}>
+      <div className="shs-col">
       <div className="shs-card"><span><b>{d.title}</b>{d.price ? <small>{d.price}</small> : null}</span></div>
       <label className="shs-l">{T('What is wrong?')}</label>
       <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>
       <label className="shs-l" htmlFor="shs-rep">{T('Add the details (optional)')}</label>
       <textarea id="shs-rep" className="shs-in" rows={3} maxLength={400} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This part fits the A54 5G, not the 4G')} />
+      </div>
+      <div className="shs-col">
       <label className="shs-l">{T('The message')}</label>
       <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
       <label className="shs-l">{T('Send it with')}</label>
@@ -164,6 +168,7 @@ export function ReportHost() {
             {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
           </button>
         ))}
+      </div>
       </div>
     </Sheet>
   );
@@ -183,6 +188,7 @@ export function RequestPartHost() {
   const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
   return (
     <Sheet title={T('Ask for this part')} sub={T('We do not list it yet. Tell us the device and we will confirm stock and price.')} onClose={close}>
+      <div className="shs-col">
       <div className="shs-card">{partIdOf(d.part) ? <img className="shs-art" src={partArt(partIdOf(d.part))} alt="" /> : null}<span><b>{T(d.part)}</b><small>{T('On request')}</small></span></div>
       <label className="shs-l" htmlFor="shs-rq-dev">{T('Which device is it for?')}</label>
       <input id="shs-rq-dev" className="shs-in" maxLength={80} value={dev} onChange={(e) => setDev(e.target.value)} placeholder={T('e.g. iPhone 13 Pro or Galaxy A54')} />
@@ -190,6 +196,8 @@ export function RequestPartHost() {
       <div className="rq-qty"><button type="button" aria-label="-" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button type="button" aria-label="+" onClick={() => setQty(Math.min(99, qty + 1))}>+</button></div>
       <label className="shs-l" htmlFor="shs-rq-n">{T('Add the details (optional)')}</label>
       <textarea id="shs-rq-n" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. original quality, with frame')} />
+      </div>
+      <div className="shs-col">
       <label className="shs-l">{T('The message')}</label>
       <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
       <label className="shs-l">{T('Send it with')}</label>
@@ -199,6 +207,7 @@ export function RequestPartHost() {
             {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
           </button>
         ))}
+      </div>
       </div>
     </Sheet>
   );
