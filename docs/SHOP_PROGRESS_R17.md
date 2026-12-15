@@ -72,7 +72,9 @@ Nothing here is pushed or live until the owner says so.
 
 ## Checks
 - 24 languages × laptop / tablet / phone on the Shop page and an open product: overflow, clipped text, page errors,
-  key labels and ad ribbon words translated (`final24` run, results below).
+  key labels and ad ribbon words translated. **72 of 72 pass** (after fixing: English ad ribbons, Tagalog "REPAIR",
+  "My devices" named differently inside answers in 9 languages, product tabs scrolling off-screen on phones).
+- Home, Q&A, Cart, Repair and the three admin pages at all three sizes: load, no overflow, no errors.
 
 ## Needs the owner
 - **Model photos:** 70 models still without a photo (list in `MODEL_GAPS_R17.md`).
