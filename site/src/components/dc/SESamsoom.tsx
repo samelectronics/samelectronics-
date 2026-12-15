@@ -243,7 +243,7 @@ function render(v: Vals) {
                 ) : null}
                 {'\n          '}
                 {v.hasItem ? (
-                  <span style={cssToObj(`position:absolute;left:12px;top:52px;width:0;height:0;transform:rotate(${s(v.itemRot)}deg)`)}>
+                  <span style={cssToObj(`position:absolute;left:12px;top:52px;width:0;height:0;z-index:4;transform:rotate(${s(v.itemRot)}deg)`)}>
                     <SamsoomItem v={v} />
                   </span>
                 ) : null}
@@ -958,7 +958,7 @@ function SamsoomItem({ v }: { v: Vals }) {
     // It pops out from behind him with an overshoot and a small glint at the tip.
     const k = 'drv'; // R19 (owner: "how does that look realistic"): the spudger read as a black stick; only the real screwdriver
     return (
-      // owner (R19): smaller, and IN his hand: the handle's middle sits on the palm, the yellow fingers (drawn above) wrap it
+      // owner (R19b): smaller, and his hand sits BEHIND the tool: the handle's middle in front of the palm
       <span className="sm-pull" key={k} style={{ position: 'absolute', left: 0, top: 0 }}>
         {/* R19 (owner: "the tools he holds are awfully fake"): the real bench tools, rendered from the same 3D rig as the repair lab */}
         <img src={'/assets/pose/tool-' + k + '-480.webp'} alt="" draggable={false} style={{ position: 'absolute', left: '-22px', top: '-46px', height: '80px', width: 'auto', transform: 'rotate(12deg)', transformOrigin: '50% 65%', zIndex: 1, animation: v.itemAnim, filter: 'drop-shadow(0 2px 2px rgba(0,0,0,.35))', pointerEvents: 'none' }} />

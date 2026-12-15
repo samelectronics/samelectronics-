@@ -5,6 +5,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTick } from '@/lib/useTick';
 import { T } from '@/components/site/ui';
+import { GradeTag } from '@/components/shop/Tags';
 
 const LOGOS = ['apple', 'samsung', 'xiaomi', 'huawei', 'honor', 'oppo', 'vivo', 'realme', 'oneplus', 'google', 'tecno', 'infinix', 'nokia', 'redmi', 'poco'];
 // Grades keep the Shop's own tag colours; the roller shows the full grade names one after another.
@@ -39,7 +40,7 @@ export default function ShopTicker({ total }: { total: number }) {
       <span className={'tk-s' + (i === 0 ? ' on' : '')}><i className="hero-stock-light" aria-hidden="true" /><b className="tk-live" key={live}>{shown.toLocaleString('en-US')}</b> {t('parts in stock')}</span>
       <span className={'tk-s tk-mk' + (i === 1 ? ' on' : '')} aria-hidden="true"><b>{n.brands}</b> {t('brands')}{/* H.1.9a: these are phone brands; makers (Service Pack, GX…) are a different thing in the Shop */}<span className="tk-logo1"><img key={m} src={'/assets/brands/' + LOGOS[m] + '.svg'} alt="" /></span></span>
       <span className={'tk-s' + (i === 2 ? ' on' : '')} aria-hidden="true"><b>{cnt}+</b> {t('phone models')}</span>
-      <span className={'tk-s tk-gd' + (i === 3 ? ' on' : '')} aria-hidden="true"><b>{GRADES.length}</b> {t('grades')}<span className="tk-gname" key={g} style={{ background: 'linear-gradient(135deg, ' + gr[1] + ', ' + gr[2] + ' 60%)', color: gr[3] }}>{t(gr[0])}</span></span>
+      <span className={'tk-s tk-gd' + (i === 3 ? ' on' : '')} aria-hidden="true"><b>{GRADES.length}</b> {t('grades')}<span className="tk-gname tk-gtag" key={g}>{/* owner (R19): the Shop's own grade tag, never a second palette */}<GradeTag g={gr[0]} name={t(gr[0])} /></span></span>
     </span>
   );
 }

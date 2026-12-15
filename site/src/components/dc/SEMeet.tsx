@@ -1,6 +1,7 @@
 // Meet Samsoom, "Ask at 3 a.m." (Issue 14): 13 Oct 2026. Styles in src/styles/meet.css.
 'use client';
 import React from 'react';
+import { GradeTag } from '@/components/shop/Tags';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEMeet.logic.js';
 import SESamsoom from './SESamsoom';
@@ -13,7 +14,7 @@ function Card({ c }: { c: any }) {
         <span className="tx">
           <b data-i18n-part="">{c.title}</b>
           <small>
-            <em>{c.grade}</em> · {c.stock}
+            <GradeTag g={c.grade} name={c.grade} size="sm" /> · {c.stock}
           </small>
           <strong data-no-i18n="">{c.price}</strong>
         </span>
@@ -28,7 +29,7 @@ function Card({ c }: { c: any }) {
         {c.rows.map((r: any) => (
           <span key={r.g} className="row">
             <span className="th sm">{r.img ? <img loading="lazy" decoding="async" src={r.img} alt="" /> : null}</span>
-            <b>{r.g}</b>
+            <GradeTag g={r.g} name={r.g} />
             <em data-no-i18n="">{r.p}</em>
           </span>
         ))}

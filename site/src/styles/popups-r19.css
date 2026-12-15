@@ -176,3 +176,48 @@ html body .ss-prev-img.mdl .mdl-photo, html body .ss-prev-img.mdl img { height: 
 html body .pv .sp-crumb a, html body .pv .sp-crumb.dark a, html body .pv .sp-crumb > span, html body .pv .sp-crumb.dark > span { color: #8A8D92 !important; }
 html body .pv .sp-crumb a:hover { color: #26282B !important; }
 html body .pv .sp-crumb.dark > span:last-child { color: #26282B !important; }
+/* Home Shop button: the grade roller wears the Shop's own tag */
+html body .tk-gname.tk-gtag { background: none !important; padding: 0 !important; box-shadow: none !important; color: inherit !important; display: inline-flex; align-items: center; }
+/* teardown quality list: the Shop tag inside, the old chip frame gone */
+html body .td-qc.td-qt { background: none !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; display: inline-flex; align-items: center; gap: 4px; }
+
+/* ======== R19b · e-mail apps: four real app icons, each the size of the WhatsApp icon, in one straight line, each
+   overlapping the one before by half (owner: "each overriding the other at around 50–60 percent") ======== */
+html body .blg-stack { --ms: 22px; display: inline-flex !important; align-items: center; gap: 0 !important; direction: ltr; padding: 0 !important; background: none !important; }
+html body .blg-stack .blg-app { position: relative; flex: none; width: var(--ms); height: var(--ms); border-radius: 24%; display: grid; place-items: center; overflow: hidden;
+  background: #FFFFFF; box-shadow: 0 0 0 1.5px #FFFFFF, 0 2px 5px -2px rgba(20,22,26,.35); }
+html body .blg-stack .blg-app + .blg-app { margin-inline-start: calc(var(--ms) * -.42); }
+html body .blg-stack .blg-app img { width: 74% !important; height: 74% !important; object-fit: contain; margin: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; position: static !important; }
+html body .blg-stack .blg-app.a-yahoo img, html body .blg-stack .blg-app.a-mail-app img { width: 100% !important; height: 100% !important; object-fit: cover; }
+/* sizes: tab = the WhatsApp tab icon, header = the WhatsApp header tile, button = the WhatsApp button icon */
+html body .cx2.lit .ct-swb .blg-stack { --ms: 22px !important; }
+html body .cx2.lit .ct-swb .blg-stack img { width: 74% !important; height: 74% !important; }
+html body .cx2.lit .ct-swb .blg-stack .a-yahoo img, html body .cx2.lit .ct-swb .blg-stack .a-mail-app img { width: 100% !important; height: 100% !important; }
+html body .cx2.lit.mail .cx2-mark { width: auto !important; background: none !important; box-shadow: none !important; padding: 0 !important; overflow: visible !important; }
+html body .cx2.lit.mail .cx2-mark::after { display: none !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack { --ms: 56px !important; display: inline-flex !important; grid-template-columns: none !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack .blg-app { border-radius: 16px; box-shadow: 0 0 0 2.5px #FFFFFF, 0 10px 20px -12px rgba(20,22,26,.5); }
+html body .cx2.lit.mail .cx2-mark .blg-stack img { width: 66% !important; height: 66% !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack .a-yahoo img, html body .cx2.lit.mail .cx2-mark .blg-stack .a-mail-app img { width: 100% !important; height: 100% !important; }
+@media (max-width: 600px) { html body .cx2.lit.mail .cx2-mark .blg-stack { --ms: 46px !important; } }
+html body .cx2.lit.mail .cx2-b.go .blg-stack { --ms: 24px !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack img { width: 74% !important; height: 74% !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack .a-yahoo img, html body .cx2.lit.mail .cx2-b.go .blg-stack .a-mail-app img { width: 100% !important; height: 100% !important; }
+html body .cx2.lit .cx2-qrw .blg-stack .blg-app:not(:first-child) { display: none !important; }
+html body .mc-veil .mc-mark .blg-stack { --ms: 40px !important; }
+
+/* website chat: its own app icon — a yellow tile with our graphite chat bubble (not the shop logo in a circle) */
+html body .blg.web, html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, html body .se-qr-logo .blg.web {
+  background: linear-gradient(180deg, #FFD866, #F7C032 52%, #E3A91C) !important; border-radius: 24% !important; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08) !important; }
+html body .blg.web::before, html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before {
+  content: '' !important; display: block !important; width: 62% !important; height: 62% !important; background: #26282B !important;
+  -webkit-mask: url(/icons/glyph/webchat.svg) center / contain no-repeat !important; mask: url(/icons/glyph/webchat.svg) center / contain no-repeat !important; filter: none !important; }
+html body .cx2.lit.web { --hb: linear-gradient(105deg, #EDB018, #F7C032 50%, #FFD24F) !important; --ht: #26282B; }
+html body .cx2.lit.web .cx2-mark .blg.web { background: none !important; box-shadow: none !important; }
+html body .cx2.lit.web .cx2-mark .blg.web::before { width: 100% !important; height: 100% !important; }
+
+/* Samsoom (owner R19b): the tongue is not a straight dangle — it leans to one side from the middle of the smile,
+   like the cheeky pout emoji, with a small playful waggle */
+html body .sm-mouthT:not(.side-L):not(.side-R) .sm-tongueG { transform-origin: 15px 7.6px; animation: smTongueTilt 1.3s ease-in-out infinite !important; }
+@keyframes smTongueTilt { 0%, 100% { transform: translateX(1.2px) rotate(-20deg) scaleY(.96); } 50% { transform: translateX(1.6px) rotate(-27deg) scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { html body .sm-mouthT .sm-tongueG { animation: none !important; transform: translateX(1.2px) rotate(-22deg); } }

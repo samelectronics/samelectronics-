@@ -1,6 +1,7 @@
 // Converted from design/project/SE FMP Menu.dc.html (12 Oct 2026); maintained by hand since.
 'use client';
 import React from 'react';
+import { GradeTag } from '@/components/shop/Tags';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SEFMPMenu.logic.js';
 import DeviceIcon from '@/components/home/DeviceIcon';
@@ -97,7 +98,7 @@ function render(v: Vals) {
                       <span className="fmq-gr">
                         {pt.grades.map((g: any) => (
                           <button key={g.id} type="button" className={'fmq-g' + (g.out ? ' out' : '')} onClick={g.open}>
-                            <em className={'pc-gr g-' + g.code}>{g.g}</em>
+                            <GradeTag g={g.code} name={g.g} size="sm" />
                             <b>{g.price}</b>
                           </button>
                         ))}

@@ -1,6 +1,7 @@
 // Converted from design/project/SE Teardown.dc.html (12 Oct 2026); maintained by hand since.
 'use client';
 import React from 'react';
+import { GradeTag } from '@/components/shop/Tags';
 import InfoTip from '@/components/home/InfoTip';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SETeardown.logic.js';
@@ -332,8 +333,8 @@ function render(v: Vals) {
                                   as 20px logos wrapping across the card from the reading start */}
                               <span className="td-q" style={cssToObj(`animation:${s(v.c?.a3)}`)}>
                                 {(Array.isArray(v.c?.grades) ? v.c?.grades : []).map((g: string) => (
-                                  <span key={g} className="td-qc">
-                                    {t(g)}
+                                  <span key={g} className="td-qc td-qt">
+                                    <GradeTag g={g} name={String(t(g))} size="sm" />
                                     <InfoTip name={g} kind="quality" />
                                   </span>
                                 ))}
@@ -1057,20 +1058,7 @@ function render(v: Vals) {
                         const v2 = { ...v, g: __it, $index: __i };
                         return ((v: Vals) => (
                           <React.Fragment key={__i}>
-                            <span
-                              style={{
-                                padding: '3px 7px',
-                                borderRadius: '6px',
-                                background: '#3D3E3F',
-                                color: '#F7C032',
-                                fontFamily: "'JetBrains Mono',monospace",
-                                fontSize: '11px',
-                                fontWeight: '600',
-                                boxShadow: 'inset 0 0 0 1px rgba(247,192,50,.4)',
-                              }}
-                            >
-                              {t(v.g)}
-                            </span>
+                            <GradeTag g={String(v.g)} name={String(t(v.g))} size="sm" />
                           </React.Fragment>
                         ))(v2);
                       })}

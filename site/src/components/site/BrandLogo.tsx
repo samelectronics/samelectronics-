@@ -8,7 +8,7 @@ export default function BrandLogo({ k, className = '' }: { k: BrandKey | string;
   if (k === 'mail') {
     return (
       <span className={'blg-stack ' + className} aria-hidden="true">
-        {['gmail', 'outlook', 'yahoo', 'mail-app'].map((n) => <img key={n} src={'/assets/mail/' + n + '.webp'} alt="" />)}
+        {['gmail', 'outlook', 'yahoo', 'mail-app'].map((n, i) => <i key={n} className={'blg-app a-' + n} style={{ zIndex: 4 - i }}><img src={'/assets/mail/' + n + '.webp'} alt="" /></i>)}
       </span>
     );
   }
