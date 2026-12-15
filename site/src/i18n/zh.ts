@@ -4318,5 +4318,11 @@ const DICT: Record<string, string> = {
   "Covers coming soon": "手机壳即将推出",
   "Sourced on request": "按需采购",
   "Makers": "制造商",
+  "Trusted.": "可信赖。",
+  "Honest.": "诚信。",
+  "Why shops trust us": "为什么商家信赖我们",
+  "Price quoted before you pay": "付款前报价清楚",
+  "Packed by hand in Deira": "在迪拉手工包装",
+  "Same shop · same hands": "同一家店 · 同一双手",
 };
 export default DICT;

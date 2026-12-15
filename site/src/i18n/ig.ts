@@ -4315,5 +4315,11 @@ const DICT: Record<string, string> = {
   "Covers coming soon": "Mkpuchi na-abịa n'oge na-adịghị anya",
   "Sourced on request": "A na-enweta ya ma a rịọ",
   "Makers": "Ndị na-emepụta",
+  "Trusted.": "Ntụkwasị obi.",
+  "Honest.": "Eziokwu.",
+  "Why shops trust us": "Ihe mere ụlọ ahịa ji atụkwasị anyị obi",
+  "Price quoted before you pay": "A na-ekwu ọnụahịa tupu ịkwụ ụgwọ",
+  "Packed by hand in Deira": "Ejiri aka kwakọọ na Deira",
+  "Same shop · same hands": "Otu ụlọ ahịa · otu aka",
 };
 export default DICT;

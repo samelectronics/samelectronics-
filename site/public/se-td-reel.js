@@ -190,12 +190,33 @@
     // the brand slams, then search → pick a grade → add to cart → order on WhatsApp/WeChat, the brands, every grade, close
     const GSTEP = REEL === 'ipad' ? 0.22 : REEL === 'rig' ? 0.34 : 0.22;
     // owner (R12): the rig's own reel: what the bench proves (tested, graded), every grade, the brands, the close
+    // owner R18 #24 ("the ad playing is the same as the teardown… play a different ad here, about the trust of Sam Electronics"):
+    // the rig now runs its own trust reel: the promise, four proofs checked off one by one, the years, the close
+    function trust(l) {
+      fill('dark'); tech(l, 'dark'); const rows = ['Tested before it ships', 'Warranty on every grade', 'Price quoted before you pay', 'Packed by hand in Deira'], ar = AR(), rh = H * 0.15, y0 = H * 0.5 - (rows.length - 1) * rh / 2;
+      x.font = '700 ' + 3 * u + 'px ' + F.jb; x.textAlign = 'center'; x.fillStyle = Y; x.fillText(T('WHY SHOPS TRUST US'), W / 2, H * 0.12);
+      const R2 = rows.map((r) => T0(r)), sz = fitSz(R2, 6.4 * u, W * 0.7, 700);
+      rows.forEach((r, i) => { const st = 0.15 + i * 0.42, k = back(K(l, st, 0.32)); if (k <= 0) return; const yy = y0 + i * rh, cx2 = ar ? W * 0.86 : W * 0.14, ck = eo5(K(l, st + 0.18, 0.25));
+        x.save(); x.globalAlpha = cl(k * 1.4); x.translate((1 - Math.min(1, k)) * (ar ? 1 : -1) * W * 0.3, 0);
+        x.shadowColor = 'rgba(247,192,50,.7)'; x.shadowBlur = 3 * u * ck; x.fillStyle = Y; x.beginPath(); x.arc(cx2, yy, 4.2 * u * (0.6 + 0.4 * k), 0, 6.283); x.fill(); x.shadowBlur = 0;
+        if (ck > 0) { x.strokeStyle = G; x.lineWidth = 0.9 * u; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); const p1 = [cx2 - 1.9 * u, yy + 0.1 * u], p2 = [cx2 - 0.5 * u, yy + 1.5 * u], p3 = [cx2 + 2 * u, yy - 1.4 * u];
+          x.moveTo(p1[0], p1[1]); if (ck < 0.5) x.lineTo(lerp(p1[0], p2[0], ck * 2), lerp(p1[1], p2[1], ck * 2)); else { x.lineTo(p2[0], p2[1]); x.lineTo(lerp(p2[0], p3[0], (ck - 0.5) * 2), lerp(p2[1], p3[1], (ck - 0.5) * 2)); } x.stroke(); }
+        x.font = '700 ' + sz + 'px ' + F.sg; x.textAlign = ar ? 'right' : 'left'; x.textBaseline = 'middle'; x.fillStyle = '#FFFFFF'; x.fillText(R2[i], ar ? W * 0.77 : W * 0.23, yy); x.textBaseline = 'alphabetic';
+        if (i < rows.length - 1) { x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(W * 0.1, yy + rh / 2, W * 0.8, 0.25 * u); }
+        x.restore(); });
+    }
+    function years(l) { // the years count up on yellow, the shop's name underneath
+      fill('yel'); tech(l, 'yel'); const n = Math.round(lerp(2003, 2026, eo5(K(l, 0.1, 1.0)))), k = eo5(K(l, 0, 0.3));
+      x.font = '700 ' + 3 * u + 'px ' + F.jb; x.textAlign = 'center'; x.fillStyle = G; x.fillText(T('SAME SHOP · SAME HANDS'), W / 2, H * 0.3);
+      x.save(); x.translate(W / 2, H * 0.47); x.scale(lerp(1.6, 1, k), lerp(1.6, 1, k)); big(String(n), 22 * u, G, 0, 0); x.restore();
+      x.save(); x.globalAlpha = cl(K(l, 0.9, 0.3)); big(T('TRUSTED SINCE 2003'), fitSz([T('TRUSTED SINCE 2003')], 6 * u, W * 0.8), G, W / 2, H * 0.62); x.restore(); flash(l, '#FFFFFF');
+    }
     const RIG = [
-      { d: 0.7, f: (l) => slam('TESTED.', l, 'dark', 'zoom') },
-      { d: 0.7, f: (l) => slam('GRADED.', l, 'yel', 'side') },
+      { d: 0.7, f: (l) => slam('TRUSTED.', l, 'dark', 'zoom') },
+      { d: 0.7, f: (l) => slam('TESTED.', l, 'yel', 'side') },
       { d: 0.7, f: (l) => slam('HONEST.', l, 'light', 'spin') },
-      { d: 9 * 0.34, f: (l) => grades(l) },
-      { d: 3.0, f: (l) => brands(l) },
+      { d: 2.4, f: (l) => trust(l) },
+      { d: 2.2, f: (l) => years(l) },
       { d: 2.0, f: (l) => finale(l) },
     ];
     // R16 · kinetic type: words slam in from alternating sides, one solid, one yellow, one outline, the last on a yellow bar
@@ -248,7 +269,15 @@
       { d: 1.7, f: (l) => finale(l) },
     ];
     const BT = BEATS.reduce((a2, b2) => a2 + b2.d, 0);
-    const fill = (th) => { const c = th === 'yel' ? Y : th === 'light' ? '#F4F2EE' : '#1E1F21'; x.fillStyle = c; x.fillRect(FULL[0], FULL[1], FULL[2], FULL[3]); };
+    // owner R18 #18 ("the backgrounds are so bland, sometimes even black… use graphite… more filled"): every fill is a lit studio
+    // gradient (graphite, never black), with a faint circuit board and a soft vignette, so no beat sits on a flat colour
+    const FILLS = { dark: ['#55575B', '#3D3E3F', '#26282B'], yel: ['#FFE08A', '#F7C032', '#E9AE1E'], light: ['#FFFFFF', '#F4F2EE', '#E2DED6'] };
+    const BOARD = []; for (let i = 0; i < 9; i++) { const sx = (i % 3) * 34 + 6 + ((i * 37) % 11), sy = Math.floor(i / 3) * 40 + 8 + ((i * 53) % 13); BOARD.push([[sx, sy], [sx + 12 + (i % 4) * 3, sy], [sx + 16 + (i % 4) * 3, sy + 6], [sx + 26, sy + 6]]); }
+    const fill = (th) => { const c = FILLS[th] || FILLS.dark, [fx, fy, fw, fh] = FULL, g = x.createRadialGradient(fx + fw / 2, fy + fh * 0.36, 0, fx + fw / 2, fy + fh * 0.4, Math.max(fw, fh) * 0.75);
+      g.addColorStop(0, c[0]); g.addColorStop(0.5, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.fillRect(fx, fy, fw, fh);
+      x.save(); x.strokeStyle = th === 'dark' ? 'rgba(247,192,50,.13)' : 'rgba(38,40,43,.1)'; x.fillStyle = x.strokeStyle; x.lineWidth = 0.3 * u; x.lineJoin = 'round';
+      BOARD.forEach((P) => { x.beginPath(); P.forEach(([a, b], j) => { const px = fx + a / 100 * fw, py = fy + b / 125 * fh; j ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); const e = P[P.length - 1]; x.beginPath(); x.arc(fx + e[0] / 100 * fw, fy + e[1] / 125 * fh, 0.7 * u, 0, 6.283); x.fill(); });
+      const v = x.createRadialGradient(fx + fw / 2, fy + fh / 2, fh * 0.3, fx + fw / 2, fy + fh / 2, fh * 0.8); v.addColorStop(0, 'rgba(38,40,43,0)'); v.addColorStop(1, th === 'dark' ? 'rgba(26,27,29,.45)' : 'rgba(38,40,43,.12)'); x.fillStyle = v; x.fillRect(fx, fy, fw, fh); x.restore(); };
     const inkOf = (th) => (th === 'dark' ? '#FFFFFF' : G), accOf = (th) => (th === 'dark' ? Y : th === 'yel' ? '#FFFFFF' : Y);
     const flash = (l, c = '#FFFFFF') => { if (l < 0.07) { x.globalAlpha = (1 - l / 0.07) * (REEL === 'ipad' ? 0.25 : 0.8); x.fillStyle = c; x.fillRect(FULL[0], FULL[1], FULL[2], FULL[3]); x.globalAlpha = 1; } };
     const shake = (l, amt) => { amt *= REEL === 'ipad' ? 0.3 : 1; const k = l < 0.22 ? (1 - l / 0.22) * amt * u : 0; return [(Math.random() * 2 - 1) * k, (Math.random() * 2 - 1) * k]; };
@@ -283,6 +312,8 @@
     const big = (str, size, col, X, Yy, al = 'center', stroke = false) => { x.font = '800 ' + size + 'px ' + F.sg; x.textAlign = al; x.textBaseline = 'middle'; if (stroke) { x.lineWidth = 0.45 * u; x.strokeStyle = col; x.strokeText(str, X, Yy); } else { x.fillStyle = col; x.fillText(str, X, Yy); } x.textBaseline = 'alphabetic'; };
     function slam(word, l, th, mode) {
       fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = fitSz([w2], Math.min(30 * u, (W * 1.28) / Math.max(3, w2.length)), W * 0.9);
+      { x.save(); const bz = sz * 0.9, run = (w2 + '  ').repeat(6); x.font = '800 ' + bz + 'px ' + F.sg; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = accOf(th); x.globalAlpha = th === 'dark' ? 0.07 : 0.12;
+        for (let r = -4; r <= 4; r++) { if (!r) continue; x.fillText(run, (r % 2 ? 1 : -1) * l * 22 * u - W * 0.8 - ((r * 7 + 9) % 5) * 3 * u, H / 2 + r * bz * 1.02); } x.restore(); }
       const [sx, sy] = shake(l - 0.1, 2.2); x.save(); x.translate(W / 2 + sx, H / 2 + sy);
       if (mode === 'zoom') { const s2 = lerp(5, 1, eo5(K(l, 0, 0.22))); x.scale(s2, s2); }
       if (mode === 'side') { x.translate(lerp(-W * 1.2, 0, back(K(l, 0, 0.26))), 0); }

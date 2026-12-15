@@ -5215,4 +5215,10 @@ export const R8: Record<string, string> = {
   "Covers coming soon": "الأغطية قريباً",
   "Sourced on request": "نوفّرها عند الطلب",
   "Makers": "المصنّعون",
+  "Trusted.": "موثوق.",
+  "Honest.": "صادق.",
+  "Why shops trust us": "لماذا تثق بنا المحلات",
+  "Price quoted before you pay": "السعر واضح قبل الدفع",
+  "Packed by hand in Deira": "مغلّف يدوياً في ديرة",
+  "Same shop · same hands": "نفس المحل · نفس الأيدي",
 };

@@ -4318,5 +4318,11 @@ const DICT: Record<string, string> = {
   "Covers coming soon": "ሽፋኖች በቅርቡ",
   "Sourced on request": "በጥያቄ የሚቀርብ",
   "Makers": "አምራቾች",
+  "Trusted.": "የታመነ።",
+  "Honest.": "ሐቀኛ።",
+  "Why shops trust us": "ሱቆች ለምን ያምኑናል",
+  "Price quoted before you pay": "ከመክፈልዎ በፊት ዋጋ ይነገራል",
+  "Packed by hand in Deira": "በዴይራ በእጅ የታሸገ",
+  "Same shop · same hands": "ያው ሱቅ · ያው እጆች",
 };
 export default DICT;

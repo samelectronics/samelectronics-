@@ -4646,5 +4646,11 @@ const DICT: Record<string, string> = {
   "Covers coming soon": "Coques bientôt",
   "Sourced on request": "Sur demande",
   "Makers": "Fabricants",
+  "Trusted.": "Fiable.",
+  "Honest.": "Honnête.",
+  "Why shops trust us": "Pourquoi les boutiques nous font confiance",
+  "Price quoted before you pay": "Prix annoncé avant de payer",
+  "Packed by hand in Deira": "Emballé à la main à Deira",
+  "Same shop · same hands": "Même boutique · mêmes mains",
 };
 export default DICT;

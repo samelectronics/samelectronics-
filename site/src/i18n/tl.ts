@@ -4294,5 +4294,11 @@ const DICT: Record<string, string> = {
   "Covers coming soon": "Malapit na ang cover",
   "Sourced on request": "Kinukuha kapag hiniling",
   "Makers": "Gumagawa",
+  "Trusted.": "Maaasahan.",
+  "Honest.": "Tapat.",
+  "Why shops trust us": "Bakit kami pinagkakatiwalaan",
+  "Price quoted before you pay": "Presyo bago ka magbayad",
+  "Packed by hand in Deira": "Inimpake sa kamay sa Deira",
+  "Same shop · same hands": "Parehong tindahan · parehong kamay",
 };
 export default DICT;

@@ -4316,5 +4316,11 @@ const DICT: Record<string, string> = {
   "Covers coming soon": "Zorroak laster",
   "Sourced on request": "Eskaeraren arabera",
   "Makers": "Fabrikatzaileak",
+  "Trusted.": "Fidagarria.",
+  "Honest.": "Zintzoa.",
+  "Why shops trust us": "Zergatik fidatzen diren gurekin",
+  "Price quoted before you pay": "Prezioa ordaindu aurretik",
+  "Packed by hand in Deira": "Eskuz bilduta Deiran",
+  "Same shop · same hands": "Denda bera · esku berak",
 };
 export default DICT;
