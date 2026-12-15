@@ -4278,5 +4278,7 @@ const DICT: Record<string, string> = {
   "Prices in": "Farashi a",
   "excl. 5% VAT": "ba tare da VAT 5% ba",
   "You are here": "Kuna nan",
+  "Fits my device": "Ya dace da na'urata",
+  "Fits my devices": "Ya dace da na'urori na",
 };
 export default DICT;

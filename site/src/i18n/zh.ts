@@ -4280,5 +4280,7 @@ const DICT: Record<string, string> = {
   "Prices in": "价格单位",
   "excl. 5% VAT": "不含5%增值税",
   "You are here": "当前位置",
+  "Fits my device": "适配我的设备",
+  "Fits my devices": "适配我的设备",
 };
 export default DICT;

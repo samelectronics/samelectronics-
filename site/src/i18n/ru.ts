@@ -4596,5 +4596,7 @@ const DICT: Record<string, string> = {
   "Prices in": "Цены в",
   "excl. 5% VAT": "без НДС 5 %",
   "You are here": "Вы здесь",
+  "Fits my device": "Подходит к моему устройству",
+  "Fits my devices": "Подходит к моим устройствам",
 };
 export default DICT;

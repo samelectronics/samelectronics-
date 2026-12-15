@@ -277,6 +277,8 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               <span className="sf-qk">{T('Quick filters')}</span>
               <div className="sf"><b>{T('Availability')}</b>
                 {([['inStock', 'In stock'], ['deals', 'On offer'], ['isNew', 'New arrivals']] as const).map(([k, l]) => <label key={k} className="sf-tg"><input type="checkbox" checked={f[k]} onChange={(e) => set({ [k]: e.target.checked })} /><i /><span>{T(l)}</span></label>)}
+                {/* S-6c (CC52): "Fits my device" sits with the quick filters, only once a device is saved */}
+                {st.devices.length ? (() => { const ids = st.devices.map((d) => d.model_id), on = ids.every((m) => f.models.includes(m)) && f.models.length === ids.length; return <label className="sf-tg sf-fit"><input type="checkbox" checked={on} onChange={() => set({ models: on ? [] : ids })} /><i /><span>{T(st.devices.length > 1 ? 'Fits my devices' : 'Fits my device')}</span></label>; })() : null}
               </div>
               {/* R17 · S-6c (owner CC p.52: "is rating the most useful? what kind of parts he wants"): Part type replaces Rating */}
               <div className="sf"><b>{T('Part type')}</b>{D.categories.filter((c) => fc.cats[c.id] || f.cats.includes(c.id)).map((c) => <label key={c.id} className="sf-o"><input type="checkbox" checked={f.cats.includes(c.id)} onChange={() => tog('cats', c.id)} /><i /><span>{T(c.name)}</span><small>{fc.cats[c.id] || 0}</small></label>)}</div>

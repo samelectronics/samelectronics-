@@ -5176,4 +5176,6 @@ export const R8: Record<string, string> = {
   "Prices in": "الأسعار بـ",
   "excl. 5% VAT": "بدون ضريبة القيمة المضافة 5%",
   "You are here": "أنت هنا",
+  "Fits my device": "يناسب جهازي",
+  "Fits my devices": "يناسب أجهزتي",
 };

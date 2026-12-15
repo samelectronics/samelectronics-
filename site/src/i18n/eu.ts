@@ -4278,5 +4278,7 @@ const DICT: Record<string, string> = {
   "Prices in": "Prezioak",
   "excl. 5% VAT": "% 5eko BEZik gabe",
   "You are here": "Hemen zaude",
+  "Fits my device": "Nire gailuarekin bateragarria",
+  "Fits my devices": "Nire gailuekin bateragarria",
 };
 export default DICT;
