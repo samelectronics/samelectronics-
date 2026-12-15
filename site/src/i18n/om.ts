@@ -4315,5 +4315,6 @@ const DICT: Record<string, string> = {
   "Screen protectors today, with covers and more accessories on the way. Ask for what you need and we source it.": "Har'a eegduu iskiriinii, haguuggiin fi meeshaaleen dabalataa karaa irra jiru. Waan barbaaddan gaafadhaa, ni argamsiifna.",
   "Covers coming soon": "Haguuggiin dhiyootti",
   "Sourced on request": "Gaaffiin argama",
+  "Makers": "Oomishtoota",
 };
 export default DICT;

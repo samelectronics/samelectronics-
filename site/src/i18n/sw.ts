@@ -4315,5 +4315,6 @@ const DICT: Record<string, string> = {
   "Screen protectors today, with covers and more accessories on the way. Ask for what you need and we source it.": "Leo vilinda skrini, kava na vifaa zaidi vinakuja. Omba unachohitaji, tutakitafuta.",
   "Covers coming soon": "Kava zinakuja hivi karibuni",
   "Sourced on request": "Hupatikana kwa ombi",
+  "Makers": "Watengenezaji",
 };
 export default DICT;

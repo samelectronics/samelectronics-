@@ -8,9 +8,9 @@ import { t } from '@/dc/runtime';
 
 const ROWS = [
   ['Quality', 'Warranty', 'Price'],
-  ['Screens', 'Batteries', 'Back covers', 'Cameras'],
+  ['Display', 'Power & charging', 'Housing', 'Cameras'],
   ['Repairs', 'Worldwide', 'Quality', 'Warranty'],
-  ['Price', 'Screens', 'Batteries', 'Cameras'],
+  ['Price', 'Audio & sensors', 'Flex & small parts', 'Accessories'],
 ];
 
 export default function HeroKinetic() {

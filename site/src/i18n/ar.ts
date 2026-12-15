@@ -5214,4 +5214,5 @@ export const R8: Record<string, string> = {
   "Screen protectors today, with covers and more accessories on the way. Ask for what you need and we source it.": "واقيات الشاشة متوفرة اليوم، والأغطية والمزيد من الإكسسوارات في الطريق. اطلب ما تحتاجه ونوفّره لك.",
   "Covers coming soon": "الأغطية قريباً",
   "Sourced on request": "نوفّرها عند الطلب",
+  "Makers": "المصنّعون",
 };

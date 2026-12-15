@@ -4315,5 +4315,6 @@ const DICT: Record<string, string> = {
   "Screen protectors today, with covers and more accessories on the way. Ask for what you need and we source it.": "Hoje, películas de ecrã; capas e mais acessórios a caminho. Peça o que precisa e nós arranjamos.",
   "Covers coming soon": "Capas em breve",
   "Sourced on request": "Por encomenda",
+  "Makers": "Fabricantes",
 };
 export default DICT;

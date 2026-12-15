@@ -200,6 +200,18 @@
 
     // ---------- scene helpers: big words ----------
     const wordSize = () => Math.min(fitSize(UP(T('Warranty')) + '.', 17 * u, 86 * u, 800), fitSize(UP(T('Quality')) + '.', 17 * u, 86 * u, 800), fitSize(UP(T('Price')) + '.', 17 * u, 86 * u, 800));
+    // R18 #12 (owner: "the Quality · Warranty · Price restyle… running techy bold titles and energy… I want that level of creativity on
+    // the others… the play between colours… the circuits can get drawn"): three shared moves, each scene using its own mix of them
+    // a tinted wall of the scene's own words running behind, rows drifting in opposite directions
+    const wall = (s0, l, cy, bz, col, a, rows) => { rows = rows || 3; const run = (s0 + '   ').repeat(4), dr = l * 11 * u; x.save(); x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = col;
+      for (let r = -rows; r <= rows; r++) { if (!r) continue; x.globalAlpha = a * sm(0, 0.25, l); x.fillText(run, (r % 2 ? dr : -dr) - W * 0.45 - ((r * 13 + 21) % 7) * u, cy + r * bz * 0.95); } x.restore(); };
+    // two circuits draw themselves in from the edges and plug into the title, then a light keeps running along them
+    const rails = (l, cy, half, col, rgb, k0) => { const cx = W / 2, k = eio(K(l, k0 || 0, 0.55));
+      [[-1, -5.5], [1, 5.5]].forEach(([sd, dy], j) => { const ex = cx + sd * (half + 3 * u), sx = sd < 0 ? 0 : W, mx = lerp(sx, ex, 0.45), P = [[sx, cy + dy * u * 2.2], [mx, cy + dy * u * 2.2], [mx + sd * 4 * u, cy + dy * u * 0.3], [ex, cy + dy * u * 0.3]];
+        trace(P, k, col, false); x.fillStyle = col; x.globalAlpha = k; x.beginPath(); x.arc(ex, cy + dy * u * 0.3, 0.8 * u, 0, 6.283); x.fill(); x.globalAlpha = 1;
+        if (k >= 1) { const L = polyLen(P), q = ((l - (k0 || 0) - 0.55 + j * 0.45) % 1.1) / 1.1; comet(P, eio(q) * L * 1.5, L * 0.45, rgb, 1); } }); };
+    // a block of the other brand colour rises from the bottom; text under its edge switches colour (yellow on graphite, graphite on yellow)
+    const block = (l, edge, col, k0, bh) => { const k = eo5(K(l, k0 || 0, 0.5)), top = lerp(H, edge, k); if (k > 0) { x.fillStyle = col; x.fillRect(0, top, W, bh ? Math.min(bh, H - top) : H - top); } return top; };
     // ---------- scenes ----------
     const S = [];
     // 1 · LOGO (also the idle loop while a first visitor is choosing a language): an LED ring draws on, light runs in along the circuits
@@ -283,6 +295,7 @@
     // a band of light sweeps across it, and a hairline in the brand colour draws out from the middle.
     SHOW.forEach((name, i) => S.push({ id: 'b-' + name, d: 1.05, f: (l, t) => {
       field('g', t, 41 + i, 1); const cx = W / 2, cy = H * 0.46, bc = BRC[name] || Y, im = tinted(name, '#FFFFFF'); if (!im) return;
+      wall(UP(name === 'oneplus' ? 'OnePlus' : name), l, cy, 24 * u, bc, 0.13, 2);
       const ar = im.width / im.height, w0 = Math.sqrt(400 * u * u * ar), w = Math.min(64 * u, w0, 30 * u * ar), h = w / ar, /* H.1.4s: every brand at the same optical size */ X = cx - w / 2, Yy = cy - h / 2, e = eo5(K(l, 0.06, 0.55));
       glow(cx, cy, 52 * u * eo5(K(l, 0, 0.8)), hx(bc), 0.34 * sm(0, 0.35, l) * (1 - sm(1.0, 1.3, l)));
       const tb = bufC.getContext('2d'); tb.setTransform(1, 0, 0, 1, 0, 0); tb.clearRect(0, 0, W, H); tb.globalCompositeOperation = 'source-over'; tb.drawImage(im, X, Yy, w, h);
@@ -290,21 +303,28 @@
       sg.addColorStop(0, 'rgba(' + hx(bc) + ',0)'); sg.addColorStop(0.5, 'rgba(' + hx(bc) + ',1)'); sg.addColorStop(1, 'rgba(' + hx(bc) + ',0)');
       tb.globalCompositeOperation = 'source-atop'; tb.fillStyle = sg; tb.fillRect(X, Yy, w, h); tb.globalCompositeOperation = 'source-over';
       x.save(); x.globalAlpha = cl(e * 1.5); x.translate(cx, cy + (1 - e) * 2.4 * u); x.scale(0.93 + 0.07 * e, 0.93 + 0.07 * e); x.translate(-cx, -cy); x.drawImage(bufC, 0, 0); x.restore();
+      rails(l, cy, w / 2 + 2 * u, bc, hx(bc), 0.1);
       const dl = eio(K(l, 0.3, 0.5)); x.fillStyle = bc; x.fillRect(cx - (w / 2 + 3 * u) * dl, Yy + h + 3.4 * u, (w + 6 * u) * dl, 0.55 * u);
       x.save(); x.globalAlpha = sm(0.15, 0.5, l); mono(String(i + 1).padStart(2, '0') + ' / ' + String(facts().brands).padStart(2, '0'), cx, H * 0.2, Y, { size: 3 * u }); x.restore();
     } }));
     S.push({ id: 'bcount', d: 3.0, f: (l, t) => {
       field('y', t, 53, 1); const n = facts().brands, cx = W / 2, k = K(l, 0.1, 1.4), sz = 40 * u;
-      txt(ctr(n, k), sz, G, cx, H * 0.43, { w: 800 }); x.save(); x.globalAlpha = sm(0.6, 1.2, l); mono(UP(T('Brands')), cx, H * 0.43 + sz * 0.62, G, { size: 4 * u, w: 700 }); x.restore();
+      wall(SHOW.map(UP).join(' · '), l, H * 0.43, 13 * u, '#FFFFFF', 0.3, 4);
+      const top = block(l, H * 0.43 + sz * 0.02, G, 0.6); x.save(); x.beginPath(); x.rect(0, 0, W, top); x.clip(); txt(ctr(n, k), sz, G, cx, H * 0.43, { w: 800 }); x.restore();
+      x.save(); x.beginPath(); x.rect(0, top, W, H); x.clip(); txt(ctr(n, k), sz, Y, cx, H * 0.43, { w: 800 }); x.restore();
+      rails(l, H * 0.43, width(String(n), sz, 800) / 2 + 2 * u, G, '38,40,43', 0.2); x.save(); x.globalAlpha = sm(0.6, 1.2, l); mono(UP(T('Brands')), cx, H * 0.43 + sz * 0.62, Y, { size: 4 * u, w: 700 }); x.restore();
     } });
     // owner (final Home): each Shop feature is introduced by bold animated type, then shown in use
     const featScene = (id, num, a, b, tone) => ({ id: 'ft-' + id, d: 1.5, f: (l, t) => {
       field(tone, t, 120 + num, 1); const A = UP(T(a)), B = b ? UP(T(b)) : '', cx = W / 2, cy = H * 0.46, fg = tone === 'g' ? '#FFFFFF' : G, hot = tone === 'g' ? Y : '#FFFFFF';
       const sz = Math.min(fitSize(A, 13 * u, 76 * u, 800), B ? fitSize(B, 13 * u, 76 * u, 800) : 99 * u), e = eo5(K(l, 0.03, 0.5)), e2 = eo5(K(l, 0.16, 0.5));
+      wall(A + ' ' + B, l, cy, sz * 1.6, tone === 'g' ? Y : '#FFFFFF', tone === 'g' ? 0.06 : 0.12, 3);
+      const alt = tone === 'g' ? Y : G, edge = B ? cy + sz * 0.1 : H, top = B ? block(l, edge, alt, 0.1, sz * 1.25) : H;
+      rails(l, B ? cy - sz * 0.45 : cy, width(A, sz, 800) / 2, tone === 'g' ? Y : G, tone === 'g' ? '247,192,50' : '38,40,43', 0.05);
       mono(String(num).padStart(2, '0') + ' · ' + UP(T('Shop')), cx, cy - sz * 1.25, tone === 'g' ? Y : G, { size: 3 * u, a: cl(e * 2) });
       x.save(); x.beginPath(); x.rect(0, 0, W, B ? cy + sz * 0.05 : H); x.clip(); txt(A, sz, B ? fg : fg, cx - (1 - e) * W * 0.8, B ? cy - sz * 0.45 : cy, { a: cl(e * 3), w: 800 }); x.restore();
-      if (B) { x.save(); x.beginPath(); x.rect(0, cy + sz * 0.05, W, H); x.clip(); txt(B, sz, tone === 'g' ? Y : fg, cx + (1 - e2) * W * 0.8, cy + sz * 0.62, { a: cl(e2 * 3), w: 800 }); x.restore(); }
-      const g = eio(K(l, 0.55, 0.5)); x.fillStyle = hot; x.fillRect(cx - 30 * u * g, cy + sz * (B ? 1.25 : 0.7), 60 * u * g, 0.9 * u);
+      if (B) { const bc = top <= edge + 0.5 * u ? (tone === 'g' ? G : Y) : (tone === 'g' ? Y : fg); x.save(); x.beginPath(); x.rect(0, cy + sz * 0.05, W, H); x.clip(); txt(B, sz, bc, cx + (1 - e2) * W * 0.8, cy + sz * 0.62, { a: cl(e2 * 3), w: 800 }); x.restore(); }
+      const g = eio(K(l, 0.55, 0.5)); x.fillStyle = B ? (tone === 'g' ? G : Y) : hot; x.fillRect(cx - 30 * u * g, cy + sz * (B ? 1.25 : 0.7), 60 * u * g, 0.9 * u);
       glow(cx, cy, 48 * u, tone === 'g' ? '247,192,50' : '255,255,255', 0.3 * Math.exp(-Math.pow((l - 0.25) * 5, 2)));
     } });
     // 4 · the real Shop (retail recording)
@@ -314,7 +334,7 @@
     S.push({ id: 'shop2', d: 7.9, vid: true, f: (l, t) => shopScene(l, t, 7.9, 7.3, [UP(T('Compare')) + ' · 02', UP(T('Add to cart')) + ' · 03'], [[T('Compare'), ''], [T('Add to cart'), '']], 1, POSTER.s2) });
     // 5 · grades: all ten of the Shop's own grade tags, two columns, rising in a wave with a light that walks down them
     S.push({ id: 'grades', d: 6.0, f: (l, t) => {
-      field('g', t, 61, 1); const cx = W / 2; mono(UP(T('Grades')), cx, 15 * u, Y, { size: 3 * u }); txt(T('Every grade.'), fitSize(T('Every grade.'), 8 * u, 86 * u, 800), '#FFFFFF', cx, 23 * u, { w: 800 });
+      field('g', t, 61, 1); const cx = W / 2; wall(ALLG.map(([, n]) => UP(T(n))).join(' · '), l, H * 0.55, 15 * u, Y, 0.05, 4); mono(UP(T('Grades')), cx, 15 * u, Y, { size: 3 * u }); txt(T('Every grade.'), fitSize(T('Every grade.'), 8 * u, 86 * u, 800), '#FFFFFF', cx, 23 * u, { w: 800 });
       const cw = 41 * u, ch = 11.5 * u, gx = 3.4 * u, gy = 3.6 * u, x0 = cx - cw - gx / 2, y0 = 36 * u, cur = Math.floor(Math.max(0, l - 1.6) / 0.34) % ALLG.length;
       ALLG.forEach(([c, n], i) => {
         const col = i % 2, row = Math.floor(i / 2), k0 = 0.35 + i * 0.16, e = back(K(l, k0, 0.6)); if (e <= 0) return;
@@ -331,19 +351,26 @@
     } });
     // 6 · makers (H.1.4n, owner CC7: "every maker… subheading irrelevant… not professional"): every maker tag once, whole, inside the
     // safe margins; each drops into a centred column with its own small delay, then a light walks down the column
-    S.push({ id: 'makers', d: 4.2, f: (l, t) => {
-      field('y', t, 71, 1); const cx = W / 2, n = MAKERS.length, top = Math.min(30 * u, H * 0.2);
-      txt(T('Every maker.'), fitSize(T('Every maker.'), 8 * u, 86 * u, 800), G, cx, top - 8 * u, { w: 800, a: cl(eo5(K(l, 0, 0.4)) * 2) });
-      const gap = 2.6 * u, ph = Math.min(10.5 * u, (H - top - 8 * u) / n - gap), pw = Math.min(62 * u, W - 16 * u), cur = Math.floor(Math.max(0, l - 1.3) / 0.3) % n;
+    // R18 #12 (owner: "the every maker needs redesign, it's so boring"): the makers run as huge kinetic rows of type on graphite, each in
+    // its own tag colour, alternating directions; one row at a time lights up and its real Shop tag stamps onto it
+    S.push({ id: 'makers', d: 4.6, f: (l, t) => {
+      field('g', t, 71, 0.7); const cx = W / 2, n = MAKERS.length, top = 25 * u, bot = H - 9 * u, rh = (bot - top) / n, cur = Math.floor(Math.max(0, l - 1.1) / 0.48) % n, lit = l > 1.1;
+      const ti = T('Every maker.'), tz = fitSize(ti, 9 * u, 86 * u, 800), te = eo5(K(l, 0, 0.45));
+      x.save(); x.beginPath(); x.rect(0, 0, W, top - 4 * u); x.clip(); txt(ti, tz, '#FFFFFF', cx, 15 * u + (1 - te) * 10 * u, { w: 800, a: cl(te * 2) }); x.restore();
+      mono(String(lit ? cur + 1 : 0).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') + ' · ' + UP(T('Makers')), cx, 6.5 * u, Y, { size: 2.8 * u, a: sm(0.2, 0.6, l) });
       MAKERS.forEach(([k, name], i) => {
-        const k0 = 0.2 + i * 0.09, e = eo5(K(l, k0, 0.5)); if (e <= 0) return;
-        const c = makerCol(k), X = cx - pw / 2, Yy = top + i * (ph + gap) + (1 - e) * 4 * u, on = l > 1.3 && i === cur;
-        x.save(); x.globalAlpha = cl(e * 1.6);
-        x.save(); x.shadowColor = 'rgba(38,40,43,.22)'; x.shadowBlur = 2.2 * u; x.shadowOffsetY = 0.7 * u; x.fillStyle = '#FFFFFF'; rr(X, Yy, pw, ph, ph / 2); x.fill(); x.restore();
-        x.strokeStyle = c; x.lineWidth = (on ? 0.6 : 0.3) * u; rr(X, Yy, pw, ph, ph / 2); x.stroke();
-        x.save(); x.shadowColor = c; x.shadowBlur = (on ? 2.4 : 1.2) * u; x.fillStyle = c; x.beginPath(); x.arc(X + ph * 0.55, Yy + ph / 2, ph * 0.16, 0, 6.283); x.fill(); x.restore();
-        txt(T(name), fitSize(T(name), ph * 0.42, pw - ph * 1.6, 700), c, X + ph * 0.95, Yy + ph / 2 + 0.15 * u, { al: 'left', w: 700 });
-        x.restore();
+        const c = makerCol(k), nm = UP(T(name)), cy = top + rh * (i + 0.5), dir = i % 2 ? 1 : -1, e = eo5(K(l, 0.12 + i * 0.07, 0.55)), on = lit && i === cur;
+        const bz = rh * 0.86, run = (nm + '  ·  ').repeat(6), off = dir * (l * (7 + i) * u) + (1 - e) * dir * -W;
+        x.save(); x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = on ? Y : '#FFFFFF'; x.globalAlpha = cl(e * 1.5) * (on ? 1 : 0.12);
+        if (on) { x.shadowColor = 'rgba(247,192,50,.8)'; x.shadowBlur = 3.4 * u; }
+        x.fillText(run, -W * 0.6 + off - (i * 9 % 13) * u, cy + bz * 0.04); x.restore();
+        if (on) { // the real tag stamps onto the lit row
+          const st = back(K(l - 1.1, cur * 0.48, 0.3)), tw = width(T(name), 4.2 * u, 800) + 13 * u, th = 9 * u;
+          x.save(); x.translate(cx, cy); x.scale(0.6 + 0.4 * st, 0.6 + 0.4 * st); x.globalAlpha = cl(st * 1.4);
+          x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 2.6 * u; x.shadowOffsetY = 0.8 * u; x.fillStyle = '#FFFFFF'; rr(-tw / 2, -th / 2, tw, th, th / 2); x.fill(); x.shadowColor = 'transparent';
+          x.strokeStyle = c; x.lineWidth = 0.5 * u; rr(-tw / 2, -th / 2, tw, th, th / 2); x.stroke();
+          x.fillStyle = c; x.beginPath(); x.arc(-tw / 2 + 4.6 * u, 0, 1.3 * u, 0, 6.283); x.fill();
+          txt(T(name), 4.2 * u, c, -tw / 2 + 8 * u, 0.15 * u, { al: 'left', w: 800 }); x.restore(); }
       });
     } });
     // 7 · the same Shop screen for everyone and for an approved trade account
@@ -366,12 +393,14 @@
     // 8 · Samsoom speaks every language
     const LANGS = [['سام للإلكترونيات', 'rtl'], ['SAM ELECTRONICS', ''], ['山姆电子', ''], ['सैम इलेक्ट्रॉनिक्स', ''], ['САМ ЭЛЕКТРОНИКС', ''], ['ሳም ኤሌክትሮኒክስ', '']];
     const BUB = [['أهلاً! أنا سمسوم', -1, 0.25], ['¡Hola! Soy Samsoom', 1, 0.33], ['你好!我是 Samsoom', -1, 0.41], ['नमस्ते! मैं Samsoom हूँ', 1, 0.79], ['Привет! Я Samsoom', -1, 0.855], ['Bonjour ! Moi, c’est Samsoom', 1, 0.41]];
-    const samoom = (cx, cy, h, t, look, emote) => {
-      // the real Samsoom artwork (assets/samsoom), never a redrawn copy: eyes open, blinking now and then, a happy face while he answers
-      const blink = (t % 3.4) > 3.28, f = emote === 'happy' ? SAM[2] : emote === 'wink' ? SAM[4] : blink ? SAM[3] : SAM[look < 0 ? 0 : 1];
-      if (!ok(f)) return;
-      const hh = h * 1.34, ww = hh * f.naturalWidth / f.naturalHeight, bob = Math.sin(t * 2.2) * 0.8 * u;
-      x.save(); x.translate(cx + look * 0.6 * u, cy + bob); x.rotate(Math.sin(t * 1.4) * 0.025 + look * 0.03); x.drawImage(f, -ww / 2, -hh / 2, ww, hh); x.restore();
+    // R18 #12 (owner: "make sure Samsoom doesn't get overwhelmed… just flair smoothly and change his eye directions to where the message is
+    // coming from"): only the two looking faces while the bubbles arrive (sam-07 left, sam-08 right), one happy face at the end, and
+    // every change crossfades over a quarter second. No blink (that frame was the eyes-shut thumbs-up pose, which read as a jumpy emote).
+    const samoom = (cx, cy, h, t, lk, fNow, fWas, fk) => {
+      const draw1 = (f, a) => { if (!ok(f) || a <= 0) return; const hh = h * 1.34, ww = hh * f.naturalWidth / f.naturalHeight; x.save(); x.globalAlpha *= a; x.drawImage(f, -ww / 2, -hh / 2, ww, hh); x.restore(); };
+      const br = 1 + 0.014 * Math.sin(t * 1.6), bob = Math.sin(t * 1.3) * 0.6 * u;
+      glow(cx, cy, h * 1.25, '247,192,50', 0.16 + 0.06 * Math.sin(t * 1.6)); // a soft, slow aura: his "flair"
+      x.save(); x.translate(cx + lk * 0.8 * u, cy + bob); x.rotate(lk * 0.035); x.scale(br, br); draw1(SAM[fWas], 1 - fk); draw1(SAM[fNow], fk); x.restore();
     };
     // real recordings of the Shop's own Customize panel and Add-a-device sheet (appended to shop-desktop.mp4 at 30.42 s and 39.18 s)
     S.push(featScene('custom', 4, 'Customize', 'your search', 'g'));
@@ -389,17 +418,26 @@
       // faded multilingual lettering drifting behind everything
       x.save(); LANGS.forEach(([s], i) => { const dir = i % 2 ? 1 : -1, y = (22 + i * 20) * u, sz = fitSize(s, 9 * u, 70 * u, 800), off = Math.sin(l * 0.35 + i) * 4 * u; txt(s, sz, '#FFFFFF', cx + dir * off, y, { a: 0.07 + 0.04 * Math.sin(l + i), w: 800 }); }); x.restore();
       mono(UP(T('Ask Samsoom')), cx, 9 * u, Y, { size: 3 * u });
-      const sy = H * 0.58, sh = 34 * u; let look = 0, emote = '';
-      BUB.forEach(([s, side, yy], i) => {
+      const sy = H * 0.58, sh = 34 * u;
+      const sideAt = (q) => { let sd = 0; BUB.forEach(([, side], i) => { const t0 = 0.5 + i * 1.15; if (q > t0 + 0.12 && q < t0 + 1.7) sd = side; }); return sd; };
+      const faceAt = (q) => (q > 7.75 ? 2 : sideAt(q) > 0 ? 1 : 0);
+      let lk = 0; for (let j = 0; j < 8; j++) lk += sideAt(l - j * 0.06) / 8; // eyes and lean ease toward the bubble
+      const fNow = faceAt(l); let since = 0.3; for (let j = 1; j <= 6; j++) if (faceAt(l - j * 0.05) !== fNow) { since = (j - 1) * 0.05; break; }
+      const fWas = since < 0.3 ? faceAt(l - since - 0.05) : fNow, fk = since < 0.3 ? sm(0, 0.25, since) : 1;
+      BUB.forEach(([s0, side, yy], i) => {
         const t0 = 0.5 + i * 1.15, a = back(K(l, t0, 0.45)) * (1 - sm(t0 + 1.5, t0 + 1.9, l)); if (a <= 0.01) return;
-        const act = l > t0 && l < t0 + 1.7; if (act) { look = side; emote = i % 3 === 0 ? 'happy' : i % 3 === 1 ? '' : 'wink'; }
-        const sz = fitSize(s, 4.4 * u, 24 * u, 700), w = width(s, sz, 700) + 8 * u, h = 10.5 * u, bx = side < 0 ? 5 * u : W - 5 * u - w, by = yy * H - h / 2 - (1 - Math.min(1, a)) * 2 * u;
-        x.save(); x.globalAlpha = cl(a); x.translate(bx + w / 2, by + h / 2); x.scale(0.8 + 0.2 * Math.min(1.1, a), 0.8 + 0.2 * Math.min(1.1, a)); x.translate(-(bx + w / 2), -(by + h / 2));
-        x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 2 * u; x.shadowOffsetY = 0.8 * u; x.fillStyle = Y; rr(bx, by, w, h, h / 2); x.fill(); x.shadowColor = 'transparent';
-        const tx = side < 0 ? bx + w * 0.72 : bx + w * 0.28; x.beginPath(); x.moveTo(tx - 1.6 * u, by + h - 0.4 * u); x.lineTo(tx + (side < 0 ? 2.6 : -2.6) * u, by + h + 2.2 * u); x.lineTo(tx + 1.6 * u, by + h - 0.4 * u); x.closePath(); x.fill();
-        txt(s, sz, G, bx + w / 2, by + h / 2 + 0.2 * u, { w: 700 }); x.restore();
+        const sz = fitSize(s0, 4.4 * u, 24 * u, 700), w = width(s0, sz, 700) + 8 * u, h = 10.5 * u, bx = side < 0 ? 5 * u : W - 5 * u - w, by = yy * H - h / 2 - (1 - Math.min(1, a)) * 2 * u;
+        // the tail always points at Samsoom, wherever the bubble sits, as if the message comes from him
+        const bcx = bx + w / 2, bcy = by + h / 2, dx = cx - bcx, dy = sy - sh * 0.15 - bcy, dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+        const ts = Math.min(Math.abs(ux) > 1e-3 ? (w / 2 - h * 0.35) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? (h / 2 - 0.3 * u) / Math.abs(uy) : 1e9);
+        const b0x = bcx + ux * ts, b0y = bcy + uy * ts, px = -uy * 1.8 * u, py = ux * 1.8 * u, tl = 4.2 * u;
+        x.save(); x.globalAlpha = cl(a); x.translate(bcx, bcy); x.scale(0.8 + 0.2 * Math.min(1.1, a), 0.8 + 0.2 * Math.min(1.1, a)); x.translate(-bcx, -bcy);
+        x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 2 * u; x.shadowOffsetY = 0.8 * u; x.fillStyle = Y;
+        x.beginPath(); x.moveTo(b0x + px, b0y + py); x.quadraticCurveTo(b0x + ux * tl * 0.5, b0y + uy * tl * 0.5, b0x + ux * tl, b0y + uy * tl); x.lineTo(b0x - px, b0y - py); x.closePath(); x.fill();
+        rr(bx, by, w, h, h / 2); x.fill(); x.shadowColor = 'transparent';
+        txt(s0, sz, G, bcx, bcy + 0.2 * u, { w: 700 }); x.restore();
       });
-      { const rv = back(K(l, 0, 0.5)); x.save(); x.translate(cx, sy); x.scale(0.5 + 0.5 * rv, 0.5 + 0.5 * rv); x.translate(-cx, -sy); samoom(cx, sy, sh, t, look, emote); x.restore(); }
+      { const rv = back(K(l, 0, 0.5)); x.save(); x.translate(cx, sy); x.scale(0.5 + 0.5 * rv, 0.5 + 0.5 * rv); x.translate(-cx, -sy); samoom(cx, sy, sh, t, lk, fNow, fWas, fk); x.restore(); }
       x.save(); x.globalAlpha = sm(5.2, 6.0, l); txt('24 ' + UP(T('LANGUAGES')), 5 * u, '#FFFFFF', cx, H * 0.955, { w: 800 }); x.restore();
     } });
     // 9 · the ending: a statement, the yellow flood, the glass breaks, the final lockup

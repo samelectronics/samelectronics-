@@ -4317,5 +4317,6 @@ const DICT: Record<string, string> = {
   "Screen protectors today, with covers and more accessories on the way. Ask for what you need and we source it.": "现有屏幕保护膜，手机壳和更多配件即将推出。告诉我们您需要什么，我们来采购。",
   "Covers coming soon": "手机壳即将推出",
   "Sourced on request": "按需采购",
+  "Makers": "制造商",
 };
 export default DICT;
