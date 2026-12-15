@@ -81,7 +81,32 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const img = useRef<HTMLImageElement>(null), sheet = useRef<HTMLDivElement>(null);
   useScrollLock(!!p);
   // owner (CC p.58): keep the website's own scrollbar visible beside the product's, so it is clear which one scrolls what
-  useEffect(() => { if (!p) return; const el = sheet.current?.closest('.pv-veil') as HTMLElement | null; if (el) el.style.right = Math.max(0, window.innerWidth - document.documentElement.clientWidth) + 'px'; }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // S-6g (UC19-20): one scrollbar only. While a product is open the page behind is locked (its scrollbar width is kept as
+  // padding so nothing jumps) and the product panel is the only thing that scrolls.
+  const isOpen = !!p;
+  useEffect(() => {
+    if (!isOpen) return;
+    const h = document.documentElement, b = document.body, sb = Math.max(0, window.innerWidth - h.clientWidth);
+    const prev = [h.style.overflow, b.style.overflow, b.style.paddingRight];
+    h.style.overflow = 'hidden'; b.style.overflow = 'hidden'; if (sb) b.style.paddingRight = sb + 'px';
+    const el = sheet.current?.closest('.pv-veil') as HTMLElement | null; if (el) el.style.right = '0px';
+    return () => { h.style.overflow = prev[0]; b.style.overflow = prev[1]; b.style.paddingRight = prev[2]; };
+  }, [isOpen]);
+  // S-7g (CC40): the side-scrolling rows ("You may also need", similar, recently viewed) follow a normal mouse wheel or
+  // two-finger scroll too, and hand the scroll back to the page at either end.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onWheel = (e: WheelEvent) => {
+      const row = (e.target as HTMLElement | null)?.closest?.('.pv-row') as HTMLElement | null;
+      if (!row || Math.abs(e.deltaX) > Math.abs(e.deltaY) || row.scrollWidth <= row.clientWidth + 2) return;
+      const max = row.scrollWidth - row.clientWidth, rtl = getComputedStyle(row).direction === 'rtl', d = rtl ? -e.deltaY : e.deltaY;
+      const at = Math.abs(row.scrollLeft);
+      if ((d > 0 && at >= max - 1) || (d < 0 && at <= 0)) return;
+      e.preventDefault(); row.scrollLeft += d;
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [isOpen]);
   useEffect(() => { if (!p) return; store.view(p.id); setQty(1); setShot(0); setTab('Description'); setMsg(''); setKit([]); (sheet.current?.closest('.pv-veil') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); /* R16 (owner: opening a related product must take you up to it) */ backend.reviews(p.id).then(setRv); backend.myOrders().then((os) => setCanRate(os.some((o) => ['Confirmed', 'Ready', 'Collected / Shipped', 'Closed'].includes(o.status) && o.lines.some((l) => l.id === p.id)))).catch(() => setCanRate(false)); }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!p) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [p, onClose]);
   const D = data();
@@ -119,7 +144,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               <img ref={img} src={shots[shot] || p.img} alt={p.title} style={shots[shot] && shots[shot].includes('/assets/models/') ? { inset: 'auto', left: '50%', top: '50%', width: 'auto', height: '58%', transform: 'translate(-50%,-50%)' } : zoom ? { transform: 'scale(1.9)', transformOrigin: zoom.x + '% ' + zoom.y + '%' } : undefined} />
               <span className="pc-badges">{p.deal ? <DealTag pct={p.deal} /> : null}{p.isNew ? <NewTag /> : null}{p.best ? <BestTag /> : null}</span>
               <span className="pv-brand" aria-hidden="true"><SEBrandLogo brand={p.brand} h={16} fit="84x18" color="#26282B" /></span>
-              <button type="button" data-sound="heart" className={'pv-fav' + (st.favs.includes(p.id) ? ' on' : '')} aria-pressed={st.favs.includes(p.id)} aria-label={st.favs.includes(p.id) ? T('Remove from favourites') : T('Favourite')} title={st.favs.includes(p.id) ? T('Remove from favourites') : T('Favourite')} onClick={() => { const was = st.favs.includes(p.id); store.fav(p.id); toast(was ? T('Removed from favourites') : T('Added to favourites'), was ? 'off' : 'ok'); }}><PvIc k="heart" /></button>
+              {/* S-7l (CC42, UC21): one heart only, in the tools row beside Save; the duplicate on the photo is gone */}
               <span className="pv-zoomhint">{T('Hover to zoom')}</span>
             </div>
             <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}<span className="pv-photo">{T('Real photos of this exact part arrive with the owner’s pictures.')}</span></div>
