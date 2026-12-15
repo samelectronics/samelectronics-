@@ -53,3 +53,32 @@ html body .shop-info { display: flex; align-items: center; justify-content: spac
 html body .shop-info b { color: #26282B; font-weight: 700; }
 html body .shop-bar .sm-btn { box-shadow: inset 0 0 0 1.5px #D7DADE !important; background: #fff !important; border-radius: 999px !important; }
 html body .shop-bar .sm-btn:hover { box-shadow: inset 0 0 0 1.5px #26282B !important; }
+/* S-3a/S-3b (CC28, UC22): My devices is a slim, unframed line under the search (about 60% of its height), never as big as the search.
+   The saved devices are small photo chips, "+ Add a device" is a quiet text button, the fit switch has no box. */
+html body .shop-hd .shop-devs { min-height: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 2px !important; min-height: 0 !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px 12px !important; width: auto !important; border-radius: 0 !important; }
+html body .shop-hd .shop-devs .sd-lab { border: 0 !important; padding: 0 !important; font: 600 13px/1 Inter, sans-serif !important; color: rgba(255,255,255,.72) !important; gap: 6px; display: inline-flex; align-items: center; }
+html body .shop-hd .shop-devs .dp { width: auto !important; flex: 0 0 auto !important; }
+html body .shop-hd .shop-devs .dp .dp-btn, html body .shop-hd .shop-devs .dp-btn { flex: 0 0 auto !important; height: 32px !important; padding: 0 10px 0 4px !important; gap: 7px !important; background: transparent !important; color: #fff !important; box-shadow: none !important; font: 600 13px/1 Inter, sans-serif !important; width: auto !important; }
+html body .shop-hd .shop-devs .dp-btn::before { width: 22px !important; height: 22px !important; background: #F7C032 !important; color: #26282B !important; font-size: 16px !important; }
+html body .shop-hd .shop-devs .dp-btn:hover { transform: none !important; box-shadow: none !important; color: #F7C032 !important; }
+html body .shop-hd .shop-devs .sd-dev { height: 34px !important; min-height: 0 !important; flex: 0 0 auto !important; }
+html body .shop-hd .shop-devs .fit-sw { min-height: 32px !important; border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 4px !important; flex: 0 1 auto !important; order: 0 !important; color: #fff; }
+html body .shop-hd .shop-devs { justify-content: flex-start !important; }
+html body .shop-hd .shop-devs .sd-lab { flex: 0 0 auto !important; width: auto !important; margin: 0 !important; }
+html body .shop-hd .shop-devs .dp { margin: 0 !important; }
+html body .shop-hd .shop-devs .sd-dev { flex: 0 1 auto !important; width: auto !important; max-width: min(48%, 220px) !important; }
+@media (max-width: 760px) { html body .shop-hd .shop-devs .fit-sw { flex: 1 1 100% !important; order: 99 !important; justify-content: flex-start; } }
+/* S-4i / S-4h: the Shop drop-down never grows down over the page (it scrolls inside), and a hovered row lifts softly beside its yellow line */
+html body .shop-scan .ss.open .ss-drop { max-height: 55vh; overflow-y: auto; overscroll-behavior: contain; }
+html body .ss-drop .ss-it { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+html body .ss-drop .ss-it:hover { transform: translateY(-1px); }
+/* S-4c: steady outline + one soft glint (see ShopSearch: --ssg and .glint are set at random every 4-7 s) */
+@property --ssg { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+html body .ss .ss-bar::before { animation: none !important; background: rgba(247,192,50,.85) !important; opacity: 1; }
+html body .ss .ss-bar::after { content: ''; position: absolute; inset: -2px; z-index: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0;
+  background: conic-gradient(from var(--ssg), transparent 0deg, rgba(255,250,232,.0) 8deg, #FFF8E1 22deg, rgba(255,250,232,.0) 36deg, transparent 40deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: drop-shadow(0 0 4px rgba(255,236,170,.9)); }
+html body .ss .ss-bar.glint::after { animation: ssGlint 1.4s ease-in-out; }
+@keyframes ssGlint { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+html body .shop-dock .ss.open .ss-bar::after { display: none; }
+@media (prefers-reduced-motion: reduce) { html body .ss .ss-bar::after { display: none; } }

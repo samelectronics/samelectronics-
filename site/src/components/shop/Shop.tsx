@@ -6,7 +6,7 @@ import { HeroTitle, HeroBack } from '@/components/site/HeroType';
 // mode="deals" is the Deals page: the same shop engine showing offers, new arrivals and limited stock.
 // Everything reads the URL, so any view can be shared: /shop?q=a54&cat=BAT&sort=price-asc
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type Filters, type Product, EMPTY, apply, data, products, fmt, aed, byId, facets, shots , priceText, ptitle, fix } from '@/lib/catalog';
+import { type Filters, type Product, EMPTY, apply, data, products, fmt, aed, byId, facets, shots , priceText, ptitle, fix, prettyQuery } from '@/lib/catalog';
 import { prefs, setPrefs, type Currency } from '@/lib/prefs';
 import { store, useStore } from '@/lib/store';
 import { useMe } from '@/lib/backend';
@@ -299,7 +299,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               <div className="ssc-l">
                 <small>{T('Showing')}</small>
                 <h2>{(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const fam = FAMILIES.filter((x) => x.cats.length && x.cats.every((c) => f.cats.includes(c))); const famCats = new Set(fam.flatMap((x) => x.cats)); const catNames = f.cats.filter((c) => !famCats.has(c)).map((c) => String(name('cats', c) || c)); const partNames = [...fam.map((x) => T(x.name)), ...catNames]; const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : partNames; const sub = (pick('models').length || pick('brands').length) && partNames.length ? ' · ' + partNames.slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
-                {(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed && fx.fixed.trim() ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null; })()}
+                {(() => { const fx = f.q && f.q.trim().length > 2 ? fix(f.q) : null; return fx && fx.changed && fx.fixed.trim() ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{prettyQuery(fx.fixed)}</b>?</button> : null; })()}
               </div>
               <dl className="ssc-st">
                 <div><dt>{T('results')}</dt><dd>{fmt(res.length)}</dd></div>

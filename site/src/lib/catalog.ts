@@ -164,6 +164,12 @@ export function fix(q: string): { terms: string[]; fixed: string; changed: boole
   }).filter(Boolean);
   return { terms, fixed: terms.join(' '), changed: terms.join(' ') !== raw.filter((w) => !STOP.has(w)).join(' ') };
 }
+/** "huawei p30" → "Huawei p30": a corrected search shows brand names the way the brand writes them (S-4e) */
+export function prettyQuery(q: string): string {
+  const d = data(); if (!d) return q;
+  const B = new Map(d.brands.map((b) => [b.id.toLowerCase(), b.name]));
+  return q.split(/(\s+)/).map((w) => B.get(w.toLowerCase()) || w).join('');
+}
 export function search(q: string, list = products()): Product[] {
   if (!norm(q)) return list;
   const { terms } = fix(q);
