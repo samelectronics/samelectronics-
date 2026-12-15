@@ -4610,5 +4610,7 @@ const DICT: Record<string, string> = {
   "Pick any of 24 languages here, any time.": "هر زمان که بخواهید، یکی از ۲۴ زبان را از اینجا انتخاب کنید.",
   "Your settings": "تنظیمات شما",
   "Sounds, currency and display, all in one place.": "صداها، واحد پول و نمایش، همه در یک جا.",
+  "Scan: opens our WhatsApp chat": "اسکن کنید: گفتگوی واتس‌اپ ما باز می‌شود",
+  "Scan: opens your e-mail to us": "اسکن کنید: ایمیل شما برای ما باز می‌شود",
 };
 export default DICT;

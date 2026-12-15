@@ -4291,5 +4291,7 @@ const DICT: Record<string, string> = {
   "Pick any of 24 languages here, any time.": "Yan èdè èyíkéyìí nínú èdè 24 níbí, nígbàkúùgbà.",
   "Your settings": "Ètò rẹ",
   "Sounds, currency and display, all in one place.": "Àwọn ohùn, owó àti ìfihàn, gbogbo rẹ̀ ní ibì kan.",
+  "Scan: opens our WhatsApp chat": "Ṣe àyẹ̀wò: ó ṣí ìjíròrò WhatsApp wa",
+  "Scan: opens your e-mail to us": "Ṣe àyẹ̀wò: ó ṣí ímeèlì rẹ sí wa",
 };
 export default DICT;

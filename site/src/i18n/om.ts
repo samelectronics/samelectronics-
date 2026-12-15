@@ -4291,5 +4291,7 @@ const DICT: Record<string, string> = {
   "Pick any of 24 languages here, any time.": "Afaanota 24 keessaa kamiyyuu asitti yeroo barbaaddanitti filadhaa.",
   "Your settings": "Qindaa'ina kee",
   "Sounds, currency and display, all in one place.": "Sagalee, maallaqa fi agarsiisa, hunda iddoo tokkotti.",
+  "Scan: opens our WhatsApp chat": "Iskaanii godhaa: haasaa WhatsApp keenyaa bana",
+  "Scan: opens your e-mail to us": "Iskaanii godhaa: imeelii keessan gara keenyaa bana",
 };
 export default DICT;

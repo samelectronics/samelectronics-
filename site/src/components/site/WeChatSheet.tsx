@@ -4,8 +4,8 @@ import InfoTip from '@/components/site/InfoTip';
 // - WhatsApp: open it on this device, or scan the code with your phone, and the number with a one-tap copy
 // - WeChat: open WeChat, and the number to add with a one-tap copy (WeChat has no public chat link by number)
 // owner (19 Nov): each opens on its own (no switching); the all-contacts list is ChatChoice. Any link to wa.me anywhere on the site lands here first.
-import React, { useEffect, useMemo, useState } from 'react';
-import qrcode from 'qrcode-generator';
+import React, { useEffect, useState } from 'react';
+import QrCode from '@/components/site/QrCode';
 import { play } from '@/lib/sound';
 import { T as t } from '@/components/site/ui';
 import { backend, wasSent } from '@/lib/backend';
@@ -45,10 +45,6 @@ const DEF_MSG = 'Hi Sam Electronics, I have a question.';
 
 export const openContact = (mode: Mode, text?: string) => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } }));
 
-function Qr({ text }: { text: string }) {
-  const svg = useMemo(() => { const q = qrcode(0, text.length > 90 ? 'M' : 'Q'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 5, margin: 0, scalable: true }); }, [text]);
-  return <span className="cx2-code" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
-}
 
 // Home Hero PDF p.2: the system-message scroll bar appears only while it is being scrolled, then fades away
 let scrollTimer = 0;
@@ -60,6 +56,8 @@ function flashScroll(e: React.UIEvent<HTMLElement>) {
 export default function WeChatSheet() {
   const [sending, setSending] = useState(false), [fail, setFail] = useState(false);
   const [pick, setPick] = useState(false), [now, setNow] = useState(() => Date.now());
+  // owner (R18 #5): tap a box (number, message, code, system note) to see it bigger over a blurred sheet
+  const [zoom, setZoom] = useState<'' | 'val' | 'note' | 'qr' | 'sys'>('');
   const [open, setOpen] = useState(false), [mode, setMode] = useState<Mode>('wa'), [msg, setMsg] = useState(DEF_MSG), [copied, setCopied] = useState(false), [note, setNote] = useState(''), [mcopied, setMcopied] = useState(false), [mid, setMid] = useState(''), [sent, setSent] = useState(false);
   const dismiss = () => { setOpen(false); play('close'); };
   useEffect(() => {
@@ -76,12 +74,12 @@ export default function WeChatSheet() {
       if (!a || a.closest('.ct-card, .cx2') || location.pathname.startsWith('/staff')) return;
       e.preventDefault(); let text = DEF_MSG; try { text = new URL(a.href).searchParams.get('text') || DEF_MSG; } catch { /* */ } show('wa', text);
     };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && document.documentElement.hasAttribute('data-contact-open')) dismiss(); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && document.documentElement.hasAttribute('data-contact-open')) { if (document.querySelector('.cx2-zoom')) { setZoom(''); return; } dismiss(); } };
     window.addEventListener('se:contact', onC); window.addEventListener('se:call', onCall); window.addEventListener('se:wechat', onWc); document.addEventListener('click', click, true); document.addEventListener('keydown', esc);
     return () => { window.removeEventListener('se:contact', onC); window.removeEventListener('se:call', onCall); window.removeEventListener('se:wechat', onWc); document.removeEventListener('click', click, true); document.removeEventListener('keydown', esc); };
   }, []);
   useEffect(() => { document.documentElement.toggleAttribute('data-contact-open', open); if (!open) return; setNow(Date.now()); const iv = window.setInterval(() => setNow(Date.now()), 30000); return () => window.clearInterval(iv); }, [open]);
-  useEffect(() => { setPick(false); }, [mode, open]);
+  useEffect(() => { setPick(false); setZoom(''); }, [mode, open]);
   if (!open) return null;
   // owner (16 Nov): preview before sending: the system's details (read-only) + your own note, then one tap
   // owner (R11): the customer writes only their own words; the system details are added by the site, shown in full in
@@ -105,10 +103,15 @@ export default function WeChatSheet() {
   // Nov (doc 4): one phone-friendly code on EVERY channel. WhatsApp and e-mail open with the customer's words and the short reference already in the
   // box; WeChat has no public chat link, so its code saves our number; the website code opens the contact page on the phone.
   const shortMsg = ((note.trim() || (sys ? msg.replace(/\*/g, '').split('\n').filter(Boolean).slice(0, 3).join('\n') : DEF_MSG)).slice(0, 200)) + '\n\nRef ' + mid + ' · ' + location.pathname;
-  const qrText = mode === 'wa' ? 'https://wa.me/' + WHATSAPP.raw + '?text=' + encodeURIComponent(shortMsg)
-    : mode === 'mail' ? 'mailto:' + site.contact.email + '?subject=' + encodeURIComponent('Sam Electronics · ' + mid) + '&body=' + encodeURIComponent(shortMsg)
+  // R18: a short payload keeps the code open and calm (the full message travels with the button, not the code)
+  const qrShort = (note.trim() || DEF_MSG).slice(0, 48) + ' · Ref ' + mid;
+  void shortMsg;
+  void qrShort;
+  // the code opens the right chat / app on the phone; the full message rides on the buttons (Copy message / Open …)
+  const qrText = mode === 'wa' ? 'https://wa.me/' + WHATSAPP.raw
+    : mode === 'mail' ? 'mailto:' + site.contact.email
     : mode === 'wc' ? 'tel:+' + WECHAT.raw : mode === 'call' ? 'tel:' + site.contact.storeTel : location.origin + '/contact';
-  const qrNote = mode === 'call' ? 'Scan to call the store from your phone' : mode === 'wa' ? 'Scan: opens WhatsApp with your message' : mode === 'mail' ? 'Scan: opens your e-mail with your message' : mode === 'wc' ? 'Scan to save our number' : 'Scan to open this form on your phone';
+  const qrNote = mode === 'call' ? 'Scan to call the store from your phone' : mode === 'wa' ? 'Scan: opens our WhatsApp chat' : mode === 'mail' ? 'Scan: opens your e-mail to us' : mode === 'wc' ? 'Scan to save our number' : 'Scan to open this form on your phone';
   const telFmt = site.contact.storeTel.replace(/^\+971(\d)(\d{3})(\d{4})$/, '+971 $1 $2 $3');
   const val = mode === 'call' ? { l: 'Store phone', v: telFmt } : mode === 'wc' ? { l: 'WeChat number', v: WECHAT.number } : mode === 'wa' ? { l: 'WhatsApp number', v: WHATSAPP.number } : mode === 'mail' ? { l: 'E-mail', v: site.contact.email } : { l: 'Inquiry ID', v: mid };
   const H = (typeof window !== 'undefined' ? (window as unknown as { SE_DATA?: { hours?: Record<string, number[][]> } }).SE_DATA?.hours : null) || (site as unknown as { hours?: Record<string, number[][]> }).hours || null;
@@ -126,22 +129,22 @@ export default function WeChatSheet() {
         <div className="cx2-main">
           <div className="cx2-heading">
             <span className="cx2-mark" aria-hidden="true"><BrandLogo k={mode} /></span>
-            <span className="cx2-ht"><h2 className="cx2-h">{t(title)}</h2>{st ? <small className={'cx2-live ' + st.state}><i aria-hidden="true" />{t(st.short)}</small> : null}</span>
+            <span className="cx2-ht"><h2 className="cx2-h">{t(title)}</h2></span>
           </div>
             <div className="cx2-destination">
-              <div className="cx2-val">
+              <div className="cx2-val cx2-zb" onClick={(e) => { if (!(e.target as Element).closest('button')) { setZoom('val'); play('open'); } }}>
                 <small>{t(val.l)}</small>
                 <b dir="ltr">{mode === 'mail' ? <>{val.v.split('@')[0]}@<wbr />{val.v.split('@')[1]}</> : val.v}</b>
                 {mode !== 'web' ? <button type="button" className="cx2-copy" data-no-sound="" onClick={copyVal}>{copied ? t('Copied') + ' ✓' : t(mode === 'mail' ? 'Copy address' : 'Copy number')}</button> : null}
               </div>
             </div>
-            {mode === 'call' ? <div className="cx2-note cx2-hours"><small>{t('Today')}</small><b>{st ? t(st.open ? 'Open now' : 'Closed now') : ''}</b><span dir="ltr">{H && st ? ((H[st.day] || []).map(([a, b]) => hhmm(a) + '–' + hhmm(b)).join(' · ') || t('Closed')) : ''}</span></div> : <label className="cx2-note"><small>{t(sys ? 'Add a personal note (optional)' : 'Write your message')}</small><textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} /></label>}
-            <div className="cx2-qr">
-              <span className="cx2-qrw"><Qr text={qrText} />{mode === 'wc' || mode === 'call' ? <BrandLogo k={mode} className="qr-c" /> : null}{mode === 'wc' ? <i className="qr-scan" aria-hidden="true" /> : null}</span>
+            {mode === 'call' ? <div className="cx2-note cx2-hours"><small>{t('Today')}</small><b>{st ? t(st.open ? 'Open now' : 'Closed now') : ''}</b><span dir="ltr">{H && st ? ((H[st.day] || []).map(([a, b]) => hhmm(a) + '–' + hhmm(b)).join(' · ') || t('Closed')) : ''}</span></div> : <label className="cx2-note cx2-zb" onClick={(e) => { e.preventDefault(); setZoom('note'); play('open'); }}><small>{t(sys ? 'Add a personal note (optional)' : 'Write your message')}</small><textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} /></label>}
+            <div className="cx2-qr cx2-zb" onClick={() => { setZoom('qr'); play('open'); }}>
+              <span className="cx2-qrw"><QrCode text={qrText} logo={<BrandLogo k={mode} />} /></span>
               <small>{t(qrNote)}</small>
             </div>
 
-            {mode === 'call' ? <div className="cx2-sys cx2-week" aria-label={t('Opening hours')}><small className="cx2-sys-h">{t('Opening hours')} · {t('Dubai time')}</small><div className="cx2-pv">{H ? [1, 2, 3, 4, 5, 6, 0].map((d) => <span key={d} className={'cx2-day' + (st && st.day === d ? ' on' : '')}><em>{t(DAYS[d])}</em><b dir="ltr">{(H[d] || []).map(([a, b]) => hhmm(a) + '–' + hhmm(b)).join(' · ') || t('Closed')}</b></span>) : null}</div></div> : <div className="cx2-sys" aria-label={t('The message our team receives')}>
+            {mode === 'call' ? <div className="cx2-sys cx2-week" aria-label={t('Opening hours')}><small className="cx2-sys-h">{t('Opening hours')} · {t('Dubai time')}</small><div className="cx2-pv">{H ? [1, 2, 3, 4, 5, 6, 0].map((d) => <span key={d} className={'cx2-day' + (st && st.day === d ? ' on' : '')}><em>{t(DAYS[d])}</em><b dir="ltr">{(H[d] || []).map(([a, b]) => hhmm(a) + '–' + hhmm(b)).join(' · ') || t('Closed')}</b></span>) : null}</div></div> : <div className="cx2-sys cx2-zb" aria-label={t('The message our team receives')} onClick={(e) => { if (!(e.target as Element).closest('button, .se-it')) { setZoom('sys'); play('open'); } }}>
               <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{t('Added automatically · cannot be edited')}<InfoTip k="system" side="top" /></small>
               <div className="cx2-pv" onScroll={flashScroll}>{sys ? fmt(msg) : null}{sys && lock ? <span className="ct-pg" /> : null}{lock ? fmt(lock) : null}</div>
             </div>}
@@ -155,6 +158,15 @@ export default function WeChatSheet() {
             : mode === 'wa' ? <a className="cx2-b go wa" href={waUrl} target="_blank" rel="noopener" onClick={() => { logTap('wa', full); window.setTimeout(() => setOpen(false), 300); }}><BrandLogo k="wa" />{t('Open WhatsApp')}</a>
             : <a className="cx2-b go wc" href="weixin://" onClick={() => { logTap('wc', full); copyMsg(); }}><BrandLogo k="wc" />{t('Open WeChat')}</a>}
         </div>
+        {zoom ? <div className="cx2-zoom" onClick={(e) => { if (e.target === e.currentTarget) { setZoom(''); play('close'); } }}>
+          <div className={'cx2-zc z-' + zoom} role="group" aria-label={t(zoom === 'val' ? val.l : zoom === 'note' ? 'Write your message' : zoom === 'qr' ? 'Scan with your phone' : 'Added automatically · cannot be edited')}>
+            <button type="button" className="cx2-zx no-fx" data-no-sound="" aria-label={t('Close')} onClick={() => { setZoom(''); play('close'); }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+            {zoom === 'val' ? <><small>{t(val.l)}</small><b dir="ltr">{val.v}</b>{mode !== 'web' ? <button type="button" className="cx2-b" data-no-sound="" onClick={copyVal}>{copied ? t('Copied') + ' ✓' : t(mode === 'mail' ? 'Copy address' : 'Copy number')}</button> : null}</> : null}
+            {zoom === 'note' ? <><small>{t(sys ? 'Add a personal note (optional)' : 'Write your message')}</small><textarea autoFocus rows={7} value={note} onChange={(e) => setNote(e.target.value)} /><button type="button" className="cx2-b go" data-no-sound="" onClick={() => { setZoom(''); play('close'); }}>{t('Done')}</button></> : null}
+            {zoom === 'qr' ? <><small>{t(qrNote)}</small><span className="cx2-qrw big"><QrCode text={qrText} logo={<BrandLogo k={mode} />} /></span></> : null}
+            {zoom === 'sys' ? <><small>{t('Added automatically · cannot be edited')}</small><div className="cx2-pv">{sys ? fmt(msg) : null}{sys && lock ? <span className="ct-pg" /> : null}{lock ? fmt(lock) : null}</div></> : null}
+          </div>
+        </div> : null}
       </div>
     </div>
   );

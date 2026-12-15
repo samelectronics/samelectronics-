@@ -5190,4 +5190,6 @@ export const R8: Record<string, string> = {
   "Pick any of 24 languages here, any time.": "اختر أيًا من 24 لغة من هنا، في أي وقت.",
   "Your settings": "إعداداتك",
   "Sounds, currency and display, all in one place.": "الأصوات والعملة والعرض، كلها في مكان واحد.",
+  "Scan: opens our WhatsApp chat": "امسح: يفتح محادثتنا على واتساب",
+  "Scan: opens your e-mail to us": "امسح: يفتح بريدك الإلكتروني إلينا",
 };

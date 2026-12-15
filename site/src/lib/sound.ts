@@ -22,9 +22,11 @@ const SHAPES: Record<Snd, Note[]> = {
   skip: [[784, 0, 0.12, 0.7], [659, 0.05, 0.12, 0.7], [523, 0.1, 0.2, 0.75]],
   // owner (UC1: "the din din sound when clicking WhatsApp us… or switching, it doesn't match"): opening a sheet is ONE warm
   // note (no rising pair); switching a tab is its own short, low tick; closing stays the soft falling note
-  open: [[784, 0, 0.24, 0.62]],
+  // owner R18 #26: "the pop-up sounds aren't the same as clicking buttons": open, close and tab are now the click's own
+  // short dry tick (open a touch brighter, close a touch lower), one family with every button on the site
+  open: [[1047, 0, 0.15, 0.72]],
   // owner (18 Nov): closing sounds different from opening/clicking: a lower, softer falling fifth that settles down
-  close: [[587, 0, 0.3, 0.6], [392, 0.012, 0.34, 0.2]], // one soft falling note (not a pair: a pair reads as a repeated error)
+  close: [[880, 0, 0.14, 0.66]], // one soft falling note (not a pair: a pair reads as a repeated error)
   add: [[659, 0, 0.14, 0.75], [784, 0.07, 0.14, 0.75], [1047, 0.14, 0.3, 0.9]],
   success: [[523, 0, 0.16, 0.7], [659, 0.08, 0.16, 0.75], [784, 0.16, 0.16, 0.8], [1047, 0.24, 0.36, 0.9]],
   send: [[587, 0, 0.12, 0.7], [880, 0.05, 0.12, 0.75], [1175, 0.1, 0.3, 0.8]],
@@ -34,7 +36,7 @@ const SHAPES: Record<Snd, Note[]> = {
   // U.8c (UC1: "unique sounds for heart, report… matching the current ones"): a heart is a quick double beat that lifts; a report is a calm low two-step
   heart: [[784, 0, 0.1, 0.62], [1175, 0.075, 0.24, 0.72]],
   report: [[523, 0, 0.14, 0.62], [440, 0.09, 0.26, 0.55]],
-  tab: [[659, 0, 0.09, 0.5]],
+  tab: [[988, 0, 0.12, 0.6]],
   link: [[932, 0, 0.15, 0.7]],
   menu: [[784, 0, 0.17, 0.72]],
   cart: [[1047, 0, 0.3, 0.75], [1568, 0.045, 0.34, 0.35]],

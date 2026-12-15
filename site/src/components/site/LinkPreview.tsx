@@ -3,8 +3,8 @@
 // e-mail, social-media and outside link opens this white pop-up: what it is, a live preview where possible (a real
 // Google map you can move, the number, the address, the profile), a one-tap Copy, and only then "Open" (in a new tab,
 // or the phone / e-mail app). WhatsApp and WeChat keep their own contact sheet (WeChatSheet). Staff pages are skipped.
-import React, { useEffect, useMemo, useState } from 'react';
-import qrcode from 'qrcode-generator';
+import React, { useEffect, useState } from 'react';
+import QrCode from '@/components/site/QrCode';
 import { play } from '@/lib/sound';
 import { T as t } from '@/components/site/ui';
 import { site } from '@/content/facts';
@@ -25,10 +25,6 @@ const MAILERS: [string, string, (to: string, su: string) => string][] = [
   ['Mail app', 'mail-app', (to, su) => 'mailto:' + to + (su ? '?subject=' + enc(su) : '')],
 ];
 
-function Qr({ text }: { text: string }) {
-  const svg = useMemo(() => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 5, margin: 0, scalable: true }); }, [text]);
-  return <span className="cx2-code" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
-}
 
 export const previewLink = (href: string) => window.dispatchEvent(new CustomEvent('se:preview', { detail: { href } }));
 
@@ -84,8 +80,8 @@ export default function LinkPreview() {
   // Every preview now wears the contact sheet's own frame: the same tab bar, a brand-colour header with the real logo in a
   // white disc, the value with its Copy on the left, a scannable code under it, the live preview on the right, and the
   // same two buttons at the bottom. No phone tab here: the phone lives in the contact sheet.
-  const logo = p.kind === 'social' ? '/icons/' + (p.net || '').toLowerCase() + '.svg' : p.kind === 'map' ? '/icons/google-maps.svg' : p.kind === 'review' ? '/icons/google.svg' : '';
-  const tabLogo = (x: P) => x.kind === 'social' ? '/icons/' + (x.net || '').toLowerCase() + '.svg' : x.kind === 'map' ? '/icons/google-maps.svg' : '/icons/google.svg';
+  const logo = p.kind === 'social' ? '/icons/' + (p.net || '').toLowerCase() + '.svg' : p.kind === 'map' ? '/icons/google-maps.svg' : p.kind === 'review' ? '/assets/google/reviews-stars.webp' : ''; // owner R18 #26: Google review = the owner's Google wordmark with five stars, never the G
+  const tabLogo = (x: P) => x.kind === 'social' ? '/icons/' + (x.net || '').toLowerCase() + '.svg' : x.kind === 'map' ? '/icons/google-maps.svg' : x.kind === 'review' ? '/assets/google/reviews-stars.webp' : '/icons/google.svg';
   const val = { map: { l: t('Address'), v: site.contact.address + ' · ' + site.contact.plusCode }, review: { l: t('Google reviews'), v: 'Sam Electronics · Al Murar, Deira' }, tel: { l: t('Phone'), v: p.label.replace(/^\+971(\d)(\d{3})(\d{4})$/, '+971 $1 $2 $3') }, mail: { l: t('E-mail'), v: p.label }, social: { l: p.net || t('Link'), v: '@' + p.label.replace(/^@/, '') }, web: { l: t('Link'), v: p.label } }[p.kind];
   const qrNote = { map: 'Scan for directions on your phone', review: 'Scan to write a review on your phone', tel: 'Scan to call from your phone', mail: 'Scan to open on your phone', social: 'Scan to open on your phone', web: 'Scan to open on your phone' }[p.kind];
   const known = ['Instagram', 'TikTok', 'Facebook'].includes(p.net || '');
@@ -111,12 +107,12 @@ export default function LinkPreview() {
           </div>
           <div className="lp2-view">
             {p.kind === 'map' ? <><svg className="lp2-street" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="#F1F3F4" /><path d="M-10 214c60-14 120-6 170 18s120 30 250 2v40H-10z" fill="#AADAFF" /><g fill="#E6E8EB"><rect x="24" y="30" width="78" height="54" rx="4" /><rect x="128" y="24" width="96" height="40" rx="4" /><rect x="250" y="34" width="70" height="66" rx="4" /><rect x="40" y="112" width="64" height="58" rx="4" /><rect x="268" y="128" width="92" height="44" rx="4" /><rect x="150" y="150" width="70" height="30" rx="4" /></g><rect x="128" y="86" width="96" height="44" rx="4" fill="#CEEAD6" /><g stroke="#fff" strokeLinecap="round" fill="none"><path d="M-10 98h420" strokeWidth="14" /><path d="M116 -10v240" strokeWidth="12" /><path d="M238 -10l-12 220" strokeWidth="10" /><path d="M-10 190c80-10 160-6 230 0s130 2 190-8" strokeWidth="9" /><path d="M330 -10v200" strokeWidth="7" /><path d="M10 14h390" strokeWidth="6" /></g><path d="M-10 98h420" stroke="#FDE293" strokeWidth="6" /><g transform="translate(176 104)"><ellipse cx="0" cy="26" rx="8" ry="3" fill="rgba(0,0,0,.25)" /><path d="M0 26C-4 16-13 8-13-2a13 13 0 0 1 26 0C13 8 4 16 0 26z" fill="#EA4335" /><circle r="4.6" cy="-2" fill="#A50E0E" /></g></svg><iframe title="Map" src={'https://www.google.com/maps?q=' + site.contact.mapsQuery + '&z=17&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><span className="lp2-pin"><img className="lp2-lock" src="/assets/google/maps-lockup.webp" alt="Google Maps" /><span><b>Sam Electronics</b><small>Al Murar, Deira</small></span></span></> : null}
-            {p.kind === 'review' ? <span className="lp2-revs"><img className="lp2-rlock" src="/assets/google/reviews-lockup.webp" alt="Google Reviews" /><span className="lp2-rate"><b>{RATING}</b><span className="st" aria-hidden="true">★★★★★</span><small>{COUNT} {t('Google reviews')}</small></span><span className="lp2-rlist">{REVIEWS.filter((r) => r[0] && r[0].length > 40).slice(0, 4).map(([txt, who, when]) => <span key={who} className="lp2-rc"><span className="lp2-rh"><i aria-hidden="true">{who.slice(0, 1).toUpperCase()}</i><span><b>{who}</b><small><em aria-hidden="true">★★★★★</em> {when}</small></span></span><q dir="auto">{txt}</q></span>)}</span></span> : null}
+            {p.kind === 'review' ? <span className="lp2-revs"><img className="lp2-rlock" src="/assets/google/reviews-stars.webp" alt="Google Reviews" /><span className="lp2-rate"><b>{RATING}</b><span className="st" aria-hidden="true">★★★★★</span><small>{COUNT} {t('Google reviews')}</small></span><span className="lp2-rlist">{REVIEWS.filter((r) => r[0] && r[0].length > 40).slice(0, 4).map(([txt, who, when]) => <span key={who} className="lp2-rc"><span className="lp2-rh"><i aria-hidden="true">{who.slice(0, 1).toUpperCase()}</i><span><b>{who}</b><small><em aria-hidden="true">★★★★★</em> {when}</small></span></span><q dir="auto">{txt}</q></span>)}</span></span> : null}
             {p.kind === 'tel' ? <span className="lp2-big" dir="ltr">{val.v}</span> : null}
             {p.kind === 'mail' ? <span className="lp2-mail"><small>{t('Write with')}</small>{MAILERS.map(([n, logo, url]) => <a key={n} className="lp2-mt" href={url(p.label, subj)} target={logo === 'mail-app' ? undefined : '_blank'} rel="noopener noreferrer" data-direct="" onClick={() => { play('link'); window.setTimeout(close, 250); }}><img src={'/assets/mail/' + logo + '.webp'} alt="" aria-hidden="true" /><b>{t(n)}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></a>)}</span> : null}
             {p.kind === 'social' || p.kind === 'web' ? <span className="lp2-prof">{known ? <img className="lp2-pnet" src={logo} alt="" aria-hidden="true" /> : <i className="lp2-pweb" aria-hidden="true">{(p.net || p.label).slice(0, 1).toUpperCase()}</i>}<span className="lp2-pava"><img src="/assets/se-logo-128.webp" alt="" aria-hidden="true" /></span><b>Sam Electronics</b><small dir="ltr">{p.href.replace(/^https?:\/\//, '').replace(/^www\./, '').slice(0, 48)}</small></span> : null}
           </div>
-          <div className="cx2-qr"><Qr text={p.href} /><small>{t(qrNote)}</small></div>
+          <div className="cx2-qr"><span className="cx2-qrw"><QrCode text={p.href} logo={p.kind === 'social' && known ? <BrandLogo k={(p.net || '').toLowerCase()} /> : p.kind === 'map' ? <img src="/icons/google-maps.svg" alt="" /> : <BrandLogo k="web" />} /></span><small>{t(qrNote)}</small></div>
         </div>
         <div className="cx2-acts">
           <button type="button" className="cx2-b" data-no-sound="" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>

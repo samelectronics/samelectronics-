@@ -14,7 +14,7 @@ export default function EdgeTimer({ ms, onEnd, r = 20 }: { ms: number; onEnd?: (
   useEffect(() => { if (!reduce || !onEnd) return; const t = window.setTimeout(onEnd, ms); return () => window.clearTimeout(t); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <span className="se-et2" aria-hidden="true" style={{ ['--et-ms' as string]: ms + 'ms', ['--et-in' as string]: inset + 'px', ['--et-r' as string]: r + 'px' }}>
+    <span className="se-et2" data-pill={r >= 60 ? '' : undefined} aria-hidden="true" style={{ ['--et-ms' as string]: ms + 'ms', ['--et-in' as string]: inset + 'px', ['--et-r' as string]: r + 'px' }}>
       <i onAnimationEnd={() => { if (!reduce) onEnd?.(); }} />
     </span>
   );
