@@ -139,9 +139,14 @@ html body .rs-stage canvas { filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .55))
 
 /* R18 #7 · Samsoom at the language switch: the tongue comes out of an open grin and wiggles from its root; the tool he
    pulls from behind his back pops out with an overshoot and a small glint at the tip */
-.sm-mouthT .sm-tongueG { transform-box: view-box; transform-origin: 19px 10px; animation: smTongue3 .8s ease-in-out infinite; }
-@keyframes smTongue3 { 0%, 100% { transform: rotate(-9deg) scaleY(.94); } 50% { transform: rotate(9deg) scaleY(1.06); } }
-.sm-pull { scale: 1.3; animation: smPull .5s cubic-bezier(.2,1.5,.35,1) both; }
+.sm-mouthT .sm-tongueG { transform-box: view-box; transform-origin: 15px 7.6px; animation: smTongue3 1.1s ease-in-out infinite; }
+@keyframes smTongue3 { 0%, 100% { transform: scaleY(.92); } 50% { transform: scaleY(1.08); } }
+/* R19: while he reaches behind his back the tongue slides to that side of the smile and strains there */
+.sm-mouthT.side-L .sm-tongueG { animation: smTongueL .5s ease-in-out infinite alternate; }
+.sm-mouthT.side-R .sm-tongueG { animation: smTongueR .5s ease-in-out infinite alternate; }
+@keyframes smTongueL { from { transform: translateX(-7px) rotate(22deg); } to { transform: translateX(-8px) rotate(30deg) scaleY(1.06); } }
+@keyframes smTongueR { from { transform: translateX(7px) rotate(-22deg); } to { transform: translateX(8px) rotate(-30deg) scaleY(1.06); } }
+.sm-pull { animation: smPull .5s cubic-bezier(.2,1.5,.35,1) both; }
 @keyframes smPull { 0% { opacity: 0; transform: translate(14px, 18px) scale(.25) rotate(-70deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 .sm-pull .sm-glint { transform-box: fill-box; transform-origin: 50% 50%; animation: smGlint .5s .38s ease-out both; }
 @keyframes smGlint { 0% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1.3) rotate(45deg); } 100% { opacity: 0; transform: scale(.6) rotate(90deg); } }
@@ -191,3 +196,25 @@ html body .smd-quick .smd-chip { flex: 1 1 auto; justify-content: center; min-wi
   html body .mt-left .mt-facts b { font-size: clamp(17px, 5.4vw, 22px) !important; white-space: nowrap; }
   html body .mt-left .mt-facts small { font-size: 11.5px !important; overflow-wrap: anywhere; }
 }
+
+/* R19 #2 (owner: "the cloud forms as if he's struggling but smiling"): while he rummages behind his back a cartoon effort
+   cloud bursts out on that side (round puffs that grow and roll), a sweat drop slides off his forehead and two little
+   strain marks flick next to his head; his eyes squint in a smile and his tongue pokes out to the side */
+.fx-sam .fx-cloud { position: absolute; bottom: 4%; width: 74%; height: 62%; pointer-events: none; z-index: 0; }
+.fx-sam .fx-cloud.r { right: -22%; } .fx-sam .fx-cloud.l { left: -22%; }
+.fx-sam .fx-cloud i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #FFFFFF, #E9EBEE 58%, #C9CDD2); box-shadow: 0 2px 4px rgba(38,40,43,.18); animation: fxPuff .62s cubic-bezier(.2,.9,.3,1) both; }
+.fx-sam .fx-cloud i:nth-child(1) { left: 6%; bottom: 0; width: 34%; aspect-ratio: 1; }
+.fx-sam .fx-cloud i:nth-child(2) { left: 30%; bottom: 10%; width: 42%; aspect-ratio: 1; animation-delay: .05s; }
+.fx-sam .fx-cloud i:nth-child(3) { left: 56%; bottom: 0; width: 32%; aspect-ratio: 1; animation-delay: .1s; }
+.fx-sam .fx-cloud i:nth-child(4) { left: 20%; bottom: 40%; width: 28%; aspect-ratio: 1; animation-delay: .14s; }
+.fx-sam .fx-cloud i:nth-child(5) { left: 48%; bottom: 46%; width: 24%; aspect-ratio: 1; animation-delay: .18s; }
+@keyframes fxPuff { 0% { opacity: 0; transform: scale(.2) translateY(10px); } 45% { opacity: 1; } 100% { opacity: .95; transform: scale(1) translateY(0) rotate(12deg); } }
+.fx-sam .fx-sweat { position: absolute; top: 20%; width: 9px; height: 12px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: linear-gradient(180deg, #E8F4FF, #8EC5F0); box-shadow: inset 0 0 0 1.4px #26282B; z-index: 3; animation: fxSweat .62s ease-in both; }
+.fx-sam .fx-sweat.r { left: 26%; } .fx-sam .fx-sweat.l { right: 26%; }
+@keyframes fxSweat { 0% { opacity: 0; transform: translateY(-4px) scale(.6); } 30% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(14px); } }
+.fx-sam .fx-strain { position: absolute; top: 8%; width: 16px; height: 14px; z-index: 3; }
+.fx-sam .fx-strain.r { right: 14%; } .fx-sam .fx-strain.l { left: 14%; transform: scaleX(-1); }
+.fx-sam .fx-strain i { position: absolute; left: 0; height: 2.4px; border-radius: 2px; background: #26282B; animation: fxStrain .32s ease-in-out infinite alternate; transform-origin: 0 50%; }
+.fx-sam .fx-strain i:nth-child(1) { top: 2px; width: 12px; transform: rotate(-24deg); } .fx-sam .fx-strain i:nth-child(2) { top: 8px; width: 14px; } .fx-sam .fx-strain i:nth-child(3) { top: 13px; width: 11px; transform: rotate(22deg); }
+@keyframes fxStrain { from { opacity: .4; scale: .8 1; } to { opacity: 1; scale: 1.1 1; } }
+@media (prefers-reduced-motion: reduce) { .fx-sam .fx-cloud i, .fx-sam .fx-sweat, .fx-sam .fx-strain i { animation: none; } }

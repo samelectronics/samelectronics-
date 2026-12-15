@@ -365,7 +365,10 @@ if (!prod.userData.noBox) {
 }
 if (LINE) { // owner (27 Oct): every box of a range, lined up behind each other (each ~70% showing), the screen in front
   let prev = box; for (let j = BOXL.length - 2; j >= 0; j--) { const b2 = await carton(pw, PH0, BOXL[j]); stand.add(b2); const cw2 = b2.userData.bw; b2.position.set(prev.position.x + SIDE * (prev.userData.bw / 2 + cw2 / 2 - 0.3 * cw2), b2.userData.bh / 2, prev.position.z - prev.userData.depth / 2 - b2.userData.depth / 2 - 0.05); prev = b2; } }
-if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film') && !Q.get('front') && !Q.get('notools')) { // R18 #21: notools renders the bench without the hand tools // R9 (owner: "the tools look cheap"): real bench tools, modelled like the real ones
+// R19 (owner: "the tools Samsoom holds are awfully fake"): toolshot=<drv|spud|cup> renders ONE of these real bench tools alone,
+// standing up, on a transparent stage, so the mascot can hold the real thing
+const TS = Q.get('toolshot') || ''; let TOOL = null;
+if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film' || TS) && !Q.get('front') && !Q.get('notools')) { // R18 #21: notools renders the bench without the hand tools // R9 (owner: "the tools look cheap"): real bench tools, modelled like the real ones
   const tools = new THREE.Group();
   // 1 · precision screwdriver: knurled anodised aluminium handle, polished swivel cap, tapered nose, chrome hex bit holder and bit
   const knurl = cv(256, 512, (x, w, h) => { x.fillStyle = '#808080'; x.fillRect(0, 0, w, h); x.strokeStyle = '#ffffff'; x.lineWidth = 2; for (let i = -h; i < w + h; i += 9) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h * 0.6, h); x.stroke(); x.beginPath(); x.moveTo(i + h * 0.6, 0); x.lineTo(i, h); x.stroke(); } });
@@ -396,7 +399,12 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film')
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.06, 24), satin); stem.position.y = 0.085;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 16, 48), chrome); ring.position.y = 0.15;
   const sc2 = new THREE.Group(); sc2.add(cup, stem, ring); sc2.scale.setScalar(1.3); sc2.position.set(-SIDE * 1.15, 0, 0.1); sc2.rotation.y = 0.4; tools.add(sc2);
-  tools.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(tools); }
+  tools.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(tools);
+  if (TS) { [sdL, spL, sc2].forEach((g) => { g.visible = false; }); TOOL = { drv: sdL, spud: spL, cup: sc2 }[TS] || sdL; TOOL.visible = true; TOOL.position.set(0, 0, 0); TOOL.rotation.set(0, 0, 0);
+    if (TOOL === sdL) { sd.rotation.set(0, 0, PI); sd.position.set(0, 0, 0); } // upright, bit up, as if held
+    if (TOOL === spL) { grip.rotation.set(0, 0.5, 0); grip.position.set(0, 0, 0); } // standing, pick end up
+    if (TOOL === sc2) { sc2.rotation.set(-1.1, 0, 0); } // the cup face turned toward you, ring on top
+  } }
 stand.rotation.set(-5 * PI / 180, -SIDE * 20 * PI / 180, 0);
 // owner (CC 49): 3-4 real angles of a product: view=back (turned round), side (edge-on 3/4) and tilt (leaning towards you, seen from above); same stage, light and camera
 { const V = Q.get('view'); if (V === 'back') stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
@@ -410,6 +418,9 @@ if (Q.get('front')) { // owner (15 Nov): the Bench Test phone, straight-on as it
   const bb = new THREE.Box3().setFromObject(prod), c = bb.getCenter(new THREE.Vector3()), hh = Math.max(bb.max.y - bb.min.y, (bb.max.x - bb.min.x) * ASP) * 1.035;
   const d = hh / (2 * Math.tan((cam.fov * PI / 180) / 2)); cam.position.set(c.x, c.y, bb.max.z + d); cam.lookAt(c);
   key.position.set(-4, 6, 9); key.castShadow = false; }
+if (TS && TOOL) { floor.visible = false; prod.visible = false; stand.visible = false; key.castShadow = false; TOOL.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(TOOL), c = bb.getCenter(new THREE.Vector3()), hh = Math.max(bb.max.y - bb.min.y, (bb.max.x - bb.min.x) / ASP) * 1.12;
+  const d = hh / (2 * Math.tan((cam.fov * PI / 180) / 2)); cam.position.set(c.x + d * 0.18, c.y + d * 0.12, c.z + d); cam.lookAt(c); key.position.set(-4, 6, 9); }
 renderer.render(scene, cam);
 window.__done = true;
 </script>

@@ -26,7 +26,7 @@ const SHAPES: Record<Snd, Note[]> = {
   // short dry tick (open a touch brighter, close a touch lower), one family with every button on the site
   open: [[1047, 0, 0.15, 0.72]],
   // owner (18 Nov): closing sounds different from opening/clicking: a lower, softer falling fifth that settles down
-  close: [[880, 0, 0.14, 0.66]], // one soft falling note (not a pair: a pair reads as a repeated error)
+  close: [[784, 0, 0.15, 0.68]], // R19: the click's own note, one step lower (same instrument, same length, same loudness)
   add: [[659, 0, 0.14, 0.75], [784, 0.07, 0.14, 0.75], [1047, 0.14, 0.3, 0.9]],
   success: [[523, 0, 0.16, 0.7], [659, 0.08, 0.16, 0.75], [784, 0.16, 0.16, 0.8], [1047, 0.24, 0.36, 0.9]],
   send: [[587, 0, 0.12, 0.7], [880, 0.05, 0.12, 0.75], [1175, 0.1, 0.3, 0.8]],
@@ -82,8 +82,13 @@ if (typeof window !== 'undefined') {
 
 let lastTone: Snd | '' = '', lastToneAt = 0, lastUi = 0;
 const UI_TONES = new Set<string>(['open', 'close', 'click', 'tab', 'menu', 'bell', 'cart', 'link', 'send']);
+// R19 (owner: "every button now has a different sound and comes from a different family"): every PRESS on the site is
+// the same single click; only closing is that same note one step lower. Phrases are kept for events (a message, a
+// success, an alert, a celebration, adding to the cart), never for an ordinary button.
+const PRESS = new Set<string>(['click', 'open', 'tab', 'link', 'menu', 'toggle', 'next', 'back', 'skip', 'heart', 'report', 'bell', 'cart']);
 export function play(s: Snd, force = false) {
   if (typeof window === 'undefined' || isEmbed()) return;
+  if (PRESS.has(s)) s = 'click';
   const p = prefs().sound;
   if (!force && (!p.on || p.vol <= 0)) return;
   if (location.pathname.startsWith('/staff')) return;
@@ -92,7 +97,7 @@ export function play(s: Snd, force = false) {
   const now = performance.now(); if (now - last < 35) return; last = now; // never a burst of clicks
   // Home Hero PDF p.5: the WhatsApp pop-up played its open/close tone twice (once on press, once from the sheet itself).
   // The same open/close/click tone twice inside half a second is one action, so the second one stays silent.
-  if (s === 'close' || s === 'open' || s === 'click') { if (s === lastTone && now - lastToneAt < 450) return; lastTone = s; lastToneAt = now; }
+  if (s === 'close' || s === 'click') { if (s === lastTone && now - lastToneAt < 450) return; lastTone = s; lastToneAt = now; }
   // one tap = one tone: a different UI tone (press handler + the sheet's own) inside 140 ms is the same action
   if (UI_TONES.has(s)) { if (now - lastUi < 520) return; lastUi = now; }
   try {
