@@ -87,7 +87,8 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                       <div className="ss-prev" key={cur.label}>
                         <span className="ss-prev-img">{pic ? <img src={pic} alt="" /> : null}</span>
                         <span className="ss-prev-k">{cur.brand ? <SEBrandLogo brand={cur.brand} h={14} fit="64x16" color={brandInk(cur.brand)} /> : null}<i>{cur.kind === 'part' ? T('Part') : cur.kind === 'model' ? T('Model') : T('Brand')}</i></span>
-                        <b className="ss-prev-t">{cur.label}</b>
+                        {/* S-4g (CC30-31): the grade is listed once, in the price-per-grade list below, never again in the title */}
+                        <b className="ss-prev-t">{cur.kind === 'part' ? cur.label.replace(/ · [^·]+$/, '') : cur.label}</b>
                         <span className="ss-prev-g">{(() => {
                           // owner (doc 1): "it shows Original twice on all parts": one row per grade, with its lowest price and how many parts
                           const by = new Map<string, { p: (typeof rel)[number]; min: number; n: number }>();

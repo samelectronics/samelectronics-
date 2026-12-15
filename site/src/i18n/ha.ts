@@ -4277,5 +4277,6 @@ const DICT: Record<string, string> = {
   "Pallets to every country": "Fallet zuwa kowace ƙasa",
   "Prices in": "Farashi a",
   "excl. 5% VAT": "ba tare da VAT 5% ba",
+  "You are here": "Kuna nan",
 };
 export default DICT;

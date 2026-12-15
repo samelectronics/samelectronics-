@@ -82,3 +82,37 @@ html body .ss .ss-bar.glint::after { animation: ssGlint 1.4s ease-in-out; }
 @keyframes ssGlint { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
 html body .shop-dock .ss.open .ss-bar::after { display: none; }
 @media (prefers-reduced-motion: reduce) { html body .ss .ss-bar::after { display: none; } }
+/* S-2a (CC27): the same bold Shop entry (headline slam, outline draw, tiles in one by one) compressed to finish by 1.2 s, every visit */
+html body .shop-hd .sp-crumb { animation-delay: 0.00s !important; animation-duration: 0.40s !important; }
+html body .shop-hd .sp-eb { animation-delay: 0.06s !important; animation-duration: 0.40s !important; }
+html body .shop-hd .shd-a { animation-delay: 0.12s !important; animation-duration: 0.60s !important; }
+html body .shop-hd .shd-b { animation-delay: 0.26s !important; animation-duration: 0.60s !important; }
+html body .shop-stats > span:nth-child(1) { animation-delay: 0.45s !important; animation-duration: 0.50s !important; }
+html body .shop-stats > span:nth-child(2) { animation-delay: 0.52s !important; animation-duration: 0.50s !important; }
+html body .shop-stats > span:nth-child(3) { animation-delay: 0.59s !important; animation-duration: 0.50s !important; }
+html body .shop-hd .shop-scan { animation-delay: 0.40s !important; animation-duration: 0.60s !important; }
+html body .shop-hd .shop-devs { animation-delay: 0.55s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(1) { animation-delay: 0.50s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(2) { animation-delay: 0.55s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(3) { animation-delay: 0.60s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(4) { animation-delay: 0.65s !important; animation-duration: 0.45s !important; }
+html body .shop-cats > *:nth-child(1) { animation-delay: 0.55s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(2) { animation-delay: 0.60s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(3) { animation-delay: 0.65s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(4) { animation-delay: 0.70s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(5) { animation-delay: 0.75s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(6) { animation-delay: 0.80s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(7) { animation-delay: 0.85s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(8) { animation-delay: 0.90s !important; animation-duration: 0.30s !important; }
+html body .sxp > .sxp-main { animation-delay: 0.70s !important; animation-duration: 0.50s !important; }
+html body .sxp > .sxp-side { animation-delay: 0.80s !important; animation-duration: 0.40s !important; }
+html body .shd-row.r0 { animation-delay: 0s, .1s !important; animation-duration: 70s, .7s !important; } html body .shd-row.r1 { animation-delay: 0s, .2s !important; animation-duration: 84s, .7s !important; }
+/* S-2b (CC27, UC10): plain small mono text, no box: "‹ Home / Shop", the current page in yellow; on phone only "‹ Back" */
+html body .shop-hd .sp-crumb { font: 600 12px/1 'JetBrains Mono', monospace !important; letter-spacing: .04em; background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; gap: 8px; display: inline-flex; align-items: center; }
+html body .shop-hd .sp-crumb a { color: rgba(255,255,255,.62) !important; background: none !important; padding: 0 !important; text-decoration: none; }
+html body .shop-hd .sp-crumb a:hover { color: #fff !important; }
+html body .shop-hd .sp-crumb [aria-current="page"] { color: #F7C032 !important; }
+html body .shop-hd .sp-crumb i { width: auto !important; height: auto !important; background: none !important; border: 0 !important; }
+html body .shop-hd .sp-crumb i::before { content: '/'; color: rgba(255,255,255,.35); }
+html body .shop-hd .sp-crumb .crb-back { display: none; }
+@media (max-width: 640px) { html body .shop-hd .sp-crumb .crb-full, html body .shop-hd .sp-crumb i, html body .shop-hd .sp-crumb [aria-current="page"] { display: none !important; } html body .shop-hd .sp-crumb .crb-back { display: inline; } }
