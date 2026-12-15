@@ -4285,5 +4285,8 @@ const DICT: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Bai. Prezioak AEDtan daude, eta piezen gaineko etengailuak prezio bakoitza EURtan edo USDtan erakusten du uneko trukean. Beti zurekin berresten dugun AED zenbatekoa ordaintzen duzu.",
   "Can I save the phones I repair most?": "Gehien konpontzen ditudan telefonoak gorde ditzaket?",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Bai. Gehitu itzazu Nire gailuak atalean, Dendan edo zure kontuan, eta haiekin bat datorren pieza bakoitza markatuko dizugu.",
+  "NEW IN": "BERRIAK",
+  "MEDALS": "DOMINAK",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

@@ -149,7 +149,7 @@ export default function InlineAd({ slot, lastCat, only, toneIdx }: { slot: numbe
   const [ac, word0] = ACC[a.fx || 'film'] || ACC.film, word = a.id === 's1' ? 'TRADE' : a.id === 's3' ? 'SAMSOOM' : word0, brandC = a.fx === 'brand' ? brandInk(adBrand(a)) : null;
   return (
     <a ref={box} className={'ia3' + (live ? ' live' : '') + (seen ? ' seen' : '')} data-in={(slot + i) % 3} data-flip="0" data-tone={tone} data-brand={a.fx === 'brand' ? '1' : undefined} href={a.href} aria-label={T(a.t)} style={{ ['--ac' as string]: ac, ['--bc' as string]: brandC || ac } as React.CSSProperties}>
-      <span className="ia3-bg" aria-hidden="true"><i className="glow" />{a.fx === 'brand' ? <span className="ia3-logos" key={adBrand(a)}>{[0, 1].map((k) => <span key={k}>{[0, 1, 2].map((j) => <SEBrandLogo key={j} brand={adBrand(a)} h={64} fit="300x70" color={brandInk(adBrand(a))} />)}</span>)}</span> : <span className="ia3-word" data-no-i18n="">{[0, 1].map((k) => <b key={k}>{word} · {word} · </b>)}</span>}</span>
+      <span className="ia3-bg" aria-hidden="true"><i className="glow" />{a.fx === 'brand' ? <span className="ia3-logos" key={adBrand(a)}>{[0, 1].map((k) => <span key={k}>{[0, 1, 2].map((j) => <SEBrandLogo key={j} brand={adBrand(a)} h={64} fit="300x70" color={brandInk(adBrand(a))} />)}</span>)}</span> : <span className="ia3-word" data-no-i18n="">{[0, 1].map((k) => <b key={k}>{T(word)} · {T(word)} · </b>)}</span>}</span>
       <span className="ia3-scene" key={a.id + '-' + i}>
         <span className="ia3-txt">
           <span className="ia3-k">{T(a.k)}<em>{T('Ad')}</em></span>

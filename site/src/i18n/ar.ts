@@ -2575,6 +2575,7 @@ export const R8: Record<string, string> = {
   'China': 'الصين',
   'Egypt': 'مصر',
   'PARTS': 'قطع',
+  'BRANDS': 'الماركات',
   'When your internet connection says you are in a different place than your device’s clock, you are most likely using a VPN or a proxy.': 'عندما يُظهر اتصالك بالإنترنت مكاناً مختلفاً عن ساعة جهازك، فأنت على الأرجح تستخدم VPN أو بروكسي.',
   'Prices, stock, delivery times and offers on this website depend on where you really are. With a hidden location, what you see may not apply to you, and we may ask you to confirm your location before we confirm an order.': 'تعتمد الأسعار والمخزون ومواعيد التوصيل والعروض في هذا الموقع على مكانك الحقيقي. مع إخفاء الموقع قد لا ينطبق عليك ما تراه، وقد نطلب منك تأكيد موقعك قبل تأكيد الطلب.',
   'Our terms of use ask visitors not to hide their location when browsing or ordering. If you are simply travelling, choose “I am travelling” and carry on: nothing else changes.': 'تطلب شروط الاستخدام من الزوار عدم إخفاء موقعهم أثناء التصفح أو الطلب. إن كنت مسافراً فقط، اختر «أنا مسافر» وتابع: لا شيء آخر يتغير.',
@@ -5183,4 +5184,7 @@ export const R8: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "نعم. الأسعار محددة بالدرهم، والمفتاح فوق القطع يعرض كل سعر باليورو أو الدولار بسعر الصرف الحالي. تدفع دائمًا المبلغ بالدرهم الذي نؤكده معك.",
   "Can I save the phones I repair most?": "هل يمكنني حفظ الهواتف التي أصلحها أكثر؟",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "نعم. أضفها في «أجهزتي» في المتجر أو في حسابك، وسنميّز لك كل قطعة تناسبها.",
+  "NEW IN": "وصل حديثاً",
+  "MEDALS": "الأوسمة",
+  "SAMSOOM": "سمسوم",
 };

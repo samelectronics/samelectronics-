@@ -1020,7 +1020,7 @@ const DICT: Record<string, string> = {
   "Service Pack is the original part from the phone maker, in its own box. Original Pulled is original, taken from another phone and tested. Premium and Standard are high-quality aftermarket parts. Every grade is labelled on the part and in the shop.": "Service Pack bụ akụkụ mbụ sitere n'aka onye mere ekwentị, n'igbe nke ya. Original Pulled bụ nke mbụ, ewepụtara n'ekwentị ọzọ ma nwalee ya. Premium na Standard bụ akụkụ nnọchi dị mma. E dere ọkwa ọ bụla n'akụkụ ahụ na n'ụlọ ahịa.",
   "Is every part tested?": "Ọ̀ bụ akụkụ niile ka a na-anwale?",
   "Yes. Screens, batteries, cameras and flex cables are tested on the bench before they ship or are fitted.": "Ee. A na-anwale ihuenyo, batrị, igwefoto na flex na tebụl tupu e ziga ma ọ bụ tinye ha.",
-  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Tinye ekwentị gị na My devices, ụlọ ahịa ga-akara ihe niile dabara. Ị jighị n'aka ụdị ya? Jiri nchọ koodu ụdị na peeji ndozi.",
+  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Tinye ekwentị gị na Ngwaọrụ m, ụlọ ahịa ga-akara ihe niile dabara. Ị jighị n'aka ụdị ya? Jiri nchọ koodu ụdị na peeji ndozi.",
   "Are the prices on the site final?": "Ọnụahịa dị na saịtị ọ bụ nke ikpeazụ?",
   "Prices shown now are samples while the shop is being set up. Final prices come from our stock system and appear here automatically.": "Ihe a na-egosi ugbu a bụ ọnụahịa ihe atụ. Ọnụahịa ikpeazụ ga-esi n'usoro ngwaahịa anyị bịa gosi ebe a n'onwe ya.",
   "What warranty do parts have?": "Akwụkwọ nkwa ole ka akụkụ nwere?",
@@ -4284,5 +4284,8 @@ const DICT: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Ee. E debere ọnụahịa n’AED, mgba ọkụ dị n’elu akụkụ ndị ahụ na-egosi ọnụahịa ọ bụla n’EUR ma ọ bụ USD n’ọnụego ugbu a. Ị na-akwụ mgbe niile ego AED anyị na gị kwadoro.",
   "Can I save the phones I repair most?": "Enwere m ike ịchekwa ekwentị m na-arụzi kachasị?",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Ee. Tinye ha n’okpuru Ngwaọrụ m n’Ụlọ ahịa ma ọ bụ na akaụntụ gị, a ga-akara gị akụkụ ọ bụla dabara na ha.",
+  "NEW IN": "OHỤRỤ",
+  "MEDALS": "NRỤGHARỊ",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

@@ -4285,5 +4285,8 @@ const DICT: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Ja. Die Preise sind in AED, und der Schalter über den Teilen zeigt jeden Preis zum aktuellen Kurs in EUR oder USD. Sie zahlen immer den AED-Betrag, den wir mit Ihnen bestätigen.",
   "Can I save the phones I repair most?": "Kann ich die Handys speichern, die ich am häufigsten repariere?",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Ja. Fügen Sie sie unter Meine Geräte im Shop oder in Ihrem Konto hinzu, und jedes passende Teil wird für Sie markiert.",
+  "NEW IN": "NEU",
+  "MEDALS": "MEDAILLEN",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

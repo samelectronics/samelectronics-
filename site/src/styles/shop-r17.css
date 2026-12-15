@@ -137,3 +137,8 @@ html body .shop-dock .ss.open { height: auto !important; min-height: 0 !importan
 .fq-foot .fq-more { margin: 0; }
 .fq-tip { display: flex; align-items: center; gap: 12px; margin: 0 0 0 auto; font: 500 14px/1.4 Inter, sans-serif; color: #5A5E64; }
 @media (max-width: 640px) { .fq-tip { margin: 0; width: 100%; justify-content: space-between; } }
+/* S-6f (CC38, UC19 "STILL"): on phones the product tabs wrap onto two lines, so every tab is visible and nothing scrolls sideways */
+@media (max-width: 720px) {
+  html body .pv-tabs { flex-wrap: wrap; overflow: visible; gap: 2px 4px; }
+  html body .pv-tabs button { height: 40px; padding: 0 12px; font-size: 14px; }
+}

@@ -1021,7 +1021,7 @@ const DICT: Record<string, string> = {
   "Service Pack is the original part from the phone maker, in its own box. Original Pulled is original, taken from another phone and tested. Premium and Standard are high-quality aftermarket parts. Every grade is labelled on the part and in the shop.": "Service Pack sashi ne na asali daga masana'antar waya, a cikin akwatinsa. Original Pulled na asali ne, an cire shi daga wata waya kuma an gwada shi. Premium da Standard sassa ne masu inganci na madadin. Kowane mataki an rubuta a kan sashin da kuma a shago.",
   "Is every part tested?": "Ana gwada kowane sashi?",
   "Yes. Screens, batteries, cameras and flex cables are tested on the bench before they ship or are fitted.": "Ee. Ana gwada allo, batir, kyamara da fleks a kan teburi kafin a aika ko a saka.",
-  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Ƙara wayarku a My devices, shago zai yi alama ga duk abin da ya dace. Ba ku da tabbacin samfuri? Yi amfani da binciken lambar samfuri a shafin gyara.",
+  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Ƙara wayarku a Na'urori na, shago zai yi alama ga duk abin da ya dace. Ba ku da tabbacin samfuri? Yi amfani da binciken lambar samfuri a shafin gyara.",
   "Are the prices on the site final?": "Farashin da ke shafin na ƙarshe ne?",
   "Prices shown now are samples while the shop is being set up. Final prices come from our stock system and appear here automatically.": "Abin da ake nunawa yanzu farashin misali ne. Farashin ƙarshe zai zo daga tsarin kayanmu ya bayyana a nan da kansa.",
   "What warranty do parts have?": "Wane garanti sassan ke da shi?",
@@ -4285,5 +4285,8 @@ const DICT: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Eh. An saita farashi da AED, kuma maɓallin da ke saman kayan yana nuna kowane farashi da EUR ko USD a farashin musaya na yanzu. Kullum kana biyan adadin AED da muka tabbatar da kai.",
   "Can I save the phones I repair most?": "Zan iya ajiye wayoyin da na fi gyarawa?",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Eh. Ƙara su a ƙarƙashin Na’urori na a Shago ko a asusunka, kuma za a yi maka alama a kowane sashi da ya dace da su.",
+  "NEW IN": "SABO",
+  "MEDALS": "LAMBOBIN YABO",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

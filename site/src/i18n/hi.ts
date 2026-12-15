@@ -4603,6 +4603,9 @@ const DICT: Record<string, string> = {
   "Can I see prices in another currency?": "क्या मैं कीमतें दूसरी मुद्रा में देख सकता हूँ?",
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "हाँ। कीमतें AED में तय हैं, और पार्ट्स के ऊपर का स्विच हर कीमत को मौजूदा दर पर EUR या USD में दिखाता है। आप हमेशा वही AED राशि चुकाते हैं जिसकी हम आपसे पुष्टि करते हैं।",
   "Can I save the phones I repair most?": "क्या मैं वे फ़ोन सेव कर सकता हूँ जिन्हें मैं सबसे ज़्यादा ठीक करता हूँ?",
-  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "हाँ। उन्हें Shop या अपने अकाउंट में My devices के तहत जोड़ें, और उनमें फिट होने वाला हर पार्ट आपके लिए चिह्नित हो जाएगा।",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "हाँ। उन्हें Shop या अपने अकाउंट में मेरे डिवाइस के तहत जोड़ें, और उनमें फिट होने वाला हर पार्ट आपके लिए चिह्नित हो जाएगा।",
+  "NEW IN": "नया आया",
+  "MEDALS": "मेडल",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

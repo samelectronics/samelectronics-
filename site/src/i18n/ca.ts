@@ -4285,5 +4285,8 @@ const DICT: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Sí. Els preus estan en AED i el selector damunt les peces mostra cada preu en EUR o USD al canvi actual. Sempre pagues l’import en AED que confirmem amb tu.",
   "Can I save the phones I repair most?": "Puc desar els telèfons que més reparo?",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Sí. Afegeix-los a Els meus aparells, a la Botiga o al teu compte, i marcarem cada peça compatible.",
+  "NEW IN": "NOVETATS",
+  "MEDALS": "MEDALLES",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

@@ -1021,7 +1021,7 @@ const DICT: Record<string, string> = {
   "Service Pack is the original part from the phone maker, in its own box. Original Pulled is original, taken from another phone and tested. Premium and Standard are high-quality aftermarket parts. Every grade is labelled on the part and in the shop.": "Service Pack kutaa jalqabaa hojjetaa bilbilaa irraa, saanduqa mataa isaa keessa. Original Pulled jalqabaa dha, bilbila biraa irraa baafamee qoratame. Premium fi Standard kutaa bakka bu'aa qulqullina qaban. Sadarkaan tokkoon tokkoo kutaa irratti fi suuqii keessatti barreeffameera.",
   "Is every part tested?": "Kutaan hundi ni qoratamaa?",
   "Yes. Screens, batteries, cameras and flex cables are tested on the bench before they ship or are fitted.": "Eeyyee. Iskiriinii, baatirii, kaameraa fi fleeksii osoo hin ergamin ykn hin galchamin dura minjaala irratti qoranna.",
-  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Bilbila keessan My devices keessatti dabalaa, suuqiin waan walsimu hunda mallatteessa. Moodeela hin beektanii? Barbaacha koodii moodeelaa fuula suphaa irratti fayyadamaa.",
+  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Bilbila keessan Meeshaalee koo keessatti dabalaa, suuqiin waan walsimu hunda mallatteessa. Moodeela hin beektanii? Barbaacha koodii moodeelaa fuula suphaa irratti fayyadamaa.",
   "Are the prices on the site final?": "Gatiin marsariitii irra jiru isa dhumaa dha?",
   "Prices shown now are samples while the shop is being set up. Final prices come from our stock system and appear here automatically.": "Kan amma mul'atu gatii fakkeenyaa dha. Gatiin dhumaa sirna kuusaa keenya irraa dhufee asitti ofumaan mul'ata.",
   "What warranty do parts have?": "Kutaaleen wabii akkamii qabu?",
@@ -4285,5 +4285,8 @@ const DICT: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Eeyyee. Gatiin AED tiin kaa’ame, furtuun kutaalee irratti jiru gatii hunda EUR ykn USD tiin gatii jijjiirraa ammaatiin agarsiisa. Yeroo hunda maallaqa AED nu waliin mirkaneessinu kaffalta.",
   "Can I save the phones I repair most?": "Bilbilota baay’ee suphu olkaa’uu nan danda’aa?",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Eeyyee. Daldala ykn herrega kee keessatti Meeshaalee koo jalatti dabaladhu, kutaan isaan waliin mijatu hundi siif mallattoo godhama.",
+  "NEW IN": "HAARAA",
+  "MEDALS": "MEEDAALIYAA",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

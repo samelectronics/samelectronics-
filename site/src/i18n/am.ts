@@ -1022,7 +1022,7 @@ const DICT: Record<string, string> = {
   "Service Pack is the original part from the phone maker, in its own box. Original Pulled is original, taken from another phone and tested. Premium and Standard are high-quality aftermarket parts. Every grade is labelled on the part and in the shop.": "Service Pack የስልኩ አምራች ኦሪጅናል ክፍል ነው፣ በራሱ ሳጥን። Original Pulled ኦሪጅናል ነው፣ ከሌላ ስልክ ተወስዶ የተፈተነ። Premium እና Standard ጥራት ያላቸው ተተኪ ክፍሎች ናቸው። እያንዳንዱ ደረጃ በክፍሉ እና በሱቁ ላይ ተጽፏል።",
   "Is every part tested?": "እያንዳንዱ ክፍል ይፈተናል?",
   "Yes. Screens, batteries, cameras and flex cables are tested on the bench before they ship or are fitted.": "አዎ። ስክሪኖች፣ ባትሪዎች፣ ካሜራዎች እና ፍሌክሶች ከመላካቸው ወይም ከመገጠማቸው በፊት በጠረጴዛው ላይ ይፈተናሉ።",
-  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "ስልክዎን በMy devices ውስጥ ይጨምሩ እና ሱቁ የሚስማሙትን ሁሉ ምልክት ያደርጋል። ሞዴሉን እርግጠኛ አይደሉም? በጥገና ገጹ ላይ የሞዴል ኮድ ፍለጋን ይጠቀሙ።",
+  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "ስልክዎን በመሣሪያዎቼ ውስጥ ይጨምሩ እና ሱቁ የሚስማሙትን ሁሉ ምልክት ያደርጋል። ሞዴሉን እርግጠኛ አይደሉም? በጥገና ገጹ ላይ የሞዴል ኮድ ፍለጋን ይጠቀሙ።",
   "Are the prices on the site final?": "በጣቢያው ላይ ያሉት ዋጋዎች የመጨረሻ ናቸው?",
   "Prices shown now are samples while the shop is being set up. Final prices come from our stock system and appear here automatically.": "አሁን የሚታዩት የናሙና ዋጋዎች ናቸው። የመጨረሻዎቹ ዋጋዎች ከክምችት ሲስተማችን መጥተው እዚህ በራሳቸው ይታያሉ።",
   "What warranty do parts have?": "ክፍሎቹ ምን ዋስትና አላቸው?",
@@ -4287,5 +4287,8 @@ const DICT: Record<string, string> = {
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "አዎ። ዋጋዎች በAED ተቀምጠዋል፣ ከክፍሎቹ በላይ ያለው መቀየሪያ እያንዳንዱን ዋጋ በወቅቱ ምንዛሬ በEUR ወይም USD ያሳያል። ሁልጊዜ ከእርስዎ ጋር የምናረጋግጠውን የAED መጠን ይከፍላሉ።",
   "Can I save the phones I repair most?": "በብዛት የምጠግናቸውን ስልኮች ማስቀመጥ እችላለሁ?",
   "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "አዎ። በሱቁ ወይም በመለያዎ ውስጥ በ«የእኔ መሣሪያዎች» ያክሏቸው፣ የሚስማማቸው እያንዳንዱ ክፍል ይመለከትልዎታል።",
+  "NEW IN": "አዲስ",
+  "MEDALS": "ሜዳሊያዎች",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;

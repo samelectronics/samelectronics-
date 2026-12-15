@@ -1021,7 +1021,7 @@ const DICT: Record<string, string> = {
   "Service Pack is the original part from the phone maker, in its own box. Original Pulled is original, taken from another phone and tested. Premium and Standard are high-quality aftermarket parts. Every grade is labelled on the part and in the shop.": "Service Pack jẹ́ apá àtilẹ̀wá láti ọ̀dọ̀ olùṣe fóònù, nínú àpótí tirẹ̀. Original Pulled jẹ́ àtilẹ̀wá, tí a yọ láti fóònù mìíràn tí a sì dán wò. Premium àti Standard jẹ́ apá rírọ́pò tó dára. Ipele kọ̀ọ̀kan wà lórí apá náà àti nínú ṣọ́ọ̀bù.",
   "Is every part tested?": "Ṣé a ń dán gbogbo apá wò?",
   "Yes. Screens, batteries, cameras and flex cables are tested on the bench before they ship or are fitted.": "Bẹ́ẹ̀ni. A ń dán ìbòjú, bátìrì, kámẹ́rà àti flex wò lórí tábìlì kí a tó fi ránṣẹ́ tàbí kí a tó fi sí i.",
-  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Fi fóònù rẹ kún My devices, ṣọ́ọ̀bù yóò sàmì sí gbogbo ohun tó bá a mu. Kò dá ọ lójú nípa àwòṣe? Lo ìwádìí kóòdù àwòṣe lórí ojú-ìwé àtúnṣe.",
+  "Add your phone under My devices and the shop marks every part that fits. Not sure of your model? Use the model code lookup on the Repair page.": "Fi fóònù rẹ kún Àwọn ẹ̀rọ mi, ṣọ́ọ̀bù yóò sàmì sí gbogbo ohun tó bá a mu. Kò dá ọ lójú nípa àwòṣe? Lo ìwádìí kóòdù àwòṣe lórí ojú-ìwé àtúnṣe.",
   "Are the prices on the site final?": "Ṣé iye tó wà lórí ojú-òpó ni ìkẹyìn?",
   "Prices shown now are samples while the shop is being set up. Final prices come from our stock system and appear here automatically.": "Ohun tí a ń fi hàn báyìí jẹ́ iye àpẹẹrẹ. Iye ìkẹyìn yóò wá láti ètò ọjà wa yóò sì hàn níbí fúnra rẹ̀.",
   "What warranty do parts have?": "Ìdánilójú wo ni àwọn apá ní?",
@@ -4284,6 +4284,9 @@ const DICT: Record<string, string> = {
   "Can I see prices in another currency?": "Ṣé mo lè rí iye owó ní owó mìíràn?",
   "Yes. Prices are set in AED, and the switch above the parts shows every price in EUR or USD at the live rate. You always pay the AED amount we confirm with you.": "Bẹ́ẹ̀ni. A ṣètò iye owó ní AED, ìyípadà tó wà lókè àwọn ẹ̀yà náà sì máa ń fi iye owó kọ̀ọ̀kan hàn ní EUR tàbí USD ní ìwọ̀n pàṣípààrọ̀ ìsinsìnyí. Iye AED tí a fìdí rẹ̀ múlẹ̀ pẹ̀lú rẹ ni o máa ń san nígbà gbogbo.",
   "Can I save the phones I repair most?": "Ṣé mo lè fi àwọn fóònù tí mo máa ń tún jù pamọ́?",
-  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Bẹ́ẹ̀ni. Fi wọ́n kún My devices nínú Ṣọ́ọ̀bù tàbí àkáǹtì rẹ, a ó sì sàmì sí gbogbo ẹ̀yà tó bá wọn mu fún ọ.",
+  "Yes. Add them under My devices in the Shop or in your account, and every part that fits them is marked for you.": "Bẹ́ẹ̀ni. Fi wọ́n kún Àwọn ẹ̀rọ mi nínú Ṣọ́ọ̀bù tàbí àkáǹtì rẹ, a ó sì sàmì sí gbogbo ẹ̀yà tó bá wọn mu fún ọ.",
+  "NEW IN": "TUNTUN",
+  "MEDALS": "ÀMÌ Ẹ̀YẸ",
+  "SAMSOOM": "SAMSOOM",
 };
 export default DICT;
