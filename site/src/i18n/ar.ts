@@ -5265,4 +5265,10 @@ export const R8: Record<string, string> = {
   "Shop flex & small parts": "تسوّق الفلكسات والقطع الصغيرة",
   "Sent. Our team has it and will check it.": "تم الإرسال. وصل لفريقنا وسيتحقق منه.",
   "Our team is told automatically in the Control Room.": "يصل تنبيه لفريقنا تلقائياً في غرفة التحكم.",
+  "Samsoom is getting the rate sheet…": "سمسوم يُحضر ورقة الأسعار…",
+  "Samsoom is checking today's rates…": "سمسوم يراجع أسعار اليوم…",
+  "Prices now in UAE dirham.": "الأسعار الآن بالدرهم الإماراتي.",
+  "Prices now in euro.": "الأسعار الآن باليورو.",
+  "Prices now in US dollar.": "الأسعار الآن بالدولار الأمريكي.",
+  "Every price on the site now shows in this currency.": "كل الأسعار في الموقع تظهر الآن بهذه العملة.",
 };

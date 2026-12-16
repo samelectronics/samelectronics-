@@ -192,3 +192,29 @@ html[dir='rtl'] body .sp-crumb > i { transform: rotate(-135deg) !important; }
 html body .pv-tools .pv-fav { position: relative !important; top: auto !important; right: auto !important; z-index: auto !important; }
 html body .pv-tools > button, html body .pv-tools > span > button, html body .pv-tools > .lm > button { position: relative !important; }
 html body .pv-tools .pv-fav:is(:hover, :active) { transform: none !important; }
+
+/* R20 item 16 · Samsoom's reading glasses (real frame + lenses) and the printed rate sheet he pulls from his back */
+.sm-specs { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.sm-specs i { position: absolute; top: -1px; width: 32px; height: 32px; box-sizing: border-box; border-radius: 12px 12px 14px 14px; border: 3px solid #26282B;
+  background: linear-gradient(135deg, rgba(255,255,255,.55) 0 18%, rgba(255,255,255,0) 19% 58%, rgba(255,255,255,.22) 59% 66%, rgba(255,255,255,0) 67%), radial-gradient(circle at 50% 60%, rgba(190,215,235,.10), rgba(120,150,175,.22));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 2px 3px rgba(38,40,43,.35); }
+.sm-specs i.l { left: 10px; } .sm-specs i.r { right: 10px; }
+.sm-specs i::after { content: ''; position: absolute; top: 9px; width: 9px; height: 3px; background: #26282B; border-radius: 2px; }
+.sm-specs i.l::after { left: -11px; } .sm-specs i.r::after { right: -11px; }
+.sm-specs b { position: absolute; top: 8px; left: 50%; width: 14px; height: 7px; margin-left: -7px; border: 3px solid #26282B; border-bottom: 0; border-radius: 9px 9px 0 0; box-sizing: border-box; }
+.sm-paper { position: absolute; left: -34px; top: -74px; width: 52px; height: 68px; transform-origin: 50% 100%; perspective: 160px; z-index: 1; pointer-events: none; }
+.sm-paper .pg { position: absolute; inset: 0; border-radius: 2px 7px 2px 2px; transform: rotateY(-26deg) rotateX(8deg) rotate(-6deg); transform-origin: 30% 80%;
+  background: linear-gradient(100deg, #FFFFFF 0%, #F6F4EE 55%, #E4E1D8 100%); box-shadow: 0 6px 10px -4px rgba(38,40,43,.5), inset -3px 0 6px -2px rgba(140,130,110,.35), inset 0 0 0 .5px rgba(38,40,43,.18);
+  clip-path: polygon(0 0, 80% 0, 100% 14%, 100% 100%, 0 100%); padding: 7px 6px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.sm-paper .pg.back { background: #D8D4C9; transform: rotateY(-26deg) rotateX(8deg) rotate(-2deg) translate(3px, 2px); box-shadow: none; clip-path: none; padding: 0; }
+.sm-paper .pg em { font: 800 6.5px/1 'JetBrains Mono', monospace; letter-spacing: .08em; color: #26282B; font-style: normal; border-bottom: 1.5px solid #F7C032; padding-bottom: 2px; }
+.sm-paper .pg i { display: block; height: 2px; border-radius: 1px; background: #8C9096; opacity: .7; }
+.sm-paper .pg i:nth-child(2n+1) { width: 70%; } .sm-paper .pg i:nth-child(3n) { width: 86%; }
+.sm-paper .pg b { position: absolute; right: 0; top: 0; width: 9px; height: 9px; background: linear-gradient(225deg, transparent 50%, #CFCBBF 50%); }
+@keyframes smPaperIn { 0% { transform: translate(10px, 26px) scale(.4) rotate(40deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes smPaperRead { 0% { transform: rotate(-4deg) translateY(0); } 100% { transform: rotate(3deg) translateY(-2px); } }
+/* currency pop: he turns to his side to read (a real 3D turn, not a flat flip) */
+.cur-veil .fx-sam.cur-side { display: inline-block; transform: perspective(380px) rotateY(-32deg) translateX(-6px); transform-style: preserve-3d; transition: transform .4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(6px 8px 8px rgba(38,40,43,.22)); }
+.cur-pop .cur-badge { display: grid; place-items: center; font: 800 12px/1 'Space Grotesk', sans-serif; color: #26282B; background: #F7C032; }
+.cur-pop.done .cur-badge { background: #2BB673; color: #FFFFFF; }
+.cur-pop .cur-rate { margin: 8px 0 0; font: 500 12px/1.3 'JetBrains Mono', monospace; color: #8C9096; }

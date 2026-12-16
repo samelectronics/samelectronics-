@@ -4368,5 +4368,11 @@ const DICT: Record<string, string> = {
   "Shop flex & small parts": "ഫ്ലെക്സ് & ചെറിയ പാർട്ടുകൾ വാങ്ങൂ",
   "Sent. Our team has it and will check it.": "അയച്ചു. ഞങ്ങളുടെ ടീമിന് ലഭിച്ചു, പരിശോധിക്കും.",
   "Our team is told automatically in the Control Room.": "കൺട്രോൾ റൂമിൽ ഞങ്ങളുടെ ടീമിന് സ്വയം അറിയിപ്പ് ലഭിക്കും.",
+  "Samsoom is getting the rate sheet…": "Samsoom റേറ്റ് ഷീറ്റ് എടുക്കുന്നു…",
+  "Samsoom is checking today's rates…": "Samsoom ഇന്നത്തെ നിരക്കുകൾ പരിശോധിക്കുന്നു…",
+  "Prices now in UAE dirham.": "വിലകൾ ഇപ്പോൾ UAE ദിർഹത്തിൽ.",
+  "Prices now in euro.": "വിലകൾ ഇപ്പോൾ യൂറോയിൽ.",
+  "Prices now in US dollar.": "വിലകൾ ഇപ്പോൾ US ഡോളറിൽ.",
+  "Every price on the site now shows in this currency.": "സൈറ്റിലെ എല്ലാ വിലകളും ഇപ്പോൾ ഈ കറൻസിയിൽ.",
 };
 export default DICT;

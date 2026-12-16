@@ -4368,5 +4368,11 @@ const DICT: Record<string, string> = {
   "Shop flex & small parts": "ፍሌክስና ትናንሽ ክፍሎች ይግዙ",
   "Sent. Our team has it and will check it.": "ተልኳል። ቡድናችን ደርሶታል፣ ይፈትሸዋል።",
   "Our team is told automatically in the Control Room.": "ቡድናችን በቁጥጥር ክፍሉ በራሱ ይነገረዋል።",
+  "Samsoom is getting the rate sheet…": "ሳምሱም የምንዛሬ ወረቀቱን እያወጣ ነው…",
+  "Samsoom is checking today's rates…": "ሳምሱም የዛሬውን ምንዛሬ እያጣራ ነው…",
+  "Prices now in UAE dirham.": "ዋጋዎች አሁን በUAE ድርሃም።",
+  "Prices now in euro.": "ዋጋዎች አሁን በዩሮ።",
+  "Prices now in US dollar.": "ዋጋዎች አሁን በአሜሪካ ዶላር።",
+  "Every price on the site now shows in this currency.": "በጣቢያው ያሉ ሁሉም ዋጋዎች አሁን በዚህ ምንዛሬ ይታያሉ።",
 };
 export default DICT;

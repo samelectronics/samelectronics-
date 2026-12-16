@@ -536,6 +536,14 @@ function render(v: Vals) {
                         ) : null}
                         {'\n                '}
                       </div>
+                      {v.glasses ? (
+                        /* R20 (owner: "real glasses"): reading glasses over his eyes, a graphite frame with real lenses (tint, a sharp reflection) and a bridge; they move with his eyes */
+                        <span className="sm-specs" aria-hidden="true">
+                          <i className="l" />
+                          <i className="r" />
+                          <b />
+                        </span>
+                      ) : null}
                       {'\n              '}
                     </div>
                     {'\n              '}
@@ -981,6 +989,19 @@ function SamsoomItem({ v }: { v: Vals }) {
         <path d="M3 10l14 7 14-7M17 17v15" fill="none" stroke="#26282B" strokeWidth="1.8" strokeLinejoin="round" />
         <path d="M10 6.5l14 7v5" fill="none" stroke="#F7C032" strokeWidth="3" />
       </svg>
+    );
+  if (v.isPaper)
+    // R20 (owner: "paperwork pulled from his back, reading it, not 2D"): a real printed rate sheet, slightly curled, lit
+    // from the top left, with a folded corner and a shadow; it tilts in perspective as he reads
+    return (
+      <span className="sm-paper" style={{ animation: v.itemAnim }} aria-hidden="true">
+        <span className="pg back" />
+        <span className="pg">
+          <em>RATES</em>
+          <i /><i /><i /><i /><i />
+          <b />
+        </span>
+      </span>
     );
   if (v.isGlobe)
     return (

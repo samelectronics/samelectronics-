@@ -4365,5 +4365,11 @@ const DICT: Record<string, string> = {
   "Shop flex & small parts": "Cumpără flexuri și piese mici",
   "Sent. Our team has it and will check it.": "Trimis. Echipa noastră l-a primit și va verifica.",
   "Our team is told automatically in the Control Room.": "Echipa noastră este anunțată automat în Camera de control.",
+  "Samsoom is getting the rate sheet…": "Samsoom scoate foaia cu cursuri…",
+  "Samsoom is checking today's rates…": "Samsoom verifică cursurile de azi…",
+  "Prices now in UAE dirham.": "Prețuri acum în dirhami EAU.",
+  "Prices now in euro.": "Prețuri acum în euro.",
+  "Prices now in US dollar.": "Prețuri acum în dolari SUA.",
+  "Every price on the site now shows in this currency.": "Toate prețurile de pe site apar acum în această monedă.",
 };
 export default DICT;

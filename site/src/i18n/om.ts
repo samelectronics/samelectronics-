@@ -4366,5 +4366,11 @@ const DICT: Record<string, string> = {
   "Shop flex & small parts": "Flex fi meeshaalee xixiqqoo bitadhu",
   "Sent. Our team has it and will check it.": "Ergameera. Gareen keenya argateera, ni mirkaneessa.",
   "Our team is told automatically in the Control Room.": "Gareen keenya ofumaan Kutaa To'annoo keessatti beeksifama.",
+  "Samsoom is getting the rate sheet…": "Samsoom waraqaa gatii jijjiirraa baasaa jira…",
+  "Samsoom is checking today's rates…": "Samsoom gatii jijjiirraa har'aa ilaalaa jira…",
+  "Prices now in UAE dirham.": "Gatiin amma dirhaamii UAE'n.",
+  "Prices now in euro.": "Gatiin amma euroodhaan.",
+  "Prices now in US dollar.": "Gatiin amma doolaara Ameerikaatiin.",
+  "Every price on the site now shows in this currency.": "Gatiin marsariitii irra jiru hundi amma maallaqa kanaan mul'ata.",
 };
 export default DICT;

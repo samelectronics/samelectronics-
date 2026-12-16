@@ -4366,5 +4366,11 @@ const DICT: Record<string, string> = {
   "Shop flex & small parts": "Sayi flex da ƙananan sassa",
   "Sent. Our team has it and will check it.": "An aika. Ƙungiyarmu ta samu kuma za ta duba.",
   "Our team is told automatically in the Control Room.": "Ana sanar da ƙungiyarmu kai tsaye a Ɗakin Sarrafawa.",
+  "Samsoom is getting the rate sheet…": "Samsoom yana fitar da takardar farashin canji…",
+  "Samsoom is checking today's rates…": "Samsoom yana duba farashin canjin yau…",
+  "Prices now in UAE dirham.": "Farashi yanzu a dirham na UAE.",
+  "Prices now in euro.": "Farashi yanzu a euro.",
+  "Prices now in US dollar.": "Farashi yanzu a dalar Amurka.",
+  "Every price on the site now shows in this currency.": "Duk farashin shafin yanzu yana nuna a wannan kuɗin.",
 };
 export default DICT;

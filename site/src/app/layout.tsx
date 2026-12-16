@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import PageSwitch from '@/components/site/PageSwitch';
 import { ReportHost } from '@/components/shop/ShareSheets';
+import CurrencyPop from '@/components/shop/CurrencyPop';
 import Guard from '@/components/site/Guard';
 import Script from 'next/script';
 import { DC_FONT_CSS, DC_SCRIPTS } from '@/dc/head';
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PageSwitch />
         {/* owner R20 #18: Report works on every page (it was only mounted inside the Shop) */}
         <ReportHost />
+        <CurrencyPop />
         <Guard />
       </body>
     </html>

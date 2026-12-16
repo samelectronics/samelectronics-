@@ -4344,5 +4344,11 @@ const DICT: Record<string, string> = {
   "Shop flex & small parts": "Mamili ng flex at maliliit na piyesa",
   "Sent. Our team has it and will check it.": "Naipadala. Natanggap ng aming team at susuriin nila.",
   "Our team is told automatically in the Control Room.": "Awtomatikong naaabisuhan ang aming team sa Control Room.",
+  "Samsoom is getting the rate sheet…": "Kinukuha ni Samsoom ang listahan ng palitan…",
+  "Samsoom is checking today's rates…": "Tinitingnan ni Samsoom ang palitan ngayon…",
+  "Prices now in UAE dirham.": "Nasa UAE dirham na ang mga presyo.",
+  "Prices now in euro.": "Nasa euro na ang mga presyo.",
+  "Prices now in US dollar.": "Nasa US dollar na ang mga presyo.",
+  "Every price on the site now shows in this currency.": "Lahat ng presyo sa site ay nasa perang ito na.",
 };
 export default DICT;

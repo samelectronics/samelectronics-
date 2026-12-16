@@ -4366,5 +4366,11 @@ const DICT: Record<string, string> = {
   "Shop flex & small parts": "Nunua flex na vipuri vidogo",
   "Sent. Our team has it and will check it.": "Imetumwa. Timu yetu imeipokea na itaikagua.",
   "Our team is told automatically in the Control Room.": "Timu yetu hujulishwa yenyewe kwenye Chumba cha Udhibiti.",
+  "Samsoom is getting the rate sheet…": "Samsoom anatoa karatasi ya viwango…",
+  "Samsoom is checking today's rates…": "Samsoom anaangalia viwango vya leo…",
+  "Prices now in UAE dirham.": "Bei sasa ziko kwa dirham ya UAE.",
+  "Prices now in euro.": "Bei sasa ziko kwa euro.",
+  "Prices now in US dollar.": "Bei sasa ziko kwa dola ya Marekani.",
+  "Every price on the site now shows in this currency.": "Kila bei kwenye tovuti sasa inaonyeshwa kwa sarafu hii.",
 };
 export default DICT;
