@@ -1,0 +1,57 @@
+/* Owner R20 overrides (docs/owner/HOME_SHOP_COMMENTS_R20.md), loaded last so it wins. */
+
+/* R20 #17: Original is a yellow tag with graphite text (was graphite with yellow text) */
+html body .tq.q-OR, html body .gt.q-OR, html body .pc-gr.g-OR, html body .hi-gr.g-OR { background: #F7C032 !important; background-image: none !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border-color: #F7C032 !important; --qc: #F7C032; --qd: #F7C032; --qt: #F7C032; --qb: #F7C032; --ql: #F7C032; --qi: #26282B; --c1: #F7C032 !important; --c2: #F7C032 !important; --ink: #26282B !important; }
+
+/* R20 #21: Shop "Good to know" (Questions & answers): no striped material, no rounded top; a clean graphite band that
+   starts on a straight line, like the other full-width sections */
+main:has(.shop-grid) #faq.fq-sec, body:has(.shop-grid) #faq.fq-sec { border-radius: 0 !important; background: #26282B !important; box-shadow: none !important; border-top: 1px solid rgba(255,255,255,.06); }
+
+/* R20 #1: the loader's exit. "All set" holds, then the screen opens: the logo and ring lift and grow a little while the
+   graphite thins out over ~0.9 s, with the hero already making its entrance underneath. */
+html body .se-bootv[data-leaving] { animation: r20BootOut .9s cubic-bezier(.4, 0, .2, 1) forwards !important; pointer-events: none; }
+html body .se-bootv[data-leaving] .se-boot-c { animation: r20BootLift .9s cubic-bezier(.4, 0, .2, 1) forwards; }
+html body .se-bootv[data-leaving] .se-boot-bg { animation: r20BootBg .6s ease-out forwards; }
+@keyframes r20BootOut { 0% { opacity: 1; } 35% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes r20BootLift { 0% { transform: none; opacity: 1; filter: none; } 100% { transform: translateY(-14px) scale(1.12); opacity: 0; filter: blur(4px); } }
+@keyframes r20BootBg { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body .se-bootv[data-leaving], html body .se-bootv[data-leaving] .se-boot-c { animation-duration: .2s !important; } }
+
+/* R20 #12: page-switch loading screen (components/site/PageSwitch.tsx). Before React: a graphite veil with the logo, so
+   the new page never shows half-built; then the screen with the ring, the page name and "All set". */
+html.se-pswitch body::before { content: ''; position: fixed; inset: 0; z-index: 199; background: #26282B; }
+html.se-pswitch body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 46px); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; z-index: 200; background: #26282B url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
+html body .ps-v { position: fixed; inset: 0; z-index: 201; display: grid; place-items: center; background: #26282B; overflow: hidden; }
+html body .ps-c { display: flex; flex-direction: column; align-items: center; gap: 0; position: relative; z-index: 1; }
+html body .ps-logo { position: relative; width: 160px; height: 160px; display: grid; place-items: center; margin-top: -32px; }
+html body .ps-logo svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+html body .ps-logo img { width: 120px; height: 120px; border-radius: 50%; position: relative; animation: bootLogo2 .5s ease-out both; }
+html body .ps-logo .se-boot-glow { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
+html body .ps-name { margin-top: 26px; font: 700 clamp(40px, 7vw, 76px)/1 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; letter-spacing: -.02em; color: #fff; text-align: center; max-width: 90vw; text-wrap: balance;
+  background: linear-gradient(100deg, #fff 0 40%, #F7C032 50%, #fff 60% 100%) 0 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: psName .55s cubic-bezier(.16, 1, .3, 1) both, psSheen 1.6s cubic-bezier(.45, 0, .2, 1) .35s both; }
+html body .ps-st { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; height: 22px; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif; color: rgba(255,255,255,.72); animation: bootLine .35s cubic-bezier(.2, .8, .2, 1) both; }
+html body .ps-st i { width: 6px; height: 6px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.8); animation: psDot 1s ease-in-out infinite; }
+html body .ps-st.ready { color: #fff; font-weight: 600; }
+@keyframes psName { from { opacity: 0; transform: translateY(18px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes psSheen { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@keyframes psDot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (max-width: 640px) { html body .ps-logo { transform: scale(.85); } }
+html body .ps-v[data-leaving], html body .ps-v[data-leaving] .se-boot-c { animation-duration: .75s !important; }
+/* the loading screens sit above every pop-up (the achievement token used to show on top) */
+html body .ps-v, html body .se-bootv { z-index: 2147482000 !important; }
+html.se-pswitch body::before { z-index: 2147481999; } html.se-pswitch body::after { z-index: 2147482000; }
+
+/* R20 #15: Sort in the site's look. One calm pill in the toolbar ("SORT  Best match ⌄", no pill inside the pill); a white
+   sheet with a hairline edge; rows are quiet, the hovered row gets a soft yellow tint (no glow, no lift), and the chosen
+   one is marked by a small yellow check and a yellow bar on its edge instead of heavy bold grey. */
+html body .shop-bar .sm-btn, html body .shop-bar .sm-btn:hover { box-shadow: none !important; background: transparent !important; border-radius: 0 !important; height: 32px; padding: 0 6px 0 2px !important; }
+html body .shop-bar .sm-btn b { font-weight: 600; color: #26282B; }
+html body .shop-bar .sm-btn svg { color: #C99A1E; transition: transform .2s; }
+html body .shop-bar .sm-wrap.open .sm-btn svg { transform: rotate(180deg); }
+html body .sm-sheet { min-width: 240px; padding: 6px !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 0 0 1px #E4E5E8, 0 18px 40px -18px rgba(38,40,43,.35) !important; }
+html body .sm-opt, html body .sm-opt:hover, html body .sm-opt.hi, html body .sm-opt.on { position: relative; padding: 10px 12px 10px 16px !important; border-radius: 9px !important; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif !important; color: #3D3E3F !important; background: transparent !important; box-shadow: none !important; filter: none !important; transform: none !important; translate: none !important; }
+html body .sm-opt.hi, html body .sm-opt:hover { background: #FFF8E3 !important; color: #26282B !important; }
+html body .sm-opt.on { color: #26282B !important; font-weight: 600 !important; }
+html body .sm-opt.on::before { content: ''; position: absolute; inset-inline-start: 5px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: #F7C032; }
+html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #C99A1E !important; stroke: #C99A1E !important; }

@@ -4350,5 +4350,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "എല്ലാ വിലകളും ഈ കറൻസിയിൽ",
   "Every price on the site": "സൈറ്റിലെ എല്ലാ വിലയും",
   "Just this listing": "ഈ ലിസ്റ്റിംഗ് മാത്രം",
+  "All set": "എല്ലാം തയ്യാർ",
+  "Phone model": "ഫോൺ മോഡൽ",
+  "Deals": "ഡീലുകൾ",
 };
 export default DICT;

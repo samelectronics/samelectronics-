@@ -4350,5 +4350,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "ሁሉም ዋጋዎች በዚህ ምንዛሪ",
   "Every price on the site": "በድረ-ገጹ ያለ እያንዳንዱ ዋጋ",
   "Just this listing": "ይህ ዝርዝር ብቻ",
+  "All set": "ሁሉም ዝግጁ ነው",
+  "Phone model": "የስልክ ሞዴል",
+  "Deals": "ቅናሾች",
 };
 export default DICT;

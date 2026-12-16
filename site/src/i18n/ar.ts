@@ -5247,4 +5247,7 @@ export const R8: Record<string, string> = {
   "All prices in this currency": "كل الأسعار بهذه العملة",
   "Every price on the site": "كل سعر في الموقع",
   "Just this listing": "هذا المنتج فقط",
+  "All set": "كل شيء جاهز",
+  "Phone model": "طراز الهاتف",
+  "Deals": "العروض",
 };

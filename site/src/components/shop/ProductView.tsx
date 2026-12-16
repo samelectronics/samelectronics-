@@ -87,10 +87,14 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   useEffect(() => {
     if (!isOpen) return;
     const h = document.documentElement, b = document.body, sb = Math.max(0, window.innerWidth - h.clientWidth);
-    const prev = [h.style.overflow, b.style.overflow, b.style.paddingRight];
-    h.style.overflow = 'hidden'; b.style.overflow = 'hidden'; if (sb) b.style.paddingRight = sb + 'px';
+    // owner R20 #19: hiding the overflow of BOTH html and body collapsed the page and threw it back to the top, so
+    // closing a listing left the visitor at the top of the shop. Only the root is locked now, the spot is remembered,
+    // and closing puts the visitor back exactly where they were.
+    const y = window.scrollY, prev = [h.style.overflow, b.style.paddingRight];
+    h.style.overflow = 'hidden'; if (sb) b.style.paddingRight = sb + 'px';
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
     const el = sheet.current?.closest('.pv-veil') as HTMLElement | null; if (el) el.style.right = '0px';
-    return () => { h.style.overflow = prev[0]; b.style.overflow = prev[1]; b.style.paddingRight = prev[2]; };
+    return () => { h.style.overflow = prev[0]; b.style.paddingRight = prev[1]; if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }); };
   }, [isOpen]);
   // S-7g (CC40): the side-scrolling rows ("You may also need", similar, recently viewed) follow a normal mouse wheel or
   // two-finger scroll too, and hand the scroll back to the page at either end.

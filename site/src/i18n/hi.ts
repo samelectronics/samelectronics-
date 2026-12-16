@@ -4667,5 +4667,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "सभी कीमतें इसी मुद्रा में",
   "Every price on the site": "साइट की हर कीमत",
   "Just this listing": "सिर्फ़ यह लिस्टिंग",
+  "All set": "सब तैयार है",
+  "Phone model": "फ़ोन मॉडल",
+  "Deals": "डील्स",
 };
 export default DICT;

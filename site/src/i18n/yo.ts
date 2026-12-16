@@ -4348,5 +4348,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "Gbogbo iye owó ní owó yìí",
   "Every price on the site": "Gbogbo iye lórí ojú òpó",
   "Just this listing": "Ọjà yìí nìkan",
+  "All set": "Gbogbo nkan ti ṣetan",
+  "Phone model": "Àwòṣe fóònù",
+  "Deals": "Àwọn ìpèsè",
 };
 export default DICT;

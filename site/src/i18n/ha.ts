@@ -4348,5 +4348,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "Duk farashi a wannan kuɗi",
   "Every price on the site": "Kowane farashi a shafin",
   "Just this listing": "Wannan kaya kawai",
+  "All set": "Komai ya shirya",
+  "Phone model": "Samfurin waya",
+  "Deals": "Rangwame",
 };
 export default DICT;

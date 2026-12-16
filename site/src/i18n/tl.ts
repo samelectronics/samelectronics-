@@ -4326,5 +4326,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "Lahat ng presyo sa currency na ito",
   "Every price on the site": "Bawat presyo sa site",
   "Just this listing": "Ito lang na listing",
+  "All set": "Handa na ang lahat",
+  "Phone model": "Modelo ng telepono",
+  "Deals": "Mga deal",
 };
 export default DICT;

@@ -1,15 +1,14 @@
 'use client';
-// Owner (R18 #2): "I never asked for this box at the bottom left; I asked that the scroll (the mouse wheel) on laptops
-// plays the show part by part, smoothly; a button eats up space". No button any more: on laptops and desktops one turn
-// of the wheel (or one touchpad swipe) glides the page to the next stop. A stop is the top of each Home section, plus
-// in-between stops inside a section taller than the screen, so nothing is skipped. The teardown and the Showcase keep
-// their own step engines while they are pinned; lists, pop-ups and anything with its own scroll keep the wheel; zoom
-// (ctrl + wheel), keyboard and the scrollbar are untouched. Phones and tablets scroll normally.
+// Owner R18 #2 asked for a part-by-part glide on laptops; owner R20 #4: the wheel and touchpad must scroll freely
+// (stop anywhere), so the glide now only answers the arrow-down key (and Page Down / Space; arrow-up goes back).
+// A stop is the top of each Home section, plus in-between stops inside a section taller than the screen. The
+// teardown and the Showcase keep their own step engines while they are pinned; fields, lists and pop-ups keep
+// their keys. Phones and tablets scroll normally.
 import { useEffect } from 'react';
 
 const IDS = ['top', 'teardown', 'families', 'showcase', 'board', 'quality', 'deals', 'wholesale', 'repair', 'network', 'circuit', 'story', 'team', 'samsoom', 'social', 'visit', 'reviews', 'finale'];
 const OWN = ['teardown', 'showcase']; // pinned stages with their own wheel steps
-const NAV = 76, DUR = 720, QUIET = 220;
+const NAV = 76, DUR = 720;
 type W = Window & { __seOwnScroll?: boolean; __seRigHold?: boolean; __seCalmUntil?: number };
 
 function innerScroller(t: EventTarget | null) {
@@ -49,7 +48,7 @@ export default function StepScroll() {
   useEffect(() => {
     const w = window as W;
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    let raf = 0, busyUntil = 0, lastW = 0, used = false;
+    let raf = 0, busyUntil = 0;
     const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
     const glide = (to: number) => {
       cancelAnimationFrame(raf);
@@ -62,28 +61,32 @@ export default function StepScroll() {
       };
       raf = requestAnimationFrame(step);
     };
-    const onWheel = (e: WheelEvent) => {
-      if (location.pathname !== '/' || innerWidth < 1024 || e.ctrlKey || e.defaultPrevented || !e.deltaY) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // a sideways swipe belongs to a row
+    // Owner (R20 #4): the wheel and touchpad scroll FREELY again (stop anywhere). Playing the page part by part is
+    // only for the laptop arrow-down key (and Page Down / Space); arrow-up / Page Up go back one stop.
+    const onKey = (e: KeyboardEvent) => {
+      if (location.pathname !== '/' || innerWidth < 1024 || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      const k = e.key, down = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey), up = k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey);
+      if (!down && !up) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || t.matches?.('input, textarea, select, button, [role="listbox"], [role="slider"]'))) return;
       if (innerScroller(e.target) || document.documentElement.classList.contains('se-boot')) return;
-      if ((w.__seCalmUntil || 0) > performance.now()) return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       if (inOwn()) return; // the teardown / Showcase stage is pinned: its own steps
       const now = performance.now();
-      if (now - lastW > QUIET) used = false; // a pause = a new gesture
-      lastW = now;
       e.preventDefault();
-      if (used || now < busyUntil) return; // the rest of this gesture (touchpad momentum) is swallowed
-      const dir = Math.sign(e.deltaY), y = scrollY, list = stops();
+      if (now < busyUntil) return;
+      const dir = down ? 1 : -1, y = scrollY, list = stops();
       const to = dir > 0 ? list.find((s) => s > y + 8) : [...list].reverse().find((s) => s < y - 8);
       if (to === undefined) return;
       if (w.__seRigHold && dir > 0) return;
-      used = true; glide(to);
+      glide(to);
     };
     const stop = () => { cancelAnimationFrame(raf); w.__seOwnScroll = false; busyUntil = 0; };
     // registered a moment after the sections, so their own wheel handlers (teardown, Showcase, rig) run first
-    const t = window.setTimeout(() => { window.addEventListener('wheel', onWheel, { passive: false }); }, 1200);
-    window.addEventListener('keydown', stop); window.addEventListener('mousedown', stop);
-    return () => { window.clearTimeout(t); window.removeEventListener('wheel', onWheel); window.removeEventListener('keydown', stop); window.removeEventListener('mousedown', stop); stop(); };
+    const onWheel = () => { if (raf && performance.now() < busyUntil) stop(); }; // a wheel turn takes over a glide
+    const t = window.setTimeout(() => { window.addEventListener('keydown', onKey); }, 1200);
+    window.addEventListener('wheel', onWheel, { passive: true }); window.addEventListener('mousedown', stop);
+    return () => { window.clearTimeout(t); window.removeEventListener('keydown', onKey); window.removeEventListener('wheel', onWheel); window.removeEventListener('mousedown', stop); stop(); };
   }, []);
   return null;
 }

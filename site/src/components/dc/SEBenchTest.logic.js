@@ -51,7 +51,7 @@ class Component extends DCLogic {
     // (ScrollSafe reads __seRigHold and ignores further downward scrolling until the show has caught up).
     if (this.sp == null || (target - this.sp > 0.6 && r.top > 0) || (this.sp - target > 0.6)) this.sp = target;
     else { const want = (target - this.sp) * (1 - Math.exp(-dt * 4)), cap = 0.2 * dt; this.sp += Math.max(-cap * 3, Math.min(cap, want)); }
-    { const pinned = r.top <= 1 && r.bottom > vh + 2; window.__seRigHold = pinned && target - this.sp > 0.12; }
+    window.__seRigHold = false; /* owner R20 #4: free scrolling, the rig never holds the page */
     this.p = this.ov != null ? this.ov : el >= 0 ? (el < 0.6 ? 0.1 * (el / 0.6) : el < 3.2 ? 0.1 + 0.75 * ((el - 0.6) / 2.6) : Math.min(1, 0.85 + 0.15 * ((el - 3.2) / 0.8))) : this.sp;
     const p = this.p, t = now / 1000; window.__seRigP = p;
     // Today on the rig: rolls up on arrival, then every pass adds one test, one pass and one sticker (the unit on the rig)

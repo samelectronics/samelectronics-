@@ -4348,5 +4348,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "Prezio guztiak moneta honetan",
   "Every price on the site": "Webguneko prezio guztiak",
   "Just this listing": "Iragarki hau bakarrik",
+  "All set": "Dena prest",
+  "Phone model": "Telefono-eredua",
+  "Deals": "Eskaintzak",
 };
 export default DICT;

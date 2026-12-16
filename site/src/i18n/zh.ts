@@ -4350,5 +4350,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "所有价格使用此货币",
   "Every price on the site": "网站上的每个价格",
   "Just this listing": "仅此商品",
+  "All set": "一切就绪",
+  "Phone model": "手机型号",
+  "Deals": "优惠",
 };
 export default DICT;

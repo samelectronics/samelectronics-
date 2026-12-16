@@ -4348,5 +4348,8 @@ const DICT: Record<string, string> = {
   "All prices in this currency": "Bei zote kwa sarafu hii",
   "Every price on the site": "Kila bei kwenye tovuti",
   "Just this listing": "Bidhaa hii tu",
+  "All set": "Kila kitu tayari",
+  "Phone model": "Modeli ya simu",
+  "Deals": "Ofa",
 };
 export default DICT;

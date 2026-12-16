@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import PageSwitch from '@/components/site/PageSwitch';
 import Guard from '@/components/site/Guard';
 import Script from 'next/script';
 import { DC_FONT_CSS, DC_SCRIPTS } from '@/dc/head';
@@ -51,6 +52,7 @@ import '@/styles/tags6.css'; // R17 approved tag colours (best-to-basic tiers), 
 import '@/styles/popups-r18.css'; // owner R18 pop-ups, last so it wins
 import '@/styles/home-r18e.css'; // owner R18 batch E section visuals
 import '@/styles/popups-r19.css'; // owner R19 pop-ups, last so it wins
+import '@/styles/popups-r20.css'; // owner R20, last so it wins
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),
@@ -100,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Script key={src} src={'/' + src} strategy={src === 'image-slot.js' ? 'lazyOnload' : src === 'se-td-reel.js' || src === 'se-ipad-ad.js' ? 'afterInteractive' : 'beforeInteractive'} /* R6 Part A: only Find My Part uses image-slot. Speed pass: the two ad engines (about 105 KB) load after hydration; their canvases already retry until the engine exists */ />
         ))}
         {children}
+        <PageSwitch />
         <Guard />
       </body>
     </html>
