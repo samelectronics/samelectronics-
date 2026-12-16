@@ -232,3 +232,9 @@ html body [data-prog='dot'] { opacity: 0; transition: opacity .3s ease; }
 @media (max-width: 640px) {
   html body #families .wo-grid { grid-template-rows: 456px 316px 308px 448px !important; }
 }
+/* Tablet: the four 300px-wide columns wrap the Display tags one per line; the 436px rows clipped them and pushed
+   "Shop displays" out of the card. Both grids get the taller rows (Malayalam is the longest card text). */
+@media (min-width: 641px) and (max-width: 1180px) {
+  html body #families .wo-grid { grid-template-rows: 536px 486px !important; }
+  html body #families .wo-chips { max-height: none !important; }
+}
