@@ -61,16 +61,16 @@ html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #C99A1E !important
    and the buttons inside the option. Replaces the R19 yellow tile + glyph mask. */
 html body .blg.web, html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, html body .se-qr-logo .blg.web,
 html body .cx2.lit.web .cx2-mark .blg.web {
-  background: url(/assets/webchat-icon-128.webp) center / cover no-repeat !important; border-radius: 23.5% !important;
-  box-shadow: 0 1px 2px rgba(26,27,29,.18) !important; }
+  background: url(/assets/webchat-icon-128.webp) center / contain no-repeat !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: drop-shadow(0 1px 1.5px rgba(26,27,29,.22)); }
 html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit.web .cx2-mark .blg.web { background-image: url(/assets/webchat-icon-256.webp) !important; }
 html body .blg.web::before, html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before,
 html body .cx2.lit.web .cx2-mark .blg.web::before { content: none !important; display: none !important; }
-html body .shs-b .web-ic { width: 22px; height: 22px; border-radius: 23.5%; flex: none; display: block; }
-html body .ck-sw-b .ic img.web-ic, html body .ck-a .ic img.web-ic { border-radius: 23.5% !important; object-fit: cover !important; filter: none !important; background: none !important; }
-/* the sheet's big mark: the icon IS the tile (no second yellow tile around it) */
-html body .cx2.lit.web .cx2-mark { background: url(/assets/webchat-icon-256.webp) center / cover no-repeat !important; border-radius: 26% !important;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 8px 16px -8px rgba(26,27,29,.5) !important; }
+html body .shs-b .web-ic { width: 22px; height: 22px; border-radius: 0; object-fit: contain; flex: none; display: block; }
+html body .ck-sw-b .ic img.web-ic, html body .ck-a .ic img.web-ic { border-radius: 0 !important; object-fit: contain !important; filter: none !important; background: none !important; }
+/* the sheet's big mark: owner R21: one chat bubble on its own, never an icon inside another tile */
+html body .cx2.lit.web .cx2-mark { background: url(/assets/webchat-icon-256.webp) center / contain no-repeat !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: drop-shadow(0 6px 8px rgba(26,27,29,.3)); }
 html body .cx2.lit.web .cx2-mark > * { display: none !important; }
 
 /* Team (owner R20 #8): the flipped badge shows its own back (the global button hover filter flattened the 3D flip, so
@@ -218,3 +218,57 @@ html body .pv-tools .pv-fav:is(:hover, :active) { transform: none !important; }
 .cur-pop .cur-badge { display: grid; place-items: center; font: 800 12px/1 'Space Grotesk', sans-serif; color: #26282B; background: #F7C032; }
 .cur-pop.done .cur-badge { background: #2BB673; color: #FFFFFF; }
 .cur-pop .cur-rate { margin: 8px 0 0; font: 500 12px/1.3 'JetBrains Mono', monospace; color: #8C9096; }
+
+/* R21 (owner: "keep the Report pop-up identical to the WhatsApp one"): Report uses the contact-sheet shell; only its own
+   mark (a graphite tile with a yellow flag), the reason chips and the disabled send state are added here */
+html body .cx2.lit.rpt .cx2-mark.rp-mark { background: linear-gradient(160deg, #3D3E3F, #1A1B1D) !important; color: #F7C032 !important; border-radius: 16px !important; display: grid !important; place-items: center !important; filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 16px -8px rgba(26,27,29,.55) !important; }
+html body .cx2.lit.rpt .cx2-mark.rp-mark > * { display: block !important; }
+html body .cx2.rpt .cx2-ht { display: flex; flex-direction: column; gap: 2px; }
+html body .cx2.rpt .rp-sub { font: 400 13px/1.35 Inter, sans-serif; color: #6B6F75; }
+html body .cx2.rpt .rp-about b { font: 700 17px/1.25 'Space Grotesk', sans-serif; color: #26282B; white-space: normal; }
+html body .cx2.rpt .rp-price { display: block; margin-top: 6px; font: 600 13px 'JetBrains Mono', monospace; color: #26282B; }
+html body .cx2.rpt .rp-why .shs-rs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+html body .cx2.rpt .rp-why .shs-rs button { padding: 7px 12px; border-radius: 999px; border: 1px solid #DDE0E3; background: #fff; font: 500 12.5px Inter, sans-serif; color: #26282B; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+html body .cx2.rpt .rp-why .shs-rs button.on { border-color: #F7C032; background: #FFF6D9; box-shadow: inset 0 0 0 1px #F7C032; font-weight: 600; }
+html body .cx2.rpt .rp-det textarea { width: 100%; box-sizing: border-box; margin-top: 8px; min-height: 76px; resize: vertical; border: 1px solid #DDE0E3; border-radius: 12px; padding: 10px 12px; font: 400 13.5px/1.4 Inter, sans-serif; color: #26282B; background: #fff; }
+html body .cx2.rpt .rp-det textarea:focus { outline: 0; border-color: #F7C032; box-shadow: 0 0 0 3px rgba(247,192,50,.25); }
+html body .cx2.rpt .rp-sys .cx2-pv b { font-weight: 700; }
+html body .cx2.rpt .rp-sys .rp-auto { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; font: 500 12px Inter, sans-serif; color: #4A4D52; }
+html body .cx2.rpt .rp-sys .rp-auto i { width: 7px; height: 7px; border-radius: 50%; background: #2BB673; box-shadow: 0 0 0 3px rgba(43,182,115,.18); }
+html body .cx2.rpt .cx2-acts .cx2-b.go:disabled { opacity: .45; cursor: not-allowed; filter: saturate(.6); }
+html body .cx2.rpt.web .cx2-acts .cx2-b.go { background: linear-gradient(105deg, #EDB018, #F7C032 50%, #FFD24F); border-color: #F7C032; color: #26282B; }
+html body .cx2.rpt.mail .cx2-acts .cx2-b.go { background: #26282B; border-color: #26282B; color: #fff; }
+
+/* R21 (owner: "when a mouse comes on a button or clicks it, make it lift and glow, a cool effect"): the R12 lift + glow,
+   stronger and with enough weight to reach every button (it was zero-specificity, so most buttons lost it). Hover: a
+   3px spring lift, a crisp yellow rim and a soft yellow glow under it. Press: it sinks back with a brighter glow flash.
+   Tabs, sliders and .no-fx (3D flips) stay as they are; the transition itself stays in system.css (:where), so every
+   component keeps its own animations. */
+@media (hover: hover) {
+  html :is(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt, a.cx2-b):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not([role="option"]):not([role="slider"]):not(.no-fx):is(:hover, :focus-visible) {
+    translate: 0 -3px; filter: brightness(1.05) drop-shadow(0 0 1px rgba(247,192,50,.9)) drop-shadow(0 8px 16px rgba(247,192,50,.42));
+  }
+}
+html :is(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt, a.cx2-b):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not([role="option"]):not([role="slider"]):not(.no-fx):active {
+  translate: 0 0; scale: .97; filter: brightness(1.08) drop-shadow(0 0 2px rgba(247,192,50,1)) drop-shadow(0 0 14px rgba(247,192,50,.7)); transition-duration: .08s;
+}
+/* the listing's tool row joins in now that its click bug (R20) is fixed */
+@media (hover: hover) { html body .pv-tools button:not(#a):not(#b):not(#c):is(:hover, :focus-visible) { translate: 0 -3px !important; filter: drop-shadow(0 0 1px rgba(247,192,50,.9)) drop-shadow(0 8px 16px rgba(247,192,50,.42)) !important; } }
+html body .pv-tools button:not(#a):not(#b):not(#c):active { translate: 0 0 !important; scale: .97; filter: drop-shadow(0 0 2px #F7C032) drop-shadow(0 0 14px rgba(247,192,50,.7)) !important; }
+@media (prefers-reduced-motion: reduce) { html :is(button, [role="button"]):is(:hover, :active) { translate: none !important; scale: none !important; } }
+/* Report on phones: one clean column in reading order (heading, the part, what is wrong, details, the message) */
+@media (max-width: 600px) {
+  html body .cx2.lit.rpt .cx2-main { display: flex !important; flex-direction: column !important; overflow-y: auto; gap: 10px !important; }
+  html body .cx2.lit.rpt .cx2-main > * { flex: none !important; height: auto !important; }
+  html body .cx2.lit.rpt .cx2-heading { min-height: 0 !important; }
+  html body .cx2.lit.rpt .rp-sub { font-size: 12.5px; }
+  html body .cx2.lit.rpt .rp-sys .cx2-pv { max-height: 96px; overflow: auto; }
+  html body .cx2.lit.rpt .rp-det textarea { min-height: 64px; }
+  html body .cx2.lit.rpt .rp-why .shs-rs button { padding: 6px 10px; font-size: 12px; }
+}
+html body .cx2.lit.rpt .cx2-note.rp-why { max-height: none !important; height: auto !important; overflow: visible !important; padding-bottom: 14px !important; flex: none !important; }
+html body .cx2.lit.rpt .cx2-main { grid-auto-rows: auto !important; }
+html body .cx2.lit.rpt .cx2-note.rp-why { min-height: max-content !important; }
+/* the old tile's top gloss strip has no tile to sit on any more */
+html body .cx2.lit.web .cx2-mark::after, html body .blg.web::after { content: none !important; display: none !important; }

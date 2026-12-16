@@ -4350,5 +4350,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "Nasa euro na ang mga presyo.",
   "Prices now in US dollar.": "Nasa US dollar na ang mga presyo.",
   "Every price on the site now shows in this currency.": "Lahat ng presyo sa site ay nasa perang ito na.",
+  "Send by e-mail": "Ipadala sa e-mail",
+  "Choose what is wrong first": "Piliin muna kung ano ang mali",
 };
 export default DICT;

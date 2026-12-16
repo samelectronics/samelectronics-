@@ -4372,5 +4372,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "Bei sasa ziko kwa euro.",
   "Prices now in US dollar.": "Bei sasa ziko kwa dola ya Marekani.",
   "Every price on the site now shows in this currency.": "Kila bei kwenye tovuti sasa inaonyeshwa kwa sarafu hii.",
+  "Send by e-mail": "Tuma kwa barua pepe",
+  "Choose what is wrong first": "Chagua kwanza kilicho na kasoro",
 };
 export default DICT;

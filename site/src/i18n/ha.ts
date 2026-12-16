@@ -4372,5 +4372,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "Farashi yanzu a euro.",
   "Prices now in US dollar.": "Farashi yanzu a dalar Amurka.",
   "Every price on the site now shows in this currency.": "Duk farashin shafin yanzu yana nuna a wannan kuɗin.",
+  "Send by e-mail": "Aika ta imel",
+  "Choose what is wrong first": "Fara zaɓar abin da ba daidai ba",
 };
 export default DICT;

@@ -1427,7 +1427,7 @@ html[dir="rtl"] .se-et2 i { transform-origin: right center; background: linear-g
    button-like link gets the same spring lift + soft yellow glow + press. A drop-shadow is used for the glow so each
    button keeps its own borders and shadows. Tabs, sliders and anything marked .no-fx are left alone. */
 :where(button, [role="button"], a[class*="btn"], a[class*="cta"], a[class*="-b "], a.sp-btn, a.wf-btn, a.dt):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not(.no-fx) {
-  transition: translate .28s cubic-bezier(.2,.8,.2,1), filter .25s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+  transition: translate .3s cubic-bezier(.2,.9,.25,1.2), scale .2s cubic-bezier(.2,.9,.25,1.2), filter .25s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 @media (hover: hover) {
   :where(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not(.no-fx):hover {

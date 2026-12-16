@@ -4374,5 +4374,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "ዋጋዎች አሁን በዩሮ።",
   "Prices now in US dollar.": "ዋጋዎች አሁን በአሜሪካ ዶላር።",
   "Every price on the site now shows in this currency.": "በጣቢያው ያሉ ሁሉም ዋጋዎች አሁን በዚህ ምንዛሬ ይታያሉ።",
+  "Send by e-mail": "በኢሜይል ላክ",
+  "Choose what is wrong first": "መጀመሪያ ችግሩን ይምረጡ",
 };
 export default DICT;

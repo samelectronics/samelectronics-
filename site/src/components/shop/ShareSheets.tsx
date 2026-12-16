@@ -141,44 +141,59 @@ const REASONS = ['Wrong price', 'Wrong photo', 'Wrong model or fit', 'Out of sto
 export const reportThis = (d: ReportDetail) => window.dispatchEvent(new CustomEvent('se:report', { detail: d }));
 
 export function ReportHost() {
-  const [d, setD] = useState<ReportDetail | null>(null), [why, setWhy] = useState<string[]>([]), [own, setOwn] = useState('');
-  useEffect(() => { const on = (e: Event) => { setWhy([]); setOwn(''); setD((e as CustomEvent).detail as ReportDetail); }; window.addEventListener('se:report', on); return () => window.removeEventListener('se:report', on); }, []);
+  const [d, setD] = useState<ReportDetail | null>(null), [why, setWhy] = useState<string[]>([]), [own, setOwn] = useState(''), [ch, setCh] = useState<RpCh>('web'), [cp, setCp] = useState(false);
+  useEffect(() => { const on = (e: Event) => { setWhy([]); setOwn(''); setCh('web'); setCp(false); setD((e as CustomEvent).detail as ReportDetail); }; window.addEventListener('se:report', on); return () => window.removeEventListener('se:report', on); }, []);
+  useEffect(() => { if (!d) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setD(null); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [d]);
   if (!d) return null;
   const link = d.link || (typeof location !== 'undefined' ? location.href : '');
   // the message goes to our team, so its labels are always English (the customer's own words stay as typed)
   const text = '*Report a problem*\n*About:* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*Price shown:* ' + d.price : '') + '\n*Reason:* ' + (why.length ? why.join(', ') : '-') + (own.trim() ? '\n*Details:* ' + own.trim() : '') + '\n' + link;
-  const close = () => setD(null);
+  const close = () => setD(null), ready = why.length > 0 || !!own.trim();
   // owner R20 #18: every report also lands in the Control Room inbox by itself (topic "Report"), whichever way it is sent;
   // "Website chat" needs nothing more, the other channels then open with the same text
-  const go = (mode: string) => { import('@/lib/backend').then((m) => m.backend.send({ name: 'Visitor', topic: 'Report', text, from: 'visitor' })).catch(() => {});
-    if (mode === 'web') toast(T('Sent. Our team has it and will check it.')); else window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
-  const now = new Date(), hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-  return (
-    <Sheet title={T('Report a problem')} sub={T('Tell us what looks wrong and we will check it.')} onClose={close}>
-      <div className="shs-col">
-      <div className="shs-card"><span><b>{d.title}</b>{d.price ? <small>{d.price}</small> : null}</span></div>
-      <label className="shs-l">{T('What is wrong?')}</label>
-      <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>
-      <label className="shs-l" htmlFor="shs-rep">{T('Add the details (optional)')}</label>
-      <textarea id="shs-rep" className="shs-in" rows={3} maxLength={400} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This part fits the A54 5G, not the 4G')} />
+  const go = () => { if (!ready) return; import('@/lib/backend').then((m) => m.backend.send({ name: 'Visitor', topic: 'Report', text, from: 'visitor' })).catch(() => {});
+    if (ch === 'web') toast(T('Sent. Our team has it and will check it.')); else window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: ch, text } })); close(); };
+  const copy = () => { try { navigator.clipboard.writeText(text.replace(/\*/g, '')); } catch { /* */ } setCp(true); window.setTimeout(() => setCp(false), 1600); };
+  const lines = text.replace(/\*/g, '').split('\n');
+  // owner R21: "keep it identical to the WhatsApp pop-up": the same shell as the contact sheets: channel tabs on top,
+  // a big mark + title, two rows of cards, and the footer with Copy message + the big send button in the channel's colour
+  return createPortal(
+    <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <div className={'cx2 lit rpt ' + ch} role="dialog" aria-modal="true" aria-label={T('Report a problem')}>
+        <div className="cx2-top">
+          <span className="ct-switch" role="tablist">{RP_CH.map(([m, l]) => <button key={m} type="button" role="tab" aria-selected={m === ch} className={'ct-swb ' + m + (m === ch ? ' on' : '')} onClick={() => setCh(m)}><BrandLogo k={m} />{T(l)}</button>)}</span>
+          <button type="button" className="cx2-x no-fx" aria-label={T('Close')} onClick={close}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div className="cx2-main">
+          <div className="cx2-heading">
+            <span className="cx2-mark rp-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" fill="currentColor" /></svg></span>
+            <span className="cx2-ht"><h2 className="cx2-h">{T('Report a problem')}</h2><small className="rp-sub">{T('Tell us what looks wrong and we will check it.')}</small></span>
+          </div>
+          <div className="cx2-destination">
+            <div className="cx2-val rp-about"><small>{T('About')}</small><b>{d.title}</b>{d.price ? <span className="rp-price" dir="ltr">{d.price}</span> : null}</div>
+          </div>
+          <div className="cx2-note rp-why"><small>{T('What is wrong?')}</small>
+            <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>
+          </div>
+          <label className="cx2-note rp-det"><small>{T('Add the details (optional)')}</small><textarea rows={3} maxLength={400} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This part fits the A54 5G, not the 4G')} /></label>
+          <div className="cx2-sys rp-sys">
+            <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Added automatically')}</small>
+            <div className="cx2-pv">{lines.map((ln, i) => <span key={i} className="ct-pl">{i === 0 ? <b>{ln}</b> : ln}</span>)}</div>
+            <p className="rp-auto"><i aria-hidden="true" />{T('Our team is told automatically in the Control Room.')}</p>
+          </div>
+        </div>
+        <div className="cx2-acts">
+          <button type="button" className="cx2-b" onClick={copy}>{cp ? T('Copied') + ' ✓' : T('Copy message')}</button>
+          <button type="button" className={'cx2-b go ' + ch} disabled={!ready} title={ready ? undefined : T('Choose what is wrong first')} onClick={go}><BrandLogo k={ch} />{T(ch === 'web' ? 'Send report' : ch === 'wa' ? 'Send on WhatsApp' : ch === 'wc' ? 'Send on WeChat' : 'Send by e-mail')}</button>
+        </div>
       </div>
-      <div className="shs-col">
-      <label className="shs-l">{T('The message')}</label>
-      {/* a chat-style preview: your message as a bubble on the chat wallpaper, as it will arrive */}
-      <div className="shs-msg rp-chat"><div className="rp-bub"><p style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p><small dir="ltr">{hhmm} <i aria-hidden="true">✓✓</i></small></div></div>
-      <p className="rp-auto"><i aria-hidden="true" />{T('Our team is told automatically in the Control Room.')}</p>
-      <label className="shs-l">{T('Send it with')}</label>
-      <div className="shs-acts rp-chan">
-        {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
-          <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} disabled={!why.length && !own.trim()} onClick={() => go(m)}>
-            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <img className="web-ic" src="/assets/webchat-icon-128.webp" alt="" aria-hidden="true" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
-          </button>
-        ))}
-      </div>
-      </div>
-    </Sheet>
+    </div>,
+    document.body,
   );
 }
+type RpCh = 'web' | 'wa' | 'wc' | 'mail';
+const RP_CH: [RpCh, string][] = [['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']];
+import BrandLogo from '@/components/site/BrandLogo';
 
 /* A part we do not list yet (every sub-part of the owner's families is findable; those without stock are "On request"):
    the customer asks for it in a few words and sends it through the same channels as Report. */

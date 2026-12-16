@@ -4372,5 +4372,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "Iye owó ti wà ní euro báyìí.",
   "Prices now in US dollar.": "Iye owó ti wà ní dọ́là US báyìí.",
   "Every price on the site now shows in this currency.": "Gbogbo iye owó lórí ojú-òpó ti ń hàn ní owó yìí báyìí.",
+  "Send by e-mail": "Fi ránṣẹ́ nípa ímeèlì",
+  "Choose what is wrong first": "Kọ́kọ́ yan ohun tí kò tọ́",
 };
 export default DICT;

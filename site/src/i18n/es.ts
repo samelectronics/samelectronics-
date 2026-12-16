@@ -4703,5 +4703,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "Precios ahora en euros.",
   "Prices now in US dollar.": "Precios ahora en dólares de EE. UU.",
   "Every price on the site now shows in this currency.": "Todos los precios de la web se muestran ahora en esta moneda.",
+  "Send by e-mail": "Enviar por e-mail",
+  "Choose what is wrong first": "Elige primero qué está mal",
 };
 export default DICT;

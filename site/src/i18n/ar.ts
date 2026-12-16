@@ -5271,4 +5271,6 @@ export const R8: Record<string, string> = {
   "Prices now in euro.": "الأسعار الآن باليورو.",
   "Prices now in US dollar.": "الأسعار الآن بالدولار الأمريكي.",
   "Every price on the site now shows in this currency.": "كل الأسعار في الموقع تظهر الآن بهذه العملة.",
+  "Send by e-mail": "إرسال بالبريد الإلكتروني",
+  "Choose what is wrong first": "اختر المشكلة أولاً",
 };

@@ -4372,5 +4372,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "Prezioak orain eurotan.",
   "Prices now in US dollar.": "Prezioak orain AEBko dolarretan.",
   "Every price on the site now shows in this currency.": "Webguneko prezio guztiak moneta honetan ageri dira orain.",
+  "Send by e-mail": "Bidali e-postaz",
+  "Choose what is wrong first": "Aukeratu lehenik zer dagoen gaizki",
 };
 export default DICT;

@@ -4372,5 +4372,7 @@ const DICT: Record<string, string> = {
   "Prices now in euro.": "Gatiin amma euroodhaan.",
   "Prices now in US dollar.": "Gatiin amma doolaara Ameerikaatiin.",
   "Every price on the site now shows in this currency.": "Gatiin marsariitii irra jiru hundi amma maallaqa kanaan mul'ata.",
+  "Send by e-mail": "Imeeliin ergi",
+  "Choose what is wrong first": "Dura maal dogoggora akka ta'e filadhu",
 };
 export default DICT;
