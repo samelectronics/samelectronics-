@@ -87,7 +87,7 @@ class Component extends DCLogic {
       set('cf' + i, { transform: 'translateY(' + y.toFixed(2) + 'px)', opacity: op }); set('pr' + i, { opacity: (he * 0.9).toFixed(3) }); { const rt = document.documentElement.dir === 'rtl'; set('ar' + i, { transform: 'translateX(' + (4 * he * (rt ? -1 : 1)).toFixed(1) + 'px)' + (rt ? ' scaleX(-1)' : '') }); }
       const l0 = 0.8 + i * 0.1, d = cl((tA - l0) / 0.45), fall = d * d, s2 = cl((tA - l0 - 0.45) / 0.25), dy = -30 * (1 - fall); /* R6 §06 A: no bounce */
       set('ps' + i, { opacity: cl((tA - l0 - 0.45) / 0.08).toFixed(3) });
-      const nk = eo((tA - 1.4 - i * 0.08) / 0.8), nE = this.q('n' + i), st = (D.fam && D.fam[i] && D.fam[i].raw) || 0; if (nE) { const tx = Math.round(st * nk).toLocaleString('en-US'); if (nE.textContent !== tx) nE.textContent = tx; }
+      const nk = eo((tA - 1.4 - i * 0.08) / 0.8), nE = this.q('n' + i), st = (D.fam && D.fam[i] && D.fam[i].raw) || 0; if (nE) { const tx = Math.round(st * (0.82 + 0.18 * nk)).toLocaleString('en-US'); /* R19: never shows "0 in stock" while it counts: it rolls up the last stretch only */ if (nE.textContent !== tx) nE.textContent = tx; }
       const ch = this.q('ch' + i); if (ch) Array.from(ch.children).forEach((c, j) => { const p = cl((tA - 1.6 - i * 0.06 - j * 0.09) / 0.25), b = p >= 1 ? 1 : 0.6 + 0.4 * (1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2)); c.style.opacity = cl(p * 3).toFixed(3); c.style.transform = 'scale(' + b.toFixed(3) + ')'; });
       continue; /* Urgent 3: parts do not rotate; the cards show the static pose */
       const slot = this.q('slot' + i); if (!slot || !this.api || d <= 0) continue; const r = slot.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue;

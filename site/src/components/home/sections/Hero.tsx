@@ -136,7 +136,7 @@ export default function Hero({ v }: { v: Vals }) {
           >
             {'\n        '}
             <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.50)" strokeWidth="2">
-              <path d="M36 78 V112 L22 126 V560 L36 574" pathLength="1" className="hero-board-trace"></path>
+              <path d="M36 78 V112 L22 126 V560 L36 574" pathLength="1" className="hero-board-trace no-draw"></path>
               <path d="M760 600 H790 L810 580 H850" pathLength="1" className="hero-board-trace"></path>
             </g>
             {'\n        '}
@@ -157,7 +157,7 @@ export default function Hero({ v }: { v: Vals }) {
               <path d="M260 860 V836 L280 816" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               <path d="M540 860 V840 L560 820 H600" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
-              <path d="M0 250 H18 L30 262 V440" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
+              <path d="M0 250 H18 L30 262 V440" pathLength="1" className="hero-board-trace no-draw" strokeWidth="1.5"></path>
               <path d="M0 470 H12 V690 L30 708 V740" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
               <path d="M820 60 H880 L910 30" pathLength="1" className="hero-board-trace" strokeWidth="4" stroke="rgba(247,192,50,.15)"></path>

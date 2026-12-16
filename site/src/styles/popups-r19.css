@@ -221,3 +221,14 @@ html body .cx2.lit.web .cx2-mark .blg.web::before { width: 100% !important; heig
 html body .sm-mouthT:not(.side-L):not(.side-R) .sm-tongueG { transform-origin: 15px 7.6px; animation: smTongueTilt 1.3s ease-in-out infinite !important; }
 @keyframes smTongueTilt { 0%, 100% { transform: translateX(1.2px) rotate(-20deg) scaleY(.96); } 50% { transform: translateX(1.6px) rotate(-27deg) scaleY(1.06); } }
 @media (prefers-reduced-motion: reduce) { html body .sm-mouthT .sm-tongueG { animation: none !important; transform: translateX(1.2px) rotate(-22deg); } }
+/* Home entry (owner R19): the header's progress LED is hidden at the top and fades in with the first scroll; the two traces on the
+   hero's left edge no longer "drop" down from the header — they fade in with the board instead */
+html body [data-prog='dot'] { opacity: 0; transition: opacity .3s ease; }
+#top .hero-board-trace.no-draw { animation: heroNoDraw .6s .2s ease-out both !important; stroke-dasharray: none !important; }
+@keyframes heroNoDraw { from { opacity: 0; } to { opacity: 1; } }
+
+/* R19 phone sweep: the Display card holds four grades, Service Pack and three maker tags; its 300px row let them
+   spill into the Housing card. The photo grid and the text grid share these rows, so both get the same fixed sizes. */
+@media (max-width: 640px) {
+  html body #families .wo-grid { grid-template-rows: 456px 316px 308px 448px !important; }
+}

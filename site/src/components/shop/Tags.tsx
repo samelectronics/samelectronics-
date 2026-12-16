@@ -16,7 +16,7 @@ export const makerKey = (m: string) => M2K[m] || MN2K[m.toLowerCase()] || 'ot';
 
 // owner (18 Nov night): "the tags look AI and cheap". v5: quiet, clean labels. A quality is a soft-tinted rounded label
 // in its own clean colour; a manufacturer is a plain grey outlined label (no colours, no dots, no bars).
-export function GradeTag({ g, name, size }: { g: string; name: string; size?: 'sm' | 'lg' }) {
+export function GradeTag({ g, name, size }: { g: string; name: React.ReactNode; size?: 'sm' | 'lg' }) {
   return <span className={'tq q-' + gradeKey(g) + (size ? ' ' + size : '')}>{name}</span>;
 }
 export function MakerTag({ m, name, size }: { m: string; name: string; size?: 'sm' | 'lg' }) {

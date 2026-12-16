@@ -334,7 +334,7 @@ function render(v: Vals) {
                               <span className="td-q" style={cssToObj(`animation:${s(v.c?.a3)}`)}>
                                 {(Array.isArray(v.c?.grades) ? v.c?.grades : []).map((g: string) => (
                                   <span key={g} className="td-qc td-qt">
-                                    <GradeTag g={g} name={String(t(g))} size="sm" />
+                                    <GradeTag g={g} name={t(g)} size="sm" />
                                     <InfoTip name={g} kind="quality" />
                                   </span>
                                 ))}
@@ -1058,7 +1058,7 @@ function render(v: Vals) {
                         const v2 = { ...v, g: __it, $index: __i };
                         return ((v: Vals) => (
                           <React.Fragment key={__i}>
-                            <GradeTag g={String(v.g)} name={String(t(v.g))} size="sm" />
+                            <GradeTag g={String(v.g)} name={t(v.g)} size="sm" />
                           </React.Fragment>
                         ))(v2);
                       })}
