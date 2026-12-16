@@ -4361,5 +4361,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "Sagaleessaa fi sensarii ni jiru",
   "Full housings in stock": "Qaama guutuu kuusaa keessa jira",
   "Star a part, get stock alerts": "Meeshaa urjii godhi, beeksisa argadhu",
+  "Shop display": "Agarsiistota bitadhu",
+  "Shop power & charging": "Humnaa fi chaarjii bitadhu",
+  "Shop flex & small parts": "Flex fi meeshaalee xixiqqoo bitadhu",
+  "Sent. Our team has it and will check it.": "Ergameera. Gareen keenya argateera, ni mirkaneessa.",
+  "Our team is told automatically in the Control Room.": "Gareen keenya ofumaan Kutaa To'annoo keessatti beeksifama.",
 };
 export default DICT;

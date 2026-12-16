@@ -4361,5 +4361,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "Auch Lautsprecher und Sensoren",
   "Full housings in stock": "Komplette Gehäuse auf Lager",
   "Star a part, get stock alerts": "Teil merken, Bestandsalarm erhalten",
+  "Shop display": "Displays ansehen",
+  "Shop power & charging": "Akku & Laden ansehen",
+  "Shop flex & small parts": "Flex & Kleinteile ansehen",
+  "Sent. Our team has it and will check it.": "Gesendet. Unser Team hat es und prüft es.",
+  "Our team is told automatically in the Control Room.": "Unser Team wird im Kontrollraum automatisch benachrichtigt.",
 };
 export default DICT;

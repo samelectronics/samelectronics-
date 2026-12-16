@@ -148,7 +148,11 @@ export function ReportHost() {
   // the message goes to our team, so its labels are always English (the customer's own words stay as typed)
   const text = '*Report a problem*\n*About:* ' + d.title + (d.id ? ' (' + d.id + ')' : '') + (d.price ? '\n*Price shown:* ' + d.price : '') + '\n*Reason:* ' + (why.length ? why.join(', ') : '-') + (own.trim() ? '\n*Details:* ' + own.trim() : '') + '\n' + link;
   const close = () => setD(null);
-  const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
+  // owner R20 #18: every report also lands in the Control Room inbox by itself (topic "Report"), whichever way it is sent;
+  // "Website chat" needs nothing more, the other channels then open with the same text
+  const go = (mode: string) => { import('@/lib/backend').then((m) => m.backend.send({ name: 'Visitor', topic: 'Report', text, from: 'visitor' })).catch(() => {});
+    if (mode === 'web') toast(T('Sent. Our team has it and will check it.')); else window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
+  const now = new Date(), hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   return (
     <Sheet title={T('Report a problem')} sub={T('Tell us what looks wrong and we will check it.')} onClose={close}>
       <div className="shs-col">
@@ -160,7 +164,9 @@ export function ReportHost() {
       </div>
       <div className="shs-col">
       <label className="shs-l">{T('The message')}</label>
-      <div className="shs-msg"><p className="sys" style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p></div>
+      {/* a chat-style preview: your message as a bubble on the chat wallpaper, as it will arrive */}
+      <div className="shs-msg rp-chat"><div className="rp-bub"><p style={{ whiteSpace: 'pre-line' }}>{text.replace(/\*/g, '')}</p><small dir="ltr">{hhmm} <i aria-hidden="true">✓✓</i></small></div></div>
+      <p className="rp-auto"><i aria-hidden="true" />{T('Our team is told automatically in the Control Room.')}</p>
       <label className="shs-l">{T('Send it with')}</label>
       <div className="shs-acts rp-chan">
         {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (

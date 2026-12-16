@@ -20,7 +20,6 @@ import Customize, { type View } from './Customize';
 import SortMenu from './SortMenu';
 import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 import DeviceArt from './DeviceArt';
-import { ReportHost } from './ShareSheets';
 import { SUB_FAMILIES, partName, partStock, requestPart, matchSubParts, partArt } from '@/lib/subparts';
 import Banners from './Banners';
 import InlineAd from './InlineAd';
@@ -44,8 +43,8 @@ const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?:
   { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam', sub: 'cameras' },
   { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req', sub: 'audio' },
   { id: 'small', name: 'Flex & small parts', cats: ['SML'], img: 'part-sml', sub: 'flex' },
-  { id: 'acc', name: 'Accessories', cats: [], soon: 'req', sub: 'accessories' },
-  { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'bench-phone', soon: 'soon' },
+  { id: 'acc', name: 'Accessories', cats: [], img: 'part-glass', soon: 'req', sub: 'accessories' },
+  { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'part-tools', soon: 'soon' },
 ];
 const CAT_IMG: Record<string, string> = { SCR: 'samsung-sp', BAT: 'part-bat', FLX: 'part-flx', BCV: 'part-bcv', FRM: 'part-frm', CAM: 'part-cam', SML: 'part-sml', TLS: 'part-board' };
 const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
@@ -232,8 +231,10 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             {st.devices.length ? (() => { const ids = st.devices.map((d) => d.model_id), on = ids.every((m) => f.models.includes(m)) && f.models.length === ids.length; return (
               <button type="button" role="switch" aria-checked={on} className={'fit-sw' + (on ? ' on' : '')} onClick={() => set({ models: on ? [] : ids })}><i aria-hidden="true" />{T(st.devices.length > 1 ? 'Only parts that fit my devices' : 'Only parts that fit my device')}</button>
             ); })() : null}
+            <span className="sd-list">
             {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}>{hasModelPhoto(d.model_id) ? <span className="sd-ph"><ModelPhoto id={d.model_id} h={34} /></span> : <span className="sd-ph sd-art"><DeviceArt kind={k} brand={D.models.find((m) => m.id === d.model_id)?.brand_id} h={34} /></span>}<span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
             <DevicePicker have={st.devices.map((d) => d.model_id)} onPick={(m) => store.device({ model_id: m.id, name: m.name })} />
+            </span>
           </div>
         </div>
       </section>
@@ -252,7 +253,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             return (
             <button key={fm.id} type="button" className={'shop-cat' + (on || famOpen === fm.id ? ' on' : '') + (off ? ' soon' : '')} disabled={off}
               onClick={() => { setFam(famOpen === fm.id && (on || !fm.cats.length) ? null : fm.id); if (fm.cats.length) set({ cats: on ? f.cats.filter((c) => !fm.cats.includes(c)) : [...f.cats.filter((c) => !fm.cats.includes(c)), ...fm.cats] }); }}>
-              {fm.img ? <img src={'/assets/pose/' + fm.img + '-240.webp'} alt="" loading="lazy" /> : <span className="shop-cat-ic" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M24 5l15 5v11c0 10-6.5 17-15 21C15.5 38 9 31 9 21V10z" /><path d="M17 24l5 5 9-11" /></svg></span>}
+              {fm.img ? <img src={'/assets/pose/' + fm.img + '-480.webp'} alt="" loading="lazy" decoding="async" /> : <span className="shop-cat-ic" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M24 5l15 5v11c0 10-6.5 17-15 21C15.5 38 9 31 9 21V10z" /><path d="M17 24l5 5 9-11" /></svg></span>}
               <b>{T(fm.name)}</b><small>{fm.soon === 'soon' ? T('Coming soon') : fm.soon === 'req' ? T('On request') : n + ' ' + T('parts')}</small>
             </button>
           ); })}
@@ -396,7 +397,6 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
 
       <Customize open={cz} f={f} view={view} onClose={() => setCz(false)} onApply={(nf, nv) => { setF(nf); setView(nv); setCz(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <ProductView id={pid} me={me} onClose={close} onOpen={open} />
-      <ReportHost />
     </div>
   );
 }

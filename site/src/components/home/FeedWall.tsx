@@ -50,6 +50,7 @@ function Device({ net, k, hearts, a }: { net: (typeof NET)[number]; k: number; h
       <span className="fx-floor" />
       <div className="fx-tilt">
         <span className="fx-back" />
+        {/* owner R20 #10: a real 3D phone, the whole rounded body is extruded (metal slices) instead of a paper-thin plate */}<span className="fx-ext">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ ['--i' as string]: i } as React.CSSProperties} />)}</span>
         <span className="fx-side"><i className="v1" /><i className="v2" /></span>
         <div className="fx-body">
           <span className="fx-btn b1" /><span className="fx-btn b2" /><span className="fx-btn b3" />

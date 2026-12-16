@@ -5260,4 +5260,9 @@ export const R8: Record<string, string> = {
   "Speakers and sensors too": "وسماعات وحساسات أيضاً",
   "Full housings in stock": "هياكل كاملة متوفرة",
   "Star a part, get stock alerts": "نجّم قطعة وتابع توفرها",
+  "Shop display": "تسوّق الشاشات",
+  "Shop power & charging": "تسوّق الطاقة والشحن",
+  "Shop flex & small parts": "تسوّق الفلكسات والقطع الصغيرة",
+  "Sent. Our team has it and will check it.": "تم الإرسال. وصل لفريقنا وسيتحقق منه.",
+  "Our team is told automatically in the Control Room.": "يصل تنبيه لفريقنا تلقائياً في غرفة التحكم.",
 };

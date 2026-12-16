@@ -4361,5 +4361,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "Bozgorailuak eta sentsoreak ere",
   "Full housings in stock": "Karkasa osoak stockean",
   "Star a part, get stock alerts": "Markatu pieza bat, jaso abisuak",
+  "Shop display": "Erosi pantailak",
+  "Shop power & charging": "Erosi energia eta karga",
+  "Shop flex & small parts": "Erosi flexak eta pieza txikiak",
+  "Sent. Our team has it and will check it.": "Bidalita. Gure taldeak jaso du eta egiaztatuko du.",
+  "Our team is told automatically in the Control Room.": "Gure taldeak abisu automatikoa jasotzen du Kontrol gelan.",
 };
 export default DICT;

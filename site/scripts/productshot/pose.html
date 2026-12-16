@@ -203,6 +203,27 @@ function product() {
     const tab = RB(0.3, 0.1, 0.006, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x2f7de1, roughness: 0.4, clearcoat: 0.5 })); tab.position.set(0.0, h / 2 + 0.03, 0.02); tab.rotation.x = -0.25; g.add(tab);
     const cam1 = CY(0.05, 0.004, mBlack(0.3), 24); cam1.rotation.x = PI / 2; cam1.position.set(-w * 0.2, h / 2 - 0.16, 0.024); g.add(cam1);
     g.userData.size = [PW, PH]; }
+  else if (ITEM === 'tools') { // owner R20 #14: the Tools family — a precision screwdriver, a nylon spudger and a suction cup, standing, in front of their carton
+    const knurl = cv(256, 512, (x, w, h) => { x.fillStyle = '#808080'; x.fillRect(0, 0, w, h); x.strokeStyle = '#ffffff'; x.lineWidth = 2; for (let i = -h; i < w + h; i += 9) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h * 0.6, h); x.stroke(); x.beginPath(); x.moveTo(i + h * 0.6, 0); x.lineTo(i, h); x.stroke(); } });
+    knurl.colorSpace = THREE.NoColorSpace; knurl.wrapS = knurl.wrapT = THREE.RepeatWrapping; knurl.repeat.set(3, 1);
+    const anod = new THREE.MeshPhysicalMaterial({ color: 0x5f656c, metalness: 0.92, roughness: 0.34, bumpMap: knurl, bumpScale: 1.4, clearcoat: 0.25, envMapIntensity: 1.3 }), chrome = mMetal(0xe2e5e8, 0.12), satin = mMetal(0xb9bdc2, 0.28);
+    const sd = new THREE.Group(); const prof = [[0, 0], [0.012, 0], [0.012, 0.16], [0.03, 0.2], [0.045, 0.28], [0.06, 0.31], [0.088, 0.36], [0.092, 0.38], [0.092, 1.02], [0.088, 1.04], [0, 1.04]].map(([r, y]) => new THREE.Vector2(r, y));
+    sd.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 64), anod)); [0.4, 0.98].forEach((y) => { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.093, 0.006, 10, 64), satin); ring.rotation.x = PI / 2; ring.position.y = y; sd.add(ring); });
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0935, 0.0935, 0.05, 64), new THREE.MeshPhysicalMaterial({ color: 0xf7c032, metalness: 0.6, roughness: 0.32, clearcoat: 0.6 })); band.position.y = 0.92; sd.add(band);
+    const capP = [[0, 0], [0.07, 0], [0.074, 0.02], [0.07, 0.05], [0.05, 0.075], [0, 0.085]].map(([r, y]) => new THREE.Vector2(r, y)); const cap = new THREE.Mesh(new THREE.LatheGeometry(capP, 48), chrome); cap.position.y = 1.045; sd.add(cap);
+    const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1, 6), chrome); hex.position.y = 0.11; sd.add(hex); const bit = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.22, 24), chrome); bit.position.y = -0.04; sd.add(bit);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.05, 6), chrome); tip.rotation.x = PI; tip.position.y = -0.175; sd.add(tip);
+    sd.rotation.z = PI; sd.scale.setScalar(1.5); sd.position.set(-0.2, 1.3, 0.05); sd.rotation.y = 0.3; g.add(sd); // upright, bit up
+    const sh = new THREE.Shape(); sh.moveTo(-0.05, 0); sh.lineTo(0.05, 0); sh.lineTo(0.05, 0.9); sh.quadraticCurveTo(0.05, 1.18, 0.012, 1.3); sh.lineTo(-0.012, 1.3); sh.quadraticCurveTo(-0.05, 1.18, -0.05, 0.9); sh.lineTo(-0.05, 0);
+    const nylon = new THREE.MeshPhysicalMaterial({ color: 0x15161a, roughness: 0.38, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.3, envMapIntensity: 1 });
+    const sp = new THREE.Group(); sp.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 4, curveSegments: 24 }), nylon));
+    for (let k = 0; k < 6; k++) { const g2 = RB(0.1, 0.012, 0.006, 0.003, mBlack(0.7)); g2.position.set(0, 0.08 + k * 0.035, 0.034); sp.add(g2); }
+    sp.scale.setScalar(1.15); sp.position.set(0.22, 0, 0.12); sp.rotation.set(0, -0.35, -0.12); g.add(sp); // standing, pick end up, leaning on the screwdriver
+    const cupP = [[0, 0.06], [0.05, 0.058], [0.12, 0.035], [0.2, 0.008], [0.21, 0], [0.205, 0.004]].map(([r, y]) => new THREE.Vector2(r, y));
+    const cup = new THREE.Mesh(new THREE.LatheGeometry(cupP, 64), new THREE.MeshPhysicalMaterial({ color: 0x8e949b, roughness: 0.5, transmission: 0.2, thickness: 0.05, clearcoat: 0.5, envMapIntensity: 1 }));
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.06, 24), satin); stem.position.y = 0.085; const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 16, 48), chrome); ring.position.y = 0.15;
+    const sc2 = new THREE.Group(); sc2.add(cup, stem, ring); sc2.scale.setScalar(1.25); sc2.position.set(0.62, 0, 0.3); sc2.rotation.y = 0.4; g.add(sc2);
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.userData.size = [1.2, 1.6]; }
   else if (ITEM === 'pen') { // stylus: knurled metal barrel, soft tip, yellow clicker band
     const prof = [[0, -1.05], [0.012, -1.0], [0.03, -0.9], [0.045, -0.72], [0.05, -0.6], [0.05, 0.78], [0.046, 0.82], [0.046, 0.9], [0.04, 0.95], [0, 0.97]].map(([r, y]) => new THREE.Vector2(r, y));
     const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), new THREE.MeshPhysicalMaterial({ color: 0x1a1b1e, metalness: 0.55, roughness: 0.3, clearcoat: 0.7, envMapIntensity: 1.5 })); g.add(body);
@@ -304,7 +325,7 @@ async function carton(prodW, prodH, BX = BOX) {
       x.textAlign = 'right'; x.fillText('SERVICE PART', w - mx, ty + lr + 3 * u); x.textAlign = 'left';
       x.fillStyle = 'rgba(38,40,43,.14)'; x.fillRect(mx, ty + lr * 2 + 34 * u, w - mx * 2, 1.5 * u); if ('letterSpacing' in x) x.letterSpacing = '0px';
       // the part name, light and large, with a short yellow rule and a quiet line under it
-      const T0 = ({ bat: 'Battery', bcv: 'Back Cover', flx: 'Charging Flex', cam: 'Camera', sml: 'Small Parts', aud: 'Audio Parts', frm: 'Frame', board: 'Board', scr: 'Display', glass: 'Screen Glass', pen: 'Stylus Pen', screws: 'Screw Set' })[ITEM] || 'Mobile Part';
+      const T0 = ({ bat: 'Battery', bcv: 'Back Cover', flx: 'Charging Flex', cam: 'Camera', sml: 'Small Parts', aud: 'Audio Parts', frm: 'Frame', board: 'Board', scr: 'Display', glass: 'Screen Protector', tools: 'Repair Tools', pen: 'Stylus Pen', screws: 'Screw Set' })[ITEM] || 'Mobile Part';
       let fz = 104 * u; x.fillStyle = G; x.font = `500 ${fz}px ${SG}`; const tw0 = x.measureText(T0).width; if (tw0 > w * 0.6) { fz *= (w * 0.6) / tw0; x.font = `500 ${fz}px ${SG}`; }
       if ('letterSpacing' in x) x.letterSpacing = `${Math.round(-2 * u)}px`; x.fillText(T0, mx - 4 * u, h * 0.42); if ('letterSpacing' in x) x.letterSpacing = '0px';
       x.fillStyle = '#F7C032'; x.fillRect(mx, h * 0.42 + 30 * u, 64 * u, 7 * u);

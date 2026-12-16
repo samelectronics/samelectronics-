@@ -16,7 +16,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (
 global.window = {}; require(path.join(ROOT, 'public/se-shots.js'));
 const JOBS = {};
 for (const [id, s] of Object.entries(window.SE_SHOTS.shots)) JOBS[id] = { item: 'scr', box: s.box, lcd: s.lcd, label: s.label || '' };
-for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) JOBS['part-' + it] = { item: it, box: 'white', lcd: 'plain', label: '' };
+for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws', 'tools']) JOBS['part-' + it] = { item: it, box: 'white', lcd: 'plain', label: '' };
 JOBS['rep-crack'] = { item: 'crack', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-fixed'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '', notools: '1' };

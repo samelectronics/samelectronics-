@@ -4361,5 +4361,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "Spika na sensa pia",
   "Full housings in stock": "Kasha kamili zipo",
   "Star a part, get stock alerts": "Weka nyota, upate taarifa za stoki",
+  "Shop display": "Nunua skrini",
+  "Shop power & charging": "Nunua nishati na chaji",
+  "Shop flex & small parts": "Nunua flex na vipuri vidogo",
+  "Sent. Our team has it and will check it.": "Imetumwa. Timu yetu imeipokea na itaikagua.",
+  "Our team is told automatically in the Control Room.": "Timu yetu hujulishwa yenyewe kwenye Chumba cha Udhibiti.",
 };
 export default DICT;

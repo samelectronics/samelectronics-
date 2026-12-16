@@ -48,7 +48,7 @@ function render(v: Vals) {
                   <span className="tm-clip" aria-hidden="true" />
                   <div className="tm-badge">
                     <div
-                      className={'tm-card' + (b.flipped ? ' flip' : '')}
+                      className={'tm-card no-fx' + (b.flipped ? ' flip' : '')}
                       onClick={b.flip}
                       role="button"
                       tabIndex={0}
@@ -83,9 +83,11 @@ function render(v: Vals) {
                       </div>
                       <div className="tm-face back">
                         <span className="tm-slot-cut" aria-hidden="true" />
+                        <span className="tm-bk-mono" aria-hidden="true" data-no-i18n="">{b.mono}</span>
                         <span className="tm-k">
-                          <span data-no-i18n="">{b.code}</span> · {b.role}
+                          <span data-no-i18n="">{b.code}</span> · SAM ELECTRONICS
                         </span>
+                        <b className="tm-bk-role">{b.role}</b>
                         <span className="tm-k2">WHAT I CAN HELP WITH</span>
                         <ul>
                           {b.help.map((h: string) => (

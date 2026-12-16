@@ -4339,5 +4339,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "May speaker at sensor din",
   "Full housings in stock": "May buong housing na stock",
   "Star a part, get stock alerts": "I-star ang part, makakuha ng alerto",
+  "Shop display": "Mamili ng display",
+  "Shop power & charging": "Mamili ng power at charging",
+  "Shop flex & small parts": "Mamili ng flex at maliliit na piyesa",
+  "Sent. Our team has it and will check it.": "Naipadala. Natanggap ng aming team at susuriin nila.",
+  "Our team is told automatically in the Control Room.": "Awtomatikong naaabisuhan ang aming team sa Control Room.",
 };
 export default DICT;

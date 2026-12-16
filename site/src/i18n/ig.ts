@@ -4360,5 +4360,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "Igwe okwu na sensọ dịkwa",
   "Full housings in stock": "Ụlọ ekwentị zuru oke dị",
   "Star a part, get stock alerts": "Tinye kpakpando, nweta ọkwa ngwa ahịa",
+  "Shop display": "Zụta ihuenyo",
+  "Shop power & charging": "Zụta ike na nchaji",
+  "Shop flex & small parts": "Zụta flex na obere akụkụ",
+  "Sent. Our team has it and will check it.": "Ezigala. Otu anyị natara ya, ha ga-enyocha ya.",
+  "Our team is told automatically in the Control Room.": "A na-agwa otu anyị n'onwe ya n'Ọnụ ụlọ Njikwa.",
 };
 export default DICT;

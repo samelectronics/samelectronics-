@@ -4361,5 +4361,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "Lasifika da na'urorin ji ma",
   "Full housings in stock": "Cikakkun gidaje suna nan",
   "Star a part, get stock alerts": "Yi wa kaya tauraro, sami sanarwa",
+  "Shop display": "Sayi allon waya",
+  "Shop power & charging": "Sayi wuta da caji",
+  "Shop flex & small parts": "Sayi flex da ƙananan sassa",
+  "Sent. Our team has it and will check it.": "An aika. Ƙungiyarmu ta samu kuma za ta duba.",
+  "Our team is told automatically in the Control Room.": "Ana sanar da ƙungiyarmu kai tsaye a Ɗakin Sarrafawa.",
 };
 export default DICT;

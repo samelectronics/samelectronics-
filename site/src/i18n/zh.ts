@@ -4363,5 +4363,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "扬声器和传感器也有",
   "Full housings in stock": "整机外壳有现货",
   "Star a part, get stock alerts": "收藏配件，获取到货提醒",
+  "Shop display": "选购屏幕",
+  "Shop power & charging": "选购电源与充电",
+  "Shop flex & small parts": "选购排线与小配件",
+  "Sent. Our team has it and will check it.": "已发送。我们的团队已收到并会核查。",
+  "Our team is told automatically in the Control Room.": "我们的团队会在控制室自动收到通知。",
 };
 export default DICT;

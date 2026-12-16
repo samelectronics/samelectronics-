@@ -4361,5 +4361,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "Agbọ́rọ̀sọ àti sensọ̀ náà wà",
   "Full housings in stock": "Ilé fóònù pípé wà ní ọjà",
   "Star a part, get stock alerts": "Fi ìràwọ̀ sí ẹ̀yà, gba ìkìlọ̀",
+  "Shop display": "Ra ojú fóònù",
+  "Shop power & charging": "Ra agbára àti gbígba agbára",
+  "Shop flex & small parts": "Ra flex àti ẹ̀yà kékeré",
+  "Sent. Our team has it and will check it.": "A ti fi ránṣẹ́. Ẹgbẹ́ wa ti gbà á, wọn yóò ṣàyẹ̀wò rẹ̀.",
+  "Our team is told automatically in the Control Room.": "Wọ́n ń sọ fún ẹgbẹ́ wa láìfọwọ́kàn ní Yàrá Ìṣàkóso.",
 };
 export default DICT;

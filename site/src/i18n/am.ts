@@ -4363,5 +4363,10 @@ const DICT: Record<string, string> = {
   "Speakers and sensors too": "ስፒከርና ሴንሰርም አሉ",
   "Full housings in stock": "ሙሉ ሃውሲንግ በክምችት አለ",
   "Star a part, get stock alerts": "ክፍሉን ኮከብ ያድርጉ፣ ማሳወቂያ ያግኙ",
+  "Shop display": "ስክሪኖችን ይግዙ",
+  "Shop power & charging": "ኃይልና ቻርጂንግ ይግዙ",
+  "Shop flex & small parts": "ፍሌክስና ትናንሽ ክፍሎች ይግዙ",
+  "Sent. Our team has it and will check it.": "ተልኳል። ቡድናችን ደርሶታል፣ ይፈትሸዋል።",
+  "Our team is told automatically in the Control Room.": "ቡድናችን በቁጥጥር ክፍሉ በራሱ ይነገረዋል።",
 };
 export default DICT;
