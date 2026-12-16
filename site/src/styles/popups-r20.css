@@ -55,3 +55,20 @@ html body .sm-opt.hi, html body .sm-opt:hover { background: #FFF8E3 !important; 
 html body .sm-opt.on { color: #26282B !important; font-weight: 600 !important; }
 html body .sm-opt.on::before { content: ''; position: absolute; inset-inline-start: 5px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: #F7C032; }
 html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #C99A1E !important; stroke: #C99A1E !important; }
+
+/* Website chat (owner R20 #3): its own designed icon, a yellow chat bubble on a graphite tile with the store
+   logo tinted inside the bubble (cropped, not shown in full). Used in the bar, the contact rows, the sheet mark
+   and the buttons inside the option. Replaces the R19 yellow tile + glyph mask. */
+html body .blg.web, html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, html body .se-qr-logo .blg.web,
+html body .cx2.lit.web .cx2-mark .blg.web {
+  background: url(/assets/webchat-icon-128.webp) center / cover no-repeat !important; border-radius: 23.5% !important;
+  box-shadow: 0 1px 2px rgba(26,27,29,.18) !important; }
+html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit.web .cx2-mark .blg.web { background-image: url(/assets/webchat-icon-256.webp) !important; }
+html body .blg.web::before, html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before,
+html body .cx2.lit.web .cx2-mark .blg.web::before { content: none !important; display: none !important; }
+html body .shs-b .web-ic { width: 22px; height: 22px; border-radius: 23.5%; flex: none; display: block; }
+html body .ck-sw-b .ic img.web-ic, html body .ck-a .ic img.web-ic { border-radius: 23.5% !important; object-fit: cover !important; filter: none !important; background: none !important; }
+/* the sheet's big mark: the icon IS the tile (no second yellow tile around it) */
+html body .cx2.lit.web .cx2-mark { background: url(/assets/webchat-icon-256.webp) center / cover no-repeat !important; border-radius: 26% !important;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 8px 16px -8px rgba(26,27,29,.5) !important; }
+html body .cx2.lit.web .cx2-mark > * { display: none !important; }

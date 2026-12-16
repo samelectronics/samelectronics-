@@ -4670,5 +4670,15 @@ const DICT: Record<string, string> = {
   "All set": "همه چیز آماده است",
   "Phone model": "مدل گوشی",
   "Deals": "پیشنهادها",
+  "We ship worldwide too": "به سراسر دنیا هم ارسال می‌کنیم",
+  "Repairs done here too": "اینجا تعمیر هم می‌کنیم",
+  "Wholesale from 10 pieces": "عمده از ۱۰ عدد",
+  "Tools and accessories too": "ابزار و لوازم جانبی هم داریم",
+  "Batteries for 14 brands": "باتری برای ۱۴ برند",
+  "Original and high copy grades": "گریدهای اورجینال و های‌کپی",
+  "Cameras, ports and flex too": "دوربین، پورت و فلت هم داریم",
+  "Speakers and sensors too": "اسپیکر و سنسور هم داریم",
+  "Full housings in stock": "قاب کامل موجود است",
+  "Star a part, get stock alerts": "قطعه را ستاره بزنید، خبردار شوید",
 };
 export default DICT;

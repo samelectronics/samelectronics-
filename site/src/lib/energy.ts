@@ -12,7 +12,7 @@ type Pt = [number, number];
 export type EnergyTone = 'dark' | 'light' | 'yel';
 export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number; paths: string[]; pads: [number, number, number][]; joints: [number, number][]; tone: EnergyTone; seed: number; bare?: boolean; serial?: boolean; clip?: Pt[] };
 
-const SPEED = 230;        // px per second, the same for every pulse
+const SPEED = 160;        // px per second (owner R20 #2: was 230; "lightning speed", now smooth and gentle)
 const TAIL = 150;         // px, the same for every pulse
 const DRAW = 520;         // px per second while a trace extends on entry
 const REST = 0.7;         // seconds of calm between two rounds in a gutter
@@ -73,7 +73,7 @@ class Gutter {
   constructor(public s: GutterSpec) {
     this.trs = s.paths.map(trace);
     // one after the other: the next trace starts when the previous pulse is more than half way along it
-    const speed = s.bare ? SPEED * 1.3 : SPEED;
+    const speed = s.bare ? SPEED * 0.8 : SPEED;
     let t = 0;
     this.trs.forEach((tr, i) => {
       this.start.push(t);
@@ -119,14 +119,14 @@ class Gutter {
     if (this.cache) x.drawImage(this.cache, 0, 0, this.s.W, this.s.H);
     if (still) { if (this.s.clip) x.restore(); return; }
     x.lineCap = 'round'; x.lineJoin = 'round';
-    const spd = bare ? SPEED * 1.3 : SPEED;
+    const spd = bare ? SPEED * 0.8 : SPEED;
     const glowy = this.s.tone !== 'yel';
     this.trs.forEach((tr, i) => {
       // owner R18 #3 ("so robotic, 3 go at once then stop … all go randomly, continuously, no circuit empty for a pause,
       // different speeds"): each trace keeps its own lap; when a pulse leaves, the next one starts almost at once at a new
       // random speed (0.45x–1.7x), with its own tail and brightness. The first lap starts part-way so nothing is in step.
       let L0 = this.laps[i];
-      const roll = (t: number) => { const sp = spd * (0.45 + Math.random() * 1.25); return { t, sp, tail: TAIL * (0.7 + Math.random() * 0.8), k: 0.6 + Math.random() * 0.4 }; };
+      const roll = (t: number) => { const sp = spd * (0.75 + Math.random() * 0.5); /* owner R20 #2: calm laps (was 0.45x–1.7x, some ran like lightning) */ return { t, sp, tail: TAIL * (0.7 + Math.random() * 0.8), k: 0.6 + Math.random() * 0.4 }; };
       if (!L0) { L0 = roll(el); const span = (tr.len + L0.tail) / L0.sp; L0.t = el - Math.random() * span; this.laps[i] = L0; }
       let head = (el - L0.t) * L0.sp;
       if (head > tr.len + L0.tail) { L0 = roll(el + Math.random() * 0.18); this.laps[i] = L0; head = (el - L0.t) * L0.sp; }

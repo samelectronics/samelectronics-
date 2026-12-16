@@ -4351,5 +4351,15 @@ const DICT: Record<string, string> = {
   "All set": "Tot a punt",
   "Phone model": "Model de telèfon",
   "Deals": "Ofertes",
+  "We ship worldwide too": "També enviem a tot el món",
+  "Repairs done here too": "També reparem aquí",
+  "Wholesale from 10 pieces": "Majorista des de 10 peces",
+  "Tools and accessories too": "També eines i accessoris",
+  "Batteries for 14 brands": "Bateries per a 14 marques",
+  "Original and high copy grades": "Graus original i high copy",
+  "Cameras, ports and flex too": "També càmeres, ports i flex",
+  "Speakers and sensors too": "També altaveus i sensors",
+  "Full housings in stock": "Carcasses completes en estoc",
+  "Star a part, get stock alerts": "Marca una peça i rep avisos",
 };
 export default DICT;

@@ -4351,5 +4351,15 @@ const DICT: Record<string, string> = {
   "All set": "Komai ya shirya",
   "Phone model": "Samfurin waya",
   "Deals": "Rangwame",
+  "We ship worldwide too": "Muna aikawa ko'ina a duniya ma",
+  "Repairs done here too": "Muna gyara a nan ma",
+  "Wholesale from 10 pieces": "Sari daga guda 10",
+  "Tools and accessories too": "Akwai kayan aiki da kayan haɗi ma",
+  "Batteries for 14 brands": "Batura na kamfanoni 14",
+  "Original and high copy grades": "Matakan original da high copy",
+  "Cameras, ports and flex too": "Kyamarori, tashoshi da flex ma",
+  "Speakers and sensors too": "Lasifika da na'urorin ji ma",
+  "Full housings in stock": "Cikakkun gidaje suna nan",
+  "Star a part, get stock alerts": "Yi wa kaya tauraro, sami sanarwa",
 };
 export default DICT;

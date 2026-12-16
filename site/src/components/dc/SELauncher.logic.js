@@ -26,14 +26,17 @@ class Component extends DCLogic {
   componentWillUnmount() { this.dead = true; this.sch && this.sch.stop(); this.tm.forEach(clearTimeout); window.removeEventListener('mousemove', this.mm); }
   componentDidUpdate() { this.measure(); }
   later(d, f) { this.tm.push(setTimeout(f, d)); }
-  msgs() { const p = this.props; return [p.m0 || 'Ask Samsoom', p.m1 || 'Open till 22:00', p.m2 || 'Need a screen?', p.m3 || 'Trade prices? Ask me', p.m4 || 'Track my order']; }
+  // owner R20 #7: more "oh, they have this too" lines, mixed in between the page hints
+  msgs() { const p = this.props; return [p.m0 || 'Ask Samsoom', p.m1 || 'Open till 22:00', p.m2 || 'Need a screen?', p.m3 || 'Trade prices? Ask me', p.m4 || 'Track my order',
+    'We ship worldwide too', 'Repairs done here too', 'Wholesale from 10 pieces', 'Tools and accessories too', 'Batteries for 14 brands', 'Original and high copy grades',
+    'Cameras, ports and flex too', 'Speakers and sensors too', 'Full housings in stock', 'Star a part, get stock alerts']; }
   // G8 cycle, 16s: wave + smile (circle, 3s) → "Ask Samsoom" → collapse + blink → a page message while he
   // plays the next emote from the bag (3s) → collapse → repeat. Each emote is followed by a 5s rest.
   // After 3 ignored cycles he yawns once and rests (still blinking and following the cursor).
   cycle() {
     if (this.ign >= 3) { this.setState({ open: false }); this.ign = 0; this.later(16000, () => this.cycle()); return; } // keeps living: the scheduler goes on emoting
     // owner (18 Nov, again): no yelling at all: no fanfare, no "Da daa", no "Hey you". Removed for good.
-    const sub = 1 + (this.alt++ % 4);
+    const n = this.alt++, extra = this.msgs().length - 4, sub = n % 2 ? 1 + ((n >> 1) % 3) : 4 + ((n >> 1) % extra);
     this.setState({ open: false });
     this.sch.play('wave');
     this.later(3000, () => this.hint(0));

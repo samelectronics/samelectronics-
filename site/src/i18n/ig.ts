@@ -4350,5 +4350,15 @@ const DICT: Record<string, string> = {
   "All set": "Ihe niile adịla njikere",
   "Phone model": "Ụdị ekwentị",
   "Deals": "Mbelata",
+  "We ship worldwide too": "Anyị na-ezigakwa n'ụwa niile",
+  "Repairs done here too": "Anyị na-arụzikwa ebe a",
+  "Wholesale from 10 pieces": "Ọnụ ahịa ukwu site na mpempe 10",
+  "Tools and accessories too": "Ngwaọrụ na ihe mgbakwunye dịkwa",
+  "Batteries for 14 brands": "Batrị maka akara 14",
+  "Original and high copy grades": "Ọkwa original na high copy",
+  "Cameras, ports and flex too": "Igwefoto, ọdụ na flex dịkwa",
+  "Speakers and sensors too": "Igwe okwu na sensọ dịkwa",
+  "Full housings in stock": "Ụlọ ekwentị zuru oke dị",
+  "Star a part, get stock alerts": "Tinye kpakpando, nweta ọkwa ngwa ahịa",
 };
 export default DICT;

@@ -165,7 +165,7 @@ export function ReportHost() {
       <div className="shs-acts rp-chan">
         {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
           <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} disabled={!why.length && !own.trim()} onClick={() => go(m)}>
-            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <img className="web-ic" src="/assets/webchat-icon-128.webp" alt="" aria-hidden="true" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
           </button>
         ))}
       </div>
@@ -204,7 +204,7 @@ export function RequestPartHost() {
       <div className="shs-acts rp-chan">
         {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
           <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} onClick={() => go(m)}>
-            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <img className="web-ic" src="/assets/webchat-icon-128.webp" alt="" aria-hidden="true" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
           </button>
         ))}
       </div>

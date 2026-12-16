@@ -4351,5 +4351,15 @@ const DICT: Record<string, string> = {
   "All set": "Dena prest",
   "Phone model": "Telefono-eredua",
   "Deals": "Eskaintzak",
+  "We ship worldwide too": "Mundu osora ere bidaltzen dugu",
+  "Repairs done here too": "Konponketak ere egiten ditugu",
+  "Wholesale from 10 pieces": "Handizka 10 piezatik aurrera",
+  "Tools and accessories too": "Tresnak eta osagarriak ere bai",
+  "Batteries for 14 brands": "14 markatarako bateriak",
+  "Original and high copy grades": "Jatorrizko eta high copy mailak",
+  "Cameras, ports and flex too": "Kamerak, atakak eta flexak ere",
+  "Speakers and sensors too": "Bozgorailuak eta sentsoreak ere",
+  "Full housings in stock": "Karkasa osoak stockean",
+  "Star a part, get stock alerts": "Markatu pieza bat, jaso abisuak",
 };
 export default DICT;

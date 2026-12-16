@@ -4351,5 +4351,15 @@ const DICT: Record<string, string> = {
   "All set": "Hundi qophaa'eera",
   "Phone model": "Moodeela bilbilaa",
   "Deals": "Gatii addaa",
+  "We ship worldwide too": "Addunyaa guututtis ni ergina",
+  "Repairs done here too": "Suphaan as ni hojjetama",
+  "Wholesale from 10 pieces": "Jumlaan meeshaa 10 irraa",
+  "Tools and accessories too": "Meeshaalee fi dabalataanis jiru",
+  "Batteries for 14 brands": "Baatirii maqaa daldalaa 14f",
+  "Original and high copy grades": "Sadarkaa original fi high copy",
+  "Cameras, ports and flex too": "Kaameraa, poortii fi flex ni jiru",
+  "Speakers and sensors too": "Sagaleessaa fi sensarii ni jiru",
+  "Full housings in stock": "Qaama guutuu kuusaa keessa jira",
+  "Star a part, get stock alerts": "Meeshaa urjii godhi, beeksisa argadhu",
 };
 export default DICT;

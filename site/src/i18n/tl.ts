@@ -4329,5 +4329,15 @@ const DICT: Record<string, string> = {
   "All set": "Handa na ang lahat",
   "Phone model": "Modelo ng telepono",
   "Deals": "Mga deal",
+  "We ship worldwide too": "Nagpapadala rin kami sa buong mundo",
+  "Repairs done here too": "May repair din dito",
+  "Wholesale from 10 pieces": "Wholesale mula 10 piraso",
+  "Tools and accessories too": "May tools at accessories din",
+  "Batteries for 14 brands": "Baterya para sa 14 na brand",
+  "Original and high copy grades": "Original at high copy na grade",
+  "Cameras, ports and flex too": "May camera, port at flex din",
+  "Speakers and sensors too": "May speaker at sensor din",
+  "Full housings in stock": "May buong housing na stock",
+  "Star a part, get stock alerts": "I-star ang part, makakuha ng alerto",
 };
 export default DICT;

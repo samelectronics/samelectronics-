@@ -4353,5 +4353,15 @@ const DICT: Record<string, string> = {
   "All set": "一切就绪",
   "Phone model": "手机型号",
   "Deals": "优惠",
+  "We ship worldwide too": "我们也发货到全球",
+  "Repairs done here too": "我们也提供维修",
+  "Wholesale from 10 pieces": "10 件起批发",
+  "Tools and accessories too": "工具和配件也有",
+  "Batteries for 14 brands": "14 个品牌的电池",
+  "Original and high copy grades": "原装和高仿等级",
+  "Cameras, ports and flex too": "摄像头、接口和排线也有",
+  "Speakers and sensors too": "扬声器和传感器也有",
+  "Full housings in stock": "整机外壳有现货",
+  "Star a part, get stock alerts": "收藏配件，获取到货提醒",
 };
 export default DICT;

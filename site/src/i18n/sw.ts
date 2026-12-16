@@ -4351,5 +4351,15 @@ const DICT: Record<string, string> = {
   "All set": "Kila kitu tayari",
   "Phone model": "Modeli ya simu",
   "Deals": "Ofa",
+  "We ship worldwide too": "Tunasafirisha duniani kote pia",
+  "Repairs done here too": "Tunatengeneza simu hapa pia",
+  "Wholesale from 10 pieces": "Jumla kuanzia vipande 10",
+  "Tools and accessories too": "Vifaa na vifuasi pia",
+  "Batteries for 14 brands": "Betri za chapa 14",
+  "Original and high copy grades": "Daraja la original na high copy",
+  "Cameras, ports and flex too": "Kamera, porti na flex pia",
+  "Speakers and sensors too": "Spika na sensa pia",
+  "Full housings in stock": "Kasha kamili zipo",
+  "Star a part, get stock alerts": "Weka nyota, upate taarifa za stoki",
 };
 export default DICT;
