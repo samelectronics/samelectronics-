@@ -54,7 +54,7 @@ function render(v: Vals) {
               {'\n        '}
               <div
                 style={cssToObj(
-                  `position:absolute;left:${s(v.armLx)}px;top:136px;width:20px;height:60px;transform-origin:16px 4px;--a:${s(v.armLa)}deg;transform:rotate(${s(v.armLa)}deg);animation:${s(v.armLanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}`,
+                  `position:absolute;left:${s(v.armLx)}px;top:136px;width:20px;height:60px;transform-origin:16px 4px;--a:${s(v.armLa)}deg;transform:rotate(${s(v.armLa)}deg);animation:${s(v.armLanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}${v.chin ? ';visibility:hidden' : ''}`, /* owner R18 #38: with a hand at the chin, that IS the left hand (no third hand) */
                 )}
               >
                 {'\n          '}
@@ -66,8 +66,8 @@ function render(v: Vals) {
                   fill="none"
                   strokeLinecap="round"
                 >
-                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#1A1C1F" strokeWidth="6.4" />
-                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#3A3D42" strokeWidth="4.6" />
+                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#1A1C1F" strokeWidth="5.6" />
+                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#3A3D42" strokeWidth="4.1" />
                   <path d="M16 4 C 4 18, 20 30, 8 48" stroke="rgba(255,255,255,.26)" strokeWidth="1.1" transform="translate(-1.1 -0.6)" />
                 </svg>
                 {'\n          '}
@@ -76,7 +76,7 @@ function render(v: Vals) {
                   viewBox="0 0 24 26"
                   width="19"
                   height="20.6"
-                  style={{ position: 'absolute', left: '-0.7px', top: '46.2px', overflow: 'visible', transform: 'rotate(33.7deg) scaleX(-1)', transformOrigin: '9.5px 0', /* owner (18 Nov): each hand is the mirror of the other, both thumbs pointing outward */ /* owner (15 Nov): the connector sits ON the cable end, along its direction */ filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
+                  style={{ position: 'absolute', left: '-0.7px', top: '46.2px', overflow: 'visible', zIndex: 3, transform: 'rotate(33.7deg) scaleX(-1) scale(' + v.handS + ')', transformOrigin: '9.5px 0', /* owner (18 Nov): each hand is the mirror of the other, both thumbs pointing outward */ /* owner (15 Nov): the connector sits ON the cable end, along its direction */ filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
                 >
                   
                   <defs>
@@ -132,8 +132,8 @@ function render(v: Vals) {
                   fill="none"
                   strokeLinecap="round"
                 >
-                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#1A1C1F" strokeWidth="6.4" />
-                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#3A3D42" strokeWidth="4.6" />
+                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#1A1C1F" strokeWidth="5.6" />
+                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#3A3D42" strokeWidth="4.1" />
                   <path d="M4 4 C 16 18, 0 30, 12 48" stroke="rgba(255,255,255,.26)" strokeWidth="1.1" transform="translate(-1.1 -0.6)" />
                 </svg>
                 {'\n          '}
@@ -142,7 +142,7 @@ function render(v: Vals) {
                   viewBox="0 0 24 26"
                   width="19"
                   height="20.6"
-                  style={{ position: 'absolute', left: '1.7px', top: '46.2px', overflow: 'visible', transform: 'rotate(-33.7deg)', transformOrigin: '9.5px 0', filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
+                  style={{ position: 'absolute', left: '1.7px', top: '46.2px', overflow: 'visible', zIndex: 3, transform: 'rotate(-33.7deg) scale(' + v.handS + ')', transformOrigin: '9.5px 0', filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
                 >
                   
                   <defs>
@@ -243,7 +243,7 @@ function render(v: Vals) {
                 ) : null}
                 {'\n          '}
                 {v.hasItem ? (
-                  <span style={cssToObj(`position:absolute;left:12px;top:52px;width:0;height:0;transform:rotate(${s(v.itemRot)}deg)`)}>
+                  <span style={cssToObj(`position:absolute;left:12px;top:52px;width:0;height:0;z-index:4;transform:rotate(${s(v.itemRot)}deg)`)}>
                     <SamsoomItem v={v} />
                   </span>
                 ) : null}
@@ -411,7 +411,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '14px',
                                 boxSizing: 'border-box',
-                                border: '5px solid #26282B',
+                                border: '3.9px solid #26282B',
                                 borderBottom: 'none',
                                 borderRadius: '14px 14px 0 0',
                               }}
@@ -419,7 +419,7 @@ function render(v: Vals) {
                             {'\n                    '}
                             <span
                               style={cssToObj(
-                                `position:absolute;right:14px;top:12px;width:24px;height:14px;box-sizing:border-box;border:5px solid #26282B;border-bottom:none;border-radius:14px 14px 0 0;;opacity:${s(v.rArcO)}`,
+                                `position:absolute;right:14px;top:12px;width:24px;height:14px;box-sizing:border-box;border:4.4px solid #26282B;border-bottom:none;border-radius:14px 14px 0 0;;opacity:${s(v.rArcO)}`,
                               )}
                             ></span>
                             {'\n                    '}
@@ -510,7 +510,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '4px solid #26282B',
+                                border: '3.1px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -525,7 +525,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '4px solid #26282B',
+                                border: '3.1px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -536,6 +536,14 @@ function render(v: Vals) {
                         ) : null}
                         {'\n                '}
                       </div>
+                      {v.glasses ? (
+                        /* R20 (owner: "real glasses"): reading glasses over his eyes, a graphite frame with real lenses (tint, a sharp reflection) and a bridge; they move with his eyes */
+                        <span className="sm-specs" aria-hidden="true">
+                          <i className="l" />
+                          <i className="r" />
+                          <b />
+                        </span>
+                      ) : null}
                       {'\n              '}
                     </div>
                     {'\n              '}
@@ -583,13 +591,26 @@ function render(v: Vals) {
                         justifyContent: 'center',
                       }}
                     >
-                      {v.tongue ? <span className="sm-tongue" aria-hidden="true" style={{ top: Math.max(5, (Number(v.mHh) || 10) - 4) + 'px' }} /> : null}
+                      {v.tongue ? (
+                        // R18 (owner: "his tongue is awfully placed, it's not sticking out of his mouth at all"): an open
+                        // grin with a dark inside, and the tongue coming out of it over the lower lip, to one side
+                        <svg className={'sm-mouthT' + (v.tongueSide ? ' side-' + v.tongueSide : '')} aria-hidden="true" width="30" height="24" viewBox="0 0 30 24" style={{ overflow: 'visible', marginTop: '-1px' }}>
+                          {/* R19 (owner: "the tongue must be centred, the pout emote; it only goes to his side as he reaches back"): his own smile line, the tongue hanging from its middle */}
+                          <g className="sm-tongueG">
+                            <path d="M10.6 7.2C10.2 13.5 12.2 17.4 15 17.4S19.8 13.5 19.4 7.2Z" fill="#E9606F" />
+                            <path d="M10.6 7.2C10.2 13.5 12.2 17.4 15 17.4S19.8 13.5 19.4 7.2" fill="none" stroke="#26282B" strokeWidth="2.3" strokeLinecap="round" />
+                            <path d="M15 9.6v4.4" stroke="#B83A4C" strokeWidth="1.2" strokeLinecap="round" />
+                            <path d="M12.6 10.2q.4-1.6 1.6-2" stroke="#FFFFFF" strokeWidth="1.1" strokeLinecap="round" opacity=".55" fill="none" />
+                          </g>
+                          <path d="M4 3.2Q15 12 26 3.2" fill="none" stroke="#26282B" strokeWidth="3.1" strokeLinecap="round" />
+                        </svg>
+                      ) : null}
                       {'\n                '}
-                      {v.mSmile ? (
+                      {v.mSmile && !v.tongue ? (
                         <>
                           <span
                             style={cssToObj(
-                              `width:${s(v.mW)}px;height:${s(v.mHh)}px;box-sizing:border-box;border:3.5px solid #26282B;border-top:none;border-radius:0 0 16px 16px;;transition:width .35s,height .35s`,
+                              `width:${s(v.mW)}px;height:${s(v.mHh)}px;box-sizing:border-box;border:3.1px solid #26282B;border-top:none;border-radius:0 0 16px 16px;;transition:width .35s,height .35s`,
                             )}
                           ></span>
                         </>
@@ -600,8 +621,8 @@ function render(v: Vals) {
                           <span
                             style={
                               v.yawnO
-                                ? { width: '16px', height: '20px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%', background: '#5A2E1E', animation: 'smYawn 3s ease-in-out 1 both' }
-                                : v.kissH ? { width: '11px', height: '11px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%', background: '#E9707A', marginTop: '2px', animation: 'smPucker 2.8s ease-in-out infinite' } : { width: '10px', height: '12px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%' }
+                                ? { width: '16px', height: '20px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%', background: '#5A2E1E', animation: 'smYawn 3s ease-in-out 1 both' }
+                                : v.kissH ? { width: '11px', height: '11px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%', background: '#E9707A', marginTop: '2px', animation: 'smPucker 2.8s ease-in-out infinite' } : { width: '10px', height: '12px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%' }
                             }
                           ></span>
                         </>
@@ -939,15 +960,19 @@ function SamsoomItem({ v }: { v: Vals }) {
         ))}
       </svg>
     );
-  if (v.isTool)
+  if (v.isTool) {
+    // R18 (owner: "the stuff he gets from his back must be improved"): real bench tools, not one toy screwdriver. Each
+    // pull brings out a different one: precision driver, opening pick + spudger, suction cup, tweezers, a fresh battery.
+    // It pops out from behind him with an overshoot and a small glint at the tip.
+    const k = 'drv'; // R19 (owner: "how does that look realistic"): the spudger read as a black stick; only the real screwdriver
     return (
-      <svg viewBox="0 0 34 34" style={{ ...box, transformOrigin: '17px 30px', animation: v.itemAnim }}>
-        <rect x="13" y="16" width="8" height="16" rx="3" fill="#F7C032" stroke="#26282B" strokeWidth="2" />
-        <path d="M15.5 19v10M18.5 19v10" stroke="#F7C032" strokeWidth="1.2" />
-        <rect x="15.6" y="2" width="2.8" height="15" rx="1" fill="#C9CCD0" stroke="#5E6064" strokeWidth=".8" />
-        <path d="M15.6 2h2.8v2h-2.8z" fill="#26282B" />
-      </svg>
+      // owner (R19b): smaller, and his hand sits BEHIND the tool: the handle's middle in front of the palm
+      <span className="sm-pull" key={k} style={{ position: 'absolute', left: 0, top: 0 }}>
+        {/* R19 (owner: "the tools he holds are awfully fake"): the real bench tools, rendered from the same 3D rig as the repair lab */}
+        <img src={'/assets/pose/tool-' + k + '-480.webp'} alt="" draggable={false} style={{ position: 'absolute', left: '-22px', top: '-46px', height: '80px', width: 'auto', transform: 'rotate(12deg)', transformOrigin: '50% 65%', zIndex: 1, animation: v.itemAnim, filter: 'drop-shadow(0 2px 2px rgba(0,0,0,.35))', pointerEvents: 'none' }} />
+      </span>
     );
+  }
   if (v.isTag)
     return (
       <svg viewBox="0 0 34 34" style={{ ...box, transformOrigin: '17px 4px', animation: 'smSwing 1.5s ease-in-out infinite alternate' }}>
@@ -964,6 +989,19 @@ function SamsoomItem({ v }: { v: Vals }) {
         <path d="M3 10l14 7 14-7M17 17v15" fill="none" stroke="#26282B" strokeWidth="1.8" strokeLinejoin="round" />
         <path d="M10 6.5l14 7v5" fill="none" stroke="#F7C032" strokeWidth="3" />
       </svg>
+    );
+  if (v.isPaper)
+    // R20 (owner: "paperwork pulled from his back, reading it, not 2D"): a real printed rate sheet, slightly curled, lit
+    // from the top left, with a folded corner and a shadow; it tilts in perspective as he reads
+    return (
+      <span className="sm-paper" style={{ animation: v.itemAnim }} aria-hidden="true">
+        <span className="pg back" />
+        <span className="pg">
+          <em>RATES</em>
+          <i /><i /><i /><i /><i />
+          <b />
+        </span>
+      </span>
     );
   if (v.isGlobe)
     return (
@@ -985,19 +1023,28 @@ export default SESamsoom;
  *  (the right hand is the mirror). `point`: the index finger stretches out and the others curl in, for "no no" and
  *  pointing at things. Drawn fingers-down in a 24x26 box; the wrist meets the arm cable at the top. */
 function CuteHand({ point }: { point: boolean }) {
-  const st = { stroke: '#26282B', strokeWidth: 1.15, strokeLinejoin: 'round' as const };
-  const f = (x: number, y2: number) => <rect x={x - 1.85} y={9.5} width={3.7} height={y2 - 9.5} rx={1.85} fill="url(#samCute)" {...st} />;
+  // owner (R19): small, cute and PROPER — a little rounded palm, four fingers that together are as wide as the palm,
+  // and a thumb; drawn as one silhouette with one outline (the dark pass underneath), fine creases between fingers
+  const X = [8.55, 11.05, 13.55, 16.05];
+  const L = point ? [13.1, 13.6, 13.4, 20.2] : [16.3, 17.3, 17.0, 15.6];
+  const parts = (fill: string, stroke?: string) => (
+    <g fill={fill} stroke={stroke || 'none'} strokeWidth={stroke ? 2.1 : 0} strokeLinejoin="round">
+      <rect x="7.1" y="3.2" width="10.4" height="9.6" rx="3.6" />
+      {X.map((x, k) => <rect key={k} x={x - 1.3} y={9.4} width={2.6} height={L[k] - 9.4} rx={1.3} />)}
+      <rect x="16.2" y="5.4" width="2.9" height="6.6" rx="1.45" transform="rotate(-36 17.65 8.7)" />
+    </g>
+  );
   return (
     <g>
       <defs>
         <linearGradient id="samCute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
       </defs>
-      <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.6" strokeLinecap="round" />
-      {point ? <>{f(8.3, 14.6)}{f(12.2, 23.2)}{f(15.9, 14.2)}</> : <>{f(8.1, 18.2)}{f(12, 19.2)}{f(15.9, 18.2)}</>}
-      <rect x="15.6" y="5.2" width="3.7" height="7.4" rx="1.85" transform="rotate(-38 17.45 8.9)" fill="url(#samCute)" {...st} />
-      <ellipse cx="12" cy="9" rx="6.3" ry="5.4" fill="url(#samCute)" {...st} />
-      <path d="M8.2 6.6c1.2-1.3 3-1.9 4.8-1.7" stroke="rgba(255,255,255,.75)" strokeWidth="1.1" strokeLinecap="round" fill="none" />
-      {point ? <path d="M7.4 12.4c1.2.8 2.4.8 3.2.2M13.9 12.3c.8.6 2 .7 3.1-.1" stroke="rgba(38,40,43,.45)" strokeWidth=".7" strokeLinecap="round" fill="none" /> : null}
+      <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.1" strokeLinecap="round" />
+      {parts('#26282B', '#26282B')}
+      {parts('url(#samCute)')}
+      <path d={X.slice(0, 3).map((x, k) => 'M' + (x + 1.25) + ' 11.6V' + (Math.min(L[k], L[k + 1]) - 1.2)).join('')} stroke="rgba(38,40,43,.5)" strokeWidth=".55" strokeLinecap="round" fill="none" />
+      <path d="M8.6 5.6c1.1-1.1 2.6-1.5 4.2-1.3" stroke="rgba(255,255,255,.8)" strokeWidth="1" strokeLinecap="round" fill="none" />
+      {point ? <path d="M7.6 12.6c1.6.7 3.6.8 6.9.1" stroke="rgba(38,40,43,.4)" strokeWidth=".6" strokeLinecap="round" fill="none" /> : null}
     </g>
   );
 }

@@ -3,6 +3,7 @@
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEHomeDeals.logic.js';
+import { GradeTag } from '@/components/shop/Tags'; // H.7.1d: the Shop's own grade tags
 
 /** R6 §10: the shipment map is real geography (Natural Earth coastlines and borders, scripts/maps/make-ship-map.mjs →
  *  public/se-ship-map.json, fetched when the section nears). The arc runs Shenzhen → Dubai; the plane sits at the real
@@ -74,7 +75,7 @@ function render(v: Vals) {
                 <span className="dl-pct dl-stamp">{spot.pct}</span>
               </div>
               <div className="dl-spot-t">
-                <span className="dl-grade">{spot.grade}</span>
+                <GradeTag g={String(spot.gk || spot.grade)} name={String(spot.grade)} />
                 <h3 data-i18n-part="">{spot.title}</h3>
               </div>
               <div className="dl-price">
@@ -153,7 +154,7 @@ function render(v: Vals) {
                         {c.img ? <img loading="lazy" decoding="async" src={c.img} alt="" draggable={false} /> : null}
                         <span className="dl-card-sheen" aria-hidden="true" />
                       </div>
-                      <span className="dl-grade">{c.grade}</span>
+                      <GradeTag g={String(c.gk || c.grade)} name={String(c.grade)} size="sm" />
                       <h4 data-i18n-part="">{c.title}</h4>
                       <div className="dl-card-p">
                         <b key={c.price}>{c.price}</b>

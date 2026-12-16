@@ -3,9 +3,9 @@
 // each playing our posts (stock drops, restocks, offers, bench tests) with story bars, likes and captions; one row of
 // the three networks in their own colours with ONE QR code that follows the chosen network; and a slim moving strip
 // with the next landing and this week's drops. Yellow section in the page's colour order.
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import qrcode from 'qrcode-generator';
+import React, { useEffect, useRef, useState } from 'react';
 import { T } from '@/components/site/ui';
+import QrCode from '@/components/site/QrCode';
 
 const NET = [
   { id: 'ig', name: 'Instagram', href: 'https://instagram.com/samelectronics.uae', n: '12.4K', c: 'linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)', icon: '/icons/instagram.svg' },
@@ -21,118 +21,87 @@ const POSTS = [
 const STEP = 3200;
 const WALL = ['samsung-sp', 'solo-bat', 'solo-bcv', 'solo-cam', 'apple-sp', 'solo-scr', 'xiaomi-sp', 'solo-flx', 'google-sp', 'solo-board', 'huawei-sp', 'rep-fixed'].map((n) => '/assets/pose/' + n + '-480.webp');
 
-function Qr({ text }: { text: string }) {
-  const svg = useMemo(() => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }, [text]);
-  return <span className="fw-qr-svg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
+// owner R18 #33: the same rounded, logo-centred QR as the contact sheets, with the network's own mark in the middle
+function Qr({ text, icon }: { text: string; icon: string }) {
+  return <span className="fw-qr-svg" aria-hidden="true"><QrCode text={text} logo={<img src={icon} alt="" />} /></span>;
 }
+// owner R18 #33 ("so dead and empty, just the phone sitting there"): live activity cards drift in around the phone, one at a time,
+// like the notifications a shop sees on its own account (sample texts; nothing is drawn inside the phone's glass)
+const NOTE = [
+  { k: 'like', t: '412 likes', s: 'Stock drop · iPhone 15 Pro OLED' },
+  { k: 'follow', t: 'New follower', s: '@deira.fix.center' },
+  { k: 'comment', t: '“Price for 20 × A54?”', s: 'Answered in 4 min' },
+  { k: 'save', t: 'Saved 86 times', s: 'Battery week · −15%' },
+];
 
-function Story({ net, k, live }: { net: (typeof NET)[number]; k: number; live: boolean }) {
-  const p = POSTS[k % POSTS.length], dark = p.bg === '#26282B';
+// owner (CC18, 4th ask): "the phone is some 2D game, the screen is broken, contents going outside of the phone itself".
+// The wall of floating cards and the flat phone are gone. One real phone, turned slightly toward the text, with a titanium
+// frame, a black bezel and a visible side edge; the chosen network's profile lives INSIDE the glass only: the app bar and
+// tab bar stay put, the profile and its grid scroll slowly underneath, a new post drops into the first tile, and the
+// hearts rise from the bottom corner and fade before the screen edge. Nothing is drawn outside the device.
+const TILES = WALL.concat(WALL.slice(0, 3));
+type Act = { post: number | null; setPost: (n: number | null) => void; liked: Record<string, boolean>; like: (key: string, on?: boolean) => void; followed: boolean; follow: () => void; burst: () => void; pop: number };
+function Device({ net, k, hearts, a }: { net: (typeof NET)[number]; k: number; hearts: { id: number; x: number; s: number; r: number; c: number }[]; a: Act }) {
+  const tt = net.id === 'tt', fb = net.id === 'fb';
+  const first = TILES[k % TILES.length];
+  const grid = TILES.map((w, i) => (i === 0 ? first : TILES[(i + k) % TILES.length]));
   return (
-    <div className={'fw-phone n-' + net.id}>
-      <span className="fw-island" aria-hidden="true" />
-      <div className="fw-screen">
-        <span className="fw-bars" aria-hidden="true">{POSTS.map((_, i) => <i key={i} className={i < k % POSTS.length ? 'done' : i === k % POSTS.length && live ? 'on' : ''} />)}</span>
-        <span className="fw-head"><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /><b>samelectronics.uae</b><img loading="lazy" decoding="async" className="fw-net" src={net.icon} alt="" /></span>
-        <div className="fw-post" key={k} style={{ background: p.bg }}>
-          <span className={'fw-tag' + (dark ? ' d' : '')}>{T(p.tag)}</span>
-          <img className="fw-img" src={p.img} alt="" loading="lazy" decoding="async" />
-          <span className="fw-cap" style={{ color: dark ? '#fff' : '#26282B' }}><b>{T(p.t)}</b><small>{T(p.m)}</small></span>
-        </div>
-        <span className="fw-acts" aria-hidden="true"><i className="heart" /><em key={'l' + k}>{p.likes + (k % 7) * 3}</em><i className="msg" /><i className="send" /></span>
-      </div>
-    </div>
-  );
-}
-
-const GRID = [...POSTS, ...POSTS.map((p, i) => ({ ...p, img: ['/assets/pose/solo-scr-480.webp', '/assets/pose/solo-flx-480.webp', '/assets/pose/solo-frm-480.webp', '/assets/pose/solo-board-480.webp'][i], bg: ['#26282B', '#FFFFFF', '#F7C032', '#F2F3F4'][i], likes: p.likes - 40 }))];
-/** a realistic profile page of the chosen network, inside the phone; a new post drops in every few seconds */
-function Profile({ net, k }: { net: (typeof NET)[number]; k: number }) {
-  const posts = Array.from({ length: 9 }, (_, i) => GRID[(i + GRID.length * 9 - (k % GRID.length)) % GRID.length]);
-  const tile = (p: (typeof GRID)[number], i: number, extra?: React.ReactNode) => <span key={i + '-' + k} className={'pf-t' + (i === 0 ? ' new' : '')} style={{ background: p.bg }}><img src={p.img} alt="" loading="lazy" decoding="async" />{extra}</span>;
-  const ava = <span className="pf-ava"><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /></span>;
-  return (
-    <div className={'fw-phone pf n-' + net.id} aria-hidden="true">
-      <span className="fw-glass" />
-      <span className="fw-island" />
-      <div className="pf-scr">
-        <span className="pf-sb"><b>9:41</b><i /></span>
-        {net.id === 'ig' ? (<>
-          <span className="pf-top"><b>samelectronics.uae</b><i className="pf-dots" /></span>
-          <span className="pf-row">{ava}<span className="pf-n"><span><b>{GRID.length * 51}</b><small>posts</small></span><span><b>{net.n}</b><small>followers</small></span><span><b>214</b><small>following</small></span></span></span>
-          <span className="pf-bio"><b>Sam Electronics</b><small>Phone parts · repairs · trade prices</small><small>Al Murar, Deira · since 2003</small></span>
-          <span className="pf-btns"><i className="ig">Follow</i><i>Message</i></span>
-          <span className="pf-hl">{['Stock', 'Repairs', 'Offers', 'Deira'].map((h) => <span key={h}><i /><small>{h}</small></span>)}</span>
-          <span className="pf-grid ig">{posts.map((p, i) => tile(p, i))}</span>
-        </>) : net.id === 'tt' ? (<>
-          <span className="pf-top c"><b>Sam Electronics</b></span>
-          <span className="pf-col">{ava}<b>@samelectronics.uae</b><span className="pf-n c"><span><b>214</b><small>Following</small></span><span><b>{net.n}</b><small>Followers</small></span><span><b>96K</b><small>Likes</small></span></span><span className="pf-btns c"><i className="tt">Follow</i><i>▾</i></span><small className="pf-tt-bio">Daily stock drops from Deira</small></span>
-          <span className="pf-grid tt">{posts.map((p, i) => tile(p, i, <em>▶ {(p.likes * 7).toLocaleString('en-US')}</em>))}</span>
-        </>) : (<>
-          <span className="pf-cover"><img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" /></span>
-          <span className="pf-fbh">{ava}<b>Sam Electronics</b><small>{net.n} followers · Phone parts shop</small></span>
-          <span className="pf-btns"><i className="fb">Like</i><i>Message</i></span>
-          <span className="pf-post"><span className="pf-ph">{ava}<b>Sam Electronics</b><small>Just now</small></span><small className="pf-pt">{T(GRID[k % GRID.length].t)}</small>{tile(GRID[k % GRID.length], 0)}</span>
-        </>)}
-      </div>
-    </div>
-  );
-}
-
-/** owner (18 Nov): "more realistic pages and videos": every few posts the phone plays a full-screen reel / TikTok like
- *  the real apps: the clip slowly zooms, the side column counts up, the caption and the sound line scroll, a progress
- *  bar runs along the bottom and a double-tap heart pops in the middle */
-function Reel({ net, k }: { net: (typeof NET)[number]; k: number }) {
-  const p = GRID[k % GRID.length], dark = p.bg === '#26282B' || p.bg === '#111111';
-  const [likes, setLikes] = useState(p.likes * 9);
-  useEffect(() => { setLikes(p.likes * 9); const t = window.setInterval(() => setLikes((v) => v + 1 + Math.floor(Math.random() * 4)), 260); return () => window.clearInterval(t); }, [k, p.likes]);
-  const fmt = (n: number) => (n >= 1000 ? (n / 1000).toFixed(1) + 'K' : String(n));
-  return (
-    <div className={'fw-phone rl n-' + net.id} aria-hidden="true">
-      <span className="fw-glass" />
-      <span className="fw-island" />
-      <div className="rl-scr" style={{ background: p.bg }}>
-        <img className="rl-img" src={p.img.replace('-480.webp', '-480.webp')} alt="" loading="lazy" decoding="async" key={k} />
-        <span className="rl-shade" />
-        <span className="pf-sb rl-sb"><b>9:41</b><i /></span>
-        <span className="rl-top">{net.id === 'tt' ? <><small>{T('Following')}</small><b>{T('For You')}</b></> : <b>{T('Reels')}</b>}</span>
-        <span className="rl-side">
-          <span className="rl-av"><img src="/assets/se-logo-128.webp" alt="" /><i>+</i></span>
-          <span className="rl-ic"><i className="h" /><small>{fmt(likes)}</small></span>
-          <span className="rl-ic"><i className="c" /><small>{fmt(Math.round(p.likes / 3))}</small></span>
-          <span className="rl-ic"><i className="s" /><small>{fmt(Math.round(p.likes / 5))}</small></span>
-          {net.id === 'tt' ? <span className="rl-disc"><img src="/assets/se-logo-128.webp" alt="" /></span> : null}
-        </span>
-        <span className={'rl-cap' + (dark ? '' : ' lt')}><b>@samelectronics.uae</b><small>{T(p.t)} · {T(p.m)}</small><span className="rl-snd"><i>♫</i><span><em>{T('original sound')} · samelectronics.uae · {T('original sound')} · samelectronics.uae</em></span></span></span>
-        <span className="rl-pop" key={'p' + k} />
-        <span className="rl-prog"><i key={'g' + k} /></span>
-      </div>
-    </div>
-  );
-}
-
-
-// R12 (owner: "the feed sometimes freezes"): the wall of ~60 post cards is its own memoised piece, so the hearts that pop
-// every few hundred milliseconds no longer re-render every card
-const Wall = React.memo(function Wall({ id, icon, c }: { id: string; icon: string; c: string }) {
-  const N = { id, icon, c };
-  return (
-    <div className="fw-wall" style={{ ['--c' as string]: N.c } as React.CSSProperties} aria-hidden="true">
-            {[0, 1, 2].map((col) => (
-              <div key={col} className={'fw-col c' + col}>
-                <div className="fw-run">
-                  {[0, 1].map((rep) => WALL.slice(col * 4, col * 4 + 4).concat(WALL.slice(((col + 1) % 3) * 4, ((col + 1) % 3) * 4 + 2)).map((w, k) => { const p = POSTS[(k + col) % POSTS.length]; return (
-                    <span key={rep + '-' + k} className={'fw-tile t' + ((k + col) % 3)}>
-                      <span className="hd"><img className="av" src="/assets/se-logo-metal-128.webp" alt="" /><b>samelectronics.uae</b><img className="nt" src={N.icon} alt="" /></span>
-                      <span className="ph"><img src={w} alt="" loading="lazy" />{(k + col) % 4 === 1 ? <i className="pl" /> : null}<em>{T(p.tag)}</em></span>
-                      <span className="ft"><small>♥ {(p.likes + k * 23 + col * 41).toLocaleString('en-US')}</small><b>{T(p.t)}</b></span>
-                    </span>); }))}
+    <div className={'fx n-' + net.id + (a.post !== null ? ' open' : '')} style={{ ['--c' as string]: net.c } as React.CSSProperties} aria-hidden="true">
+      <span className="fx-floor" />
+      <div className="fx-tilt">
+        <span className="fx-back" />
+        {/* owner R20 #10: a real 3D phone, the whole rounded body is extruded (metal slices) instead of a paper-thin plate */}<span className="fx-ext">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ ['--i' as string]: i } as React.CSSProperties} />)}</span>
+        <span className="fx-side"><i className="v1" /><i className="v2" /></span>
+        <div className="fx-body">
+          <span className="fx-btn b1" /><span className="fx-btn b2" /><span className="fx-btn b3" />
+          <div className="fx-bezel">
+            <div className="fx-scr">
+              <div className="fx-app" key={net.id}>
+                <span className="fx-sb"><b>9:41</b><span className="fx-isl" /><i className="sig" /><i className="bat" /></span>
+                <span className="fx-bar">{fb ? <><b>Sam Electronics</b><i className="srch" /></> : tt ? <><i className="usr" /><b>Sam Electronics</b><i className="menu" /></> : <><b>samelectronics.uae</b><i className="vf" /><i className="menu" /></>}</span>
+                <div className="fx-feed">
+                  {fb ? <span className="fx-cover"><img src="/assets/se-logo-320.webp" alt="" loading="lazy" decoding="async" /><b>QUALITY · WARRANTY · PRICE</b></span> : null}
+                  <span className={'fx-head' + (tt ? ' c' : fb ? ' fb' : '')}>
+                    <span className="fx-ava"><img src="/assets/se-logo-metal-128.webp" alt="" loading="lazy" decoding="async" /></span>
+                    <span className="fx-nums">
+                      <span><b>{tt ? 214 : POSTS.length * 31}</b><small>{T(tt ? 'Following' : 'posts')}</small></span>
+                      <span><b>{net.n}</b><small>{T('followers')}</small></span>
+                      <span><b>{tt ? '96K' : 214}</b><small>{T(tt ? 'Likes' : 'following')}</small></span>
+                    </span>
+                  </span>
+                  <span className={'fx-bio' + (tt ? ' c' : '')}><b>Sam Electronics</b><small>{T('Phone parts in every grade · Deira, Dubai · since 2003')}</small></span>
+                  <span className="fx-btns"><i className={'go' + (a.followed ? ' done' : '')} onClick={a.follow}>{a.followed ? T('Following') + ' ✓' : T('Follow')}</i><i onClick={() => window.open(net.href, '_blank', 'noopener')}>{T('Message')}</i></span>
+                  {!tt && !fb ? <span className="fx-hl">{['Stock', 'Repairs', 'Offers'].map((h, i) => <span key={h}><i><img src={WALL[i * 2 + 1]} alt="" loading="lazy" decoding="async" /></i><small>{T(h)}</small></span>)}</span> : null}
+                  <span className="fx-tabs"><i className="on" /><i /><i /></span>
+                  <span className={'fx-grid' + (tt ? ' tt' : '')}>
+                    {grid.map((w, i) => (
+                      <span key={i === 0 ? 'n' + k : i} className={'fx-t' + (i === 0 ? ' new' : '')} onClick={() => a.setPost(i)}><img src={w} alt="" loading="lazy" decoding="async" />{tt ? <em>▶ {((i * 37 + 11) % 90 + 4) + '.' + (i % 9) + 'K'}</em> : null}</span>
+                    ))}
+                  </span>
                 </div>
+                <span className="fx-nav"><i className="h" /><i className="s" /><i className="p" /><i className="r" /><i className="me"><img src="/assets/se-logo-128.webp" alt="" loading="lazy" decoding="async" /></i></span>
               </div>
-            ))}
+              {a.post !== null ? (() => { const P = POSTS[a.post % POSTS.length], img = grid[a.post] || P.img, key = net.id + a.post, on = !!a.liked[key]; let lastTap = 0; return (
+                <div className="fx-post" key={key}>
+                  <span className="fx-post-h"><i className="bk" onClick={() => a.setPost(null)}>‹</i><span className="fx-ava"><img src="/assets/se-logo-metal-128.webp" alt="" /></span><b>{tt || fb ? 'Sam Electronics' : 'samelectronics.uae'}</b><em>{T(P.tag)}</em></span>
+                  <span className="fx-post-img" style={{ ['--bg' as string]: P.bg } as React.CSSProperties} onClick={() => { const n = Date.now(); if (n - lastTap < 320) { a.like(key, true); a.burst(); } lastTap = n; }} onDoubleClick={() => { a.like(key, true); a.burst(); }}>
+                    <img src={img} alt="" />{a.pop ? <i className="big" key={a.pop} /> : null}
+                  </span>
+                  <span className="fx-post-acts"><i className={'lk' + (on ? ' on' : '')} onClick={() => { a.like(key); if (!on) a.burst(); }} /><i className="cm" /><i className="sh" /></span>
+                  <b className="fx-post-n">{(P.likes + (on ? 1 : 0)).toLocaleString()} {T('likes')}</b>
+                  <span className="fx-post-c"><b>{tt || fb ? 'Sam Electronics' : 'samelectronics.uae'}</b> {T(P.t)} · {T(P.m)}</span>
+                  <small className="fx-post-hint">{T('Double-tap to like')}</small>
+                </div>); })() : null}
+              <span className="fx-hearts">{hearts.map((h) => <i key={h.id} className={'c' + h.c} style={{ ['--x' as string]: h.x + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
+              <span className="fx-home" />
+              <span className="fx-glare" />
+            </div>
           </div>
+        </div>
+      </div>
+    </div>
   );
-});
+}
 
 export default function FeedWall() {
   const ref = useRef<HTMLElement>(null), [k, setK] = useState(0), [net, setNet] = useState(0), [live, setLive] = useState(false), [hold, setHold] = useState(false);
@@ -144,18 +113,30 @@ export default function FeedWall() {
   }, []);
   useEffect(() => { if (!live) return; if (hold) return; const t = window.setInterval(() => setNet((n) => (n + 1) % NET.length), STEP * 2); return () => window.clearInterval(t); }, [live, hold]);
   // owner (18 Nov): "hearts going out of the phones, fading away"
-  const [hearts, setHearts] = useState<{ id: number; x: number; d: number; s: number; r: number; c: number; L?: boolean }[]>([]);
+  const [hearts, setHearts] = useState<{ id: number; x: number; s: number; r: number; c: number }[]>([]);
   useEffect(() => {
     if (!live) return; let n = 0;
-    const t = window.setInterval(() => { if (document.hidden) return; const id = ++n + Date.now(); setHearts((h) => [...h.slice(-14), { id, L: n % 2 === 0, x: Math.random() * 40 - 20, d: Math.random() * 80 - 40, s: 0.7 + Math.random() * 0.7, r: Math.random() * 40 - 20, c: Math.random() < 0.72 ? 0 : Math.random() < 0.5 ? 1 : 2 }]); window.setTimeout(() => setHearts((h) => h.filter((x) => x.id !== id)), 3200); }, 420);
+    const t = window.setInterval(() => { if (document.hidden) return; const id = ++n + Date.now(); setHearts((h) => [...h.slice(-10), { id, x: Math.random() * 28 - 14, s: 0.6 + Math.random() * 0.5, r: Math.random() * 40 - 20, c: Math.random() < 0.72 ? 0 : Math.random() < 0.5 ? 1 : 2 }]); window.setTimeout(() => setHearts((h) => h.filter((x) => x.id !== id)), 3200); }, 640);
     return () => window.clearInterval(t);
   }, [live]);
+  // owner (final round): "make the phone really interactive": tilt to the pointer, swipe to change network,
+  // Follow → Following ✓, tap a post to open it inside the phone, double-tap to like with a big heart.
+  const [post, setPost] = useState<number | null>(null), [liked, setLiked] = useState<Record<string, boolean>>({}), [followed, setFollowed] = useState<Record<string, boolean>>({}), [pop, setPop] = useState(0);
+  const burst = () => { setPop(Date.now()); const b = Date.now(); setHearts((h) => [...h.slice(-6), ...[0, 1, 2, 3, 4].map((j) => ({ id: b + j, x: Math.random() * 60 - 30, s: 0.7 + Math.random() * 0.6, r: Math.random() * 50 - 25, c: j % 3 }))]); window.setTimeout(() => setHearts((h) => h.filter((x) => x.id < b || x.id > b + 4)), 2600); };
+  useEffect(() => { setPost(null); }, [net]);
+  useEffect(() => { if (post !== null) setHold(true); }, [post]);
+  const stage = useRef<HTMLDivElement>(null), sw = useRef<{ x: number; y: number } | null>(null);
+  const tilt = (e: React.PointerEvent) => { const el = stage.current; if (!el || e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5; el.style.setProperty('--py', (dx * 16).toFixed(2) + 'deg'); el.style.setProperty('--px', (-dy * 10).toFixed(2) + 'deg'); };
+  const untilt = () => { const el = stage.current; if (!el) return; el.style.setProperty('--py', '0deg'); el.style.setProperty('--px', '0deg'); };
+  const down = (e: React.PointerEvent) => { sw.current = { x: e.clientX, y: e.clientY }; };
+  const up = (e: React.PointerEvent) => { const s0 = sw.current; sw.current = null; if (!s0 || post !== null) return; const dx = e.clientX - s0.x; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - s0.y) * 1.4) { setHold(true); const dir = (document.documentElement.dir === 'rtl' ? -1 : 1) * (dx < 0 ? 1 : -1); setNet((n) => (n + dir + NET.length) % NET.length); } };
   const N = NET[net];
+  const act: Act = { post, setPost, liked, like: (key, on) => setLiked((l) => ({ ...l, [key]: on === undefined ? !l[key] : on })), followed: !!followed[N.id], follow: () => { setFollowed((f) => ({ ...f, [N.id]: !f[N.id] })); if (!followed[N.id]) burst(); }, burst, pop };
   return (
     <section id="social" ref={ref} className={'fw' + (live ? ' on' : '')} data-tone="yellow" data-screen-label="The Feed">
       <div className="fw-in">
         <div className="fw-l">
-          <span className="fw-eb">{T('THE FEED')} · @SAMELECTRONICS.UAE</span>
+          <span className="fw-eb">{T('THE FEED')} · <bdi>@SAMELECTRONICS.UAE</bdi></span>
           <h2 className="fw-h">{T('Follow us for daily stock drops.')}</h2>
           <p className="fw-p">{T('New stock, offers and bench tests go up first on our channels. Scan a code or tap Follow.')}</p>
           <div className="fw-nets" role="tablist" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
@@ -166,31 +147,16 @@ export default function FeedWall() {
             ))}
           </div>
           <div className="fw-qr" key={N.id}>
-            <Qr text={N.href} />
+            <Qr text={N.href} icon={N.icon} />
             <span><small>{T('Scan with your phone')}</small><b>{N.name}</b><a className="fw-follow" href={N.href} target="_blank" rel="noopener noreferrer" style={{ ['--c' as string]: N.c } as React.CSSProperties}>{T('Follow')} <i>→</i></a></span>
           </div>
         </div>
-        <div className="fw-stage" aria-label={T('Our latest posts')}>
+        <div className="fw-stage" ref={stage} aria-label={T('Our latest posts')} onPointerMove={tilt} onPointerLeave={() => { untilt(); if (post === null) setHold(false); }} onPointerEnter={() => setHold(true)} onPointerDown={down} onPointerUp={up}>
           <span className="fw-glow" aria-hidden="true" />
-          {/* owner (17 Nov): the account you pick opens in the phone, like the real app */}
-          {/* owner (19 Nov): keep the three phones; the centre one shows what you pick, the two beside it show the other
-              accounts (tap one to bring it to the centre) */}
-          {/* owner (R10): "the phones behind the main one are horrible": instead, the latest posts float around the phone
-              as cards (they change with the account), and likes and comments pop out of it */}
-          {/* owner (R11): "the phone is cheap and fake, the section looks empty": a live wall of our posts instead. Three
-              columns drift past at different speeds on a slight tilt, like a feed being scrolled; every tile is a real
-              post card (our avatar, the chosen network, the product shot, the tag, the caption, the likes) */}
-          <Wall id={N.id} icon={N.icon} c={N.c} />
-          {/* owner (R12): "keep the wall and add one phone showing our profile": the chosen network's profile, live */}
-          <div className="fw-prof" key={'p' + N.id} aria-hidden="true" style={{ ['--c' as string]: N.c } as React.CSSProperties}>
-            <span className="isl" /><span className="gls" /><span className="btn b1" /><span className="btn b2" /><span className="btn b3" />
-            <span className="top"><img className="av" src="/assets/se-logo-metal-128.webp" alt="" /><span className="nums"><span><b>{POSTS.length * 31}</b><small>{T('posts')}</small></span><span><b>{N.n}</b><small>{T('followers')}</small></span><span><b>{88}</b><small>{T('following')}</small></span></span></span>
-            <span className="nm"><b>Sam Electronics</b><img src={N.icon} alt="" /></span>
-            <span className="bio">{T('Phone parts in every grade · Deira, Dubai · since 2003')}</span>
-            <span className="fol">{T('Follow')}</span>
-            <span className="grid">{WALL.slice(0, 9).map((w, k) => <i key={k}><img src={w} alt="" loading="lazy" /></i>)}</span>
-          </div>
-          <span className="fw-hearts" aria-hidden="true">{hearts.map((h) => <i key={h.id} className={'c' + h.c + (h.L ? ' L' : '')} style={{ ['--x' as string]: h.x + 'px', ['--d' as string]: h.d + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
+          <span className="fw-wall" aria-hidden="true">{[0, 1, 2, 3, 4].map((r) => <b key={r} className={'r' + r}><bdi>{'@SAMELECTRONICS.UAE · '.repeat(6)}</bdi></b>)}</span>
+          <span className="fw-notes" aria-hidden="true">{NOTE.map((n, i) => <span key={n.k} className={'fw-note k-' + n.k + ' p' + i + (k % NOTE.length === i ? ' on' : (k + NOTE.length - 1) % NOTE.length === i ? ' was' : '')}><i /><span><b>{T(n.t)}</b><small>{T(n.s)}</small></span></span>)}</span>
+          <Device net={N} k={k} hearts={hearts} a={act} />
+          <small className="fw-try">{T('Tap a post · double-tap to like · swipe to switch')}</small>
         </div>
       </div>
     </section>

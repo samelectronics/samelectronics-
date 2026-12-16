@@ -12,10 +12,11 @@ import { N, has, CANON, TALK, APPLE, dayIn, countryIn } from './lex';
 export type Answer = { t: string; act?: string; emote?: string; parts?: string[] } | null;
 type Ctx = { history: string[]; tr: (s: string) => string; last?: string };
 
-const VOCAB = ['iphone', 'galaxy', 'samsung', 'xiaomi', 'redmi', 'huawei', 'screen', 'battery', 'camera', 'charging', 'repair', 'original', 'incell', 'difference', 'shipping', 'warranty', 'cheapest', 'friday', 'saturday', 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'tomorrow', 'display', 'cover', 'frame', 'speaker', 'thanks', 'hello', 'price', 'delivery', 'location', 'address', 'broken', 'cracked'];
+const VOCAB = ['where', 'person', 'human', 'iphone', 'galaxy', 'samsung', 'xiaomi', 'redmi', 'huawei', 'screen', 'battery', 'camera', 'charging', 'repair', 'original', 'incell', 'difference', 'shipping', 'warranty', 'cheapest', 'friday', 'saturday', 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'tomorrow', 'display', 'cover', 'frame', 'speaker', 'thanks', 'hello', 'price', 'delivery', 'location', 'address', 'broken', 'cracked'];
 function lev(a: string, b: string) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
 const AR: [RegExp, string][] = [[/ (ايفون|ايفن|آيفون) /g, ' iphone '], [/ (سامسونج|سامسونغ|جالكسي|جالاكسي|غالاكسي|گلکسی|سامسونگ) /g, ' galaxy '], [/ (شاومي|شياومي|شیائومی) /g, ' xiaomi '], [/ (ريدمي|ردمي|ردمی) /g, ' redmi '], [/ (هواوي|هوآوی) /g, ' huawei '], [/ (نوت) /g, ' note '], [/ (برو|پرو) /g, ' pro '], [/ (ماكس|مکس) /g, ' max '], [/ (الترا|اولترا) /g, ' ultra '], [/ (айфон) /g, ' iphone '], [/ (самсунг|галакси) /g, ' galaxy '], [/ (сяоми|ксиаоми) /g, ' xiaomi '], [/ (苹果) /g, ' iphone '], [/ (三星) /g, ' galaxy '], [/ (小米) /g, ' xiaomi '], [/ (आईफोन|आइफोन) /g, ' iphone '], [/ (सैमसंग) /g, ' galaxy ']];
-const script = (n: string) => AR.reduce((x, [r, v]) => x.replace(r, v).replace(r, v), n.replace(/(苹果|三星|小米|айфон|самсунг)/g, ' $1 '));
+const digits = (n: string) => n.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
+const script = (n0: string) => { const n = digits(n0); return AR.reduce((x, [r, v]) => x.replace(r, v).replace(r, v), n.replace(/(苹果|三星|小米|айфон|самсунг)/g, ' $1 ')); };
 /** small typos word by word (iphon → iphone, scren → screen, batery → battery) */
 const typo = (n0: string) => { const n = script(n0); return ' ' + n.trim().split(' ').map((w) => (w.length < 4 || /\d/.test(w) || !/^[a-z]+$/.test(w) || VOCAB.includes(w) ? w : VOCAB.find((v) => v[0] === w[0] && lev(w, v) <= (v.length > 6 ? 2 : 1)) || w)).join(' ') + ' '; };
 /** every language → the English meaning words, added in front so the rest of the brain reads any language */
@@ -125,16 +126,29 @@ export function think(q: string, ctx: Ctx): Answer {
   const tone = toneOf(raw, n0), op = opener(tone, T), words = n0.trim().split(' ').filter(Boolean).length, short = words <= 4 && raw.length <= 24;
   const say = (t: string, x: Omit<NonNullable<Answer>, 't'> = {}): Answer => ({ t: op + t, ...x });
   const plain = (t: string, x: Omit<NonNullable<Answer>, 't'> = {}): Answer => ({ t, ...x });
-  let model = findModel(n), cat = findCat(n);
+  // R16 (owner: "SM-A546E showed SIM trays"): a Samsung model code (SM-A546E, SM-S911B…) is read as its model, A546 / S911
+  const coded = n.replace(/ sm ?([a-z])(\d{3})[a-z]{0,2}(?= )/g, ' $1$2 ');
+  let model = findModel(n) || (coded !== n ? findModel(coded) : null), cat = findCat(n);
   const grade = findGrade(n), refers = has(n, ['it', 'that', 'this', 'one', 'same', 'هذا', 'هاد', 'هاي']) || /^\s*(and|what about|how about|und|et|y|e|i|и|و|او)\b/i.test(raw.toLowerCase());
   const want = (k: string[]) => has(n, k);
   const talk = (k: string) => has(n0, TALK[k]);
-  if (!model && (cat || grade || refers || want(['price', 'how much', 'cost', 'stock', 'warranty', 'repair', 'fix', 'cheapest']))) model = mem.model;
-  if (!cat && model && (grade || refers || want(['price', 'how much', 'cost', 'cheapest', 'warranty']))) cat = mem.cat;
+  // R16 (owner: "he answers my new question about the A54 from before"): the phone from earlier messages is only reused
+  // for a real follow-up ("how much with fitting?", "and the battery?"), never for a new, full question
+  const followUp = refers || words <= 5;
+  if (!model && followUp && (cat || grade || refers || want(['price', 'how much', 'cost', 'stock', 'warranty', 'repair', 'fix', 'cheapest']))) model = mem.model;
+  if (!cat && model && followUp && (grade || refers || want(['price', 'how much', 'cost', 'cheapest', 'warranty']))) cat = mem.cat;
   const biz = !!(model || cat) || Object.keys(CANON).some((k) => has(n0, CANON[k]));
 
   // upset: always a person, right away
   if (talk('angry')) return plain(T(pick('angry', ['I’m sorry about that. Let me get a real person to help you right away.', 'I hear you, and I’m sorry. The team on WhatsApp can sort this out for you now.', 'Sorry I let you down. Tell me what went wrong, or talk to the team directly.'])), { act: 'whatsapp', emote: 'blush' });
+
+  // R16 (owner: "Samsoom can't even pass me to a person"): asking for a person always works, in any words, at once
+  if (/\b(person|human|agent|staff|employee|someone real|real person|real human|customer service|customer support|talk to (someone|somebody|you|the team|a person)|speak (to|with) (someone|somebody|a person|the team)|call me|operator)\b/i.test(raw) || /(موظف|انسان|إنسان|بشري|شخص حقيقي|خدمة العملاء|كلم حدا|بدي احكي مع|اريد التحدث|أريد التحدث|ابي اكلم|اكلم احد|احد من الفريق)/.test(raw))
+    return plain(T('Of course! I’ll bring in a person from the team. Choose how you’d like to reach them.'), { act: 'person', emote: 'happy' });
+
+  // R16: a black or dead screen is first aid, then the model (never an old model from earlier messages)
+  if (/(black screen|screen (is |went |goes |turned )?black|no display|display (is )?(not working|dead)|screen (is )?(not working|dead)|شاشه سوداء|الشاشه سوداء|الشاشه سودا|الشاشه لا تعمل|الشاشه طافيه)/i.test(N(raw)) && !findModel(n))
+    return say(T('A black screen is usually the display itself, or the phone may simply be switched off. Hold the power button for 15 seconds to restart it. If you hear sounds or feel vibration but see nothing, the screen needs replacing. Tell me your model and I’ll show you the screen price for each grade.'), { act: 'fmp', emote: 'think' });
 
   // a sum: "25*4", "120 + 75"
   const sum = raw.replace(/[x×]/g, '*').replace(/÷/g, '/').replace(/,/g, '.').replace(/[=?]\s*$/, '');
@@ -217,9 +231,9 @@ export function think(q: string, ctx: Ctx): Answer {
     if (want(['cheapest'])) list = [...list].sort((a, b) => a.price - b.price).slice(0, 1);
     const fee = (p: Product) => repairFee(p.price);
     const rep = (d as unknown as { repairs?: { cat: string; time: string }[] }).repairs?.find((r) => r.cat === cat);
-    const lines = list.map((p) => '• ' + T(p.gradeName) + ' (' + p.makerName + '): ' + aed(p.price) + (repair ? ' + ' + T('fitting') + ' ' + aed(fee(p)) + ' = ' + aed(p.price + fee(p)) : '') + ' · ' + (p.stock_qty > 0 ? T('in stock') : T('ask us')) + ' · ' + T('warranty') + ' ' + W(p.warranty));
+    const lines = list.map((p) => '• ' + T(p.gradeName) + (p.makerName ? ' (' + p.makerName + ')' : '') + ': ' + aed(p.price) + (repair ? ' + ' + T('fitting') + ' ' + aed(fee(p)) + ' = ' + aed(p.price + fee(p)) : '') + ' · ' + (p.stock_qty > 0 ? T('in stock') : T('ask us')) + ' · ' + T('warranty') + ' ' + W(p.warranty));
     const head = T(one?.one || list[0].catName) + ' · ' + model.name + (repair ? ' · ' + T('fitted in Deira') + (rep ? ' (' + rep.time + ')' : '') : '');
-    const tail = tone === 'hurry' ? '' : '\n' + T(pick('tail', ['Prices are samples until the team confirms them.', 'Tap + to add one to your cart.', 'Want it fitted? Ask me for the repair price.']));
+    const tail = tone === 'hurry' ? '' : '\n' + T(pick('tail', ['Tap + to add one to your cart.', 'Want it fitted? Ask me for the repair price.']));
     return say(head + ':\n' + lines.join('\n') + tail, { parts: list.slice(0, 4).map((p) => p.id), act: repair ? 'repair' : 'fmp', emote: repair ? 'tool' : 'found' });
   }
   // a part but no model yet
@@ -243,7 +257,15 @@ export function think(q: string, ctx: Ctx): Answer {
   }
   if (want(['hours'])) {
     const H = shopStatus(HH, Date.now()) as { short: string; open: boolean };
-    return say(T('Right now:') + ' ' + T(H.short || '') + ' ' + T('(Dubai time).') + '\n' + T('Saturday') + '–' + T('Thursday') + ' ' + shifts(1) + '\n' + T('Friday') + ' ' + shifts(5) + ' · ' + T('Sunday') + ' ' + T('closed.'), { act: 'visit', emote: 'clock' });
+    // R16 (owner: "he says Saturday to Thursday but we are closed on Sunday"): the week is written from the real
+    // schedule, Monday to Sunday, days with the same hours joined (Monday–Thursday), so it can never disagree with the site
+    const order = [1, 2, 3, 4, 5, 6, 0], lines: string[] = [];
+    for (let i = 0; i < order.length;) {
+      let j = i; while (j + 1 < order.length && shifts(order[j + 1]) === shifts(order[i])) j++;
+      const name = i === j ? T(DAYS[order[i]]) : T(DAYS[order[i]]) + '–' + T(DAYS[order[j]]), sh = shifts(order[i]);
+      lines.push(name + ': ' + (sh || T('closed.'))); i = j + 1;
+    }
+    return say(T('Right now:') + ' ' + T(H.short || '') + ' ' + T('(Dubai time).') + '\n' + lines.join('\n'), { act: 'visit', emote: 'clock' });
   }
   const C = (d as unknown as { contact?: { phone?: string; mobile?: string; email?: string; plus?: string } }).contact || {};
   if (want(['location'])) return say(T('We’re in Al Murar, Deira, Dubai.') + ' Plus Code ' + (C.plus || '78G4+3H2') + '. ' + T('Tap below for the map and directions.'), { act: 'visit', emote: 'globe' });
@@ -260,7 +282,7 @@ export function think(q: string, ctx: Ctx): Answer {
 /** when nothing matched: a different, helpful line each time (it uses what the visitor talked about before) */
 export function unknown(q: string, ctx: Ctx): NonNullable<Answer> {
   const T = ctx.tr, mem = memory(ctx.history);
-  if (mem.model && Math.random() < 0.6) return { t: T('Still about your') + ' ' + mem.model.name + '? ' + T('Tell me the part: screen, battery, camera or charging port.'), emote: 'think', act: 'fmp' };
+  if (mem.model && q.trim().split(/\s+/).length <= 4 && Math.random() < 0.6) return { t: T('Still about your') + ' ' + mem.model.name + '? ' + T('Tell me the part: screen, battery, camera or charging port.'), emote: 'think', act: 'fmp' };
   const l = ['Hmm, I’m not sure I got that. Could you say it another way?', 'That one is new to me! Try a phone model and a part, like “A54 battery”.', 'I’m better with phones than with that. Ask me about parts, repairs, hours or shipping.', 'I didn’t quite get it. The team on WhatsApp can help, or try other words.', 'Let me think… no, that one beat me! Try asking about a part, a repair or our hours.'];
   const i = l.indexOf(pick('unk', l));
   return { t: T(l[i]), emote: i === 4 ? 'blush' : 'think', act: i === 3 ? 'whatsapp' : undefined };

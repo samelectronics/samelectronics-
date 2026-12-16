@@ -315,7 +315,7 @@ body {
 @media (max-width: 1100px) { .wwo-boxes { grid-template-columns: 1fr; max-width: 560px; } }
 
 /* Issue 4 · a surge: one streak of current brightens for 400ms (src/components/perf/CircuitSurge.tsx) */
-.se-surge { stroke: #FFF4D1 !important; filter: drop-shadow(0 0 5px #F7C032) drop-shadow(0 0 12px rgba(247, 192, 50, .95)); }
+.se-surge { stroke: #FFD24A !important; filter: drop-shadow(0 0 5px #F7C032) drop-shadow(0 0 12px rgba(247, 192, 50, .95)); }
 
 /* 14 Oct · H-G2: a section that fully left the view restarts its CSS animations when it comes back (SectionFX). */
 [data-se-rp] *, [data-se-rp] *::before, [data-se-rp] *::after { animation: none !important; }
@@ -441,8 +441,6 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 @media (prefers-reduced-motion: reduce) { .ipf-feat, .ipf-msg, .ipf-note, .ipf-stage img { animation-duration: 0s; } }
 /* R6 §03 · the hero film. Arrive (power-on, 1.6s): circuits draw in from the edges (0–700ms), the screens switch on with a
    soft white flash, the title lines rise 80ms apart, then the search bar, the buttons and the ticks. */
-#top[data-in] [data-hero-scene] > svg { animation: heroCircuits .7s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes heroCircuits { from { clip-path: inset(0 50% 0 50%); opacity: .3; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 #top[data-in] [data-hero-dev] .se-glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: heroPower .9s .55s ease-out both; }
 @keyframes heroPower { 0% { background: rgba(8, 9, 10, 1); } 45% { background: rgba(255, 255, 255, .55); } 100% { background: rgba(255, 255, 255, 0); } }
 #top[data-in] [data-hero-text] h1 > span { animation: heroRise .7s cubic-bezier(.16, 1, .3, 1) both; }
@@ -475,7 +473,7 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 .wo-spots i { position: absolute; top: -120px; width: 34%; height: 760px; background: radial-gradient(50% 60% at 50% 0%, rgba(255, 248, 230, .95), rgba(255, 248, 230, 0) 70%); mix-blend-mode: soft-light; }
 .wo-spots i:nth-child(1) { left: 2%; } .wo-spots i:nth-child(2) { left: 24%; } .wo-spots i:nth-child(3) { left: 46%; } .wo-spots i:nth-child(4) { left: 68%; }
 /* R6 §06 B · family cards: graphite, a lit stage (yellow rim light at the back, glossy black floor), chips with "i" */
-.wo-card { background: linear-gradient(180deg, #303236 0%, #232427 58%, #1E1F22 100%); }
+.wo-card { background: linear-gradient(180deg, #44474C 0%, #34363A 52%, #2A2C2F 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.04), 0 24px 40px -20px rgba(20,22,26,.55), 0 4px 10px -2px rgba(20,22,26,.25); } /* owner (Nov): graphite, never black: lit edge and a real contact shadow */
 .wo-stage { position: absolute; left: 0; right: 0; top: 0; height: 190px; border-radius: 16px 16px 0 0; overflow: hidden;
   background: radial-gradient(90% 70% at 50% 18%, #2F3135 0%, #1A1B1D 70%); }
 .wo-rim { position: absolute; left: 50%; top: -40px; width: 300px; height: 190px; margin-left: -150px; opacity: 0;
@@ -504,6 +502,10 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 .wo-chip .se-info { width: 14px; height: 14px; font-size: 9px; }
 .wo-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
 .wo-from { color: #B9BBBF; white-space: nowrap; line-height: 1.15; }
+/* H.4: buttons never wrap (equal buttons, UC3); a long note on the left wraps instead */
+.wo-shop { white-space: nowrap; flex: none; }
+.wo-from:has(> b:only-child) { white-space: normal; font-size: 13px; }
+.wo-tagw { display: inline-flex; align-items: center; gap: 3px; }
 .wo-from b { font-weight: 600; color: #FFFFFF; }
 .wo-from em { display: block; margin-top: 2px; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: #8C9096; }
 .wo-shop { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; background: #F7C032; color: #26282B;
@@ -560,11 +562,11 @@ html[dir='rtl'] .ipb { padding: 14px 16px 14px 10px; }
 @media (max-width: 700px) { .se-poster { --pw: 92vw; height: auto !important; grid-template-columns: 1fr !important; } .se-poster .se-poster-art { height: 40vw !important; } }
 .se-poster::after { display: none !important; } /* Urgent: no light bands */
 .se-chamfer { display: none !important; } /* Urgent 2: no vertical light band on the devices (one diagonal sweep only) */
-/* Urgent 2 · the progress line: one smooth, straight, thin #F7C032 line that fills as you scroll. No pads, no head dot, no end
-   ring, no flowing highlight. It stays clickable / draggable (the invisible .se-scrub hit area) with its section tooltip. */
+/* Keep the progress light in the same yellow family as the Hero circuits. */
 .se-scrub > i { display: none !important; }
 [data-prog='dot'], [data-prog='end'] { display: none !important; }
-[data-prog='bar'] { background-image: linear-gradient(90deg, #E9A91C 0%, #F7C032 30%, #FFE8A3 44%, #FFFFFF 50%, #FFE8A3 56%, #F7C032 70%, #E9A91C 100%) !important; background-size: 260px 2px !important; animation: seFlowBg 1.1s linear infinite !important; box-shadow: 0 0 10px rgba(247, 192, 50, .85), 0 0 3px rgba(255, 220, 120, 1) !important; }
+[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 28%, #FFDB6E 50%, #F7C032 72%) !important; background-size: 260px 2px !important; animation: seFlowBg 2.2s linear infinite !important; box-shadow: 0 0 6px rgba(247,192,50,.55) !important; }
+@media (prefers-reduced-motion: reduce) { [data-prog='bar'] { animation: none !important; } }
 [dir='rtl'] [data-prog='bar'] { animation-direction: reverse !important; }
 
 /* Urgent 3 · What we offer: Fog background, clean graphite cards, #F7C032 accents only. No glowing ovals, no muddy
@@ -573,7 +575,7 @@ html[dir='rtl'] .ipb { padding: 14px 16px 14px 10px; }
 .wo-card { background: #26282B !important; box-shadow: 0 1px 2px rgba(38, 40, 43, .08), 0 18px 34px -20px rgba(38, 40, 43, .45) !important; }
 .wo-stage { position: absolute; left: 10px; right: 10px; top: 10px; height: 182px; border-radius: 12px; background: #2E3034; }
 .wo-pose { position: absolute; left: 50%; top: 14px; width: 176px; height: 176px; margin-left: -88px; object-fit: contain; display: block; }
-.wo-chips { gap: 6px !important; max-height: 56px !important; }
+.wo-chips { gap: 4px 6px !important; max-height: 96px !important; flex: none; /* H.4: three full rows of Shop tags (Display has 4 grades + a maker); never a half-cut row */ }
 .wo-chip { height: 22px; box-sizing: border-box; padding: 0 4px 0 8px !important; gap: 5px !important; font-size: 10px !important; border-radius: 6px !important; }
 .wo-chip .se-info { width: 13px !important; height: 13px !important; font-size: 8.5px !important; margin: 0 !important; }
 
@@ -673,9 +675,11 @@ html.se-intro-done #top [data-hero-text] > *, html.se-intro-done #top [data-hero
    so the fade below starts from exactly the same colour: one continuous floor running into the showroom, no cut */
 .td-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; z-index: 40; pointer-events: none;
   background: linear-gradient(180deg, rgba(31, 32, 35, 0) 0%, rgba(31, 32, 35, .55) 55%, #1F2023 100%); }
-#teardown::after { content: ''; display: block; height: 340px; pointer-events: none;
-  background: linear-gradient(180deg, #1F2023 0%, #202124 8%, #232427 16%, #2A2C2F 24%, #36383B 32%, #4A4C50 40%, #66686C 48%, #86888C 56%, #A6A8AB 64%, #C3C5C7 72%, #D9DBDD 80%, #E8E9EA 88%, #F2F3F4 100%); }
-@media (max-width: 860px) { #teardown::after { height: 160px; } }
+/* H.3.1b (handoff: no seam, no oversized spacer): the same smooth floor-to-showroom fade, 160 px instead of a 340 px empty band */
+/* owner R18 #19: longer, eased (smootherstep) graphite-to-fog fade that lands exactly on the colour What we offer starts with */
+#teardown::after { content: ''; display: block; height: 320px; pointer-events: none;
+  background: linear-gradient(180deg, #1F2023 0%, #1F2023 5%, #212225 10%, #252629 15%, #2B2C2F 20%, #353639 25%, #414245 30%, #515254 35%, #626365 40%, #757678 45%, #888A8C 50%, #9C9D9F 55%, #AFB0B2 60%, #C0C1C3 65%, #D0D1D2 70%, #DCDDDE 75%, #E6E7E8 80%, #ECEDEE 85%, #F0F1F2 90%, #F2F3F4 95%, #F2F3F4 100%); }
+@media (max-width: 860px) { #teardown::after { height: 200px; } }
 
 /* owner (27 Oct) · site-wide entry: every section's eyebrow, title, text and cards rise in, one after another, each time
    the section comes into view (SectionFX toggles data-se-vis; leaving resets it so it replays) */
@@ -776,7 +780,8 @@ h2[data-se-rise][data-se-on] { animation-name: seSecTitle; animation-duration: .
 @keyframes seLed { 0% { transform: translate(0, 0); } 50% { transform: translate(28vw, 30%); } 100% { transform: translate(8vw, 60%); } }
 .se-tex-yel .pl { inset: 0; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 4px); }
 /* R9 · materials: grain fades in from the top (never starts halfway), soft studio light, pointer shine */
-.se-tex { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 320px); mask-image: linear-gradient(180deg, transparent 0, #000 320px); }
+/* H.3.1a (owner CC12: "mouse glow cut in an ugly way"): the pointer shine and grain fade out at the bottom edge too, never a hard cut */
+.se-tex { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 320px, #000 calc(100% - 220px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 320px, #000 calc(100% - 220px), transparent 100%); }
 .se-tex .gr { inset: 0; opacity: .5; background-image: url(/assets/noise/n-c39f7bf612.webp); }
 .se-tex-dark .gr { opacity: .9; filter: invert(1); }
 .se-tex-light .lt, .se-tex-yel .lt { left: 0; right: 0; top: 0; height: 100%; width: auto; margin: 0; border-radius: 0; background: radial-gradient(60% 520px at 50% 0, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 100%), radial-gradient(40% 380px at 85% 55%, rgba(255, 250, 235, .45), rgba(255, 250, 235, 0) 100%); }
@@ -788,9 +793,9 @@ h2[data-se-rise][data-se-on] { animation-name: seSecTitle; animation-duration: .
 @media (prefers-reduced-motion: reduce) { .se-tex-dark .led { animation: none; } }
 /* R8 · the progress line glows again and ends in a circuit pad: a soft moving light runs along the filled part, and the
    head is a small ringed pad with a yellow core (the "Urgent 2" flat line is lifted) */
-[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 0%, #F7C032 35%, #FFF1C2 47%, #F7C032 60%, #F7C032 100%) !important; background-size: 200px 2px !important; animation: seFlowBg 1.6s linear infinite !important; box-shadow: 0 0 8px rgba(247, 192, 50, .75), 0 0 2px rgba(247, 192, 50, .9) !important; }
+[data-prog='bar'] { background-image: linear-gradient(90deg, #F7C032 0%, #F7C032 35%, #FFD24A 47%, #F7C032 60%, #F7C032 100%) !important; background-size: 200px 2px !important; animation: seFlowBg 1.6s linear infinite !important; box-shadow: 0 0 8px rgba(247, 192, 50, .75), 0 0 2px rgba(247, 192, 50, .9) !important; }
 [data-prog='dot'] { display: block !important; top: -4px !important; width: 10px !important; height: 10px !important; margin-inline-start: -5px !important; box-sizing: border-box; background: #26282B !important; border: 2px solid #F7C032; box-shadow: 0 0 10px 2px rgba(247, 192, 50, .65), inset 0 0 0 2px #F7C032 !important; }
-html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F7C032 0%, #F7C032 35%, #FFF1C2 47%, #F7C032 60%, #F7C032 100%) !important; }
+html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F7C032 0%, #F7C032 35%, #FFD24A 47%, #F7C032 60%, #F7C032 100%) !important; }
 /* R8 · Samsoom's chat menu (src/components/home/sections/SamsoomChat.tsx History) */
 .sc-menu-btn { display: grid; place-items: center; width: 38px; height: 36px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: #fff; cursor: pointer; }
 .sc-menu-btn[aria-expanded='true'] { background: #F7C032; border-color: #F7C032; color: #26282B; }
@@ -831,7 +836,7 @@ html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F
 .st-bsam::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #FFD566, #F7C032 65%); }
 .st-bsam > * { position: relative; }
 .st-btx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.st-btx small { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #C98A12; }
+.st-btx small { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #26282B; }
 .st-btx b { font: 700 18px 'Space Grotesk', sans-serif; } .st-btx > span { font: 400 14px/1.45 Inter, sans-serif; color: #4A4D52; }
 .st-bacts { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .st-bacts .st-btn { height: 42px; font-size: 14px; }
 .st-btx { padding-inline-end: 56px; }
@@ -843,7 +848,7 @@ html[dir='rtl'] [data-prog='bar'] { background-image: linear-gradient(270deg, #F
 @keyframes stGlow { 50% { box-shadow: 0 0 0 9999px rgba(20, 21, 23, .62), 0 0 0 3px #F7C032, 0 0 34px 10px rgba(247, 192, 50, .7); } }
 /* R9: help button in the nav + Samsoom's language-first prompt */
 .se-help { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
-.se-help:hover { background: rgba(247, 192, 50, .22); color: #C98A12; transform: rotate(-8deg); }
+.se-help:hover { background: rgba(247, 192, 50, .22); color: #26282B; transform: rotate(-8deg); }
 .st-lang { width: min(560px, 100%); }
 .st-cycle { min-height: 1.3em; animation: stCyc 1.7s ease-in-out both; }
 @keyframes stCyc { 0% { opacity: 0; transform: translateY(8px); filter: blur(3px); } 18%, 82% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-8px); filter: blur(3px); } }
@@ -914,7 +919,7 @@ html:not([lang='en']):not([lang='ar']) :is(h1, h2, h3, h4, p, li, small) { overf
 .st-l2-i:hover { background: #F7C032; transform: translateX(3px); } .st-l2-i:hover svg { color: #26282B; }
 .st-l2-i.det { background: #26282B; color: #fff; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .6); } .st-l2-i.det small { color: #F7C032; } .st-l2-i.det svg { color: #F7C032; }
 .st-l2-i.hint:not(.det) { box-shadow: inset 0 0 0 2px #F7C032; }
-.st-l2-more { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 26px 12px 12px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 55%); color: #C98A12; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .04em; white-space: nowrap; text-transform: uppercase; pointer-events: none; transition: opacity .3s; animation: stMore 1.6s ease-in-out infinite; }
+.st-l2-more { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 26px 12px 12px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 55%); color: #26282B; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .04em; white-space: nowrap; text-transform: uppercase; pointer-events: none; transition: opacity .3s; animation: stMore 1.6s ease-in-out infinite; }
 .st-l2-list.end .st-l2-more { opacity: 0; }
 @keyframes stMore { 0%, 100% { text-shadow: 0 0 0 rgba(247, 192, 50, 0); transform: translateY(0); } 50% { text-shadow: 0 0 12px rgba(247, 192, 50, .9); transform: translateY(2px); } }
 @media (max-width: 680px) { .st-lang2 { grid-template-columns: min(340px, calc(100vw - 32px)); grid-template-rows: auto 1fr; height: min(560px, calc(100vh - 32px)); } .st-l2-sam { flex-direction: row; gap: 10px; padding: 14px 16px; } .st-l2-av { zoom: .56; flex: none; } .st-l2-bubble { flex: 1; width: auto; min-width: 0; font-size: 15px; min-height: 52px; } .st-l2-bubble::after { left: auto; right: -6px; bottom: 50%; margin: 0 0 -7px; } html[dir='rtl'] .st-l2-bubble::after { right: auto; left: -6px; } }
@@ -927,7 +932,7 @@ html:not([lang='en']):not([lang='ar']) :is(h1, h2, h3, h4, p, li, small) { overf
 .sc2-veil { position: fixed; inset: 0; z-index: 9400; display: grid; place-items: center; padding: 16px; background: rgba(20, 21, 23, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: stIn .25s both; }
 .sc2-panel { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; border-radius: 24px; background: #fff; color: #26282B; box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .6); animation: stPop .45s cubic-bezier(.2, 1.3, .4, 1) both; scrollbar-width: thin; scrollbar-color: #F7C032 transparent; }
 .sc2-panel header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: #fff; border-bottom: 1px solid #EEF0F2; } .sc2-panel header b { font: 700 20px 'Space Grotesk', sans-serif; } .sc2-panel header .st-x { position: static; }
-.sc2-panel section { padding: 16px 20px; border-bottom: 1px solid #F2F3F4; } .sc2-panel h4 { margin: 0 0 10px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #C98A12; }
+.sc2-panel section { padding: 16px 20px; border-bottom: 1px solid #F2F3F4; } .sc2-panel h4 { margin: 0 0 10px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #26282B; }
 .sc2-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font: 500 14px Inter, sans-serif; }
 .sc2-row input[type='range'] { width: 180px; accent-color: #F7C032; }
 .sc2-seg { display: inline-flex; padding: 3px; border-radius: 10px; background: #F2F3F4; } .sc2-seg button { height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font: 600 13px Inter, sans-serif; color: #5A5D62; cursor: pointer; } .sc2-seg button.on { background: #26282B; color: #F7C032; }
@@ -955,18 +960,18 @@ html[dir='rtl'] .iad-k { left: auto; right: 26px; }
 .nb-n { position: absolute; top: -3px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #E5484D; color: #fff; font: 700 10px/16px Inter, sans-serif; text-align: center; box-shadow: 0 0 0 2px #26282B; }
 .nb-list { position: absolute; top: calc(100% + 12px); right: -60px; z-index: 60; width: min(360px, calc(100vw - 32px)); max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; border-radius: 18px; background: #fff; color: #26282B; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), inset 0 0 0 1px #EEF0F2; animation: stPop .3s cubic-bezier(.2,1.2,.4,1) both; scrollbar-width: thin; scrollbar-color: #F7C032 transparent; }
 html[dir='rtl'] .nb-list { right: auto; left: -60px; }
-.nb-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #fff; border-bottom: 1px solid #F2F3F4; } .nb-head b { font: 700 16px 'Space Grotesk', sans-serif; } .nb-head button { border: 0; background: none; color: #C98A12; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
+.nb-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #fff; border-bottom: 1px solid #F2F3F4; } .nb-head b { font: 700 16px 'Space Grotesk', sans-serif; } .nb-head button { border: 0; background: none; color: #26282B; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
 .nb-it { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; padding: 12px 16px; color: inherit; text-decoration: none; border-bottom: 1px solid #F6F7F8; } .nb-it:hover { background: #FBFBFA; }
 .nb-it i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #F2F3F4; color: #5A5D62; } .nb-it.new i { background: #F7C032; color: #26282B; box-shadow: 0 0 12px rgba(247,192,50,.45); }
 .nb-it b { display: block; font: 600 14px/1.3 Inter, sans-serif; } .nb-it small { display: block; margin-top: 2px; font: 400 12.5px/1.4 Inter, sans-serif; color: #6A6D72; } .nb-it em { font: 500 11px 'JetBrains Mono', monospace; font-style: normal; color: #9DA1A6; }
 .nb-none { padding: 26px 16px; text-align: center; font: 400 14px Inter, sans-serif; color: #6A6D72; }
 /* R9 · themed FAQ */
-.fq-wrap { max-width: 920px; } .fq-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; } .fq-head .sp-h2 { margin: 0; } .fq-all { margin-inline-start: auto; font: 600 14px Inter, sans-serif; color: #C98A12; text-decoration: none; white-space: nowrap; }
+.fq-wrap { max-width: 920px; } .fq-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; } .fq-head .sp-h2 { margin: 0; } .fq-all { margin-inline-start: auto; font: 600 14px Inter, sans-serif; color: #26282B; text-decoration: none; white-space: nowrap; }
 .fq-ico { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 14px; background: #26282B; color: #F7C032; box-shadow: 0 0 18px rgba(247,192,50,.25); }
 .fq-list { display: flex; flex-direction: column; gap: 10px; }
 .fq-q { border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px #E6E8EA; overflow: hidden; transition: box-shadow .25s; } .fq-q.open { box-shadow: inset 0 0 0 1.5px #F7C032, 0 14px 30px -18px rgba(0,0,0,.25); }
 .fq-q > button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 20px; border: 0; background: none; text-align: start; cursor: pointer; color: #26282B; } .fq-q b { flex: 1; font: 600 16px/1.35 Inter, sans-serif; }
-.fq-n { flex: none; font: 600 12px 'JetBrains Mono', monospace; color: #C98A12; }
+.fq-n { flex: none; font: 600 12px 'JetBrains Mono', monospace; color: #26282B; }
 .fq-q i { width: 14px; height: 14px; position: relative; flex: none; } .fq-q i::before, .fq-q i::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: currentColor; transition: transform .3s; } .fq-q i::after { transform: rotate(90deg); } .fq-q.open i::after { transform: rotate(0); }
 .fq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.2,.8,.2,1); } .fq-a > p { overflow: hidden; margin: 0; padding: 0 20px 0 54px; font: 400 15px/1.6 Inter, sans-serif; color: #4A4D52; } .fq-q.open .fq-a { grid-template-rows: 1fr; } .fq-q.open .fq-a > p { padding-bottom: 18px; }
 /* themes: each topic gets its own edge */
@@ -1008,7 +1013,7 @@ select.bsel-open { box-shadow: 0 0 0 2px #F7C032 !important; }
 .bsel-q { flex: none; height: 38px; margin-bottom: 6px; padding: 0 12px; border: 0; border-radius: 10px; background: #F4F5F6; outline: 0; font: 500 14px Inter, sans-serif; color: #26282B; }
 .bsel-list { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #F7C032 transparent; }
 .bsel-o { display: block; width: 100%; padding: 9px 12px; border: 0; border-radius: 9px; background: none; text-align: start; font: inherit; color: inherit; cursor: pointer; } .bsel-o.hi { background: rgba(247,192,50,.16); } .bsel-o.on { background: #26282B; color: #F7C032; font-weight: 600; } .bsel-o:disabled { opacity: .4; cursor: default; }
-.bsel-g { padding: 10px 12px 4px; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #C98A12; } .bsel-none { padding: 12px; color: #8A8D92; }
+.bsel-g { padding: 10px 12px 4px; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #26282B; } .bsel-none { padding: 12px; color: #8A8D92; }
 /* R9 · seasonal ribbon + pop-up ad */
 .spm-ev { position: fixed; left: 50%; bottom: 18px; z-index: 9100; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 180px); padding: 9px 10px 9px 44px; border-radius: 999px; transform: translateX(-50%); font: 600 13.5px Inter, sans-serif; box-shadow: 0 18px 40px -16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.15); animation: seRise .5s both; }
 .spm-ev span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .spm-ev button { flex: none; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(0,0,0,.18); color: inherit; cursor: pointer; font-size: 11px; }
@@ -1136,7 +1141,7 @@ html[dir='rtl'] .se-qs-sw.on i { transform: translateX(-18px); } html[dir='rtl']
 .st-veil.st-veil-lang .st-l2-i.det { background: #26282B !important; color: #fff !important; box-shadow: 0 10px 22px -12px rgba(38, 40, 43, .6) !important; }
 .st-veil.st-veil-lang .st-l2-i.det small, .st-veil.st-veil-lang .st-l2-i.det svg { color: #F7C032 !important; }
 .st-veil.st-veil-lang .st-l2-i.hint:not(.det) { box-shadow: inset 0 0 0 2px #F7C032 !important; }
-.st-veil.st-veil-lang .st-l2-more { background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .92) 45%, #fff 70%) !important; color: #C98A12 !important; }
+.st-veil.st-veil-lang .st-l2-more { background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .92) 45%, #fff 70%) !important; color: #26282B !important; }
 .st-veil.st-veil-lang .st-l2-sam { background:
     radial-gradient(120px 40px at 50% 0, rgba(255, 250, 240, .28) 0%, rgba(255, 250, 240, .08) 45%, rgba(255, 250, 240, 0) 100%),
     radial-gradient(260px 300px at 50% -6%, rgba(255, 246, 228, .14) 0%, rgba(255, 246, 228, .07) 35%, rgba(255, 246, 228, 0) 100%),
@@ -1189,9 +1194,9 @@ html[data-sam-done] [data-sam-talk] [data-sm-mouth] > span:first-child { width: 
 
 /* owner (19 Nov): "the welcome bubble feels cheap and 3D next to Samsoom's graphics": a real speech bubble now: flat
    white, a soft shadow, graphite text, a small curved tail pointing at him, set beside his head like a chat message */
-.st-veil-lang .st-l2-bubble { width: auto !important; max-width: 210px !important; min-height: 0 !important; margin: 0 0 6px 34px; padding: 11px 16px !important; border-radius: 18px 18px 18px 6px !important; background: #FFFFFF !important; color: #26282B !important; font: 600 16px/1.3 'Space Grotesk', Inter, sans-serif !important; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.04) !important; animation: stBub .45s cubic-bezier(.2,1.2,.4,1) both, stBubF 4s 1s ease-in-out infinite !important; transform-origin: 0% 100%; }
+.st-veil-lang .st-l2-bubble { width: auto !important; max-width: 210px !important; min-height: 0 !important; margin: 0 0 6px 34px; padding: 11px 16px !important; border-radius: 18px 18px 18px 6px; background: #FFFFFF !important; color: #26282B !important; font: 600 16px/1.3 'Space Grotesk', Inter, sans-serif !important; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.04) !important; animation: stBub .45s cubic-bezier(.2,1.2,.4,1) both, stBubF 4s 1s ease-in-out infinite !important; transform-origin: 0% 100%; }
 .st-veil-lang .st-l2-bubble::after { left: -6px !important; bottom: 0 !important; width: 16px !important; height: 14px !important; margin: 0 !important; transform: none !important; border-radius: 0 !important; background: #FFFFFF !important; clip-path: path('M16 0 C14 8 9 12 0 14 C6 14 12 13 16 10 Z'); }
-html[dir="rtl"] .st-veil-lang .st-l2-bubble { margin: 0 34px 6px 0; border-radius: 18px 18px 6px 18px !important; transform-origin: 100% 100%; }
+html[dir="rtl"] .st-veil-lang .st-l2-bubble { margin: 0 34px 6px 0; border-radius: 18px 18px 6px 18px; transform-origin: 100% 100%; }
 @keyframes stBub { from { opacity: 0; transform: scale(.7) translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes stBubF { 50% { transform: translateY(-3px); } }
 /* Samsoom's concentration tongue (mood 'fix'): pokes out at the side of the smile and wiggles */
@@ -1201,9 +1206,9 @@ html[dir="rtl"] .st-veil-lang .st-l2-bubble { margin: 0 34px 6px 0; border-radiu
 .lp3 .lp3-jump { animation: none; }
 /* R10 (owner: "make it more matching, not change its colour or direction; keep it coming from Samsoom"): the yellow
    bubble again, centred over Samsoom with its tail pointing down at him; only the finish is refined */
-html body .st-veil-lang .st-l2-bubble { width: auto !important; max-width: 220px !important; min-height: 0 !important; margin: 0 auto 14px !important; padding: 12px 18px !important; border-radius: 20px !important; background: linear-gradient(180deg, #FFD566, #F7C032 70%) !important; color: #26282B !important; font: 700 17px/1.25 'Space Grotesk', Inter, sans-serif !important; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 18px 40px -16px rgba(247,192,50,.6) !important; transform-origin: 50% 100% !important; }
+html body .st-veil-lang .st-l2-bubble { width: auto !important; max-width: 220px !important; min-height: 0 !important; margin: 0 auto 14px !important; padding: 12px 18px !important; border-radius: 20px; background: linear-gradient(180deg, #FFD566, #F7C032 70%) !important; color: #26282B !important; font: 700 17px/1.25 'Space Grotesk', Inter, sans-serif !important; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 18px 40px -16px rgba(247,192,50,.6) !important; transform-origin: 50% 100% !important; }
 html body .st-veil-lang .st-l2-bubble::after { left: 50% !important; bottom: -8px !important; width: 18px !important; height: 18px !important; margin: 0 0 0 -9px !important; transform: rotate(45deg) !important; border-radius: 3px !important; background: #F7C032 !important; clip-path: none !important; }
-html[dir="rtl"] body .st-veil-lang .st-l2-bubble { margin: 0 auto 14px !important; border-radius: 20px !important; }
+html[dir="rtl"] body .st-veil-lang .st-l2-bubble { margin: 0 auto 14px !important; border-radius: 20px; }
 @media (max-width: 680px) { html body .st-veil-lang .st-l2-bubble { margin: 0 !important; font-size: 15px !important; } html body .st-veil-lang .st-l2-bubble::after { left: auto !important; right: -7px !important; bottom: auto !important; top: 50% !important; margin: -9px 0 0 0 !important; } html[dir="rtl"] body .st-veil-lang .st-l2-bubble::after { right: auto !important; left: -7px !important; } }
 /* R12 (owner: "his tongue looks like something red on his cheeks"): a clear cartoon tongue: outlined in graphite like his
    mouth, a centre groove, hanging from the lip and poking out a little to one side, wiggling as he concentrates */
@@ -1216,3 +1221,86 @@ html[dir="rtl"] body .st-veil-lang .st-l2-bubble { margin: 0 auto 14px !importan
 @keyframes seSecTitle { 0% { opacity: 0; translate: 0 70px; clip-path: inset(0 0 100% 0); letter-spacing: .04em; } 100% { opacity: 1; translate: 0 0; clip-path: inset(-20% -5% -20% -5%); letter-spacing: normal; } }
 [data-se-rise][data-se-on] { animation-duration: 1s !important; animation-delay: calc(min(var(--i, 0), 8) * 110ms + 60ms) !important; }
 h2[data-se-rise][data-se-on] { animation-duration: 1.1s !important; }
+
+/* owner (Nov, doc 4): the cookie bar's icon and buttons were too big and each button a different width. One scale: a 38px mark and
+   three buttons of the same height AND width (a quiet grey, the graphite one, the yellow one), the same weight. */
+.sc2-cookie { width: 38px !important; height: 38px !important; } .sc2-cookie svg { width: 22px; height: 22px; }
+.sc2-bacts .st-btn { height: 40px !important; width: 108px; min-width: 108px; padding: 0 12px !important; font-size: 13.5px !important; font-weight: 650 !important; border-radius: 11px !important; justify-content: center; }
+.sc2-banner { padding: 12px 16px !important; gap: 14px !important; }
+@media (max-width: 760px) { .sc2-bacts .st-btn { width: auto; min-width: 0; height: 36px !important; } }
+
+/* Keep the tail outside the bubble and the sheen inside its rounded surface. */
+html body .st-veil-lang .st-l2-bubble { background: linear-gradient(165deg, #FFE69A 0%, #F7C032 62%, #EFB623 100%) !important; color: #26282B !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4); overflow: visible; isolation: isolate;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 -3px 7px rgba(145,95,0,.2), 0 18px 32px -14px rgba(0,0,0,.7) !important;
+  animation: stBubIn .45s cubic-bezier(.22,1,.36,1) both, stBubFloat 4.2s ease-in-out .45s infinite !important; }
+html body .st-veil-lang .st-l2-bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%) -100% 0 / 220% 100% no-repeat;
+  animation: stBubShine 1.1s ease-out .25s both; }
+html body .st-veil-lang .st-l2-bubble::after { z-index: -1; background: #EFB623 !important;
+  transform: none !important; clip-path: polygon(0 0, 100% 0, 50% 100%) !important; }
+@media (max-width: 680px) {
+  html body .st-veil-lang .st-l2-bubble::after { clip-path: polygon(0 0, 100% 50%, 0 100%) !important; }
+  html[dir="rtl"] body .st-veil-lang .st-l2-bubble::after { clip-path: polygon(100% 0, 0 50%, 100% 100%) !important; }
+}
+@keyframes stBubIn {
+  from { opacity: 0; transform: scale(.88, .78); border-radius: 6px; }
+  to { opacity: 1; transform: none; border-radius: 20px; }
+}
+@keyframes stBubFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes stBubShine { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { html body .st-veil-lang .st-l2-bubble, html body .st-veil-lang .st-l2-bubble::before { animation: none !important; } }
+@media (max-width: 380px) { .sc2-bacts { flex-wrap: wrap; } .sc2-bacts .st-btn { flex: 1 1 28% !important; min-width: 0 !important; padding: 0 6px !important; font-size: 12px !important; overflow-wrap: anywhere; line-height: 1.1; height: auto !important; min-height: 36px; } }
+
+/* owner (Nov, doc 1, What we offer, the three boxes): "the frame given to each scene: nothing may go outside it or touch anything outside; the cartons drop in
+   from outside the frame; the background is not a real studio; the three subjects are not placed alike". Each scene is now exactly the frame (clipped to its
+   rounded corners), the subjects sit on the same centre line with a soft contact shadow on a lit studio floor that fades into shade. */
+.wwo-boxes [data-w='Rscene'], .wwo-boxes [data-w='Wscene'], .wwo-boxes [data-w='Gscene'] { width: 760px !important; height: 528px !important; margin: 28px -24px 0 !important; overflow: hidden !important; border-radius: 36px !important; isolation: isolate; flex: none; }
+.wwo-boxes [data-w='Rscene']::after, .wwo-boxes [data-w='Wscene']::after, .wwo-boxes [data-w='Gscene']::after { content: '' !important; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: -1; pointer-events: none; }
+.wwo-boxes [data-w='Rscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(0,0,0,.5), rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(0,0,0,.4)); }
+/* owner R18 #28: one shadow only. The pallet render carries its own contact shadow on the floor, so the extra brown pool
+   behind it (which made it look like it floated) is gone; only the soft floor tone stays. */
+.wwo-boxes [data-w='Wscene']::after { background: linear-gradient(180deg, rgba(255,255,255,0), rgba(120,80,0,.22)); }
+.wwo-boxes [data-w='Gscene']::after { background: radial-gradient(60% 55% at 50% 38%, rgba(38,40,43,.28), rgba(38,40,43,0) 72%), linear-gradient(180deg, rgba(255,255,255,0), rgba(38,40,43,.12)); }
+.wwo-boxes [data-w='Rscene'] > *, .wwo-boxes [data-w='Wscene'] > *, .wwo-boxes [data-w='Gscene'] > * { max-width: none; }
+
+/* R16: the language chooser is never a trap — a quiet × in its corner (Esc works too) */
+.st-l2-x { position: absolute; top: 10px; right: 10px; z-index: 3; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #8C9096; cursor: pointer; transition: background .15s, color .15s; }
+.st-l2-x:hover { background: #F2F3F4; color: #26282B; }
+.st-l2-x:focus-visible { outline: 2px solid #F7C032; outline-offset: 2px; }
+html[dir='rtl'] .st-l2-x { right: auto; left: 10px; }
+html[data-theme='dark'] .st-l2-x:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  #top .hero-board-trace {
+    stroke-dasharray: 1;
+    animation: heroBoardTrace .9s ease-out backwards;
+  }
+  #top .hero-board-trace:nth-of-type(even) { animation-delay: .18s; }
+  #top .hero-board-trace:nth-of-type(3n) { animation-delay: .3s; }
+  #top .hero-board-pads { animation: heroBoardPads .5s .55s both; }
+  @keyframes heroBoardPads { from { opacity: 0; } to { opacity: .8; } }
+  @keyframes heroBoardTrace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+#top .hero-board-pads { opacity: .8; }
+#top .hero-board-pads[fill="#f7c032"] { filter: drop-shadow(0 0 2px #f7c03280); }
+
+/* H.9.1a (obs): the repair film opens the phone like a book; its open screen half was cut by the edge of a 560 px square
+   canvas (it looked like a black slab clipped at the left of the stage). The canvas now spans the whole 760 px stage, so
+   every frame of the repair stays inside the frame.
+   H.3 / H.10 (obs): an old 2 px border-top on the stage floor drew a hard grey horizon across all three stages, through
+   the globe; the floor now melts into the wall as the newer rule intends. */
+.wwo-boxes .wo-rflip { width: 760px !important; }
+.wwo-boxes [data-w='Rscene']::after, .wwo-boxes [data-w='Wscene']::after, .wwo-boxes [data-w='Gscene']::after { border-top: 0 !important; }
+/* H.3 rule ("none of them may go outside of that frame or touch anything outside"): the full carton stack touched and was
+   cut by the top of the Wholesale stage; the pallet is a little smaller and sits lower, so the tallest stack keeps clear air */
+.wwo-boxes .wo-pd { width: 520px !important; transform: translate(-50%, -40%) !important; }
+/* owner R18 #10: the title never runs along the X / Skip / mute row. The small step counter shares that row (and stops
+   short of the buttons); the title and the text always start on the line below it, full width. */
+.st-btx { padding-inline-end: 0 !important; }
+.st-btx small { display: flex; align-items: center; min-height: 30px; margin-top: -6px; padding-inline-end: 132px; }

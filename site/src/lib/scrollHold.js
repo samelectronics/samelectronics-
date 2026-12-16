@@ -22,7 +22,7 @@ export function holdAt(el, { onSwipe, onRelease } = {}) {
   const sc = () => { if (performance.now() - settling < 700) return; if (Math.abs(window.scrollY - goal) > 4) window.scrollTo({ top: goal }); };
   const fix = setTimeout(() => { goal = target(); window.scrollTo({ top: goal }); settling = 0; }, 750);
   let y0 = null, x0 = null, used = false, taps = [];
-  const fast = () => { const n = performance.now(); taps = taps.filter((t) => n - t < 1200); taps.push(n); return taps.length >= 3; };
+  const fast = () => { const n = performance.now(); taps = taps.filter((t) => n - t < 1200); taps.push(n); return taps.length >= 2; };
   const swipe = (dir) => { if (fast()) { release(); return; } onSwipe && onSwipe(dir); };
   const ts = (e) => { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; used = false; };
   const tm = (e) => {
@@ -47,12 +47,13 @@ export function holdAt(el, { onSwipe, onRelease } = {}) {
   document.documentElement.classList.add('sh-on');
   let done = false;
   function release() {
-    if (done) return; done = true; active = null; 
+    if (done) return; done = true; active = null; clearTimeout(wd);
     window.removeEventListener('touchstart', ts); window.removeEventListener('touchmove', tm); window.removeEventListener('wheel', wh); window.removeEventListener('keydown', key); window.removeEventListener('scroll', sc); clearTimeout(fix);
     chip.classList.add('out'); setTimeout(() => chip.remove(), 250);
     document.documentElement.classList.remove('sh-on');
     onRelease && onRelease();
   }
-  active = release;
-  return release;
+  const wd = setTimeout(release, 12000); /* never held for long: the page lets go on its own while the show keeps playing */
+  active = () => { clearTimeout(wd); release(); };
+  return active;
 }

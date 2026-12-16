@@ -1,0 +1,220 @@
+/* Owner R20 overrides (docs/owner/HOME_SHOP_COMMENTS_R20.md), loaded last so it wins. */
+
+/* R20 #17: Original is a yellow tag with graphite text (was graphite with yellow text) */
+html body .tq.q-OR, html body .gt.q-OR, html body .pc-gr.g-OR, html body .hi-gr.g-OR { background: #F7C032 !important; background-image: none !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border-color: #F7C032 !important; --qc: #F7C032; --qd: #F7C032; --qt: #F7C032; --qb: #F7C032; --ql: #F7C032; --qi: #26282B; --c1: #F7C032 !important; --c2: #F7C032 !important; --ink: #26282B !important; }
+
+/* R20 #21: Shop "Good to know" (Questions & answers): no striped material, no rounded top; a clean graphite band that
+   starts on a straight line, like the other full-width sections */
+main:has(.shop-grid) #faq.fq-sec, body:has(.shop-grid) #faq.fq-sec { border-radius: 0 !important; background: #26282B !important; box-shadow: none !important; border-top: 1px solid rgba(255,255,255,.06); }
+
+/* R20 #1: the loader's exit. "All set" holds, then the screen opens: the logo and ring lift and grow a little while the
+   graphite thins out over ~0.9 s, with the hero already making its entrance underneath. */
+html body .se-bootv[data-leaving] { animation: r20BootOut .9s cubic-bezier(.4, 0, .2, 1) forwards !important; pointer-events: none; }
+html body .se-bootv[data-leaving] .se-boot-c { animation: r20BootLift .9s cubic-bezier(.4, 0, .2, 1) forwards; }
+html body .se-bootv[data-leaving] .se-boot-bg { animation: r20BootBg .6s ease-out forwards; }
+@keyframes r20BootOut { 0% { opacity: 1; } 35% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes r20BootLift { 0% { transform: none; opacity: 1; filter: none; } 100% { transform: translateY(-14px) scale(1.12); opacity: 0; filter: blur(4px); } }
+@keyframes r20BootBg { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body .se-bootv[data-leaving], html body .se-bootv[data-leaving] .se-boot-c { animation-duration: .2s !important; } }
+
+/* R20 #12: page-switch loading screen (components/site/PageSwitch.tsx). Before React: a graphite veil with the logo, so
+   the new page never shows half-built; then the screen with the ring, the page name and "All set". */
+html.se-pswitch body::before { content: ''; position: fixed; inset: 0; z-index: 199; background: #26282B; }
+html.se-pswitch body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 46px); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; z-index: 200; background: #26282B url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
+html body .ps-v { position: fixed; inset: 0; z-index: 201; display: grid; place-items: center; background: #26282B; overflow: hidden; }
+html body .ps-c { display: flex; flex-direction: column; align-items: center; gap: 0; position: relative; z-index: 1; }
+html body .ps-logo { position: relative; width: 160px; height: 160px; display: grid; place-items: center; margin-top: -32px; }
+html body .ps-logo svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+html body .ps-logo img { width: 120px; height: 120px; border-radius: 50%; position: relative; animation: bootLogo2 .5s ease-out both; }
+html body .ps-logo .se-boot-glow { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
+html body .ps-name { margin-top: 26px; font: 700 clamp(40px, 7vw, 76px)/1 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; letter-spacing: -.02em; color: #fff; text-align: center; max-width: 90vw; text-wrap: balance;
+  background: linear-gradient(100deg, #fff 0 40%, #F7C032 50%, #fff 60% 100%) 0 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: psName .55s cubic-bezier(.16, 1, .3, 1) both, psSheen 1.6s cubic-bezier(.45, 0, .2, 1) .35s both; }
+html body .ps-st { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; height: 22px; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif; color: rgba(255,255,255,.72); animation: bootLine .35s cubic-bezier(.2, .8, .2, 1) both; }
+html body .ps-st i { width: 6px; height: 6px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.8); animation: psDot 1s ease-in-out infinite; }
+html body .ps-st.ready { color: #fff; font-weight: 600; }
+@keyframes psName { from { opacity: 0; transform: translateY(18px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes psSheen { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@keyframes psDot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (max-width: 640px) { html body .ps-logo { transform: scale(.85); } }
+html body .ps-v[data-leaving], html body .ps-v[data-leaving] .se-boot-c { animation-duration: .75s !important; }
+/* the loading screens sit above every pop-up (the achievement token used to show on top) */
+html body .ps-v, html body .se-bootv { z-index: 2147482000 !important; }
+html.se-pswitch body::before { z-index: 2147481999; } html.se-pswitch body::after { z-index: 2147482000; }
+
+/* R20 #15: Sort in the site's look. One calm pill in the toolbar ("SORT  Best match ⌄", no pill inside the pill); a white
+   sheet with a hairline edge; rows are quiet, the hovered row gets a soft yellow tint (no glow, no lift), and the chosen
+   one is marked by a small yellow check and a yellow bar on its edge instead of heavy bold grey. */
+html body .shop-bar .sm-btn, html body .shop-bar .sm-btn:hover { box-shadow: none !important; background: transparent !important; border-radius: 0 !important; height: 32px; padding: 0 6px 0 2px !important; }
+html body .shop-bar .sm-btn b { font-weight: 600; color: #26282B; }
+html body .shop-bar .sm-btn svg { color: #C99A1E; transition: transform .2s; }
+html body .shop-bar .sm-wrap.open .sm-btn svg { transform: rotate(180deg); }
+html body .sm-sheet { min-width: 240px; padding: 6px !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 0 0 1px #E4E5E8, 0 18px 40px -18px rgba(38,40,43,.35) !important; }
+html body .sm-opt, html body .sm-opt:hover, html body .sm-opt.hi, html body .sm-opt.on { position: relative; padding: 10px 12px 10px 16px !important; border-radius: 9px !important; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif !important; color: #3D3E3F !important; background: transparent !important; box-shadow: none !important; filter: none !important; transform: none !important; translate: none !important; }
+html body .sm-opt.hi, html body .sm-opt:hover { background: #FFF8E3 !important; color: #26282B !important; }
+html body .sm-opt.on { color: #26282B !important; font-weight: 600 !important; }
+html body .sm-opt.on::before { content: ''; position: absolute; inset-inline-start: 5px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: #F7C032; }
+html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #C99A1E !important; stroke: #C99A1E !important; }
+
+/* Website chat (owner R20 #3): its own designed icon, a yellow chat bubble on a graphite tile with the store
+   logo tinted inside the bubble (cropped, not shown in full). Used in the bar, the contact rows, the sheet mark
+   and the buttons inside the option. Replaces the R19 yellow tile + glyph mask. */
+html body .blg.web, html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, html body .se-qr-logo .blg.web,
+html body .cx2.lit.web .cx2-mark .blg.web {
+  background: url(/assets/webchat-icon-128.webp) center / cover no-repeat !important; border-radius: 23.5% !important;
+  box-shadow: 0 1px 2px rgba(26,27,29,.18) !important; }
+html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit.web .cx2-mark .blg.web { background-image: url(/assets/webchat-icon-256.webp) !important; }
+html body .blg.web::before, html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before,
+html body .cx2.lit.web .cx2-mark .blg.web::before { content: none !important; display: none !important; }
+html body .shs-b .web-ic { width: 22px; height: 22px; border-radius: 23.5%; flex: none; display: block; }
+html body .ck-sw-b .ic img.web-ic, html body .ck-a .ic img.web-ic { border-radius: 23.5% !important; object-fit: cover !important; filter: none !important; background: none !important; }
+/* the sheet's big mark: the icon IS the tile (no second yellow tile around it) */
+html body .cx2.lit.web .cx2-mark { background: url(/assets/webchat-icon-256.webp) center / cover no-repeat !important; border-radius: 26% !important;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 8px 16px -8px rgba(26,27,29,.5) !important; }
+html body .cx2.lit.web .cx2-mark > * { display: none !important; }
+
+/* Team (owner R20 #8): the flipped badge shows its own back (the global button hover filter flattened the 3D flip, so
+   a mirrored front showed). The back carries the member's role big, their monogram as a watermark, and what they help with. */
+html body .tm-card.no-fx:hover { filter: none !important; translate: none !important; }
+html body .tm-face.back .tm-bk-mono { position: absolute; right: -10px; bottom: -22px; font: 700 132px/1 'Space Grotesk', sans-serif; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(247,192,50,.22); pointer-events: none; z-index: 0; }
+[dir='rtl'] html body .tm-face.back .tm-bk-mono, html[dir='rtl'] body .tm-face.back .tm-bk-mono { right: auto; left: -10px; }
+html body .tm-face.back > *:not(.tm-bk-mono):not(.tm-gloss):not(.tm-slot-cut) { position: relative; z-index: 1; }
+html body .tm-face.back .tm-k { font: 600 10.5px/1.3 'JetBrains Mono', monospace !important; letter-spacing: .12em; color: #F7C032 !important; }
+html body .tm-face.back .tm-bk-role { display: block; margin: 4px 0 2px; font: 700 19px/1.15 'Space Grotesk', sans-serif; color: #fff; letter-spacing: -.01em; }
+html body .tm-face.back .tm-k2 { margin-top: 8px; }
+html body .tm-slot.f .tm-face.back { background: linear-gradient(170deg, #3D3E3F, #26282B) !important; box-shadow: inset 0 0 0 3px #F7C032 !important; }
+
+/* The Feed (owner R20 #10: "the phone is 2D paper thin"): a real phone depth (≈ 8 mm on a 72 mm body) built from 14
+   rounded metal slices between the screen and the back, so edges AND corners read as a solid titanium frame. */
+html body #social .fx { --D: 32px; }
+@media (max-width: 640px) { html body #social .fx { --D: 22px; } }
+html body #social .fx-ext { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+html body #social .fx-ext i { position: absolute; inset: 0; border-radius: 52px; transform: translateZ(calc(var(--D) * (-1 - var(--i)) / 15));
+  rotate: x var(--px, 0deg); transition: rotate .5s cubic-bezier(.2,.8,.2,1);
+  background: linear-gradient(172deg, #F2F3F5 0%, #B8BCC1 22%, #D8DADD 46%, #9EA2A8 70%, #C9CCD0 100%);
+  filter: brightness(calc(.72 + .5 * sin(var(--i) / 13 * 3.1416))); }
+html body #social .fx-back { rotate: x var(--px, 0deg); transition: rotate .5s cubic-bezier(.2,.8,.2,1); transform: translateZ(calc(var(--D) * -1)) !important; }
+html body #social .fx-side { display: none !important; }
+@media (max-width: 640px) { html body #social .fx-ext i { border-radius: 42px; } }
+@media (prefers-reduced-motion: reduce) { html body #social .fx-ext i { transition: none; } }
+
+/* Shop family tiles (owner R20 #14): every family shows its real part + carton render, larger and cropped in on the
+   product (the renders carry a wide studio margin), with a soft contact shadow so they sit on the tile, not flat */
+html body .shop-cat img { width: 132px !important; height: 104px !important; object-fit: cover !important; object-position: 46% 64% !important;
+  filter: drop-shadow(0 10px 10px rgba(38,40,43,.14)) !important; margin: -6px 0 2px !important; }
+@media (max-width: 560px) { html body .shop-cat img { width: 104px !important; height: 82px !important; } }
+
+/* My devices (owner R20 #13: "too bold and huge, and an added phone overflows its frame"): one quiet line. A plain
+   label, slim 32px chips with the phone photo CONTAINED in a small rounded window, name in regular weight, the brand
+   line dropped; Add stays a quiet link. On phones the chips scroll in one row and the switch sits under it. */
+html body .shop-hd .shop-devs { gap: 8px !important; align-items: center !important; }
+html body .shop-hd .shop-devs .sd-lab { font: 500 12.5px/1 Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(255,255,255,.62) !important; }
+html body .shop-hd .shop-devs .sd-lab svg { width: 14px; height: 14px; }
+html body .shop-hd .shop-devs .sd-dev { height: 32px !important; min-height: 0 !important; padding: 0 4px 0 3px !important; gap: 7px !important; border-radius: 999px !important;
+  background: rgba(255,255,255,.08) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; transform: none !important; max-width: 220px !important; }
+html body .shop-hd .shop-devs .sd-dev:hover { background: rgba(255,255,255,.13) !important; }
+html body .shop-hd .shop-devs .sd-dev.y { background: rgba(247,192,50,.16) !important; box-shadow: inset 0 0 0 1.5px #F7C032 !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-ph { width: 26px !important; height: 26px !important; border-radius: 50% !important; overflow: hidden !important; background: #F2F3F4 !important; flex: none !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-ph .mdl-photo, html body .shop-hd .shop-devs .sd-dev .sd-ph img { max-width: 22px !important; max-height: 22px !important; width: auto !important; height: auto !important; object-fit: contain !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-art .dv-art, html body .shop-hd .shop-devs .sd-dev .sd-ph svg { width: 22px !important; height: 22px !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-n { min-width: 0; display: block !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-n b { display: block; font: 500 13px/1.2 Inter, sans-serif !important; color: inherit !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .shop-hd .shop-devs .sd-dev .sd-n small { display: none !important; }
+html body .shop-hd .shop-devs .sd-dev .x { width: 22px !important; height: 22px !important; font-size: 15px !important; border-radius: 50% !important; background: transparent !important; color: rgba(255,255,255,.55) !important; }
+html body .shop-hd .shop-devs .sd-dev .x:hover { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+html body .shop-hd .shop-devs .fit-sw { font: 500 12.5px/1.2 Inter, sans-serif !important; color: rgba(255,255,255,.72) !important; }
+html body .shop-hd .shop-devs .dp-btn { font: 500 13px/1 Inter, sans-serif !important; }
+html body .shop-hd .shop-devs .sd-list { display: contents; }
+@media (max-width: 760px) {
+  html body .shop-hd .shop-devs { flex-wrap: wrap !important; }
+  html body .shop-hd .shop-devs .sd-list { display: flex !important; flex: 1 1 100% !important; order: 2; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+  html body .shop-hd .shop-devs .sd-list::-webkit-scrollbar { display: none; }
+  html body .shop-hd .shop-devs .sd-list > .sd-dev, html body .shop-hd .shop-devs .sd-list > .dp { flex: none !important; width: auto !important; max-width: 200px !important; }
+  html body .shop-hd .shop-devs .sd-list > .dp .dp-btn { width: auto !important; white-space: nowrap; }
+  html body .shop-hd .shop-devs .fit-sw { order: 3; }
+  html body .shop-hd .shop-devs .sd-list > .dp { order: -1; }
+}
+
+/* Listing buttons (owner R20 #19: "they glitch, appear and disappear fast, hard to click, and turn graphite/black when
+   clicked"): the global hover lift moved the button out from under the pointer (hover on/off flicker), and phones painted
+   their dark tap highlight on press. Here the buttons never move; each state keeps its own colour; a press only dims a touch. */
+html body .pv :is(.pv-add, .pv-ordnow, .pv-qty button, .pv-ask .sp-btn), html body .pv-veil :is(.pv-add, .pv-ordnow, .pv-qty button, .pv-ask .sp-btn) {
+  translate: none !important; transform: none !important; filter: none !important; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color .18s ease, box-shadow .18s ease, opacity .12s ease !important; }
+html body .pv-veil .pv-add:not(:disabled), html body .pv-veil .pv-add:not(:disabled):is(:hover, :active, :focus, :focus-visible) {
+  background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .pv-veil .pv-add:not(:disabled):hover { box-shadow: 0 8px 18px -10px rgba(247,192,50,.9), inset 0 0 0 1px rgba(38,40,43,.08) !important; }
+html body .pv-veil .pv-ordnow, html body .pv-veil .pv-ordnow:is(:hover, :active, :focus, :focus-visible) { background: #fff !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: inset 0 0 0 2px #26282B !important; }
+html body .pv-veil .pv-ordnow:hover { background: #FFF3CC !important; }
+html body .pv-veil :is(.pv-add, .pv-ordnow):active { opacity: .88; }
+html body .pv-veil :is(.pv-add, .pv-ordnow):focus-visible { outline: 2px solid #F7C032 !important; outline-offset: 2px; }
+html body .pv-veil .pv-ordnow svg { stroke: currentColor !important; }
+html body :is(button, a, [role='button']) { -webkit-tap-highlight-color: transparent; }
+
+/* "About this model" lagging on phones (owner R20 #19): the photo's drop-shadow filter and the blurred veil behind the
+   scrolling sheet were repainted on every scroll frame. On touch / small screens: no filter (the soft floor shadow under
+   the photo stays), the card is its own paint layer, and the veil is a plain tint. */
+@media (max-width: 900px), (hover: none) {
+  html body .pv-about { contain: layout paint; transform: translateZ(0); }
+  html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { filter: none !important; }
+  html body .pv-veil { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(20,21,23,.62) !important; }
+}
+
+/* Report (owner R20 #18): a chat-app style preview, your message as a bubble on a soft wallpaper with time + ticks */
+html body .shs-msg.rp-chat { padding: 14px 12px !important; border-radius: 14px !important; background-color: #EFEAE2 !important;
+  background-image: radial-gradient(rgba(38,40,43,.05) 1px, transparent 1.4px) !important; background-size: 14px 14px !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.06) !important; }
+html body .rp-bub { position: relative; margin-inline-start: auto; max-width: 92%; padding: 8px 10px 6px 12px; border-radius: 12px 4px 12px 12px; background: #D9FDD3; box-shadow: 0 1px 1px rgba(38,40,43,.12); }
+html[dir='rtl'] body .rp-bub { border-radius: 4px 12px 12px 12px; }
+html body .rp-bub p { margin: 0; font: 400 13px/1.45 Inter, sans-serif; color: #26282B; overflow-wrap: anywhere; }
+html body .rp-bub small { display: block; text-align: end; margin-top: 2px; font: 500 10.5px/1 Inter, sans-serif; color: #667781; }
+html body .rp-bub small i { font-style: normal; color: #53BDEB; letter-spacing: -2px; }
+html body .rp-auto { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font: 500 12.5px/1.35 Inter, sans-serif; color: #5B5F65; }
+html body .rp-auto i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #5FD49A; box-shadow: 0 0 0 3px rgba(95,212,154,.22); }
+
+/* Breadcrumb (owner R20 #20): a minimal, faded trail at the top of every header and listing (Home › Shop › part);
+   it lights up when you point at it or tab into it, and the link under the pointer turns yellow. */
+html body .sp-crumb { display: flex !important; flex-wrap: wrap; align-items: center; gap: 2px 8px !important; font: 500 12px/1.4 Inter, sans-serif !important;
+  letter-spacing: 0 !important; text-transform: none !important; opacity: .5; transition: opacity .25s ease; }
+html body .sp-crumb:is(:hover, :focus-within) { opacity: 1; }
+html body .sp-crumb a, html body .sp-crumb span { color: inherit !important; text-decoration: none !important; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; font: inherit !important; transition: color .2s ease; }
+html body .sp-crumb a:is(:hover, :focus-visible) { color: #F7C032 !important; }
+html body .sp-crumb.dark a:is(:hover, :focus-visible), html body :is(.pv, .shs, [data-tone="light"]) .sp-crumb a:is(:hover, :focus-visible) { color: #A77A0B !important; }
+html body .sp-crumb a:active { opacity: .7; }
+html body .sp-crumb [aria-current], html body .sp-crumb > span:last-child { font-weight: 600 !important; }
+html body .sp-crumb > i { display: inline-block !important; flex: none; width: 5px !important; height: 5px !important; margin: 0 1px !important; border: solid currentColor !important; border-width: 1.5px 1.5px 0 0 !important;
+  background: none !important; border-radius: 0 !important; transform: rotate(45deg) !important; opacity: .7; }
+html[dir='rtl'] body .sp-crumb > i { transform: rotate(-135deg) !important; }
+
+/* Listing tools row (owner R20 #18/#19: "Report doesn't work", "hard to click"): R19 made Favourite position:static, so
+   its invisible tap-area ::before (absolute) stretched over the WHOLE row and swallowed the clicks meant for Compare,
+   Alert, Share and Report. Every tool is its own positioned box again, its tap area kept inside it. */
+html body .pv-tools .pv-fav { position: relative !important; top: auto !important; right: auto !important; z-index: auto !important; }
+html body .pv-tools > button, html body .pv-tools > span > button, html body .pv-tools > .lm > button { position: relative !important; }
+html body .pv-tools .pv-fav:is(:hover, :active) { transform: none !important; }
+
+/* R20 item 16 · Samsoom's reading glasses (real frame + lenses) and the printed rate sheet he pulls from his back */
+.sm-specs { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.sm-specs i { position: absolute; top: -1px; width: 32px; height: 32px; box-sizing: border-box; border-radius: 12px 12px 14px 14px; border: 3px solid #26282B;
+  background: linear-gradient(135deg, rgba(255,255,255,.55) 0 18%, rgba(255,255,255,0) 19% 58%, rgba(255,255,255,.22) 59% 66%, rgba(255,255,255,0) 67%), radial-gradient(circle at 50% 60%, rgba(190,215,235,.10), rgba(120,150,175,.22));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 2px 3px rgba(38,40,43,.35); }
+.sm-specs i.l { left: 10px; } .sm-specs i.r { right: 10px; }
+.sm-specs i::after { content: ''; position: absolute; top: 9px; width: 9px; height: 3px; background: #26282B; border-radius: 2px; }
+.sm-specs i.l::after { left: -11px; } .sm-specs i.r::after { right: -11px; }
+.sm-specs b { position: absolute; top: 8px; left: 50%; width: 14px; height: 7px; margin-left: -7px; border: 3px solid #26282B; border-bottom: 0; border-radius: 9px 9px 0 0; box-sizing: border-box; }
+.sm-paper { position: absolute; left: -34px; top: -74px; width: 52px; height: 68px; transform-origin: 50% 100%; perspective: 160px; z-index: 1; pointer-events: none; }
+.sm-paper .pg { position: absolute; inset: 0; border-radius: 2px 7px 2px 2px; transform: rotateY(-26deg) rotateX(8deg) rotate(-6deg); transform-origin: 30% 80%;
+  background: linear-gradient(100deg, #FFFFFF 0%, #F6F4EE 55%, #E4E1D8 100%); box-shadow: 0 6px 10px -4px rgba(38,40,43,.5), inset -3px 0 6px -2px rgba(140,130,110,.35), inset 0 0 0 .5px rgba(38,40,43,.18);
+  clip-path: polygon(0 0, 80% 0, 100% 14%, 100% 100%, 0 100%); padding: 7px 6px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.sm-paper .pg.back { background: #D8D4C9; transform: rotateY(-26deg) rotateX(8deg) rotate(-2deg) translate(3px, 2px); box-shadow: none; clip-path: none; padding: 0; }
+.sm-paper .pg em { font: 800 6.5px/1 'JetBrains Mono', monospace; letter-spacing: .08em; color: #26282B; font-style: normal; border-bottom: 1.5px solid #F7C032; padding-bottom: 2px; }
+.sm-paper .pg i { display: block; height: 2px; border-radius: 1px; background: #8C9096; opacity: .7; }
+.sm-paper .pg i:nth-child(2n+1) { width: 70%; } .sm-paper .pg i:nth-child(3n) { width: 86%; }
+.sm-paper .pg b { position: absolute; right: 0; top: 0; width: 9px; height: 9px; background: linear-gradient(225deg, transparent 50%, #CFCBBF 50%); }
+@keyframes smPaperIn { 0% { transform: translate(10px, 26px) scale(.4) rotate(40deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes smPaperRead { 0% { transform: rotate(-4deg) translateY(0); } 100% { transform: rotate(3deg) translateY(-2px); } }
+/* currency pop: he turns to his side to read (a real 3D turn, not a flat flip) */
+.cur-veil .fx-sam.cur-side { display: inline-block; transform: perspective(380px) rotateY(-32deg) translateX(-6px); transform-style: preserve-3d; transition: transform .4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(6px 8px 8px rgba(38,40,43,.22)); }
+.cur-pop .cur-badge { display: grid; place-items: center; font: 800 12px/1 'Space Grotesk', sans-serif; color: #26282B; background: #F7C032; }
+.cur-pop.done .cur-badge { background: #2BB673; color: #FFFFFF; }
+.cur-pop .cur-rate { margin: 8px 0 0; font: 500 12px/1.3 'JetBrains Mono', monospace; color: #8C9096; }

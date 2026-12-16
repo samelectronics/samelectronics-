@@ -6,6 +6,7 @@
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEFinale.logic.js';
+import TdAtmosphere from './TdAtmosphere';
 
 // R11 (owner): the traces run closer together into the ring
 // owner (15 Nov): never three lines starting/ending together: each trace starts at its own pad, at its own distance
@@ -32,6 +33,8 @@ function render(v: Vals) {
   const head = (v.head || HEAD) as string[], cut = Math.max(1, head.findIndex((w) => /[?؟？]$/.test(w)) + 1);
   return (
     <section ref={v.secRef} id="finale" data-tone="dark" data-screen-label="Finale" className={'fz4 fz5' + (v.on ? ' fz-on' : '')}>
+      {/* owner (Nov): dust in the background like the teardown's: soft drifting lights and dull floating motes */}
+      <span className="fz-dust" aria-hidden="true"><TdAtmosphere /></span>
       {/* owner (19 Nov, round 2): "I wanted the logo in the centre coming to life, not in a box": the circuits run in from
           both edges, the ring draws itself and flickers on, light blooms, the logo rises; then the words land, centred */}
       <div className="fz5-hero" aria-hidden="true">
@@ -54,7 +57,7 @@ function render(v: Vals) {
         <p className="fz4-p">Screens, batteries, flex cables and every small part, for every popular model. Tested, graded and ready at the counter in Deira, or shipped to your door.</p>
         <div className="fz4-acts">
           <a href="#offer" onClick={v.browse} className="fz4-btn y">Browse all parts<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          <button type="button" className="fz4-btn duo" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith'))}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>Talk to us</button>
+          <button type="button" className="fz4-btn duo" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith'))}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>Talk to us</button>
           <a href={v.dir} target="_blank" rel="noopener noreferrer" className="fz4-btn ghost">Visit Deira</a>
         </div>
         <div className="fz4-pro">{PROMISES.map(([n, t, d], i) => <span key={n} style={{ ['--i' as string]: i } as React.CSSProperties}><i className="fz6-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={['M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5', 'M12 2.5 14.6 8l5.9.6-4.4 4 1.3 5.8L12 15.4 6.6 18.4l1.3-5.8-4.4-4 5.9-.6z', 'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01'][i] || ''} /></svg></i><em>{n}</em><b>{t}</b><small>{d}</small></span>)}</div>

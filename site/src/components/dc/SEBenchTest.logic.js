@@ -51,9 +51,9 @@ class Component extends DCLogic {
     // (ScrollSafe reads __seRigHold and ignores further downward scrolling until the show has caught up).
     if (this.sp == null || (target - this.sp > 0.6 && r.top > 0) || (this.sp - target > 0.6)) this.sp = target;
     else { const want = (target - this.sp) * (1 - Math.exp(-dt * 4)), cap = 0.2 * dt; this.sp += Math.max(-cap * 3, Math.min(cap, want)); }
-    { const pinned = r.top <= 1 && r.bottom > vh + 2; window.__seRigHold = pinned && target - this.sp > 0.12; }
+    window.__seRigHold = false; /* owner R20 #4: free scrolling, the rig never holds the page */
     this.p = this.ov != null ? this.ov : el >= 0 ? (el < 0.6 ? 0.1 * (el / 0.6) : el < 3.2 ? 0.1 + 0.75 * ((el - 0.6) / 2.6) : Math.min(1, 0.85 + 0.15 * ((el - 3.2) / 0.8))) : this.sp;
-    const p = this.p, t = now / 1000;
+    const p = this.p, t = now / 1000; window.__seRigP = p;
     // Today on the rig: rolls up on arrival, then every pass adds one test, one pass and one sticker (the unit on the rig)
     { const ck = this.cT0 == null ? 0 : eo((now - this.cT0 - 300) / 1400), T = this.today || {}, add = { tested: p >= 0.965 ? 1 : 0, passed: p >= 0.965 ? 1 : 0, stickers: p >= 0.88 ? 1 : 0, returned: 1 };
       ['tested', 'passed', 'returned', 'stickers'].forEach((k) => { const e = this.q('tc-' + k); if (!e) return; const n = (T[k] || 0) - 1, tx = Math.round(ck < 1 ? n * ck : n + (k === 'returned' ? 1 : this.pass + add[k])).toLocaleString('en-US'); if (e.textContent !== tx) e.textContent = tx; }); }
@@ -72,7 +72,7 @@ class Component extends DCLogic {
     // display: a scan light sweeps down; the pixel grid fills behind it
     const dk = seg(p, 0.12, 0.26);
     this.set('scan', { transform: 'translateY(' + (dk * 100).toFixed(2) + '%)', opacity: dk > 0 && dk < 1 ? '1' : '0' });
-    this.set('pix', { clipPath: 'inset(0 0 ' + ((1 - dk) * 100).toFixed(2) + '% 0)' });
+    this.set('pix', { clipPath: 'inset(0 0 ' + ((1 - dk) * 100).toFixed(2) + '% 0)', opacity: (1 - seg(p, 0.27, 0.31)).toFixed(3) }); // H.6.1b: the test grid clears once the display check passes (it used to stay over the ending ad)
     this.set('dbar', { transform: 'scaleX(' + dk.toFixed(3) + ')' });
     // touch: the probe taps the points one by one (its fine stylus never covers the screen content); a trace draws
     const tk = seg(p, 0.3, 0.42), tn = TAPS.length, fi = tk * tn, ti = Math.min(tn - 1, Math.floor(fi)), tf = fi - ti;
@@ -83,7 +83,7 @@ class Component extends DCLogic {
     this.set('carriage', { left: (14 + hx * 0.72).toFixed(2) + '%' });
     TAPS.forEach((_, i) => this.q('tap' + i)?.classList.toggle('on', p >= 0.3 && (i < ti || (i === ti && tf > 0.6) || tk >= 1)));
     TAPS.forEach((_, i) => this.q('tap' + i)?.classList.toggle('live', p >= 0.28 && p < 0.46)); // owner (15 Nov): the targets only show during the touch test
-    this.set('trace', { strokeDashoffset: (1 - cl((ti + (tf > 0.6 ? 1 : 0)) / tn) * (tk > 0 ? 1 : 0)).toFixed(3) });
+    this.set('trace', { strokeDashoffset: (1 - cl((ti + (tf > 0.6 ? 1 : 0)) / tn) * (tk > 0 ? 1 : 0)).toFixed(3), opacity: (1 - seg(p, 0.44, 0.48)).toFixed(3) }); // the touch line clears after the touch check
     this.set('tline', { strokeDashoffset: (1 - tk).toFixed(3) });
     // True Tone: warm → cool, the needle settles
     const wk = seg(p, 0.46, 0.58), nk = seg(p, 0.47, 0.6), needle = -60 + 120 * eo(nk) + (nk > 0 && nk < 1 ? Math.sin(nk * 18) * 6 * (1 - nk) : 0);

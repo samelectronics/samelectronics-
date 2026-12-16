@@ -5,6 +5,30 @@ import React from 'react';
 
 type Kind = 'phone' | 'tablet' | 'watch';
 
+/** a model with no photo yet: the back behind, the screen in front to the right — the same pairing the model photos and the part tiles use */
+export function DevicePair({ kind, h = 44 }: { kind: Kind | string; h?: number }) {
+  const id = 'dp' + kind;
+  if (kind === 'watch') return <DeviceIcon kind="watch" size={h} />;
+  const tab = kind === 'tablet';
+  const bw = tab ? 34 : 22, bh = tab ? 42 : 42, fw = tab ? 36 : 22, fh = tab ? 42 : 42;
+  return (
+    <svg width={Math.round((h * 60) / 48)} height={h} viewBox="0 0 60 48" aria-hidden="true" className="dv-pair">
+      <defs>
+        <linearGradient id={id + 'b'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D5D8DB" /><stop offset="1" stopColor="#9EA3A9" /></linearGradient>
+        <linearGradient id={id + 'g'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2B2D31" /><stop offset=".55" stopColor="#0D0E10" /><stop offset="1" stopColor="#1A1B1E" /></linearGradient>
+        <linearGradient id={id + 'm'} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#7B7F84" /><stop offset=".1" stopColor="#E6E8EA" /><stop offset=".5" stopColor="#B4B8BC" /><stop offset=".9" stopColor="#E0E2E4" /><stop offset="1" stopColor="#74787D" /></linearGradient>
+      </defs>
+      <rect x={tab ? 3 : 10} y="3" width={bw} height={bh} rx={tab ? 3.4 : 5} fill={`url(#${id}b)`} />
+      <rect x={tab ? 6 : 13} y="6" width={tab ? 9 : 9} height={tab ? 9 : 9} rx="2.6" fill="#3A3D42" />
+      <circle cx={tab ? 10.5 : 17.5} cy={tab ? 10.5 : 10.5} r="2.3" fill="#0D0E10" /><circle cx={tab ? 10.5 : 17.5} cy="10.5" r="1" fill="#4B6A8A" />
+      <rect x={tab ? 22 : 28} y="4.5" width={fw} height={fh} rx={tab ? 3.6 : 5.4} fill={`url(#${id}m)`} />
+      <rect x={(tab ? 22 : 28) + .8} y="5.3" width={fw - 1.6} height={fh - 1.6} rx={tab ? 3 : 4.8} fill="#050506" />
+      <rect x={(tab ? 22 : 28) + 2} y="6.5" width={fw - 4} height={fh - 4} rx={tab ? 1.6 : 3.9} fill={`url(#${id}g)`} />
+      {tab ? null : <rect x="35" y="7.6" width="8" height="1.8" rx=".9" fill="#000" />}
+    </svg>
+  );
+}
+
 export default function DeviceIcon({ kind, size = 22 }: { kind: Kind | string; size?: number }) {
   const id = 'dv' + kind;
   const defs = (

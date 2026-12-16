@@ -4,6 +4,7 @@
 // and webpackIgnore on runtime imports. Converted 12 Oct 2026; maintained by hand since.
 import React from 'react';
 import { DCLogic, StreamableLogic } from '@/dc/runtime';
+import { SUB_FAMILIES, partName } from '@/lib/subparts';
 
 class Component extends DCLogic {
   state = { open: false, b: 'apple', dev: 'phone', q: '', m: null, data: window.SE_DATA || null };
@@ -27,19 +28,24 @@ class Component extends DCLogic {
     const GN = (D && D.gradeNames) || {}, Ca = (D && D.categories) || [], mObj = s.m ? Mo.find((m) => m.id === s.m) : null, fx = (n) => Math.round(n).toLocaleString('en-US');
     const shopUrl = (o) => { const u = new URLSearchParams(); Object.entries(o).forEach(([k2, v2]) => v2 && u.set(k2, v2)); return '/shop?' + u.toString(); };
     const go = (url) => { this.setState({ open: false }); location.href = url; };
-    const parts = mObj ? Ca.map((c) => { const cp = P.filter((p) => p.model_id === mObj.id && p.category === c.id).sort((x, y) => y.retail_price - x.retail_price); if (!cp.length) return null; const q = cp.reduce((t2, p) => t2 + p.stock_qty, 0);
-      return { id: c.id, name: T(c.name), q: q ? k(q) + ' ' + T('in stock') : T('On request'), in: !!q, open: () => go(shopUrl({ brand: mObj.brand_id, model: mObj.id, cat: c.id })),
-        grades: cp.map((p) => ({ id: p.id, code: p.grade, g: GN[p.grade] || p.grade, price: 'AED ' + fx(p.retail_price), out: !p.stock_qty, open: (ev) => { ev.stopPropagation(); go(shopUrl({ brand: mObj.brand_id, model: mObj.id, cat: c.id, grade: p.grade })); } })) }; }).filter(Boolean) : [];
+    // owner R18 #17: the part list is the owner's 7 groups (30 parts): Display · Power & charging · Housing · Cameras ·
+    // Audio & sensors · Flex & small parts · Accessories. A group with nothing in stock asks for the part instead.
+    void Ca;
+    const parts = mObj ? SUB_FAMILIES.map((f) => { const cp = P.filter((p) => p.model_id === mObj.id && f.parts.includes(p.part)).sort((x, y) => y.retail_price - x.retail_price); const q = cp.reduce((t2, p) => t2 + p.stock_qty, 0);
+      if (!cp.length) return { id: f.id, name: T(f.name), q: T('On request'), in: false, open: () => { this.setState({ open: false }); window.dispatchEvent(new CustomEvent('se:request-part', { detail: { part: partName(f.parts[0]), model: mObj.id } })); }, grades: [] };
+      const c = { id: cp[0].category };
+      return { id: f.id, name: T(f.name), q: q ? k(q) + ' ' + T('in stock') : T('On request'), in: !!q, open: () => go(shopUrl({ brand: mObj.brand_id, model: mObj.id, cat: c.id })),
+        grades: cp.filter((p, i) => cp.findIndex((o) => o.grade === p.grade) === i).map((p) => ({ id: p.id, code: p.grade, g: GN[p.grade] || p.grade, price: 'AED ' + fx(p.retail_price), out: !p.stock_qty, open: (ev) => { ev.stopPropagation(); go(shopUrl({ brand: mObj.brand_id, model: mObj.id, cat: p.category, grade: p.grade })); } })) }; }) : [];
     return {
       open: s.open, chevR: s.open ? 180 : 0, brandsK: T('BRANDS'),
       enter: () => { this._in = true; clearTimeout(this.t); this.t = setTimeout(() => this.setState({ open: true }), 120); },
       leave: () => { this._in = false; clearTimeout(this.t); if (this._typing) return; this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); },
       openAll: () => this.fire({}),
       brands: Br.map((b) => { const on = b.id === s.b && !nq, q = this._bq[b.id] || 0; return { id: b.id, on, q: q ? k(q) + ' ' + T('in stock') : T('On request'), hover: () => this.setState({ b: b.id, m: null, q: '' }), pick: () => this.setState({ b: b.id, m: null, q: '' }) }; }),
-      devs: nq ? [] : devs.map((d) => ({ id: d.id, name: T(DN[d.id]), n: d.n, on: d.id === dev, pick: () => this.setState({ dev: d.id }) })),
+      devs: nq ? [] : devs.map((d) => ({ id: d.id, name: T(DN[d.id]), n: d.n, on: d.id === dev, mids: bm.filter((m) => m.device === d.id).map((m) => m.id), pick: () => this.setState({ dev: d.id }) })),
       q: s.q, ph: T('Search a model (e.g. iPhone 15 or S911)'), setQ: (e) => this.setState({ q: e.target.value, m: null }), focusQ: () => { this._typing = true; clearTimeout(this.t); }, blurQ: () => { this._typing = false; if (!this._in) this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); }, keyQ: (e) => { if (e.key === 'Escape') { this._typing = false; this.setState({ open: false, m: null, q: '' }); } },
       none: !ms.length ? T('No model matches. Try the full Find My Part.') : '',
-      cur: { name: nq ? T('Search results') : curB.name, n: nq ? ms.length + ' ' + T('models') : bm.length + ' ' + T('models') + ' · ' + (this._bq[s.b] ? k(this._bq[s.b]) + ' ' + T('parts in stock') : T('On request')), see: mObj ? T('See it all') + ' · ' + mObj.name : T('See it all') + ' · ' + curB.name, all: () => this.fire(mObj ? { b: mObj.brand_id, m: mObj.id } : { b: s.b }) },
+      cur: { name: mObj ? ((Br.find((x) => x.id === mObj.brand_id) || curB).name + ' › ' + mObj.name) : nq ? T('Search results') : curB.name, n: mObj ? parts.length + ' ' + T('parts') : nq ? ms.length + ' ' + T('models') : bm.length + ' ' + T('models') + ' · ' + (this._bq[s.b] ? k(this._bq[s.b]) + ' ' + T('parts in stock') : T('On request')), see: mObj ? T('See it all') + ' · ' + mObj.name : T('See it all') + ' · ' + curB.name, all: () => this.fire(mObj ? { b: mObj.brand_id, m: mObj.id } : { b: s.b }) },
       models: ms.map((m) => { const q = this._mq[m.id] || 0; return { id: m.id, name: m.name, code: (m.model_numbers || [])[0] || '', dev: m.device, q: q ? k(q) + ' ' + T('parts in stock') : T('On request'), in: !!q, pick: () => this.setState({ m: m.id }) }; }),
       model: mObj ? { name: mObj.name, code: (mObj.model_numbers || []).slice(0, 3).join(' · '), back: () => this.setState({ m: null }), backT: T('All models'), parts, empty: !parts.length ? T('Parts for this model are on request. Ask us on WhatsApp.') : '' } : null
     };

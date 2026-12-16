@@ -10,7 +10,7 @@ export default function DotGlobe({ size = 240, speed = 6, className, style }: { 
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current; if (!cv) return; const x = cv.getContext('2d'); if (!x) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), N = Math.round(size * dpr); cv.width = cv.height = N;
+    const dpr = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), N = Math.round(size * dpr); cv.width = cv.height = N;
     let raf = 0, vis = false, last = 0; const t0 = performance.now() / 1000;
     const D = Math.PI / 180, R = N / 2 - 5 * dpr, C = N / 2, p0 = 22 * D, sp0 = Math.sin(p0), cp0 = Math.cos(p0);
     const v3 = (lon: number, lat: number) => [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)];
@@ -22,7 +22,8 @@ export default function DotGlobe({ size = 240, speed = 6, className, style }: { 
       const pj = (lon: number, lat: number, h = 1) => { const l = lon * D - l0, f = lat * D, cf = Math.cos(f), sf = Math.sin(f), cl = Math.cos(l), r = R * h; return [C + r * cf * Math.sin(l), C - r * (cp0 * sf - sp0 * cf * cl), sp0 * sf + cp0 * cf * cl]; };
       x.clearRect(0, 0, N, N);
       const bg = x.createRadialGradient(C - R * 0.3, C - R * 0.35, R * 0.1, C, C, R); bg.addColorStop(0, '#3A3C41'); bg.addColorStop(0.7, '#25272B'); bg.addColorStop(1, '#1A1B1E'); x.beginPath(); x.arc(C, C, R, 0, 7); x.fillStyle = bg; x.fill();
-      const dots = (arr: number[], col: string, sz: number) => { x.fillStyle = col; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; x.globalAlpha = Math.min(1, 0.15 + q[2] * 1.1); const z = sz * dpr * (size / 96) * 0.55 * (0.55 + 0.45 * q[2]); x.fillRect(q[0] - z / 2, q[1] - z / 2, z, z); } x.globalAlpha = 1; };
+      // owner R18 #39 (lag): batched into 8 brightness groups, one fill each
+      const dots = (arr: number[], col: string, sz: number) => { x.fillStyle = col; const B: Path2D[] = []; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; const k = Math.max(1, Math.min(8, Math.round(Math.min(1, 0.15 + q[2] * 1.1) * 8))); const z = sz * dpr * (size / 96) * 0.55 * (0.55 + 0.45 * q[2]); (B[k] || (B[k] = new Path2D())).rect(q[0] - z / 2, q[1] - z / 2, z, z); } for (let k = 1; k < B.length; k++) if (B[k]) { x.globalAlpha = k / 8; x.fill(B[k]); } x.globalAlpha = 1; };
       dots(Gl.land, 'rgba(214,216,219,.62)', 2.3); dots(Gl.hi, '#F7C032', 2.5);
       const O = v3(Gl.dxb[0], Gl.dxb[1]); x.lineCap = 'round'; const k1 = dpr * Math.max(1, size / 160);
       Gl.ctr.forEach((c, k) => { const B = v3(c[0], c[1]), H = 0.05 + 0.1 * Math.min(1, Math.acos(Math.max(-1, Math.min(1, O[0] * B[0] + O[1] * B[1] + O[2] * B[2]))) / 1.2), pts: number[][] = [];

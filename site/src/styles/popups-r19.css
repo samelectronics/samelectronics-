@@ -1,0 +1,240 @@
+/* R19 · owner: "the pop-ups are still cheap", "the text next to the QR is stuck to it", "the progress-bar glow is
+   sometimes not on the actual edges", "the VPN options are too long". */
+
+/* ---------- contact sheets: no flat saturated banner. A calm white header: the channel's glossy app tile, the title in
+   graphite, a hairline under it. Colour lives in the tile and the main button only. ---------- */
+html body .cx2.lit .cx2-heading {
+  background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+  padding: 4px 2px 18px !important; min-height: 0 !important; margin-bottom: 2px !important;
+  border-bottom: 1px solid rgba(38,40,43,.08) !important; gap: 16px !important; color: #26282B !important;
+}
+html body .cx2.lit .cx2-heading::before, html body .cx2.lit .cx2-heading::after, html body .cx2.lit .cx2-heading svg.cx2-circ { display: none !important; }
+html body .cx2.lit .cx2-heading .cx2-h, html body .cx2.lit.call .cx2-heading .cx2-h { color: #26282B !important; text-shadow: none !important; font: 700 26px/1.15 'Space Grotesk', Inter, sans-serif !important; letter-spacing: -.01em; }
+html body .cx2.lit .cx2-mark {
+  width: 56px !important; height: 56px !important; flex: none; display: grid !important; place-items: center; border-radius: 16px !important;
+  background: var(--hb, linear-gradient(160deg, #3D3E3F, #26282B)) !important; color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -10px 18px -10px rgba(0,0,0,.25), 0 10px 22px -12px rgba(20,22,26,.55), 0 0 0 1px rgba(38,40,43,.06) !important;
+  position: relative; overflow: hidden;
+}
+html body .cx2.lit .cx2-mark::after { content: ''; position: absolute; inset: 0 0 50% 0; background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0)); pointer-events: none; }
+html body .cx2.lit .cx2-mark .blg { --s: 30px; }
+html[data-theme="dark"] body .cx2.lit .cx2-heading { border-bottom-color: rgba(255,255,255,.08) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-heading .cx2-h { color: #F2F3F5 !important; }
+@media (max-width: 600px) { html body .cx2.lit .cx2-mark { width: 46px !important; height: 46px !important; border-radius: 13px !important; } html body .cx2.lit .cx2-heading .cx2-h { font-size: 21px !important; } }
+
+/* ---------- QR: room between the code and its words, and the words set as a title + one line ---------- */
+html body .cx2.lit .cx2-qr { column-gap: 20px !important; gap: 10px 20px !important; padding: 14px 18px 14px 14px !important; align-items: center !important; }
+html body .cx2.lit .cx2-qr .cx2-qrt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+html body .cx2.lit .cx2-qr .cx2-qrt b { font: 700 14px/1.3 'Space Grotesk', Inter, sans-serif; color: #26282B; }
+html body .cx2.lit .cx2-qr .cx2-qrt small { font: 500 12.5px/1.45 Inter, sans-serif !important; color: #6A6D72 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-qr .cx2-qrt b { color: #F2F3F5; }
+@media (max-width: 600px) { html body .cx2.lit .cx2-qr { column-gap: 14px !important; } }
+
+/* ---------- the timer glow: the layer covers the whole card and takes the card's OWN corners, so its bottom line sits
+   exactly on the card's edge and curves up into the corners, whatever the card's size or radius ---------- */
+html body .se-et2, html body .se-et2[data-pill] {
+  position: absolute !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important;
+  height: auto !important; width: auto !important; border-radius: inherit !important; overflow: visible !important;
+  -webkit-mask-image: none !important; mask-image: none !important; pointer-events: none; z-index: 5;
+}
+html body .se-et2::before, html body .se-et2 i, html body .se-et2[data-pill]::before, html body .se-et2[data-pill] i {
+  content: ''; position: absolute !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; height: auto !important;
+  box-sizing: border-box !important; background: none !important; border: 0 solid transparent !important; border-bottom-width: 3px !important; border-radius: inherit !important;
+}
+html body .se-et2 i, html body .se-et2[data-pill] i { width: auto !important; display: block !important; }
+html body .se-et2::before, html body .se-et2[data-pill]::before { border-bottom-color: rgba(247,192,50,.18) !important; }
+html body .se-et2 i, html body .se-et2[data-pill] i { border-bottom-color: #F7C032 !important; }
+/* e-mail: the four app logos sit INSIDE a white tile (they overflowed the dark one) */
+html body .cx2.lit.mail .cx2-mark { background: linear-gradient(180deg, #FFFFFF, #F1F2F4) !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack { --ms: 19px !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack img { width: 19px !important; height: 19px !important; }
+
+/* ---------- e-mail apps: each logo on its own, side by side — no white discs, no overlap, no graphite slab ---------- */
+html body .blg-stack { gap: 6px !important; }
+html body .blg-stack img, html body .cx2.lit .blg-stack img { padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; filter: none !important; position: static !important; }
+html body .blg-stack img + img { margin-inline-start: 0 !important; }
+html body .cx2.lit .cx2-mark .blg-stack, html body .mc-veil .mc-mark .blg-stack { padding: 0 !important; background: none !important; border-radius: 0 !important; }
+/* the 56px tile: the four apps as a neat 2×2 set */
+html body .cx2.lit.mail .cx2-mark .blg-stack { display: grid !important; grid-template-columns: 18px 18px; gap: 5px !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack img { width: 18px !important; height: 18px !important; }
+html body .cx2.lit .ct-swb .blg-stack { gap: 4px !important; }
+html body .cx2.lit .ct-swb .blg-stack img { width: 16px !important; height: 16px !important; }
+/* the send button on e-mail: light, with the apps in a row, instead of the graphite slab */
+html body .cx2.lit.mail .cx2-b.go { background: #FFFFFF !important; color: #26282B !important; border: 1.5px solid #26282B !important; box-shadow: 0 6px 18px -10px rgba(38,40,43,.45) !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack { gap: 6px !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack img { width: 18px !important; height: 18px !important; }
+html body .cx2.lit.mail .cx2-b.go:hover { background: #FFF8E1 !important; }
+html[data-theme="dark"] body .cx2.lit.mail .cx2-b.go { background: #F2F3F5 !important; border-color: #F2F3F5 !important; }
+
+/* ---------- copy: a real pill button, not an underlined link ---------- */
+html body .cx2.lit .cx2-copy { display: inline-flex !important; align-items: center; gap: 7px; margin-top: 12px; padding: 8px 14px 8px 12px !important; border-radius: 999px !important;
+  background: #FFFFFF !important; border: 1px solid rgba(38,40,43,.14) !important; color: #26282B !important; font: 600 14px/1 var(--font-sans, inherit) !important;
+  text-decoration: none !important; box-shadow: 0 1px 2px rgba(38,40,43,.08); cursor: pointer; transition: border-color .15s, background .15s; }
+html body .cx2.lit .cx2-copy:hover { border-color: #F7C032 !important; background: #FFFBEF !important; }
+html body .cx2.lit .cx2-copy.ok { border-color: #22B45A !important; color: #178A43 !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-copy { background: #26282B !important; color: #F2F3F5 !important; border-color: rgba(255,255,255,.16) !important; }
+
+/* ---------- the automatic details: a calm label and a tidy two-column list ---------- */
+html body .cx2.lit .cx2-sys .cx2-sys-h { letter-spacing: .02em !important; text-transform: none !important; font: 600 12.5px/1.3 var(--font-sans, inherit) !important; color: #6B6E73 !important; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+html body .cx2.lit .cx2-sys .cx2-sys-h .se-it { margin-inline-start: auto; }
+html body .cx2-kvl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; row-gap: 7px; padding-top: 2px; }
+html body .cx2-kv { display: contents; }
+html body .cx2-kv em { font-style: normal; font-size: 12.5px; color: #8A8D92; white-space: nowrap; }
+html body .cx2-kv b { font: 500 12.5px/1.35 var(--font-mono, ui-monospace, monospace); color: #26282B; overflow-wrap: anywhere; }
+html[data-theme="dark"] body .cx2-kv b { color: #E9EAEC; }
+html body .cx2.lit .cx2-sys .cx2-pv { -webkit-mask-image: none !important; mask-image: none !important; }
+/* stronger hold over the older sheet text rules */
+html body .cx2.lit .cx2-sys small.cx2-sys-h { font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: .01em !important; color: #6B6E73 !important; }
+html body .cx2.lit .cx2-sys .cx2-pv .cx2-kv em { font: 400 12.5px/1.35 var(--font-sans, inherit) !important; color: #8A8D92 !important; }
+html body .cx2.lit .cx2-sys .cx2-pv .cx2-kv b { font: 500 12px/1.35 var(--font-mono, ui-monospace, monospace) !important; color: #26282B !important; letter-spacing: 0 !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-sys .cx2-pv .cx2-kv b { color: #E9EAEC !important; }
+html body .cx2.lit .cx2-sys .cx2-pv { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent) !important; mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent) !important; padding-bottom: 14px; }
+html body .cx2.lit button.cx2-copy { font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+/* QR centre on e-mail: one clean mark (Gmail), not two half logos */
+html body .cx2.lit .cx2-qrw .blg-stack img:not(:first-child) { display: none !important; }
+
+/* ======== R19 Shop ======== */
+/* search: the LED ring is drawn ON the bar's own edge with the bar's own corners, so there is never a gap between the
+   glow and the white field; the field is solid white */
+html body .ss .ss-bar { background: #FFFFFF !important; }
+html body .ss .ss-bar::before, html body .ss.open .ss-bar::before { inset: 0 !important; padding: 2px !important; border-radius: inherit !important; }
+html body .ss.open .ss-bar::before { padding: 2px 2px 0 2px !important; }
+html body .ss .ss-bar, html body .shop-dock .ss .ss-bar { box-shadow: 0 24px 50px -24px rgba(0,0,0,.55), 0 0 36px -12px rgba(247,192,50,.45) !important; }
+html body .ss:focus-within .ss-bar, html body .shop-dock .ss:focus-within .ss-bar { box-shadow: 0 0 30px -6px rgba(247,192,50,.6) !important; }
+html body .ss.open .ss-bar, html body .shop-dock .ss.open .ss-bar { box-shadow: 0 0 30px -8px rgba(247,192,50,.5) !important; }
+/* search results: a quiet grey highlight on hover / keyboard — no thick yellow bar, no lift, no shadow */
+html body .ss-drop .ss-it, html body .ss-pal .ss-it { border-radius: 12px !important; border-inline-start: 0 !important; }
+html body .ss-drop .ss-it:is(:hover, .hi), html body .ss-pal .ss-it:is(:hover, .hi), html[dir='rtl'] body .ss-pal .ss-it.hi { background: #F3F4F6 !important; box-shadow: none !important; transform: none !important; }
+html body .ss-drop .ss-it:is(:hover, .hi)::before, html body .ss-drop .ss-it:is(:hover, .hi)::after { display: none !important; }
+html[data-theme="dark"] body .ss-drop .ss-it:is(:hover, .hi) { background: rgba(255,255,255,.07) !important; }
+/* "Showing …": one calm line, not a big card with a yellow bar */
+html body .shop-scope { padding: 4px 2px 10px !important; margin: 0 0 10px !important; background: none !important; border: 0 !important; border-bottom: 1px solid rgba(38,40,43,.08) !important; border-radius: 0 !important; box-shadow: none !important; align-items: baseline !important; gap: 6px 20px !important; }
+html body .shop-scope::before { display: none !important; }
+html body .shop-scope .ssc-l { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 0 !important; }
+html body .shop-scope .ssc-l small { display: inline !important; margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: #8B8E92 !important; }
+html body .shop-scope .ssc-l h2 { font-size: 17px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+html body .shop-scope .shop-dym { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 13px !important; color: #6B6E73 !important; cursor: pointer; }
+html body .shop-scope .shop-dym b { color: #26282B; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html body .shop-scope .ssc-st { gap: 0 !important; align-items: baseline; }
+html body .shop-scope .ssc-st > div { display: flex; align-items: baseline; gap: 5px; min-width: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; }
+html body .shop-scope .ssc-st > div + div::before { content: '·'; color: #B4B7BC; margin: 0 10px; }
+html body .shop-scope .ssc-st dt { order: 2; margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: #8B8E92 !important; }
+html body .shop-scope .ssc-st dd { order: 1; font-size: 14px !important; font-weight: 700 !important; box-shadow: none !important; }
+html body .shop-scope .ssc-st > div:last-child dt { order: 0; }
+html[data-theme="dark"] body .shop-scope .ssc-l h2, html[data-theme="dark"] body .shop-scope .ssc-st dd { color: #F2F3F5 !important; }
+html[lang^="en"] body .shop-scope .ssc-st > div:nth-child(2) dt { text-transform: lowercase !important; }
+/* product currency: the tick box under the switch */
+html body .cn-all2 { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; padding: 6px 12px 6px 8px; border-radius: 12px; background: #F6F7F8; cursor: pointer; user-select: none; flex-basis: 100%; max-width: max-content; }
+html body .cn-all2 input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+html body .cn-all2 i { flex: none; width: 18px; height: 18px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1.5px #B4B7BC; position: relative; transition: background .15s, box-shadow .15s; }
+html body .cn-all2.on i { background: #F7C032; box-shadow: inset 0 0 0 1.5px #E0A91E; }
+html body .cn-all2.on i::after { content: ''; position: absolute; left: 6px; top: 2.5px; width: 4.5px; height: 9px; border: solid #26282B; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+html body .cn-all2 input:focus-visible + i { outline: 2px solid #F7C032; outline-offset: 2px; }
+html body .cn-all2 span { display: flex; flex-direction: column; line-height: 1.2; }
+html body .cn-all2 b { font-size: 13px; font-weight: 600; color: #26282B; }
+html body .cn-all2 small { font-size: 11.5px; color: #8A8D92; }
+html[data-theme="dark"] body .cn-all2 { background: rgba(255,255,255,.06); } html[data-theme="dark"] body .cn-all2 b { color: #F2F3F5; }
+html body .ss-drop .ss-it:is(:hover, .hi), html body .ss-pal .ss-it:is(:hover, .hi) { filter: none !important; }
+html body .ss-drop .ss-it, html body .ss-pal .ss-it { translate: none !important; }
+/* ---- product view ---- */
+/* the breadcrumb sits on the light sheet: graphite, readable */
+html body .pv .sp-crumb, html body .pv .sp-crumb.dark { color: #8A8D92 !important; }
+html body .pv .sp-crumb > span:last-child, html body .pv .sp-crumb.dark > span:last-child { color: #26282B !important; font-weight: 600; }
+html body .pv .sp-crumb i { opacity: .5; }
+html[data-theme="dark"] body .pv .sp-crumb > span:last-child { color: #F2F3F5 !important; }
+/* the heart sits in the same row, same size, as the other actions */
+html body .pv-tools .pv-fav { position: static !important; width: auto !important; height: auto !important; border-radius: 12px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transform: none !important; top: auto !important; right: auto !important; margin: 0 !important; }
+html body .pv-tools { align-items: stretch !important; }
+html body .pv-tools > * { align-self: stretch !important; margin-top: 0 !important; }
+/* "No reviews yet": in line with the title, no odd indent */
+html body .pv .pv-rate { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+html body .pv .pv-rate-none { padding-inline-start: 0 !important; margin-inline-start: 0 !important; color: #8A8D92 !important; font-weight: 500 !important; }
+/* about this model: a light spec card with the phone big enough to read as the real device */
+html body .pv-about { display: grid !important; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 22px !important; padding: 18px 22px !important; border-radius: 20px !important;
+  background: linear-gradient(160deg, #FFFFFF, #F4F5F7) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08), 0 14px 30px -22px rgba(38,40,43,.45) !important; }
+html body .pv-about-ph { min-width: 0 !important; position: relative; padding: 6px 0 10px; }
+html body .pv-about-ph::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 2px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(38,40,43,.28), transparent); }
+html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 168px !important; width: auto !important; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(38,40,43,.22)); position: relative; z-index: 1; }
+html body .pv-about-b small { color: #A77A0B !important; }
+html body .pv-about-b > b { font-size: 22px !important; color: #26282B !important; }
+html body .pv-about-b > span { color: #6B6E73 !important; }
+html body .pv-about-b dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin: 12px 0 10px !important; }
+html body .pv-about-b .pv-spc { padding: 7px 10px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); min-width: 0; }
+html body .pv-about-b .pv-spc.w { grid-column: 1 / -1; }
+html body .pv-about-b .pv-spc dt { font: 500 11px/1.2 var(--font-sans, Inter, sans-serif) !important; color: #8A8D92 !important; margin: 0 0 2px; }
+html body .pv-about-b .pv-spc dd { margin: 0; font: 600 12.5px/1.3 var(--font-sans, Inter, sans-serif) !important; color: #26282B !important; }
+html body .pv-about-b a { color: #26282B !important; font-weight: 600; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html[data-theme="dark"] body .pv-about { background: linear-gradient(160deg, #2E3034, #232528) !important; color: #F2F3F5 !important; }
+html[data-theme="dark"] body .pv-about-b > b, html[data-theme="dark"] body .pv-about-b dl dd, html[data-theme="dark"] body .pv-about-b a { color: #F2F3F5 !important; }
+html[data-theme="dark"] body .pv-about-b .pv-spc { background: rgba(255,255,255,.05); }
+@media (max-width: 600px) { html body .pv-about { grid-template-columns: 96px minmax(0, 1fr); gap: 14px !important; padding: 14px !important; } html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 124px !important; } }
+/* search: models show the real phone, not a grey brand tile */
+html body .ss-thumb.mdl { background: linear-gradient(160deg, #FFFFFF, #F1F2F4) !important; display: grid; place-items: center; overflow: hidden; }
+html body .ss-thumb.mdl .mdl-photo, html body .ss-thumb.mdl img { height: 40px !important; width: auto !important; max-width: 92%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(38,40,43,.2)); }
+html body .ss-prev-img.mdl { display: grid !important; place-items: center; background: radial-gradient(ellipse at 50% 92%, rgba(38,40,43,.12), transparent 40%), linear-gradient(160deg, #FFFFFF, #EEF0F2) !important; }
+html body .ss-prev-img.mdl .mdl-photo, html body .ss-prev-img.mdl img { height: 150px !important; width: auto !important; max-width: 90%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(38,40,43,.25)); }
+html body .pv .sp-crumb a, html body .pv .sp-crumb.dark a, html body .pv .sp-crumb > span, html body .pv .sp-crumb.dark > span { color: #8A8D92 !important; }
+html body .pv .sp-crumb a:hover { color: #26282B !important; }
+html body .pv .sp-crumb.dark > span:last-child { color: #26282B !important; }
+/* Home Shop button: the grade roller wears the Shop's own tag */
+html body .tk-gname.tk-gtag { background: none !important; padding: 0 !important; box-shadow: none !important; color: inherit !important; display: inline-flex; align-items: center; }
+/* teardown quality list: the Shop tag inside, the old chip frame gone */
+html body .td-qc.td-qt { background: none !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; display: inline-flex; align-items: center; gap: 4px; }
+
+/* ======== R19b · e-mail apps: four real app icons, each the size of the WhatsApp icon, in one straight line, each
+   overlapping the one before by half (owner: "each overriding the other at around 50–60 percent") ======== */
+html body .blg-stack { --ms: 22px; display: inline-flex !important; align-items: center; gap: 0 !important; direction: ltr; padding: 0 !important; background: none !important; }
+html body .blg-stack .blg-app { position: relative; flex: none; width: var(--ms); height: var(--ms); border-radius: 24%; display: grid; place-items: center; overflow: hidden;
+  background: #FFFFFF; box-shadow: 0 0 0 1.5px #FFFFFF, 0 2px 5px -2px rgba(20,22,26,.35); }
+html body .blg-stack .blg-app + .blg-app { margin-inline-start: calc(var(--ms) * -.42); }
+html body .blg-stack .blg-app img { width: 74% !important; height: 74% !important; object-fit: contain; margin: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; position: static !important; }
+html body .blg-stack .blg-app.a-yahoo img, html body .blg-stack .blg-app.a-mail-app img { width: 100% !important; height: 100% !important; object-fit: cover; }
+/* sizes: tab = the WhatsApp tab icon, header = the WhatsApp header tile, button = the WhatsApp button icon */
+html body .cx2.lit .ct-swb .blg-stack { --ms: 22px !important; }
+html body .cx2.lit .ct-swb .blg-stack img { width: 74% !important; height: 74% !important; }
+html body .cx2.lit .ct-swb .blg-stack .a-yahoo img, html body .cx2.lit .ct-swb .blg-stack .a-mail-app img { width: 100% !important; height: 100% !important; }
+html body .cx2.lit.mail .cx2-mark { width: auto !important; background: none !important; box-shadow: none !important; padding: 0 !important; overflow: visible !important; }
+html body .cx2.lit.mail .cx2-mark::after { display: none !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack { --ms: 56px !important; display: inline-flex !important; grid-template-columns: none !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack .blg-app { border-radius: 16px; box-shadow: 0 0 0 2.5px #FFFFFF, 0 10px 20px -12px rgba(20,22,26,.5); }
+html body .cx2.lit.mail .cx2-mark .blg-stack img { width: 66% !important; height: 66% !important; }
+html body .cx2.lit.mail .cx2-mark .blg-stack .a-yahoo img, html body .cx2.lit.mail .cx2-mark .blg-stack .a-mail-app img { width: 100% !important; height: 100% !important; }
+@media (max-width: 600px) { html body .cx2.lit.mail .cx2-mark .blg-stack { --ms: 46px !important; } }
+html body .cx2.lit.mail .cx2-b.go .blg-stack { --ms: 24px !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack img { width: 74% !important; height: 74% !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack .a-yahoo img, html body .cx2.lit.mail .cx2-b.go .blg-stack .a-mail-app img { width: 100% !important; height: 100% !important; }
+html body .cx2.lit .cx2-qrw .blg-stack .blg-app:not(:first-child) { display: none !important; }
+html body .mc-veil .mc-mark .blg-stack { --ms: 40px !important; }
+
+/* website chat: its own app icon — a yellow tile with our graphite chat bubble (not the shop logo in a circle) */
+html body .blg.web, html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, html body .se-qr-logo .blg.web {
+  background: linear-gradient(180deg, #FFD866, #F7C032 52%, #E3A91C) !important; border-radius: 24% !important; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08) !important; }
+html body .blg.web::before, html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before {
+  content: '' !important; display: block !important; width: 62% !important; height: 62% !important; background: #26282B !important;
+  -webkit-mask: url(/icons/glyph/webchat.svg) center / contain no-repeat !important; mask: url(/icons/glyph/webchat.svg) center / contain no-repeat !important; filter: none !important; }
+html body .cx2.lit.web { --hb: linear-gradient(105deg, #EDB018, #F7C032 50%, #FFD24F) !important; --ht: #26282B; }
+html body .cx2.lit.web .cx2-mark .blg.web { background: none !important; box-shadow: none !important; }
+html body .cx2.lit.web .cx2-mark .blg.web::before { width: 100% !important; height: 100% !important; }
+
+/* Samsoom (owner R19b): the tongue is not a straight dangle — it leans to one side from the middle of the smile,
+   like the cheeky pout emoji, with a small playful waggle */
+html body .sm-mouthT:not(.side-L):not(.side-R) .sm-tongueG { transform-origin: 15px 7.6px; animation: smTongueTilt 1.3s ease-in-out infinite !important; }
+@keyframes smTongueTilt { 0%, 100% { transform: translateX(1.2px) rotate(-20deg) scaleY(.96); } 50% { transform: translateX(1.6px) rotate(-27deg) scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { html body .sm-mouthT .sm-tongueG { animation: none !important; transform: translateX(1.2px) rotate(-22deg); } }
+/* Home entry (owner R19): the header's progress LED is hidden at the top and fades in with the first scroll; the two traces on the
+   hero's left edge no longer "drop" down from the header — they fade in with the board instead */
+html body [data-prog='dot'] { opacity: 0; transition: opacity .3s ease; }
+#top .hero-board-trace.no-draw { animation: heroNoDraw .6s .2s ease-out both !important; stroke-dasharray: none !important; }
+@keyframes heroNoDraw { from { opacity: 0; } to { opacity: 1; } }
+
+/* R19 phone sweep: the Display card holds four grades, Service Pack and three maker tags; its 300px row let them
+   spill into the Housing card. The photo grid and the text grid share these rows, so both get the same fixed sizes. */
+@media (max-width: 640px) {
+  html body #families .wo-grid { grid-template-rows: 456px 316px 308px 448px !important; }
+}
+/* Tablet: the four 300px-wide columns wrap the Display tags one per line; the 436px rows clipped them and pushed
+   "Shop displays" out of the card. Both grids get the taller rows (Malayalam is the longest card text). */
+@media (min-width: 641px) and (max-width: 1180px) {
+  html body #families .wo-grid { grid-template-rows: 536px 486px !important; }
+  html body #families .wo-chips { max-height: none !important; }
+}

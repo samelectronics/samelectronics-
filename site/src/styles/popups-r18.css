@@ -1,0 +1,143 @@
+/* ============================================================================================================
+   OWNER R18 — POP-UPS (#5, #8, #9, #26, #27). Loads after every other sheet.
+   ============================================================================================================ */
+
+/* ---------- #5 one size for every contact sheet (WhatsApp, WeChat, Call, E-mail, Website and the link previews) ---------- */
+@media (min-width: 761px) {
+  html body .cx2.lit { width: 708px !important; height: 612px !important; min-height: 0 !important; max-height: calc(100dvh - 32px) !important; box-sizing: border-box; display: flex !important; flex-direction: column; }
+  html body .cx2.lit > .cx2-main { flex: 1 1 auto; min-height: 0; align-content: start; }
+  html body .cx2.lit > .cx2-acts { margin-top: auto; }
+}
+
+/* ---------- tabs: one clean segmented control. Raised white segment for the open channel, no underline ---------- */
+html body .cx2.lit .ct-switch { gap: 4px; padding: 4px; border-radius: 14px; background: rgba(38,40,43,.05); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
+html body .cx2.lit .ct-swb { height: 38px; gap: 8px; padding: 0 12px; border-radius: 10px; font: 600 13px/1 Inter, sans-serif; color: #5B5F66; background: transparent !important; box-shadow: none !important; transition: background .2s, color .2s, box-shadow .2s; }
+html body .cx2.lit .ct-swb:hover { color: #26282B; background: rgba(255,255,255,.6) !important; }
+html body .cx2.lit .ct-swb.on, html body .cx2.lit .ct-swb[aria-selected="true"] { color: #26282B; background: #fff !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 1px 2px rgba(20,22,26,.08), 0 6px 14px -8px rgba(20,22,26,.3) !important; }
+html body .cx2.lit .ct-swb::after, html body .cx2.lit .ct-swb.on::after { content: none !important; display: none !important; }
+html body .cx2.lit .ct-swb .blg { --s: 22px; }
+
+/* ---------- channel marks: same size everywhere, flat brand tiles (no gloss) ---------- */
+.blg.call { --g: url(/icons/glyph/call.svg); background: #34C759 !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08) !important; border-radius: 24% !important; }
+.blg.call::after, .blg.web::after { content: none !important; }
+.blg.call::before { width: 58% !important; height: 58% !important; background: #fff !important; }
+/* website chat = our own round logo (owner: "the chat for website has no icon, looks cheap") */
+.blg.web { background: #fff url(/assets/se-logo-128.webp) center / 100% no-repeat !important; border-radius: 50% !important; box-shadow: 0 0 0 1px rgba(38,40,43,.12) !important; }
+.blg.web::before { content: none !important; display: none !important; }
+
+/* e-mail: the four apps in a row, each a white tile, every one tucked more than half under the one before it */
+.blg-stack { display: inline-flex; align-items: center; flex: none; direction: ltr; }
+.blg-stack img { width: var(--ms, 22px) !important; height: var(--ms, 22px) !important; padding: 2px !important; border-radius: 28% !important; background: #fff !important; object-fit: contain; box-sizing: border-box;
+  box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(20,22,26,.28) !important; position: relative; }
+.blg-stack img + img { margin-inline-start: calc(var(--ms, 22px) * -0.56) !important; }
+.blg-stack img:nth-child(1) { z-index: 4; } .blg-stack img:nth-child(2) { z-index: 3; } .blg-stack img:nth-child(3) { z-index: 2; } .blg-stack img:nth-child(4) { z-index: 1; }
+html body .cx2.lit .ct-swb .blg-stack { --ms: 20px; }
+html body .cx2.lit .cx2-mark .blg-stack { --ms: 26px; }
+html body .cx2.lit .cx2-b .blg-stack { --ms: 20px; }
+
+/* ---------- Call: one colour story, phone green like its tile (was yellow with a green tile inside) ---------- */
+html body .cx2.lit.call { --hb: linear-gradient(105deg, #28B14C, #34C759 55%, #4ED46F) !important; --ht: #fff !important; }
+html body .cx2.lit.call .cx2-heading .cx2-h { text-shadow: 0 1px 1px rgba(0,0,0,.18) !important; }
+html body .cx2.lit.call .cx2-b.go { color: #fff !important; }
+html body .cx2.lit.call .cx2-b.go:hover { filter: brightness(1.04); }
+
+/* ---------- header: no open/closed badge (owner: unnecessary); the logo tile and the title only ---------- */
+html body .cx2.lit .cx2-heading .cx2-live { display: none !important; }
+html body .cx2.lit .cx2-mark .blg { --s: 32px; }
+
+/* ---------- one QR style for every channel: same size, round dots, rounded eyes, logo in the middle ---------- */
+.se-qr { position: relative; display: block; width: 100%; height: 100%; }
+.se-qr-svg, .se-qr-svg svg { display: block; width: 100%; height: 100%; }
+.se-qr-logo { position: absolute; left: 50%; top: 50%; width: 24%; height: 24%; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 26%; background: #fff; box-shadow: 0 0 0 3px #fff; }
+.se-qr-logo .blg { --s: 100%; width: 88% !important; height: 88% !important; }
+.se-qr-logo .blg-stack { --ms: 13px; }
+.se-qr-logo .blg-stack img:nth-child(n+3) { display: none; }
+.se-qr-logo img { width: 86%; height: 86%; object-fit: contain; }
+html body .cx2.lit .cx2-qrw { position: relative; flex: none; width: 112px !important; height: 112px !important; padding: 9px !important; box-sizing: border-box; border-radius: 16px !important; background: #fff !important;
+  box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 8px 20px -12px rgba(20,22,26,.45) !important; }
+html body .cx2.lit .cx2-qrw .cx2-code, html body .cx2.lit .cx2-qrw .qr-c, html body .cx2.lit .cx2-qrw .qr-scan { display: none !important; }
+html body .cx2.lit .cx2-qrw.big { width: 260px !important; height: 260px !important; padding: 16px !important; border-radius: 22px !important; }
+
+/* ---------- tap a box to see it bigger: the sheet blurs behind one large card, the same layout for every box ---------- */
+html body .cx2.lit .cx2-zb { cursor: zoom-in; transition: box-shadow .2s, transform .2s; }
+html body .cx2.lit .cx2-zb:hover { box-shadow: 0 0 0 1.5px rgba(247,192,50,.7), 0 10px 22px -14px rgba(20,22,26,.4) !important; }
+html body .cx2.lit .cx2-zb textarea { cursor: zoom-in; }
+.cx2-zoom { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 28px; border-radius: inherit;
+  background: rgba(242,243,244,.55); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); animation: czIn .22s ease both; }
+.cx2-zc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; width: min(460px, 100%); max-height: 100%; box-sizing: border-box; padding: 30px 28px 26px; border-radius: 22px; text-align: center;
+  background: #fff; color: #26282B; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 30px 60px -24px rgba(20,22,26,.5); animation: czPop .3s cubic-bezier(.2,1.2,.35,1) both; }
+.cx2-zc > small { font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #6B6F75; }
+.cx2-zc > b { font: 700 32px/1.15 'Space Grotesk', sans-serif; letter-spacing: -.01em; word-break: break-word; }
+.cx2-zc > textarea { width: 100%; box-sizing: border-box; min-height: 180px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(38,40,43,.14); font: 500 16px/1.5 Inter, sans-serif; color: #26282B; background: #F7F8F9; resize: vertical; }
+.cx2-zc > textarea:focus { outline: none; border-color: #F7C032; box-shadow: 0 0 0 3px rgba(247,192,50,.25); }
+.cx2-zc > .cx2-pv { width: 100%; max-height: 300px; overflow: auto; text-align: start; font: 500 14px/1.55 Inter, sans-serif; }
+.cx2-zc > .cx2-b { min-width: 200px; height: 46px; }
+.cx2-zx { position: absolute; top: 12px; inset-inline-end: 12px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #F2F3F4; color: #26282B; cursor: pointer; }
+.cx2-zx:hover { background: #26282B; color: #fff; }
+@keyframes czIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes czPop { from { opacity: 0; transform: scale(.92) translateY(8px); } to { opacity: 1; transform: none; } }
+html[data-theme="dark"] .cx2-zoom { background: rgba(26,27,29,.55); }
+html[data-theme="dark"] .cx2-zc { background: #2B2D31; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 30px 60px -24px rgba(0,0,0,.7); }
+html[data-theme="dark"] .cx2-zc > small { color: #A6AAAF; }
+html[data-theme="dark"] .cx2-zc > textarea { background: #222427; color: #fff; border-color: rgba(255,255,255,.14); }
+html[data-theme="dark"] .cx2-zx { background: rgba(255,255,255,.1); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .cx2-zoom, .cx2-zc { animation: none; } }
+
+/* ---------- #8 / #27 timer line: the LED bar the owner loves, and on round-ended pop-ups a straight line that fades
+   into the card at both ends instead of curling up the sides ---------- */
+html body .se-et2[data-pill] { left: 30px !important; right: 30px !important; height: 3px !important; top: auto !important; bottom: 0 !important; }
+html body .se-et2[data-pill]::before, html body .se-et2[data-pill] i { border-radius: 0 !important; border-bottom-width: 3px !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+
+/* ---------- #27 the achievement pill: smaller, never "huge" ---------- */
+html body .mdt3-dock .mdt3 { transform: scale(.8); transform-origin: 50% 0; }
+
+/* ---------- #9 light mode = every pop-up light (the level-up card too); dark mode keeps them graphite ---------- */
+html:not([data-theme="dark"]) body .lvs { color: #26282B !important;
+  background: radial-gradient(70% 50% at 50% 0, rgba(247,192,50,.28), rgba(247,192,50,0) 70%), linear-gradient(160deg, #FFFFFF, #F4F5F6 55%, #E9EBED) !important;
+  box-shadow: 0 0 0 1.5px #F7C032, 0 0 40px -6px rgba(247,192,50,.55), 0 50px 100px -30px rgba(20,22,26,.45) !important; }
+html:not([data-theme="dark"]) body .lvs::before { opacity: .25; }
+html:not([data-theme="dark"]) body .lvs-sam { box-shadow: 0 0 0 6px #fff, 0 0 0 7.5px #F7C032, 0 0 34px rgba(247,192,50,.6), 0 18px 30px -10px rgba(20,22,26,.35) !important; }
+html:not([data-theme="dark"]) body .lvs-k { color: #B07D00 !important; }
+html:not([data-theme="dark"]) body .lvs-h { color: #26282B !important; text-shadow: none; }
+html:not([data-theme="dark"]) body .lvs-p { color: #5B5F66 !important; } html:not([data-theme="dark"]) body .lvs-p b { color: #26282B; }
+html:not([data-theme="dark"]) body .lvs-x, html:not([data-theme="dark"]) body .lvs-b:not(.y) { background: #F2F3F4 !important; color: #26282B !important; }
+html:not([data-theme="dark"]) body .lvs-trk { background: rgba(38,40,43,.12); }
+html:not([data-theme="dark"]) body .lvs-nd small { color: #5B5F66; }
+
+/* fixes after the first look */
+html body .cx2.lit.call .cx2-mark { color: #fff !important; }
+html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, .se-qr-logo .blg.web { background: #fff url(/assets/se-logo-128.webp) center / 100% no-repeat !important; border-radius: 50% !important; box-shadow: 0 0 0 1.5px rgba(255,255,255,.9), 0 1px 3px rgba(0,0,0,.25) !important; }
+html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before { content: none !important; display: none !important; }
+html body .cx2.lit .ct-swb .blg.web { --s: 24px; }
+/* e-mail stack: round white plates, the logo centred inside, so the part that peeks out still shows the logo */
+.blg-stack img { border-radius: 50% !important; padding: 3px !important; box-shadow: 0 0 0 1.5px #fff, 0 1px 4px rgba(20,22,26,.3) !important; filter: none !important; }
+html body .cx2.lit .ct-swb .blg-stack { --ms: 22px; }
+html body .cx2.lit .cx2-mark .blg-stack { padding: 0 !important; background: none !important; --ms: 32px; }
+html body .cx2.lit .cx2-mark .blg-stack img { width: 32px !important; height: 32px !important; }
+html body .cx2.lit .cx2-b.go .blg-stack img { width: 22px !important; height: 22px !important; }
+
+/* ---------- #9 dark mode: the contact sheets and link previews become graphite too (they stayed light, with white text) ---------- */
+html[data-theme="dark"] body .cx2.lit { background: linear-gradient(180deg, #2E3034, #26282B) !important; color: #fff !important; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px -30px rgba(0,0,0,.8) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-top { background: rgba(255,255,255,.03) !important; border-color: rgba(255,255,255,.07) !important; }
+html[data-theme="dark"] body .cx2.lit .ct-switch { background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+html[data-theme="dark"] body .cx2.lit .ct-swb { color: #A6AAAF; }
+html[data-theme="dark"] body .cx2.lit .ct-swb:hover { color: #fff; background: rgba(255,255,255,.06) !important; }
+html[data-theme="dark"] body .cx2.lit .ct-swb.on, html[data-theme="dark"] body .cx2.lit .ct-swb[aria-selected="true"] { color: #fff; background: #3A3C40 !important; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 6px 14px -8px rgba(0,0,0,.6) !important; }
+html[data-theme="dark"] body .cx2.lit :is(.cx2-val, .cx2-note, .cx2-qr, .cx2-sys, .lp2-view) { background: #2F3135 !important; border-color: rgba(255,255,255,.07) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important; color: #fff !important; }
+html[data-theme="dark"] body .cx2.lit :is(.cx2-val, .cx2-note, .cx2-qr, .cx2-sys) small { color: #A6AAAF !important; }
+html[data-theme="dark"] body .cx2.lit :is(.cx2-val b, .cx2-note b, .cx2-pv, .cx2-pv b, .cx2-day b, .cx2-day em, .cx2-qr small) { color: #E8EAEC !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-day.on { background: #3A3C40 !important; }
+html[data-theme="dark"] body .cx2.lit textarea { background: #222427 !important; color: #fff !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-copy { color: #fff !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-acts { background: rgba(0,0,0,.12) !important; border-color: rgba(255,255,255,.07) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-b:not(.go) { background: #34363A !important; color: #fff !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-x { background: #34363A !important; color: #fff !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-qrw { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 20px -12px rgba(0,0,0,.7) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-destination { background: #2F3135 !important; border-color: rgba(255,255,255,.07) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-destination .cx2-val { background: none !important; box-shadow: none !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-hours span { color: #C4C7CB !important; }
+
+/* owner R18 #13: Find My Part hover menu, device tabs show real device photos */
+.fmq-devs .fmq-dph { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; }
+.fmq-devs .fmq-dph img { max-width: 30px; max-height: 30px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(20,22,26,.25)); }

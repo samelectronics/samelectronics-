@@ -17,6 +17,11 @@ export async function mount(host, state) {
   const PI = Math.PI;
   const canvas = host.querySelector('canvas'); if (canvas) canvas.style.pointerEvents = 'none'; /* R10: the scene never takes clicks (the Skip button and links stay clickable) */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false, logarithmicDepthBuffer: true }); renderer.debug.checkShaderErrors = false; /* owner (28 Oct, lag): no buffer copy each frame, no shader-log stalls */ // R6 §05 A: no depth fighting on the back-cover edge at any distance
+  /* Three's own compileAsync polls with setTimeout and throws, uncaught, if a material's program is gone (scene disposed or a fast scroll away mid-compile): "Cannot read properties of undefined (reading 'isReady')". Same behaviour, but the poll is guarded and gives up when the program is gone or after ~3 s. */
+  renderer.compileAsync = function (sc, cm) {
+    let set; try { set = renderer.compile(sc, cm); } catch (e) { return Promise.resolve(); }
+    return new Promise((res) => { let n = 0; const tick = () => { try { set.forEach((m) => { const pr = renderer.properties.get(m).currentProgram; if (!pr || pr.isReady()) set.delete(m); }); } catch (e) { return res(); } if (set.size && ++n < 300) setTimeout(tick, 10); else res(); }; tick(); });
+  };
   // R10 perf: a browser drawing 3D without a graphics card (software WebGL) renders at a lower density so the page never stalls
   const SWGL = (() => { try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software/i.test(e ? String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''); } catch (x) { return false; } })();
   renderer.setPixelRatio(SWGL ? 0.6 : Math.min(window.devicePixelRatio || 1, 1.25) /* R12 speed: 1.25× max */);
@@ -187,7 +192,7 @@ export async function mount(host, state) {
   };
 
   const phone = new THREE.Group(); scene.add(phone);
-  const NAMES = ['Screen', 'Frame', 'Flex cables', 'Logic board', 'Battery', 'Cameras', 'Small parts', 'Back glass'];
+  const NAMES = ['Screen', 'Frame', 'Flex cables', 'Audio & sensors', 'Battery', 'Cameras', 'Small parts', 'Back glass'];
   const baseZ = [0.059, 0, -0.015, -0.053, -0.016, -0.035, -0.05, -0.066];
   const APER = [], SCREWS = [];
   const L = NAMES.map((n, s) => { const g = new THREE.Group(); g.name = n; g.position.z = baseZ[s]; phone.add(g); return g; });
@@ -238,7 +243,7 @@ export async function mount(host, state) {
     const coax = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.69, -1.18, z), new THREE.Vector3(-0.69, -0.4, z), new THREE.Vector3(-0.69, 0.6, z), new THREE.Vector3(-0.685, 1.24, z), new THREE.Vector3(-0.6, 1.38, z)]);
     g.add(mesh(new THREE.TubeGeometry(coax, 60, 0.011, 10), std({ color: 0x5a5d62, roughness: 0.5 })));
     [[-0.69, -1.18], [-0.6, 1.38]].forEach(([x, y]) => g.add(cyl(0.022, 0.02, M.gold, x, y, z))); }
-  // 4 · Logic board
+  // 4 · Audio & sensors (H.2.8a): the carrier with the earpiece, proximity/light sensors and microphone we sell; no board sale
   { const g = L[3], t = 0.022, zt = t / 2;
     const bs = new THREE.Shape(); bs.moveTo(-0.66, 0.2); bs.lineTo(0.2, 0.2); bs.lineTo(0.2, 1.42); bs.lineTo(-0.66, 1.42); bs.lineTo(-0.66, 0.2);
     holesF.slice(0, 3).forEach(([x, y]) => bs.holes.push(Ci(0.016, x, y)));
@@ -248,6 +253,9 @@ export async function mount(host, state) {
     b2b(g, 0.02, 0.28, zt + 0.013); b2b(g, -0.5, 0.24, zt + 0.013); b2b(g, 0.08, 1.3, zt + 0.013, PI / 2);
     g.add(rb(0.16, 0.08, 0.03, 0.006, M.steel, -0.6, 0.86, zt + 0.015));
     caps(g, 40, [-0.64, 0.18, 0.22, 1.4], zt + 0.008, [[-0.6, 0.06, 0.78, 1.34], [-0.64, -0.24, 0.45, 0.76], [-0.05, 0.14, 0.55, 0.77], [-0.35, -0.09, 0.24, 0.42], [-0.62, -0.38, 0.19, 0.3], [-0.1, 0.14, 0.22, 0.34], [0, 0.16, 1.18, 1.42], [-0.7, -0.5, 0.78, 0.95], [0, 0.14, 0.87, 1.03]]);
+    { const ep = rb(0.24, 0.052, 0.03, 0.02, M.black, -0.33, 1.37, zt + 0.016); g.add(ep); for (let i = 0; i < 9; i++) g.add(rb(0.012, 0.03, 0.004, 0.003, M.steel, -0.43 + i * 0.025, 1.37, zt + 0.033)); // earpiece + grille
+      g.add(rb(0.05, 0.05, 0.018, 0.012, M.black, -0.08, 1.37, zt + 0.01)); g.add(cyl(0.012, 0.006, M.soc, -0.03, 1.37, zt + 0.02)); // proximity + light sensors
+      g.add(cyl(0.034, 0.026, M.steel, 0.13, 0.45, zt + 0.014)); g.add(cyl(0.016, 0.006, M.black, 0.13, 0.45, zt + 0.03)); } // microphone
     [[-0.6, 1.36], [0.14, 1.36], [-0.6, 0.27]].forEach(([x, y]) => { g.add(cyl(0.032, 0.012, M.steel, x, y, zt + 0.006)); const c = rb(0.04, 0.008, 0.004, 0.001, M.aluDark, x, y, zt + 0.013); g.add(c); const c2 = c.clone(); c2.rotation.z = PI / 2; g.add(c2); }); }
   // 4 · Battery — foil seam, black pouch, label, connector, pull tabs
   { const g = L[4];
@@ -556,8 +564,8 @@ export async function mount(host, state) {
 
   let act0 = -2, tAct = 0, liftS = new Array(8).fill(0), zMul = 1, orbS = 0, drawT = 0;
   const clO = Array.from({ length: 3 }, () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.9);white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity'; host.appendChild(d); const ln = document.createElementNS('http://www.w3.org/2000/svg', 'path'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', 'rgba(255,255,255,.55)'); ln.setAttribute('stroke-width', '1'); const dt = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dt.setAttribute('r', '2.5'); dt.setAttribute('fill', '#F7C032'); return { d, ln, dt }; });
-  const CLP = [[[-0.5, 1.2], [-0.75, 0], [0, -1.3]], [[-0.75, 0.62], [0.75, 0.98], [0, -1.55]], [[0, -1.42], [0.02, 0.28], [-0.69, 0.6]], [[0.06, 0.95], [0.04, 0.66], [-0.22, 0.33]], [[0, -0.2], [0, -1.0], [0.36, 0.3]], [[0.45, 1.25], [0.45, 0.95], [0.45, 0.65]], [[0, 1.02], [0, -0.42], [-0.5, 1.3]], [[0, 0.6], [0, -0.32], [0.45, 0.95]]];
-  const SPEC0 = [['OLED · INCELL', 'COVER GLASS', 'TOUCH LAYER'], ['ALUMINIUM', 'SIDE KEYS', 'ANTENNA BANDS'], ['CHARGING PORT', 'BOARD-TO-BOARD', 'COAX LINE'], ['PROCESSOR', 'POWER IC', 'STORAGE'], ['LI-ION', 'CHARGE LEVEL', 'CONNECTOR'], ['WIDE', 'ULTRA WIDE', 'MACRO'], ['SIM TRAY', 'SPEAKER', 'SCREWS'], ['BACK GLASS', 'WIRELESS COIL', 'CAMERA RING']];
+  const CLP = [[[-0.5, 1.2], [-0.75, 0], [0, -1.3]], [[-0.75, 0.62], [0.75, 0.98], [0, -1.55]], [[0, -1.42], [0.02, 0.28], [-0.69, 0.6]], [[-0.33, 1.37], [0.13, 0.45], [-0.06, 1.37]], [[0, -0.2], [0, -1.0], [0.36, 0.3]], [[0.45, 1.25], [0.45, 0.95], [0.45, 0.65]], [[0, 1.02], [0, -0.42], [-0.5, 1.3]], [[0, 0.6], [0, -0.32], [0.45, 0.95]]];
+  const SPEC0 = [['OLED · INCELL', 'COVER GLASS', 'TOUCH LAYER'], ['ALUMINIUM', 'SIDE KEYS', 'ANTENNA BANDS'], ['CHARGING PORT', 'BOARD-TO-BOARD', 'COAX LINE'], ['EARPIECE', 'MICROPHONE', 'SENSORS'], ['LI-ION', 'CHARGE LEVEL', 'CONNECTOR'], ['WIDE', 'ULTRA WIDE', 'MACRO'], ['SIM TRAY', 'SPEAKER', 'SCREWS'], ['BACK GLASS', 'WIRELESS COIL', 'CAMERA RING']];
   let warmed = false, warmAt = 0; // see tick()
   let p = 0, alive = true, visible = true, w = 0, hgt = 0, LY = null, camD = 10, dpr = 1, zMin = 1, zS = 0, upp = 0.01, mx = 0, my = 0, tmx = 0, tmy = 0, adClock = 0, lastT = 0;
   const ray = new THREE.Raycaster(), plane0 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), V = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
@@ -748,10 +756,11 @@ export async function mount(host, state) {
         rx.imageSmoothingQuality = 'high'; rx.drawImage(lo, 0, 0, bw, bh, ax0, yf, aw, sh); fade(rx, 0.75, oh); rx.drawImage(tmp, 0, 0); rx.clearRect(0, 0, refl.width, yf); } } }
     // dust: tiny soft white specks hanging in the light, each drifting its own way (slight overall fall), twinkling in the key light; in the climax they grow, warm and defocus into the golden bokeh
     dx.setTransform(1, 0, 0, 1, 0, 0); dx.clearRect(0, 0, dust.width, dust.height);
+    window.__tdStand = stand; // read by TdAtmosphere (H.2.5b)
     { const lw = (LY.floorY - LY.top) * 0.42, topY = 0, botY = LY.floorY + 10, gk = stand, lt = (state.lt == null ? 1 : state.lt) * Math.max(rise, oVis * 0.6);
       const x0d = CX - lw * 1.9, x1d = CX + lw * 1.9;
       const dpLim = window.seQuality ? window.seQuality.count(DP.length) : DP.length; // G16: density follows the frame rate
-      DP.forEach((d, di) => { if (di >= dpLim) return; if (d.px == null) { d.px = lerp(x0d, x1d, d.x); d.py = lerp(topY, botY, d.y); }
+      DP.forEach((d, di) => { if (di >= dpLim || d.bk) return; /* H.2.5b (owner UC9: "yellowish circles appearing before the transition… dust turn into them at final call"): no ringed bokeh specks before the final call; the big soft circles (BKD) grow out of the dust only at the stand */ if (d.px == null) { d.px = lerp(x0d, x1d, d.x); d.py = lerp(topY, botY, d.y); }
         const zs = 0.5 + d.z; d.vx += (Math.sin(t * d.wb + d.ph) * 2.2 * zs + d.sx - d.vx) * Math.min(1, dt * 0.6); d.px += (d.vx + Math.sin(t * d.wb * 0.53 + d.ph2) * 1.2) * dt; d.py += (d.vy + d.fv * zs + Math.cos(t * d.wb * 0.8 + d.ph2) * 1.6) * dt;
         if (d.py > botY) { d.py = topY - Math.random() * 140; d.px = lerp(x0d, x1d, Math.random()); } if (d.py < topY - 160) d.py = botY - Math.random() * 80; if (d.px < x0d) { d.px = x1d - Math.random() * 30; d.py = lerp(topY, botY, Math.random()); } if (d.px > x1d) { d.px = x0d + Math.random() * 30; d.py = lerp(topY, botY, Math.random()); }
         const X = d.px, Y = d.py, yn = cl((Y - topY) / (botY - topY)), bw = lw * (0.7 + 0.75 * yn) * (1 + gk * 0.9), dxn = (X - CX) / bw, inL = Math.exp(-dxn * dxn) * (1.15 - 0.55 * yn) * Math.min(1, 0.3 + yn * 5) * (1 - Math.max(0, yn - 0.92) * 8);

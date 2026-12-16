@@ -12,19 +12,20 @@ export const toast = (text: string, kind: 'ok' | 'off' = 'ok') => { if (typeof w
 type Item = { id: number; text: string; kind: 'ok' | 'off'; out?: boolean };
 export default function Toaster() {
   const [list, setList] = useState<Item[]>([]), [hold, setHold] = useState<number | null>(null);
+  const [top, setTop] = useState<number | null>(null);
   useEffect(() => {
     let n = 0;
     const on = (e: Event) => {
       const d = (e as CustomEvent).detail; const text = String(typeof d === 'string' ? d : d?.text || '');
       const kind: 'ok' | 'off' = typeof d === 'object' && d?.kind === 'off' ? 'off' : /^(removed|alert removed|deleted|cleared|unstarred)/i.test(text) ? 'off' : 'ok';
-      if (!text) return; const id = ++n; setList((l) => [...l.filter((x) => !x.out).slice(-2), { id, text, kind }]); play(kind === 'off' ? 'close' : 'bell');
+      if (!text) return; const hb = document.querySelector('body > header, header.se-nav, header')?.getBoundingClientRect().bottom; if (hb && hb > 0) setTop(Math.round(hb + 10)); const id = ++n; setList((l) => [...l.filter((x) => !x.out).slice(-2), { id, text, kind }]); play(kind === 'off' ? 'close' : 'bell');
     };
     window.addEventListener('se:toast', on); return () => window.removeEventListener('se:toast', on);
   }, []);
   const close = (id: number) => { setList((l) => l.map((x) => (x.id === id ? { ...x, out: true } : x))); window.setTimeout(() => setList((l) => l.filter((x) => x.id !== id)), 260); };
   const t = (s: string) => (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (x: string) => string } }).seI18n?.t(s)) || s;
   return (
-    <div className="se-toasts" aria-live="polite">
+    <div className="se-toasts" aria-live="polite" style={top ? ({ ['--tt' as string]: top + 'px' } as React.CSSProperties) : undefined}>
       {list.map((x) => (
         <div key={x.id} className={'se-toast ' + x.kind + (x.out ? ' out' : '') + (hold === x.id ? ' hold' : '')}
           onPointerDown={() => setHold(x.id)} onPointerUp={() => setHold(null)} onPointerCancel={() => setHold(null)} onPointerLeave={() => setHold((h) => (h === x.id ? null : h))}>

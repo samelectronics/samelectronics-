@@ -16,19 +16,22 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (
 global.window = {}; require(path.join(ROOT, 'public/se-shots.js'));
 const JOBS = {};
 for (const [id, s] of Object.entries(window.SE_SHOTS.shots)) JOBS[id] = { item: 'scr', box: s.box, lcd: s.lcd, label: s.label || '' };
-for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board']) JOBS['part-' + it] = { item: it, box: 'white', lcd: 'plain', label: '' };
-JOBS['rep-crack'] = { item: 'crack', box: 'white', lcd: 'plain', label: '' };
-JOBS['rep-fixed'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '' };
-JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '' };
+for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws', 'tools']) JOBS['part-' + it] = { item: it, box: 'white', lcd: 'plain', label: '' };
+JOBS['rep-crack'] = { item: 'crack', box: 'white', lcd: 'plain', label: '', notools: '1' };
+JOBS['rep-fixed'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', notools: '1' };
+JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '', notools: '1' };
 // owner (27 Oct): the box lineups (every box of a range behind the screen, ~70% of each showing), for the iPad banners and the Showcase
 JOBS['line-or'] = { item: 'line', boxes: 'bbk-sp,huawei-sp,xiaomi-sp,svc-yellow,apple-sp,samsung-sp', box: 'samsung-sp', lcd: 'plain', label: '', aspect: '2' }; // every Original (Service Pack) box we carry
 JOBS['line-all'] = { item: 'line', boxes: 'zy,gx,xiaomi-sp,huawei-sp,apple-sp,samsung-sp', box: 'samsung-sp', lcd: 'plain', label: '', aspect: '2' };
 // owner (27 Oct): every part on its own, no carton (solo-<kind>), same stage and size
-for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board']) JOBS['solo-' + it] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1' };
+for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) JOBS['solo-' + it] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1' };
+// owner (CC 49): three more angles of every part on its own: <id>-back / -side / -tilt (same stage), for the product gallery
+for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) for (const v of ['back', 'side', 'tilt']) JOBS['solo-' + it + '-' + v] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1', view: v };
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
 for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
 // owner (28 Oct): the repair film, 48 frames of one continuous 3D repair (crack → open → swap → close → boot); no text, no Arabic twin
-const FILM_N = 48; for (let i = 0; i < FILM_N; i++) JOBS['film-' + String(i).padStart(2, '0')] = { item: 'film', box: 'white', lcd: 'plain', label: '', f: (i / (FILM_N - 1)).toFixed(4) };
+const FILM_N = 48; for (let i = 0; i < FILM_N; i++) JOBS['film-' + String(i).padStart(2, '0')] = { item: 'film', box: 'white', lcd: 'plain', label: '', notools: '1' /* owner R18 #21: the tools looked fake */, f: (i / (FILM_N - 1)).toFixed(4) };
+for (const t of ['drv', 'spud', 'cup']) JOBS['tool-' + t] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', nobox: '1', toolshot: t, aspect: t === 'cup' ? '1' : '0.55' }; // R19: real tools for Samsoom to hold
 JOBS['bench-phone'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', nobox: '1', front: '1', aspect: '0.5' }; // owner (15 Nov): the real phone in the Bench Test rig
 const only = args.only ? args.only.split(',') : args.shot ? [args.shot] : Object.keys(JOBS);
 const OUT = path.join(ROOT, 'public/assets/pose'), PNG = path.join(OUT, '.png'); fs.mkdirSync(PNG, { recursive: true });

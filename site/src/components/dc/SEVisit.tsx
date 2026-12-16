@@ -5,6 +5,7 @@ import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEVisit.logic.js';
 import SESamsoom from './SESamsoom';
 import { MapDubai } from './SEStory';
+import BrandLogo from '@/components/site/BrandLogo';
 
 const WA = <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z" fill="currentColor" />;
 const PHONE = <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" strokeWidth="2" />;
@@ -94,6 +95,10 @@ function render(v: Vals) {
               <div className="vs-slip-wrap">
                 <div key={'s' + v.sentN} className={'vs-slip' + (sending ? ' tear ' + v.sent : '')} style={{ ['--n' as string]: v.lines.length } as React.CSSProperties}>
                   <span className="vs-perf" aria-hidden="true" />
+                  <div className="vs-slip-brand" data-no-i18n="">
+                    <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                    <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+                  </div>
                   <div className="vs-slip-h">
                     <b>WORK ORDER</b>
                     <span data-no-i18n="">{v.no}</span>
@@ -117,6 +122,11 @@ function render(v: Vals) {
                   {sending ? <span className="vs-sent">SENT</span> : null}
                 </div>
               </div>
+              <ol className="vs-next">
+                <li><i>1</i><span><b>Send it</b><small>On WhatsApp or by email.</small></span></li>
+                <li><i>2</i><span><b>We confirm</b><small>A reply with price and stock.</small></span></li>
+                <li><i>3</i><span><b>Collect or ship</b><small>From Deira, or worldwide.</small></span></li>
+              </ol>
             </div>
           </div>
         </div>
@@ -152,10 +162,10 @@ function render(v: Vals) {
               <span>24</span>
             </span>
           </div>
-          <ul className="vs-week">
-            {(v.week || []).map((w: any) => (
-              <li key={w.day} className={w.on ? 'on' : ''}>
-                <span>{w.day}</span>
+          <ul className="vs-week vs-week2">
+            {(v.weekG || []).map((w: any) => (
+              <li key={w.from} className={w.on ? 'on' : ''}>
+                <span className="d"><span>{w.from}</span>{w.to ? <><span className="to" aria-hidden="true"> – </span><span>{w.to}</span></> : null}</span>
                 <b className="se-ltr" data-no-i18n={w.h === 'Closed' ? undefined : ''}>{w.h}</b>
               </li>
             ))}
@@ -164,10 +174,8 @@ function render(v: Vals) {
           <div className="vs-map vs-map-live">
             <MapDubai />
             <iframe title="Sam Electronics · Al Murar, Deira" src={'https://www.google.com/maps?q=' + encodeURIComponent('78G4+3H2 Dubai') + '&z=17&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <span className="vs-addr2"><img src="/icons/google-maps.svg" alt="" aria-hidden="true" /><span><b>Sam Electronics</b><small>{v.address} · <span data-no-i18n="">{v.plus}</span></small></span></span>
           </div>
-          <p className="vs-addr">
-            {v.address} · <span data-no-i18n="">{v.plus}</span>
-          </p>
           {/* owner (R10, the rule for every contact block): Directions and Contact us first (Contact us opens every way to
               reach us), WhatsApp and WeChat on their own row below; each opens a preview before leaving the website */}
           <div className="vs-acts">
@@ -176,16 +184,14 @@ function render(v: Vals) {
               Directions
             </a>
             <button type="button" className="vs-btn line dk" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith'))}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
               Contact us
             </button>
-            <button type="button" className="vs-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
-              <i className="ct-ic wa" aria-hidden="true" />
-              WhatsApp
+            <button type="button" className="vs-btn wa sq" aria-label="WhatsApp" title="WhatsApp" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
+              <BrandLogo k="wa" />
             </button>
-            <button type="button" className="vs-btn wc" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
-              <i className="ct-ic wc" aria-hidden="true" />
-              WeChat
+            <button type="button" className="vs-btn wc sq" aria-label="WeChat" title="WeChat" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
+              <BrandLogo k="wc" />
             </button>
           </div>
         </div>

@@ -10,6 +10,7 @@ import LogoMark from '@/components/site/LogoMark';
 import React from 'react';
 import { type Vals, cssToObj, cx, s, t } from '@/dc/runtime';
 import SEFMPMenu from '../../dc/SEFMPMenu';
+import NavR2 from './NavR2';
 
 export default function Nav({ v }: { v: Vals }) {
   return (
@@ -39,9 +40,9 @@ export default function Nav({ v }: { v: Vals }) {
             <span
               style={{
                 fontFamily: "'Space Grotesk',sans-serif",
-                fontWeight: '600',
-                fontSize: '16px',
-                letterSpacing: '.16em',
+                fontWeight: '700', /* R16 (owner: "the letters are spread far apart, cheap in a techy site"): firmer and tighter */
+                fontSize: '17px',
+                letterSpacing: '.07em',
                 lineHeight: '1',
                 whiteSpace: 'nowrap',
               }}
@@ -50,7 +51,7 @@ export default function Nav({ v }: { v: Vals }) {
             </span>
             <span
               style={cssToObj(
-                `font-family:'Inter',sans-serif;font-weight:400;font-size:10px;letter-spacing:.26em;line-height:1;white-space:nowrap;color:${s(v.nav?.sub)}`,
+                `font-family:'Inter',sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.2em;line-height:1;white-space:nowrap;color:${s(v.nav?.sub)}`,
               )}
             >
               QUALITY · WARRANTY · PRICE
@@ -94,15 +95,11 @@ export default function Nav({ v }: { v: Vals }) {
               onClick={v.st?.go}
               aria-describedby="se-status-pop"
               style={cssToObj(
-                `display:flex;align-items:center;gap:8px;white-space:nowrap;height:32px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:${s(v.nav?.pillBg)};border:1px solid ${s(v.nav?.pillBd)};font:inherit;font-size:13px;font-weight:500;color:inherit;cursor:pointer`,
+                `display:flex;align-items:center;gap:8px;white-space:nowrap;height:34px;box-sizing:border-box;padding:0 12px;border-radius:10px;background:${s(v.nav?.pillBg)};border:1px solid ${s(v.nav?.pillBd)};font:inherit;font-size:13px;font-weight:500;color:inherit;cursor:pointer`,
               )}
             >
-              <span style={{ position: 'relative', width: '7px', height: '7px', flex: 'none' }}>
-                <span style={cssToObj(`position:absolute;inset:0;border-radius:50%;background:${s(v.st?.dot)}`)}></span>
-                <span
-                  style={cssToObj(`position:absolute;inset:0;border-radius:50%;background:${s(v.st?.dot)};animation:${s(v.st?.ping)}`)}
-                ></span>
-              </span>
+              {/* R16 rule 4: one status LED (solid core, tight glow, centred); it breathes only when the state is about to change */}
+              <span className="se-led" data-s={String(v.st?.state || 'closed')} aria-hidden="true"></span>
               {/* R12 (owner: the bar is too much): the pill says only the essential; the full line and hours show on hover */}
               {(() => { const sh = String(v.st?.short || ''), tm = (sh.match(/(\d{1,2}:\d{2})/) || [])[1]; void tm; return t(sh); /* owner (15 Nov): back to "Closed · opens 10:30" */ })()}
             </button>
@@ -186,6 +183,8 @@ export default function Nav({ v }: { v: Vals }) {
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
             <span
+              className="se-cart-n"
+              data-zero={String(v.cartCountShown) === '0' ? '1' : undefined}
               style={cssToObj(
                 `position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#F7C032;color:#26282B;font-size:11px;font-weight:700;display:grid;place-items:center;transform:scale(${s(v.cartPop)});transition:transform .3s cubic-bezier(.2,1.6,.4,1)`,
               )}
@@ -219,7 +218,7 @@ export default function Nav({ v }: { v: Vals }) {
             onClick={v.openMap}
             title="System Map"
             style={cssToObj(
-              `display:flex;align-items:center;justify-content:center;width:42px;height:36px;border-radius:10px;border:1px solid ${s(v.nav?.pillBd)};background:${s(v.nav?.pillBg)};color:inherit;cursor:pointer`,
+              `display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid ${s(v.nav?.pillBd)};background:${s(v.nav?.pillBg)};color:inherit;cursor:pointer`,
             )}
             className={cx(undefined, 'scp-71e4b6d9')}
           >
@@ -231,6 +230,7 @@ export default function Nav({ v }: { v: Vals }) {
         </div>
         {'\n  '}
       </div>
+      <NavR2 links={(Array.isArray(v.navLinks) ? v.navLinks : []).map((l: any) => ({ label: l.label, href: l.href }))} />
       {'\n  '}
       <div style={cssToObj(`position:relative;height:2px;background:${s(v.nav?.track)}`)}>
         {'\n    '}
@@ -243,7 +243,7 @@ export default function Nav({ v }: { v: Vals }) {
             bottom: '0',
             width: '100%',
             clipPath: 'inset(-8px 100% -8px 0)', // R9: revealed with a clip, no layout per scroll
-            backgroundImage: 'linear-gradient(90deg,#F7C032 0%,#F7C032 30%,#FFF4D1 45%,#F7C032 60%,#F7C032 100%)',
+            backgroundImage: 'linear-gradient(90deg,#F7C032 0%,#F7C032 30%,#FFD24A 45%,#F7C032 60%,#F7C032 100%)',
             backgroundSize: '200px 2px',
             animation: 'seFlowBg 1.2s linear infinite',
             boxShadow: '0 0 10px rgba(247,192,50,.8)',

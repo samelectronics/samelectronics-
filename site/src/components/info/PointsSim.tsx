@@ -1,5 +1,5 @@
 'use client';
-// R10 P9 · points simulator: slide your monthly spend, watch the Sam Circuit battery charge level by level and see
+// R10 P9 · points simulator: slide your monthly spend, watch the Sam Charge battery charge level by level and see
 // how long each level takes (AED 1 = 1 point; thresholds are the sample ones on this page until the owner confirms).
 import React, { useState } from 'react';
 import { T } from '@/components/site/ui';
@@ -24,7 +24,7 @@ export default function PointsSim() {
         <span className="ps-nub" />
         <svg className="ps-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
       </div>
-      <small className="sp-sample ps-note">{T('Levels and thresholds are samples until the owner confirms them.')}</small>
+      
     </div>
   );
 }

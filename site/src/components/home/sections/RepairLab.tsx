@@ -28,7 +28,8 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 gap: '10px',
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
-                letterSpacing: '.14em',
+                letterSpacing: '.18em',
+                fontWeight: 700,
                 color: '#F7C032',
               }}
             >
@@ -46,8 +47,9 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 color: '#3D3E3F',
               }}
             >
-              <span>Fixed, tested,</span> <span>guaranteed.</span>
+              <span>Repaired on our bench.</span> <span>Tested before it leaves.</span>
             </h2>
+            <p className="rl-sub">Every repair comes with a written warranty, honoured at our Deira counter.</p>
             {'\n      '}
           </div>
           {'\n      \n    '}
@@ -258,6 +260,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   ESTIMATE
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',
@@ -278,6 +281,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   BENCH TIME
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',

@@ -64,7 +64,7 @@ export default function StoryPage() {
       </div></section>
 
       <section id="careers" className="sp-sec w stx-careers"><div className="sp-wrap">
-        <div className="sp-head" data-rise><div><span className="sp-eb">{T('CAREERS')}</span><h2 className="sp-h2">{T('Work with us.')}</h2><p className="sp-p">{T('We hire people who like phones, people and getting things exactly right. Openings are samples until the owner publishes real ones.')}</p></div></div>
+        <div className="sp-head" data-rise><div><span className="sp-eb">{T('CAREERS')}</span><h2 className="sp-h2">{T('Work with us.')}</h2><p className="sp-p">{T('We hire people who like phones, people and getting things exactly right.')}</p></div></div>
         <div data-rise><JobBoard jobs={JOBS} on={job} pick={(t) => { setJob(t); document.getElementById('apply-job')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} /></div>
         <div id="apply-job" className="stx-apply" style={{ marginTop: 40 }}>
           <div data-rise><span className="sp-eb">{T('APPLY')}</span><h3 className="sp-h2" style={{ fontSize: 30 }}>{job ? T(job) : T('Open application')}</h3><p className="sp-p">{T('Tell us about you. We read every application and reply to everyone.')}</p></div>

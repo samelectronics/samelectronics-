@@ -13,7 +13,7 @@ class Component extends DCLogic {
   secRef = React.createRef();
   GN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.gradeNames) || {}) /* R6 Part E: Excel qualities */;
   MAP = { arrival: 'arr', restock: 'arr', low: 'low', drop: 'drop', shipped: 'ship' };
-  ISO = { Nigeria: 'NG', Iraq: 'IQ', Romania: 'RO', Morocco: 'MA', Uganda: 'UG', Algeria: 'DZ', Tunisia: 'TN', Libya: 'LY', Egypt: 'EG', Sudan: 'SD', Eritrea: 'ER', Ethiopia: 'ET', 'Saudi Arabia': 'SA', Oman: 'OM', Yemen: 'YE', Syria: 'SY', Lebanon: 'LB', Iran: 'IR', 'Türkiye': 'TR', Turkey: 'TR', Azerbaijan: 'AZ', UK: 'GB', 'United Kingdom': 'GB', Spain: 'ES', Russia: 'RU', UAE: 'AE' , Russia: 'RU', Ukraine: 'UA', India: 'IN', Pakistan: 'PK', 'Burkina Faso': 'BF', Senegal: 'SN'};
+  ISO = { Nigeria: 'NG', Iraq: 'IQ', Romania: 'RO', Morocco: 'MA', Uganda: 'UG', Algeria: 'DZ', Tunisia: 'TN', Libya: 'LY', Egypt: 'EG', Sudan: 'SD', Eritrea: 'ER', Somalia: 'SO', Ethiopia: 'ET', 'Saudi Arabia': 'SA', Oman: 'OM', Yemen: 'YE', Syria: 'SY', Lebanon: 'LB', Iran: 'IR', 'Türkiye': 'TR', Turkey: 'TR', Azerbaijan: 'AZ', UK: 'GB', 'United Kingdom': 'GB', Spain: 'ES', Russia: 'RU', UAE: 'AE' , Russia: 'RU', Ukraine: 'UA', India: 'IN', Pakistan: 'PK', 'Burkina Faso': 'BF', Senegal: 'SN'};
   LK = { SCR: 0, FRM: 1, FLX: 2, BAT: 4, CAM: 5, SML: 6, BCV: 7 };
   componentDidMount() {
     this.offRp = onReplay(() => this.secRef.current, () => { cancelAnimationFrame(this.cuR); this.setState({ seen: false, cu: 0 }); }); // 14 Oct · H-G2: replay from the start
@@ -32,6 +32,7 @@ class Component extends DCLogic {
   tick() {
     if (!this.vis || document.hidden || !this.state.seen) return; const E = this.events(); if (!E.length) return;
     const i = this.state.i + 1, e = E[i % E.length], k = this.MAP[e.type];
+    this.st = this.st || {}; { const d = new Date(), q = new Date(d.getTime() + d.getTimezoneOffset() * 6e4 + 4 * 36e5); this.st[i] = q.getHours() * 3600 + q.getMinutes() * 60 + q.getSeconds(); }
     this.setState({ i, pulse: { k, id: i } }); // the row lands; the pulse leaves the board along lane k
     { const S = this.secRef.current, r0 = S && S.querySelector('.lb-rows'); if (S && r0) S.style.setProperty('--ry', Math.round(r0.getBoundingClientRect().top - S.getBoundingClientRect().top + 28) + 'px'); } // R6 §07: the side ping lands on the newest row
     clearTimeout(this.pT); this.pT = setTimeout(() => this.setState((s) => ({ counts: { ...s.counts, [k]: s.counts[k] + 1 }, flash: { ...s.flash, [k]: (s.flash[k] || 0) + 1 }, spark: { ...s.spark, [k]: [...s.spark[k], s.spark[k][s.spark[k].length - 1] + 1].slice(-12) } })), 900);
@@ -41,10 +42,14 @@ class Component extends DCLogic {
     const s = this.state, E = this.events(), pad = (n) => String(n).padStart(2, '0'), lib = s.lib;
     const TAG = { arrival: ['JUST LANDED', '#F7C032', '#26282B'], restock: ['BACK IN STOCK', 'rgba(255,255,255,.12)', '#F2F3F4'], low: ['LOW STOCK', 'rgba(229,72,77,.18)', '#FF8A8E'], drop: ['PRICE DROP', 'rgba(247,192,50,.16)', '#F7C032'], shipped: ['SHIPPED', 'rgba(43,182,115,.16)', '#5FD49A'] };
     const g = new Date(s.now), gst = new Date(g.getTime() + g.getTimezoneOffset() * 6e4 + 4 * 36e5), base = gst.getHours() * 60 + gst.getMinutes();
+    // H.5: each event keeps the minute it landed (a new row never re-times the rows below it); the history
+    // before the first visit is spaced 3 minutes apart, counted back from when the board was opened
+    if (this.m0 == null) this.m0 = base * 60 + gst.getSeconds(); this.st = this.st || {};
+    const at = (n) => (this.st[n] != null ? this.st[n] : this.m0 + Math.min(0, n) * 197); // seconds of the GST day
     // the newest 6 matching events (the board shows the history, newest first)
     const list = []; for (let j = 0; j < 40 && E.length && list.length < 6; j++) { const idx = ((s.i - j) % E.length + E.length) % E.length, e = E[idx]; if (s.filt !== 'all' && this.MAP[e.type] !== s.filt) continue; list.push({ e, j }); }
-    const rows = list.map(({ e, j }, r) => { const tg = TAG[e.type], m = base - j * 3, top = r === 0 && j === 0, li = e.p ? this.LK[e.p.category] : null, th = e.p && window.SE_SHOTS ? window.SE_SHOTS.url('solo-' + ({ SCR: 'scr', BAT: 'bat', BCV: 'bcv', FLX: 'flx', CAM: 'cam', SML: 'sml', FRM: 'frm', BOARD: 'board' }[e.p.category] || 'sml'), 240) /* owner (27 Oct): the part alone, no box */ : lib && lib.thumb && li != null ? lib.thumb[li] : '';
-      return { key: (s.i - j) + s.filt, t: pad(Math.floor(((m % 1440) + 1440) % 1440 / 60)) + ':' + pad(((m % 60) + 60) % 60), tag: tg[0], tagBg: tg[1], tagInk: tg[2], text: e.text, note: e.note, noteC: e.type === 'low' ? '#FF8A8E' : e.type === 'drop' ? '#F7C032' : '#C9CBCE',
+    const rows = list.map(({ e, j }, r) => { const tg = TAG[e.type], m = at(s.i - j), top = r === 0 && j === 0, li = e.p ? this.LK[e.p.category] : null, th = e.p && window.SE_SHOTS ? window.SE_SHOTS.url('solo-' + ({ SCR: 'scr', BAT: 'bat', BCV: 'bcv', FLX: 'flx', CAM: 'cam', SML: 'sml', FRM: 'frm', BOARD: 'board' }[e.p.category] || 'sml'), 240) /* owner (27 Oct): the part alone, no box */ : lib && lib.thumb && li != null ? lib.thumb[li] : '';
+      return { key: (s.i - j) + s.filt, t: (() => { const q = ((m % 86400) + 86400) % 86400; return pad(Math.floor(q / 3600)) + ':' + pad(Math.floor(q / 60) % 60); })(), ts: ':' + pad((((m % 60) + 60) % 60)), tag: tg[0], tagBg: tg[1], tagInk: tg[2], text: e.text, note: e.note, noteC: e.type === 'low' ? '#FF8A8E' : e.type === 'drop' ? '#F7C032' : '#C9CBCE',
         th, hasTh: !!th, cc: e.cc, hasCc: !th && !!e.cc, isNew: top, d: (r * 0.1).toFixed(2) + 's',
         go: () => { if (e.p) { window.dispatchEvent(new CustomEvent('se:shop', { detail: { p: e.p.id } })); } else window.dispatchEvent(new CustomEvent('se:go', { detail: { id: 'network' } })); } }; });
     const T = [['arr', 'JUST LANDED', '#F7C032', 'box'], ['low', 'LOW STOCK', '#FF8A8E', 'bat'], ['drop', 'PRICE DROPS', '#F7C032', 'tag'], ['ship', 'SHIPPED TODAY', '#5FD49A', 'truck']];

@@ -17,7 +17,7 @@ function Screen({ s, play }: { s: HowStep['screen']; play: boolean }) {
       <span className="ht-nav"><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /><b /><b /><b /><em /></span>
       <span className="ht-body">
         <span className="ht-h">{T(s.h)}</span>
-        {s.card ? <span className={'ht-card k-' + s.card}><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /><b>{s.card === 'grid' ? 'SAM GRID' : s.card === 'circle' ? 'SAM CIRCLE' : 'SAM CIRCUIT'}</b><small>{T('Your name here')}</small><i /></span> : null}
+        {s.card ? <span className={'ht-card k-' + s.card}><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /><b>{s.card === 'grid' ? 'SAM SUPPLY' : s.card === 'circle' ? 'SAM PARTNER' : 'SAM CHARGE'}</b><small>{T('Your name here')}</small><i /></span> : null}
         {(s.rows || []).map((r) => <span key={r} className="ht-f"><small>{T(r)}</small><i /></span>)}
         <span className="ht-btn">{T(s.btn)}</span>
         {s.done ? <span className="ht-done">✓ {T(s.done)}</span> : null}
@@ -30,7 +30,7 @@ function Screen({ s, play }: { s: HowStep['screen']; play: boolean }) {
 export default function HowTo({ steps, title = 'How it works', eb = 'STEP BY STEP' }: { steps: HowStep[]; title?: string; eb?: string }) {
   const [k, setK] = useState(0), [vis, setVis] = useState(false), box = useRef<HTMLDivElement>(null), auto = useRef(true);
   useEffect(() => { const el = box.current; if (!el) return; const io = new IntersectionObserver(([e]) => setVis(e.isIntersecting), { threshold: 0.35 }); io.observe(el); return () => io.disconnect(); }, []);
-  useEffect(() => { if (!vis || !auto.current) return; const t = window.setTimeout(() => setK((n) => (n + 1) % steps.length), 4200); return () => window.clearTimeout(t); }, [k, vis, steps.length]);
+  useEffect(() => { if (!vis || !auto.current) return; const t = window.setTimeout(() => setK((n) => (n < 0 ? 0 : n + 1 >= steps.length ? -1 : n + 1)), k < 0 ? 1300 : 4200); return () => window.clearTimeout(t); }, [k, vis, steps.length]);
   return (
     <div className="ht" ref={box}>
       <div className="ht-l">
@@ -38,11 +38,10 @@ export default function HowTo({ steps, title = 'How it works', eb = 'STEP BY STE
         <ol className="ht-steps">{steps.map((s, i) => (
           <li key={s.t}><button type="button" className={i === k ? 'on' : ''} onClick={() => { auto.current = false; setK(i); }}>
             <span className="ht-n">{i + 1}</span><span><b>{T(s.t)}</b><small>{T(s.d)}</small></span>
-            {i === k && vis && auto.current ? <i className="ht-prog" key={k} /> : null}
           </button></li>
         ))}</ol>
       </div>
-      <div className="ht-r"><span className="ht-addr">samelectronics.vercel.app{steps[k].url}</span><Screen key={k} s={steps[k].screen} play={vis} /></div>
+      <div className="ht-r"><span className="ht-addr">samelectronics.vercel.app{steps[k < 0 ? steps.length - 1 : k].url}</span><Screen key={k < 0 ? steps.length - 1 : k} s={steps[k < 0 ? steps.length - 1 : k].screen} play={vis && k >= 0} /></div>
     </div>
   );
 }

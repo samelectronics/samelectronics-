@@ -6,11 +6,22 @@ import React from 'react';
 import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { registerScene, loseContexts } from '@/dc/gl-budget';
 
+// Speed (Item 1): the 3D scenes (three.js, ~670 KB) used to start at page load, competing with the Hero for the main thread.
+// They now wait until the opening loader has handed over and the browser is idle (hard cap 9 s), so the Hero stays first.
+const seQuiet = () => new Promise((res) => { let done = false; const fin = () => { if (!done) { done = true; res(); } };
+  const go = () => { const ric = window.requestIdleCallback || ((f) => setTimeout(f, 300)); ric(() => setTimeout(fin, 500), { timeout: 2500 }); };
+  if (window.__seBooted) go(); else window.addEventListener('se:booted', go, { once: true }); setTimeout(fin, 9000); });
+const seNear = (el, margin) => new Promise((res) => { if (!el || !window.IntersectionObserver) return res(); const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); res(); } }, { rootMargin: margin }); io.observe(el); setTimeout(() => { io.disconnect(); res(); }, 60000); });
+
+
 class Component extends DCLogic {
   state = { data: window.SE_DATA || null };
   root = React.createRef(); host = React.createRef();
   hv = new Array(8).fill(0); hvT = new Array(8).fill(0); hvAt = new Array(8).fill(-9); ck = {}; ov = {}; _q = {}; lastT = 0;
-  FAM = [['Screens', 'SCR', 0], ['Frames & housings', 'FRM', 1], ['Flex cables', 'FLX', 2], ['Logic boards', 'SML:0', 3], ['Batteries', 'BAT', 4], ['Cameras', 'CAM', 5], ['Small parts', 'SML:1', 6], ['Back glass', 'BCV', 7]];
+  // Opus pass (H.4.3a / S.13i, CC 46-47): the same part families as the Shop (six families + Accessories), no logic boards.
+  // [name, catalogue categories, pose, button, sub-part ids when nothing is stocked yet]
+  FAM = [['Display', 'SCR', 'samsung-sp', 'Shop displays'], ['Power & charging', 'BAT,FLX', 'part-bat', 'Shop power parts'], ['Housing', 'BCV,FRM', 'part-bcv', 'Shop housings'], ['Cameras', 'CAM', 'part-cam', 'Shop cameras'],
+    ['Audio & sensors', '', 'part-aud', 'Ask for a part', 'p15,p16,p17,p18,p21'], ['Flex & small parts', 'SML', 'part-sml', 'Shop small parts'], ['Accessories', '', 'part-glass', 'Ask for a part', 'p30'], ['Every named part', '*', 'line-all', 'Find My Part']];
   componentDidMount() {
     if (!this.state.data) this.dIv = setInterval(() => { if (window.SE_DATA) { clearInterval(this.dIv); this.setState({ data: window.SE_DATA }); } }, 60);
     this.alive = true; this.initDust();
@@ -32,7 +43,7 @@ class Component extends DCLogic {
   async mountShelf() {
     const h = this.host.current; if (!h) return; const cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; h.appendChild(cv);
     this.fbT = setTimeout(() => { if (!this.api) this.fallback(); }, 30000);
-    try { const mod = await import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', location.href).href); const st = { shelf: true, p: 0.185, snap: true, mob: false, oT: null, lib: true }; st.onShelf = (api) => { this.api = api; };
+    try { await seQuiet(); await seNear(h, '1600px 0px 1600px 0px'); const mod = await import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', location.href).href); const st = { shelf: true, p: 0.185, snap: true, mob: false, oT: null, lib: true }; st.onShelf = (api) => { this.api = api; };
       this.disp = await mod.mount(h, st); this.api = this.api || st.shelfApi;
       const keep = () => { const cs = Array.from(h.querySelectorAll('canvas')); this.glCanvas = cs.find((c) => { try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }) || cv; Array.from(h.children).forEach((c) => { if (c !== this.glCanvas) c.style.display = 'none'; }); this.glCanvas.style.display = 'block'; };
       keep(); this.mo = new MutationObserver(keep); this.mo.observe(h, { childList: true });
@@ -40,7 +51,7 @@ class Component extends DCLogic {
     } catch (e) { console.warn('[What we offer] 3D shelf failed', e); this.fallback(); }
   }
   /** Urgent 3: every family card shows its pose shot (static); the 3D host is only used for the Repair box phone. */
-  poses() { const SH = window.SE_SHOTS; if (!SH) return; this.FAM.forEach((f, i) => { const im = this.q('fb' + i); if (im && !im.src) { im.src = SH.byIndex(f[2], 480); im.srcset = SH.byIndex(f[2], 480) + ' 1x, ' + SH.byIndex(f[2], 960) + ' 2x'; } }); }
+  poses() { const SH = window.SE_SHOTS; if (!SH) return; this.FAM.forEach((f, i) => { const im = this.q('fb' + i); if (im && !im.src) { im.src = SH.url(f[2], 480); im.srcset = SH.url(f[2], 480) + ' 1x, ' + SH.url(f[2], 960) + ' 2x'; } }); }
   fallback() { this.poses(); return; const lib = window.seParts && window.seParts.peek && window.seParts.peek(); if (!lib || !lib.large) { if (window.seParts) window.seParts.get().then(() => this.fallback()); return; } this.FAM.forEach((f, i) => { const im = this.q('fb' + i); if (im) { im.src = lib.large[f[2]]; im.style.display = 'block'; } const rf = this.q('fr' + i); if (rf) { rf.src = lib.large[f[2]]; rf.style.display = 'block'; } }); }
   initDust() { let sd = 9; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); this.dust = Array.from({ length: 70 }, () => ({ x: r(), y: r(), z: r(), s: 0.6 + r() * 1.1, a: 0.1 + r() * 0.2, vx: (r() - 0.5) * 6, vy: 2 + r() * 5, ph: r() * 6 }));
     sd = 21; this.cr = Array.from({ length: 11 }, (_, k) => { let a = (-110 + k * 22 + r() * 10) * Math.PI / 180, x = 0.24, y = 0.8; const pts = [[x, y]]; const n = 4 + Math.floor(r() * 4); for (let j = 0; j < n; j++) { a += (r() - 0.5) * 0.5; const l = 0.05 + r() * 0.09; x += Math.cos(a) * l * 0.9; y += Math.sin(a) * l * 0.42; pts.push([x, y]); if (x < 0 || x > 1 || y < 0 || y > 1) break; } return { pts, o: k / 10 }; }); }
@@ -76,7 +87,7 @@ class Component extends DCLogic {
       set('cf' + i, { transform: 'translateY(' + y.toFixed(2) + 'px)', opacity: op }); set('pr' + i, { opacity: (he * 0.9).toFixed(3) }); { const rt = document.documentElement.dir === 'rtl'; set('ar' + i, { transform: 'translateX(' + (4 * he * (rt ? -1 : 1)).toFixed(1) + 'px)' + (rt ? ' scaleX(-1)' : '') }); }
       const l0 = 0.8 + i * 0.1, d = cl((tA - l0) / 0.45), fall = d * d, s2 = cl((tA - l0 - 0.45) / 0.25), dy = -30 * (1 - fall); /* R6 §06 A: no bounce */
       set('ps' + i, { opacity: cl((tA - l0 - 0.45) / 0.08).toFixed(3) });
-      const nk = eo((tA - 1.4 - i * 0.08) / 0.8), nE = this.q('n' + i), st = (D.fam && D.fam[i] && D.fam[i].raw) || 0; if (nE) { const tx = Math.round(st * nk).toLocaleString('en-US'); if (nE.textContent !== tx) nE.textContent = tx; }
+      const nk = eo((tA - 1.4 - i * 0.08) / 0.8), nE = this.q('n' + i), st = (D.fam && D.fam[i] && D.fam[i].raw) || 0; if (nE) { const tx = Math.round(st * (0.82 + 0.18 * nk)).toLocaleString('en-US'); /* R19: never shows "0 in stock" while it counts: it rolls up the last stretch only */ if (nE.textContent !== tx) nE.textContent = tx; }
       const ch = this.q('ch' + i); if (ch) Array.from(ch.children).forEach((c, j) => { const p = cl((tA - 1.6 - i * 0.06 - j * 0.09) / 0.25), b = p >= 1 ? 1 : 0.6 + 0.4 * (1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2)); c.style.opacity = cl(p * 3).toFixed(3); c.style.transform = 'scale(' + b.toFixed(3) + ')'; });
       continue; /* Urgent 3: parts do not rotate; the cards show the static pose */
       const slot = this.q('slot' + i); if (!slot || !this.api || d <= 0) continue; const r = slot.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue;
@@ -152,7 +163,7 @@ class Component extends DCLogic {
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, N, N); if (fin <= 0) { cv.style.opacity = 0; return; } cv.style.opacity = fin.toFixed(3); cv.style.transform = 'scale(' + (0.9 + 0.1 * fin).toFixed(3) + ')'; cv.style.filter = fin < 1 ? 'blur(' + ((1 - fin) * 8).toFixed(1) + 'px)' : 'none';
     const bg = x.createRadialGradient(C - R * 0.35, C - R * 0.4, R * 0.05, C, C, R); bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(0.6, '#F2F3F4'); bg.addColorStop(1, '#DCDDDF'); x.beginPath(); x.arc(C, C, R, 0, 7); x.fillStyle = bg; x.fill();
     // 14 Oct §09: the hero globe's crisp square dots (same colors as before), pixel-snapped, depth-faded toward the rim
-    const dots = (arr, col, sz) => { x.fillStyle = col; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; x.globalAlpha = Math.min(1, 0.15 + q[2] * 1.1); const z = Math.max(1.5, sz * (0.55 + 0.45 * q[2])); x.fillRect(Math.round(q[0] - z / 2), Math.round(q[1] - z / 2), z, z); } x.globalAlpha = 1; };
+    /* owner R18 #39 (lag): batched into 8 brightness groups, one fill each */ const dots = (arr, col, sz) => { x.fillStyle = col; const B = []; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; const k = Math.max(1, Math.min(8, Math.round(Math.min(1, 0.15 + q[2] * 1.1) * 8))); const z = Math.max(1.5, sz * (0.55 + 0.45 * q[2])); (B[k] || (B[k] = new Path2D())).rect(Math.round(q[0] - z / 2), Math.round(q[1] - z / 2), z, z); } for (let k = 1; k < B.length; k++) if (B[k]) { x.globalAlpha = k / 8; x.fill(B[k]); } x.globalAlpha = 1; };
     dots(G.land, '#3D3E3F', 5.6); dots(G.hi, '#F7C032', 6);
     const v3 = (lo, la) => [Math.cos(la * Dg) * Math.cos(lo * Dg), Math.cos(la * Dg) * Math.sin(lo * Dg), Math.sin(la * Dg)], ll = (v) => [Math.atan2(v[1], v[0]) / Dg, Math.asin(Math.max(-1, Math.min(1, v[2]))) / Dg];
     const slerp = (a, b, f) => { const d = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), om = Math.acos(d); if (om < 1e-4) return a; const s1 = Math.sin((1 - f) * om) / Math.sin(om), s2 = Math.sin(f * om) / Math.sin(om); return [a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2]; };
@@ -173,10 +184,11 @@ class Component extends DCLogic {
     const MB = {}; ((D && D.models) || []).forEach((m) => (MB[m.id] = m.brand_id || m.brand));
     const MN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.makerNames) || {});
     // R6 §06 B: qualities and manufacturers as chips (each with its "i"), stock, models covered and the sample "from" price
-    const stat = (c) => { const [cat, part] = c.split(':'); let ps = P.filter((x) => x.category === cat); if (part != null) ps = ps.filter((_, i) => i % 2 === Number(part)); const ks = ['OR', 'OL', 'IN', 'AQ'].filter((k) => ps.some((x) => x.grade === k)); const g = ks.map((k) => GN[k]).filter(Boolean), mk = [...new Set(ks.map((k) => MN[k]).filter(Boolean))]; const br = new Set(ps.map((x) => MB[x.model_id]).filter(Boolean)).size; return { stock: Math.max(1, ps.reduce((a, x) => a + x.stock_qty, 0)), brands: br || 1, models: new Set(ps.map((x) => x.model_id)).size || 1, min: ps.length ? Math.min(...ps.map((x) => x.retail_price)) : 35, grades: g.length ? g : ['Original'], makers: mk }; };
-    const SHOP = ['Shop screens', 'Shop frames', 'Shop flex cables', 'Ask us', 'Shop batteries', 'Shop cameras', 'Shop small parts', 'Shop back glass'];
-    const fam = this.FAM.map(([name, cat], i) => { const s = stat(cat), chips = s.grades.map((n) => ({ n, k: 'quality' })).concat(s.makers.map((n) => ({ n, k: 'maker' }))); return { i, name, raw: s.stock, stock: s.stock.toLocaleString('en-US'), brands: s.brands, models: s.models, min: s.min, chips, shop: SHOP[i],
-      go: (e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('se:shop', { detail: { cat: cat.split(':')[0] } })); },
+    const stat = (c) => { const cs = c.split(','); let ps = c === '*' ? P : P.filter((x) => cs.includes(x.category)); const ks = ['OR', 'OL', 'IN', 'AQ'].filter((k) => ps.some((x) => x.grade === k)); const g = ks.map((k) => GN[k]).filter(Boolean), mk = [...new Set(ks.map((k) => MN[k]).filter(Boolean))]; const br = new Set(ps.map((x) => MB[x.model_id]).filter(Boolean)).size; return { stock: Math.max(1, ps.reduce((a, x) => a + x.stock_qty, 0)), brands: br || 1, models: new Set(ps.map((x) => x.model_id)).size || 1, min: ps.length ? Math.min(...ps.map((x) => x.retail_price)) : 35, grades: g.length ? g : ['Original'], makers: mk }; };
+    const SHOP = this.FAM.map((f) => f[3]);
+    const NSUB = { Display: 4, 'Power & charging': 4, Housing: 5, Cameras: 5, 'Audio & sensors': 5, 'Flex & small parts': 6, Accessories: 1, 'Every named part': 30 };
+    const fam = this.FAM.map(([name, cat, , , parts], i) => { const s = stat(cat), tr = (x) => (window.seI18n ? window.seI18n.t(x) : x), req = parts ? tr('On request') + ' · ' + (NSUB[name] === 1 ? tr('Screen protectors') : NSUB[name] + ' ' + tr('named parts')) : cat === '*' ? NSUB[name] + ' ' + tr('named parts') + ' · 7 ' + tr('families') : '', chips = req && cat !== '*' ? [] : s.grades.map((n) => ({ n, k: 'quality' })).concat(cat === 'SCR' ? s.makers.map((n) => ({ n, k: 'maker' })) : []) /* maker labels are screen labels (CC 46) */; return { i, name, req, subs: req ? tr(cat === '*' ? 'Search by model' : 'We source it for you') : '', raw: s.stock, stock: s.stock.toLocaleString('en-US'), brands: s.brands, models: s.models, min: s.min, chips, shop: SHOP[i],
+      go: (e) => { e.preventDefault(); if (cat === '*') { window.dispatchEvent(new CustomEvent('se:fmp', { detail: {} })); return; } if (parts) { window.dispatchEvent(new CustomEvent('se:request-part', { detail: { part: parts.split(',')[0] } })); return; } window.dispatchEvent(new CustomEvent('se:shop', { detail: { cat } })); },
       enter: () => { this.hvT[i] = 1; this.hvAt[i] = performance.now() / 1000; }, leave: () => { this.hvT[i] = 0; } }; });
     const SS = (D && D.serviceStats) || {}, col = (b, arr, bd) => arr.map((s, j) => ({ ...s, id: b + 'n' + j, v: s.n >= 1000 && s.n < 3000 ? String(s.n) : s.n.toLocaleString('en-US'), pl: j ? '16px' : '0', bl: j ? '1px solid ' + bd : 'none' }));
     const stR = col('R', [{ n: 24, from: 1, u: 'h', l: 'SAME-DAY REPAIRS' }, { n: 90, from: 1, u: ' days', l: 'WARRANTY ON EVERY REPAIR' }, { n: 2003, from: 1990, u: '', l: 'IN DEIRA SINCE' }], 'rgba(255,255,255,.14)');
