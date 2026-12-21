@@ -4395,5 +4395,7 @@ const DICT: Record<string, string> = {
   "More apps": "Ƙarin manhajoji",
   "We will restock soon": "Za mu sake kawo shi nan ba da jimawa ba",
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Wannan samfurin yana cikin jerinmu amma sassansa ba su iso ba tukuna. Ka tambaye ni, za mu sanar da kai da zarar sun iso.",
+  "Nothing to compare yet": "Babu abin kwatantawa tukuna",
+  "Tap the compare icon on two parts and I will line them up side by side.": "Danna alamar kwatanta a kan sassa biyu, zan jera su gefe da gefe.",
 };
 export default DICT;

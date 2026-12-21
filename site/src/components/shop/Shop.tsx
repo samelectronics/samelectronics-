@@ -12,6 +12,7 @@ import { store, useStore } from '@/lib/store';
 import { useMe } from '@/lib/backend';
 import { T, CountUp, Stars } from '@/components/site/ui';
 import LiveSam from '@/components/samsoom/LiveSam';
+import { play } from '@/lib/sound';
 import ShopSearch from './ShopSearch';
 import ScreenGrades from './ScreenGrades';
 import ProductCard from './ProductCard';
@@ -131,7 +132,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
     return () => { window.clearTimeout(t); window.removeEventListener('resize', fit); window.removeEventListener('se:lang', fit); };
   }, [dock]);
   const [ready, setReady] = useState(false), [f, setF] = useState<Filters>(EMPTY), [pid, setPid] = useState<string | null>(null), [scope, setScope] = useState<Scope>(mode === 'deals' ? 'deals' : 'all');
-  const [view, setView] = useState<View>({ cols: 4, list: false, trade: true, per: 24 }), [page, setPage] = useState(1), [cz, setCz] = useState(false), [cmpOpen, setCmpOpen] = useState(false), [diffOnly, setDiffOnly] = useState(false), [side, setSide] = useState(false);
+  const [view, setView] = useState<View>({ cols: 4, list: false, trade: true, per: 24 }), [page, setPage] = useState(1), [cz, setCz] = useState(false), [cmpOpen, setCmpOpen] = useState(false), [cmpHint, setCmpHint] = useState(0), [diffOnly, setDiffOnly] = useState(false), [side, setSide] = useState(false);
   const st = useStore(), [me] = useMe(), trade = !!me?.tradeApproved, [cv, setCv] = useState(0);
   useEffect(() => { const on = () => setCv((n) => n + 1); window.addEventListener('se:catalog', on); return () => window.removeEventListener('se:catalog', on); }, []);
   // the data is loaded by the page's scripts; wait for it, then read the link
@@ -210,7 +211,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
         <div className="cine-bg" aria-hidden="true"><i className="cine-wall" /><i className="shd-glow" /><i className="cine-beam" /><span className="cine-bokeh">{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} />)}</span><i className="cine-floor" /><i className="cine-grain" /><HeroBack word={mode === 'deals' ? 'DEALS' : 'PARTS'} /></div>
         <span className="shd-mq" aria-hidden="true" data-no-i18n="">{[0, 1].map((r) => <span key={r} className={'shd-row r' + r}>{[0, 1].map((x) => <span key={x}>{(r ? [...MQ].reverse() : MQ).map((w) => <b key={w}>{T(w)}<i /></b>)}</span>)}</span>)}</span>
         <div className="sp-wrap">
-          <nav className="sp-crumb" aria-label={T('You are here')}><a href="/"><span className="crb-full">‹ {T('Home')}</span><span className="crb-back">‹ {T('Back')}</span></a><i /><span aria-current="page">{mode === 'deals' ? T('Deals & arrivals') : T('Shop')}</span></nav>
+          <nav className="sp-crumb" aria-label={T('You are here')}><a href="/"><span className="crb-full">{T('Home')}</span><span className="crb-back">{T('Back')}</span></a><i /><span aria-current="page">{mode === 'deals' ? T('Deals & arrivals') : T('Shop')}</span></nav>
           <div className="shop-hd-row">
             <div className="shop-hd-l">
               <span className="sp-eb">{mode === 'deals' ? T('DEALS · ARRIVALS · LIMITED OFFERS') : T('THE PARTS SHOP')}</span>
@@ -382,7 +383,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               essential tools": search in a running-light frame, then Find My Part, Filters, Compare and the cart */}
           <span className="dk-led"><ShopSearch compact count={res.length} q={f.q} onQ={(q) => { set({ q }); }} onFmp={openFmp} onFilters={() => (window.innerWidth > 1100 ? setCz(true) : setSide(true))} nFilters={chips.length} /></span>
           <span className="dk-tools">
-            <button type="button" className="dk-b" disabled={cmp.length < 1} onClick={() => setCmpOpen(true)} aria-label={T('Compare')}><CompareIcon size={16} /><span className="t">{T('Compare')}</span>{cmp.length ? <em>{cmp.length}</em> : null}</button>
+            <button type="button" className={'dk-b' + (cmp.length < 1 ? ' off' : '')} onClick={() => { if (cmp.length) { setCmpOpen(true); return; } /* R22 #41: nothing to compare yet: Samsoom explains, with the "wrong" sound */ play('oops'); const k = Date.now(); setCmpHint(k); window.setTimeout(() => setCmpHint((x) => (x === k ? 0 : x)), 4200); }} aria-label={T('Compare')}><CompareIcon size={16} /><span className="t">{T('Compare')}</span>{cmp.length ? <em>{cmp.length}</em> : null}</button>{cmpHint ? <span className="cmp-hint" role="status" key={cmpHint}><span className="cmp-hint-sam" aria-hidden="true"><LiveSam fit size={44} mood="think" /></span><span><b>{T('Nothing to compare yet')}</b><small>{T('Tap the compare icon on two parts and I will line them up side by side.')}</small></span></span> : null}
             <span className="shop-dock-ic" ref={dockIc}>
               <button type="button" data-mirror='header [data-tour="cart"]' aria-label={T('Cart')} onClick={() => (document.querySelector('header [data-tour="cart"]') as HTMLElement | null)?.click()} />
             </span>

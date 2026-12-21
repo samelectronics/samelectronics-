@@ -4725,5 +4725,7 @@ const DICT: Record<string, string> = {
   "More apps": "Más apps",
   "We will restock soon": "Repondremos pronto",
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Este modelo está en nuestra lista, pero sus piezas aún no están en stock. Pregúntame y te avisaremos en cuanto lleguen.",
+  "Nothing to compare yet": "Aún no hay nada que comparar",
+  "Tap the compare icon on two parts and I will line them up side by side.": "Toca el icono de comparar en dos piezas y las pondré una al lado de la otra.",
 };
 export default DICT;

@@ -36,7 +36,9 @@ class Component extends DCLogic {
     const geo = () => { const R = this.secRef.current; if (!R) return null; const top = window.scrollY + R.getBoundingClientRect().top, range = Math.max(1, R.offsetHeight - window.innerHeight); return { top, range }; };
     /* R15 (owner: "the story is so hard to scroll through, it always stops you then makes you jump down three pages"): no hold
        any more. The years play from the scroll position like a film strip; the page scrolls freely */
-    if (false) this.offStep = stepScroller({ steps: PS.length, ms: 750, exitDown: () => { const g = geo(); return g ? Math.round(g.top + g.range + 2) : window.scrollY; },
+    /* R22 #33 (owner: "Our story: one scroll = one step"): on laptops each wheel gesture moves exactly one year again;
+       the ends release the page where it is (no glide to the section's end, the R15 complaint), fast flicks pass through */
+    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ steps: PS.length, ms: 750,
       region: () => { const g = geo(); return g ? { top: g.top, bottom: g.top + g.range * PS[PS.length - 1] } : null; },
       yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.range * PS[i]) : window.scrollY; },
       index: () => { const g = geo(); if (!g) return 0; const p = (window.scrollY - g.top) / g.range; let bi = 0; PS.forEach((q, i) => { if (Math.abs(q - p) < Math.abs(PS[bi] - p)) bi = i; }); return bi; } });

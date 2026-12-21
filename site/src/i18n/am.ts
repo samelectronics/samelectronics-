@@ -4397,5 +4397,7 @@ const DICT: Record<string, string> = {
   "More apps": "ተጨማሪ መተግበሪያዎች",
   "We will restock soon": "በቅርቡ እንደገና እናስገባለን",
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "ይህ ሞዴል በዝርዝራችን ውስጥ አለ ግን ክፍሎቹ ገና አልገቡም። ጠይቁኝ፣ ሲደርሱ ወዲያው እናሳውቃለን።",
+  "Nothing to compare yet": "ገና የሚነጻጸር የለም",
+  "Tap the compare icon on two parts and I will line them up side by side.": "በሁለት ክፍሎች ላይ የማነጻጸሪያ ምልክቱን ይንኩ፣ ጎን ለጎን አስቀምጣቸዋለሁ።",
 };
 export default DICT;

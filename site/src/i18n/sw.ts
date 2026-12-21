@@ -4395,5 +4395,7 @@ const DICT: Record<string, string> = {
   "More apps": "Programu zaidi",
   "We will restock soon": "Tutaongeza bidhaa hivi karibuni",
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Modeli hii iko kwenye orodha yetu lakini vipuri vyake bado havipo. Niulize na tutakujulisha vikifika.",
+  "Nothing to compare yet": "Bado hakuna cha kulinganisha",
+  "Tap the compare icon on two parts and I will line them up side by side.": "Gusa alama ya kulinganisha kwenye vipuri viwili nami nitaviweka kando kwa kando.",
 };
 export default DICT;

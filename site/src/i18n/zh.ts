@@ -4397,5 +4397,7 @@ const DICT: Record<string, string> = {
   "More apps": "更多应用",
   "We will restock soon": "即将补货",
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "这个型号在我们的列表中，但配件暂时缺货。问我一声，到货后我们会第一时间通知你。",
+  "Nothing to compare yet": "还没有可比较的商品",
+  "Tap the compare icon on two parts and I will line them up side by side.": "在两个配件上点比较图标，我就把它们并排放好。",
 };
 export default DICT;
