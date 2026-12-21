@@ -9,11 +9,11 @@ import { DCLogic } from '@/dc/runtime';
 import { onReplay } from '@/components/perf/SectionFX';
 
 export const ROLES = [
-  { code: 'T01', role: 'Parts Advisor', mono: 'PA', bio: 'Helps you find the exact part and grade, in person.', help: ['Finding the right part for your model', 'Choosing between grades', 'Checking stock on the spot'] },
-  { code: 'T02', role: 'Parts Flow Controller', mono: 'PF', bio: 'Receives, sorts and prepares every part before it reaches you.', help: ['Order status and preparation', 'Bulk orders and packing', 'Incoming stock and arrivals'] },
-  { code: 'T03', role: 'Bench Engineer', mono: 'BE', bio: 'Repairs, tests and certifies every device on our bench.', help: ['Repair questions and timing', 'Testing and quality checks', 'Warranty on repaired parts'] },
-  { code: 'T04', role: 'Finance & Checkout', mono: 'FC', bio: 'Handles invoices, payments and trade accounts.', help: ['Invoices and receipts', 'Payment options', 'Trade account questions'] },
-  { code: 'T05', role: 'Founder', mono: 'TA', founder: true, bio: '', help: ['Partnerships and distribution', 'Large trade agreements', 'Feedback on our service'] },
+  { code: 'T01', role: 'Sales Manager', mono: 'SM', bio: 'Helps you find the exact part and grade, in person.', help: ['Finding the right part for your model', 'Choosing between grades', 'Checking stock on the spot'] },
+  { code: 'T02', role: 'Operations & Logistics Manager', mono: 'OL', bio: 'Receives, sorts and prepares every part before it reaches you.', help: ['Order status and preparation', 'Bulk orders and packing', 'Incoming stock and arrivals'] },
+  { code: 'T03', role: 'Technical Manager', mono: 'TM', bio: 'Repairs, tests and certifies every device on our bench.', help: ['Repair questions and timing', 'Testing and quality checks', 'Warranty on repaired parts'] },
+  { code: 'T04', role: 'Finance Manager', mono: 'FM', bio: 'Handles invoices, payments and trade accounts.', help: ['Invoices and receipts', 'Payment options', 'Trade account questions'] },
+  { code: 'T05', role: 'Founder & Managing Director', mono: 'TA', founder: true, bio: '', help: ['Partnerships and distribution', 'Large trade agreements', 'Feedback on our service'] },
 ];
 const K = 9, C = .85, /* R15 (owner: "they keep swinging like robots instead of settling down on their own, like a real card on a lanyard"): a real pendulum rhythm (~2 s) that loses its swing in a few seconds */ /* R10 (owner: "weightless, like wind, never freezing"): lighter, floatier swing */ /* owner (15 Nov): they keep swinging and settle slowly, like real lanyards */ G = 2600, KY = 900, CY = 26; // pendulum (1/s²), damping, gravity and lanyard stretch (px)
 // owner (16 Nov): every pass is a different order (number, customer, parts, destination), not the same short slip
@@ -72,7 +72,7 @@ class Component extends DCLogic {
       const th = room * Math.tanh(b.th / room); /* soft limit: never a hard stop that looks stuck */
       g.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotate(' + th.toFixed(2) + 'deg)';
       if (h) h.style.transform = 'translateX(' + (b.th * 9 + Math.sin(this.t * 0.7 + i) * 8).toFixed(1) + '%)'; });
-    // the order ticket rides the rail: Parts Advisor → Parts Flow Controller → Bench Engineer → Finance & Checkout → Founder
+    // owner R22 (official titles): Sales Manager → Operations & Logistics Manager → Technical Manager → Finance Manager → Founder & Managing Director
     const tk = this.q('ticket'); if (!tk || !this.cx) return;
     const tc = this.t0 == null ? -1 : (this.t - this.t0 - 1.8) % CYCLE, legs = ROLES.length, dur = legs * (MOVE + STOP) + MOVE + 0.2;
     let x = -120, lit = -1, op = 0;

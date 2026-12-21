@@ -165,7 +165,7 @@ function render(v: Vals) {
                   <span className="lb-tag" style={{ background: r.tagBg, color: r.tagInk }}>
                     {r.tag}
                   </span>
-                  <span className={'lb-th' + (r.hasTh ? ' ph' : '')}>{r.hasTh ? <img loading="lazy" decoding="async" src={r.th} alt="" /> : r.hasCc ? <span className="lb-cc" data-no-i18n=""><img className="lb-flag" loading="lazy" decoding="async" src={'/flags/' + String(r.cc).toLowerCase() + '.svg'} alt="" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />{r.cc}</span> : null}</span>
+                  <span className={'lb-th' + (r.hasTh ? ' ph' : '')}>{r.hasTh ? <img loading="lazy" decoding="async" src={r.th} alt="" /> : r.hasCc ? <span className="lb-cc" data-no-i18n=""><img className="lb-flag" loading="lazy" decoding="async" src={'/flags/' + String(r.cc).toLowerCase() + '.svg'} alt="" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} /></span> : null}</span>
                   <span className="lb-item" data-i18n-part={r.hasCc ? undefined : ''}>
                     <span className="lb-type">{r.text}</span>
                   </span>

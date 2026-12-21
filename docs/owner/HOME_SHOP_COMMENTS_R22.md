@@ -1,0 +1,85 @@
+# Owner comments R22 (after R20 went live; R21 local)
+
+Focus: laptop first (tablet and phone come later; the phone version needs its own round).
+Release: R21 and R22 are not pushed yet; push and deploy wait for the owner's go-ahead.
+
+## Find My Part and model data
+1. Quick preview: each brand's representative (phone, tablet, watch) must always be its LATEST model.
+2. Teardown: the same per-brand representatives as the quick preview (today every brand shows the iPhone).
+3. Re-check every model screenshot the owner gave: models are missing inside brands and some brands have no models.
+   List ALL models of every brand, even with no stock yet ("we will restock soon").
+
+## Site-wide
+4. Tab while away: no emoji (cheap). A more attractive icon (never white), a smooth shine running across it and the
+   notification dot blinking like lightning. The tab text changes while away and goes back on return.
+5. Speed: the site is still slow/laggy at times; buttons, effects and sounds react late. Find the cause, no freezes.
+6. Every button: lift + glow on hover/click (R21). Backgrounds alive, shiny, textured. Look for the juicy details.
+7. Side scrollbars show a faded yellow with flat lines: make them a clean yellow line.
+8. Navigation bar: graphite by default, or light by default and dark with the system? (owner asks for advice)
+9. Translations and the same features everywhere.
+
+## Pop-ups
+10. Language pop-up: better Samsoom (the sweat is fake and cartoonish, the tongue, everything). Text wraps to two lines
+    on some runs: fixed size. All pop-ups of one family share one size (connection, language, VPN, screenshot).
+    One blur for all blocking pop-ups (stronger while the language changes?); connection notices do not blur.
+    Notifications need a close X.
+11. Currency pop-up: cheap layout, details and Samsoom. Needs sound, and a rising sound with the 1→100% bar.
+12. Samsoom's hands: one style everywhere (yellow hands vs graphite gloves: choose the best), sized to his body and
+    arms, never huge circles.
+13. Samsoom pop-up of the info (i) button: he must be doing something, not standing, eyes closed, waving.
+14. The launcher Samsoom always moves (celebrations, winks...), not just standing and waving.
+15. WhatsApp / WeChat sheets: loved. The e-mail icons are a bit bigger than the others; the white e-mail buttons have
+    an odd outline; the sheet changes size between tabs. Website chat: premium gradient like WhatsApp/WeChat; its icon
+    is cheap: remove the cropped logo, design a unique icon. Check the system details are essential and sufficient.
+16. Instagram / TikTok / Facebook / Google Maps / Google reviews pop-ups are broken: same rules, spacing and features
+    as the WhatsApp sheet.
+17. Report and Share pop-ups: must be as professional as the WhatsApp sheet.
+18. VPN: still not detected with a VPN on.
+
+## Home
+19. Hero background bold text and loading screens: loved; more bold ideas. Opening the Shop or going back Home shows
+    two logos crashing together: fix.
+20. Hero iPad ad: review all. A random black/graphite line effect; more colours but professional; the brand circuits'
+    yellow clashes with brand colours; "website in action" pace and a nicer representation; some pages lack circuits;
+    text more active (colour changes, transitions, strong animations); review the order and logic; missing Shop
+    features?
+21. Hero phone ads: update to the new grades, families and components; match the Shop; strong.
+22. Brand belt: hovering stops the chosen brand (it pops out) while the belt keeps rolling; on leave it rejoins.
+23. Teardown: remove "IN STOCK TODAY · DEIRA" (or replace it).
+24. Teardown ad: weaker now, graphite too light grey. Improve with the iPad ad as reference, keep the bold techy
+    "boom boom" effects.
+25. What we offer: every family? Remove the last "Every part" box. Family renders must be ultra real (accessories
+    glass, small parts...): re-render every part (shades, colours, materials, textures, sizes).
+26. Live parts board feed: flags only, no squeezed country initials.
+27. Bench test: improve the ad; remove the odd grids; ultra-real phone (edges); scroll one step at a time; the
+    Quality / Warranty / Price must fill.
+28. Deals & arrivals: the offers belt freezes, make it smooth.
+29. Wholesale: pallet and cartons quality (shadows, wrap), the throw onto the truck bed must feel real; the How trade
+    works circles' glow must match the circuits.
+30. Repair lab: top right is empty; the two boxes below differ in size; white vs graphite: choose the best.
+31. Worldwide: add Ghana and the Comoros; the boxes below use black, use graphite.
+32. Sam Charge membership: cards look like credit cards? The options on the left look cheap; the graphite material.
+33. Our story: one scroll = one step; graphite text, not black; maps need a smooth graphite-to-map gradient; the odd
+    white pop-up at the top-left of the Sam Electronics map; the stats colours and entry animations (replay on return).
+34. Team: official roles (Managing Director / Executive Director...).
+35. The Feed: the phone is still a flat sheet: real 3D. Boring background, ugly floating pop-ups: bold social-media
+    redesign.
+36. Request console: equal box heights; the huge time-line stick; nicer buttons.
+37. What customers say: the graphite is too light.
+38. Footer: the SAM ELECTRONICS shine must glow like the circuits.
+
+## Shop
+39. Breadcrumb ("where you are"): broken, looks like body text, poor icons. Make it a proper trail.
+40. Search (header and the scrolled bar): opens as an extension of the bar, the yellow glow outline running down
+    smoothly, same thickness top and bottom.
+41. Compare in the bar does nothing until items are added: make it work or Samsoom explains (with the wrong sound).
+42. Ads between listings: parts centred, big enough, all ads the same size and position.
+43. Family show ads (e.g. Screens: three screens thrown in): messy; review all ads.
+44. Unique back cover / cameras / parts per brand, ultra real.
+45. Model pictures: sharper, less glitchy when big; the model info: interesting features, best design.
+46. Full filters: no hint/button to open them.
+47. Customize everything: too white, add dividers and clear borders.
+48. The filter count on the search bar collides with the outline: widen the bar if needed.
+49. Questions (Q&A): is it the best design? Still 6? Graphite metal texture background, the odd glow.
+50. Samsoom's Shop guide: covers the essentials? Customize everything is not highlighted.
+51. Run a full check of everything.

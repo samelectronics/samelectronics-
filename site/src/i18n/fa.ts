@@ -4693,5 +4693,17 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "همهٔ قیمت‌های سایت اکنون با این ارز نمایش داده می‌شوند.",
   "Send by e-mail": "ارسال با ایمیل",
   "Choose what is wrong first": "اول مشکل را انتخاب کنید",
+  "Sales Manager": "مدیر فروش",
+  "Operations & Logistics Manager": "مدیر عملیات و لجستیک",
+  "Technical Manager": "مدیر فنی",
+  "Finance Manager": "مدیر مالی",
+  "Comoros": "کومور",
+  "Our repair promise": "تعهد تعمیر ما",
+  "Free diagnosis": "عیب‌یابی رایگان",
+  "Checked on the bench": "روی میز کار بررسی می‌شود",
+  "Written warranty": "گارانتی کتبی",
+  "On every repair": "برای هر تعمیر",
+  "Tested before pickup": "پیش از تحویل آزمایش می‌شود",
+  "Every function checked": "همه قابلیت‌ها بررسی می‌شوند",
 };
 export default DICT;

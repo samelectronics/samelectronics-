@@ -4373,5 +4373,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "Toate prețurile de pe site apar acum în această monedă.",
   "Send by e-mail": "Trimite prin e-mail",
   "Choose what is wrong first": "Alege mai întâi ce e greșit",
+  "Sales Manager": "Manager vânzări",
+  "Operations & Logistics Manager": "Manager operațiuni și logistică",
+  "Technical Manager": "Manager tehnic",
+  "Finance Manager": "Manager financiar",
+  "Ghana": "Ghana",
+  "Comoros": "Comore",
+  "Our repair promise": "Promisiunea noastră de reparație",
+  "Free diagnosis": "Diagnoză gratuită",
+  "Checked on the bench": "Verificat pe bancul de lucru",
+  "Written warranty": "Garanție scrisă",
+  "On every repair": "La fiecare reparație",
+  "Tested before pickup": "Testat înainte de ridicare",
+  "Every function checked": "Fiecare funcție verificată",
 };
 export default DICT;

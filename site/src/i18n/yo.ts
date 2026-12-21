@@ -4374,5 +4374,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "Gbogbo iye owó lórí ojú-òpó ti ń hàn ní owó yìí báyìí.",
   "Send by e-mail": "Fi ránṣẹ́ nípa ímeèlì",
   "Choose what is wrong first": "Kọ́kọ́ yan ohun tí kò tọ́",
+  "Sales Manager": "Olùdarí Títà",
+  "Operations & Logistics Manager": "Olùdarí Iṣẹ́ àti Ìkó-ẹrù",
+  "Technical Manager": "Olùdarí Ìmọ̀ Ẹ̀rọ",
+  "Finance Manager": "Olùdarí Ìṣúná",
+  "Ghana": "Gánà",
+  "Comoros": "Kòmòrò",
+  "Our repair promise": "Ìlérí àtúnṣe wa",
+  "Free diagnosis": "Àyẹ̀wò ọ̀fẹ́",
+  "Checked on the bench": "A ṣàyẹ̀wò rẹ̀ lórí bẹ́ǹṣì",
+  "Written warranty": "Ìdánilójú tí a kọ sílẹ̀",
+  "On every repair": "Lórí gbogbo àtúnṣe",
+  "Tested before pickup": "A dán an wò kí o tó gbà á",
+  "Every function checked": "A ṣàyẹ̀wò gbogbo iṣẹ́",
 };
 export default DICT;

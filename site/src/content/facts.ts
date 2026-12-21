@@ -125,9 +125,11 @@ export const facts = {
     // R6 §13: added by the owner (Türkiye and Azerbaijan were already listed)
     ['Russia', 'Russia', 'eu'], ['Ukraine', 'Ukraine', 'eu'], ['India', 'India', 'as'], ['Pakistan', 'Pakistan', 'as'],
     ['Burkina Faso', 'Burkina Faso', 'af'], ['Senegal', 'Senegal', 'af'],
+    // R22: added by the owner
+    ['Ghana', 'Ghana', 'af'], ['Comoros', 'Comoros', 'af'],
   ] as [name: string, geo: string, region: string][]),
   exampleCountries: confirmed(
-    'Russia, Iran, Türkiye, Iraq, Syria, Lebanon, Egypt, Yemen, Saudi Arabia, UAE, Oman, Azerbaijan, Libya, Eritrea, Somalia, Ethiopia, Morocco, Algeria, Tunisia, Uganda, Nigeria, Sudan, Romania, UK, Spain, Ukraine, India, Pakistan, Burkina Faso, Senegal and more',
+    'Russia, Iran, Türkiye, Iraq, Syria, Lebanon, Egypt, Yemen, Saudi Arabia, UAE, Oman, Azerbaijan, Libya, Eritrea, Somalia, Ethiopia, Morocco, Algeria, Tunisia, Uganda, Nigeria, Sudan, Romania, UK, Spain, Ukraine, India, Pakistan, Burkina Faso, Senegal, Ghana, Comoros and more',
   ),
   shippingDetails: toConfirm(null, 'Couriers, delivery times, minimum order, number of countries.'),
 
@@ -139,7 +141,7 @@ export const facts = {
   },
   teamMembers: toConfirm(null, 'Names, years with the company and photos: use role monograms until photos arrive.'),
   teamRolesA: toConfirm(['Dispatch Technician', 'Parts Specialist', 'Accounts & Front Desk', 'Repair Engineer', 'Sales Lead', 'Founder & Managing Director'], 'Brief v3 list; merge with version B before launch.'),
-  teamRolesB: toConfirm(['T01 Parts Advisor', 'T02 Parts Flow Controller', 'T03 Bench Engineer', 'T04 Finance & Checkout', 'T05 Founder'], 'Home page "Staff Badges" list; merge with version A before launch.'),
+  teamRolesB: toConfirm(['T01 Sales Manager', 'T02 Operations & Logistics Manager', 'T03 Technical Manager', 'T04 Finance Manager', 'T05 Founder & Managing Director'], 'Home page "Staff Badges" list; merge with version A before launch.'),
 
   // 8. Named features and fixed lists
   membershipTiers: confirmed(['Connected', 'Charged', 'Supercharged', 'Fully Charged']),

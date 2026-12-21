@@ -4352,5 +4352,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "Lahat ng presyo sa site ay nasa perang ito na.",
   "Send by e-mail": "Ipadala sa e-mail",
   "Choose what is wrong first": "Piliin muna kung ano ang mali",
+  "Sales Manager": "Sales Manager",
+  "Operations & Logistics Manager": "Operations & Logistics Manager",
+  "Technical Manager": "Technical Manager",
+  "Finance Manager": "Finance Manager",
+  "Ghana": "Ghana",
+  "Comoros": "Comoros",
+  "Our repair promise": "Ang aming pangako sa pagkumpuni",
+  "Free diagnosis": "Libreng diagnosis",
+  "Checked on the bench": "Sinusuri sa bench",
+  "Written warranty": "Nakasulat na warranty",
+  "On every repair": "Sa bawat pagkumpuni",
+  "Tested before pickup": "Sinubok bago kunin",
+  "Every function checked": "Bawat function sinuri",
 };
 export default DICT;

@@ -4373,5 +4373,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "Ọnụahịa niile dị na saịtị a na-egosi ugbu a n'ego a.",
   "Send by e-mail": "Zipu na email",
   "Choose what is wrong first": "Buru ụzọ họrọ ihe adịghị mma",
+  "Sales Manager": "Onye njikwa ahịa",
+  "Operations & Logistics Manager": "Onye njikwa ọrụ na njem ngwongwo",
+  "Technical Manager": "Onye njikwa teknụzụ",
+  "Finance Manager": "Onye njikwa ego",
+  "Ghana": "Ghana",
+  "Comoros": "Comoros",
+  "Our repair promise": "Nkwa nrụzi anyị",
+  "Free diagnosis": "Nchọpụta n'efu",
+  "Checked on the bench": "A na-enyocha ya na bench",
+  "Written warranty": "Nkwa e dere ede",
+  "On every repair": "Na nrụzi ọ bụla",
+  "Tested before pickup": "A nwalere ya tupu i bịa were ya",
+  "Every function checked": "Enyochara ọrụ ọ bụla",
 };
 export default DICT;

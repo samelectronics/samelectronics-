@@ -4374,5 +4374,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "Kila bei kwenye tovuti sasa inaonyeshwa kwa sarafu hii.",
   "Send by e-mail": "Tuma kwa barua pepe",
   "Choose what is wrong first": "Chagua kwanza kilicho na kasoro",
+  "Sales Manager": "Meneja wa Mauzo",
+  "Operations & Logistics Manager": "Meneja wa Uendeshaji na Usafirishaji",
+  "Technical Manager": "Meneja wa Ufundi",
+  "Finance Manager": "Meneja wa Fedha",
+  "Ghana": "Ghana",
+  "Comoros": "Komoro",
+  "Our repair promise": "Ahadi yetu ya matengenezo",
+  "Free diagnosis": "Uchunguzi bure",
+  "Checked on the bench": "Hukaguliwa mezani",
+  "Written warranty": "Dhamana ya maandishi",
+  "On every repair": "Kwa kila matengenezo",
+  "Tested before pickup": "Hujaribiwa kabla ya kuchukuliwa",
+  "Every function checked": "Kila kazi imekaguliwa",
 };
 export default DICT;

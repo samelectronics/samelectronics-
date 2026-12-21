@@ -4374,5 +4374,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "Gatiin marsariitii irra jiru hundi amma maallaqa kanaan mul'ata.",
   "Send by e-mail": "Imeeliin ergi",
   "Choose what is wrong first": "Dura maal dogoggora akka ta'e filadhu",
+  "Sales Manager": "Hoji-gaggeessaa Gurgurtaa",
+  "Operations & Logistics Manager": "Hoji-gaggeessaa Hojii fi Loojistiksii",
+  "Technical Manager": "Hoji-gaggeessaa Teeknikaa",
+  "Finance Manager": "Hoji-gaggeessaa Faayinaansii",
+  "Ghana": "Gaanaa",
+  "Comoros": "Komoroos",
+  "Our repair promise": "Waadaa suphaa keenya",
+  "Free diagnosis": "Qorannoo bilisaa",
+  "Checked on the bench": "Minjaala hojii irratti qoratama",
+  "Written warranty": "Wabii barreeffamaan",
+  "On every repair": "Suphaa hunda irratti",
+  "Tested before pickup": "Osoo hin fudhatamin dura qoramee",
+  "Every function checked": "Hojiin hundi qoratameera",
 };
 export default DICT;

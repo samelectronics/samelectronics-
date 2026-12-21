@@ -4374,5 +4374,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "Webguneko prezio guztiak moneta honetan ageri dira orain.",
   "Send by e-mail": "Bidali e-postaz",
   "Choose what is wrong first": "Aukeratu lehenik zer dagoen gaizki",
+  "Sales Manager": "Salmenta-zuzendaria",
+  "Operations & Logistics Manager": "Eragiketa eta logistika zuzendaria",
+  "Technical Manager": "Zuzendari teknikoa",
+  "Finance Manager": "Finantza-zuzendaria",
+  "Ghana": "Ghana",
+  "Comoros": "Komoreak",
+  "Our repair promise": "Gure konponketa-promesa",
+  "Free diagnosis": "Doako diagnostikoa",
+  "Checked on the bench": "Lan-mahaian egiaztatua",
+  "Written warranty": "Idatzizko bermea",
+  "On every repair": "Konponketa guztietan",
+  "Tested before pickup": "Jaso aurretik probatua",
+  "Every function checked": "Funtzio guztiak egiaztatuta",
 };
 export default DICT;

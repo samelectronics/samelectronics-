@@ -51,7 +51,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
         {v ? <button type="button" className="ss-clr" onClick={() => { setV(''); onQ(''); inp.current?.focus(); }} aria-label={T('Clear')}>×</button> : <kbd className="ss-kbd">/</kbd>}
         {count != null ? <span className="ss-n" aria-live="polite"><b>{count.toLocaleString('en-US')}</b> {T('results')}</span> : null}
         {/* owner (19 Nov): Filters sits INSIDE the search, beside the send button */}
-        {onFilters ? <button type="button" className="ss-flt" onClick={onFilters} aria-label={T('Filters')} title={T('Filters')}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg>{nFilters ? <em>{nFilters}</em> : null}</button> : null}
+        {onFilters ? <button type="button" className="ss-flt" onClick={onFilters} aria-label={T('Filters')} title={T('Filters')}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg><span className="ss-flt-t">{T('Filters')}</span>{nFilters ? <em>{nFilters}</em> : null}</button> : null}
         <button type="button" className="ss-go" onClick={() => go(v)}>{T('Search')}</button>
       </div>
       {open ? (

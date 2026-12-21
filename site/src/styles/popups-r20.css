@@ -272,3 +272,141 @@ html body .cx2.lit.rpt .cx2-main { grid-auto-rows: auto !important; }
 html body .cx2.lit.rpt .cx2-note.rp-why { min-height: max-content !important; }
 /* the old tile's top gloss strip has no tile to sit on any more */
 html body .cx2.lit.web .cx2-mark::after, html body .blg.web::after { content: none !important; display: none !important; }
+
+/* R22 (owner: "the boxes have a touch of black, remember graphite not black"): the Worldwide box stages are graphite
+   (#3D3E3F → #26282B) with a soft key light, never near-black */
+html body .nwb-art { background: radial-gradient(70% 60% at 50% 0%, rgba(255, 236, 190, .12), rgba(255, 236, 190, 0) 72%), linear-gradient(180deg, #3D3E3F 0%, #313235 55%, #26282B 100%) !important; }
+/* R22 (owner: "both boxes the same height"): the request console stretches to the visit card's height */
+html body #visit .vs-in > .vs-con, html body #visit .vs-in > .vs-card { align-self: stretch !important; height: auto !important; min-height: 0; box-sizing: border-box; }
+html body #visit .vs-in > .vs-con { display: flex; flex-direction: column; }
+html body #visit .vs-in > .vs-con > .vs-body { flex: 1 1 auto; }
+
+/* R22 #36 — visit timeline: slim track, open-hours band, glowing "now" dot (no stick) */
+html body #visit .vs-tl-bar { height: 6px !important; border-radius: 3px !important; background: rgba(255,255,255,.08) !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.45) !important; overflow: visible; }
+html body #visit .vs-tl-bar .fill { border-radius: 3px !important; background: linear-gradient(90deg, rgba(247,192,50,.15), rgba(247,192,50,.85)) !important; box-shadow: 0 0 8px rgba(247,192,50,.45) !important; opacity: 1 !important; }
+html body #visit .vs-tl-bar .now { top: 50% !important; bottom: auto !important; width: 12px !important; height: 12px !important; margin: -6px 0 0 -6px !important; border-radius: 50% !important; background: #FFD24A !important; box-shadow: 0 0 0 3px rgba(38,40,43,.95), 0 0 12px 3px rgba(247,192,50,.75) !important; animation: vsNowP 2.2s ease-in-out infinite; }
+html body #visit .vs-tl-bar .now::before { display: none !important; }
+@keyframes vsNowP { 50% { box-shadow: 0 0 0 3px rgba(38,40,43,.95), 0 0 20px 6px rgba(247,192,50,.55); } }
+html body #visit .vs-tl-l { margin-top: 4px; color: #8C9096 !important; letter-spacing: .04em; }
+
+/* R22 #36 — request console buttons: bright yellow primary, lifted glass secondary */
+html body #visit .vs-send .vs-btn { opacity: 1 !important; height: 50px; border-radius: 12px; font-weight: 600; }
+html body #visit .vs-send .vs-btn.yel { background: linear-gradient(180deg, #FFD053, #F7C032 55%, #E9B126) !important; color: #26282B !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 18px rgba(247,192,50,.28) !important; }
+html body #visit .vs-send .vs-btn.line { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)) !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.55), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+html body #visit .vs-send:not(.ready) .vs-btn.yel { filter: saturate(.9); }
+
+/* R22 #37 — What customers say: the standard deep graphite (was too light / pale yellow haze) */
+html body section#reviews.rv { background: radial-gradient(70% 55% at 50% 0%, rgba(255,255,255,.045), transparent 70%), linear-gradient(180deg, #2A2C2F 0%, #26282B 55%, #1F2023 100%) !important; }
+html body section#reviews.rv::before { background: radial-gradient(closest-side, rgba(247,192,50,.05), rgba(247,192,50,0)) 85% 15% / 520px 520px no-repeat !important; }
+html body section#reviews.rv::after { background: none !important; }
+
+/* R22 #44 — scrollbars: one clean thin yellow line */
+html *::-webkit-scrollbar { width: 6px !important; height: 6px !important; background: transparent !important; }
+html *::-webkit-scrollbar-track { background: transparent !important; }
+html *::-webkit-scrollbar-thumb { background: #F7C032 !important; border: 0 !important; border-radius: 3px !important; background-clip: border-box !important; }
+html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: #FFD24A !important; box-shadow: 0 0 6px rgba(247,192,50,.8); }
+html *::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
+@supports (-moz-appearance: none) { html * { scrollbar-width: thin !important; scrollbar-color: #F7C032 transparent !important; } }
+/* R22 #37 — no white mist: the belt runs edge to edge, cards clip cleanly at the screen edge */
+html body #reviews .rv-row { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* R22 #33 — Our story: graphite text (not black) */
+html body section.st h2, html body section.st h2 *, html body section.st .st-yr, html body section.st .st-card h3, html body section.st .st-card h4 { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F !important; }
+/* stats: three graphite instrument cards, yellow numbers, white labels; rise in one after another every time they come into view */
+html body section.st .st-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px !important; border: 0 !important; }
+html body section.st .st-stats > div { position: relative; border: 0 !important; border-radius: 18px !important; padding: 24px 28px !important; background: linear-gradient(160deg, #3D3E3F, #2A2C2F 60%, #26282B) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 30px rgba(38,40,43,.22) !important; overflow: hidden;
+  opacity: 0; transform: translateY(26px) scale(.97); transition: opacity .5s ease, transform .7s cubic-bezier(.2,1.2,.3,1); }
+html body section.st .st-stats > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.10) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat; pointer-events: none; }
+html body section.st .st-stats.st-in > div { opacity: 1; transform: none; }
+html body section.st .st-stats.st-in > div::after { animation: stStatSheen 1.1s .5s ease-out both; }
+html body section.st .st-stats.st-in > div:nth-child(2) { transition-delay: .12s; } html body section.st .st-stats.st-in > div:nth-child(3) { transition-delay: .24s; }
+html body section.st .st-stats.st-in > div:nth-child(2)::after { animation-delay: .62s; } html body section.st .st-stats.st-in > div:nth-child(3)::after { animation-delay: .74s; }
+@keyframes stStatSheen { from { background-position: -120% 0; } to { background-position: 220% 0; } }
+html body section.st .st-stats > div + div { border: 0 !important; }
+html body section.st .st-stats b, html body section.st .st-stats b * { color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; opacity: 1 !important; text-shadow: 0 0 18px rgba(247,192,50,.35); }
+html body section.st .st-stats small { color: #C9CCD1 !important; -webkit-text-fill-color: #C9CCD1 !important; opacity: 1 !important; }
+html body section.st .st-stats > div > span { color: #F2F3F4 !important; -webkit-text-fill-color: #F2F3F4 !important; opacity: .9 !important; }
+
+/* R22 #33 — branch maps: Google's white place card is pushed out of frame; smooth graphite fade into the card text */
+html body .st-map { overflow: hidden !important; }
+html body .st-map .st-gmap { inset: -150px -360px -150px -360px !important; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; }
+html body .st-map::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(38,40,43,0) 0%, rgba(38,40,43,.18) 22%, rgba(38,40,43,.5) 48%, rgba(38,40,43,.82) 74%, #26282B 100%); }
+html body .st-map .st-open { z-index: 2; }
+/* R22 #33 — every embedded Google map: crop Google's white place card off the top-left (pin stays centred) */
+html body .vs-map-live { overflow: hidden !important; }
+html body .vs-map-live > iframe { position: absolute !important; inset: -150px -360px !important; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; max-width: none !important; }
+html body .br2-map { overflow: hidden !important; } html body .br2-map iframe { position: absolute; inset: -150px -360px; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; max-width: none; }
+html body .stp-map { overflow: hidden !important; } html body .stp-map iframe { inset: -150px -360px !important; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; max-width: none; }
+
+/* R22 #38 — footer SAM ELECTRONICS: the light runs through the letters like a circuit streak — a hot white core,
+   a yellow body and a soft yellow halo glowing around the lit letters, then a rest; the outline breathes with it */
+html body footer .ft-mark::after {
+  background-image: linear-gradient(100deg, transparent 0 45.5%, rgba(247,192,50,0) 46%, rgba(247,192,50,.55) 48%, #FFD24A 49.3%, #FFFBEA 50%, #FFD24A 50.7%, rgba(247,192,50,.55) 52%, rgba(247,192,50,0) 54%, transparent 54.5% 100%) !important;
+  filter: drop-shadow(0 0 4px rgba(255,210,74,.95)) drop-shadow(0 0 14px rgba(247,192,50,.7)) drop-shadow(0 0 30px rgba(247,192,50,.35)) !important;
+  animation: ftLight22 5.2s cubic-bezier(.45,0,.25,1) infinite !important; }
+@keyframes ftLight22 { 0% { background-position: 120% 0; } 55%, 100% { background-position: -20% 0; } }
+html body footer .ft-mark::before { animation: ftEdge22 5.2s ease-in-out infinite !important; }
+@keyframes ftEdge22 { 0%, 100% { -webkit-text-stroke-color: rgba(255,210,74,.32); } 28% { -webkit-text-stroke-color: rgba(255,210,74,.7); } }
+@media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after, html body footer .ft-mark::before { animation: none !important; } }
+
+/* R22 #30 — Repair lab: proof tiles fill the top right; the bench card and the estimator are the same height */
+html body .rp-proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 168px)); gap: 12px; align-self: flex-end; }
+html body .rp-proof li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 15px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(160deg, #3D3E3F, #2A2C2F 60%, #26282B); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 26px rgba(38,40,43,.22);
+  opacity: 0; transform: translateY(18px); animation: rpProofIn .7s cubic-bezier(.2,1.2,.3,1) forwards; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+html body .rp-proof li:nth-child(2) { animation-range: entry 10% entry 70%; } html body .rp-proof li:nth-child(3) { animation-range: entry 20% entry 80%; }
+@supports not (animation-timeline: view()) { html body .rp-proof li { opacity: 1; transform: none; animation: none; } }
+@keyframes rpProofIn { to { opacity: 1; transform: none; } }
+html body .rp-proof li::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.09) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat; animation: rpProofSheen 6s ease-in-out infinite; }
+html body .rp-proof li:nth-child(2)::after { animation-delay: .6s; } html body .rp-proof li:nth-child(3)::after { animation-delay: 1.2s; }
+@keyframes rpProofSheen { 0%, 70% { background-position: -120% 0; } 100% { background-position: 220% 0; } }
+html body .rp-proof i { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 6px; border-radius: 10px; background: rgba(247,192,50,.14); box-shadow: inset 0 0 0 1px rgba(247,192,50,.35); }
+html body .rp-proof svg { width: 18px; height: 18px; fill: none; stroke: #F7C032; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(247,192,50,.6)); }
+html body .rp-proof b { font: 700 14px/1.2 'Space Grotesk', sans-serif; color: #fff; }
+html body .rp-proof small { font: 500 12px/1.3 Inter, sans-serif; color: #A7ABB1; }
+@media (max-width: 1100px) { html body .rp-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } }
+@media (max-width: 600px) { html body .rp-proof { grid-template-columns: 1fr; } html body .rp-proof li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 10px; } html body .rp-proof i { margin: 0; } }
+html body .rp-pair { align-items: stretch !important; }
+html body .rp-pair > .rs { height: 100% !important; align-self: stretch !important; display: flex !important; flex-direction: column; }
+html body .rp-pair > .rs > .rs-stage { flex: 1 1 0 !important; height: auto !important; min-height: 380px !important; }
+html body .rp-pair > .rs { min-height: 0 !important; box-sizing: border-box; }
+
+/* R22 #46/#48 — Filters inside the search reads as a real button ("Filters" + icon), and its active count sits inside it
+   (it used to hang off the corner, across the yellow outline of the bar) */
+html body .ss .ss-flt { width: auto !important; height: 36px; padding: 0 12px 0 10px; gap: 6px; display: inline-flex !important; align-items: center; border-radius: 10px;
+  background: #26282B !important; color: #fff !important; font: 600 13.5px Inter, sans-serif; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+html body .ss .ss-flt svg { color: #F7C032; }
+html body .ss .ss-flt:hover { background: #3D3E3F !important; box-shadow: 0 0 0 1.5px #F7C032, 0 0 12px rgba(247,192,50,.35) !important; }
+html body .ss .ss-flt em { position: static !important; min-width: 18px; height: 18px; line-height: 18px; border-radius: 9px; margin-inline-start: 2px; }
+html body .shop-dock .ss .ss-flt { height: 32px; padding: 0 10px 0 8px; font-size: 12.5px; }
+@media (max-width: 1100px) { html body .shop-dock .ss .ss-flt .ss-flt-t { display: none; } html body .shop-dock .ss .ss-flt { padding: 0 8px; } }
+@media (max-width: 700px) { html body .ss .ss-flt .ss-flt-t { display: none; } html body .ss .ss-flt { padding: 0 9px; } }
+/* the slim bar is wide enough for its count + Filters + go */
+html body .shop-dock .ss.sm { min-width: min(620px, 52vw); }
+html body .ss .ss-n { white-space: nowrap; margin-inline-end: 6px; }
+
+/* R22 #47 — Customize everything: no longer an all-white sheet. Graphite header, a fog side rail with a clear divider,
+   every section its own bordered card on a fog body, a graphite footer bar */
+html body .cz { background: #E9EBEE !important; }
+html body .cz .cz-top { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; border-bottom: 2px solid #F7C032 !important; }
+html body .cz .cz-top .cz-tt b { color: #fff !important; } html body .cz .cz-top .cz-tt small { color: #B8BCC2 !important; }
+html body .cz .cz-top .cz-live { background: rgba(255,255,255,.08) !important; color: #E6E8EB !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) !important; }
+html body .cz .cz-top .cz-live b { color: #F7C032 !important; }
+html body .cz .cz-top .sp-x { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+html body .cz .cz-nav { background: #F2F3F4 !important; border-inline-end: 1px solid #D5D8DC !important; padding: 14px 10px !important; gap: 2px; }
+html body .cz .cz-nav button { position: relative; border-radius: 9px; }
+html body .cz .cz-nav button + button::before { content: ''; position: absolute; left: 12px; right: 12px; top: -1px; height: 1px; background: #E0E2E6; }
+html body .cz .cz-nav button.on::before, html body .cz .cz-nav button.on + button::before { opacity: 0; }
+html body .cz .cz-body { background: #E9EBEE !important; padding: 18px 20px !important; }
+html body .cz .cz-sec { background: #fff !important; border: 1px solid #D5D8DC !important; border-radius: 16px !important; padding: 18px 20px 20px !important; margin: 0 0 14px !important; box-shadow: 0 1px 2px rgba(38,40,43,.05); }
+html body .cz .cz-sec > h3 { margin: -18px -20px 16px !important; padding: 13px 20px !important; border-bottom: 1px solid #E3E5E8; background: linear-gradient(180deg, #FAFAFB, #F2F3F4); border-radius: 16px 16px 0 0; }
+html body .cz .cz-sec > h3::before { content: ''; display: inline-block; width: 4px; height: 14px; margin-inline-end: 10px; border-radius: 2px; background: #F7C032; vertical-align: -1px; }
+html body .cz .cz-opt, html body .cz [class*="cz-brand"], html body .cz [class*="cz-grade"] { border-color: #D5D8DC !important; }
+html body .cz .cz-foot { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; border-top: 0 !important; }
+
+html body .cz-veil .cz .cz-top .cz-tt b, html body .cz-veil .cz .cz-top .cz-tt b * { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; }
+html body .cz-veil .cz .cz-top .cz-live, html body .cz-veil .cz .cz-top .cz-live * { -webkit-text-fill-color: currentColor !important; }
+html body .cz-veil .cz .cz-top .cz-live { color: #E6E8EB !important; } html body .cz-veil .cz .cz-top .cz-live b { color: #F7C032 !important; }
+html body .cz .cz-foot .sp-btn.ghost { background: transparent !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35) !important; }
+html body .cz .cz-foot .sp-btn:not(.ghost) { background: linear-gradient(180deg, #FFD053, #F7C032 55%, #E9B126) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 18px rgba(247,192,50,.3) !important; }

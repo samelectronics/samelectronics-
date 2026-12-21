@@ -4376,5 +4376,18 @@ const DICT: Record<string, string> = {
   "Every price on the site now shows in this currency.": "በጣቢያው ያሉ ሁሉም ዋጋዎች አሁን በዚህ ምንዛሬ ይታያሉ።",
   "Send by e-mail": "በኢሜይል ላክ",
   "Choose what is wrong first": "መጀመሪያ ችግሩን ይምረጡ",
+  "Sales Manager": "የሽያጭ ሥራ አስኪያጅ",
+  "Operations & Logistics Manager": "የኦፕሬሽንና ሎጂስቲክስ ሥራ አስኪያጅ",
+  "Technical Manager": "የቴክኒክ ሥራ አስኪያጅ",
+  "Finance Manager": "የፋይናንስ ሥራ አስኪያጅ",
+  "Ghana": "ጋና",
+  "Comoros": "ኮሞሮስ",
+  "Our repair promise": "የጥገና ቃላችን",
+  "Free diagnosis": "ነፃ ምርመራ",
+  "Checked on the bench": "በሥራ ጠረጴዛ ላይ ይፈተሻል",
+  "Written warranty": "የጽሑፍ ዋስትና",
+  "On every repair": "በእያንዳንዱ ጥገና",
+  "Tested before pickup": "ከመውሰድዎ በፊት ይፈተሻል",
+  "Every function checked": "እያንዳንዱ ተግባር ተፈትሿል",
 };
 export default DICT;
