@@ -509,3 +509,10 @@ html body .sn2.lp3.cur-pop .sn2-h { min-height: 0; }
 
 /* R22 #3: models from the brand charts with no stock yet */
 html body .fp-mt small.soon { color: #B07A00 !important; font-weight: 600; }
+/* R22 #19: one logo during a page switch: the placeholder goes once the switch screen is up */
+html.se-pswitch.se-ps-live body::after { display: none !important; }
+/* R22 #22: the hovered brand lifts out of the rolling belt (a glass card under the pointer) and glides back on leave */
+.se-rail-pop { cursor: pointer; border-radius: 14px; transition: transform .34s cubic-bezier(.2,.9,.25,1.15), background .25s ease, box-shadow .25s ease; pointer-events: auto; }
+.se-rail-pop .se-rail-div { opacity: 0; }
+.se-rail-pop.on { transform: translateY(-4px) scale(1.06); background: linear-gradient(180deg,#303236,#26282B); box-shadow: 0 18px 40px -14px rgba(0,0,0,.6), 0 0 0 1px rgba(247,192,50,.55), 0 0 26px -6px rgba(247,192,50,.5); }
+.se-rail-pop.back { transition: transform .36s cubic-bezier(.4,0,.2,1), background .2s ease, box-shadow .2s ease; background: transparent; box-shadow: none; }

@@ -89,7 +89,7 @@ class Component extends DCLogic {
     setTimeout(() => [this.railRef, this.offerRef, this.storyRef, ...(this.extraObs || [])].forEach((r) => r.current && this.io.observe(r.current)), 300);
     try { document.fonts && document.fonts.load('700 20px "Space Grotesk"', 'Aa').then(() => { if (!this.dead) { this._hl = {}; this.forceUpdate(); } }); } catch (e) {}
   }
-  componentWillUnmount() { clearInterval(this._safeIv); clearTimeout(this._restT); if (window.__seHome === this) window.__seHome = null; document.removeEventListener('visibilitychange', this.onVis); window.removeEventListener('se:store', this.onStore); this.secMO && this.secMO.disconnect(); this.gIO && this.gIO.disconnect(); window.removeEventListener('se:lang', this.onLang); this.dead = true; clearInterval(this._reelSync); this._reelRaf && this._reelRaf(); if (this._reelOnStart) document.removeEventListener('animationstart', this._reelOnStart, true); this._reelVio && this._reelVio.disconnect(); cancelAnimationFrame(this.reelRAF); this.reelIO && this.reelIO.disconnect(); [this.dIv, this.t, this.buyIv, this.offIv].forEach(clearInterval); this.offIO && this.offIO.disconnect(); this.busOff && this.busOff(); window.removeEventListener('keydown', this.onKey); ['se:cart', 'se:flash', 'se:go', 'se:fmp', 'se:shop', 'se:chat', 'se:search'].forEach((n) => window.removeEventListener(n, this.bus)); this.playIO && this.playIO.disconnect(); if (this._kfEl) this._kfEl.remove(); clearTimeout(this.toastT2); clearTimeout(this.hideT); clearTimeout(this.toastT); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); this.io && this.io.disconnect(); }
+  componentWillUnmount() { if (this._pop) { this._pop.c.remove(); this._pop = null; } clearInterval(this._safeIv); clearTimeout(this._restT); if (window.__seHome === this) window.__seHome = null; document.removeEventListener('visibilitychange', this.onVis); window.removeEventListener('se:store', this.onStore); this.secMO && this.secMO.disconnect(); this.gIO && this.gIO.disconnect(); window.removeEventListener('se:lang', this.onLang); this.dead = true; clearInterval(this._reelSync); this._reelRaf && this._reelRaf(); if (this._reelOnStart) document.removeEventListener('animationstart', this._reelOnStart, true); this._reelVio && this._reelVio.disconnect(); cancelAnimationFrame(this.reelRAF); this.reelIO && this.reelIO.disconnect(); [this.dIv, this.t, this.buyIv, this.offIv].forEach(clearInterval); this.offIO && this.offIO.disconnect(); this.busOff && this.busOff(); window.removeEventListener('keydown', this.onKey); ['se:cart', 'se:flash', 'se:go', 'se:fmp', 'se:shop', 'se:chat', 'se:search'].forEach((n) => window.removeEventListener(n, this.bus)); this.playIO && this.playIO.disconnect(); if (this._kfEl) this._kfEl.remove(); clearTimeout(this.toastT2); clearTimeout(this.hideT); clearTimeout(this.toastT); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); this.io && this.io.disconnect(); }
   TYPED = ['iPhone 15 Pro screen', 'Galaxy A54 battery', 'SM-A546 back cover', 'Redmi Note 13 charging flex', 'Pixel 8 Pro camera', 'Honor Magic6 Pro frame', 'Tecno Camon 30 screen', 'A2849 battery', 'Vivo V30 back glass', 'POCO X6 Pro charging port', 'Infinix Note 40 screen', 'Huawei P60 Pro camera'];
   measure() {
     const de = document.documentElement, vw = de.clientWidth || window.innerWidth, vh = window.innerHeight, z = Math.max(0.5, vw / 1440);
@@ -679,6 +679,32 @@ class Component extends DCLogic {
   openShop(sel) { const u = new URLSearchParams(); if (sel) { if (sel.b) u.set('brand', sel.b); if (sel.ms && sel.ms.length) u.set('model', sel.ms.join(',')); if (sel.ps && sel.ps.length) u.set('part', sel.ps.join(',')); if (sel.qu && sel.qu.length) u.set('quality', sel.qu.join(',')); if (sel.mf && sel.mf.length) u.set('maker', sel.mf.join(',')); if (sel.dev) u.set('device', sel.dev); } const q = u.toString(); location.href = '/shop' + (q ? '?' + q : ''); }
   // G17: any other target that isn't on this page opens the "Coming soon" card instead of doing nothing.
   go(id) { if (id === 'models') return this.openFmpAt(); const el = document.getElementById(id); if (el) jumpTo(el.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 760 ? 112 : 74)); else window.dispatchEvent(new CustomEvent('se:soon', { detail: {} })); }
+  // R22 #22 (owner: "hovering stops the chosen brand (it pops out) while the belt keeps rolling; on leave it rejoins"):
+  // a copy of the brand lifts out and stays under the pointer while the real item rolls on as an empty slot; on leave
+  // the copy glides back to wherever its slot has rolled to and drops into it.
+  railPop(el) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    requestAnimationFrame(() => {
+      if (this._pop || !el.isConnected) return;
+      const r = el.getBoundingClientRect(), c = el.cloneNode(true);
+      c.removeAttribute('data-brand-item'); c.classList.add('se-rail-pop');
+      Object.assign(c.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', zIndex: '60', transformOrigin: '50% 60%' });
+      document.body.appendChild(c); el.style.visibility = 'hidden'; this._pop = { c, el };
+      requestAnimationFrame(() => c.classList.add('on'));
+      c.addEventListener('click', () => el.click());
+      // the pointer leaving the lifted card (checked on every move, so it works even if the card appeared under a still pointer)
+      const watch = (ev) => { const q = c.getBoundingClientRect(); if (ev.clientX < q.left - 4 || ev.clientX > q.right + 4 || ev.clientY < q.top - 4 || ev.clientY > q.bottom + 4) back(); };
+      const back = () => {
+        const p = this._pop; if (!p || p.c !== c) return;
+        document.removeEventListener('pointermove', watch); window.removeEventListener('scroll', back);
+        const r2 = el.getBoundingClientRect(), dx = r2.left - r.left, dy = r2.top - r.top;
+        c.classList.remove('on'); c.classList.add('back'); c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        this.hideT = setTimeout(() => this.setState({ hover: null }), 120);
+        setTimeout(() => { c.remove(); el.style.visibility = ''; if (this._pop && this._pop.c === c) this._pop = null; }, 380);
+      };
+      document.addEventListener('pointermove', watch, { passive: true }); window.addEventListener('scroll', back, { passive: true });
+    });
+  }
   renderVals() {
     if (!this._extInit) { this._extInit = true; Object.keys(this.ext).forEach((k) => { if (this.state[k] === undefined) this.state[k] = this.ext[k]; }); }
     const s = this.state, D = s.data, P = D ? D.products : [], fmt = (n) => Math.round(n).toLocaleString('en-US'), cl = (x) => Math.min(1, Math.max(0, x)), pad = (n) => String(n).padStart(2, '0');
@@ -699,7 +725,7 @@ class Component extends DCLogic {
     /* 14 Oct §06: three copies, so no gap at any width */ const BC = { apple: '#F5F5F7', samsung: '#5B7BFF', google: '#4F8CF7', xiaomi: '#FF6900', redmi: '#FF3B30', poco: '#FFD100', huawei: '#FF3B4E', honor: '#7FD0FF', oppo: '#2BCB8B', realme: '#FFC915', oneplus: '#FF3341', vivo: '#5B78FF', infinix: '#5BD96A', tecno: '#3D8BFF', nokia: '#3D8BFF' }; // R6 §04: each brand in its own color on hover
     const GRP = Object.fromEntries(((D && D.brandGroups) || []).map((g) => [g.id, g.name])), BG = Object.fromEntries(((D && D.brands) || []).map((b) => [b.id, b.group]));
     const rail = [...stats, ...stats, ...stats].map((b, i, all) => { const hv = s.hover && s.hover.id === b.id, l = Math.max(1, Math.round((b.stock / maxS) * 4)), nx = all[(i + 1) % all.length]; return { id: b.id, grpEnd: BG[b.id] !== BG[nx.id] || BG[b.id] === 'standalone', color: hv ? BC[b.id] || '#F7C032' : 'rgba(255,255,255,.85)', glow: 'none', lift: hv ? -2 : 0, /* Urgent 2: quiet white at 85%, its own color only on hover */ raw: b.stock, bars: [0, 1, 2, 3].map((i) => ({ h: 5 + i * 4, c: i < l ? '#F7C032' : 'rgba(255,255,255,.2)' })),
-      enter: (e) => { clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const hr = h.getBoundingClientRect(), r = e.currentTarget.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; this.setState({ hover: { id: b.id, x: (r.left - hr.left + r.width / 2) / sc } }); }, leave: () => { this.hideT = setTimeout(() => this.setState({ hover: null }), 220); } }; });
+      enter: (e) => { if (this._pop) return; clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const el = e.currentTarget, hr = h.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; this.setState({ hover: { id: b.id, x: (r.left - hr.left + r.width / 2) / sc } }); this.railPop(el); }, leave: () => { if (this._pop) return; this.hideT = setTimeout(() => this.setState({ hover: null }), 220); } }; });
     const hb = s.hover && stats.find((b) => b.id === s.hover.id);
     // iPad inventory
     if (!this._ip && D) { let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const pool = P.filter((p) => p.stock_qty > 0 && p.model_id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } this._ip = pool.slice(0, 26); }
@@ -804,7 +830,7 @@ class Component extends DCLogic {
       // one big way into the shop, then the two ways to talk to us. Trade prices and repairs live in the nav.
       heroBtns: [{ label: 'Open the shop', href: '/shop', target: '_self', go: () => {}, bg: '#F7C032', bd: '#F7C032', ink: '#26282B', iconBg: 'rgba(26,27,29,.12)', iShop: true, shop: true }, { label: 'WhatsApp us', href: 'https://wa.me/' + SITE.contact.whatsapp + '?text=' + encodeURIComponent('Hi Sam Electronics, I have a question.'), target: '_blank', go: () => {}, bg: 'rgba(255,255,255,.04)', bd: 'rgba(255,255,255,.32)', ink: '#FFFFFF', iconBg: '#25D366', iWa: true }, { label: 'WeChat us', href: '#wechat', target: '_self', go: (ev) => { ev.preventDefault(); window.dispatchEvent(new CustomEvent('se:wechat')); }, bg: 'rgba(255,255,255,.04)', bd: 'rgba(255,255,255,.32)', ink: '#FFFFFF', iconBg: '#25D366', iWc: true }],
 
-      rail, railPlay: s.hover ? 'paused' : 'running', totalRaw: total, brandCount: stats.length, modelCount: D ? D.models.length : 0, hasHover: !!hb,
+      rail, railPlay: 'running', /* R22 #22: the belt never stops; the hovered brand pops out of it (railPop) */ totalRaw: total, brandCount: stats.length, modelCount: D ? D.models.length : 0, hasHover: !!hb,
       panel: hb ? { id: hb.id, x: Math.min(1080, Math.max(20, s.hover.x - 170)), name: hb.name, group: BG[hb.id] && BG[hb.id] !== 'standalone' ? GRP[BG[hb.id]] : '', models: hb.models, skus: hb.skus, stock: fmt(hb.stock), top: hb.top, go: () => this.openFmpAt(hb.id) } : { id: 'apple', x: 0, name: '', group: '', models: 0, skus: 0, stock: '0', top: [], go: () => {} },
       panelEnter: () => clearTimeout(this.hideT), panelLeave: () => { this.hideT = setTimeout(() => this.setState({ hover: null }), 220); },
       offer, services,

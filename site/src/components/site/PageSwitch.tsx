@@ -26,6 +26,9 @@ export default function PageSwitch() {
     if (!html.classList.contains('se-pswitch')) return;
     setName(NAMES[location.pathname.split('/')[1] || ''] || 'Sam Electronics');
     setOn(true);
+    // R22 #19 (owner: "opening the Shop or going back Home shows two logos crashing together"): the pre-paint placeholder
+    // logo hides the moment this screen (with its own logo in the ring) is painted
+    requestAnimationFrame(() => html.classList.add('se-ps-live'));
     const t0 = performance.now() / 1000, C = 2 * Math.PI * R;
     let raf = 0, shown = 0.06, last = 0, readyAt = 0, leaveAt = 0, fonts = false;
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => (fonts = true));
@@ -45,12 +48,12 @@ export default function PageSwitch() {
       if (ring.current) ring.current.style.strokeDashoffset = off;
       if (ringG.current) ringG.current.style.strokeDashoffset = off;
       if (done && shown >= 1 && !readyAt) { readyAt = t; setReady(true); }
-      if (readyAt && t - readyAt >= 0.45 && !leaveAt) { leaveAt = t; setLeaving(true); html.classList.remove('se-pswitch'); window.dispatchEvent(new CustomEvent('se:page-in')); }
+      if (readyAt && t - readyAt >= 0.45 && !leaveAt) { leaveAt = t; setLeaving(true); html.classList.remove('se-pswitch', 'se-ps-live'); window.dispatchEvent(new CustomEvent('se:page-in')); }
       if (leaveAt && t - leaveAt >= 0.75) { setOn(false); return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    const hard = window.setTimeout(() => { html.classList.remove('se-pswitch'); setOn(false); }, HARD * 1000);
+    const hard = window.setTimeout(() => { html.classList.remove('se-pswitch', 'se-ps-live'); setOn(false); }, HARD * 1000);
     return () => { cancelAnimationFrame(raf); window.clearTimeout(hard); };
   }, []);
 

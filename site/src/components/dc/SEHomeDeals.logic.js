@@ -52,7 +52,8 @@ class Component extends DCLogic {
     if (!this._stepW || now - (this._stepAt || 0) > 1500) { this._stepW = c.getBoundingClientRect().width + 16; this._stepAt = now; } /* speed: measured every 1.5 s, not every frame (each read forced a whole-page style pass) */ const step = this._stepW, n = this._n || 0, setW = n * step;
     if (!this._loop || setW <= 0) { if (B.style.transform) B.style.transform = ''; this.bx = 0; return; }
     if (this.glide) { const k = Math.min(1, (now - this.glide.t0) / 450), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; this.bx = this.glide.from + this.glide.by * e; if (k >= 1) this.glide = null; }
-    else if (!this.hold && !this.drag) this.bx += 62 * dt; // owner (R12): "barely moving"
+    else if (!this.drag) { // R22 #28 (owner: "the offers belt freezes, make it smooth"): hover eases the belt to a slow crawl and back, never a hard stop
+      const want = this.hold ? 10 : 62; this.v = this.v == null ? want : this.v + (want - this.v) * Math.min(1, dt * 3.5); this.bx += this.v * dt; }
     this.bx = ((this.bx % setW) + setW) % setW;
     const rtl = document.documentElement.dir === 'rtl', tx = (rtl ? 1 : -1) * this.bx;
     B.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,0,0)';
