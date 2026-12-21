@@ -545,7 +545,7 @@ export async function mount(host, state) {
   // final-call ad = Template B of the shared phone-ad engine (se-phone-ad.js); 3D renderAd stays as fallback
   let ad2 = null, ad2Cv = null, ad2Tex = null, ad2Wait = 0;
   const ad2Init = () => { if (ad2 || !window.SETdAd) return ad2; const sp = window.seParts, lib = sp && sp.peek && sp.peek(); /* Urgent 3: the new ad draws the pose shots itself; it no longer waits for the parts library */
-    const w = state.mob ? 720 : 1160; /* R10 C4: rendered sharper */ ad2Cv = cvs(w, Math.round((w * AH) / AW)); ad2 = window.SETdAd.create(ad2Cv, { lib, data: state.adData }); ad2Tex = new THREE.CanvasTexture(ad2Cv); ad2Tex.colorSpace = THREE.SRGBColorSpace; ad2Tex.anisotropy = ANI; state.adTOT = ad2.dur; state.adLogoT = ad2.logoT; return ad2; };
+    const w = state.mob ? 520 : 640; /* R22 #5 speed: the phone screen shows ~300 css px; 640 stays sharp at 2x and paints/uploads 3x less than 1160 */ ad2Cv = cvs(w, Math.round((w * AH) / AW)); ad2 = window.SETdAd.create(ad2Cv, { lib, data: state.adData }); ad2Tex = new THREE.CanvasTexture(ad2Cv); ad2Tex.colorSpace = THREE.SRGBColorSpace; ad2Tex.anisotropy = ANI; state.adTOT = ad2.dur; state.adLogoT = ad2.logoT; return ad2; };
   state.ad2Init = ad2Init;
   state.adShot2 = (t) => { if (!ad2Init()) return null; ad2.draw(t); return ad2Cv.toDataURL('image/jpeg', 0.9); };
   state.adShot = (t) => { if (ad2Init()) return state.adShot2(t); renderAd(t); const px = new Uint8Array(AW * AH * 4); renderer.readRenderTargetPixels(rt, 0, 0, AW, AH, px); const c = cvs(AW, AH), x = c.getContext('2d'), id = x.createImageData(AW, AH); for (let y = 0; y < AH; y++) id.data.set(px.subarray((AH - 1 - y) * AW * 4, (AH - y) * AW * 4), y * AW * 4); x.putImageData(id, 0, 0); const o = cvs(Math.round(AW / 2), Math.round(AH / 2)); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); return o.toDataURL('image/jpeg', 0.9); };
@@ -694,7 +694,7 @@ export async function mount(host, state) {
       if (state.adT != null) { adClock = state.adT; state.adT = null; }
       const A2 = ad2Init(), TT = A2 ? A2.dur : TOT, LT = A2 ? A2.logoT : LOGO_T;
       const prev = adClock % TT; adClock += dt; const at = adClock % TT; if (prev < LT && at >= LT) window.dispatchEvent(new CustomEvent('se:td-logo'));
-      if (A2) { try { A2.draw(at); ad2Tex.needsUpdate = true; } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad2', e); } } if (M.screen.map !== ad2Tex) { M.screen.map = ad2Tex; M.screen.needsUpdate = true; } }
+      if (A2) { try { const nowA = performance.now(); if (!(nowA - (window.__adDrawAt || 0) < 32)) { window.__adDrawAt = nowA; A2.draw(at); ad2Tex.needsUpdate = true; } /* R22 #5: the reel repaints at 30 fps max */ } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad2', e); } } if (M.screen.map !== ad2Tex) { M.screen.map = ad2Tex; M.screen.needsUpdate = true; } }
       else { try { renderAd(at); } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad', e); } }
       if (M.screen.map !== rt.texture) { M.screen.map = rt.texture; M.screen.needsUpdate = true; } }
     } else { adClock = 0; if (M.screen.map !== scrTex) { M.screen.map = scrTex; M.screen.needsUpdate = true; } try { drawScreen(finW > 0 ? 0 : scr, finW > 0 ? -1 : sw, finW); } catch (e) {} }

@@ -7,6 +7,7 @@
 //   0–10% load · 10–30% display · 30–45% touch (QUALITY) · 45–65% True Tone (WARRANTY) · 65–85% battery (PRICE) · 85–100% passed
 import React from 'react';
 import { DCLogic } from '@/dc/runtime';
+import { stepScroller } from '@/lib/jumpScroll';
 
 const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x), seg = (p, a, b) => cl((p - a) / (b - a));
 const eo = (x) => 1 - Math.pow(1 - cl(x), 3), eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -28,9 +29,18 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(loop);
     this.onResize = () => { const vw = document.documentElement.clientWidth, vh = window.innerHeight, sc = vw <= 700 ? vw / 720 : vw <= 1100 && vh > vw * 1.1 ? vw / 900 /* tablet portrait: a 900-wide vertical stage */ : Math.min(1, vw / 1440); /* R10 (owner): scale by width only, like every section; the buttons may sit below the fold */ /* R10: phones get a portrait 720-wide stage */ if (Math.abs(sc - this.state.sc) > 0.002) this.setState({ sc }); };
     window.addEventListener('resize', this.onResize); this.onResize();
+    // R22 #27 (owner: "a scroll takes you so far it skips stuff; it finishes without filling Quality / Warranty / Price"):
+    // on laptops one wheel gesture = one check (load · display · touch → QUALITY · True Tone → WARRANTY · battery → PRICE ·
+    // passed), the same rule as Our story; the ends release the page and fast flicks pass straight through.
+    const PS = [0.1, 0.3, 0.46, 0.66, 0.86, 1].map((p) => (p - 0.1) / 0.9);
+    const geo = () => { const R = this.secRef.current; if (!R) return null; const pin = this.q('pin'), top = R.getBoundingClientRect().top + window.scrollY, travel = Math.max(1, R.offsetHeight - (pin ? pin.offsetHeight : window.innerHeight)) * 0.85; return { top, travel }; };
+    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ steps: PS.length, ms: 700,
+      region: () => { const g = geo(); return g ? { top: g.top, bottom: g.top + g.travel } : null; },
+      yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.travel * PS[i]) : window.scrollY; },
+      index: () => { const g = geo(); if (!g) return 0; const q = (window.scrollY - g.top) / g.travel; let bi = 0; PS.forEach((x, i) => { if (Math.abs(x - q) < Math.abs(PS[bi] - q)) bi = i; }); return bi; } });
     window.seBench = (p) => { this.ov = p; this.p = p; this.frame(true); };
   }
-  componentWillUnmount() { window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() { this.offStep && this.offStep(); window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
   q(k) { const R = this.secRef.current; if (!R) return null; this._q = this._q || {}; const c = this._q[k]; if (c && c.isConnected) return c; return (this._q[k] = R.querySelector('[data-b="' + k + '"]')); }
   set(k, s) { const e = this.q(k); if (e) for (const n in s) { const v = s[n]; if (e.style[n] !== v) e.style[n] = v; } return e; }
   frame(force) {
@@ -50,7 +60,7 @@ class Component extends DCLogic {
     // real test (≈ one full pass in 5s) whatever the wheel does, and while it is behind, the page holds on the rig
     // (ScrollSafe reads __seRigHold and ignores further downward scrolling until the show has caught up).
     if (this.sp == null || (target - this.sp > 0.6 && r.top > 0) || (this.sp - target > 0.6)) this.sp = target;
-    else { const want = (target - this.sp) * (1 - Math.exp(-dt * 4)), cap = 0.2 * dt; this.sp += Math.max(-cap * 3, Math.min(cap, want)); }
+    else { const want = (target - this.sp) * (1 - Math.exp(-dt * 4)), cap = 0.32 * dt; this.sp += Math.max(-cap * 3, Math.min(cap, want)); }
     window.__seRigHold = false; /* owner R20 #4: free scrolling, the rig never holds the page */
     this.p = this.ov != null ? this.ov : el >= 0 ? (el < 0.6 ? 0.1 * (el / 0.6) : el < 3.2 ? 0.1 + 0.75 * ((el - 0.6) / 2.6) : Math.min(1, 0.85 + 0.15 * ((el - 3.2) / 0.8))) : this.sp;
     const p = this.p, t = now / 1000; window.__seRigP = p;

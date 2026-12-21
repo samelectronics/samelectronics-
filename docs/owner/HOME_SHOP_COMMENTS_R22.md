@@ -101,3 +101,11 @@ Done: 40 (glow runs down from the bar round the dropdown), 42 (one ad stage: eve
 filters" card), 49 (brushed graphite metal, no white light blob, dark glass questions; kept at 6), 24 (teardown studio
 graphite darker), 52 (Print Screen fires on key press, notice painted at once; link is bold text), 53 (quick preview no
 longer falls back to Apple; brands without photos get their own drawn tablet/round watch with their name).
+Also done (local): 27 (no grid lines in the rig: the display check is a real colour-bar test; one wheel gesture = one
+check, so Quality / Warranty / Price always fill), 35 (The Feed: graphite social stage lit in the chosen network's
+colours, glass network buttons, a deeper-turned phone, activity as the phone's own banner inside the glass; the floating
+cards are gone), 43 (family show ads: the three parts stand in one line on one lit floor, star in the middle, same
+sizes every time), 45 (model photos: a 2x upscaled, sharpened, smooth-edged copy for large views), 5 (speed, part 1:
+the teardown's screen reel painted 3x fewer pixels and at 30 fps max; the Home section safety check measured the page 6x
+a second, now every 0.7 s; the teardown title is re-measured every 2 s instead of 0.5 s. Long tasks while scrolling Home:
+-16% total, worst one halved).

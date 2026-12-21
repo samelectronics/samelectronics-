@@ -92,6 +92,8 @@ function Device({ net, k, hearts, a }: { net: (typeof NET)[number]; k: number; h
                   <span className="fx-post-c"><b>{tt || fb ? 'Sam Electronics' : 'samelectronics.uae'}</b> {T(P.t)} · {T(P.m)}</span>
                   <small className="fx-post-hint">{T('Double-tap to like')}</small>
                 </div>); })() : null}
+              {/* R22 #35 (owner: "those floating pop-ups are ugly"): the activity arrives as the phone's own banner */}
+              {(() => { const n = NOTE[k % NOTE.length]; return <span className={'fx-ban k-' + n.k} key={'ban' + k}><i className="ap"><img src={net.icon} alt="" /></i><span><small>{net.name.toUpperCase()} · {T('now')}</small><b>{T(n.t)}</b><em>{T(n.s)}</em></span></span>; })()}
               <span className="fx-hearts">{hearts.map((h) => <i key={h.id} className={'c' + h.c} style={{ ['--x' as string]: h.x + 'px', ['--s' as string]: h.s, ['--r' as string]: h.r + 'deg' } as React.CSSProperties} />)}</span>
               <span className="fx-home" />
               <span className="fx-glare" />
@@ -133,7 +135,7 @@ export default function FeedWall() {
   const N = NET[net];
   const act: Act = { post, setPost, liked, like: (key, on) => setLiked((l) => ({ ...l, [key]: on === undefined ? !l[key] : on })), followed: !!followed[N.id], follow: () => { setFollowed((f) => ({ ...f, [N.id]: !f[N.id] })); if (!followed[N.id]) burst(); }, burst, pop };
   return (
-    <section id="social" ref={ref} className={'fw' + (live ? ' on' : '')} data-tone="yellow" data-screen-label="The Feed">
+    <section id="social" ref={ref} className={'fw fw-r22 net-' + N.id + (live ? ' on' : '')} data-tone="dark" data-screen-label="The Feed">
       <div className="fw-in">
         <div className="fw-l">
           <span className="fw-eb">{T('THE FEED')} · <bdi>@SAMELECTRONICS.UAE</bdi></span>
@@ -154,7 +156,7 @@ export default function FeedWall() {
         <div className="fw-stage" ref={stage} aria-label={T('Our latest posts')} onPointerMove={tilt} onPointerLeave={() => { untilt(); if (post === null) setHold(false); }} onPointerEnter={() => setHold(true)} onPointerDown={down} onPointerUp={up}>
           <span className="fw-glow" aria-hidden="true" />
           <span className="fw-wall" aria-hidden="true">{[0, 1, 2, 3, 4].map((r) => <b key={r} className={'r' + r}><bdi>{'@SAMELECTRONICS.UAE · '.repeat(6)}</bdi></b>)}</span>
-          <span className="fw-notes" aria-hidden="true">{NOTE.map((n, i) => <span key={n.k} className={'fw-note k-' + n.k + ' p' + i + (k % NOTE.length === i ? ' on' : (k + NOTE.length - 1) % NOTE.length === i ? ' was' : '')}><i /><span><b>{T(n.t)}</b><small>{T(n.s)}</small></span></span>)}</span>
+          <span className="fw-orb o1" aria-hidden="true" /><span className="fw-orb o2" aria-hidden="true" /><span className="fw-orb o3" aria-hidden="true" />
           <Device net={N} k={k} hearts={hearts} a={act} />
           <small className="fw-try">{T('Tap a post · double-tap to like · swipe to switch')}</small>
         </div>

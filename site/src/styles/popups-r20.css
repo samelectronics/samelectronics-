@@ -570,3 +570,47 @@ body:has(.shop-grid) #faq .fq-tip, body:has(.shop-grid) #faq .fq-tip span { colo
    seeing this?", and turns yellow (with a yellow underline) on hover, focus and press. Same for every notice link. */
 html body .sn2 .sn2-ln:not(.y) { transition: color .18s, text-decoration-color .18s; text-decoration: underline 2px transparent !important; text-underline-offset: 3px; cursor: pointer; }
 html body .sn2 .sn2-ln:not(.y):hover, html body .sn2 .sn2-ln:not(.y):focus-visible, html body .sn2 .sn2-ln:not(.y):active { color: #D99A00 !important; text-decoration: underline 2px #F7C032 !important; outline: none; }
+
+/* R22 #35 · The Feed, bold social redesign. A graphite stage lit by the chosen network's own colours (three slow glows
+   that cross-fade when the network changes), the handle running in huge outlined type, white text on the left, glass
+   network buttons, and a real-angled phone (deeper turn, thicker titanium edge). Activity arrives as the phone's own
+   notification banner inside the glass; nothing floats around the device any more. */
+html body #social.fw-r22 { background: radial-gradient(120% 90% at 70% 40%, #2E3034 0%, #232528 45%, #1A1B1D 100%) !important; color: #fff; overflow: hidden; position: relative; }
+html body #social.fw-r22::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); z-index: 0; }
+html body #social.fw-r22 .fw-in { position: relative; z-index: 1; }
+html body #social.fw-r22 .fw-orb { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; z-index: 0; transition: background 1.2s ease; animation: fwOrb 16s ease-in-out infinite; }
+html body #social.fw-r22 .fw-orb.o1 { left: 8%; top: -10%; } html body #social.fw-r22 .fw-orb.o2 { right: -6%; top: 20%; animation-delay: -5s; } html body #social.fw-r22 .fw-orb.o3 { left: 40%; bottom: -30%; animation-delay: -10s; opacity: .4; }
+@keyframes fwOrb { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(40px, -30px) scale(1.08); } 66% { transform: translate(-30px, 24px) scale(.94); } }
+html body #social.net-ig .fw-orb.o1 { background: #DD2A7B; } html body #social.net-ig .fw-orb.o2 { background: #F58529; } html body #social.net-ig .fw-orb.o3 { background: #8134AF; }
+html body #social.net-tt .fw-orb.o1 { background: #25F4EE; } html body #social.net-tt .fw-orb.o2 { background: #FE2C55; } html body #social.net-tt .fw-orb.o3 { background: #25F4EE; opacity: .3; }
+html body #social.net-fb .fw-orb.o1 { background: #1877F2; } html body #social.net-fb .fw-orb.o2 { background: #42A5F5; } html body #social.net-fb .fw-orb.o3 { background: #0A5BD3; }
+html body #social.fw-r22 .fw-wall b { color: rgba(255,255,255,.035) !important; }
+html body #social.fw-r22 .fw-wall b:nth-child(even) { color: transparent !important; -webkit-text-stroke: 1.2px rgba(255,255,255,.09) !important; }
+html body #social.fw-r22 .fw-glow { display: none !important; }
+html body #social.fw-r22 .fw-eb { color: #F7C032 !important; }
+html body #social.fw-r22 .fw-h { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body #social.fw-r22 .fw-p { color: rgba(255,255,255,.72) !important; }
+html body #social.fw-r22 .fw-net-b { background: rgba(255,255,255,.06) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; backdrop-filter: blur(10px); transition: transform .2s cubic-bezier(.2,1.2,.4,1), box-shadow .2s, background .2s !important; }
+html body #social.fw-r22 .fw-net-b small { color: rgba(255,255,255,.6) !important; }
+html body #social.fw-r22 .fw-net-b:hover { transform: translateY(-2px); background: rgba(255,255,255,.1) !important; }
+html body #social.fw-r22 .fw-net-b.on { background: rgba(255,255,255,.12) !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35), 0 12px 30px -12px var(--c, #F7C032) !important; }
+html body #social.fw-r22 .fw-qr { background: rgba(255,255,255,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px -24px rgba(0,0,0,.8) !important; backdrop-filter: blur(12px); }
+html body #social.fw-r22 .fw-try { background: rgba(255,255,255,.08) !important; color: rgba(255,255,255,.75) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; }
+html body #social.fw-r22 .fw-notes { display: none !important; }
+/* the phone: a deeper three-quarter turn, so the titanium side reads as a real edge */
+html body #social.fw-r22 .fx { --D: 30px; }
+html body #social.fw-r22 .fx-tilt { transform: rotateY(-30deg) rotateX(8deg) rotateZ(1.5deg); }
+html body #social.fw-r22.on .fx-tilt { animation: fxIn .9s cubic-bezier(.2,.9,.25,1) both, fwSway22 12s ease-in-out .9s infinite !important; }
+@keyframes fwSway22 { 0%, 100% { transform: rotateY(-30deg) rotateX(8deg) rotateZ(1.5deg); } 50% { transform: rotateY(-22deg) rotateX(5deg) rotateZ(.8deg) translateY(-10px); } }
+html[dir="rtl"] body #social.fw-r22 .fx-tilt, html[dir="rtl"] body #social.fw-r22.on .fx-tilt { transform: rotateY(30deg) rotateX(8deg) rotateZ(-1.5deg); animation: fxIn .9s both !important; }
+html body #social.fw-r22 .fx-floor { opacity: 1; filter: blur(6px); background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent) !important; }
+/* the banner inside the glass */
+html body #social .fx-ban { position: absolute; left: 8px; right: 8px; top: 46px; z-index: 8; display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 18px; background: rgba(245,246,248,.95); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); color: #1A1B1D; animation: fxBan 3.2s cubic-bezier(.2,.9,.25,1) both; pointer-events: none; }
+html body #social .fx-ban .ap { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+html body #social .fx-ban .ap img { width: 18px; height: 18px; }
+html body #social .fx-ban span { display: grid; min-width: 0; }
+html body #social .fx-ban small { font: 600 8.5px/1.2 Inter, sans-serif; letter-spacing: .06em; color: #6B7076; }
+html body #social .fx-ban b { font: 700 11.5px/1.25 Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #social .fx-ban em { font: 400 10px/1.25 Inter, sans-serif; font-style: normal; color: #4A4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes fxBan { 0% { opacity: 0; transform: translateY(-120%) scale(.96); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-120%) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { html body #social.fw-r22 .fw-orb, html body #social .fx-ban { animation: none; } }

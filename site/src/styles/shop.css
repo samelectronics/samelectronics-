@@ -2154,3 +2154,26 @@ html[dir='rtl'] .shd-mq { direction: ltr; }
   box-shadow: 0 0 16px 2px rgba(247,192,50,.75); pointer-events: none; z-index: 3; animation: ssRunDown .7s cubic-bezier(.3,.7,.2,1) both; }
 @keyframes ssRunDown { 0% { clip-path: inset(0 0 100% 0); opacity: 1; } 65% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ss.open .ss-drop::after { display: none; } }
+
+/* R22 #43 (owner: "three different screens thrown in, messy, not following any rules"): the family show ad lines its
+   parts up on one lit floor. The centre part is the star (200px), the two beside it are the same size as each other
+   (150px), all three stand on the same baseline, evenly spaced, nothing blurred; the name/grade/price plate sits under
+   the star, below the floor, never on top of a part. A new trio slides in together on each beat. */
+@media (min-width: 901px) {
+  .cad .cad-r { display: flex !important; align-items: flex-end; justify-content: center; gap: 26px; min-height: 300px !important; padding-bottom: 54px; }
+  .cad .cad-r::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: 50px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.22), rgba(247,192,50,.06) 60%, transparent); pointer-events: none; }
+  .cad .cad-p { position: relative !important; inset: auto !important; left: auto !important; right: auto !important; top: auto !important; opacity: 1 !important; filter: none !important; }
+  .cad .cad-p.p1 { order: 1; } .cad .cad-p.p0 { order: 2; } .cad .cad-p.p2 { order: 3; }
+  .cad .cad-p img { width: auto !important; height: 150px !important; max-width: 170px; object-fit: contain; opacity: 1 !important; filter: drop-shadow(0 22px 22px rgba(0,0,0,.55)) !important; }
+  .cad .cad-p.p0 img { height: 200px !important; max-width: 220px; }
+  .cad .cad-p .cad-pl { position: absolute !important; top: calc(100% + 14px); left: 50%; translate: -50% 0; transform: none !important; }
+  .cad .cad-p.p1 .cad-pl, .cad .cad-p.p2 .cad-pl { display: none !important; }
+}
+@media (min-width: 901px) {
+  .cad .cad-r { gap: 12px !important; overflow: hidden; padding-inline: 8px; }
+  .cad .cad-p { animation: cadRise22 .6s cubic-bezier(.2,.9,.3,1) both !important; }
+  .cad .cad-p.p1 { animation-delay: .08s !important; } .cad .cad-p.p2 { animation-delay: .16s !important; }
+  .cad .cad-p img { height: 140px !important; max-width: 130px !important; }
+  .cad .cad-p.p0 img { height: 190px !important; max-width: 180px !important; }
+}
+@keyframes cadRise22 { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }

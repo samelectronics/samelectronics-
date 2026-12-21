@@ -120,7 +120,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   // four real angles (owner, CC 49: "3-4 images ... back, front"): in its box, the part itself from the front, from behind and turned towards you
   const SOLO: Record<string, string> = { SCR: 'scr', BAT: 'bat', FLX: 'flx', BCV: 'bcv', FRM: 'frm', CAM: 'cam', SML: 'sml' };
   const soloK = '/assets/pose/solo-' + (SOLO[p.category] || 'sml');
-  const shots = p.imgBig ? [p.imgBig, soloK + '-960.webp', soloK + '-back-960.webp', soloK + '-tilt-960.webp'].concat(hasModelPhoto(p.model_id) ? ['/assets/models/' + p.model_id + '.webp'] : []) : [];
+  const shots = p.imgBig ? [p.imgBig, soloK + '-960.webp', soloK + '-back-960.webp', soloK + '-tilt-960.webp'].concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + p.model_id + '.webp'] : []) : [];
   // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
   const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 6) as Product[];
   // R17: real reviews only (no generated stars or counts); before the first review the product says so plainly

@@ -451,3 +451,9 @@ html body .bt-bay { background: radial-gradient(90% 70% at 50% 8%, #3B3E43, #2C2
 html body .bt-tile { background-color: #2C2E32 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 8px) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.07), 0 6px 12px -6px rgba(0,0,0,.45) !important; }
 html body .bt-screen { background: linear-gradient(160deg, #34373C, #26282B 55%, #202225) !important; }
 html body .bt-tiles .bt-tile, html body .bt-top { background: linear-gradient(125deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 34%, rgba(255,255,255,0) 35%), linear-gradient(180deg, #34373C, #2A2C30 55%, #26282B) !important; }
+
+/* R22 #27 (owner: "weird grids in the ad"): no grid lines anywhere. The display check now fills the screen with the
+   real colour-bar test a technician runs (white, yellow, cyan, green, magenta, red, blue, black) and the tiles are
+   plain matte graphite. */
+html body .bt-pix { background: linear-gradient(90deg, #F4F5F6 0 12.5%, #F2D33A 12.5% 25%, #38C9E0 25% 37.5%, #3BC46B 37.5% 50%, #D94BC8 50% 62.5%, #E5484D 62.5% 75%, #2F5FE0 75% 87.5%, #0B0C0D 87.5%) !important; }
+html body .bt-tile { background-image: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%) !important; }
