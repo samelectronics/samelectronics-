@@ -100,8 +100,9 @@
       x.restore();
     };
     const CIRC = [[[0, 11], [13, 11], [13, 21], [27, 21]], [[100, 27], [87, 27], [87, 41], [79, 41]], [[0, 112], [11, 112], [11, 124], [30, 124]], [[100, 122], [85, 122], [85, 108], [74, 108]], [[0, 62], [8, 62], [8, 74]], [[100, 80], [93, 80], [93, 92]]];
-    const field = (tone, t, seed, amt) => {
-      paint(tone); const tn = TONE[tone], A = amt === undefined ? 1 : amt, dark = tone === 'g', rgb = dark ? '247,192,50' : '38,40,43';
+    const field = (tone, t, seed, amt, crgb) => {
+      // R22 #20 (owner: "the yellow collides with the colours of the brand"): a brand page passes its own colour for the circuits
+      paint(tone); const tn = TONE[tone], A = amt === undefined ? 1 : amt, dark = tone === 'g', rgb = crgb || (dark ? '247,192,50' : '38,40,43');
       // soft studio light from above (graphite only)
       if (dark) { x.save(); x.globalCompositeOperation = 'lighter'; [[0.2, 0.0, -1], [0.8, 0.0, 1]].forEach(([bx, by, sd], i) => { const sw = Math.sin(t * 0.35 + i * 2) * 0.03 * W; beam(bx * W + sw, by * H, W / 2 + sd * 6 * u, H * 0.66, 7 * u, 40 * u, '255,224,150', 0.2); }); x.restore(); }
       // the board: faint traces with a continuous light running on every one, all at once, each on its own loop
@@ -211,7 +212,14 @@
         trace(P, k, col, false); x.fillStyle = col; x.globalAlpha = k; x.beginPath(); x.arc(ex, cy + dy * u * 0.3, 0.8 * u, 0, 6.283); x.fill(); x.globalAlpha = 1;
         if (k >= 1) { const L = polyLen(P), q = ((l - (k0 || 0) - 0.55 + j * 0.45) % 1.1) / 1.1; comet(P, eio(q) * L * 1.5, L * 0.45, rgb, 1); } }); };
     // a block of the other brand colour rises from the bottom; text under its edge switches colour (yellow on graphite, graphite on yellow)
-    const block = (l, edge, col, k0, bh) => { const k = eo5(K(l, k0 || 0, 0.5)), top = lerp(H, edge, k); if (k > 0) { x.fillStyle = col; x.fillRect(0, top, W, bh ? Math.min(bh, H - top) : H - top); } return top; };
+    // R22 #20 (owner: "a weird black or graphite line comes in… more professionally"): the block is no longer a flat slab; it is a
+    // lit band with a soft gradient, a thin bright edge on top and a soft shadow under it, so it reads as designed, not as a glitch
+    const block = (l, edge, col, k0, bh) => { const k = eo5(K(l, k0 || 0, 0.5)), top = lerp(H, edge, k); if (k > 0) { const hh = bh ? Math.min(bh, H - top) : H - top, dk = col === G;
+        x.save(); x.shadowColor = 'rgba(0,0,0,' + (dk ? 0.35 : 0.18) + ')'; x.shadowBlur = 4 * u; x.shadowOffsetY = -0.6 * u;
+        const g = x.createLinearGradient(0, top, 0, top + hh); if (dk) { g.addColorStop(0, '#34363A'); g.addColorStop(0.5, '#26282B'); g.addColorStop(1, '#1D1E21'); } else { g.addColorStop(0, '#FFD45C'); g.addColorStop(0.5, '#F7C032'); g.addColorStop(1, '#E9AE1C'); }
+        x.fillStyle = g; x.fillRect(0, top, W, hh); x.restore();
+        const sh = x.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, dk ? 'rgba(247,192,50,.85)' : 'rgba(255,255,255,.8)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sh; x.fillRect(0, top, W, 0.45 * u);
+        if (bh) { x.fillStyle = dk ? 'rgba(247,192,50,.35)' : 'rgba(255,255,255,.5)'; x.fillRect(0, top + hh - 0.35 * u, W, 0.35 * u); } } return top; };
     // ---------- scenes ----------
     const S = [];
     // 1 · LOGO (also the idle loop while a first visitor is choosing a language): an LED ring draws on, light runs in along the circuits
@@ -294,7 +302,7 @@
     // 3 · brands, one at a time. ONE premium reveal for all of them: a bloom of the brand's own colour, the logo rises out of a soft mask,
     // a band of light sweeps across it, and a hairline in the brand colour draws out from the middle.
     SHOW.forEach((name, i) => S.push({ id: 'b-' + name, d: 1.05, f: (l, t) => {
-      field('g', t, 41 + i, 1); const cx = W / 2, cy = H * 0.46, bc = BRC[name] || Y, im = tinted(name, '#FFFFFF'); if (!im) return;
+      const bc = BRC[name] || Y; field('g', t, 41 + i, 1, hx(bc)); const cx = W / 2, cy = H * 0.46, im = tinted(name, '#FFFFFF'); if (!im) return;
       wall(UP(name === 'oneplus' ? 'OnePlus' : name), l, cy, 24 * u, bc, 0.13, 2);
       const ar = im.width / im.height, w0 = Math.sqrt(400 * u * u * ar), w = Math.min(64 * u, w0, 30 * u * ar), h = w / ar, /* H.1.4s: every brand at the same optical size */ X = cx - w / 2, Yy = cy - h / 2, e = eo5(K(l, 0.06, 0.55));
       glow(cx, cy, 52 * u * eo5(K(l, 0, 0.8)), hx(bc), 0.34 * sm(0, 0.35, l) * (1 - sm(1.0, 1.3, l)));
@@ -367,10 +375,10 @@
         if (on) { // the real tag stamps onto the lit row
           const st = back(K(l - 1.1, cur * 0.48, 0.3)), tw = width(T(name), 4.2 * u, 800) + 13 * u, th = 9 * u;
           x.save(); x.translate(cx, cy); x.scale(0.6 + 0.4 * st, 0.6 + 0.4 * st); x.globalAlpha = cl(st * 1.4);
-          x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 2.6 * u; x.shadowOffsetY = 0.8 * u; x.fillStyle = '#FFFFFF'; rr(-tw / 2, -th / 2, tw, th, th / 2); x.fill(); x.shadowColor = 'transparent';
+          x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 3.4 * u; x.shadowOffsetY = 0.8 * u; x.fillStyle = '#1D1E21'; rr(-tw / 2, -th / 2, tw, th, th / 2); x.fill(); x.shadowColor = 'transparent'; /* R22 #20: a graphite tag (the white pill clashed with the lit yellow row) */
           x.strokeStyle = c; x.lineWidth = 0.5 * u; rr(-tw / 2, -th / 2, tw, th, th / 2); x.stroke();
           x.fillStyle = c; x.beginPath(); x.arc(-tw / 2 + 4.6 * u, 0, 1.3 * u, 0, 6.283); x.fill();
-          txt(T(name), 4.2 * u, c, -tw / 2 + 8 * u, 0.15 * u, { al: 'left', w: 800 }); x.restore(); }
+          txt(T(name), 4.2 * u, '#FFFFFF', -tw / 2 + 8 * u, 0.15 * u, { al: 'left', w: 800 }); x.restore(); }
       });
     } });
     // 7 · the same Shop screen for everyone and for an approved trade account
