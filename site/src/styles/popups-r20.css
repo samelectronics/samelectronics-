@@ -614,3 +614,28 @@ html body #social .fx-ban b { font: 700 11.5px/1.25 Inter, sans-serif; white-spa
 html body #social .fx-ban em { font: 400 10px/1.25 Inter, sans-serif; font-style: normal; color: #4A4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @keyframes fxBan { 0% { opacity: 0; transform: translateY(-120%) scale(.96); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-120%) scale(.96); } }
 @media (prefers-reduced-motion: reduce) { html body #social.fw-r22 .fw-orb, html body #social .fx-ban { animation: none; } }
+
+/* R22 #32 · Sam Charge. Cards in real card stock: no busy guilloche swirls; a fine brushed grain, one soft sheen that
+   travels on hover and a crisp edge. The left panel is clean graphite glass (no odd textured material), the card choice
+   is three proper pills with a little colour swatch, and the level track is a slim lit rail with clear stops. */
+html body #circuit .cx-guil { opacity: .12 !important; }
+html body #circuit .cx-metal { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 4px) !important; mix-blend-mode: overlay; opacity: 1 !important; }
+html body #circuit .cx-sheen { background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 46%, rgba(255,255,255,.06) 52%, transparent 62%) !important; background-size: 260% 100% !important; animation: mxSheen 6s ease-in-out infinite !important; }
+@keyframes mxSheen { 0%, 20% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
+html body #circuit .mx-panel { background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)) !important; background-image: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 30px 60px -30px rgba(0,0,0,.7) !important; border: 0 !important; backdrop-filter: blur(10px); }
+html body #circuit .mx-panel::before, html body #circuit .mx-panel::after { display: none !important; }
+html body #circuit .mx-ph { color: rgba(255,255,255,.62) !important; }
+html body #circuit .mx-ph i { background: #F7C032 !important; color: #26282B !important; }
+html body #circuit .mx-seg { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+html body #circuit .mx-seg button { height: 46px; border-radius: 12px !important; background: rgba(255,255,255,.05) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; color: rgba(255,255,255,.8) !important; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .2s cubic-bezier(.2,1.2,.4,1), box-shadow .2s, background .2s !important; }
+html body #circuit .mx-seg button:hover { transform: translateY(-2px); background: rgba(255,255,255,.09) !important; }
+html body #circuit .mx-seg button.on { background: rgba(247,192,50,.12) !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 18px -6px rgba(247,192,50,.6) !important; }
+html body #circuit .mx-seg button::after { display: none !important; }
+html body #circuit .mx-seg button i { width: 18px !important; height: 12px !important; border-radius: 3px !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 2px 4px rgba(0,0,0,.4) !important; }
+html body #circuit .mx-seg button:nth-child(1) i { background: linear-gradient(135deg, #F2F3F5, #A9ADB3) !important; }
+html body #circuit .mx-seg button:nth-child(2) i { background: linear-gradient(135deg, #4A4D52, #1A1B1D) !important; }
+html body #circuit .mx-seg button:nth-child(3) i { background: linear-gradient(135deg, #FFD86B, #F7C032) !important; }
+html body #circuit .mx-f input { background: rgba(0,0,0,.22) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; border: 0 !important; border-radius: 12px !important; color: #fff !important; transition: box-shadow .2s; }
+html body #circuit .mx-f input:focus { box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 16px -6px rgba(247,192,50,.6) !important; outline: none; }
+html body #circuit .mx-track { height: 4px !important; border-radius: 4px !important; background: rgba(255,255,255,.1) !important; }
+html body #circuit .mx-fill { background: linear-gradient(90deg, #F7C032, #FFE08A) !important; box-shadow: 0 0 12px rgba(247,192,50,.7) !important; border-radius: 4px !important; }

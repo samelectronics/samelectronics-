@@ -24,10 +24,10 @@ const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
 const S = 1.0; const cam = new THREE.OrthographicCamera(-S * W / H, S * W / H, S, -S, 0.1, 50);
 cam.position.set(5.2, 4.4, 6.4); cam.lookAt(0.12, 0.55, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-const key = new THREE.DirectionalLight(0xfff1dc, 2.4); key.position.set(-3, 8, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -0.0005;
+const key = new THREE.DirectionalLight(0xfff1dc, 2.4); key.position.set(-3, 8, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -0.0005;
 Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20 }); scene.add(key);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.45));
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.35 })); floor.rotation.x = -PI / 2; floor.receiveShadow = true;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.5 })); floor.rotation.x = -PI / 2; floor.receiveShadow = true;
 const cv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 let sd = 11; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
 // ---------- wood ----------
@@ -56,11 +56,25 @@ const carton = () => { const mats = [new THREE.MeshStandardMaterial({ map: kraft
 // stack grid: 3 columns (x) × 2 rows (z) × 3 layers (y)
 const cellPos = (c, r, l) => new THREE.Vector3(-PW / 2 + 0.31 + c * 0.59, PH + CH / 2 + l * (CH + 0.004), -0.21 + r * 0.42);
 const film = () => { const g = new THREE.BoxGeometry(PW + 0.03, 3 * (CH + 0.004) + 0.02, PD + 0.03, 1, 6, 1); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 + 0.012 * Math.cos(y * 9))); p.setZ(i, p.getZ(i) * (1 + 0.02 * Math.cos(y * 9))); } g.computeVertexNormals();
-  const t = cv(256, 512, (x, w, h) => { x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(255,255,255,${0.05 + rnd() * 0.12})`; const y = rnd() * h; x.fillRect(0, y, w, 1 + rnd() * 5); } x.strokeStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 14; i++) { x.beginPath(); x.moveTo(0, i * 38); x.bezierCurveTo(w * 0.3, i * 38 + 10, w * 0.7, i * 38 - 10, w, i * 38 + 4); x.stroke(); } });
-  const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ map: t, color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, depthWrite: false, side: THREE.DoubleSide }));
+  // R22 #29 (owner: "the wrap looks fake"): real stretch film is wound in a spiral, so it shows diagonal bands where the
+  // layers overlap (thicker and whiter there), fine stretch striations along the pull, a faint blue-grey tint, and it is
+  // milkier on the corners where it folds. Glossy, thin, see-through.
+  const t = cv(1024, 1536, (x, w, h) => {
+    x.fillStyle = 'rgba(232,240,246,.10)'; x.fillRect(0, 0, w, h);
+    const band = h / 7;
+    for (let i = -2; i < 10; i++) { const y0 = i * band; const g = x.createLinearGradient(0, y0, 0, y0 + band * 0.55); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.15, 'rgba(240,246,250,.22)'); g.addColorStop(0.5, 'rgba(255,255,255,.30)'); g.addColorStop(0.85, 'rgba(240,246,250,.18)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.save(); x.translate(0, y0); x.transform(1, 0.12, 0, 1, 0, 0); x.fillStyle = g; x.fillRect(-20, 0, w + 40, band * 0.55); x.restore(); }
+    for (let i = 0; i < 260; i++) { const y = rnd() * h, len = w * (0.3 + rnd() * 0.7), x0 = rnd() * (w - len); x.strokeStyle = `rgba(255,255,255,${0.04 + rnd() * 0.1})`; x.lineWidth = 0.5 + rnd() * 1.2; x.beginPath(); x.moveTo(x0, y); x.lineTo(x0 + len, y + (rnd() - 0.5) * 6 + len * 0.12); x.stroke(); }
+    const e = x.createLinearGradient(0, 0, w, 0); e.addColorStop(0, 'rgba(255,255,255,.30)'); e.addColorStop(0.06, 'rgba(255,255,255,0)'); e.addColorStop(0.94, 'rgba(255,255,255,0)'); e.addColorStop(1, 'rgba(255,255,255,.30)'); x.fillStyle = e; x.fillRect(0, 0, w, h);
+    const tb = x.createLinearGradient(0, 0, 0, h); tb.addColorStop(0, 'rgba(255,255,255,.35)'); tb.addColorStop(0.05, 'rgba(255,255,255,0)'); tb.addColorStop(0.95, 'rgba(255,255,255,0)'); tb.addColorStop(1, 'rgba(255,255,255,.45)'); x.fillStyle = tb; x.fillRect(0, 0, w, h);
+  });
+  const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ map: t, color: 0xeef4f8, transparent: true, opacity: 0.62, roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, depthWrite: false, side: THREE.DoubleSide }));
   m.position.set(0, PH + (3 * (CH + 0.004)) / 2 + 0.005, 0); return m; };
 // ---------- layers ----------
 scene.add(floor);
+// R22 #29: contact shadow (ambient occlusion) where the pallet sits, so it never looks pasted onto the floor
+if (LAYER === 'pallet' || LAYER === 'full') { const ao = cv(512, 512, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(0.55, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+  const aoM = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.55, PD + 0.5), new THREE.MeshBasicMaterial({ map: ao, transparent: true, depthWrite: false })); aoM.rotation.x = -PI / 2; aoM.position.y = 0.001; scene.add(aoM); }
 if (LAYER === 'pallet') scene.add(pallet);
 if (LAYER === 'carton') { const c = carton(); c.position.copy(cellPos(0, 0, 0)); scene.add(c); }
 if (LAYER === 'full') { scene.add(pallet); for (let l = 0; l < 3; l++) for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) { const m = carton(); m.position.copy(cellPos(c, r, l)); scene.add(m); } scene.add(film()); }
