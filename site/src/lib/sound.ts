@@ -139,6 +139,10 @@ export function playStep(i: number, total: number) {
   SHAPES.click = [[988, 0, 0.15, 0.72]];
 }
 
+/** R22 #11 (owner: "a rising sound with the 1→100% bar"): one note per step of a progress bar, climbing the scale; the
+ *  last step is the "ta TA!". The press de-duplication is skipped here, the steps are meant to follow each other. */
+export function playRise(i: number, total: number) { last = 0; lastToneAt = 0; lastTone = ''; lastUi = 0; playStep(i, total); }
+
 /** owner (R12): "a satisfying typing sound, not annoying, our own": a soft mechanical key, a tiny felt-damped click with a
  *  low wooden body, the pitch moves a hair on every key so it never sounds like a machine gun; space and enter are deeper.
  *  Plays only when Sounds and "Typing sound" are on (Settings). It cannot silence the phone's own keyboard clicks: those

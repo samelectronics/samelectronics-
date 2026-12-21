@@ -4387,5 +4387,11 @@ const DICT: Record<string, string> = {
   "On every repair": "A kan kowane gyara",
   "Tested before pickup": "An gwada kafin karɓa",
   "Every function checked": "An duba kowane aiki",
+  "Send it to a friend, a colleague or your shop.": "Aika wa aboki, abokin aiki ko shagonka.",
+  "The part": "Kayan",
+  "Opens this part": "Yana buɗe wannan kayan",
+  "Copy for WeChat": "Kwafi don WeChat",
+  "Share with another app": "Raba ta wata manhaja",
+  "More apps": "Ƙarin manhajoji",
 };
 export default DICT;

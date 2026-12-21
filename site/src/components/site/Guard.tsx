@@ -41,7 +41,8 @@ export default function Guard() {
     //    again whenever the visitor comes back to the tab, the network changes or the connection returns, and every 10s, so switching a VPN
     //    on mid-visit is caught too. Any real gap of an hour or more between the connection's time zone and the device's
     //    clock counts. One notice per detected location; "I am travelling" silences it for the visit. Never in the Control Room.
-    let vpnTimer = 0, busy = false;
+    let vpnTimer = 0, busy = false, tzcc: Record<string, string> | null = null;
+    import('@/lib/tzcc').then((m) => { tzcc = m.TZ_CC; }).catch(() => {});
     const offAt = (tz: string) => { try { const v = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find((x) => x.type === 'timeZoneName')?.value || ''; if (v === 'GMT') return 0; const m = v.match(/GMT([+-]\d+)(?::(\d+))?/); return m ? +m[1] + (m[2] ? Math.sign(+m[1]) * +m[2] / 60 : 0) : null; } catch { return null; } };
     const check = () => {
       if (busy || location.pathname.startsWith('/staff') || document.visibilityState === 'hidden') return;
@@ -57,6 +58,17 @@ export default function Guard() {
           const key = 'cc:' + g.cc; let last0 = ''; try { last0 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ }
           if (last0 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'connection moved ' + first.cc + ' → ' + g.cc + ' mid-visit'); }
           return;
+        }
+        // R22 (owner: "VPN not detected"): a VPN that is already on when the page opens, through a country with the same
+        // clock, slipped through. The device's own time zone belongs to one country (zone.tab); a connection from another
+        // country is the VPN's tell (phones and laptops set their zone automatically when you really travel)
+        if (here && g.cc) {
+          const devCC = tzcc && tzcc[here];
+          if (devCC && devCC !== g.cc.toUpperCase()) {
+            const key = 'cc0:' + g.cc; let l0 = ''; try { l0 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ }
+            if (l0 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'connection from ' + g.cc + ' · device clock ' + here + ' (' + devCC + ')'); }
+            return;
+          }
         }
         if (!here || here === g.tz) return;
         const ipOff = offAt(g.tz), dev = -new Date().getTimezoneOffset() / 60; if (ipOff == null) return;

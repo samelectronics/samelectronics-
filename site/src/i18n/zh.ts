@@ -4389,5 +4389,11 @@ const DICT: Record<string, string> = {
   "On every repair": "每次维修都有",
   "Tested before pickup": "取机前测试",
   "Every function checked": "每项功能均已检查",
+  "Send it to a friend, a colleague or your shop.": "发送给朋友、同事或您的店铺。",
+  "The part": "配件",
+  "Opens this part": "打开此配件",
+  "Copy for WeChat": "复制到微信",
+  "Share with another app": "用其他应用分享",
+  "More apps": "更多应用",
 };
 export default DICT;

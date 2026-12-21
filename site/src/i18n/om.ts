@@ -4387,5 +4387,11 @@ const DICT: Record<string, string> = {
   "On every repair": "Suphaa hunda irratti",
   "Tested before pickup": "Osoo hin fudhatamin dura qoramee",
   "Every function checked": "Hojiin hundi qoratameera",
+  "Send it to a friend, a colleague or your shop.": "Hiriyaa, hiriyaa hojii ykn suuqii keetti ergi.",
+  "The part": "Meeshaa",
+  "Opens this part": "Meeshaa kana bana",
+  "Copy for WeChat": "WeChatiif garagalchi",
+  "Share with another app": "Appii biraatiin qooddadhu",
+  "More apps": "Appii dabalataa",
 };
 export default DICT;

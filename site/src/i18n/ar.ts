@@ -5286,4 +5286,10 @@ export const R8: Record<string, string> = {
   "On every repair": "على كل تصليح",
   "Tested before pickup": "يُختبر قبل الاستلام",
   "Every function checked": "كل وظيفة مفحوصة",
+  "Send it to a friend, a colleague or your shop.": "أرسلها لصديق أو زميل أو لمحلك.",
+  "The part": "القطعة",
+  "Opens this part": "تفتح هذه القطعة",
+  "Copy for WeChat": "نسخ لـ WeChat",
+  "Share with another app": "شارك عبر تطبيق آخر",
+  "More apps": "تطبيقات أخرى",
 };

@@ -4387,5 +4387,11 @@ const DICT: Record<string, string> = {
   "On every repair": "En cada reparació",
   "Tested before pickup": "Provat abans de recollir-lo",
   "Every function checked": "Cada funció comprovada",
+  "Send it to a friend, a colleague or your shop.": "Envia-ho a un amic, a un company o a la teva botiga.",
+  "The part": "La peça",
+  "Opens this part": "Obre aquesta peça",
+  "Copy for WeChat": "Copia per a WeChat",
+  "Share with another app": "Comparteix amb una altra app",
+  "More apps": "Més apps",
 };
 export default DICT;

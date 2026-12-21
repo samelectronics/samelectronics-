@@ -4365,5 +4365,11 @@ const DICT: Record<string, string> = {
   "On every repair": "Sa bawat pagkumpuni",
   "Tested before pickup": "Sinubok bago kunin",
   "Every function checked": "Bawat function sinuri",
+  "Send it to a friend, a colleague or your shop.": "Ipadala sa kaibigan, katrabaho o sa iyong tindahan.",
+  "The part": "Ang piyesa",
+  "Opens this part": "Bubuksan ang piyesang ito",
+  "Copy for WeChat": "Kopyahin para sa WeChat",
+  "Share with another app": "Ibahagi sa ibang app",
+  "More apps": "Iba pang app",
 };
 export default DICT;

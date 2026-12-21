@@ -4386,5 +4386,11 @@ const DICT: Record<string, string> = {
   "On every repair": "Na nrụzi ọ bụla",
   "Tested before pickup": "A nwalere ya tupu i bịa were ya",
   "Every function checked": "Enyochara ọrụ ọ bụla",
+  "Send it to a friend, a colleague or your shop.": "Ziga ya enyi, onye ọrụ ibe ma ọ bụ ụlọ ahịa gị.",
+  "The part": "Akụkụ ahụ",
+  "Opens this part": "Na-emepe akụkụ a",
+  "Copy for WeChat": "Detuo maka WeChat",
+  "Share with another app": "Kesaa site na ngwa ọzọ",
+  "More apps": "Ngwa ndị ọzọ",
 };
 export default DICT;

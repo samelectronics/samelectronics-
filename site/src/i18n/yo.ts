@@ -4387,5 +4387,11 @@ const DICT: Record<string, string> = {
   "On every repair": "Lórí gbogbo àtúnṣe",
   "Tested before pickup": "A dán an wò kí o tó gbà á",
   "Every function checked": "A ṣàyẹ̀wò gbogbo iṣẹ́",
+  "Send it to a friend, a colleague or your shop.": "Fi ránṣẹ́ sí ọ̀rẹ́, alábàáṣiṣẹ́ tàbí ṣọ́ọ̀bù rẹ.",
+  "The part": "Ẹ̀yà náà",
+  "Opens this part": "Ó ṣí ẹ̀yà yìí",
+  "Copy for WeChat": "Dà á kọ fún WeChat",
+  "Share with another app": "Pín pẹ̀lú ohun èlò mìíràn",
+  "More apps": "Àwọn ohun èlò mìíràn",
 };
 export default DICT;

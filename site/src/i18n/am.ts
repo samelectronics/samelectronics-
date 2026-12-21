@@ -4389,5 +4389,11 @@ const DICT: Record<string, string> = {
   "On every repair": "በእያንዳንዱ ጥገና",
   "Tested before pickup": "ከመውሰድዎ በፊት ይፈተሻል",
   "Every function checked": "እያንዳንዱ ተግባር ተፈትሿል",
+  "Send it to a friend, a colleague or your shop.": "ለጓደኛ፣ ለባልደረባ ወይም ለሱቅዎ ይላኩ።",
+  "The part": "መለዋወጫው",
+  "Opens this part": "ይህን መለዋወጫ ይከፍታል",
+  "Copy for WeChat": "ለWeChat ይቅዱ",
+  "Share with another app": "በሌላ መተግበሪያ ያጋሩ",
+  "More apps": "ተጨማሪ መተግበሪያዎች",
 };
 export default DICT;

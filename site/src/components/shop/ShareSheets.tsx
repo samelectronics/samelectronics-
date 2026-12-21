@@ -31,35 +31,59 @@ function Sheet({ title, sub, onClose, children }: { title: string; sub?: string;
 const Ic = ({ d }: { d: string }) => <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 
 export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onClose: () => void }) {
-  // owner (R10): a friendly message between customers (the formal system block is only for messages to our team)
+  // owner R22 #40: "Share must be professional, like the WhatsApp pop-up": the same contact-sheet shell: channel tabs on top,
+  // the part as the heading, your own note, a QR of the link, the friendly message preview, then Copy + the big send button
   const sys = T('Hey! Look what I was browsing at the Sam Electronics shop 👀') + '\n\n*' + ptitle(p) + '*\n' + T('Brand') + ': ' + p.brandName + ' · ' + T('Model') + ': ' + p.modelName + ' · ' + T('Type') + ': ' + p.catName + ' · ' + p.gradeName + '\n' + aed(p.price, false) + '\n' + link;
-  const [own, setOwn] = useState(''), [copied, setCopied] = useState(false);
+  const [own, setOwn] = useState(''), [ch, setCh] = useState<ShCh>('wa'), [cp, setCp] = useState<'' | 'msg' | 'link'>('');
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
   const text = (own.trim() ? own.trim() + '\n\n' : '') + sys;
-  const copy = async (s: string, msg: string) => { try { await navigator.clipboard.writeText(s); } catch { /* */ } toast(msg); };
-  return (
-    <Sheet title={T('Share this part')} onClose={onClose}>
-      <div className="shs-card"><img src={p.img} alt="" /><span><GradeTag g={p.grade} name={p.gradeName} /><b>{ptitle(p)}</b><small>{aed(p.price, false)}</small></span></div>
-      <label className="shs-l">{T('The message')}</label>
-      <div className="shs-msg">
-        {own.trim() ? <p className="own">{own.trim()}</p> : null}
-        <p className="sys" style={{ whiteSpace: 'pre-line' }}>{sys.replace(/\*/g, '')}</p>
+  const copy = async (s: string, what: 'msg' | 'link') => { try { await navigator.clipboard.writeText(s); } catch { /* */ } setCp(what); window.setTimeout(() => setCp(''), 1600); };
+  const go = async () => {
+    if (ch === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    else if (ch === 'wc') { try { await navigator.clipboard.writeText(text.replace(/\*/g, '')); } catch { /* */ } toast(T('Copied for WeChat')); }
+    else if (ch === 'mail') window.location.href = 'mailto:?subject=' + encodeURIComponent(p.title) + '&body=' + encodeURIComponent(text.replace(/\*/g, ''));
+    else { try { const nv: Navigator = navigator; if (typeof nv.share === 'function') await nv.share({ title: p.title, text: own.trim() || p.title, url: link }); else { await nv.clipboard.writeText(link); toast(T('Link copied')); } } catch { /* cancelled */ } }
+    onClose();
+  };
+  const lines = text.replace(/\*/g, '').split('\n').filter((x, i, a) => x || (i > 0 && a[i - 1]));
+  return createPortal(
+    <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className={'cx2 lit shr ' + ch} role="dialog" aria-modal="true" aria-label={T('Share this part')}>
+        <div className="cx2-top">
+          <span className="ct-switch" role="tablist">{SH_CH.map(([m, l]) => <button key={m} type="button" role="tab" aria-selected={m === ch} className={'ct-swb ' + m + (m === ch ? ' on' : '')} onClick={() => setCh(m)}>{m === 'more' ? <span className="shr-more-ic" aria-hidden="true"><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /></span> : <BrandLogo k={m} />}{T(l)}</button>)}</span>
+          <button type="button" className="cx2-x no-fx" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div className="cx2-main">
+          <div className="cx2-heading">
+            <span className="cx2-mark shr-mark" aria-hidden="true"><img src={p.img} alt="" /></span>
+            <span className="cx2-ht"><h2 className="cx2-h">{T('Share this part')}</h2><small className="rp-sub">{T('Send it to a friend, a colleague or your shop.')}</small></span>
+          </div>
+          <div className="cx2-destination">
+            <div className="cx2-val shr-part"><small>{T('The part')}</small><span className="shr-g"><GradeTag g={p.grade} name={p.gradeName} /></span><b>{ptitle(p)}</b><span className="rp-price" dir="ltr">{aed(p.price, false)}</span></div>
+          </div>
+          <label className="cx2-note shr-own"><small>{T('Add your own message (optional)')}</small><textarea rows={3} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} /></label>
+          <div className="cx2-qr shr-qr">
+            <span className="cx2-qrw"><QrCode text={link} logo={<BrandLogo k="web" />} /></span>
+            <span className="cx2-qrt"><b>{T('Scan with your phone')}</b><small>{T('Opens this part')}</small>
+              <button type="button" className={'shr-cl' + (cp === 'link' ? ' ok' : '')} onClick={() => copy(link, 'link')}>{cp === 'link' ? '✓ ' + T('Copied') : T('Copy link')}</button></span>
+          </div>
+          <div className="cx2-sys shr-sys">
+            <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>{T('The message')}</small>
+            <div className="cx2-pv">{lines.map((ln, i) => <span key={i} className="ct-pl">{i === 0 && own.trim() ? <b>{ln}</b> : ln}</span>)}</div>
+          </div>
+        </div>
+        <div className="cx2-acts">
+          <button type="button" className="cx2-b" onClick={() => copy(text.replace(/\*/g, ''), 'msg')}>{cp === 'msg' ? T('Copied') + ' ✓' : T('Copy message')}</button>
+          <button type="button" className={'cx2-b go ' + (ch === 'more' ? 'web' : ch)} onClick={go}>{ch === 'more' ? <Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /> : <BrandLogo k={ch} />}{T(ch === 'wa' ? 'Send on WhatsApp' : ch === 'wc' ? 'Copy for WeChat' : ch === 'mail' ? 'Send by e-mail' : 'Share with another app')}</button>
+        </div>
       </div>
-      <label className="shs-l" htmlFor="shs-own">{T('Add your own message (optional)')}</label>
-      <textarea id="shs-own" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} />
-      <label className="shs-l">{T('Link')}</label>
-      <div className="shs-link"><input readOnly dir="ltr" value={link} onFocus={(e) => e.currentTarget.select()} /><button type="button" className={copied ? 'ok' : ''} onClick={async () => { await copy(link, T('Link copied')); setCopied(true); window.setTimeout(() => setCopied(false), 1600); }}>{copied ? '✓ ' + T('Copied') : T('Copy')}</button></div>
-      <div className="shs-acts quad">
-        <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
-        <button type="button" className="shs-b wc" onClick={async () => { await copy(text, T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
-        <MailChoices subject={p.title} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
-        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" />{T('Website chat')}</button>
-      </div>
-      <div className="shs-more">
-        {typeof navigator !== 'undefined' && 'share' in navigator ? <button type="button" onClick={async () => { try { await navigator.share({ title: p.title, text: own.trim() || p.title, url: link }); } catch { /* cancelled */ } onClose(); }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" />{T('More…')}</button> : null}
-      </div>
-    </Sheet>
+    </div>,
+    document.body,
   );
 }
+type ShCh = 'wa' | 'wc' | 'mail' | 'more';
+const SH_CH: [ShCh, string][] = [['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail'], ['more', 'More apps']];
+import QrCode from '@/components/site/QrCode';
 
 // owner (CC p.58): a list can be given its own icon, so the long-term lists are easy to tell apart
 export const LIST_ICONS: Record<string, string> = {
@@ -225,7 +249,7 @@ export function RequestPartHost() {
       <div className="shs-acts rp-chan">
         {([['web', 'Website chat'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail']] as [string, string][]).map(([m, l]) => (
           <button key={m} type="button" className={'shs-b ' + (m === 'web' ? 'wb' : m === 'wa' || m === 'wc' ? m : 'ml') + (m === 'web' ? ' lead' : '')} onClick={() => go(m)}>
-            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <img className="web-ic" src="/assets/webchat-icon-128.webp" alt="" aria-hidden="true" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
+            {m === 'wa' || m === 'wc' ? <i className={'ct-ic ' + m} /> : m === 'web' ? <img className="web-ic" src="/assets/webchat-icon-128.webp?v=22" alt="" aria-hidden="true" /> : <Ic d="M3 6h18v12H3zM3 7l9 6 9-6" />}{m === 'web' ? T('Website chat') : m === 'mail' ? T('E-mail') : l}
           </button>
         ))}
       </div>

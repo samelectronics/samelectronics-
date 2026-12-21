@@ -4705,5 +4705,11 @@ const DICT: Record<string, string> = {
   "On every repair": "ہر مرمت پر",
   "Tested before pickup": "وصولی سے پہلے ٹیسٹ",
   "Every function checked": "ہر فنکشن چیک",
+  "Send it to a friend, a colleague or your shop.": "اسے کسی دوست، ساتھی یا اپنی دکان کو بھیجیں۔",
+  "The part": "پرزہ",
+  "Opens this part": "یہ پرزہ کھولتا ہے",
+  "Copy for WeChat": "WeChat کے لیے کاپی کریں",
+  "Share with another app": "کسی اور ایپ سے شیئر کریں",
+  "More apps": "مزید ایپس",
 };
 export default DICT;

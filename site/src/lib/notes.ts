@@ -43,6 +43,7 @@ export function tabDot(unread: number) {
 }
 export const markRead = (id?: string) => write(read().map((x) => (!id || x.id === id ? { ...x, read: true } : x)));
 export const clearNotes = () => write([]);
+export const dropNote = (id: string) => write(read().filter((n) => n.id !== id));
 export function seedNotes() {
   // the first visit gets one friendly note so the bell is not empty
   notify({ id: 'welcome', kind: 'info', t: 'Welcome to Sam Electronics', d: 'Star parts or set a stock alert, and updates will land here.', href: '/account#notifications' });
