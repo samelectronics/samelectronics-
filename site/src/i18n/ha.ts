@@ -4398,5 +4398,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "Babu abin kwatantawa tukuna",
   "Tap the compare icon on two parts and I will line them up side by side.": "Danna alamar kwatanta a kan sassa biyu, zan jera su gefe da gefe.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Matattara na buɗe Keɓance komai: farashi, inganci, mai ƙera, launi, garanti da yadda jerin yake, duka a faifai ɗaya.",
+  "All filters": "Duk matattara",
+  "Colour, warranty, quality and more": "Launi, garanti, inganci da ƙari",
 };
 export default DICT;

@@ -546,3 +546,27 @@ html body .cmp-hint b { display: block !important; font: 700 14px/1.2 'Space Gro
 html body .cmp-hint small { display: block !important; font: 500 12.5px/1.4 Inter, sans-serif !important; color: rgba(255,255,255,.8) !important; }
 @keyframes cmpHintIn { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes cmpHintOut { to { opacity: 0; transform: translateY(-4px); } }
+
+/* R22 #49: Shop "Good to know". Brushed graphite metal (fine horizontal grain + one soft top light), no white light
+   blob (that was the odd glow), the six questions as dark glass plates in two columns, the open one lit on its edge. */
+body:has(.shop-grid) #faq.fq-sec { background:
+    radial-gradient(70% 420px at 50% 0, rgba(255,255,255,.07), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #2E3033 0%, #26282B 45%, #1F2124 100%) !important; }
+body:has(.shop-grid) #faq .se-tex .lt, body:has(.shop-grid) #faq .se-tex .sh { display: none !important; }
+body:has(.shop-grid) #faq .fq-wrap { max-width: 980px !important; }
+body:has(.shop-grid) #faq .fq-list { display: grid !important; grid-template-columns: 1fr; gap: 12px !important; }
+body:has(.shop-grid) #faq .fq-q { background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.025)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 18px 34px -24px rgba(0,0,0,.8) !important; border: 0 !important; border-radius: 16px !important; backdrop-filter: blur(6px); transition: box-shadow .25s, transform .25s cubic-bezier(.2,1.2,.4,1), background .25s !important; }
+body:has(.shop-grid) #faq .fq-q:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(247,192,50,.45), 0 22px 36px -22px rgba(0,0,0,.85) !important; }
+body:has(.shop-grid) #faq .fq-q.open { background: linear-gradient(160deg, rgba(247,192,50,.10), rgba(255,255,255,.03)) !important; box-shadow: inset 3px 0 0 #F7C032, inset 0 0 0 1px rgba(247,192,50,.55), 0 0 26px -8px rgba(247,192,50,.35) !important; }
+body:has(.shop-grid) #faq .fq-q > button { color: #fff !important; }
+body:has(.shop-grid) #faq .fq-q b { color: #fff !important; }
+body:has(.shop-grid) #faq .fq-q i { color: #F7C032; }
+body:has(.shop-grid) #faq .fq-a > p { color: rgba(255,255,255,.74) !important; }
+body:has(.shop-grid) #faq .fq-tip, body:has(.shop-grid) #faq .fq-tip span { color: rgba(255,255,255,.72) !important; }
+@media (max-width: 900px) { body:has(.shop-grid) #faq .fq-list { grid-template-columns: 1fr; } }
+
+/* R22 (owner, screenshot terms): "Read the full terms" is not a button. It is bold text inside the line, like "Why am I
+   seeing this?", and turns yellow (with a yellow underline) on hover, focus and press. Same for every notice link. */
+html body .sn2 .sn2-ln:not(.y) { transition: color .18s, text-decoration-color .18s; text-decoration: underline 2px transparent !important; text-underline-offset: 3px; cursor: pointer; }
+html body .sn2 .sn2-ln:not(.y):hover, html body .sn2 .sn2-ln:not(.y):focus-visible, html body .sn2 .sn2-ln:not(.y):active { color: #D99A00 !important; text-decoration: underline 2px #F7C032 !important; outline: none; }

@@ -4397,5 +4397,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "Ancora niente da confrontare",
   "Tap the compare icon on two parts and I will line them up side by side.": "Tocca l'icona confronta su due ricambi e li metterò fianco a fianco.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Filtri apre Personalizza tutto: prezzo, qualità, produttore, colore, garanzia e aspetto dell'elenco, in un unico pannello.",
+  "All filters": "Tutti i filtri",
+  "Colour, warranty, quality and more": "Colore, garanzia, qualità e altro",
 };
 export default DICT;

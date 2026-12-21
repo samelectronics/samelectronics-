@@ -4400,5 +4400,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "ገና የሚነጻጸር የለም",
   "Tap the compare icon on two parts and I will line them up side by side.": "በሁለት ክፍሎች ላይ የማነጻጸሪያ ምልክቱን ይንኩ፣ ጎን ለጎን አስቀምጣቸዋለሁ።",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "ማጣሪያዎች «ሁሉንም አስተካክል»ን ይከፍታሉ፦ ዋጋ፣ ጥራት፣ አምራች፣ ቀለም፣ ዋስትና እና የዝርዝሩ አቀራረብ በአንድ ፓነል።",
+  "All filters": "ሁሉም ማጣሪያዎች",
+  "Colour, warranty, quality and more": "ቀለም፣ ዋስትና፣ ጥራት እና ሌሎችም",
 };
 export default DICT;

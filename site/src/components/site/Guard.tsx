@@ -5,6 +5,7 @@
 //  2. Screenshots: browsers can only see the screenshot keys on computers (Print Screen, ⌘⇧3/4/5, Win+Shift+S), not
 //     the phone buttons. When we see one, a copyright notice appears and the team gets a note in the inbox (at most
 //     one a minute). Works on the website and in the Control Room.
+import { flushSync } from 'react-dom';
 import React, { useEffect, useState } from 'react';
 import { isEmbed } from '@/lib/embed';
 import { prefs } from '@/lib/prefs';
@@ -118,10 +119,11 @@ export default function Guard() {
       const now = performance.now(); if (now - lastSeen < 1500) { flashWm(true); return; } lastSeen = now; // one warning per screenshot
       flashWm(true); const agreed = okNow(); if (snd) snd.play(agreed ? 'activate' : 'warn', true); else import('@/lib/sound').then((m) => m.play(agreed ? 'activate' : 'warn', true)).catch(() => {});
       if (agreed) { logWarning('screenshot', 'screenshot taken under the screenshot terms'); return; }
-      setShot(true);
+      // R22 (owner: "the screenshot pop-up isn't fast enough sometimes"): painted in the same frame, not on React's next tick
+      flushSync(() => setShot(true));
       logWarning('screenshot', 'keys pressed on ' + (navigator.platform || 'computer'));
     };
-    const down = (e: KeyboardEvent) => { if (e.key === 'Escape') { setShot(false); setVpn(false); return; } const k = e.key.toLowerCase(); if ((e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes(k)) || (e.ctrlKey && e.shiftKey && k === 's' && navigator.platform.startsWith('Win'))) seen(); };
+    const down = (e: KeyboardEvent) => { if (e.key === 'Escape') { setShot(false); setVpn(false); return; } const k = e.key.toLowerCase(); if (e.key === 'PrintScreen' || e.code === 'PrintScreen') { seen(); return; } if ((e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes(k)) || (e.ctrlKey && e.shiftKey && k === 's' && navigator.platform.startsWith('Win'))) seen(); };
     const up = (e: KeyboardEvent) => { if (e.key === 'PrintScreen' || e.code === 'PrintScreen') seen(); };
     window.addEventListener('keydown', down, true); window.addEventListener('keyup', up, true);
     return () => { window.removeEventListener('keydown', pre, true); ['pointermove', 'focus', 'keyup'].forEach((ev) => window.removeEventListener(ev, clearHold)); window.removeEventListener('keydown', arm, true); window.removeEventListener('blur', lost); window.clearTimeout(ft); window.clearTimeout(ht); window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up, true); window.clearInterval(vpnTimer); document.removeEventListener('visibilitychange', vis); window.removeEventListener('online', check); window.removeEventListener('focus', check); nc?.removeEventListener?.('change', check); };
@@ -138,7 +140,7 @@ export default function Guard() {
             <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={92} pose="think" /></span><i className="sn2-sb t-warn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.4" /></svg></i>
             <b className="sn2-h">{tr('Screenshot terms')}</b>
             {/* owner (19 Nov): a short overview; the full terms are one small yellow link away */}
-            <p className="sn2-p st-sum">{tr('Screenshots are for your own use, and every one carries our watermark. Sharing or publishing them needs our permission.')} <a className="sn2-ln y" href="/notices#copyright" target="_blank" rel="noopener">{tr('Read the full terms')}</a></p>
+            <p className="sn2-p st-sum">{tr('Screenshots are for your own use, and every one carries our watermark. Sharing or publishing them needs our permission.')} <a className="sn2-ln" href="/notices#copyright" target="_blank" rel="noopener">{tr('Read the full terms')}</a></p>
             <label className="st-agree"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span>{tr('I agree to the screenshot terms')}</span></label>
             <span className="sn2-acts"><button type="button" className="sn2-b y" disabled={!agree} onClick={allow}>{tr('Allow screenshots')}</button><button type="button" className="sn2-b" onClick={() => setTerms(false)}>{tr('Cancel')}</button></span>
           </div>

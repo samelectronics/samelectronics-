@@ -7,6 +7,7 @@
 import React, { useId } from 'react';
 
 export type ArtKind = 'phone' | 'tablet' | 'watch' | 'laptop';
+const BN: Record<string, string> = { samsung: 'SAMSUNG', huawei: 'HUAWEI', honor: 'HONOR', xiaomi: 'Xiaomi', redmi: 'Redmi', poco: 'POCO', oppo: 'oppo', realme: 'realme', oneplus: 'OnePlus', google: 'Google', nokia: 'NOKIA', vivo: 'vivo', tecno: 'TECNO', infinix: 'Infinix', motorola: 'motorola', lenovo: 'Lenovo' };
 const BACK: Record<string, string> = { apple: 'apple', samsung: 'samsung', google: 'google', xiaomi: 'xiaomi', redmi: 'xiaomi', poco: 'xiaomi', huawei: 'huawei', honor: 'huawei' };
 
 export default function DeviceArt({ kind, brand = '', h = 48, className = '' }: { kind: ArtKind | string; brand?: string; h?: number; className?: string }) {
@@ -39,10 +40,27 @@ export default function DeviceArt({ kind, brand = '', h = 48, className = '' }: 
         <g transform="rotate(-6 37 38)">
           <rect x="18" y="12" width="38" height="50" rx="4.2" fill={g('b')} />
           <rect x="18" y="12" width="38" height="50" rx="4.2" fill={g('r')} opacity=".6" />
-          <rect x="21" y="15" width="7.5" height="7.5" rx="2.2" fill="#3A3D42" /><circle cx="24.75" cy="18.75" r="2" fill="#0D0E10" /><circle cx="24.75" cy="18.75" r=".8" fill="#4B6A8A" />
-          <circle cx="37" cy="50" r="2.4" fill="#fff" opacity=".35" />
+          {brand === 'apple' || !brand
+            ? <><rect x="21" y="15" width="7.5" height="7.5" rx="2.2" fill="#3A3D42" /><circle cx="24.75" cy="18.75" r="2" fill="#0D0E10" /><circle cx="24.75" cy="18.75" r=".8" fill="#4B6A8A" /><circle cx="37" cy="50" r="2.4" fill="#fff" opacity=".35" /></>
+            : <><circle cx="24.5" cy="18.5" r="3.1" fill="#3A3D42" /><circle cx="24.5" cy="18.5" r="2" fill="#0D0E10" /><circle cx="24.5" cy="18.5" r=".8" fill="#4B6A8A" /><circle cx="29.6" cy="18.5" r=".9" fill="#E9E2C8" opacity=".8" />
+              <text x="37" y="52" textAnchor="middle" fontFamily="Inter, Arial, sans-serif" fontWeight="700" fontSize={(BN[brand] || brand).length > 7 ? 3.6 : 4.4} letterSpacing=".3" fill="#26282B" opacity=".55">{BN[brand] || brand.toUpperCase()}</text></>}
         </g>
         {frame(57, 21, 40, 53, 4.6, 4, 'dot')}
+      </>
+    );
+  } else if (k === 'watch' && brand && brand !== 'apple') {
+    // R22 (owner: "each brand its own representative"): Android watches are round, with the brand's name on the dial
+    art = (
+      <>
+        <path d="M49 3h22l-1.4 22H50.4z" fill={g('s')} /><path d="M50.4 65h19.2L71 87H49z" fill={g('s')} />
+        <path d="M49.6 8h20.8M49.4 12h21.2M49.2 16h21.6M49.1 20h21.8M49.3 70h21.4M49.1 74h21.8M48.9 78h22.2M48.7 82h22.6" stroke="#4A4D53" strokeWidth=".45" opacity=".75" />
+        <rect x="80.2" y="36" width="3" height="6" rx="1.2" fill={g('m')} /><rect x="80.2" y="48" width="3" height="6" rx="1.2" fill={g('m')} />
+        <circle cx="60" cy="45" r="22" fill={g('m')} />
+        <circle cx="60" cy="45" r="20.6" fill="#08090A" />
+        <circle cx="60" cy="45" r="18.4" fill={g('g')} /><circle cx="60" cy="45" r="18.4" fill={g('r')} />
+        {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return <line key={i} x1={60 + Math.sin(a) * 15.6} y1={45 - Math.cos(a) * 15.6} x2={60 + Math.sin(a) * (i % 3 ? 16.8 : 17.6)} y2={45 - Math.cos(a) * (i % 3 ? 16.8 : 17.6)} stroke="#fff" strokeWidth={i % 3 ? .5 : .9} opacity=".7" />; })}
+        <path d="M60 45V34.5M60 45l7 3.8" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".92" /><path d="M60 45l-5 8" stroke="#F7C032" strokeWidth=".7" strokeLinecap="round" /><circle cx="60" cy="45" r="1.1" fill="#F7C032" />
+        <text x="60" y="40" textAnchor="middle" fontFamily="Inter, Arial, sans-serif" fontWeight="700" fontSize="2.6" letterSpacing=".25" fill="#fff" opacity=".6">{BN[brand] || brand.toUpperCase()}</text>
       </>
     );
   } else if (k === 'watch') {

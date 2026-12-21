@@ -90,3 +90,14 @@ Done: 1, 2 (brand device tiles use each brand's latest model), 3 (2,700+ models 
 26, 28, 30, 31, 33, 34, 36, 37, 38, 39, 41, 47, 48, 50.
 Partly: 18 (VPN by time-zone mismatch; can't be tested here), 27/29/32 (not yet), 40 (dropdown checked, glow not reworked).
 Open: 5 (speed profiling), 8 (advice only), 9, 20, 21, 24, 25 renders, 27, 29, 32, 35, 42–46, 49, 51; phone/tablet round.
+
+## Added after the R21+R22 release (owner, same day)
+52. Screenshot pop-up: sometimes not fast enough. In the "Screenshot terms" card, "Read the full terms" must not be a
+    button: bold text like "Why am I seeing this?", yellow on hover/press.
+53. Find My Part quick preview / teardown: tablets and watches must show each brand's own representative, never Apple's.
+
+## Status (after the release, local)
+Done: 40 (glow runs down from the bar round the dropdown), 42 (one ad stage: every picture 230px, centred), 46 ("All
+filters" card), 49 (brushed graphite metal, no white light blob, dark glass questions; kept at 6), 24 (teardown studio
+graphite darker), 52 (Print Screen fires on key press, notice painted at once; link is bold text), 53 (quick preview no
+longer falls back to Apple; brands without photos get their own drawn tablet/round watch with their name).

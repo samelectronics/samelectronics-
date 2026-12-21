@@ -4400,5 +4400,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "താരതമ്യം ചെയ്യാൻ ഇനിയും ഒന്നുമില്ല",
   "Tap the compare icon on two parts and I will line them up side by side.": "രണ്ട് ഭാഗങ്ങളിൽ താരതമ്യ ഐക്കൺ അമർത്തൂ, ഞാൻ അവ അടുത്തടുത്ത് വെക്കാം.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "ഫിൽട്ടറുകൾ «എല്ലാം ക്രമീകരിക്കുക» തുറക്കും: വില, ഗുണനിലവാരം, നിർമ്മാതാവ്, നിറം, വാറന്റി, പട്ടികയുടെ രൂപം, എല്ലാം ഒരു പാനലിൽ.",
+  "All filters": "എല്ലാ ഫിൽട്ടറുകളും",
+  "Colour, warranty, quality and more": "നിറം, വാറന്റി, ഗുണമേന്മ എന്നിവയും മറ്റും",
 };
 export default DICT;

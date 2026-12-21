@@ -4716,5 +4716,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "هنوز چیزی برای مقایسه نیست",
   "Tap the compare icon on two parts and I will line them up side by side.": "روی نماد مقایسهٔ دو قطعه بزنید تا آن‌ها را کنار هم بگذارم.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "فیلترها «همه‌چیز را شخصی کنید» را باز می‌کند: قیمت، کیفیت، سازنده، رنگ، گارانتی و نمای فهرست، همه در یک پنل.",
+  "All filters": "همه فیلترها",
+  "Colour, warranty, quality and more": "رنگ، گارانتی، کیفیت و بیشتر",
 };
 export default DICT;

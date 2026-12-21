@@ -279,6 +279,12 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             <div className="shop-side-in">
               {/* S-6b (CC35): one Customize entry only, the one beside Sort (this big duplicate card is gone) */}
               <span className="sf-qk">{T('Quick filters')}</span>
+              {/* R22 #46: the full filters had no visible way in on laptop; one clear card opens them */}
+              <button type="button" className="sf-all" onClick={() => { setSide(false); setCz(true); }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
+                <span><b>{T('All filters')}</b><small>{T('Colour, warranty, quality and more')}</small></span>
+                <i aria-hidden="true">›</i>
+              </button>
               <div className="sf"><b>{T('Availability')}</b>
                 {([['inStock', 'In stock'], ['deals', 'On offer'], ['isNew', 'New arrivals']] as const).map(([k, l]) => <label key={k} className="sf-tg"><input type="checkbox" checked={f[k]} onChange={(e) => set({ [k]: e.target.checked })} /><i /><span>{T(l)}</span></label>)}
                 {/* S-6c (CC52): "Fits my device" sits with the quick filters, only once a device is saved */}

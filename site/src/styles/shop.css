@@ -2122,3 +2122,35 @@ html.se-scroll-locked::-webkit-scrollbar { width: 0; height: 0; }
 @media (hover: none) { .pv-zoomhint { display: none; } }
 /* R18: the strip's clip box runs left-to-right too, or in Arabic the row is anchored right and slides out of view */
 html[dir='rtl'] .shd-mq { direction: ltr; }
+
+/* R22 #42/#43: one stage for every in-grid ad. The visual column is a fixed 250px box; whatever the ad shows (one part,
+   a stack, the pallet, the repair, the teardown film) is centred in a 230px square with a soft floor shadow, so every
+   ad has its picture at the same size and in the same place. No scale tricks, no overflow above or below the box. */
+@media (min-width: 761px) {
+  .ia3 .ia3-vis { height: 250px !important; overflow: hidden !important; align-self: center !important; display: grid !important; place-items: center !important; margin: 0 !important; }
+  .ia3 .ia3-vis::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 190px; height: 18px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.32), transparent); pointer-events: none; z-index: -1; }
+  .ia3 .ia3-part, .ia3 .ia3-brand2, .ia3 .ia3-ship2, .ia3 .ia3-stack { width: 230px !important; min-width: 0 !important; height: 230px !important; padding: 0 !important; display: grid !important; place-items: center !important; position: relative !important; }
+  .ia3 .ia3-part img, .ia3 .ia3-brand2 img, .ia3 .ia3-ship2 .pal { width: 230px !important; height: 230px !important; max-width: 230px !important; max-height: 230px !important; object-fit: contain !important; transform: none !important; scale: none !important; margin: 0 !important; }
+  .ia3 .ia3-ship2 .regs { display: none !important; }
+  .ia3 .ia3-fix2 { width: 230px !important; height: 230px !important; }
+  .ia3 .ia3-fix2 img { transform: none !important; }
+  .ia3 .ia3-stack img { width: 120px !important; height: 120px !important; margin: -60px 0 0 -60px !important; max-height: none !important; object-fit: contain; transform: translateX(calc((var(--k) - 1) * 62px)) rotate(calc((var(--k) - 1) * 8deg)) !important; }
+}
+
+/* R22 #46: the "All filters" card at the top of the quick filters (opens the full Customize panel) */
+.sf-all { display: flex !important; align-items: center; gap: 12px; width: 100%; margin: 6px 0 14px; padding: 12px 14px; border: 0; border-radius: 14px; cursor: pointer; text-align: start;
+  background: linear-gradient(135deg, #3D3E3F, #26282B); color: #fff; box-shadow: 0 10px 22px -14px rgba(26,27,29,.7), inset 0 0 0 1px rgba(247,192,50,.35);
+  transition: transform .2s cubic-bezier(.2,1.2,.4,1), box-shadow .2s; }
+.sf-all:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -14px rgba(26,27,29,.75), inset 0 0 0 1px rgba(247,192,50,.8), 0 0 18px -4px rgba(247,192,50,.55); }
+.sf-all svg { flex: none; color: #F7C032; }
+.sf-all span { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.sf-all b { font: 700 14px Inter, sans-serif; }
+.sf-all small { font: 500 11.5px Inter, sans-serif; color: rgba(255,255,255,.66); }
+.sf-all i { font-style: normal; font-size: 20px; color: #F7C032; }
+
+/* R22 #40: the search opens as an extension of the bar. When it opens, a bright line runs from the bar down both sides
+   and round the bottom (same 2px as the bar), then settles into the steady outline. Header and scrolled bar alike. */
+.ss.open .ss-drop::after { content: ''; position: absolute; inset: 0 -2px -2px; border: 2px solid #FFE08A; border-top: 0; border-radius: 0 0 20px 20px;
+  box-shadow: 0 0 16px 2px rgba(247,192,50,.75); pointer-events: none; z-index: 3; animation: ssRunDown .7s cubic-bezier(.3,.7,.2,1) both; }
+@keyframes ssRunDown { 0% { clip-path: inset(0 0 100% 0); opacity: 1; } 65% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ss.open .ss-drop::after { display: none; } }

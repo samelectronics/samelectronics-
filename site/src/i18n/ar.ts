@@ -5297,4 +5297,6 @@ export const R8: Record<string, string> = {
   "Nothing to compare yet": "لا شيء للمقارنة بعد",
   "Tap the compare icon on two parts and I will line them up side by side.": "اضغط أيقونة المقارنة على قطعتين وسأضعهما جنبًا إلى جنب.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "الفلاتر تفتح «خصّص كل شيء»: السعر والجودة والمصنّع واللون والضمان وشكل القائمة، كلها في لوحة واحدة.",
+  "All filters": "كل الفلاتر",
+  "Colour, warranty, quality and more": "اللون والضمان والجودة والمزيد",
 };

@@ -4398,5 +4398,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "Ammaaf wanti wal bira qabamu hin jiru",
   "Tap the compare icon on two parts and I will line them up side by side.": "Mallattoo wal bira qabuu meeshaalee lama irratti tuqi, ani cinaa cinaatti nan kaa'a.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Calaltoonni Hunda sirreessi banu: gatii, qulqullina, oomishaa, halluu, wabii fi akkaataa tarreen itti mul'atu, hunda paanela tokko keessatti.",
+  "All filters": "Calaltoota hunda",
+  "Colour, warranty, quality and more": "Halluu, wabii, qulqullina fi kkf",
 };
 export default DICT;

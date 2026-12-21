@@ -4376,5 +4376,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "Wala pang maikukumpara",
   "Tap the compare icon on two parts and I will line them up side by side.": "I-tap ang compare icon sa dalawang piyesa at itatabi ko sila nang magkatabi.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Binubuksan ng Filters ang Customize everything: presyo, kalidad, gumawa, kulay, warranty at itsura ng listahan, lahat sa isang panel.",
+  "All filters": "Lahat ng filter",
+  "Colour, warranty, quality and more": "Kulay, warranty, kalidad at iba pa",
 };
 export default DICT;

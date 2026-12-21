@@ -4400,5 +4400,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "还没有可比较的商品",
   "Tap the compare icon on two parts and I will line them up side by side.": "在两个配件上点比较图标，我就把它们并排放好。",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "筛选会打开“全部自定义”：价格、品质、厂家、颜色、保修和列表样式，都在一个面板里。",
+  "All filters": "全部筛选",
+  "Colour, warranty, quality and more": "颜色、保修、品质等",
 };
 export default DICT;

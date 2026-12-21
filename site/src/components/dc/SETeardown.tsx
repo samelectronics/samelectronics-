@@ -28,13 +28,13 @@ function render(v: Vals) {
             {'\n  '}
             <div style={cssToObj(`position:relative;height:${s(v.secH)}`)}>
               {'\n    '}
-              <div className="td-stage" style={cssToObj(`position:sticky;top:0;height:${s(v.stageH)};overflow:hidden;background:#2A2C2F`)}>
+              <div className="td-stage" style={cssToObj(`position:sticky;top:0;height:${s(v.stageH)};overflow:hidden;background:#1F2124`)}>
                 {'\n      '}
                 <div style={{ position: 'absolute', inset: '0', pointerEvents: 'none' }}>
                   {'\n        '}
                   <div
                     style={cssToObj(
-                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.wrx)}px ${s(v.studio?.wry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.wy)}px,#3E4044 0%,#393B3F 22%,#323438 46%,#2D2F32 70%,#2A2C2F 100%)`,
+                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.wrx)}px ${s(v.studio?.wry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.wy)}px,#323437 0%,#2C2E31 22%,#26282B 46%,#212326 70%,#1D1E21 100%)`,
                     )}
                   ></div>
                   {'\n        '}
@@ -46,7 +46,7 @@ function render(v: Vals) {
                   {'\n        '}
                   <div
                     style={cssToObj(
-                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.prx)}px ${s(v.studio?.pry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.fy)}px,#58595D 0%,#505155 8%,#45464A 18%,#36373A 30%,#2E2F32 44%,#28292C 60%,rgba(36,37,40,.5) 78%,rgba(36,37,40,0) 100%);opacity:${s(v.studio?.br)}`,
+                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.prx)}px ${s(v.studio?.pry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.fy)}px,#46474B 0%,#3F4044 8%,#36373A 18%,#2C2D30 30%,#252629 44%,#212225 60%,rgba(36,37,40,.5) 78%,rgba(36,37,40,0) 100%);opacity:${s(v.studio?.br)}`,
                     )}
                   ></div>
                   {'\n        '}

@@ -4398,5 +4398,7 @@ const DICT: Record<string, string> = {
   "Nothing to compare yet": "Bado hakuna cha kulinganisha",
   "Tap the compare icon on two parts and I will line them up side by side.": "Gusa alama ya kulinganisha kwenye vipuri viwili nami nitaviweka kando kwa kando.",
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Vichujio hufungua Badilisha kila kitu: bei, ubora, mtengenezaji, rangi, dhamana na jinsi orodha inavyoonekana, vyote kwenye paneli moja.",
+  "All filters": "Vichujio vyote",
+  "Colour, warranty, quality and more": "Rangi, dhamana, ubora na zaidi",
 };
 export default DICT;
