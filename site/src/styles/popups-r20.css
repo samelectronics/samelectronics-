@@ -652,3 +652,12 @@ html body #circuit .mx-fill { background: linear-gradient(90deg, #F7C032, #FFE08
 .wf .wf-floor { justify-content: center !important; }
 .wf .wf-stage3 { margin: auto auto 8px !important; width: min(100%, 760px) !important; }
 .wf .wf-floor-cap { margin-top: auto; }
+
+/* R22 (owner: "the shine of SAM ELECTRONICS in the footer must glow more, like the circuits; now it is a bit dead"): the light that runs
+   across the wordmark is the circuits' own LED light: a hot yellow-white core with a yellow halo around it (the same glow the traces
+   carry), every ~6 s, resting between runs; the letters keep their dark brushed metal */
+html body footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0 38%, rgba(247,192,50,.18) 43%, rgba(255,214,96,.75) 47.5%, rgba(255,246,214,1) 50%, rgba(255,214,96,.75) 52.5%, rgba(247,192,50,.18) 57%, transparent 62% 100%) !important;
+  background-size: 300% 100% !important; animation: ftLed22 6.4s cubic-bezier(.45,0,.3,1) infinite !important; mix-blend-mode: normal !important;
+  filter: drop-shadow(0 0 6px rgba(247,192,50,.85)) drop-shadow(0 0 18px rgba(247,192,50,.55)) drop-shadow(0 0 42px rgba(247,192,50,.3)) !important; }
+@keyframes ftLed22 { 0%, 8% { background-position: 130% 0; } 62%, 100% { background-position: -30% 0; } }
+@media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after { animation: none !important; background-position: 50% 0 !important; } }

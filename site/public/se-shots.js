@@ -36,7 +36,7 @@
   const PART = { BAT: 'part-bat', BCV: 'part-bcv', FLX: 'part-flx', CAM: 'part-cam', SML: 'part-sml', FRM: 'part-frm', BOARD: 'part-board' };
   // R22 #44 (owner: "a unique back cover for each phone brand"): a back cover wears its own brand's back (colour, camera island, wordmark)
   const BCV_BR = { apple: 1, samsung: 1, xiaomi: 1, redmi: 1, poco: 1, huawei: 1, honor: 1, oppo: 1, oneplus: 1, vivo: 1, tecno: 1, infinix: 1, realme: 1, nokia: 1, google: 1 };
-  const forCat = (cat, brand, maker) => (cat === 'SCR' ? pick(brand, maker) : cat === 'BCV' && BCV_BR[brand] ? 'part-bcv-' + brand : PART[cat] || 'part-sml');
+  const forCat = (cat, brand, maker) => (cat === 'SCR' ? pick(brand, maker) : (cat === 'BCV' || cat === 'CAM') && BCV_BR[brand] ? 'part-' + cat.toLowerCase() + '-' + brand : PART[cat] || 'part-sml');
   // owner (27 Oct): every pose has an Arabic twin (<id>-ar), the carton peeking out on the right; chosen by the page language
   const isAr = () => typeof document !== 'undefined' && document.documentElement.lang === 'ar';
   const url = (id, w) => '/assets/pose/' + id + (isAr() && !/^solo-/.test(id) ? '-ar' : '') + '-' + (w <= 240 ? 240 : w <= 480 ? 480 : 960) + '.webp';

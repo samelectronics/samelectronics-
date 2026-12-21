@@ -123,7 +123,8 @@ a second, now every 0.7 s; the teardown title is re-measured every 2 s instead o
   "Every maker" tag is graphite with white text (the white pill clashed with the lit yellow row). Verified on a full cycle.
 - 44 Unique back covers per brand: 15 brands rendered in 3D with their own body colour, camera island shape, lens layout and wordmark
   (Apple, Samsung, Xiaomi, Redmi, POCO, Huawei, Honor, Oppo, OnePlus, vivo, Tecno, Infinix, realme, Nokia, Pixel). Shop listings, the
-  product gallery (front, back, tilt) and the Arabic twins all use them. Cameras per brand: not yet (the camera module is still one design).
+  product gallery (front, back, tilt) and the Arabic twins all use them. Cameras per brand: done too: each brand's camera module follows its own island and lens layout (vertical triple, quad, bar, round…),
+  in listings, gallery (front, back, tilt) and Arabic twins.
 - 25 Part renders: Screen protector redone (pale blue peel film with the "1" tab, fine print, two sheets, visible glass body); small parts
   now brushed metal with real grain, bright plated screws. Other families unchanged this pass.
 - 9 Translations: Arabic sweep clean except brand/model names; fixed Settings, Show shortcuts, Somalia, Hanoi, Ho Chi Minh, Catalog,
@@ -132,3 +133,5 @@ a second, now every 0.7 s; the teardown title is re-measured every 2 s instead o
   layout on every press.
 - 51 Full laptop check (Home 17 sections + Shop): no page errors. Fixed the wholesale pallet sitting at the bottom of an empty stage.
 - Phone/tablet round: on hold, as the owner asked (laptop first).
+- 51 Hero: scrolling back to the top no longer restarts the iPad show from its dark intro; it carries on from the same frame.
+- Footer wordmark: the light that crosses SAM ELECTRONICS is now the circuits' LED light with a real yellow glow (it read as dead).
