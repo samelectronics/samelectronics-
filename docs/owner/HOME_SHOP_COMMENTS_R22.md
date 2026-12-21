@@ -116,3 +116,19 @@ a second, now every 0.7 s; the teardown title is re-measured every 2 s instead o
 - 29 Wholesale: pallet renders redone with a real stretch-film look (spiral overlap bands, pull striations, milky folded corners, gloss) and a contact shadow under the pallet. Re-rendered all pallet layers.
 - 21 Hero phone ads: every ad now names what is inside it, like the Shop: the screen ad carries the Shop's grade tags in the same colours (Original, OLED Soft, Incell); the others list their sub-parts (Battery, Charging Connector, Rear/Front camera, SIM tray, Volume flex…). Verified.
 - Still open: 20 hero iPad ad review, 25 part re-renders, 44 per-brand back covers/cameras, 9 translations sweep, 5 more speed, 51 full check, phone/tablet round.
+
+### Status update (round continued)
+- 20 Hero iPad ad: brand pages now draw their circuits in the brand's own colour (no more yellow clashing with Honor blue, Oppo green…); the
+  graphite/yellow band in the title scenes is a lit gradient band with a thin highlight edge (it read as a random graphite line); the
+  "Every maker" tag is graphite with white text (the white pill clashed with the lit yellow row). Verified on a full cycle.
+- 44 Unique back covers per brand: 15 brands rendered in 3D with their own body colour, camera island shape, lens layout and wordmark
+  (Apple, Samsung, Xiaomi, Redmi, POCO, Huawei, Honor, Oppo, OnePlus, vivo, Tecno, Infinix, realme, Nokia, Pixel). Shop listings, the
+  product gallery (front, back, tilt) and the Arabic twins all use them. Cameras per brand: not yet (the camera module is still one design).
+- 25 Part renders: Screen protector redone (pale blue peel film with the "1" tab, fine print, two sheets, visible glass body); small parts
+  now brushed metal with real grain, bright plated screws. Other families unchanged this pass.
+- 9 Translations: Arabic sweep clean except brand/model names; fixed Settings, Show shortcuts, Somalia, Hanoi, Ho Chi Minh, Catalog,
+  View cart & checkout, Lv (all 23 languages).
+- 5 Speed: every press now plays its click on pointer-down (it waited for the finger to lift); the press ring no longer forces a full page
+  layout on every press.
+- 51 Full laptop check (Home 17 sections + Shop): no page errors. Fixed the wholesale pallet sitting at the bottom of an empty stage.
+- Phone/tablet round: on hold, as the owner asked (laptop first).
