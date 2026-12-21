@@ -506,3 +506,6 @@ html body .cur-ex i { font-style: normal; color: #8C9096; } html body .cur-ex b 
 html body .sn2.lp3 .lp3-meta { align-self: stretch; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; margin-top: auto; }
 html body .sn2.lp3 .lp3-meta .lp3-bar { flex: 1 1 auto; min-width: 0; display: block; }
 html body .sn2.lp3.cur-pop .sn2-h { min-height: 0; }
+
+/* R22 #3: models from the brand charts with no stock yet */
+html body .fp-mt small.soon { color: #B07A00 !important; font-weight: 600; }

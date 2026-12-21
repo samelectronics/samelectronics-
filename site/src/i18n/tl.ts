@@ -4371,5 +4371,7 @@ const DICT: Record<string, string> = {
   "Copy for WeChat": "Kopyahin para sa WeChat",
   "Share with another app": "Ibahagi sa ibang app",
   "More apps": "Iba pang app",
+  "We will restock soon": "Magkakaroon ulit kami ng stock",
+  "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Nasa listahan namin ang modelong ito pero wala pang stock ng mga piyesa. Tanungin mo ako at sasabihan ka namin pagdating nila.",
 };
 export default DICT;

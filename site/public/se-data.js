@@ -14,6 +14,9 @@
   const DEV = { p: 'phone', t: 'tablet', w: 'watch' };
   // every model in the Excel (Find My Part lists them all); `fits` = the "Also fits" groups from the MI / Oppo / Huawei lists
   const models = CAT.models.map(([id, brand, series, name, dev, fits]) => ({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: fits.map((i) => ({ names: CAT.fits[i][0], ids: CAT.fits[i][1] })) }));
+  // R22 #3 (owner: "list ALL models of every brand, even with no stock yet: we will restock soon"): every model from the
+  // owner's brand charts that the Excel does not list yet (public/se-models-extra.js) joins the list with soon: true
+  for (const [id, brand, series, name, dev] of window.SE_MODELS_EXTRA || []) models.push({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: [], soon: true });
   const partName = Object.fromEntries(CAT.parts), qName = Object.fromEntries(CAT.qualities), mName = Object.fromEntries(CAT.manufacturers);
   // owner (18 Nov): the manufacturers are Service Pack, OEM, Repaired OLED, GX, ZY, YK, Taiwan and Other (no plain "OLED")
   mName.repaied = 'Repaired OLED'; mName.anther = 'Other'; qName.ather = 'Other';

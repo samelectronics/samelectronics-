@@ -42,6 +42,7 @@ class Component extends DCLogic {
       leave: () => { this._in = false; clearTimeout(this.t); if (this._typing) return; this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); },
       openAll: () => this.fire({}),
       brands: Br.map((b) => { const on = b.id === s.b && !nq, q = this._bq[b.id] || 0; return { id: b.id, on, q: q ? k(q) + ' ' + T('in stock') : T('On request'), hover: () => this.setState({ b: b.id, m: null, q: '' }), pick: () => this.setState({ b: b.id, m: null, q: '' }) }; }),
+      brand: s.b,
       devs: nq ? [] : devs.map((d) => ({ id: d.id, name: T(DN[d.id]), n: d.n, on: d.id === dev, mids: bm.filter((m) => m.device === d.id).map((m) => m.id), pick: () => this.setState({ dev: d.id }) })),
       q: s.q, ph: T('Search a model (e.g. iPhone 15 or S911)'), setQ: (e) => this.setState({ q: e.target.value, m: null }), focusQ: () => { this._typing = true; clearTimeout(this.t); }, blurQ: () => { this._typing = false; if (!this._in) this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); }, keyQ: (e) => { if (e.key === 'Escape') { this._typing = false; this.setState({ open: false, m: null, q: '' }); } },
       none: !ms.length ? T('No model matches. Try the full Find My Part.') : '',

@@ -4393,5 +4393,7 @@ const DICT: Record<string, string> = {
   "Copy for WeChat": "Kwafi don WeChat",
   "Share with another app": "Raba ta wata manhaja",
   "More apps": "Ƙarin manhajoji",
+  "We will restock soon": "Za mu sake kawo shi nan ba da jimawa ba",
+  "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Wannan samfurin yana cikin jerinmu amma sassansa ba su iso ba tukuna. Ka tambaye ni, za mu sanar da kai da zarar sun iso.",
 };
 export default DICT;

@@ -25,7 +25,7 @@ export type Product = Raw & {
   rating: number; reviews: number; warranty: string; hay: string; isNew: boolean; best: boolean;
 };
 type D = {
-  brands: { id: string; name: string; group: string }[]; models: { id: string; brand_id: string; series: string; name: string; device: string; model_numbers?: string[] }[];
+  brands: { id: string; name: string; group: string }[]; models: { id: string; brand_id: string; series: string; name: string; device: string; model_numbers?: string[]; soon?: boolean }[];
   categories: { id: string; name: string; one: string; part?: string; soon?: boolean }[]; gradeNames: Record<string, string>; makerNames: Record<string, string>;
   qualities: { id: string; name: string }[]; manufacturers: { id: string; name: string }[]; colours: { id: string; name: string }[];
   products: Raw[]; deals: { product_id: string; discount: number; starts: number; ends: number }[];

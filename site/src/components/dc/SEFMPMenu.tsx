@@ -5,7 +5,7 @@ import { GradeTag } from '@/components/shop/Tags';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SEFMPMenu.logic.js';
 import DeviceIcon from '@/components/home/DeviceIcon';
-import ModelPhoto, { hasModelPhoto, KindPhoto } from '@/components/shop/ModelPhoto';
+import ModelPhoto, { hasModelPhoto, KindPhoto, latestId } from '@/components/shop/ModelPhoto';
 const DevIcon = ({ d }: { d: string }) => <DeviceIcon kind={d} size={18} />;
 import SEBrandLogo from './SEBrandLogo';
 
@@ -113,7 +113,7 @@ function render(v: Vals) {
                       {(v.devs || []).map((d: any) => (
                         <button key={d.id} type="button" role="tab" aria-selected={d.on} className={d.on ? 'on' : ''} onMouseEnter={d.pick} onClick={d.pick}>
                           {/* owner R18 #13: the real device photo (this brand's own model when we have one), as in the full Find My Part */}
-                          <span className="fmq-dph">{(() => { const id = [...((d.mids || []) as string[])].reverse().find((x) => hasModelPhoto(x)); /* the newest model, not the oldest */ return id ? <ModelPhoto id={id} h={d.id === 'watch' ? 22 : d.id === 'tablet' ? 26 : 28} /> : <KindPhoto kind={d.id} h={28} />; })()}</span>
+                          <span className="fmq-dph">{(() => { const id = latestId(v.brand, d.id, (d.mids || []) as string[]); /* R22 #1: the brand's latest model */ return id ? <ModelPhoto id={id} h={d.id === 'watch' ? 22 : d.id === 'tablet' ? 26 : 28} /> : <KindPhoto kind={d.id} h={28} />; })()}</span>
                           {d.name}
                           <em>{d.n}</em>
                         </button>

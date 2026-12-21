@@ -8,13 +8,13 @@
 import DeviceIcon from './DeviceIcon';
 import DeviceArt from '@/components/shop/DeviceArt';
 import { SUB_FAMILIES, partName, requestPart } from '@/lib/subparts';
-import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL } from '@/components/shop/ModelPhoto';
+import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL, latestId } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import SEBrandLogo from '../dc/SEBrandLogo';
 import { GradeTag, MakerTag } from '@/components/shop/Tags';
 
-type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch' };
+type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch'; soon?: boolean };
 type Product = { id: string; model_id: string; part: string; quality: string; manufacturer: string; stock_qty: number; retail_price: number };
 type Named = { id: string; name: string };
 type Init = { b?: string | null; m?: string | null; c?: string | null; q?: string };
@@ -186,7 +186,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                 const n = devCount(d.id), sers = [...new Set(bModels.filter((m) => m.device === d.id).map((m) => m.series).filter(Boolean))];
                 return (
                   <button key={d.id} type="button" className={'fp-dev' + (dev === d.id ? ' on' : '')} disabled={!n} onClick={() => { if (d.id !== dev) { setSer(null); setMs([]); } setDev(d.id); go(2); }}>
-                    <span className="fp-dev-ic">{KIND_MODEL[d.id] ? <KindPhoto kind={d.id} h={84} /> : <DeviceArt kind={d.id} h={84} />}</span>
+                    <span className="fp-dev-ic">{KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={84} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={84} />}</span>
                     <b>{T(d.name)}</b>
                     <span>{n ? n + ' ' + T('models') : T('None listed')}</span>
                     {sers.length ? <small>{sers.join(' · ')}</small> : null}
@@ -221,7 +221,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                         <span className={'fp-mic' + (' ph')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={44} /> : <DeviceArt kind={m.device} brand={m.brand_id} h={44} />}</span>
                         <span className="fp-mt">
                           <b data-no-i18n="">{m.name}</b>
-                          <small className={st ? 'in' : ''}>{st ? st + ' ' + T('parts in stock') : T('On request')}</small>
+                          <small className={st ? 'in' : m.soon ? 'soon' : ''}>{st ? st + ' ' + T('parts in stock') : T(m.soon ? 'We will restock soon' : 'On request')}</small>
                         </span>
                       </button>
                     );

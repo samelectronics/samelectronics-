@@ -356,8 +356,14 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             ) : (
               <div className="sp-empty shop-none">
                 <LiveSam circle size={96} mood="think" />
+                {/* R22 #3: a model from the brand charts that has no stock yet says so plainly */}
+                {f.models.length && f.models.every((id) => D.models.find((m) => m.id === id)?.soon) ? <>
+                  <b>{T('We will restock soon')}</b>
+                  <span>{T('This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.')}</span>
+                </> : <>
                 <b>{T('Nothing matches all of that.')}</b>
                 <span>{T('Remove a filter, try another spelling, or ask me: we may have it in the back.')}</span>
+                </>}
                 {(() => { const ms = f.q ? matchSubParts(f.q).filter((x) => !x.n) : []; return ms.length ? <span className="sp-acts" style={{ justifyContent: 'center' }}>{ms.slice(0, 3).map((x) => <button key={x.id} type="button" className="sp-btn sm" onClick={() => requestPart({ part: x.name, q: f.q })}>{T('Ask for')} {T(x.name)}</button>)}</span> : null; })()}
                 <span className="sp-acts" style={{ justifyContent: 'center' }}><button type="button" className="sp-btn sm" onClick={() => setF({ ...EMPTY })}>{T('Clear filters')}</button><button type="button" className="sp-btn sm ghost" onClick={() => window.dispatchEvent(new CustomEvent('se:chat', { detail: { q: f.q || 'Do you have this part?' } }))}>{T('Ask Samsoom')}</button></span>
               </div>

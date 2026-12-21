@@ -5292,4 +5292,6 @@ export const R8: Record<string, string> = {
   "Copy for WeChat": "نسخ لـ WeChat",
   "Share with another app": "شارك عبر تطبيق آخر",
   "More apps": "تطبيقات أخرى",
+  "We will restock soon": "سنعيد التخزين قريبًا",
+  "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "هذا الطراز في قائمتنا لكن قطعه غير متوفرة بعد. اسألني وسنخبرك فور وصولها.",
 };
