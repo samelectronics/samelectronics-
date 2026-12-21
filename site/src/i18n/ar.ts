@@ -5305,4 +5305,5 @@ export const R8: Record<string, string> = {
   "Ho Chi Minh": "هو تشي منه",
   "View cart & checkout": "عرض السلة وإتمام الطلب",
   "Lv": "المستوى",
+  "Live demo": "عرض مباشر",
 };

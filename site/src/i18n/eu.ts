@@ -4406,5 +4406,6 @@ const DICT: Record<string, string> = {
   "Ho Chi Minh": "Ho Chi Minh",
   "View cart & checkout": "Ikusi saskia eta ordaindu",
   "Lv": "Maila",
+  "Live demo": "Zuzeneko demoa",
 };
 export default DICT;

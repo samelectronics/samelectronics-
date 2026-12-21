@@ -43,14 +43,23 @@ export default function Guard() {
     //    on mid-visit is caught too. Any real gap of an hour or more between the connection's time zone and the device's
     //    clock counts. One notice per detected location; "I am travelling" silences it for the visit. Never in the Control Room.
     let vpnTimer = 0, busy = false, tzcc: Record<string, string> | null = null;
+    // R22 #18: the public address the browser's WebRTC route reports (via a public STUN server). Read once, re-read on network change.
+    let rtcIp = ''; const rtcSet = new Set<string>();
+    const readRtc = () => { try { const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }); pc.createDataChannel('x');
+      pc.onicecandidate = (e) => { const c = e.candidate && e.candidate.candidate; if (!c) return; const m = c.match(/ ([0-9a-f.:]+) \d+ typ srflx/i); if (m) { rtcSet.add(m[1]); rtcIp = [...rtcSet].join(','); } };
+      pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => pc.close()); window.setTimeout(() => { try { pc.close(); } catch { /* */ } }, 4000); } catch { /* WebRTC off or blocked */ } };
+    readRtc(); (navigator as Navigator & { connection?: EventTarget }).connection?.addEventListener?.('change', () => { rtcSet.clear(); rtcIp = ''; readRtc(); }); window.addEventListener('online', () => { rtcSet.clear(); rtcIp = ''; readRtc(); });
     import('@/lib/tzcc').then((m) => { tzcc = m.TZ_CC; }).catch(() => {});
     const offAt = (tz: string) => { try { const v = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find((x) => x.type === 'timeZoneName')?.value || ''; if (v === 'GMT') return 0; const m = v.match(/GMT([+-]\d+)(?::(\d+))?/); return m ? +m[1] + (m[2] ? Math.sign(+m[1]) * +m[2] / 60 : 0) : null; } catch { return null; } };
     const check = () => {
       if (busy || location.pathname.startsWith('/staff') || document.visibilityState === 'hidden') return;
       let quiet = false; try { quiet = sessionStorage.getItem('se-vpn-ok') === '1'; } catch { /* */ } if (quiet) return;
       busy = true;
-      fetch('/api/geo', { cache: 'no-store' }).then((r) => r.json()).then((g: { tz: string | null; cc?: string | null; net?: string | null }) => {
-        if (!g || !g.tz) return; const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      fetch('/api/geo' + (rtcIp ? '?r=' + encodeURIComponent(rtcIp) : ''), { cache: 'no-store' }).then((r) => r.json()).then((g: { tz: string | null; cc?: string | null; net?: string | null; split?: boolean | null }) => {
+        if (!g) return;
+        // R22 #18: the browser's own route reports a different public address than the page's: a VPN / proxy extension
+        if (g.split) { const key = 'rtc'; let l1 = ''; try { l1 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ } if (l1 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'browser route and page route differ (proxy / VPN extension)'); } return; }
+        if (!g.tz) return; const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
         // owner (15 Dec): the moment a VPN is switched on, the connection's COUNTRY changes mid-visit: that alone is enough,
         // even when the VPN server sits in a time zone with the same clock (a neighbouring country)
         let first: { cc?: string | null; net?: string | null } | null = null; try { first = JSON.parse(sessionStorage.getItem('se-net0') || 'null'); } catch { /* */ }

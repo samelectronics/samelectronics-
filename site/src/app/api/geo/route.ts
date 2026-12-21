@@ -10,5 +10,13 @@ export function GET(req: Request) {
   const ip = (h.get('x-forwarded-for') || h.get('x-real-ip') || '').split(',')[0].trim();
   const day = new Date().toISOString().slice(0, 10);
   const net = ip ? createHash('sha256').update('se-net|' + day + '|' + ip).digest('hex').slice(0, 8) : null;
-  return NextResponse.json({ tz: h.get('x-vercel-ip-timezone') || null, cc: h.get('x-vercel-ip-country') || null, net }, { headers: { 'cache-control': 'no-store' } });
+  // R22 #18: the page may pass the public address its browser's own (WebRTC) route reports. A browser VPN or proxy extension only
+  // moves page requests, so that address differs from the one this request came from. Only the yes/no answer is returned; neither
+  // address is stored or sent anywhere.
+  // An IPv4 and an IPv6 route of the same line are not compared (a dual-stack line is not a VPN): only addresses of the same kind count.
+  const v6 = (a: string) => a.includes(':');
+  const rtc = (new URL(req.url).searchParams.get('r') || '').split(',').map((a) => a.trim()).filter((a) => /^[0-9a-f.:]{3,45}$/i.test(a)).slice(0, 4);
+  const same = ip ? rtc.filter((a) => v6(a) === v6(ip)) : [];
+  const split = same.length ? !same.includes(ip) : null;
+  return NextResponse.json({ tz: h.get('x-vercel-ip-timezone') || null, cc: h.get('x-vercel-ip-country') || null, net, split }, { headers: { 'cache-control': 'no-store' } });
 }

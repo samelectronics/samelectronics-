@@ -4408,5 +4408,6 @@ const DICT: Record<string, string> = {
   "Ho Chi Minh": "胡志明市",
   "View cart & checkout": "查看购物车并结账",
   "Lv": "等级",
+  "Live demo": "实时演示",
 };
 export default DICT;

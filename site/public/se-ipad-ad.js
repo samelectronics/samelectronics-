@@ -158,11 +158,11 @@
       x.restore();
     };
     // the Shop recording, framed full width with a safe margin and a smooth graphite shade that carries the caption
-    const tracked = { a: 0, b: 0 }; let held = false;
+    const tracked = { a: 0, b: 0 }; let held = false, RATE = 1; /* R22 #20: the recordings play a little quicker (owner: "website in action pace") */
     const seek = (v, want, key) => {
       if (!v || v.readyState < 1) return false;
-      if (v.playbackRate !== 1) v.playbackRate = 1;
-      if (!v.seeking && Math.abs(v.currentTime - want) > 0.45) v.currentTime = want;
+      if (v.playbackRate !== RATE) v.playbackRate = RATE;
+      if (!v.seeking && Math.abs(v.currentTime - want) > 0.45 * RATE) v.currentTime = want;
       if (held) { if (!v.paused) v.pause(); } else if (v.paused) v.play().catch(() => {});
       tracked[key] = want; return v.readyState >= 2;
     };
@@ -184,14 +184,21 @@
       // the whole desktop page, uncropped, with a safe margin on every side, below the camera island
       const fx = 5 * u, fw = 90 * u, fh = fw * CLIP.h / CLIP.w, fy = 13 * u, en = eo5(K(l, 0, 0.8)), rdy = seek(VID, seg + l, 'a');
       x.save(); x.globalAlpha = cl(en * 1.4); x.translate(0, (1 - en) * 5 * u);
+      { const pz = 1 + 0.045 * eio(cl(l / d)); x.translate(W / 2, fy + fh / 2); x.scale(pz, pz); x.translate(-W / 2, -(fy + fh / 2)); }
       frame(fx, fy, fw, fh, 1.8 * u, () => vdraw(VID, 0, 0, CLIP.w, CLIP.h, fx, fy, fw, fh, rdy, poster));
+      // R22 #20: it reads as the live site: a LIVE DEMO chip with a breathing dot, and a yellow progress line along the frame
+      { const cw = 21 * u, ch = 5.2 * u, cxx = fx + 2.5 * u, cyy = fy - ch - 1.6 * u; x.fillStyle = 'rgba(26,27,29,.92)'; rr(cxx, cyy, cw, ch, ch / 2); x.fill();
+        x.fillStyle = 'rgba(232,64,64,' + (0.6 + 0.4 * Math.sin(t * 6)).toFixed(3) + ')'; x.beginPath(); x.arc(cxx + 3 * u, cyy + ch / 2, 0.9 * u, 0, 6.283); x.fill();
+        mono(UP(T('Live demo')), cxx + cw / 2 + 1.6 * u, cyy + ch / 2 + 0.1 * u, '#FFFFFF', { size: 2.3 * u });
+        x.fillStyle = 'rgba(244,242,238,.16)'; x.fillRect(fx, fy + fh + 1.4 * u, fw, 0.45 * u);
+        x.fillStyle = Y; x.shadowColor = 'rgba(247,192,50,.7)'; x.shadowBlur = 2 * u; x.fillRect(fx, fy + fh + 1.4 * u, fw * cl(l / d), 0.45 * u); x.shadowColor = 'transparent'; }
       x.restore();
       // branded caption that fades in and out smoothly
       const n = titles.length, idx = Math.min(n - 1, Math.floor(l / (d / n))), ll = l - idx * (d / n), per = d / n;
       const ca = sm(0, 0.45, ll) * (idx < n - 1 || true ? 1 - sm(per - 0.45, per, ll) : 1);
       x.save(); x.globalAlpha = ca; const cy0 = fy + fh + 12 * u;
       mono(eyebrow[idx] || eyebrow[0], W / 2, cy0, Y, { size: 2.9 * u });
-      txt(titles[idx][0], fitSize(titles[idx][0], 7 * u, 86 * u, 800), '#FFFFFF', W / 2, cy0 + 9 * u + (1 - sm(0, 0.45, ll)) * 1.5 * u, { w: 800 });
+      txt(titles[idx][0], fitSize(titles[idx][0], 7 * u, 86 * u, 800), sm(0.25, 0.75, ll) < 1 ? 'rgb(' + Math.round(lerp(247, 255, sm(0.25, 0.75, ll))) + ',' + Math.round(lerp(192, 255, sm(0.25, 0.75, ll))) + ',' + Math.round(lerp(50, 255, sm(0.25, 0.75, ll))) + ')' : '#FFFFFF', W / 2, cy0 + 9 * u + (1 - sm(0, 0.45, ll)) * 1.5 * u, { w: 800 });
       x.fillStyle = Y; const ul = eio(K(ll, 0.2, 0.5)); x.fillRect(W / 2 - 14 * u * ul, cy0 + 16 * u, 28 * u * ul, 0.5 * u);
       x.restore();
       // where we are in the Shop: search, compare, cart
@@ -523,11 +530,11 @@
     // Tempo: every scene without a recording plays faster (SP = how many film-seconds pass per real second), cuts are hard
     // and every scene lands with a punch (zoom settle, shake, glitch slices, flash, shock ring).
     const SP = { logo: 1.4, rw: 1.35, bcount: 1.5, grades: 1.5, makers: 1.5, samsoom: 1.5, endmsg: 1.35, shatter: 1.0, final: 1.0 };
-    const TR = 0.14; let TOT = 0; S.forEach((s) => { s.sp = SP[s.id] || (s.id.indexOf('w-') === 0 ? 1.35 : s.id.indexOf('b-') === 0 ? 1.9 : 1); s.dd = s.d / s.sp; s.t0 = TOT; TOT += s.dd; });
+    const TR = 0.14; let TOT = 0; S.forEach((s) => { s.sp = SP[s.id] || (s.vid ? 1.3 : 0) || (s.id.indexOf('w-') === 0 ? 1.35 : s.id.indexOf('b-') === 0 ? 1.9 : 1); s.dd = s.d / s.sp; s.t0 = TOT; TOT += s.dd; });
     const sceneAt = (t) => { let i = 0; while (i < S.length - 1 && t >= S[i].t0 + S[i].dd) i++; return i; };
     const render = (s, l, t, ctx) => { const old = x; x = ctx; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); if (s.id === 'shatter') paneFor(); s.f(l, t); x.restore(); x = old; };
     function draw(t) {
-      t = ((t % TOT) + TOT) % TOT; const i = sceneAt(t), s = S[i], r = t - s.t0, l = r * s.sp;
+      t = ((t % TOT) + TOT) % TOT; const i = sceneAt(t), s = S[i], r = t - s.t0, l = r * s.sp; RATE = s.vid ? s.sp : 1;
       if (VID && !s.vid && !VID.paused) VID.pause(); if (VID2 && !s.vid && !VID2.paused) VID2.pause();
       // warm up the next recording one second ahead so it is ready on its first frame
       const nx = S[i + 1]; if (VID && nx && nx.vid && !s.vid && l > s.d - 1.5 && VID.readyState >= 1 && !VID.seeking) { const want = nx.id === 'shop1' ? 0.3 : nx.id === 'shop2' ? 7.3 : nx.id === 'custom' ? 30.42 : nx.id === 'device' ? 39.18 : 8.2; if (Math.abs(VID.currentTime - want) > 0.4) VID.currentTime = want; if (nx.id === 'trade') { const v2 = vid2(); if (v2 && v2.readyState >= 1 && !v2.seeking && Math.abs(v2.currentTime - (CLIP.trade + 8.2)) > 0.4) v2.currentTime = CLIP.trade + 8.2; } }

@@ -135,3 +135,16 @@ a second, now every 0.7 s; the teardown title is re-measured every 2 s instead o
 - Phone/tablet round: on hold, as the owner asked (laptop first).
 - 51 Hero: scrolling back to the top no longer restarts the iPad show from its dark intro; it carries on from the same frame.
 - Footer wordmark: the light that crosses SAM ELECTRONICS is now the circuits' LED light with a real yellow glow (it read as dead).
+
+### Round after deploy dpl_Ft2Uy3G1 (live, verified)
+- Vercel build log (owner screenshots, "some errors are showing"): it was a build WARNING, not an error. The SEO pages read three
+  files from public/ with a path built at runtime, so the bundler traced the whole project ("Overly broad patterns"). The three files
+  are now named in full: the build shows 0 warnings, the same 680 pages, and model pages still carry their parts and prices.
+- 25 Part families: audio, battery, charging flex, frame, stylus, screw set and tools re-rendered with the new brushed metals and
+  plated screws (listings, gallery angles, Arabic twins: 41 pictures).
+- 20 iPad ad, website in action: the Shop recordings play 1.3x faster, the browser frame slowly pushes in, a LIVE DEMO chip with a
+  breathing red dot and a yellow progress line sit on the frame, and every caption lands in yellow then settles to white.
+- 18 VPN: added a second, stronger signal. Browser VPN/proxy extensions only move page traffic; the browser's own WebRTC route still
+  shows the real public address. When the two differ (same IPv4/IPv6 kind only, so dual-stack lines are not flagged), Samsoom's VPN
+  notice shows. The server only answers yes/no; no address is stored. Still needs a real test with a VPN on a real device.
+- Phone/tablet round: still on hold, as the owner asked.

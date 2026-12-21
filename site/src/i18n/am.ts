@@ -4408,5 +4408,6 @@ const DICT: Record<string, string> = {
   "Ho Chi Minh": "ሆ ቺ ሚን",
   "View cart & checkout": "ጋሪውን ይመልከቱ እና ይክፈሉ",
   "Lv": "ደረጃ",
+  "Live demo": "ቀጥታ ማሳያ",
 };
 export default DICT;

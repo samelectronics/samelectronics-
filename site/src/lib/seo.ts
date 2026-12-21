@@ -22,10 +22,11 @@ let memo: { models: SeoModel[]; parts: SeoPart[]; brands: { id: string; name: st
 
 export function catalog() {
   if (memo) return memo;
-  const pub = path.join(process.cwd(), 'public');
+  // R22: the three files are named in full, so the bundler traces only them (a built-up path made it trace all of public/)
   const w: Record<string, unknown> = { SE_FACTS: windowFacts(), console: { warn() {}, log() {} } }; w.window = w; w.document = { addEventListener() {}, documentElement: { lang: 'en', dir: 'ltr', getAttribute: () => 'en', classList: { contains: () => false } }, querySelector: () => null };
   vm.createContext(w);
-  for (const f of ['se-catalog.js', 'se-data.js', 'se-shots.js']) { try { vm.runInContext(fs.readFileSync(path.join(pub, f), 'utf8'), w); } catch { /* a missing file only removes photos */ } }
+  const run = (src: () => string) => { try { vm.runInContext(src(), w); } catch { /* a missing file only removes photos */ } };
+  run(() => fs.readFileSync(path.join(process.cwd(), 'public', 'se-catalog.js'), 'utf8')); run(() => fs.readFileSync(path.join(process.cwd(), 'public', 'se-data.js'), 'utf8')); run(() => fs.readFileSync(path.join(process.cwd(), 'public', 'se-shots.js'), 'utf8'));
   const D = w.SE_DATA as Data, S = w.SE_SHOTS as Shots | undefined;
   const B = new Map(D.brands.map((b) => [b.id, b])), C = new Map(D.categories.map((c) => [c.id, c.name])), MK = new Map(D.manufacturers.map((m) => [m.id, m.name])), Q = new Map(D.qualities.map((q) => [q.id, q.name]));
   const used = new Set<string>(), uniq = (s: string, alt: string) => { let k = s || alt; if (used.has(k)) k = alt; let n = 2; const b = k; while (used.has(k)) k = b + '-' + n++; used.add(k); return k; };
