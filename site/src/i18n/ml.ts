@@ -4402,5 +4402,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "ഫിൽട്ടറുകൾ «എല്ലാം ക്രമീകരിക്കുക» തുറക്കും: വില, ഗുണനിലവാരം, നിർമ്മാതാവ്, നിറം, വാറന്റി, പട്ടികയുടെ രൂപം, എല്ലാം ഒരു പാനലിൽ.",
   "All filters": "എല്ലാ ഫിൽട്ടറുകളും",
   "Colour, warranty, quality and more": "നിറം, വാറന്റി, ഗുണമേന്മ എന്നിവയും മറ്റും",
+  "Show shortcuts": "കുറുക്കുവഴികൾ കാണിക്കുക",
+  "Somalia": "സൊമാലിയ",
+  "Hanoi": "ഹനോയ്",
+  "Ho Chi Minh": "ഹോ ചി മിൻ",
+  "View cart & checkout": "കാർട്ട് കാണുക, ചെക്ക്ഔട്ട് ചെയ്യുക",
+  "Lv": "ലെവൽ",
 };
 export default DICT;

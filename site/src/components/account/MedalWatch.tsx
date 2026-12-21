@@ -51,7 +51,7 @@ export default function MedalWatch() {
       <a className={'mdt3 t-' + m.tier} role="status" aria-live="polite" href="/account#medals" onClick={() => setShow(null)}>
         <span className="mdt3-tok"><Medal tier={m.tier} size={40} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
         <span className="mdt3-tx"><small>{T(TN[m.tier])} · <em>+{XP[m.tier]} {T('points')}</em></small><b>{T(m.t)}</b></span>
-        <span className="mdt3-lv"><small>{up ? T('Level up') : 'Lv ' + (L.i + 1)}</small><b>{T(L.name)}</b><span className="bar"><i style={{ width: L.pct + '%' }} /></span></span>
+        <span className="mdt3-lv"><small>{up ? T('Level up') : T('Lv') + ' ' + (L.i + 1)}</small><b>{T(L.name)}</b><span className="bar"><i style={{ width: L.pct + '%' }} /></span></span>
         <EdgeTimer ms={MS} r={999} onEnd={() => setShow(null)} />
       </a>
     </div>

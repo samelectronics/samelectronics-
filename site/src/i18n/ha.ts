@@ -4400,5 +4400,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Matattara na buɗe Keɓance komai: farashi, inganci, mai ƙera, launi, garanti da yadda jerin yake, duka a faifai ɗaya.",
   "All filters": "Duk matattara",
   "Colour, warranty, quality and more": "Launi, garanti, inganci da ƙari",
+  "Show shortcuts": "Nuna gajerun hanyoyi",
+  "Somalia": "Somaliya",
+  "Hanoi": "Hanoi",
+  "Ho Chi Minh": "Ho Chi Minh",
+  "View cart & checkout": "Duba kwando ka biya",
+  "Lv": "Mataki",
 };
 export default DICT;

@@ -17,6 +17,8 @@ global.window = {}; require(path.join(ROOT, 'public/se-shots.js'));
 const JOBS = {};
 for (const [id, s] of Object.entries(window.SE_SHOTS.shots)) JOBS[id] = { item: 'scr', box: s.box, lcd: s.lcd, label: s.label || '' };
 for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws', 'tools']) JOBS['part-' + it] = { item: it, box: 'white', lcd: 'plain', label: '' };
+// R22 #44: a back cover per brand (pose.html ?brand=), on the white carton and on its own
+for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google']) { JOBS['part-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: br }; JOBS['solo-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; for (const v of ['back', 'tilt']) JOBS['solo-bcv-' + br + '-' + v] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: v }; }
 JOBS['rep-crack'] = { item: 'crack', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-fixed'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '', notools: '1' };
@@ -41,7 +43,7 @@ await p.route('http://shot.local/**', (r) => {
   const u = new URL(r.request().url()).pathname;
   const file = u.startsWith('/three/') ? path.join(ROOT, 'node_modules', u) : u.startsWith('/assets/') ? path.join(ROOT, 'public', u) : path.join(ROOT, 'scripts/productshot', u);
   if (!fs.existsSync(file)) return r.fulfill({ status: 404, body: '' });
-  r.fulfill({ status: 200, body: fs.readFileSync(file), headers: { 'content-type': file.endsWith('.js') ? 'application/javascript' : file.endsWith('.jpg') ? 'image/jpeg' : file.endsWith('.json') ? 'application/json' : file.endsWith('.png') ? 'image/png' : 'text/html' } });
+  r.fulfill({ status: 200, body: fs.readFileSync(file), headers: { 'content-type': file.endsWith('.js') ? 'application/javascript' : file.endsWith('.jpg') ? 'image/jpeg' : file.endsWith('.json') ? 'application/json' : file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.png') ? 'image/png' : 'text/html' } });
 });
 p.on('pageerror', (e) => console.error('page error', e.message));
 for (const id of only) {

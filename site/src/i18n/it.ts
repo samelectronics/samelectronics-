@@ -4399,5 +4399,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Filtri apre Personalizza tutto: prezzo, qualità, produttore, colore, garanzia e aspetto dell'elenco, in un unico pannello.",
   "All filters": "Tutti i filtri",
   "Colour, warranty, quality and more": "Colore, garanzia, qualità e altro",
+  "Show shortcuts": "Mostra scorciatoie",
+  "Somalia": "Somalia",
+  "Hanoi": "Hanoi",
+  "Ho Chi Minh": "Ho Chi Minh",
+  "View cart & checkout": "Vedi carrello e paga",
+  "Lv": "Liv.",
 };
 export default DICT;

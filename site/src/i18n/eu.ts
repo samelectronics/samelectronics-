@@ -4400,5 +4400,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Iragazkiek Pertsonalizatu dena irekitzen dute: prezioa, kalitatea, fabrikatzailea, kolorea, bermea eta zerrendaren itxura, panel bakarrean.",
   "All filters": "Iragazki guztiak",
   "Colour, warranty, quality and more": "Kolorea, bermea, kalitatea eta gehiago",
+  "Show shortcuts": "Erakutsi lasterbideak",
+  "Somalia": "Somalia",
+  "Hanoi": "Hanoi",
+  "Ho Chi Minh": "Ho Chi Minh",
+  "View cart & checkout": "Ikusi saskia eta ordaindu",
+  "Lv": "Maila",
 };
 export default DICT;

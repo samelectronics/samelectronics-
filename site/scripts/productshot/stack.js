@@ -3,6 +3,10 @@
 // buildStack(THREE, RoundedBoxGeometry, renderer) → { L: the 8 layer groups, NAMES, M, W, H, SG }.
 export async function buildStack(THREE, RoundedBoxGeometry, renderer) {
   const PI = Math.PI, ANI = renderer.capabilities.getMaxAnisotropy();
+  // R22 #44 (owner: "a unique back cover and cameras for each brand"): pose.html may set globalThis.__SE_BACK = { c: [3 back colours],
+  // isl, lens, island, flat, flash, logo (an Image), logoCol, logoW }; nothing set = the teardown's own back. NOTE: sync-stack.mjs re-copies
+  // the teardown body; re-apply these B.* hooks after a sync.
+  const B = globalThis.__SE_BACK || {};
   const W = 1.5, H = 3.1, R = 0.18, PX = 512 / W;
   let seed = 11; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const rr = (P, w, h, r, cx = 0, cy = 0) => { const x = cx - w / 2, y = cy - h / 2; P.moveTo(x + r, y); P.lineTo(x + w - r, y); P.absarc(x + w - r, y + r, r, -PI / 2, 0); P.lineTo(x + w, y + h - r); P.absarc(x + w - r, y + h - r, r, 0, PI / 2); P.lineTo(x + r, y + h); P.absarc(x + r, y + h - r, r, PI / 2, PI); P.lineTo(x, y + r); P.absarc(x + r, y + r, r, PI, PI * 1.5); return P; };
@@ -99,7 +103,7 @@ export async function buildStack(THREE, RoundedBoxGeometry, renderer) {
     x.fillStyle = '#c8823a'; x.fillRect(w / 2 - 22, 0, 14, h / 2 - 180); x.fillRect(w / 2 + 8, 0, 14, h / 2 - 180);
   });
 
-  const backGrad = tex(256, 512, (x, w2, h2) => { const g = x.createLinearGradient(0, 0, w2 * 0.35, h2); g.addColorStop(0, '#45474C'); g.addColorStop(0.45, '#33353A'); g.addColorStop(1, '#232428'); x.fillStyle = g; x.fillRect(0, 0, w2, h2); for (let i = 0; i < 2600; i++) { x.fillStyle = 'rgba(255,255,255,' + (rand() * 0.025).toFixed(3) + ')'; x.fillRect(rand() * w2, rand() * h2, 1, 1); } });
+  const backGrad = tex(256, 512, (x, w2, h2) => { const g = x.createLinearGradient(0, 0, w2 * 0.35, h2); const bc = B.c || ['#45474C', '#33353A', '#232428']; g.addColorStop(0, bc[0]); g.addColorStop(0.45, bc[1]); g.addColorStop(1, bc[2]); x.fillStyle = g; x.fillRect(0, 0, w2, h2); for (let i = 0; i < 2600; i++) { x.fillStyle = 'rgba(255,255,255,' + (rand() * 0.025).toFixed(3) + ')'; x.fillRect(rand() * w2, rand() * h2, 1, 1); } });
   const brushC = tex(256, 256, (x, w2, h2) => { x.fillStyle = '#b9bdc2'; x.fillRect(0, 0, w2, h2); for (let r = 2; r < 128; r += 0.7) { const v = 150 + Math.round(rand() * 105); x.strokeStyle = 'rgba(' + v + ',' + v + ',' + (v + 4) + ',.5)'; x.lineWidth = 0.6; x.beginPath(); x.arc(w2 / 2, h2 / 2, r, 0, PI * 2); x.stroke(); } });
   const emT = (() => { const S = 512, c = cvs(S, S), x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, S, S); if (logoImg) { const t2 = cvs(S, S), y2 = t2.getContext('2d'); y2.drawImage(logoImg, 0, 0, S, S); try { const d = y2.getImageData(0, 0, S, S), a = d.data, o = x.createImageData(S, S); for (let i = 0; i < a.length; i += 4) { const lum = (a[i] + a[i + 1] + a[i + 2]) / 765, v = a[i + 3] > 10 ? Math.round(Math.max(0, Math.min(1, (0.78 - lum) / 0.5)) * 255) : 0; o.data[i] = o.data[i + 1] = o.data[i + 2] = v; o.data[i + 3] = 255; } x.putImageData(o, 0, 0); } catch (e) {} } x.strokeStyle = '#fff'; x.lineWidth = 9; x.beginPath(); x.arc(S / 2, S / 2, S / 2 - 8, 0, PI * 2); x.stroke(); const t = new THREE.CanvasTexture(c); t.anisotropy = ANI; return t; })();
   const islShT = tex(256, 512, (x, w2, h2) => { x.shadowColor = 'rgba(0,0,0,.9)'; x.shadowBlur = 26; x.fillStyle = 'rgba(0,0,0,.9)'; x.beginPath(); x.roundRect(30, 30, w2 - 60, h2 - 60, 60); x.fill(); });
@@ -137,7 +141,7 @@ export async function buildStack(THREE, RoundedBoxGeometry, renderer) {
     flash: phy({ color: 0xe6dcc2, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 }),
     emblem: phy({ color: 0x2a2c31, roughness: 0.06, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.02, alphaMap: emT, transparent: true, opacity: 0.55, depthWrite: false, envMapIntensity: 1.8 }),
     islSh: new THREE.MeshBasicMaterial({ map: islShT, transparent: true, depthWrite: false, opacity: 0.55 }),
-    island: phy({ color: 0x2a2c30, roughness: 0.06, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.02 }),
+    island: phy({ color: B.island != null ? B.island : 0x2a2c30, roughness: 0.06, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.02 }),
     coil: std({ map: coilTex, roughness: 0.38, metalness: 0.55, transparent: true }),
     flash: std({ color: 0xf1e5c0, roughness: 0.3, emissive: 0x2a2310 }),
     capA: std({ color: 0xbf9a62, roughness: 0.5 }), capB: std({ color: 0x2a2a2c, roughness: 0.4 }), capC: std({ color: 0x8a6c48, roughness: 0.5 })
@@ -149,7 +153,7 @@ export async function buildStack(THREE, RoundedBoxGeometry, renderer) {
   const APER = [], SCREWS = [];
   const L = NAMES.map((n, s) => { const g = new THREE.Group(); g.name = n; g.position.z = baseZ[s]; phone.add(g); return g; });
   const SG = [0.013, -0.013].map((z) => { const g = new THREE.Group(); g.position.z = z; L[0].add(g); return g; });
-  const ISL = { x: 0.45, y: 0.95, w: 0.42, h: 1.06, r: 0.2 }, LENS = [[0.45, 1.25, 0.135], [0.45, 0.95, 0.12], [0.45, 0.65, 0.12]];
+  const ISL = B.isl || { x: 0.45, y: 0.95, w: 0.42, h: 1.06, r: 0.2 }, LENS = B.lens || [[0.45, 1.25, 0.135], [0.45, 0.95, 0.12], [0.45, 0.65, 0.12]];
   const ribbon = (g, pts, wd, z) => { for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], v = Math.abs(x1 - x2) < 1e-6; g.add(rb(v ? wd : Math.abs(x2 - x1) + wd, v ? Math.abs(y2 - y1) + wd : wd, 0.007, 0.003, v ? M.amber : M.amberH, (x1 + x2) / 2, (y1 + y2) / 2, z)); } };
   const b2b = (g, x, y, z, rot = 0) => { const sf = rb(0.24, 0.1, 0.004, 0.0015, M.steel, x, y, z - 0.015); sf.rotation.z = rot; g.add(sf); const a = rb(0.2, 0.075, 0.026, 0.008, M.black, x, y, z); a.rotation.z = rot; g.add(a); const b = rb(0.17, 0.02, 0.006, 0.002, M.gold, x, y, z + 0.015); b.rotation.z = rot; g.add(b); };
   const caps = (g, n, region, z, avoid = []) => { let k = 0, guard = 0; while (k < n && guard++ < n * 30) { const x = region[0] + rand() * (region[1] - region[0]), y = region[2] + rand() * (region[3] - region[2]); if (avoid.some(([a, b, c, d]) => x > a && x < b && y > c && y < d)) continue; const big = rand() < 0.2, w = big ? 0.05 : 0.028, h = big ? 0.028 : 0.016; const m = [M.capA, M.capB, M.capC, M.steel][Math.floor(rand() * 4)]; const c = rb(w, h, 0.016, 0.003, m, x, y, z); if (rand() < 0.5) c.rotation.z = PI / 2; g.add(c); k++; } };
@@ -228,16 +232,19 @@ export async function buildStack(THREE, RoundedBoxGeometry, renderer) {
   }
   // 7 · Back glass
   { const g = L[7];
-    const bg = Sh(W - 0.012, H - 0.012, R - 0.006); bg.holes.push(Hp(ISL.w, ISL.h, ISL.r, ISL.x, ISL.y));
+    const bg = Sh(W - 0.012, H - 0.012, R - 0.006); if (B.flat) LENS.forEach(([x, y]) => bg.holes.push(Ci(0.153, x, y))); else bg.holes.push(Hp(ISL.w, ISL.h, ISL.r, ISL.x, ISL.y));
     { /* 14 Oct §07 D: the back glass edge is solid (it was see-through with no depth write, so it popped grey/black as the transparent sort order changed while the phone turned) */ const edgeB = phy({ color: 0x8e9298, roughness: 0.22, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }); const bgm = mesh(extr(bg, 0.014, 0.004), [M.frost, edgeB]); bgm.receiveShadow = false; g.add(bgm); }
     const isl = Sh(ISL.w + 0.05, ISL.h + 0.05, ISL.r + 0.025, ISL.x, ISL.y); LENS.forEach(([x, y]) => isl.holes.push(Ci(0.135, x, y)));
-    g.add(mesh(extr(isl, 0.024, 0.006), M.island, 0, 0, -0.022));
+    if (!B.flat) g.add(mesh(extr(isl, 0.024, 0.006), M.island, 0, 0, -0.022));
     LENS.forEach(([x, y]) => { g.add(cyl(0.152, 0.026, M.ringB, x, y, -0.03)); g.add(cyl(0.136, 0.028, M.hole, x, y, -0.03)); const gl = mesh(new THREE.CircleGeometry(0.136, 48), M.lens, x, y, -0.0445); gl.rotation.y = PI; g.add(gl);
       [[0.1, 0.122, M.black, -0.0449], [0.055, 0.082, M.lensIn, -0.0452], [0.03, 0.036, M.ring, -0.0455]].forEach(([r0, r1, mt, z]) => { const rg = mesh(new THREE.RingGeometry(r0, r1, 48), mt, x, y, z); rg.rotation.y = PI; rg.castShadow = false; g.add(rg); });
       const Rd = 0.224, dome = mesh(new THREE.SphereGeometry(Rd, 48, 12, 0, PI * 2, 0, 0.62), M.lensCoat, x, y, -0.0447 + 0.55 * Rd * Math.cos(0.62)); dome.rotation.x = -PI / 2; dome.scale.set(1, 0.55, 1); dome.castShadow = false; dome.renderOrder = 3; g.add(dome); });
-    { const sh = mesh(new THREE.PlaneGeometry(ISL.w + 0.2, ISL.h + 0.2), M.islSh, ISL.x, ISL.y - 0.02, -0.0113); sh.rotation.y = PI; sh.castShadow = false; sh.renderOrder = 1; g.add(sh); }
-    g.add(cyl(0.046, 0.006, M.ringB, 0.1, 1.22, -0.0125)); { const fl = mesh(new THREE.CircleGeometry(0.036, 40), M.flash, 0.1, 1.22, -0.0157); fl.rotation.y = PI; fl.castShadow = false; g.add(fl); const mc = mesh(new THREE.CircleGeometry(0.011, 24), M.hole, 0.1, 1.07, -0.0113); mc.rotation.y = PI; mc.castShadow = false; g.add(mc); }
-    { const em = mesh(new THREE.CircleGeometry(0.2, 72), M.emblem, 0, -0.12, -0.0122); em.rotation.y = PI; em.castShadow = false; em.receiveShadow = false; M.emblem.polygonOffset = true; M.emblem.polygonOffsetFactor = -2; M.emblem.polygonOffsetUnits = -2; em.renderOrder = 2; g.add(em); }
+    if (!B.flat) { const sh = mesh(new THREE.PlaneGeometry(ISL.w + 0.2, ISL.h + 0.2), M.islSh, ISL.x, ISL.y - 0.02, -0.0113); sh.rotation.y = PI; sh.castShadow = false; sh.renderOrder = 1; g.add(sh); }
+    const FX = (B.flash || [0.1, 1.22])[0], FY = (B.flash || [0.1, 1.22])[1]; g.add(cyl(0.046, 0.006, M.ringB, FX, FY, -0.0125)); { const fl = mesh(new THREE.CircleGeometry(0.036, 40), M.flash, FX, FY, -0.0157); fl.rotation.y = PI; fl.castShadow = false; g.add(fl); const mc = mesh(new THREE.CircleGeometry(0.011, 24), M.hole, FX, FY - 0.15, -0.0113); mc.rotation.y = PI; mc.castShadow = false; g.add(mc); }
+    if (B.logo) { const lw = B.logoW || 0.62, ar = B.logo.height / B.logo.width, lt = tex(1024, Math.max(16, Math.round(1024 * ar)), (x, w2, h2) => { x.drawImage(B.logo, 0, 0, w2, h2); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, w2, h2); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w2, h2); }, false);
+      const lm = phy({ color: B.logoCol != null ? B.logoCol : 0xd9dbde, roughness: 0.12, metalness: 0.85, clearcoat: 1, clearcoatRoughness: 0.03, alphaMap: lt, transparent: true, depthWrite: false, envMapIntensity: 1.8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      const em = mesh(new THREE.PlaneGeometry(lw, lw * ar), lm, 0, B.logoY != null ? B.logoY : -0.95, -0.0122); em.rotation.y = PI; em.castShadow = false; em.renderOrder = 2; g.add(em); }
+    else { const em = mesh(new THREE.CircleGeometry(0.2, 72), M.emblem, 0, -0.12, -0.0122); em.rotation.y = PI; em.castShadow = false; em.receiveShadow = false; M.emblem.polygonOffset = true; M.emblem.polygonOffsetFactor = -2; M.emblem.polygonOffsetUnits = -2; em.renderOrder = 2; g.add(em); }
     { const ad = Sh(W - 0.03, H - 0.03, R - 0.015); ad.holes.push(Hp(W - 0.07, H - 0.07, R - 0.035)); const am = mesh(flat(ad), std({ color: 0x0c0c0d, roughness: 0.9 }), 0, 0, 0.0081); am.castShadow = false; g.add(am); }
     const coil = mesh(new THREE.PlaneGeometry(0.88, 0.88), M.coil, 0, -0.32, 0.0115); coil.castShadow = false; g.add(coil); }
 

@@ -4400,5 +4400,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Vichujio hufungua Badilisha kila kitu: bei, ubora, mtengenezaji, rangi, dhamana na jinsi orodha inavyoonekana, vyote kwenye paneli moja.",
   "All filters": "Vichujio vyote",
   "Colour, warranty, quality and more": "Rangi, dhamana, ubora na zaidi",
+  "Show shortcuts": "Onyesha njia za mkato",
+  "Somalia": "Somalia",
+  "Hanoi": "Hanoi",
+  "Ho Chi Minh": "Ho Chi Minh",
+  "View cart & checkout": "Tazama kikapu na ulipe",
+  "Lv": "Kiw.",
 };
 export default DICT;

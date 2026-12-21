@@ -5299,4 +5299,10 @@ export const R8: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "الفلاتر تفتح «خصّص كل شيء»: السعر والجودة والمصنّع واللون والضمان وشكل القائمة، كلها في لوحة واحدة.",
   "All filters": "كل الفلاتر",
   "Colour, warranty, quality and more": "اللون والضمان والجودة والمزيد",
+  "Show shortcuts": "إظهار الاختصارات",
+  "Somalia": "الصومال",
+  "Hanoi": "هانوي",
+  "Ho Chi Minh": "هو تشي منه",
+  "View cart & checkout": "عرض السلة وإتمام الطلب",
+  "Lv": "المستوى",
 };

@@ -1,5 +1,6 @@
 // Deals & arrivals (Issue 7): rebuilt 13 Oct 2026. Styles in src/styles/deals.css.
 'use client';
+import { T } from '@/components/site/ui';
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEHomeDeals.logic.js';
@@ -230,14 +231,14 @@ function render(v: Vals) {
                   <path d={M.land} className="dl-land" />
                   <path d={M.borders} className="dl-borders" />
                   {/* R9 (owner): more than one plane: Vietnam routes run alongside the main shipment, each at its own point */}
-                  {([['hanoi', 'HANOI', 0.37, 52], ['hcmc', 'HO CHI MINH', 0.71, 30]] as const).map(([k, lab, off, lift]) => {
+                  {([['hanoi', 'Hanoi', 0.37, 52], ['hcmc', 'Ho Chi Minh', 0.71, 30]] as const).map(([k, lab, off, lift]) => {
                     const from = M[k as 'hanoi' | 'hcmc']; if (!from) return null;
                     const r = arcOf(M, from, lift), pp = (prog + off) % 1, [x1, y1] = r.bez(pp), [x2, y2] = r.bez(Math.min(1, pp + 0.01)), a2 = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
                     return (
                       <g key={k} className="dl-alt">
                         <path d={`M${r.A[0]} ${r.A[1]} Q${r.C[0]} ${r.C[1]} ${r.B[0]} ${r.B[1]}`} className="dl-route" />
                         <circle cx={r.A[0]} cy={r.A[1]} r="3.5" fill="#1F2023" stroke="#F7C032" strokeWidth="1.3" />
-                        <text x={r.A[0]} y={r.A[1] + 16} textAnchor="middle" className="dl-city">{lab}</text>
+                        <text x={r.A[0]} y={r.A[1] + 16} textAnchor="middle" className="dl-city">{T(lab).toUpperCase()}</text>
                         <g style={{ transform: `translate(${x1.toFixed(2)}px, ${y1.toFixed(2)}px) rotate(${a2.toFixed(1)}deg)`, transition: 'transform 1s linear' }}>
                           <g className="dl-plane"><path d="M-9 0 L6 -1.6 L9 0 L6 1.6 Z M-2 0 L-6 -6 L-3 -6 L3 0 L-3 6 L-6 6 Z M-8 0 L-10 -3 L-8.5 -3 L-6 0 L-8.5 3 L-10 3 Z" fill="#FFFFFF" opacity=".85" /></g>
                         </g>

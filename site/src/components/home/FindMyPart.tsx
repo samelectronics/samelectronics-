@@ -126,7 +126,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
 
   return (
     <div className="fp-scrim" onClick={onClose} role="presentation" data-no-i18n="">
-      <div className="fp" role="dialog" aria-modal="true" aria-label="Find My Part" onClick={(e) => e.stopPropagation()} {...stopWheel}>
+      <div className="fp" role="dialog" aria-modal="true" aria-label={T('Find My Part')} onClick={(e) => e.stopPropagation()} {...stopWheel}>
         <header className="fp-head">
           <div className="fp-title">
             <span className="fp-eb">{T('FIND MY PART')}</span>
@@ -145,7 +145,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
           <button type="button" className="fp-x" onClick={onClose} aria-label={T('Close')}><Icon d="M6 6l12 12M18 6L6 18" s={18} /></button>
         </header>
 
-        <nav className="fp-cats" aria-label="Catalog">
+        <nav className="fp-cats" aria-label={T('Catalog')}>
           {CATS.map((c) => (
             <button key={c.id} type="button" className={c.id === cat ? 'on' : ''} onClick={() => setCat(c.id)}>
               {ar ? c.ar : c.name}

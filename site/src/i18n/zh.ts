@@ -4402,5 +4402,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "筛选会打开“全部自定义”：价格、品质、厂家、颜色、保修和列表样式，都在一个面板里。",
   "All filters": "全部筛选",
   "Colour, warranty, quality and more": "颜色、保修、品质等",
+  "Show shortcuts": "显示快捷方式",
+  "Somalia": "索马里",
+  "Hanoi": "河内",
+  "Ho Chi Minh": "胡志明市",
+  "View cart & checkout": "查看购物车并结账",
+  "Lv": "等级",
 };
 export default DICT;

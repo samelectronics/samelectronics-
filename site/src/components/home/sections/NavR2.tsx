@@ -2,6 +2,7 @@
 // Phone header, row 2: Shop · Repair · Wholesale · Contact under the brand and controls (shown on phones only, see hero-final.css).
 // Scrolling down tucks the row away, scrolling up (or the small tab left behind) brings it back. The header is fixed, so
 // tucking it never moves the page.
+import { T } from '@/components/site/ui';
 import { useEffect, useRef, useState } from 'react';
 import { t } from '@/dc/runtime';
 
@@ -57,7 +58,7 @@ export default function NavR2({ links }: { links: L[] }) {
         ))}
       </nav>
       </div>
-      <button type="button" className="se-r2-tab" aria-label="Show shortcuts" aria-hidden={!off} tabIndex={off ? 0 : -1} onClick={() => { document.documentElement.classList.remove('se-r2-off'); setOff(false); }}>
+      <button type="button" className="se-r2-tab" aria-label={T('Show shortcuts')} aria-hidden={!off} tabIndex={off ? 0 : -1} onClick={() => { document.documentElement.classList.remove('se-r2-off'); setOff(false); }}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
       </button>
     </>

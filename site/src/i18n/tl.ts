@@ -4378,5 +4378,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Binubuksan ng Filters ang Customize everything: presyo, kalidad, gumawa, kulay, warranty at itsura ng listahan, lahat sa isang panel.",
   "All filters": "Lahat ng filter",
   "Colour, warranty, quality and more": "Kulay, warranty, kalidad at iba pa",
+  "Show shortcuts": "Ipakita ang mga shortcut",
+  "Somalia": "Somalia",
+  "Hanoi": "Hanoi",
+  "Ho Chi Minh": "Ho Chi Minh",
+  "View cart & checkout": "Tingnan ang cart at mag-checkout",
+  "Lv": "Lv",
 };
 export default DICT;

@@ -4402,5 +4402,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "ማጣሪያዎች «ሁሉንም አስተካክል»ን ይከፍታሉ፦ ዋጋ፣ ጥራት፣ አምራች፣ ቀለም፣ ዋስትና እና የዝርዝሩ አቀራረብ በአንድ ፓነል።",
   "All filters": "ሁሉም ማጣሪያዎች",
   "Colour, warranty, quality and more": "ቀለም፣ ዋስትና፣ ጥራት እና ሌሎችም",
+  "Show shortcuts": "አቋራጮችን አሳይ",
+  "Somalia": "ሶማሊያ",
+  "Hanoi": "ሃኖይ",
+  "Ho Chi Minh": "ሆ ቺ ሚን",
+  "View cart & checkout": "ጋሪውን ይመልከቱ እና ይክፈሉ",
+  "Lv": "ደረጃ",
 };
 export default DICT;

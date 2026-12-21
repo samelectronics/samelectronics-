@@ -4400,5 +4400,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Calaltoonni Hunda sirreessi banu: gatii, qulqullina, oomishaa, halluu, wabii fi akkaataa tarreen itti mul'atu, hunda paanela tokko keessatti.",
   "All filters": "Calaltoota hunda",
   "Colour, warranty, quality and more": "Halluu, wabii, qulqullina fi kkf",
+  "Show shortcuts": "Karaa gabaabaa agarsiisi",
+  "Somalia": "Somaaliyaa",
+  "Hanoi": "Hanoi",
+  "Ho Chi Minh": "Ho Chi Minh",
+  "View cart & checkout": "Gaarii ilaali fi kaffali",
+  "Lv": "Sad.",
 };
 export default DICT;

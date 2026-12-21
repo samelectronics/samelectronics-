@@ -4718,5 +4718,11 @@ const DICT: Record<string, string> = {
   "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "فلٹرز «سب کچھ اپنی مرضی سے» کھولتے ہیں: قیمت، کوالٹی، بنانے والا، رنگ، وارنٹی اور فہرست کی شکل، سب ایک پینل میں۔",
   "All filters": "تمام فلٹرز",
   "Colour, warranty, quality and more": "رنگ، وارنٹی، کوالٹی اور مزید",
+  "Show shortcuts": "شارٹ کٹس دکھائیں",
+  "Somalia": "صومالیہ",
+  "Hanoi": "ہنوئی",
+  "Ho Chi Minh": "ہو چی منہ",
+  "View cart & checkout": "کارٹ دیکھیں اور چیک آؤٹ کریں",
+  "Lv": "لیول",
 };
 export default DICT;
