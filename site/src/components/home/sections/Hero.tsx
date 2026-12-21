@@ -1154,6 +1154,7 @@ export default function Hero({ v }: { v: Vals }) {
                             {'\n                    '}
                             <div style={cssToObj(`position:absolute;inset:0;animation:${s(v.a?.aBot)}`)}>
                               {'\n                      '}
+                              <span className="hr-chips">{(v.a?.chips || []).map((c: { n: string; bg: string; ink: string; dot: string }) => <span key={c.n} className="hr-chip" style={{ background: c.bg, color: c.ink, ['--dot' as string]: c.dot } as React.CSSProperties}><span className="hr-cn">{t(c.n)}</span></span>)}</span>
                               <span
                                 style={cssToObj(
                                   `position:absolute;left:9%;top:302px;width:82%;font-size:12.5px;line-height:1.3;color:${s(v.a?.sub)};white-space:pre-line`,

@@ -639,3 +639,10 @@ html body #circuit .mx-f input { background: rgba(0,0,0,.22) !important; box-sha
 html body #circuit .mx-f input:focus { box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 16px -6px rgba(247,192,50,.6) !important; outline: none; }
 html body #circuit .mx-track { height: 4px !important; border-radius: 4px !important; background: rgba(255,255,255,.1) !important; }
 html body #circuit .mx-fill { background: linear-gradient(90deg, #F7C032, #FFE08A) !important; box-shadow: 0 0 12px rgba(247,192,50,.7) !important; border-radius: 4px !important; }
+
+/* R22 #21: hero phone ads name the grades (Shop colours) or the sub-parts inside each family */
+.hr-chips { position: absolute; left: 9%; top: 128px; width: 84%; height: 17px; overflow: hidden; display: flex; flex-wrap: wrap; gap: 4px; }
+.hr-chip { display: inline-flex; align-items: center; gap: 4px; height: 17px; padding: 0 6px; border-radius: 5px; font: 600 8.6px/1 Inter, sans-serif; letter-spacing: .01em; white-space: nowrap; }
+.hr-chip::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--dot); flex: none; }
+.hr-cn { display: inline-block; }
+.hr-cn::first-letter { text-transform: uppercase; }

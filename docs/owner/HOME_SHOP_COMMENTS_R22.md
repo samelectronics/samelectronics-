@@ -109,3 +109,10 @@ sizes every time), 45 (model photos: a 2x upscaled, sharpened, smooth-edged copy
 the teardown's screen reel painted 3x fewer pixels and at 30 fps max; the Home section safety check measured the page 6x
 a second, now every 0.7 s; the teardown title is re-measured every 2 s instead of 0.5 s. Long tasks while scrolling Home:
 -16% total, worst one halved).
+
+### Status update (later the same round)
+- 32 Sam Charge: brushed metal backdrop, glass panel, card pills with silver / graphite / yellow swatches, slim level track. Verified.
+- 43 Family show ads: three items on one lit floor, star in the middle, nothing cut off. Verified.
+- 29 Wholesale: pallet renders redone with a real stretch-film look (spiral overlap bands, pull striations, milky folded corners, gloss) and a contact shadow under the pallet. Re-rendered all pallet layers.
+- 21 Hero phone ads: every ad now names what is inside it, like the Shop: the screen ad carries the Shop's grade tags in the same colours (Original, OLED Soft, Incell); the others list their sub-parts (Battery, Charging Connector, Rear/Front camera, SIM tray, Volume flex…). Verified.
+- Still open: 20 hero iPad ad review, 25 part re-renders, 44 per-brand back covers/cameras, 9 translations sweep, 5 more speed, 51 full check, phone/tablet round.
