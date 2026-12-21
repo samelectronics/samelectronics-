@@ -45,25 +45,26 @@ const TXT: Record<string, { eb: string; load: string; done: string; sub: string;
 type Fx = { mood: string; reach?: 'L' | 'R'; lx: number; ly: number; tongue?: boolean; dust?: boolean; prop?: string; squint?: boolean };
 // R19 (owner: "tongue centred, the pout emote; only to his side as he reaches back; the cloud as if he's struggling but
 // smiling; real tools"): reach frames squint and strain with the tongue at that side, then he holds up the real tool
+// R22 #10 (owner: "the sweat is fake and cartoonish, the tongue, everything"): no sweat drop, no strain lines, no tongue
+// while reaching. He simply works: reaches back for a tool (a little dust), brings it out, works with it eyes down,
+// checks his work; the tongue only shows, centred, in the focused tool frames.
 const FIX: Fx[] = [
-  { mood: 'idle', reach: 'R', lx: -0.6, ly: -0.3, tongue: true, dust: true, squint: true },
+  { mood: 'idle', reach: 'R', lx: -0.5, ly: -0.2, dust: true },
   { mood: 'fix', lx: 0.25, ly: 0.6, prop: 'drv' },
-  { mood: 'idle', reach: 'L', lx: 0.6, ly: -0.3, tongue: true, dust: true, squint: true },
-  { mood: 'tool', lx: -0.6, ly: 0.5, prop: 'spud', tongue: true },
-  { mood: 'idle', reach: 'R', lx: 0.5, ly: 0.4, tongue: true, dust: true, squint: true },
-  { mood: 'fix', lx: -0.5, ly: -0.5, prop: 'spud' },
-  { mood: 'idle', reach: 'L', lx: -0.6, ly: 0.2, tongue: true, dust: true, squint: true },
-  { mood: 'tool', lx: 0.5, ly: -0.6, prop: 'drv', tongue: true },
+  { mood: 'tool', lx: -0.3, ly: 0.5, prop: 'drv', tongue: true },
+  { mood: 'check', lx: 0, ly: 0.2 },
+  { mood: 'idle', reach: 'L', lx: 0.5, ly: -0.2, dust: true },
+  { mood: 'fix', lx: -0.4, ly: 0.5, prop: 'spud' },
+  { mood: 'tool', lx: 0.3, ly: 0.5, prop: 'spud', tongue: true },
+  { mood: 'check', lx: 0, ly: 0.2 },
 ];
 function FixSam() {
   const [k, setK] = React.useState(() => (Math.random() * 2) | 0);
-  React.useEffect(() => { const t = window.setInterval(() => setK((x) => x + 1), 640); return () => window.clearInterval(t); }, []);
+  React.useEffect(() => { const t = window.setInterval(() => setK((x) => x + 1), 820); return () => window.clearInterval(t); }, []);
   const f = FIX[k % FIX.length];
   return (
     <span className="fx-sam">
       {f.dust ? <span className={'fx-cloud ' + (f.reach === 'L' ? 'l' : 'r')} key={'c' + k} aria-hidden="true"><i /><i /><i /><i /><i /></span> : null}
-      {f.dust ? <span className={'fx-sweat ' + (f.reach === 'L' ? 'l' : 'r')} key={'s' + k} aria-hidden="true" /> : null}
-      {f.dust ? <span className={'fx-strain ' + (f.reach === 'L' ? 'l' : 'r')} aria-hidden="true"><i /><i /><i /></span> : null}
       <SESamsoom mood={f.mood} reach={f.reach} tongue={f.tongue} prop={f.prop} squint={f.squint} lookX={f.lx} lookY={f.ly} size={88} />
     </span>
   );

@@ -58,7 +58,7 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
       </button>
       {at && typeof document !== 'undefined' ? createPortal(
         <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" aria-label={T(heading || 'What does this mean?')} style={{ left: at.left, top: at.top, width: at.w, maxHeight: at.maxHeight, overflowY: 'auto', boxSizing: 'border-box', ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
-          <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={52} mood="idle" play="happy" /></span>
+          <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={52} mood="paper" rest={1600} />{/* R22 #13: he is busy reading the details, not standing waving */}</span>
           {heading ? <b className="se-itp-h">{T(heading)}</b> : null}
           <span className="se-itp-b">{T(body)}</span>
           {rows && rows.length ? <dl className="se-itp-r">{rows.map(([a, v]) => <React.Fragment key={a}><dt>{T(a)}</dt><dd>{T(v)}</dd></React.Fragment>)}</dl> : null}

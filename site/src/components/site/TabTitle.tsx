@@ -1,6 +1,6 @@
 'use client';
 // R6 §01 · the browser tab: "Sam Electronics - <page>" in the visitor's language. While the visitor is on another tab it
-// reads "Sam Electronics - Your part is waiting" (alternating with a yellow dot) and the icon blinks; both settle when they return.
+// reads "Sam Electronics - Your part is waiting" (R22: no emoji; the two halves swap places) and the icon blinks; both settle when they return.
 import { useEffect } from 'react';
 
 type L = 'en' | 'ar' | 'es' | 'fr' | 'fa' | 'ru' | 'hi' | 'ur';
@@ -14,7 +14,7 @@ export default function TabTitle({ page, ar }: { page: string; ar: string }) {
     // owner R20 #9: the icon no longer dims while away (lib/notes.ts makes it blink and shine instead) and the title
     // alternates between the page and "Your part is waiting" so the tab catches the eye
     let blink = 0, on = false;
-    const vis = () => { set(); window.clearInterval(blink); if (document.hidden) blink = window.setInterval(() => { on = !on; const l = cur; document.title = on ? '\u{1F7E1} ' + WAIT[l] : NAME[l] + ' - ' + WAIT[l]; }, 1500); };
+    const vis = () => { set(); window.clearInterval(blink); if (document.hidden) blink = window.setInterval(() => { on = !on; const l = cur; document.title = on ? WAIT[l] + ' · ' + NAME[l] : NAME[l] + ' - ' + WAIT[l]; }, 1500); };
     set(); const t0 = window.setTimeout(() => set(), 600); // after the language layer is up
     document.addEventListener('visibilitychange', vis);
     window.addEventListener('se:lang', set);
