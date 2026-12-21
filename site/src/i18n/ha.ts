@@ -4397,5 +4397,6 @@ const DICT: Record<string, string> = {
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Wannan samfurin yana cikin jerinmu amma sassansa ba su iso ba tukuna. Ka tambaye ni, za mu sanar da kai da zarar sun iso.",
   "Nothing to compare yet": "Babu abin kwatantawa tukuna",
   "Tap the compare icon on two parts and I will line them up side by side.": "Danna alamar kwatanta a kan sassa biyu, zan jera su gefe da gefe.",
+  "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Matattara na buɗe Keɓance komai: farashi, inganci, mai ƙera, launi, garanti da yadda jerin yake, duka a faifai ɗaya.",
 };
 export default DICT;

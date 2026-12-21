@@ -4726,5 +4726,6 @@ const DICT: Record<string, string> = {
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Ce modèle est dans notre liste, mais ses pièces ne sont pas encore en stock. Demandez-moi et nous vous préviendrons dès leur arrivée.",
   "Nothing to compare yet": "Rien à comparer pour l'instant",
   "Tap the compare icon on two parts and I will line them up side by side.": "Touchez l'icône de comparaison sur deux pièces et je les mettrai côte à côte.",
+  "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Filtres ouvre Tout personnaliser : prix, qualité, fabricant, couleur, garantie et l'affichage de la liste, dans un seul panneau.",
 };
 export default DICT;

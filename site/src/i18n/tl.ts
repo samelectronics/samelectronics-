@@ -4375,5 +4375,6 @@ const DICT: Record<string, string> = {
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Nasa listahan namin ang modelong ito pero wala pang stock ng mga piyesa. Tanungin mo ako at sasabihan ka namin pagdating nila.",
   "Nothing to compare yet": "Wala pang maikukumpara",
   "Tap the compare icon on two parts and I will line them up side by side.": "I-tap ang compare icon sa dalawang piyesa at itatabi ko sila nang magkatabi.",
+  "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Binubuksan ng Filters ang Customize everything: presyo, kalidad, gumawa, kulay, warranty at itsura ng listahan, lahat sa isang panel.",
 };
 export default DICT;

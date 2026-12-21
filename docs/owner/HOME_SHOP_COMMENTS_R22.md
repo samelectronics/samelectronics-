@@ -83,3 +83,10 @@ Release: R21 and R22 are not pushed yet; push and deploy wait for the owner's go
 49. Questions (Q&A): is it the best design? Still 6? Graphite metal texture background, the odd glow.
 50. Samsoom's Shop guide: covers the essentials? Customize everything is not highlighted.
 51. Run a full check of everything.
+
+## Status (local commits, not pushed)
+Done: 1, 2 (brand device tiles use each brand's latest model), 3 (2,700+ models from the charts incl. Vivo/Tecno/Infinix,
+"We will restock soon"), 4, 6 (R21), 7, 10, 11, 12, 13, 14, 15, 16, 17, 19, 22, 23, 25 (box removed; part re-renders open),
+26, 28, 30, 31, 33, 34, 36, 37, 38, 39, 41, 47, 48, 50.
+Partly: 18 (VPN by time-zone mismatch; can't be tested here), 27/29/32 (not yet), 40 (dropdown checked, glow not reworked).
+Open: 5 (speed profiling), 8 (advice only), 9, 20, 21, 24, 25 renders, 27, 29, 32, 35, 42–46, 49, 51; phone/tablet round.

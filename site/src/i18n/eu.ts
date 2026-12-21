@@ -4397,5 +4397,6 @@ const DICT: Record<string, string> = {
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Modelo hau gure zerrendan dago, baina bere piezak ez daude oraindik stockean. Galdetu eta iristean abisatuko dizugu.",
   "Nothing to compare yet": "Oraindik ez dago ezer konparatzeko",
   "Tap the compare icon on two parts and I will line them up side by side.": "Sakatu konparatu ikonoa bi piezatan eta elkarren ondoan jarriko ditut.",
+  "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Iragazkiek Pertsonalizatu dena irekitzen dute: prezioa, kalitatea, fabrikatzailea, kolorea, bermea eta zerrendaren itxura, panel bakarrean.",
 };
 export default DICT;

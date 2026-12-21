@@ -5296,4 +5296,5 @@ export const R8: Record<string, string> = {
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "هذا الطراز في قائمتنا لكن قطعه غير متوفرة بعد. اسألني وسنخبرك فور وصولها.",
   "Nothing to compare yet": "لا شيء للمقارنة بعد",
   "Tap the compare icon on two parts and I will line them up side by side.": "اضغط أيقونة المقارنة على قطعتين وسأضعهما جنبًا إلى جنب.",
+  "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "الفلاتر تفتح «خصّص كل شيء»: السعر والجودة والمصنّع واللون والضمان وشكل القائمة، كلها في لوحة واحدة.",
 };

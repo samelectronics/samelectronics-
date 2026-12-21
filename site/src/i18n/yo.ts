@@ -4397,5 +4397,6 @@ const DICT: Record<string, string> = {
   "This model is on our list but its parts are not in stock yet. Ask me and we will tell you the moment they arrive.": "Àwòṣe yìí wà nínú àkójọ wa ṣùgbọ́n àwọn ẹ̀yà rẹ̀ kò tíì sí ní ìpamọ́. Bi mí, a ó sọ fún ọ ní kété tí wọ́n bá dé.",
   "Nothing to compare yet": "Kò sí nǹkan láti fiwéra síbẹ̀",
   "Tap the compare icon on two parts and I will line them up side by side.": "Tẹ àmì ìfiwéra lórí ẹ̀yà méjì, màá tò wọ́n sẹ́gbẹ̀ẹ́ ara wọn.",
+  "Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.": "Àlẹ̀mọ́ ń ṣí Ṣe gbogbo rẹ̀ bí o ṣe fẹ́: iye owó, dídára, olùṣe, àwọ̀, ìdánilójú àti bí àkójọ ṣe rí, gbogbo rẹ̀ ní pánẹ́ẹ̀lì kan.",
 };
 export default DICT;
