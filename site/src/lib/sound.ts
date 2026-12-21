@@ -197,11 +197,17 @@ if (typeof window !== 'undefined' && !(window as unknown as { __seKeys?: boolean
 if (typeof window !== 'undefined' && !(window as unknown as { __sePress?: boolean }).__sePress) {
   (window as unknown as { __sePress?: boolean }).__sePress = true;
   window.addEventListener('pointerdown', (e) => {
+    // R22 #5 (owner: "buttons and sounds take time to make their sounds and effects"): the press sounds on pointer DOWN, the
+    // instant the finger lands, not on click (which waits for the finger to lift, 100-200 ms later). The button's own click
+    // tone that follows is the same tone inside the de-duplication window, so it stays silent: one press, one sound, no lag.
+    if (e.button === 0 || e.pointerType !== 'mouse') { const hit = (e.target as HTMLElement | null)?.closest?.('button, a[href], [role="button"], [role="tab"], [role="switch"], [role="menuitem"], summary, label[for], .ss-bar') as HTMLElement | null;
+      if (hit && !hit.closest('.no-snd, [disabled], [aria-disabled="true"]')) play('click'); }
     const el = (e.target as HTMLElement | null)?.closest?.('button, a[class*="btn"], a[class*="cta"], [role="button"], .ss-bar, .pc-add') as HTMLElement | null;
     if (!el || el.closest('.no-fx, [role="tab"], [role="switch"]')) return;
     // R16 rule 12: icon-only buttons (no background of their own) get the icon flash, never a frame around them
     const cls = el.matches('.se-ico, .se-lm-btn, .se-nav-right button, [data-press="icon"]') ? 'se-press-i' : 'se-press';
-    el.classList.remove('se-press', 'se-press-i'); void el.offsetWidth; el.classList.add(cls); buzz(8); /* R15: a light tap under the finger on phones */
+    // R22 #5: no forced layout (offsetWidth) on the press: on a page this size it stalled the press; the ring restarts next frame
+    el.classList.remove('se-press', 'se-press-i'); requestAnimationFrame(() => el.classList.add(cls)); buzz(8); /* R15: a light tap under the finger on phones */
     window.setTimeout(() => el.classList.remove(cls), 460);
   }, { passive: true, capture: true });
 }

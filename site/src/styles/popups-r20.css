@@ -646,3 +646,9 @@ html body #circuit .mx-fill { background: linear-gradient(90deg, #F7C032, #FFE08
 .hr-chip::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--dot); flex: none; }
 .hr-cn { display: inline-block; }
 .hr-cn::first-letter { text-transform: uppercase; }
+
+/* R22 #29 (full check): the pallet stage stretches to the builder's height; the pallet sat at the bottom and left the top half of the
+   lit stage empty. The pallet now sits in the middle of the light, a little larger, with the caption still on the floor line */
+.wf .wf-floor { justify-content: center !important; }
+.wf .wf-stage3 { margin: auto auto 8px !important; width: min(100%, 760px) !important; }
+.wf .wf-floor-cap { margin-top: auto; }
