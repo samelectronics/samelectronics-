@@ -628,8 +628,15 @@ export async function mount(host, state) {
     { const now = performance.now(), moving = Math.abs(state.p - p) > 0.0004 || state.snap; if (!moving && now - lastDraw < 31) return; lastDraw = now; }
     const f0 = performance.now(); try { frame(); window.__tdFt = performance.now() - f0; } catch (e) { if (!window.__tdErr) { window.__tdErr = e.message; console.error('teardown', e); } }
   };
+  // speed (owner: freezes while scrolling): every page measurement the frame needs is taken HERE, once, before the frame
+  // writes anything; measuring after a write (knockout title, spec labels, link line) forced a full page layout 3-4 times a frame
+  let FR = null;
+  const measureFrame = () => { if (!tag.w0 && tag.isConnected && tag.textContent) tag.w0 = tag.offsetWidth || 220;
+    if (LY && LY.mob) { FR = null; return; } const root2 = host.parentElement; if (!root2) { FR = null; return; }
+    const kS = root2.querySelector('[data-ko="s"]'), dots = {}; root2.querySelectorAll('[data-td-dot]').forEach((d) => { dots[d.getAttribute('data-td-dot')] = d.getBoundingClientRect(); });
+    FR = { hr: host.getBoundingClientRect(), kS: kS ? kS.getBoundingClientRect() : null, kW: kS ? kS.offsetWidth : 1, dots }; };
   const frame = () => {
-    resize(); if (!LY) return;
+    resize(); if (!LY) return; measureFrame();
     let snapped = false; if (state.snap) { p = state.p; state.snap = false; snapped = true; } else p += (state.p - p) * (1 - Math.pow(0.84, Math.max(1, Math.min(4, (performance.now() / 1000 - lastT) * 60))));
     const t = performance.now() / 1000, dt = Math.min(0.05, Math.max(0, t - lastT)), mob = LY.mob; lastT = t;
     const rise = sm((p - T.rise0) / (T.rise1 - T.rise0)), pwr = sm((p - T.pwr0) / (T.pwr1 - T.pwr0));
@@ -726,7 +733,7 @@ export async function mount(host, state) {
     if (!mob) { const root2 = host.parentElement, kS = root2 && root2.querySelector('[data-ko="s"]'), kO = root2 && root2.querySelector('[data-ko="o"]');
       if (kS && kO) { let cs = 'none', co = 'polygon(0 0,0 0,0 0)';
         if ((state.koOn != null ? state.koOn : oT2 < 3.4) && rise * oVis > 0.01) { const P = []; L.forEach((g) => { if (g.visible) OUT.forEach((c) => P.push(proj(cv.copy(c).applyMatrix4(g.matrixWorld)))); }); const hp = hull(P);
-          if (hp.length > 2) { const hr = host.getBoundingClientRect(), r = kS.getBoundingClientRect(), kk = hr.width / w || 1, sc = r.width / (kS.offsetWidth || 1) || 1;
+          if (hp.length > 2 && FR && FR.kS) { const hr = FR.hr, r = FR.kS, kk = hr.width / w || 1, sc = r.width / (FR.kW || 1) || 1;
             const pts2 = hp.concat([hp[0]]).map((q) => ((hr.left + q[0] * kk - r.left) / sc).toFixed(1) + 'px ' + ((hr.top + q[1] * kk - r.top) / sc).toFixed(1) + 'px').join(',');
             co = 'polygon(' + pts2 + ')'; cs = 'polygon(evenodd,-4000px -4000px,9000px -4000px,9000px 9000px,-4000px 9000px,-4000px -4000px,' + pts2 + ')'; } }
         if (kS.dataset.c !== cs) { kS.dataset.c = cs; kS.style.clipPath = cs; kS.style.webkitClipPath = cs; } if (kO.dataset.c !== co) { kO.dataset.c = co; kO.style.clipPath = co; kO.style.webkitClipPath = co; } } }
@@ -790,18 +797,18 @@ export async function mount(host, state) {
       if (tg.length) { const n = tg.length, mid = tg.reduce((a2, b2) => a2 + b2.q[1], 0) / n, gap = 40, y0s = Math.max(LY.top + 10, Math.min(LY.floorY - 20 - gap * (n - 1), mid - (gap * (n - 1)) / 2)); tg.forEach((g2, k) => (g2.ly = y0s + k * gap)); }
       clO.forEach((c, i) => { if (!c.ln.parentNode) { svg.appendChild(c.ln); svg.appendChild(c.dt); } const it = tg[i]; const o = it ? cl((tt - 0.35 - i * 0.12) / 0.3) : 0;
         if (!it || o <= 0) { c.d.style.opacity = 0; c.ln.style.opacity = 0; c.dt.style.opacity = 0; return; }
-        const q = it.q, ly = it.ly; c.d.textContent = specs[it.i] || ''; const lwid = c.d.offsetWidth || 90, rx2 = RT ? Math.min(LY.cx + LY.aW / 2 - lwid, bx + 44) + lwid : Math.max(LY.cx - LY.aW / 2 + lwid, bx - 44);
+        const q = it.q, ly = it.ly; const stx = specs[it.i] || ''; if (c.d.textContent !== stx || !c.w0) { c.d.textContent = stx; c.w0 = c.d.offsetWidth || 90; } const lwid = c.w0, rx2 = RT ? Math.min(LY.cx + LY.aW / 2 - lwid, bx + 44) + lwid : Math.max(LY.cx - LY.aW / 2 + lwid, bx - 44);
         c.d.style.transform = 'translate(' + (rx2 - lwid).toFixed(1) + 'px,' + (ly - 7).toFixed(1) + 'px)'; c.d.style.opacity = o.toFixed(3);
         c.ln.setAttribute('d', 'M' + (RT ? rx2 - lwid - 8 : rx2 + 8).toFixed(1) + ' ' + ly.toFixed(1) + ' L' + bx.toFixed(1) + ' ' + q[1].toFixed(1) + ' H' + q[0].toFixed(1)); c.ln.style.opacity = (o * 0.9).toFixed(3);
         c.dt.setAttribute('cx', q[0].toFixed(1)); c.dt.setAttribute('cy', q[1].toFixed(1)); c.dt.style.opacity = o.toFixed(3); }); }
     // drawer tag beside the slid-out part
     { let hi = -1, hm = 0.04; hovK.forEach((k, s2) => { if (k > hm) { hm = k; hi = s2; } });
       if (hi >= 0) { let xr = -1e9, xl = 1e9, yM = -1e9, ya = 0, yb = 0, n = 0; OUT.forEach((c) => { const q = proj(cv.copy(c).applyMatrix4(L[hi].matrixWorld)); xr = Math.max(xr, q[0]); xl = Math.min(xl, q[0]); ya += q[1]; yM = Math.max(yM, q[1]); n++; }); yb = ya / n;
-        const txt = (state.tags && state.tags[hi]) || ''; const tw = tag.offsetWidth || 220, RT2 = LY.rtl, side = RT2 ? xl - 16 - tw >= 24 : xr + 16 + tw <= w - 24; if (tag.dataset.t !== txt + side + RT2) { tag.dataset.t = txt + side + RT2; tag.innerHTML = (side ? '<span style="position:absolute;' + (RT2 ? 'right' : 'left') + ':-16px;top:50%;width:16px;height:1px;background:rgba(247,192,50,.85)"></span>' : '<span style="position:absolute;left:50%;top:-12px;width:1px;height:12px;background:rgba(247,192,50,.85)"></span>') + txt; } tag.style.transform = side ? 'translate(' + (RT2 ? xl - 16 - tw : xr + 16).toFixed(1) + 'px,' + (yb - 20).toFixed(1) + 'px)' : 'translate(' + Math.max(24, Math.min(w - tw - 24, (xl + xr) / 2 - tw / 2)).toFixed(1) + 'px,' + (yM + 12).toFixed(1) + 'px)'; tag.style.opacity = cl((hm - 0.4) / 0.5).toFixed(3); }
+        const txt = (state.tags && state.tags[hi]) || ''; const tw = tag.w0 || 220, RT2 = LY.rtl, side = RT2 ? xl - 16 - tw >= 24 : xr + 16 + tw <= w - 24; if (tag.dataset.t !== txt + side + RT2) { tag.dataset.t = txt + side + RT2; tag.innerHTML = (side ? '<span style="position:absolute;' + (RT2 ? 'right' : 'left') + ':-16px;top:50%;width:16px;height:1px;background:rgba(247,192,50,.85)"></span>' : '<span style="position:absolute;left:50%;top:-12px;width:1px;height:12px;background:rgba(247,192,50,.85)"></span>') + txt; tag.w0 = 0; } tag.style.transform = side ? 'translate(' + (RT2 ? xl - 16 - tw : xr + 16).toFixed(1) + 'px,' + (yb - 20).toFixed(1) + 'px)' : 'translate(' + Math.max(24, Math.min(w - tw - 24, (xl + xr) / 2 - tw / 2)).toFixed(1) + 'px,' + (yM + 12).toFixed(1) + 'px)'; tag.style.opacity = cl((hm - 0.4) / 0.5).toFixed(3); }
       else tag.style.opacity = 0; }
     const root = host.parentElement, oc = !mob && stepOn && oo >= 0.999 && rise > 0.98 && root ? root.querySelector('[data-td-dot="' + act + '"]') : null;
     let show = false;
-    if (oc) { const hr = host.getBoundingClientRect(), r = oc.getBoundingClientRect(), kk = hr.width / w || 1;
+    if (oc && FR && FR.dots[String(act)]) { const hr = FR.hr, r = FR.dots[String(act)], kk = hr.width / w || 1;
       const sg = LY.rtl ? -1 : 1; let ax = -1e9, ay = 0; CORN.forEach((c) => { cv.copy(c).applyMatrix4(L[act].matrixWorld); const q = proj(cv); if (q[0] * sg > ax) { ax = q[0] * sg; ay = q[1]; } }); ax *= sg;
       const dx2 = (r.left + r.width / 2 - hr.left) / kk, dy2 = (r.top + r.height / 2 - hr.top) / kk, sx2 = ax + 8 * sg, kx = dx2 - 26 * sg;
       cPath.setAttribute('d', 'M' + sx2.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + kx.toFixed(1) + ' ' + dy2.toFixed(1) + ' H' + (dx2 - 6 * sg).toFixed(1));

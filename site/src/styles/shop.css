@@ -577,7 +577,7 @@ html[dir='rtl'] .dp-panel { left: auto; right: 0; }
 .cmp-view { display: block; margin: 8px auto 0; border: 0; background: none; color: var(--g6); font: 600 12.5px Inter, sans-serif; text-decoration: underline; cursor: pointer; }
 .cmp-t tr { animation: spRise .35s both; }
 html[data-shop-dock] .st-offer2 { translate: 0 58px; transition: translate .38s cubic-bezier(.2,.8,.2,1); } .st-offer2 { transition: translate .38s cubic-bezier(.2,.8,.2,1); }
-body:has(.sp-modal, .sp-veil, [aria-modal='true']) .st-offer2 { opacity: 0; pointer-events: none; }
+html.se-f-modal body .st-offer2 { opacity: 0; pointer-events: none; }
 /* Shop · screen grades guide (Screens picked) */
 .sg { margin: 0 0 22px; padding: 22px; border-radius: 22px; background: linear-gradient(150deg, #2E3034, #232427); color: #fff; box-shadow: 0 24px 50px -30px rgba(0,0,0,.6); }
 .sg-hd { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; } .sg-hd b { font: 700 24px/1.15 'Space Grotesk', sans-serif; letter-spacing: -.02em; } .sg-hd small { color: #B9BBBF; font: 400 14px Inter, sans-serif; }
@@ -1829,11 +1829,11 @@ html body .shop-dock.on .shop-dock-ic > :nth-child(1) { transition-delay: .16s; 
 /* R12 (owner: "the shop → Good to know transition is weird: both white, a different width, a different mouse glow"):
    on the shop, Good to know is its own chapter: the hero's graphite material with a soft curved top edge, the same width
    as the shop, white question cards. The filter column fades out at its bottom instead of cutting an item in half. */
-main:has(.shop-grid) #faq.fq-sec, body:has(.shop-grid) #faq.fq-sec { position: relative; margin-top: 40px; padding: 96px 0 110px; border-radius: 48px 48px 0 0; background: radial-gradient(60% 60% at 50% 0%, rgba(247,192,50,.10), transparent 70%), repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4px), #2A2C2F; box-shadow: 0 -30px 60px -40px rgba(38,40,43,.5); }
-body:has(.shop-grid) #faq .fq-wrap { max-width: 1312px; }
-body:has(.shop-grid) #faq .sp-h2, body:has(.shop-grid) #faq .fq-head h2 { color: #fff !important; -webkit-text-fill-color: #fff !important; }
-body:has(.shop-grid) #faq .sp-eb, body:has(.shop-grid) #faq .fq-head small { color: #F7C032 !important; }
-body:has(.shop-grid) #faq .fq-head { margin-bottom: 26px; }
+html.se-f-shopgrid main #faq.fq-sec, html.se-f-shopgrid body #faq.fq-sec { position: relative; margin-top: 40px; padding: 96px 0 110px; border-radius: 48px 48px 0 0; background: radial-gradient(60% 60% at 50% 0%, rgba(247,192,50,.10), transparent 70%), repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4px), #2A2C2F; box-shadow: 0 -30px 60px -40px rgba(38,40,43,.5); }
+html.se-f-shopgrid body #faq .fq-wrap { max-width: 1312px; }
+html.se-f-shopgrid body #faq .sp-h2, html.se-f-shopgrid body #faq .fq-head h2 { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.se-f-shopgrid body #faq .sp-eb, html.se-f-shopgrid body #faq .fq-head small { color: #F7C032 !important; }
+html.se-f-shopgrid body #faq .fq-head { margin-bottom: 26px; }
 .shop-side { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 46px), transparent); }
 /* R12 · cart: the page sits in a graphite-rule section, which painted the headings and the delivery choices WHITE inside
    the white cards (invisible). Text inside the light cards is graphite; plus a cleaner, richer layout. */

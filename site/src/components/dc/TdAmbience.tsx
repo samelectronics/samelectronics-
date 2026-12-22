@@ -97,12 +97,14 @@ export default function TdAmbience() {
     };
     window.addEventListener('se:td-step', hit);
     const progF = () => { raf = 0; const r = host.getBoundingClientRect(); prog = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(progF); };
+    // speed: the teardown's scroll progress is only measured while it is within a screen of the view
+    let nearT = true; const ioN = new IntersectionObserver(([e]) => { nearT = e.isIntersecting; }, { rootMargin: '100% 0px' }); ioN.observe(host);
+    const onScroll = () => { if (nearT && !raf) raf = requestAnimationFrame(progF); };
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting && e.intersectionRect.height > innerHeight * 0.5; sync(); }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }); io.observe(host);
     const touch = () => { touched = true; sync(); };
     ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => window.addEventListener(ev, touch, { passive: true }));
     window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('se:prefs', sync); document.addEventListener('visibilitychange', sync);
-    return () => { window.removeEventListener('se:td-step', hit); io.disconnect(); ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => window.removeEventListener(ev, touch)); window.removeEventListener('scroll', onScroll); window.removeEventListener('se:prefs', sync); document.removeEventListener('visibilitychange', sync); window.clearTimeout(offTm); if (raf) cancelAnimationFrame(raf); teardown(); try { c?.close(); } catch { /* */ } };
+    return () => { window.removeEventListener('se:td-step', hit); io.disconnect(); ioN.disconnect(); ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => window.removeEventListener(ev, touch)); window.removeEventListener('scroll', onScroll); window.removeEventListener('se:prefs', sync); document.removeEventListener('visibilitychange', sync); window.clearTimeout(offTm); if (raf) cancelAnimationFrame(raf); teardown(); try { c?.close(); } catch { /* */ } };
   }, []);
   return <span ref={ref} hidden aria-hidden="true" />;
 }

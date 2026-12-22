@@ -14,7 +14,9 @@ export function tabDot(unread: number) {
   const links = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]'));
   if (!links.length) return; if (fvBase == null) fvBase = links[0].href;
   window.clearInterval(fvIv);
-  const set = (href: string) => links.forEach((l) => { l.href = href; });
+  // speed: the icon links are rewritten only when the picture really changes, and the visible-tab blink steps every 0.5 s
+  let cur = '';
+  const set = (href: string) => { if (href === cur) return; cur = href; links.forEach((l) => { l.href = href; }); };
   // owner R20 #9: while the visitor is on another tab the icon must NOT go grey or lose its dot: it blinks and shines to
   // pull them back (bright ring glow + a light sweep across the logo, dot kept). sh = sweep position 0..1, or -1 for none.
   // R22 #4 (owner: "no emoji, a more attractive icon, never white, a smooth shine running across it, the dot blinking like
@@ -46,7 +48,7 @@ export function tabDot(unread: number) {
       .concat([draw(true, Math.PI / 2, -1, 1, 1), draw(true, -Math.PI / 2, -1, 0.1, 0), draw(true, Math.PI / 2, -1, 1, 1), draw(true, Math.PI / 2, -1, 0.4, 0.3)]).map((u) => u || rest);
     let i = 0, j = 0, was = false;
     fvIv = window.setInterval(() => { if (document.hidden) { was = true; j = (j + 1) % away.length; if (away[j]) set(away[j]); return; }
-      if (was) { was = false; set(fr[0] || rest); } if (!fr.length) return; i = (i + 1) % fr.length; if (fr[i]) set(fr[i]); }, 350); };
+      if (was) { was = false; set(fr[0] || rest); } if (!fr.length) return; i = (i + 1) % fr.length; if (fr[i]) set(fr[i]); }, 500); };
   // owner R18 #37 ("sometimes the tab icon loses the logo, only a yellow circle"): never draw before the logo has really
   // loaded; the latest call wins once it has, and if the logo cannot load the site's own favicon is kept as it is
   fvWant = go;

@@ -133,7 +133,7 @@
 .fz-h { text-wrap: balance; max-width: 1000px; }
 /* owner (28 Oct): the ending is GREY (the site's graphite), never black; same grey carries into the footer and below it */
 .fz { background: radial-gradient(60% 55% at 50% 30%, #3E4044, #33353A 60%, #2E3033) !important; }
-html:has(#finale), html:has(#finale) body { background-color: #34363A; }
+html.se-f-finale, html.se-f-finale body { background-color: #34363A; }
 /* ===== R8 · a cinematic set: a graphite wall, a spotlight falling on the logo, a reflective floor that fades into the
    footer (grey, never black) ===== */
 .fz { background: radial-gradient(55% 46% at 50% 22%, #45474C 0%, #34363A 45%, #2B2D31 100%) !important; isolation: isolate; }
@@ -193,7 +193,7 @@ html:has(#finale), html:has(#finale) body { background-color: #34363A; }
 .fz-btn.line { color: #26282B !important; box-shadow: inset 0 0 0 1.5px rgba(38,40,43,.35) !important; background: rgba(255,255,255,.18); }
 .fz-btn.line:hover { box-shadow: inset 0 0 0 1.5px #26282B !important; background: rgba(255,255,255,.35); }
 .fz-stats b { color: #26282B !important; } .fz-stats small { color: #4A4D52 !important; } .fz-stats span + span { border-inline-start-color: rgba(38,40,43,.18) !important; }
-html:has(#finale), html:has(#finale) body { background-color: #26282B !important; }
+html.se-f-finale, html.se-f-finale body { background-color: #26282B !important; }
 #finale .fz-circ circle.pad { fill: #26282B !important; stroke: rgba(255,255,255,.6) !important; stroke-width: 2.5 !important; filter: none !important; }
 
 /* ===== owner (16 Nov): the finale as a bright product studio ===== */

@@ -671,7 +671,7 @@ html body .shop-dock .ss-prev-go { background: #26282B !important; color: #fff !
 html body .shop-dock .ss-prev-go:hover { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
 
 /* Find My Part is a modal: the medal toast must not sit on its header, so it drops to the bottom while the modal is open */
-html body:has(.fp-scrim) .md-toast, html body:has(.fp-scrim) .mdt-dock { top: auto !important; bottom: 120px !important; }
+html.se-f-fpscrim body .md-toast, html.se-f-fpscrim body .mdt-dock { top: auto !important; bottom: 120px !important; }
 
 /* A40/A64 · ONE palette for every grade tag (cards, part page, search, compare, ads, filters): ten grades, ten distinct hues, one pill style.
    Original keeps the brand yellow with graphite text; OLED Soft is no longer yellow. */

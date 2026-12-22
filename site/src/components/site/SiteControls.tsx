@@ -13,6 +13,7 @@ import MedalWatch from '@/components/account/MedalWatch';
 import { RequestPartHost } from '@/components/shop/ShareSheets';
 import MouseGlow from './MouseGlow';
 import CircuitFx from './CircuitFx';
+import RootFlags from './RootFlags';
 import BrandSelect from './BrandSelect';
 import { refreshRates } from '@/lib/prefs';
 import LinkPreview from './LinkPreview';
@@ -151,6 +152,7 @@ export default function SiteControls() {
       <RequestPartHost />
       <MouseGlow />
       <CircuitFx />
+      <RootFlags />
       <BrandSelect />
       <LinkPreview />
       <HeaderFit />

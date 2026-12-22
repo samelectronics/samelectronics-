@@ -1,7 +1,7 @@
 /* P3 · Ask Samsoom (17 Nov redesign): a calm, professional full-page chat. Graphite sidebar, white conversation,
    answers laid out like receipts, one-tap follow-ups, and a dock with topics, photo, voice and send. */
 .ak { --akw: 860px; display: grid; grid-template-columns: 290px minmax(0, 1fr); height: calc(100vh - 74px); min-height: 560px; background: #F6F7F8; }
-html.se-page:has(.ak) footer { display: none; }
+html.se-page.se-f-ak footer { display: none; }
 html.ak-page .se-launch, html.ak-page [aria-label="Ask Samsoom"] { display: none !important; }
 
 /* sidebar */

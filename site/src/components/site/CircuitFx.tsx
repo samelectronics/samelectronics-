@@ -106,9 +106,18 @@ function upgradePads(svg: SVGSVGElement) {
   });
 }
 
-function scan(reduce: boolean) {
+// speed (owner: "the site freezes while scrolling"): this used to re-scan EVERY svg path on the page 0.4 s after ANY change
+// anywhere, asking the browser for each path's computed style; paths that are not pulses were never marked, so thousands of
+// icon paths were re-checked again and again (12 s of work in one scroll through Home). Now each path is checked once
+// (a WeakSet, no attribute write), only the nodes that were actually added are looked at, and the work waits for idle time.
+const checked = new WeakSet<Element>();
+function scan(reduce: boolean, roots: ParentNode[]) {
   const svgs = new Set<SVGSVGElement>();
-  document.querySelectorAll<SVGPathElement>('svg path:not([data-fx])').forEach((p) => { if (timing(p)) svgs.add(p.ownerSVGElement as SVGSVGElement); });
+  const look = (p: SVGPathElement) => { if (checked.has(p) || p.dataset.fx) return; checked.add(p); if (timing(p)) svgs.add(p.ownerSVGElement as SVGSVGElement); };
+  roots.forEach((r) => {
+    if ((r as Element).tagName === 'path') look(r as SVGPathElement);
+    (r as ParentNode).querySelectorAll?.<SVGPathElement>('svg path:not([data-fx])').forEach(look);
+  });
   svgs.forEach((svg) => {
     if (!svg || svg.closest('.no-fx')) return;
     defs(svg); upgradePads(svg);
@@ -119,10 +128,17 @@ function scan(reduce: boolean) {
 export default function CircuitFx() {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let t = 0; const run = () => { t = 0; try { scan(reduce); } catch (e) { console.warn('[CircuitFx]', e); } };
-    const soon = () => { if (!t) t = window.setTimeout(run, 400); };
-    run(); const mo = new MutationObserver(soon); mo.observe(document.body, { childList: true, subtree: true });
-    return () => { mo.disconnect(); window.clearTimeout(t); };
+    const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    let t = 0, pending: ParentNode[] = [];
+    const run = () => { t = 0; const roots = pending; pending = []; try { scan(reduce, roots); } catch (e) { console.warn('[CircuitFx]', e); } };
+    const soon = () => { if (!t) t = ric ? ric(run, { timeout: 1500 }) : window.setTimeout(run, 400); };
+    pending = [document]; run();
+    const mo = new MutationObserver((recs) => {
+      for (const r of recs) r.addedNodes.forEach((n) => { if (n.nodeType === 1 && ((n as Element).tagName === 'path' || (n as Element).querySelector?.('path'))) pending.push(n as Element); });
+      if (pending.length) soon();
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { mo.disconnect(); };
   }, []);
   return null;
 }
