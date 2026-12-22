@@ -1138,3 +1138,39 @@ html body .pv-about-b .pv-spc dd { white-space: normal !important; overflow: vis
   html body .pv-thumbs button { flex: none; width: 64px !important; height: 64px !important; scroll-snap-align: start; }
   html body .pv-thumbs .pv-photo { flex: none; width: 180px; }
 }
+
+/* R24 #23 phone/tablet: real phone scroll-through fixes */
+/* Story stats: 3 tiles cut "2003" and "Same management" on phone. One row of three on tablet, stacked rows on phone. */
+@media (max-width: 600px) {
+  html body section.st .st-stats { grid-template-columns: 1fr !important; gap: 10px !important; }
+  html body section.st .st-stats > div { display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 16px; align-items: center; padding: 16px 18px !important; }
+  html body section.st .st-stats > div > .st-vis { display: none; }
+  html body section.st .st-stats > div > small { grid-column: 2; grid-row: 1; align-self: end; }
+  html body section.st .st-stats > div > b { grid-column: 1; grid-row: 1 / span 2; font-size: 40px !important; min-width: 3.2ch; }
+  html body section.st .st-stats > div > span { grid-column: 2; grid-row: 2; align-self: start; font-size: 13px !important; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  html body section.st .st-stats > div { padding: 18px 16px !important; }
+  html body section.st .st-stats b { font-size: 40px !important; }
+}
+/* Deals, incoming shipment: the countdown squeezed the title to one word per line. Title first, countdown under it. */
+@media (max-width: 600px) {
+  #deals .dl-ship-h { flex-direction: column !important; gap: 12px !important; }
+  #deals .dl-ship-h > * { width: 100%; }
+}
+/* Visit us: "VISIT US · DUBAI TIME" was cramped beside the big clock. Label on its own line, clock under it. */
+@media (max-width: 600px) {
+  #visit .vs-card .vs-card-top { flex-direction: column !important; align-items: flex-start !important; gap: 6px; }
+}
+
+/* R24 #23 · upright tablet hero (Hero.tsx sets data-tabp + the --hd-* sizes): stacked like the phone, at tablet size.
+   Maths: the scene is 1440 wide at zoom vw/1440 (0.53 on 768, 0.57 on 820, 0.71 on 1024); the text block is zoomed 1.6,
+   so the 70px title reads 60-80px and the 18px copy 15-20px; the 546px device pair is centred: (1440 - 546) / 2 - 836 = -389px. */
+#top[data-tabp] { height: var(--hd-h, 1100px) !important; }
+#top[data-tabp] [data-hero-scene] { height: var(--hd-scene, 1700px) !important; }
+#top[data-tabp] [data-ipad], #top[data-tabp] .se-reel[data-hero-dev], #top[data-tabp] div:has(+ [data-ipad]) { translate: -389px var(--hd-y, 900px) !important; }
+#top[data-tabp] [data-hero-rail] { translate: 0 var(--hd-rail, 840px) !important; }
+#top[data-tabp] [data-hero-scene] > div[style*="polygon(1000px"] { clip-path: polygon(1440px var(--hd-d1, 1100px), 1440px var(--hd-scene, 1700px), 0 var(--hd-scene, 1700px), 0 var(--hd-d2, 1400px)) !important; }
+html body #top[data-tabp] [data-hero-text] { zoom: 1.6 !important; left: 54px !important; top: 128px !important; width: 810px !important; }
+html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; right: 54px !important; }
+#top[data-tabp] [data-hero-text] h1 { font-size: 70px !important; line-height: 1.02 !important; }

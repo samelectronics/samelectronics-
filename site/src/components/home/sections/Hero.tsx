@@ -19,6 +19,19 @@ function usePhoneHeroLayout() {
     const top = document.getElementById('top'), txt = top?.querySelector<HTMLElement>('[data-hero-text]');
     if (!top || !txt) return;
     const set = () => {
+      // R24 #23 (owner: tablet must read like the laptop, nothing tiny): an upright tablet stacks like the phone, text on top at
+      // a readable size and the iPad + phone centred under it; a sideways tablet keeps the laptop composition (it fits there)
+      const tabP = window.innerWidth > 720 && window.innerWidth < 1240 && window.innerHeight > window.innerWidth;
+      top.toggleAttribute('data-tabp', tabP);
+      if (tabP) {
+        top.style.removeProperty('--hd-shift');
+        const zz = top.getBoundingClientRect().width / 1440 || 0.57;
+        const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / zz;
+        const devY = end + 96, scene = devY + 540 + 90;
+        top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
+        top.style.setProperty('--hd-h', Math.ceil((scene + 172) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 + 'px'); top.style.setProperty('--hd-d2', devY + 380 + 'px');
+        return;
+      }
       if (window.innerWidth > 760 && window.innerWidth < 1240) { // iPad: the 1440px stage is scaled down, so the text would start under the taller header; the stage moves down just enough
         const cur = parseFloat(top.style.getPropertyValue('--hd-shift')) || 0;
         const stage = txt.offsetParent as HTMLElement | null, z = stage ? stage.getBoundingClientRect().width / 1440 : 1; // layout position, so the entrance animation cannot skew it
