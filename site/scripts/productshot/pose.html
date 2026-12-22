@@ -150,6 +150,7 @@ function drawCrack(x, w, h, bump) { const C = CRACK, ox = C.ix * w, oy = C.iy * 
 // its own alpha, and stands it in the part's place as a thin glass panel: same pose, light, clear-coat shine and shadow.
 const PHOTO_ID = Q.get('photo') || '';
 const PHOTO = PHOTO_ID ? await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/backs/' + (Q.get('brand') || '') + '.webp'; }) : null; // prepared by backs.py from the newest model's real photo
+const BATLOGO = Q.get('item') === 'bat' && Q.get('brand') ? await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/brands/' + Q.get('brand') + '.svg'; }) : null;
 function backHalf(im) {
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height, col = new Array(W).fill(0);
@@ -338,13 +339,83 @@ function product() {
     const b1 = bk(0.5); b1.position.set(-0.28, -0.24, 0.04); g.add(b1); const b2 = bk(0.34); b2.position.set(0.3, -0.24, 0.04); b2.rotation.z = 0.12; g.add(b2);
     g.rotation.x = -0.35; g.userData.size = [0.95, 0.62]; g.userData.maxK = 2.2; }
   else if (ITEM === 'frm') { g.add(take(S.L[1])); g.userData.size = [PW, PH]; }
-  else if (ITEM === 'bat') { const b = take(S.L[4]); b.position.y = 0.51; g.add(b); g.userData.size = [1.06, 1.6]; }
+  else if (ITEM === 'bat') { const b = take(S.L[4]); b.position.y = 0.51; g.add(b); g.userData.size = [1.06, 1.6];
+    // R24 #12 (owner: "batteries per brand, ultra real"): each brand's battery wears its own label, the way the real cells
+    // differ: label colour, the brand's logo, the cell type and safety marks, a serial barcode. No invented capacity or part
+    // code: we have no confirmed figures for the newest models, so the label states only what is true.
+    const BR = Q.get('brand');
+    if (BR) {
+      const TH = { apple: ['#1C1D1F', '#E9EAEC'], samsung: ['#16181C', '#DADDE2'], google: ['#F1F2F3', '#26282B'], huawei: ['#202226', '#E6E7E9'], honor: ['#1E2024', '#E6E7E9'],
+        xiaomi: ['#141517', '#E3E4E6'], redmi: ['#141517', '#E3E4E6'], poco: ['#141517', '#F5C02A'], oppo: ['#18191C', '#E6E7E9'], realme: ['#F2C230', '#1A1B1D'],
+        oneplus: ['#1A1B1E', '#E6E7E9'], vivo: ['#1B1D22', '#E6E7E9'], nokia: ['#EDEEF0', '#1F3B78'], infinix: ['#17181B', '#E6E7E9'], tecno: ['#17181B', '#E6E7E9'] }[BR] || ['#121315', '#F2F3F4'];
+      const logo = BATLOGO;
+      const NAME = { apple: 'iPhone', samsung: 'Galaxy', google: 'Pixel', huawei: 'HUAWEI', honor: 'HONOR', xiaomi: 'Xiaomi', redmi: 'Redmi', poco: 'POCO', oppo: 'OPPO', realme: 'realme', oneplus: 'OnePlus', vivo: 'vivo', nokia: 'Nokia', infinix: 'Infinix', tecno: 'TECNO' }[BR] || '';
+      let seed = 7; for (const ch of BR) seed = (seed * 31 + ch.charCodeAt(0)) % 9973; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const lt = cv(640, 908, (x, w, h) => {
+        x.fillStyle = TH[0]; x.fillRect(0, 0, w, h);
+        if (logo) { const lw = 260, lh = lw * (logo.height / logo.width || 0.3); const t = document.createElement('canvas'); t.width = lw; t.height = Math.max(1, Math.round(lh)); const y2 = t.getContext('2d'); y2.drawImage(logo, 0, 0, lw, lh); y2.globalCompositeOperation = 'source-in'; y2.fillStyle = TH[1]; y2.fillRect(0, 0, lw, lh); x.drawImage(t, 40, 52, lw, Math.min(lh, 110)); }
+        x.fillStyle = TH[1]; x.font = '700 38px Inter, sans-serif'; x.fillText('Li-ion Polymer Battery', 40, 236);
+        x.globalAlpha = 0.75; x.font = '500 24px Inter, sans-serif'; x.fillText('Replacement cell for ' + NAME + ' phones', 40, 280); x.fillText('Rechargeable · Built-in protection circuit', 40, 316); x.globalAlpha = 1;
+        x.fillStyle = TH[1]; x.globalAlpha = 0.25; x.fillRect(40, 352, w - 80, 2); x.globalAlpha = 0.7; x.font = '400 18px Inter, sans-serif';
+        ['Do not disassemble, puncture, crush or heat above 60 °C.', 'Use only a compatible charger. Do not short-circuit.', 'Replace only with a battery of the same type.'].forEach((t, i) => x.fillText(t, 40, 392 + i * 28)); x.globalAlpha = 1;
+        x.strokeStyle = TH[1]; x.lineWidth = 3; x.strokeRect(46, 520, 52, 64); x.beginPath(); x.moveTo(40, 514); x.lineTo(104, 590); x.moveTo(104, 514); x.lineTo(40, 590); x.stroke();
+        x.beginPath(); x.moveTo(170, 518); x.lineTo(206, 586); x.lineTo(134, 586); x.closePath(); x.stroke(); x.fillStyle = TH[1]; x.font = '700 34px Inter, sans-serif'; x.fillText('!', 164, 578);
+        x.font = '700 22px "JetBrains Mono", monospace'; x.fillText('Li-ion', 240, 562); x.globalAlpha = 0.7; x.font = '500 18px "JetBrains Mono", monospace'; x.fillText('RECYCLE', 240, 588); x.globalAlpha = 1;
+        x.fillStyle = '#F7C032'; x.beginPath(); x.arc(w - 100, 560, 56, 0, PI * 2); x.fill(); x.fillStyle = '#1A1B1D'; x.textAlign = 'center'; x.font = '700 21px "Space Grotesk", sans-serif'; x.fillText('TESTED', w - 100, 556); x.font = '600 14px "JetBrains Mono", monospace'; x.fillText('SAM · DEIRA', w - 100, 578); x.textAlign = 'left';
+        x.fillStyle = '#F2F3F4'; x.fillRect(40, 680, w - 80, 170); x.fillStyle = '#121315'; let bx = 60; while (bx < w - 70) { const bw2 = 2 + Math.floor(rnd() * 5); x.fillRect(bx, 698, bw2, 100); bx += bw2 + 2 + Math.floor(rnd() * 4); }
+        x.font = '600 18px "JetBrains Mono", monospace'; x.fillText('SE-BAT-' + BR.toUpperCase().slice(0, 3) + ' · ' + String(1000 + Math.floor(rnd() * 8999)), 60, 832); });
+      lt.colorSpace = THREE.SRGBColorSpace;
+      // the label sits on the cell's front face: find the face from the battery's own size and cover it
+      b.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(b), sz = bb.getSize(new THREE.Vector3()), cc = bb.getCenter(new THREE.Vector3());
+      const lab = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.86, sz.y * 0.79), new THREE.MeshPhysicalMaterial({ map: lt, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.9 }));
+      lab.position.set(cc.x - g.position.x, cc.y - g.position.y - sz.y * 0.03, bb.max.z - g.position.z + 0.002); lab.castShadow = false; g.add(lab);
+    } }
   else if (ITEM === 'board') { const b = take(S.L[3]); b.position.set(0.23, -0.81, 0); g.add(b); g.userData.size = [0.9, 1.24]; }
-  else if (ITEM === 'cam') { const b = take(S.L[5]); b.position.set(-(S.ISL ? S.ISL.x : 0.45), -(S.ISL ? S.ISL.y : 0.95), 0); g.add(b); /* R22 #44: each brand's own module (its island and lens layout), centred */
+  else if (ITEM === 'cam') {
+    // R24 #12 (owner: "cameras per brand, ultra real"): no more flat black plate with holes. A real rear camera assembly as it
+    // comes out of the phone: every camera its own brushed-metal sensor can with a coated, multi-layer glass lens in a black
+    // barrel; the periscope zoom a long block with a square window; all held in a matte black bracket, each can's flex
+    // running into one main flex that ends in the board connector. The layout follows each brand's newest phone.
+    const CAMS = { // [x, y, kind] kind: L main, M ultra-wide/secondary, S small, P periscope
+      apple: [[-0.2, 0.2, 'L'], [-0.2, -0.24, 'M'], [0.22, -0.02, 'P']], samsung: [[0, 0.44, 'L'], [0, 0, 'M'], [0, -0.42, 'M'], [0.34, 0.2, 'P']],
+      xiaomi: [[-0.2, 0.2, 'L'], [0.2, 0.2, 'M'], [-0.2, -0.22, 'P'], [0.2, -0.22, 'M']], redmi: [[0, 0.3, 'L'], [0, -0.12, 'M'], [0, -0.42, 'S']],
+      poco: [[-0.2, 0.18, 'L'], [0.2, 0.18, 'M'], [0, -0.24, 'M']], huawei: [[0, 0.3, 'L'], [-0.26, -0.12, 'M'], [0.26, -0.12, 'P'], [0, -0.4, 'S']],
+      honor: [[-0.2, 0.2, 'L'], [0.2, 0.2, 'M'], [0, -0.22, 'P']], oppo: [[-0.2, 0.2, 'L'], [0.2, 0.2, 'M'], [-0.2, -0.22, 'P'], [0.2, -0.22, 'M']],
+      realme: [[-0.2, 0.2, 'L'], [0.2, 0.2, 'M'], [0, -0.22, 'P']], oneplus: [[-0.2, 0.2, 'L'], [0.2, 0.2, 'M'], [0, -0.22, 'P']],
+      google: [[-0.4, 0, 'M'], [0, 0, 'L'], [0.44, 0, 'P']], nokia: [[0, 0.2, 'L'], [0, -0.2, 'M']], vivo: [[0, 0.26, 'L'], [-0.24, -0.2, 'M'], [0.24, -0.2, 'P']],
+      infinix: [[0, 0.3, 'L'], [0, -0.1, 'M'], [0, -0.38, 'S']], tecno: [[-0.2, 0.2, 'L'], [0.2, 0.2, 'M'], [0, -0.22, 'P']] };
+    const lay = CAMS[Q.get('brand') || ''] || CAMS.apple;
+    const glassM = new THREE.MeshPhysicalMaterial({ color: 0x0b0d1a, roughness: 0.04, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [220, 680], envMapIntensity: 2.4 });
+    const innerM = new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: 0.2, metalness: 0.3 });
+    const canM = mMetal(0x9ea3aa, 0.28), barM = mBlack(0.3), brkM = new THREE.MeshPhysicalMaterial({ color: 0x2c2e32, roughness: 0.7, metalness: 0.2 }), flxM = mFlex();
+    const rear = new THREE.Group(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    for (const [x, y, k] of lay) {
+      const u = new THREE.Group(), z = k === 'L' ? 0.36 : k === 'P' ? 0.3 : k === 'S' ? 0.2 : 0.3;
+      if (k === 'P') { // periscope: a long block lying along the phone, the light enters through a square window
+        const blk = RB(0.3, 0.6, 0.15, 0.025, canM); u.add(blk); const win = RB(0.2, 0.2, 0.02, 0.02, glassM); win.position.set(0, 0.14, 0.08); u.add(win);
+        const fr2 = RB(0.24, 0.24, 0.016, 0.03, barM); fr2.position.set(0, 0.14, 0.072); u.add(fr2); const lbl = RB(0.2, 0.18, 0.004, 0.01, mBlack(0.6)); lbl.position.set(0, -0.15, 0.077); u.add(lbl);
+        y0 = Math.min(y0, y - 0.3); y1 = Math.max(y1, y + 0.3); x0 = Math.min(x0, x - 0.15); x1 = Math.max(x1, x + 0.15);
+      } else {
+        const can = RB(z, z, 0.16, 0.03, canM); u.add(can);
+        const rr = z * 0.4, bar = CY(rr, 0.07, barM); bar.position.z = 0.11; u.add(bar);
+        const ring = CY(rr * 1.06, 0.012, mMetal(0x7b8087, 0.2)); ring.position.z = 0.085; u.add(ring);
+        const gl = CY(rr * 0.82, 0.012, glassM); gl.position.z = 0.148; u.add(gl);
+        const ins = CY(rr * 0.34, 0.006, innerM); ins.position.z = 0.156; u.add(ins);
+        y0 = Math.min(y0, y - z / 2); y1 = Math.max(y1, y + z / 2); x0 = Math.min(x0, x - z / 2); x1 = Math.max(x1, x + z / 2);
+      }
+      u.position.set(x, y, 0.02); rear.add(u);
+    }
+    const bw = x1 - x0 + 0.06, bh = y1 - y0 + 0.06, bcx = (x0 + x1) / 2, bcy = (y0 + y1) / 2;
+    const brk = RB(bw, bh, 0.025, 0.035, brkM); brk.position.set(bcx, bcy, -0.07); rear.add(brk);
+    // flexes: one short ribbon behind each can into a spine that runs down to the connector
+    const spineTop = bcy, spineBot = y0 - 0.55; const sp = RB(0.16, spineTop - spineBot, 0.008, 0.01, flxM); sp.position.set(bcx, (spineTop + spineBot) / 2, -0.1); rear.add(sp);
+    const st = RB(0.24, 0.12, 0.02, 0.01, mMetal(0xc4c8cd, 0.3)); st.position.set(bcx, spineBot + 0.12, -0.09); rear.add(st);
+    const rcn = connector(0.24); rcn.position.set(bcx, spineBot, -0.1); rear.add(rcn);
+    rear.position.set(-bcx - 0.12, -bcy + 0.18, 0); g.add(rear); /* R22 #44: each brand's own module (its island and lens layout), centred */
     // + the front camera module on its own flex, so the set reads as "cameras"; the set is capped below the standard height
     const fc = new THREE.Group(), body = RB(0.3, 0.3, 0.12, 0.04, mBlack(0.35)); fc.add(body); const ln = CY(0.09, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x05060a, roughness: 0.05, clearcoat: 1, envMapIntensity: 2 })); ln.position.z = 0.065; fc.add(ln); const rg2 = CY(0.11, 0.012, mMetal(0x8c9096, 0.25)); rg2.position.z = 0.058; fc.add(rg2);
-    const fr = RB(0.14, 0.42, 0.006, 0.01, mFlex()); fr.position.set(0, -0.36, -0.02); fc.add(fr); const cn = connector(0.2); cn.position.set(0, -0.6, 0); fc.add(cn); fc.position.set(0.32, -0.55, 0.02); g.add(fc);
-    g.userData.size = [0.62, 1.12]; g.userData.maxK = 2.1; }
+    const fr = RB(0.14, 0.42, 0.006, 0.01, mFlex()); fr.position.set(0, -0.36, -0.02); fc.add(fr); const cn = connector(0.2); cn.position.set(0, -0.6, 0); fc.add(cn); fc.position.set(x1 - bcx - 0.12 + 0.28, -0.42, 0.02); g.add(fc);
+    g.userData.size = [bw + 0.42, bh + 0.75]; g.userData.maxK = 2.1; }
   else if (ITEM === 'flx') { // the charging-port flex as it is sold: the port board and its one ribbon (no coax, no second ribbon)
     const f = take(S.L[2]); const drop = []; f.traverse((m) => { if (!m.isMesh) return; if (m.geometry.type === 'TubeGeometry') drop.push(m); else if (m.position.x < -0.45 && m.position.y > -1.15) drop.push(m); else if (m.geometry.type === 'CylinderGeometry' && m.position.x < -0.6) drop.push(m); }); drop.forEach((m) => m.parent.remove(m));
     f.position.set(-0.1, 0.4, 0); g.add(f); g.userData.size = [1.4, 2.0]; }

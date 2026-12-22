@@ -20,6 +20,10 @@ for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'gla
 // R22 #44: a back cover per brand (pose.html ?brand=), on the white carton and on its own
 for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google']) { JOBS['part-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: br }; JOBS['solo-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; for (const v of ['back', 'tilt']) JOBS['solo-bcv-' + br + '-' + v] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: v };
   JOBS['part-cam-' + br] = { item: 'cam', box: 'white', lcd: 'plain', label: '', brand: br }; JOBS['solo-cam-' + br] = { item: 'cam', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; for (const v of ['back', 'tilt']) JOBS['solo-cam-' + br + '-' + v] = { item: 'cam', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: v }; }
+// R24 #12: a battery per brand too (its own label colour and logo), on the carton, on its own, and from behind / tilted
+for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google']) {
+  JOBS['part-bat-' + br] = { item: 'bat', box: 'white', lcd: 'plain', label: '', brand: br }; JOBS['solo-bat-' + br] = { item: 'bat', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br };
+  for (const v of ['back', 'tilt']) JOBS['solo-bat-' + br + '-' + v] = { item: 'bat', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: v }; }
 // R24 #12: each brand's back cover is the real back of its newest phone (the representative Home and the Shop show), on the
 // carton and on its own. The ids come from the same automatic "latest model" picker (ModelPhoto.tsx), written out by
 // scripts/productshot/latest.json (node scripts/productshot/latest.mjs).

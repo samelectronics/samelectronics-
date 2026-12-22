@@ -121,7 +121,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const SOLO: Record<string, string> = { SCR: 'scr', BAT: 'bat', FLX: 'flx', BCV: 'bcv', FRM: 'frm', CAM: 'cam', SML: 'sml' };
   // R22 #44: a back cover or a camera shows its own brand's part from every angle
   const BCV_BR = ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google'];
-  const soloK = '/assets/pose/solo-' + (SOLO[p.category] || 'sml') + ((p.category === 'BCV' || p.category === 'CAM') && BCV_BR.includes(p.brand) ? '-' + p.brand : '');
+  const soloK = '/assets/pose/solo-' + (SOLO[p.category] || 'sml') + ((p.category === 'BCV' || p.category === 'CAM' || p.category === 'BAT') && BCV_BR.includes(p.brand) ? '-' + p.brand : '');
   // R24 #12: a brand's back cover is now the real back of its newest phone, so it has no rendered back/tilt angles
   const realBcv = p.category === 'BCV' && BCV_BR.includes(p.brand);
   const shots = p.imgBig ? [p.imgBig, soloK + '-960.webp', ...(realBcv ? [] : [soloK + '-back-960.webp', soloK + '-tilt-960.webp'])].concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + p.model_id + '.webp'] : []) : [];
