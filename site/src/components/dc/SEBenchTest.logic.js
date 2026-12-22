@@ -39,8 +39,24 @@ class Component extends DCLogic {
       yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.travel * PS[i]) : window.scrollY; },
       index: () => { const g = geo(); if (!g) return 0; const q = (window.scrollY - g.top) / g.travel; let bi = 0; PS.forEach((x, i) => { if (Math.abs(x - q) < Math.abs(PS[bi] - q)) bi = i; }); return bi; } });
     window.seBench = (p) => { this.ov = p; this.p = p; this.frame(true); };
+    // R24 (owner: "the rig doesn't stop you on my phone, it doesn't let you scroll slowly"): on phones and tablets the page
+    // is held on the rig when you arrive scrolling down, and each swipe moves ONE check (load, display, touch → QUALITY,
+    // True Tone → WARRANTY, battery → PRICE, passed). Swiping on from the last check (or back from the first) lets go;
+    // the Skip chip and two quick swipes also let you through, the same rules as the Teardown.
+    if (!this.offStep) {
+      let idx = 0, rel = null, lastY = window.scrollY;
+      const yFor = (i) => { const g = geo(); return g ? Math.round(g.top + g.travel * PS[i]) : window.scrollY; };
+      const hold = () => import('@/lib/scrollHold').then((m) => {
+        if (rel || (window.__seJumpForced || 0) > performance.now()) return;
+        const R = this.secRef.current; if (!R) return; const r = R.getBoundingClientRect(); if (r.top > window.innerHeight * 0.6 || r.bottom < 0) return;
+        idx = 0; rel = m.holdAt(R, { at: () => yFor(0), onSwipe: (d) => { const n = idx + d; if (n < 0 || n >= PS.length) { rel && rel(); return d > 0 ? undefined : undefined; } idx = n; return yFor(idx); }, onRelease: () => { rel = null; this._rigDone = true; setTimeout(() => { this._rigDone = false; }, 4000); if (idx >= PS.length - 1) window.scrollTo({ top: yFor(PS.length - 1) + Math.round(window.innerHeight * 0.4), behavior: 'smooth' }); } });
+      }).catch(() => {});
+      this.onRigScroll = () => { const y = window.scrollY, down = y > lastY; lastY = y; if (!down || rel) return; const R = this.secRef.current; if (!R) return; const top = R.getBoundingClientRect().top; if (top < window.innerHeight * 0.35 && R.getBoundingClientRect().bottom > window.innerHeight * 0.5 && !this._rigDone) hold(); };
+      window.addEventListener('scroll', this.onRigScroll, { passive: true });
+      this.offRigHold = () => { window.removeEventListener('scroll', this.onRigScroll); rel && rel(); };
+    }
   }
-  componentWillUnmount() { this.offStep && this.offStep(); window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() { this.offStep && this.offStep(); this.offRigHold && this.offRigHold(); window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
   q(k) { const R = this.secRef.current; if (!R) return null; this._q = this._q || {}; const c = this._q[k]; if (c && c.isConnected) return c; return (this._q[k] = R.querySelector('[data-b="' + k + '"]')); }
   set(k, s) { const e = this.q(k); if (e) for (const n in s) { const v = s[n]; if (e.style[n] !== v) e.style[n] = v; } return e; }
   frame(force) {

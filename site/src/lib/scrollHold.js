@@ -9,12 +9,14 @@ let active = null;
 /** owner (19 Nov): any jump the visitor asks for (menu, buttons, Skip) lets go of a hold first */
 export function releaseHold() { if (active) active(); }
 if (typeof window !== 'undefined') window.__seReleaseHold = releaseHold;
-export function holdAt(el, { onSwipe, onRelease } = {}) {
+export function holdAt(el, { onSwipe, onRelease, at } = {}) {
   if (typeof window === 'undefined' || !el) return () => {};
   if (active) active();
   const head = document.querySelector('header, .se-nav, [data-sc-name="SE Nav"]');
   const off = head ? Math.min(90, head.getBoundingClientRect().height) : 64;
-  const target = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - off);
+  // R24 (owner: "the teardown and the rig don't stop you on my phone"): `at()` may give the exact y to hold at (the rig
+  // holds at each of its checks); onSwipe may return a new y, and the hold glides there and keeps holding
+  const target = () => (at ? at() : Math.max(0, el.getBoundingClientRect().top + window.scrollY - off));
   let goal = target();
   window.scrollTo({ top: goal, behavior: 'smooth' });
   // Momentum scrolling on phones and tablets can carry the page past the section after the hold starts: pull it back.
@@ -23,7 +25,7 @@ export function holdAt(el, { onSwipe, onRelease } = {}) {
   const fix = setTimeout(() => { goal = target(); window.scrollTo({ top: goal }); settling = 0; }, 750);
   let y0 = null, x0 = null, used = false, taps = [];
   const fast = () => { const n = performance.now(); taps = taps.filter((t) => n - t < 1200); taps.push(n); return taps.length >= 2; };
-  const swipe = (dir) => { if (fast()) { release(); return; } onSwipe && onSwipe(dir); };
+  const swipe = (dir) => { if (fast()) { release(); return; } const ny = onSwipe && onSwipe(dir); if (done) return; clearTimeout(wd); wd = setTimeout(release, 12000); if (typeof ny === 'number') { goal = ny; settling = performance.now(); window.scrollTo({ top: goal, behavior: 'smooth' }); } };
   const ts = (e) => { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; used = false; };
   const tm = (e) => {
     if (e.target && e.target.closest && e.target.closest('.sh-skip')) return;
@@ -53,7 +55,7 @@ export function holdAt(el, { onSwipe, onRelease } = {}) {
     document.documentElement.classList.remove('sh-on');
     onRelease && onRelease();
   }
-  const wd = setTimeout(release, 12000); /* never held for long: the page lets go on its own while the show keeps playing */
+  let wd = setTimeout(release, 12000); /* never held for long: the page lets go on its own while the show keeps playing */
   active = () => { clearTimeout(wd); release(); };
   return active;
 }
