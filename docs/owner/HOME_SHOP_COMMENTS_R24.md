@@ -24,3 +24,11 @@
 17. Visit us · Dubai time: the bar is a copy of another bar; the buttons next to WhatsApp / WeChat are cramped.
 18. Footer glow runs too fast.
 19. Review all animations for lag; all dark colours must be graphite, never black.
+20. Shop: review everything — colours, effects and buttons like Home, professional, nothing crowded. The phone model view:
+    the title and info are bigger than the phone itself; find a better presentation.
+21. The "something went wrong" pop-up: make it better; its "Report to us" button does not work.
+22. After all changes: speed and language sweep on everything new.
+23. Phone and tablet: a complete rebuild (they are not the same size and function as laptop). Full recheck of every page
+    and feature, Home from the hero to the end, then Shop, in order. Calculations of how much each element shrinks to
+    fit. What is seen on laptop must be the same on phone and tablet. Full revision and reporting.
+    Owner's example (iPhone, Safari): the Home hero on the phone looks broken.

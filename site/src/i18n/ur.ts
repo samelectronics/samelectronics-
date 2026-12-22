@@ -4742,5 +4742,9 @@ const DICT: Record<string, string> = {
   "Euro": "یورو",
   "US dollar": "امریکی ڈالر",
   "Today's rate": "آج کا ریٹ",
+  "Send us the report": "ہمیں رپورٹ بھیجیں",
+  "The report is already written": "رپورٹ پہلے سے لکھی ہوئی ہے",
+  "Copy the report": "رپورٹ کاپی کریں",
+  "Paste it on WeChat or anywhere": "اسے WeChat یا کہیں بھی پیسٹ کریں",
 };
 export default DICT;

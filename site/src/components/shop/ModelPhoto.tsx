@@ -19,28 +19,49 @@ export const KIND_MODEL: Record<string, { id: string; h: number }> = {
   tablet: { id: 'apple-ipad-pro-13', h: 0.9 },
   watch: { id: 'apple-apple-watch-ultra-3-x', h: 0.72 },
 };
-// R22 #1–2 (owner: "each brand's representative (phone, tablet, watch) must always be its LATEST model"; "today every
-// brand shows the iPhone"): the newest model of each brand that has a real photo. Update this table when a newer
-// model's photo arrives; a brand or device type missing here falls back to the newest photo in the catalogue order.
-export const LATEST: Record<string, Partial<Record<'phone' | 'tablet' | 'watch', string>>> = {
-  // R23 #22 (owner: "tablets and watches keep Apple's; show each brand's own"): every brand's newest phone, tablet and
-  // watch that has a real photo (re-picked after the 2,291 photos from all the owner's ZIPs)
-  apple: { phone: 'apple-iphone-18-pro-max-x', tablet: 'apple-ipad-pro-13', watch: 'apple-apple-watch-ultra-3-x' },
-  samsung: { phone: 'samsung-galaxy-s26-ultra-x', tablet: 'samsung-galaxy-tab-s11-ultra-x', watch: 'samsung-galaxy-watch-ultra2-x' },
-  xiaomi: { phone: 'xiaomi-xiaomi-17-ultra-x', tablet: 'xiaomi-xiaomi-pad-9-pro-x', watch: 'xiaomi-xiaomi-watch-s5-46mm-x' },
-  redmi: { phone: 'redmi-redmi-note-15-pro-china-x', tablet: 'redmi-redmi-pad-2-pro-x', watch: 'redmi-redmi-watch-6-x' },
-  poco: { phone: 'poco-poco-x8-pro-x', tablet: 'poco-poco-pad-x1-x' },
-  huawei: { phone: 'huawei-huawei-mate-80-pro-max-x', tablet: 'huawei-huawei-matepad-pro-13-2-2025-x', watch: 'huawei-huawei-watch-gt-7-pro-x' },
-  honor: { phone: 'honor-honor-magic7-pro-x', tablet: 'honor-honor-pad-x10-pro-max-x', watch: 'honor-honor-watch-6-pro-x' },
-  oppo: { phone: 'oppo-oppo-find-x9-ultra-x', tablet: 'oppo-oppo-pad-5-pro-x', watch: 'oppo-oppo-watch-x3-x' },
-  realme: { phone: 'realme-realme-gt-8-pro-x', tablet: 'realme-realme-pad-3-x', watch: 'realme-realme-watch-5-x' },
-  oneplus: { phone: 'oneplus-oneplus-12' },
-  google: { phone: 'google-google-pixel-11-pro-xl-x', watch: 'google-google-pixel-watch-5-x' },
-  nokia: { phone: 'nokia-nokia-xr21-x' },
-  vivo: { phone: 'vivo-vivo-x300-ultra-x', tablet: 'vivo-vivo-pad6-pro-x', watch: 'vivo-vivo-watch-5-x' },
-  infinix: { phone: 'infinix-infinix-zero-6-pro-x' },
-  tecno: { phone: 'tecno-tecno-phantom-v-fold2-x', tablet: 'tecno-tecno-megapad-2-x' },
+// R24 #8 (owner: "review every brand's phone, tablet and watch representative; always pick the LATEST model automatically"):
+// no hand-kept table any more. For each brand and device type the newest generation of its top line is found from the
+// photos themselves (Galaxy S26 beats S20, Find X10 beats X9), then the top variant of that generation (Ultra, Pro Max,
+// Pro XL, Pro, plain; Lite/FE/fold/regional editions last). A newer model's photo arriving is picked up on its own.
+const kindOfPhoto = (id: string): 'phone' | 'tablet' | 'watch' | null => {
+  const s = id.split('-').slice(1).join('-');
+  if (/buds|band-|-band\b/.test(s)) return null;
+  if (/watch/.test(s)) return 'watch';
+  if (/(^|-)(i?pad|matepad|megapad|xpad|tab)(-|\d|$)|tablet|nokia-t\d+/.test(s)) return 'tablet';
+  return 'phone';
 };
+// each brand's top line per device type; the bracket is the generation number (newest = highest)
+const TOP_LINE: Record<string, Partial<Record<'phone' | 'tablet' | 'watch', RegExp>>> = {
+  apple: { phone: /iphone-(\d+)/, tablet: /ipad-pro-(1[13])/, watch: /watch-ultra-(\d+)/ },
+  samsung: { phone: /galaxy-s(\d+)/, tablet: /tab-s(\d+)/, watch: /galaxy-watch-?(\d+)/ },
+  xiaomi: { phone: /xiaomi-xiaomi-(\d+)/, tablet: /xiaomi-pad-(\d+)/, watch: /watch-s(\d+)/ },
+  redmi: { phone: /note-(\d+)/, tablet: /pad-(\d+)/, watch: /watch-(\d+)/ },
+  poco: { phone: /poco-[xf](\d+)/, tablet: /pad-x(\d+)/ },
+  huawei: { phone: /mate-(\d+)/, tablet: /matepad-pro-.*?(20\d\d)/, watch: /watch-gt-(\d+)/ },
+  honor: { phone: /magic(\d+)/, tablet: /pad-x?(\d+)-pro/, watch: /watch-(\d+)/ },
+  oppo: { phone: /find-x(\d+)/, tablet: /pad-(\d+)/, watch: /watch-(\d+)/ },
+  realme: { phone: /gt-(\d+)/, tablet: /pad-(\d+)/, watch: /watch-(\d+)/ },
+  oneplus: { phone: /oneplus-oneplus-(\d+)/ },
+  google: { phone: /pixel-(\d+)/, watch: /pixel-watch-(\d+)/ },
+  nokia: { phone: /nokia-xr(\d+)/, tablet: /nokia-t(\d+)/ },
+  vivo: { phone: /vivo-x(\d+)/, tablet: /vivo-pad(\d+)/, watch: /vivo-watch-(\d+)/ },
+  infinix: { phone: /note-(\d+)/ },
+  tecno: { phone: /camon-(\d+)/, tablet: /megapad/ },
+};
+const variantRank = (s: string) =>
+  (/ultra/.test(s) ? 6 : /pro-max/.test(s) ? 5 : /pro-xl/.test(s) ? 4 : /pro-plus/.test(s) ? 3.5 : /-pro(-|$)/.test(s) ? 3 : /plus/.test(s) ? 2 : 1)
+  - (/mini|lite|-fe(-|$)|-e-x$|neo|slim|fold|flip|china|india|4g|active|classic|-se-|turbo/.test(s) ? 2.5 : 0)
+  + (/46mm|-13(-|$)/.test(s) ? 0.2 : 0) + (/-x$/.test(s) ? 0.1 : 0);
+export const LATEST: Record<string, Partial<Record<'phone' | 'tablet' | 'watch', string>>> = (() => {
+  const ids = Object.keys(P), out: Record<string, Partial<Record<'phone' | 'tablet' | 'watch', string>>> = {};
+  for (const b of Object.keys(TOP_LINE)) for (const k of Object.keys(TOP_LINE[b]) as ('phone' | 'tablet' | 'watch')[]) {
+    const re = TOP_LINE[b][k]!; const pool = ids.filter((i) => i.startsWith(b + '-') && kindOfPhoto(i) === k && re.test(i)); if (!pool.length) continue;
+    const g = (i: string) => { const m = i.match(re); return m && m[1] ? +m[1] : -1; }; const top = Math.max(...pool.map(g));
+    const same = pool.filter((i) => g(i) === top).sort((x, z) => variantRank(z) - variantRank(x)); // ties keep photo order (newest batch first)
+    (out[b] = out[b] || {})[k] = same[0];
+  }
+  return out;
+})();
 /** the representative photo id of a brand's device type: the table above, else the newest photo among `ids` (catalogue order is oldest first) */
 export function latestId(brand: string | null | undefined, kind: string, ids: string[] = []): string | null {
   const t = brand ? LATEST[brand]?.[kind as 'phone'] : undefined;

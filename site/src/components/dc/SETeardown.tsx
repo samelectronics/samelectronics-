@@ -461,7 +461,7 @@ function render(v: Vals) {
                         const v2 = { ...v, w: __it, $index: __i };
                         return ((v: Vals) => (
                           <React.Fragment key={__i}>
-                            <span style={{ display: 'block', overflow: 'visible', padding: '0 .04em .14em 0', marginBottom: '-.06em' }}>
+                            <span className="td-msg-ln" style={{ display: 'block', overflow: 'visible', padding: '0 .04em .14em 0', marginBottom: '-.06em' }}>
                               <span
                                 style={cssToObj(
                                   `display:inline-block;white-space:normal;text-wrap:balance;max-width:100%;padding-bottom:.08em;color:transparent;background-image:linear-gradient(100deg,${s(v.w?.c)} 0%,${s(v.w?.c)} 42%,${s(v.w?.sh)} 50%,${s(v.w?.c)} 58%,${s(v.w?.c)} 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform-origin:0 70%;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform:scale(${s(v.w?.sc)});animation:${s(v.w?.anim)}`,

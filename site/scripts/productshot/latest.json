@@ -1,0 +1,69 @@
+{
+ "apple": {
+  "phone": "apple-iphone-18-pro-max-x",
+  "tablet": "apple-ipad-pro-13",
+  "watch": "apple-apple-watch-ultra-3-x"
+ },
+ "samsung": {
+  "phone": "samsung-galaxy-s26-ultra-x",
+  "tablet": "samsung-galaxy-tab-s11-ultra-x",
+  "watch": "samsung-galaxy-watch9-x"
+ },
+ "xiaomi": {
+  "phone": "xiaomi-xiaomi-18-pro-max-x",
+  "tablet": "xiaomi-xiaomi-pad-9-pro-max-x",
+  "watch": "xiaomi-xiaomi-watch-s5-46mm-x"
+ },
+ "redmi": {
+  "phone": "redmi-redmi-note-17-pro-max-x",
+  "tablet": "redmi-redmi-pad-2-pro-x",
+  "watch": "redmi-redmi-watch-6-x"
+ },
+ "poco": {
+  "phone": "poco-poco-f9-ultra-x",
+  "tablet": "poco-poco-pad-x1-x"
+ },
+ "huawei": {
+  "phone": "huawei-huawei-mate-90-pro-max-x",
+  "tablet": "huawei-huawei-matepad-pro-12-2026-x",
+  "watch": "huawei-huawei-watch-gt-7-pro-x"
+ },
+ "honor": {
+  "phone": "honor-honor-magic9-pro-max-x",
+  "tablet": "honor-honor-pad-20-pro-x",
+  "watch": "honor-honor-watch-6-pro-x"
+ },
+ "oppo": {
+  "phone": "oppo-oppo-find-x10-pro-max-x",
+  "tablet": "oppo-oppo-pad-6-x",
+  "watch": "oppo-oppo-watch-5-x"
+ },
+ "realme": {
+  "phone": "realme-realme-gt-8-pro-x",
+  "tablet": "realme-realme-pad-3-x",
+  "watch": "realme-realme-watch-5-x"
+ },
+ "oneplus": {
+  "phone": "oneplus-oneplus-12"
+ },
+ "google": {
+  "phone": "google-google-pixel-11-pro-xl-x",
+  "watch": "google-google-pixel-watch-5-x"
+ },
+ "nokia": {
+  "phone": "nokia-nokia-xr21-x",
+  "tablet": "nokia-nokia-t21-x"
+ },
+ "vivo": {
+  "phone": "vivo-vivo-x500-pro-max-x",
+  "tablet": "vivo-vivo-pad6-pro-x",
+  "watch": "vivo-vivo-watch-5-x"
+ },
+ "infinix": {
+  "phone": "infinix-infinix-note-11-pro-x"
+ },
+ "tecno": {
+  "phone": "tecno-tecno-camon-50-ultra-x",
+  "tablet": "tecno-tecno-megapad-2-x"
+ }
+}

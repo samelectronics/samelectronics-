@@ -12,7 +12,9 @@ const LEVELS_AT = (i: number) => LEVELS[i].at;
 import { T } from '@/components/site/ui';
 import { play } from '@/lib/sound';
 
-const MS = 3600; // owner (19 Nov): small and quick, it never interrupts
+// R24 #10 (owner: "the token-unlocked pop-up timer is too fast"): 3.6 s left no time to read the token, the points and the
+// level line; now 7 s (still a slim pill that never blocks anything, and it pauses while the pointer is on it)
+const MS = 7000;
 export default function MedalWatch() {
   const path = usePathname(), [show, setShow] = useState<string | null>(null), [lv, setLv] = useState<number | null>(null);
   useEffect(() => { if (path && !path.startsWith('/staff')) { visitMedal(path); if (path === '/account') { /* the bench itself */ } } }, [path]);

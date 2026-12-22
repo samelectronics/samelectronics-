@@ -885,3 +885,256 @@ html[data-theme="dark"] .cur-sw { box-shadow: 0 0 0 3px #1A1B1D; }
 /* languages (Oromo, French, Spanish, Tagalog): the founder card's "Leading since 2003" line was cut with "…"; at 8px it
    cannot shrink, so it wraps onto a second line inside the band instead */
 .tm-slot.f .tm-band span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-align: end; line-height: 1.25; }
+
+/* R24 #2 (owner: "the timer glow of each pop-up still has a blur with a sharp cut, not a smooth glow"): the line used to drain
+   with clip-path, a straight vertical cut through the glow. It now drains with a soft mask: the last 32px fade out, so the glow
+   tapers like a light being pulled in. The mask reaches 40px past every edge so the glow itself is never cut. */
+@property --et-p { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+html body .se-et2 i, html body .se-et2[data-pill] i {
+  clip-path: none !important; will-change: auto;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+          mask-image: linear-gradient(90deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+  -webkit-mask-size: calc(100% + 80px) 100%; mask-size: calc(100% + 80px) 100%;
+  -webkit-mask-position: -40px 0; mask-position: -40px 0;
+  -webkit-mask-repeat: repeat-y; mask-repeat: repeat-y;
+  -webkit-mask-clip: no-clip; mask-clip: no-clip;
+  animation-name: seEt24 !important;
+}
+@keyframes seEt24 { from { --et-p: 100%; } to { --et-p: 0%; } }
+html[dir="rtl"] body .se-et2 i, html[dir="rtl"] body .se-et2[data-pill] i {
+  -webkit-mask-image: linear-gradient(270deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+          mask-image: linear-gradient(270deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+  animation-name: seEt24 !important;
+}
+
+/* R24 #3 (owner: "the yellow circle for the time on the bar doesn't match the red and green glowing ones, they must be the same"):
+   one light for every state: same size, core, glow and the same two slow waves; only the colour changes */
+html body .se-led:is([data-s]) { animation: none !important; }
+html body .se-led:is([data-s])::before, html body .se-led:is([data-s])::after { animation-duration: 3.2s !important; animation-timing-function: cubic-bezier(.2, .6, .3, 1) !important; }
+html body .se-led:is([data-s])::before { animation-delay: 1.6s !important; }
+html body .se-led:is([data-s])::after { animation-delay: 0s !important; }
+
+/* R24 #4 (owner: "the × of each notification appears on top of the time it was sent"): the × has its own column after the
+   time (no longer floating over it); it still shows on hover (always on touch screens) */
+html body .nb-it { grid-template-columns: 34px minmax(0, 1fr) auto 22px !important; column-gap: 10px; align-items: start; }
+html body .nb-it > em { align-self: start; padding-top: 3px; white-space: nowrap; }
+html body .nb-dx { position: static !important; top: auto !important; inset-inline-end: auto !important; align-self: start; margin-top: -1px; }
+html[data-theme="dark"] body .nb-dx { background: #2B2D31; color: #C4C7CB; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+
+/* R24 #5 (owner: "'Read the full terms' is yellow in the first screenshot pop-up and black bold in the second; always black bold,
+   a yellow glow when the mouse is on it or it is clicked; now a weird line appears after the mouse leaves"): one rule for every
+   pop-up link. No underline at all (a fading transparent underline was the stray line), no box, no outline after a click. */
+html body .sn2 a.sn2-ln:not(#z), html body .sn2 a.sn2-ln.y:not(#z) {
+  color: #26282B !important; font-weight: 700 !important; background: none !important; box-shadow: none !important; padding: 0 !important;
+  border-radius: 0 !important; text-decoration: none !important; outline: none !important; text-shadow: none;
+  transition: color .2s ease, text-shadow .25s ease !important; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html body .sn2 a.sn2-ln:not(#z):hover, html body .sn2 a.sn2-ln:not(#z):active, html body .sn2 a.sn2-ln:not(#z):focus-visible {
+  color: #E8AB00 !important; text-shadow: 0 0 10px rgba(247, 192, 50, .55), 0 0 2px rgba(247, 192, 50, .35); text-decoration: none !important;
+}
+html body .sn2 a.sn2-ln:not(#z):focus:not(:focus-visible) { color: #26282B !important; text-shadow: none; }
+html[data-theme="dark"] body .sn2 a.sn2-ln:not(#z) { color: #F2F3F5 !important; }
+html[data-theme="dark"] body .sn2 a.sn2-ln:not(#z):hover { color: #F7C032 !important; }
+
+/* R24 #6: the brand belt's hover, in three smooth steps: the logo glows in the brand's colour, then the outline lights, while
+   the brand eases to a stop in place (the glide is a GPU transform; nothing else on the page re-renders until it rests) */
+html body .se-rail-pop.r24 { transition: opacity .38s ease, background .4s ease !important; background: transparent !important; box-shadow: none !important; border-radius: 14px; transform: none; will-change: transform; filter: none !important; }
+html body .se-rail-pop.r24 :is(img, svg) { transition: filter .35s ease !important; filter: none; }
+html body .se-rail-pop.r24.g1 :is(img, svg) { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bc) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--bc) 50%, transparent)) !important; }
+html body .se-rail-pop.r24::after { content: ''; position: absolute; inset: 6px 6px; border-radius: 14px; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bc) 85%, #fff 10%), 0 0 18px -2px color-mix(in srgb, var(--bc) 60%, transparent), inset 0 0 12px -4px color-mix(in srgb, var(--bc) 50%, transparent); }
+html body .se-rail-pop.r24.g2 { background: linear-gradient(180deg, rgba(48, 50, 54, .96), rgba(38, 40, 43, .96)) !important; }
+html body .se-rail-pop.r24.g2::after { opacity: 1; }
+html body .se-rail-pop.r24.back { opacity: 0 !important; }
+
+/* R24 #7: Find My Part "coming soon" categories: WhatsApp and WeChat side by side, equal width, icon + label centred;
+   WhatsApp is the yellow main action, WeChat the outlined one beside it */
+html body .fp-soon-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 460px; margin-top: 4px; }
+html body .fp-soon-acts .fp-btn { margin: 0 !important; justify-content: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 12px; min-width: 0; }
+html body .fp-soon-acts .fp-btn.wcb { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); transition: box-shadow .2s ease, background .2s ease; }
+html body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: inset 0 0 0 1.5px #F7C032; background: rgba(247, 192, 50, .06); }
+html:not([data-theme="dark"]) body .fp-soon-acts .fp-btn.wcb { box-shadow: inset 0 0 0 1.5px #D5D7DA; color: #26282B; }
+html:not([data-theme="dark"]) body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: inset 0 0 0 1.5px #F7C032; }
+@media (max-width: 520px) { html body .fp-soon-acts { grid-template-columns: 1fr; } }
+html body .se-rail-pop.r24 .se-rail-logo { transition: filter .35s ease !important; }
+html body .se-rail-pop.r24.g1 .se-rail-logo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bc) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--bc) 50%, transparent)); }
+html body .se-rail-pop.r24.g2 { background: linear-gradient(180deg, #303236, #26282B) !important; }
+/* R24 #6: the brand's info card sat 39px over the belt, on top of the glowing brand; its bottom now rests 14px above the belt
+   (the belt starts 860px down the hero), whatever the card's height */
+html body .se-bpanel { top: auto !important; bottom: calc(100% - 846px) !important; }
+
+/* R24 #9 (owner: "the teardown title's line spacing is too big"): "Every layer. / Every brand. / In stock in Deira." stepped
+   1.26x the font size (padding kept for the letters' tails); now 0.98x, the same as the section's opening title. The tails
+   keep their room (the padding stays, the lines only overlap it). Arabic keeps more room for its deeper letters. */
+html body #teardown .td-msg-ln { margin-bottom: -.28em !important; }
+html[dir='rtl'] body #teardown .td-msg-ln { margin-bottom: -.1em !important; }
+
+/* R24 #13 (owner: "the live board's flags are too big and not the same size; parts with cartons take too much space"):
+   every row's picture is one 36px tile; the part + carton picture is zoomed to its content (it had ~35% empty margin) so it
+   reads at the smaller size; a flag is always 24 x 17 px, centred in the same tile, with a hairline frame */
+html body .lb-th { width: 36px !important; height: 36px !important; border-radius: 9px !important; }
+html body .lb-th.ph img { width: 100% !important; height: 100% !important; padding: 0 !important; object-fit: contain !important; transform: scale(1.45) !important; transform-origin: 50% 55% !important; }
+html body .lb-th:not(.ph) { background: rgba(255, 255, 255, .05) !important; }
+html body .lb-th .lb-cc { display: grid !important; place-items: center; width: 100%; height: 100%; gap: 0 !important; }
+html body .lb-th img.lb-flag, html body .lb-th .lb-flag { position: static !important; transform: none !important; width: 24px !important; height: 17px !important; min-width: 24px; max-width: 24px !important; padding: 0 !important;
+  object-fit: cover !important; border-radius: 3px !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 2px 5px -2px rgba(0, 0, 0, .5) !important; filter: none !important; }
+html body .lb-row:hover .lb-th { transform: scale(1.18); }
+
+/* R24 #14 (owner: "the repair rig looks flat, make it ultra real"): the rig is now a bench. A graphite ESD mat lies in
+   perspective under the phone (its grid running away to the back), the bench lamp throws a warm pool where the phone
+   stands, and the mat's sheen fades out towards the back wall. The phone film itself got real glass reflections. */
+html body .rs-stage { background:
+  radial-gradient(42% 26% at 50% 70%, rgba(255, 214, 140, .16), rgba(255, 214, 140, 0) 70%),
+  radial-gradient(80% 55% at 50% 30%, #3C3E43 0%, #2B2D31 55%, #1F2124 100%) !important; }
+html body .rs-stage::before { content: '' !important; position: absolute !important; left: -30% !important; right: -30% !important; top: 60% !important; height: 75% !important; z-index: 0 !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .055) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 46px),
+    radial-gradient(40% 60% at 50% 12%, rgba(255, 220, 160, .14), transparent 70%),
+    linear-gradient(180deg, #2E3136, #212327 60%, #1B1C1F) !important;
+  transform: perspective(560px) rotateX(62deg); transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000 22%, #000 70%, transparent);
+          mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000 22%, #000 70%, transparent); pointer-events: none; }
+/* the mat's front lip, catching the lamp */
+html body .rs-stage .rs-floor { display: block !important; position: absolute; left: 6%; right: 6%; bottom: 0; top: auto; height: 2px !important; z-index: 0; border: 0 !important; overflow: visible;
+  background: linear-gradient(90deg, transparent, rgba(255, 230, 180, .22) 30%, rgba(255, 230, 180, .22) 70%, transparent) !important; }
+html body .rs-stage .rs-floor::before, html body .rs-stage .rs-floor::after { display: none !important; }
+html body .rs-stage canvas { filter: drop-shadow(0 30px 24px rgba(0, 0, 0, .6)) drop-shadow(0 6px 6px rgba(0, 0, 0, .35)) !important; }
+
+/* R24 #15 (owner: "Repair Lab · Deira bench: the three boxes at the top right look horrible"): no more three heavy dark
+   tiles stuck on the yellow. The promise is one calm strip: a frosted white panel with a hairline, three columns split by
+   thin rules, each a small graphite badge with the yellow icon, the line in graphite and the detail under it. It sits on the
+   baseline of the title block, one line per column, and reads like part of the section, not a sticker on it. */
+html body .rp-proof { grid-template-columns: repeat(3, auto) !important; gap: 0 !important; align-self: flex-end; padding: 6px !important; border-radius: 18px;
+  background: rgba(255, 255, 255, .42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 18px 36px -24px rgba(38, 40, 43, .45);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); }
+html body .rp-proof li { display: grid !important; grid-template-columns: 34px auto; grid-template-rows: auto auto; column-gap: 11px; row-gap: 2px; align-items: center;
+  padding: 12px 18px 12px 12px !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+html body .rp-proof li + li { box-shadow: inset 1px 0 0 rgba(38, 40, 43, .14) !important; }
+html body .rp-proof li::after { display: none !important; }
+html body .rp-proof i { grid-row: 1 / 3; width: 34px !important; height: 34px !important; margin: 0 !important; border-radius: 50% !important; background: #26282B !important; box-shadow: none !important; }
+html body .rp-proof svg { width: 17px !important; height: 17px !important; filter: none !important; }
+html body .rp-proof b { font: 700 14px/1.15 'Space Grotesk', sans-serif !important; color: #26282B !important; white-space: nowrap; align-self: end; }
+html body .rp-proof small { font: 500 12px/1.25 Inter, sans-serif !important; color: #5A5E64 !important; white-space: nowrap; align-self: start; }
+@media (max-width: 1100px) { html body .rp-proof { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100%; } html body .rp-proof b, html body .rp-proof small { white-space: normal; } }
+@media (max-width: 600px) { html body .rp-proof { grid-template-columns: 1fr !important; } html body .rp-proof li + li { box-shadow: inset 0 1px 0 rgba(38, 40, 43, .12) !important; } }
+
+/* R24 #16 (owner, on iPhone: "The Feed phone is still 2D, find out why"): Chrome builds the phone's metal side from 14
+   slices stacked in real 3D (preserve-3d), but Safari (every browser on iPhone/iPad, and Safari on Mac) flattens those
+   slices onto the face, so the phone turned into a flat card there. On Safari only, the side is now built from layered
+   metal edges on the body itself, which turn with the phone and cannot be flattened: the same thickness, light to dark. */
+@supports (background: -webkit-named-image(i)) {
+  html body #social .fx-ext, html body #social .fx-back { display: none !important; }
+  html body #social .fx-body { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55),
+    -1px 0 0 #D5D8DC, -2px 0 0 #C4C8CD, -3px 1px 0 #B3B7BC, -4px 1px 0 #A3A7AD, -5px 1px 0 #959A9F, -6px 2px 0 #8A8E94, -7px 2px 0 #7F8389,
+    -8px 2px 0 #757A80, -9px 3px 0 #6C7076, -10px 3px 0 #63676D, -11px 3px 0 #5B5F65, -12px 4px 0 #3D3E3F,
+    -26px 30px 40px -12px rgba(60, 40, 0, .45) !important; }
+  html[dir="rtl"] body #social .fx-body { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55),
+    1px 0 0 #D5D8DC, 2px 0 0 #C4C8CD, 3px 1px 0 #B3B7BC, 4px 1px 0 #A3A7AD, 5px 1px 0 #959A9F, 6px 2px 0 #8A8E94, 7px 2px 0 #7F8389,
+    8px 2px 0 #757A80, 9px 3px 0 #6C7076, 10px 3px 0 #63676D, 11px 3px 0 #5B5F65, 12px 4px 0 #3D3E3F,
+    26px 30px 40px -12px rgba(60, 40, 0, .45) !important; }
+}
+
+/* R24 #17 (owner: "Visit us · Dubai time: the bar is copy-pasted"): it was the same yellow slider + white knob as the
+   wholesale quantity. Now it reads as a day dial: a 12px graphite strip with an hour notch every hour (longer every six),
+   the opening hours lit yellow as real shifts, what has passed of today shaded, and "now" a thin glowing needle. */
+html body #visit .vs-tl-bar { height: 12px !important; border-radius: 4px !important; background: linear-gradient(180deg, #1F2124, #2A2C30) !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.06) !important; overflow: visible; }
+html body #visit .vs-tl-bar i { display: block !important; top: 2px !important; bottom: 2px !important; border-radius: 2px !important; background: linear-gradient(180deg, #FFD65C, #F7C032 60%, #E0A814) !important; box-shadow: 0 0 8px rgba(247,192,50,.35) !important; opacity: .9; }
+html body #visit .vs-tl-h { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+html body #visit .vs-tl-h u { position: absolute; bottom: 0; width: 1px; height: 4px; background: rgba(255,255,255,.22); }
+html body #visit .vs-tl-h u.m { height: 12px; top: 0; background: rgba(255,255,255,.35); }
+html body #visit .vs-tl-bar .fill { z-index: 2; border-radius: 4px 0 0 4px !important; background: rgba(26,27,29,.5) !important; box-shadow: none !important; }
+html body #visit .vs-tl-bar .now { z-index: 3; top: -5px !important; bottom: -5px !important; height: auto !important; width: 2px !important; margin: 0 0 0 -1px !important; border-radius: 1px !important; background: #FFE27A !important; box-shadow: 0 0 6px 1px rgba(247,192,50,.9), 0 0 16px rgba(247,192,50,.5) !important; }
+html body #visit .vs-tl-bar .now::before { display: block !important; content: '' !important; position: absolute; left: -3px !important; top: -4px !important; width: 8px !important; height: 5px !important; border-radius: 0 !important; background: #FFE27A !important; box-shadow: none !important; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* R24 #17 (owner: "the buttons next to WhatsApp/WeChat are cramped"): four buttons in one row become two calm rows:
+   Directions + Contact us, then WhatsApp + WeChat with their names, every button the same 48px height. */
+html body #visit .vs-card .vs-acts { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+html body #visit .vs-card .vs-acts > .vs-btn { height: 48px !important; min-height: 48px; width: auto !important; padding: 0 16px !important; justify-content: center !important; gap: 9px !important; white-space: nowrap; font-size: 15px !important; }
+html body #visit .vs-acts > .vs-btn.sq svg, html body #visit .vs-acts > .vs-btn.sq img { width: 20px !important; height: 20px !important; }
+html body #visit .vs-acts > .vs-btn.wc { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(7,193,96,.75) !important; }
+html body #visit .vs-acts > .vs-btn.wc:hover { background: rgba(7,193,96,.12) !important; }
+
+/* R24 #18 (owner: "the footer glow runs too fast"): the LED light crossed the wordmark in ~3.5 s every 6.4 s. It now glides
+   across in ~9 s, easing in and out like a slow scan, then rests 5 s before the next pass; the outline breathes with it. */
+html body footer .ft-mark::after { animation: ftLed24 14s cubic-bezier(.42,0,.58,1) infinite !important; }
+@keyframes ftLed24 { 0%, 4% { background-position: 130% 0; } 68%, 100% { background-position: -30% 0; } }
+html body footer .ft-mark::before { animation: ftEdge22 14s ease-in-out infinite !important; }
+@media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after, html body footer .ft-mark::before { animation: none !important; } }
+
+/* R24 #19 (owner: "graphite, never black"): the sweep found only phone screens and camera islands in true black (real
+   glass, kept). The two UI pieces that were near-black become graphite: the chat avatar tile and the film bars. */
+html body .mt-chat-h .av { background: #26282B !important; }
+html body .fc-bars i { background: #1A1B1D !important; }
+
+/* R24 #21 (owner: "improve the something-went-wrong pop-up"): the card matches the site's pop-ups: graphite title, a soft
+   yellow-edged reason, three even buttons (Try again yellow, Report outlined graphite, Home quiet), and "Report it to us"
+   opens a 2 x 2 panel right in the card: WhatsApp / E-mail / Copy / Call, each with what it does under the name. */
+html body .ers { background: radial-gradient(70% 60% at 50% 20%, #FFFFFF, #F2F3F4 60%, #E8E9EB) !important; }
+html body .ers-card { box-shadow: 0 0 0 1px rgba(38,40,43,.06), 0 40px 80px -40px rgba(38,40,43,.5) !important; }
+html body .ers-k { color: #B07F12 !important; }
+html body .ers-why { background: #FFF8E3 !important; box-shadow: inset 3px 0 0 #F7C032; border-radius: 10px !important; }
+html body .ers-acts { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px !important; }
+html body .ers-b { justify-content: center; height: 48px !important; padding: 0 12px !important; font-size: 14.5px !important; text-align: center; line-height: 1.15; cursor: pointer; transition: transform .2s cubic-bezier(.2,.9,.3,1), box-shadow .2s, background .2s; }
+html body .ers-b:hover { transform: translateY(-1px); }
+html body .ers-b.y { box-shadow: 0 8px 18px -10px rgba(224,168,20,.9); }
+html body .ers-b:not(.y):not(.ghost) { background: #fff !important; box-shadow: inset 0 0 0 1.5px #26282B; }
+html body .ers-b:not(.y):not(.ghost).on { background: #26282B !important; color: #fff !important; }
+html body .ers-rep { margin-top: 14px; padding: 14px; border-radius: 16px; background: #F6F6F7; text-align: start; animation: ersRep .35s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes ersRep { from { opacity: 0; transform: translateY(-6px); } }
+html body .ers-rep-k { display: block; margin: 0 0 10px 2px; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #8A8E94; text-transform: uppercase; }
+html body .ers-rep-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html body .ers-r { display: flex; align-items: center; gap: 11px; min-height: 58px; padding: 9px 12px; border: 0; border-radius: 12px; background: #fff; color: #26282B; text-decoration: none; text-align: start; font: inherit; cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 14px -10px rgba(38,40,43,.35); transition: transform .2s cubic-bezier(.2,.9,.3,1), box-shadow .2s; }
+html body .ers-r:hover { transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032, 0 10px 20px -12px rgba(224,168,20,.6); }
+html body .ers-r i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #26282B; color: #F7C032; }
+html body .ers-r.wa i { background: #25D366; color: #fff; }
+html body .ers-r > span { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+html body .ers-r b { font: 700 14px/1.2 Inter, sans-serif; }
+html body .ers-r small { font: 500 12px/1.3 Inter, sans-serif; color: #6B6F75; }
+@media (max-width: 520px) { html body .ers-acts { grid-template-columns: 1fr; } html body .ers-rep-g { grid-template-columns: 1fr; } }
+
+/* R24 #20 (owner, on the Shop's model view: "the title and info are bigger than the phone itself, find a better
+   presentation"): the phone is now the hero of the card. It stands on its own lit stage (a soft spotlight and floor
+   shadow) and is the tallest thing in the card; the name is a modest 17px line; the specs are a slim two-column list with
+   hairlines instead of six chunky tiles, so the text block is never taller than the phone. On phones the device stands
+   on top, large and centred, with the details under it. */
+html body .pv-about { grid-template-columns: 168px minmax(0, 1fr) !important; align-items: stretch !important; gap: 20px !important; padding: 16px !important; border-radius: 20px !important; }
+html body .pv-about-ph { display: grid !important; place-items: center; padding: 14px 0 18px !important; border-radius: 14px;
+  background: radial-gradient(60% 50% at 50% 38%, #FFFFFF, rgba(255,255,255,0) 70%), linear-gradient(180deg, #F4F4F5, #E7E8EA) !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
+html body .pv-about-ph::after { bottom: 12px !important; left: 22% !important; right: 22% !important; }
+html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 224px !important; max-width: 92% !important; }
+html body .pv-about-b { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+html body .pv-about-b small { font-size: 10.5px !important; letter-spacing: .14em; }
+html body .pv-about-b > b { font-size: 17px !important; line-height: 1.2 !important; margin-top: 3px; }
+html body .pv-about-b > span { font-size: 12.5px !important; }
+html body .pv-about-b dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 16px !important; row-gap: 0 !important; margin: 10px 0 10px !important; }
+html body .pv-about-b .pv-spc { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0 !important; border-radius: 0 !important; background: none !important; box-shadow: inset 0 -1px 0 rgba(38,40,43,.08) !important; }
+html body .pv-about-b .pv-spc.w { grid-column: 1 / -1; }
+html body .pv-about-b .pv-spc dt { margin: 0 !important; font-size: 11px !important; flex: none; }
+html body .pv-about-b .pv-spc dd { font-size: 12px !important; text-align: end; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .pv-about-b a { font-size: 13px; }
+html[data-theme="dark"] body .pv-about-ph { background: radial-gradient(60% 50% at 50% 38%, rgba(255,255,255,.12), rgba(255,255,255,0) 70%), linear-gradient(180deg, #34363A, #26282B) !important; }
+@media (max-width: 600px) {
+  html body .pv-about { grid-template-columns: 1fr !important; gap: 12px !important; padding: 12px !important; }
+  html body .pv-about-ph { padding: 16px 0 22px !important; }
+  html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 230px !important; }
+  html body .pv-about-b { text-align: center; }
+  html body .pv-about-b dl { text-align: start; }
+}
+html body .pv-about-b .pv-spc dd { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+@media (max-width: 600px) { html body .pv-about-b dl { grid-template-columns: 1fr !important; } }
+
+/* R24 #20 (Shop on phone, "nothing crowded"): the token pop-up sat over the menu row under the header. On phones and
+   small tablets it now rises from the bottom, above Samsoom's launcher, where nothing important is covered. */
+@media (max-width: 760px) {
+  html body .mdt3-dock { top: auto !important; bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+  html.se-f-tqoffer body .mdt3-dock { top: auto !important; }
+}
+/* the product photos on a phone: one sliding row, never two rows of thumbnails */
+@media (max-width: 600px) {
+  html body .pv-thumbs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; scroll-snap-type: x mandatory; }
+  html body .pv-thumbs::-webkit-scrollbar { display: none; }
+  html body .pv-thumbs button { flex: none; width: 64px !important; height: 64px !important; scroll-snap-align: start; }
+  html body .pv-thumbs .pv-photo { flex: none; width: 180px; }
+}

@@ -5323,4 +5323,8 @@ export const R8: Record<string, string> = {
   "Euro": "يورو",
   "US dollar": "دولار أمريكي",
   "Today's rate": "سعر اليوم",
+  "Send us the report": "أرسل لنا البلاغ",
+  "The report is already written": "البلاغ مكتوب مسبقًا",
+  "Copy the report": "انسخ البلاغ",
+  "Paste it on WeChat or anywhere": "الصقه في WeChat أو في أي مكان",
 };

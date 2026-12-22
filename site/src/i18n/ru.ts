@@ -4741,5 +4741,9 @@ const DICT: Record<string, string> = {
   "Euro": "Евро",
   "US dollar": "Доллар США",
   "Today's rate": "Курс на сегодня",
+  "Send us the report": "Отправьте нам отчёт",
+  "The report is already written": "Отчёт уже составлен",
+  "Copy the report": "Скопировать отчёт",
+  "Paste it on WeChat or anywhere": "Вставьте в WeChat или куда угодно",
 };
 export default DICT;

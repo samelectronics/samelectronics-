@@ -59,6 +59,11 @@ export default function Guard() {
         if (!g) return;
         // R22 #18: the browser's own route reports a different public address than the page's: a VPN / proxy extension
         if (g.split) splitN++; else splitN = 0;
+        // R24 #1 (owner on an iPhone, no VPN: "Samsoom still greets me with a VPN notice"): Safari's iCloud Private Relay also gives
+        // the page a different address than the phone's own route, but it stays in the visitor's country. A different route
+        // only counts when it ALSO leads to another country than the device clock's.
+        const devCC0 = (() => { try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; return (tzcc && tzcc[z]) || ''; } catch { return ''; } })();
+        if (splitN >= 2 && !(devCC0 && g.cc && devCC0 !== g.cc.toUpperCase())) splitN = 0;
         if (splitN >= 2) { const key = 'rtc'; let l1 = ''; try { l1 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ } if (l1 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'browser route and page route differ (proxy / VPN extension)'); } return; }
         if (!g.tz) return; const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
         // owner (15 Dec): the moment a VPN is switched on, the connection's COUNTRY changes mid-visit: that alone is enough,

@@ -20,6 +20,11 @@ for (const it of ['bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'gla
 // R22 #44: a back cover per brand (pose.html ?brand=), on the white carton and on its own
 for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google']) { JOBS['part-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: br }; JOBS['solo-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; for (const v of ['back', 'tilt']) JOBS['solo-bcv-' + br + '-' + v] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: v };
   JOBS['part-cam-' + br] = { item: 'cam', box: 'white', lcd: 'plain', label: '', brand: br }; JOBS['solo-cam-' + br] = { item: 'cam', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; for (const v of ['back', 'tilt']) JOBS['solo-cam-' + br + '-' + v] = { item: 'cam', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: v }; }
+// R24 #12: each brand's back cover is the real back of its newest phone (the representative Home and the Shop show), on the
+// carton and on its own. The ids come from the same automatic "latest model" picker (ModelPhoto.tsx), written out by
+// scripts/productshot/latest.json (node scripts/productshot/latest.mjs).
+{ const LAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/productshot/latest.json'), 'utf8'));
+  for (const [br, d] of Object.entries(LAT)) if (d.phone) { JOBS['part-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: br, photo: d.phone }; JOBS['solo-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, photo: d.phone }; } }
 JOBS['rep-crack'] = { item: 'crack', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-fixed'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '', notools: '1' };

@@ -1526,6 +1526,7 @@ export default function Hero({ v }: { v: Vals }) {
                       <span className="se-rail-div" aria-hidden="true" />
                       {'\n              '}
                       <div
+                        className="se-rail-logo"
                         style={cssToObj(
                           `width:120px;height:28px;display:flex;align-items:center;justify-content:center;transform:translateY(${s(v.b?.lift)}px);transition:transform .2s`,
                         )}
@@ -1658,6 +1659,7 @@ export default function Hero({ v }: { v: Vals }) {
             <div
               onMouseEnter={v.panelEnter}
               onMouseLeave={v.panelLeave}
+              className="se-bpanel"
               style={cssToObj(
                 `position:absolute;left:${s(v.panel?.x)}px;top:620px;width:340px;box-sizing:border-box;z-index:7;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:16px;background:rgba(26,27,29,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(247,192,50,.55);box-shadow:0 0 40px rgba(247,192,50,.22),0 24px 48px rgba(0,0,0,.45);animation:seRise .25s cubic-bezier(.2,.8,.2,1)`,
               )}

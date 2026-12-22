@@ -159,8 +159,11 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
             <div className="fp-soon">
               <b>{ar ? c0.ar : c0.name}</b>
               <p>{T('This part of the catalogue is being prepared. Ask us on WhatsApp and we will check it for you today.')}</p>
-              <a className="fp-btn" href="https://wa.me/971503420015" target="_blank" rel="noreferrer">{T('Ask on WhatsApp')}</a>
-              <button type="button" className="fp-btn wcb" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>{T('Ask on WeChat')}</button>
+              {/* R24 #7 (owner: "the WhatsApp and WeChat positioning is very weird"): one row, two equal buttons */}
+              <span className="fp-soon-acts">
+                <a className="fp-btn" href="https://wa.me/971503420015" target="_blank" rel="noreferrer">{T('Ask on WhatsApp')}</a>
+                <button type="button" className="fp-btn wcb" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>{T('Ask on WeChat')}</button>
+              </span>
             </div>
           ) : step === 0 ? (
             <div className="fp-brands">

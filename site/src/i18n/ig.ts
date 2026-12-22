@@ -4423,5 +4423,9 @@ const DICT: Record<string, string> = {
   "Euro": "Euro",
   "US dollar": "Dọla US",
   "Today's rate": "Ọnụego taa",
+  "Send us the report": "Ziga anyị akụkọ ahụ",
+  "The report is already written": "Edeela akụkọ ahụ ugbu a",
+  "Copy the report": "Detuo akụkọ ahụ",
+  "Paste it on WeChat or anywhere": "Mado ya na WeChat ma ọ bụ ebe ọ bụla",
 };
 export default DICT;

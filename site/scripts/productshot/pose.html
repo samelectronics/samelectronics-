@@ -42,6 +42,14 @@ const scene = new THREE.Scene();
   const panel = (wd, ht, rgb, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ color: new THREE.Color(...rgb), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); envS.add(m); };
   panel(9, 6, [7, 7, 6.8], [-7, 9, 8]); panel(5, 9, [1.4, 1.4, 1.45], [11, 0, 4]); panel(1.2, 14, [4.2, 3.6, 2.8], [-8, 2, -10]); panel(1.2, 14, [4.2, 3.6, 2.8], [8, 2, -10]); panel(20, 4, [0.6, 0.6, 0.6], [0, -9, 0]);
   panel(16, 7, [1.25, 1.25, 1.3], [-4, 7, 16]); // a soft studio softbox behind the camera: glass and gloss reflect it like a product shot
+  // R24 #14 (owner: "the repair rig's phone looks flat, make it ultra real"): in the repair film the phone faces the camera,
+  // so its glass only mirrored the dim room. A tall bright softbox front-left lays a real diagonal reflection across the glass,
+  // a narrow hard strip on the right makes the metal frame's edge catch light, and a warm kicker behind lifts the outline.
+  if (/^(film|crack|fixed|open)$/.test(Q.get('item') || '')) {
+    panel(1.1, 12, [7, 6.6, 6], [8.5, 2.5, 7]); panel(10, 1.4, [3.2, 2.9, 2.4], [0, 8, -9]);
+    // the big softbox right behind the camera, turned 28 degrees, its edge crossing the screen: half the glass catches it
+    { const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.62), side: THREE.DoubleSide })); m.position.set(-7.2, 3, 24); m.lookAt(0, 0, 0); m.rotateZ(0.5); envS.add(m); }
+  }
   scene.environment = pmrem.fromScene(envS, 0.02).texture; }
 const cam = new THREE.PerspectiveCamera(20, W / H, 0.1, 80);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3b3e, 0.55));
@@ -137,6 +145,25 @@ function drawCrack(x, w, h, bump) { const C = CRACK, ox = C.ix * w, oy = C.iy * 
   C.rings.slice(0, -1).forEach((d, j) => { for (let k = 0; k < C.N; k++) { if (((k * 7 + j * 3) % 5) < 2 + (j > 3 ? 1 : 0)) continue; const a0 = C.at(k, d), a1 = C.at(k + 1, d); if (a0 == null || a1 == null) continue; const b1 = k + 1 >= C.N ? a1 + PI * 2 : a1, pts = []; for (let t = 0; t <= 1.0001; t += 0.25) pts.push(P(a0 + (b1 - a0) * t, d)); if (bump) { x.strokeStyle = '#333'; line(pts, 2.2); } else { x.strokeStyle = `rgba(225,235,250,${Math.max(0.05, 0.36 - j * 0.07)})`; line(pts, 0.7); } } });
   if (!bump) { const g = x.createRadialGradient(ox, oy, 0, ox, oy, 12); g.addColorStop(0, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(ox, oy, 12, 0, 7); x.fill(); } }
 
+// R24 #12 (owner: "back covers: one per brand, with its logo and the camera of its LATEST model, realistic"): photo=<model id>
+// takes the back half of that model's real photo (the photos show the back on the left, the front on the right), cut out on
+// its own alpha, and stands it in the part's place as a thin glass panel: same pose, light, clear-coat shine and shadow.
+const PHOTO_ID = Q.get('photo') || '';
+const PHOTO = PHOTO_ID ? await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/backs/' + (Q.get('brand') || '') + '.webp'; }) : null; // prepared by backs.py from the newest model's real photo
+function backHalf(im) {
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height, col = new Array(W).fill(0);
+  for (let i = 0; i < W; i++) for (let j = 0; j < H; j += 2) if (d[(j * W + i) * 4 + 3] > 40) col[i]++;
+  // the back is the first solid run from the left; where back and front overlap, cut at the narrowest column between the two humps
+  const runs = []; let a = -1; for (let i = 0; i <= W; i++) { const on = i < W && col[i] > 2; if (on && a < 0) a = i; if (!on && a >= 0) { runs.push([a, i - 1]); a = -1; } }
+  let r0 = runs.reduce((m, r) => (r[1] - r[0] > m[1] - m[0] ? r : m), runs[0]); if (runs.length > 1 && runs[0][1] - runs[0][0] > 0.25 * W) r0 = runs[0];
+  let x0 = r0[0], x1 = r0[1];
+  if (runs.length === 1) { // overlapping pair: the back is roughly the left 52%; find the valley in coverage there
+    const lo = Math.round(x0 + (x1 - x0) * 0.35), hi = Math.round(x0 + (x1 - x0) * 0.65); let best = lo; for (let i = lo; i <= hi; i++) if (col[i] < col[best]) best = i; if (col[best] < 0.8 * Math.max(...col)) x1 = best;
+  }
+  let y0 = H, y1 = 0; for (let j = 0; j < H; j++) for (let i = x0; i <= x1; i++) if (d[(j * W + i) * 4 + 3] > 40) { if (j < y0) y0 = j; if (j > y1) y1 = j; break; }
+  const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height); return o;
+}
 function product() {
   const g = new THREE.Group(), take = (o) => { const c = o.clone(true); c.position.set(0, 0, 0); return c; };
   if (ITEM === 'scr' || ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film') {
@@ -186,6 +213,17 @@ function product() {
       const on = new THREE.MeshPhysicalMaterial({ map: boot, emissive: 0xffffff, emissiveMap: boot, emissiveIntensity: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
       scNew.traverse((m) => { if (!m.isMesh) return; if (m.material === black) m.material = on; else if (Array.isArray(m.material) && m.material[0] === black) m.material = [on, m.material[1]]; });
       const hinge = new THREE.Group(); hinge.position.set(-PW / 2, 0, 0.02); sc.position.set(PW / 2, 0, 0.03); scNew.position.set(PW / 2, 0, 0.03); hinge.add(sc); hinge.add(scNew); g.add(hinge);
+      // R24 #14 (owner: "the repair rig's phone looks flat"): the cover glass now carries the studio's softbox reflection the
+      // whole time (it vanished once the screen booted): a soft diagonal sheen bright at the top-left, a thin second band,
+      // and a cool edge glint, on a pane just over the glass of the old and the new screen alike
+      { const sheenTex = cv(512, 1060, (x, w, h) => { x.clearRect(0, 0, w, h);
+          const a = x.createLinearGradient(0, 0, w * 0.95, h * 0.62); a.addColorStop(0, 'rgba(255,255,255,.30)'); a.addColorStop(0.22, 'rgba(255,255,255,.12)'); a.addColorStop(0.4, 'rgba(255,255,255,.02)'); a.addColorStop(0.47, 'rgba(255,255,255,0)'); a.addColorStop(0.5, 'rgba(255,255,255,.10)'); a.addColorStop(0.55, 'rgba(255,255,255,0)'); x.fillStyle = a; x.fillRect(0, 0, w, h);
+          const e = x.createLinearGradient(0, 0, w, 0); e.addColorStop(0, 'rgba(225,235,255,.22)'); e.addColorStop(0.03, 'rgba(225,235,255,0)'); e.addColorStop(0.97, 'rgba(255,240,220,0)'); e.addColorStop(1, 'rgba(255,240,220,.16)'); x.fillStyle = e; x.fillRect(0, 0, w, h); });
+        sheenTex.colorSpace = THREE.SRGBColorSpace;
+        [sc, scNew].forEach((grp) => { grp.updateMatrixWorld(true); const bb = new THREE.Box3(); grp.traverse((m) => { if (m.isMesh && m.geometry) { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrix); bb.union(b); } });
+          const c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+          const pane = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.985, sz.y * 0.99), new THREE.MeshBasicMaterial({ map: sheenTex, transparent: true, depthWrite: false, toneMapped: false }));
+          pane.position.set(c.x, c.y, bb.max.z + 0.002); pane.renderOrder = 5; grp.add(pane); }); }
       g.userData.noBox = true;
       const cl = (v) => Math.max(0, Math.min(1, v)), seg = (f, a, d) => cl((f - a) / d), eio = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
       g.userData.film = (F, stand) => {
@@ -208,6 +246,17 @@ function product() {
       };
     }
     g.userData.size = [PW, PH]; if (ITEM === 'crack' || ITEM === 'open') g.userData.noBox = true;
+  } else if (ITEM === 'bcv' && PHOTO) {
+    const cut = PHOTO, tex = new THREE.CanvasTexture(cut); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const h = PH, w = h * cut.width / cut.height;
+    const glass = new THREE.MeshPhysicalMaterial({ map: tex, transparent: true, alphaTest: 0.5, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.55, side: THREE.DoubleSide });
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glass);
+    pane.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+    pane.position.y = h / 2; pane.castShadow = true; g.add(pane);
+    // a sliver of thickness behind it (the cover's edge), from the same silhouette, darker
+    const edge = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, color: 0x3a3d42, transparent: true, alphaTest: 0.5, roughness: 0.5 }));
+    edge.position.set(0.012, h / 2, -0.018); g.add(edge);
+    g.userData.size = [w, h];
   } else if (ITEM === 'bcv') { const b = take(S.L[7]); b.rotation.y = PI; g.add(b); g.userData.size = [PW, PH];
     // owner (26 Oct): the back cover read as one flat colour. Now real frosted glass: a titanium-blue tone that shifts
     // across the panel, a fine etched grain in the roughness (the frost), a clear coat that catches the softbox, and sheen.
@@ -263,16 +312,16 @@ function product() {
     const capP = [[0, 0], [0.07, 0], [0.074, 0.02], [0.07, 0.05], [0.05, 0.075], [0, 0.085]].map(([r, y]) => new THREE.Vector2(r, y)); const cap = new THREE.Mesh(new THREE.LatheGeometry(capP, 48), chrome); cap.position.y = 1.045; sd.add(cap);
     const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1, 6), chrome); hex.position.y = 0.11; sd.add(hex); const bit = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.22, 24), chrome); bit.position.y = -0.04; sd.add(bit);
     const tip = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.05, 6), chrome); tip.rotation.x = PI; tip.position.y = -0.175; sd.add(tip);
-    sd.rotation.z = PI; sd.scale.setScalar(1.5); sd.position.set(-0.2, 1.3, 0.05); sd.rotation.y = 0.3; g.add(sd); // upright, bit up
+    sd.rotation.z = PI; sd.scale.setScalar(1.5); sd.position.set(-0.42, 1.3, 0); sd.rotation.y = 0.3; g.add(sd); // upright, bit up
     const sh = new THREE.Shape(); sh.moveTo(-0.05, 0); sh.lineTo(0.05, 0); sh.lineTo(0.05, 0.9); sh.quadraticCurveTo(0.05, 1.18, 0.012, 1.3); sh.lineTo(-0.012, 1.3); sh.quadraticCurveTo(-0.05, 1.18, -0.05, 0.9); sh.lineTo(-0.05, 0);
     const nylon = new THREE.MeshPhysicalMaterial({ color: 0x15161a, roughness: 0.38, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.3, envMapIntensity: 1 });
     const sp = new THREE.Group(); sp.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 4, curveSegments: 24 }), nylon));
     for (let k = 0; k < 6; k++) { const g2 = RB(0.1, 0.012, 0.006, 0.003, mBlack(0.7)); g2.position.set(0, 0.08 + k * 0.035, 0.034); sp.add(g2); }
-    sp.scale.setScalar(1.15); sp.position.set(0.22, 0, 0.12); sp.rotation.set(0, -0.35, -0.12); g.add(sp); // standing, pick end up, leaning on the screwdriver
+    sp.scale.setScalar(1.15); sp.position.set(0.02, 0, 0); sp.rotation.set(0, -0.2, -0.06); g.add(sp); // standing, pick end up, leaning on the screwdriver
     const cupP = [[0, 0.06], [0.05, 0.058], [0.12, 0.035], [0.2, 0.008], [0.21, 0], [0.205, 0.004]].map(([r, y]) => new THREE.Vector2(r, y));
-    const cup = new THREE.Mesh(new THREE.LatheGeometry(cupP, 64), new THREE.MeshPhysicalMaterial({ color: 0x8e949b, roughness: 0.5, transmission: 0.2, thickness: 0.05, clearcoat: 0.5, envMapIntensity: 1 }));
+    const cup = new THREE.Mesh(new THREE.LatheGeometry(cupP, 64), new THREE.MeshPhysicalMaterial({ color: 0x9da3aa, roughness: 0.42, metalness: 0, transparent: true, opacity: 0.88, clearcoat: 0.8, clearcoatRoughness: 0.25, envMapIntensity: 1.2, side: THREE.DoubleSide }));
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.06, 24), satin); stem.position.y = 0.085; const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 16, 48), chrome); ring.position.y = 0.15;
-    const sc2 = new THREE.Group(); sc2.add(cup, stem, ring); sc2.scale.setScalar(1.25); sc2.position.set(0.62, 0, 0.3); sc2.rotation.y = 0.4; g.add(sc2);
+    const sc2 = new THREE.Group(); sc2.add(cup, stem, ring); sc2.scale.setScalar(1.6); sc2.rotation.set(-PI / 2 + 0.12, 0, 0); sc2.position.set(0.62, 0.34, 0.05); g.add(sc2); // R24 #12: standing on its rim, facing the camera (lying flat it made the set deep and pushed the carton away)
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.userData.size = [1.2, 1.6]; }
   else if (ITEM === 'pen') { // stylus: knurled metal barrel, soft tip, yellow clicker band
     const prof = [[0, -1.05], [0.012, -1.0], [0.03, -0.9], [0.045, -0.72], [0.05, -0.6], [0.05, 0.78], [0.046, 0.82], [0.046, 0.9], [0.04, 0.95], [0, 0.97]].map(([r, y]) => new THREE.Vector2(r, y));
@@ -437,7 +486,13 @@ const pw = prod.userData.pw, pd = prod.userData.pd;
 let box = null;
 if (!prod.userData.noBox) {
   box = await carton(pw, PH0); stand.add(box);
-  const cw = box.userData.bw; box.position.set(SIDE * (pw / 2 + 0.2 * cw), box.userData.bh / 2, -pd - 0.08 - box.userData.depth / 2);
+  // R24 #12 (owner: "the Tools carton's placement, size and angle are wrong"): the carton sat where the part's width put it, so
+  // the narrow tools pulled it to the middle (seen more face-on, looking smaller and turned). Narrow parts now use the same
+  // carton slot as a phone part, so every family's carton stands in exactly the same place, size and angle.
+  // (the carton also sat further back: the tools standing forward made the part "deep", which pushed the carton back, smaller
+  // and higher; it now stands right behind the tools' back like it does behind a battery)
+  const nar = ITEM === 'tools' || ITEM === 'pen', cw = box.userData.bw, pwSlot = nar ? Math.max(pw, 1.45) : pw, pdSlot = pd;
+  box.position.set(SIDE * (pwSlot / 2 + 0.2 * cw), box.userData.bh / 2, -pdSlot - 0.08 - box.userData.depth / 2);
 }
 if (LINE) { // owner (27 Oct): every box of a range, lined up behind each other (each ~70% showing), the screen in front
   let prev = box; for (let j = BOXL.length - 2; j >= 0; j--) { const b2 = await carton(pw, PH0, BOXL[j]); stand.add(b2); const cw2 = b2.userData.bw; b2.position.set(prev.position.x + SIDE * (prev.userData.bw / 2 + cw2 / 2 - 0.3 * cw2), b2.userData.bh / 2, prev.position.z - prev.userData.depth / 2 - b2.userData.depth / 2 - 0.05); prev = b2; } }
@@ -471,7 +526,7 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film' 
   grip.rotation.x = -PI / 2; grip.position.y = 0.03; const spL = new THREE.Group(); spL.add(grip); spL.rotation.y = -SIDE * 0.9; spL.position.set(-SIDE * 0.95, 0, 0.95); tools.add(spL); // flat on the bench
   // 3 · suction cup with a ring pull, lying on the bench in front
   const cupP = [[0, 0.06], [0.05, 0.058], [0.12, 0.035], [0.2, 0.008], [0.21, 0], [0.205, 0.004]].map(([r, y]) => new THREE.Vector2(r, y));
-  const cup = new THREE.Mesh(new THREE.LatheGeometry(cupP, 64), new THREE.MeshPhysicalMaterial({ color: 0x8e949b, roughness: 0.5, transmission: 0.2, thickness: 0.05, clearcoat: 0.5, envMapIntensity: 1 }));
+  const cup = new THREE.Mesh(new THREE.LatheGeometry(cupP, 64), new THREE.MeshPhysicalMaterial({ color: 0x9da3aa, roughness: 0.42, metalness: 0, transparent: true, opacity: 0.88, clearcoat: 0.8, clearcoatRoughness: 0.25, envMapIntensity: 1.2, side: THREE.DoubleSide }));
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.06, 24), satin); stem.position.y = 0.085;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 16, 48), chrome); ring.position.y = 0.15;
   const sc2 = new THREE.Group(); sc2.add(cup, stem, ring); sc2.scale.setScalar(1.3); sc2.position.set(-SIDE * 1.15, 0, 0.1); sc2.rotation.y = 0.4; tools.add(sc2);

@@ -696,36 +696,41 @@ class Component extends DCLogic {
   // place, not teleporting; when it goes back, fade smoothly into the belt, not fly away"): the brand is lifted out as a copy that
   // carries on at the belt's own speed and eases to a stop right where it is (no jump), glowing in the brand's colour; the belt keeps
   // rolling underneath. On leave the copy fades out in place while the real brand fades back in at its slot: nothing flies.
-  railPop(el) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // R24 #6 (owner: "the brand belt: first the logo glows, then its outline glows, then it smoothly freezes in place while the rest
+  // keeps moving; now it is laggy and glitchy"): the lag came from re-rendering the whole Home page at the moment the brand was
+  // touched, and from guessing the belt's speed from one frame. Now: the speed is the belt's own (one third of the track per
+  // 43 s), measured once; the copy glides on at that speed and eases to zero (0.8 s); the logo glows first, the outline 240 ms
+  // later; the page itself is only updated (the brand info) once the copy has come to rest.
+  railPop(el, after) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { after && after(); return; }
     if (this._pop || !el.isConnected) return;
     const GLOW = { apple: '#C9CDD3', samsung: '#3D5BFF', xiaomi: '#FF6900', redmi: '#FF3B4E', poco: '#FFD500', huawei: '#FF2D4B', honor: '#2FA3FF', oppo: '#1FBF6E', realme: '#FFC915', oneplus: '#FF2B36', vivo: '#5B78FF', infinix: '#19D27A', tecno: '#3D8BFF', google: '#4285F4', nokia: '#3D7BFF' };
-    const r0 = el.getBoundingClientRect(), t0 = performance.now();
-    requestAnimationFrame(() => {
-      if (this._pop || !el.isConnected) return;
-      const r = el.getBoundingClientRect(), dt = Math.max(8, performance.now() - t0), v = ((r.left - r0.left) / dt) * 1000; // the belt's speed, px/s
-      const c = el.cloneNode(true), bc = GLOW[el.getAttribute('data-bid')] || '#F7C032';
-      c.removeAttribute('data-brand-item'); c.classList.add('se-rail-pop');
-      Object.assign(c.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', zIndex: '60', transformOrigin: '50% 60%' });
-      c.style.setProperty('--bc', bc);
-      document.body.appendChild(c); el.style.transition = 'opacity .18s ease'; el.style.opacity = '0'; this._pop = { c, el };
-      // keep the belt's speed for a moment and ease it to zero: an ease-out over T travels v·T/2
-      const T = 0.55, d = v * T / 2;
-      const glide = c.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + d.toFixed(1) + 'px)' }], { duration: T * 1000, easing: 'cubic-bezier(.33,.66,.66,1)', fill: 'forwards' });
-      c.style.left = r.left + 'px';
-      requestAnimationFrame(() => c.classList.add('on'));
-      c.addEventListener('click', () => el.click());
-      const watch = (ev) => { const q = c.getBoundingClientRect(); if (ev.clientX < q.left - 4 || ev.clientX > q.right + 4 || ev.clientY < q.top - 4 || ev.clientY > q.bottom + 4) back(); };
-      const back = () => {
-        const p = this._pop; if (!p || p.c !== c) return;
-        document.removeEventListener('pointermove', watch); window.removeEventListener('scroll', back);
-        c.classList.remove('on'); c.classList.add('back');
-        this.hideT = setTimeout(() => this.setState({ hover: null }), 120);
-        el.style.transition = 'opacity .42s ease .08s'; el.style.opacity = '';
-        setTimeout(() => { glide.cancel(); c.remove(); if (this._pop && this._pop.c === c) this._pop = null; setTimeout(() => { el.style.transition = ''; }, 500); }, 440);
-      };
-      document.addEventListener('pointermove', watch, { passive: true }); window.addEventListener('scroll', back, { passive: true });
-    });
+    const track = el.parentElement, cs = track ? getComputedStyle(track) : null;
+    const dur = cs ? parseFloat(cs.animationDuration) || 43 : 43, dir = cs && /R$/.test(cs.animationName) ? 1 : -1;
+    const v = track && cs.animationPlayState !== 'paused' ? dir * (track.offsetWidth / 3) / dur : 0; // px per second
+    const r = el.getBoundingClientRect(), bc = GLOW[el.getAttribute('data-bid')] || '#F7C032';
+    const c = el.cloneNode(true); c.removeAttribute('data-brand-item'); c.classList.add('se-rail-pop', 'r24');
+    Object.assign(c.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', zIndex: '60', opacity: '1' });
+    c.style.setProperty('--bc', bc);
+    document.body.appendChild(c); el.style.transition = 'opacity .2s ease'; el.style.opacity = '0'; this._pop = { c, el };
+    const T = 0.8, d = (v * T) / 2; // an ease-out whose starting slope is 2 travels v*T/2: it leaves at the belt's speed
+    const glide = c.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + d.toFixed(1) + 'px,0,0)' }], { duration: T * 1000, easing: 'cubic-bezier(.33,.66,.66,1)', fill: 'forwards' });
+    // step 1: the logo takes the brand's colour and glows (the masked logo is painted by its background, a wordmark by its colour)
+    requestAnimationFrame(() => { c.classList.add('g1'); c.querySelectorAll('.se-rail-logo *').forEach((n) => { if (n.style && (n.style.webkitMask || n.style.mask || n.style.maskImage)) n.style.background = bc; else if (n.style) n.style.color = bc; }); });
+    const t2 = setTimeout(() => c.classList.add('g2'), 240);
+    const t3 = setTimeout(() => { if (this._pop && this._pop.c === c) after && after(); }, T * 1000 + 40);
+    c.addEventListener('click', () => el.click());
+    const watch = (ev) => { const q = c.getBoundingClientRect(); if (ev.clientX < q.left - 4 || ev.clientX > q.right + 4 || ev.clientY < q.top - 4 || ev.clientY > q.bottom + 4) back(); };
+    const back = () => {
+      const p = this._pop; if (!p || p.c !== c) return;
+      clearTimeout(t2); clearTimeout(t3);
+      document.removeEventListener('pointermove', watch); window.removeEventListener('scroll', back);
+      c.classList.add('back');
+      this.hideT = setTimeout(() => this.setState({ hover: null }), 120);
+      el.style.transition = 'opacity .42s ease .08s'; el.style.opacity = '';
+      setTimeout(() => { glide.cancel(); c.remove(); if (this._pop && this._pop.c === c) this._pop = null; setTimeout(() => { el.style.transition = ''; }, 500); }, 440);
+    };
+    document.addEventListener('pointermove', watch, { passive: true }); window.addEventListener('scroll', back, { passive: true });
   }
   renderVals() {
     if (!this._extInit) { this._extInit = true; Object.keys(this.ext).forEach((k) => { if (this.state[k] === undefined) this.state[k] = this.ext[k]; }); }
@@ -747,7 +752,7 @@ class Component extends DCLogic {
     /* 14 Oct §06: three copies, so no gap at any width */ const BC = { apple: '#F5F5F7', samsung: '#5B7BFF', google: '#4F8CF7', xiaomi: '#FF6900', redmi: '#FF3B30', poco: '#FFD100', huawei: '#FF3B4E', honor: '#7FD0FF', oppo: '#2BCB8B', realme: '#FFC915', oneplus: '#FF3341', vivo: '#5B78FF', infinix: '#5BD96A', tecno: '#3D8BFF', nokia: '#3D8BFF' }; // R6 §04: each brand in its own color on hover
     const GRP = Object.fromEntries(((D && D.brandGroups) || []).map((g) => [g.id, g.name])), BG = Object.fromEntries(((D && D.brands) || []).map((b) => [b.id, b.group]));
     const rail = [...stats, ...stats, ...stats].map((b, i, all) => { const hv = s.hover && s.hover.id === b.id, l = Math.max(1, Math.round((b.stock / maxS) * 4)), nx = all[(i + 1) % all.length]; return { id: b.id, grpEnd: BG[b.id] !== BG[nx.id] || BG[b.id] === 'standalone', color: hv ? BC[b.id] || '#F7C032' : 'rgba(255,255,255,.85)', glow: 'none', lift: hv ? -2 : 0, /* Urgent 2: quiet white at 85%, its own color only on hover */ raw: b.stock, bars: [0, 1, 2, 3].map((i) => ({ h: 5 + i * 4, c: i < l ? '#F7C032' : 'rgba(255,255,255,.2)' })),
-      enter: (e) => { if (this._pop) return; clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const el = e.currentTarget, hr = h.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; this.setState({ hover: { id: b.id, x: (r.left - hr.left + r.width / 2) / sc } }); this.railPop(el); }, leave: () => { if (this._pop) return; this.hideT = setTimeout(() => this.setState({ hover: null }), 220); } }; });
+      enter: (e) => { if (this._pop) return; clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const el = e.currentTarget, hr = h.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; const hv = { id: b.id, x: (r.left - hr.left + r.width / 2) / sc }; this.railPop(el, () => this.setState({ hover: hv })); }, leave: () => { if (this._pop) return; this.hideT = setTimeout(() => this.setState({ hover: null }), 220); } }; });
     const hb = s.hover && stats.find((b) => b.id === s.hover.id);
     // iPad inventory
     if (!this._ip && D) { let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const pool = P.filter((p) => p.stock_qty > 0 && p.model_id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } this._ip = pool.slice(0, 26); }

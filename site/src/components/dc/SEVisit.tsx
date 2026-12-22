@@ -151,6 +151,8 @@ function render(v: Vals) {
               {(v.shifts || []).map((s: any) => (
                 <i key={s.t} style={{ left: s.l, width: s.w }} />
               ))}
+              {/* R24 #17: the day as a real dial strip: one notch per hour, open hours lit, closed hours dark */}
+              <span className="vs-tl-h">{Array.from({ length: 23 }, (_, h) => <u key={h} style={{ left: ((h + 1) / 24) * 100 + '%' }} className={(h + 1) % 6 === 0 ? 'm' : ''} />)}</span>
               <em className="fill" style={{ width: v.nowAt }} />
               <b className="now" style={{ left: v.nowAt }} />
             </span>
@@ -189,9 +191,11 @@ function render(v: Vals) {
             </button>
             <button type="button" className="vs-btn wa sq" aria-label="WhatsApp" title="WhatsApp" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
               <BrandLogo k="wa" />
+              <span data-no-i18n="">WhatsApp</span>
             </button>
             <button type="button" className="vs-btn wc sq" aria-label="WeChat" title="WeChat" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
               <BrandLogo k="wc" />
+              <span data-no-i18n="">WeChat</span>
             </button>
           </div>
         </div>
