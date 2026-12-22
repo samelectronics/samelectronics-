@@ -148,6 +148,10 @@ function words(): string[] {
   const d = data(); if (!d) return [];
   if (vocab && vocab.d === d) return vocab.words;
   const set = new Set<string>(); products().forEach((p) => p.hay.split(' ').forEach((w) => w.length > 1 && set.add(w)));
+  // R24: every model and brand name too, not only what is in stock now, so "OnePlus Nord" or "iQOO Neo" is understood and kept
+  // (before, a word that only appears in models without parts, like "Nord", was dropped and the search showed the whole brand)
+  d.models.forEach((m) => norm(m.name + ' ' + (m.series || '')).split(' ').forEach((w) => w.length > 1 && set.add(w)));
+  d.brands.forEach((b) => norm(b.name).split(' ').forEach((w) => w.length > 1 && set.add(w)));
   vocab = { d, words: [...set] }; return vocab.words;
 }
 /** each typed word → the closest real word (typos up to 1–2 letters), so "iphon 13 scren" finds "iphone 13 screen" */
