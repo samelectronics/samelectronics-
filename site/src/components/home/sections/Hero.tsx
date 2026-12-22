@@ -1596,7 +1596,7 @@ export default function Hero({ v }: { v: Vals }) {
               </span>
             </span>
             {'\n        '}
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div className="hb-acts" style={{ display: 'flex', gap: '8px', minWidth: 0, maxWidth: '100%' }}>
               {'\n          '}
               <button
                 onClick={v.openFmp}

@@ -873,3 +873,15 @@ html[data-theme="dark"] .cur-tk { background: #1A1B1D; box-shadow: inset 0 0 0 1
 html[data-theme="dark"] .cur-row.on { background: #26282B; } html[data-theme="dark"] .cur-row.on em, html[data-theme="dark"] .cur-nm b { color: #FFFFFF; }
 html[data-theme="dark"] .cur-sw { box-shadow: 0 0 0 3px #1A1B1D; }
 @media (prefers-reduced-motion: reduce) { .cur-tk .cur-sw svg, .cur-tk.done .cur-row.on em { animation: none !important; } }
+
+/* languages (German, Tagalog …): the brand strip's two buttons ran off the right edge. They may now shrink to the column,
+   and FitText scales their text down to fit (never below 78%). */
+.hb-acts > button, .hb-acts > a { flex: 0 1 auto !important; min-width: 0 !important; overflow: hidden !important; }
+
+/* languages (Yoruba, Hausa …): the teardown family chips' names and the small line under them may not spill out of the
+   chip; FitText scales them down first, "…" only as a last resort */
+#teardown a[href="#models"] > span:not(:first-child) { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+/* languages (Oromo, French, Spanish, Tagalog): the founder card's "Leading since 2003" line was cut with "…"; at 8px it
+   cannot shrink, so it wraps onto a second line inside the band instead */
+.tm-slot.f .tm-band span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-align: end; line-height: 1.25; }
