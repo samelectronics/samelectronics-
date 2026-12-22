@@ -21,7 +21,7 @@ class Component extends DCLogic {
   // Opus pass (H.4.3a / S.13i, CC 46-47): the same part families as the Shop (six families + Accessories), no logic boards.
   // [name, catalogue categories, pose, button, sub-part ids when nothing is stocked yet]
   FAM = [['Display', 'SCR', 'samsung-sp', 'Shop displays'], ['Power & charging', 'BAT,FLX', 'part-bat', 'Shop power parts'], ['Housing', 'BCV,FRM', 'part-bcv', 'Shop housings'], ['Cameras', 'CAM', 'part-cam', 'Shop cameras'],
-    ['Audio & sensors', '', 'part-aud', 'Ask for a part', 'p15,p16,p17,p18,p21'], ['Flex & small parts', 'SML', 'part-sml', 'Shop small parts'], ['Accessories', '', 'part-glass', 'Ask for a part', 'p30']]; // R22 #25 (owner): the last "Every part" box is removed
+    ['Audio & sensors', '', 'part-aud', 'Ask for a part', 'p15,p16,p17,p18,p21'], ['Flex & small parts', 'SML', 'part-sml', 'Shop small parts'], ['Accessories', '', 'part-glass', 'Ask for a part', 'p30'], ['Tools', 'TLS', 'part-tools', 'Shop tools'] /* R23 #13 (owner: "Tools family missing"): the eighth family, same as the Shop */]; // R22 #25 (owner): the last "Every part" box is removed
   componentDidMount() {
     if (!this.state.data) this.dIv = setInterval(() => { if (window.SE_DATA) { clearInterval(this.dIv); this.setState({ data: window.SE_DATA }); } }, 60);
     this.alive = true; this.initDust();
@@ -72,8 +72,9 @@ class Component extends DCLogic {
     const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x), ex = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * cl(x))), eo = (x) => 1 - Math.pow(1 - cl(x), 3), eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, PI = Math.PI;
     const clk = (b, frac) => { if (this.ov[b] != null) return this.ov[b]; const el = this.q(b); if (!el) return 0; const r = this.rc(b, el); if (r.bottom < 0 || r.top > vh) { this.ck[b] = null; return 0; } if (this.ck[b] == null && r.top < vh * frac) this.ck[b] = T; if (this.ck[b] != null && b.length === 1 && b !== 'A' && el.matches(':hover')) this.ck[b] -= dt * 0.3; /* Issue 2: a hovered box's scene runs a little faster */ return this.ck[b] == null ? 0 : T - this.ck[b]; };
     const set = (k, s) => { const e = this.q(k); if (e) Object.assign(e.style, s); return e; };
+    /* R23 #20 (owner: laggy): read every block's position ONCE, before this frame writes any style (reading after a write forced a full page layout each time) */ ['A', 'R', 'W', 'G'].forEach((b) => { const el = this.q(b); if (el) this.rc(b, el); });
     this.placeHost(vh);
-    const D = this.vals || {}; const items = [], hr = this.host.current ? this.host.current.getBoundingClientRect() : { left: 0, top: 0 };
+    const D = this.vals || {}; const items = [], hr = this.host.current ? this.host.current.getBoundingClientRect() : { left: 0, top: 0 }; const hcw = this.host.current ? this.host.current.clientWidth : 0; /* read with hr, before the writes below */
     // ----- Part A -----
     const tA = clk('A', 0.75), aEl = this.q('A');
     { const eb = this.q('eb'), s = window.seI18n ? window.seI18n.t('WHAT WE OFFER') : 'WHAT WE OFFER', n = Math.round(cl(tA / 0.7) * s.length); if (eb && eb.textContent !== s.slice(0, n)) eb.textContent = s.slice(0, n);
@@ -130,7 +131,7 @@ class Component extends DCLogic {
       const n = t < 3.2 ? 10 : t < 3.55 ? Math.round(10 + 40 * eo((t - 3.2) / 0.25)) : Math.round(50 + 50 * eo((t - 3.55) / 0.25)), cn = this.q('cntN'); if (cn && cn.textContent !== String(n)) cn.textContent = String(n); }
     // ----- Ad 3 Worldwide -----
     { const g = this.q('glb'); if (g && T - (this._gT || 0) > 1 / 30) { const r = g.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) { this._gT = T; this.drawGlobe(g, tG, T); } } } /* Urgent (speed): 30fps, only on screen */
-    const hz = this.host.current && hr.width ? this.host.current.clientWidth / hr.width : 1; if (hz !== 1) items.forEach((it) => { it.x *= hz; it.y *= hz; it.w *= hz; it.h *= hz; });
+    const hz = hcw && hr.width ? hcw / hr.width : 1; if (hz !== 1) items.forEach((it) => { it.x *= hz; it.y *= hz; it.w *= hz; it.h *= hz; });
     if (this.api) { try { this.api.draw(items); } catch (e) { if (!this._de) { this._de = 1; console.warn('[What we offer] draw', e); } } }
   }
   drawDust(c, dt, on) { const x = c.getContext('2d'), W = c.width, H = c.height; x.clearRect(0, 0, W, H); if (!on) return; const lim = window.seQuality ? window.seQuality.count(this.dust.length) : this.dust.length; this.dust.forEach((p, pi) => { if (pi >= lim) return; p.x += (p.vx * dt) / W; p.y += (p.vy * dt) / H; if (p.y > 1) { p.y = 0; p.x = Math.random(); } if (p.x < 0) p.x += 1; if (p.x > 1) p.x -= 1; const cx = W * 0.62, cy = H * 0.25, dx = (p.x * W - cx) / (W * 0.45), dy = (p.y * H - cy) / (H * 0.7), inL = Math.max(0, 1 - dx * dx - dy * dy); if (inL <= 0.02) return; const tw = 0.7 + 0.3 * Math.sin(performance.now() / 700 + p.ph); x.globalAlpha = p.a * inL * tw; x.fillStyle = '#F4EEE2'; x.beginPath(); x.arc(p.x * W, p.y * H, p.s, 0, 7); x.fill(); }); x.globalAlpha = 1; }

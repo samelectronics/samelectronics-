@@ -239,7 +239,7 @@ function render(v: Vals) {
                 data-w="intro"
                 style={{ margin: '0 0 6px', maxWidth: '360px', fontSize: '16px', lineHeight: '1.5', color: '#3D3E3F', textWrap: 'pretty' }}
               >
-                Six part families and accessories in every grade, plus repairs, trade prices and shipping worldwide.
+                Six part families, accessories and tools in every grade, plus repairs, trade prices and shipping worldwide.
               </p>
               {'\n      '}
             </div>

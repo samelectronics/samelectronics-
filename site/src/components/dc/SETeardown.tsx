@@ -515,7 +515,7 @@ function render(v: Vals) {
                       {'\n          '}
                     </div>
                     {'\n          '}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: '10px' }}>
                       {'\n            '}
                       {(Array.isArray(v.chips) ? v.chips : []).map((__it: any, __i: number) => {
                         const v2 = { ...v, c: __it, $index: __i };
@@ -527,7 +527,7 @@ function render(v: Vals) {
                               onMouseEnter={v.c?.enter}
                               onMouseLeave={v.c?.leave}
                               style={cssToObj(
-                                `position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;padding:8px 8px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(62,64,68,.86),rgba(48,50,54,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px ${s(v.c?.bd)},${s(v.c?.sh)};color:#FFFFFF;text-decoration:none;opacity:${s(v.c?.o)};transform:translateY(${s(v.c?.y)}px);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s`,
+                                `position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;padding:8px 5px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(62,64,68,.86),rgba(48,50,54,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px ${s(v.c?.bd)},${s(v.c?.sh)};color:#FFFFFF;text-decoration:none;opacity:${s(v.c?.o)};transform:translateY(${s(v.c?.y)}px);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s`,
                               )}
                             >
                               <span style={cssToObj(`position:relative;width:100%;height:${s(v.chipH)}px;display:grid;place-items:center`)}>
@@ -588,9 +588,9 @@ function render(v: Vals) {
                                 style={{
                                   fontFamily: "'Space Grotesk',sans-serif",
                                   fontWeight: '600',
-                                  fontSize: '14px',
+                                  fontSize: '13px',
                                   lineHeight: '1.15',
-                                  letterSpacing: '-.01em',
+                                  letterSpacing: '-.025em',
                                   whiteSpace: 'nowrap',
                                   overflow: 'hidden',
                                   textOverflow: 'ellipsis',

@@ -276,7 +276,7 @@
     const fill = (th) => { const c = FILLS[th] || FILLS.dark, [fx, fy, fw, fh] = FULL, g = x.createRadialGradient(fx + fw / 2, fy + fh * 0.36, 0, fx + fw / 2, fy + fh * 0.4, Math.max(fw, fh) * 0.75);
       g.addColorStop(0, c[0]); g.addColorStop(0.5, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.fillRect(fx, fy, fw, fh);
       x.save(); x.strokeStyle = th === 'dark' ? 'rgba(247,192,50,.13)' : 'rgba(38,40,43,.1)'; x.fillStyle = x.strokeStyle; x.lineWidth = 0.3 * u; x.lineJoin = 'round';
-      BOARD.forEach((P) => { x.beginPath(); P.forEach(([a, b], j) => { const px = fx + a / 100 * fw, py = fy + b / 125 * fh; j ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); const e = P[P.length - 1]; x.beginPath(); x.arc(fx + e[0] / 100 * fw, fy + e[1] / 125 * fh, 0.7 * u, 0, 6.283); x.fill(); });
+      if (REEL !== 'rig') /* R23 #16 (owner: "weird grids appear in the rig's ad itself"): no board lines on the rig phone */ BOARD.forEach((P) => { x.beginPath(); P.forEach(([a, b], j) => { const px = fx + a / 100 * fw, py = fy + b / 125 * fh; j ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); const e = P[P.length - 1]; x.beginPath(); x.arc(fx + e[0] / 100 * fw, fy + e[1] / 125 * fh, 0.7 * u, 0, 6.283); x.fill(); });
       const v = x.createRadialGradient(fx + fw / 2, fy + fh / 2, fh * 0.3, fx + fw / 2, fy + fh / 2, fh * 0.8); v.addColorStop(0, 'rgba(38,40,43,0)'); v.addColorStop(1, th === 'dark' ? 'rgba(26,27,29,.45)' : 'rgba(38,40,43,.12)'); x.fillStyle = v; x.fillRect(fx, fy, fw, fh); x.restore(); };
     const inkOf = (th) => (th === 'dark' ? '#FFFFFF' : G), accOf = (th) => (th === 'dark' ? Y : th === 'yel' ? '#FFFFFF' : Y);
     const flash = (l, c = '#FFFFFF') => { if (l < 0.07) { x.globalAlpha = (1 - l / 0.07) * (REEL === 'ipad' ? 0.25 : 0.8); x.fillStyle = c; x.fillRect(FULL[0], FULL[1], FULL[2], FULL[3]); x.globalAlpha = 1; } };
@@ -290,7 +290,7 @@
     // R16 (owner, again: "the iPad video is still not the energy I complained about; light rays coming diagonally from both sides at once"):
     // on the iPad there are NO diagonal beams. The background is a graphite/yellow tech field: a fine dot grid that drifts, two thin
     // data lines that run through and a pulse on the grid, all one direction, so every word and every shop clip carries the energy.
-    const tech = (l, th) => { const lightBg = th === 'light', ink = lightBg ? '38,40,43' : th === 'yel' ? '38,40,43' : '255,255,255'; x.save();
+    const tech = (l, th) => { if (REEL === 'rig') return; /* R23 #16: the rig's beats carry no dot grid or guide lines (the owner's "weird grids") */ const lightBg = th === 'light', ink = lightBg ? '38,40,43' : th === 'yel' ? '38,40,43' : '255,255,255'; x.save();
       const st = 6 * u, ox = (l * 5 * u) % st; x.fillStyle = 'rgba(' + ink + ',' + (lightBg ? 0.1 : th === 'yel' ? 0.12 : 0.1) + ')';
       for (let gx = -st + ox; gx < W + st; gx += st) for (let gy = -st; gy < H + st; gy += st) x.fillRect(gx, gy + ((l * 3 * u) % st), 0.5 * u, 0.5 * u);
       x.globalAlpha = 1; x.fillStyle = th === 'yel' ? 'rgba(38,40,43,.5)' : 'rgba(247,192,50,.75)';

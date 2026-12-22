@@ -53,12 +53,12 @@ export function stepScroller(o) {
     const f = (t) => { const k = Math.min(1, (t - t0) / dur); window.scrollTo(0, y0 + (y1 - y0) * EASE(k)); if (k < 1) sraf = requestAnimationFrame(f); else window.__seOwnScroll = false; }; sraf = requestAnimationFrame(f); };
   const onWheel = (e) => {
     const r = o.region(); if (!r || !e.deltaY) return; const y = window.scrollY; if (y < r.top - 2 || y > r.bottom + 2) return;
-    const now = performance.now(); if (jumping() || now < passUntil) return; // jump / pass-through: never hold
+    const now = performance.now(); if ((o.noPass ? (window.__seJumpForced || 0) > now : jumping()) || now < passUntil) return; // jump / pass-through: never hold (noPass: only a real jump: logo, links)
     const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1), dir = Math.sign(dy);
     const quiet = now - lastW >= 250; lastW = now; if (quiet) { acc = 0; used = false; rel = false; gSum = 0; fresh.push(now); while (fresh.length && now - fresh[0] > 1400) fresh.shift(); }
     gSum += Math.abs(dy);
     // fast: three gestures within 1.4s, one gesture travelling > 3500px (a long flick or a fast wheel spin), or one huge event
-    if (fresh.length >= 3 || gSum > 3500 || Math.abs(dy) > 600) { passUntil = now + 1200; return; }
+    if (!o.noPass && (fresh.length >= 3 || gSum > 3500 || Math.abs(dy) > 600)) { passUntil = now + 1200; return; } // R23 #16: o.noPass = every gesture is one step, a flick never skips the show
     if (rel) return; const i = o.index(), last = o.steps - 1;
     // owner (16 Nov): past the last step the page glides to the section's end in one move (no frozen stretch, no fling)
     if (!used && dir > 0 && i >= last && now >= busyUntil && o.exitDown) { e.preventDefault(); used = true; rel = true; goY(o.exitDown()); return; }

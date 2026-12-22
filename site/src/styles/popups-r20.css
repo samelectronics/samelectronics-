@@ -661,3 +661,215 @@ html body footer .ft-mark::after { background-image: linear-gradient(100deg, tra
   filter: drop-shadow(0 0 6px rgba(247,192,50,.85)) drop-shadow(0 0 18px rgba(247,192,50,.55)) drop-shadow(0 0 42px rgba(247,192,50,.3)) !important; }
 @keyframes ftLed22 { 0%, 8% { background-position: 130% 0; } 62%, 100% { background-position: -30% 0; } }
 @media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after { animation: none !important; background-position: 50% 0 !important; } }
+
+/* R23 #14 (owner: "boxes all have their own shadows spammed; the way they get thrown at the pallet looks fake"): cartons are lowered
+   into place (a short ease down from just above, a soft 1 px settle), no bounce from far up; the stack shares one contact shadow */
+.wf-ct3.drop { animation: wfLower23 .55s cubic-bezier(.22, .9, .3, 1) both !important; }
+@keyframes wfLower23 { 0% { opacity: 0; transform: translate(var(--x), calc(var(--y) - 7%)); } 35% { opacity: 1; } 88% { transform: translate(var(--x), calc(var(--y) + .25%)); } 100% { opacity: 1; transform: translate(var(--x), var(--y)); } }
+
+/* R23 #2 (owner: "the timer glow comes in glitchy, blurry and broken"): the glow (two drop-shadows reaching ~18px) was clipped at 12px,
+   which cut a hard edge through the blur. The clip now leaves the glow its full room, the layer stays on the GPU while it drains, and
+   one softer shadow replaces the double blur */
+html body .se-et2 i, html body .se-et2[data-pill] i { filter: drop-shadow(0 0 4px rgba(247,192,50,.8)) !important; will-change: clip-path; clip-path: inset(-30px -30px -30px 0); animation-name: seEt23 !important; }
+@keyframes seEt23 { from { clip-path: inset(-30px -30px -30px 0); } to { clip-path: inset(-30px 100% -30px 0); } }
+html[dir="rtl"] body .se-et2 i, html[dir="rtl"] body .se-et2[data-pill] i { animation-name: seEt23r !important; clip-path: inset(-30px 0 -30px -30px); }
+@keyframes seEt23r { from { clip-path: inset(-30px 0 -30px -30px); } to { clip-path: inset(-30px 0 -30px 100%); } }
+
+/* R23 #5 (owner: "while the cookie bar shows, Samsoom's shortcut is pushed up, so weird; put the cookie bar on the left in English, on the
+   right in other-direction languages, and Samsoom stays down in his place"): on laptop the bar is anchored to the reading-start side and
+   stops short of Samsoom's corner; Samsoom keeps his own position */
+@media (min-width: 761px) {
+  html body .sc2-banner { left: 20px !important; right: auto !important; margin: 0 !important; width: auto !important; max-width: min(900px, calc(100vw - 150px)) !important; }
+  html[dir="rtl"] body .sc2-banner { right: 20px !important; left: auto !important; }
+  html.se-ck-on body div:has(> button[data-tour="samsoom"]) { bottom: 24px !important; }
+}
+
+/* R23 #8 (owner: language pop-up "too wide", "Samsoom circle smaller", "battery charging red to green with the percentage"):
+   a compact card with no empty well, a smaller Samsoom medallion, and a real battery on his badge that fills red → amber → green
+   with the percentage on it; the bar under the text fills in the same colour */
+html body .sn2.lp3 { width: min(340px, calc(100vw - 28px)) !important; min-height: 0 !important; padding-top: 62px !important; padding-bottom: 20px !important; }
+html body .sn2.lp3 .sn2-sam { width: 88px !important; height: 88px !important; top: -44px !important; margin-left: -44px !important; }
+html[dir="rtl"] body .sn2.lp3 .sn2-sam { margin-left: 0 !important; margin-right: -44px !important; }
+html body .sn2.lp3 .sn2-sam { overflow: visible !important; }
+html body .sn2.lp3 .sn2-sam .lp3-jump { transform: scale(.78); clip-path: circle(56% at 50% 50%); }
+html body .sn2.lp3 .sn2-h { min-height: 0 !important; margin-top: 4px; }
+html body .sn2.lp3 .lp3-meta { margin-top: 16px !important; }
+html body .sn2.lp3 .lp3-batc { left: calc(50% + 22px) !important; top: 12px !important; width: 34px !important; height: 34px !important; z-index: 3; background: #26282B !important; }
+html[dir="rtl"] body .sn2.lp3 .lp3-batc { left: auto !important; right: calc(50% + 22px) !important; }
+html body .sn2.lp3 .lp3-batc .cell { position: relative; display: block; width: 17px; height: 10px; border: 1.6px solid rgba(255,255,255,.9); border-radius: 3px; box-sizing: border-box; margin-right: 2px; }
+html body .sn2.lp3 .lp3-batc .cell::after { content: ''; position: absolute; right: -3.6px; top: 2px; width: 2px; height: 3.5px; border-radius: 1px; background: rgba(255,255,255,.9); }
+html body .sn2.lp3 .lp3-batc .cell i { position: absolute; left: 1.2px; top: 1.2px; bottom: 1.2px; right: 1.2px; border-radius: 1px; background: var(--bc); transform-origin: left center; box-shadow: 0 0 5px var(--bc); }
+
+/* R23 #9 (owner: "the same hands everywhere, and they must move, including his fingers, like a human hand does, not stay 2D
+   frozen; if he holds something I want to see his fingers move and the hand angle"): every Samsoom hand on the site is the one
+   CuteHand; each finger now bends from its knuckle on its own slow rhythm (staggered, never in unison), the thumb answers, and
+   while he holds something (paper, tool, tag…) the fingers close into a grip and tap on it */
+.smf, .smth { transform-box: fill-box; transform-origin: 50% 0; animation: smFing 3.1s cubic-bezier(.45,0,.55,1) infinite; }
+.smf0 { animation-delay: -.2s; } .smf1 { animation-delay: -.65s; } .smf2 { animation-delay: -1.1s; } .smf3 { animation-delay: -1.55s; }
+.smth { transform-origin: 0 100%; animation-name: smThumb; animation-duration: 3.4s; }
+@keyframes smFing { 0%, 100% { transform: scaleY(1) rotate(0deg); } 30% { transform: scaleY(.86) rotate(-5deg); } 55% { transform: scaleY(.95) rotate(2deg); } 75% { transform: scaleY(.9) rotate(-2deg); } }
+@keyframes smThumb { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-9deg); } 70% { transform: rotate(4deg); } }
+.sm-holding .smf { animation: smGrip 1.5s cubic-bezier(.45,0,.55,1) infinite; }
+.sm-holding .smf0 { animation-delay: 0s; } .sm-holding .smf1 { animation-delay: -.3s; } .sm-holding .smf2 { animation-delay: -.55s; } .sm-holding .smf3 { animation-delay: -.95s; }
+@keyframes smGrip { 0%, 100% { transform: scaleY(.66) rotate(-4deg); } 18% { transform: scaleY(.8) rotate(2deg); } 32% { transform: scaleY(.64) rotate(-5deg); } }
+@media (prefers-reduced-motion: reduce) { .smf, .smth, .sm-holding .smf { animation: none !important; } }
+
+/* R23 #9 · currency: the SAME Samsoom, framed closer (head, glasses, hands and the sheet fill the medallion instead of a tiny
+   full-body figure), clear reading glasses (thin graphite rims, clear lenses with a sharp glint, not dark sunglasses) and a
+   bigger, real sheet held at reading height that he actually reads (eyes run along the lines) */
+.sm-specs i { border-width: 2.4px !important; background: linear-gradient(128deg, rgba(255,255,255,.7) 0 9%, rgba(255,255,255,0) 10% 62%, rgba(255,255,255,.35) 63% 68%, rgba(255,255,255,0) 69%), rgba(225,238,248,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -3px 6px rgba(160,190,215,.18), 0 2px 3px rgba(38,40,43,.3) !important; }
+.sm-specs b { border-width: 2.4px !important; }
+.sm-specs i::after { height: 2.4px !important; }
+.sm-paper { left: -52px !important; top: -100px !important; width: 74px !important; height: 94px !important; }
+.sm-paper .pg { padding: 9px 8px !important; gap: 5px !important; }
+.sm-paper .pg em { font-size: 8px !important; }
+.sm-paper .pg i { height: 2.4px !important; background: #6E7278 !important; }
+html body .sn2.cur-pop .cur-sign { left: calc(50% + 22px) !important; top: 12px !important; width: 34px !important; height: 34px !important; z-index: 3; background: #26282B !important; color: #F7C032 !important; }
+html[dir="rtl"] body .sn2.cur-pop .cur-sign { left: auto !important; right: calc(50% + 22px) !important; }
+html body .sn2.cur-pop .cur-sign b { font: 800 13px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -.02em; }
+html body .sn2.cur-pop .cur-sign b:not(:empty) { display: block; }
+html body .sn2.cur-pop.done .cur-sign { animation: curSign .5s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes curSign { 0% { transform: scale(.6); } 100% { transform: none; } }
+html body .sn2.cur-pop .cur-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 4px; }
+html body .sn2.cur-pop .cur-c { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 8px; border-radius: 16px; background: #F3F4F6; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); }
+html body .sn2.cur-pop .cur-c img { width: 20px; height: 14px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(38,40,43,.12); }
+html body .sn2.cur-pop .cur-c b { font: 800 13px/1 'JetBrains Mono', ui-monospace, monospace; color: #26282B; }
+html body .sn2.cur-pop .cur-c.on { background: #26282B; box-shadow: 0 0 0 1.5px #F7C032, 0 0 12px rgba(247,192,50,.35); }
+html body .sn2.cur-pop .cur-c.on b { color: #F7C032; }
+html body .sn2.cur-pop .cur-to { color: #26282B; display: grid; place-items: center; animation: curTo 1.1s ease-in-out infinite; }
+html body .sn2.cur-pop .cur-line.done .cur-to { animation: none; }
+@keyframes curTo { 0%, 100% { transform: translateX(-2px); opacity: .55; } 50% { transform: translateX(2px); opacity: 1; } }
+html body .sn2.cur-pop .cur-rate { margin: 6px 0 0 !important; padding: 0 !important; background: none !important; font: 600 11.5px/1.2 'JetBrains Mono', ui-monospace, monospace !important; color: #6E7278 !important; }
+html body .sn2.cur-pop .cur-ex { margin-top: 10px; }
+
+/* R23 #11: the lifted brand glows in its own colour (as it did before); on leave it fades out in place (the real one fades back in) */
+.se-rail-pop { transition: background .3s ease, box-shadow .35s ease, opacity .38s ease, filter .38s ease !important; }
+.se-rail-pop.on { transform: none; background: linear-gradient(180deg, #303236, #26282B) !important;
+  box-shadow: 0 18px 40px -14px rgba(0,0,0,.6), 0 0 0 1.5px var(--bc), 0 0 22px -2px color-mix(in srgb, var(--bc) 70%, transparent), inset 0 0 18px -6px color-mix(in srgb, var(--bc) 55%, transparent) !important; }
+.se-rail-pop.on img, .se-rail-pop.on svg { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--bc) 80%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--bc) 45%, transparent)); transition: filter .35s ease; }
+.se-rail-pop.back { opacity: 0; filter: blur(1.5px); background: transparent !important; box-shadow: none !important; }
+
+/* R23 #15: the board's pictures are the Shop's part + carton, shown whole (no crop) on a light tile */
+html body .lb-th { width: 44px !important; height: 44px !important; border-radius: 10px !important; overflow: hidden !important; }
+html body .lb-th img { position: static !important; transform: none !important; width: 100% !important; height: 100% !important; object-fit: contain !important; padding: 2px; box-sizing: border-box; }
+html body .lb-th.ph { background: radial-gradient(120% 90% at 50% 18%, #3D3E3F 0%, #26282B 70%) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+/* R23 #15: the deals belt rests on three whole cards: no faded, half-cut cards at the edges */
+html body #deals .dl-track { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* R23 #16 (owner: "the rig phone isn't real: textures, material, size, shadows, especially the edges"): one solid machined
+   titanium band (dark chamfer, brushed band, polished lip) with a moving-light sheen, a true black display bezel, and a grounded shadow */
+html body .bt-phone { border-radius: 38px !important;
+  box-shadow: 0 0 0 1px #16171A,
+    3px 6px 4px -1px rgba(0,0,0,.55), 10px 22px 24px -2px rgba(0,0,0,.55), 26px 48px 60px -12px rgba(0,0,0,.42) !important; }
+html body .bt-phone::before { content: '' !important; display: block !important; position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important;
+  left: 0 !important; top: 0 !important; transform: none !important; border: 0 !important; border-radius: 38px !important; pointer-events: none; z-index: 3; box-shadow: inset 0 0 0 1px rgba(0,0,0,.6) !important; padding: 7px !important; box-sizing: border-box !important;
+  background: linear-gradient(115deg, #C9CDD2 0%, #7C8187 14%, #555A60 40%, #8D9298 62%, #E2E5E8 80%, #6A6F75 100%) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important; -webkit-mask-composite: xor !important; mask-composite: exclude !important; }
+html body .bt-screen { box-shadow: inset 0 0 0 3px #050506, inset 0 0 0 4px rgba(255,255,255,.06), inset 0 0 16px rgba(0,0,0,.6) !important; }
+/* the side keys: a machined power key on the right, volume keys on the left (one element, two keys via box-shadow) */
+html body .bt-phone::after { content: '' !important; display: block !important; position: absolute !important; right: -3px !important; left: auto !important; top: 92px !important; width: 4px !important; height: 50px !important; border-radius: 0 3px 3px 0 !important; z-index: 2;
+  background: linear-gradient(90deg, #3A3D42, #A9AEB4 45%, #5C6066) !important; box-shadow: -216px 0 0 0 #6E7379 !important; } /* the volume key, mirrored on the left edge */
+
+/* R23 #17 (owner: "THE FEED background MUST BE YELLOW, the phone is still 2D"): brand-yellow section, graphite type,
+   white glass chips, and a thicker phone turned further so its titanium side and depth read at first glance */
+html body #social.fw-r22 { background: radial-gradient(60% 70% at 74% 42%, rgba(255,255,255,.42), rgba(255,255,255,0) 62%), linear-gradient(160deg, #FAD04E 0%, #F7C032 48%, #EDB21F 100%) !important; color: #26282B !important; }
+html body #social.fw-r22::after { background: repeating-linear-gradient(0deg, rgba(38,40,43,.025) 0 1px, transparent 1px 3px) !important; }
+html body #social.fw-r22 .fw-orb { display: none !important; }
+html body #social.fw-r22 .fw-wall b { color: rgba(38,40,43,.045) !important; }
+html body #social.fw-r22 .fw-wall b:nth-child(even) { color: transparent !important; -webkit-text-stroke: 1.2px rgba(38,40,43,.1) !important; }
+html body #social.fw-r22 .fw-eb { color: #26282B !important; opacity: .78; }
+html body #social.fw-r22 .fw-h { color: #1A1B1D !important; -webkit-text-fill-color: #1A1B1D !important; }
+html body #social.fw-r22 .fw-p { color: rgba(38,40,43,.78) !important; }
+html body #social.fw-r22 .fw-net-b { background: rgba(255,255,255,.5) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 10px 24px -16px rgba(80,55,0,.6) !important; }
+html body #social.fw-r22 .fw-net-b small { color: rgba(38,40,43,.62) !important; }
+html body #social.fw-r22 .fw-net-b:hover { background: rgba(255,255,255,.75) !important; }
+html body #social.fw-r22 .fw-net-b.on { background: #fff !important; box-shadow: inset 0 0 0 1.5px var(--c, #26282B), 0 16px 30px -16px rgba(80,55,0,.7) !important; }
+html body #social.fw-r22 .fw-qr { background: #26282B !important; color: #fff !important; box-shadow: 0 26px 50px -24px rgba(80,55,0,.75) !important; }
+html body #social.fw-r22 .fw-try { background: rgba(38,40,43,.88) !important; color: #fff !important; box-shadow: none !important; }
+html body #social.fw-r22 .fx { --D: 40px; }
+html body #social.fw-r22 .fx-tilt, html body #social.fw-r22.on .fx-tilt { transform: rotateY(-34deg) rotateX(9deg) rotateZ(1.5deg); }
+@keyframes fwSway22 { 0%, 100% { transform: rotateY(-34deg) rotateX(9deg) rotateZ(1.5deg); } 50% { transform: rotateY(-26deg) rotateX(6deg) rotateZ(.8deg) translateY(-10px); } }
+html body #social.fw-r22 .fx-floor { left: 4% !important; right: -30% !important; bottom: -40px !important; height: 70px !important; filter: blur(10px) !important; background: radial-gradient(closest-side, rgba(70,45,0,.55), rgba(70,45,0,0)) !important; }
+html body #social.fw-r22 .fx { --D: 58px; }
+html body #social.fw-r22 .fx-ext i { background: linear-gradient(180deg, #FFFFFF 0%, #C4C8CD 10%, #E9EBEE 30%, #8F949A 55%, #D5D8DC 78%, #7E838A 100%) !important;
+  filter: brightness(calc(.62 + .62 * sin(var(--i) / 13 * 3.1416))) !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+html body #social.fw-r22 .fx-ext i:last-child { background: #3A3D42 !important; filter: none !important; }
+
+/* R23 #18 (owner: "each icon coloured like the logo in the bar"): the social pop-up's header and preview marks are the
+   same full-colour app tiles as the tab bar, never a black outline */
+html body .cx2.lit.lp2.k-social .lp2-mark { background: transparent !important; box-shadow: none !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg { --s: 56px !important; width: 56px !important; height: 56px !important; border-radius: 16px !important; box-shadow: 0 10px 22px -10px rgba(38,40,43,.5) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg.instagram { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg.facebook { background: linear-gradient(180deg, #3B8BFF, #0866FF 55%, #0758D8) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg.tiktok { background: linear-gradient(180deg, #2A2A2E, #010101) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg::before { width: 60% !important; height: 60% !important; background: #fff !important; }
+html body .cx2.lit.lp2 .blg.lp2-pnet { --s: 26px; width: 26px; height: 26px; position: absolute; right: 12px; top: 12px; }
+html[dir="rtl"] body .cx2.lit.lp2 .blg.lp2-pnet { right: auto; left: 12px; }
+
+/* R23 #19 (owner: "Google Maps / review pop-ups still broken"): the same clean head as the social and WhatsApp sheets
+   (white, a real logo tile, graphite title) instead of the rainbow banner; a readable "Google ★★★★★" mark in the tab */
+html body .cx2.lit.lp2.k-map .cx2-heading, html body .cx2.lit.lp2.k-review .cx2-heading { background: transparent !important; color: #26282B !important; box-shadow: none !important; min-height: 0 !important; padding: 4px 0 16px !important; border-radius: 0 !important; }
+html body .cx2.lit.lp2.k-map .cx2-heading::before, html body .cx2.lit.lp2.k-map .cx2-heading::after, html body .cx2.lit.lp2.k-review .cx2-heading::before, html body .cx2.lit.lp2.k-review .cx2-heading::after { display: none !important; }
+html body .cx2.lit.lp2.k-map .cx2-h, html body .cx2.lit.lp2.k-review .cx2-h { color: #26282B !important; -webkit-text-fill-color: #26282B !important; text-shadow: none !important; }
+html body .cx2.lit.lp2.k-map .lp2-mark, html body .cx2.lit.lp2.k-review .lp2-mark { width: 56px !important; height: 56px !important; border-radius: 16px !important; background: #fff !important; box-shadow: inset 0 0 0 1px #E3E5E8, 0 8px 18px -8px rgba(38,40,43,.35) !important; display: grid !important; place-items: center !important; }
+html body .cx2.lit.lp2.k-map .lp2-mark > img { width: 32px !important; height: 32px !important; object-fit: contain; }
+html body .cx2.lit.lp2.k-review .lp2-mark { width: 92px !important; }
+html body .cx2.lit.lp2.k-review .lp2-mark > img { width: 76px !important; height: 40px !important; object-fit: contain; }
+html body .cx2.lit.lp2 .ct-swb .lp2-ti[src*="reviews-stars"] { width: 46px !important; height: 22px !important; object-fit: contain; }
+/* the map pane: the drawn street map shows at once and the live Google map fades in over it once loaded */
+html body .cx2.lp2.k-map .lp2-view { animation: none !important; background: #F1F3F4 !important; }
+html body .cx2.lp2.k-map .lp2-view iframe { opacity: 0; transition: opacity .5s ease; }
+html body .cx2.lp2.k-map .lp2-view iframe.ld { opacity: 1; }
+html body .cx2.lp2.k-map .lp2-street { display: block !important; }
+
+/* R23 #21 (owner: "the Samsoom screenshot pop-up isn't fast enough"): the copyright notice is visible on the very first
+   painted frame (it starts almost opaque and settles in 160ms), and its veil skips the page blur, which cost the first frames */
+html body .sn2.sn2-stop { animation: sn2Snap .16s cubic-bezier(.2,.9,.3,1) both !important; }
+@keyframes sn2Snap { from { opacity: .82; transform: scale(.975); } to { opacity: 1; transform: none; } }
+html body .sn2-veil:has(> .sn2.sn2-stop) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(20,21,23,.62) !important; animation: none !important; }
+/* R23 #21 (owner: "the Read is a button in the text; make it bold like 'Why am I seeing this?', yellow when hovered or
+   clicked"): every text link inside these notices is plain bold graphite text, no box, no underline; hover, focus and
+   press turn the text brand yellow */
+html body .sn2 .sn2-ln, html body .sn2 .sn2-ln.y { font-weight: 700 !important; color: #26282B !important; background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; text-decoration: none !important; transition: color .15s ease; cursor: pointer; }
+html body .sn2 .sn2-ln:not(.zz):hover, html body .sn2 .sn2-ln:not(.zz):focus-visible, html body .sn2 .sn2-ln:not(.zz):active { color: #E8AB00 !important; background: none !important; text-decoration: none !important; outline: none; }
+html[data-theme="dark"] body .sn2 .sn2-ln { color: #F2F3F5 !important; }
+html[data-theme="dark"] body .sn2 .sn2-ln:hover { color: #F7C032 !important; }
+
+/* R23 #9 (owner, again: "Samsoom seems 2D, weird layout and size, what you show is unprofessional; keep the same Samsoom,
+   just improve the movements"): the medallion only crops BELOW its centre, so his head, glasses, arm and the rate sheet
+   rise out of it in 3D (he was squashed flat inside a circle before); one Samsoom glides between poses; the body is one
+   conversion ticket (the currency you had, the new one with its full name, the amount counting up with the bar) */
+html body .sn2.cur-pop { width: min(368px, calc(100vw - 32px)) !important; padding-top: 58px !important; }
+html body .sn2.cur-pop .sn2-sam { width: 96px !important; height: 96px !important; top: -52px !important; margin-left: -48px !important; overflow: visible !important;
+  clip-path: path('M -90 -160 L 186 -160 L 186 48 L 96 48 A 48 48 0 0 1 0 48 L -90 48 Z') !important; }
+html[dir="rtl"] body .sn2.cur-pop .sn2-sam { margin-left: 0 !important; margin-right: -48px !important; }
+html body .sn2.cur-pop .sn2-sam .cur-sam { position: absolute !important; left: 50%; bottom: 8px; display: block; transform: translateX(-50%) scale(.8) !important; transform-origin: 50% 100%;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1) !important; filter: drop-shadow(0 6px 6px rgba(38,40,43,.22)); }
+html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side { transform: translateX(-50%) scale(.8) perspective(420px) rotateY(-26deg) !important; }
+.cur-sam .fx-strain.r { right: 6% !important; top: 14% !important; }
+.sm-paper { animation-duration: .6s, 2.4s !important; }
+@keyframes smPaperIn { 0% { transform: translate(34px, 30px) rotate(28deg) scale(.7); opacity: 0; } 35% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+html body .sn2.cur-pop .cur-sign { left: calc(50% + 26px) !important; top: 14px !important; }
+html[dir="rtl"] body .sn2.cur-pop .cur-sign { right: calc(50% + 26px) !important; }
+html body .sn2.cur-pop .sn2-h { margin-top: 2px; }
+.cur-tk { position: relative; display: grid; gap: 4px; width: 100%; margin: 14px 0 2px; padding: 4px; border-radius: 15px; background: #F4F5F7; box-shadow: inset 0 0 0 1px rgba(38,40,43,.07); box-sizing: border-box; }
+.cur-row { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 11px; height: 48px; padding: 0 14px 0 12px; border-radius: 11px; text-align: left; }
+.cur-row img { width: 26px; height: 18px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px rgba(38,40,43,.12), 0 1px 2px rgba(38,40,43,.18); }
+.cur-nm { display: grid; gap: 3px; min-width: 0; }
+.cur-nm b { font: 800 13px/1 'JetBrains Mono', ui-monospace, monospace; color: #26282B; letter-spacing: .02em; }
+.cur-nm small { font: 500 11.5px/1.1 'Inter', system-ui, sans-serif; color: #6E7278; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cur-row em { font: 700 16px/1 'Space Grotesk', system-ui, sans-serif; font-style: normal; color: #6E7278; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.cur-row.on { background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #F7C032, 0 1px 2px rgba(38,40,43,.08), 0 6px 14px rgba(38,40,43,.07); }
+.cur-row.on em { color: #26282B; font-size: 18px; }
+.cur-tk.done .cur-row.on em { animation: curPop .45s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes curPop { 0% { transform: scale(.9); } 100% { transform: none; } }
+.cur-sw { position: absolute; left: 29px; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; display: grid; place-items: center; border-radius: 50%; background: #26282B; color: #F7C032; box-shadow: 0 0 0 3px #F4F5F7; z-index: 1; }
+.cur-tk:not(.done) .cur-sw svg { animation: curSw 1.1s ease-in-out infinite; }
+@keyframes curSw { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(1.5px); } }
+html body .sn2.cur-pop .cur-rate { margin: 8px 0 0 !important; font: 600 11.5px/1.2 'JetBrains Mono', ui-monospace, monospace !important; color: #6E7278 !important; }
+html body .sn2.cur-pop .cur-rate span { font-family: 'Inter', system-ui, sans-serif; font-weight: 600; color: #3D3E3F; }
+html body .sn2.cur-pop .lp3-meta { margin-top: 12px !important; width: 100%; }
+html[data-theme="dark"] .cur-tk { background: #1A1B1D; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+html[data-theme="dark"] .cur-row.on { background: #26282B; } html[data-theme="dark"] .cur-row.on em, html[data-theme="dark"] .cur-nm b { color: #FFFFFF; }
+html[data-theme="dark"] .cur-sw { box-shadow: 0 0 0 3px #1A1B1D; }
+@media (prefers-reduced-motion: reduce) { .cur-tk .cur-sw svg, .cur-tk.done .cur-row.on em { animation: none !important; } }

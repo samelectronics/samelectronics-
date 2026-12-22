@@ -47,7 +47,7 @@
   // the parts-library index (0 Screen · 1 Frame · 2 Flex · 3 Board · 4 Battery · 5 Cameras · 6 Small parts · 7 Back glass) → its pose
   const IDX = ['samsung-sp' /* owner (27 Oct): the screen ad uses the Service Pack box */, 'part-frm', 'part-flx', 'part-board', 'part-bat', 'part-cam', 'part-sml', 'part-bcv'];
   const byIndex = (i, w) => (IDX[i] ? url(IDX[i], w || 480) : '');
-  const byKind = (k, w) => (k === 'aud' ? url('part-aud', w || 480) : k === 'acc' ? url('part-glass', w || 480) : k === 'rep' ? url('rep-crack', w || 480) : byIndex({ scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7 }[k], w));
+  const byKind = (k, w) => (k === 'aud' ? url('part-aud', w || 480) : k === 'acc' ? url('part-glass', w || 480) : k === 'rep' ? url('rep-crack', w || 480) : k === 'tol' ? url('part-tools', w || 480) : byIndex({ scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7 }[k], w));
   // the standard stage: every pose shares one frame; the subject sits in this part of it [x, y, w, h, aspect]
   const STD = [0.07, 0.13, 0.86, 0.76, 1];
   window.SE_SHOTS = { shots, pick, forCat, url, byIndex, byKind, STD };

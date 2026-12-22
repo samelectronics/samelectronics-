@@ -24,7 +24,7 @@ const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
 const S = 1.0; const cam = new THREE.OrthographicCamera(-S * W / H, S * W / H, S, -S, 0.1, 50);
 cam.position.set(5.2, 4.4, 6.4); cam.lookAt(0.12, 0.55, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-const key = new THREE.DirectionalLight(0xfff1dc, 2.4); key.position.set(-3, 8, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -0.0005;
+const key = new THREE.DirectionalLight(0xfff1dc, 2.4); key.position.set(-1.6, 9, 2.6); /* R23: higher, more overhead (warehouse light) */ key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -0.0005;
 Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20 }); scene.add(key);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.45));
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.5 })); floor.rotation.x = -PI / 2; floor.receiveShadow = true;
@@ -52,7 +52,7 @@ const kraftSide = (label) => cv(512, 320, (x, w, h) => { x.fillStyle = '#c8995d'
 const kraftTop = cv(512, 360, (x, w, h) => { x.fillStyle = '#cfa266'; x.fillRect(0, 0, w, h); const id = x.getImageData(0, 0, w, h), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 14; d[i] += n; d[i + 1] += n * 0.9; d[i + 2] += n * 0.7; } x.putImageData(id, 0, 0); x.fillStyle = 'rgba(80,50,20,.25)'; x.fillRect(0, h / 2 - 1, w, 2);
   const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#F2B92A'); g.addColorStop(0.5, '#FFD45C'); g.addColorStop(1, '#F2B92A'); x.fillStyle = g; x.fillRect(0, h / 2 - 46, w, 92); x.fillStyle = '#26282B'; x.font = 'bold 26px Arial'; x.textAlign = 'center'; x.fillText('SAM ELECTRONICS · QUALITY · WARRANTY · PRICE', w / 2, h / 2 + 9); x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(0, h / 2 - 46, w, 10); });
 const carton = () => { const mats = [new THREE.MeshStandardMaterial({ map: kraftSide(false), roughness: 0.9 }), new THREE.MeshStandardMaterial({ map: kraftSide(false), roughness: 0.9 }), new THREE.MeshPhysicalMaterial({ map: kraftTop, roughness: 0.75, clearcoat: 0.25, clearcoatRoughness: 0.4 }), new THREE.MeshStandardMaterial({ color: 0xb08050 }), new THREE.MeshStandardMaterial({ map: kraftSide(true), roughness: 0.9 }), new THREE.MeshStandardMaterial({ map: kraftSide(false), roughness: 0.9 })];
-  const m = new THREE.Mesh(new RoundedBoxGeometry(CW, CH, CD, 3, 0.012), mats); m.castShadow = true; m.receiveShadow = true; return m; };
+  const m = new THREE.Mesh(new RoundedBoxGeometry(CW, CH, CD, 3, 0.012), mats); m.castShadow = true; m.receiveShadow = false; /* R23 #14: cartons in a tight stack don't throw shadow bands onto each other; only the pallet and floor take the shadow */ return m; };
 // stack grid: 3 columns (x) × 2 rows (z) × 3 layers (y)
 const cellPos = (c, r, l) => new THREE.Vector3(-PW / 2 + 0.31 + c * 0.59, PH + CH / 2 + l * (CH + 0.004), -0.21 + r * 0.42);
 const film = () => { const g = new THREE.BoxGeometry(PW + 0.03, 3 * (CH + 0.004) + 0.02, PD + 0.03, 1, 6, 1); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 + 0.012 * Math.cos(y * 9))); p.setZ(i, p.getZ(i) * (1 + 0.02 * Math.cos(y * 9))); } g.computeVertexNormals();
@@ -71,7 +71,7 @@ const film = () => { const g = new THREE.BoxGeometry(PW + 0.03, 3 * (CH + 0.004)
   const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ map: t, color: 0xeef4f8, transparent: true, opacity: 0.62, roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, depthWrite: false, side: THREE.DoubleSide }));
   m.position.set(0, PH + (3 * (CH + 0.004)) / 2 + 0.005, 0); return m; };
 // ---------- layers ----------
-scene.add(floor);
+if (LAYER !== 'carton') scene.add(floor); /* R23 #14: the stacking carton carries no shadow of its own: stacked, each one's shadow fell on its neighbours */
 // R22 #29: contact shadow (ambient occlusion) where the pallet sits, so it never looks pasted onto the floor
 if (LAYER === 'pallet' || LAYER === 'full') { const ao = cv(512, 512, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(0.55, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
   const aoM = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.55, PD + 0.5), new THREE.MeshBasicMaterial({ map: ao, transparent: true, depthWrite: false })); aoM.rotation.x = -PI / 2; aoM.position.y = 0.001; scene.add(aoM); }

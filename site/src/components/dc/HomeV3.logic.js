@@ -564,7 +564,7 @@ class Component extends DCLogic {
     // reel animation stays paused and is set to V on each frame. Nothing runs on its own timeline any more, so no ad can
     // ever jump, restart or drift (the old shared-startTime scheme glitched whenever the browser paused / restarted an
     // animation). The glass sweep runs on real time and is never held or interrupted by the mouse or a finger.
-    const D = 32000, STEP = 3200, SCR = 600, HOLD = 1250, N = 10;
+    const D = 35200, STEP = 3200, SCR = 600, HOLD = 1250, N = 11; /* R23 #6: 11 ads (Tools added) */
     let V = 0, lastV = -1, last = performance.now(), held = false, hov = false, tw = null, el = null, vis = true, raf = 0, list = [], sw = [], listAt = 0, fpos = null;
     const T0 = performance.now();
     const isSweep = (a) => /Sweep/.test(a.animationName || '');
@@ -618,7 +618,7 @@ class Component extends DCLogic {
   // Issue 1B: the ad poster: the same ad, bigger, with a short paragraph, key points and the stock line
   posterVals(ads, cs, fmt) {
     const i = this.state.posterI; if (i == null || !ads[i]) return { open: false };
-    const [kind, th, k, t, d, c] = ads[i], D = this.state.data, lib = this.state.lib, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 9 }, CAT = { scr: 'SCR', bat: 'BAT', bcv: 'BCV', cam: 'CAM', frm: 'FRM', flx: 'FLX', sml: 'SML' };
+    const [kind, th, k, t, d, c] = ads[i], D = this.state.data, lib = this.state.lib, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 9 }, CAT = { scr: 'SCR', bat: 'BAT', bcv: 'BCV', cam: 'CAM', frm: 'FRM', flx: 'FLX', sml: 'SML', tol: 'TLS' };
     const INFO = {
       scr: ['Every screen we sell is checked on the bench for touch, color and brightness before it leaves Deira. Pick the grade that fits the job and the budget.', ['Original, OLED, Incell and AAA', 'Quality and manufacturer on every label', 'Touch, color and brightness tested']],
       bat: ['Batteries for every major brand, checked for capacity and health before they ship, with the connector protected for the trip.', ['Genuine cells in every grade', 'Capacity checked before dispatch', 'Packed safely for shipping']],
@@ -632,10 +632,11 @@ class Component extends DCLogic {
       sml: ['The flex cables and small parts that finish the job: charging and button flex, ports, SIM trays and screws.', ['Charging and button flex', 'Ports and SIM trays', 'Screws and brackets']],
       aud: ['Earpiece and loud speakers, microphones, Face ID and proximity sensors, matched to each model. Tell us the model and we find the part.', ['Speakers and microphones', 'Face ID and proximity sensors', 'Matched to your model']],
       acc: ['Screen protectors today, with covers and more accessories on the way. Ask for what you need and we source it.', ['Screen protectors', 'Covers coming soon', 'Sourced on request']],
+      tol: ['The tools our own bench uses: precision drivers, pry tools, suction cups and openers, checked before they ship.', ['Precision drivers and bits', 'Pry tools and suction cups', 'Used on our own bench']],
     }[kind] || ['', []];
     const st = CAT[kind] ? cs(CAT[kind]) : null;
     const stock = st ? fmt(st.stock) + ' in stock' : kind === 'wld' ? 'Ships to the Middle East, Africa, Europe and Asia' : kind === 'whs' ? 'Trade account required' : 'Same-day slots depend on the part · team confirms';
-    const shop = { aud: 'Ask for a part', acc: 'Ask for a part', scr: 'Shop screens', bat: 'Shop batteries', bcv: 'Shop housing', cam: 'Shop cameras', frm: 'Shop frames', flx: 'Shop flex cables', sml: 'Shop small parts', wld: 'Shipping info', whs: 'Wholesale prices', rep: 'Book a repair' }[kind];
+    const shop = { tol: 'Shop tools', aud: 'Ask for a part', acc: 'Ask for a part', scr: 'Shop screens', bat: 'Shop batteries', bcv: 'Shop housing', cam: 'Shop cameras', frm: 'Shop frames', flx: 'Shop flex cables', sml: 'Shop small parts', wld: 'Shipping info', whs: 'Wholesale prices', rep: 'Book a repair' }[kind];
     const close = () => this.setState({ posterI: null });
     const wa = 'https://wa.me/' + ((D && D.contact && D.contact.wa) || SITE.contact.whatsapp) + '?text=' + encodeURIComponent('Hi, I saw your ' + k.toLowerCase() + ' ad. ');
     const img = (window.SE_SHOTS && window.SE_SHOTS.byKind(kind, 960)) || (lib && lib.large && LK[kind] != null ? lib.large[LK[kind]] : ''); /* Urgent 1: the pose */
@@ -682,25 +683,37 @@ class Component extends DCLogic {
   // R22 #22 (owner: "hovering stops the chosen brand (it pops out) while the belt keeps rolling; on leave it rejoins"):
   // a copy of the brand lifts out and stays under the pointer while the real item rolls on as an empty slot; on leave
   // the copy glides back to wherever its slot has rolled to and drops into it.
+  // R23 #11 (owner: "when the mouse comes on one, light it in the brand's colour like before; when it stops, stop smoothly in its
+  // place, not teleporting; when it goes back, fade smoothly into the belt, not fly away"): the brand is lifted out as a copy that
+  // carries on at the belt's own speed and eases to a stop right where it is (no jump), glowing in the brand's colour; the belt keeps
+  // rolling underneath. On leave the copy fades out in place while the real brand fades back in at its slot: nothing flies.
   railPop(el) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (this._pop || !el.isConnected) return;
+    const GLOW = { apple: '#C9CDD3', samsung: '#3D5BFF', xiaomi: '#FF6900', redmi: '#FF3B4E', poco: '#FFD500', huawei: '#FF2D4B', honor: '#2FA3FF', oppo: '#1FBF6E', realme: '#FFC915', oneplus: '#FF2B36', vivo: '#5B78FF', infinix: '#19D27A', tecno: '#3D8BFF', google: '#4285F4', nokia: '#3D7BFF' };
+    const r0 = el.getBoundingClientRect(), t0 = performance.now();
     requestAnimationFrame(() => {
       if (this._pop || !el.isConnected) return;
-      const r = el.getBoundingClientRect(), c = el.cloneNode(true);
+      const r = el.getBoundingClientRect(), dt = Math.max(8, performance.now() - t0), v = ((r.left - r0.left) / dt) * 1000; // the belt's speed, px/s
+      const c = el.cloneNode(true), bc = GLOW[el.getAttribute('data-bid')] || '#F7C032';
       c.removeAttribute('data-brand-item'); c.classList.add('se-rail-pop');
       Object.assign(c.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', zIndex: '60', transformOrigin: '50% 60%' });
-      document.body.appendChild(c); el.style.visibility = 'hidden'; this._pop = { c, el };
+      c.style.setProperty('--bc', bc);
+      document.body.appendChild(c); el.style.transition = 'opacity .18s ease'; el.style.opacity = '0'; this._pop = { c, el };
+      // keep the belt's speed for a moment and ease it to zero: an ease-out over T travels v·T/2
+      const T = 0.55, d = v * T / 2;
+      const glide = c.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + d.toFixed(1) + 'px)' }], { duration: T * 1000, easing: 'cubic-bezier(.33,.66,.66,1)', fill: 'forwards' });
+      c.style.left = r.left + 'px';
       requestAnimationFrame(() => c.classList.add('on'));
       c.addEventListener('click', () => el.click());
-      // the pointer leaving the lifted card (checked on every move, so it works even if the card appeared under a still pointer)
       const watch = (ev) => { const q = c.getBoundingClientRect(); if (ev.clientX < q.left - 4 || ev.clientX > q.right + 4 || ev.clientY < q.top - 4 || ev.clientY > q.bottom + 4) back(); };
       const back = () => {
         const p = this._pop; if (!p || p.c !== c) return;
         document.removeEventListener('pointermove', watch); window.removeEventListener('scroll', back);
-        const r2 = el.getBoundingClientRect(), dx = r2.left - r.left, dy = r2.top - r.top;
-        c.classList.remove('on'); c.classList.add('back'); c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        c.classList.remove('on'); c.classList.add('back');
         this.hideT = setTimeout(() => this.setState({ hover: null }), 120);
-        setTimeout(() => { c.remove(); el.style.visibility = ''; if (this._pop && this._pop.c === c) this._pop = null; }, 380);
+        el.style.transition = 'opacity .42s ease .08s'; el.style.opacity = '';
+        setTimeout(() => { glide.cancel(); c.remove(); if (this._pop && this._pop.c === c) this._pop = null; setTimeout(() => { el.style.transition = ''; }, 500); }, 440);
       };
       document.addEventListener('pointermove', watch, { passive: true }); window.addEventListener('scroll', back, { passive: true });
     });
@@ -749,12 +762,13 @@ class Component extends DCLogic {
       ['bcv', 'light', 'HOUSING', 'Back to\nlike new.', 'Back covers and frames,\nexact fit.', 'Shop housing'], ['cam', 'dark', 'CAMERAS', 'Sharp shots,\nfocus tested.', 'Front and rear modules,\nchecked on the bench.', 'Shop cameras'],
       ['aud', 'dark', 'AUDIO & SENSORS', 'Loud, clear\nand sensing.', 'Speakers, mics and\nsensors per model.', 'Ask for a part'], ['wld', 'dark', 'WORLDWIDE DELIVERY', 'From Deira\nto the world.', 'Tracked and securely\npacked, worldwide.', 'Shipping info'],
       ['whs', 'yel', 'WHOLESALE', 'Stock up.\nCost down.', 'Trade prices for\napproved accounts.', 'Wholesale prices'], ['rep', 'dark', 'REPAIRS', 'Cracked today.\nFixed today.', 'Screens replaced and\ntested in Deira.', 'Book a repair'],
-      ['sml', 'yel', 'FLEX & SMALL PARTS', 'Small parts.\nJob finished.', 'Flex cables, buttons,\nports and screws.', 'Shop small parts'], ['acc', 'light', 'ACCESSORIES', 'Protected from\nday one.', 'Screen protectors,\nmore coming soon.', 'Ask for a part']];
+      ['sml', 'yel', 'FLEX & SMALL PARTS', 'Small parts.\nJob finished.', 'Flex cables, buttons,\nports and screws.', 'Shop small parts'], ['acc', 'light', 'ACCESSORIES', 'Protected from\nday one.', 'Screen protectors,\nmore coming soon.', 'Ask for a part'],
+      ['tol', 'dark', 'REPAIR TOOLS', 'The right tool.\nEvery time.', 'Drivers, pry tools and\nsuction cups.', 'Shop tools']]; // R23 #6: Tools joins the reel
     // Issue 1B: fixed color order, no two neighbouring ads alike (the last is white so the loop back to yellow never repeats)
-    const ORDER = ['yel', 'light', 'dark', 'yel', 'light', 'dark', 'yel', 'light', 'dark', 'light']; ads.forEach((a, i) => (a[1] = ORDER[i]));
+    const ORDER = ['yel', 'light', 'dark', 'yel', 'light', 'dark', 'yel', 'light', 'dark', 'yel', 'light']; ads.forEach((a, i) => (a[1] = ORDER[i]));
     // Urgent 1: the reel shows THE pose for every part (carton behind, product in front), not the bare library renders
-    const POSE = window.SE_SHOTS ? (this._pose && this._pose.lang === s.lang ? this._pose : (this._pose = { lang: s.lang, large: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => window.SE_SHOTS.byIndex(i, 960)).concat(window.SE_SHOTS.url('rep-crack', 960), window.SE_SHOTS.url('part-aud', 960), window.SE_SHOTS.url('part-glass', 960)), fix: window.SE_SHOTS.url('rep-fixed', 960) })) /* [8] the broken phone; fix = the repaired phone (owner, 27 Oct); per language */ : null;
-    const REEL_D = 32, LIB = POSE ? POSE.large : s.lib && s.lib.large && s.lib.large.length >= 8 ? s.lib.large : null, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 8, aud: 9, acc: 10 };
+    const POSE = window.SE_SHOTS ? (this._pose && this._pose.lang === s.lang ? this._pose : (this._pose = { lang: s.lang, large: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => window.SE_SHOTS.byIndex(i, 960)).concat(window.SE_SHOTS.url('rep-crack', 960), window.SE_SHOTS.url('part-aud', 960), window.SE_SHOTS.url('part-glass', 960), window.SE_SHOTS.url('part-tools', 960)), fix: window.SE_SHOTS.url('rep-fixed', 960) })) /* [8] the broken phone; fix = the repaired phone (owner, 27 Oct); per language */ : null;
+    const REEL_D = 35.2, LIB = POSE ? POSE.large : s.lib && s.lib.large && s.lib.large.length >= 8 ? s.lib.large : null, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 8, aud: 9, acc: 10, tol: 11 };
     { const src = POSE || s.lib; if (src && src !== this._bbLib) { this._bbLib = src; this.computeBB(src); } }
     const r1 = (v) => Math.round(v * 10) / 10, BB = s.bb || {}, bbFit = (bb, W, H, cx, cy) => { const [x0, y0, bw, bh, ar] = bb || [0.1, 0.1, 0.8, 0.8, 1], Wi = Math.min(W / bw, H / (bh * ar)), Hi = Wi * ar; return { l: r1(cx - (x0 + bw / 2) * Wi), t: r1(cy - (y0 + bh / 2) * Hi), w: r1(Wi), h: r1(Hi), pw: bw * Wi, ph: bh * Hi }; };
     const EO = 'cubic-bezier(.16,1,.3,1)', IO = 'cubic-bezier(.45,0,.55,1)', lk = (n, fr) => this.tlK('hrK' + n, REEL_D, 0, fr), dl = (i) => ' ' + (-((REEL_D - i * 3.2) % REEL_D)).toFixed(2) + 's';

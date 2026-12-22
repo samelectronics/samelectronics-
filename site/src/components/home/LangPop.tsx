@@ -70,10 +70,13 @@ function FixSam() {
   );
 }
 
+// R23 #8: the battery charges from red through amber to green
+const batCol = (p: number) => { const h = Math.round(Math.max(0, Math.min(100, p)) * 1.25); return `hsl(${h} 78% ${h > 60 ? 40 : 50}%)`; };
 export default function LangPop() {
   const [phase, setPhase] = useState<Phase>('off');
   const [to, setTo] = useState<Lang>('ar');
   const [pct, setPct] = useState(0);
+  const stepRef = useRef(0);
   const raf = useRef(0);
   const timers = useRef<number[]>([]);
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
@@ -85,13 +88,13 @@ export default function LangPop() {
     const close = () => { clear(); setPhase('out'); later(260, () => setPhase('off')); };
     const onPop = (e: Event) => {
       const l = (e as CustomEvent).detail as Lang;
-      clear(); setTo(l); setPhase('load'); setPct(0); cancelAnimationFrame(raf.current);
+      clear(); setTo(l); setPhase('load'); setPct(0); stepRef.current = 0; cancelAnimationFrame(raf.current);
       // owner (26 Oct): the switch is heavy work (the whole page re-translates) and it used to freeze the battery halfway.
       // Now it runs FIRST, while the battery waits at 0%; the battery then charges smoothly (1.6s), the tick draws, and
       // the card stays until the tick has fully played.
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (window.seI18n) window.seI18n.now(l as never);
-        later(120, () => { const t0 = performance.now(); const step = (n: number) => { const k = Math.min(1, (n - t0) / 3000) /* R10: long enough to watch Samsoom fix himself */, e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; setPct(Math.min(99, Math.round(e * 100))); if (k < 1) raf.current = requestAnimationFrame(step); else { const t1 = performance.now(); const wait = () => { if ((window.seI18n && window.seI18n.lang() === l) || performance.now() - t1 > 8000) { setPct(100); later(150, () => { setPhase('done'); import('@/lib/sound').then((m) => m.play('tada')).catch(() => {}); }); later(1650, close); } else { setPct(99); later(120, wait); } }; wait(); } }; raf.current = requestAnimationFrame(step); });
+        later(120, () => { const t0 = performance.now(); const step = (n: number) => { const k = Math.min(1, (n - t0) / 3000) /* R10: long enough to watch Samsoom fix himself */, e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; const pc = Math.min(99, Math.round(e * 100)); setPct(pc); { const st = Math.floor(pc / 12); if (st > stepRef.current) { stepRef.current = st; import('@/lib/sound').then((m) => m.playRise(st - 1, 10)).catch(() => {}); } } /* R23 #8: the charge builds up in rising notes */ if (k < 1) raf.current = requestAnimationFrame(step); else { const t1 = performance.now(); const wait = () => { if ((window.seI18n && window.seI18n.lang() === l) || performance.now() - t1 > 8000) { setPct(100); later(150, () => { setPhase('done'); import('@/lib/sound').then((m) => m.play('tada')).catch(() => {}); }); later(1650, close); } else { setPct(99); later(120, wait); } }; wait(); } }; raf.current = requestAnimationFrame(step); });
       }));
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
@@ -109,8 +112,9 @@ export default function LangPop() {
       <div className={'sn2 lp3' + (done ? ' done' : '')} dir={to === 'ar' || to === 'fa' || to === 'ur' ? 'rtl' : 'ltr'} lang={to}>
         <span className="sn2-sam" aria-hidden="true">
           <span className="lp3-jump" key={done ? 'd' : 'l'}>{done ? <LiveSam fit size={112} pose="celebrate" /> : <FixSam />}</span>
-          <i className="sn2-badge lp3-bat">{done ? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : <span className="cell" dir="ltr"><i style={{ transform: `scaleX(${pct / 100})` }} /></span>}</i>
-        </span>
+                  </span>
+        {/* R23 #8: the battery lives alone in its own small circle at Samsoom's bottom right; it charges red → green, never a tick */}
+        <i className="sn2-sb lp3-batc" aria-hidden="true"><span className="cell" dir="ltr" style={{ ['--bc' as string]: batCol(pct) } as React.CSSProperties}><i style={{ transform: `scaleX(${Math.max(0.06, pct / 100)})` }} /></span></i>
         <small className="lp3-eb">{T.eb}</small>
         <b className="sn2-h">{done ? T.done : T.load}</b>
         {done && T.sub ? <p className="sn2-p">{T.sub}</p> : null}

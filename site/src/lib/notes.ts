@@ -23,12 +23,10 @@ export function tabDot(unread: number) {
   // sh = shine position 0..1 (-1 none) · lit = warm halo 0..1 · bolt = lightning flash 0..1
   const draw = (on: boolean, ph?: number, sh = -1, lit = 0, bolt = 0): string | void => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); if (!x) return;
     if (lit > 0) { const g = x.createRadialGradient(30, 30, 22, 30, 30, 32); g.addColorStop(0, 'rgba(255,219,110,' + (0.85 * lit).toFixed(2) + ')'); g.addColorStop(1, 'rgba(255,219,110,0)'); x.fillStyle = g; x.beginPath(); x.arc(30, 30, 32, 0, 7); x.fill(); }
-    const disc = x.createLinearGradient(0, 2, 0, 60); disc.addColorStop(0, lit > 0 ? '#FFE07A' : '#FFD95E'); disc.addColorStop(1, lit > 0 ? '#F2B21E' : '#E9AA1A');
-    x.beginPath(); x.arc(30, 30, 29, 0, 7); x.fillStyle = disc; x.fill();
-    if (fvImg && fvImg.complete) { x.save(); x.beginPath(); x.arc(30, 30, 27, 0, 7); x.clip(); x.globalCompositeOperation = 'multiply'; x.drawImage(fvImg, 2, 2, 56, 56); x.globalCompositeOperation = 'source-over';
-      if (sh >= 0) { const sx = -24 + sh * 108, g = x.createLinearGradient(sx - 18, 0, sx + 18, 40); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,253,240,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
-      x.restore(); }
-    x.beginPath(); x.arc(30, 30, 28.2, 0, 7); x.lineWidth = 2.2; x.strokeStyle = '#26282B'; x.stroke();
+    // R23 #3 (owner: "why is the tab logo gold now, bring back the old one, inspired by the logo before the footer"): the real round
+    // logo is drawn as it is (white face, LED ring, graphite devices), no yellow print; only the light sweep runs across it
+    if (fvImg && fvImg.complete) { x.drawImage(fvImg, 1, 1, 58, 58);
+      if (sh >= 0) { x.save(); x.beginPath(); x.arc(30, 30, 28, 0, 7); x.clip(); const sx = -24 + sh * 108, g = x.createLinearGradient(sx - 18, 0, sx + 18, 40); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,236,170,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); x.restore(); } }
     // the badge: a graphite coin; with news (or while away) a yellow lightning bolt that pulses, flashing white-hot on 'bolt'
     x.beginPath(); x.arc(52, 52, 11.5, 0, 7); x.fillStyle = '#26282B'; x.fill();
     if (unread || lit > 0) { const k = bolt > 0 ? 1 : 0.5 + 0.5 * Math.sin(ph ?? performance.now() / 420);

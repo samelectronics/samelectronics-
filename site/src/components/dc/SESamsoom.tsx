@@ -8,7 +8,7 @@ import SEPart from './SEPart';
 function render(v: Vals) {
   return (
     <>
-      <div style={cssToObj(`position:relative;width:${s(v.W)}px;height:${s(v.H)}px`)}>
+      <div className={v.hasItem || v.isTool ? 'sm-holding' : undefined} style={cssToObj(`position:relative;width:${s(v.W)}px;height:${s(v.H)}px`)}>
         {'\n  '}
         <div style={cssToObj(`position:absolute;left:0;top:0;width:200px;height:250px;transform:scale(${s(v.k)});transform-origin:0 0`)}>
           {'\n    '}
@@ -120,7 +120,7 @@ function render(v: Vals) {
               {'\n        '}
               <div
                 style={cssToObj(
-                  `position:absolute;left:${s(v.armRx)}px;top:136px;width:20px;height:60px;transform-origin:4px 4px;--a:${s(v.armRa)}deg;transform:rotate(${s(v.armRa)}deg);animation:${s(v.armRanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}`,
+                  `position:absolute;left:${s(v.armRx)}px;top:136px;width:20px;height:60px;transform-origin:4px 4px;--a:${s(v.armRa)}deg;transform:rotate(${s(v.armRa)}deg);animation:${s(v.armRanim)};transition:${s(v.armTr)};z-index:${s(v.armZ)}`,
                 )}
               >
                 {'\n          '}
@@ -1030,8 +1030,8 @@ function CuteHand({ point }: { point: boolean }) {
   const parts = (fill: string, stroke?: string) => (
     <g fill={fill} stroke={stroke || 'none'} strokeWidth={stroke ? 2.1 : 0} strokeLinejoin="round">
       <rect x="7.1" y="3.2" width="10.4" height="9.6" rx="3.6" />
-      {X.map((x, k) => <rect key={k} x={x - 1.3} y={9.4} width={2.6} height={L[k] - 9.4} rx={1.3} />)}
-      <rect x="16.2" y="5.4" width="2.9" height="6.6" rx="1.45" transform="rotate(-36 17.65 8.7)" />
+      {X.map((x, k) => <rect key={k} className={'smf smf' + k} x={x - 1.3} y={9.4} width={2.6} height={L[k] - 9.4} rx={1.3} />)}
+      <g className="smth"><rect x="16.2" y="5.4" width="2.9" height="6.6" rx="1.45" transform="rotate(-36 17.65 8.7)" /></g>
     </g>
   );
   return (

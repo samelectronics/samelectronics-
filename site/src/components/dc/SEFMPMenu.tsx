@@ -125,7 +125,7 @@ function render(v: Vals) {
                   <div className="fmq-grid">
                     {(v.models || []).map((m: any) => (
                       <button key={m.id} type="button" className="fmq-m" onClick={m.pick}>
-                        <span className={'fmq-mi' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={38} /> : <DevIcon d={m.dev} />}</span>
+                        <span className={'fmq-mi' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={38} /> : <DeviceArt kind={m.dev} brand={m.id.split('-')[0]} h={34} /> /* R23 #10: a drawn outline, never an empty black tile */}</span>
                         <span>
                           <b data-no-i18n="">{m.name}</b>
                           {m.code ? <i data-no-i18n="">{m.code}</i> : null}

@@ -51,9 +51,13 @@ class Component extends DCLogic {
     const T = this.trackRef.current, B = this.beltRef.current; if (!T || !B) return; const c = B.querySelector('.dl-card'); if (!c) return;
     if (!this._stepW || now - (this._stepAt || 0) > 1500) { this._stepW = c.getBoundingClientRect().width + 16; this._stepAt = now; } /* speed: measured every 1.5 s, not every frame (each read forced a whole-page style pass) */ const step = this._stepW, n = this._n || 0, setW = n * step;
     if (!this._loop || setW <= 0) { if (B.style.transform) B.style.transform = ''; this.bx = 0; return; }
-    if (this.glide) { const k = Math.min(1, (now - this.glide.t0) / 450), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; this.bx = this.glide.from + this.glide.by * e; if (k >= 1) this.glide = null; }
-    else if (!this.drag) { // R22 #28 (owner: "the offers belt freezes, make it smooth"): hover eases the belt to a slow crawl and back, never a hard stop
-      const want = this.hold ? 10 : 62; this.v = this.v == null ? want : this.v + (want - this.v) * Math.min(1, dt * 3.5); this.bx += this.v * dt; }
+    // R23 #15 (owner: "show fully, not cut — same for Deals & arrivals"): the belt rests on whole cards (3 fit exactly), slides one
+    // card at a time every few seconds, and never stops between two cards (hover only waits before the next slide)
+    if (!this.glide && !this.drag) { const off = ((this.bx % step) + step) % step, rest = off < 0.5 || step - off < 0.5;
+      if (!rest) this.glide = { t0: now, from: this.bx, by: (off > step / 2 ? step - off : -off), d: 500 };
+      else { if (this.nextAt == null) this.nextAt = now + 3200; if (this.hold) this.nextAt = Math.max(this.nextAt, now + 1600); if (now >= this.nextAt) { this.glide = { t0: now, from: this.bx, by: step, d: 750 }; this.nextAt = now + 3200 + 750; } } }
+    if (this.glide) { const k = Math.min(1, (now - this.glide.t0) / (this.glide.d || 450)), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; this.bx = this.glide.from + this.glide.by * e; if (k >= 1) this.glide = null; }
+    /* R22 #28's constant drift replaced by the steps above */
     this.bx = ((this.bx % setW) + setW) % setW;
     const rtl = document.documentElement.dir === 'rtl', tx = (rtl ? 1 : -1) * this.bx;
     B.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,0,0)';
@@ -112,11 +116,11 @@ class Component extends DCLogic {
     const waN = (D && D.contact && D.contact.wa) || '971503420015';
     const pre = D ? D.preorders.map((p, i) => ({ ...p, k: i, img: liveImg(p.model, p.parts) || preImg(p.parts), reserve: () => window.open('https://wa.me/' + waN + '?text=' + encodeURIComponent('*PRE-ORDER*\n\nI would like to reserve parts for the ' + p.model + ' (' + p.parts + ').\nName: \nQuantity: \n\nSent from the Sam Electronics website'), '_blank', 'noopener') })) : [];
     return { secRef: this.secRef, trackRef: this.trackRef, beltRef: this.beltRef, seen: s.seen, spot, cards, belt, loop, tabs, ship, pre, waiting: s.waiting, live: pool.filter((d) => d.ends > s.now).length, map: s.map,
-      prev: () => { this.glide = { t0: performance.now(), from: this.bx, by: -this.step() }; }, next: () => { this.glide = { t0: performance.now(), from: this.bx, by: this.step() }; },
+      prev: () => { if (this.glide) return; this.glide = { t0: performance.now(), from: this.bx, by: -this.step() }; this.nextAt = performance.now() + 4500; }, next: () => { if (this.glide) return; this.glide = { t0: performance.now(), from: this.bx, by: this.step() }; this.nextAt = performance.now() + 4500; },
       hold: () => { this.hold = true; }, free: () => { this.hold = false; },
       down: (e) => { if (e.pointerType !== 'mouse' || e.target.closest('button') || !this._loop) return; this.drag = { x: e.clientX, b: this.bx }; this.glide = null; },
       move: (e) => { const d = this.drag; if (!d) return; const rtl = document.documentElement.dir === 'rtl'; this.bx = d.b - (rtl ? -1 : 1) * (e.clientX - d.x); this.belt(0, performance.now()); },
-      up: () => { this.drag = null; },
+      up: () => { this.drag = null; this.nextAt = performance.now() + 3000; }, /* R23 #15: the belt then settles on the nearest whole card */
       all: (ev) => { ev.preventDefault(); location.href = '/shop?scope=deals'; } };
   }
 }

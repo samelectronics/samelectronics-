@@ -17,6 +17,11 @@ export function GET(req: Request) {
   const v6 = (a: string) => a.includes(':');
   const rtc = (new URL(req.url).searchParams.get('r') || '').split(',').map((a) => a.trim()).filter((a) => /^[0-9a-f.:]{3,45}$/i.test(a)).slice(0, 4);
   const same = ip ? rtc.filter((a) => v6(a) === v6(ip)) : [];
-  const split = same.length ? !same.includes(ip) : null;
+  // R23 #1 (owner: "Samsoom says VPN when I don't have it on"): carriers and IPv6 lines hand the browser's own route a neighbouring
+  // address of the SAME network, so only the network part counts: the first two parts of an IPv4 address, the first two groups of IPv6.
+  // Re-checked: mobile carriers' address pools differ even in the second part, so only the first part of an IPv4 address and
+  // the first group of IPv6 count (a VPN exits through another provider, which differs there too).
+  const netOf = (a: string) => (v6(a) ? a.toLowerCase().split(':')[0] : a.split('.')[0]);
+  const split = same.length ? !same.some((a) => netOf(a) === netOf(ip)) : null;
   return NextResponse.json({ tz: h.get('x-vercel-ip-timezone') || null, cc: h.get('x-vercel-ip-country') || null, net, split }, { headers: { 'cache-control': 'no-store' } });
 }

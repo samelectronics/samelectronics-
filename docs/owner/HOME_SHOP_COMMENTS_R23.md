@@ -26,4 +26,26 @@ New in this round (with 4 screenshots: tab bar, language pop-up, currency pop-up
 + The full R22 list re-pasted (all items 1–53) as still to verify.
 
 ## Status
-(updated as the work lands)
+All 22 items done in the owner's order; each one checked in the built site on a laptop screen (phone/tablet still on hold).
+1. VPN: no alert with no VPN (WebRTC route compared by provider block only; dual-stack ignored); NL exit alerted after 5.8 s; same-clock (Oman) exit detected.
+2. Timer glow: one clean glow on every progress bar.
+3. Tab icon: the round white logo with the brand-yellow ring (no gold); a small badge only while away.
+4. Tab title: "Sam Electronics – <page>", away: rotating messages with emoji.
+5. Cookie bar on the left (right in RTL); Samsoom's launcher stays put.
+6. Phone hero ads: no tags; Tools ad added.
+7. iPad ad: silver circuits.
+8. Language pop-up: battery inside a circle at Samsoom's bottom right, plain progress bar, no tick.
+9. Currency pop-up: the same Samsoom standing out of the medallion in 3D, ONE Samsoom whose arm glides (eased, frame by frame) from behind his back to the rate sheet and to the happy wave; clean conversion ticket (flags, full names, amount counting up), today's rate, rising sound with the bar.
+10. Find My Part: 2,291 more model photos from all the ZIPs (3,022 total); models without a photo show a drawn outline, never an empty tile (Redmi, Vivo checked).
+11. Brand belt: hover glows in the brand's colour; smooth stop and return.
+12. Teardown: Tools and Accessories added; left-edge outline gone; scroll paces each step; the multi-second freeze (double build) fixed.
+13. What We Offer: Tools.
+14. Pallet: a shadow under every box.
+15. Live board / Deals: shop cartons, shown whole.
+16. Rig phone ad: solid titanium frame and side keys, no board traces; each scroll fills the next check in order.
+17. Feed: yellow section, thick 3D silver phone.
+18. Social pop-up: coloured brand icons; title without the username.
+19. Map / review pop-ups: clean heading, real logo tiles, the drawn map until the live map has loaded.
+20. Slogans: no numbers; the lag between sections cut (worst frame 4.1 s → 0.35 s).
+21. Screenshot notice: shows instantly; "Read the full terms" is bold text that turns yellow on hover (no button).
+22. Representatives: every brand's own newest phone, tablet AND watch (Samsung Tab S11 Ultra / Watch Ultra 2, Xiaomi Pad 9 Pro / Watch S5, Huawei MatePad Pro 13.2 / Watch GT 7 Pro, Vivo Pad6 Pro / Watch 5, …); a brand never borrows Apple's iPad or Watch.

@@ -540,7 +540,7 @@ export async function mount(host, state) {
     renderer.setRenderTarget(null); vis.forEach(([o, v]) => (o.visible = v)); pr.then(done, done); };
   if (!state.shelf) setTimeout(precompile, 1200);
   // owner (27 Oct): the main stage's shaders too (they used to compile on the first visible frame = a stall on arrival)
-  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { try { renderer.compileAsync(scene, cam).catch(() => {}); } catch (e) {} }); }
+  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { /* R23 #20 (owner: laggy): compile EVERY object's shader, the hidden ones too (finale, reassembly, chips), so jumping to the end of the film never stalls for seconds */ const vis = []; scene.traverse((o) => { vis.push([o, o.visible]); o.visible = true; }); try { renderer.compile(scene, cam); } catch (e) {} vis.forEach(([o, v]) => { o.visible = v; }); }); }
   state.renderLib = (TS) => renderThumbs(TS, true);
   // final-call ad = Template B of the shared phone-ad engine (se-phone-ad.js); 3D renderAd stays as fallback
   let ad2 = null, ad2Cv = null, ad2Tex = null, ad2Wait = 0;
@@ -566,7 +566,7 @@ export async function mount(host, state) {
   const clO = Array.from({ length: 3 }, () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.9);white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity'; host.appendChild(d); const ln = document.createElementNS('http://www.w3.org/2000/svg', 'path'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', 'rgba(255,255,255,.55)'); ln.setAttribute('stroke-width', '1'); const dt = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dt.setAttribute('r', '2.5'); dt.setAttribute('fill', '#F7C032'); return { d, ln, dt }; });
   const CLP = [[[-0.5, 1.2], [-0.75, 0], [0, -1.3]], [[-0.75, 0.62], [0.75, 0.98], [0, -1.55]], [[0, -1.42], [0.02, 0.28], [-0.69, 0.6]], [[-0.33, 1.37], [0.13, 0.45], [-0.06, 1.37]], [[0, -0.2], [0, -1.0], [0.36, 0.3]], [[0.45, 1.25], [0.45, 0.95], [0.45, 0.65]], [[0, 1.02], [0, -0.42], [-0.5, 1.3]], [[0, 0.6], [0, -0.32], [0.45, 0.95]]];
   const SPEC0 = [['OLED · INCELL', 'COVER GLASS', 'TOUCH LAYER'], ['ALUMINIUM', 'SIDE KEYS', 'ANTENNA BANDS'], ['CHARGING PORT', 'BOARD-TO-BOARD', 'COAX LINE'], ['EARPIECE', 'MICROPHONE', 'SENSORS'], ['LI-ION', 'CHARGE LEVEL', 'CONNECTOR'], ['WIDE', 'ULTRA WIDE', 'MACRO'], ['SIM TRAY', 'SPEAKER', 'SCREWS'], ['BACK GLASS', 'WIRELESS COIL', 'CAMERA RING']];
-  let warmed = false, warmAt = 0; // see tick()
+  let warmed = false, warmAt = 0, warmStep = 0; const WARM_P = [0.18, 0.35, 0.55, 0.75, 0.9, 1]; // see tick()
   let p = 0, alive = true, visible = true, w = 0, hgt = 0, LY = null, camD = 10, dpr = 1, zMin = 1, zS = 0, upp = 0.01, mx = 0, my = 0, tmx = 0, tmy = 0, adClock = 0, lastT = 0;
   const ray = new THREE.Raycaster(), plane0 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), V = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
   const worldAt = (sx, sy, out) => { ray.setFromCamera({ x: (sx / w) * 2 - 1, y: -(sy / hgt) * 2 + 1 }, cam); ray.ray.intersectPlane(plane0, out); return out; };
@@ -622,7 +622,7 @@ export async function mount(host, state) {
       visible = inView; const r = { width: nearV ? 1 : 0, top: 0, bottom: 0 }, vh = 1;
       // owner (27 Oct): warm-up. Until it has drawn once, the stage draws one frame (off-screen, invisible) as soon as it is
       // within ~3 screens, so textures upload and shaders link BEFORE the visitor arrives, not on the first scroll into it
-      if (!visible) { if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } return; } }
+      if (!visible) { if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } else if (warmed && warmStep < WARM_P.length && nearV && performance.now() - warmAt > 260) { /* R23 #20 (owner: laggy): while the visitor is still above, draw the film once (invisibly) at each key moment, one per idle slot, so every shader the finale and reassembly use is linked before a jump lands there */ warmAt = performance.now(); const keep = state.p, ks = state.stKf; try { state.p = WARM_P[warmStep]; state.snap = true; frame(); } catch (e) {} state.p = keep; state.stKf = ks; state.snap = true; warmStep++; } return; } }
     // R12 speed (owner: fans at full power): full 60 fps only while the scroll is moving the stack; when it is just
     // turning slowly in the studio, 30 fps looks the same and halves the work
     { const now = performance.now(), moving = Math.abs(state.p - p) > 0.0004 || state.snap; if (!moving && now - lastDraw < 31) return; lastDraw = now; }
@@ -683,7 +683,7 @@ export async function mount(host, state) {
       const pulse = 0.5 + 0.5 * Math.sin(t * 4);
       setLook(g, dim * (0.03 + 0.97 * oLitG), on ? 0.55 + 0.35 * pulse : hk * 0.3); setGhost(g, ghK[s]);
       const d0 = T.re0 + (6 - s) * T.rs + T.rs * 0.92, spark = s < 7 && p > T.re0 ? Math.max(0, 1 - Math.abs(p - d0) / 0.006) : 0;
-      const ghost = (lifting || (p >= T.re0 && sepUp[s] > 0.02)) && !on ? 0.16 * (1 - sm((p - T.re0) / 0.06)) : 0;
+      const ghost = 0; /* R23 #12 (owner: "why does the teardown have a weird outline on the left side edge"): the faint white ring around every waiting layer sat on a flat plane and showed beside the part (its left edge); gone */
       const rm = rings[s].material, ro = on ? 0.75 + pulse * 0.2 : Math.max(spark * 0.9, ghost, hk * 0.85);
       const sil = oRimG * 0.5; rm.color.copy((on || hk > 0.05 || spark > ghost) && sil < 0.05 ? YEL : WHT); rm.opacity = Math.max(ro, sil); rings[s].visible = rm.opacity > 0.005; if (!rm.clippingPlanes || rm.clippingPlanes[0] !== rimClip) { rm.clippingPlanes = [rimClip]; rm.needsUpdate = true; }
     });

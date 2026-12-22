@@ -17,29 +17,30 @@ const SIGN: Record<Currency, string> = { AED: 'AED', EUR: '€', USD: '$' };
 // R22 #11: each currency is shown with its flag and full name
 const FLAG: Record<Currency, string> = { AED: '/flags/ae.svg', EUR: '/flags/eu.svg', USD: '/flags/us.svg' };
 const FULL: Record<Currency, string> = { AED: 'UAE dirham', EUR: 'Euro', USD: 'US dollar' };
+const ease = (x: number) => 1 - Math.pow(1 - x, 3);
 const fmtIn = (c: Currency, aedAmt: number) => { const v = c === 'AED' ? aedAmt : aedAmt * RATES[c]; return (c === 'AED' ? 'AED ' : SIGN[c]) + v.toFixed(c === 'AED' ? 0 : 2); };
-function Chip({ c, on }: { c: Currency; on?: boolean }) {
-  return <span className={'cur-chip' + (on ? ' on' : '')}><img src={FLAG[c]} alt="" aria-hidden="true" /><span><b dir="ltr">{c}</b><small>{FULL[c]}</small></span></span>;
-}
 // reading frames: eyes run along the lines of the sheet, left to right, then drop a line
 const READ = [
-  { lx: 0.35, ly: 0.35 }, { lx: 0.75, ly: 0.35 }, { lx: 0.35, ly: 0.55 }, { lx: 0.8, ly: 0.55 }, { lx: 0.4, ly: 0.75 },
+  { lx: 0.55, ly: -0.35 }, { lx: 1, ly: -0.35 }, { lx: 0.55, ly: -0.05 }, { lx: 1, ly: -0.05 }, { lx: 0.55, ly: 0.25 }, { lx: 1, ly: 0.25 },
 ];
 
-function ReadSam({ t }: { t: number }) {
-  if (t < 900) {
-    return (
-      <span className="fx-sam">
-        <span className="fx-cloud r" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-        <span className="fx-strain r" aria-hidden="true"><i /><i /><i /></span>
-        <SESamsoom mood="idle" reach="R" tongue squint lookX={-0.6} lookY={-0.3} size={88} />
-      </span>
-    );
-  }
-  const f = READ[Math.floor((t - 900) / 460) % READ.length];
+// R23 #9 (owner: "keep the same Samsoom, just improve the movements"; "fingers move like human hands, smooth, not frozen"):
+// ONE Samsoom for the whole pop-up whose props change, so his arm glides (0.6s) from rummaging behind his back to holding
+// the sheet at reading height, his eyes run along its lines and he turns back to you when done. The old version swapped
+// between separate Samsooms, which snapped from pose to pose.
+function ReadSam({ t, done, dt }: { t: number; done: boolean; dt: number }) {
+  const reach = !done && t < 900;
+  // the right arm, driven every frame: rummaging behind his back (40°), then a 0.65s eased sweep bringing the sheet up to
+  // reading height (-64°); when done (dt = time since the tick) another eased sweep lifts it to the happy wave (-150°)
+  const io = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  const arm = done ? -64 + (-150 + 64) * io(dt / 600) : reach ? undefined : 40 + (-64 - 40) * io((t - 900) / 650);
+  const f = READ[Math.floor(Math.max(0, t - 900) / 380) % READ.length];
   return (
-    <span className="fx-sam cur-side">
-      <SESamsoom mood="paper" glasses lookX={f.lx} lookY={f.ly} size={88} />
+    <span className={'fx-sam cur-sam' + (!done && !reach ? ' cur-side' : '')}>
+      {done ? <SESamsoom mood="happy" glasses glide armR={arm} size={112} />
+        : reach ? <SESamsoom mood="idle" reach="R" tongue squint glide lookX={-0.6} lookY={-0.3} size={112} />
+        : <SESamsoom mood="paper" glasses glide armR={arm} lookX={f.lx} lookY={f.ly} size={112} />}
+      {reach ? <span className="fx-strain r" aria-hidden="true"><i /><i /><i /></span> : null}
     </span>
   );
 }
@@ -67,7 +68,8 @@ export default function CurrencyPop() {
       // a rising note every 10% of the bar, the "ta TA!" at 100%
       let step = -1;
       const t0 = performance.now();
-      const tick = (n: number) => { const d = n - t0; setT(d); const st = Math.min(10, Math.floor((d / 3200) * 10)); if (st > step && d > 120) { step = st; playRise(st, 11); } if (d < 3200) raf.current = requestAnimationFrame(tick); else { if (step < 10) playRise(10, 11); setPhase('done'); } };
+      let fin = false;
+      const tick = (n: number) => { const d = n - t0; setT(d); const st = Math.min(10, Math.floor((d / 3200) * 10)); if (st > step && d > 120) { step = st; playRise(st, 11); } if (d >= 3200 && !fin) { fin = true; if (step < 10) playRise(10, 11); setPhase('done'); } if (d < 3900) raf.current = requestAnimationFrame(tick); }; // keeps ticking 0.7s past the tick so the happy arm sweep is drawn frame by frame
       raf.current = requestAnimationFrame(tick);
       later(5000, close);
     };
@@ -81,33 +83,25 @@ export default function CurrencyPop() {
   if (phase === 'off') return null;
   const done = phase === 'done' || phase === 'out';
   const pct = Math.min(100, Math.round((t / 3200) * 100));
-  const rate = cur === 'AED' ? '' : '1 AED = ' + RATES[cur].toFixed(4) + ' ' + cur;
+  const rateTxt = from === cur ? '' : cur === 'AED' ? '1 ' + from + ' = ' + (1 / RATES[from]).toFixed(4) + ' AED' : '1 AED = ' + RATES[cur].toFixed(4) + ' ' + cur;
   const onClose = () => (window as unknown as { __seCurClose?: () => void }).__seCurClose?.();
   return (
     <div className={'lp lp3-veil cur-veil' + (phase === 'out' ? ' lp-out' : '')} role="dialog" aria-modal="true" aria-live="polite" onClick={onClose}>
       <div className={'sn2 lp3 cur-pop' + (done ? ' done' : '')} onClick={(e) => e.stopPropagation()}>
         <span className="sn2-sam" aria-hidden="true">
-          <span className="lp3-jump" key={done ? 'd' : 'l'}>
-            {done ? (
-              <span className="fx-sam"><SESamsoom mood="happy" glasses size={88} /></span>
-            ) : (
-              <ReadSam t={t} />
-            )}
-          </span>
-          <i className="sn2-badge cur-badge">
-            {done ? (
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-            ) : (
-              <b dir="ltr">{SIGN[cur]}</b>
-            )}
-          </i>
+          <ReadSam t={t} done={done} dt={Math.max(0, t - 3200)} />
         </span>
+        <i className="sn2-sb cur-sign" aria-hidden="true"><b dir="ltr">{SIGN[cur]}</b></i>
         <small className="lp3-eb"><span>Currency</span> · <span dir="ltr">{cur}</span></small>
-        <span className={'cur-swap' + (done ? ' done' : '')} dir="ltr"><Chip c={from} /><i className="cur-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></i><Chip c={cur} on /></span>
-        <b className="sn2-h">{done ? NAME[cur] : t < 900 ? 'Samsoom is getting the rate sheet…' : "Samsoom is checking today's rates…"}</b>
-        {done ? <p className="sn2-p">Every price on the site now shows in this currency.</p> : null}
-        {rate ? <p className="cur-rate" dir="ltr">{rate}</p> : null}
-        {done ? <span className="cur-ex" dir="ltr"><span>{fmtIn(from, 100)}</span><i aria-hidden="true">=</i><b>{fmtIn(cur, 100 / (from === 'AED' ? 1 : RATES[from]))}</b></span> : null}
+        <b className="sn2-h">{done ? NAME[cur] : t < 900 ? 'Getting the rate sheet…' : "Checking today's rate…"}</b>
+        {/* R23 #9 (owner: "layout and size awful, what you show is unprofessional"): one clear conversion ticket, the
+            currency you had on top and the new one under it with their full names; the new amount counts up with the bar */}
+        <span className={'cur-tk' + (done ? ' done' : '')} dir="ltr">
+          <span className="cur-row"><img src={FLAG[from]} alt="" aria-hidden="true" /><span className="cur-nm"><b>{from}</b><small>{FULL[from]}</small></span><em>{fmtIn(from, 100)}</em></span>
+          <i className="cur-sw" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v13M6 13l6 6 6-6" /></svg></i>
+          <span className="cur-row on"><img src={FLAG[cur]} alt="" aria-hidden="true" /><span className="cur-nm"><b>{cur}</b><small>{FULL[cur]}</small></span><em>{fmtIn(cur, (100 / (from === 'AED' ? 1 : RATES[from])) * (done ? 1 : ease(pct / 100)))}</em></span>
+        </span>
+        {rateTxt ? <p className="cur-rate" dir="ltr"><span>Today&apos;s rate</span> · {rateTxt}</p> : null}
         {!done ? <span className="lp3-meta"><span className="lp3-bar"><i style={{ transform: `scaleX(${pct / 100})` }} /></span><em dir="ltr">{pct}%</em></span> : null}
       </div>
     </div>

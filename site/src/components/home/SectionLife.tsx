@@ -98,7 +98,11 @@ function texture(sec: HTMLElement, t: 'dark' | 'light' | 'yel', k: number) {
 
 function markEntries(sec: HTMLElement) {
   if (sec.dataset.seLife) return; sec.dataset.seLife = '1';
-  const mark = (e: Element | null, i: number) => { if (!e || (e as HTMLElement).dataset.seRise != null || e.closest('[data-own-entry]')) return; const cs = getComputedStyle(e); if (cs.animationName !== 'none' || cs.position === 'fixed' || cs.opacity === '0' || cs.display === 'none' || (cs.position === 'absolute' && !(e as HTMLElement).innerText)) return; /* never wake hidden decor layers */ (e as HTMLElement).dataset.seRise = ''; (e as HTMLElement).style.setProperty('--i', String(i)); };
+  // R23 #20 (speed): every read (sizes, computed styles) happens first; the marks are written in one pass at the end, so
+  // the browser lays the section out once instead of once per element
+  const picked = new Map<HTMLElement, number>();
+  const mark = (e: Element | null, i: number) => { if (!e || picked.has(e as HTMLElement) || (e as HTMLElement).dataset.seRise != null || e.closest('[data-own-entry]')) return; const cs = getComputedStyle(e); if (cs.animationName !== 'none' || cs.position === 'fixed' || cs.opacity === '0' || cs.display === 'none' || (cs.position === 'absolute' && !(e as HTMLElement).innerText)) return; /* never wake hidden decor layers */ picked.set(e as HTMLElement, i); };
+  const inPicked = (p: Element) => { for (let a: Element | null = p; a; a = a.parentElement) if (picked.has(a as HTMLElement) || (a as HTMLElement).dataset?.seRise != null) return true; return false; };
   const h2 = sec.querySelector('h2'); let i = 0;
   if (h2) { const pre = h2.previousElementSibling; if (pre && (pre as HTMLElement).getBoundingClientRect().height < 60) mark(pre, i++); mark(h2, i++); let n = h2.nextElementSibling, c = 0; while (n && c < 3) { if ((n as HTMLElement).getBoundingClientRect().height < 260) mark(n, i++); n = n.nextElementSibling; c++; } }
   // card groups: 3+ siblings of the same kind, card-sized, not already inside a marked element
@@ -108,8 +112,9 @@ function markEntries(sec: HTMLElement) {
   for (let x = 0; x < all.length && groups.size < 3; x++) { const p = all[x].parentElement; if (!p || seenP.has(p)) continue; seenP.add(p); if (p.children.length < 3) continue;
     const cnt = new Map<string, Element>(), num = new Map<string, number>(); for (const k of Array.from(p.children)) { const key = k.tagName + '|' + k.className; num.set(key, (num.get(key) || 0) + 1); if (!cnt.has(key)) cnt.set(key, k); }
     let first: Element | null = null; for (const [key, c] of num) if (c >= 3) { first = cnt.get(key) || null; break; } if (!first) continue;
-    const b = (first as HTMLElement).getBoundingClientRect(); if (b.width < 90 || b.height < 60 || b.width > 900) continue; if (p.closest('[data-se-rise]')) continue; groups.add(p); }
+    const b = (first as HTMLElement).getBoundingClientRect(); if (b.width < 90 || b.height < 60 || b.width > 900) continue; if (inPicked(p)) continue; groups.add(p); }
   groups.forEach((p) => { Array.from(p.children).slice(0, 12).forEach((k, j) => mark(k, Math.min(12, i + 1 + j))); });
+  picked.forEach((i2, e) => { e.dataset.seRise = ''; e.style.setProperty('--i', String(i2)); });
 }
 
 // owner (28 Oct): the small corner circuits stay only where the owner kept them; every other section is clean
@@ -128,16 +133,24 @@ export default function SectionLife() {
       eio = eio || new IntersectionObserver((es) => es.forEach((e) => { const el = e.target as HTMLElement; if (e.isIntersecting && e.intersectionRatio > 0.05) { el.setAttribute('data-se-on', ''); eio!.unobserve(el); } }), { threshold: [0, 0.05, 0.3] }); // owner (16 Nov): each entrance plays ONCE per visit, as soon as it shows (no replays, no waiting)
       // speed: a section is prepared (entrances, texture, gutter circuits) only when it comes within ~1 screen of view,
       // not all of them at load; the hero area stays instant because the first sections are already near
-      pio = pio || new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const sec = e.target as HTMLElement; pio!.unobserve(sec); prep(sec, Number(sec.dataset.seK || 0)); }), { rootMargin: '900px 0px 900px 0px' });
+      pio = pio || new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const sec = e.target as HTMLElement; pio!.unobserve(sec); later(sec); }), { rootMargin: '900px 0px 900px 0px' });
       secs.forEach((sec, k) => { if (sec.dataset.seQ) { if (sec.dataset.seLife) prep(sec, k); return; } sec.dataset.seQ = '1'; sec.dataset.seK = String(k); pio!.observe(sec); });
     } catch (err) { console.warn('[SectionLife]', err); } };
+    // R23 #20 (owner: "still laggy"): a section's preparation measures and marks many elements; a fast scroll or a jump used
+    // to prepare several sections inside the same frames. They now queue and run one per idle slot (a section that is
+    // already on screen still goes first, within ~120ms).
+    const Q: HTMLElement[] = []; let qBusy = false;
+    const pump = () => { const idle = (window as unknown as { requestIdleCallback?: (f: (d: { timeRemaining: () => number }) => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      const step = () => { const sec = Q.shift(); if (!sec) { qBusy = false; return; } prep(sec, Number(sec.dataset.seK || 0)); if (Q.length) (idle ? idle(step, { timeout: 120 }) : setTimeout(step, 16)); else qBusy = false; };
+      if (!qBusy && Q.length) { qBusy = true; if (idle) idle(step, { timeout: 120 }); else setTimeout(step, 16); } };
+    const later = (sec: HTMLElement) => { const r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) Q.unshift(sec); else Q.push(sec); pump(); };
     const prep = (sec: HTMLElement, k: number) => { try {
       {
-        markEntries(sec); io!.observe(sec); texture(sec, tone(sec), k); sec.querySelectorAll('[data-se-rise]').forEach((el) => { if (!(el as HTMLElement).dataset.seObs) { (el as HTMLElement).dataset.seObs = '1'; eio!.observe(el); } });
+        const tn = tone(sec); /* read before any write below */ markEntries(sec); io!.observe(sec); texture(sec, tn, k); sec.querySelectorAll('[data-se-rise]').forEach((el) => { if (!(el as HTMLElement).dataset.seObs) { (el as HTMLElement).dataset.seObs = '1'; eio!.observe(el); } });
         // R10 U2: every home section gets the same circuits, only in its empty side gutters (sections with their own
         // hero-style circuits keep theirs: story, finale)
         const host = sec.id === 'quality' ? (sec.querySelector('.bt-pin') as HTMLElement | null) || undefined : undefined;
-        if (window.innerWidth >= 1100 && !OWN.has(sec.id) && !(host || sec).querySelector(':scope > .se-gut')) { const t = tone(sec), e = contentEdges(host || sec);
+        if (window.innerWidth >= 1100 && !OWN.has(sec.id) && !(host || sec).querySelector(':scope > .se-gut')) { const t = tn, e = contentEdges(host || sec);
           const hs = Array.from(sec.id).reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 100000, 7); const g = Math.max(e.l, e.r, sec.id === 'story' ? 80 : 0); /* R15 (owner: "where are the circuits that scroll with you along the timeline?"): the story's album fills the width, so it gets the standard 80 px gutters */ /* owner (17 Nov): both sides always get their circuits (one stray wide element no longer kills the left one) */ gutter(sec, g, 1, t, hs + 101, host); gutter(sec, g, -1, t, hs * 3 + 977, host); }
       }
     } catch (err) { console.warn('[SectionLife]', err); } };

@@ -104,7 +104,7 @@
       // R22 #20 (owner: "the yellow collides with the colours of the brand"): a brand page passes its own colour for the circuits
       paint(tone); const tn = TONE[tone], A = amt === undefined ? 1 : amt, dark = tone === 'g', rgb = crgb || (dark ? '247,192,50' : '38,40,43');
       // soft studio light from above (graphite only)
-      if (dark) { x.save(); x.globalCompositeOperation = 'lighter'; [[0.2, 0.0, -1], [0.8, 0.0, 1]].forEach(([bx, by, sd], i) => { const sw = Math.sin(t * 0.35 + i * 2) * 0.03 * W; beam(bx * W + sw, by * H, W / 2 + sd * 6 * u, H * 0.66, 7 * u, 40 * u, '255,224,150', 0.2); }); x.restore(); }
+      if (dark) { x.save(); x.globalCompositeOperation = 'lighter'; [[0.2, 0.0, -1], [0.8, 0.0, 1]].forEach(([bx, by, sd], i) => { const sw = Math.sin(t * 0.35 + i * 2) * 0.03 * W; beam(bx * W + sw, by * H, W / 2 + sd * 6 * u, H * 0.66, 7 * u, 40 * u, crgb ? '232,236,242' : '255,224,150', 0.2); }); x.restore(); }
       // the board: faint traces with a continuous light running on every one, all at once, each on its own loop
       x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
       CIRC.forEach((c, i) => {
@@ -309,7 +309,11 @@
     // 3 · brands, one at a time. ONE premium reveal for all of them: a bloom of the brand's own colour, the logo rises out of a soft mask,
     // a band of light sweeps across it, and a hairline in the brand colour draws out from the middle.
     SHOW.forEach((name, i) => S.push({ id: 'b-' + name, d: 1.05, f: (l, t) => {
-      const bc = BRC[name] || Y; field('g', t, 41 + i, 1, hx(bc)); const cx = W / 2, cy = H * 0.46, im = tinted(name, '#FFFFFF'); if (!im) return;
+      const bc = BRC[name] || Y;
+      // R23 #7 (owner: "only the yellow ones collided with the brand colours, not all brand colour"): the board goes back to its original
+      // look. Where the brand colour sits with yellow (Apple's grey, Poco's and realme's yellow) the circuits stay yellow; where yellow
+      // fights the brand colour (blue, red, orange, green) the circuits turn a quiet silver instead, so only the logo carries the colour
+      const CLASH = !/^(apple|poco|realme)$/.test(name); field('g', t, 41 + i, 1, CLASH ? '214,218,224' : undefined); const cx = W / 2, cy = H * 0.46, im = tinted(name, '#FFFFFF'); if (!im) return;
       wall(UP(name === 'oneplus' ? 'OnePlus' : name), l, cy, 24 * u, bc, 0.13, 2);
       const ar = im.width / im.height, w0 = Math.sqrt(400 * u * u * ar), w = Math.min(64 * u, w0, 30 * u * ar), h = w / ar, /* H.1.4s: every brand at the same optical size */ X = cx - w / 2, Yy = cy - h / 2, e = eo5(K(l, 0.06, 0.55));
       glow(cx, cy, 52 * u * eo5(K(l, 0, 0.8)), hx(bc), 0.34 * sm(0, 0.35, l) * (1 - sm(1.0, 1.3, l)));

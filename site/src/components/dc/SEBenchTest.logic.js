@@ -34,7 +34,7 @@ class Component extends DCLogic {
     // passed), the same rule as Our story; the ends release the page and fast flicks pass straight through.
     const PS = [0.1, 0.3, 0.46, 0.66, 0.86, 1].map((p) => (p - 0.1) / 0.9);
     const geo = () => { const R = this.secRef.current; if (!R) return null; const pin = this.q('pin'), top = R.getBoundingClientRect().top + window.scrollY, travel = Math.max(1, R.offsetHeight - (pin ? pin.offsetHeight : window.innerHeight)) * 0.85; return { top, travel }; };
-    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ steps: PS.length, ms: 700,
+    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ steps: PS.length, ms: 700, noPass: true /* R23 #16 (owner: "it finishes the whole show without filling Quality / Warranty / Price") */,
       region: () => { const g = geo(); return g ? { top: g.top, bottom: g.top + g.travel } : null; },
       yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.travel * PS[i]) : window.scrollY; },
       index: () => { const g = geo(); if (!g) return 0; const q = (window.scrollY - g.top) / g.travel; let bi = 0; PS.forEach((x, i) => { if (Math.abs(x - q) < Math.abs(PS[bi] - q)) bi = i; }); return bi; } });
