@@ -3,11 +3,17 @@
 // A model without a photo yet keeps its drawn icon; nothing is ever shown stretched (the picture keeps its own proportions).
 import React from 'react';
 import photos from '@/content/modelPhotos.json';
+// R24 (owner: "confirm all models have pics"): a regional edition of a phone that has a photo (Vivo Y100 China, Redmi 4 China,
+// POCO M4 5G India...) is the same device, so it shows that photo; built by matching names with only the region tag removed
+import twins from '@/content/modelPhotoAlias.json';
 
 const P = photos as unknown as Record<string, [number, number]>;
-export const hasModelPhoto = (id: string) => !!P[id];
-export default function ModelPhoto({ id, h = 56 }: { id: string; h?: number }) {
-  const d = P[id]; if (!d) return null;
+const TW = twins as Record<string, string>;
+export const photoId = (id: string) => pid(id);
+const pid = (id: string) => (P[id] ? id : TW[id] && P[TW[id]] ? TW[id] : '');
+export const hasModelPhoto = (id: string) => !!pid(id);
+export default function ModelPhoto({ id: id0, h = 56 }: { id: string; h?: number }) {
+  const id = pid(id0); const d = P[id]; if (!d) return null;
   // R22 #45 (owner: "sharper, less glitchy when big"): large views also offer a 2x copy (upscaled, sharpened, smooth cut-out
   // edge); small thumbnails keep the light file
   return <img className="mdl-photo" src={'/assets/models/' + id + '.webp'} srcSet={h >= 90 ? '/assets/models/' + id + '.webp 1x, /assets/models2x/' + id + '.webp 2x' : undefined} alt="" aria-hidden="true" height={h} width={Math.round((d[0] / d[1]) * h)} loading="lazy" decoding="async" />;

@@ -150,6 +150,9 @@ function drawCrack(x, w, h, bump) { const C = CRACK, ox = C.ix * w, oy = C.iy * 
 // its own alpha, and stands it in the part's place as a thin glass panel: same pose, light, clear-coat shine and shadow.
 const PHOTO_ID = Q.get('photo') || '';
 const PHOTO = PHOTO_ID ? await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/backs/' + (Q.get('brand') || '') + '.webp'; }) : null; // prepared by backs.py from the newest model's real photo
+// R24 (owner: "ultra real parts for each brand"): a screen for a brand (?item=scr&brand=) shows the real display of that brand's
+// newest phone, cut from its photo by fronts.py: its own wallpaper and its own cut-out (island, pill, centre or corner hole)
+const FRONT = (Q.get('item') || 'scr') === 'scr' && Q.get('brand') ? await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/fronts/' + Q.get('brand') + '.webp'; }) : null;
 const BATLOGO = Q.get('item') === 'bat' && Q.get('brand') ? await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/brands/' + Q.get('brand') + '.svg'; }) : null;
 function backHalf(im) {
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
@@ -173,7 +176,12 @@ function product() {
     const offTex = cv(512, 1060, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#15161a'); g.addColorStop(0.55, '#060607'); g.addColorStop(1, '#0d0e10'); x.fillStyle = g; x.fillRect(0, 0, w, h);
       /* the studio softbox in the glass: one soft diagonal sheen, brighter at the top-left edge */ const sh = x.createLinearGradient(0, 0, w * 0.9, h * 0.55); sh.addColorStop(0, 'rgba(255,255,255,.13)'); sh.addColorStop(0.3, 'rgba(255,255,255,.05)'); sh.addColorStop(0.46, 'rgba(255,255,255,0)'); sh.addColorStop(0.52, 'rgba(255,255,255,.06)'); sh.addColorStop(0.6, 'rgba(255,255,255,0)'); x.fillStyle = sh; x.fillRect(0, 0, w, h); });
     const black = new THREE.MeshPhysicalMaterial({ map: offTex, roughness: 0.04, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.8 });
-    sc.traverse((m) => { if (!m.isMesh) return; if (m.material === S.M.screen) m.material = black; else if (Array.isArray(m.material) && m.material[0] === S.M.screen) m.material = [black, m.material[1]]; });
+    const face = !FRONT ? black : (() => { const t = cv(768, 1588, (x, w, h) => { x.drawImage(FRONT, 0, 0, w, h); const sh = x.createLinearGradient(0, 0, w * 0.9, h * 0.55); sh.addColorStop(0, 'rgba(255,255,255,.10)'); sh.addColorStop(0.3, 'rgba(255,255,255,.03)'); sh.addColorStop(0.46, 'rgba(255,255,255,0)'); x.fillStyle = sh; x.fillRect(0, 0, w, h); });
+      // lit, as a tested replacement screen is shown: the panel glows a little under the glass's clear coat
+      return new THREE.MeshPhysicalMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.55, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.2 }); })();
+    sc.traverse((m) => { if (!m.isMesh) return; if (m.material === S.M.screen) m.material = face; else if (Array.isArray(m.material) && m.material[0] === S.M.screen) m.material = [face, m.material[1]]; });
+    // the photo carries the brand's own cut-out, so the model's generic punch hole goes
+    if (FRONT) sc.traverse((m) => { if (m.isMesh && ((m.geometry.type === 'CircleGeometry' || m.geometry.type === 'RingGeometry') && m.position.y > PH / 2 - 0.2 || (m.geometry.parameters && m.geometry.parameters.width === 0.3 && m.position.y > PH / 2 - 0.08))) m.visible = false; }); // and the earpiece slot that sat over it
     if (LCD === 'iphone') { sc.traverse((m) => { if (m.isMesh && (m.geometry.type === 'CircleGeometry' || m.geometry.type === 'RingGeometry') && m.position.y > PH / 2 - 0.2) m.visible = false; }); const isl = new THREE.Mesh(new RoundedBoxGeometry(0.4, 0.11, 0.004, 8, 0.0549), new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.35 })); isl.position.set(0, PH / 2 - 0.13, 0.024); g.add(isl); }
     if (LCD === 'frame' || ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film') { const f = take(S.L[1]); f.position.z = -0.075; g.add(f); }
     if (ITEM === 'open') { // owner (27 Oct): the repair, opened: the new screen lifted off on its hinge, the insides (battery, board, flex) showing
