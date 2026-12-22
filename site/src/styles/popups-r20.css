@@ -1177,3 +1177,30 @@ html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; r
 
 /* R24 · scroll holds on phones (Teardown, rig): no panning starts while a hold is on (the touchmove guard does the rest) */
 html.sh-on { touch-action: none; overscroll-behavior: none; }
+
+/* R24 · phone/tablet bar (owner: "the bar for phone and tablet needs rework, the logo isn't right"):
+   the logo's banner runs edge to edge of a square picture, so inside the round badge its ends were cut: the picture is
+   shrunk inside the white face so the whole "SAM ELECTRONICS" banner shows, and the badge is 40px (was 32px).
+   The bar's buttons are one family: 40×40, 12px corners, the same graphite tile, search alone in yellow. */
+@media (max-width: 1100px) {
+  html body header .lm2, html body header .lm2-face { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+  html body header .lm2-face { background: #fff !important; box-shadow: 0 0 0 1.5px #F7C032, 0 0 0 3px #1E1F22, 0 4px 10px -4px rgba(0,0,0,.6) !important; }
+  html body header .lm2-face img { transform: scale(.8) !important; object-fit: contain !important; }
+}
+@media (max-width: 760px) {
+  html body header button.se-ico, html body header button.scp-71e4b6d9, html body header button.scp-90837cfd { width: 40px !important; height: 40px !important; min-width: 40px !important; border-radius: 12px !important; padding: 0 !important; display: inline-grid !important; place-items: center !important; }
+  html body header button.se-ico, html body header button.scp-71e4b6d9 { background: rgba(255,255,255,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13) !important; border: 0 !important; color: #F2F3F4 !important; }
+  html body header button.scp-90837cfd { box-shadow: 0 6px 16px -8px rgba(247,192,50,.7) !important; }
+}
+/* R24 · Shop bar search on small phones (375px cut "Search" to "Searc"): the filter and go keys inside the pill are 34px */
+@media (max-width: 420px) {
+  html body header .ss-flt, html body header .ss-go, html body .ss.stuck .ss-flt, html body .ss.stuck .ss-go { width: 34px !important; min-width: 34px !important; height: 34px !important; padding: 0 !important; }
+  html body header .ss-bar input, html body .ss.stuck .ss-bar input { min-width: 0 !important; }
+}
+/* the Shop's docked search in the phone bar is only 170px wide: the filter key moves out of it (Filters stays on the
+   page), the go key is 34px, so "Search" reads whole; the shop name steps down a size on the smallest phones */
+@media (max-width: 420px) {
+  html body .shop-dock .ss.sm .ss-flt { display: none !important; }
+  html body .shop-dock .ss.sm .ss-go { width: 34px !important; min-width: 34px !important; padding: 0 !important; }
+}
+@media (max-width: 380px) { html body header .se-nav-name, html body header .se-nav-name > span { max-width: none !important; } html body header .se-nav-name > span:first-child { font-size: 13px !important; letter-spacing: .02em !important; white-space: nowrap !important; text-overflow: clip !important; } html body header .se-nav-name > span:last-child { font-size: 7.5px !important; letter-spacing: .1em !important; white-space: nowrap !important; } }
