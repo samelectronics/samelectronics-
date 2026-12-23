@@ -63,7 +63,10 @@ export default function Guard() {
         // the page a different address than the phone's own route, but it stays in the visitor's country. A different route
         // only counts when it ALSO leads to another country than the device clock's.
         const devCC0 = (() => { try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; return (tzcc && tzcc[z]) || ''; } catch { return ''; } })();
-        if (splitN >= 2 && !(devCC0 && g.cc && devCC0 !== g.cc.toUpperCase())) splitN = 0;
+        // R25 #2 (owner in Spain, no VPN, greeted on entry): Windows names one zone for several countries ("Brussels, Copenhagen,
+        // Madrid, Paris" all read Europe/Paris), so a different COUNTRY on the same clock proves nothing. Only a different clock counts.
+        const clockGap = (() => { const o = g.tz ? offAt(g.tz) : null; return o == null ? false : Math.abs(o - -new Date().getTimezoneOffset() / 60) >= 1; })();
+        if (splitN >= 2 && !(devCC0 && g.cc && devCC0 !== g.cc.toUpperCase() && clockGap)) splitN = 0;
         if (splitN >= 2) { const key = 'rtc'; let l1 = ''; try { l1 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ } if (l1 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'browser route and page route differ (proxy / VPN extension)'); } return; }
         if (!g.tz) return; const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
         // owner (15 Dec): the moment a VPN is switched on, the connection's COUNTRY changes mid-visit: that alone is enough,
@@ -80,7 +83,7 @@ export default function Guard() {
         // country is the VPN's tell (phones and laptops set their zone automatically when you really travel)
         if (here && g.cc) {
           const devCC = tzcc && tzcc[here];
-          if (devCC && devCC !== g.cc.toUpperCase()) {
+          if (devCC && devCC !== g.cc.toUpperCase() && clockGap) { // R25 #2: same clock = a neighbour on a shared Windows zone, not a VPN
             const key = 'cc0:' + g.cc; let l0 = ''; try { l0 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ }
             if (l0 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'connection from ' + g.cc + ' · device clock ' + here + ' (' + devCC + ')'); }
             return;

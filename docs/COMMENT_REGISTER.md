@@ -1663,3 +1663,21 @@ Every individual comment from Complete Comments (126 pp), Updated Comments (23 p
 → *Required:* Round-3 implementation pending
 
 *Status:* not yet verified against current build
+
+## R25 (owner, 23 Dec) — in the owner's order
+1. Missing model photos by brand: answered (215: vivo 55, oppo 38, samsung 33, huawei 22, apple 12, xiaomi 12, honor 9, realme 8, redmi 7, oneplus 6, tecno 5, poco 4, nokia 3, infinix 1; google complete).
+2. VPN pop-up shows on entry with no VPN on.
+3. Parts: screen, back cover and camera per brand, built from the phone model (a back cover must look like a back cover, not the phone). Every sub-part gets its own ultra-real part on the same carton idea, carton title per part (Display: full screen, screen with frame, touch glass, tempered glass; Power: battery, charging flex, charging plate/jack/mic, charging connector; Housing: back cover, back cover with lens, back cover with chassis, screw set, pen; Cameras: rear, front, front+mic, lens, lens with frame; Audio: earpiece, buzzer, earphone, microphone, sensor+earphone; Flex & small: SIM tray, SIM+microSD reader, fingerprint, volume flex, power+volume flex, main LCD bridge flex; Accessories: screen protector). Family pictures = that family's parts placed together.
+4. Find My Part, Repair service says "coming soon": real repair flow (model, multi-select faults or "inspection", time/price/availability, walk-in any time, book online), professional.
+5. Screenshot-blocked Samsoom pop-up: blur the background.
+6. Where-you-are trail (Home / Shop): no icons, no pill button; a creative, minimal alternative.
+7. Shop: the gap between the top ads and the product list looks empty/badly laid out; check content customers need.
+8. Quick filters: the new All filters button is cramped.
+9. Product ads: products too small, lots of empty space, tags crammed together.
+10. Currency pop-up: Samsoom off-model, paper turns 2D, fake glasses; layout poor, huge flag; random conversion number -> real rates updated monthly, lean.
+11. Language pop-up: Samsoom's shadow outside his circle; jumps out of the frame when celebrating.
+12. Shop header bar with search: crowded and narrow; enlarge search (may grow the bar down).
+13. Customize window: graphite bar/footer with white body looks wrong; the bar and the lone number are bland -> redesign now.
+14. Check the rest: shop options, button effects and colour changes, social media page, no 2D phone in the Teardown (3D ultra-real).
+15. Backgrounds: ultra-real materials with smooth shine on every colour; Q&A graphite texture is odd.
+16. Phone + tablet (bar concerns seriously), all languages, speed (ultra fast), entry/section loaders even crazier, hero moving background text on phone, yellow use, iPad/phone proper redesign and sizes.
