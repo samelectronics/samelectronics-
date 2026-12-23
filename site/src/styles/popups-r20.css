@@ -1204,3 +1204,7 @@ html.sh-on { touch-action: none; overscroll-behavior: none; }
   html body .shop-dock .ss.sm .ss-go { width: 34px !important; min-width: 34px !important; padding: 0 !important; }
 }
 @media (max-width: 380px) { html body header .se-nav-name, html body header .se-nav-name > span { max-width: none !important; } html body header .se-nav-name > span:first-child { font-size: 13px !important; letter-spacing: .02em !important; white-space: nowrap !important; text-overflow: clip !important; } html body header .se-nav-name > span:last-child { font-size: 7.5px !important; letter-spacing: .1em !important; white-space: nowrap !important; } }
+
+/* R25 #5: blur the page behind the screenshot notice (the notice itself stays sharp, above it) */
+.shot-veil{position:fixed;inset:0;z-index:9590;-webkit-backdrop-filter:blur(22px) saturate(.6);backdrop-filter:blur(22px) saturate(.6);background:rgba(26,27,29,.28);animation:shotVeil .25s ease both}
+@keyframes shotVeil{from{opacity:0}to{opacity:1}}
