@@ -256,16 +256,38 @@ function product() {
     }
     g.userData.size = [PW, PH]; if (ITEM === 'crack' || ITEM === 'open') g.userData.noBox = true;
   } else if (ITEM === 'bcv' && PHOTO) {
-    const cut = PHOTO, tex = new THREE.CanvasTexture(cut); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    const h = PH, w = h * cut.width / cut.height;
-    const glass = new THREE.MeshPhysicalMaterial({ map: tex, transparent: true, alphaTest: 0.5, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.55, side: THREE.DoubleSide });
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glass);
-    pane.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
-    pane.position.y = h / 2; pane.castShadow = true; g.add(pane);
-    // a sliver of thickness behind it (the cover's edge), from the same silhouette, darker
-    const edge = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, color: 0x3a3d42, transparent: true, alphaTest: 0.5, roughness: 0.5 }));
-    edge.position.set(0.012, h / 2, -0.018); g.add(edge);
-    g.userData.size = [w, h];
+    // R25 #3 (owner: "the back cover is just the phone itself"): a loose back cover is a thin curved glass panel, not a phone.
+    // The phone photo's frame, side keys and pen are trimmed off with an inset rounded mask (only the glass is kept); the
+    // panel is shown with real thickness, and a second cover stands behind it turned round, showing what a cover's inside
+    // looks like: dark painted glass, the adhesive gasket round the edge, the wireless-charging coil and the camera openings.
+    const PWc = PHOTO.width, PHc = PHOTO.height, ix = Math.round(PWc * 0.05), iy = Math.round(PHc * 0.022), cw = PWc - ix * 2, ch = PHc - iy * 2, rad = cw * 0.13;
+    const rrp = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
+    const outer = document.createElement('canvas'); outer.width = cw; outer.height = ch; { const x = outer.getContext('2d'); rrp(x, 0, 0, cw, ch, rad); x.clip(); x.drawImage(PHOTO, -ix, -iy);
+      // the trimmed edge would show the photo's frame: a soft glass rim instead (light catching the curved edge)
+      x.lineWidth = cw * 0.035; x.strokeStyle = 'rgba(255,255,255,.16)'; rrp(x, 0, 0, cw, ch, rad); x.stroke(); }
+    // inside face: mirrored, dark painted glass; camera openings stay where the lenses are (dark pixels of the photo)
+    const inner = document.createElement('canvas'); inner.width = cw; inner.height = ch; { const x = inner.getContext('2d'); rrp(x, 0, 0, cw, ch, rad); x.clip();
+      x.save(); x.translate(cw, 0); x.scale(-1, 1); x.drawImage(PHOTO, -ix, -iy); x.restore();
+      const id = x.getImageData(0, 0, cw, ch), d = id.data; for (let i = 0; i < d.length; i += 4) { const l = (d[i] + d[i + 1] + d[i + 2]) / 3; const hole = l < 46; d[i] = hole ? 8 : d[i] * 0.16 + 22; d[i + 1] = hole ? 8 : d[i + 1] * 0.16 + 23; d[i + 2] = hole ? 9 : d[i + 2] * 0.16 + 25; } x.putImageData(id, 0, 0);
+      // adhesive gasket (white-grey tape) round the edge
+      x.lineWidth = cw * 0.045; x.strokeStyle = 'rgba(226,226,222,.92)'; rrp(x, cw * 0.035, cw * 0.035, cw * 0.93, ch - cw * 0.07, rad * 0.8); x.stroke();
+      // wireless-charging coil: copper spiral on a black ferrite sheet + the NFC antenna loop
+      const cx = cw * 0.5, cy = ch * 0.56, R = cw * 0.3; x.fillStyle = '#121315'; x.fillRect(cx - R * 1.25, cy - R * 1.25, R * 2.5, R * 2.5);
+      for (let k = 0; k < 14; k++) { x.beginPath(); x.arc(cx, cy, R * (0.32 + k * 0.05), 0, Math.PI * 2); x.lineWidth = R * 0.03; x.strokeStyle = k % 2 ? '#b8743c' : '#d08a4a'; x.stroke(); }
+      x.lineWidth = cw * 0.012; x.strokeStyle = '#c98a52'; x.strokeRect(cx - R * 1.18, cy - R * 1.18, R * 2.36, R * 2.36);
+      x.fillStyle = '#d9d9d4'; x.fillRect(cw * 0.16, ch * 0.86, cw * 0.36, ch * 0.035); x.fillStyle = '#3d3e3f'; x.font = '600 ' + Math.round(ch * 0.018) + 'px JetBrains Mono'; x.fillText('ADH-' + ((Q.get('brand') || 'gx').slice(0, 3).toUpperCase()) + '-01', cw * 0.18, ch * 0.887); }
+    const h = PH * 0.96, w = h * cw / ch, T = 0.022;
+    const shape = (() => { const q = new THREE.Shape(), r = w * 0.13; q.moveTo(-w / 2 + r, 0); q.lineTo(w / 2 - r, 0); q.absarc(w / 2 - r, r, r, -PI / 2, 0); q.lineTo(w / 2, h - r); q.absarc(w / 2 - r, h - r, r, 0, PI / 2); q.lineTo(-w / 2 + r, h); q.absarc(-w / 2 + r, h - r, r, PI / 2, PI); q.lineTo(-w / 2, r); q.absarc(-w / 2 + r, r, r, PI, 1.5 * PI); return q; })();
+    const panel = (cnv, frontInside) => {
+      const t = new THREE.CanvasTexture(cnv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: true, bevelThickness: T * 0.5, bevelSize: T * 0.6, bevelSegments: 6, curveSegments: 40 });
+      // planar UVs across the face (ExtrudeGeometry's own are in shape units)
+      const pos = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, pos.getY(i) / h);
+      const face = new THREE.MeshPhysicalMaterial({ map: t, roughness: frontInside ? 0.55 : 0.18, metalness: 0, clearcoat: frontInside ? 0 : 1, clearcoatRoughness: 0.06, envMapIntensity: 0.7 });
+      const m = new THREE.Mesh(geo, face); m.castShadow = true; return m; };
+    const front = panel(outer, false); front.position.z = 0.02; g.add(front);
+    const back = panel(inner, true); back.rotation.y = -0.38; back.position.set(-w * 0.42, h * 0.035, -0.22); back.scale.setScalar(0.94); g.add(back);
+    g.userData.size = [w * 1.45, h];
   } else if (ITEM === 'bcv') { const b = take(S.L[7]); b.rotation.y = PI; g.add(b); g.userData.size = [PW, PH];
     // owner (26 Oct): the back cover read as one flat colour. Now real frosted glass: a titanium-blue tone that shifts
     // across the panel, a fine etched grain in the roughness (the frost), a clear coat that catches the softbox, and sheen.
