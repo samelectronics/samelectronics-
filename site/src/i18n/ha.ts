@@ -4453,5 +4453,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "Sabis na gyara",
   "Mobile Phones": "Wayoyin hannu",
   "Other Products": "Sauran kayayyaki",
+  "Grade, colour, warranty": "Daraja, launi, garanti",
+  "Approved trade accounts see their trade price on every part.": "Asusun kasuwanci da aka amince da su suna ganin farashin sari a kowane kaya.",
 };
 export default DICT;

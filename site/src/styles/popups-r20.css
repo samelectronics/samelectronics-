@@ -1235,3 +1235,43 @@ html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > [aria-current],
 html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > i, html body nav.sp-crumb.sp-crumb.dark > i { background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.5)) !important; }
 @media (prefers-reduced-motion: reduce) { html body nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb > [aria-current]::after { animation: none !important; } }
 html body nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb > span:last-child, html body nav.sp-crumb.sp-crumb a { -webkit-text-fill-color: currentColor !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; opacity: 1 !important; }
+
+/* R25 #7: ONE toolbar card (what you see + sort/view) and ONE slim strip (currency · VAT · trade prices) */
+html body .shop-main .shop-top { display: flex; align-items: center; justify-content: space-between; gap: 14px 22px; flex-wrap: wrap; margin: 0 0 12px; padding: 14px 16px 14px 22px; border-radius: 18px; background: linear-gradient(180deg, #FFFFFF, #F7F8F9); box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 30px -22px rgba(38,40,43,.45); }
+html body .shop-main .shop-top .shop-scope { flex: 1 1 340px; min-width: 0; display: grid !important; gap: 6px; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body .shop-main .shop-top .ssc-l { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+html body .shop-main .shop-top .ssc-l h2 { margin: 0; font: 700 20px/1.2 'Space Grotesk', sans-serif; color: #26282B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .shop-main .shop-top .ssc-st { display: flex !important; flex-wrap: wrap; gap: 0 !important; margin: 0 !important; width: auto !important; }
+html body .shop-main .shop-top .ssc-st > div { display: inline-flex !important; flex-direction: row-reverse !important; align-items: baseline; gap: 5px !important; padding: 0 12px 0 0 !important; margin: 0 12px 0 0 !important; border: 0 !important; border-right: 1px solid rgba(38,40,43,.12) !important; background: none !important; box-shadow: none !important; }
+html body .shop-main .shop-top .ssc-st > div:last-child { border-right: 0 !important; margin-right: 0 !important; padding-right: 0 !important; }
+html body .shop-main .shop-top .ssc-st dt { font: 500 12.5px/1 Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #6B6F75 !important; }
+html body .shop-main .shop-top .ssc-st dd { margin: 0; font: 700 13.5px/1 Inter, sans-serif !important; color: #26282B !important; }
+html body .shop-main .shop-top .shop-bar { flex: 0 1 auto; justify-content: flex-end !important; padding: 0 !important; margin: 0 !important; }
+html body .shop-main .shop-meta { display: flex !important; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin: 0 0 16px !important; padding: 9px 10px 9px 16px !important; border-radius: 12px; background: linear-gradient(90deg, rgba(247,192,50,.10), rgba(247,192,50,.04) 60%, rgba(247,192,50,.08)); box-shadow: inset 0 0 0 1px rgba(247,192,50,.35); font: 500 12.5px/1.4 Inter, sans-serif; color: #3D3E3F; }
+html body .shop-main .shop-meta .sm-cur { flex: none; white-space: nowrap; }
+html body .shop-main .shop-meta .sm-cur b { color: #26282B; }
+html body .shop-main .shop-meta .sm-trade { flex: 1 1 260px; display: inline-flex; align-items: center; gap: 7px; min-width: 0; padding-left: 18px; border-left: 1px solid rgba(38,40,43,.14); color: #5B5E63; }
+html body .shop-main .shop-meta .sm-trade svg { flex: none; color: #B8891A; }
+html body .shop-main .shop-meta .sm-trade a { margin-left: 4px; font-weight: 700; color: #26282B; text-decoration: none; background: linear-gradient(#F7C032, #F7C032) 0 100% / 100% 2px no-repeat; transition: background-size .25s; white-space: nowrap; }
+html body .shop-main .shop-meta .sm-trade a:hover { background-size: 100% 100%; }
+html body .shop-main .shop-meta .cn-seg { margin-left: auto; }
+@media (max-width: 760px) {
+  html body .shop-main .shop-top { padding: 12px 12px 12px 14px; border-radius: 16px; }
+  html body .shop-main .shop-top .ssc-l h2 { font-size: 17px; }
+  html body .shop-main .shop-top .shop-bar { width: 100%; justify-content: space-between !important; }
+  html body .shop-main .shop-meta .sm-trade { order: 3; flex-basis: 100%; padding: 8px 0 0; border-left: 0; border-top: 1px solid rgba(38,40,43,.1); }
+}
+
+/* R25 #8 (owner: "the new All filters button under Quick filters feels cramped"): a roomier card: the icon in its own
+   yellow tile, the title, a short one-line hint, and the chevron in a soft round */
+html body .shop-side .sf-all { gap: 14px !important; margin: 8px 0 18px !important; padding: 14px 14px 14px 14px !important; min-height: 68px; border-radius: 16px !important; background: linear-gradient(145deg, #3D3E3F, #26282B) !important; box-shadow: 0 14px 26px -16px rgba(26,27,29,.8), inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.06) !important; }
+html body .shop-side .sf-all svg { width: 40px !important; height: 40px !important; padding: 10px; box-sizing: border-box; border-radius: 12px; color: #26282B !important; background: linear-gradient(145deg, #FFD45A, #F7C032); box-shadow: 0 6px 14px -6px rgba(247,192,50,.8), inset 0 1px 0 rgba(255,255,255,.5); }
+html body .shop-side .sf-all b { font: 700 15px/1.2 'Space Grotesk', sans-serif !important; color: #fff; }
+html body .shop-side .sf-all small { font: 500 12px/1.3 Inter, sans-serif !important; color: rgba(255,255,255,.62) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .shop-side .sf-all > i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal; font-size: 18px; line-height: 1; color: #F7C032; background: rgba(255,255,255,.07); transition: transform .25s, background .25s; }
+html body .shop-side .sf-all:hover > i { transform: translateX(3px); background: rgba(247,192,50,.18); }
+html body .shop-main .shop-top .ssc-st > div { flex-direction: row !important; }
+html body .shop-main .shop-top .ssc-st > div:not(:last-child) dd { order: -1; }
+html body .shop-main .shop-top .ssc-st > div::before, html body .shop-main .shop-top .ssc-st > div::after, html body .shop-main .shop-top .ssc-st dd::after, html body .shop-main .shop-top .ssc-st dt::after, html body .shop-main .shop-top .ssc-st dd::before, html body .shop-main .shop-top .ssc-st dt::before { content: none !important; display: none !important; }
+html body .shop-main .shop-top .ssc-st dd, html body .shop-main .shop-top .ssc-st dt { white-space: nowrap; }
+@media (max-width: 420px) { html body .shop-main .shop-top .ssc-st > div { padding-right: 9px !important; margin-right: 9px !important; } html body .shop-main .shop-top .ssc-st dt { font-size: 12px !important; } }

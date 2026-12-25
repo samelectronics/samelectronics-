@@ -4455,5 +4455,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "የጥገና አገልግሎት",
   "Mobile Phones": "ሞባይል ስልኮች",
   "Other Products": "ሌሎች ምርቶች",
+  "Grade, colour, warranty": "ደረጃ፣ ቀለም፣ ዋስትና",
+  "Approved trade accounts see their trade price on every part.": "የተፈቀደላቸው የንግድ መለያዎች በእያንዳንዱ ክፍል ላይ የጅምላ ዋጋቸውን ያያሉ።",
 };
 export default DICT;

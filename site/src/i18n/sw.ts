@@ -4453,5 +4453,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "Huduma ya matengenezo",
   "Mobile Phones": "Simu za mkononi",
   "Other Products": "Bidhaa nyingine",
+  "Grade, colour, warranty": "Daraja, rangi, dhamana",
+  "Approved trade accounts see their trade price on every part.": "Akaunti za biashara zilizoidhinishwa huona bei ya jumla kwa kila kipuri.",
 };
 export default DICT;

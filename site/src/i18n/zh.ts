@@ -4455,5 +4455,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "维修服务",
   "Mobile Phones": "手机",
   "Other Products": "其他产品",
+  "Grade, colour, warranty": "等级、颜色、保修",
+  "Approved trade accounts see their trade price on every part.": "经批准的批发账户可在每个配件上看到批发价。",
 };
 export default DICT;

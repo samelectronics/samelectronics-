@@ -4771,5 +4771,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "रिपेयर सेवा",
   "Mobile Phones": "मोबाइल फ़ोन",
   "Other Products": "अन्य उत्पाद",
+  "Grade, colour, warranty": "ग्रेड, रंग, वारंटी",
+  "Approved trade accounts see their trade price on every part.": "स्वीकृत ट्रेड खाते हर पार्ट पर अपना ट्रेड मूल्य देखते हैं।",
 };
 export default DICT;

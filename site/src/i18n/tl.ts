@@ -4431,5 +4431,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "Serbisyo ng pagkukumpuni",
   "Mobile Phones": "Mga mobile phone",
   "Other Products": "Iba pang produkto",
+  "Grade, colour, warranty": "Grado, kulay, warranty",
+  "Approved trade accounts see their trade price on every part.": "Nakikita ng mga aprubadong trade account ang trade price sa bawat piyesa.",
 };
 export default DICT;

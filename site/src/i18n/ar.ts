@@ -5355,4 +5355,6 @@ export const R8: Record<string, string> = {
   "Repair Service": "خدمة الإصلاح",
   "Mobile Phones": "هواتف متحركة",
   "Other Products": "منتجات أخرى",
+  "Grade, colour, warranty": "الجودة، اللون، الضمان",
+  "Approved trade accounts see their trade price on every part.": "الحسابات التجارية المعتمدة ترى سعر الجملة على كل قطعة.",
 };

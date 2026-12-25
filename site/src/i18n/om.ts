@@ -4453,5 +4453,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "Tajaajila suphaa",
   "Mobile Phones": "Bilbila harkaa",
   "Other Products": "Oomishaalee biroo",
+  "Grade, colour, warranty": "Sadarkaa, halluu, wabii",
+  "Approved trade accounts see their trade price on every part.": "Herregni daldalaa mirkanaa'an qaama hunda irratti gatii jumlaa ni argu.",
 };
 export default DICT;

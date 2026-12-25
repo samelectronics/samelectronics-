@@ -4453,5 +4453,7 @@ const DICT: Record<string, string> = {
   "Repair Service": "Serviço de reparação",
   "Mobile Phones": "Telemóveis",
   "Other Products": "Outros produtos",
+  "Grade, colour, warranty": "Qualidade, cor, garantia",
+  "Approved trade accounts see their trade price on every part.": "As contas profissionais aprovadas veem o preço de revenda em cada peça.",
 };
 export default DICT;

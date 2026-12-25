@@ -282,7 +282,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               {/* R22 #46: the full filters had no visible way in on laptop; one clear card opens them */}
               <button type="button" className="sf-all" onClick={() => { setSide(false); setCz(true); }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
-                <span><b>{T('All filters')}</b><small>{T('Colour, warranty, quality and more')}</small></span>
+                <span><b>{T('All filters')}</b><small>{T('Grade, colour, warranty')}</small></span>
                 <i aria-hidden="true">›</i>
               </button>
               <div className="sf"><b>{T('Availability')}</b>
@@ -304,6 +304,9 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
           </aside>
 
           <div className="shop-main">
+            {/* R25 #7 (owner: "the area between the ads and the products looks empty, not laid out well"): what you see and
+                how to sort/view it now sit in ONE toolbar card; currency, VAT and trade prices in ONE slim strip under it */}
+            <div className="shop-top">
             <div className="shop-scope" aria-live="polite">
               <div className="ssc-l">
                 <small>{T('Showing')}</small>
@@ -316,7 +319,6 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <div><dt>{T('From')}{trade ? ' · ' + T('Trade') : ''}</dt><dd>{res.length ? aed(Math.min(...res.map((p) => (trade ? p.wholesale_price : p.price)))) : '—'}</dd></div>
               </dl>
             </div>
-            {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
             <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
               <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
               <button type="button" className="sp-chip shop-sidebtn" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
@@ -327,12 +329,14 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <button type="button" className={view.list ? 'on' : ''} onClick={() => setView({ ...view, list: true })} aria-label={T('List')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5" /><rect x="3" y="10" width="18" height="4" rx="1.5" /><rect x="3" y="16" width="18" height="4" rx="1.5" /></svg></button>
               </span>
             </div>
+            </div>
+            {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
             {/* S-6d (UC19): a thin, honest info row above the products: the currency in use, VAT, and a one-tap switch */}
-            <div className="shop-info" data-cur={cur}>
-              <span>{T('Prices in')} <b>{cur}</b> · {T('excl. 5% VAT')}</span>
+            <div className="shop-info shop-meta" data-cur={cur}>
+              <span className="sm-cur">{T('Prices in')} <b>{cur}</b> · {T('excl. 5% VAT')}</span>
+              {!trade ? <span className="sm-trade" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Approved trade accounts see their trade price on every part.')} <a href="/wholesale">{T('How to get trade prices')}</a></span> : null}
               <span className="cn-seg" role="group" aria-label={T('Currency')}>{(['AED', 'EUR', 'USD'] as Currency[]).map((x) => <button key={x} type="button" className={x === cur ? 'on' : ''} aria-pressed={x === cur} onClick={() => setPrefs({ currency: x })}>{x}</button>)}</span>
             </div>
-            {!trade ? <div className="sp-note shop-tradenote" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><span>{T('Prices shown are for everyone. Approved trade accounts see their trade price on every part.')} <a href="/wholesale">{T('How to get trade prices')}</a></span></div> : null}
 
             {f.cats.length === 1 && f.cats[0] === 'SCR' ? <ScreenGrades items={base.filter((p) => p.category === 'SCR')} on={f.grades} onPick={(g) => tog('grades', g)} /> : null}
             {/* owner (18 Nov): repair shops come back for the same parts: the last ones you opened, one tap away */}
