@@ -1335,3 +1335,15 @@ html body .sn2.cur-pop .cur-row em.in { animation: r25Land .5s cubic-bezier(.2,1
 html body .sm-specs i { width: 32px !important; height: 28px !important; top: -1px !important; background: linear-gradient(135deg, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.12) 11% 68%, rgba(255,255,255,.4) 69% 74%, rgba(255,255,255,.12) 75%) !important; }
 html body .sm-specs i.l { left: 9px !important; } html body .sm-specs i.r { right: 9px !important; }
 html body .sm-specs b { top: 8px !important; }
+
+/* R25 #11 (owner: "the language pop-up: his shadow falls outside his circle, and he jumps out of the frame when he celebrates").
+   The circle itself is now the frame: a round window that clips Samsoom AND his shadow; the celebration is a small bounce
+   that keeps his size (the old bounce replaced the .78 scale, so he grew and dropped out of the circle). */
+html body .sn2.lp3 .sn2-sam .lp3-jump { position: absolute !important; inset: 0 !important; display: grid !important; place-items: center; border-radius: 50% !important; overflow: hidden !important; clip-path: circle(50% at 50% 50%) !important; transform: none !important; animation: none !important; }
+html body .sn2.lp3 .sn2-sam .lp3-jump > * { transform: scale(.78) translateY(4px); transform-origin: 50% 60%; }
+html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: r25LangHop .9s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes r25LangHop { 0% { transform: scale(.78) translateY(4px); } 35% { transform: scale(.8) translateY(-7px); } 60% { transform: scale(.78) translateY(5px); } 100% { transform: scale(.78) translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: none !important; } }
+html body .sn2.lp3.done .sn2-sam .lp3-jump > * { transform: scale(.92) translateY(-14px); animation-name: r25LangHop2 !important; }
+@keyframes r25LangHop2 { 0% { transform: scale(.92) translateY(-14px); } 35% { transform: scale(.94) translateY(-24px); } 60% { transform: scale(.92) translateY(-11px); } 100% { transform: scale(.92) translateY(-14px); } }
+html body .sn2.lp3:not(.done) .sn2-sam .lp3-jump > * { transform: scale(.76) translateY(-10px) !important; }
