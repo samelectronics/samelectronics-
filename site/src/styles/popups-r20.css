@@ -1445,3 +1445,53 @@ html.se-f-shopgrid body #faq.fq-sec, html.se-f-shopgrid main #faq.fq-sec { backg
     linear-gradient(180deg, #3D3E3F 0%, #2C2E31 30%, #26282B 60%, #1F2124 100%) !important; }
 html body #social.fw-r22::after { background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.035) 47%, rgba(255,255,255,.055) 50%, rgba(255,255,255,.035) 53%, rgba(255,255,255,0) 70%) !important; }
 html body section#reviews.rv::after, html body #reviews.rv::after { background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.035) 47%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.035) 53%, rgba(255,255,255,0) 70%) !important; }
+
+/* R25 #16 (owner: "hero moving background text on phone"): on a phone the four rows of running words sat bunched behind the
+   search and the buttons (and faded at the left), so the motion was lost. They now spread over the whole hero (one above the
+   headline, the rest through the gaps and under the buttons), with a slightly stronger outline and no side fade. */
+@media (max-width: 760px) {
+  html body #top .hk { justify-content: space-between !important; padding: 64px 0 36px !important; gap: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; width: 100% !important; }
+  html body #top .hk b { font-size: 104px !important; -webkit-text-stroke: 1.2px rgba(255,255,255,.1) !important; }
+  html body #top .hk b i { -webkit-text-stroke: 1.2px rgba(247,192,50,.2) !important; }
+  html body #top .hk b.lit { -webkit-text-stroke: 1.2px rgba(247,192,50,.34) !important; color: rgba(247,192,50,.05) !important; }
+  html body #top .hk-row { transform: rotate(-6deg) !important; }
+}
+
+/* R25 #16 loaders: LoaderOrbit (parts orbiting in 3D, comet on the ring, sparks, shockwave + punch at "All set") */
+@property --ldoA { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ldoR { syntax: '<length>'; inherits: true; initial-value: 150px; }
+html body .se-boot-logo, html body .ps-logo { transform-style: preserve-3d; perspective: 900px; }
+html body .se-boot-logo > img, html body .ps-logo > img { position: relative; z-index: 2; transform: translateZ(1px); }
+html body .ldo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; transform-style: preserve-3d; --ldoR: calc(var(--cr) + 62px); transition: --ldoR .55s cubic-bezier(.6,0,.4,1); }
+html body .ps-logo .ldo { --ldoR: calc(var(--cr) + 48px); }
+html body .ldo.in { --ldoR: 0px; }
+/* comet: a short bright head with a fading tail racing round the progress ring */
+html body .ldo-comet { position: absolute; left: calc(-1 * var(--cr) - 4px); top: calc(-1 * var(--cr) - 4px); width: calc(2 * var(--cr) + 8px); height: calc(2 * var(--cr) + 8px); border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(247,192,50,0) 0 62%, rgba(247,192,50,.25) 80%, rgba(255,214,90,.95) 98%, #fff 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px), #000 100%, transparent 100%); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px), #000 100%, transparent 100%);
+  animation: ldoSpin .95s linear infinite; filter: drop-shadow(0 0 6px rgba(247,192,50,.8)); }
+@keyframes ldoSpin { to { transform: rotate(360deg); } }
+/* sparks thrown off the comet's head */
+html body .ldo-sparks { position: absolute; left: 0; top: 0; animation: ldoSpin .95s linear infinite; }
+html body .ldo-sparks i { position: absolute; left: -2px; top: calc(-1 * var(--cr) - 2px); width: 4px; height: 4px; border-radius: 50%; background: #FFE08A; box-shadow: 0 0 8px 2px rgba(247,192,50,.8); opacity: 0;
+  animation: ldoSpark .95s linear infinite; animation-delay: calc(var(--i) * -.12s); }
+@keyframes ldoSpark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(calc(-18px - var(--i) * 3px), calc(-14px + var(--i) * 5px)) scale(.2); } }
+/* two tilted orbits of real parts; each part keeps facing you */
+html body .ldo-ring { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: ldoA 4.2s linear infinite; --tilt: -16deg; transform: rotateZ(var(--tilt)) rotateX(70deg); }
+html body .ldo-ring.r2 { animation-duration: 5.6s; animation-direction: reverse; --tilt: 22deg; }
+@keyframes ldoA { to { --ldoA: 360deg; } }
+html body .ldo-ring i { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; transform-style: preserve-3d;
+  transform: rotateZ(calc(var(--ldoA) + var(--i) * 120deg)) translateX(var(--ldoR)) rotateZ(calc(-1 * (var(--ldoA) + var(--i) * 120deg))) rotateX(-70deg) rotateZ(calc(-1 * var(--tilt))); transition: opacity .45s ease .2s; }
+html body .ps-logo .ldo-ring i { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+html body .ldo-ring i img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.5); filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); animation: ldoBob 1.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.5s); }
+@keyframes ldoBob { from { translate: 0 -3px; rotate: -6deg; } to { translate: 0 3px; rotate: 6deg; } }
+html body .ldo.in .ldo-ring i { opacity: 0; }
+html body .ldo.in .ldo-comet, html body .ldo.in .ldo-sparks { opacity: 0; transition: opacity .3s; }
+/* "All set": a yellow shockwave and the logo punches */
+html body .ldo-wave { position: absolute; left: calc(-1 * var(--cr)); top: calc(-1 * var(--cr)); width: calc(2 * var(--cr)); height: calc(2 * var(--cr)); border-radius: 50%; border: 3px solid rgba(247,192,50,.9); opacity: 0; transform: scale(.7); }
+html body .ldo.in .ldo-wave { animation: ldoWave .9s cubic-bezier(.2,.7,.2,1) .45s 1 both; }
+html body .ldo.in .ldo-wave.w2 { animation-delay: .6s; border-width: 1.5px; }
+@keyframes ldoWave { 0% { opacity: .95; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.6); } }
+html body .se-boot-logo:has(.ldo.in) > img, html body .ps-logo:has(.ldo.in) > img { animation: ldoPunch .6s cubic-bezier(.3,1.6,.5,1) .42s 1 both; }
+@keyframes ldoPunch { 0% { transform: translateZ(1px) scale(1); } 35% { transform: translateZ(1px) scale(1.14); } 100% { transform: translateZ(1px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { html body .ldo-ring, html body .ldo-comet, html body .ldo-sparks, html body .ldo-ring i img { animation: none !important; } }

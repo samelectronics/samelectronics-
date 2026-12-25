@@ -7,6 +7,7 @@
 // the full loading screen), not for staff pages, not inside frames, not with reduced motion.
 import React, { useEffect, useRef, useState } from 'react';
 import { T } from '@/components/site/ui';
+import LoaderOrbit from '@/components/site/LoaderOrbit';
 
 const NAMES: Record<string, string> = {
   '': 'Home', shop: 'Shop', deals: 'Deals', repair: 'Repair Lab', wholesale: 'Wholesale', worldwide: 'Worldwide', story: 'Our story',
@@ -72,6 +73,7 @@ export default function PageSwitch() {
             <circle ref={ringG} cx="80" cy="80" r={R} stroke="rgba(247,192,50,.22)" strokeWidth="7" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} />
             <circle ref={ring} cx="80" cy="80" r={R} stroke="#F7C032" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} />
           </svg>
+          <LoaderOrbit ready={ready} ring={R} />
           <img src="/assets/se-logo-320.webp" alt="" width={120} height={120} />
         </div>
         <b className="ps-name">{nm}</b>
