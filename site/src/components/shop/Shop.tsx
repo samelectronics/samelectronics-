@@ -39,7 +39,7 @@ const URLK: Record<(typeof LIST_KEYS)[number], string> = { brands: 'brand', mode
 // A family groups the catalogue categories behind it; tapping it filters to all of them.
 const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?: 'req' | 'soon'; sub?: string }[] = [
   { id: 'display', name: 'Display', cats: ['SCR'], img: 'samsung-sp', sub: 'display' },
-  { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-bat', sub: 'power' },
+  { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-power', sub: 'power' }, // R25 #3: the family's own parts together
   { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-bcv', sub: 'housing' },
   { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam', sub: 'cameras' },
   { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req', sub: 'audio' },

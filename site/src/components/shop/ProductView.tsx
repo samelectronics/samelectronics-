@@ -126,7 +126,12 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const realBcv = p.category === 'BCV' && BCV_BR.includes(p.brand);
   // R24: a screen shows its own brand's real display (front and tilted); its back (plate and flex) is the same on every brand
   const scrBr = p.category === 'SCR' && BCV_BR.includes(p.brand) ? '/assets/pose/solo-scr-' + p.brand : '';
-  const shots = p.imgBig ? (scrBr ? [p.imgBig, scrBr + '-960.webp', '/assets/pose/solo-scr-back-960.webp', scrBr + '-tilt-960.webp'] : [p.imgBig, soloK + '-960.webp', ...(realBcv ? [] : [soloK + '-back-960.webp', soloK + '-tilt-960.webp'])]).concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + photoId(p.model_id) + '.webp'] : []) : [];
+  // R25 #3 (owner: "a dedicated render per sub-part"): the part on its own is that exact sub-part (a SIM tray is a SIM tray, a back
+  // cover with chassis shows the frame in it); only back covers and the rear camera are per brand; battery and charging flex keep their angles
+  const SUBP = /^p\d\d$/.test(p.part || '') ? p.part : '', subBr = /^p0[56]$|^p10$/.test(SUBP) && BCV_BR.includes(p.brand) ? '-' + p.brand : '';
+  const subSolo = !SUBP || realBcv || p.part === 'p03' || p.part === 'p07' ? '' : '/assets/pose/subsolo-' + SUBP + subBr;
+  const solo1 = p.part === 'p03' ? '/assets/pose/solo-bat' : soloK;
+  const shots = p.imgBig ? (scrBr ? [p.imgBig, scrBr + '-960.webp', '/assets/pose/solo-scr-back-960.webp', scrBr + '-tilt-960.webp'] : subSolo ? [p.imgBig, subSolo + '-960.webp'] : [p.imgBig, solo1 + '-960.webp', ...(realBcv ? [] : [solo1 + '-back-960.webp', solo1 + '-tilt-960.webp'])]).concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + photoId(p.model_id) + '.webp'] : []) : [];
   // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
   const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 6) as Product[];
   // R17: real reviews only (no generated stars or counts); before the first review the product says so plainly

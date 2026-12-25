@@ -42,13 +42,32 @@ JOBS['line-all'] = { item: 'line', boxes: 'zy,gx,xiaomi-sp,huawei-sp,apple-sp,sa
 for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) JOBS['solo-' + it] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1' };
 // owner (CC 49): three more angles of every part on its own: <id>-back / -side / -tilt (same stage), for the product gallery
 for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board', 'glass', 'pen', 'screws']) for (const v of ['back', 'side', 'tilt']) JOBS['solo-' + it + '-' + v] = { item: it, box: 'white', lcd: 'plain', label: '', nobox: '1', view: v };
+// R25 #3 (owner: "a dedicated ultra-real render per sub-part, with its own carton title; family pictures are that family's small
+// parts placed together; only screen, back cover and camera differ per brand"): sub-<pid> on its carton, subsolo-<pid> on its own,
+// and per brand only for the back covers (p04 p05 p06) and the rear camera (p10)
+{ const SUBS = { p01: ['scr', 'Full Display Screen'], p02: ['scr', 'Screen with Frame', { lcd: 'frame' }], p28: ['sml', 'Touch Glass'], p27: ['glass', 'Tempered Glass'], p30: ['glass', 'Screen Protector'],
+    p03: ['bat', 'Battery'], p07: ['flx', 'Charging Flex'], p08: ['sml', 'Charging Plate'], p09: ['sml', 'Charging Connector'],
+    p04: ['bcv', 'Back Cover'], p05: ['bcv', 'Back Cover + Lens'], p06: ['bcv', 'Back Cover + Chassis'], p29: ['screws', 'Screw Set'], p26: ['pen', 'Stylus Pen'],
+    p10: ['cam', 'Rear Camera', { nofront: '1' }], p11: ['sml', 'Front Camera'], p12: ['sml', 'Front Camera + Mic'], p13: ['sml', 'Camera Lens'], p14: ['sml', 'Lens with Frame'],
+    p15: ['sml', 'Earpiece Speaker'], p16: ['sml', 'Buzzer & Speaker'], p17: ['sml', 'Earphone'], p18: ['sml', 'Microphone'], p21: ['sml', 'Sensor & Earphone'],
+    p19: ['sml', 'SIM Tray'], p20: ['sml', 'SIM Reader'], p22: ['sml', 'Fingerprint Reader'], p23: ['sml', 'Volume Flex'], p24: ['sml', 'Power + Volume Flex'], p25: ['sml', 'LCD Bridge Flex'] };
+  const LAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/productshot/latest.json'), 'utf8'));
+  for (const [pid, [item, title, extra]] of Object.entries(SUBS)) {
+    const base = { item, box: 'white', lcd: 'plain', label: '', sub: pid, title, ...(extra || {}) };
+    JOBS['sub-' + pid] = base; JOBS['subsolo-' + pid] = { ...base, nobox: '1' };
+    if (/^p0[456]$|^p10$/.test(pid)) for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google']) {
+      const bj = { ...base, brand: br, ...(item === 'bcv' && LAT[br] && LAT[br].phone ? { photo: LAT[br].phone } : {}) };
+      JOBS['sub-' + pid + '-' + br] = bj; if (pid !== 'p04') JOBS['subsolo-' + pid + '-' + br] = { ...bj, nobox: '1' }; } }
+  JOBS['part-power'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'powKit', title: 'Power & Charging' };
+  for (const id of Object.keys(JOBS)) { if (/^(part|solo)-aud(-|$)/.test(id)) JOBS[id].sub = 'audKit'; if (/^(part|solo)-sml(-|$)/.test(id)) JOBS[id].sub = 'smlKit'; } }
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
-for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
+for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-') && !k.startsWith('subsolo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
 // owner (28 Oct): the repair film, 48 frames of one continuous 3D repair (crack → open → swap → close → boot); no text, no Arabic twin
 const FILM_N = 48; for (let i = 0; i < FILM_N; i++) JOBS['film-' + String(i).padStart(2, '0')] = { item: 'film', box: 'white', lcd: 'plain', label: '', notools: '1' /* owner R18 #21: the tools looked fake */, f: (i / (FILM_N - 1)).toFixed(4) };
 for (const t of ['drv', 'spud', 'cup']) JOBS['tool-' + t] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', nobox: '1', toolshot: t, aspect: t === 'cup' ? '1' : '0.55' }; // R19: real tools for Samsoom to hold
 JOBS['bench-phone'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', nobox: '1', front: '1', aspect: '0.5' }; // owner (15 Nov): the real phone in the Bench Test rig
-const only = args.only ? args.only.split(',') : args.shot ? [args.shot] : Object.keys(JOBS);
+const only = args.only ? args.only.split(',') : args.shot ? [args.shot] : args.match ? Object.keys(JOBS).filter((k) => new RegExp(args.match).test(k)) : Object.keys(JOBS); // --match <regex>: every job whose id matches
+if (args.list) { console.log(only.join('\n')); process.exit(0); } // --list 1: print the job ids and stop
 const OUT = path.join(ROOT, 'public/assets/pose'), PNG = path.join(OUT, '.png'); fs.mkdirSync(PNG, { recursive: true });
 const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 2500, height: 2500 } });

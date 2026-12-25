@@ -25,6 +25,9 @@ import { buildStack } from './stack.js';
 const Q = new URLSearchParams(location.search);
 const ITEM0 = Q.get('item') || 'scr', LINE = ITEM0 === 'line', ITEM = LINE ? 'scr' : ITEM0, BOXL = (Q.get('boxes') || '').split(',').filter(Boolean), ASP = +(Q.get('aspect') || 1), BOX = Q.get('box') || (ITEM === 'scr' ? 'temp' : 'white'), LCD = Q.get('lcd') || 'plain', LABEL = Q.get('label') || '', W = +(Q.get('w') || 960), H = Math.round(W / ASP), SIDE = Q.get('ar') ? 1 : -1; // SIDE: where the carton peeks out (-1 left in English, +1 right in Arabic)
 const PI = Math.PI;
+// R25 #3 (owner: "a dedicated ultra-real render per sub-part, with its own carton title"): ?sub=<p01..p30> builds that
+// sub-part (or post-processes the family's part into it) and ?title= prints its own name on the carton
+const SUB = Q.get('sub') || '', TITLE = Q.get('title') || '';
 // owner (27 Oct): the cartons print in the brand's own type (Space Grotesk / Inter / JetBrains Mono) and the real round logo
 await Promise.all(['600 40px "Space Grotesk"', '700 40px "Space Grotesk"', '500 40px Inter', '600 40px Inter', '600 40px "JetBrains Mono"'].map((f) => document.fonts.load(f).catch(() => 0)));
 const LOGO = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/se-logo.png'; });
@@ -168,7 +171,119 @@ function backHalf(im) {
   let y0 = H, y1 = 0; for (let j = 0; j < H; j++) for (let i = x0; i <= x1; i++) if (d[(j * W + i) * 4 + 3] > 40) { if (j < y0) y0 = j; if (j > y1) y1 = j; break; }
   const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height); return o;
 }
+// ---------- R25 #3: every sub-part on its own (owner: "a dedicated ultra-real render per sub-part, with its own carton title";
+// "family pictures are that family's small parts placed together"; "only screen, back cover and camera differ per brand") ----------
+// Real service parts as they come out of the bag: gold-on-amber polyimide flex, black stiffeners, board-to-board connectors,
+// plated metal cans, solder-masked boards. Each builder returns a group sized for the standard stage (userData.size / maxK).
+const pcbM = () => new THREE.MeshPhysicalMaterial({ color: 0x163527, roughness: 0.36, clearcoat: 0.75, clearcoatRoughness: 0.18, metalness: 0.05, envMapIntensity: 1.1 });
+const stiff = (w, h) => RB(w, h, 0.012, 0.01, new THREE.MeshPhysicalMaterial({ color: 0x1b1c1f, roughness: 0.5, metalness: 0.1, clearcoat: 0.3 }));
+const ribbon = (w, h) => RB(w, h, 0.006, Math.min(w, h) * 0.25, mFlex());
+const btb = (w = 0.24) => { const c = connector(w); const sh = RB(w * 1.08, 0.2, 0.014, 0.01, mMetal(0xc4c8cd, 0.28)); sh.position.z = -0.012; c.add(sh); return c; }; // board-to-board plug on its steel stiffener
+const pads = (n, w, h, gap) => { const t = new THREE.Group(); for (let i = 0; i < n; i++) { const p2 = RB(w, h, 0.006, 0.004, mGold()); p2.position.x = (i - (n - 1) / 2) * gap; t.add(p2); } return t; };
+function usbcU() { const u = new THREE.Group(); const sh = RB(0.36, 0.13, 0.12, 0.06, mMetal(0xd2d5d9, 0.16)); u.add(sh);
+  const h = RB(0.29, 0.07, 0.03, 0.035, mBlack(0.92)); h.position.z = 0.05; u.add(h); const tng = RB(0.2, 0.022, 0.026, 0.006, mBlack(0.45)); tng.position.z = 0.056; u.add(tng);
+  [-1, 1].forEach((sx) => { const leg = RB(0.05, 0.05, 0.012, 0.006, mMetal(0xc9ccd0, 0.2)); leg.position.set(sx * 0.21, -0.03, -0.04); u.add(leg); }); return u; }
+function jackU() { const j = new THREE.Group(); const b = RB(0.22, 0.22, 0.17, 0.03, mBlack(0.42)); j.add(b); const ring = CY(0.065, 0.02, mMetal(0xc9ccd0, 0.18)); ring.position.z = 0.09; j.add(ring);
+  const hole = CY(0.042, 0.03, mBlack(0.96)); hole.position.z = 0.094; j.add(hole); for (let i = 0; i < 3; i++) { const pin = RB(0.03, 0.05, 0.01, 0.004, mGold()); pin.position.set(-0.07 + i * 0.07, -0.13, -0.05); j.add(pin); } return j; }
+function micU() { const m = new THREE.Group(); const c = RB(0.15, 0.11, 0.065, 0.02, mMetal(0xaeb2b7, 0.26)); m.add(c); const h = CY(0.018, 0.01, mBlack(0.9), 20); h.position.z = 0.036; m.add(h);
+  const gk = CY(0.05, 0.006, new THREE.MeshPhysicalMaterial({ color: 0x111214, roughness: 0.95 }), 32); gk.position.z = 0.034; m.add(gk); return m; }
+function earU(w = 0.8) { const ep = new THREE.Group(); const eb = RB(w, 0.14, 0.075, 0.05, mBlack(0.45)); ep.add(eb); const em = RB(w * 0.74, 0.055, 0.01, 0.022, meshTex(w * 0.74, 0.055)); em.position.z = 0.042; ep.add(em);
+  const gp = RB(w * 0.9, 0.16, 0.004, 0.06, new THREE.MeshPhysicalMaterial({ color: 0x2a2b2e, roughness: 0.95 })); gp.position.z = -0.04; ep.add(gp); const pd = pads(2, 0.06, 0.05, 0.1); pd.position.set(w * 0.38, -0.02, 0.04); ep.add(pd); return ep; }
+function spkU() { const ls = new THREE.Group(); const lb = RB(0.95, 0.46, 0.13, 0.05, mBlack(0.5)); ls.add(lb); const gr = RB(0.64, 0.24, 0.01, 0.04, meshTex(0.64, 0.24)); gr.position.set(-0.08, 0.02, 0.068); ls.add(gr);
+  const fm = RB(0.7, 0.3, 0.008, 0.05, new THREE.MeshPhysicalMaterial({ color: 0x1a1b1d, roughness: 0.98 })); fm.position.set(-0.08, 0.02, 0.062); ls.add(fm); const pd = pads(2, 0.08, 0.07, 0.12); pd.position.set(0.34, -0.14, 0.068); ls.add(pd);
+  const lbl = RB(0.24, 0.12, 0.004, 0.01, new THREE.MeshPhysicalMaterial({ color: 0xe6e7e8, roughness: 0.5 })); lbl.position.set(0.32, 0.1, 0.067); ls.add(lbl);
+  [[-0.47, 0.18], [0.47, 0.18], [-0.47, -0.18]].forEach(([x, y]) => { const ear = RB(0.1, 0.1, 0.03, 0.04, mBlack(0.5)); ear.position.set(x, y, -0.02); const hl = CY(0.022, 0.04, mBlack(0.95), 16); hl.position.z = 0.0; ear.add(hl); ls.add(ear); }); return ls; }
+function fcamU() { const fc = new THREE.Group(); const body = RB(0.3, 0.3, 0.13, 0.04, mBlack(0.35)); fc.add(body);
+  const ln = CY(0.09, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x05060a, roughness: 0.04, clearcoat: 1, iridescence: 0.8, iridescenceThicknessRange: [240, 620], envMapIntensity: 2.2 })); ln.position.z = 0.07; fc.add(ln);
+  const rg = CY(0.11, 0.014, mMetal(0x8c9096, 0.22)); rg.position.z = 0.062; fc.add(rg); const ir = CY(0.03, 0.006, new THREE.MeshPhysicalMaterial({ color: 0x010102, roughness: 0.1 })); ir.position.z = 0.081; fc.add(ir); return fc; }
+function lensDisc(r) { const d = new THREE.Group(); const gl = CY(r, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x0a0c16, roughness: 0.03, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [220, 680], envMapIntensity: 2.6 })); d.add(gl);
+  const pr = new THREE.Mesh(new THREE.RingGeometry(r * 0.62, r * 0.98, 48), new THREE.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.3 })); pr.position.z = 0.0105; d.add(pr); return d; }
+function flexStrip(len, domes, conn = true) { // a side-key flex: amber polyimide, steel stiffeners, metal dome switches, a connector at the end
+  const f = new THREE.Group(); const rb = ribbon(len, 0.13); f.add(rb); domes.forEach((x) => { const st = stiff(0.2, 0.15); st.position.set(x, 0, -0.01); f.add(st); const dm = new THREE.Mesh(new THREE.SphereGeometry(0.06, 32, 12, 0, PI * 2, 0, 0.9), mMetal(0xd6d9dd, 0.14)); dm.rotation.x = PI / 2; dm.scale.z = 0.45; dm.position.set(x, 0, 0.004); f.add(dm); });
+  if (conn) { const k = btb(0.22); k.position.set(len / 2 + 0.05, 0, 0.01); k.rotation.z = PI / 2; f.add(k); } return f; }
+const SUBB = {
+  // Display
+  p28: (g) => { const w = PW * 0.96, h = PH * 0.97, R = 0.2; const sh = (W2, H2, r) => { const q = new THREE.Shape(); q.moveTo(-W2 / 2 + r, -H2 / 2); q.lineTo(W2 / 2 - r, -H2 / 2); q.absarc(W2 / 2 - r, -H2 / 2 + r, r, -PI / 2, 0); q.lineTo(W2 / 2, H2 / 2 - r); q.absarc(W2 / 2 - r, H2 / 2 - r, r, 0, PI / 2); q.lineTo(-W2 / 2 + r, H2 / 2); q.absarc(-W2 / 2 + r, H2 / 2 - r, r, PI / 2, PI); q.lineTo(-W2 / 2, -H2 / 2 + r); q.absarc(-W2 / 2 + r, -H2 / 2 + r, r, PI, PI * 1.5); return q; };
+    const gm = new THREE.MeshPhysicalMaterial({ color: 0x1c2330, transparent: true, opacity: 0.42, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 3, iridescence: 0.15, side: THREE.DoubleSide, depthWrite: false });
+    const sheet = new THREE.Mesh(new THREE.ExtrudeGeometry(sh(w, h, R), { depth: 0.012, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 6, curveSegments: 48 }), gm); g.add(sheet);
+    const bd = sh(w - 0.02, h - 0.02, R - 0.01); bd.holes.push(sh(w - 0.13, h - 0.2, R - 0.06)); const border = new THREE.Mesh(new THREE.ShapeGeometry(bd, 48), new THREE.MeshPhysicalMaterial({ color: 0x0a0b0d, roughness: 0.3, clearcoat: 0.6 })); border.position.z = -0.002; g.add(border);
+    const tail = ribbon(0.36, 0.7); tail.position.set(0, -h / 2 - 0.3, -0.004); g.add(tail); const ic = RB(0.2, 0.1, 0.02, 0.01, mBlack(0.3)); ic.position.set(0, -h / 2 - 0.2, 0.006); g.add(ic); const k = btb(0.3); k.position.set(0, -h / 2 - 0.66, 0.008); g.add(k);
+    const hole = CY(0.05, 0.004, new THREE.MeshPhysicalMaterial({ color: 0x060607, roughness: 0.2 })); hole.position.set(0, h / 2 - 0.17, 0.024); g.add(hole);
+    g.userData.size = [w, h + 0.75]; },
+  // Power
+  p08: (g) => { const b = RB(1.3, 0.5, 0.05, 0.06, pcbM()); g.add(b); const u = usbcU(); u.position.set(0, -0.2, 0.08); u.scale.setScalar(1.1); g.add(u); const j = jackU(); j.position.set(-0.45, 0.02, 0.1); g.add(j); const m = micU(); m.position.set(0.42, -0.06, 0.06); g.add(m);
+    for (let i = 0; i < 7; i++) { const c = RB(0.05, 0.028, 0.02, 0.006, i % 2 ? new THREE.MeshPhysicalMaterial({ color: 0x9b7a52, roughness: 0.4 }) : mBlack(0.4)); c.position.set(0.18 + (i % 4) * 0.07, 0.14 - Math.floor(i / 4) * 0.07, 0.035); g.add(c); }
+    const sk = stiff(0.36, 0.14); sk.position.set(0.32, 0.14, 0.03); g.add(sk); const r1 = ribbon(0.22, 1.05); r1.position.set(0.25, 0.72, 0.0); g.add(r1); const k = btb(0.26); k.position.set(0.25, 1.24, 0.01); g.add(k);
+    g.userData.size = [1.4, 1.75]; g.userData.maxK = 2.0; },
+  p09: (g) => { const u = usbcU(); u.scale.setScalar(2.4); g.add(u); const m = RB(0.7, 0.08, 0.04, 0.02, mMetal(0xc9ccd0, 0.22)); m.position.set(0, 0.2, -0.08); g.add(m);
+    for (let i = 0; i < 12; i++) { const pn = RB(0.022, 0.07, 0.006, 0.003, mGold()); pn.position.set(-0.3 + i * 0.055, 0.3, -0.06); g.add(pn); } g.rotation.x = -0.25; g.userData.size = [0.95, 0.6]; g.userData.maxK = 2.7; },
+  // Cameras
+  p11: (g) => { const fc = fcamU(); fc.scale.setScalar(1.7); g.add(fc); const r = ribbon(0.22, 0.9); r.position.set(0, -0.7, -0.05); g.add(r); const st = stiff(0.3, 0.16); st.position.set(0, -0.9, -0.04); g.add(st); const k = btb(0.28); k.position.set(0, -1.12, -0.03); g.add(k);
+    g.userData.size = [0.6, 1.5]; g.userData.maxK = 1.9; },
+  p12: (g) => { const fc = fcamU(); fc.scale.setScalar(1.6); fc.position.set(-0.32, 0.2, 0); g.add(fc); const m = micU(); m.scale.setScalar(2.1); m.position.set(0.36, -0.1, 0.03); g.add(m);
+    const r1 = ribbon(0.9, 0.16); r1.position.set(0.05, -0.12, -0.05); g.add(r1); const r2 = ribbon(0.2, 0.7); r2.position.set(0.05, -0.5, -0.05); g.add(r2); const k = btb(0.28); k.position.set(0.05, -0.86, -0.03); g.add(k);
+    g.userData.size = [1.2, 1.4]; g.userData.maxK = 1.9; },
+  p13: (g) => { const card = RB(1.25, 0.7, 0.01, 0.05, new THREE.MeshPhysicalMaterial({ color: 0xf4f4f1, roughness: 0.7 })); card.position.z = -0.03; g.add(card);
+    [[-0.38, 0.08, 0.17], [0.02, 0.08, 0.17], [0.4, 0.08, 0.13]].forEach(([x, y, r]) => { const d = lensDisc(r); d.position.set(x, y, 0); g.add(d); const ad = new THREE.Mesh(new THREE.RingGeometry(r * 0.98, r * 1.12, 48), new THREE.MeshPhysicalMaterial({ color: 0xe8e2c8, roughness: 0.5, transparent: true, opacity: 0.8 })); ad.position.set(x, y, -0.012); g.add(ad); });
+    const tab = RB(0.18, 0.12, 0.004, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x4c9bd6, roughness: 0.5 })); tab.position.set(0.52, -0.26, -0.02); g.add(tab); g.rotation.x = -0.3; g.userData.size = [1.3, 0.75]; g.userData.maxK = 1.9; },
+  p14: (g) => { const fr = RB(1.05, 1.05, 0.08, 0.26, mMetal(0x9ea3aa, 0.24)); g.add(fr); const top = RB(0.98, 0.98, 0.02, 0.24, new THREE.MeshPhysicalMaterial({ color: 0x1b1c1f, roughness: 0.15, clearcoat: 1, envMapIntensity: 1.6 })); top.position.z = 0.045; g.add(top);
+    [[-0.22, 0.22, 0.17], [0.22, 0.22, 0.17], [-0.22, -0.22, 0.17], [0.22, -0.22, 0.12]].forEach(([x, y, r], i) => { const rim = CY(r * 1.12, 0.05, mMetal(0xc6cacf, 0.16)); rim.position.set(x, y, 0.07); g.add(rim); const d = lensDisc(r); d.position.set(x, y, 0.1); g.add(d); if (i === 3) { const fl = CY(0.05, 0.01, new THREE.MeshPhysicalMaterial({ color: 0xfff6dc, roughness: 0.3, emissive: 0x2a2410 })); fl.position.set(0.22, -0.22, 0.1); g.add(fl); } });
+    g.rotation.set(-0.18, 0.12, 0); g.userData.size = [1.1, 1.1]; g.userData.maxK = 1.9; },
+  // Audio & sensors
+  p15: (g) => { // the earpiece as sold: the receiver can (black, with its acoustic mesh and dust gasket), its gold spring pads, a short flex tail
+    const e = new THREE.Group(); const eb = RB(1.0, 0.3, 0.1, 0.07, mBlack(0.42)); e.add(eb); const rim = RB(0.84, 0.18, 0.012, 0.06, mMetal(0x9ea3aa, 0.22)); rim.position.z = 0.054; e.add(rim);
+    const em = RB(0.76, 0.12, 0.01, 0.05, meshTex(0.76, 0.12)); em.position.z = 0.06; e.add(em); const gk = RB(0.9, 0.24, 0.006, 0.07, new THREE.MeshPhysicalMaterial({ color: 0x2a2b2e, roughness: 0.96 })); gk.position.z = -0.055; e.add(gk);
+    const pd = pads(2, 0.08, 0.06, 0.13); pd.position.set(0.32, -0.21, 0.0); e.add(pd); const tl = ribbon(0.36, 0.14); tl.position.set(0.32, -0.21, -0.012); e.add(tl);
+    g.add(e); g.rotation.x = 0.1; g.userData.size = [1.0, 0.4]; g.userData.maxK = 1.8; },
+  p16: (g) => { const s2 = spkU(); g.add(s2); g.rotation.x = -0.25; g.userData.size = [1.0, 0.5]; g.userData.maxK = 1.9; },
+  p17: (g) => { const j = jackU(); j.scale.setScalar(1.8); j.position.set(0, 0.45, 0.02); g.add(j); const r = ribbon(0.24, 1.0); r.position.set(0, -0.3, -0.04); g.add(r); const st = stiff(0.34, 0.18); st.position.set(0, 0.1, -0.03); g.add(st); const k = btb(0.28); k.position.set(0, -0.82, -0.02); g.add(k);
+    g.userData.size = [0.55, 1.6]; g.userData.maxK = 1.9; },
+  p18: (g) => { const m = micU(); m.scale.setScalar(2.2); m.position.set(-0.32, 0, 0.02); g.add(m); const r = ribbon(1.05, 0.18); r.position.set(0.12, 0, -0.04); g.add(r); const k = btb(0.26); k.rotation.z = PI / 2; k.position.set(0.66, 0, -0.02); g.add(k);
+    g.rotation.x = -0.25; g.userData.size = [1.3, 0.4]; g.userData.maxK = 1.6; },
+  p21: (g) => { const e = earU(0.8); e.position.set(0, 0.25, 0.02); g.add(e); const r = ribbon(1.2, 0.2); r.position.set(0.05, -0.02, -0.04); g.add(r);
+    const sn = RB(0.2, 0.11, 0.06, 0.02, mBlack(0.18)); sn.position.set(-0.36, -0.04, 0.0); g.add(sn); [-0.42, -0.31].forEach((x) => { const w2 = CY(0.025, 0.01, new THREE.MeshPhysicalMaterial({ color: 0x2a0e12, roughness: 0.05, clearcoat: 1 }), 16); w2.position.set(x, -0.04, 0.035); g.add(w2); });
+    const lm = RB(0.12, 0.1, 0.05, 0.02, mBlack(0.3)); lm.position.set(-0.06, -0.04, 0.0); g.add(lm); const r2 = ribbon(0.18, 0.5); r2.position.set(0.5, -0.3, -0.04); g.add(r2); const k = btb(0.24); k.position.set(0.5, -0.58, -0.02); g.add(k);
+    g.rotation.x = -0.2; g.userData.size = [1.3, 1.0]; g.userData.maxK = 1.8; },
+  // Flex & small parts
+  p19: (g) => { const sim = new THREE.Group(); const sb = RB(1.25, 0.2, 0.035, 0.08, mMetal(0xc2c6cb, 0.24)); sim.add(sb); const cut = RB(0.58, 0.14, 0.014, 0.025, mBlack(0.85)); cut.position.set(-0.08, 0, 0.014); sim.add(cut);
+    const ph = CY(0.018, 0.04, mBlack(0.9), 16); ph.position.set(0.52, 0, 0.012); sim.add(ph);
+    const gs = RB(0.05, 0.19, 0.04, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x1b1c1f, roughness: 0.8 })); gs.position.set(0.6, 0, 0); sim.add(gs); g.add(sim);
+    const pin = new THREE.Group(); const sh = CY(0.012, 0.6, mMetal(0xd5d8dc, 0.14), 16); sh.rotation.x = 0; sh.rotation.z = PI / 2; sh.position.x = 0.1; pin.add(sh); const loop = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.016, 12, 40), mMetal(0xd5d8dc, 0.14)); loop.position.x = -0.26; pin.add(loop); pin.position.set(-0.1, -0.36, 0.02); pin.rotation.z = 0.12; g.add(pin);
+    g.rotation.x = -0.35; g.userData.size = [1.3, 0.62]; g.userData.maxK = 1.6; },
+  p20: (g) => { const body = RB(0.8, 0.6, 0.09, 0.03, mBlack(0.4)); g.add(body); const cv2 = RB(0.76, 0.5, 0.012, 0.02, mMetal(0xb9bdc2, 0.34)); cv2.position.set(0, 0.03, 0.05); g.add(cv2);
+    for (let i = 0; i < 6; i++) { const sp2 = RB(0.05, 0.14, 0.012, 0.006, mGold()); sp2.position.set(-0.25 + (i % 3) * 0.25, i < 3 ? -0.24 : -0.18, 0.058); g.add(sp2); } const sd = RB(0.66, 0.18, 0.02, 0.02, mBlack(0.75)); sd.position.set(0, -0.36, 0.04); g.add(sd);
+    const r = ribbon(0.22, 0.8); r.position.set(0.25, 0.65, -0.05); g.add(r); const k = btb(0.26); k.position.set(0.25, 1.06, -0.03); g.add(k); g.rotation.x = -0.15; g.userData.size = [0.85, 1.6]; g.userData.maxK = 1.9; },
+  p22: (g) => { const ring = CY(0.32, 0.06, mMetal(0xb6babf, 0.18), 64); g.add(ring); const fpT = cv(512, 512, (x, w, h) => { x.fillStyle = '#16171a'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(150,158,170,.62)'; x.lineWidth = 3.4; for (let r2 = 20; r2 < w * 0.7; r2 += 13) { x.beginPath(); x.ellipse(w / 2, h * 0.56, r2, r2 * 1.25, 0, 0, PI * 2); x.stroke(); } });
+    const top = CY(0.28, 0.02, new THREE.MeshPhysicalMaterial({ map: fpT, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.4 }), 64); top.position.z = 0.032; g.add(top);
+    const r = ribbon(0.24, 0.9); r.position.set(0, -0.72, -0.04); g.add(r); const st = stiff(0.34, 0.16); st.position.set(0, -0.35, -0.03); g.add(st); const k = btb(0.28); k.position.set(0, -1.16, -0.02); g.add(k);
+    g.userData.size = [0.7, 1.6]; g.userData.maxK = 1.9; },
+  p23: (g) => { const f = flexStrip(1.3, [-0.35, 0.0]); f.rotation.z = PI / 2; g.add(f); g.userData.size = [0.4, 1.6]; g.userData.maxK = 1.9; },
+  p24: (g) => { const f = flexStrip(1.6, [-0.55, -0.2, 0.45]); f.rotation.z = PI / 2; g.add(f); const br = ribbon(0.12, 0.5); br.position.set(0.2, 0.15, -0.004); br.rotation.z = PI / 2; g.add(br); g.userData.size = [0.5, 1.9]; g.userData.maxK = 1.6; },
+  p25: (g) => { const a = ribbon(0.32, 1.2); a.position.set(-0.15, 0.55, 0); g.add(a); const b = ribbon(0.32, 1.2); b.position.set(0.15, -0.55, 0); g.add(b); const c = ribbon(0.62, 0.3); c.position.set(0, 0, 0); g.add(c);
+    const k1 = btb(0.34); k1.position.set(-0.15, 1.18, 0.012); g.add(k1); const k2 = btb(0.34); k2.position.set(0.15, -1.18, 0.012); g.add(k2); [[-0.15, 0.95], [0.15, -0.95]].forEach(([x, y]) => { const s2 = stiff(0.36, 0.22); s2.position.set(x, y, -0.012); g.add(s2); });
+    g.rotation.z = 0.08; g.userData.size = [0.75, 2.6]; },
+};
+// the family pictures: that family's own sub-parts placed together (owner R25 #3)
+SUBB.audKit = (g) => { const t = [[spkU(), 0, 0.82], [earU(0.8), 0.12, 0.25], [(() => { const q = new THREE.Group(); SUBB.p18(q); q.rotation.set(0, 0, 0); return q; })(), -0.12, -0.25], [(() => { const q = new THREE.Group(); SUBB.p17(q); q.scale.setScalar(0.55); return q; })(), 0.48, -0.78], [(() => { const q = new THREE.Group(); SUBB.p21(q); q.rotation.set(0, 0, 0); q.scale.setScalar(0.75); return q; })(), -0.32, -1.0]];
+  g.add(floatKit(t.map(([o, x, y]) => [o, x * 0.8, y]))); g.userData.size = [1.3, 2.5]; };
+SUBB.smlKit = (g) => { const mk = (id, sc) => { const q = new THREE.Group(); SUBB[id](q); q.rotation.set(0, 0, 0); q.scale.setScalar(sc); return q; };
+  g.add(floatKit([[mk('p19', 0.75), 0, 1.05], [mk('p22', 0.5), -0.42, 0.35], [mk('p20', 0.5), 0.36, 0.3], [mk('p23', 0.6), -0.05, -0.55], [mk('p25', 0.42), 0.48, -0.62], [mk('p24', 0.5), -0.5, -0.7]])); g.userData.size = [1.3, 2.5]; };
+SUBB.powKit = (g) => { const mk = (id, sc) => { const q = new THREE.Group(); SUBB[id](q); q.rotation.set(0, 0, 0); q.scale.setScalar(sc); return q; };
+  const bat = S.L[4].clone(true); bat.position.set(0, 0, 0); const bq = new THREE.Group(); bq.add(bat); bq.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(bq), c = bb.getCenter(new THREE.Vector3()); bat.position.sub(c); bq.scale.setScalar(0.62);
+  g.add(floatKit([[bq, -0.12, 0.55], [mk('p08', 0.5), 0.3, -0.55], [mk('p09', 0.55), -0.42, -0.95]])); g.userData.size = [1.3, 2.5]; };
+// post-processing that turns a family's part into one of its sub-parts
+function subPost(g) {
+  if (SUB === 'p05') { // back cover WITH its camera lens: the cover and, fitted kit beside it, the lens glass in its frame
+    const q = new THREE.Group(); SUBB.p14(q); q.scale.setScalar(0.62); const bb0 = new THREE.Box3().setFromObject(g), c0 = bb0.getCenter(new THREE.Vector3()); q.position.set(bb0.max.x + 0.12, c0.y - 0.55, bb0.max.z + 0.25); q.rotation.set(-0.05, -0.4, 0.06); g.add(q); }
+  if (SUB === 'p06') { // back cover with the chassis: the middle frame fitted inside the cover, turned so the rails and keys show
+    const f = S.L[1].clone(true); f.position.set(0, 0, 0); f.rotation.y = PI; const inner = new THREE.Group(); inner.add(f); const bb0 = new THREE.Box3().setFromObject(g), c0 = bb0.getCenter(new THREE.Vector3()); inner.updateMatrixWorld(true); const bf = new THREE.Box3().setFromObject(inner), cf = bf.getCenter(new THREE.Vector3()); inner.position.set(c0.x - cf.x, c0.y - cf.y, bb0.min.z - bf.max.z + 0.04); g.add(inner); g.rotation.y += 0.42; g.userData.size = [PW * 1.05, PH]; }
+}
 function product() {
+  if (SUB && SUBB[SUB] && !/^p0[134567]$|^p10$|^p2[679]$|^p30$|^p0[12]$/.test(SUB)) { const g = new THREE.Group(); SUBB[SUB](g); g.traverse((m) => { if (m.isMesh && !(Array.isArray(m.material) ? m.material : [m.material]).some((mt) => mt.transparent)) { m.castShadow = true; m.receiveShadow = true; } }); return g; }
+  const g = productBase(); if (SUB) subPost(g); return g;
+}
+
+function productBase() {
   const g = new THREE.Group(), take = (o) => { const c = o.clone(true); c.position.set(0, 0, 0); return c; };
   if (ITEM === 'scr' || ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film') {
     // the screen assembly: cover glass + OLED with its punch hole; per box: the iPhone island, a metal frame behind, red tabs
@@ -443,9 +558,10 @@ function product() {
     const rcn = connector(0.24); rcn.position.set(bcx, spineBot, -0.1); rear.add(rcn);
     rear.position.set(-bcx - 0.12, -bcy + 0.18, 0); g.add(rear); /* R22 #44: each brand's own module (its island and lens layout), centred */
     // + the front camera module on its own flex, so the set reads as "cameras"; the set is capped below the standard height
+    if (Q.get('nofront')) { g.userData.size = [bw + 0.1, bh + 0.7]; g.userData.maxK = 2.4; } else {
     const fc = new THREE.Group(), body = RB(0.3, 0.3, 0.12, 0.04, mBlack(0.35)); fc.add(body); const ln = CY(0.09, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x05060a, roughness: 0.05, clearcoat: 1, envMapIntensity: 2 })); ln.position.z = 0.065; fc.add(ln); const rg2 = CY(0.11, 0.012, mMetal(0x8c9096, 0.25)); rg2.position.z = 0.058; fc.add(rg2);
     const fr = RB(0.14, 0.42, 0.006, 0.01, mFlex()); fr.position.set(0, -0.36, -0.02); fc.add(fr); const cn = connector(0.2); cn.position.set(0, -0.6, 0); fc.add(cn); fc.position.set(x1 - bcx - 0.12 + 0.28, -0.42, 0.02); g.add(fc);
-    g.userData.size = [bw + 0.42, bh + 0.75]; g.userData.maxK = 2.1; }
+    g.userData.size = [bw + 0.42, bh + 0.75]; g.userData.maxK = 2.1; } }
   else if (ITEM === 'flx') { // the charging-port flex as it is sold: the port board and its one ribbon (no coax, no second ribbon)
     const f = take(S.L[2]); const drop = []; f.traverse((m) => { if (!m.isMesh) return; if (m.geometry.type === 'TubeGeometry') drop.push(m); else if (m.position.x < -0.45 && m.position.y > -1.15) drop.push(m); else if (m.geometry.type === 'CylinderGeometry' && m.position.x < -0.6) drop.push(m); }); drop.forEach((m) => m.parent.remove(m));
     f.position.set(-0.1, 0.4, 0); g.add(f); g.userData.size = [1.4, 2.0]; }
@@ -525,7 +641,7 @@ async function carton(prodW, prodH, BX = BOX) {
       x.textAlign = 'right'; x.fillText('SERVICE PART', w - mx, ty + lr + 3 * u); x.textAlign = 'left';
       x.fillStyle = 'rgba(38,40,43,.14)'; x.fillRect(mx, ty + lr * 2 + 34 * u, w - mx * 2, 1.5 * u); if ('letterSpacing' in x) x.letterSpacing = '0px';
       // the part name, light and large, with a short yellow rule and a quiet line under it
-      const T0 = ({ bat: 'Battery', bcv: 'Back Cover', flx: 'Charging Flex', cam: 'Camera', sml: 'Small Parts', aud: 'Audio Parts', frm: 'Frame', board: 'Board', scr: 'Display', glass: 'Screen Protector', tools: 'Repair Tools', pen: 'Stylus Pen', screws: 'Screw Set' })[ITEM] || 'Mobile Part';
+      const T0 = TITLE || ({ bat: 'Battery', bcv: 'Back Cover', flx: 'Charging Flex', cam: 'Camera', sml: 'Small Parts', aud: 'Audio Parts', frm: 'Frame', board: 'Board', scr: 'Display', glass: 'Screen Protector', tools: 'Repair Tools', pen: 'Stylus Pen', screws: 'Screw Set' })[ITEM] || 'Mobile Part';
       let fz = 104 * u; x.fillStyle = G; x.font = `500 ${fz}px ${SG}`; const tw0 = x.measureText(T0).width; if (tw0 > w * 0.6) { fz *= (w * 0.6) / tw0; x.font = `500 ${fz}px ${SG}`; }
       if ('letterSpacing' in x) x.letterSpacing = `${Math.round(-2 * u)}px`; x.fillText(T0, mx - 4 * u, h * 0.42); if ('letterSpacing' in x) x.letterSpacing = '0px';
       x.fillStyle = '#F7C032'; x.fillRect(mx, h * 0.42 + 30 * u, 64 * u, 7 * u);

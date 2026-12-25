@@ -31,7 +31,7 @@ type D = {
   products: Raw[]; deals: { product_id: string; discount: number; starts: number; ends: number }[];
   contact: { wa: string; email: string; phone: string };
 };
-type Shots = { forCat: (c: string, b: string, m: string) => string; url: (id: string, w: number) => string };
+type Shots = { forCat: (c: string, b: string, m: string) => string; forPart?: (p: string, c: string, b: string, m: string) => string; url: (id: string, w: number) => string };
 const W = () => window as unknown as { SE_DATA?: D; SE_SHOTS?: Shots };
 export const shots = (): Shots | undefined => (typeof window !== 'undefined' ? W().SE_SHOTS : undefined);
 
@@ -100,7 +100,7 @@ export function products(): Product[] {
   const S = shots();
   const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M) && !(p.category === 'SCR' && p.manufacturer === 'gx' && M.get(p.model_id)?.brand_id !== 'apple') && !(p.category !== 'SCR' && p.grade === 'IN')).map((p) => { // R9: Daftra's cancelled items never show
     const m = M.get(p.model_id), b = m ? B.get(m.brand_id) : undefined, brand = b ? b.id : 'other', dl = DL.get(p.id);
-    const pose = S ? S.forCat(p.category, brand, p.manufacturer) : p.shot;
+    const pose = S ? (S.forPart ? S.forPart(p.part, p.category, brand, p.manufacturer) : S.forCat(p.category, brand, p.manufacturer)) : p.shot;
     // R17 (owner CC p.48: "remove the sample, real info, finalize the website for real use"): offers come only from the deals the
     // team sets (data / Control Room). The generated "1 in 9 parts" sample discounts are gone.
     const deal = dl ? dl.discount : 0;
