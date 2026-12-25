@@ -1208,3 +1208,30 @@ html.sh-on { touch-action: none; overscroll-behavior: none; }
 /* R25 #5: blur the page behind the screenshot notice (the notice itself stays sharp, above it) */
 .shot-veil{position:fixed;inset:0;z-index:9590;-webkit-backdrop-filter:blur(22px) saturate(.6);backdrop-filter:blur(22px) saturate(.6);background:rgba(26,27,29,.28);animation:shotVeil .25s ease both}
 @keyframes shotVeil{from{opacity:0}to{opacity:1}}
+
+/* R25 #6 (owner: "the Home / Shop trail: no icons, no buttons, keep it minimal and creative"). A type-only trail in
+   small mono caps: the way back is a quiet grey word; a hairline joins it to where you are; the page you are on is
+   full colour with a thin yellow line drawn under it, ending in a small glowing LED (the site's own circuit motif). */
+html body nav.sp-crumb.sp-crumb, html body nav.sp-crumb.sp-crumb.dark { display: inline-flex !important; align-items: center !important; gap: 12px !important; width: max-content !important; max-width: 100% !important; padding: 0 !important; margin-bottom: 18px; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; font: 600 11px/1 'JetBrains Mono', monospace !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: #8A8D92 !important; }
+html body nav.sp-crumb.sp-crumb a { position: relative; display: inline-flex !important; gap: 0 !important; padding: 4px 0 !important; margin: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: #8A8D92 !important; text-decoration: none !important; transition: color .25s ease !important; }
+html body nav.sp-crumb.sp-crumb a::before { display: none !important; content: none !important; }
+html body nav.sp-crumb.sp-crumb a::after { content: '' !important; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+html body nav.sp-crumb.sp-crumb a:hover, html body nav.sp-crumb.sp-crumb a:focus-visible { color: #26282B !important; background: none !important; outline: none; }
+html body nav.sp-crumb.sp-crumb a:hover::after, html body nav.sp-crumb.sp-crumb a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+html body nav.sp-crumb.sp-crumb > i { display: inline-block !important; width: 22px !important; height: 1px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; transform: none !important; background: linear-gradient(90deg, rgba(138,141,146,.15), rgba(138,141,146,.7)) !important; }
+html[dir='rtl'] body nav.sp-crumb.sp-crumb > i { transform: scaleX(-1) !important; }
+html body nav.sp-crumb.sp-crumb > i::before, html body nav.sp-crumb.sp-crumb > i::after { content: none !important; display: none !important; }
+html body nav.sp-crumb.sp-crumb > span:last-child, html body nav.sp-crumb.sp-crumb > [aria-current] { position: relative; display: inline-flex !important; padding: 4px 14px 4px 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: #26282B !important; font-weight: 700 !important; }
+html body nav.sp-crumb.sp-crumb > span:last-child::before { display: none !important; }
+html body nav.sp-crumb.sp-crumb > [aria-current]::after, html body nav.sp-crumb.sp-crumb > span:last-child::after { content: '' !important; position: absolute; left: 0; right: 14px; bottom: -1px; height: 2px; border-radius: 2px; background: #F7C032; transform-origin: left; animation: crbLine .7s .15s cubic-bezier(.2,.8,.2,1) both; }
+html body nav.sp-crumb.sp-crumb > [aria-current] { background-image: radial-gradient(circle, #F7C032 0 2.5px, rgba(247,192,50,.45) 3px, rgba(247,192,50,0) 6px) !important; background-repeat: no-repeat !important; background-size: 12px 12px !important; background-position: right 0 bottom -6px !important; animation: crbLed 2.8s 1s ease-in-out infinite; }
+@keyframes crbLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes crbLed { 0%, 100% { filter: drop-shadow(0 0 0 rgba(247,192,50,0)); } 50% { filter: drop-shadow(0 0 4px rgba(247,192,50,.85)); } }
+/* on graphite (the Shop header, dark pages and heroes) */
+html body :is(.shop-hd, .sp-cine, .dark, [data-theme='dark']) nav.sp-crumb.sp-crumb, html body nav.sp-crumb.sp-crumb.dark, html[data-theme='dark'] body nav.sp-crumb.sp-crumb { color: rgba(255,255,255,.55) !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb a, html body nav.sp-crumb.sp-crumb.dark a, html[data-theme='dark'] body nav.sp-crumb.sp-crumb a { color: rgba(255,255,255,.55) !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb a:hover, html body nav.sp-crumb.sp-crumb.dark a:hover, html[data-theme='dark'] body nav.sp-crumb.sp-crumb a:hover { color: #fff !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb.dark > [aria-current], html[data-theme='dark'] body nav.sp-crumb.sp-crumb > [aria-current], html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > span:last-child { color: #fff !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > i, html body nav.sp-crumb.sp-crumb.dark > i { background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.5)) !important; }
+@media (prefers-reduced-motion: reduce) { html body nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb > [aria-current]::after { animation: none !important; } }
+html body nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb > span:last-child, html body nav.sp-crumb.sp-crumb a { -webkit-text-fill-color: currentColor !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; opacity: 1 !important; }
