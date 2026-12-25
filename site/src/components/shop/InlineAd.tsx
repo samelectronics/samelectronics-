@@ -6,6 +6,7 @@
 // The team edits them in the Control Room (Ads & pop-ups → 'shop-ads'); these are the samples. With the Booster choice
 // on, the strip leads with the ad that matches the part you looked at last. Styles: src/styles/shop.css (.iad2-*).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import adCutMap from '@/content/adCut.json';
 import { T } from '@/components/site/ui';
 import { siteRaw } from '@/lib/catalog';
 import { allowed } from '@/lib/prefs';
@@ -50,9 +51,12 @@ export const ADS_DEFAULT: Ad[] = [
   { id: 'l2', fx: 'place', k: 'MADRID · PLAZA MAYOR', t: 'Next stop: Madrid.', d: 'Our first branch outside Dubai is coming to the heart of Madrid.', chips: ['COMING SOON', 'SPAIN'], cta: 'Our story', href: '/story', img: '/assets/pose/solo-cam-960.webp', tone: 'y' },
   { id: 'a5', fx: 'years', k: 'OUR EXPERIENCE', t: 'Since 2003. Same family, same street.', d: 'Twenty years of parts, repairs and honest prices in Deira.', chips: ['QUALITY', 'WARRANTY', 'PRICE'], cta: 'Our story', href: '/story', img: '/assets/se-logo-320.webp', tone: 'w' },
 ];
+// R25 #9: ads show the product tightly cut (no transparent margin), so it fills its stage instead of floating small
+const CUT = adCutMap as Record<string, string>;
+const cut = (src?: string) => (src && CUT[src]) || src || '';
 export const shopAds = (): Ad[] => { const s = siteRaw<Ad[] | null>('shop-ads', null); return s && s.length ? s : ADS_DEFAULT; };
 
-const FRAMES = Array.from({ length: 24 }, (_, i) => '/assets/pose/film-' + String(i * 2).padStart(2, '0') + '-480.webp');
+const FRAMES = Array.from({ length: 24 }, (_, i) => '/assets/adcut/film-' + String(i * 2).padStart(2, '0') + '.webp'); // R25 #9: tight-cut frames
 
 /** the teardown film: the phone opens up frame by frame, holds, closes again (only plays while on screen) */
 function Film({ live }: { live: boolean }) {
@@ -91,30 +95,30 @@ function Years() {
 const adBrand = (a: Ad) => a.brand || (a.id === 'b1' ? 'samsung' : a.id === 'b2' ? 'apple' : 'xiaomi');
 const ACC: Record<string, [string, string]> = { deal: ['#F7C032', 'DEALS'], part: ['#F7C032', 'NEW IN'], place: ['#F7C032', 'DEIRA'], film: ['#F7C032', 'PARTS'], grades: ['#F7C032', 'GRADES'], fix: ['#F7C032', 'REPAIR'], ship: ['#F7C032', 'WORLDWIDE'], years: ['#F7C032', 'SINCE 2003'], brand: ['#F7C032', 'BRANDS'], card: ['#F7C032', 'SAM CHARGE'], chips: ['#F7C032', 'MEDALS'], stack: ['#F7C032', 'PICK UP'] };
 function Vis3({ a, live }: { a: Ad; live: boolean }) {
-  if (a.fx === 'grades') return <span className="ia3-grades"><span className="ia3-g4">{([['apple-sp', 'OR', 'Original'], ['apple-gx', 'OL', 'OLED Soft'], ['apple-zy', 'IN', 'Incell'], ['apple-temp', 'AQ', 'AAA']] as const).map(([g, k, n], i) => <span key={g} style={{ ['--i' as string]: i } as React.CSSProperties}><img loading="lazy" decoding="async" src={'/assets/pose/' + g + '-480.webp'} alt="" /><GradeTag g={k} name={n} size="sm" /></span>)}</span><span className="ia3-gall">{([['CO', 'Compatible'], ['ST', 'Standard'], ['AA', 'AA'], ['OB', 'OLED Big'], ['OS', 'OLED Small'], ['OT', 'Other']] as const).map(([k, n], i) => <span key={k} style={{ ['--i' as string]: i + 4 } as React.CSSProperties}><GradeTag g={k} name={n} size="sm" /></span>)}</span></span>;
+  if (a.fx === 'grades') return <span className="ia3-grades"><span className="ia3-g4">{([['apple-sp', 'OR', 'Original'], ['apple-gx', 'OL', 'OLED Soft'], ['apple-zy', 'IN', 'Incell'], ['apple-temp', 'AQ', 'AAA']] as const).map(([g, k, n], i) => <span key={g} style={{ ['--i' as string]: i } as React.CSSProperties}><img loading="lazy" decoding="async" src={cut('/assets/pose/' + g + '-480.webp')} alt="" /><GradeTag g={k} name={n} size="sm" /></span>)}</span><span className="ia3-gall">{([['CO', 'Compatible'], ['ST', 'Standard'], ['AA', 'AA'], ['OB', 'OLED Big'], ['OS', 'OLED Small'], ['OT', 'Other']] as const).map(([k, n], i) => <span key={k} style={{ ['--i' as string]: i + 4 } as React.CSSProperties}><GradeTag g={k} name={n} size="sm" /></span>)}</span></span>;
   if (a.fx === 'card') return <span className="ia3-card"><span className="cd"><b>SAM CHARGE</b><i className="chip" /><span className="med"><img loading="lazy" decoding="async" src="/assets/se-logo-metal-128.webp" alt="" /></span><small>CONNECTED → LIGHTNING</small></span></span>;
   if (a.fx === 'chips') return <span className="ia3-chipset">{(['bronze', 'silver', 'gold'] as const).map((t, k) => <span key={t} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={t} size={86} group={(['explore', 'shop', 'train'] as const)[k]} /></span>)}</span>;
-  if (a.fx === 'stack') return <span className="ia3-stack">{['solo-scr', 'solo-bat', 'solo-cam'].map((n, k) => <img loading="lazy" decoding="async" key={n} src={'/assets/pose/' + n + '-480.webp'} alt="" style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span>;
+  if (a.fx === 'stack') return <span className="ia3-stack">{['solo-scr', 'solo-bat', 'solo-cam'].map((n, k) => <img loading="lazy" decoding="async" key={n} src={cut('/assets/pose/' + n + '-480.webp')} alt="" style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span>;
   // owner (18 Nov night): no drawn route lines; the pallet, with the delivery steps as clean pills (no region tags, CC32)
   if (a.fx === 'ship') return (
     <span className="ia3-ship2">
-      <img loading="lazy" decoding="async" className="pal" src="/assets/pallet/full-600.webp" alt="" />
+      <img loading="lazy" decoding="async" className="pal" src={cut('/assets/pallet/full-600.webp')} alt="" />
       <span className="regs">{['Packed', 'Dispatched', 'In transit', 'Delivered'].map((r, k) => <i key={r} style={{ ['--k' as string]: k } as React.CSSProperties}>{T(r)}</i>)}</span>
     </span>
   );
   // the repair: the cracked phone, a light passes over it, and it comes out fixed
   if (a.fx === 'fix') return (
-    <span className="ia3-fix2"><img loading="lazy" decoding="async" className="was" src="/assets/pose/rep-crack-480.webp" alt="" /><img loading="lazy" decoding="async" className="now" src="/assets/pose/rep-fixed-480.webp" alt="" /></span>
+    <span className="ia3-fix2"><img loading="lazy" decoding="async" className="was" src={cut('/assets/pose/rep-crack-480.webp')} alt="" /><img loading="lazy" decoding="async" className="now" src={cut('/assets/pose/rep-fixed-480.webp')} alt="" /></span>
   );
   // brand ads: the part big, the brand's logo large and faint behind it
   // owner (R10): "a better teardown ad": the phone opens layer by layer and every layer is named as it comes out
   if (a.fx === 'film') return (
     <span className="ia3-film"><span className="tfm"><Film live={live} /></span><span className="tly">{['SCREEN', 'FRAME', 'BATTERY', 'CAMERA', 'CHARGING PORT'].map((n, k) => <i key={n} style={{ ['--k' as string]: k } as React.CSSProperties}><u>{String(k + 1).padStart(2, '0')}</u>{T(n)}</i>)}</span></span>
   );
-  if (a.fx === 'deal') { const pc = (a.t.match(/[−-]?\d+%/) || ['−25%'])[0].replace('-', '−'); return <span className="ia3-part ia3-deal"><img loading="lazy" decoding="async" src={a.img} alt="" /><b className="off" data-no-i18n="">{pc.startsWith('−') ? pc : '−' + pc}</b></span>; }
-  if (a.fx === 'part' || a.fx === 'place') return <span className="ia3-part"><img loading="lazy" decoding="async" src={a.img} alt="" /></span>;
+  if (a.fx === 'deal') { const pc = (a.t.match(/[−-]?\d+%/) || ['−25%'])[0].replace('-', '−'); return <span className="ia3-part ia3-deal"><img loading="lazy" decoding="async" src={cut(a.img)} alt="" /><b className="off" data-no-i18n="">{pc.startsWith('−') ? pc : '−' + pc}</b></span>; }
+  if (a.fx === 'part' || a.fx === 'place') return <span className="ia3-part"><img loading="lazy" decoding="async" src={cut(a.img)} alt="" /></span>;
   if (a.fx === 'brand') { const b = adBrand(a); return (
-    <span className="ia3-brand2"><img loading="lazy" decoding="async" src={a.img} alt="" /></span>
+    <span className="ia3-brand2"><img loading="lazy" decoding="async" src={cut(a.img)} alt="" /></span>
   ); }
   return <Visual a={a} live={live} />;
 }
