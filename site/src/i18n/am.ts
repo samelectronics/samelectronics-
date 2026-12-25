@@ -4457,5 +4457,8 @@ const DICT: Record<string, string> = {
   "Other Products": "ሌሎች ምርቶች",
   "Grade, colour, warranty": "ደረጃ፣ ቀለም፣ ዋስትና",
   "Approved trade accounts see their trade price on every part.": "የተፈቀደላቸው የንግድ መለያዎች በእያንዳንዱ ክፍል ላይ የጅምላ ዋጋቸውን ያያሉ።",
+  "Checking the rate…": "ተመኑን በማረጋገጥ ላይ…",
+  "Rate of": "የ ተመን",
+  "Reference rate": "የማጣቀሻ ተመን",
 };
 export default DICT;

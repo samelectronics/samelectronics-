@@ -4457,5 +4457,8 @@ const DICT: Record<string, string> = {
   "Other Products": "其他产品",
   "Grade, colour, warranty": "等级、颜色、保修",
   "Approved trade accounts see their trade price on every part.": "经批准的批发账户可在每个配件上看到批发价。",
+  "Checking the rate…": "正在核对汇率…",
+  "Rate of": "汇率",
+  "Reference rate": "参考汇率",
 };
 export default DICT;

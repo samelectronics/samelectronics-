@@ -4455,5 +4455,8 @@ const DICT: Record<string, string> = {
   "Other Products": "Oomishaalee biroo",
   "Grade, colour, warranty": "Sadarkaa, halluu, wabii",
   "Approved trade accounts see their trade price on every part.": "Herregni daldalaa mirkanaa'an qaama hunda irratti gatii jumlaa ni argu.",
+  "Checking the rate…": "Gatii jijjiirraa mirkaneessaa jira…",
+  "Rate of": "Gatii",
+  "Reference rate": "Gatii wabii",
 };
 export default DICT;

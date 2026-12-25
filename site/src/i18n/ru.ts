@@ -4772,5 +4772,8 @@ const DICT: Record<string, string> = {
   "Other Products": "Другие товары",
   "Grade, colour, warranty": "Класс, цвет, гарантия",
   "Approved trade accounts see their trade price on every part.": "Одобренные оптовые аккаунты видят оптовую цену на каждую деталь.",
+  "Checking the rate…": "Проверяем курс…",
+  "Rate of": "Курс за",
+  "Reference rate": "Справочный курс",
 };
 export default DICT;

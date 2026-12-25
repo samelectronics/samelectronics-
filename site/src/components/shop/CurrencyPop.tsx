@@ -8,7 +8,7 @@
 // It closes by itself after the tick, or on a click / Escape.
 import React, { useEffect, useRef, useState } from 'react';
 import SESamsoom from '@/components/dc/SESamsoom';
-import { prefs, RATES, type Currency } from '@/lib/prefs';
+import { prefs, RATES, ratesInfo, type Currency } from '@/lib/prefs';
 import { play, playRise } from '@/lib/sound';
 
 type Phase = 'off' | 'load' | 'done' | 'out';
@@ -17,7 +17,6 @@ const SIGN: Record<Currency, string> = { AED: 'AED', EUR: '€', USD: '$' };
 // R22 #11: each currency is shown with its flag and full name
 const FLAG: Record<Currency, string> = { AED: '/flags/ae.svg', EUR: '/flags/eu.svg', USD: '/flags/us.svg' };
 const FULL: Record<Currency, string> = { AED: 'UAE dirham', EUR: 'Euro', USD: 'US dollar' };
-const ease = (x: number) => 1 - Math.pow(1 - x, 3);
 const fmtIn = (c: Currency, aedAmt: number) => { const v = c === 'AED' ? aedAmt : aedAmt * RATES[c]; return (c === 'AED' ? 'AED ' : SIGN[c]) + v.toFixed(c === 'AED' ? 0 : 2); };
 // reading frames: eyes run along the lines of the sheet, left to right, then drop a line
 const READ = [
@@ -84,6 +83,7 @@ export default function CurrencyPop() {
   const done = phase === 'done' || phase === 'out';
   const pct = Math.min(100, Math.round((t / 3200) * 100));
   const rateTxt = from === cur ? '' : cur === 'AED' ? '1 ' + from + ' = ' + (1 / RATES[from]).toFixed(4) + ' AED' : '1 AED = ' + RATES[cur].toFixed(4) + ' ' + cur;
+  const monthTxt = ratesInfo.date ? new Date(ratesInfo.date + 'T12:00:00Z').toLocaleDateString((typeof document !== 'undefined' && document.documentElement.lang) || 'en-GB', { month: 'long', year: 'numeric' }) : '';
   const onClose = () => (window as unknown as { __seCurClose?: () => void }).__seCurClose?.();
   return (
     <div className={'lp lp3-veil cur-veil' + (phase === 'out' ? ' lp-out' : '')} role="dialog" aria-modal="true" aria-live="polite" onClick={onClose}>
@@ -93,15 +93,16 @@ export default function CurrencyPop() {
         </span>
         <i className="sn2-sb cur-sign" aria-hidden="true"><b dir="ltr">{SIGN[cur]}</b></i>
         <small className="lp3-eb"><span>Currency</span> · <span dir="ltr">{cur}</span></small>
-        <b className="sn2-h">{done ? NAME[cur] : t < 900 ? 'Getting the rate sheet…' : "Checking today's rate…"}</b>
+        <b className="sn2-h">{done ? NAME[cur] : t < 900 ? 'Getting the rate sheet…' : 'Checking the rate…'}</b>
         {/* R23 #9 (owner: "layout and size awful, what you show is unprofessional"): one clear conversion ticket, the
             currency you had on top and the new one under it with their full names; the new amount counts up with the bar */}
         <span className={'cur-tk' + (done ? ' done' : '')} dir="ltr">
           <span className="cur-row"><img src={FLAG[from]} alt="" aria-hidden="true" /><span className="cur-nm"><b>{from}</b><small>{FULL[from]}</small></span><em>{fmtIn(from, 100)}</em></span>
           <i className="cur-sw" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v13M6 13l6 6 6-6" /></svg></i>
-          <span className="cur-row on"><img src={FLAG[cur]} alt="" aria-hidden="true" /><span className="cur-nm"><b>{cur}</b><small>{FULL[cur]}</small></span><em>{fmtIn(cur, (100 / (from === 'AED' ? 1 : RATES[from])) * (done ? 1 : ease(pct / 100)))}</em></span>
+          <span className="cur-row on"><img src={FLAG[cur]} alt="" aria-hidden="true" /><span className="cur-nm"><b>{cur}</b><small>{FULL[cur]}</small></span><em className={done ? 'in' : ''}>{fmtIn(cur, 100 / (from === 'AED' ? 1 : RATES[from]))}</em></span>
         </span>
-        {rateTxt ? <p className="cur-rate" dir="ltr"><span>Today&apos;s rate</span> · {rateTxt}</p> : null}
+        {/* R25 #10: the real reference rate and the month it is from (refreshed monthly), never a number that runs */}
+        {rateTxt ? <p className="cur-rate" dir="ltr">{monthTxt ? <><span>Rate of</span> <span data-no-i18n="">{monthTxt}</span></> : <span>Reference rate</span>} · {rateTxt}</p> : null}
         {!done ? <span className="lp3-meta"><span className="lp3-bar"><i style={{ transform: `scaleX(${pct / 100})` }} /></span><em dir="ltr">{pct}%</em></span> : null}
       </div>
     </div>

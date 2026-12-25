@@ -4773,5 +4773,8 @@ const DICT: Record<string, string> = {
   "Other Products": "محصولات دیگر",
   "Grade, colour, warranty": "کیفیت، رنگ، گارانتی",
   "Approved trade accounts see their trade price on every part.": "حساب‌های تجاری تأییدشده قیمت عمده را روی هر قطعه می‌بینند.",
+  "Checking the rate…": "در حال بررسی نرخ…",
+  "Rate of": "نرخ",
+  "Reference rate": "نرخ مرجع",
 };
 export default DICT;

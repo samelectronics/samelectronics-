@@ -42,9 +42,9 @@ export function refreshRates() {
     if (!r || !r.USD || !r.EUR) return; RATES.USD = r.USD; RATES.EUR = r.EUR; ratesInfo.date = r.date || ''; ratesInfo.live = true;
     window.dispatchEvent(new CustomEvent('se:prefs', { detail: prefs() }));
   };
-  try { const c = JSON.parse(localStorage.getItem(K) || 'null'); if (c && now - c.at < 12 * 36e5) { apply(c.r); return; } } catch { /* */ }
-  fetch('https://api.frankfurter.dev/v1/latest?base=AED&symbols=USD,EUR').then((r) => (r.ok ? r.json() : null)).then((j) => {
-    if (!j || !j.rates) return; const r = { USD: j.rates.USD, EUR: j.rates.EUR, date: j.date };
+  try { const c = JSON.parse(localStorage.getItem(K) || 'null'); if (c && now - c.at < 30 * 864e5) { apply(c.r); return; } /* R25 #10: once a month */ } catch { /* */ }
+  fetch('/api/rates').then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j || !j.USD || !j.EUR) return; const r = { USD: j.USD, EUR: j.EUR, date: j.date };
     try { localStorage.setItem(K, JSON.stringify({ at: now, r })); } catch { /* */ } apply(r);
   }).catch(() => { /* offline: the fixed rates stand */ });
 }

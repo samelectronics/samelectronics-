@@ -1314,3 +1314,24 @@ html body .ia3 .ia3-brand2 img, html body .ia3 .ia3-part img { transform: none !
 html body .ia3 .ia3-film { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: center; gap: 16px !important; width: 100%; }
 html body .ia3 .ia3-film .iad2-film { width: 100% !important; max-width: 360px !important; height: 250px !important; max-height: 250px !important; object-fit: contain !important; }
 @media (max-width: 760px) { html body .ia3 .ia3-film { grid-template-columns: minmax(0, 1fr) auto !important; } html body .ia3 .ia3-film .iad2-film { height: 190px !important; max-height: 190px !important; } }
+
+/* R25 #10 currency pop-up (owner: "Samsoom off-model, the paper goes 2D, fake glasses; poor layout, huge flag"):
+   Samsoom stays upright and on-model (he reads by moving his eyes, a small head tilt, no perspective squash); thin
+   graphite reading glasses with clear lenses; the rate sheet is a real curled sheet with thickness and shading that only
+   sways a little; small rounded flags; the converted amount lands once with a soft pop instead of running numbers */
+html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side, .cur-veil .fx-sam.cur-side { transform: translateX(-50%) scale(.8) rotate(-3deg) !important; filter: none !important; }
+html body .sm-specs i { width: 27px !important; height: 25px !important; top: 2px !important; border-width: 1.8px !important; border-color: #3D3E3F !important; border-radius: 45% 45% 50% 50% !important; background: linear-gradient(135deg, rgba(255,255,255,.55) 0 12%, rgba(255,255,255,0) 13% 70%, rgba(255,255,255,.22) 71% 76%, rgba(255,255,255,0) 77%), rgba(220,235,245,.10) !important; box-shadow: 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 .5px rgba(255,255,255,.4) !important; }
+html body .sm-specs i.l { left: 12px !important; } html body .sm-specs i.r { right: 12px !important; }
+html body .sm-specs i::after { height: 1.8px !important; background: #3D3E3F !important; top: 8px !important; }
+html body .sm-specs b { width: 12px !important; margin-left: -6px !important; top: 9px !important; border-width: 1.8px !important; border-color: #3D3E3F !important; }
+html body .sm-paper { perspective: 240px !important; }
+html body .sm-paper .pg { transform: rotateY(-14deg) rotateX(6deg) rotate(-5deg) !important; border-radius: 2px 9px 3px 2px !important; background: linear-gradient(100deg, #FFFFFF 0%, #F6F4EE 38%, #E9E5DA 70%, #F7F5F0 86%, #DCD7CB 100%) !important; box-shadow: -1px 0 0 #CFCABD, 0 1px 0 #C9C4B6, 2px 3px 0 -1px #E4E0D5, 6px 10px 14px -6px rgba(26,27,29,.45) !important; animation: r25Sheet 3.2s ease-in-out infinite; }
+html body .sm-paper .pg.back { transform: rotateY(-14deg) rotateX(6deg) rotate(-1deg) translate(3px, 3px) !important; background: #E2DED3 !important; animation: none; }
+@keyframes r25Sheet { 0%, 100% { transform: rotateY(-14deg) rotateX(6deg) rotate(-5deg); } 50% { transform: rotateY(-10deg) rotateX(9deg) rotate(-3deg); } }
+html body .sn2.cur-pop .cur-row img { width: 26px !important; height: 18px !important; border-radius: 4px !important; object-fit: cover; box-shadow: 0 0 0 1px rgba(38,40,43,.12) !important; flex: none; }
+html body .sn2.cur-pop .cur-row em.in { animation: r25Land .5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes r25Land { from { transform: scale(.9); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html body .sm-paper .pg, html body .sn2.cur-pop .cur-row em.in { animation: none !important; } }
+html body .sm-specs i { width: 32px !important; height: 28px !important; top: -1px !important; background: linear-gradient(135deg, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.12) 11% 68%, rgba(255,255,255,.4) 69% 74%, rgba(255,255,255,.12) 75%) !important; }
+html body .sm-specs i.l { left: 9px !important; } html body .sm-specs i.r { right: 9px !important; }
+html body .sm-specs b { top: 8px !important; }

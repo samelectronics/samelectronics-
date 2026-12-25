@@ -4454,5 +4454,8 @@ const DICT: Record<string, string> = {
   "Other Products": "Ngwaahịa ndị ọzọ",
   "Grade, colour, warranty": "Ọkwa, agba, nkwa",
   "Approved trade accounts see their trade price on every part.": "Akaụntụ azụmahịa akwadoro na-ahụ ọnụahịa azụmahịa ha n'akụkụ ọ bụla.",
+  "Checking the rate…": "Na-enyocha ọnụego…",
+  "Rate of": "Ọnụego nke",
+  "Reference rate": "Ọnụego ntụaka",
 };
 export default DICT;

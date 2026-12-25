@@ -5357,4 +5357,7 @@ export const R8: Record<string, string> = {
   "Other Products": "منتجات أخرى",
   "Grade, colour, warranty": "الجودة، اللون، الضمان",
   "Approved trade accounts see their trade price on every part.": "الحسابات التجارية المعتمدة ترى سعر الجملة على كل قطعة.",
+  "Checking the rate…": "جارٍ التحقق من السعر…",
+  "Rate of": "سعر",
+  "Reference rate": "السعر المرجعي",
 };

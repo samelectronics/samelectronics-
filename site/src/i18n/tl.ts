@@ -4433,5 +4433,8 @@ const DICT: Record<string, string> = {
   "Other Products": "Iba pang produkto",
   "Grade, colour, warranty": "Grado, kulay, warranty",
   "Approved trade accounts see their trade price on every part.": "Nakikita ng mga aprubadong trade account ang trade price sa bawat piyesa.",
+  "Checking the rate…": "Tinitingnan ang palitan…",
+  "Rate of": "Palitan ng",
+  "Reference rate": "Batayang palitan",
 };
 export default DICT;

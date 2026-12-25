@@ -4455,5 +4455,8 @@ const DICT: Record<string, string> = {
   "Other Products": "Weitere Produkte",
   "Grade, colour, warranty": "Qualität, Farbe, Garantie",
   "Approved trade accounts see their trade price on every part.": "Freigegebene Händlerkonten sehen bei jedem Teil ihren Händlerpreis.",
+  "Checking the rate…": "Kurs wird geprüft…",
+  "Rate of": "Kurs vom",
+  "Reference rate": "Referenzkurs",
 };
 export default DICT;

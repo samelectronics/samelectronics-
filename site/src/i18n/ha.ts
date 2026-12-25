@@ -4455,5 +4455,8 @@ const DICT: Record<string, string> = {
   "Other Products": "Sauran kayayyaki",
   "Grade, colour, warranty": "Daraja, launi, garanti",
   "Approved trade accounts see their trade price on every part.": "Asusun kasuwanci da aka amince da su suna ganin farashin sari a kowane kaya.",
+  "Checking the rate…": "Ana duba farashin canji…",
+  "Rate of": "Farashin",
+  "Reference rate": "Farashin tunani",
 };
 export default DICT;

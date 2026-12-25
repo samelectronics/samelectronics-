@@ -4455,5 +4455,8 @@ const DICT: Record<string, string> = {
   "Other Products": "Bidhaa nyingine",
   "Grade, colour, warranty": "Daraja, rangi, dhamana",
   "Approved trade accounts see their trade price on every part.": "Akaunti za biashara zilizoidhinishwa huona bei ya jumla kwa kila kipuri.",
+  "Checking the rate…": "Inakagua kiwango…",
+  "Rate of": "Kiwango cha",
+  "Reference rate": "Kiwango rejea",
 };
 export default DICT;
