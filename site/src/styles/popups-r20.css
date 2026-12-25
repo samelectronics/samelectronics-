@@ -1419,3 +1419,29 @@ html body .cz-veil .cz .cz-top .cz-live .czl-n b { color: #26282B !important; -w
   html body .cz-veil .cz .cz-top .cz-live .czl-n b { font-size: 20px !important; }
 }
 @media (max-width: 760px) { html body .cz-veil .cz .cz-nav button { border: 0 !important; box-shadow: none !important; } html body .cz-veil .cz .cz-nav button::after { display: none !important; } html body .cz-veil .cz .cz-nav button.on::before { left: 50%; top: auto; bottom: 3px; width: 18px; height: 3px; margin: 0 0 0 -9px; } }
+html body a.pc-img { color: #26282B; border-color: transparent; }
+
+/* R25 #15 (owner: "backgrounds: ultra-real materials with a smooth shine for every colour; the Q&A graphite has an odd
+   texture"). Every patterned overlay is gone: no checkerboard on graphite, no scan lines on yellow, no stripes behind the
+   Shop questions, the Feed or the reviews. Each colour is now one smooth satin material: a very fine grain, a studio
+   light from above, a broad soft diagonal shine that drifts slowly across, and a gentle falloff at the edges. */
+html body .se-tex .pl { display: none !important; }
+html body .se-tex .st { display: block !important; left: -40% !important; right: auto !important; top: -40% !important; width: 70% !important; height: 180% !important; transform: rotate(24deg) translateX(0); animation: r25Sheen 22s ease-in-out infinite alternate; }
+html body .se-tex.r .st { animation-delay: -11s; }
+html body .se-tex-dark .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.035) 35%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.035) 65%, rgba(255,255,255,0)) !important; }
+html body .se-tex-light .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.45) 40%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 60%, rgba(255,255,255,0)) !important; }
+html body .se-tex-yel .st { background: linear-gradient(90deg, rgba(255,250,232,0), rgba(255,250,232,.18) 38%, rgba(255,252,240,.3) 50%, rgba(255,250,232,.18) 62%, rgba(255,250,232,0)) !important; }
+@keyframes r25Sheen { from { transform: rotate(24deg) translateX(0); } to { transform: rotate(24deg) translateX(110%); } }
+html body .se-tex .gr { opacity: .28 !important; }
+html body .se-tex-dark .gr { opacity: .35 !important; }
+html body .se-tex-yel .gr { opacity: .08 !important; }
+@media (prefers-reduced-motion: reduce) { html body .se-tex .st { animation: none; } }
+
+/* the three sections that drew their own lines */
+html.se-f-shopgrid body #faq.fq-sec, html.se-f-shopgrid main #faq.fq-sec { background:
+    radial-gradient(70% 460px at 50% 0, rgba(255,255,255,.075), rgba(255,255,255,0) 70%),
+    linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.04) 46%, rgba(255,255,255,.065) 50%, rgba(255,255,255,.04) 54%, rgba(255,255,255,0) 70%),
+    radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(20,21,23,.45)),
+    linear-gradient(180deg, #3D3E3F 0%, #2C2E31 30%, #26282B 60%, #1F2124 100%) !important; }
+html body #social.fw-r22::after { background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.035) 47%, rgba(255,255,255,.055) 50%, rgba(255,255,255,.035) 53%, rgba(255,255,255,0) 70%) !important; }
+html body section#reviews.rv::after, html body #reviews.rv::after { background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.035) 47%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.035) 53%, rgba(255,255,255,0) 70%) !important; }
