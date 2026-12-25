@@ -1366,3 +1366,56 @@ html body .sn2.lp3:not(.done) .sn2-sam .lp3-jump > * { transform: scale(.76) tra
 @media (min-width: 1025px) { html[data-shop-dock] body header .se-nav-name { display: flex !important; opacity: 1 !important; width: auto !important; } }
 /* the achievement toast slides in under the taller Shop bar, never on top of the search */
 @media (min-width: 1025px) { html[data-shop-dock] body .mdt-dock.mdt-dock { top: 152px !important; transition: top .3s ease; } }
+
+/* R25 #13 (owner: "Customize: a graphite bar and footer around a white body looks ugly; the bar with a lone number is
+   bland: redesign"). One light, cohesive window: a white header with a live results meter (the number, "of N parts" and
+   a thin yellow bar showing how much of the catalogue the settings keep), a soft rail for the sections, and a white
+   footer with a quiet Reset and a strong graphite "Show N results" button. Graphite is kept for the main action only. */
+html body .cz-veil .cz { background: #F6F7F8 !important; border-radius: 24px !important; box-shadow: 0 40px 90px -30px rgba(26,27,29,.6), 0 0 0 1px rgba(38,40,43,.06) !important; overflow: hidden; }
+html body .cz-veil .cz-top { background: #FFFFFF !important; color: #26282B !important; border-bottom: 1px solid rgba(38,40,43,.08) !important; box-shadow: none !important; padding: 18px 22px 16px 26px !important; gap: 18px !important; }
+html body .cz-veil .cz-top::after, html body .cz-veil .cz-top::before { display: none !important; }
+html body .cz-veil .cz-tt b { color: #26282B !important; font: 700 21px/1.15 'Space Grotesk', sans-serif !important; }
+html body .cz-veil .cz-tt small { color: #6B6F75 !important; }
+html body .cz-veil .cz-live { margin-left: auto; display: grid !important; gap: 7px; min-width: 190px; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #26282B !important; }
+html body .cz-veil .cz-live > i:not(.czl-bar) { display: none !important; }
+html body .cz-veil .czl-n { display: flex; align-items: baseline; justify-content: flex-end; gap: 7px; }
+html body .cz-veil .czl-n b { font: 700 26px/1 'Space Grotesk', sans-serif; color: #26282B; font-variant-numeric: tabular-nums; }
+html body .cz-veil .czl-n small { font: 500 12.5px/1 Inter, sans-serif; color: #6B6F75; }
+html body .cz-veil .czl-bar { display: block; height: 4px; border-radius: 4px; background: rgba(38,40,43,.08); overflow: hidden; }
+html body .cz-veil .czl-bar em { display: block; height: 100%; background: linear-gradient(90deg, #F7C032, #FFD45A); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); box-shadow: 0 0 10px rgba(247,192,50,.6); }
+html[dir='rtl'] body .cz-veil .czl-bar em { transform-origin: right; }
+html body .cz-veil .cz-top .sp-x { background: #F1F2F4 !important; color: #26282B !important; border: 0 !important; box-shadow: none !important; }
+html body .cz-veil .cz-top .sp-x:hover { background: #26282B !important; color: #F7C032 !important; }
+html body .cz-veil .cz-nav { background: #FFFFFF !important; border-right: 1px solid rgba(38,40,43,.07) !important; padding: 14px 12px !important; }
+html body .cz-veil .cz-nav button { position: relative; border-radius: 10px !important; border: 0 !important; background: none !important; color: #5B5E63 !important; font-weight: 500 !important; padding-left: 18px !important; transition: background .2s, color .2s !important; }
+html body .cz-veil .cz-nav button:hover { background: #F6F7F8 !important; color: #26282B !important; }
+html body .cz-veil .cz-nav button.on { background: #FFF6DC !important; color: #26282B !important; font-weight: 700 !important; box-shadow: none !important; }
+html body .cz-veil .cz-nav button.on::before { content: ''; position: absolute; left: 6px; top: 50%; width: 4px; height: 18px; margin-top: -9px; border-radius: 4px; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.7); }
+html body .cz-veil .cz-foot { background: #FFFFFF !important; border-top: 1px solid rgba(38,40,43,.08) !important; box-shadow: 0 -12px 28px -22px rgba(26,27,29,.35) !important; padding: 14px 22px !important; }
+html body .cz-veil .cz-foot .sp-btn.ghost { background: none !important; border: 0 !important; color: #5B5E63 !important; box-shadow: none !important; text-decoration: underline; text-decoration-color: rgba(38,40,43,.25); text-underline-offset: 4px; }
+html body .cz-veil .cz-foot .sp-btn.ghost:hover { color: #26282B !important; text-decoration-color: #F7C032; }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost) { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; color: #fff !important; border: 0 !important; border-radius: 14px !important; padding: 13px 20px 13px 22px !important; box-shadow: 0 14px 26px -14px rgba(26,27,29,.75), inset 0 1px 0 rgba(255,255,255,.1) !important; }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost) svg { color: #F7C032; transition: transform .25s; }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost):hover svg { transform: translateX(3px); }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost):hover { box-shadow: 0 16px 30px -14px rgba(26,27,29,.8), 0 0 0 2px rgba(247,192,50,.6) !important; }
+html body .cz-veil .cz-sec { border-radius: 18px !important; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(38,40,43,.06), 0 10px 24px -20px rgba(38,40,43,.4) !important; }
+@media (max-width: 760px) { html body .cz-veil .cz-live { min-width: 120px; } html body .cz-veil .czl-n b { font-size: 20px; } html body .cz-veil .cz-tt b { font-size: 17px !important; } }
+html body .cz-veil .cz .cz-tt b, html body .cz-veil .cz .czl-n b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; background: none !important; }
+html body .cz-veil .cz .cz-foot .sp-btn.ghost { color: #5B5E63 !important; -webkit-text-fill-color: #5B5E63 !important; min-width: 0 !important; }
+html body .cz-veil .cz .cz-foot .sp-btn.ghost::before, html body .cz-veil .cz .cz-foot .sp-btn.ghost::after { display: none !important; }
+html body .cz-veil .cz .cz-foot .sp-btn:not(.ghost) { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+html body .cz-veil .cz .cz-live { width: 210px; }
+html body .cz-veil .cz .czl-bar { width: 100% !important; height: 4px !important; min-width: 0 !important; border-radius: 4px !important; margin: 0 !important; position: static !important; animation: none !important; }
+html body .cz-veil .cz .czl-bar em { position: static !important; width: 100% !important; }
+html body .cz-veil .cz .cz-top .cz-tt b, html body .cz-veil .cz .cz-top .cz-tt b * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .cz-veil .cz .cz-top .cz-tt small { color: #6B6F75 !important; -webkit-text-fill-color: #6B6F75 !important; }
+html body .cz-veil .cz .cz-top .cz-live { background: none !important; box-shadow: none !important; color: #6B6F75 !important; -webkit-text-fill-color: currentColor !important; }
+html body .cz-veil .cz .cz-top .cz-live .czl-n b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; font: 700 26px/1 'Space Grotesk', sans-serif !important; }
+@media (max-width: 760px) {
+  html body .cz-veil .cz .cz-top .cz-live { width: auto !important; min-width: 0 !important; flex: 0 1 130px; }
+  html body .cz-veil .cz { max-width: 100vw !important; box-sizing: border-box; }
+  html body .cz-veil .cz .cz-top { flex-wrap: nowrap; }
+  html body .cz-veil .cz .cz-top .cz-tt { min-width: 0; flex: 1 1 auto; }
+  html body .cz-veil .cz .cz-top .cz-live .czl-n b { font-size: 20px !important; }
+}
+@media (max-width: 760px) { html body .cz-veil .cz .cz-nav button { border: 0 !important; box-shadow: none !important; } html body .cz-veil .cz .cz-nav button::after { display: none !important; } html body .cz-veil .cz .cz-nav button.on::before { left: 50%; top: auto; bottom: 3px; width: 18px; height: 3px; margin: 0 0 0 -9px; } }

@@ -28,6 +28,8 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open, onClose]);
   const D = data(), [lo, hi] = useMemo(() => priceRange(), []);
   const n = useMemo(() => (open ? apply(x).length : 0), [open, x]);
+  // R25 #13: the meter shows how much of the catalogue the current settings keep
+  const all = useMemo(() => (open ? Math.max(1, apply({ ...EMPTY, q: '' }).length) : 1), [open]);
   const fc = useMemo(() => (open ? facets(x) : null), [open, x]);
   if (!open || !D || !fc) return null;
   const tog = (k: keyof Filters, v: string) => setX((o) => { const a = o[k] as string[]; return { ...o, [k]: a.includes(v) ? a.filter((y) => y !== v) : [...a, v] }; });
@@ -53,7 +55,7 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
       <div className="cz">
         <header className="cz-top">
           <span className="cz-tt"><b>{T('Customize everything')}</b><small>{active ? active + ' ' + T('settings on') : T('Nothing set yet: showing every part')}</small></span>
-          <span className="cz-live"><i /><b>{fmt(n)}</b> {T('results')}</span>
+          <span className="cz-live" aria-live="polite"><span className="czl-n"><b>{fmt(n)}</b><small>{T('of')} {fmt(all)} {T('parts')}</small></span><i className="czl-bar" aria-hidden="true"><em style={{ transform: 'scaleX(' + Math.min(1, n / all) + ')' }} /></i></span>
           <button type="button" className="sp-x" style={{ position: 'static' }} onClick={onClose} aria-label={T('Close')}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
         </header>
         <nav className="cz-nav" aria-label={T('Sections')}>
