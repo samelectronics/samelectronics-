@@ -15,6 +15,19 @@ import SEPart from '../../dc/SEPart';
 // R13 (owner: phone/tablet need safe spacing, nothing may touch): on phones the devices sit a fixed safe gap under the
 // text block, wherever the text ends (it changes with the language and the screen width), so they never touch.
 function usePhoneHeroLayout() {
+  // R25 #16 tablet: the floating Samsoom button lifts just enough to clear the brand belt's buttons while they are on screen
+  React.useEffect(() => {
+    let raf = 0, lift = 0;
+    const run = () => { raf = 0;
+      const acts = document.querySelector('.hb-acts')?.parentElement, fab = document.querySelector('button[data-tour="samsoom"]');
+      if (!acts || !fab) return; const a = acts.getBoundingClientRect(), f = fab.getBoundingClientRect();
+      const top = f.top + lift, bottom = f.bottom + lift; let need = 0;
+      if (a.bottom > top - 8 && a.top < bottom + 8 && a.right > f.left - 8 && a.left < f.right + 8) need = Math.round(bottom - a.top + 14);
+      if (need !== lift) { lift = need; document.documentElement.style.setProperty('--fab-lift', lift + 'px'); } };
+    const go = () => { if (!raf) raf = requestAnimationFrame(run); };
+    go(); const t = window.setTimeout(go, 1500); addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
+    return () => { clearTimeout(t); cancelAnimationFrame(raf); removeEventListener('scroll', go); removeEventListener('resize', go); document.documentElement.style.removeProperty('--fab-lift'); };
+  }, []);
   React.useEffect(() => {
     const top = document.getElementById('top'), txt = top?.querySelector<HTMLElement>('[data-hero-text]');
     if (!top || !txt) return;

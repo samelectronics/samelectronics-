@@ -1519,3 +1519,6 @@ html:has(.shop-hd) body #faq .sp-eb::before { display: none; }
 html body .sp-hero .sp-eb::before, html body .sp-cine .sp-eb::before { display: none; }
 /* R25 #16 yellow use: on the light ads the last headline word is graphite on a lit yellow marker stroke, not thin yellow on cream */
 html body .ia3:not([data-tone="y"]):not([data-tone="d"]):not([data-tone="dark"]) .ia3-t span:last-child:not(.bn) { color: #26282B !important; -webkit-text-fill-color: #26282B !important; background: linear-gradient(transparent 58%, rgba(247,192,50,.85) 58%, rgba(247,192,50,.85) 92%, transparent 92%); padding: 0 .08em; text-shadow: none !important; }
+/* R25 #16 tablet: the brand-belt stock panel's two buttons never clip ("Browse all pro…"); they wrap to full lines */
+@media (max-width: 1100px) { html body .hb-acts { flex-wrap: wrap !important; row-gap: 6px !important; } html body .hb-acts > button, html body .hb-acts > a { flex: 1 1 auto !important; overflow: visible !important; justify-content: center; text-align: center; } }
+html body div:has(> button[data-tour="samsoom"]) { translate: 0 calc(-1 * var(--fab-lift, 0px)); transition: translate .35s cubic-bezier(.3,.7,.2,1); }
