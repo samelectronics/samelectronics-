@@ -1681,3 +1681,25 @@ Every individual comment from Complete Comments (126 pp), Updated Comments (23 p
 14. Check the rest: shop options, button effects and colour changes, social media page, no 2D phone in the Teardown (3D ultra-real).
 15. Backgrounds: ultra-real materials with smooth shine on every colour; Q&A graphite texture is odd.
 16. Phone + tablet (bar concerns seriously), all languages, speed (ultra fast), entry/section loaders even crazier, hero moving background text on phone, yellow use, iPad/phone proper redesign and sizes.
+
+## R24 (owner, Dec) — status written 25 Dec (the batch was worked in commits 97575ef, 907f961, 9150a13, f2ad02e, 0ca48de, d6e9d43..91f417b)
+Done in code, to be re-verified by eye in the R26 final sweep (phone + tablet + laptop):
+- VPN on entry (private relay) — further fixed R25 #2 (shared Windows clock zone). LED timer glow smooth; yellow/red/green LEDs matched.
+- Notification X over the time; "Read the full terms" always black bold, yellow glow on hover/click, no line after.
+- Brand belt: logo glows, then outline, then glides to a stop while the rest keeps moving.
+- Find My Part coming-soon WhatsApp/WeChat layout; latest model per brand picked automatically; all watches/tablets/phones reviewed.
+- Teardown title line spacing; slower token-unlocked timer; Samsoom changes mood in every pop-up (Wi-Fi one too).
+- Tools carton size/angle; back covers per brand (redone again R25 #3 as real loose covers); LCDs, batteries, cameras per brand.
+- Live parts board: same-size small flags, random countries.
+- Repair rig phone/rig realism; the three boxes on Repair Lab -> one strip.
+- Feed phone not 2D; Visit us bar + buttons; slower footer glow; graphite not black; animations smooth.
+- Shop model view: phone first, bigger than the title.
+- Error pop-up improved; Report button works (WhatsApp, e-mail, copy, call).
+- Speed + language sweep on everything new.
+- Phone + tablet complete rework, screen by screen, Home hero to end, then Shop, with size calculations and a written report.
+  -> partly done (907f961, 9150a13, f2ad02e); the owner still finds phone/tablet wrong: the FULL rebuild + report is carried into R26-4.
+
+## R26 (owner, 25 Dec)
+- 14 new recaptured brand zips (435 pages): keep everything; fill missing models; replace with the clearer photo only when it is the same back+front kind of picture (Apple and a few others).
+- Re-check every comment of R24 and R25 (above) — none forgotten.
+- Final full sweep: all languages, speed (ultra fast), tests, animations, on Home and Shop. Everything finalised.
