@@ -1495,3 +1495,27 @@ html body .ldo.in .ldo-wave.w2 { animation-delay: .6s; border-width: 1.5px; }
 html body .se-boot-logo:has(.ldo.in) > img, html body .ps-logo:has(.ldo.in) > img { animation: ldoPunch .6s cubic-bezier(.3,1.6,.5,1) .42s 1 both; }
 @keyframes ldoPunch { 0% { transform: translateZ(1px) scale(1); } 35% { transform: translateZ(1px) scale(1.14); } 100% { transform: translateZ(1px) scale(1); } }
 @media (prefers-reduced-motion: reduce) { html body .ldo-ring, html body .ldo-comet, html body .ldo-sparks, html body .ldo-ring i img { animation: none !important; } }
+
+/* R25 #16 / R24 phone + tablet rebuild: every text link and small control is at least a comfortable finger size on touch
+   screens. The hit area grows invisibly (padding with an equal negative margin), so nothing moves on the page. */
+@media (pointer: coarse) {
+  html body a.fq-all, html body a.ck-back, html body .sm-trade a, html body a.sx-open, html body button.rp2-more, html body .au-links button, html body .au-links a, html body #faq a,
+  html body main a[href*="control"], html body main a[href*="levels"], html body main .wf a:not([class]) { display: inline-block; padding: 12px 8px !important; margin: -12px -8px !important; }
+  html body .pc-t { padding-block: 8px !important; margin-block: -8px !important; }
+  html body .cn-seg button { min-height: 34px !important; min-width: 44px !important; }
+  html body main button:not([class]) { min-height: 36px; }
+}
+@media (pointer: coarse) { html body .au-pw button, html body form button[aria-label*='password' i] { min-height: 36px !important; min-width: 44px !important; } }
+@media (pointer: coarse) { html body a[href='/membership#grid'], html body .sp-note a[href^='/account'] { display: inline-block; padding: 12px 8px !important; margin: -12px -6px !important; } }
+
+/* R25 #16 (owner: "correct yellow use"): yellow is a light and a fill, never thin text on white. On the white and light-grey
+   sections the eyebrow is graphite with a short lit yellow LED dash in front, and "All questions" is graphite with a yellow
+   underline. Dark sections (and the Shop's graphite questions) keep their yellow eyebrows. */
+html body .sp-sec.w .sp-eb, html body .sp-sec.g .sp-eb, html body .sp-sec:not(.d):not(.y):not(.dark) .sp-eb { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F !important; display: inline-flex !important; align-items: center; gap: 10px; }
+html body .sp-sec.w .sp-eb::before, html body .sp-sec.g .sp-eb::before, html body .sp-sec:not(.d):not(.y):not(.dark) .sp-eb::before { content: ''; flex: none; width: 18px; height: 3px; border-radius: 3px; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.85); }
+html body .sp-sec.w .fq-all, html body .sp-sec.g .fq-all, html body .sp-sec.w .fq-head a { color: #26282B !important; -webkit-text-fill-color: #26282B !important; text-decoration: underline !important; text-decoration-color: #F7C032 !important; text-decoration-thickness: 2px !important; text-underline-offset: 5px; }
+html:has(.shop-hd) body #faq .sp-eb, html:has(.shop-hd) body #faq .fq-all, html:has(.shop-hd) body #faq .fq-head a { color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; text-decoration: none !important; }
+html:has(.shop-hd) body #faq .sp-eb::before { display: none; }
+html body .sp-hero .sp-eb::before, html body .sp-cine .sp-eb::before { display: none; }
+/* R25 #16 yellow use: on the light ads the last headline word is graphite on a lit yellow marker stroke, not thin yellow on cream */
+html body .ia3:not([data-tone="y"]):not([data-tone="d"]):not([data-tone="dark"]) .ia3-t span:last-child:not(.bn) { color: #26282B !important; -webkit-text-fill-color: #26282B !important; background: linear-gradient(transparent 58%, rgba(247,192,50,.85) 58%, rgba(247,192,50,.85) 92%, transparent 92%); padding: 0 .08em; text-shadow: none !important; }
