@@ -1347,3 +1347,22 @@ html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: r25LangHop .9s cubic
 html body .sn2.lp3.done .sn2-sam .lp3-jump > * { transform: scale(.92) translateY(-14px); animation-name: r25LangHop2 !important; }
 @keyframes r25LangHop2 { 0% { transform: scale(.92) translateY(-14px); } 35% { transform: scale(.94) translateY(-24px); } 60% { transform: scale(.92) translateY(-11px); } 100% { transform: scale(.92) translateY(-14px); } }
 html body .sn2.lp3:not(.done) .sn2-sam .lp3-jump > * { transform: scale(.76) translateY(-10px) !important; }
+
+/* R25 #12 (owner: "the Shop bar with the search is crowded and narrow: enlarge the search, the bar may grow downward").
+   Laptop/desktop: the site bar stays as row one (logo, Compare and the usual icons, with room to breathe); the search
+   moves to its own graphite row underneath, full width and taller, with results, Filters and Go inside it. */
+@media (min-width: 1025px) {
+  html body .shop-dock.shop-dock.shop-dock { left: 0 !important; right: 0 !important; width: auto !important; top: 0 !important; height: 140px !important; pointer-events: none; }
+  html body .shop-dock.on > .shop-dock-in { pointer-events: auto; }
+  html body .shop-dock .shop-dock-in { position: relative; display: block !important; height: 140px !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  html body .shop-dock .shop-dock-in::before { content: ''; position: absolute; left: 0; right: 0; top: 74px; height: 66px; background: linear-gradient(180deg, #2E3033, #26282B); box-shadow: 0 14px 28px -16px rgba(26,27,29,.7), inset 0 1px 0 rgba(255,255,255,.05); }
+  html body .shop-dock .dk-led { position: absolute !important; top: 80px !important; left: max(24px, calc((100vw - 1360px) / 2)) !important; right: max(24px, calc((100vw - 1360px) / 2)) !important; width: auto !important; max-width: none !important; height: 52px !important; margin: 0 !important; }
+  html body .shop-dock .dk-led .ss, html body .shop-dock .dk-led .ss-bar { width: 100% !important; max-width: none !important; }
+  html body .shop-dock .dk-led .ss-bar { height: 52px !important; border-radius: 15px !important; padding-left: 18px !important; }
+  html body .shop-dock .dk-led .ss-bar input { font-size: 16px !important; }
+  html body .shop-dock .dk-tools { position: absolute !important; top: 17px !important; right: 360px !important; }
+  html body .shop-dock .shop-dock-logo { display: none !important; }
+}
+@media (min-width: 1025px) { html[data-shop-dock] body header .se-nav-name { display: flex !important; opacity: 1 !important; width: auto !important; } }
+/* the achievement toast slides in under the taller Shop bar, never on top of the search */
+@media (min-width: 1025px) { html[data-shop-dock] body .mdt-dock.mdt-dock { top: 152px !important; transition: top .3s ease; } }
