@@ -16,13 +16,13 @@ const CSS = `body{margin:0;background:#F2F3F4;font-family:Inter,system-ui,sans-s
 .ers-more{margin-top:16px;padding:0;border:0;background:none;color:#5D6166;font-size:13px;cursor:pointer}
 .ers-tech{white-space:pre-wrap;word-break:break-word;padding:12px;border-radius:10px;background:#26282B;color:#F2F3F4;font-size:12px}`;
 
-export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
+export default function GlobalError({ error, retry, reset }: { error: unknown; retry?: () => void; reset?: () => void }) {
   return (
     <html lang="en">
       <body>
         <title>Something went wrong · Sam Electronics</title>
         <style dangerouslySetInnerHTML={{ __html: CSS }} />
-        <ErrorScreen error={error} retry={retry} bare />
+        <ErrorScreen error={error} retry={retry || reset} bare />
       </body>
     </html>
   );

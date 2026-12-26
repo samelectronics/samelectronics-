@@ -1634,3 +1634,5 @@ html body .sn2 .sn2-ln:not(.y):hover, html body .sn2 .sn2-ln:not(.y):focus-visib
 /* R27e · B2/B3 (owner: the time light's glow was cut sharp; the yellow light must match the green and red ones):
    no hard 1px ring; one soft glow that fades out, the same for green, yellow and red, on the bar and in its pop-up */
 html body .se-led:not(.se-launcher-led) { box-shadow: 0 0 3px 1px color-mix(in srgb, var(--c) 70%, transparent), 0 0 10px 3px color-mix(in srgb, var(--c) 30%, transparent), 0 0 18px 6px color-mix(in srgb, var(--c) 10%, transparent), inset 0 -1.2px 1.4px rgba(0, 0, 0, .25) !important; }
+/* R27e · B23 (owner: a better error pop-up): the three buttons fit one line on laptop, no wrapped label */
+@media (min-width: 640px) { html body .ers-acts { display: flex !important; gap: 8px; } html body .ers-acts .ers-b { white-space: nowrap; flex: 1 1 auto; padding-inline: 14px; } }
