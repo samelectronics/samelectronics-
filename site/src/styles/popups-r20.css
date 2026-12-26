@@ -1523,3 +1523,8 @@ html body .ia3:not([data-tone="y"]):not([data-tone="d"]):not([data-tone="dark"])
 @media (max-width: 1100px) { html body .hb-acts { flex-wrap: wrap !important; row-gap: 6px !important; } html body .hb-acts > button, html body .hb-acts > a { flex: 1 1 auto !important; overflow: visible !important; justify-content: center; text-align: center; } }
 html body div:has(> button[data-tour="samsoom"]) { translate: 0 calc(-1 * var(--fab-lift, 0px)); transition: translate .35s cubic-bezier(.3,.7,.2,1); }
 @media (pointer: coarse) { html body :is(.sx-crumb, .sp-crumb) a { display: inline-block; padding: 12px 6px !important; margin: -12px -6px !important; } }
+/* R25 #16 phone: the rig's held stage reserved 56px for the nav, which is 93px on phones (logo row + tab row); the stage
+   now sticks 37px lower so the eyebrow and title are never under the nav or the Skip chip while the rig holds */
+@media (max-width: 700px) { html body .bt-pin { top: 37px !important; } }
+/* R25 #16 phone: the Skip chip is a slim pill in the eyebrow line, above the held section's title, never over it */
+@media (max-width: 760px) { html body .sh-skip { top: calc(env(safe-area-inset-top, 0px) + 98px) !important; height: 26px !important; padding: 0 12px !important; font-size: 12px !important; } }
