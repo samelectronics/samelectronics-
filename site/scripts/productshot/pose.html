@@ -574,6 +574,17 @@ function productBase() {
       const id = x.getImageData(0, 0, OW, OH), d = id.data; let s3 = 5; for (let i = 0; i < d.length; i += 4) { const n = (((s3 = (s3 * 16807) % 2147483647) / 2147483647) - 0.5) * 9; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0);
       x.lineWidth = OW * 0.05; x.strokeStyle = '#141517'; rrp(x, OW * 0.035, OW * 0.035, OW * 0.93, OH - OW * 0.07, rad * 0.8); x.stroke();
       x.lineWidth = OW * 0.004; x.strokeStyle = 'rgba(255,255,255,.12)'; rrp(x, OW * 0.06, OW * 0.06, OW * 0.88, OH - OW * 0.12, rad * 0.7); x.stroke();
+      // R29 (owner: "no details, no texture"): what the inside of a real replacement cover shows: the pre-cut adhesive under a
+      // clear-blue release liner all round, grey foam pads, a matte graphite heat sheet in the middle with its fine grain and
+      // die-cut corners, faint printed regulatory text, and the light falling across it (not one flat ink)
+      x.lineWidth = OW * 0.046; x.strokeStyle = 'rgba(120,170,215,.34)'; rrp(x, OW * 0.035, OW * 0.035, OW * 0.93, OH - OW * 0.07, rad * 0.8); x.stroke();
+      x.lineWidth = OW * 0.003; x.strokeStyle = 'rgba(220,235,250,.4)'; rrp(x, OW * 0.016, OW * 0.016, OW * 0.968, OH - OW * 0.032, rad * 0.9); x.stroke();
+      { const gx = OW * 0.16, gy = OH * 0.3, gw = OW * 0.68, gh = OH * 0.42, c = OW * 0.04; x.beginPath(); x.moveTo(gx + c, gy); x.lineTo(gx + gw, gy); x.lineTo(gx + gw, gy + gh - c); x.lineTo(gx + gw - c, gy + gh); x.lineTo(gx, gy + gh); x.lineTo(gx, gy + c); x.closePath();
+        const gg = x.createLinearGradient(gx, gy, gx + gw, gy + gh); gg.addColorStop(0, '#2b2c2f'); gg.addColorStop(0.5, '#1d1e21'); gg.addColorStop(1, '#27282b'); x.fillStyle = gg; x.fill(); x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.1)'; x.stroke();
+        x.save(); x.clip(); x.globalAlpha = 0.07; for (let k = 0; k < 220; k++) { x.fillStyle = k % 2 ? '#fff' : '#000'; x.fillRect(gx + ((k * 97) % gw), gy + ((k * 61) % gh), 2 + (k % 5), 1); } x.restore();
+        x.fillStyle = 'rgba(255,255,255,.2)'; x.font = '500 ' + Math.round(OH * 0.011) + 'px Inter, Arial'; x.textAlign = 'center'; ['MADE IN CHINA  ·  BACK GLASS ASSY', 'DO NOT REMOVE  ·  ADHESIVE PRE-APPLIED', 'LOT ' + (1000 + (BRD.length * 397) % 9000) + '-' + (BRD || 'GX').slice(0, 2).toUpperCase() + '  ·  RoHS'].forEach((t, k) => x.fillText(t, OW / 2, gy + gh + OH * (0.035 + k * 0.018))); x.textAlign = 'left'; }
+      x.fillStyle = '#6c6f74'; [[0.1, 0.25], [0.86, 0.25], [0.1, 0.72], [0.86, 0.72]].forEach(([a, b]) => { rrp(x, OW * a - OW * 0.025, OH * b, OW * 0.05, OH * 0.06, OW * 0.01); x.fill(); });
+      { const lg = x.createLinearGradient(0, 0, OW, OH); lg.addColorStop(0, 'rgba(255,255,255,.1)'); lg.addColorStop(0.45, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,.18)'); x.fillStyle = lg; x.fillRect(0, 0, OW, OH); }
       // mirrored camera openings (holes cut through the glass)
       const mx = (X) => OW - X; for (const l of LEN) { const cx = mx(l.x * S2), cy = l.y * S2, r = l.r * S2 * 1.02; x.fillStyle = '#060607'; x.beginPath(); x.arc(cx, cy, r, 0, PI * 2); x.fill(); x.lineWidth = r * 0.12; x.strokeStyle = '#3a3c40'; x.stroke(); }
       x.fillStyle = 'rgba(0,0,0,.35)'; if (!PLATE) {} else if (ROUND) { x.beginPath(); x.ellipse(mx(isl.x + isl.w / 2), isl.y + isl.h / 2, isl.w / 2 + 6, isl.h / 2 + 6, 0, 0, PI * 2); x.lineWidth = 6; x.strokeStyle = 'rgba(0,0,0,.4)'; x.stroke(); } else { x.lineWidth = 6; x.strokeStyle = 'rgba(0,0,0,.4)'; rrp(x, mx(isl.x + isl.w) - 6, isl.y - 6, isl.w + 12, isl.h + 12, Math.min(isl.w, isl.h) * 0.24); x.stroke(); }
@@ -992,14 +1003,18 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film' 
   } }
 stand.rotation.set(-5 * PI / 180, -SIDE * 20 * PI / 180, 0);
 // owner (CC 49): 3-4 real angles of a product: view=back (turned round), side (edge-on 3/4) and tilt (leaning towards you, seen from above); same stage, light and camera
-{ const V = Q.get('view'); if (V === 'back' && !prod.userData.noFlip) stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
+{ const V = Q.get('view'); if (V === 'back' && !prod.userData.noFlip) stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt' && ITEM === 'bcv') stand.rotation.set(-62 * PI / 180, 0, SIDE * 24 * PI / 180); /* R29: a bare cover lies on the bench face up, the way it is photographed; on one corner it looked like it floated */ else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
 stand.updateMatrixWorld(true); { const bb = new THREE.Box3().setFromObject(stand); stand.position.y -= bb.min.y; }
 // R29 (owner: "no shadows"): a contact shadow where the part meets the surface (tight and dark at the touch line, soft around
 // it), so it sits on the bench instead of floating over a vague grey blob
 { stand.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(stand), sz = bb.getSize(new THREE.Vector3()), cc = bb.getCenter(new THREE.Vector3());
   const ct = cv(256, 256, (x, w, h) => { const gr = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(0,0,0,.62)'); gr.addColorStop(0.35, 'rgba(0,0,0,.32)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, h); });
   const mk = (sx, sz2, op) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz2), new THREE.MeshBasicMaterial({ map: ct, transparent: true, opacity: op, depthWrite: false, toneMapped: false })); m.rotation.x = -PI / 2; m.position.set(cc.x, 0.002, cc.z); scene.add(m); return m; };
-  mk(sz.x * 1.25, Math.max(0.18, sz.z * 1.6), 0.55); mk(sz.x * 1.7, Math.max(0.5, sz.z * 3.2), 0.28); }
+  // the tight dark blob sits only under what really touches the bench (a tilted cover touches at one edge, not its middle)
+  const v = new THREE.Vector3(), lo = []; stand.traverse((m) => { if (!m.isMesh || !m.geometry || !m.geometry.attributes.position || !m.visible) return; const pa = m.geometry.attributes.position, st = Math.max(1, Math.floor(pa.count / 4000)); for (let i = 0; i < pa.count; i += st) { v.fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld); if (v.y < 0.06 * Math.max(1, sz.y / 3)) lo.push([v.x, v.z]); } });
+  let fx = cc.x, fz = cc.z, fw = sz.x, fd = sz.z; if (lo.length > 8) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; lo.forEach(([a, b]) => { x0 = Math.min(x0, a); x1 = Math.max(x1, a); z0 = Math.min(z0, b); z1 = Math.max(z1, b); }); fx = (x0 + x1) / 2; fz = (z0 + z1) / 2; fw = x1 - x0; fd = z1 - z0; }
+  const t1 = mk(fw * 1.2 + 0.1, Math.max(0.16, fd * 1.6 + 0.1), 0.6); t1.position.set(fx, 0.002, fz);
+  mk(sz.x * 1.7, Math.max(0.5, sz.z * 3.2), 0.26); }
 if (prod.userData.film) prod.userData.film(+(Q.get('f') || 0), stand); // after sizing and grounding: the frame never changes the scale
 // the fixed camera: same for every render
 { const noBox = !!prod.userData.noBox, c = new THREE.Vector3(noBox ? 0 : LINE ? SIDE * 3.3 : SIDE * 0.62, LINE ? 1.75 : 1.78, -0.3), d = (LINE ? 6.4 : 5.35) / (2 * Math.tan((cam.fov * PI / 180) / 2)); cam.position.set(c.x + SIDE * 0.1, c.y + d * 0.2, c.z + d); cam.lookAt(c);
