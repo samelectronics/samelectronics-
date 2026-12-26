@@ -20,8 +20,8 @@ class Component extends DCLogic {
   hv = new Array(8).fill(0); hvT = new Array(8).fill(0); hvAt = new Array(8).fill(-9); ck = {}; ov = {}; _q = {}; lastT = 0;
   // Opus pass (H.4.3a / S.13i, CC 46-47): the same part families as the Shop (six families + Accessories), no logic boards.
   // [name, catalogue categories, pose, button, sub-part ids when nothing is stocked yet]
-  FAM = [['Display', 'SCR', 'samsung-sp', 'Shop displays'], ['Power & charging', 'BAT,FLX', 'part-bat', 'Shop power parts'], ['Housing', 'BCV,FRM', 'part-bcv', 'Shop housings'], ['Cameras', 'CAM', 'part-cam', 'Shop cameras'],
-    ['Audio & sensors', '', 'part-aud', 'Ask for a part', 'p15,p16,p17,p18,p21'], ['Flex & small parts', 'SML', 'part-sml', 'Shop small parts'], ['Accessories', '', 'part-glass', 'Ask for a part', 'p30'], ['Tools', 'TLS', 'part-tools', 'Shop tools'] /* R23 #13 (owner: "Tools family missing"): the eighth family, same as the Shop */]; // R22 #25 (owner): the last "Every part" box is removed
+  FAM = [['Display', 'SCR', 'part-disp', 'Shop displays'], ['Power & charging', 'BAT,FLX', 'part-power', 'Shop power parts'], ['Housing', 'BCV,FRM', 'part-hous', 'Shop housings'], ['Cameras', 'CAM', 'part-cam', 'Shop cameras'],
+    ['Audio & sensors', '', 'part-aud', 'Ask for a part', 'p15,p16,p17,p18,p21'], ['Flex & small parts', 'SML', 'part-sml', 'Shop small parts'], ['Accessories', '', 'part-acc', 'Ask for a part', 'p30'], ['Tools', 'TLS', 'part-tools', 'Shop tools'] /* R23 #13 (owner: "Tools family missing"): the eighth family, same as the Shop */]; // R22 #25 (owner): the last "Every part" box is removed
   componentDidMount() {
     if (!this.state.data) this.dIv = setInterval(() => { if (window.SE_DATA) { clearInterval(this.dIv); this.setState({ data: window.SE_DATA }); } }, 60);
     this.alive = true; this.initDust();

@@ -131,7 +131,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const SUBP = /^p\d\d$/.test(p.part || '') ? p.part : '', subBr = /^p0[56]$|^p10$/.test(SUBP) && BCV_BR.includes(p.brand) ? '-' + p.brand : '';
   const subSolo = !SUBP || realBcv || p.part === 'p03' || p.part === 'p07' ? '' : '/assets/pose/subsolo-' + SUBP + subBr;
   const solo1 = p.part === 'p03' ? '/assets/pose/solo-bat' : soloK;
-  const shots = p.imgBig ? (scrBr ? [p.imgBig, scrBr + '-960.webp', '/assets/pose/solo-scr-back-960.webp', scrBr + '-tilt-960.webp'] : subSolo ? [p.imgBig, subSolo + '-960.webp'] : [p.imgBig, solo1 + '-960.webp', ...(realBcv ? [] : [solo1 + '-back-960.webp', solo1 + '-tilt-960.webp'])]).concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + photoId(p.model_id) + '.webp'] : []) : [];
+  const shots = p.imgBig ? (scrBr ? [p.imgBig, scrBr + '-960.webp', scrBr + '-back-960.webp' /* R27: that brand's own panel back */, scrBr + '-tilt-960.webp'] : subSolo ? [p.imgBig, subSolo + '-960.webp'] : [p.imgBig, solo1 + '-960.webp', ...(realBcv ? [] : [solo1 + '-back-960.webp', solo1 + '-tilt-960.webp'])]).concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + photoId(p.model_id) + '.webp'] : []) : [];
   // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
   const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 6) as Product[];
   // R17: real reviews only (no generated stars or counts); before the first review the product says so plainly

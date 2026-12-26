@@ -38,13 +38,13 @@ const URLK: Record<(typeof LIST_KEYS)[number], string> = { brands: 'brand', mode
 // owner (CC 47–49): six part families, then Accessories (screen protectors, later covers) and Tools; whole logic boards are not sold, so they have no tile.
 // A family groups the catalogue categories behind it; tapping it filters to all of them.
 const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?: 'req' | 'soon'; sub?: string }[] = [
-  { id: 'display', name: 'Display', cats: ['SCR'], img: 'samsung-sp', sub: 'display' },
+  { id: 'display', name: 'Display', cats: ['SCR'], img: 'part-disp', sub: 'display' }, // R27: the whole display family together
   { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-power', sub: 'power' }, // R25 #3: the family's own parts together
-  { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-bcv', sub: 'housing' },
+  { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-hous', sub: 'housing' },
   { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam', sub: 'cameras' },
   { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req', sub: 'audio' },
   { id: 'small', name: 'Flex & small parts', cats: ['SML'], img: 'part-sml', sub: 'flex' },
-  { id: 'acc', name: 'Accessories', cats: [], img: 'part-glass', soon: 'req', sub: 'accessories' },
+  { id: 'acc', name: 'Accessories', cats: [], img: 'part-acc', soon: 'req', sub: 'accessories' },
   { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'part-tools', soon: 'soon' },
 ];
 const CAT_IMG: Record<string, string> = { SCR: 'samsung-sp', BAT: 'part-bat', FLX: 'part-flx', BCV: 'part-bcv', FRM: 'part-frm', CAM: 'part-cam', SML: 'part-sml', TLS: 'part-board' };

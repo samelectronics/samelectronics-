@@ -1707,3 +1707,21 @@ Done in code, to be re-verified by eye in the R26 final sweep (phone + tablet + 
 ### R25 status (written 25 Dec, local commits, not pushed)
 1. Answered in chat. 2. bf50430. 3. b488301 (brand back covers) + the sub-part set: one dedicated render per sub-part with its own carton title (touch glass, charging plate/jack/mic, USB-C connector, back cover with lens, back cover with chassis, lens card, lens frame, earpiece, buzzer, earphone, mic, sensor flex, SIM tray + pin, SIM/microSD reader, fingerprint, volume, power+volume, LCD bridge...); screen / back cover / camera per brand; Audio, Flex & small and Power family pictures are those parts together (commit after the render run). 4. 4538e2a. 5. 4f004eb. 6. 348b4a4. 7+8. 7401d41. 9. f4314cf. 10. 19b0d9f. 11. 661faf8. 12. 2542d16. 13. 06c25be. 14. a7feb70 + hover audit of 186 Shop buttons (no black/blue/gold). 15. c9f039c.
 16. 78e67f3 loaders (parts orbit the logo in 3D, comet + sparks, shockwave at All set), phone hero words; then touch sizes (every text link / small control has a finger-size hit area on touch screens), yellow use (eyebrows and "All questions" on white/grey sections are graphite with a lit yellow dash/underline; light ads mark the last word with a yellow marker stroke). Audit at 390 / 820 / 1024 over 21 routes: no sideways scroll on any page; remaining "off-screen" hits are the closed filter drawer and the closed Samsoom side panel (intended).
+
+## R27 (owner, 26 Dec)
+1. Product page pop-up: not changed (only the pictures inside it changed). Kept as it was.
+2. Back covers per brand: no longer the phone photo pasted on a panel. The photo is only a reference: body colour (top and
+   bottom tone), then each brand's camera island drawn clean by hand (shape and lens positions measured from its photo),
+   a raised 3D island, real 3D lenses (metal ring, coated glass, inner element), flash, the brand mark tone-on-tone, and
+   the clear protective FILM over the camera with its peel tab ("Remove film before use"). The cover's inside: matte paint,
+   black pre-cut adhesive gasket with liner tab, the camera openings, a QC label. The copper coil circle is gone.
+3. LCDs per brand: front (each brand's own display) AND back: graphite heat sheet, copper foil over the driver, foam strips,
+   the factory label with that brand's mark, part line, barcode and QR, our QC dot, film tab. The product page shows that
+   brand's back (was one generic back).
+4. Sub-parts: small parts (USB-C, lens, earpiece, buzzer, mic, SIM tray, screws, …) now fill their picture on their own.
+5. Family pictures: Display (full display, screen with frame, touch glass, tempered glass), Housing (back cover, middle
+   frame, screw set, lens with frame, stylus) and Accessories (two glasses + the kit sleeve) are now all of the family's
+   parts together, like Power, Audio, Small parts and Cameras. Shop tiles and Home "What we offer" use them.
+6. Tools: the spudger (was a black blob) and the suction cup (was a flat disc) re-modelled/re-lit, three-quarter views.
+7. Shop bar: no second bar. On scroll the site bar's middle (shortcuts, open/closed pill, second shortcut line on smaller
+   laptops) lifts and fades out and the shop search grows in from the centre in the same bar, Compare beside it.

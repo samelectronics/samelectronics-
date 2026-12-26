@@ -1528,3 +1528,33 @@ html body div:has(> button[data-tour="samsoom"]) { translate: 0 calc(-1 * var(--
 @media (max-width: 700px) { html body .bt-pin { top: 37px !important; } }
 /* R25 #16 phone: the Skip chip is a slim pill in the eyebrow line, above the held section's title, never over it */
 @media (max-width: 760px) { html body .sh-skip { top: calc(env(safe-area-inset-top, 0px) + 98px) !important; height: 26px !important; padding: 0 12px !important; font-size: 12px !important; } }
+
+/* R27 (owner: "not a second bar thrown under the bar: the shortcut buttons in the middle of the bar fade away smoothly and
+   the search fades in, in their place, in the SAME bar; the shop is the shop, treat it like that"). Laptop/desktop: once you
+   scroll past the shop's own search, the site bar keeps its logo and icons, its middle (Find My Part, Shop, Repair, Wholesale,
+   Contact, the open/closed pill) lifts and fades out, and the shop search grows in from the centre into that space, with
+   Compare beside it. No second row. */
+@media (min-width: 1025px) {
+  html body .shop-dock.shop-dock.shop-dock { height: 72px !important; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; z-index: 130 !important; opacity: 1 !important; transform: none !important; pointer-events: none !important; }
+  html body .shop-dock .shop-dock-in { height: 72px !important; }
+  html body .shop-dock .shop-dock-in::before { display: none !important; }
+  html body .shop-dock .dk-led { top: 11px !important; left: 322px !important; right: 492px !important; height: 50px !important; opacity: 0; transform: scaleX(.9) translateY(6px); transform-origin: 50% 50%; filter: blur(4px); transition: opacity .38s cubic-bezier(.2,.8,.2,1) .12s, transform .5s cubic-bezier(.2,.8,.2,1) .1s, filter .38s ease .12s !important; pointer-events: none; }
+  html body .shop-dock .dk-led .ss-bar { height: 50px !important; }
+  html body .shop-dock .dk-tools { top: 15px !important; right: 360px !important; opacity: 0; transform: translateY(6px); transition: opacity .35s ease .2s, transform .45s cubic-bezier(.2,.8,.2,1) .2s; pointer-events: none; }
+  html body .shop-dock.on .dk-led, html body .shop-dock.on .dk-tools { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+  html body header .se-nav-row > nav, html body header .se-nav-row .se-status { transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1), filter .3s ease; }
+  html[data-shop-dock] body header .se-nav-row > nav, html[data-shop-dock] body header .se-nav-row .se-status { opacity: 0 !important; transform: translateY(-10px) scale(.96); filter: blur(3px); pointer-events: none !important; }
+  /* the bar keeps its place and height (no lift-away on the shop) */
+  html[data-shop-dock] body header { transform: none !important; }
+  html[data-shop-dock] body .mdt-dock.mdt-dock { top: 84px !important; }
+}
+/* narrower laptops: the wordmark steps aside so the search keeps a good width */
+@media (min-width: 1025px) and (max-width: 1320px) {
+  html[data-shop-dock] body header .se-nav-name { opacity: 0 !important; width: 0 !important; overflow: hidden; transition: opacity .25s ease, width .35s ease; }
+  html body .shop-dock .dk-led { left: 116px !important; }
+}
+/* R27: on laptops where the bar's shortcuts sit on a second line (.se-r2), that line folds away too, so the bar is one row */
+@media (min-width: 1025px) {
+  html body header .se-r2-wrap { transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1), max-height .4s cubic-bezier(.2,.8,.2,1); }
+  html[data-shop-dock] body header .se-r2-wrap { opacity: 0 !important; transform: translateY(-8px); max-height: 0 !important; overflow: hidden !important; pointer-events: none !important; }
+}

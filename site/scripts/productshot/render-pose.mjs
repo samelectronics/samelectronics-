@@ -31,7 +31,7 @@ for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'hono
   for (const [br, d] of Object.entries(LAT)) if (d.phone) { JOBS['part-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: br, photo: d.phone }; JOBS['solo-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, photo: d.phone }; } }
 // R24: a screen per brand, the real display of its newest phone (fronts.py), on its own and tilted, for the product gallery
 for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google']) {
-  JOBS['solo-scr-' + br] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; JOBS['solo-scr-' + br + '-tilt'] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: 'tilt' }; }
+  JOBS['solo-scr-' + br] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; JOBS['solo-scr-' + br + '-tilt'] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: 'tilt' }; JOBS['solo-scr-' + br + '-back'] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: 'back' }; /* R27: each brand's screen from behind */ }
 JOBS['rep-crack'] = { item: 'crack', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-fixed'] = { item: 'fixed', box: 'white', lcd: 'plain', label: '', notools: '1' };
 JOBS['rep-open'] = { item: 'open', box: 'white', lcd: 'plain', label: '', notools: '1' };
@@ -59,6 +59,8 @@ for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board
       const bj = { ...base, brand: br, ...(item === 'bcv' && LAT[br] && LAT[br].phone ? { photo: LAT[br].phone } : {}) };
       JOBS['sub-' + pid + '-' + br] = bj; if (pid !== 'p04') JOBS['subsolo-' + pid + '-' + br] = { ...bj, nobox: '1' }; } }
   JOBS['part-power'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'powKit', title: 'Power & Charging' };
+  // R27: Display, Housing and Accessories families: all their parts together
+  JOBS['part-disp'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'dispKit', title: 'Display' }; JOBS['part-hous'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'housKit', title: 'Housing' }; JOBS['part-acc'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'accKit', title: 'Accessories' };
   for (const id of Object.keys(JOBS)) { if (/^(part|solo)-aud(-|$)/.test(id)) JOBS[id].sub = 'audKit'; if (/^(part|solo)-sml(-|$)/.test(id)) JOBS[id].sub = 'smlKit'; } }
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
 for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-') && !k.startsWith('subsolo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
