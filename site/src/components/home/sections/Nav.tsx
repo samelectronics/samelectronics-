@@ -7,6 +7,7 @@ import ProgressScrub from '@/components/home/ProgressScrub';
 import HoursLive from '../HoursLive';
 import { site } from '@/content/facts';
 import LogoMark from '@/components/site/LogoMark';
+import { T } from '@/components/site/ui';
 import React from 'react';
 import { type Vals, cssToObj, cx, s, t } from '@/dc/runtime';
 import SEFMPMenu from '../../dc/SEFMPMenu';
@@ -163,6 +164,7 @@ export default function Nav({ v }: { v: Vals }) {
             data-navcart="1"
             data-tour="cart"
             onClick={v.openCart}
+            aria-label={T('Cart')}
             title="Cart"
             className="se-ico"
             style={{
@@ -214,6 +216,7 @@ export default function Nav({ v }: { v: Vals }) {
           <button
             data-tour="menu"
             onClick={v.openMap}
+            aria-label={T('Menu')}
             title="System Map"
             style={cssToObj(
               `display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid ${s(v.nav?.pillBd)};background:${s(v.nav?.pillBg)};color:inherit;cursor:pointer`,
