@@ -187,8 +187,11 @@ class Component extends DCLogic {
       // step to finish, and nobody has to pause before scrolling again. Trackpad momentum still counts, but slowly.
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1), dir = Math.sign(dy);
       if (Math.sign(this.gAcc || 0) !== dir) this.gAcc = 0; this.gAcc = (this.gAcc || 0) + dy;
+      /* R26 (owner R12: one scroll = one step): a fading stream that just stepped is that swipe's momentum tail, swallowed for 0.9s;
+         after that a strong stream (a fast wheel) can step again, so fast scrolling still gets through */
+      if (this.gUsed && decaying && now - (this.wStepAt || 0) < 900) { this.gAcc = 0; return; }
       const need = this.gUsed ? (decaying ? 420 : 260) : 40; if (Math.abs(this.gAcc) < need) return;
-      this.gUsed = true; this.gAcc = 0; this.ask(dir); };
+      this.gUsed = true; this.gAcc = 0; this.wStepAt = now; this.ask(dir); };
     this.ask = (dir) => { const now = performance.now();
       if (this.busy()) { if (!this.blockedAt) this.blockedAt = now; if (now - this.blockedAt > 3000 && !this.opBusy()) { this.unstick(); this.blockedAt = 0; this.gesture(dir); return; }
         /* R12 (owner): one scroll = one step; anything scrolled while a step plays is ignored, never queued */ this.q = []; return; }
