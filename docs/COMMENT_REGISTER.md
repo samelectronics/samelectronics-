@@ -1792,3 +1792,17 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] C3 Sizing: Display family shows tiny screens then suddenly two huge ones. Every part picture the same visual size.
 - [x] C4 Accessories glass is a plain rectangle: must clearly be a phone protector (phone shape, cut-outs, edge, detail).
   - R29 verified by eye on contact sheets (laptop review): all 30 sub-parts, 10 family cartons, covers/screens/cameras/batteries per brand (front, back, tilt), Display family sizes, loader on laptop and phone.
+
+## R30 (owner, final Home + Shop sweep)
+- [ ] D1 Loader: too many rings, messy. Simplify.
+- [ ] D2 Loader on phone: the sliding techy word lines are tiny; resize and use 4-5 lines so it fills the screen like on laptop.
+- [ ] D3 Colour: phone/tablet graphite looks cheap; must be the laptop's rich graphite with shine and the steel material behind. Same experience on phone and iPad.
+- [ ] D4 Scaling rule: when shrinking for phone, everything shrinks at the same rate. Home hero search bar and WhatsApp etc. buttons look huge next to the title.
+- [ ] D5 Show finalized representatives of each part and brand, ultra real. Model-specific products show that phone (e.g. iPhone 14) tilted at the parts' angle with carton + part; broad representative products show no phone.
+- [ ] D6 Shop: improvements/forgotten features; phone/device info must not take too much space or become the main focus; breadcrumbs (Home > Shop > ...) well designed.
+- [ ] D7 Cookies: full design check of the banner and the choose-cookies panel.
+- [ ] D8 Phone/tablet: top bar shows all buttons; bottom bar shows the rest; proper design.
+- [ ] D9 Samsoom pop-ups: same rules, clean; bad connection = sad/disappointed, never smiling; body language matches the message.
+- [ ] D10 No dead gold (gold with black). Only brand colours. Review colour and spacing rules on all devices; nothing broken. Don't take long.
+- [ ] D11 Parts: back board and especially cameras lose detail, look fake, and jump out of frame. Review all renders.
+- [ ] D12 Teardown: confirm it has all models.
