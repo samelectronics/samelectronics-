@@ -1679,3 +1679,20 @@ html body .sn2.cur-pop .sm-paper { left: auto !important; right: -4px !important
   html body .pv-about-b > b { font-size: 19px !important; }
   html body .pv-about-b dl { text-align: start; }
 }
+/* R27e · A26 (owner: "iPad and phone devices (hero): proper sizes"): on an upright tablet the iPad + phone pair read small
+   (546 px of a 1440 scene at 0.57 = 311 px on an 820 screen). The pair is drawn 1.4x as ONE piece: each device scales on its
+   own pivot (its tilt is untouched) and moves by (K-1) x (its pivot - the pair's top centre (1109, 178)), so the two keep
+   their spacing and overlap exactly. Hero.tsx makes the scene and the rail room for the extra height. */
+html body #top[data-tabp] [data-ipad] { scale: 1.4; translate: calc(-389px - 32.4px) calc(var(--hd-y, 900px) + 216px) !important; }
+html body #top[data-tabp] .se-reel[data-hero-dev] { scale: 1.4; translate: calc(-389px + 66.8px) calc(var(--hd-y, 900px) + 220px) !important; }
+html body #top[data-tabp] div:has(+ [data-ipad]) { scale: 1.4; translate: calc(-389px + 70.6px) calc(var(--hd-y, 900px) + 220.4px) !important; }
+/* R27e · A20 (owner: "all backgrounds: real materials, a smooth shine, no flat colour"): the Shop's light page was one flat
+   off-white. Now a soft studio light from the top left, a faint warm bloom on the right and a gentle fall-off to the bottom */
+html body div.shop { background:
+    radial-gradient(1200px 640px at 18% 0, rgba(255,255,255,.95), rgba(255,255,255,0) 62%),
+    radial-gradient(900px 560px at 92% 22%, rgba(247,192,50,.055), rgba(247,192,50,0) 70%),
+    linear-gradient(180deg, #FAFAF8 0%, #F6F6F3 40%, #F1F1ED 100%) !important; }
+html[data-theme="dark"] body div.shop { background: radial-gradient(1200px 640px at 18% 0, rgba(255,255,255,.06), rgba(255,255,255,0) 62%), linear-gradient(180deg, #2C2E31, #26282B 50%, #222427) !important; }
+/* R27e · B24 language sweep: the "All filters" button's line under the title ("Qualität, Farbe, Garantie" in German) was cut
+   by 3px; it may now take a second line instead of an ellipsis, in every language */
+html body .sf-all small { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25 !important; }

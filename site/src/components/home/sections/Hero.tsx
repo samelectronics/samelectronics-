@@ -40,9 +40,11 @@ function usePhoneHeroLayout() {
         top.style.removeProperty('--hd-shift');
         const zz = top.getBoundingClientRect().width / 1440 || 0.57;
         const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / zz;
-        const devY = end + 96, scene = devY + 540 + 90;
+        // R27e (owner: "iPad and phone devices: proper sizes"): on a tablet the pair is drawn 1.4x (CSS, grown from its top
+        // centre), so the scene, the yellow band and the brand rail make room for the taller pair
+        const K = 1.4, devY = end + 96, scene = devY + 571 * K + 70;
         top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
-        top.style.setProperty('--hd-h', Math.ceil((scene + 172) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 + 'px'); top.style.setProperty('--hd-d2', devY + 380 + 'px');
+        top.style.setProperty('--hd-h', Math.ceil((scene + 172) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 * K + 'px'); top.style.setProperty('--hd-d2', devY + 380 * K + 'px');
         return;
       }
       if (window.innerWidth > 760 && window.innerWidth < 1240) { // iPad: the 1440px stage is scaled down, so the text would start under the taller header; the stage moves down just enough

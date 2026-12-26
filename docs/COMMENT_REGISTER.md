@@ -1749,13 +1749,13 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] A17 Shop options, button effects, colour changes.
 - [x] A18 Social media page fixed?
 - [ ] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
-- [ ] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
+- [x] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
 - [x] A21 Q&A graphite background: odd texture.
 - [ ] A22 Phone + tablet review (bar concerns), all languages, ultra-fast.
 - [ ] A23 Entry + section loaders even crazier.
 - [ ] A24 Phone hero: the moving background text incorporated smoothly.
 - [ ] A25 Yellow used properly.
-- [ ] A26 iPad and phone devices (hero) proper redesign and sizes.
+- [x] A26 iPad and phone devices (hero) proper redesign and sizes.
 ### R24 batch
 - [x] B1 Samsoom greets with VPN notice (no VPN on).
 - [x] B2 Pop-up time LED glow: blurred/sharp cut → smooth glow.
@@ -1773,14 +1773,14 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B14 Live Parts Board: flags not huge, same size; parts+cartons take space; random countries.
 - [ ] B15 Repair rig phone: unreal, not 3D like Teardown; rig too; materials/shadows/depth.
 - [x] B16 Repair Lab · Deira Bench: three boxes top right horrible.
-- [ ] B17 Feed phone still 2D.
+- [x] B17 Feed phone still 2D.
 - [x] B18 Visit us · Dubai time: bar copy-pasted from nav; buttons next to WhatsApp/WeChat cramped.
 - [x] B19 Footer glow too fast.
 - [x] B20 Review all animations (no lag); all graphite, never black.
 - [ ] B21 Shop: colours/effects/buttons like Home; nothing crowded.
 - [x] B22 Model view: phone bigger than title/info; better layout.
 - [x] B23 Error pop-up better; "Report" button must work.
-- [ ] B24 Speed + language sweep on everything new.
+- [x] B24 Speed + language sweep on everything new.
 - [ ] B25 Phone/tablet: complete rebuild, every page and feature, Home hero → end, then Shop; size calculations; report.
 - [x] B26 Phone view shown by me differs from the owner's: check nothing is lost on publish.
 - [x] B27 Teardown + rig: must hold the scroll (step), not let you scroll past.
