@@ -1738,10 +1738,10 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] A6 Family pictures = that family's small parts together. Only screen, back cover, camera differ per brand.
 - [x] A7 Find My Part → Repair "coming soon": real flow (model, multi-select faults or inspection, time/price/availability, walk-in, book online), professional.
 - [x] A8 Screenshot-blocked Samsoom pop-up: blur the background.
-- [ ] A9 Home/Shop "where you are" trail: no icons, no button; creative minimal alternative.
-- [ ] A10 Shop gap between top ads and product list: empty, badly laid out; check content customers need.
-- [ ] A11 Quick filters "All filters" button cramped.
-- [ ] A12 Product ads: products too small, empty space, tags crammed.
+- [x] A9 Home/Shop "where you are" trail: no icons, no button; creative minimal alternative.
+- [x] A10 Shop gap between top ads and product list: empty, badly laid out; check content customers need.
+- [x] A11 Quick filters "All filters" button cramped.
+- [x] A12 Product ads: products too small, empty space, tags crammed.
 - [ ] A13 Currency pop-up: Samsoom off-model, paper goes 2D, fake glasses, poor layout, huge flag, random number → real monthly rates, lean.
 - [x] A14 Language pop-up: Samsoom shadow outside circle, jumps out of frame when celebrating.
 - [ ] A15 Shop bar with search crowded/narrow → enlarge (R27: search now inside the main bar, shortcuts fade out).
@@ -1750,7 +1750,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] A18 Social media page fixed?
 - [ ] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
 - [ ] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
-- [ ] A21 Q&A graphite background: odd texture.
+- [x] A21 Q&A graphite background: odd texture.
 - [ ] A22 Phone + tablet review (bar concerns), all languages, ultra-fast.
 - [ ] A23 Entry + section loaders even crazier.
 - [ ] A24 Phone hero: the moving background text incorporated smoothly.
@@ -1762,7 +1762,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B3 Yellow time circle on the bar must match red/green glow circles.
 - [x] B4 Notification X sits on top of the sent time.
 - [x] B5 "Read the full terms": always black bold; yellow glow on hover/click; no stray line after.
-- [ ] B6 Brand belt: logo glows, then outline glows, then smoothly freezes while the rest keeps moving; no lag/glitch.
+- [x] B6 Brand belt: logo glows, then outline glows, then smoothly freezes while the rest keeps moving; no lag/glitch.
 - [x] B7 Find My Part coming-soon categories (e.g. Tools): WhatsApp/WeChat positioning weird.
 - [ ] B8 Review all models/brand representatives; none missing; always auto-pick the latest; watches, tablets, phones.
 - [x] B9 Teardown title line spacing too wide.
