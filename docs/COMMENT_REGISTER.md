@@ -1744,7 +1744,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] A12 Product ads: products too small, empty space, tags crammed.
 - [x] A13 Currency pop-up: Samsoom off-model, paper goes 2D, fake glasses, poor layout, huge flag, random number → real monthly rates, lean.
 - [x] A14 Language pop-up: Samsoom shadow outside circle, jumps out of frame when celebrating.
-- [ ] A15 Shop bar with search crowded/narrow → enlarge (R27: search now inside the main bar, shortcuts fade out).
+- [x] A15 Shop bar with search crowded/narrow → enlarge (R27: search now inside the main bar, shortcuts fade out).
 - [x] A16 Customize window: graphite bar/footer on white body ugly, lone number bland → redesign.
 - [ ] A17 Shop options, button effects, colour changes.
 - [x] A18 Social media page fixed?
@@ -1782,6 +1782,6 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B23 Error pop-up better; "Report" button must work.
 - [ ] B24 Speed + language sweep on everything new.
 - [ ] B25 Phone/tablet: complete rebuild, every page and feature, Home hero → end, then Shop; size calculations; report.
-- [ ] B26 Phone view shown by me differs from the owner's: check nothing is lost on publish.
+- [x] B26 Phone view shown by me differs from the owner's: check nothing is lost on publish.
 - [x] B27 Teardown + rig: must hold the scroll (step), not let you scroll past.
-- [ ] B28 Phone/tablet bar rework, phone logo not right.
+- [x] B28 Phone/tablet bar rework, phone logo not right.
