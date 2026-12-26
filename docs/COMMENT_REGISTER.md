@@ -1806,3 +1806,9 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] D10 No dead gold (gold with black). Only brand colours. Review colour and spacing rules on all devices; nothing broken. Don't take long. — done: 67 dead-gold UI colours replaced
 - [ ] D11 (open: Android camera renders identical across brands; tilt back covers too small) Parts: back board and especially cameras lose detail, look fake, and jump out of frame. Review all renders.
 - [x] D12 Teardown: confirm it has all models. — done: 3,504 models in 15 brands; 3,345 with a real photo, 159 still drawn icons
+
+## R31 (owner, after R30 sheets)
+- [ ] E1 Screens/LCD parts: switched OFF (black glass), never a wallpaper; the phone photo represents the model. Show front AND back of the screen (and of back covers).
+- [ ] E2 Rework the quality of every part render; a representative for each brand and each part we sell, then the grouped families. Nothing fake or cartoonish.
+- [ ] E3 Product view "About this model": title top-left above the phone photo, info on the right.
+- [ ] E4 Product titles + page structure for Google: a consistent title pattern and structured data so a model search finds us first.

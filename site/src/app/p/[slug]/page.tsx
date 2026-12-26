@@ -4,14 +4,14 @@ import { notFound } from 'next/navigation';
 import SitePage from '@/components/site/SitePage';
 import TabTitle from '@/components/site/TabTitle';
 import BuyBox from '@/components/seo/BuyBox';
-import { catalog, partBySlug, modelBySlug, productLd, crumbsLd, abs } from '@/lib/seo';
+import { catalog, partBySlug, modelBySlug, productLd, crumbsLd, abs, seoName } from '@/lib/seo';
 import { site } from '@/content/facts';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return catalog().parts.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = partBySlug((await params).slug); if (!p) return {};
-  return { title: `${p.title} · ${p.gradeName} | Sam Electronics Dubai`, description: `${p.name} for ${p.modelName}, ${p.gradeName} grade by ${p.maker}. Tested, ${p.warranty} warranty. ${p.stock > 0 ? 'In stock' : 'Ask for stock'} in Deira, Dubai; shipped worldwide.`, alternates: { canonical: '/p/' + p.slug }, openGraph: { title: p.title + ' · ' + p.gradeName, images: p.imgBig ? [abs(p.imgBig)] : undefined } };
+  return { title: `${seoName(p)} | Sam Electronics Dubai`, description: `${p.name} for ${p.modelName}, ${p.gradeName} grade by ${p.maker}. Tested, ${p.warranty} warranty. ${p.stock > 0 ? 'In stock' : 'Ask for stock'} in Deira, Dubai; shipped worldwide.`, alternates: { canonical: '/p/' + p.slug }, openGraph: { title: seoName(p), images: p.imgBig ? [abs(p.imgBig)] : undefined } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

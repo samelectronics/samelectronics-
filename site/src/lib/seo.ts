@@ -51,11 +51,24 @@ export const modelBySlug = (s: string) => catalog().models.find((m) => m.slug ==
 export const partBySlug = (s: string) => catalog().parts.find((p) => p.slug === s) || null;
 export const abs = (u: string) => (u.startsWith('http') ? u : SITE + (u.startsWith('/') ? u : '/' + u));
 
+// R31 E4 (owner: "structure titles so Google finds us first for a model"): the title reads as people search:
+// brand + model + part (+ "Replacement" for the parts people replace) and then the grade, e.g.
+// "Samsung Galaxy S23 Screen Replacement · Original". The brand is added when the title doesn't already say it (iPhone, iPad
+// and Pixel already name their maker).
+const REPL = new Set(['SCR', 'BAT', 'BCV', 'CAM', 'FLX', 'FRM']);
+export function seoName(p: SeoPart) {
+  const t = p.title, b = p.brandName || '', has = !b || t.toLowerCase().includes(b.toLowerCase()) || /^(iphone|ipad|apple|pixel)/i.test(t);
+  const base = (has ? t : b + ' ' + t) + (REPL.has(p.cat) && !/replacement/i.test(t) ? ' Replacement' : '');
+  return base + ' · ' + p.gradeName;
+}
 export function productLd(p: SeoPart) {
   return {
-    '@context': 'https://schema.org', '@type': 'Product', name: p.title + ' · ' + p.gradeName, sku: p.id, mpn: p.id, category: p.catName,
+    '@context': 'https://schema.org', '@type': 'Product', name: seoName(p), sku: p.id, mpn: p.id, category: p.catName,
     image: p.imgBig ? [abs(p.imgBig)] : undefined, description: `${p.name} for ${p.modelName}, ${p.gradeName} grade (${p.quality}), made by ${p.maker}. Tested before it ships, ${p.warranty} warranty. Sam Electronics, Deira, Dubai.`,
     brand: { '@type': 'Brand', name: p.brandName || 'Sam Electronics' },
+    // the phone it fits, so a search for the model can match the part (schema.org: isAccessoryOrSparePartFor)
+    isAccessoryOrSparePartFor: p.modelName ? { '@type': 'Product', name: ((p.brandName && !p.modelName.toLowerCase().includes(p.brandName.toLowerCase()) && !/^(iphone|ipad|pixel)/i.test(p.modelName)) ? p.brandName + ' ' : '') + p.modelName, brand: p.brandName ? { '@type': 'Brand', name: p.brandName } : undefined } : undefined,
+    model: p.modelName || undefined,
     offers: { '@type': 'Offer', url: abs('/p/' + p.slug), ...(p.price > 0 ? { priceCurrency: 'AED', price: p.price.toFixed(2) } : {}), availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: p.grade === 'OL' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'Sam Electronics L.L.C' } },
   };
 }

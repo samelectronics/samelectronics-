@@ -166,11 +166,14 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             {model ? (() => { const sp = specOf(model.id), n = D.products.filter((x) => x.model_id === model.id).length, rows = ([['Released', sp?.year ? String(sp.year) : ''], ['Display', sp?.display || ''], ['Chip', sp?.chip || ''], ['Battery', sp?.battery || ''], ['Storage', sp?.storage?.join(' · ') || '']] as [string, string][]).filter((r) => r[1]);
               return (
                 <aside className="pv-about" aria-label={T('About this model')}>
-                  {hasModelPhoto(model.id) ? <span className="pv-about-ph"><ModelPhoto id={model.id} h={168} /></span> : null}
-                  <div className="pv-about-b">
+                  {/* R31 E3 (owner): the model's name on the left above its photo, the facts on the right */}
+                  <div className="pv-about-l">
                     <small>{T('ABOUT THIS MODEL')}</small>
                     <b>{model.name}</b>
                     <span>{p.brandName}{model.series ? ' · ' + model.series : ''} · {T(model.device === 'tablet' ? 'Tablet' : model.device === 'watch' ? 'Watch' : 'Phone')}</span>
+                    {hasModelPhoto(model.id) ? <span className="pv-about-ph"><ModelPhoto id={model.id} h={168} /></span> : null}
+                  </div>
+                  <div className="pv-about-b">
                     {rows.length ? <dl>{rows.map(([k, v]) => <div key={k} className={'pv-spc' + (k === 'Storage' ? ' w' : '')}><dt>{T(k)}</dt><dd>{v}</dd></div>)}</dl> : null}
                     <a href={'/brands#' + model.id}>{n} {T(n === 1 ? 'part for this model' : 'parts for this model')} →</a>
                   </div>

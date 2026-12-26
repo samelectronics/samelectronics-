@@ -1877,18 +1877,24 @@ html body .pv .pv-bar .sp-crumb.dark i { width: 6px !important; min-width: 0 !im
 html[dir="rtl"] body .pv .pv-bar .sp-crumb.dark i { transform: rotate(-135deg) !important; }
 @media (max-width: 699px) { html body .pv .pv-bar .sp-crumb.dark > a:first-child, html body .pv .pv-bar .sp-crumb.dark > a:first-child + i { display: none !important; } }
 
-/* About this model: a compact strip under the gallery, never a second hero */
-html body .pv-about { grid-template-columns: 64px minmax(0, 1fr) !important; gap: 14px !important; padding: 12px 16px !important; align-items: center !important; }
-html body .pv-about-ph { padding: 0 !important; } html body .pv-about-ph::after { display: none !important; }
-html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 84px !important; }
-html body .pv-about-b > b { font-size: 15px !important; line-height: 1.2; }
-html body .pv-about-b > span { font-size: 12px !important; }
-html body .pv-about-b small { font-size: 9.5px !important; }
-html body .pv-about-b dl { display: flex !important; flex-wrap: wrap; gap: 2px 12px !important; margin: 6px 0 !important; }
-html body .pv-about-b dl .pv-spc { display: inline-flex !important; gap: 4px; padding: 0 !important; background: none !important; border: 0 !important; }
-html body .pv-about-b dl dt { font-size: 11px !important; color: #8A8D92 !important; } html body .pv-about-b dl dd { font-size: 11px !important; color: #26282B !important; margin: 0 !important; }
-html body .pv-about-b dl .pv-spc.w { display: none !important; }
-html body .pv-about-b a { font-size: 12px !important; }
+/* R31 E3 About this model: left = eyebrow, name, brand line and the phone photo under them; right = the facts as a tidy
+   two-column list and the parts link. Compact, never a second hero. */
+html body .pv-about { display: grid !important; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important; gap: 18px !important; padding: 16px 18px !important; align-items: center !important; text-align: start !important; }
+html body .pv-about-l { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+html body .pv-about-l small { font: 600 9.5px/1.2 'JetBrains Mono', monospace !important; letter-spacing: .14em; color: #6A6E74 !important; }
+html body .pv-about-l b { font: 700 17px/1.2 'Space Grotesk', sans-serif !important; color: #26282B !important; }
+html body .pv-about-l > span:not(.pv-about-ph) { font-size: 12px !important; color: #6B6E73 !important; }
+html body .pv-about-ph { padding: 10px 0 0 !important; align-self: center; } html body .pv-about-ph::after { display: none !important; }
+html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 116px !important; }
+html body .pv-about-b { display: flex !important; flex-direction: column; gap: 10px; min-width: 0; text-align: start !important; align-items: stretch !important; }
+html body .pv-about-b dl { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px 14px !important; margin: 0 !important; }
+html body .pv-about-b dl .pv-spc { display: flex !important; flex-direction: column; gap: 2px; padding: 0 !important; background: none !important; border: 0 !important; text-align: start !important; }
+html body .pv-about-b dl .pv-spc.w { grid-column: 1 / -1; display: flex !important; }
+html body .pv-about-b dl dt { font: 600 9.5px/1.2 'JetBrains Mono', monospace !important; letter-spacing: .1em; text-transform: uppercase; color: #8A8D92 !important; }
+html body .pv-about-b dl dd { font: 500 13px/1.35 Inter, sans-serif !important; color: #26282B !important; margin: 0 !important; }
+html body .pv-about-b a { font: 600 12.5px/1.2 Inter, sans-serif !important; color: #26282B !important; text-decoration: none !important; align-self: flex-start; padding: 7px 12px; border-radius: 999px; background: #ECEDEF; }
+html body .pv-about-b a:hover { background: #F7C032; }
+@media (max-width: 420px) { html body .pv-about { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; gap: 12px !important; padding: 14px !important; } html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 96px !important; } }
 html body .pv .pv-bar .sp-crumb.dark i { border-style: solid !important; border-color: #B4B7BB !important; border-width: 1.6px 1.6px 0 0 !important; }
 html body .pv .pv-bar .sp-crumb.dark > span:last-child { background: rgba(247,192,50,.24) !important; border-radius: 999px !important; padding: 6px 10px !important; }
 html body .pv .pv-bar .sp-crumb.dark > span:last-child::after { display: none !important; }
@@ -1902,3 +1908,4 @@ html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child { color: #F7C032 
 html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child::after, html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child::before { display: none !important; }
 html body .sp-wrap > nav.sp-crumb:not(.dark) > i { background: none !important; background-image: none !important; box-shadow: none !important; clip-path: none !important; }
 html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child { color: #FFFFFF !important; background: #3E4045 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+html body .pv .pv-about-b dl dd, html body .pv .pv-about-b dl dt { text-align: start !important; justify-self: start !important; }
