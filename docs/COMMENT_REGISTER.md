@@ -1810,8 +1810,8 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 ## R31 (owner, after R30 sheets)
 - [ ] E1 Screens/LCD parts: switched OFF (black glass), never a wallpaper; the phone photo represents the model. Show front AND back of the screen (and of back covers).
 - [ ] E2 Rework the quality of every part render; a representative for each brand and each part we sell, then the grouped families. Nothing fake or cartoonish.
-- [ ] E3 Product view "About this model": title top-left above the phone photo, info on the right.
-- [ ] E4 Product titles + page structure for Google: a consistent title pattern and structured data so a model search finds us first.
-- [ ] E5 Model hint on part cards: the phone stands aligned with the carton and part (same baseline, same angle, same light), not pasted beside it; show only the BACK of the phone; just a hint of the model.
-- [ ] E6 Phone/tablet top and bottom bars: still not liked; review in detail.
+- [x] E3 (done: title, brand and photo on the left; facts as label/value pairs on the right; phone and laptop checked) Product view "About this model": title top-left above the phone photo, info on the right.
+- [x] E4 (done: page title = Brand + Model + Part + "Replacement" · grade; Product schema with isAccessoryOrSparePartFor naming the phone, brand, model, condition, seller) Product titles + page structure for Google: a consistent title pattern and structured data so a model search finds us first.
+- [x] E5 (done: the phone's BACK only, behind the carton on the same floor line and the same turn; the carton hides the rest; broad parts show no phone) Model hint on part cards: the phone stands aligned with the carton and part (same baseline, same angle, same light), not pasted beside it; show only the BACK of the phone; just a hint of the model.
+- [x] E6 (done: compact search key had no icon, now an arrow; the quick-tour pill no longer hides under the bar; links row = equal tabs on phone AND tablet, the current page a graphite pill with yellow text, no underline. Bottom: there is no bottom bar on phone/tablet, only the Samsoom button) Phone/tablet top and bottom bars: still not liked; review in detail.
 - [ ] E7 Final sweep (speed, languages, functions, circuits and details); before it, report what is missing and whether everything was reviewed.
