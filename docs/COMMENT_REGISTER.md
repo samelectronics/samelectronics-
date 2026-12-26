@@ -1736,16 +1736,16 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] A4 Screen per brand built from the phone model.
 - [ ] A5 Dedicated ultra-real part per sub-part (30 sub-parts, Display→Accessories list), same carton idea, carton title per part.
 - [ ] A6 Family pictures = that family's small parts together. Only screen, back cover, camera differ per brand.
-- [ ] A7 Find My Part → Repair "coming soon": real flow (model, multi-select faults or inspection, time/price/availability, walk-in, book online), professional.
-- [ ] A8 Screenshot-blocked Samsoom pop-up: blur the background.
+- [x] A7 Find My Part → Repair "coming soon": real flow (model, multi-select faults or inspection, time/price/availability, walk-in, book online), professional.
+- [x] A8 Screenshot-blocked Samsoom pop-up: blur the background.
 - [ ] A9 Home/Shop "where you are" trail: no icons, no button; creative minimal alternative.
 - [ ] A10 Shop gap between top ads and product list: empty, badly laid out; check content customers need.
 - [ ] A11 Quick filters "All filters" button cramped.
 - [ ] A12 Product ads: products too small, empty space, tags crammed.
 - [ ] A13 Currency pop-up: Samsoom off-model, paper goes 2D, fake glasses, poor layout, huge flag, random number → real monthly rates, lean.
-- [ ] A14 Language pop-up: Samsoom shadow outside circle, jumps out of frame when celebrating.
+- [x] A14 Language pop-up: Samsoom shadow outside circle, jumps out of frame when celebrating.
 - [ ] A15 Shop bar with search crowded/narrow → enlarge (R27: search now inside the main bar, shortcuts fade out).
-- [ ] A16 Customize window: graphite bar/footer on white body ugly, lone number bland → redesign.
+- [x] A16 Customize window: graphite bar/footer on white body ugly, lone number bland → redesign.
 - [ ] A17 Shop options, button effects, colour changes.
 - [ ] A18 Social media page fixed?
 - [ ] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
@@ -1763,7 +1763,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] B4 Notification X sits on top of the sent time.
 - [ ] B5 "Read the full terms": always black bold; yellow glow on hover/click; no stray line after.
 - [ ] B6 Brand belt: logo glows, then outline glows, then smoothly freezes while the rest keeps moving; no lag/glitch.
-- [ ] B7 Find My Part coming-soon categories (e.g. Tools): WhatsApp/WeChat positioning weird.
+- [x] B7 Find My Part coming-soon categories (e.g. Tools): WhatsApp/WeChat positioning weird.
 - [ ] B8 Review all models/brand representatives; none missing; always auto-pick the latest; watches, tablets, phones.
 - [ ] B9 Teardown title line spacing too wide.
 - [ ] B10 Token-unlocked pop-up timer too fast → slower.
@@ -1772,10 +1772,10 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] B13 Back cover per brand (Apple logo, latest camera), realistic texture/shadows; LCDs, batteries, cameras per brand; small parts ultra real; distinct representative per brand.
 - [ ] B14 Live Parts Board: flags not huge, same size; parts+cartons take space; random countries.
 - [ ] B15 Repair rig phone: unreal, not 3D like Teardown; rig too; materials/shadows/depth.
-- [ ] B16 Repair Lab · Deira Bench: three boxes top right horrible.
+- [x] B16 Repair Lab · Deira Bench: three boxes top right horrible.
 - [ ] B17 Feed phone still 2D.
 - [ ] B18 Visit us · Dubai time: bar copy-pasted from nav; buttons next to WhatsApp/WeChat cramped.
-- [ ] B19 Footer glow too fast.
+- [x] B19 Footer glow too fast.
 - [ ] B20 Review all animations (no lag); all graphite, never black.
 - [ ] B21 Shop: colours/effects/buttons like Home; nothing crowded.
 - [ ] B22 Model view: phone bigger than title/info; better layout.
@@ -1783,5 +1783,5 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] B24 Speed + language sweep on everything new.
 - [ ] B25 Phone/tablet: complete rebuild, every page and feature, Home hero → end, then Shop; size calculations; report.
 - [ ] B26 Phone view shown by me differs from the owner's: check nothing is lost on publish.
-- [ ] B27 Teardown + rig: must hold the scroll (step), not let you scroll past.
+- [x] B27 Teardown + rig: must hold the scroll (step), not let you scroll past.
 - [ ] B28 Phone/tablet bar rework, phone logo not right.
