@@ -1668,4 +1668,4 @@ html body .sm-paper .pg em { color: #1A1B1D !important; }
 html body .sn2.cur-pop .sn2-sam { overflow: hidden !important; clip-path: none !important; border-radius: 50% !important; }
 html body .sn2.cur-pop .sn2-sam .cur-sam { bottom: 2px !important; transform: translateX(-50%) scale(.6) !important; }
 html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side { transform: translateX(-50%) scale(.6) rotate(-3deg) !important; }
-html body .sn2.cur-pop .sm-paper { left: auto !important; right: -18px !important; top: 46px !important; width: 58px !important; height: 74px !important; z-index: 4 !important; }
+html body .sn2.cur-pop .sm-paper { left: auto !important; right: -4px !important; top: -8px !important; width: 58px !important; height: 74px !important; z-index: 4 !important; }

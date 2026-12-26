@@ -1742,7 +1742,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] A10 Shop gap between top ads and product list: empty, badly laid out; check content customers need.
 - [x] A11 Quick filters "All filters" button cramped.
 - [x] A12 Product ads: products too small, empty space, tags crammed.
-- [ ] A13 Currency pop-up: Samsoom off-model, paper goes 2D, fake glasses, poor layout, huge flag, random number → real monthly rates, lean.
+- [x] A13 Currency pop-up: Samsoom off-model, paper goes 2D, fake glasses, poor layout, huge flag, random number → real monthly rates, lean.
 - [x] A14 Language pop-up: Samsoom shadow outside circle, jumps out of frame when celebrating.
 - [ ] A15 Shop bar with search crowded/narrow → enlarge (R27: search now inside the main bar, shortcuts fade out).
 - [x] A16 Customize window: graphite bar/footer on white body ugly, lone number bland → redesign.
