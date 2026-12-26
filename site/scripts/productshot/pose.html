@@ -780,7 +780,11 @@ function productBase() {
     const lay = CAMS[Q.get('brand') || ''] || CAMS.apple;
     const glassM = new THREE.MeshPhysicalMaterial({ color: 0x0b0d1a, roughness: 0.04, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [220, 680], envMapIntensity: 2.4 });
     const innerM = new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: 0.2, metalness: 0.3 });
-    const canM = mMetal(0x6c7077, 0.3), barM = mBlack(0.3), brkM = mMetal(0xcdd0d4, 0.16), ringM = new THREE.MeshPhysicalMaterial({ color: 0xe4e6e9, metalness: 1, roughness: 0.1, clearcoat: 0.7, clearcoatRoughness: 0.05, envMapIntensity: 2.4 }), flxM = mFlexB(); /* R28: a polished stainless bracket and black flex, like the real module */
+    // R31 D11 (owner: "cameras lose detail, look fake"; every brand looked the same): each brand's real module: Apple a polished
+    // steel bracket; Samsung separate modules (no shared bracket); Huawei/Honor/vivo/Xiaomi/OnePlus a round dark bracket under the
+    // round island; the rest a black anodised bracket. Android lens rings are dark anodised, not bright chrome.
+    const CBR = Q.get('brand') || '', BST = CBR === 'apple' || !CBR ? 'steel' : CBR === 'samsung' ? 'none' : /^(huawei|honor|vivo|xiaomi|oneplus)$/.test(CBR) ? 'round' : 'black';
+    const canM = mMetal(0x6c7077, 0.3), barM = mBlack(0.3), brkM = BST === 'steel' ? mMetal(0xcdd0d4, 0.16) : new THREE.MeshPhysicalMaterial({ color: 0x24262a, metalness: 0.8, roughness: 0.34, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 1.6 }), ringM = BST !== 'steel' ? new THREE.MeshPhysicalMaterial({ color: 0x3a3d43, metalness: 1, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.1, envMapIntensity: 2 }) : new THREE.MeshPhysicalMaterial({ color: 0xe4e6e9, metalness: 1, roughness: 0.1, clearcoat: 0.7, clearcoatRoughness: 0.05, envMapIntensity: 2.4 }), flxM = mFlexB(); /* R28: a polished stainless bracket and black flex, like the real module */
     const rear = new THREE.Group(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
     for (const [x, y, k] of lay) {
       const u = new THREE.Group(), z = k === 'L' ? 0.36 : k === 'P' ? 0.3 : k === 'S' ? 0.2 : 0.3;
@@ -806,7 +810,9 @@ function productBase() {
       u.position.set(x, y, 0.02); rear.add(u);
     }
     const bw = x1 - x0 + 0.06, bh = y1 - y0 + 0.06, bcx = (x0 + x1) / 2, bcy = (y0 + y1) / 2;
-    const brk = new THREE.Mesh(new THREE.ExtrudeGeometry(rshape(bw + 0.1, bh + 0.1, Math.min(0.16, (bw + 0.1) / 2 - 0.01, (bh + 0.1) / 2 - 0.01)), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 5, curveSegments: 32 }), brkM); brk.position.set(bcx, bcy, 0.035); rear.add(brk); /* R28: the bracket wraps the cans like Apple's real module */
+    if (BST !== 'none') { const dmax = Math.max(bw, bh) + 0.12, shp = BST === 'round' ? rshape(dmax, dmax, dmax / 2 - 0.001) : rshape(bw + 0.1, bh + 0.1, Math.min(0.16, (bw + 0.1) / 2 - 0.01, (bh + 0.1) / 2 - 0.01));
+      const brk = new THREE.Mesh(new THREE.ExtrudeGeometry(shp, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 5, curveSegments: 48 }), brkM); brk.position.set(bcx, bcy, 0.035); rear.add(brk); }
+    else rear.children.forEach((u) => { const tail = RB(0.1, 0.34, 0.006, 0.01, flxM); tail.position.set(u.position.x, u.position.y - 0.3, -0.1); rear.add(tail); }); /* Samsung: every camera its own module and its own short flex into the spine */ /* R28: the bracket wraps the cans like Apple's real module */
     // flexes: one short ribbon behind each can into a spine that runs down to the connector
     const spineTop = bcy, spineBot = y0 - 0.55; const sp = RB(0.16, spineTop - spineBot, 0.008, 0.01, flxM); sp.position.set(bcx, (spineTop + spineBot) / 2, -0.1); rear.add(sp);
     const st = RB(0.24, 0.12, 0.02, 0.01, mMetal(0xc4c8cd, 0.3)); st.position.set(bcx, spineBot + 0.12, -0.09); rear.add(st);
