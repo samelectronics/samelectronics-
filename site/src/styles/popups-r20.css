@@ -1643,3 +1643,29 @@ html.se-f-shopgrid body #faq.fq-sec, html.se-f-shopgrid main #faq.fq-sec { backg
     radial-gradient(60% 70% at 18% 30%, rgba(247,192,50,.035), transparent 70%),
     radial-gradient(130% 100% at 50% 45%, rgba(0,0,0,0) 60%, rgba(20,21,23,.38)),
     linear-gradient(180deg, #34363A 0%, #2C2E31 35%, #26282B 70%, #222427 100%) !important; }
+
+/* R27e · A13 (owner: "fake glasses", "the paper goes 2D"): real reading glasses and a real curved rate sheet.
+   Glasses: a moulded graphite frame (lit top edge, darker bottom), a thicker brow rim, a soft shadow on his face, clear
+   lenses with a faint blue tint and one diagonal glint. Sheet: shaded like a page that bends away from the light, a
+   stack of sheets behind it giving it thickness, a lit top edge and a real drop shadow. */
+html body .sm-specs i { width: 30px !important; height: 26px !important; top: 0 !important; border: 2.6px solid #2E3034 !important; border-top-color: #55585D !important; border-bottom-color: #1A1B1D !important; border-radius: 10px 10px 13px 13px !important;
+  background: linear-gradient(150deg, rgba(255,255,255,.6) 0 10%, rgba(255,255,255,0) 11% 58%, rgba(255,255,255,.24) 59% 63%, rgba(255,255,255,0) 64%), radial-gradient(circle at 50% 72%, rgba(190,220,240,.06), rgba(130,160,190,.16)) !important;
+  box-shadow: 0 2.5px 2.5px -1px rgba(20,21,23,.32), 0 -.5px 0 rgba(255,255,255,.25) !important; }
+html body .sm-specs i::before { content: ''; position: absolute; left: -2.6px; right: -2.6px; top: -2.6px; height: 6px; border-radius: 10px 10px 3px 3px; background: linear-gradient(180deg, #5A5D62, #26282B); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+html body .sm-specs i.l { left: 10px !important; } html body .sm-specs i.r { right: 10px !important; }
+html body .sm-specs i::after { height: 2.4px !important; top: 6px !important; width: 10px !important; background: linear-gradient(180deg, #4A4D52, #1A1B1D) !important; }
+html body .sm-specs i.l::after { left: -12px !important; } html body .sm-specs i.r::after { right: -12px !important; }
+html body .sm-specs b { top: 7px !important; width: 11px !important; margin-left: -5.5px !important; height: 6px !important; border-width: 2.4px !important; border-color: #3D3E3F !important; }
+html body .sm-paper .pg:not(.back) { background:
+    linear-gradient(180deg, rgba(255,255,255,.9) 0, rgba(255,255,255,0) 6%),
+    linear-gradient(90deg, #E6E2D8 0%, #FFFFFF 16%, #FCFBF7 52%, #EEEBE3 80%, #D6D2C7 100%) !important;
+  box-shadow: 0 12px 16px -8px rgba(20,21,23,.55), 0 3px 4px -2px rgba(20,21,23,.35), inset -4px 0 7px -3px rgba(120,110,90,.35), inset 0 0 0 .5px rgba(38,40,43,.16) !important; }
+html body .sm-paper .pg.back { background: linear-gradient(90deg, #CFCBBF, #E6E2D8 40%, #D2CEC2) !important; box-shadow: 1.5px 1.5px 0 #BDB8AB, 3px 3px 0 #D9D5CA, 0 10px 14px -8px rgba(20,21,23,.45) !important; }
+html body .sm-paper .pg em { color: #1A1B1D !important; }
+/* R27e (owner: "Samsoom always goes outside the circle; look at the tutorial pop-up, he's perfectly aligned"): the currency
+   pop-up no longer lets him break out of the top. Same rule as the tutorial: the circle clips him, he is sized to sit inside
+   it with a little air around the antenna, and the rate sheet is held low in front of him, inside the frame too. */
+html body .sn2.cur-pop .sn2-sam { overflow: hidden !important; clip-path: none !important; border-radius: 50% !important; }
+html body .sn2.cur-pop .sn2-sam .cur-sam { bottom: 2px !important; transform: translateX(-50%) scale(.6) !important; }
+html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side { transform: translateX(-50%) scale(.6) rotate(-3deg) !important; }
+html body .sn2.cur-pop .sm-paper { left: auto !important; right: -18px !important; top: 46px !important; width: 58px !important; height: 74px !important; z-index: 4 !important; }
