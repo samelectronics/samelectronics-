@@ -1785,3 +1785,9 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B26 Phone view shown by me differs from the owner's: check nothing is lost on publish.
 - [x] B27 Teardown + rig: must hold the scroll (step), not let you scroll past.
 - [x] B28 Phone/tablet bar rework, phone logo not right.
+
+## R29 (owner, after the R28 screenshots)
+- [ ] C1 Loader: never use parts there (orbiting parts and the exploded phone look cheap, "thrown there"). Crazier with no parts.
+- [ ] C2 Back covers look cheap: no details, no shadows, no material texture, no real lighting. Must look like real product photos.
+- [ ] C3 Sizing: Display family shows tiny screens then suddenly two huge ones. Every part picture the same visual size.
+- [ ] C4 Accessories glass is a plain rectangle: must clearly be a phone protector (phone shape, cut-outs, edge, detail).
