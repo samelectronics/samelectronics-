@@ -1522,3 +1522,4 @@ html body .ia3:not([data-tone="y"]):not([data-tone="d"]):not([data-tone="dark"])
 /* R25 #16 tablet: the brand-belt stock panel's two buttons never clip ("Browse all pro…"); they wrap to full lines */
 @media (max-width: 1100px) { html body .hb-acts { flex-wrap: wrap !important; row-gap: 6px !important; } html body .hb-acts > button, html body .hb-acts > a { flex: 1 1 auto !important; overflow: visible !important; justify-content: center; text-align: center; } }
 html body div:has(> button[data-tour="samsoom"]) { translate: 0 calc(-1 * var(--fab-lift, 0px)); transition: translate .35s cubic-bezier(.3,.7,.2,1); }
+@media (pointer: coarse) { html body :is(.sx-crumb, .sp-crumb) a { display: inline-block; padding: 12px 6px !important; margin: -12px -6px !important; } }
