@@ -381,7 +381,7 @@ section.cx .cx-lvl { display: none !important; } /* the ladder under the cards i
 /* levels: the metal changes */
 .mc .cx-card.k-circuit.lv-2 { color: #2B2008; background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, rgba(0,0,0,0) 1px 3px), radial-gradient(120% 95% at var(--lx) var(--ly), rgba(255,255,255,.4), rgba(255,255,255,0) 42%), linear-gradient(140deg, #FBE7AE 0%, #E2B13D 38%, #B9861B 72%, #E5BC55 100%) !important; }
 .mc .k-circuit.lv-2 .nm, .mc .k-circuit.lv-2 .top b { background: linear-gradient(180deg, #4A3A10, #2B2008); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255,240,190,.6)); }
-.mc .k-circuit.lv-2 .no, .mc .k-circuit.lv-2 .bot b { color: #2B2008; filter: none; } .mc .k-circuit.lv-2 .bot small, .mc .k-circuit.lv-2 .top small { color: rgba(43,32,8,.6); }
+.mc .k-circuit.lv-2 .no, .mc .k-circuit.lv-2 .bot b { color: #26282B; filter: none; } .mc .k-circuit.lv-2 .bot small, .mc .k-circuit.lv-2 .top small { color: rgba(43,32,8,.6); }
 .mc .k-circuit.lv-2 svg.cx-trace path { stroke: rgba(90,60,0,.45); filter: none; } .mc .k-circuit.lv-2 svg.cx-trace path:nth-child(odd) { stroke: #FFF6D6; }
 .mc .cx-card.k-circuit.lv-3 { background: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, rgba(0,0,0,0) 1px 3px), radial-gradient(120% 95% at var(--lx) var(--ly), rgba(247,192,50,.22), rgba(247,192,50,0) 42%), linear-gradient(150deg, #2A2418 0%, #121110 45%, #050505 80%, #1E1A12 100%) !important; }
 .mc .cx-card.k-circuit.lv-3::after { box-shadow: inset 0 0 0 2px rgba(247,192,50,.65), inset 0 0 24px rgba(0,0,0,.5); }
@@ -445,7 +445,7 @@ section.cx .cx-lvl { display: none !important; } /* the ladder under the cards i
 .mc .k-circuit svg.cx-trace { display: none !important; }
 .mc .k-circuit .cx-holo { inset: 22px 22px auto auto !important; width: 40px !important; height: 30px !important; }
 .mc .k-circuit .cx-logo { display: none !important; }
-.mc .k-circuit .cx-card-in::after { content: 'SE'; position: absolute; inset-inline-end: 22px; bottom: 18px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: .06em; color: #2B2008;
+.mc .k-circuit .cx-card-in::after { content: 'SE'; position: absolute; inset-inline-end: 22px; bottom: 18px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: .06em; color: #26282B;
   background: radial-gradient(circle at 35% 30%, #FFF4D1 0%, #E9CF85 35%, #C9A04A 70%, #8E6A1A 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -2px 3px rgba(90,60,0,.5), 0 0 0 1px rgba(0,0,0,.55), 0 3px 5px rgba(0,0,0,.55); text-shadow: 0 1px 0 rgba(255,240,190,.6); }
 .mc .k-circuit .cx-card-in { background: url(/assets/card/guilloche.svg) center / 100% 100% no-repeat; }
 /* owner (18 Nov): "remove that weird white rainbow box; where the round mark is, make it look like a hole cut into the

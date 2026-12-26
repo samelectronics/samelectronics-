@@ -22,7 +22,7 @@ const PIPS: Record<string, number> = { bronze: 1, silver: 2, gold: 3, platinum: 
 const METAL: Record<string, [string, string, string, string]> = {
   bronze: ['#FFD2AE', '#D08A55', '#9A5A2C', '#5E3214'],
   silver: ['#FFFFFF', '#DCE1E6', '#A3AAB2', '#5F666E'],
-  gold: ['#FFF4C8', '#F7C032', '#D39A12', '#7A5204'],
+  gold: ['#FFF4C8', '#F7C032', '#F7C032', '#26282B'],
   platinum: ['#FFFFFF', '#EEF1F5', '#C4CAD2', '#7C838C'],
   off: ['#5A5E64', '#3D4045', '#2E3034', '#202225'],
 };

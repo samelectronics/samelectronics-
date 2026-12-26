@@ -108,7 +108,7 @@ export default function ShopReel({ onCat, onDeals, onShop }: { onCat: (c: string
       (l) => { fill('#F7C032', '#E8A912'); const s = u(); spot(W * 0.6, H * 0.5, H, 'rgba(255,255,255,.35)'); beams(l, '255,250,232', 0.7); ghost('BATTERY', l, true);
         const k = eo(l * 2), cx = narrow() ? W * 0.5 : W * 0.62; pic('bat', cx, narrow() ? H * 0.62 : H * 0.55, H * (narrow() ? 0.42 : 0.78), (1 - k) * 1.2, k);
         const tx = narrow() ? W * 0.06 : W * 0.08; text(T('Battery week.'), tx, H * 0.36, font(800, Math.round(6.4 * s)), G, 'left', eo((l - 0.1) * 3));
-        text(T('Genuine cells, tested before they ship.'), tx, H * 0.36 + 4.6 * s, '500 ' + Math.round(1.9 * s) + 'px Inter, sans-serif', '#4A3A00', 'left', eo((l - 0.2) * 3));
+        text(T('Genuine cells, tested before they ship.'), tx, H * 0.36 + 4.6 * s, '500 ' + Math.round(1.9 * s) + 'px Inter, sans-serif', '#26282B', 'left', eo((l - 0.2) * 3));
         const st = l - 0.42; if (st > 0) { const sc = st < 0.12 ? 2.2 - (st / 0.12) * 1.2 : 1, sx = (narrow() ? W * 0.78 : W * 0.86), sy = H * 0.3; x.save(); x.translate(sx, sy); x.rotate(-0.18); x.scale(sc, sc); const r = 9 * s;
           x.fillStyle = G; x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 2; x.setLineDash([4, 3]); x.beginPath(); x.arc(0, 0, r * 0.84, 0, Math.PI * 2); x.stroke(); x.setLineDash([]);
           text('-15%', 0, r * 0.22, font(800, Math.round(4.6 * s)), Y, 'center'); x.restore(); if (st < 0.06) { x.globalAlpha = 0.25; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } } },

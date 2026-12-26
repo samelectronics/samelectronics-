@@ -47,14 +47,14 @@ html.se-pswitch body::before { z-index: 2147481999; } html.se-pswitch body::afte
    one is marked by a small yellow check and a yellow bar on its edge instead of heavy bold grey. */
 html body .shop-bar .sm-btn, html body .shop-bar .sm-btn:hover { box-shadow: none !important; background: transparent !important; border-radius: 0 !important; height: 32px; padding: 0 6px 0 2px !important; }
 html body .shop-bar .sm-btn b { font-weight: 600; color: #26282B; }
-html body .shop-bar .sm-btn svg { color: #C99A1E; transition: transform .2s; }
+html body .shop-bar .sm-btn svg { color: #26282B; transition: transform .2s; }
 html body .shop-bar .sm-wrap.open .sm-btn svg { transform: rotate(180deg); }
 html body .sm-sheet { min-width: 240px; padding: 6px !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 0 0 1px #E4E5E8, 0 18px 40px -18px rgba(38,40,43,.35) !important; }
 html body .sm-opt, html body .sm-opt:hover, html body .sm-opt.hi, html body .sm-opt.on { position: relative; padding: 10px 12px 10px 16px !important; border-radius: 9px !important; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif !important; color: #3D3E3F !important; background: transparent !important; box-shadow: none !important; filter: none !important; transform: none !important; translate: none !important; }
 html body .sm-opt.hi, html body .sm-opt:hover { background: #FFF8E3 !important; color: #26282B !important; }
 html body .sm-opt.on { color: #26282B !important; font-weight: 600 !important; }
 html body .sm-opt.on::before { content: ''; position: absolute; inset-inline-start: 5px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: #F7C032; }
-html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #C99A1E !important; stroke: #C99A1E !important; }
+html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #26282B !important; stroke: #F7C032 !important; }
 
 /* Website chat (owner R20 #3): its own designed icon, a yellow chat bubble on a graphite tile with the store
    logo tinted inside the bubble (cropped, not shown in full). Used in the bar, the contact rows, the sheet mark
@@ -179,7 +179,7 @@ html body .sp-crumb { display: flex !important; flex-wrap: wrap; align-items: ce
 html body .sp-crumb:is(:hover, :focus-within) { opacity: 1; }
 html body .sp-crumb a, html body .sp-crumb span { color: inherit !important; text-decoration: none !important; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; font: inherit !important; transition: color .2s ease; }
 html body .sp-crumb a:is(:hover, :focus-visible) { color: #F7C032 !important; }
-html body .sp-crumb.dark a:is(:hover, :focus-visible), html body :is(.pv, .shs, [data-tone="light"]) .sp-crumb a:is(:hover, :focus-visible) { color: #A77A0B !important; }
+html body .sp-crumb.dark a:is(:hover, :focus-visible), html body :is(.pv, .shs, [data-tone="light"]) .sp-crumb a:is(:hover, :focus-visible) { color: #26282B !important; }
 html body .sp-crumb a:active { opacity: .7; }
 html body .sp-crumb [aria-current], html body .sp-crumb > span:last-child { font-weight: 600 !important; }
 html body .sp-crumb > i { display: inline-block !important; flex: none; width: 5px !important; height: 5px !important; margin: 0 1px !important; border: solid currentColor !important; border-width: 1.5px 1.5px 0 0 !important;
@@ -508,7 +508,7 @@ html body .sn2.lp3 .lp3-meta .lp3-bar { flex: 1 1 auto; min-width: 0; display: b
 html body .sn2.lp3.cur-pop .sn2-h { min-height: 0; }
 
 /* R22 #3: models from the brand charts with no stock yet */
-html body .fp-mt small.soon { color: #B07A00 !important; font-weight: 600; }
+html body .fp-mt small.soon { color: #26282B !important; font-weight: 600; }
 /* R22 #19: one logo during a page switch: the placeholder goes once the switch screen is up */
 html.se-pswitch.se-ps-live body::after { display: none !important; }
 /* R22 #22: the hovered brand lifts out of the rolling belt (a glass card under the pointer) and glides back on leave */
@@ -1072,7 +1072,7 @@ html body .fc-bars i { background: #1A1B1D !important; }
    opens a 2 x 2 panel right in the card: WhatsApp / E-mail / Copy / Call, each with what it does under the name. */
 html body .ers { background: radial-gradient(70% 60% at 50% 20%, #FFFFFF, #F2F3F4 60%, #E8E9EB) !important; }
 html body .ers-card { box-shadow: 0 0 0 1px rgba(38,40,43,.06), 0 40px 80px -40px rgba(38,40,43,.5) !important; }
-html body .ers-k { color: #B07F12 !important; }
+html body .ers-k { color: #26282B !important; }
 html body .ers-why { background: #FFF8E3 !important; box-shadow: inset 3px 0 0 #F7C032; border-radius: 10px !important; }
 html body .ers-acts { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px !important; }
 html body .ers-b { justify-content: center; height: 48px !important; padding: 0 12px !important; font-size: 14.5px !important; text-align: center; line-height: 1.15; cursor: pointer; transition: transform .2s cubic-bezier(.2,.9,.3,1), box-shadow .2s, background .2s; }

@@ -98,7 +98,7 @@ html:not([data-theme="dark"]) body .lvs { color: #26282B !important;
   box-shadow: 0 0 0 1.5px #F7C032, 0 0 40px -6px rgba(247,192,50,.55), 0 50px 100px -30px rgba(20,22,26,.45) !important; }
 html:not([data-theme="dark"]) body .lvs::before { opacity: .25; }
 html:not([data-theme="dark"]) body .lvs-sam { box-shadow: 0 0 0 6px #fff, 0 0 0 7.5px #F7C032, 0 0 34px rgba(247,192,50,.6), 0 18px 30px -10px rgba(20,22,26,.35) !important; }
-html:not([data-theme="dark"]) body .lvs-k { color: #B07D00 !important; }
+html:not([data-theme="dark"]) body .lvs-k { color: #26282B !important; }
 html:not([data-theme="dark"]) body .lvs-h { color: #26282B !important; text-shadow: none; }
 html:not([data-theme="dark"]) body .lvs-p { color: #5B5F66 !important; } html:not([data-theme="dark"]) body .lvs-p b { color: #26282B; }
 html:not([data-theme="dark"]) body .lvs-x, html:not([data-theme="dark"]) body .lvs-b:not(.y) { background: #F2F3F4 !important; color: #26282B !important; }

@@ -7,7 +7,7 @@
 .sadm-h p { font: 400 14px/1.5 Inter, sans-serif; color: #6B6F75; max-width: 62ch; margin: 0; }
 .sadm-state { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; font: 600 12.5px Inter, sans-serif; border: 1px solid rgba(38,40,43,.12); }
 .sadm-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #B9BEC4; }
-.sadm-state.ok { border-color: rgba(247,192,50,.55); background: rgba(247,192,50,.12); color: #7A5E08; }
+.sadm-state.ok { border-color: rgba(247,192,50,.55); background: rgba(247,192,50,.12); color: #26282B; }
 .sadm-state.ok::before { background: #F7C032; }
 .sadm-state.off { color: #6B6F75; }
 .sadm-tabs { display: flex; gap: 4px; margin: 26px 0 22px; border-bottom: 1px solid rgba(38,40,43,.10); overflow-x: auto; }
@@ -29,7 +29,7 @@
 .sadm-t tr:last-child td { border-bottom: 0; }
 .sadm-t .mono, .mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #4A4D51; }
 .sadm-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font: 600 11px Inter, sans-serif; }
-.sadm-pill.ok { background: rgba(247,192,50,.18); color: #7A5E08; }
+.sadm-pill.ok { background: rgba(247,192,50,.18); color: #26282B; }
 .sadm-pill.off { background: #F2F3F4; color: #6B6F75; }
 .sadm-empty { font: 400 13.5px/1.6 Inter, sans-serif; color: #6B6F75; padding: 26px 0; text-align: center; }
 .sadm-rep { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }

@@ -554,7 +554,7 @@ html:not([data-theme="dark"]) .se-qs-tabs button { color: #6B6F75 !important; } 
 html:not([data-theme="dark"]) .se-qs-row { color: #26282B !important; }
 html:not([data-theme="dark"]) .se-qs-sw { background: #DADCDF !important; } html:not([data-theme="dark"]) .se-qs-sw.on { background: #F7C032 !important; }
 html:not([data-theme="dark"]) .se-qs-seg { background: #F2F3F4 !important; } html:not([data-theme="dark"]) .se-qs-seg button { color: #5C6066 !important; } html:not([data-theme="dark"]) .se-qs-seg button.on { color: #26282B !important; }
-html:not([data-theme="dark"]) .se-qs-link { color: #8A6300 !important; border-top-color: #ECEDEF !important; }
+html:not([data-theme="dark"]) .se-qs-link { color: #26282B !important; border-top-color: #ECEDEF !important; }
 html:not([data-theme="dark"]) .se-qs-langs { scrollbar-color: #F7C032 #F2F3F4; }
 
 /* footer: the message row under the social links */
@@ -1405,7 +1405,7 @@ html.se-f-tqoffer .mdt3-dock { top: 140px !important; }
 /* R12 · the back-up card follows the default LIGHT system (dark only when the site is in dark mode) */
 .shot-holdc { background: rgba(247,247,248,.55) !important; }
 .shot-holdc .shc { background: linear-gradient(180deg, #FFFFFF, #F4F5F6) !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 0 0 4px rgba(247,192,50,.18), 0 30px 70px -24px rgba(38,40,43,.35) !important; }
-.shot-holdc .k { color: #B98A0E !important; }
+.shot-holdc .k { color: #26282B !important; }
 .shot-holdc .shc small:not(.k) { color: #5C6066 !important; }
 html[data-theme="dark"] .shot-holdc { background: rgba(30,31,34,.42) !important; }
 html[data-theme="dark"] .shot-holdc .shc { background: linear-gradient(180deg, rgba(52,54,58,.96), rgba(34,35,38,.96)) !important; color: #fff !important; }
@@ -1472,7 +1472,7 @@ html body footer .ft-mark { background: linear-gradient(100deg, transparent 0 42
 @keyframes ftLight2 { 0%, 40% { background-position: 130% 0, 0 0; } 80%, 100% { background-position: -30% 0, 0 0; } }
 /* R12 (owner: "the default colour system is LIGHT"): the earned-token pill is white like every other pop-up; dark mode only in dark */
 html:not([data-theme="dark"]) .mdt3 { background: rgba(255,255,255,.97) !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 14px 34px -14px rgba(38,40,43,.35) !important; }
-html:not([data-theme="dark"]) .mdt3-tx small { color: #B98A0E !important; } html:not([data-theme="dark"]) .mdt3-tx small em { color: #1E9E5A !important; }
+html:not([data-theme="dark"]) .mdt3-tx small { color: #26282B !important; } html:not([data-theme="dark"]) .mdt3-tx small em { color: #1E9E5A !important; }
 html:not([data-theme="dark"]) .mdt3-tx b, html:not([data-theme="dark"]) .mdt3-lv b { color: #26282B !important; }
 html:not([data-theme="dark"]) .mdt3-lv { border-inline-start-color: rgba(38,40,43,.1) !important; } html:not([data-theme="dark"]) .mdt3-lv small { color: #7A7E84 !important; }
 html:not([data-theme="dark"]) .mdt3-lv .bar { background: rgba(38,40,43,.1) !important; }
@@ -1787,7 +1787,7 @@ html body .ct-card .ct-qrw svg { width: 148px !important; height: 148px !importa
 .se-itp-tx dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 2px 0 0; }
 .se-itp-tx dt { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #8C9096; padding-top: 2px; }
 .se-itp-tx dd { margin: 0; }
-.se-itp-tx a { justify-self: start; color: #8A6200; font-weight: 700; text-decoration: none; border-bottom: 2px solid #F7C032; padding-bottom: 1px; } .se-itp-tx a:hover { color: #26282B; }
+.se-itp-tx a { justify-self: start; color: #26282B; font-weight: 700; text-decoration: none; border-bottom: 2px solid #F7C032; padding-bottom: 1px; } .se-itp-tx a:hover { color: #26282B; }
 @keyframes seItpIn { from { opacity: 0; scale: .97; } }
 html[data-theme="dark"] .se-itp { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 48px -16px rgba(0,0,0,.85); }
 html[data-theme="dark"] .se-itp-tx b { color: #F7C032; } html[data-theme="dark"] .se-itp-tx a { color: #F7C032; } html[data-theme="dark"] .se-itp-tx dt { color: #9DA1A6; }

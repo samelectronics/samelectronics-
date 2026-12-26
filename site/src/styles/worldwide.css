@@ -59,7 +59,7 @@
 .nwt .done { fill: none; stroke: #F7C032; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .nwt .hub { fill: #F7C032; } .nwt .dst { fill: #fff; transition: opacity .3s; }
 .nwt .lb { font: 600 7px 'JetBrains Mono', monospace; fill: rgba(242, 243, 244, .7); letter-spacing: .08em; }
-.nwt .parcel rect { fill: #C9995D; stroke: #8A6234; stroke-width: .6; } .nwt .parcel path { stroke: #F7C032; stroke-width: 1.4; }
+.nwt .parcel rect { fill: #F7C032; stroke: #26282B; stroke-width: .6; } .nwt .parcel path { stroke: #F7C032; stroke-width: 1.4; }
 .nwt-num { position: absolute; left: 12px; top: 128px; font: 600 9px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #9DA1A6; }
 .nwt-num b { color: #fff; margin-inline-start: 6px; letter-spacing: .04em; }
 .nwt-st { position: absolute; left: 12px; right: 12px; bottom: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; font: 500 8.5px/1.2 Inter, sans-serif; color: #6E7378; }

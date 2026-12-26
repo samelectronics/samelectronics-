@@ -408,7 +408,7 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
 .ipf-msg { background: linear-gradient(180deg, #26282B, #1F2124); color: #fff; animation: ipfMsg 16s cubic-bezier(.16, 1, .3, 1) infinite; }
 @keyframes ipfFeat { 0%, 36% { opacity: 0; transform: translateY(14px); } 39%, 73% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: translateY(-10px); } }
 @keyframes ipfMsg { 0%, 74% { opacity: 0; transform: translateY(14px); } 77%, 97% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-.ipf-k { font: 600 9px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #B07F12; }
+.ipf-k { font: 600 9px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #26282B; }
 .ipf-msg .ipf-k { color: #F7C032; }
 .ipf-feat b, .ipf-msg b { margin-top: 6px; font: 700 21px/1.1 'Space Grotesk', sans-serif; letter-spacing: -.02em; }
 .ipf-stage { position: relative; flex: 1; width: 100%; display: grid; place-items: center; perspective: 600px; }
@@ -1107,7 +1107,7 @@ html[dir='rtl'] .se-qs-sw.on i { transform: translateX(-18px); } html[dir='rtl']
 .sc2-more { display: inline-block; margin: 4px 0 12px; color: #F7C032; font: 600 13px Inter, sans-serif; text-decoration: none; }
 .sc2-panel .sc2-cat2 { background: #F4F5F6; }
 .sc2-panel .sc2-cic { background: #26282B; }
-.sc2-panel .sc2-ct em { color: #B07A0A; } .sc2-panel .sc2-ct u { color: #5E6064; } .sc2-panel .sc2-cat2[open] .sc2-ct u { color: #26282B; }
+.sc2-panel .sc2-ct em { color: #26282B; } .sc2-panel .sc2-ct u { color: #5E6064; } .sc2-panel .sc2-cat2[open] .sc2-ct u { color: #26282B; }
 .sc2-panel .sc2-cat2 dt { color: #6A6D72; } .sc2-panel .sc2-cat2 dd { color: #26282B; }
 .sc2-panel .sc2-more { color: #26282B; text-decoration: underline; text-decoration-color: #F7C032; text-underline-offset: 3px; }
 /* R10 (owner, 3 Nov): the language picker sits on exactly the same veil as Samsoom's tour steps (same dim, no blur); no

@@ -155,7 +155,7 @@ html[dir='rtl'] .ak-go svg, html[dir='rtl'] .ak-send svg { transform: scaleX(-1)
 .ak-pop-l { margin: 12px 0 6px; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #8C9096; }
 .ak-pop-i { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 12px; background: transparent; text-align: start; cursor: pointer; color: #26282B; transition: background .15s; }
 .ak-pop-i:hover { background: #F5F6F7; }
-.ak-pop-i em { font: 600 11px 'JetBrains Mono', monospace; color: #B48A1C; font-style: normal; }
+.ak-pop-i em { font: 600 11px 'JetBrains Mono', monospace; color: #26282B; font-style: normal; }
 .ak-pop-i span { display: flex; flex-direction: column; flex: 1; min-width: 0; } .ak-pop-i b { font: 600 14px Inter, sans-serif; } .ak-pop-i small { font: 400 12px Inter, sans-serif; color: #6B6F75; }
 .ak-pop-i svg { color: #A6AAAF; }
 .ak-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -401,7 +401,7 @@ html[data-theme="dark"] .ak { --ak-bg: #2A2C2F; --ak-side: #222426; --ak-in: #34
 .stl-days button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 0; border-radius: 12px; border: 1px solid rgba(var(--ak-l),calc(.1 * var(--ak-k))); background: transparent; color: var(--ak-ink2); cursor: pointer; }
 .stl-days small { font: 500 10.5px Inter, sans-serif; color: var(--ak-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .stl-days b { font: 700 17px 'Space Grotesk', sans-serif; }
-.stl-days button.on { background: #F7C032; border-color: #F7C032; color: #26282B; } .stl-days button.on small { color: #4A3B10; }
+.stl-days button.on { background: #F7C032; border-color: #F7C032; color: #26282B; } .stl-days button.on small { color: #26282B; }
 .stl-a { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
 .stl-a .stl-n { margin-inline-end: auto; }
 .stl-go, .stl-ghost { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 11px; font: 600 13.5px Inter, sans-serif; cursor: pointer; text-decoration: none; border: 0; }
@@ -572,7 +572,7 @@ html[data-theme='dark'] .ak-del .ak-set-b.y { background: #F7C032; border-color:
 
 /* the disclaimer: one quiet line that opens the contact window */
 .ak-note-b { border: 0; background: transparent; cursor: pointer; font: 400 11.5px Inter, sans-serif; color: var(--ak-mut); }
-.ak-note-b u { text-decoration: none; color: #B08A12; border-bottom: 1px solid rgba(247,192,50,.55); }
+.ak-note-b u { text-decoration: none; color: #26282B; border-bottom: 1px solid rgba(247,192,50,.55); }
 .ak-note-b:hover u { color: var(--ak-ink); border-bottom-color: var(--ak-ink); }
 html[data-theme='dark'] .ak-note-b u { color: #F7C032; }
 
@@ -581,7 +581,7 @@ html[data-theme='dark'] .ak-note-b u { color: #F7C032; }
 .ak-rel-h { font: 600 11px Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--ak-mut); padding-bottom: 0; }
 .ak-rel button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(var(--ak-l),calc(.14 * var(--ak-k))); background: transparent; color: var(--ak-ink); font: 500 12.5px Inter, sans-serif; cursor: pointer; transition: border-color .15s, background .15s; }
 .ak-rel button:hover { border-color: #F7C032; background: rgba(247,192,50,.08); }
-.ak-rel button svg { color: #B08A12; }
+.ak-rel button svg { color: #26282B; }
 html[data-theme='dark'] .ak-rel button svg { color: #F7C032; }
 
 /* the top bar: one person button, standing out, never two */
@@ -697,7 +697,7 @@ body > .ak-scrim {
 .ak-hello .ak-card .sp-p { max-width: 42ch; color: #6B6F75; }
 .ak-hello .ak-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 620px; margin: 4px auto 0; }
 .ak-hello .ak-start button { min-height: 74px; padding: 14px 16px; border-radius: 14px; background: #fff; }
-.ak-hello .ak-start button em { font: 600 11px 'JetBrains Mono', monospace; color: #B08A12; }
+.ak-hello .ak-start button em { font: 600 11px 'JetBrains Mono', monospace; color: #26282B; }
 .ak-hello .ak-sub { margin-top: 6px; }
 @media (max-width: 640px) {
   .ak-hello .ak-start { grid-template-columns: 1fr; }
@@ -722,7 +722,7 @@ body > .ak-scrim {
   transition: border-color .16s, transform .16s, box-shadow .16s !important;
 }
 .ak-hello .ak-start button:hover { border-color: #F7C032 !important; transform: translateY(-2px); box-shadow: 0 12px 26px -18px rgba(0,0,0,.5) !important; }
-.ak-hello .ak-start button em { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(247,192,50,.16); font: 600 11px 'JetBrains Mono', monospace; color: #8A6A0A !important; }
+.ak-hello .ak-start button em { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(247,192,50,.16); font: 600 11px 'JetBrains Mono', monospace; color: #26282B !important; }
 .ak-hello .ak-start button span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ak-hello .ak-start button b { font: 600 14px Inter, sans-serif; color: #26282B !important; }
 .ak-hello .ak-start button small { font: 400 12px Inter, sans-serif; color: #6B6F75 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
