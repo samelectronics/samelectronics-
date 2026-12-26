@@ -28,7 +28,9 @@ for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'hono
 // carton and on its own. The ids come from the same automatic "latest model" picker (ModelPhoto.tsx), written out by
 // scripts/productshot/latest.json (node scripts/productshot/latest.mjs).
 { const LAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/productshot/latest.json'), 'utf8'));
-  for (const [br, d] of Object.entries(LAT)) if (d.phone) { JOBS['part-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: br, photo: d.phone }; JOBS['solo-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, photo: d.phone }; } }
+  for (const [br, d] of Object.entries(LAT)) if (d.phone) { JOBS['part-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: br, photo: d.phone }; JOBS['solo-bcv-' + br] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, photo: d.phone };
+    // R28: the tilted and the inside views are the same real cover (they used the old generic model with a coil)
+    for (const v of ['back', 'tilt']) JOBS['solo-bcv-' + br + '-' + v] = { item: 'bcv', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, photo: d.phone, view: v }; } }
 // R24: a screen per brand, the real display of its newest phone (fronts.py), on its own and tilted, for the product gallery
 for (const br of ['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'oppo', 'oneplus', 'vivo', 'tecno', 'infinix', 'realme', 'nokia', 'google']) {
   JOBS['solo-scr-' + br] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br }; JOBS['solo-scr-' + br + '-tilt'] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: 'tilt' }; JOBS['solo-scr-' + br + '-back'] = { item: 'scr', box: 'white', lcd: 'plain', label: '', nobox: '1', brand: br, view: 'back' }; /* R27: each brand's screen from behind */ }

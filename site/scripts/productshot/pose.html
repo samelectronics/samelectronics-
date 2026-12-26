@@ -559,7 +559,10 @@ function productBase() {
       x.lineWidth = OW * 0.02; x.strokeStyle = 'rgba(255,255,255,.18)'; rrp(x, 0, 0, OW, OH, rad); x.stroke(); }
     // inside face: mirrored; matte paint in the body colour, black gasket + liner tab, camera openings, QC label
     const inner = document.createElement('canvas'); inner.width = OW; inner.height = OH; { const x = inner.getContext('2d'); rrp(x, 0, 0, OW, OH, rad); x.clip();
-      x.fillStyle = hex(mix(base, [40, 42, 46], 0.55)); x.fillRect(0, 0, OW, OH);
+      // the inside of a glass back is printed: a dark ink layer over the whole panel, with the body colour showing only at the
+      // ground glass edge (a thin coloured rim) - the way a real replacement cover looks when turned over
+      x.fillStyle = hex(mix(base, [22, 23, 26], 0.82)); x.fillRect(0, 0, OW, OH);
+      x.lineWidth = OW * 0.022; x.strokeStyle = hex(mix(base, [255, 255, 255], 0.08)); rrp(x, 0, 0, OW, OH, rad); x.stroke();
       const id = x.getImageData(0, 0, OW, OH), d = id.data; let s3 = 5; for (let i = 0; i < d.length; i += 4) { const n = (((s3 = (s3 * 16807) % 2147483647) / 2147483647) - 0.5) * 9; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0);
       x.lineWidth = OW * 0.05; x.strokeStyle = '#141517'; rrp(x, OW * 0.035, OW * 0.035, OW * 0.93, OH - OW * 0.07, rad * 0.8); x.stroke();
       x.lineWidth = OW * 0.004; x.strokeStyle = 'rgba(255,255,255,.12)'; rrp(x, OW * 0.06, OW * 0.06, OW * 0.88, OH - OW * 0.12, rad * 0.7); x.stroke();
@@ -600,8 +603,13 @@ function productBase() {
       const fm = new THREE.MeshPhysicalMaterial({ map: ft, transparent: true, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5, depthWrite: false, side: THREE.DoubleSide });
       const film = new THREE.Mesh(ROUND ? new THREE.CircleGeometry(fw / 2, 64) : new THREE.PlaneGeometry(fw, fh), fm); // a plane: its print reads the right way round film.position.set(icx, icy, fz); g.add(film);
       const tab = RB(0.11, 0.065, 0.003, 0.015, new THREE.MeshPhysicalMaterial({ color: 0x5aa0d8, roughness: 0.45, clearcoat: 0.6 })); tab.position.set(icx + fw / 2 + 0.015, icy + fh * 0.32, fz); tab.rotation.z = 0.5; g.add(tab); }
-    const back = panel(inner, true); back.rotation.y = -0.38; back.position.set(-w * 0.42, h * 0.035, -0.22); back.scale.setScalar(0.94); g.add(back);
-    g.userData.size = [w * 1.45, h];
+    const back = panel(inner, true); back.rotation.y = -0.38; back.position.set(-w * 0.42, h * 0.035, -0.22); back.scale.setScalar(0.94);
+    // R28: the product gallery's other two views of the same real cover: "back" = the inside on its own, square to the
+    // camera (it is drawn mirrored, as seen from inside); "tilt" = the cover alone, turned to the light
+    const VW = Q.get('view');
+    if (VW === 'back') { while (g.children.length) g.remove(g.children[0]); back.rotation.set(0, 0, 0); back.position.set(0, 0, 0); back.scale.setScalar(1); g.add(back); g.userData.size = [w, h]; g.userData.noFlip = true; }
+    else if (VW === 'tilt') g.userData.size = [w, h];
+    else { g.add(back); g.userData.size = [w * 1.45, h]; }
   } else if (ITEM === 'bcv') { const b = take(S.L[7]); b.rotation.y = PI; g.add(b); g.userData.size = [PW, PH];
     // owner (26 Oct): the back cover read as one flat colour. Now real frosted glass: a titanium-blue tone that shifts
     // across the panel, a fine etched grain in the roughness (the frost), a clear coat that catches the softbox, and sheen.
@@ -713,6 +721,19 @@ function productBase() {
       b.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(b), sz = bb.getSize(new THREE.Vector3()), cc = bb.getCenter(new THREE.Vector3());
       const lab = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.86, sz.y * 0.79), new THREE.MeshPhysicalMaterial({ map: lt, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.9 }));
       lab.position.set(cc.x - g.position.x, cc.y - g.position.y - sz.y * 0.03, bb.max.z - g.position.z + 0.002); lab.castShadow = false; g.add(lab);
+      // R28 (owner's reference: real parts, not black slabs): the cell's rear face as it comes out of the phone: black PET foil
+      // with a fine grain and a soft sheen, two stretch-release adhesive strips (white, with their black pull tabs folded out
+      // past the bottom edge), and a small cell-code sticker with a data matrix
+      const rt = cv(640, 908, (x, w, h) => {
+        x.fillStyle = '#121315'; x.fillRect(0, 0, w, h); const id = x.getImageData(0, 0, w, h), d = id.data; for (let k = 0; k < d.length; k += 4) { const n = (rnd() - 0.5) * 10; d[k] += n; d[k + 1] += n; d[k + 2] += n; } x.putImageData(id, 0, 0);
+        const sh = x.createLinearGradient(0, 0, w, h); sh.addColorStop(0, 'rgba(255,255,255,.07)'); sh.addColorStop(0.4, 'rgba(255,255,255,0)'); sh.addColorStop(0.7, 'rgba(255,255,255,.04)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sh; x.fillRect(0, 0, w, h);
+        for (const sx of [0.24, 0.62]) { const X = w * sx, SW = w * 0.13; x.fillStyle = 'rgba(214,218,222,.38)'; x.fillRect(X, h * 0.06, SW, h * 0.9); x.fillStyle = 'rgba(0,0,0,.08)'; for (let yy = h * 0.06; yy < h * 0.96; yy += 9) x.fillRect(X, yy, SW, 1);
+          x.fillStyle = '#2b2e33'; x.fillRect(X + SW * 0.08, h * 0.9, SW * 0.84, h * 0.1); x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '600 15px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('PULL', X + SW / 2, h * 0.965); x.textAlign = 'left'; }
+        x.fillStyle = '#EDEEEA'; x.fillRect(w * 0.08, h * 0.08, w * 0.1, h * 0.2); x.fillStyle = '#1a1b1d'; for (let a = 0; a < 10; a++) for (let b2 = 0; b2 < 10; b2++) if (rnd() > 0.5 || a === 0 || b2 === 9) x.fillRect(w * 0.088 + a * 5.4, h * 0.09 + b2 * 5.4, 5, 5);
+        x.save(); x.translate(w * 0.165, h * 0.27); x.rotate(-PI / 2); x.font = '600 14px "JetBrains Mono", monospace'; x.fillText(BR.toUpperCase().slice(0, 3) + String(240000 + Math.floor(rnd() * 99999)), 0, 0); x.restore(); });
+      rt.colorSpace = THREE.SRGBColorSpace;
+      const rear = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.97, sz.y * 0.96), new THREE.MeshPhysicalMaterial({ map: rt, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.35 }));
+      rear.rotation.y = PI; rear.position.set(cc.x - g.position.x, cc.y - g.position.y, bb.min.z - g.position.z - 0.002); g.add(rear);
     } }
   else if (ITEM === 'board') { const b = take(S.L[3]); b.position.set(0.23, -0.81, 0); g.add(b); g.userData.size = [0.9, 1.24]; }
   else if (ITEM === 'cam') {
@@ -745,6 +766,15 @@ function productBase() {
         const ln = realLens(rr * 0.86, 0.04); ln.position.z = 0.145; u.add(ln); const boss = new THREE.Mesh(new THREE.LatheGeometry([[rr * 0.98, 0], [rr * 1.3, 0], [rr * 1.3, 0.03], [rr * 1.22, 0.06], [rr * 1.0, 0.065]].map(([a, b]) => new THREE.Vector2(a, b)), 64), ringM); boss.rotation.x = PI / 2; boss.position.z = 0.08; u.add(boss); // R27b: the real lens stack
         y0 = Math.min(y0, y - z / 2); y1 = Math.max(y1, y + z / 2); x0 = Math.min(x0, x - z / 2); x1 = Math.max(x1, x + z / 2);
       }
+      // R28 (owner's reference: real parts): the back of every sensor, as seen when the module is turned over: a small black
+      // FR4 board on the can's back, a bright shield can soldered on it, a row of gold test pads and a tiny white code label
+      { const isP = k === 'P', W2 = isP ? 0.28 : z * 0.94, H2 = isP ? 0.56 : z * 0.94, bz = isP ? -0.075 : -0.08;
+        const pcb = RB(W2, H2, 0.012, 0.012, new THREE.MeshPhysicalMaterial({ color: 0x15181a, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3 })); pcb.position.z = bz - 0.006; u.add(pcb);
+        const sh2 = RB(W2 * 0.64, H2 * (isP ? 0.36 : 0.52), 0.028, 0.008, mMetal(0xd9dcdf, 0.2)); sh2.position.set(-W2 * 0.08, H2 * 0.1, bz - 0.026); u.add(sh2);
+        for (let q = 0; q < 4; q++) { const pd = RB(W2 * 0.07, W2 * 0.05, 0.004, 0.002, mGold()); pd.position.set(-W2 * 0.3 + q * W2 * 0.12, -H2 * 0.38, bz - 0.014); u.add(pd); }
+        const lb2 = new THREE.Mesh(new THREE.PlaneGeometry(W2 * 0.26, H2 * 0.2), new THREE.MeshPhysicalMaterial({ map: cv(64, 48, (x, w, h) => { x.fillStyle = '#ecedea'; x.fillRect(0, 0, w, h); x.fillStyle = '#222'; for (let a = 0; a < 6; a++) for (let b = 0; b < 5; b++) if ((a * 7 + b * 3 + (x0 * 10 | 0)) % 3) x.fillRect(4 + a * 5, 4 + b * 5, 4, 4); x.fillRect(36, 8, 22, 3); x.fillRect(36, 16, 18, 3); x.fillRect(36, 24, 22, 3); }), roughness: 0.6 }));
+        lb2.rotation.y = PI; lb2.position.set(W2 * 0.3, -H2 * 0.18, bz - 0.0135); u.add(lb2);
+        if (isP) { const coil = RB(0.2, 0.12, 0.05, 0.01, new THREE.MeshPhysicalMaterial({ color: 0x9a5a2a, metalness: 0.7, roughness: 0.3 })); coil.position.set(0, -0.16, bz - 0.03); u.add(coil); } }
       u.position.set(x, y, 0.02); rear.add(u);
     }
     const bw = x1 - x0 + 0.06, bh = y1 - y0 + 0.06, bcx = (x0 + x1) / 2, bcy = (y0 + y1) / 2;
@@ -952,7 +982,7 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film' 
   } }
 stand.rotation.set(-5 * PI / 180, -SIDE * 20 * PI / 180, 0);
 // owner (CC 49): 3-4 real angles of a product: view=back (turned round), side (edge-on 3/4) and tilt (leaning towards you, seen from above); same stage, light and camera
-{ const V = Q.get('view'); if (V === 'back') stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
+{ const V = Q.get('view'); if (V === 'back' && !prod.userData.noFlip) stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
 stand.updateMatrixWorld(true); { const bb = new THREE.Box3().setFromObject(stand); stand.position.y -= bb.min.y; }
 if (prod.userData.film) prod.userData.film(+(Q.get('f') || 0), stand); // after sizing and grounding: the frame never changes the scale
 // the fixed camera: same for every render
