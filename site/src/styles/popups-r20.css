@@ -1909,9 +1909,10 @@ html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child::after, html body
 html body .sp-wrap > nav.sp-crumb:not(.dark) > i { background: none !important; background-image: none !important; box-shadow: none !important; clip-path: none !important; }
 html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child { color: #FFFFFF !important; background: #3E4045 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; }
 html body .pv .pv-about-b dl dd, html body .pv .pv-about-b dl dt { text-align: start !important; justify-self: start !important; }
-/* R31: model part card = that phone's photo tilted behind on the left, the carton + part in front, shifted right */
-html body .pc-img .pc-mdl { position: absolute; left: 7%; top: 17%; height: 50%; max-width: 48%; z-index: 0; pointer-events: none; transform: rotate(-8deg); transform-origin: 50% 100%; filter: drop-shadow(0 10px 12px rgba(38,40,43,.22)); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-html body .pc-img .pc-mdl .mdl-photo { height: 100% !important; width: auto !important; max-width: 100%; object-fit: contain; object-position: left bottom; }
-html body .pc-img img.pc-withmdl { z-index: 1; width: 82% !important; height: 82% !important; transform: translate(13%, 4%); }
-html body .pc:hover .pc-img img.pc-withmdl { transform: translate(13%, 0) scale(1.05); }
-html body .pc:hover .pc-img .pc-mdl { transform: rotate(-11deg) translateX(-4%); }
+/* R31 E5: the model's back stands behind the carton (same floor line as the carton, same turn), the carton hides the rest */
+html body .pc-img .pc-shot { position: absolute; inset: 6%; display: block; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+html body .pc-img .pc-shot > img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: contain; z-index: 1; transform: none !important; }
+html body .pc:hover .pc-img .pc-shot { transform: scale(1.06) translateY(-4px); }
+html body .pc-img .pc-mback { position: absolute; z-index: 0; left: var(--mb-x, 6%); bottom: var(--mb-b, 17.5%); height: var(--mb-h, 56%); overflow: hidden; border-radius: 6% / 4%;
+  transform: perspective(700px) rotateY(-24deg); transform-origin: 100% 100%; filter: drop-shadow(-6px 10px 10px rgba(38,40,43,.18)) brightness(.97); }
+html body .pc-img .pc-mback img { height: 100%; width: auto; max-width: none; display: block; }

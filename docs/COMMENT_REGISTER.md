@@ -1812,3 +1812,6 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] E2 Rework the quality of every part render; a representative for each brand and each part we sell, then the grouped families. Nothing fake or cartoonish.
 - [ ] E3 Product view "About this model": title top-left above the phone photo, info on the right.
 - [ ] E4 Product titles + page structure for Google: a consistent title pattern and structured data so a model search finds us first.
+- [ ] E5 Model hint on part cards: the phone stands aligned with the carton and part (same baseline, same angle, same light), not pasted beside it; show only the BACK of the phone; just a hint of the model.
+- [ ] E6 Phone/tablet top and bottom bars: still not liked; review in detail.
+- [ ] E7 Final sweep (speed, languages, functions, circuits and details); before it, report what is missing and whether everything was reviewed.

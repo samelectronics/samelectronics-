@@ -12,6 +12,9 @@ const TW = twins as Record<string, string>;
 export const photoId = (id: string) => pid(id);
 const pid = (id: string) => (P[id] ? id : TW[id] && P[TW[id]] ? TW[id] : '');
 export const hasModelPhoto = (id: string) => !!pid(id);
+/** the photo's [width, height] (back and front together), or null */
+export const photoSize = (id: string): [number, number] | null => { const k = pid(id); return k ? P[k] : null; };
+export const photoSrc = (id: string) => '/assets/models/' + pid(id) + '.webp';
 export default function ModelPhoto({ id: id0, h = 56 }: { id: string; h?: number }) {
   const id = pid(id0); const d = P[id]; if (!d) return null;
   // R22 #45 (owner: "sharper, less glitchy when big"): large views also offer a 2x copy (upscaled, sharpened, smooth cut-out

@@ -13,7 +13,7 @@ import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { GradeTag, MakerTag, DealTag, BestTag, NewTag } from './Tags';
 import { CompareIcon } from './Icons';
 import { reportThis } from './ShareSheets';
-import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
+import { hasModelPhoto, photoSize, photoSrc } from './ModelPhoto';
 
 export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock · request it', 'out'] : q < 4 ? ['Only ' + q + ' left (estimate)', 'low'] : q < 15 ? ['In stock (estimate)', 'ok'] : ['Plenty in stock (estimate)', 'ok']);
 
@@ -24,10 +24,16 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
     <article className={'pc' + (list ? ' list' : '')} data-out={p.stock_qty <= 0 || undefined}>
       <button type="button" className="pc-img" onClick={() => open(p)} aria-label={T('View') + ' ' + p.title}>
         <span className="pc-stage" />
-        {/* R31 (owner: "a model's part shows that phone, e.g. the iPhone 14, with its carton and part; broad parts show no phone"):
-            the model's own photo stands tilted behind, the part and its carton in front */}
-        {p.model_id && hasModelPhoto(p.model_id) ? <span className="pc-mdl" aria-hidden="true"><ModelPhoto id={p.model_id} h={150} /></span> : null}
-        {p.img ? <img ref={img} className={p.model_id && hasModelPhoto(p.model_id) ? 'pc-withmdl' : undefined} src={p.img} alt="" loading="lazy" decoding="async" /> : null}
+        {/* R31 E5 (owner: "the phone aligned with the carton and part, same angle; only its back, just a hint of the model"):
+            the model's back (left part of its photo) stands behind the carton on the same floor line, turned like the carton,
+            so the carton hides the rest of it. Broad parts (no model photo) show no phone. */}
+        {(() => { const sz = p.model_id && hasModelPhoto(p.model_id) ? photoSize(p.model_id) : null;
+          return (
+            <span className="pc-shot">
+              {sz ? <span className="pc-mback" aria-hidden="true" style={{ aspectRatio: String((sz[0] * 0.44) / sz[1]) }}><img src={photoSrc(p.model_id)} alt="" loading="lazy" decoding="async" /></span> : null}
+              {p.img ? <img ref={img} src={p.img} alt="" loading="lazy" decoding="async" /> : null}
+            </span>
+          ); })()}
         <span className="pc-badges">
           {p.deal ? <DealTag pct={p.deal} /> : null}
           {p.isNew ? <NewTag /> : null}
