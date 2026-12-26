@@ -52,7 +52,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
         {count != null ? <span className="ss-n" aria-live="polite"><b>{count.toLocaleString('en-US')}</b> {T('results')}</span> : null}
         {/* owner (19 Nov): Filters sits INSIDE the search, beside the send button */}
         {onFilters ? <button type="button" className="ss-flt" onClick={onFilters} aria-label={T('Filters')} title={T('Filters')} {...(compact ? {} : { 'data-tour-step': '1.5', 'data-tour-title': 'Customize everything', 'data-tour-text': 'Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.', 'data-tour-mood': 'found' })}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg><span className="ss-flt-t">{T('Filters')}</span>{nFilters ? <em>{nFilters}</em> : null}</button> : null}
-        <button type="button" className="ss-go" onClick={() => go(v)}>{T('Search')}</button>
+        <button type="button" className="ss-go" aria-label={T('Search')} onClick={() => go(v)}><svg className="ss-go-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg><span className="ss-go-t">{T('Search')}</span></button>
       </div>
       {open ? (
         <div className="ss-drop" role="listbox">

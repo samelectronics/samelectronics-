@@ -1916,3 +1916,27 @@ html body .pc:hover .pc-img .pc-shot { transform: scale(1.06) translateY(-4px); 
 html body .pc-img .pc-mback { position: absolute; z-index: 0; left: var(--mb-x, 6%); bottom: var(--mb-b, 17.5%); height: var(--mb-h, 56%); overflow: hidden; border-radius: 6% / 4%;
   transform: perspective(700px) rotateY(-24deg); transform-origin: 100% 100%; filter: drop-shadow(-6px 10px 10px rgba(38,40,43,.18)) brightness(.97); }
 html body .pc-img .pc-mback img { height: 100%; width: auto; max-width: none; display: block; }
+/* R31 E6 · phone + tablet bars (owner: "I still don't like them much"):
+   1. the compact search key was an empty yellow square (its word was clipped): it shows an arrow when compact */
+html body .ss-go .ss-go-ic { display: none; }
+@media (max-width: 1239px) {
+  html body :is(.ss.sm, .ss.stuck, header .ss) .ss-go { display: grid !important; place-items: center; width: 36px !important; min-width: 36px !important; padding: 0 !important; }
+  html body :is(.ss.sm, .ss.stuck, header .ss) .ss-go .ss-go-ic { display: block; }
+  html body :is(.ss.sm, .ss.stuck, header .ss) .ss-go .ss-go-t { display: none; }
+}
+/* 2. the "quick tour?" pill sat half under the bar (its yellow edge read as a stray line): it drops below the bar */
+@media (max-width: 1239px) { html body .tq-offer { top: 110px !important; } }
+/* 3. the links row: equal tabs across the full width on phone AND tablet (tablet floated them in the middle); the
+   current page is a graphite pill with yellow text, no underline */
+@media (max-width: 1239px) {
+  html body header .se-r2 { justify-content: stretch !important; padding: 0 6px 5px !important; height: 41px !important; gap: 4px !important; align-items: center; }
+  html body header .se-r2 a { flex: 1 1 0 !important; min-width: 0 !important; height: 32px !important; padding: 0 8px !important; border-radius: 999px; font: 500 14px/1 Inter, system-ui, sans-serif !important; letter-spacing: .01em; color: rgba(242,242,242,.86) !important; transition: background .2s, color .2s; }
+  html body header .se-r2 a[aria-current="true"] { background: #3E4045 !important; color: #F7C032 !important; text-shadow: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+  html body header .se-r2 a[aria-current="true"]::after { display: none !important; }
+  html body header .se-r2 a:is(:hover, :focus-visible) { background: rgba(255,255,255,.06) !important; }
+  html body header .se-r2.t1 a, html body header .se-r2.t2 a { padding: 0 4px !important; font-size: 12.5px !important; }
+  html body header .se-r2.sc a { flex: 0 0 auto !important; padding: 0 12px !important; }
+  html.se-r2-off body header .se-r2 { height: 0 !important; padding-block: 0 !important; }
+}
+@media (min-width: 761px) and (max-width: 1239px) { html body header .se-r2 { padding-inline: 16px !important; } html body header .se-r2 a { font-size: 15px !important; max-width: 220px; } html body header .se-r2 { justify-content: center !important; } }
+@media (max-width: 1239px) { html body header .se-r2 a { display: flex !important; align-items: center !important; justify-content: center !important; text-align: center; margin: 0 !important; line-height: 1 !important; } }
