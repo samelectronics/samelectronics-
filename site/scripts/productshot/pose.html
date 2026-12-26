@@ -1021,6 +1021,9 @@ if (Q.get('nobox')) stand.rotation.set(14 * PI / 180, -SIDE * 34 * PI / 180, 0);
 // owner (CC 49): 3-4 real angles of a product: view=back (turned round), side (edge-on 3/4) and tilt (leaning towards you, seen from above); same stage, light and camera
 { const V = Q.get('view'); if (V === 'back' && !prod.userData.noFlip) stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt' && ITEM === 'bcv') stand.rotation.set(-62 * PI / 180, 0, SIDE * 24 * PI / 180); /* R29: a bare cover lies on the bench face up, the way it is photographed; on one corner it looked like it floated */ else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
 if (Q.get('rx') != null) stand.rotation.set(+Q.get('rx') * PI / 180, -SIDE * +(Q.get('ry') || 0) * PI / 180, +(Q.get('rz') || 0) * PI / 180); // R31: angle override for tests and the 3/4 studio views
+// R31 D11 (owner: "tilted covers too small"): a part laid down on the bench was sized while upright, so it read short; after the
+// tilt it is scaled to fill the frame like the standing shots (width up to 3.6, height up to 2.4, at most 1.7x)
+if (Q.get('view') === 'tilt' && Q.get('nobox')) { stand.updateMatrixWorld(true); const sz = new THREE.Box3().setFromObject(stand).getSize(new THREE.Vector3()); const k = Math.min(1.7, 3.6 / sz.x, 2.4 / sz.y); if (k > 1) stand.scale.multiplyScalar(k); }
 stand.updateMatrixWorld(true); { const bb = new THREE.Box3().setFromObject(stand); stand.position.y -= bb.min.y; }
 // R29 (owner: "no shadows"): a contact shadow where the part meets the surface (tight and dark at the touch line, soft around
 // it), so it sits on the bench instead of floating over a vague grey blob
