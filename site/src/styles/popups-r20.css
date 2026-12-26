@@ -1612,3 +1612,17 @@ html body .fq-foot a.fq-more { display: inline-flex !important; align-items: cen
   html body #top [data-hero-scene] svg.hero-ph-circ.r { left: calc(200vw - 98px); }
   html body #top [data-hero-scene] > svg:not(.hero-ph-circ) { opacity: .35; }
 }
+
+/* R27d (owner: "give more breathing room, laptop has more safe distance than phone"). Laptop keeps ~5.5% of the width
+   free on each side (80px of 1440). Phones had 16px = 4.1% of 390. Phones now keep 24px = 6.2% on each side, the hero
+   headline goes 40 -> 36px (same 1:1.1 ratio to the 24px gutter laptop has between its 64px headline and its margin
+   rhythm), and the hero circuits live only inside that free margin (1.5px lines, pads at the margin's inner edge). */
+@media (max-width: 600px) {
+  html[dir] body #top [data-hero-text] { left: 24px !important; width: calc(100vw - 48px) !important; right: auto !important; }
+  html body #top [data-hero-text] h1 { font-size: 36px !important; line-height: 1.02 !important; }
+  html body .wwo-boxes, html body .lb-in, html body .dl-in, html body .fd-in, html body .rv-in, html body .rv-note { max-width: calc(100% - 48px) !important; }
+  html body #top [data-hero-scene] svg.hero-ph-circ { stroke-width: 3px; opacity: .8; }
+  html body #top [data-hero-scene] svg.hero-ph-circ circle { stroke-width: 2.4px; }
+  html body #top [data-hero-scene] svg.hero-ph-circ.l { clip-path: inset(0 56px 0 0); }
+  html body #top [data-hero-scene] svg.hero-ph-circ.r { clip-path: inset(0 0 0 56px); }
+}
