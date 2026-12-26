@@ -1764,7 +1764,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B5 "Read the full terms": always black bold; yellow glow on hover/click; no stray line after.
 - [x] B6 Brand belt: logo glows, then outline glows, then smoothly freezes while the rest keeps moving; no lag/glitch.
 - [x] B7 Find My Part coming-soon categories (e.g. Tools): WhatsApp/WeChat positioning weird.
-- [ ] B8 Review all models/brand representatives; none missing; always auto-pick the latest; watches, tablets, phones.
+- [x] B8 Review all models/brand representatives; none missing; always auto-pick the latest; watches, tablets, phones.
 - [x] B9 Teardown title line spacing too wide.
 - [x] B10 Token-unlocked pop-up timer too fast → slower.
 - [x] B11 Samsoom always moving/changing emotes in every pop-up (Wi-Fi one only waves).

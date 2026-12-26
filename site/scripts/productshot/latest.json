@@ -2,11 +2,11 @@
  "apple": {
   "phone": "apple-iphone-18-pro-max-x",
   "tablet": "apple-ipad-pro-13",
-  "watch": "apple-apple-watch-ultra-3-x"
+  "watch": "apple-apple-watch-ultra-4-x"
  },
  "samsung": {
   "phone": "samsung-galaxy-s26-ultra-x",
-  "tablet": "samsung-galaxy-tab-s11-ultra-x",
+  "tablet": "samsung-galaxy-tab-s12-x",
   "watch": "samsung-galaxy-watch9-x"
  },
  "xiaomi": {
@@ -44,7 +44,7 @@
   "watch": "realme-realme-watch-5-x"
  },
  "oneplus": {
-  "phone": "oneplus-oneplus-12"
+  "phone": "oneplus-oneplus-15t-x"
  },
  "google": {
   "phone": "google-google-pixel-11-pro-xl-x",
