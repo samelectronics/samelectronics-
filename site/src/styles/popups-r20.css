@@ -1834,3 +1834,25 @@ html body .ldo-arc, html body .ldo-halo { display: none !important; }
       radial-gradient(80% 55% at 50% 38%, #3A3C41 0%, #303236 34%, #26282B 70%, #1C1D20 100%) !important;
   }
 }
+/* R30 D7 (owner: "cookies: is that the best design?"): the choices lead, not four big yellow "Read more" bars. Each
+   category: icon, name, type, one line, its switch; "Details" is a quiet text link with a chevron that turns when open;
+   the details read as small label-over-value pairs (no squeezed two columns on a phone); the open card gets a yellow edge */
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u { display: inline-flex !important; align-items: center; gap: 6px; width: max-content !important; min-width: 0 !important; max-width: max-content !important; justify-self: start !important; align-self: start !important; height: auto !important; min-height: 0 !important; padding: 2px 0 !important; margin-top: 6px !important;
+  background: none !important; box-shadow: none !important; border-radius: 0 !important; color: #26282B !important; font: 600 12.5px/1.2 Inter, sans-serif !important; text-decoration: none !important; border-bottom: 2px solid #F7C032 !important; transform: none !important; }
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u:hover { background: none !important; box-shadow: none !important; color: #000 !important; }
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u::after { content: '' !important; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; }
+html body .sc2-panel .sc2-cat2[open] summary .sc2-ct u::after { transform: translateY(1px) rotate(225deg); }
+html body .sc2-panel .sc2-cat2[open] { box-shadow: inset 3px 0 0 #F7C032; }
+html[dir="rtl"] body .sc2-panel .sc2-cat2[open] { box-shadow: inset -3px 0 0 #F7C032; }
+html body .sc2-panel .sc2-cat2 dl { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; margin: 4px 14px 14px 62px !important; padding: 12px 14px !important; background: #FFFFFF; border-radius: 10px; }
+html body .sc2-panel .sc2-cat2 dl dt { font: 600 10px/1.2 'JetBrains Mono', monospace !important; letter-spacing: .12em; text-transform: uppercase; color: #6A6E74 !important; margin: 0 !important; grid-column: auto; }
+html body .sc2-panel .sc2-cat2 dl dd { font: 400 13px/1.45 Inter, sans-serif !important; color: #26282B !important; margin: -4px 0 4px !important; }
+html body .sc2-panel .sc2-cat2 dl { grid-auto-flow: row; }
+@media (max-width: 600px) {
+  html body .sc2-panel .sc2-cat2 dl { grid-template-columns: 1fr !important; margin: 2px 12px 12px !important; }
+  html body .sc2-panel .sc2-cat2 dl dt { grid-column: 1 !important; }
+  /* phone banner: the title, then the line with the Cookies link under it, then the three buttons */
+  html body .sc2-banner .sc2-btxt { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
+  html body .sc2-banner .sc2-btxt span { font-size: 12.5px !important; line-height: 1.35 !important; color: #5C6066; }
+  html body .sc2-banner .sc2-btxt span a { font-size: 12.5px !important; }
+}
