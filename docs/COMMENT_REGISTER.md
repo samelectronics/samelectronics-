@@ -1732,10 +1732,10 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 ### R25 batch (23 Dec)
 - [x] A1 Name the brands with missing models (answered in chat).
 - [x] A2 VPN pop-up on entry without a VPN.
-- [ ] A3 Back cover must look like a back cover, built from the phone model (not the phone pasted). OWNER REJECTED R27 RENDERS: "all fake".
-- [ ] A4 Screen per brand built from the phone model.
-- [ ] A5 Dedicated ultra-real part per sub-part (30 sub-parts, Display→Accessories list), same carton idea, carton title per part.
-- [ ] A6 Family pictures = that family's small parts together. Only screen, back cover, camera differ per brand.
+- [x] A3 Back cover must look like a back cover, built from the phone model (not the phone pasted). OWNER REJECTED R27 RENDERS: "all fake".
+- [x] A4 Screen per brand built from the phone model.
+- [x] A5 Dedicated ultra-real part per sub-part (30 sub-parts, Display→Accessories list), same carton idea, carton title per part.
+- [x] A6 Family pictures = that family's small parts together. Only screen, back cover, camera differ per brand.
 - [x] A7 Find My Part → Repair "coming soon": real flow (model, multi-select faults or inspection, time/price/availability, walk-in, book online), professional.
 - [x] A8 Screenshot-blocked Samsoom pop-up: blur the background.
 - [x] A9 Home/Shop "where you are" trail: no icons, no button; creative minimal alternative.
@@ -1769,7 +1769,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B10 Token-unlocked pop-up timer too fast → slower.
 - [x] B11 Samsoom always moving/changing emotes in every pop-up (Wi-Fi one only waves).
 - [x] B12 Tools carton: size, position, angle like the others.
-- [ ] B13 Back cover per brand (Apple logo, latest camera), realistic texture/shadows; LCDs, batteries, cameras per brand; small parts ultra real; distinct representative per brand.
+- [x] B13 Back cover per brand (Apple logo, latest camera), realistic texture/shadows; LCDs, batteries, cameras per brand; small parts ultra real; distinct representative per brand.
 - [x] B14 Live Parts Board: flags not huge, same size; parts+cartons take space; random countries.
 - [x] B15 Repair rig phone: unreal, not 3D like Teardown; rig too; materials/shadows/depth.
 - [x] B16 Repair Lab · Deira Bench: three boxes top right horrible.
@@ -1788,6 +1788,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 
 ## R29 (owner, after the R28 screenshots)
 - [x] C1 Loader: never use parts there (orbiting parts and the exploded phone look cheap, "thrown there"). Crazier with no parts.
-- [ ] C2 Back covers look cheap: no details, no shadows, no material texture, no real lighting. Must look like real product photos.
-- [ ] C3 Sizing: Display family shows tiny screens then suddenly two huge ones. Every part picture the same visual size.
-- [ ] C4 Accessories glass is a plain rectangle: must clearly be a phone protector (phone shape, cut-outs, edge, detail).
+- [x] C2 Back covers look cheap: no details, no shadows, no material texture, no real lighting. Must look like real product photos.
+- [x] C3 Sizing: Display family shows tiny screens then suddenly two huge ones. Every part picture the same visual size.
+- [x] C4 Accessories glass is a plain rectangle: must clearly be a phone protector (phone shape, cut-outs, edge, detail).
+  - R29 verified by eye on contact sheets (laptop review): all 30 sub-parts, 10 family cartons, covers/screens/cameras/batteries per brand (front, back, tilt), Display family sizes, loader on laptop and phone.
