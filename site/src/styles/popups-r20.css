@@ -1576,3 +1576,39 @@ html body div:has(> button[data-tour="samsoom"]) { translate: 0 calc(-1 * var(--
    It is a 46px button again, and the "Still stuck?" line + Ask Samsoom sit on their own row under it. */
 html body .fq-foot a.fq-more { display: inline-flex !important; align-items: center; justify-content: center; height: 46px !important; box-sizing: border-box !important; padding: 0 22px !important; margin-top: 0 !important; white-space: nowrap; border-radius: 14px !important; line-height: 1 !important; }
 @media (max-width: 600px) { html body .fq-foot { flex-direction: column; align-items: stretch; gap: 12px; } html body .fq-foot a.fq-more { width: 100%; } }
+
+/* R27c (owner: "the teardown on phone is a dead empty black background, where is the dust and the rest"). Laptop's
+   .td-stage studio (graphite spotlight 50→29 grey, overhead light cone, floor shine, warm rim, drifting yellow dust) is
+   switched off on phones with the rest of the laptop stage. The phone teardown now gets the same studio, sized for a
+   390-480px wide view: the same colour stops, the cone 0.6x as wide, the dust 0.55x the laptop sizes. */
+@media (max-width: 700px) {
+  html body #teardown { background:
+      radial-gradient(70% 46% at 50% 30%, #36383C 0%, #2E3034 30%, #2A2C2F 55%, #26282B 100%) !important; overflow: hidden; }
+  html body #teardown > div:first-child > div:first-child { isolation: isolate; }
+  html body #teardown > div:first-child > div:first-child::before { content: ''; position: absolute; inset: -40px -20px 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(28% 70% at 50% -6%, rgba(255,246,228,.14), rgba(255,246,228,.06) 40%, rgba(255,246,228,0) 72%),
+      radial-gradient(40% 9% at 50% 96%, rgba(80,81,85,.9), rgba(44,45,48,.5) 50%, rgba(36,37,40,0) 100%),
+      radial-gradient(34% 60% at 104% 40%, rgba(255,196,110,.16), rgba(255,196,110,0) 75%),
+      radial-gradient(30% 50% at -4% 62%, rgba(247,192,50,.08), rgba(247,192,50,0) 75%); }
+  html body #teardown > div:first-child > div:first-child::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(closest-side, rgba(247,192,50,.30), rgba(247,192,50,.10) 50%, rgba(247,192,50,0)) 8% 18% / 120px 120px no-repeat,
+      radial-gradient(closest-side, rgba(255,214,120,.22), rgba(255,214,120,0)) 82% 12% / 90px 90px no-repeat,
+      radial-gradient(closest-side, rgba(247,192,50,.24), rgba(247,192,50,0)) 88% 64% / 150px 150px no-repeat,
+      radial-gradient(closest-side, rgba(255,214,120,.18), rgba(255,214,120,0)) 18% 78% / 80px 80px no-repeat,
+      radial-gradient(closest-side, rgba(247,192,50,.20), rgba(247,192,50,0)) 52% 44% / 60px 60px no-repeat,
+      radial-gradient(1.4px 1.4px, rgba(255,230,170,.75), transparent) 0 0 / 37px 41px,
+      radial-gradient(1px 1px, rgba(255,240,200,.5), transparent) 13px 19px / 53px 47px;
+    filter: blur(.3px); animation: r27cDust 14s ease-in-out infinite alternate; }
+  @keyframes r27cDust { from { transform: translate3d(0, 8px, 0); opacity: .75; } to { transform: translate3d(-10px, -14px, 0); opacity: 1; } }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { html body #teardown > div:first-child > div:first-child::after { animation: none; } }
+/* R27c: the phone hero's own circuit traces (see Hero.tsx). Hidden above 720px; on phones the laptop drawing steps back. */
+.hero-ph-circ { display: none; }
+@media (max-width: 720px) {
+  html body #top [data-hero-scene] svg.hero-ph-circ { display: block; position: absolute; top: 0; pointer-events: none; z-index: 1; -webkit-mask-image: none !important; mask-image: none !important; filter: drop-shadow(0 0 6px rgba(247,192,50,.35)); }
+  html body #top [data-hero-scene] svg.hero-ph-circ.l { left: -22px; }
+  html body #top [data-hero-scene] svg.hero-ph-circ.r { left: calc(200vw - 98px); }
+  html body #top [data-hero-scene] > svg:not(.hero-ph-circ) { opacity: .35; }
+}

@@ -266,6 +266,36 @@ export default function Hero({ v }: { v: Vals }) {
             </g>
             {'\n      '}
           </svg>
+          {/* R27c (owner: "phone circuits are reduced as hell and not on the sides"): the laptop drawing is a 1440px stage, so on
+              phones it was shrunk to half and only its left part showed. Phones get their own traces down BOTH edges, drawn at the
+              laptop's on-screen thickness (4 units in this 0.5x scene = 2px, as on laptop), with pads and stubs into the gaps. */}
+          <svg className="hero-ph-circ l" viewBox="0 0 120 1930" width="120" height="1930" aria-hidden="true" fill="none" stroke="rgba(247,192,50,.55)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M0 150 H22 L40 168 V560 L24 576 V840" pathLength="1" className="hero-board-trace" />
+            <path d="M0 620 H10 L28 638 V760" pathLength="1" className="hero-board-trace" />
+            <path d="M0 900 H30 L52 922 H96" pathLength="1" className="hero-board-trace" />
+            <path d="M0 980 H18 L36 998 V1240 L20 1256 V1330" pathLength="1" className="hero-board-trace" />
+            <path d="M40 400 H70 L86 384 H110" pathLength="1" className="hero-board-trace" />
+            <path d="M24 1110 H60 L76 1126 H104" pathLength="1" className="hero-board-trace" />
+            <circle cx="40" cy="168" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="24" cy="840" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="28" cy="760" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="96" cy="922" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="20" cy="1330" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="110" cy="384" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="104" cy="1126" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+          </svg>
+          <svg className="hero-ph-circ r" viewBox="0 0 120 1930" width="120" height="1930" aria-hidden="true" fill="none" stroke="rgba(247,192,50,.55)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M 120 260 H 94 L 76 278 V 700 L 92 716 V 880" pathLength="1" className="hero-board-trace" />
+            <path d="M 120 1040 H 98 L 80 1058 V 1300" pathLength="1" className="hero-board-trace" />
+            <path d="M 60 520 H 86" pathLength="1" className="hero-board-trace" />
+            <path d="M 90 760 H 46 L 28 742 H 8" pathLength="1" className="hero-board-trace" />
+            <path d="M 106 1180 H 64 L 46 1198 H 20" pathLength="1" className="hero-board-trace" />
+            <circle cx="76" cy="278" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="92" cy="880" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="80" cy="1300" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="8" cy="742" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+            <circle cx="20" cy="1198" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
+          </svg>
             <HeroEnergy />
           {'\n\n      '}
           {/* R6 Part D: the device group (shadows, light, iPad, phone). In Arabic it changes side as one block and keeps its composition */}
