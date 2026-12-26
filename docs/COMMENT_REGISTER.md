@@ -1776,7 +1776,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] B17 Feed phone still 2D.
 - [x] B18 Visit us · Dubai time: bar copy-pasted from nav; buttons next to WhatsApp/WeChat cramped.
 - [x] B19 Footer glow too fast.
-- [ ] B20 Review all animations (no lag); all graphite, never black.
+- [x] B20 Review all animations (no lag); all graphite, never black.
 - [ ] B21 Shop: colours/effects/buttons like Home; nothing crowded.
 - [x] B22 Model view: phone bigger than title/info; better layout.
 - [x] B23 Error pop-up better; "Report" button must work.
