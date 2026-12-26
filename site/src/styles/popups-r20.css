@@ -1703,3 +1703,13 @@ html body #social .fx.gl-on .fx-tilt { animation: none !important; rotate: none 
 html body #social .fx.gl-on .fx-body { background: transparent !important; box-shadow: none !important; rotate: none !important; }
 html body #social .fx.gl-on .fx-ext, html body #social .fx.gl-on .fx-back, html body #social .fx.gl-on .fx-side, html body #social .fx.gl-on .fx-btn { display: none !important; }
 html body #social .fx.gl-on .fx-bezel { box-shadow: 0 0 0 .5px rgba(0,0,0,.6); }
+/* R28 · B15: the rig with its real 3D body (se-rig-3d.js): the bay and the phone's own body are drawn in 3D, so their flat
+   CSS fills step aside; the phone's screen and the rig's face stay as they are */
+html body .bt-rigwrap.gl-on .bt-rig { transform-style: flat; will-change: transform; }
+html body .bt-rigwrap.gl-on .bt-bay { background: transparent !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05) !important; }
+html body .bt-rigwrap.gl-on .bt-phone { background: transparent !important; box-shadow: none !important; }
+html body .bt-rigwrap.gl-on .bt-phone::before, html body .bt-rigwrap.gl-on .bt-phone::after { display: none !important; }
+html body .bt-rigwrap.gl-on .bt-rig, html body .bt-rigwrap.gl-on .bt-cable { position: absolute; z-index: 1; }
+html body .bt-rigwrap.gl-on .bt-rig { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+html body .bt-rigwrap.gl-on .bt-rig::before, html body .bt-rigwrap.gl-on .bt-rig::after { display: none !important; }
+html body .bt-rigwrap.gl-on .bt-shadow { opacity: .55; }

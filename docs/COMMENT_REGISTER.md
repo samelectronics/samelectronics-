@@ -1771,7 +1771,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B12 Tools carton: size, position, angle like the others.
 - [ ] B13 Back cover per brand (Apple logo, latest camera), realistic texture/shadows; LCDs, batteries, cameras per brand; small parts ultra real; distinct representative per brand.
 - [x] B14 Live Parts Board: flags not huge, same size; parts+cartons take space; random countries.
-- [ ] B15 Repair rig phone: unreal, not 3D like Teardown; rig too; materials/shadows/depth.
+- [x] B15 Repair rig phone: unreal, not 3D like Teardown; rig too; materials/shadows/depth.
 - [x] B16 Repair Lab · Deira Bench: three boxes top right horrible.
 - [x] B17 Feed phone still 2D.
 - [x] B18 Visit us · Dubai time: bar copy-pasted from nav; buttons next to WhatsApp/WeChat cramped.

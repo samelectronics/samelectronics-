@@ -13,6 +13,16 @@ const WORDS: [string, string, string][] = [
   ['p', 'PRICE', 'Battery passed, the price you agreed'],
 ];
 
+// R28 · B15: the rig's real 3D body (public/se-rig-3d.js), mounted once the section is near
+function Rig3D() {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => { const wrap = ref.current?.parentElement; if (!wrap) return; let stop: (() => void) | null = null, dead = false;
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting || stop || dead) return; io.disconnect();
+      import(/* webpackIgnore: true */ new URL('/se-rig-3d.js', location.href).href).then((m) => m.mountRig3D(wrap)).then((f) => { if (dead) f(); else stop = f; }).catch(() => {}); }, { rootMargin: '600px 0px' });
+    io.observe(wrap); return () => { dead = true; io.disconnect(); if (stop) stop(); }; }, []);
+  return <span ref={ref} hidden />;
+}
+
 function Tile({ k, name, children }: { k: string; name: string; children: React.ReactNode }) {
   return (
     <div className="bt-tile" data-b={'tile-' + k}>
@@ -108,6 +118,7 @@ function render(v: Vals) {
 
           {/* ---------- right: the rig ---------- */}
           <div className="bt-rigwrap">
+            <Rig3D />
             <div className="bt-shadow" aria-hidden="true" />
             <svg className="bt-cable" viewBox="0 0 120 640" fill="none" aria-hidden="true">
               <defs>
