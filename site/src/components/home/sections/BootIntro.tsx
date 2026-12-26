@@ -64,7 +64,7 @@ function Icon({ k }: { k: string }) {
   return <svg viewBox="0 0 20 20" width={ICON} height={ICON} aria-hidden="true" style={{ flex: 'none', display: 'block' }}>{d[k] || d.parcel}</svg>;
 }
 
-const BG_ROWS = [['Quality', 'Warranty', 'Price'], ['Screens', 'Batteries', 'Cameras', 'Back covers'], ['Repairs', 'Worldwide', 'Wholesale']];
+const BG_ROWS = [['Quality', 'Warranty', 'Price'], ['Screens', 'Batteries', 'Cameras', 'Back covers'], ['Original', 'Tested', 'Same day'], ['Flex cables', 'Trade prices', 'Shipping'], ['Repairs', 'Worldwide', 'Wholesale']]; // R30 D2: five rows, so the drifting words fill a phone screen too
 // traces from both edges to the ring (centre 720,450, ring radius ~92 px at 1x), each its own length and pace
 const TRACES = ['M0 300 H420 L470 350 H610', 'M0 452 H300 L330 422 H612', 'M0 610 H380 L440 550 H618', 'M1440 280 H1010 L950 340 H830', 'M1440 470 H1120 L1090 440 H828', 'M1440 640 H1050 L990 560 H822'];
 const tt = (w: string) => { try { const I = (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n; return I ? I.t(w) : w; } catch { return w; } };

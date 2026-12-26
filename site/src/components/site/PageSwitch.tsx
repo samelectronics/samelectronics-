@@ -14,7 +14,7 @@ const NAMES: Record<string, string> = {
   membership: 'Sam Charge', brands: 'Brands', contact: 'Contact', account: 'My Bench', faq: 'Questions', legal: 'Terms', cookies: 'Cookies',
   payments: 'Payments', cart: 'Cart', samsoom: 'Ask Samsoom', notices: 'Site notices', complaints: 'Complaints', m: 'Phone model', p: 'Part',
 };
-const BG_ROWS = [['Quality', 'Warranty', 'Price'], ['Screens', 'Batteries', 'Cameras', 'Back covers'], ['Repairs', 'Worldwide', 'Wholesale']];
+const BG_ROWS = [['Quality', 'Warranty', 'Price'], ['Screens', 'Batteries', 'Cameras', 'Back covers'], ['Original', 'Tested', 'Same day'], ['Flex cables', 'Trade prices', 'Shipping'], ['Repairs', 'Worldwide', 'Wholesale']]; // R30 D2: five rows, so the drifting words fill a phone screen too
 const MIN = 1.1, MAX = 3, HARD = 5, R = 70;
 
 export default function PageSwitch() {

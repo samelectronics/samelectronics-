@@ -1802,3 +1802,35 @@ html body .ldo.in .ldo-ticks i { animation: ldoTickAll .7s ease-out 1 both; }
 html body .ldo.in .ldo-arc { animation: ldoArcOut .7s cubic-bezier(.2,.7,.2,1) 1 both; }
 @keyframes ldoArcOut { to { transform: scale(1.7) rotate(120deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html body .ldo-ticks i, html body .ldo-arc, html body .ldo-halo { animation: none !important; } }
+/* R30 D1: calmer loader - one ring of LED ticks with its chase, the progress ring and comet; no extra arcs or halo */
+html body .ldo-arc, html body .ldo-halo { display: none !important; }
+/* R30 D2: five drifting rows of words; on a phone they stay big (about a fifth of the screen height each), as on a laptop */
+.sbk-row.k3 { animation-delay: .3s; } .sbk-row.k4 { animation-delay: .4s; }
+.sbk-row.k3 .sbk-track { animation-name: sbkR; animation-duration: 32s; }
+.sbk-row.k4 .sbk-track { animation-duration: 40s; }
+@media (max-width: 1099px) { html body .se-boot-bg { gap: 3vh; } html body .sbk-row b { font-size: clamp(56px, 10.5vh, 120px); -webkit-text-stroke-width: 1.6px; } html body .sbk-row b i { width: 9px; height: 9px; margin: 0 22px; } html body .sbk-row { transform: rotate(-4deg); } }
+@media (min-width: 1100px) { .sbk-row b { font-size: clamp(64px, 14vh, 170px); } .se-boot-bg { gap: 2.4vh; } }
+/* R30 D4 (owner: "if you shrink for phone, shrink everything at the same rate"): on a phone the hero title used to drop to
+   42% of the laptop size while the search bar and buttons stayed full laptop size, so they looked huge. One rule now: the
+   title and the controls shrink together (title about 0.52, controls about 0.78 of laptop, never under a 44px touch target) */
+@media (max-width: 699px) {
+  html body #top [data-hero-text] h1 { font-size: clamp(38px, 11.4vw, 46px) !important; line-height: 1.02 !important; }
+  #top .se-search-glow { height: 50px !important; padding: 0 5px 0 14px !important; gap: 9px !important; border-radius: 9px !important; }
+  #top .se-search-glow > svg { width: 18px; height: 18px; }
+  #top .se-search-glow > span:first-of-type { font-size: 14.5px !important; }
+  html body #top .se-search-glow button[type="submit"] { height: 40px !important; padding: 0 13px !important; font-size: 14px !important; gap: 7px !important; border-radius: 8px !important; }
+  html body #top [data-hero-btns] a, html body #top [data-hero-text] a.scp-5861bbd1 { height: 44px !important; min-height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 14px !important; border-radius: 9px !important; }
+  html body #top [data-hero-text] a.scp-5861bbd1 svg { max-width: 18px; max-height: 18px; }
+}
+/* R30 D3 (owner: "the phone shows the graphite as a cheap colour; laptop has rich graphite with a shine and the steel
+   material"): phones and tablets get the laptop's studio light on every graphite section: a lit centre falling off to deep
+   graphite at the edges, a warm brand glow behind the subject, a soft sheen at the top and a fine brushed-steel grain */
+@media (max-width: 1099px) {
+  html body #teardown, html body #circuit, html body .lb {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
+      radial-gradient(55% 32% at 74% 36%, rgba(247,192,50,.13), rgba(247,192,50,0) 72%),
+      radial-gradient(90% 26% at 50% 0%, rgba(226,232,238,.08), rgba(226,232,238,0) 80%),
+      radial-gradient(80% 55% at 50% 38%, #3A3C41 0%, #303236 34%, #26282B 70%, #1C1D20 100%) !important;
+  }
+}
