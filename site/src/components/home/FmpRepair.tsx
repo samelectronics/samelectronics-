@@ -1,0 +1,151 @@
+'use client';
+// R25 #4 (owner: "repair service in Find My Part says coming soon: make it like the Repair page"). The visitor has already
+// picked brand, device and model in Find My Part; here they tick everything that needs fixing (several at once) or ask for
+// an inspection when they don't know what is wrong, see the estimated price and time of each, then choose when: walk in
+// any time we are open, or a time slot from the shop's real opening hours (Dubai time, the same hours as the header).
+// Booking goes to the Control Room inbox (book online) and, if they want, WhatsApp; the job is kept in their account.
+import React, { useMemo, useState } from 'react';
+import { products, repairFee, aed, waLink, waCard, data } from '@/lib/catalog';
+import { backend, useMe } from '@/lib/backend';
+import { saveJob } from '@/components/account/BenchTools';
+import ModelPhoto, { hasModelPhoto } from '@/components/shop/ModelPhoto';
+import DeviceArt from '@/components/shop/DeviceArt';
+
+type Rep = { id: string; g: string; name: string; cat: string | null; labour?: number; time?: string };
+type M = { id: string; brand_id: string; name: string; device: 'phone' | 'tablet' | 'watch' };
+const INSPECT = 'NS';
+const pad = (n: number) => String(n).padStart(2, '0');
+// minutes after midnight in Dubai, and the Dubai weekday, for a given moment
+const dubai = (d: Date) => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false, day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d); const g = (t: string) => p.find((x) => x.type === t)?.value || ''; return { wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), min: +g('hour') % 24 * 60 + +g('minute'), ymd: g('year') + '-' + g('month') + '-' + g('day') }; };
+const mins = (t: string) => { const m = t.match(/(\d+)(?:\s*–\s*(\d+))?\s*(min|hr)/); if (!m) return 60; const v = +(m[2] || m[1]); return m[3] === 'hr' ? v * 60 : v; };
+
+export function useRepairs() { return ((data() as unknown as { repairs?: Rep[] } | null)?.repairs || []); }
+
+export default function FmpRepair({ model, stage, fx, setFx, T, onBook }: { model: M | null; stage: 'fix' | 'book'; fx: string[]; setFx: (v: string[]) => void; T: (x: string) => string; onBook?: () => void }) {
+  const R = useRepairs();
+  const [me] = useMe();
+  const [when, setWhen] = useState<'walk' | string>('walk'), [day, setDay] = useState(0), [how, setHow] = useState<'shop' | 'courier'>('shop');
+  const [name, setName] = useState(''), [phone, setPhone] = useState(''), [note, setNote] = useState(''), [job, setJob] = useState(''), [busy, setBusy] = useState(false);
+  const nm = name || me?.name || '', ph = phone || me?.phone || '';
+  const groups = useMemo(() => [...new Set(R.filter((r) => r.id !== INSPECT).map((r) => r.g))], [R]);
+  const est = (r: Rep) => {
+    if (!model || !r.cat) return null;
+    const ps = products().filter((p) => p.model_id === model.id && p.category === r.cat && p.price > 0).sort((a, b) => a.price - b.price);
+    return ps.length ? ps[0].price + repairFee(ps[0].price) : null;
+  };
+  const chosen = R.filter((r) => fx.includes(r.id));
+  const inspect = fx.includes(INSPECT);
+  const known = chosen.map(est).filter((x): x is number => x != null);
+  const quoteLater = inspect || chosen.some((r) => est(r) == null);
+  const total = known.reduce((a, b) => a + b, 0);
+  const time = chosen.filter((r) => r.time).reduce((a, r) => a + mins(r.time || ''), 0);
+  const hrs = (DATA_HOURS() as Record<string, [number, number][]>);
+  // the next 6 days the shop is open, with every half-hour slot inside a shift that is still ahead of now (+45 min)
+  const days = useMemo(() => {
+    const out: { label: string; key: string; slots: number[] }[] = []; const now = Date.now();
+    for (let i = 0; out.length < 6 && i < 14; i++) {
+      const d = new Date(now + i * 864e5), z = dubai(d), sh = hrs[String(z.wd)] || []; if (!sh.length) continue;
+      const nowMin = i === 0 ? dubai(new Date(now)).min + 45 : -1, slots: number[] = [];
+      sh.forEach(([a, b]) => { for (let m = Math.ceil(a / 30) * 30; m + 30 <= b; m += 30) if (m > nowMin) slots.push(m); });
+      if (!slots.length) continue;
+      out.push({ key: z.ymd, slots, label: i === 0 ? T('Today') : i === 1 ? T('Tomorrow') : new Intl.DateTimeFormat(document.documentElement.lang || 'en', { timeZone: 'Asia/Dubai', weekday: 'short', day: 'numeric', month: 'short' }).format(d) });
+    }
+    return out;
+  }, [hrs, T]); // eslint-disable-line react-hooks/exhaustive-deps
+  const D0 = days[Math.min(day, Math.max(0, days.length - 1))];
+
+  if (!model) return <div className="frx-empty"><b>{T('Pick your model first')}</b></div>;
+  const toggle = (id: string) => setFx(id === INSPECT ? (inspect ? [] : [INSPECT]) : (fx.includes(id) ? fx.filter((x) => x !== id) : [...fx.filter((x) => x !== INSPECT), id]));
+  const head = (
+    <div className="frx-model">
+      <span className="frx-ph">{hasModelPhoto(model.id) ? <ModelPhoto id={model.id} h={72} /> : <DeviceArt kind={model.device} brand={model.brand_id} h={72} />}</span>
+      <span className="frx-mt"><small>{T('Your device')}</small><b data-no-i18n="">{model.name}</b></span>
+      <span className="frx-sum">
+        <small>{T('Estimated total')}</small>
+        <b>{known.length ? aed(total, false) : quoteLater && chosen.length ? T('After the free check') : '—'}</b>
+        {known.length && quoteLater ? <em>+ {T('the rest after the free check')}</em> : time ? <em>≈ {time >= 60 ? (time / 60).toFixed(time % 60 ? 1 : 0) + ' ' + T('hrs') : time + ' ' + T('min')}</em> : null}
+      </span>
+    </div>
+  );
+
+  if (stage === 'fix') return (
+    <div className="frx">
+      {head}
+      <button type="button" className={'frx-insp' + (inspect ? ' on' : '')} aria-pressed={inspect} onClick={() => toggle(INSPECT)}>
+        <span className="frx-ck" aria-hidden="true" />
+        <span><b>{T("I don't know what's wrong")}</b><small>{T('Ask for an inspection: we check it in front of you and quote before any work. Free when you repair with us.')}</small></span>
+      </button>
+      <div className="frx-groups">
+        {groups.map((g) => (
+          <section key={g}>
+            <h4>{T(g)}</h4>
+            {R.filter((r) => r.g === g && r.id !== INSPECT).map((r) => { const on = fx.includes(r.id), e = est(r); return (
+              <button key={r.id} type="button" className={'frx-fault' + (on ? ' on' : '')} aria-pressed={on} onClick={() => toggle(r.id)}>
+                <span className="frx-ck" aria-hidden="true" />
+                <span className="frx-fn">{T(r.name)}{r.time ? <small>{r.time.replace('min', T('min')).replace('hrs', T('hrs'))}</small> : null}</span>
+                <em className={e != null ? 'in' : ''}>{e != null ? aed(e, false) : T('Quote after check')}</em>
+              </button>
+            ); })}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+
+  const book = async () => {
+    if (!nm.trim() || ph.replace(/\D/g, '').length < 7 || busy) return;
+    setBusy(true);
+    const jb = 'SE-R' + Date.now().toString(36).toUpperCase().slice(-6);
+    const whenTxt = when === 'walk' ? 'Walk in any time we are open' : D0 ? D0.label + ' ' + pad(Math.floor(+when / 60)) + ':' + pad(+when % 60) + ' (Dubai)' : '';
+    const what = inspect ? 'Inspection (not sure what is wrong)' : chosen.map((r) => r.name + (est(r) != null ? ' · ' + aed(est(r)!, false) + ' est.' : ' · quote after check')).join('\n');
+    const text = waCard('Repair booking', [['Job', jb], ['Model', model.name], ['Repair', what], ['When', whenTxt], ['How', how === 'shop' ? 'Brings it to the shop' : 'Courier pick-up (UAE)'], ['Estimate', known.length ? aed(total, false) + (quoteLater ? ' + rest after check' : '') : 'After the free check'], ['Note', note]], { name: nm, phone: ph });
+    try { await backend.send({ name: nm, topic: 'Repair booking', text }); } catch { /* offline: WhatsApp below still works */ }
+    saveJob({ job: jb, model: model.name, repair: inspect ? 'Inspection' : chosen.map((r) => r.name).join(', '), total: known.length ? aed(total) : 'After the free check', when: whenTxt, at: Date.now() });
+    setJob(jb); setBusy(false); onBook?.();
+  };
+
+  if (job) return (
+    <div className="frx frx-done">
+      <span className="frx-tick" aria-hidden="true" />
+      <b>{T('Booked. Your job number')}</b>
+      <strong className="mono">{job}</strong>
+      <p>{T('We confirm on WhatsApp shortly. Your booking is also saved in your account.')}</p>
+      <a className="fp-btn" href={waLink('Hello Sam Electronics, my repair booking ' + job + ' (' + model.name + ').')} target="_blank" rel="noreferrer">{T('Message us on WhatsApp')}</a>
+    </div>
+  );
+
+  return (
+    <div className="frx">
+      {head}
+      <div className="frx-book">
+        <section>
+          <h4>{T('When')}</h4>
+          <div className="frx-when">
+            <button type="button" className={'frx-opt' + (when === 'walk' ? ' on' : '')} onClick={() => setWhen('walk')}><b>{T('Walk in any time')}</b><small>{T('No booking needed: come whenever we are open.')}</small></button>
+            <button type="button" className={'frx-opt' + (when !== 'walk' ? ' on' : '')} onClick={() => setWhen(D0 ? String(D0.slots[0]) : 'walk')} disabled={!days.length}><b>{T('Pick a time')}</b><small>{T('Skip the queue: your phone goes straight on the bench.')}</small></button>
+          </div>
+          {when !== 'walk' && D0 ? (<>
+            <div className="frx-days" role="tablist">{days.map((d, i) => <button key={d.key} type="button" role="tab" aria-selected={i === day} className={i === day ? 'on' : ''} onClick={() => { setDay(i); setWhen(String(d.slots[0])); }}>{d.label}</button>)}</div>
+            <div className="frx-slots">{D0.slots.map((m) => <button key={m} type="button" className={String(m) === when ? 'on' : ''} onClick={() => setWhen(String(m))}>{pad(Math.floor(m / 60))}:{pad(m % 60)}</button>)}</div>
+            <small className="frx-tz">{T('Dubai time · opening hours')}</small>
+          </>) : null}
+        </section>
+        <section>
+          <h4>{T('How')}</h4>
+          <div className="frx-when">
+            <button type="button" className={'frx-opt' + (how === 'shop' ? ' on' : '')} onClick={() => setHow('shop')}><b>{T('I will bring it to the shop')}</b><small>{T('Most repairs while you wait.')}</small></button>
+            <button type="button" className={'frx-opt' + (how === 'courier' ? ' on' : '')} onClick={() => setHow('courier')}><b>{T('Courier pick-up (UAE)')}</b><small>{T('We collect it and bring it back repaired.')}</small></button>
+          </div>
+        </section>
+        <section className="frx-you">
+          <h4>{T('Your details')}</h4>
+          <label><span>{T('Your name')}</span><input value={nm} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
+          <label><span>{T('Phone (WhatsApp)')}</span><input value={ph} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" /></label>
+          <label className="w"><span>{T('What happened?')}</span><input value={note} onChange={(e) => setNote(e.target.value)} placeholder={T('Dropped it, no picture, battery drains fast…')} /></label>
+          <button type="button" className="fp-btn frx-go" disabled={!nm.trim() || ph.replace(/\D/g, '').length < 7 || busy} onClick={book}>{busy ? T('Booking…') : T('Book online')}</button>
+        </section>
+      </div>
+    </div>
+  );
+}
+const DATA_HOURS = () => ((data() as unknown as { hours?: Record<string, [number, number][]> } | null)?.hours || {});

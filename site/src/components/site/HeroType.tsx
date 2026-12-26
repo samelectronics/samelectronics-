@@ -34,25 +34,6 @@ const EXTRA: Record<string, string> = {
   contact: 'WHATSAPP · WECHAT · CALL', brands: 'EVERY GRADE, EVERY BRAND', shop: 'TESTED BEFORE IT SHIPS', deals: 'NEW STOCK EVERY WEEK', story: 'SAME FAMILY, SAME STREET',
 };
 
-export function HeroReadout() {
-  const [now, setNow] = useState<number | null>(null), [n, setN] = useState(0), [total, setTotal] = useState(0);
-  useEffect(() => {
-    setNow(Date.now()); const id = window.setInterval(() => setNow(Date.now()), 1000);
-    const read = () => setTotal(products().length); read(); window.addEventListener('se:catalog', read);
-    return () => { window.clearInterval(id); window.removeEventListener('se:catalog', read); };
-  }, []);
-  useEffect(() => { if (!total) return; const t0 = performance.now(); let r = 0; const step = (t: number) => { const k = Math.min(1, (t - t0) / 1400); setN(Math.round(total * (1 - Math.pow(1 - k, 3)))); if (k < 1) r = requestAnimationFrame(step); }; const d = window.setTimeout(() => { r = requestAnimationFrame(step); }, 900); return () => { window.clearTimeout(d); cancelAnimationFrame(r); }; }, [total]);
-  if (now == null) return <div className="ht3-ro" aria-hidden="true" />;
-  const g = new Date(now + 4 * 36e5), p2 = (x: number) => String(x).padStart(2, '0');
-  const st = shopStatus((facts.hours as unknown as { value: Record<number, [number, number][]> }).value, now);
-  const key = location.pathname.split('/')[1] || 'home', ex = EXTRA[key], yrs = new Date().getFullYear() - 2003;
-  return (
-    <div className="ht3-ro" role="status" aria-live="off" data-no-i18n="">
-      <span className="ht3-ri"><small>DEIRA</small><b dir="ltr">{p2(g.getUTCHours())}:{p2(g.getUTCMinutes())}<em>:{p2(g.getUTCSeconds())}</em></b></span>
-      <span className={'ht3-ri sst ' + st.state}><i className="dot" /><b>{tr(st.short)}</b></span>
-      {total ? <span className="ht3-ri"><b dir="ltr">{n.toLocaleString('en-US')}</b><small>{tr('PARTS ONLINE')}</small></span> : null}
-      {key === 'story' ? <span className="ht3-ri"><b dir="ltr">{yrs}+</b><small>{tr('YEARS IN DEIRA')}</small></span> : null}
-      {ex && key !== 'story' ? <span className="ht3-ri x"><small>{tr(ex)}</small></span> : null}
-    </div>
-  );
-}
+// R16 (owner, doc 2: "DO NOT INCLUDE THAT UGLY BAR WITH TIME AND STUFF, we have the bar showing the timing and everything"):
+// the page headers no longer carry a clock / open-status / parts-online strip. The export stays so pages that place it need no change.
+export function HeroReadout() { return null; }

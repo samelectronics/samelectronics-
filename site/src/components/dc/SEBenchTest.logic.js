@@ -7,6 +7,7 @@
 //   0–10% load · 10–30% display · 30–45% touch (QUALITY) · 45–65% True Tone (WARRANTY) · 65–85% battery (PRICE) · 85–100% passed
 import React from 'react';
 import { DCLogic } from '@/dc/runtime';
+import { stepScroller } from '@/lib/jumpScroll';
 
 const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x), seg = (p, a, b) => cl((p - a) / (b - a));
 const eo = (x) => 1 - Math.pow(1 - cl(x), 3), eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -28,9 +29,34 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(loop);
     this.onResize = () => { const vw = document.documentElement.clientWidth, vh = window.innerHeight, sc = vw <= 700 ? vw / 720 : vw <= 1100 && vh > vw * 1.1 ? vw / 900 /* tablet portrait: a 900-wide vertical stage */ : Math.min(1, vw / 1440); /* R10 (owner): scale by width only, like every section; the buttons may sit below the fold */ /* R10: phones get a portrait 720-wide stage */ if (Math.abs(sc - this.state.sc) > 0.002) this.setState({ sc }); };
     window.addEventListener('resize', this.onResize); this.onResize();
+    // R22 #27 (owner: "a scroll takes you so far it skips stuff; it finishes without filling Quality / Warranty / Price"):
+    // on laptops one wheel gesture = one check (load · display · touch → QUALITY · True Tone → WARRANTY · battery → PRICE ·
+    // passed), the same rule as Our story; the ends release the page and fast flicks pass straight through.
+    const PS = [0.1, 0.3, 0.46, 0.66, 0.86, 1].map((p) => (p - 0.1) / 0.9);
+    const geo = () => { const R = this.secRef.current; if (!R) return null; const pin = this.q('pin'), top = R.getBoundingClientRect().top + window.scrollY, travel = Math.max(1, R.offsetHeight - (pin ? pin.offsetHeight : window.innerHeight)) * 0.85; return { top, travel }; };
+    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ steps: PS.length, ms: 700, noPass: true /* R23 #16 (owner: "it finishes the whole show without filling Quality / Warranty / Price") */,
+      region: () => { const g = geo(); return g ? { top: g.top, bottom: g.top + g.travel } : null; },
+      yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.travel * PS[i]) : window.scrollY; },
+      index: () => { const g = geo(); if (!g) return 0; const q = (window.scrollY - g.top) / g.travel; let bi = 0; PS.forEach((x, i) => { if (Math.abs(x - q) < Math.abs(PS[bi] - q)) bi = i; }); return bi; } });
     window.seBench = (p) => { this.ov = p; this.p = p; this.frame(true); };
+    // R24 (owner: "the rig doesn't stop you on my phone, it doesn't let you scroll slowly"): on phones and tablets the page
+    // is held on the rig when you arrive scrolling down, and each swipe moves ONE check (load, display, touch → QUALITY,
+    // True Tone → WARRANTY, battery → PRICE, passed). Swiping on from the last check (or back from the first) lets go;
+    // the Skip chip and two quick swipes also let you through, the same rules as the Teardown.
+    if (!this.offStep) {
+      let idx = 0, rel = null, lastY = window.scrollY;
+      const yFor = (i) => { const g = geo(); return g ? Math.round(g.top + g.travel * PS[i]) : window.scrollY; };
+      const hold = () => import('@/lib/scrollHold').then((m) => {
+        if (rel || (window.__seJumpForced || 0) > performance.now()) return;
+        const R = this.secRef.current; if (!R) return; const r = R.getBoundingClientRect(); if (r.top > window.innerHeight * 0.6 || r.bottom < 0) return;
+        idx = 0; rel = m.holdAt(R, { at: () => yFor(0), onSwipe: (d) => { const n = idx + d; if (n < 0 || n >= PS.length) { rel && rel(); return d > 0 ? undefined : undefined; } idx = n; return yFor(idx); }, onRelease: () => { rel = null; this._rigDone = true; setTimeout(() => { this._rigDone = false; }, 4000); if (idx >= PS.length - 1) window.scrollTo({ top: yFor(PS.length - 1) + Math.round(window.innerHeight * 0.4), behavior: 'smooth' }); } });
+      }).catch(() => {});
+      this.onRigScroll = () => { const y = window.scrollY, down = y > lastY; lastY = y; if (!down || rel) return; const R = this.secRef.current; if (!R) return; const top = R.getBoundingClientRect().top; if (top < window.innerHeight * 0.35 && R.getBoundingClientRect().bottom > window.innerHeight * 0.5 && !this._rigDone) hold(); };
+      window.addEventListener('scroll', this.onRigScroll, { passive: true });
+      this.offRigHold = () => { window.removeEventListener('scroll', this.onRigScroll); rel && rel(); };
+    }
   }
-  componentWillUnmount() { window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() { this.offStep && this.offStep(); this.offRigHold && this.offRigHold(); window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
   q(k) { const R = this.secRef.current; if (!R) return null; this._q = this._q || {}; const c = this._q[k]; if (c && c.isConnected) return c; return (this._q[k] = R.querySelector('[data-b="' + k + '"]')); }
   set(k, s) { const e = this.q(k); if (e) for (const n in s) { const v = s[n]; if (e.style[n] !== v) e.style[n] = v; } return e; }
   frame(force) {
@@ -50,10 +76,10 @@ class Component extends DCLogic {
     // real test (≈ one full pass in 5s) whatever the wheel does, and while it is behind, the page holds on the rig
     // (ScrollSafe reads __seRigHold and ignores further downward scrolling until the show has caught up).
     if (this.sp == null || (target - this.sp > 0.6 && r.top > 0) || (this.sp - target > 0.6)) this.sp = target;
-    else { const want = (target - this.sp) * (1 - Math.exp(-dt * 4)), cap = 0.2 * dt; this.sp += Math.max(-cap * 3, Math.min(cap, want)); }
-    { const pinned = r.top <= 1 && r.bottom > vh + 2; window.__seRigHold = pinned && target - this.sp > 0.12; }
+    else { const want = (target - this.sp) * (1 - Math.exp(-dt * 4)), cap = 0.32 * dt; this.sp += Math.max(-cap * 3, Math.min(cap, want)); }
+    window.__seRigHold = false; /* owner R20 #4: free scrolling, the rig never holds the page */
     this.p = this.ov != null ? this.ov : el >= 0 ? (el < 0.6 ? 0.1 * (el / 0.6) : el < 3.2 ? 0.1 + 0.75 * ((el - 0.6) / 2.6) : Math.min(1, 0.85 + 0.15 * ((el - 3.2) / 0.8))) : this.sp;
-    const p = this.p, t = now / 1000;
+    const p = this.p, t = now / 1000; window.__seRigP = p;
     // Today on the rig: rolls up on arrival, then every pass adds one test, one pass and one sticker (the unit on the rig)
     { const ck = this.cT0 == null ? 0 : eo((now - this.cT0 - 300) / 1400), T = this.today || {}, add = { tested: p >= 0.965 ? 1 : 0, passed: p >= 0.965 ? 1 : 0, stickers: p >= 0.88 ? 1 : 0, returned: 1 };
       ['tested', 'passed', 'returned', 'stickers'].forEach((k) => { const e = this.q('tc-' + k); if (!e) return; const n = (T[k] || 0) - 1, tx = Math.round(ck < 1 ? n * ck : n + (k === 'returned' ? 1 : this.pass + add[k])).toLocaleString('en-US'); if (e.textContent !== tx) e.textContent = tx; }); }
@@ -72,7 +98,7 @@ class Component extends DCLogic {
     // display: a scan light sweeps down; the pixel grid fills behind it
     const dk = seg(p, 0.12, 0.26);
     this.set('scan', { transform: 'translateY(' + (dk * 100).toFixed(2) + '%)', opacity: dk > 0 && dk < 1 ? '1' : '0' });
-    this.set('pix', { clipPath: 'inset(0 0 ' + ((1 - dk) * 100).toFixed(2) + '% 0)' });
+    this.set('pix', { clipPath: 'inset(0 0 ' + ((1 - dk) * 100).toFixed(2) + '% 0)', opacity: (1 - seg(p, 0.27, 0.31)).toFixed(3) }); // H.6.1b: the test grid clears once the display check passes (it used to stay over the ending ad)
     this.set('dbar', { transform: 'scaleX(' + dk.toFixed(3) + ')' });
     // touch: the probe taps the points one by one (its fine stylus never covers the screen content); a trace draws
     const tk = seg(p, 0.3, 0.42), tn = TAPS.length, fi = tk * tn, ti = Math.min(tn - 1, Math.floor(fi)), tf = fi - ti;
@@ -83,7 +109,7 @@ class Component extends DCLogic {
     this.set('carriage', { left: (14 + hx * 0.72).toFixed(2) + '%' });
     TAPS.forEach((_, i) => this.q('tap' + i)?.classList.toggle('on', p >= 0.3 && (i < ti || (i === ti && tf > 0.6) || tk >= 1)));
     TAPS.forEach((_, i) => this.q('tap' + i)?.classList.toggle('live', p >= 0.28 && p < 0.46)); // owner (15 Nov): the targets only show during the touch test
-    this.set('trace', { strokeDashoffset: (1 - cl((ti + (tf > 0.6 ? 1 : 0)) / tn) * (tk > 0 ? 1 : 0)).toFixed(3) });
+    this.set('trace', { strokeDashoffset: (1 - cl((ti + (tf > 0.6 ? 1 : 0)) / tn) * (tk > 0 ? 1 : 0)).toFixed(3), opacity: (1 - seg(p, 0.44, 0.48)).toFixed(3) }); // the touch line clears after the touch check
     this.set('tline', { strokeDashoffset: (1 - tk).toFixed(3) });
     // True Tone: warm → cool, the needle settles
     const wk = seg(p, 0.46, 0.58), nk = seg(p, 0.47, 0.6), needle = -60 + 120 * eo(nk) + (nk > 0 && nk < 1 ? Math.sin(nk * 18) * 6 * (1 - nk) : 0);

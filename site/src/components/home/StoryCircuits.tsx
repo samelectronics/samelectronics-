@@ -14,9 +14,12 @@ export default function StoryCircuits() {
     const el = ref.current; if (!el) return; let raf = 0;
     const wrap = el.closest('.st-pin-wrap') as HTMLElement | null;
     const upd = () => { raf = 0; if (!wrap) return; const r = wrap.getBoundingClientRect(), range = Math.max(1, r.height - innerHeight), p = Math.max(0, Math.min(1, -r.top / range)); el.style.setProperty('--sp', p.toFixed(4)); };
-    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    // speed: measured only while the story is within a screen of the view (an IntersectionObserver says when), not on every
+    // scroll frame of the whole page
+    let near = true; const io = wrap ? new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) on(); }, { rootMargin: '100% 0px' }) : null; if (wrap) io!.observe(wrap);
+    const on = () => { if (near && !raf) raf = requestAnimationFrame(upd); };
     addEventListener('scroll', on, { passive: true }); upd();
-    return () => { removeEventListener('scroll', on); cancelAnimationFrame(raf); };
+    return () => { removeEventListener('scroll', on); io?.disconnect(); cancelAnimationFrame(raf); };
   }, []);
   const side = (paths: string[], cls: string) => (
     <svg className={'stc ' + cls} viewBox="0 0 220 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">

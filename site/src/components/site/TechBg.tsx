@@ -12,7 +12,7 @@ export default function TechBg({ tone = 'dark', hud, streaks = 2, className }: {
     const c = ref.current, host = c?.parentElement; if (!c || !host) return;
     const x = c.getContext('2d')!; let W = 0, H = 0, dpr = 1, raf = 0, vis = false, lastT = 0; const t0 = performance.now() - Math.random() * 8000;
     const ink = tone === 'dark' ? '255,255,255' : '38,40,43', glow = tone === 'yellow' ? '255,250,232' : '255,214,120';
-    const size = () => { const r = host.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; c.width = Math.max(1, Math.round(W * dpr)); c.height = Math.max(1, Math.round(H * dpr)); };
+    const size = () => { const r = host.getBoundingClientRect(); dpr = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1); W = r.width; H = r.height; c.width = Math.max(1, Math.round(W * dpr)); c.height = Math.max(1, Math.round(H * dpr)); };
     size(); const ro = new ResizeObserver(size); ro.observe(host);
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: [0, 0.05] }); io.observe(host);
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

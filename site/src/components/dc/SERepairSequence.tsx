@@ -295,20 +295,8 @@ function render(v: Vals) {
             </div>
             {'\n      '}
             {'\n      '}
-            <div
-              style={{
-                position: 'absolute',
-                left: '470px',
-                top: '60px',
-                width: '12px',
-                height: '150px',
-                borderRadius: '5px 5px 3px 3px',
-                background: 'linear-gradient(90deg,#0E0F10,#3A3C40 45%,#26282B)',
-                clipPath: 'polygon(25% 0,75% 0,100% 8%,100% 100%,0 100%,0 8%)',
-                transform: 'rotate(18deg)',
-                boxShadow: '0 8px 10px rgba(0,0,0,.4)',
-              }}
-            ></div>
+            {/* owner (R19): the real precision screwdriver from the 3D rig, not a black stick */}
+            <img src="/assets/pose/tool-drv-480.webp" alt="" draggable={false} loading="lazy" decoding="async" style={{ position: 'absolute', left: '440px', top: '52px', height: '160px', width: 'auto', transform: 'rotate(18deg)', filter: 'drop-shadow(0 10px 10px rgba(0,0,0,.45))', pointerEvents: 'none' }} />
             {'\n      '}
             <span
               style={{

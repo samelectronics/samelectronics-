@@ -4,7 +4,7 @@ import { isEmbed } from './embed';
 // cart, favourites (stars), saved for later, compare, "My devices", stock alerts, recent searches and recently viewed.
 // Kept on this device (localStorage) for guests; when someone signs in and Supabase is connected, src/lib/backend syncs
 // it to their account (tables cart_items, favourites, devices, alerts in supabase/schema.sql).
-import { useSyncExternalStore } from 'react';
+import { useEffect, useReducer, useSyncExternalStore } from 'react';
 import { allowed } from './prefs';
 import { notify } from './notes';
 
@@ -12,7 +12,7 @@ export type Line = { id: string; qty: number; at: number };
 export type Device = { model_id: string; name: string; nick?: string };
 export type State = {
   cart: Line[]; favs: string[]; saved: string[]; compare: string[]; devices: Device[]; alerts: string[];
-  recent: string[]; viewed: string[]; kits: { name: string; ids: string[] }[];
+  recent: string[]; viewed: string[]; kits: { name: string; ids: string[]; icon?: string; note?: string }[];
 };
 const KEY = 'se-store-v1';
 const EMPTY: State = { cart: [], favs: [], saved: [], compare: [], devices: [], alerts: [], recent: [], viewed: [], kits: [] };
@@ -28,7 +28,11 @@ function emit() { subs.forEach((f) => f()); if (typeof window !== 'undefined') w
 function set(patch: Partial<State>) { load(); state = { ...state, ...patch }; if (isEmbed()) { emit(); return; } /* the hero iPad's browsing never touches the visitor's own lists */ try { const keep = allowed('memory') ? state : { ...state, recent: [], viewed: [] }; localStorage.setItem(KEY, JSON.stringify(keep)); } catch { /* full or blocked */ } emit(); }
 export const get = (): State => { load(); return state; };
 export function useStore(): State {
-  return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, get, () => EMPTY);
+  const st = useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, get, () => EMPTY);
+  // R16: a change of display currency (or a fresh live rate) redraws every price that reads this store
+  const [, bump] = useReducer((x: number) => x + 1, 0);
+  useEffect(() => { window.addEventListener('se:prefs', bump); return () => window.removeEventListener('se:prefs', bump); }, []);
+  return st;
 }
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [id, ...list]);
 
@@ -51,7 +55,8 @@ export const store = {
   view(id: string) { set({ viewed: [id, ...get().viewed.filter((x) => x !== id)].slice(0, 16) }); },
   kit(name: string, ids: string[]) { set({ kits: [{ name, ids }, ...get().kits.filter((k) => k.name !== name)].slice(0, 12) }); },
   /** R10 P2: put a part in (or take it out of) a named list such as "Shop order June" or "For Ahmed" */
-  toList(name: string, id: string) { name = name.trim().slice(0, 40); if (!name) return; const k = get().kits, ex = k.find((x) => x.name === name); set({ kits: ex ? k.map((x) => (x.name === name ? { ...x, ids: x.ids.includes(id) ? x.ids.filter((i) => i !== id) : [id, ...x.ids] } : x)) : [{ name, ids: [id] }, ...k].slice(0, 12) }); },
+  listIcon(name: string, icon: string) { set({ kits: get().kits.map((x) => (x.name === name ? { ...x, icon } : x)) }); },
+  toList(name: string, id: string, icon?: string, note?: string) { name = name.trim().slice(0, 40); if (!name) return; const k = get().kits, ex = k.find((x) => x.name === name); set({ kits: ex ? k.map((x) => (x.name === name ? { ...x, ids: x.ids.includes(id) ? x.ids.filter((i) => i !== id) : [id, ...x.ids] } : x)) : [{ name, ids: [id], icon, note: note?.trim().slice(0, 80) || undefined }, ...k].slice(0, 12) }); },
   replace(s: Partial<State>) { set(s); },
 };
 if (typeof window !== 'undefined') (window as unknown as { seStore: typeof store }).seStore = store;

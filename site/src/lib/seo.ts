@@ -10,9 +10,9 @@ import { windowFacts } from '@/content/facts';
 export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')).replace(/\/$/, '');
 export const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-type RawP = { id: string; model_id: string; category: string; part_name: string; grade: string; quality: string; manufacturer: string; title: string; retail_price: number; stock_qty: number; visible?: boolean; sample?: boolean };
+type RawP = { id: string; model_id: string; category: string; part?: string; part_name: string; grade: string; quality: string; manufacturer: string; title: string; retail_price: number; stock_qty: number; visible?: boolean; sample?: boolean };
 type Data = { brands: { id: string; name: string }[]; models: { id: string; brand_id: string; series: string; name: string; device: string; model_numbers?: string[] }[]; categories: { id: string; name: string }[]; gradeNames: Record<string, string>; manufacturers: { id: string; name: string }[]; qualities: { id: string; name: string }[]; products: RawP[] };
-type Shots = { forCat: (c: string, b: string, m: string) => string; url: (id: string, w: number) => string };
+type Shots = { forCat: (c: string, b: string, m: string) => string; forPart?: (p: string, c: string, b: string, m: string) => string; url: (id: string, w: number) => string };
 
 export type SeoModel = { id: string; raw: string; slug: string; name: string; full: string; brand: string; brandName: string; series: string; device: string; codes: string[]; parts: SeoPart[] };
 export type SeoPart = { id: string; slug: string; title: string; name: string; cat: string; catName: string; grade: string; gradeName: string; maker: string; quality: string; price: number; stock: number; img: string; imgBig: string; warranty: string; model: string; modelSlug: string; modelName: string; brandName: string; sample: boolean };
@@ -22,10 +22,11 @@ let memo: { models: SeoModel[]; parts: SeoPart[]; brands: { id: string; name: st
 
 export function catalog() {
   if (memo) return memo;
-  const pub = path.join(process.cwd(), 'public');
+  // R22: the three files are named in full, so the bundler traces only them (a built-up path made it trace all of public/)
   const w: Record<string, unknown> = { SE_FACTS: windowFacts(), console: { warn() {}, log() {} } }; w.window = w; w.document = { addEventListener() {}, documentElement: { lang: 'en', dir: 'ltr', getAttribute: () => 'en', classList: { contains: () => false } }, querySelector: () => null };
   vm.createContext(w);
-  for (const f of ['se-catalog.js', 'se-data.js', 'se-shots.js']) { try { vm.runInContext(fs.readFileSync(path.join(pub, f), 'utf8'), w); } catch { /* a missing file only removes photos */ } }
+  const run = (src: () => string) => { try { vm.runInContext(src(), w); } catch { /* a missing file only removes photos */ } };
+  run(() => fs.readFileSync(path.join(process.cwd(), 'public', 'se-catalog.js'), 'utf8')); run(() => fs.readFileSync(path.join(process.cwd(), 'public', 'se-data.js'), 'utf8')); run(() => fs.readFileSync(path.join(process.cwd(), 'public', 'se-shots.js'), 'utf8'));
   const D = w.SE_DATA as Data, S = w.SE_SHOTS as Shots | undefined;
   const B = new Map(D.brands.map((b) => [b.id, b])), C = new Map(D.categories.map((c) => [c.id, c.name])), MK = new Map(D.manufacturers.map((m) => [m.id, m.name])), Q = new Map(D.qualities.map((q) => [q.id, q.name]));
   const used = new Set<string>(), uniq = (s: string, alt: string) => { let k = s || alt; if (used.has(k)) k = alt; let n = 2; const b = k; while (used.has(k)) k = b + '-' + n++; used.add(k); return k; };
@@ -37,7 +38,7 @@ export function catalog() {
   const MM = new Map(models.map((m) => [m.id, m]));
   const pUsed = new Set<string>();
   const parts: SeoPart[] = D.products.filter((p) => p.visible !== false && !/CANCEL/i.test(p.title)).map((p) => {
-    const m = MM.get(p.model_id), pose = S ? S.forCat(p.category, m ? m.brand : 'other', p.manufacturer) : '';
+    const m = MM.get(p.model_id), pose = S ? (S.forPart ? S.forPart(p.part || '', p.category, m ? m.brand : 'other', p.manufacturer) : S.forCat(p.category, m ? m.brand : 'other', p.manufacturer)) : '';
     const gradeName = D.gradeNames[p.grade] || p.grade, title = m && m.raw !== m.name ? p.title.replace(m.raw, m.name) : p.title; let s = slug(title + ' ' + gradeName); if (pUsed.has(s)) s = s + '-' + slug(p.id); pUsed.add(s);
     const sp: SeoPart = { id: p.id, slug: s, title, name: p.part_name, cat: p.category, catName: C.get(p.category) || p.category, grade: p.grade, gradeName, maker: MK.get(p.manufacturer) || p.manufacturer, quality: Q.get(p.quality) || p.quality, price: p.retail_price, stock: p.stock_qty, img: S ? S.url(pose, 480) : '', imgBig: S ? S.url(pose, 960) : '', warranty: WARRANTY[p.grade] || '1 month', model: p.model_id, modelSlug: m ? m.slug : '', modelName: m ? m.full : '', brandName: m ? m.brandName : '', sample: p.sample !== false };
     if (m) m.parts.push(sp); return sp;

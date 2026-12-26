@@ -28,6 +28,7 @@ const ok = (n, pass, note) => { results.push([n, pass, note]); console.log((pass
 
 async function page() {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.addInitScript(() => { try { sessionStorage.setItem('se-booted', '1'); ['se-tour2', 'se-booted', 'se-lang-asked', 'se-shot-ok', 'se-pt:/'].forEach((k) => localStorage.setItem(k, '1')); } catch {} }); // a returning visitor: no welcome card over the page
   if (CDN || NO3D) await p.route('**/*', (r) => {
     const url = r.request().url();
     if (NO3D && /se-teardown-3d/.test(url)) return r.abort();
@@ -76,8 +77,8 @@ const goStep = async (p, i) => { while ((await st(p)).idx < i) { await wheel(p, 
   a = await st(p); await wheel(p, 120); await p.waitForTimeout(450); await wheel(p, 120); await p.waitForTimeout(300); await idle(p); c = await st(p);
   ok('9d a second notch while the step is still playing never adds a second step', c.idx === a.idx + 1, a.idx + ' → ' + c.idx);
   // 8. from the final call, scroll down continues the page
-  await goStep(p, 12); await idle(p); await p.waitForTimeout(400); await wheel(p, 120); await p.waitForTimeout(1500); c = await st(p);
-  ok('8 from the final call, scroll down continues to the next section', c.mode === 'out' && c.bottom < 200, JSON.stringify(c));
+  await goStep(p, 12); await idle(p); await p.waitForTimeout(400); await wheel(p, 120); await p.waitForTimeout(3000); /* the release glides out (smooth scroll ~2s) */ c = await st(p);
+  /* owner CC12 / R12b: leaving the final call the page glides gently, only a third of a screen (the next section rises into the lower half), never thrown down */ ok('8 from the final call, scroll down releases the page and the next section rises into view', c.mode === 'out' && c.bottom > 0 && c.bottom < 900 * 0.75, JSON.stringify(c));
   await p.close(); }
 // 3. reload with the teardown half visible
 { const p = await page(); const top = await secTop(p); await p.evaluate((t) => window.scrollTo(0, t - 450), top); await p.waitForTimeout(500); await p.reload();

@@ -7,6 +7,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { type Vals } from '@/dc/runtime';
 import SESamsoom from '@/components/dc/SESamsoom';
+import LoaderOrbit from '@/components/site/LoaderOrbit';
 
 type Msg = { icon: string; t: Record<string, string> };
 // R10 A2: a pool of 15 messages; 4 are picked per visit, then Samsoom wakes up. Written in the 12 languages a first-time
@@ -31,7 +32,7 @@ const POOL: Msg[] = [
 const WAKE_MSG: Record<string, string> = { en: 'Waking Samsoom up', ar: 'نوقظ سمسوم', es: 'Despertando a Samsoom', fr: 'On réveille Samsoom', fa: 'بیدار کردن سامسوم', ru: 'Будим Samsoom', hi: 'Samsoom को जगा रहे हैं', ur: 'سمسوم کو جگا رہے ہیں', de: 'Samsoom wird geweckt', zh: '正在唤醒 Samsoom', pt: 'Acordando o Samsoom', it: 'Svegliamo Samsoom' };
 const READY_MSG: Record<string, string> = { en: 'All set', ar: 'كل شيء جاهز', es: 'Todo listo', fr: 'Tout est prêt', fa: 'همه چیز آماده است', ru: 'Всё готово', hi: 'सब तैयार है', ur: 'سب تیار ہے', de: 'Alles bereit', zh: '一切就绪', pt: 'Tudo pronto', it: 'Tutto pronto' };
 const WAKE = 0.9; // s for Samsoom: asleep → yawn → blink → wave
-const MIN = 1.2, MAX = 3.2, STEP = 0.4, R = 92; // owner (15 Nov: "why does it take a while"): 1.2–3.2s // R10 A1: never shorter than 2.4s, never longer than 6s; ring radius = 80 (logo) + 12
+const MIN = 3, MAX = 5, STEP = 0.6, R = 92; // owner R20 #1: 3–5 s (never past 5 s), so the page is really loaded behind it; ring radius = 80 (logo) + 12
 const ICON = 22; // every icon (Samsoom included) sits in the same 22px box
 
 /** the language the visitor will most likely read: their saved choice, else the browser's */
@@ -63,6 +64,11 @@ function Icon({ k }: { k: string }) {
   return <svg viewBox="0 0 20 20" width={ICON} height={ICON} aria-hidden="true" style={{ flex: 'none', display: 'block' }}>{d[k] || d.parcel}</svg>;
 }
 
+const BG_ROWS = [['Quality', 'Warranty', 'Price'], ['Screens', 'Batteries', 'Cameras', 'Back covers'], ['Repairs', 'Worldwide', 'Wholesale']];
+// traces from both edges to the ring (centre 720,450, ring radius ~92 px at 1x), each its own length and pace
+const TRACES = ['M0 300 H420 L470 350 H610', 'M0 452 H300 L330 422 H612', 'M0 610 H380 L440 550 H618', 'M1440 280 H1010 L950 340 H830', 'M1440 470 H1120 L1090 440 H828', 'M1440 640 H1050 L990 560 H822'];
+const tt = (w: string) => { try { const I = (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n; return I ? I.t(w) : w; } catch { return w; } };
+
 export default function BootIntro({ v }: { v: Vals }) {
   const on = !!v.bootOn;
   const [picks] = useState(() => { const a = POOL.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 4); });
@@ -83,7 +89,7 @@ export default function BootIntro({ v }: { v: Vals }) {
     // mounted; the line cadence shrinks if the mount came late, so all five lines and the wake-up still fit
     const m0 = performance.now() / 1000, timers: number[] = [];
     // real loading: each task flips to done; the ring eases toward the done fraction
-    const tasks = { fonts: false, page: false, globe: false, parts: false };
+    const tasks = { fonts: false, page: false, globe: false, parts: false, hero: false };
     const W = window as unknown as { SE_GLOBE?: unknown; seParts?: { peek?: () => unknown } };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => (tasks.fonts = true));
     const onLoad = () => (tasks.page = true);
@@ -91,10 +97,15 @@ export default function BootIntro({ v }: { v: Vals }) {
     else window.addEventListener('load', onLoad, { once: true });
     const onLib = () => (tasks.parts = true);
     window.addEventListener('se:parts-lib', onLib, { once: true });
-    let shown = 0, raf = 0, exitAt = 0, lineN = 0, wakeAt = 0, readyAt = 0, leaveAt = 0;
+    // Item 2: the ring only completes once the Hero is really ready (heading rendered, its visible images decoded),
+    // so "All set" is followed by an entrance that starts on a finished picture. A 3 s cap keeps a slow image from holding the screen.
+    const heroReady = () => { const top = document.getElementById('top'); if (!top || !top.querySelector('h1')) return false; return Array.from(top.querySelectorAll('img')).filter((im) => { const r = im.getBoundingClientRect(); return r.width > 40 && r.top < innerHeight && r.bottom > 0; }).every((im) => im.complete); };
+    timers.push(window.setTimeout(() => (tasks.hero = true), 3000));
+    let lastT = 0, shown = 0, raf = 0, exitAt = 0, lineN = 0, wakeAt = 0, readyAt = 0, leaveAt = 0;
     const C = 2 * Math.PI * R;
     const frame = (now: number) => {
       const t = now / 1000, tm = t - m0;
+      if (!tasks.hero && heroReady()) tasks.hero = true;
       if (!tasks.globe && W.SE_GLOBE) tasks.globe = true;
       if (!tasks.parts && W.seParts && W.seParts.peek && W.seParts.peek()) tasks.parts = true;
       const vals = Object.values(tasks), frac = vals.filter(Boolean).length / vals.length;
@@ -111,19 +122,23 @@ export default function BootIntro({ v }: { v: Vals }) {
       if (!exitAt && woke && tm >= MIN - 0.4) exitAt = t;
       // ring: follows loading, never sits at 0, completes on exit
       const target = exitAt ? 1 : Math.min(0.94, 0.08 + frac * 0.86);
-      shown = exitAt ? Math.min(1, shown + Math.max(0.012, (1 - shown) * 0.09)) : shown + (target - shown) * 0.06;
+      // Speed pass: the ring's easing was per frame, so on a slow phone (5 fps) the loading screen dragged on for ~10 s; it is now per second (60 steps/s) and identical at 60 fps
+      const k = Math.min(12, Math.max(1, (t - (lastT || t)) * 60)); lastT = t;
+      shown = exitAt ? Math.min(1, shown + Math.max(0.012, (1 - shown) * 0.09) * k) : shown + (target - shown) * Math.min(1, 0.06 * k);
       const off = String(C * (1 - shown));
       if (ring.current) ring.current.style.strokeDashoffset = off;
       if (ringG.current) ringG.current.style.strokeDashoffset = off;
       if (exitAt && shown >= 1 && !readyAt) { readyAt = t; setReady(true); }
       // R12 (owner: froze, then suddenly in the site): the fade always plays, even if a frame came late, and the page
       // only takes over once the fade has really been on screen for a moment
-      if (readyAt && t - readyAt >= 0.35 && !leaveAt) { leaveAt = t; setLeaving(true); }
-      if (leaveAt && t - leaveAt >= 0.5) { W0.__seBooted = 1; window.dispatchEvent(new CustomEvent('se:booted')); done.current && done.current(); return; }
+      // owner R20 #1: "All set" holds a moment, then the hero's entrance starts UNDER the fading screen (the two
+      // overlap), so the site eases in instead of the loader just vanishing
+      if (readyAt && t - readyAt >= 0.7 && !leaveAt) { leaveAt = t; setLeaving(true); document.getElementById('top')?.setAttribute('data-in', ''); W0.__seBooted = 1; window.dispatchEvent(new CustomEvent('se:booted')); }
+      if (leaveAt && t - leaveAt >= 0.9) { done.current && done.current(); return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    timers.push(window.setTimeout(() => { W0.__seBooted = 1; done.current && done.current(); }, (MAX + 2) * 1000)); // hard stop (after the ring, the tick and the fade)
+    timers.push(window.setTimeout(() => { W0.__seBooted = 1; done.current && done.current(); }, (MAX + 2.5) * 1000)); // hard stop (after the ring, the tick and the fade)
     return () => {
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
@@ -139,11 +154,16 @@ export default function BootIntro({ v }: { v: Vals }) {
       className="se-bootv"
       data-no-i18n=""
       data-leaving={leaving ? '' : undefined}
-      onClick={v.bootSkip}
       role="status"
       aria-live="polite"
-      style={{ position: 'fixed', inset: '0', zIndex: '200', display: 'grid', placeItems: 'center', background: '#26282B', cursor: 'pointer' }}
+      style={{ position: 'fixed', inset: '0', zIndex: '200', display: 'grid', placeItems: 'center', background: '#26282B', overflow: 'hidden' }}
     >
+      {/* owner R18 #1: no click needed (it leaves on its own, max 5 s) and a bolder, techy background: huge outlined words
+          drifting in opposite directions + circuit traces whose current runs into the ring */}
+      <div className="se-boot-bg" aria-hidden="true">
+        {BG_ROWS.map((r, i) => { const w = r.map((x) => tt(x)); const run = w.concat(w, w); return <div key={i} className={'sbk-row k' + i}><div className="sbk-track">{[0, 1].map((h) => <span key={h}>{run.map((x, j) => <b key={j} className={(i + j) % 4 === 1 ? 'lit' : ''}>{x}<i /></b>)}</span>)}</div></div>; })}
+        <svg className="sbt" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">{TRACES.map((d, k) => <g key={k} style={{ ['--k' as string]: k } as React.CSSProperties}><path className="b" d={d} /><path className="r" d={d} pathLength={100} /></g>)}</svg>
+      </div>
       <div className="se-boot-c" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <div className="se-boot-logo" style={{ position: 'relative', width: '208px', height: '208px', display: 'grid', placeItems: 'center' }}>
           {/* soft breathing glow: a radial gradient that fades out well inside its own box, so no edge can show */}
@@ -154,6 +174,7 @@ export default function BootIntro({ v }: { v: Vals }) {
             <circle cx="104" cy="104" r={R} stroke="rgba(247,192,50,.22)" strokeWidth="7" strokeLinecap="round" ref={ringG} strokeDasharray={C} strokeDashoffset={C} className="se-boot-ringg" />
             <circle ref={ring} cx="104" cy="104" r={R} stroke="#F7C032" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} className="se-boot-ring" />
           </svg>
+          <LoaderOrbit ready={ready} ring={R} />
           <img src="/assets/se-logo-320.webp" alt="Sam Electronics" width={160} height={160} className="se-boot-img" />
         </div>
         <div className="se-boot-line" style={{ marginTop: '32px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

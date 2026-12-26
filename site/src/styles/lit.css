@@ -1,0 +1,399 @@
+/* ============================================================================================================
+   FINAL ROUND (owner, 14 Dec) — "Lit hardware": real materials and real logos, never flat 2D fills.
+   One key light from the top-left on every surface. Brand colours only: yellow #F7C032 (never gold), graphite
+   #26282B / #34363A, white. This file loads last.
+   ============================================================================================================ */
+:root {
+  --lit-y: #F7C032; --lit-y-hi: #FFD95E; --lit-y-lo: #E0A814;
+  --lit-g: #26282B; --lit-g2: #34363A; --lit-g3: #1F2023;
+  --lit-rim: inset 0 1px 0 rgba(255,255,255,.55);
+  --lit-ok: #1FA55B; --lit-warn: #F2A33A; --lit-err: #E5484D;
+}
+
+/* ---------- 1. Real brand marks (app tiles, white glyph on the brand's own colour) ---------- */
+.blg { --s: 18px; position: relative; display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s); border-radius: 27%;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1.5px 3px rgba(0,0,0,.16), 0 2px 5px -2px rgba(0,0,0,.35); overflow: hidden; }
+.blg::before { content: ''; width: 64%; height: 64%; background: #fff; -webkit-mask: var(--g) center / contain no-repeat; mask: var(--g) center / contain no-repeat; }
+.blg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(255,255,255,0) 46%); }
+.blg.wa { --g: url(/icons/whatsapp.svg); background: linear-gradient(180deg, #5EF08C, #25D366 38%, #1FB955); }
+.blg.wc { --g: url(/icons/wechat.svg); background: linear-gradient(180deg, #3EE07F, #07C160 40%, #06A853); }
+.blg.call { --g: url(/icons/glyph/call.svg); background: linear-gradient(180deg, #6BE38A, #34C759 42%, #29AE4B); }
+.blg.web { --g: url(/icons/glyph/webchat.svg); background: linear-gradient(180deg, var(--lit-y-hi), var(--lit-y) 45%, var(--lit-y-lo)); }
+.blg.web::before { background: var(--lit-g); }
+.blg.instagram { --g: url(/icons/instagram.svg); background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+.blg.facebook { --g: url(/icons/facebook.svg); background: linear-gradient(180deg, #3B8BFF, #0866FF 55%, #0758D8); }
+.blg.facebook::before { width: 74%; height: 74%; }
+.blg.tiktok { --g: url(/icons/tiktok.svg); background: linear-gradient(180deg, #2A2A2E, #010101); }
+.blg.tiktok::before { filter: drop-shadow(-1px -1px 0 #25F4EE) drop-shadow(1px 1px 0 #FE2C55); }
+/* e-mail = the providers' own logos overlapping (owner CC p.42), most used first */
+.blg-stack { display: inline-flex; align-items: center; flex: none; }
+.blg-stack img { width: 20px; height: 20px; object-fit: contain; padding: 2px; border-radius: 50%; background: #fff; box-sizing: border-box;
+  box-shadow: 0 0 0 1.5px #fff, 0 2px 5px -2px rgba(0,0,0,.35); }
+.blg-stack img + img { margin-inline-start: -8px; }
+.blg-stack img:nth-child(1) { z-index: 3; position: relative; } .blg-stack img:nth-child(2) { z-index: 2; position: relative; } .blg-stack img:nth-child(3) { z-index: 1; position: relative; }
+
+/* ---------- 2. Status light: a real light breathing in soft waves (owner HH p.4, UC p.2) ---------- */
+.lit-dot, .cx2-live > i { --c: var(--lit-ok); position: relative; display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--c) 46%, color-mix(in srgb, var(--c) 70%, #000) 100%);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--c) 55%, transparent); }
+.lit-dot::before, .lit-dot::after, .cx2-live > i::before, .cx2-live > i::after { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 50%, transparent) 0, transparent 70%); animation: litWave 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
+.lit-dot::after, .cx2-live > i::after { animation-delay: 1.2s; }
+@keyframes litWave { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
+.cx2-live.closed > i, .lit-dot.closed { --c: var(--lit-err); }
+.cx2-live.closing > i, .cx2-live.opening > i, .lit-dot.soon { --c: var(--lit-y); }
+@media (prefers-reduced-motion: reduce) { .lit-dot::before, .lit-dot::after, .cx2-live > i::before, .cx2-live > i::after { animation: none; opacity: 0; } }
+
+/* ---------- 3. Contact sheet (WhatsApp · WeChat · Call · E-mail · Website) ---------- */
+html body .cx2.lit { border-radius: 24px; background: linear-gradient(180deg, #FFFFFF, #F7F8F9); box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 0 0 2px rgba(38,40,43,.06), 0 40px 90px -30px rgba(12,14,18,.7); }
+/* tab bar: logo chips; the chosen one is raised with a yellow LED under it */
+html body .cx2.lit .cx2-top { background: linear-gradient(180deg, #F4F5F6, #ECEEF0); border-bottom: 1px solid rgba(38,40,43,.07); }
+html body .cx2.lit .ct-swb { position: relative; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 11px; color: #4A4E54; font-weight: 650; transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
+html body .cx2.lit .ct-swb:hover { background: rgba(255,255,255,.7); color: var(--lit-g); }
+html body .cx2.lit .ct-swb.on { background: #fff; color: var(--lit-g); box-shadow: var(--lit-rim), 0 1px 0 rgba(38,40,43,.05), 0 6px 14px -8px rgba(20,22,26,.45); }
+html body .cx2.lit .ct-swb.on::after { content: ''; position: absolute; left: 26%; right: 26%; bottom: 3px; height: 2px; border-radius: 2px; background: var(--lit-y); box-shadow: 0 0 6px var(--lit-y); }
+html body .cx2.lit .ct-swb .blg, html body .cx2.lit .ct-swb .blg-stack img { --s: 20px; }
+html body .cx2.lit .ct-swb .blg-stack img { width: 18px; height: 18px; } html body .cx2.lit .ct-swb .blg-stack img + img { margin-inline-start: -7px; }
+html body .cx2.lit .cx2-x { background: #fff; color: var(--lit-g); box-shadow: var(--lit-rim), 0 0 0 1px rgba(38,40,43,.08), 0 4px 10px -6px rgba(0,0,0,.4); }
+html body .cx2.lit .cx2-x:hover { background: var(--lit-g); color: #fff; }
+
+/* header band: the channel's own colour as lit glass, logo on a raised white tile, live open / closed line */
+html body .cx2.lit { --hb: linear-gradient(105deg, #1F2023, #3A3C40); --ht: #fff; }
+html body .cx2.lit.wa { --hb: linear-gradient(105deg, #1FB955, #25D366 55%, #3BE07A); }
+html body .cx2.lit.wc { --hb: linear-gradient(105deg, #06A853, #07C160 55%, #22D477); }
+html body .cx2.lit.call { --hb: linear-gradient(105deg, #EDB018, #F7C032 50%, #FFD24F); --ht: #26282B; }
+html body .cx2.lit .cx2-heading { min-height: 74px; padding: 14px 18px; border-radius: 16px; background: var(--hb); color: var(--ht);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -10px 24px -14px rgba(0,0,0,.35), 0 10px 22px -16px rgba(0,0,0,.6); }
+html body .cx2.lit .cx2-heading::before { background:
+  linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 52%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='74'%3E%3Cg fill='none' stroke='white' stroke-opacity='.10' stroke-width='1.2'%3E%3Cpath d='M0 18h34l10 10h40l12-12h24M0 56h22l10-10h30l8 8h50'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='.16'%3E%3Ccircle cx='96' cy='16' r='2'/%3E%3Ccircle cx='70' cy='54' r='2'/%3E%3C/g%3E%3C/svg%3E") right center / 240px 100% no-repeat; }
+html body .cx2.lit .cx2-heading .cx2-h { color: var(--ht); text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+html body .cx2.lit.call .cx2-heading .cx2-h { text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+html body .cx2.lit .cx2-mark { flex: 0 0 46px; height: 46px; border-radius: 14px; background: linear-gradient(180deg, #fff, #EEF0F2); box-shadow: var(--lit-rim), 0 0 0 1px rgba(0,0,0,.06), 0 8px 16px -8px rgba(0,0,0,.55); }
+html body .cx2.lit .cx2-mark .blg { --s: 30px; }
+html body .cx2.lit .cx2-mark .blg-stack img { width: 22px; height: 22px; } html body .cx2.lit .cx2-mark .blg-stack img + img { margin-inline-start: -10px; }
+html body .cx2.lit .cx2-ht { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+html body .cx2.lit .cx2-live { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px/1.2 Inter, sans-serif; color: color-mix(in srgb, var(--ht) 86%, transparent); }
+html body .cx2.lit.wa .cx2-live > i, html body .cx2.lit.wc .cx2-live > i { --c: #fff; }
+html body .cx2.lit.wa .cx2-live.closed > i, html body .cx2.lit.wc .cx2-live.closed > i { --c: #FFD6D8; }
+
+/* the four wells share one material and line up two by two (owner UC p.1: "boxes at the same levels") */
+html body .cx2.lit .cx2-main { grid-template-rows: auto minmax(112px, auto) minmax(150px, auto); align-items: stretch; }
+html body .cx2.lit :is(.cx2-destination, .cx2-note, .cx2-qr, .cx2-sys) { margin: 0; border: 0; border-radius: 14px; background: linear-gradient(180deg, #FBFBFC, #F2F3F5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(38,40,43,.08), 0 1px 2px rgba(20,22,26,.05); }
+html body .cx2.lit :is(.cx2-val small, .cx2-note > small, .cx2-sys-h, .cx2-qr small) { font: 700 10.5px/1.3 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #6B7076; }
+html body .cx2.lit .cx2-qr small { text-transform: none; letter-spacing: 0; font: 600 12.5px/1.4 Inter, sans-serif; color: #4A4E54; }
+html body .cx2.lit .cx2-note { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+html body .cx2.lit .cx2-note textarea { flex: 1; min-height: 64px; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(38,40,43,.1), inset 0 2px 4px rgba(20,22,26,.06); resize: none; }
+html body .cx2.lit .cx2-note textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--lit-y), 0 0 0 3px rgba(247,192,50,.22); }
+html body .cx2.lit .cx2-val b { font: 750 19px/1.25 'Space Grotesk', sans-serif; color: var(--lit-g); }
+html body .cx2.lit .cx2-copy { color: var(--lit-g); text-decoration-color: var(--lit-y); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html body .cx2.lit .cx2-qr .cx2-code { border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 14px -8px rgba(20,22,26,.35); }
+/* system message: our colours, a soft thin scrollbar that shows only while scrolling (HH p.2) */
+html body .cx2.lit .cx2-sys { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+html body .cx2.lit .cx2-pv { scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .3s; }
+html body .cx2.lit .cx2-pv[data-scrolling] { scrollbar-color: rgba(38,40,43,.35) transparent; }
+html body .cx2.lit .cx2-pv::-webkit-scrollbar { width: 6px; } html body .cx2.lit .cx2-pv::-webkit-scrollbar-track { background: transparent; }
+html body .cx2.lit .cx2-pv::-webkit-scrollbar-thumb { border-radius: 6px; background: transparent; }
+html body .cx2.lit .cx2-pv[data-scrolling]::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--lit-y-hi), var(--lit-y-lo)); }
+
+/* Call: today + the week, today lit */
+html body .cx2.lit .cx2-hours { justify-content: center; }
+html body .cx2.lit .cx2-hours b { font: 750 22px/1.1 'Space Grotesk', sans-serif; color: var(--lit-g); }
+html body .cx2.lit .cx2-hours span { font: 600 14px/1.3 'JetBrains Mono', monospace; color: #4A4E54; }
+html body .cx2.lit .cx2-week .cx2-pv { display: flex; flex-direction: column; gap: 2px; max-height: none; overflow: visible; }
+html body .cx2.lit .cx2-day { display: flex; justify-content: space-between; gap: 10px; padding: 4px 8px; border-radius: 8px; font: 500 13px/1.3 Inter, sans-serif; color: #4A4E54; }
+html body .cx2.lit .cx2-day em { font-style: normal; } html body .cx2.lit .cx2-day b { font: 600 12.5px/1.3 'JetBrains Mono', monospace; color: var(--lit-g); }
+html body .cx2.lit .cx2-day.on { background: #fff; color: var(--lit-g); box-shadow: inset 3px 0 0 var(--lit-y), 0 2px 6px -3px rgba(20,22,26,.3); font-weight: 700; }
+html[dir='rtl'] body .cx2.lit .cx2-day.on { box-shadow: inset -3px 0 0 var(--lit-y), 0 2px 6px -3px rgba(20,22,26,.3); }
+
+/* actions: secondary = raised white; primary = the channel's colour, lit, a light passes on hover */
+html body .cx2.lit .cx2-acts { background: linear-gradient(180deg, rgba(255,255,255,0), #F1F2F4); border-top: 1px solid rgba(38,40,43,.06); }
+html body .cx2.lit .cx2-b { position: relative; overflow: hidden; gap: 9px; min-height: 48px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #fff, #F1F2F4); color: var(--lit-g); font-weight: 700;
+  box-shadow: var(--lit-rim), 0 0 0 1px rgba(38,40,43,.1), 0 6px 14px -10px rgba(20,22,26,.5); transition: transform .18s, box-shadow .18s, filter .18s; }
+html body .cx2.lit .cx2-b:hover { transform: translateY(-1px); box-shadow: var(--lit-rim), 0 0 0 1px rgba(38,40,43,.14), 0 12px 20px -12px rgba(20,22,26,.55); }
+html body .cx2.lit .cx2-b:active { transform: translateY(1px); filter: brightness(1.04); }
+html body .cx2.lit .cx2-b:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--lit-y); }
+html body .cx2.lit .cx2-b.go { color: #fff; background: var(--hb); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 6px rgba(0,0,0,.18), 0 12px 22px -12px rgba(0,0,0,.55); }
+html body .cx2.lit.call .cx2-b.go { color: var(--lit-g); }
+html body .cx2.lit .cx2-b.go::after { content: ''; position: absolute; top: -30%; bottom: -30%; left: -40%; width: 30%; transform: skewX(-18deg); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); transition: left .6s cubic-bezier(.3,.7,.2,1); }
+html body .cx2.lit .cx2-b.go:hover::after { left: 120%; }
+html body .cx2.lit .cx2-b::before, html body .cx2.lit .ct-swb::before, html body .cx2.lit .cx2-mark::before { content: none !important; display: none !important; }
+html body .cx2.lit .cx2-b.go .blg { --s: 22px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7), 0 2px 5px -2px rgba(0,0,0,.4); }
+html body .cx2.lit .cx2-b.go .blg-stack img { width: 22px; height: 22px; }
+/* e-mail: the providers open from the button, inside the sheet */
+html body .cx2.lit .cx2-mailgo { position: relative; display: grid; flex: 1; }
+html body .cx2.lit .cx2-mails { position: absolute; bottom: calc(100% + 8px); inset-inline: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; border-radius: 16px;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 22px 40px -18px rgba(12,14,18,.6); animation: litPop .22s cubic-bezier(.2,1.2,.4,1) both; }
+html body .cx2.lit .cx2-mails a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 11px; color: var(--lit-g); text-decoration: none; background: linear-gradient(180deg, #fff, #F5F6F7);
+  box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); transition: box-shadow .18s, transform .18s; }
+html body .cx2.lit .cx2-mails a:hover, html body .cx2.lit .cx2-mails a:focus-visible { transform: translateY(-1px); box-shadow: inset 0 0 0 1.5px var(--lit-y), 0 8px 16px -10px rgba(247,192,50,.9); outline: none; }
+html body .cx2.lit .cx2-mails img { width: 24px; height: 24px; object-fit: contain; }
+html body .cx2.lit .cx2-mails b { font: 650 13.5px/1.2 Inter, sans-serif; }
+@keyframes litPop { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  html body .cx2.lit .ct-swb { padding: 0 9px; font-size: 12px; }
+  html body .cx2.lit .ct-switch { overflow-x: auto; scrollbar-width: none; }
+  html body .cx2.lit .cx2-main { grid-template-rows: none; }
+  html body .cx2.lit .cx2-heading { min-height: 62px; padding: 10px 12px; }
+  html body .cx2.lit .cx2-mark { flex-basis: 40px; height: 40px; }
+  html body .cx2.lit .cx2-mails { grid-template-columns: 1fr; }
+}
+
+/* ---------- 4. Link previews (Maps · Reviews · Instagram · TikTok · Facebook · outside links) share the sheet ---------- */
+html body .cx2.lit.lp2.k-map { --hb: linear-gradient(105deg, #1967D2, #1A73E8 55%, #4C8DF6); }
+html body .cx2.lit.lp2.k-review { --hb: linear-gradient(180deg, #fff, #F3F4F6); --ht: #26282B; }
+html body .cx2.lit.lp2.n-instagram { --hb: linear-gradient(100deg, #F58529, #DD2A7B 42%, #8134AF 78%, #515BD4); }
+html body .cx2.lit.lp2.n-tiktok { --hb: linear-gradient(105deg, #010101, #1B1B1F 60%, #2A2A30); }
+html body .cx2.lit.lp2.n-tiktok .cx2-heading { box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 3px 0 0 #25F4EE, inset -3px 0 0 #FE2C55, 0 10px 22px -16px rgba(0,0,0,.6); }
+html body .cx2.lit.lp2.n-facebook { --hb: linear-gradient(105deg, #0758D8, #0866FF 55%, #3B8BFF); }
+html body .cx2.lit.lp2.k-review .cx2-heading .cx2-h { text-shadow: none; }
+html body .cx2.lit.lp2 .cx2-heading { background: var(--hb) !important; }
+html body .cx2.lit.lp2.k-review .cx2-heading { box-shadow: inset 0 0 0 1px rgba(38,40,43,.1), 0 8px 18px -14px rgba(20,22,26,.45) !important; }
+html body .cx2.lit.lp2 .cx2-mark img { width: 28px; height: 28px; }
+html body .cx2.lit.lp2 .cx2-mark .blg { --s: 30px; }
+html body .cx2.lit.lp2 .cx2-b.go { background: var(--hb); }
+html body .cx2.lit.lp2.k-review .cx2-b.go { background: linear-gradient(180deg, var(--lit-y-hi), var(--lit-y) 50%, var(--lit-y-lo)); color: var(--lit-g); }
+html body .cx2.lit.lp2 .lp2-view { border: 0; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); }
+html body .cx2.lit.lp2 .ct-swb .lp2-ti { width: 18px; height: 18px; }
+
+/* ---------- 5. "Choose your e-mail" (Shop share) = the same sheet build: lit header band, logo tile, raised rows ---------- */
+html body .mc-veil .mc { padding: 14px 14px 16px; background: linear-gradient(180deg, #fff, #F7F8F9); border-radius: 24px; box-shadow: 0 0 0 2px rgba(38,40,43,.06), 0 40px 90px -30px rgba(12,14,18,.7); }
+html body .mc-veil .mc > *:not(.mc-x):not(h2) { margin-inline: 4px; }
+html body .mc-veil .mc h2.mc-h { gap: 12px; min-height: 70px; padding: 12px 60px 12px 14px; border-radius: 16px; background: linear-gradient(105deg, #1F2023, #3A3C40);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 22px -16px rgba(0,0,0,.6); }
+html[dir='rtl'] body .mc-veil .mc h2.mc-h { padding: 12px 14px 12px 60px; }
+html body .mc-veil .mc h2.mc-h::before { display: none; }
+html body .mc-veil .mc-mark { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border-radius: 14px; background: linear-gradient(180deg, #fff, #EEF0F2); box-shadow: var(--lit-rim), 0 8px 16px -8px rgba(0,0,0,.55); }
+html body .mc-veil .mc-mark .blg-stack img { width: 22px; height: 22px; } html body .mc-veil .mc-mark .blg-stack img + img { margin-inline-start: -10px; }
+html body .mc-veil .mc-x { top: 27px; right: 26px; }
+html[dir='rtl'] body .mc-veil .mc-x { right: auto; left: 26px; }
+html body .mc-veil .mc-row { min-height: 54px; border-radius: 14px; background: linear-gradient(180deg, #fff, #F4F5F6); box-shadow: var(--lit-rim), inset 0 0 0 1px rgba(38,40,43,.09), 0 4px 10px -8px rgba(20,22,26,.4); }
+html body .mc-veil .mc-b.y { background: linear-gradient(180deg, var(--lit-y-hi), var(--lit-y) 50%, var(--lit-y-lo)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 20px -12px rgba(247,192,50,.9); }
+
+/* QR wrapper: brand badge in the centre (short codes only, level Q), WeChat = scan card with a live scan line */
+html body .cx2.lit .cx2-qrw { position: relative; display: inline-grid; place-items: center; flex: none; }
+html body .cx2.lit .cx2-qrw .qr-c { position: absolute; --s: 22%; width: 22%; height: 22%; box-shadow: 0 0 0 3px #fff; }
+html body .cx2.lit.wc .cx2-qrw { padding: 6px; border-radius: 16px; background: linear-gradient(160deg, #3EE07F, #07C160 45%, #06A853); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px -12px rgba(7,120,60,.7); overflow: hidden; }
+html body .cx2.lit.wc .cx2-qrw .cx2-code { box-shadow: none; }
+html body .cx2.lit .qr-scan { position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #07C160 20%, #8CF5B5 50%, #07C160 80%, transparent); box-shadow: 0 0 10px 2px rgba(7,193,96,.55); animation: litScan 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes litScan { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateY(calc(var(--qh, 96px) - 4px)); opacity: 1; } 60%, 100% { transform: translateY(calc(var(--qh, 96px) - 4px)); opacity: 0; } }
+html body .cx2.lit.wc .cx2-qr { --qh: 100px; }
+@media (prefers-reduced-motion: reduce) { html body .cx2.lit .qr-scan { animation: none; opacity: 0; } }
+html body .cx2.lit.wc .cx2-qr { grid-template-columns: auto minmax(0, 1fr); }
+@media (max-width: 600px) { html body .cx2.lit.wc .cx2-qr { --qh: 71px; } html body .cx2.lit.wc .cx2-qr .cx2-code { width: 71px; height: 71px; padding: 5px; } }
+
+/* Owner (final round): no gold anywhere. Card chips are polished steel with a brand-yellow contact pad;
+   the cards waiting behind are dimmed with depth haze, not darkened (darkened yellow reads as gold). */
+html body #circuit .cx-card .chip, html body .cx-chiprow .chip { background: linear-gradient(135deg, #F4F5F6 0%, #C9CCD0 38%, #EEF0F2 58%, #A9ADB3 100%) !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.3), 0 1px 1px rgba(0,0,0,.25) !important; }
+html body #circuit .cx-card .chip i, html body #circuit .cx-card .chip span { background: rgba(247,192,50,.55) !important; }
+html body #circuit.mx .mx-slot.p1, html body #circuit.mx .mx-slot.p2 { filter: saturate(.92) contrast(.94) !important; opacity: .86; }
+
+/* ── Notifications (owner final round: "where do they appear, which colours, green ticks?")
+   ONE rule for every message on every page: under the header, centred, newest at the bottom, max 3.
+   Green lit badge + drawn tick = done · red lit badge + × = removed/failed. Pearl card, rim light, spring entrance. ── */
+html body .se-toasts .se-toast { padding: 7px 7px 9px 7px !important; border-radius: 16px !important; background: linear-gradient(180deg, #FFFFFF, #F2F3F5) !important; color: #26282B !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(38,40,43,.08), 0 2px 6px -2px rgba(20,22,26,.25), 0 18px 34px -16px rgba(20,22,26,.6) !important; animation: litToastIn .5s cubic-bezier(.2,1.25,.35,1) both; }
+html body .se-toasts .se-toast.out { animation: tstOut .25s ease both; }
+html body .se-toasts .se-toast > i { position: relative; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; color: #fff;
+  background: radial-gradient(circle at 35% 28%, #7BF0A6, #22B865 55%, #178A4B) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.18), 0 0 0 3px rgba(34,184,101,.14), 0 0 16px rgba(34,184,101,.5) !important; }
+html body .se-toasts .se-toast.off > i { background: radial-gradient(circle at 35% 28%, #FF9A9A, #E5484D 55%, #B8343A) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 4px rgba(0,0,0,.18), 0 0 0 3px rgba(229,72,77,.14), 0 0 16px rgba(229,72,77,.45) !important; }
+html body .se-toasts .se-toast > i::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(34,184,101,.5); animation: litPing 1s .15s ease-out both; }
+html body .se-toasts .se-toast.off > i::after { border-color: rgba(229,72,77,.5); }
+html body .se-toasts .se-toast > i svg { width: 14px; height: 14px; }
+html body .se-toasts .se-toast > i path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: litTick .42s .16s cubic-bezier(.6,0,.3,1) forwards; }
+html body .se-toasts .se-toast > span { font: 600 13.5px/1.3 Inter, sans-serif; padding-inline-end: 2px; }
+@keyframes litToastIn { from { opacity: 0; transform: translateY(-18px) scale(.92); } 60% { opacity: 1; } }
+@keyframes litTick { to { stroke-dashoffset: 0; } }
+@keyframes litPing { from { opacity: 1; transform: scale(.85); } to { opacity: 0; transform: scale(1.6); } }
+html body .se-toasts { top: var(--tt, 84px) !important; }
+@media (max-width: 600px) { html body .se-toasts { top: var(--tt, 99px) !important; width: calc(100vw - 24px); } html body .se-toasts .se-toast > span { max-width: calc(100vw - 110px); } }
+@media (prefers-reduced-motion: reduce) { html body .se-toasts .se-toast, html body .se-toasts .se-toast > i::after, html body .se-toasts .se-toast > i path { animation: none !important; stroke-dashoffset: 0; } }
+
+/* ── Membership console (owner final round: "the left side is still meh… effects, glows, animations") ──
+   brushed graphite console with a light that runs around its edge, LED step numbers, a lit field,
+   current flowing through the level rail, every reached node lit, the chosen one pinging. Brand yellow only. */
+@property --mxa { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+html body #circuit.mx .mx-panel { position: relative; isolation: isolate; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, rgba(0,0,0,.02) 1px 2px, transparent 2px 3px),
+  linear-gradient(160deg, #34363A, #2A2C30 45%, #232528) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 0 0 1px rgba(255,255,255,.06), 0 24px 44px -26px rgba(0,0,0,.8) !important; }
+html body #circuit.mx .mx-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--mxa), transparent 0 64%, rgba(247,192,50,0) 66%, rgba(247,192,50,.85) 78%, #FFF4C8 80%, rgba(247,192,50,.85) 82%, rgba(247,192,50,0) 92%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: mxRun 7s linear infinite; }
+@keyframes mxRun { to { --mxa: 360deg; } }
+html body #circuit.mx .mx-ph i { display: inline-grid; place-items: center; min-width: 26px; height: 18px; margin-inline-end: 8px; border-radius: 5px; color: #26282B !important;
+  background: linear-gradient(180deg, #FFDB6E, #F7C032 55%, #E0A814); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 10px rgba(247,192,50,.45); font-weight: 800; }
+html body #circuit.mx .mx-panel .mx-seg button { position: relative; overflow: hidden; }
+html body #circuit.mx .mx-panel .mx-seg button.on { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05)) !important; }
+html body #circuit.mx .mx-panel .mx-seg button.on::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 2px; border-radius: 2px; background: #F7C032; box-shadow: 0 0 8px 1px rgba(247,192,50,.8); animation: litLed 2.4s ease-in-out infinite; }
+@keyframes litLed { 50% { opacity: .55; box-shadow: 0 0 4px rgba(247,192,50,.5); } }
+html body #circuit.mx .mx-f input { transition: box-shadow .25s, background .25s; font-weight: 600; letter-spacing: .02em; }
+html body #circuit.mx .mx-f input:focus { outline: none; background: rgba(0,0,0,.3); box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 0 4px rgba(247,192,50,.16), 0 0 18px rgba(247,192,50,.22); caret-color: #F7C032; }
+html body #circuit.mx .mx-fill { height: 4px; margin-top: -2px; overflow: hidden; background: linear-gradient(90deg, #E0A814, #F7C032 60%, #FFDB6E) !important; box-shadow: 0 0 10px rgba(247,192,50,.55) !important; transition: width .6s cubic-bezier(.2,.9,.2,1); }
+html body #circuit.mx .mx-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.95) 50%, transparent) 0 0 / 40px 100% no-repeat; animation: mxCur 1.6s linear infinite; }
+@keyframes mxCur { from { background-position: -40px 0; } to { background-position: calc(100% + 40px) 0; } }
+html body #circuit.mx .mx-track button.on { background: radial-gradient(circle at 40% 35%, #FFF1B8, #F7C032 55%, #E0A814) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 3px #2A2C30, 0 0 12px rgba(247,192,50,.75) !important; }
+html body #circuit.mx .mx-track button[aria-checked="true"]::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(247,192,50,.7); animation: mxPing 1.8s ease-out infinite; }
+@keyframes mxPing { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+html body #circuit.mx .mx-cta { position: relative; overflow: hidden; }
+html body #circuit.mx .mx-cta::after { content: ''; position: absolute; top: -30%; bottom: -30%; width: 34%; left: -50%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: mxSweep 4.5s ease-in-out 1s infinite; pointer-events: none; }
+@keyframes mxSweep { 0%, 70% { left: -50%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { html body #circuit.mx .mx-panel::before, html body #circuit.mx .mx-fill::after, html body #circuit.mx .mx-track button::after, html body #circuit.mx .mx-cta::after, html body #circuit.mx .mx-panel .mx-seg button.on::after { animation: none !important; } }
+
+/* ── Hero kinetic type (owner final round): huge outlined words drifting behind the headline ── */
+#top .hk { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  -webkit-mask-image: radial-gradient(120% 90% at 30% 50%, #000 30%, rgba(0,0,0,.55) 70%, transparent 100%); mask-image: radial-gradient(120% 90% at 30% 50%, #000 30%, rgba(0,0,0,.55) 70%, transparent 100%); }
+#top .hk-row { white-space: nowrap; transform: rotate(-4deg); }
+#top .hk-track { display: inline-flex; animation: hkL 48s linear infinite; will-change: transform; }
+#top .hk-row.r1 .hk-track, #top .hk-row.r3 .hk-track { animation-name: hkR; animation-duration: 56s; }
+#top .hk-row.r2 .hk-track { animation-duration: 40s; }
+#top .hk-set { display: inline-flex; }
+#top .hk b { font: 800 168px/1 'Space Grotesk', sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.4px rgba(255,255,255,.075); padding-inline-end: 34px; }
+#top .hk b i { font-style: normal; padding-inline-start: 34px; -webkit-text-stroke: 1.4px rgba(247,192,50,.12); }
+#top .hk b.lit { -webkit-text-stroke: 1.4px rgba(247,192,50,.2); background: linear-gradient(90deg, transparent 0 35%, rgba(247,192,50,.22) 48%, rgba(255,230,150,.3) 50%, rgba(247,192,50,.22) 52%, transparent 65%) 0 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; animation: hkLit 5s ease-in-out infinite; }
+#top .hk-row.r1 b.lit { animation-delay: 1.6s; } #top .hk-row.r2 b.lit { animation-delay: 3.1s; } #top .hk-row.r3 b.lit { animation-delay: .8s; }
+@keyframes hkL { to { transform: translateX(-50%); } }
+@keyframes hkR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes hkLit { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0% 0; } }
+/* owner R18 #4 ("in Arabic there was nothing, then a bit showed, then it disappeared"): in RTL the strip started on the
+   right and slid out of the hero. The strip itself always runs left-to-right; each word still reads in its own direction */
+html[dir="rtl"] #top .hk-row { direction: ltr; }
+html[dir="rtl"] #top .hk b { direction: rtl; unicode-bidi: isolate; }
+@media (prefers-reduced-motion: reduce) { #top .hk-track, #top .hk b.lit { animation: none !important; } }
+html[dir="rtl"] body .cx2.lit .cx2-b.go::after { left: auto; right: -40%; transition: right .6s cubic-bezier(.3,.7,.2,1); transform: skewX(18deg); }
+html[dir="rtl"] body .cx2.lit .cx2-b.go:hover::after { right: 120%; }
+html[dir="rtl"] body #circuit.mx .mx-cta::after { animation-name: mxSweepR; }
+@keyframes mxSweepR { 0%, 70% { left: 130%; } 100% { left: -50%; } }
+/* phone hero: "WhatsApp us" / "WeChat us" fit on one line (the arrow goes, the logo tile stays) */
+@media (max-width: 600px) {
+  html body #top a.se-wa-pulse, html body #top a.se-wa-pulse ~ :is(a, button) { gap: 8px !important; padding: 0 10px !important; font-size: 14px !important; line-height: 1.15; }
+  html body #top a.se-wa-pulse > :last-child:is(svg, i, span:empty), html body #top a.se-wa-pulse ~ :is(a, button) > :last-child:is(svg, i, span:empty) { display: none !important; }
+}
+
+/* ── Refinement (owner, 15 Dec: "slightly cheap… a cartoonish touch… less cartoonish"): calmer, product-grade finish.
+   No glossy stickers, no white rings, no glowing underlines. Logos sit as the real apps do: a white symbol on the
+   brand colour in headers and buttons; colour tiles only in the small tabs. E-mail providers float without plates. ── */
+.blg::after { display: none !important; }                                   /* no glossy sticker highlight */
+.blg { border-radius: 24% !important; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); }
+.blg-stack img { background: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; filter: drop-shadow(0 1px 1.5px rgba(20,22,26,.28)); }
+.blg-stack img + img { margin-inline-start: -5px !important; }
+/* header: the logo is a white symbol straight on the brand band (no raised white tile) */
+html body .cx2.lit .cx2-mark { flex: none !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+html body .cx2.lit .cx2-mark .blg { --s: 34px; background: none !important; box-shadow: none !important; }
+html body .cx2.lit .cx2-mark .blg::before { width: 100% !important; height: 100% !important; background: currentColor !important; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
+html body .cx2.lit .cx2-mark { color: #fff; }
+html body .cx2.lit.call .cx2-mark, html body .cx2.lit.web .cx2-mark, html body .cx2.lit.lp2.k-review .cx2-mark { color: #26282B; }
+html body .cx2.lit .cx2-mark .blg-stack img { width: 26px !important; height: 26px !important; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+html body .cx2.lit .cx2-mark .blg-stack { padding: 6px 8px; border-radius: 12px; background: rgba(255,255,255,.95); }
+/* primary button: white symbol, no tile, no ring */
+html body .cx2.lit .cx2-b.go .blg { --s: 20px; background: none !important; box-shadow: none !important; }
+html body .cx2.lit .cx2-b.go .blg::before { width: 100% !important; height: 100% !important; background: currentColor !important; }
+html body .cx2.lit .cx2-b.go .blg-stack img { width: 20px !important; height: 20px !important; }
+html body .cx2.lit .cx2-b.go { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 18px -12px rgba(0,0,0,.5) !important; }
+html body .cx2.lit .cx2-b.go::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent) !important; }
+/* tabs: flat and quiet; active = white chip + hairline, a thin yellow rule without glow */
+html body .cx2.lit .ct-swb { box-shadow: none !important; }
+html body .cx2.lit .ct-swb.on, html body .cx2.lit .ct-swb[aria-selected="true"] { background: #fff !important; box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 1px 2px rgba(20,22,26,.08) !important; }
+html body .cx2.lit .ct-swb::after { box-shadow: none !important; height: 2px !important; }
+/* header band: softer depth, no heavy drop shadow */
+html body .cx2.lit .cx2-heading { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 16px -12px rgba(0,0,0,.45) !important; }
+/* wells and secondary buttons: hairline + soft shadow only */
+html body .cx2.lit :is(.cx2-destination, .cx2-note, .cx2-qr, .cx2-sys) { box-shadow: inset 0 0 0 1px rgba(38,40,43,.07) !important; background: #F7F8F9 !important; }
+html body .cx2.lit .cx2-b:not(.go) { background: #fff !important; box-shadow: 0 0 0 1px rgba(38,40,43,.12), 0 1px 2px rgba(20,22,26,.06) !important; }
+/* WeChat scan card: thin green frame instead of a thick sticker border */
+html body .cx2.lit.wc .cx2-qrw { padding: 3px !important; box-shadow: 0 6px 16px -10px rgba(7,120,60,.6) !important; }
+html body .cx2.lit .cx2-qrw .qr-c { box-shadow: 0 0 0 2px #fff !important; }
+html body .cx2.lit .cx2-qrw .qr-c::after { display: none !important; }
+/* Google: Maps and Reviews headers blend Google's own colours, deep enough for white type (like Instagram's gradient) */
+html body .cx2.lit.lp2.k-map, html body .cx2.lit.lp2.k-review { --hb: linear-gradient(112deg, #1A73E8 0%, #1A73E8 30%, #188038 58%, #E8A100 80%, #D93025 100%); }
+html body .cx2.lit.lp2.k-review .cx2-heading, html body .cx2.lit.lp2.k-map .cx2-heading { background: var(--hb) !important; color: #fff !important; }
+html body .cx2.lit.lp2.k-review .cx2-heading *, html body .cx2.lit.lp2.k-map .cx2-heading * { color: #fff !important; }
+html body .cx2.lit.lp2.k-review .cx2-mark { color: #fff !important; }
+html body .cx2.lit.lp2.k-review .cx2-heading::after { display: none !important; }
+/* the map is the real Google map: no drawn placeholder; a soft loading tint until it arrives */
+html body .cx2.lp2.k-map .lp2-street { display: none !important; }
+html body .cx2.lp2.k-map .lp2-view { background: linear-gradient(110deg, #EEF1F4 30%, #F7F8FA 50%, #EEF1F4 70%) 0 0 / 300% 100% !important; animation: lpLoad 1.4s linear infinite; -webkit-mask-image: none !important; mask-image: none !important; }
+@keyframes lpLoad { to { background-position: -300% 0; } }
+html body .cx2.lit .cx2-mark.lp2-mark:has(> img) { display: grid; place-items: center; width: 42px !important; height: 42px !important; border-radius: 50% !important; background: #fff !important; box-shadow: 0 4px 12px -6px rgba(0,0,0,.45) !important; }
+html body .cx2.lit .cx2-mark.lp2-mark > img { width: 24px; height: 24px; object-fit: contain; }
+html body .cx2.lit.lp2.k-map, html body .cx2.lit.lp2.k-review { --hb: #1A73E8; --gmesh: radial-gradient(70% 160% at 100% -10%, rgba(234,67,53,.92), rgba(234,67,53,0) 60%), radial-gradient(55% 150% at 80% 120%, rgba(251,188,5,.9), rgba(251,188,5,0) 60%), radial-gradient(45% 140% at 55% 130%, rgba(52,168,83,.75), rgba(52,168,83,0) 62%), linear-gradient(110deg, #1557C0, #1A73E8 40%, #4285F4); }
+html body .cx2.lit.lp2.k-review .cx2-heading, html body .cx2.lit.lp2.k-map .cx2-heading { background: var(--gmesh) !important; }
+html body .cx2.lit.lp2.k-review .cx2-heading::before { display: none !important; }
+html body .cx2.lit.lp2.k-map .cx2-b.go { background: linear-gradient(180deg, #2B7FF0, #1A73E8) !important; }
+
+/* ── Phone / tablet bar (owner 15 Dec: "logo is like cut… you can do better"; N4 "logo too big, leave a small gap") ──
+   the whole round logo, banner included, never cropped; a slimmer bar with a small top gap; quieter link row */
+html body header .lm2-face { background: #fff !important; }
+html body header .lm2-face img { transform: scale(.94) !important; object-fit: contain !important; width: 100% !important; height: 100% !important; }
+@media (max-width: 1024px) {
+  html body header .se-nav-row { padding-top: 4px !important; }
+  html body header .lm2, html body header .lm2-face { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+  html body header .se-r2 a { font-size: 14px !important; letter-spacing: .01em; }
+}
+/* System Map (phone menu): the language button is a proper pill (globe + code), never squeezed into a 40px square */
+html body .se-lm.up .se-lm-btn, html body .smd-quick .se-lm-btn { width: auto !important; min-width: 64px; padding: 0 12px !important; gap: 6px; border-radius: 12px !important; }
+/* Samsoom launcher on phones (owner: "I don't want Samsoom taking 1/4 of the screen"): 46px circle, 14px from the
+   edges, and the talking pill never wider than 190px, so it never covers the page's content */
+@media (max-width: 600px) {
+  html body div:has(> button[data-tour="samsoom"]) { zoom: .82; inset-inline-end: 14px !important; bottom: 14px !important; }
+  html body button[data-tour="samsoom"] { max-width: 232px; }
+}
+
+/* ── Step scroll (laptop/desktop): glass pill bottom-centre, chevrons light downward, ▶ plays the page as a tour ── */
+.ssx { position: fixed; left: 50%; bottom: 22px; z-index: 9000; display: none; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; transform: translateX(-50%);
+  background: rgba(38,40,43,.72); backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(255,255,255,.08), 0 14px 30px -14px rgba(0,0,0,.7);
+  transition: opacity .35s, transform .35s; }
+@media (min-width: 1025px) and (hover: hover) { .ssx { display: flex; } }
+.ssx.end { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
+.ssx button { border: 0; cursor: pointer; color: #fff; font: inherit; background: none; }
+.ssx-next { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; transition: background .2s; }
+.ssx-next:hover { background: rgba(255,255,255,.08); }
+.ssx-t { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; max-width: 190px; }
+.ssx-t small { font: 700 9.5px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #F7C032; }
+.ssx-t b { font: 600 13px Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.ssx-chev { display: grid; gap: 0; width: 14px; }
+.ssx-chev i { display: block; width: 8px; height: 8px; margin: -3px auto 0; border-right: 2px solid #F7C032; border-bottom: 2px solid #F7C032; transform: rotate(45deg); opacity: .25; animation: ssxChev 1.6s ease-in-out infinite; }
+.ssx-chev i:nth-child(2) { animation-delay: .18s; } .ssx-chev i:nth-child(3) { animation-delay: .36s; }
+@keyframes ssxChev { 30% { opacity: 1; filter: drop-shadow(0 0 3px rgba(247,192,50,.9)); } 60% { opacity: .25; } }
+.ssx-play { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #26282B !important; background: linear-gradient(180deg, #FFD95E, #F7C032) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); transition: transform .15s; }
+.ssx-play:hover { transform: scale(1.06); } .ssx-play:active { transform: scale(.94); }
+.ssx.on .ssx-play { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 3px rgba(247,192,50,.25), 0 0 16px rgba(247,192,50,.55); }
+@media (prefers-reduced-motion: reduce) { .ssx-chev i { animation: none; opacity: .8; } }
+
+/* notices: a button keeps its label on one line; when two do not fit side by side they stack (never a 2-line label) */
+html body .sn2-b { flex: 1 1 max-content; height: auto; min-height: 46px; padding: 11px 18px; line-height: 1.25; text-wrap: balance; }
+
+/* speed (owner: "I don't want my laptop overheating"): the lit words used to repaint 168px text every frame for their
+   light sweep. They now carry a still, soft brand-yellow fill; the rows keep moving (a GPU-only transform). */
+#top .hk b.lit { animation: none !important; background: none !important; color: rgba(247,192,50,.06) !important; -webkit-text-stroke: 1.4px rgba(247,192,50,.24) !important; }
+@keyframes ssxChev { 30% { opacity: 1; } 60% { opacity: .25; } }
+#top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *), #top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *)::before, #top[data-se-hoff] *:not([data-se-reel], [data-se-reel] *)::after { animation-play-state: paused !important; }
+/* step button: in the corner opposite Samsoom, never over the section content in the middle */
+html body .ssx { left: auto; inset-inline-start: 22px; bottom: 22px; transform: none; }
+html body .ssx.end { transform: translateY(16px); }
+/* owner rule (v4: "nothing crosses text or buttons"): the drifting words stay faint behind the headline, search and buttons
+   (left column) and reach full strength only in the open space toward the devices */
+#top .hk { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; }
+html[dir="rtl"] #top .hk { -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; mask-image: linear-gradient(270deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) 44%, #000 62%, #000 100%) !important; }
+/* owner (CC "What we offer"): energy light has shine, never a flat 2D colour, and is never thicker than its trace */
+html body .wo-flow { stroke-width: 1.5px !important; stroke: #FFD24A !important; opacity: .95 !important; filter: drop-shadow(0 0 2px rgba(247,192,50,.95)) drop-shadow(0 0 7px rgba(247,192,50,.5)); }
+/* deals pre-orders: the top-to-bottom entrance plays when the section is actually seen (it could finish off screen
+   now that lower sections are built while the browser is idle) */
+@supports (animation-timeline: view()) {
+  /* each row rises in as IT scrolls into view, so they arrive top to bottom with the visitor's scroll (owner's words) */
+  /* the list scrolls inside its own box, so the timeline is the LIST's own entry into the page, shared by its rows */
+  #deals.dl { overflow: clip !important; } /* clip crops like hidden but is not a scroll box, so the timeline follows the page */
+  #deals .dl-pre { view-timeline: --dlpre block; }
+  #deals .dl-pre li { animation: dlPreIn linear both !important; animation-timeline: --dlpre !important; animation-delay: 0s !important; animation-range: entry 0% entry 45% !important; }
+  #deals .dl-pre li:nth-child(2) { animation-range: entry 12% entry 57% !important; }
+  #deals .dl-pre li:nth-child(3) { animation-range: entry 24% entry 69% !important; }
+  #deals .dl-pre li:nth-child(4) { animation-range: entry 36% entry 81% !important; }
+  #deals .dl-pre li:nth-child(n+5) { animation-range: entry 48% entry 93% !important; }
+}
+@supports not (animation-timeline: view()) { #deals:not(.dl-seen) .dl-pre li { animation: none !important; opacity: 0; transform: translateY(18px); } }

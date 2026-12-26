@@ -15,7 +15,7 @@ const b = await pw.chromium.launch({ executablePath: exe });
 const results = []; const ok = (n, pass, note) => { results.push(pass); console.log((pass ? 'PASS' : 'FAIL') + '  [' + LANG + '] ' + n + (note ? '  · ' + note : '')); };
 async function page() {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-  await p.addInitScript((l) => { try { sessionStorage.setItem('se-booted', '1'); localStorage.setItem('se-lang', l); } catch {} }, LANG);
+  await p.addInitScript((l) => { try { sessionStorage.setItem('se-booted', '1'); localStorage.setItem('se-lang', l); ['se-tour2', 'se-booted', 'se-lang-asked', 'se-shot-ok', 'se-pt:/'].forEach((k) => localStorage.setItem(k, '1')); /* a returning visitor: no welcome card or language pop-up over the page */ } catch {} }, LANG);
   await p.route('**/*', (r) => { const u = r.request().url(); if (/se-teardown-3d|esm\.sh/.test(u)) return r.abort(); return /localhost|127\.0\.0\.1|fonts\.g/.test(u) ? r.continue() : r.abort(); });
   await p.goto(URL_); await p.waitForTimeout(4000); await p.mouse.move(700, 450); return p;
 }
@@ -46,12 +46,12 @@ const tdBottom = (p) => p.evaluate(() => { const r = document.getElementById('te
   ok('3 logo click from the footer reaches the top in < 1s', y <= 2 && Date.now() - t0 < 1000, (Date.now() - t0) + 'ms, y ' + y); await p.close(); }
 
 // 4 · the progress bar: click and drag
-{ const p = await page(); const r = await p.evaluate(() => { const e = document.querySelector('.se-scrub').getBoundingClientRect(); return { x: e.x, y: e.y + e.height / 2, w: e.width }; }); const max = await H(p);
+{ const p = await page(); for (let k = 0; k < 40; k++) { await p.evaluate(() => window.scrollBy(0, 1200)); await p.waitForTimeout(60); } await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(1200); /* mount every lazy section first, so the page height is final */ const r = await p.evaluate(() => { const e = document.querySelector('.se-scrub').getBoundingClientRect(); return { x: e.x, y: e.y + e.height / 2, w: e.width }; }); const max = await H(p);
   const rtl = LANG === 'ar', at = (f) => r.x + (rtl ? 1 - f : f) * r.w;
   await p.mouse.click(at(0.5), r.y); await p.waitForTimeout(1300); const y = await Y(p);
   ok('4a progress bar click at 50% → middle of the page', Math.abs(y / max - 0.5) < 0.04, (y / max * 100).toFixed(1) + '%');
   await p.mouse.move(at(0.2), r.y); await p.mouse.down(); for (let f = 0.2; f <= 0.8; f += 0.05) { await p.mouse.move(at(f), r.y); await p.waitForTimeout(40); } await p.mouse.move(at(0.8), r.y); await p.waitForTimeout(40); await p.mouse.up(); await p.waitForTimeout(800);
-  const y2 = await Y(p); ok('4b progress bar drag 20% → 80%', Math.abs(y2 / max - 0.8) < 0.04, (y2 / max * 100).toFixed(1) + '%');
+  const y2 = await Y(p), max2 = await H(p); /* lazy sections grow the page while it scrolls: measure the height the drag ended on */ ok('4b progress bar drag 20% → 80%', Math.abs(y2 / max2 - 0.8) < 0.04, (y2 / max2 * 100).toFixed(1) + '%');
   const tip = await p.evaluate(() => { const t = document.querySelector('.se-scrub-tip'); return t ? t.textContent : ''; }); ok('4c hover shows the section name', !!tip, tip); await p.close(); }
 
 // 5 · slow scrolling still steps one by one through the teardown

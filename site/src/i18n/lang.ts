@@ -194,7 +194,19 @@ function apply(next: Lang) {
 
 /** Translate a string for the current language (used by canvas engines, the map, logic classes). */
 export function t(en: string): string {
-  return trCur(en);
+  // While React hydrates, render the same English the server sent: a translated first render is a hydration mismatch
+  // (React error 418, only with a warm cache, when the Arabic file arrived before hydration). The DOM translator
+  // below translates everything once markHydrated() runs.
+  return hydrated ? trCur(en) : en;
+}
+
+let hydrated = typeof window === 'undefined';
+let pendingStart: (() => void) | null = null;
+/** Called once React has hydrated the page (Guard): starts the DOM translator that was waiting for it. */
+export function markHydrated() {
+  if (hydrated && !pendingStart) { hydrated = true; return; }
+  hydrated = true;
+  const f = pendingStart; pendingStart = null; if (f) f();
 }
 
 declare global {
@@ -227,10 +239,10 @@ export function installI18n() {
   if (isRtl(lang)) loadArabicFonts();
   // every language file loads only when that language is picked (or was saved before): nothing extra for English visitors
   if (lang === 'ar') {
-    loadAr().then(() => { if (lang !== 'ar') return; startObserver(); if (document.body) walk(document.body); window.dispatchEvent(new CustomEvent('se:lang', { detail: 'ar' })); });
+    loadAr().then(() => { const go = () => { if (lang !== 'ar') return; startObserver(); if (document.body) walk(document.body); window.dispatchEvent(new CustomEvent('se:lang', { detail: 'ar' })); }; if (hydrated) go(); else pendingStart = go; });
   } else if (lang !== 'en') {
     const l = lang;
-    loadDict(l as Other).then(() => { if (lang !== l) return; startObserver(); if (document.body) walk(document.body); window.dispatchEvent(new CustomEvent('se:lang', { detail: l })); });
+    loadDict(l as Other).then(() => { const go = () => { if (lang !== l) return; startObserver(); if (document.body) walk(document.body); window.dispatchEvent(new CustomEvent('se:lang', { detail: l })); }; if (hydrated) go(); else pendingStart = go; });
   }
 }
 

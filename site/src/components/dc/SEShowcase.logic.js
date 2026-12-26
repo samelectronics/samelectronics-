@@ -42,7 +42,9 @@ class Component extends DCLogic {
     // 14 Oct §10 A: the section holds while it plays. Desktop: a sticky stage; the page scroll and the grade move together,
     // one deliberate gesture (≥40px after 250ms of quiet) = one grade; after the last grade (or before the first) the page
     // goes on. Scrolling up plays it backwards. A scrollbar drag or keys map the scroll position to a grade.
-    this.onScroll = () => { const S = this.secRef.current; if (!S || !this.pinOn()) return; const pin = S.querySelector('.sc-pin'); if (pin) { const top = Math.min(0, window.innerHeight - pin.offsetHeight); if (this._pt !== top) { this._pt = top; pin.style.top = top + 'px'; } }
+    // speed: only measured while the showcase is within a screen of the view
+    this.scNear = true; this.scIO = new IntersectionObserver(([e]) => { this.scNear = e.isIntersecting; }, { rootMargin: '100% 0px' }); setTimeout(() => { const S = this.secRef.current; if (S && this.scIO) this.scIO.observe(S); }, 0);
+    this.onScroll = () => { const S = this.secRef.current; if (!S || !this.scNear || !this.pinOn()) return; const pin = S.querySelector('.sc-pin'); if (pin) { const top = Math.min(0, window.innerHeight - pin.offsetHeight); if (this._pt !== top) { this._pt = top; pin.style.top = top + 'px'; } }
       if (this.scrolling) return; const r = S.getBoundingClientRect(), f = (this._pt || 0) - r.top, i = Math.max(0, Math.min(ADS.length - 1, Math.round(f / this.SH()))); if (i !== this.state.i && f > -10 && f < this.SH() * (ADS.length - 1) + 10) { this.t = 0.02; this.setState({ i }); } };
     this.onWheel = (e) => { if (!this.pinOn() || !e.deltaY) return; const S = this.secRef.current; if (!S) return; const r = S.getBoundingClientRect(), f = (this._pt || 0) - r.top; if (f < -2 || f > this.SH() * (ADS.length - 1) + 2) return; // only while the stage is held
       const now = performance.now(), quiet = now - (this.lastW || 0) >= 250; this.lastW = now; if (quiet) { this.gAcc = 0; this.gUsed = false; this.gRel = false; }
@@ -54,7 +56,7 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onScroll); window.addEventListener('wheel', this.onWheel, { passive: false }); setTimeout(this.onScroll, 100);
     window.seShow = (i, t) => { this.ov = t; this.t = t; this.setState({ i }, () => this.frame()); };
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); window.removeEventListener('wheel', this.onWheel); cancelAnimationFrame(this.sraf); this.offRp && this.offRp(); window.removeEventListener('se:lang', this.onLang); this.alive = false; cancelAnimationFrame(this.raf); clearInterval(this.dIv); this.io && this.io.disconnect(); window.removeEventListener('se:parts-lib', this.onLib); }
+  componentWillUnmount() { this.scIO && this.scIO.disconnect(); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); window.removeEventListener('wheel', this.onWheel); cancelAnimationFrame(this.sraf); this.offRp && this.offRp(); window.removeEventListener('se:lang', this.onLang); this.alive = false; cancelAnimationFrame(this.raf); clearInterval(this.dIv); this.io && this.io.disconnect(); window.removeEventListener('se:parts-lib', this.onLib); }
   componentDidUpdate() { this.frame(); }
   // R6 Part B / §09 (overrides 14 Oct §10): the Showcase is never held. It auto-plays like the ads; free scrolling;
   // clicking a segment or an arrow jumps (Urgent 4: hover no longer pauses). (The held-stage code path stays off.)

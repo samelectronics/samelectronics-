@@ -40,7 +40,7 @@ function render(v: Vals) {
           <div className="tm-row">
             {(v.badges || []).map((b: any) => (
               <div key={b.code} className={'tm-slot' + (b.founder ? ' f' : '')}>
-                <div className="tm-swing" data-g={b.i}>
+                <div className="tm-swing" data-g={b.i} onClick={(e) => { /* owner R18 #32: the strap and clip flip the badge too */ const t = e.target as HTMLElement; if (t.closest('.tm-card') || t.closest('a')) return; (e.currentTarget.querySelector('.tm-card') as HTMLElement | null)?.click(); }}>
                   <span className="tm-ring" aria-hidden="true" />
                   <span className="tm-lan" aria-hidden="true">
                     <span>SAM ELECTRONICS · SAM ELECTRONICS</span>
@@ -48,7 +48,7 @@ function render(v: Vals) {
                   <span className="tm-clip" aria-hidden="true" />
                   <div className="tm-badge">
                     <div
-                      className={'tm-card' + (b.flipped ? ' flip' : '')}
+                      className={'tm-card no-fx' + (b.flipped ? ' flip' : '')}
                       onClick={b.flip}
                       role="button"
                       tabIndex={0}
@@ -83,9 +83,11 @@ function render(v: Vals) {
                       </div>
                       <div className="tm-face back">
                         <span className="tm-slot-cut" aria-hidden="true" />
+                        <span className="tm-bk-mono" aria-hidden="true" data-no-i18n="">{b.mono}</span>
                         <span className="tm-k">
-                          <span data-no-i18n="">{b.code}</span> · {b.role}
+                          <span data-no-i18n="">{b.code}</span> · SAM ELECTRONICS
                         </span>
+                        <b className="tm-bk-role">{b.role}</b>
                         <span className="tm-k2">WHAT I CAN HELP WITH</span>
                         <ul>
                           {b.help.map((h: string) => (

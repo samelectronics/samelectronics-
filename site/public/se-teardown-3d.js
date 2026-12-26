@@ -17,6 +17,11 @@ export async function mount(host, state) {
   const PI = Math.PI;
   const canvas = host.querySelector('canvas'); if (canvas) canvas.style.pointerEvents = 'none'; /* R10: the scene never takes clicks (the Skip button and links stay clickable) */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false, logarithmicDepthBuffer: true }); renderer.debug.checkShaderErrors = false; /* owner (28 Oct, lag): no buffer copy each frame, no shader-log stalls */ // R6 §05 A: no depth fighting on the back-cover edge at any distance
+  /* Three's own compileAsync polls with setTimeout and throws, uncaught, if a material's program is gone (scene disposed or a fast scroll away mid-compile): "Cannot read properties of undefined (reading 'isReady')". Same behaviour, but the poll is guarded and gives up when the program is gone or after ~3 s. */
+  renderer.compileAsync = function (sc, cm) {
+    let set; try { set = renderer.compile(sc, cm); } catch (e) { return Promise.resolve(); }
+    return new Promise((res) => { let n = 0; const tick = () => { try { set.forEach((m) => { const pr = renderer.properties.get(m).currentProgram; if (!pr || pr.isReady()) set.delete(m); }); } catch (e) { return res(); } if (set.size && ++n < 300) setTimeout(tick, 10); else res(); }; tick(); });
+  };
   // R10 perf: a browser drawing 3D without a graphics card (software WebGL) renders at a lower density so the page never stalls
   const SWGL = (() => { try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software/i.test(e ? String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''); } catch (x) { return false; } })();
   renderer.setPixelRatio(SWGL ? 0.6 : Math.min(window.devicePixelRatio || 1, 1.25) /* R12 speed: 1.25× max */);
@@ -187,7 +192,7 @@ export async function mount(host, state) {
   };
 
   const phone = new THREE.Group(); scene.add(phone);
-  const NAMES = ['Screen', 'Frame', 'Flex cables', 'Logic board', 'Battery', 'Cameras', 'Small parts', 'Back glass'];
+  const NAMES = ['Screen', 'Frame', 'Flex cables', 'Audio & sensors', 'Battery', 'Cameras', 'Small parts', 'Back glass'];
   const baseZ = [0.059, 0, -0.015, -0.053, -0.016, -0.035, -0.05, -0.066];
   const APER = [], SCREWS = [];
   const L = NAMES.map((n, s) => { const g = new THREE.Group(); g.name = n; g.position.z = baseZ[s]; phone.add(g); return g; });
@@ -238,7 +243,7 @@ export async function mount(host, state) {
     const coax = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.69, -1.18, z), new THREE.Vector3(-0.69, -0.4, z), new THREE.Vector3(-0.69, 0.6, z), new THREE.Vector3(-0.685, 1.24, z), new THREE.Vector3(-0.6, 1.38, z)]);
     g.add(mesh(new THREE.TubeGeometry(coax, 60, 0.011, 10), std({ color: 0x5a5d62, roughness: 0.5 })));
     [[-0.69, -1.18], [-0.6, 1.38]].forEach(([x, y]) => g.add(cyl(0.022, 0.02, M.gold, x, y, z))); }
-  // 4 · Logic board
+  // 4 · Audio & sensors (H.2.8a): the carrier with the earpiece, proximity/light sensors and microphone we sell; no board sale
   { const g = L[3], t = 0.022, zt = t / 2;
     const bs = new THREE.Shape(); bs.moveTo(-0.66, 0.2); bs.lineTo(0.2, 0.2); bs.lineTo(0.2, 1.42); bs.lineTo(-0.66, 1.42); bs.lineTo(-0.66, 0.2);
     holesF.slice(0, 3).forEach(([x, y]) => bs.holes.push(Ci(0.016, x, y)));
@@ -248,6 +253,9 @@ export async function mount(host, state) {
     b2b(g, 0.02, 0.28, zt + 0.013); b2b(g, -0.5, 0.24, zt + 0.013); b2b(g, 0.08, 1.3, zt + 0.013, PI / 2);
     g.add(rb(0.16, 0.08, 0.03, 0.006, M.steel, -0.6, 0.86, zt + 0.015));
     caps(g, 40, [-0.64, 0.18, 0.22, 1.4], zt + 0.008, [[-0.6, 0.06, 0.78, 1.34], [-0.64, -0.24, 0.45, 0.76], [-0.05, 0.14, 0.55, 0.77], [-0.35, -0.09, 0.24, 0.42], [-0.62, -0.38, 0.19, 0.3], [-0.1, 0.14, 0.22, 0.34], [0, 0.16, 1.18, 1.42], [-0.7, -0.5, 0.78, 0.95], [0, 0.14, 0.87, 1.03]]);
+    { const ep = rb(0.24, 0.052, 0.03, 0.02, M.black, -0.33, 1.37, zt + 0.016); g.add(ep); for (let i = 0; i < 9; i++) g.add(rb(0.012, 0.03, 0.004, 0.003, M.steel, -0.43 + i * 0.025, 1.37, zt + 0.033)); // earpiece + grille
+      g.add(rb(0.05, 0.05, 0.018, 0.012, M.black, -0.08, 1.37, zt + 0.01)); g.add(cyl(0.012, 0.006, M.soc, -0.03, 1.37, zt + 0.02)); // proximity + light sensors
+      g.add(cyl(0.034, 0.026, M.steel, 0.13, 0.45, zt + 0.014)); g.add(cyl(0.016, 0.006, M.black, 0.13, 0.45, zt + 0.03)); } // microphone
     [[-0.6, 1.36], [0.14, 1.36], [-0.6, 0.27]].forEach(([x, y]) => { g.add(cyl(0.032, 0.012, M.steel, x, y, zt + 0.006)); const c = rb(0.04, 0.008, 0.004, 0.001, M.aluDark, x, y, zt + 0.013); g.add(c); const c2 = c.clone(); c2.rotation.z = PI / 2; g.add(c2); }); }
   // 4 · Battery — foil seam, black pouch, label, connector, pull tabs
   { const g = L[4];
@@ -532,12 +540,12 @@ export async function mount(host, state) {
     renderer.setRenderTarget(null); vis.forEach(([o, v]) => (o.visible = v)); pr.then(done, done); };
   if (!state.shelf) setTimeout(precompile, 1200);
   // owner (27 Oct): the main stage's shaders too (they used to compile on the first visible frame = a stall on arrival)
-  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { try { renderer.compileAsync(scene, cam).catch(() => {}); } catch (e) {} }); }
+  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { /* R23 #20 (owner: laggy): compile EVERY object's shader, the hidden ones too (finale, reassembly, chips), so jumping to the end of the film never stalls for seconds */ const vis = []; scene.traverse((o) => { vis.push([o, o.visible]); o.visible = true; }); try { renderer.compile(scene, cam); } catch (e) {} vis.forEach(([o, v]) => { o.visible = v; }); }); }
   state.renderLib = (TS) => renderThumbs(TS, true);
   // final-call ad = Template B of the shared phone-ad engine (se-phone-ad.js); 3D renderAd stays as fallback
   let ad2 = null, ad2Cv = null, ad2Tex = null, ad2Wait = 0;
   const ad2Init = () => { if (ad2 || !window.SETdAd) return ad2; const sp = window.seParts, lib = sp && sp.peek && sp.peek(); /* Urgent 3: the new ad draws the pose shots itself; it no longer waits for the parts library */
-    const w = state.mob ? 720 : 1160; /* R10 C4: rendered sharper */ ad2Cv = cvs(w, Math.round((w * AH) / AW)); ad2 = window.SETdAd.create(ad2Cv, { lib, data: state.adData }); ad2Tex = new THREE.CanvasTexture(ad2Cv); ad2Tex.colorSpace = THREE.SRGBColorSpace; ad2Tex.anisotropy = ANI; state.adTOT = ad2.dur; state.adLogoT = ad2.logoT; return ad2; };
+    const w = state.mob ? 520 : 640; /* R22 #5 speed: the phone screen shows ~300 css px; 640 stays sharp at 2x and paints/uploads 3x less than 1160 */ ad2Cv = cvs(w, Math.round((w * AH) / AW)); ad2 = window.SETdAd.create(ad2Cv, { lib, data: state.adData }); ad2Tex = new THREE.CanvasTexture(ad2Cv); ad2Tex.colorSpace = THREE.SRGBColorSpace; ad2Tex.anisotropy = ANI; state.adTOT = ad2.dur; state.adLogoT = ad2.logoT; return ad2; };
   state.ad2Init = ad2Init;
   state.adShot2 = (t) => { if (!ad2Init()) return null; ad2.draw(t); return ad2Cv.toDataURL('image/jpeg', 0.9); };
   state.adShot = (t) => { if (ad2Init()) return state.adShot2(t); renderAd(t); const px = new Uint8Array(AW * AH * 4); renderer.readRenderTargetPixels(rt, 0, 0, AW, AH, px); const c = cvs(AW, AH), x = c.getContext('2d'), id = x.createImageData(AW, AH); for (let y = 0; y < AH; y++) id.data.set(px.subarray((AH - 1 - y) * AW * 4, (AH - y) * AW * 4), y * AW * 4); x.putImageData(id, 0, 0); const o = cvs(Math.round(AW / 2), Math.round(AH / 2)); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); return o.toDataURL('image/jpeg', 0.9); };
@@ -556,9 +564,9 @@ export async function mount(host, state) {
 
   let act0 = -2, tAct = 0, liftS = new Array(8).fill(0), zMul = 1, orbS = 0, drawT = 0;
   const clO = Array.from({ length: 3 }, () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.9);white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity'; host.appendChild(d); const ln = document.createElementNS('http://www.w3.org/2000/svg', 'path'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', 'rgba(255,255,255,.55)'); ln.setAttribute('stroke-width', '1'); const dt = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dt.setAttribute('r', '2.5'); dt.setAttribute('fill', '#F7C032'); return { d, ln, dt }; });
-  const CLP = [[[-0.5, 1.2], [-0.75, 0], [0, -1.3]], [[-0.75, 0.62], [0.75, 0.98], [0, -1.55]], [[0, -1.42], [0.02, 0.28], [-0.69, 0.6]], [[0.06, 0.95], [0.04, 0.66], [-0.22, 0.33]], [[0, -0.2], [0, -1.0], [0.36, 0.3]], [[0.45, 1.25], [0.45, 0.95], [0.45, 0.65]], [[0, 1.02], [0, -0.42], [-0.5, 1.3]], [[0, 0.6], [0, -0.32], [0.45, 0.95]]];
-  const SPEC0 = [['OLED · INCELL', 'COVER GLASS', 'TOUCH LAYER'], ['ALUMINIUM', 'SIDE KEYS', 'ANTENNA BANDS'], ['CHARGING PORT', 'BOARD-TO-BOARD', 'COAX LINE'], ['PROCESSOR', 'POWER IC', 'STORAGE'], ['LI-ION', 'CHARGE LEVEL', 'CONNECTOR'], ['WIDE', 'ULTRA WIDE', 'MACRO'], ['SIM TRAY', 'SPEAKER', 'SCREWS'], ['BACK GLASS', 'WIRELESS COIL', 'CAMERA RING']];
-  let warmed = false, warmAt = 0; // see tick()
+  const CLP = [[[-0.5, 1.2], [-0.75, 0], [0, -1.3]], [[-0.75, 0.62], [0.75, 0.98], [0, -1.55]], [[0, -1.42], [0.02, 0.28], [-0.69, 0.6]], [[-0.33, 1.37], [0.13, 0.45], [-0.06, 1.37]], [[0, -0.2], [0, -1.0], [0.36, 0.3]], [[0.45, 1.25], [0.45, 0.95], [0.45, 0.65]], [[0, 1.02], [0, -0.42], [-0.5, 1.3]], [[0, 0.6], [0, -0.32], [0.45, 0.95]]];
+  const SPEC0 = [['OLED · INCELL', 'COVER GLASS', 'TOUCH LAYER'], ['ALUMINIUM', 'SIDE KEYS', 'ANTENNA BANDS'], ['CHARGING PORT', 'BOARD-TO-BOARD', 'COAX LINE'], ['EARPIECE', 'MICROPHONE', 'SENSORS'], ['LI-ION', 'CHARGE LEVEL', 'CONNECTOR'], ['WIDE', 'ULTRA WIDE', 'MACRO'], ['SIM TRAY', 'SPEAKER', 'SCREWS'], ['BACK GLASS', 'WIRELESS COIL', 'CAMERA RING']];
+  let warmed = false, warmAt = 0, warmStep = 0; const WARM_P = [0.18, 0.35, 0.55, 0.75, 0.9, 1]; // see tick()
   let p = 0, alive = true, visible = true, w = 0, hgt = 0, LY = null, camD = 10, dpr = 1, zMin = 1, zS = 0, upp = 0.01, mx = 0, my = 0, tmx = 0, tmy = 0, adClock = 0, lastT = 0;
   const ray = new THREE.Raycaster(), plane0 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), V = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
   const worldAt = (sx, sy, out) => { ray.setFromCamera({ x: (sx / w) * 2 - 1, y: -(sy / hgt) * 2 + 1 }, cam); ray.ray.intersectPlane(plane0, out); return out; };
@@ -614,14 +622,21 @@ export async function mount(host, state) {
       visible = inView; const r = { width: nearV ? 1 : 0, top: 0, bottom: 0 }, vh = 1;
       // owner (27 Oct): warm-up. Until it has drawn once, the stage draws one frame (off-screen, invisible) as soon as it is
       // within ~3 screens, so textures upload and shaders link BEFORE the visitor arrives, not on the first scroll into it
-      if (!visible) { if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } return; } }
+      if (!visible) { if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } else if (warmed && warmStep < WARM_P.length && nearV && performance.now() - warmAt > 260) { /* R23 #20 (owner: laggy): while the visitor is still above, draw the film once (invisibly) at each key moment, one per idle slot, so every shader the finale and reassembly use is linked before a jump lands there */ warmAt = performance.now(); const keep = state.p, ks = state.stKf; try { state.p = WARM_P[warmStep]; state.snap = true; frame(); } catch (e) {} state.p = keep; state.stKf = ks; state.snap = true; warmStep++; } return; } }
     // R12 speed (owner: fans at full power): full 60 fps only while the scroll is moving the stack; when it is just
     // turning slowly in the studio, 30 fps looks the same and halves the work
     { const now = performance.now(), moving = Math.abs(state.p - p) > 0.0004 || state.snap; if (!moving && now - lastDraw < 31) return; lastDraw = now; }
     const f0 = performance.now(); try { frame(); window.__tdFt = performance.now() - f0; } catch (e) { if (!window.__tdErr) { window.__tdErr = e.message; console.error('teardown', e); } }
   };
+  // speed (owner: freezes while scrolling): every page measurement the frame needs is taken HERE, once, before the frame
+  // writes anything; measuring after a write (knockout title, spec labels, link line) forced a full page layout 3-4 times a frame
+  let FR = null;
+  const measureFrame = () => { if (!tag.w0 && tag.isConnected && tag.textContent) tag.w0 = tag.offsetWidth || 220;
+    if (LY && LY.mob) { FR = null; return; } const root2 = host.parentElement; if (!root2) { FR = null; return; }
+    const kS = root2.querySelector('[data-ko="s"]'), dots = {}; root2.querySelectorAll('[data-td-dot]').forEach((d) => { dots[d.getAttribute('data-td-dot')] = d.getBoundingClientRect(); });
+    FR = { hr: host.getBoundingClientRect(), kS: kS ? kS.getBoundingClientRect() : null, kW: kS ? kS.offsetWidth : 1, dots }; };
   const frame = () => {
-    resize(); if (!LY) return;
+    resize(); if (!LY) return; measureFrame();
     let snapped = false; if (state.snap) { p = state.p; state.snap = false; snapped = true; } else p += (state.p - p) * (1 - Math.pow(0.84, Math.max(1, Math.min(4, (performance.now() / 1000 - lastT) * 60))));
     const t = performance.now() / 1000, dt = Math.min(0.05, Math.max(0, t - lastT)), mob = LY.mob; lastT = t;
     const rise = sm((p - T.rise0) / (T.rise1 - T.rise0)), pwr = sm((p - T.pwr0) / (T.pwr1 - T.pwr0));
@@ -656,7 +671,7 @@ export async function mount(host, state) {
     const oT2 = state.oT == null ? 9 : state.oT, oVis = cl((oT2 - 1.48) / 0.04), oLit = sm((oT2 - 0.3) / 1.4), oRim = 0, oTr = 1, oo = oVis >= 1 && oLit >= 1 ? 1 : 0, roK = oT2 < 3.4 ? 1 - Math.pow(1 - cl((oT2 - 1.5) / 1.2), 3) : 1, ovK = 0, opR = oLit; oLitG = oLit; oRimG = oRim * (1 - oLit); oTrG = oTr;
     const tA = state.tossAt, tossOn = tA != null, backK = tossOn ? 1 - eio(tA / 1.0) : (state.faceBack || p < 0.178 ? 1 : 0), tossH = !tossOn ? 0 : tA < 0.45 ? 1 - Math.pow(1 - tA / 0.45, 3) : tA < 1.15 ? 1 : tA < 1.95 ? 1 - eio((tA - 1.15) / 0.8) : tA < 2.15 ? -(4 / Math.max(1, (LY.floorY - LY.top) * 0.12)) * Math.sin(PI * cl((tA - 1.95) / 0.2)) : 0, turn = PI * backK + (1 - roK) * 0.35 + PI * 2 * stand;
     const yaw = turn + showW * 0.26 * Math.sin(t * 0.55) + layK * 0.34 * Math.sin(t * 0.35) + yawH; /* R12 (owner): while the layers are apart the stack keeps turning slowly back and forth, never stopping at a side */
-    qS.setFromAxisAngle(Yax, yaw + mx * 0.052 + finW * 0.16 * Math.sin(t * 0.45)); qP.setFromAxisAngle(Xax, my * 0.052 + finW * 0.05 * Math.sin(t * 0.8 + 1)); /* R12 (owner): in the final call the phone floats and turns gently, like it is flying */ phone.quaternion.copy(qP).multiply(qS).multiply(qA);
+    qS.setFromAxisAngle(Yax, yaw + mx * 0.052 + finW * (0.12 * Math.sin(t * 0.45) - 0.36 * (LY && LY.rtl ? -1 : 1))); qP.setFromAxisAngle(Xax, my * 0.052 + finW * (0.09 + 0.04 * Math.sin(t * 0.8 + 1))); /* R25 #14 (owner: "no 2D phone in the Teardown"): in the final call the phone holds a three-quarter turn (~21 deg) and a slight forward tilt, so its frame edge, depth and highlights always show; the reel stays readable */ /* R12 (owner): in the final call the phone floats and turns gently, like it is flying */ phone.quaternion.copy(qP).multiply(qS).multiply(qA);
     pose(offs);
     // hover: the ONE real phone opens (no clones): screen lifts off the front and slides right 45% W; any other layer slides right 40% W out of the separated stack
     { const HD = LY && LY.rtl ? -1 : 1; for (let s = 0; s < 8; s++) { const k = hovT[s]; if (k <= 0.001) continue; if (s === 0) { const xk = 1 - Math.pow(2, -10 * k); L[0].position.x += HD * xk * 0.45 * W; L[0].position.z += xk * 0.04 * W; } else { const xk = 1 - Math.pow(2, -10 * cl((k - 0.1) / 0.9)); L[s].position.x += HD * xk * 1.05 * W; } } } // owner (27 Oct): EVERY part slides the same way, to the right (to the left in Arabic); the phone stays put // Screen: the screen slides right; any other part: the screen (still playing) slides LEFT and the part slides out to the RIGHT, behind it in depth order
@@ -675,7 +690,7 @@ export async function mount(host, state) {
       const pulse = 0.5 + 0.5 * Math.sin(t * 4);
       setLook(g, dim * (0.03 + 0.97 * oLitG), on ? 0.55 + 0.35 * pulse : hk * 0.3); setGhost(g, ghK[s]);
       const d0 = T.re0 + (6 - s) * T.rs + T.rs * 0.92, spark = s < 7 && p > T.re0 ? Math.max(0, 1 - Math.abs(p - d0) / 0.006) : 0;
-      const ghost = (lifting || (p >= T.re0 && sepUp[s] > 0.02)) && !on ? 0.16 * (1 - sm((p - T.re0) / 0.06)) : 0;
+      const ghost = 0; /* R23 #12 (owner: "why does the teardown have a weird outline on the left side edge"): the faint white ring around every waiting layer sat on a flat plane and showed beside the part (its left edge); gone */
       const rm = rings[s].material, ro = on ? 0.75 + pulse * 0.2 : Math.max(spark * 0.9, ghost, hk * 0.85);
       const sil = oRimG * 0.5; rm.color.copy((on || hk > 0.05 || spark > ghost) && sil < 0.05 ? YEL : WHT); rm.opacity = Math.max(ro, sil); rings[s].visible = rm.opacity > 0.005; if (!rm.clippingPlanes || rm.clippingPlanes[0] !== rimClip) { rm.clippingPlanes = [rimClip]; rm.needsUpdate = true; }
     });
@@ -686,7 +701,7 @@ export async function mount(host, state) {
       if (state.adT != null) { adClock = state.adT; state.adT = null; }
       const A2 = ad2Init(), TT = A2 ? A2.dur : TOT, LT = A2 ? A2.logoT : LOGO_T;
       const prev = adClock % TT; adClock += dt; const at = adClock % TT; if (prev < LT && at >= LT) window.dispatchEvent(new CustomEvent('se:td-logo'));
-      if (A2) { try { A2.draw(at); ad2Tex.needsUpdate = true; } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad2', e); } } if (M.screen.map !== ad2Tex) { M.screen.map = ad2Tex; M.screen.needsUpdate = true; } }
+      if (A2) { try { const nowA = performance.now(); if (!(nowA - (window.__adDrawAt || 0) < 32)) { window.__adDrawAt = nowA; A2.draw(at); ad2Tex.needsUpdate = true; } /* R22 #5: the reel repaints at 30 fps max */ } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad2', e); } } if (M.screen.map !== ad2Tex) { M.screen.map = ad2Tex; M.screen.needsUpdate = true; } }
       else { try { renderAd(at); } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad', e); } }
       if (M.screen.map !== rt.texture) { M.screen.map = rt.texture; M.screen.needsUpdate = true; } }
     } else { adClock = 0; if (M.screen.map !== scrTex) { M.screen.map = scrTex; M.screen.needsUpdate = true; } try { drawScreen(finW > 0 ? 0 : scr, finW > 0 ? -1 : sw, finW); } catch (e) {} }
@@ -718,7 +733,7 @@ export async function mount(host, state) {
     if (!mob) { const root2 = host.parentElement, kS = root2 && root2.querySelector('[data-ko="s"]'), kO = root2 && root2.querySelector('[data-ko="o"]');
       if (kS && kO) { let cs = 'none', co = 'polygon(0 0,0 0,0 0)';
         if ((state.koOn != null ? state.koOn : oT2 < 3.4) && rise * oVis > 0.01) { const P = []; L.forEach((g) => { if (g.visible) OUT.forEach((c) => P.push(proj(cv.copy(c).applyMatrix4(g.matrixWorld)))); }); const hp = hull(P);
-          if (hp.length > 2) { const hr = host.getBoundingClientRect(), r = kS.getBoundingClientRect(), kk = hr.width / w || 1, sc = r.width / (kS.offsetWidth || 1) || 1;
+          if (hp.length > 2 && FR && FR.kS) { const hr = FR.hr, r = FR.kS, kk = hr.width / w || 1, sc = r.width / (FR.kW || 1) || 1;
             const pts2 = hp.concat([hp[0]]).map((q) => ((hr.left + q[0] * kk - r.left) / sc).toFixed(1) + 'px ' + ((hr.top + q[1] * kk - r.top) / sc).toFixed(1) + 'px').join(',');
             co = 'polygon(' + pts2 + ')'; cs = 'polygon(evenodd,-4000px -4000px,9000px -4000px,9000px 9000px,-4000px 9000px,-4000px -4000px,' + pts2 + ')'; } }
         if (kS.dataset.c !== cs) { kS.dataset.c = cs; kS.style.clipPath = cs; kS.style.webkitClipPath = cs; } if (kO.dataset.c !== co) { kO.dataset.c = co; kO.style.clipPath = co; kO.style.webkitClipPath = co; } } }
@@ -748,10 +763,11 @@ export async function mount(host, state) {
         rx.imageSmoothingQuality = 'high'; rx.drawImage(lo, 0, 0, bw, bh, ax0, yf, aw, sh); fade(rx, 0.75, oh); rx.drawImage(tmp, 0, 0); rx.clearRect(0, 0, refl.width, yf); } } }
     // dust: tiny soft white specks hanging in the light, each drifting its own way (slight overall fall), twinkling in the key light; in the climax they grow, warm and defocus into the golden bokeh
     dx.setTransform(1, 0, 0, 1, 0, 0); dx.clearRect(0, 0, dust.width, dust.height);
+    window.__tdStand = stand; // read by TdAtmosphere (H.2.5b)
     { const lw = (LY.floorY - LY.top) * 0.42, topY = 0, botY = LY.floorY + 10, gk = stand, lt = (state.lt == null ? 1 : state.lt) * Math.max(rise, oVis * 0.6);
       const x0d = CX - lw * 1.9, x1d = CX + lw * 1.9;
       const dpLim = window.seQuality ? window.seQuality.count(DP.length) : DP.length; // G16: density follows the frame rate
-      DP.forEach((d, di) => { if (di >= dpLim) return; if (d.px == null) { d.px = lerp(x0d, x1d, d.x); d.py = lerp(topY, botY, d.y); }
+      DP.forEach((d, di) => { if (di >= dpLim || d.bk) return; /* H.2.5b (owner UC9: "yellowish circles appearing before the transition… dust turn into them at final call"): no ringed bokeh specks before the final call; the big soft circles (BKD) grow out of the dust only at the stand */ if (d.px == null) { d.px = lerp(x0d, x1d, d.x); d.py = lerp(topY, botY, d.y); }
         const zs = 0.5 + d.z; d.vx += (Math.sin(t * d.wb + d.ph) * 2.2 * zs + d.sx - d.vx) * Math.min(1, dt * 0.6); d.px += (d.vx + Math.sin(t * d.wb * 0.53 + d.ph2) * 1.2) * dt; d.py += (d.vy + d.fv * zs + Math.cos(t * d.wb * 0.8 + d.ph2) * 1.6) * dt;
         if (d.py > botY) { d.py = topY - Math.random() * 140; d.px = lerp(x0d, x1d, Math.random()); } if (d.py < topY - 160) d.py = botY - Math.random() * 80; if (d.px < x0d) { d.px = x1d - Math.random() * 30; d.py = lerp(topY, botY, Math.random()); } if (d.px > x1d) { d.px = x0d + Math.random() * 30; d.py = lerp(topY, botY, Math.random()); }
         const X = d.px, Y = d.py, yn = cl((Y - topY) / (botY - topY)), bw = lw * (0.7 + 0.75 * yn) * (1 + gk * 0.9), dxn = (X - CX) / bw, inL = Math.exp(-dxn * dxn) * (1.15 - 0.55 * yn) * Math.min(1, 0.3 + yn * 5) * (1 - Math.max(0, yn - 0.92) * 8);
@@ -781,18 +797,18 @@ export async function mount(host, state) {
       if (tg.length) { const n = tg.length, mid = tg.reduce((a2, b2) => a2 + b2.q[1], 0) / n, gap = 40, y0s = Math.max(LY.top + 10, Math.min(LY.floorY - 20 - gap * (n - 1), mid - (gap * (n - 1)) / 2)); tg.forEach((g2, k) => (g2.ly = y0s + k * gap)); }
       clO.forEach((c, i) => { if (!c.ln.parentNode) { svg.appendChild(c.ln); svg.appendChild(c.dt); } const it = tg[i]; const o = it ? cl((tt - 0.35 - i * 0.12) / 0.3) : 0;
         if (!it || o <= 0) { c.d.style.opacity = 0; c.ln.style.opacity = 0; c.dt.style.opacity = 0; return; }
-        const q = it.q, ly = it.ly; c.d.textContent = specs[it.i] || ''; const lwid = c.d.offsetWidth || 90, rx2 = RT ? Math.min(LY.cx + LY.aW / 2 - lwid, bx + 44) + lwid : Math.max(LY.cx - LY.aW / 2 + lwid, bx - 44);
+        const q = it.q, ly = it.ly; const stx = specs[it.i] || ''; if (c.d.textContent !== stx || !c.w0) { c.d.textContent = stx; c.w0 = c.d.offsetWidth || 90; } const lwid = c.w0, rx2 = RT ? Math.min(LY.cx + LY.aW / 2 - lwid, bx + 44) + lwid : Math.max(LY.cx - LY.aW / 2 + lwid, bx - 44);
         c.d.style.transform = 'translate(' + (rx2 - lwid).toFixed(1) + 'px,' + (ly - 7).toFixed(1) + 'px)'; c.d.style.opacity = o.toFixed(3);
         c.ln.setAttribute('d', 'M' + (RT ? rx2 - lwid - 8 : rx2 + 8).toFixed(1) + ' ' + ly.toFixed(1) + ' L' + bx.toFixed(1) + ' ' + q[1].toFixed(1) + ' H' + q[0].toFixed(1)); c.ln.style.opacity = (o * 0.9).toFixed(3);
         c.dt.setAttribute('cx', q[0].toFixed(1)); c.dt.setAttribute('cy', q[1].toFixed(1)); c.dt.style.opacity = o.toFixed(3); }); }
     // drawer tag beside the slid-out part
     { let hi = -1, hm = 0.04; hovK.forEach((k, s2) => { if (k > hm) { hm = k; hi = s2; } });
       if (hi >= 0) { let xr = -1e9, xl = 1e9, yM = -1e9, ya = 0, yb = 0, n = 0; OUT.forEach((c) => { const q = proj(cv.copy(c).applyMatrix4(L[hi].matrixWorld)); xr = Math.max(xr, q[0]); xl = Math.min(xl, q[0]); ya += q[1]; yM = Math.max(yM, q[1]); n++; }); yb = ya / n;
-        const txt = (state.tags && state.tags[hi]) || ''; const tw = tag.offsetWidth || 220, RT2 = LY.rtl, side = RT2 ? xl - 16 - tw >= 24 : xr + 16 + tw <= w - 24; if (tag.dataset.t !== txt + side + RT2) { tag.dataset.t = txt + side + RT2; tag.innerHTML = (side ? '<span style="position:absolute;' + (RT2 ? 'right' : 'left') + ':-16px;top:50%;width:16px;height:1px;background:rgba(247,192,50,.85)"></span>' : '<span style="position:absolute;left:50%;top:-12px;width:1px;height:12px;background:rgba(247,192,50,.85)"></span>') + txt; } tag.style.transform = side ? 'translate(' + (RT2 ? xl - 16 - tw : xr + 16).toFixed(1) + 'px,' + (yb - 20).toFixed(1) + 'px)' : 'translate(' + Math.max(24, Math.min(w - tw - 24, (xl + xr) / 2 - tw / 2)).toFixed(1) + 'px,' + (yM + 12).toFixed(1) + 'px)'; tag.style.opacity = cl((hm - 0.4) / 0.5).toFixed(3); }
+        const txt = (state.tags && state.tags[hi]) || ''; const tw = tag.w0 || 220, RT2 = LY.rtl, side = RT2 ? xl - 16 - tw >= 24 : xr + 16 + tw <= w - 24; if (tag.dataset.t !== txt + side + RT2) { tag.dataset.t = txt + side + RT2; tag.innerHTML = (side ? '<span style="position:absolute;' + (RT2 ? 'right' : 'left') + ':-16px;top:50%;width:16px;height:1px;background:rgba(247,192,50,.85)"></span>' : '<span style="position:absolute;left:50%;top:-12px;width:1px;height:12px;background:rgba(247,192,50,.85)"></span>') + txt; tag.w0 = 0; } tag.style.transform = side ? 'translate(' + (RT2 ? xl - 16 - tw : xr + 16).toFixed(1) + 'px,' + (yb - 20).toFixed(1) + 'px)' : 'translate(' + Math.max(24, Math.min(w - tw - 24, (xl + xr) / 2 - tw / 2)).toFixed(1) + 'px,' + (yM + 12).toFixed(1) + 'px)'; tag.style.opacity = cl((hm - 0.4) / 0.5).toFixed(3); }
       else tag.style.opacity = 0; }
     const root = host.parentElement, oc = !mob && stepOn && oo >= 0.999 && rise > 0.98 && root ? root.querySelector('[data-td-dot="' + act + '"]') : null;
     let show = false;
-    if (oc) { const hr = host.getBoundingClientRect(), r = oc.getBoundingClientRect(), kk = hr.width / w || 1;
+    if (oc && FR && FR.dots[String(act)]) { const hr = FR.hr, r = FR.dots[String(act)], kk = hr.width / w || 1;
       const sg = LY.rtl ? -1 : 1; let ax = -1e9, ay = 0; CORN.forEach((c) => { cv.copy(c).applyMatrix4(L[act].matrixWorld); const q = proj(cv); if (q[0] * sg > ax) { ax = q[0] * sg; ay = q[1]; } }); ax *= sg;
       const dx2 = (r.left + r.width / 2 - hr.left) / kk, dy2 = (r.top + r.height / 2 - hr.top) / kk, sx2 = ax + 8 * sg, kx = dx2 - 26 * sg;
       cPath.setAttribute('d', 'M' + sx2.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + kx.toFixed(1) + ' ' + dy2.toFixed(1) + ' H' + (dx2 - 6 * sg).toFixed(1));

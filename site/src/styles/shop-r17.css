@@ -1,0 +1,156 @@
+/* ==========================================================================
+   SHOP ROUND 17 (owner: Complete Comments p.26–56 + Updated Comments).
+   Loaded last. Every Shop fix of this round lives here, grouped by plan ID
+   (docs/SHOP_PLAN_R17.md).
+   ========================================================================== */
+
+/* S-9a / S-4j · Sticky bar search on phone + tablet: the search was squeezed to 63 px (phone) with a
+   193 px results list, so it looked cut and you could not search. When it is used it now opens over the
+   whole bar (logo and icons step back), and its results use the full width. */
+@media (max-width: 1100px) {
+  /* the bar sits in the gap between the site logo and the top-right buttons (193 px on a phone), so the open
+     search is placed against the whole bar (.shop-dock is fixed, full width) instead of that gap */
+  html body .shop-dock:has(.ss.open) .shop-dock-in,
+  html body .shop-dock:has(.ss.open) .dk-led { position: static !important; }
+  html body .shop-dock:has(.ss.open) { z-index: 120 !important; left: 0 !important; right: 0 !important; transition: left .22s cubic-bezier(.2,.8,.2,1), right .22s cubic-bezier(.2,.8,.2,1); }
+  html body .shop-dock .ss.open {
+    position: absolute !important; inset-inline: 12px !important; top: 50% !important; transform: translateY(-50%);
+    z-index: 5; max-width: none !important; min-width: 0 !important; width: auto !important;
+  }
+  html body .shop-dock .ss.open .ss-bar { width: 100%; }
+  html body .shop-dock .ss.open .ss-drop { inset-inline: 0 !important; width: auto !important; max-width: none !important; }
+  html body .shop-dock:has(.ss.open) .shop-dock-logo,
+  html body .shop-dock:has(.ss.open) .shop-dock-ic,
+  html body .shop-dock:has(.ss.open) .shop-dock-f { opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+}
+
+/* S-7q / UC p.4 + p.15 · Report, Ask for a part, Share and Save-to-list sheets use the Contact pop-up's frame:
+   708 px wide, the same 25 px title, and (where the sheet has a message to send) the same two columns:
+   what you choose on the left, the message preview and the send buttons on the right. One column on a phone. */
+html body .shs { width: min(708px, calc(100vw - 32px)) !important; padding: 24px !important; }
+html body .shs-h b { font: 750 25px/28px 'Space Grotesk', Inter, sans-serif !important; letter-spacing: -.01em; }
+html body .shs-h small { font: 400 13.5px/1.4 Inter, sans-serif !important; }
+html body .shs-body:has(> .shs-col) { display: grid; grid-template-columns: minmax(0, 293fr) minmax(0, 345fr); gap: 4px 20px; align-items: start; }
+html body .shs-col { min-width: 0; display: flex; flex-direction: column; }
+html body .shs-col > .shs-l:first-child { margin-top: 0; }
+html body .shs-col .shs-msg { flex: none; }
+html body .shs-col .rp-chan { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+html body .shs-col .rp-chan .shs-b { width: 100%; min-height: 48px; justify-content: center; border-radius: 13px; font: 700 14px Inter, sans-serif; }
+@media (max-width: 720px) { html body .shs-body:has(> .shs-col) { grid-template-columns: 1fr; } }
+/* phone: same frame as the Contact pop-up (366 wide, 21px title) */
+@media (max-width: 720px) {
+  html body .shs { width: calc(100vw - 24px) !important; padding: 18px !important; }
+  html body .shs-h b { font-size: 21px !important; line-height: 24px !important; }
+}
+/* S-5e side ads: kicker 11px mono under a 22px title, everything enters at once (0.5s), no gold link on the white tile */
+html body .sxp-tile .sxp-k { font-size: 11px !important; }
+html body .sxp-tile b { font-size: 22px !important; line-height: 1.12 !important; }
+html body .sxp-tile b, html body .sxp-tile small, html body .sxp-tile .clip-pic { animation-duration: .5s !important; animation-delay: 0s !important; }
+html body .sxp-side .sxp-tile.w .sxp-go { color: #26282B !important; }
+html body .sxp-side { grid-auto-rows: 1fr; }
+/* S-6d: thin info row above the products + a quiet outline on Sort */
+html body .shop-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 2px 0 12px; padding: 0 2px; font: 500 13px/1.4 Inter, sans-serif; color: #5A5E64; }
+html body .shop-info b { color: #26282B; font-weight: 700; }
+html body .shop-bar .sm-btn { box-shadow: inset 0 0 0 1.5px #D7DADE !important; background: #fff !important; border-radius: 999px !important; }
+html body .shop-bar .sm-btn:hover { box-shadow: inset 0 0 0 1.5px #26282B !important; }
+/* S-3a/S-3b (CC28, UC22): My devices is a slim, unframed line under the search (about 60% of its height), never as big as the search.
+   The saved devices are small photo chips, "+ Add a device" is a quiet text button, the fit switch has no box. */
+html body .shop-hd .shop-devs { min-height: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 2px !important; min-height: 0 !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px 12px !important; width: auto !important; border-radius: 0 !important; }
+html body .shop-hd .shop-devs .sd-lab { border: 0 !important; padding: 0 !important; font: 600 13px/1 Inter, sans-serif !important; color: rgba(255,255,255,.72) !important; gap: 6px; display: inline-flex; align-items: center; }
+html body .shop-hd .shop-devs .dp { width: auto !important; flex: 0 0 auto !important; }
+html body .shop-hd .shop-devs .dp .dp-btn, html body .shop-hd .shop-devs .dp-btn { flex: 0 0 auto !important; height: 32px !important; padding: 0 10px 0 4px !important; gap: 7px !important; background: transparent !important; color: #fff !important; box-shadow: none !important; font: 600 13px/1 Inter, sans-serif !important; width: auto !important; }
+html body .shop-hd .shop-devs .dp-btn::before { width: 22px !important; height: 22px !important; background: #F7C032 !important; color: #26282B !important; font-size: 16px !important; }
+html body .shop-hd .shop-devs .dp-btn:hover { transform: none !important; box-shadow: none !important; color: #F7C032 !important; }
+html body .shop-hd .shop-devs .sd-dev { height: 34px !important; min-height: 0 !important; flex: 0 0 auto !important; }
+html body .shop-hd .shop-devs .fit-sw { min-height: 32px !important; border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 4px !important; flex: 0 1 auto !important; order: 0 !important; color: #fff; }
+html body .shop-hd .shop-devs { justify-content: flex-start !important; }
+html body .shop-hd .shop-devs .sd-lab { flex: 0 0 auto !important; width: auto !important; margin: 0 !important; }
+html body .shop-hd .shop-devs .dp { margin: 0 !important; }
+html body .shop-hd .shop-devs .sd-dev { flex: 0 1 auto !important; width: auto !important; max-width: min(48%, 220px) !important; }
+@media (max-width: 760px) { html body .shop-hd .shop-devs .fit-sw { flex: 1 1 100% !important; order: 99 !important; justify-content: flex-start; } }
+/* S-4i / S-4h: the Shop drop-down never grows down over the page (it scrolls inside), and a hovered row lifts softly beside its yellow line */
+html body .shop-scan .ss.open .ss-drop { max-height: 55vh; overflow-y: auto; overscroll-behavior: contain; }
+html body .ss-drop .ss-it { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+html body .ss-drop .ss-it:hover { transform: translateY(-1px); }
+/* S-4c: steady outline + one soft glint (see ShopSearch: --ssg and .glint are set at random every 4-7 s) */
+@property --ssg { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+html body .ss .ss-bar::before { animation: none !important; background: rgba(247,192,50,.85) !important; opacity: 1; }
+html body .ss .ss-bar::after { content: ''; position: absolute; inset: -2px; z-index: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0;
+  background: conic-gradient(from var(--ssg), transparent 0deg, rgba(255,250,232,.0) 8deg, #FFF8E1 22deg, rgba(255,250,232,.0) 36deg, transparent 40deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: drop-shadow(0 0 4px rgba(255,236,170,.9)); }
+html body .ss .ss-bar.glint::after { animation: ssGlint 1.4s ease-in-out; }
+@keyframes ssGlint { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+html body .shop-dock .ss.open .ss-bar::after { display: none; }
+@media (prefers-reduced-motion: reduce) { html body .ss .ss-bar::after { display: none; } }
+/* S-2a (CC27): the same bold Shop entry (headline slam, outline draw, tiles in one by one) compressed to finish by 1.2 s, every visit */
+html body .shop-hd .sp-crumb { animation-delay: 0.00s !important; animation-duration: 0.40s !important; }
+html body .shop-hd .sp-eb { animation-delay: 0.06s !important; animation-duration: 0.40s !important; }
+html body .shop-hd .shd-a { animation-delay: 0.12s !important; animation-duration: 0.60s !important; }
+html body .shop-hd .shd-b { animation-delay: 0.26s !important; animation-duration: 0.60s !important; }
+html body .shop-stats > span:nth-child(1) { animation-delay: 0.45s !important; animation-duration: 0.50s !important; }
+html body .shop-stats > span:nth-child(2) { animation-delay: 0.52s !important; animation-duration: 0.50s !important; }
+html body .shop-stats > span:nth-child(3) { animation-delay: 0.59s !important; animation-duration: 0.50s !important; }
+html body .shop-hd .shop-scan { animation-delay: 0.40s !important; animation-duration: 0.60s !important; }
+html body .shop-hd .shop-devs { animation-delay: 0.55s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(1) { animation-delay: 0.50s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(2) { animation-delay: 0.55s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(3) { animation-delay: 0.60s !important; animation-duration: 0.45s !important; }
+html body .deals-tabs .dt:nth-child(4) { animation-delay: 0.65s !important; animation-duration: 0.45s !important; }
+html body .shop-cats > *:nth-child(1) { animation-delay: 0.55s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(2) { animation-delay: 0.60s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(3) { animation-delay: 0.65s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(4) { animation-delay: 0.70s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(5) { animation-delay: 0.75s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(6) { animation-delay: 0.80s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(7) { animation-delay: 0.85s !important; animation-duration: 0.30s !important; }
+html body .shop-cats > *:nth-child(8) { animation-delay: 0.90s !important; animation-duration: 0.30s !important; }
+html body .sxp > .sxp-main { animation-delay: 0.70s !important; animation-duration: 0.50s !important; }
+html body .sxp > .sxp-side { animation-delay: 0.80s !important; animation-duration: 0.40s !important; }
+html body .shd-row.r0 { animation-delay: 0s, .1s !important; animation-duration: 70s, .7s !important; } html body .shd-row.r1 { animation-delay: 0s, .2s !important; animation-duration: 84s, .7s !important; }
+/* S-2b (CC27, UC10): plain small mono text, no box: "‹ Home / Shop", the current page in yellow; on phone only "‹ Back" */
+html body .shop-hd .sp-crumb { font: 600 12px/1 'JetBrains Mono', monospace !important; letter-spacing: .04em; background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; gap: 8px; display: inline-flex; align-items: center; }
+html body .shop-hd .sp-crumb a { color: rgba(255,255,255,.62) !important; background: none !important; padding: 0 !important; text-decoration: none; }
+html body .shop-hd .sp-crumb a:hover { color: #fff !important; }
+html body .shop-hd .sp-crumb [aria-current="page"] { color: #F7C032 !important; }
+html body .shop-hd .sp-crumb i { width: auto !important; height: auto !important; background: none !important; border: 0 !important; }
+html body .shop-hd .sp-crumb i::before { content: '/'; color: rgba(255,255,255,.35); }
+html body .shop-hd .sp-crumb .crb-back { display: none; }
+@media (max-width: 640px) { html body .shop-hd .sp-crumb .crb-full, html body .shop-hd .sp-crumb i, html body .shop-hd .sp-crumb [aria-current="page"] { display: none !important; } html body .shop-hd .sp-crumb .crb-back { display: inline; } }
+
+/* S-4b (CC28, CC40): the bar and its drop-down are ONE shape: the same solid 2px yellow outline runs down both sides,
+   no line where they meet, one soft shadow under the whole thing. The bar's ring is cut at its bottom edge, the list's at its top. */
+html body .shop-scan .ss.open .ss-bar { box-shadow: 0 0 40px -10px rgba(247,192,50,.45) !important; }
+html body .shop-scan .ss.open .ss-bar::before { background: #F7C032 !important; bottom: 0; padding-bottom: 0; }
+html body .shop-scan .ss.open .ss-drop { box-shadow: 0 0 0 2px #F7C032, 0 40px 70px -24px rgba(0,0,0,.55) !important; clip-path: inset(0 -6px -90px -6px) !important; border-top: 1px solid #EEF0F2; }
+/* S-4b, sticky bar: same single shape. The list hangs straight off the bar (no gap on phones) and neither ring crosses the join */
+html body .shop-dock .ss.open .ss-drop { top: 100% !important; margin-top: 0 !important; clip-path: inset(0 -30px -90px -30px) !important; border-top: 1px solid #EEF0F2; }
+html body .shop-dock .ss.open .ss-bar { clip-path: inset(-30px -30px 0 -30px); }
+html body .shop-dock .ss.open { height: auto !important; min-height: 0 !important; }
+/* S-4b, Home hero search: the same single shape as the Shop search. While suggestions are open the form loses its
+   bottom corners, the list hangs straight off it, and one solid yellow outline wraps both (no ring across the join). */
+.se-search-glow:has(.se-hs-list) { border-radius: 10px 10px 0 0 !important; box-shadow: 0 0 40px -10px rgba(247,192,50,.45) !important; }
+.se-search-glow:has(.se-hs-list)::before { content: ''; position: absolute; inset: -2px -2px 0 -2px; border: 2px solid #F7C032; border-bottom: 0; border-radius: 12px 12px 0 0; pointer-events: none; }
+.se-search-glow:has(.se-hs-list)::after { display: none; }
+.se-search-glow .se-hs-list { top: 100%; border-radius: 0 0 12px 12px; border-top: 1px solid #EEF0F2; box-shadow: 0 0 0 2px #F7C032, 0 30px 60px -20px rgba(0,0,0,.45); clip-path: inset(0 -30px -90px -30px); transform-origin: top; }
+/* S-11b: Q&A foot: More questions on the left, the Samsoom tip on the right; stacks on phones */
+.fq-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 18px; }
+.fq-foot .fq-more { margin: 0; }
+.fq-tip { display: flex; align-items: center; gap: 12px; margin: 0 0 0 auto; font: 500 14px/1.4 Inter, sans-serif; color: #5A5E64; }
+@media (max-width: 640px) { .fq-tip { margin: 0; width: 100%; justify-content: space-between; } }
+/* S-6f (CC38, UC19 "STILL"): on phones the product tabs wrap onto two lines, so every tab is visible and nothing scrolls sideways */
+@media (max-width: 720px) {
+  html body .pv-tabs { flex-wrap: wrap; overflow: visible; gap: 2px 4px; }
+  html body .pv-tabs button { height: 40px; padding: 0 12px; font-size: 14px; }
+}
+
+/* owner R18 #16: every "Read more" is the same yellow button (info pop-ups, settings, cookies, screenshot terms) */
+html body .se-itp-m, html body .sc2-ct u, html body .ck-more, html body .sn2-ln.y {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 34px !important; padding: 0 14px !important;
+  border: 0 !important; border-radius: 10px !important; background: #F7C032 !important; color: #26282B !important;
+  font: 600 13px/1 Inter, 'IBM Plex Sans Arabic', sans-serif !important; text-decoration: none !important; cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 6px 16px -8px rgba(247,192,50,.8) !important; width: auto !important; }
+html body .se-itp-m:hover, html body .sc2-ct u:hover, html body .ck-more:hover, html body .sn2-ln.y:hover { background: #FFCB45 !important; box-shadow: 0 0 0 3px rgba(247,192,50,.25), 0 8px 20px -8px rgba(247,192,50,.9) !important; }
+html body .sc2-ct u::after, html body .ck-more::after { content: '→'; font-weight: 700; }
+html[dir="rtl"] body .sc2-ct u::after, html[dir="rtl"] body .ck-more::after { content: '←'; }
+html body .sc2-ct u { margin-top: 8px; justify-self: start; }
+html[dir="rtl"] body .se-itp-m svg { transform: scaleX(-1); }

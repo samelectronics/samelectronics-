@@ -10,6 +10,7 @@ import { jumpTo } from '@/lib/jumpScroll'; // R6 Part B: logo, nav links, hours 
 import { site as SITE } from '@/content/facts';
 import { fallbackAnswer, emoteFor, isArabic } from '@/components/samsoom/brain';
 import { store, get as getStore } from '@/lib/store'; // P1: one cart for every page (kept on this device)
+import { partName as subPartName } from '@/lib/subparts';
 
 // R6 Part E: quality names come from the Excel (window.SE_DATA.gradeNames); read lazily so it also works before data loads
 const GN = new Proxy({}, { get: (_, k) => ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.gradeNames) || {})[k] });
@@ -30,8 +31,19 @@ class Component extends DCLogic {
     if (!c) { const first = msgs.find((m) => m.me).t; c = { id: 'c' + Date.now().toString(36), title: first.length > 42 ? first.slice(0, 40) + '…' : first, named: false, msgs: [], at: Date.now() }; this.chatId = c.id; this.chats.unshift(c); }
     c.msgs = plain; c.at = Date.now(); this.chats = [c, ...this.chats.filter((x) => x !== c)]; this.saveChats();
   }
-  componentDidUpdate(pp, ps) { ps = ps || this._prevS || {}; if (ps.chatMsgs !== this.state.chatMsgs && this.state.chatMsgs) this.saveChat(); this._prevS = { chatMsgs: this.state.chatMsgs, chatTyping: this.state.chatTyping, chatOpen: this.state.chatOpen }; const a = (ps.chatMsgs || []).length, b = (this.state.chatMsgs || []).length; if (a !== b || ps.chatTyping !== this.state.chatTyping || (!ps.chatOpen && this.state.chatOpen)) { const c = this.chatRef.current; if (c) c.scrollTop = c.scrollHeight; } }
+  componentDidUpdate(pp, ps) { ps = ps || this._prevS || {}; if (!!ps.chatOpen !== !!this.state.chatOpen) document.documentElement.toggleAttribute('data-chat-open', !!this.state.chatOpen); if (ps.chatMsgs !== this.state.chatMsgs && this.state.chatMsgs) this.saveChat(); this._prevS = { chatMsgs: this.state.chatMsgs, chatTyping: this.state.chatTyping, chatOpen: this.state.chatOpen }; const a = (ps.chatMsgs || []).length, b = (this.state.chatMsgs || []).length; if (a !== b || ps.chatTyping !== this.state.chatTyping || (!ps.chatOpen && this.state.chatOpen)) { const c = this.chatRef.current; if (c) c.scrollTop = c.scrollHeight; } }
   componentDidMount() {
+    // Speed pass: the sections below the Hero (Teardown film, Offer, Deals, Worldwide, Team ... about 600 KB of script and
+    // a lot of images) used to mount in the same breath as the Hero, so a phone was still busy building them while the
+    // visitor tried to answer the language prompt. They now mount once the Hero is up and the page is idle: a first visit
+    // waits for the language answer (15 s at most); a returning visit mounts them on the next idle moment. Any touch,
+    // scroll, key press, a #link or a restored scroll position mounts them at once.
+    { let first = false; try { first = !localStorage.getItem('se-lang') && !localStorage.getItem('se-tour2'); } catch (e) {}
+      const go = (e) => { if (this.dead || this._restOn) return; if (e && (e.type === 'pointerdown' || e.type === 'touchstart' || e.type === 'keydown') && document.querySelector('.st-veil')) return; /* a tap inside the language / welcome pop-up is not a reason to build the page yet */ this._restOn = 1; ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll', 'se:lang', 'se:rest', 'se:language-selected'].forEach((ev) => window.removeEventListener(ev, go)); clearTimeout(this._restT); /* both chunks arrive first, so the sections appear together and in order */ Promise.all([import('./SETeardown'), import('./HomeRest')]).catch(() => {}).then(() => { if (!this.dead) this.setState({ restOn: true }, () => { if (location.hash.length > 1) setTimeout(() => { try { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); } catch (e) {} }, 60); }); }); };
+      this._restGo = go;
+      if (location.hash || window.scrollY > 40 || window.SE_ONLY || new URLSearchParams(location.search).get('lesson')) go();
+      else { ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll', 'se:lang', 'se:rest', 'se:language-selected'].forEach((ev) => window.addEventListener(ev, go, { passive: true }));
+        this._restT = setTimeout(() => { const ric = window.requestIdleCallback || ((f) => setTimeout(f, 60)); ric(go, { timeout: 1500 }); }, first ? 15000 : 600); } }
     // G9: re-render the parts that depend on the language (switch state) when it changes.
     this.onLang = (e) => this.setState({ lang: e.detail }); window.addEventListener('se:lang', this.onLang); if (window.seI18n && window.seI18n.lang() === 'ar') this.setState({ lang: 'ar' });
     this.setState(this.ext);
@@ -46,7 +58,7 @@ class Component extends DCLogic {
     // never replays it.
     try { const H = document.documentElement; H.classList.add('se-intro'); const wait = () => { const top = document.getElementById('top'); if (top && top.hasAttribute('data-in')) this.introT = setTimeout(() => { H.classList.add('se-intro-done'); H.classList.remove('se-intro'); }, 3600); else this.introR = requestAnimationFrame(wait); }; wait(); } catch (e) {}
     this.buyIv = setInterval(() => { if (document.hidden || window.scrollY > 600 || this.state.fmpOpen) return; const D = this.state.data; if (!D) return; const p = D.products.find((x) => x.stock_qty > 3 && x.category === 'SCR'); if (!p) return; this.flyToCart(); }, 12000);
-    this.onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openSearch(); } else if (e.key === 'Escape') this.setState({ posterI: null, spOpen: false, fmpOpen: false, drawerMap: false, drawerCart: false }); };
+    this.onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openSearch(); } else if (e.key === 'Escape') this.setState({ posterI: null, spOpen: false, chatOpen: false, fmpOpen: false, drawerMap: false, drawerCart: false }); };
     window.addEventListener('keydown', this.onKey);
     this.onLib = (e) => this.setState({ lib: e.detail }); window.addEventListener('se:parts-lib', this.onLib); this.libT = setTimeout(() => { if (!window.seParts) return; const lb = window.seParts.peek(); if (lb && lb.large && lb.large.length >= 8) this.setState({ lib: lb }); else window.seParts.get(); }, 400);
     window.__seHome = this; // R10 B12: the live page instance (the shared reel controller opens posters on it)
@@ -58,7 +70,9 @@ class Component extends DCLogic {
     ['se:cart', 'se:flash', 'se:go', 'se:fmp', 'se:shop', 'se:chat', 'se:search'].forEach((n) => window.addEventListener(n, this.bus));
     this.playIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.setAttribute('data-in', ''); e.target.querySelectorAll('iframe[data-src]').forEach((f) => { if (!f.src) f.src = f.getAttribute('data-src'); }); } else e.target.removeAttribute('data-in'); }), { rootMargin: '600px 0px' });
     const obsAll = () => { const r = this.rootRef.current; if (r) r.querySelectorAll('section, footer').forEach((el) => { if (!el.__seObs) { el.__seObs = 1; this.playIO.observe(el); } }); };
-    obsAll(); setTimeout(obsAll, 600); setTimeout(obsAll, 2000);
+    obsAll(); [600, 2000, 3500, 5500, 8000, 12000, 20000].forEach((t) => setTimeout(obsAll, t)); /* speed: sections below the teardown are now built one by one while idle */
+    // owner (p.18): a very fast scroll must never leave a section blank: any section on screen that the observer has not marked yet is marked here
+    this._safeIv = setInterval(() => { if (document.hidden) return; const vh = window.innerHeight; document.querySelectorAll('section:not([data-in]), footer:not([data-in])').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) el.setAttribute('data-in', ''); }); }, 3000); /* R22 #5 speed: a safety net only (the IntersectionObserver reveals sections); measuring every section 6x a second cost ~1 s per minute of scrolling */
     // owner (28 Oct): the sections below the teardown load in their own chunk, often after 2s (slow line, the loading
     // screen); they were never watched, so they never got data-in and every animation in them stayed PAUSED. Now any section
     // that appears (or is re-mounted) is watched at once.
@@ -75,14 +89,23 @@ class Component extends DCLogic {
     setTimeout(() => [this.railRef, this.offerRef, this.storyRef, ...(this.extraObs || [])].forEach((r) => r.current && this.io.observe(r.current)), 300);
     try { document.fonts && document.fonts.load('700 20px "Space Grotesk"', 'Aa').then(() => { if (!this.dead) { this._hl = {}; this.forceUpdate(); } }); } catch (e) {}
   }
-  componentWillUnmount() { if (window.__seHome === this) window.__seHome = null; document.removeEventListener('visibilitychange', this.onVis); window.removeEventListener('se:store', this.onStore); this.secMO && this.secMO.disconnect(); this.gIO && this.gIO.disconnect(); window.removeEventListener('se:lang', this.onLang); this.dead = true; clearInterval(this._reelSync); this._reelRaf && this._reelRaf(); if (this._reelOnStart) document.removeEventListener('animationstart', this._reelOnStart, true); this._reelVio && this._reelVio.disconnect(); cancelAnimationFrame(this.reelRAF); this.reelIO && this.reelIO.disconnect(); [this.dIv, this.t, this.buyIv, this.offIv].forEach(clearInterval); this.offIO && this.offIO.disconnect(); this.busOff && this.busOff(); window.removeEventListener('keydown', this.onKey); ['se:cart', 'se:flash', 'se:go', 'se:fmp', 'se:shop', 'se:chat', 'se:search'].forEach((n) => window.removeEventListener(n, this.bus)); this.playIO && this.playIO.disconnect(); if (this._kfEl) this._kfEl.remove(); clearTimeout(this.toastT2); clearTimeout(this.hideT); clearTimeout(this.toastT); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); this.io && this.io.disconnect(); }
+  componentWillUnmount() { this._pgRO && this._pgRO.disconnect(); if (this._pop) { this._pop.c.remove(); this._pop = null; } clearInterval(this._safeIv); clearTimeout(this._restT); if (window.__seHome === this) window.__seHome = null; document.removeEventListener('visibilitychange', this.onVis); window.removeEventListener('se:store', this.onStore); this.secMO && this.secMO.disconnect(); this.gIO && this.gIO.disconnect(); window.removeEventListener('se:lang', this.onLang); this.dead = true; clearInterval(this._reelSync); this._reelRaf && this._reelRaf(); if (this._reelOnStart) document.removeEventListener('animationstart', this._reelOnStart, true); this._reelVio && this._reelVio.disconnect(); cancelAnimationFrame(this.reelRAF); this.reelIO && this.reelIO.disconnect(); [this.dIv, this.t, this.buyIv, this.offIv].forEach(clearInterval); this.offIO && this.offIO.disconnect(); this.busOff && this.busOff(); window.removeEventListener('keydown', this.onKey); ['se:cart', 'se:flash', 'se:go', 'se:fmp', 'se:shop', 'se:chat', 'se:search'].forEach((n) => window.removeEventListener(n, this.bus)); this.playIO && this.playIO.disconnect(); if (this._kfEl) this._kfEl.remove(); clearTimeout(this.toastT2); clearTimeout(this.hideT); clearTimeout(this.toastT); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); this.io && this.io.disconnect(); }
   TYPED = ['iPhone 15 Pro screen', 'Galaxy A54 battery', 'SM-A546 back cover', 'Redmi Note 13 charging flex', 'Pixel 8 Pro camera', 'Honor Magic6 Pro frame', 'Tecno Camon 30 screen', 'A2849 battery', 'Vivo V30 back glass', 'POCO X6 Pro charging port', 'Infinix Note 40 screen', 'Huawei P60 Pro camera'];
   measure() {
-    const de = document.documentElement, vw = de.clientWidth || window.innerWidth, vh = window.innerHeight, z = Math.max(0.5, vw / 1440);
-    const prog = Math.min(1, Math.max(0, window.scrollY / Math.max(1, de.scrollHeight - vh))), root = this.rootRef.current;
-    if (root) { const pb = root.querySelector('[data-prog="bar"]'), pd = root.querySelector('[data-prog="dot"]'), pe = root.querySelector('[data-prog="end"]'), w = (prog * 100).toFixed(2) + '%'; /* R6 Part A: transforms only (no layout per scroll) */ if (pb) { const cut = ((1 - prog) * 100).toFixed(2) + '%'; /* R9: revealed with a clip (no stretching) so the shine keeps travelling at full size */ pb.style.clipPath = document.documentElement.dir === 'rtl' ? 'inset(-8px 0 -8px ' + cut + ')' : 'inset(-8px ' + cut + ' -8px 0)'; } if (pd) pd.style.transform = 'translateX(' + ((document.documentElement.dir === 'rtl' ? -1 : 1) * prog * vw).toFixed(1) + 'px)'; if (pe) { const f = prog > 0.995; pe.style.background = f ? '#F7C032' : 'transparent'; pe.style.boxShadow = f ? '0 0 14px 4px rgba(247,192,50,.8)' : 'none'; } }
+    // speed: the page's width and height are read once and again only when the page changes size (a ResizeObserver), never
+    // on every scroll frame (each read forced a layout of the whole page)
+    const de = document.documentElement;
+    if (!this._pg) { this._pg = { w: 0, h: 0 }; const upd = () => { this._pg.w = de.clientWidth || window.innerWidth; this._pg.h = de.scrollHeight; }; upd(); if (window.ResizeObserver) { this._pgRO = new ResizeObserver(() => { this._pg.dirty = true; }); this._pgRO.observe(document.body); } this._pgUpd = upd; }
+    if (this._pg.dirty) { this._pg.dirty = false; this._pgUpd(); }
+    const vw = this._pg.w || window.innerWidth, vh = window.innerHeight, z = Math.max(0.5, vw / 1440);
+    const prog = Math.min(1, Math.max(0, window.scrollY / Math.max(1, this._pg.h - vh))), root = this.rootRef.current;
+    // speed (owner: freezes while scrolling): every measurement happens BEFORE the progress bar is written; measuring after
+    // a style write forced the browser to redo the whole page's layout on every scroll frame. The circuit check stops once seen.
+    const ce0 = this.state.circSeen ? null : document.getElementById('circuit'), circTop = ce0 ? ce0.getBoundingClientRect().top : 1e9;
+    const rtl = de.dir === 'rtl';
+    if (root) { const pb = root.querySelector('[data-prog="bar"]'), pd = root.querySelector('[data-prog="dot"]'), pe = root.querySelector('[data-prog="end"]'), w = (prog * 100).toFixed(2) + '%'; /* R6 Part A: transforms only (no layout per scroll) */ if (pb) { const cut = ((1 - prog) * 100).toFixed(2) + '%'; /* R9: revealed with a clip (no stretching) so the shine keeps travelling at full size */ pb.style.clipPath = rtl ? 'inset(-8px 0 -8px ' + cut + ')' : 'inset(-8px ' + cut + ' -8px 0)'; } if (pd) { pd.style.transform = 'translateX(' + ((rtl ? -1 : 1) * prog * vw).toFixed(1) + 'px)'; /* owner (R19): at the very top the LED sat half off the screen and rode down with the header on entry: it only shows once the visitor scrolls */ pd.style.opacity = prog > 0.004 ? '1' : '0'; } if (pe) { const f = prog > 0.995; pe.style.background = f ? '#F7C032' : 'transparent'; pe.style.boxShadow = f ? '0 0 14px 4px rgba(247,192,50,.8)' : 'none'; } }
     const tone = 'dark'; // R6 Part A: the header is graphite everywhere, so the per-scroll scan of every [data-tone] block (a forced layout each time) is gone
-    const ce = document.getElementById('circuit'); const circSeen = this.state.circSeen || (ce && ce.getBoundingClientRect().top < vh * 0.75);
+    const circSeen = this.state.circSeen || circTop < vh * 0.75;
     const S = this.state, nv = { z: Math.round(z * 1e4) / 1e4, vw, vh, tone, circSeen: !!circSeen };
     if (Object.keys(nv).some((k) => nv[k] !== S[k])) this.setState(nv);
   }
@@ -181,7 +204,7 @@ class Component extends DCLogic {
     const pj = (lon, lat, h) => { const l = lon * D - l0, f = lat * D, cf = Math.cos(f), sf = Math.sin(f), cl = Math.cos(l), r = R * (h || 1); return [C + r * cf * Math.sin(l), C - r * (cp0 * sf - sp0 * cf * cl), sp0 * sf + cp0 * cf * cl]; };
     x.clearRect(0, 0, N, N);
     const bg = x.createRadialGradient(C - R * 0.3, C - R * 0.35, R * 0.1, C, C, R); bg.addColorStop(0, '#3A3C41'); bg.addColorStop(0.7, '#25272B'); bg.addColorStop(1, '#1A1B1E'); x.beginPath(); x.arc(C, C, R, 0, 7); x.fillStyle = bg; x.fill();
-    const dots = (arr, col, sz) => { x.fillStyle = col; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; x.globalAlpha = Math.min(1, 0.15 + q[2] * 1.1); const z = sz * (0.55 + 0.45 * q[2]); x.fillRect(q[0] - z / 2, q[1] - z / 2, z, z); } x.globalAlpha = 1; };
+    /* owner R18 #39 (lag): dots are batched into 8 brightness groups, one fill each (was one call per dot, every frame) */ const dots = (arr, col, sz) => { x.fillStyle = col; const B = []; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; const k = Math.max(1, Math.min(8, Math.round(Math.min(1, 0.15 + q[2] * 1.1) * 8))); const z = sz * (0.55 + 0.45 * q[2]); (B[k] || (B[k] = new Path2D())).rect(q[0] - z / 2, q[1] - z / 2, z, z); } for (let k = 1; k < B.length; k++) if (B[k]) { x.globalAlpha = k / 8; x.fill(B[k]); } x.globalAlpha = 1; };
     dots(G.land, 'rgba(214,216,219,.62)', 2.3); dots(G.hi, '#F7C032', 2.5);
     const v3 = (lon, lat) => [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)], ll = (v) => [Math.atan2(v[1], v[0]) / D, Math.asin(Math.max(-1, Math.min(1, v[2]))) / D];
     const slerp = (a, b, f) => { const dt = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), om = Math.acos(dt); if (om < 1e-4) return a; const s1 = Math.sin((1 - f) * om) / Math.sin(om), s2 = Math.sin(f * om) / Math.sin(om); return [a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2]; };
@@ -257,7 +280,7 @@ class Component extends DCLogic {
     setTimeout(() => this.setState({ cartPop: false }), 320); clearTimeout(this.toastT2); this.toastT2 = setTimeout(() => this.setState({ toast: '' }), 2600);
   }
   spark(x, y) { const id = Date.now() + Math.random(); this.setState((s) => ({ sparks: [...(s.sparks || []), { id, x, y }] })); setTimeout(() => this.setState((s) => ({ sparks: (s.sparks || []).filter((k) => k.id !== id) })), 700); }
-  flash(t) { clearTimeout(this.toastT2); this.setState({ toast: t }); this.toastT2 = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  flash(t) { if (t) window.dispatchEvent(new CustomEvent('se:toast', { detail: { text: t } })); } // one notification system for the whole site (Toaster)
   extA(s, D, P, fmt, cl, pad, bars, KIND) {
     const GN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.gradeNames) || {}) /* R6 Part E: Excel qualities */;
     const byId = (id) => P.find((p) => p.id === id);
@@ -373,7 +396,7 @@ class Component extends DCLogic {
   // G8: where an answer can send the visitor (the API route's ACTIONS), with EN/AR button labels
   chatAct(name, ar) {
     const D = this.state.data || {}, wa = 'https://wa.me/' + ((D.contact && D.contact.wa) || SITE.contact.whatsapp);
-    const A = { visit: ['Opening hours & directions', 'الدوام والاتجاهات', () => this.go('visit')], repair: ['Repair estimator', 'مقدّر التصليح', () => this.go('repair')], wholesale: ['Wholesale', 'الجملة', () => this.go('wholesale')], network: ['Worldwide network', 'شبكتنا حول العالم', () => this.go('network')], models: ['Compare grades', 'قارن الدرجات', () => this.go('models')], fmp: ['Find My Part', 'ابحث عن قطعتي', () => this.openFmpAt()], story: ['Our story', 'قصتنا', () => this.go('story')], circuit: ['Sam Circuit', 'سام سيركت', () => this.go('circuit')], whatsapp: ['WhatsApp the desk', 'راسل المكتب على واتساب', () => window.open(wa, '_blank')] }[name];
+    const A = { visit: ['Opening hours & directions', 'الدوام والاتجاهات', () => this.go('visit')], repair: ['Repair estimator', 'مقدّر التصليح', () => this.go('repair')], wholesale: ['Wholesale', 'الجملة', () => this.go('wholesale')], network: ['Worldwide network', 'شبكتنا حول العالم', () => this.go('network')], models: ['Compare grades', 'قارن الدرجات', () => this.go('models')], fmp: ['Find My Part', 'ابحث عن قطعتي', () => this.openFmpAt()], story: ['Our story', 'قصتنا', () => this.go('story')], circuit: ['Sam Charge', 'سام تشارج', () => this.go('circuit')], whatsapp: ['WhatsApp the desk', 'راسل المكتب على واتساب', () => window.open(wa, '_blank')] }[name];
     return A ? { act: A[2], lbl: ar ? A[1] : A[0] } : {};
   }
   reply(text) {
@@ -434,7 +457,7 @@ class Component extends DCLogic {
     // sam circuit
     const TD = ['Your first order', 'Regular customer', 'Trade volume', 'Our closest partners'], cs = !!s.circSeen, hv = s.circHover == null ? 3 : s.circHover;
     const circCells = (D ? D.tiers : ['Connected', 'Charged', 'Supercharged', 'Fully Charged']).map((name, i) => ({ name, d: TD[i], pct: (i + 1) * 25 + '%', h: (i + 1) * 25 + '%', delay: (0.2 + i * 0.25).toFixed(2) + 's', d2: (1.4 + i * 0.25).toFixed(2) + 's', glow: i === 3 ? '0 0 28px 6px rgba(247,192,50,.85)' : 'none' }));
-    const circ = { cells: circCells, join: () => this.flash('Sam Circuit sign-up opens with My Bench.'), line: 'Tier ' + (hv + 1) + ' of 4 · ' + (D ? D.tiers[hv] : '') + ' · ' + TD[hv],
+    const circ = { cells: circCells, join: () => this.flash('Sam Charge sign-up opens with My Bench.'), line: 'Tier ' + (hv + 1) + ' of 4 · ' + (D ? D.tiers[hv] : '') + ' · ' + TD[hv],
       tiers: D ? D.tiers.map((name, i) => { const on = i <= hv; const PK = ['Saved parts and order history', 'Priority stock alerts', 'Trade price tiers', 'Account manager · first pick of shipments']; return { name, n: pad(i + 1), pct: (i + 1) * 25 + '%', d: TD[i], perk: PK[i] + ' · soon', anim: 'ciFill' + i, lvlW: Math.round(((i + 1) / 4) * 76), cells: [0, 1, 2, 3].map((c) => ({ o: c <= i ? 1 : 0.25 })), fill: cs && on ? '100%' : cs ? '0%' : '0%', delay: i * 0.25 + 's', ink: cs && on ? '#26282B' : '#FFFFFF', sub: cs && on ? '#26282B' : '#C9CBCE', kc: cs && on ? '#26282B' : '#F7C032', sh: i === hv ? 'inset 0 0 0 2px #26282B' : 'none', hover: () => this.setState({ circHover: i }) }; }) : [] };
     // samsoom section
     const MO = ['idle', 'think', 'happy', 'found', 'low', 'wave'], ML = ['Idle', 'Thinking', 'Answering', 'Found it', 'Not sure', 'Hello'];
@@ -467,7 +490,7 @@ class Component extends DCLogic {
       days: [1, 2, 3, 4, 5, 6, 0].map((d) => { const sh = (D ? D.hours[d] : []) || [], on = d === g.getDay(); return { day: DAYS[d], short: DAYS[d].slice(0, 3), h: sh.length ? sh.map(([a, b]) => hm(a) + '–' + hm(b)).join(' · ') : 'Closed', bg: on ? (H.open ? 'rgba(26,27,29,.1)' : 'rgba(247,192,50,.14)') : 'transparent', w: on ? 700 : 500, fc: on ? '#F7C032' : '#C9CBCE' }; }) };
     // system map
     // P4: the system map (menu + footer) opens the real pages
-    const SM = [['Shop parts', 'Every part, every grade', '/shop'], ['Brands & models', 'Every brand and every parts maker', '/brands'], ['Repair Lab', 'Fixed, tested, guaranteed', '/repair'], ['Wholesale & trade', 'Stock up. Cost down.', '/wholesale'], ['Worldwide network', 'From Deira to the world', '/worldwide'], ['Our story', 'Since 2003: branches, team, careers', '/story'], ['Sam Circuit', 'Our membership', '/membership'], ['Ask Samsoom', 'Your parts assistant', '/samsoom'], ['My Bench', 'Orders, saved parts, your card', '/account'], ['Contact & help', 'Call, chat, visit, help centre', '/contact'], ['Home', 'The full system, top to bottom', '/']];
+    const SM = [['Shop parts', 'Every part, every grade', '/shop'], ['Brands & models', 'Every brand and every parts maker', '/brands'], ['Repair Lab', 'Fixed, tested, guaranteed', '/repair'], ['Wholesale & trade', 'Stock up. Cost down.', '/wholesale'], ['Worldwide network', 'From Deira to the world', '/worldwide'], ['Our story', 'Since 2003: branches, team, careers', '/story'], ['Sam Charge', 'Our membership', '/membership'], ['Ask Samsoom', 'Your parts assistant', '/samsoom'], ['My Bench', 'Orders, saved parts, your card', '/account'], ['Contact & help', 'Call, chat, visit, help centre', '/contact'], ['Home', 'The full system, top to bottom', '/']];
     const smGo = (to) => (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); this.setState({ drawerMap: false }); if (to === '/' && location.pathname === '/') jumpTo(0); else location.href = to; };
     const sysMap = SM.map(([t, d, to], i) => ({ n: pad(i + 1), t, d, go: smGo(to) })), sysMapShort = sysMap.filter((_, i) => i < 8);
     // find my part
@@ -530,7 +553,8 @@ class Component extends DCLogic {
     return { team, lanes, circ, ss, socials, posts, soc, googleReview: 'https://maps.app.goo.gl/wiMCNcX3SqyPpM9S6' /* R9 (owner): our own listing */, laneGo0: (ev) => { ev.preventDefault(); this.openFmpAt(); }, laneGo1: (ev) => { ev.preventDefault(); this.go('wholesale'); }, laneGo2: (ev) => { ev.preventDefault(); this.go('network'); }, laneGo3: (ev) => { ev.preventDefault(); this.go('visit'); }, reviewSoon: () => this.flash('Reviews open with customer accounts (My Bench).'), rq, visit, sysMap, sysMapShort, fmp,
       drawer: { map: !!s.drawerMap, cart: !!s.drawerCart, close: () => this.setState({ drawerMap: false, drawerCart: false }) }, cartItems, cartEmpty: !cartItems.length, cartSub: 'AED ' + fmt(sub), cartCount: cart.reduce((a, c) => a + c.qty, 0), cartCountShown: cart.reduce((a, c) => a + c.qty, 0), cartPop: s.cartPop ? 1.35 : 1,
       cartWa: wa + '?text=' + encodeURIComponent('Order from the Sam Electronics website\n' + cart.map((c) => { const p = P.find((x) => x.id === c.id); return '· ' + c.qty + ' × ' + p.title + ' · ' + GN[p.grade] + ' [' + p.id + ']'; }).join('\n') + '\nPlease confirm stock, price and delivery.'),
-      chat, chatRef: this.chatRef, launch: (() => { const HH = this.hours(), mm = HH.clock; return { mood: 'wave', m0: 'Ask Samsoom', m1: HH.state === 'open' ? 'Open till ' + HH.at : HH.short.replace('Closed · opens', 'Opens'), m2: 'Need a screen?', m3: 'Trade prices? Ask me' }; })(), openChat: () => { location.href = '/samsoom'; }, // owner (R12): every Samsoom button opens the real Samsoom AI chat closeChat: () => this.setState({ chatOpen: false }), hasToast: !!s.toast, toast: s.toast || '', sparkEl,
+      chat, chatRef: this.chatRef, launch: (() => { const HH = this.hours(), mm = HH.clock; return { mood: 'wave', m0: 'Ask Samsoom', m1: HH.state === 'open' ? 'Open till ' + HH.at : HH.short.replace('Closed · opens', 'Opens'), m2: 'Need a screen?', m3: 'Trade prices? Ask me' }; })(), openChat: () => { this.setState({ chatOpen: true }); /* R16 (owner: "the launcher must pop a mini chat on the side again, not take me to the Samsoom page"); the panel's header has "Open full chat" */ }, // owner (R12): every Samsoom button opens the real Samsoom AI chat */
+      closeChat: () => this.setState({ chatOpen: false }), hasToast: !!s.toast, toast: s.toast || '', sparkEl,
       browseAll: () => this.flash('The Shop page (all parts) is next in the build.'), ctaMood: 'happy', cta: (() => { const HH = this.hours(), o = !!HH.open; return o ? { tone: 'light', sky: 'linear-gradient(180deg,#7FB7E6 0%,#B9DAF2 45%,#F3EDE2 78%)', ink: '#26282B', sun: 'radial-gradient(circle,#FFF6D8,#FFE7A0 60%,rgba(255,231,160,0))', sunGlow: '0 0 80px 30px rgba(255,240,200,.7)', cloud: '.85', street: 'linear-gradient(180deg,#B9B2A4,#9C9586)', inside: 'linear-gradient(180deg,#FFFDF8,#F1EADC)', signGlow: '.4', signBlur: 4, lampGlow: '.25', lampPost: 0, neon: '#2BB673', neonGlow: 'rgba(43,182,115,.6)', neonT: 'OPEN', doorT: 'COME IN · OPEN', pBg: '#26282B', pInk: '#FFFFFF' }
       : { tone: 'dark', sky: 'linear-gradient(180deg,#1E2A4A 0%,#4A3E62 38%,#B5677A 62%,#E7956A 80%)', ink: '#FFFFFF', sun: 'radial-gradient(circle,#FFF4D8,#F0E2C0 60%,rgba(240,226,192,0))', sunGlow: '0 0 50px 14px rgba(255,240,210,.35)', cloud: '.12', street: 'linear-gradient(180deg,#3D3E3F,#26282B)', inside: 'linear-gradient(180deg,#FFE3A8,#F2B866)', signGlow: '1', signBlur: 14, lampGlow: '.9', lampPost: 30, neon: '#FF6B5E', neonGlow: 'rgba(255,107,94,.6)', neonT: 'CLOSED', doorT: 'SEE YOU SOON', pBg: '#F7C032', pInk: '#26282B' }; })(), bootOn: !!s.bootOn, bootSkip: () => { clearTimeout(this.bootT); this.setState({ bootOn: false }); }, ctaBrowse: (ev) => { ev.preventDefault(); this.go('offer'); }, openFmp: () => this.openFmpAt(), openCart: () => this.setState({ drawerCart: true }), openMap: () => this.setState({ drawerMap: true }), arabic: () => window.seI18n && window.seI18n.set('ar'), bench: () => (location.href = '/account'), staff: () => (location.href = '/staff') };
   }
@@ -549,7 +573,7 @@ class Component extends DCLogic {
     // reel animation stays paused and is set to V on each frame. Nothing runs on its own timeline any more, so no ad can
     // ever jump, restart or drift (the old shared-startTime scheme glitched whenever the browser paused / restarted an
     // animation). The glass sweep runs on real time and is never held or interrupted by the mouse or a finger.
-    const D = 32000, STEP = 3200, SCR = 600, HOLD = 1250, N = 10;
+    const D = 35200, STEP = 3200, SCR = 600, HOLD = 1250, N = 11; /* R23 #6: 11 ads (Tools added) */
     let V = 0, lastV = -1, last = performance.now(), held = false, hov = false, tw = null, el = null, vis = true, raf = 0, list = [], sw = [], listAt = 0, fpos = null;
     const T0 = performance.now();
     const isSweep = (a) => /Sweep/.test(a.animationName || '');
@@ -603,7 +627,7 @@ class Component extends DCLogic {
   // Issue 1B: the ad poster: the same ad, bigger, with a short paragraph, key points and the stock line
   posterVals(ads, cs, fmt) {
     const i = this.state.posterI; if (i == null || !ads[i]) return { open: false };
-    const [kind, th, k, t, d, c] = ads[i], D = this.state.data, lib = this.state.lib, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 9 }, CAT = { scr: 'SCR', bat: 'BAT', bcv: 'BCV', cam: 'CAM', frm: 'FRM', flx: 'FLX', sml: 'SML' };
+    const [kind, th, k, t, d, c] = ads[i], D = this.state.data, lib = this.state.lib, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 9 }, CAT = { scr: 'SCR', bat: 'BAT', bcv: 'BCV', cam: 'CAM', frm: 'FRM', flx: 'FLX', sml: 'SML', tol: 'TLS' };
     const INFO = {
       scr: ['Every screen we sell is checked on the bench for touch, color and brightness before it leaves Deira. Pick the grade that fits the job and the budget.', ['Original, OLED, Incell and AAA', 'Quality and manufacturer on every label', 'Touch, color and brightness tested']],
       bat: ['Batteries for every major brand, checked for capacity and health before they ship, with the connector protected for the trip.', ['Genuine cells in every grade', 'Capacity checked before dispatch', 'Packed safely for shipping']],
@@ -614,16 +638,19 @@ class Component extends DCLogic {
       whs: ['Trade prices for repair shops and resellers once your trade account is approved. Send a bulk list and we quote it the same day.', ['Trade prices for approved accounts', 'Bulk lists quoted the same day', 'Packed and invoiced for export']],
       rep: ['Our bench in Deira replaces screens and batteries and fixes board faults. Every repair is tested before you collect it.', ['Screens, batteries, ports and boards', 'Tested before you collect', 'Price range in the estimator']],
       flx: ['Charging, power and button flex cables for every major model, checked for fit and contact before they ship.', ['Charging-port flex', 'Power and volume flex', 'Checked for fit and contact']],
-      sml: ['The small parts that finish the job: buttons, ports, speakers, SIM trays and board components.', ['Buttons and ports', 'Speakers and SIM trays', 'Board components']],
+      sml: ['The flex cables and small parts that finish the job: charging and button flex, ports, SIM trays and screws.', ['Charging and button flex', 'Ports and SIM trays', 'Screws and brackets']],
+      aud: ['Earpiece and loud speakers, microphones, Face ID and proximity sensors, matched to each model. Tell us the model and we find the part.', ['Speakers and microphones', 'Face ID and proximity sensors', 'Matched to your model']],
+      acc: ['Screen protectors today, with covers and more accessories on the way. Ask for what you need and we source it.', ['Screen protectors', 'Covers coming soon', 'Sourced on request']],
+      tol: ['The tools our own bench uses: precision drivers, pry tools, suction cups and openers, checked before they ship.', ['Precision drivers and bits', 'Pry tools and suction cups', 'Used on our own bench']],
     }[kind] || ['', []];
     const st = CAT[kind] ? cs(CAT[kind]) : null;
     const stock = st ? fmt(st.stock) + ' in stock' : kind === 'wld' ? 'Ships to the Middle East, Africa, Europe and Asia' : kind === 'whs' ? 'Trade account required' : 'Same-day slots depend on the part · team confirms';
-    const shop = { scr: 'Shop screens', bat: 'Shop batteries', bcv: 'Shop back covers', cam: 'Shop cameras', frm: 'Shop frames', flx: 'Shop flex cables', sml: 'Shop small parts', wld: 'Shipping info', whs: 'Wholesale prices', rep: 'Book a repair' }[kind];
+    const shop = { tol: 'Shop tools', aud: 'Ask for a part', acc: 'Ask for a part', scr: 'Shop screens', bat: 'Shop batteries', bcv: 'Shop housing', cam: 'Shop cameras', frm: 'Shop frames', flx: 'Shop flex cables', sml: 'Shop small parts', wld: 'Shipping info', whs: 'Wholesale prices', rep: 'Book a repair' }[kind];
     const close = () => this.setState({ posterI: null });
     const wa = 'https://wa.me/' + ((D && D.contact && D.contact.wa) || SITE.contact.whatsapp) + '?text=' + encodeURIComponent('Hi, I saw your ' + k.toLowerCase() + ' ad. ');
     const img = (window.SE_SHOTS && window.SE_SHOTS.byKind(kind, 960)) || (lib && lib.large && LK[kind] != null ? lib.large[LK[kind]] : ''); /* Urgent 1: the pose */
     return { open: true, i, kind, th, k, l1: t.split('\n')[0], l2: t.split('\n')[1], d: d.replace('\n', ' '), p: INFO[0], pts: INFO[1], stock, img, hasImg: !!img, isWld: kind === 'wld', isWhs: kind === 'whs', fix: kind === 'rep' && window.SE_SHOTS ? window.SE_SHOTS.url('rep-fixed', 960) : '', shop, close, wa,
-      go: () => { close(); if (CAT[kind]) this.openFmpAt(null, null, CAT[kind]); else this.go(kind === 'wld' ? 'network' : kind === 'whs' ? 'wholesale' : 'repair'); } };
+      go: () => { close(); if (kind === 'aud' || kind === 'acc') { window.dispatchEvent(new CustomEvent('se:request-part', { detail: { part: subPartName(kind === 'aud' ? 'p15' : 'p30') } })); return; } if (CAT[kind]) this.openFmpAt(null, null, CAT[kind]); else this.go(kind === 'wld' ? 'network' : kind === 'whs' ? 'wholesale' : 'repair'); } };
   }
   // Issue 1B: the hero bar is the search (Ctrl K focuses it)
   openSearch() { const el = document.querySelector('.se-hs-input'); if (!el) return; this.setState({ fmpOpen: false }); if (window.scrollY > 200) jumpTo(0); setTimeout(() => el.focus({ preventScroll: true }), 60); }
@@ -661,7 +688,50 @@ class Component extends DCLogic {
   shopAt(d = {}) { const u = new URLSearchParams(); [['cat', d.cat || d.c], ['brand', d.brand || d.b], ['model', d.model || d.m], ['grade', d.grade], ['q', d.q], ['p', d.p], ['scope', d.scope]].forEach(([k, v]) => v && u.set(k, String(v))); const q = u.toString(); location.href = '/shop' + (q ? '?' + q : ''); }
   openShop(sel) { const u = new URLSearchParams(); if (sel) { if (sel.b) u.set('brand', sel.b); if (sel.ms && sel.ms.length) u.set('model', sel.ms.join(',')); if (sel.ps && sel.ps.length) u.set('part', sel.ps.join(',')); if (sel.qu && sel.qu.length) u.set('quality', sel.qu.join(',')); if (sel.mf && sel.mf.length) u.set('maker', sel.mf.join(',')); if (sel.dev) u.set('device', sel.dev); } const q = u.toString(); location.href = '/shop' + (q ? '?' + q : ''); }
   // G17: any other target that isn't on this page opens the "Coming soon" card instead of doing nothing.
-  go(id) { if (id === 'models') return this.openFmpAt(); const el = document.getElementById(id); if (el) jumpTo(el.getBoundingClientRect().top + window.scrollY - 74); else window.dispatchEvent(new CustomEvent('se:soon', { detail: {} })); }
+  go(id) { if (id === 'models') return this.openFmpAt(); const el = document.getElementById(id); if (el) jumpTo(el.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 760 ? 112 : 74)); else window.dispatchEvent(new CustomEvent('se:soon', { detail: {} })); }
+  // R22 #22 (owner: "hovering stops the chosen brand (it pops out) while the belt keeps rolling; on leave it rejoins"):
+  // a copy of the brand lifts out and stays under the pointer while the real item rolls on as an empty slot; on leave
+  // the copy glides back to wherever its slot has rolled to and drops into it.
+  // R23 #11 (owner: "when the mouse comes on one, light it in the brand's colour like before; when it stops, stop smoothly in its
+  // place, not teleporting; when it goes back, fade smoothly into the belt, not fly away"): the brand is lifted out as a copy that
+  // carries on at the belt's own speed and eases to a stop right where it is (no jump), glowing in the brand's colour; the belt keeps
+  // rolling underneath. On leave the copy fades out in place while the real brand fades back in at its slot: nothing flies.
+  // R24 #6 (owner: "the brand belt: first the logo glows, then its outline glows, then it smoothly freezes in place while the rest
+  // keeps moving; now it is laggy and glitchy"): the lag came from re-rendering the whole Home page at the moment the brand was
+  // touched, and from guessing the belt's speed from one frame. Now: the speed is the belt's own (one third of the track per
+  // 43 s), measured once; the copy glides on at that speed and eases to zero (0.8 s); the logo glows first, the outline 240 ms
+  // later; the page itself is only updated (the brand info) once the copy has come to rest.
+  railPop(el, after) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { after && after(); return; }
+    if (this._pop || !el.isConnected) return;
+    const GLOW = { apple: '#C9CDD3', samsung: '#3D5BFF', xiaomi: '#FF6900', redmi: '#FF3B4E', poco: '#FFD500', huawei: '#FF2D4B', honor: '#2FA3FF', oppo: '#1FBF6E', realme: '#FFC915', oneplus: '#FF2B36', vivo: '#5B78FF', infinix: '#19D27A', tecno: '#3D8BFF', google: '#4285F4', nokia: '#3D7BFF' };
+    const track = el.parentElement, cs = track ? getComputedStyle(track) : null;
+    const dur = cs ? parseFloat(cs.animationDuration) || 43 : 43, dir = cs && /R$/.test(cs.animationName) ? 1 : -1;
+    const v = track && cs.animationPlayState !== 'paused' ? dir * (track.offsetWidth / 3) / dur : 0; // px per second
+    const r = el.getBoundingClientRect(), bc = GLOW[el.getAttribute('data-bid')] || '#F7C032';
+    const c = el.cloneNode(true); c.removeAttribute('data-brand-item'); c.classList.add('se-rail-pop', 'r24');
+    Object.assign(c.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', zIndex: '60', opacity: '1' });
+    c.style.setProperty('--bc', bc);
+    document.body.appendChild(c); el.style.transition = 'opacity .2s ease'; el.style.opacity = '0'; this._pop = { c, el };
+    const T = 0.8, d = (v * T) / 2; // an ease-out whose starting slope is 2 travels v*T/2: it leaves at the belt's speed
+    const glide = c.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + d.toFixed(1) + 'px,0,0)' }], { duration: T * 1000, easing: 'cubic-bezier(.33,.66,.66,1)', fill: 'forwards' });
+    // step 1: the logo takes the brand's colour and glows (the masked logo is painted by its background, a wordmark by its colour)
+    requestAnimationFrame(() => { c.classList.add('g1'); c.querySelectorAll('.se-rail-logo *').forEach((n) => { if (n.style && (n.style.webkitMask || n.style.mask || n.style.maskImage)) n.style.background = bc; else if (n.style) n.style.color = bc; }); });
+    const t2 = setTimeout(() => c.classList.add('g2'), 240);
+    const t3 = setTimeout(() => { if (this._pop && this._pop.c === c) after && after(); }, T * 1000 + 40);
+    c.addEventListener('click', () => el.click());
+    const watch = (ev) => { const q = c.getBoundingClientRect(); if (ev.clientX < q.left - 4 || ev.clientX > q.right + 4 || ev.clientY < q.top - 4 || ev.clientY > q.bottom + 4) back(); };
+    const back = () => {
+      const p = this._pop; if (!p || p.c !== c) return;
+      clearTimeout(t2); clearTimeout(t3);
+      document.removeEventListener('pointermove', watch); window.removeEventListener('scroll', back);
+      c.classList.add('back');
+      this.hideT = setTimeout(() => this.setState({ hover: null }), 120);
+      el.style.transition = 'opacity .42s ease .08s'; el.style.opacity = '';
+      setTimeout(() => { glide.cancel(); c.remove(); if (this._pop && this._pop.c === c) this._pop = null; setTimeout(() => { el.style.transition = ''; }, 500); }, 440);
+    };
+    document.addEventListener('pointermove', watch, { passive: true }); window.addEventListener('scroll', back, { passive: true });
+  }
   renderVals() {
     if (!this._extInit) { this._extInit = true; Object.keys(this.ext).forEach((k) => { if (this.state[k] === undefined) this.state[k] = this.ext[k]; }); }
     const s = this.state, D = s.data, P = D ? D.products : [], fmt = (n) => Math.round(n).toLocaleString('en-US'), cl = (x) => Math.min(1, Math.max(0, x)), pad = (n) => String(n).padStart(2, '0');
@@ -670,11 +740,11 @@ class Component extends DCLogic {
     const cs = (cat) => this._cs[cat] || (this._cs[cat] = csRaw(cat)); const csRaw = (cat) => { const ps = P.filter((p) => p.category === cat); return { stock: ps.reduce((a, p) => a + p.stock_qty, 0), brands: new Set(ps.map((p) => mb[p.model_id]).filter(Boolean)).size, min: ps.length ? Math.min(...ps.map((p) => p.retail_price)) : 0, grades: new Set(ps.map((p) => p.grade)).size }; };
     const bars = (q, on, off) => { const n = q >= 10 ? 4 : q >= 4 ? 3 : q >= 1 ? 1 : 0; return [0, 1, 2, 3].map((i) => ({ h: 4 + i * 3, c: i < n ? (n === 1 ? '#E5484D' : on) : off })); };
     const tone = s.tone, dark = true; // 14 Oct §02: the header stays graphite everywhere (it used to turn light over light sections)
-    const nav = dark ? { bg: 'linear-gradient(180deg,rgba(61,62,63,.9),rgba(48,50,53,.86))' /* R6 Part A: more opaque, so a lighter blur looks the same */, bd: 'rgba(255,255,255,.10)', ink: '#FFFFFF', sub: '#C9CBCE', pillBg: 'transparent', pillBd: 'rgba(255,255,255,.16)', track: 'rgba(255,255,255,.08)', langOn: '#FFFFFF', langOnInk: '#26282B' }
+    const nav = dark ? { bg: 'linear-gradient(180deg,rgba(61,62,63,.98),rgba(48,50,53,.97))' /* R6 Part A: more opaque, so a lighter blur looks the same */, bd: 'rgba(255,255,255,.10)', ink: '#FFFFFF', sub: '#C9CBCE', pillBg: 'transparent', pillBd: 'rgba(255,255,255,.16)', track: 'rgba(255,255,255,.08)', langOn: '#FFFFFF', langOnInk: '#26282B' }
       : { bg: 'linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.74))', bd: 'rgba(26,27,29,.08)', ink: '#26282B', sub: '#3D3E3F', pillBg: 'transparent', pillBd: 'rgba(26,27,29,.12)', track: 'rgba(26,27,29,.08)', langOn: '#26282B', langOnInk: '#FFFFFF' };
-    nav.showLinks = s.vw >= 1240;
+    nav.showLinks = s.vw >= 761;
     const stPop = this.statusPop();
-    const st = { pop: stPop, go: (ev) => { ev && ev.preventDefault && ev.preventDefault(); const e = document.getElementById('visit'); if (e) jumpTo(e.getBoundingClientRect().top + window.scrollY - 72); }, short: H.short, dot: H.dot, state: H.state, ping: 'sePing 2.2s ease-out infinite', breathe: 'seLive ' + (H.soon ? '3.2s' : '2.2s') + ' cubic-bezier(.45,0,.55,1) infinite' };
+    const st = { pop: stPop, go: (ev) => { ev && ev.preventDefault && ev.preventDefault(); const e = document.getElementById('visit'); if (e) jumpTo(e.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 760 ? 110 : 72)); }, short: H.short, dot: H.dot, state: H.state, state: H.state, ping: 'sePing 2.2s ease-out infinite', breathe: 'seLive ' + (H.soon ? '3.2s' : '2.2s') + ' cubic-bezier(.45,0,.55,1) infinite' };
     const noop = (msg) => (e) => { if (e && e.preventDefault) e.preventDefault(); };
     // brand stats
     const stats = this._stats || (this._stats = D ? D.brands.map((b) => { const ids = new Set(D.models.filter((m) => m.brand_id === b.id).map((m) => m.id)), ps = P.filter((p) => ids.has(p.model_id)), cats = {}; ps.forEach((p) => (cats[p.category] = (cats[p.category] || 0) + p.stock_qty)); return { id: b.id, name: b.name, models: ids.size, skus: ps.length, stock: ps.reduce((a, p) => a + p.stock_qty, 0), top: Object.entries(cats).sort((a, c) => c[1] - a[1]).slice(0, 3).map(([c, n]) => ({ name: D.categories.find((x) => x.id === c).name, n: fmt(n) })) }; }) : null) || [];
@@ -682,7 +752,7 @@ class Component extends DCLogic {
     /* 14 Oct §06: three copies, so no gap at any width */ const BC = { apple: '#F5F5F7', samsung: '#5B7BFF', google: '#4F8CF7', xiaomi: '#FF6900', redmi: '#FF3B30', poco: '#FFD100', huawei: '#FF3B4E', honor: '#7FD0FF', oppo: '#2BCB8B', realme: '#FFC915', oneplus: '#FF3341', vivo: '#5B78FF', infinix: '#5BD96A', tecno: '#3D8BFF', nokia: '#3D8BFF' }; // R6 §04: each brand in its own color on hover
     const GRP = Object.fromEntries(((D && D.brandGroups) || []).map((g) => [g.id, g.name])), BG = Object.fromEntries(((D && D.brands) || []).map((b) => [b.id, b.group]));
     const rail = [...stats, ...stats, ...stats].map((b, i, all) => { const hv = s.hover && s.hover.id === b.id, l = Math.max(1, Math.round((b.stock / maxS) * 4)), nx = all[(i + 1) % all.length]; return { id: b.id, grpEnd: BG[b.id] !== BG[nx.id] || BG[b.id] === 'standalone', color: hv ? BC[b.id] || '#F7C032' : 'rgba(255,255,255,.85)', glow: 'none', lift: hv ? -2 : 0, /* Urgent 2: quiet white at 85%, its own color only on hover */ raw: b.stock, bars: [0, 1, 2, 3].map((i) => ({ h: 5 + i * 4, c: i < l ? '#F7C032' : 'rgba(255,255,255,.2)' })),
-      enter: (e) => { clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const hr = h.getBoundingClientRect(), r = e.currentTarget.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; this.setState({ hover: { id: b.id, x: (r.left - hr.left + r.width / 2) / sc } }); }, leave: () => { this.hideT = setTimeout(() => this.setState({ hover: null }), 220); } }; });
+      enter: (e) => { if (this._pop) return; clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const el = e.currentTarget, hr = h.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; const hv = { id: b.id, x: (r.left - hr.left + r.width / 2) / sc }; this.railPop(el, () => this.setState({ hover: hv })); }, leave: () => { if (this._pop) return; this.hideT = setTimeout(() => this.setState({ hover: null }), 220); } }; });
     const hb = s.hover && stats.find((b) => b.id === s.hover.id);
     // iPad inventory
     if (!this._ip && D) { let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const pool = P.filter((p) => p.stock_qty > 0 && p.model_id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } this._ip = pool.slice(0, 26); }
@@ -697,21 +767,22 @@ class Component extends DCLogic {
       const B1 = { banner: true, line: true, tone: 'dark', k: 'SERVICE PACK SCREENS', h: 'Straight from the maker’s box.', l: mn(scr) != null ? 'from AED ' + fmt(mn(scr)) : 'In stock', img: window.SE_SHOTS ? window.SE_SHOTS.url('line-all', 960) /* owner (27 Oct): every maker's box lined up behind the screen */ : '' };
       const B2 = { banner: true, tone: 'yel', k: 'THIS WEEK', h: '−15% on batteries.', l: mn(bat) != null ? 'from AED ' + fmt(Math.round(mn(bat) * 0.85)) : 'In stock', img: window.SE_SHOTS ? window.SE_SHOTS.url('part-bat', 480) : '' };
       const c = ipCards.slice(0, 12); this._ipSeq = [...c.slice(0, 4), B1, ...c.slice(4, 8), B2, ...c.slice(8, 12)]; this._ipSeq = [...this._ipSeq, ...this._ipSeq.slice(0, 7)]; }
-    const ipChips = ['All', 'Screens', 'Batteries', 'Covers', 'Cameras'].map((c, i) => { const on = i === 0; return { c, bg: on ? '#26282B' : '#FFFFFF', ink: on ? '#FFFFFF' : '#3D3E3F' }; });
+    const ipChips = ['All', 'Display', 'Power & charging', 'Housing', 'Cameras'].map((c, i) => { const on = i === 0; return { c, bg: on ? '#26282B' : '#FFFFFF', ink: on ? '#FFFFFF' : '#3D3E3F' }; });
     // phone reel
     const TH = { dark: { bg: 'radial-gradient(110% 70% at 50% 36%,#4B4B49 0%,#303132 52%,#1E1F21 100%)', ink: '#FFFFFF', sub: '#D5D7DA', kick: '#F7C032', kickO: 1, cta: '#F7C032', ctaInk: '#26282B', track: 'rgba(255,255,255,.1)', line: 'rgba(255,255,255,.3)', shc: 'rgba(0,0,0,.55)', shd: 'drop-shadow(0 12px 14px rgba(0,0,0,.45))' },
       yel: { bg: 'radial-gradient(110% 70% at 50% 36%,#FFE291 0%,#F7C032 56%,#F7C032 100%)', ink: '#26282B', sub: '#26282B', kick: '#26282B', kickO: 0.7, cta: '#26282B', ctaInk: '#FFFFFF', track: 'rgba(38,40,43,.1)', line: 'rgba(38,40,43,.3)', shc: 'rgba(110,72,0,.42)', shd: 'drop-shadow(0 12px 14px rgba(110,72,0,.3))' },
       light: { bg: 'radial-gradient(110% 70% at 50% 36%,#FFFFFF 0%,#F6F4F0 50%,#E5E1D9 100%)', ink: '#26282B', sub: '#3D3E3F', kick: '#26282B', kickO: 0.7, cta: '#26282B', ctaInk: '#FFFFFF', track: 'rgba(38,40,43,.1)', line: 'rgba(38,40,43,.3)', shc: 'rgba(90,74,46,.34)', shd: 'drop-shadow(0 12px 14px rgba(90,74,46,.28))' } };
-    const ads = [['scr', 'dark', 'LCD & OLED SCREENS', 'Bright like\nday one.', 'Original, OLED,\nIncell and AAA.', 'From AED ' + cs('SCR').min], ['bat', 'yel', 'BATTERIES', 'Full power,\nfully tested.', 'Genuine cells, checked\nbefore they ship.', 'From AED ' + cs('BAT').min],
-      ['bcv', 'light', 'BACK COVERS', 'Back to\nlike new.', 'Every color,\nexact fit.', 'Shop back covers'], ['cam', 'dark', 'CAMERAS', 'Sharp shots,\nfocus tested.', 'Front and rear modules,\nchecked on the bench.', 'Shop cameras'],
-      ['frm', 'dark', 'FRAMES & HOUSINGS', 'Factory-fit\nframes.', 'Mid-frames and housings\nfor every major model.', 'Shop frames'], ['wld', 'dark', 'WORLDWIDE DELIVERY', 'From Deira\nto the world.', 'Tracked and securely\npacked, worldwide.', 'Shipping info'],
+    const ads = [['scr', 'dark', 'DISPLAY', 'Bright like\nday one.', 'Screens and glass,\nin every grade.', 'From AED ' + cs('SCR').min], ['bat', 'yel', 'POWER & CHARGING', 'Full power,\nfully tested.', 'Batteries and charging\nparts, checked.', 'From AED ' + cs('BAT').min],
+      ['bcv', 'light', 'HOUSING', 'Back to\nlike new.', 'Back covers and frames,\nexact fit.', 'Shop housing'], ['cam', 'dark', 'CAMERAS', 'Sharp shots,\nfocus tested.', 'Front and rear modules,\nchecked on the bench.', 'Shop cameras'],
+      ['aud', 'dark', 'AUDIO & SENSORS', 'Loud, clear\nand sensing.', 'Speakers, mics and\nsensors per model.', 'Ask for a part'], ['wld', 'dark', 'WORLDWIDE DELIVERY', 'From Deira\nto the world.', 'Tracked and securely\npacked, worldwide.', 'Shipping info'],
       ['whs', 'yel', 'WHOLESALE', 'Stock up.\nCost down.', 'Trade prices for\napproved accounts.', 'Wholesale prices'], ['rep', 'dark', 'REPAIRS', 'Cracked today.\nFixed today.', 'Screens replaced and\ntested in Deira.', 'Book a repair'],
-      ['flx', 'yel', 'FLEX CABLES', 'Charging again\nin minutes.', 'Charging, power and\nbutton flex cables.', 'Shop flex cables'], ['sml', 'light', 'SMALL PARTS', 'Small parts.\nJob finished.', 'Buttons, ports, speakers\nand board components.', 'Shop small parts']];
+      ['sml', 'yel', 'FLEX & SMALL PARTS', 'Small parts.\nJob finished.', 'Flex cables, buttons,\nports and screws.', 'Shop small parts'], ['acc', 'light', 'ACCESSORIES', 'Protected from\nday one.', 'Screen protectors,\nmore coming soon.', 'Ask for a part'],
+      ['tol', 'dark', 'REPAIR TOOLS', 'The right tool.\nEvery time.', 'Drivers, pry tools and\nsuction cups.', 'Shop tools']]; // R23 #6: Tools joins the reel
     // Issue 1B: fixed color order, no two neighbouring ads alike (the last is white so the loop back to yellow never repeats)
-    const ORDER = ['yel', 'light', 'dark', 'yel', 'light', 'dark', 'yel', 'light', 'dark', 'light']; ads.forEach((a, i) => (a[1] = ORDER[i]));
+    const ORDER = ['yel', 'light', 'dark', 'yel', 'light', 'dark', 'yel', 'light', 'dark', 'yel', 'light']; ads.forEach((a, i) => (a[1] = ORDER[i]));
     // Urgent 1: the reel shows THE pose for every part (carton behind, product in front), not the bare library renders
-    const POSE = window.SE_SHOTS ? (this._pose && this._pose.lang === s.lang ? this._pose : (this._pose = { lang: s.lang, large: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => window.SE_SHOTS.byIndex(i, 960)).concat(window.SE_SHOTS.url('rep-crack', 960)), fix: window.SE_SHOTS.url('rep-fixed', 960) })) /* [8] the broken phone; fix = the repaired phone (owner, 27 Oct); per language */ : null;
-    const REEL_D = 32, LIB = POSE ? POSE.large : s.lib && s.lib.large && s.lib.large.length >= 8 ? s.lib.large : null, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 8 };
+    const POSE = window.SE_SHOTS ? (this._pose && this._pose.lang === s.lang ? this._pose : (this._pose = { lang: s.lang, large: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => window.SE_SHOTS.byIndex(i, 960)).concat(window.SE_SHOTS.url('rep-crack', 960), window.SE_SHOTS.url('part-aud', 960), window.SE_SHOTS.url('part-glass', 960), window.SE_SHOTS.url('part-tools', 960)), fix: window.SE_SHOTS.url('rep-fixed', 960) })) /* [8] the broken phone; fix = the repaired phone (owner, 27 Oct); per language */ : null;
+    const REEL_D = 35.2, LIB = POSE ? POSE.large : s.lib && s.lib.large && s.lib.large.length >= 8 ? s.lib.large : null, LK = { scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7, rep: 8, aud: 9, acc: 10, tol: 11 };
     { const src = POSE || s.lib; if (src && src !== this._bbLib) { this._bbLib = src; this.computeBB(src); } }
     const r1 = (v) => Math.round(v * 10) / 10, BB = s.bb || {}, bbFit = (bb, W, H, cx, cy) => { const [x0, y0, bw, bh, ar] = bb || [0.1, 0.1, 0.8, 0.8, 1], Wi = Math.min(W / bw, H / (bh * ar)), Hi = Wi * ar; return { l: r1(cx - (x0 + bw / 2) * Wi), t: r1(cy - (y0 + bh / 2) * Hi), w: r1(Wi), h: r1(Hi), pw: bw * Wi, ph: bh * Hi }; };
     const EO = 'cubic-bezier(.16,1,.3,1)', IO = 'cubic-bezier(.45,0,.55,1)', lk = (n, fr) => this.tlK('hrK' + n, REEL_D, 0, fr), dl = (i) => ' ' + (-((REEL_D - i * 3.2) % REEL_D)).toFixed(2) + 's';
@@ -751,7 +822,11 @@ class Component extends DCLogic {
       const aBeam = 'none';
       const pw = lib ? f.pw : kind === 'scr' ? 64.2 : kind === 'wld' ? 96 : kind === 'whs' ? 90 : lib ? f.pw : 88, ph = lib ? f.ph : kind === 'scr' ? 137.3 : kind === 'wld' ? 96 : kind === 'whs' ? 99.5 : lib ? f.ph : 120, Lp = Math.max(pw, ph), gD = r1(Lp * 1.3), cy = 228.8;
       const [l1, l2] = t.split('\n'), G = GL[th];
-      return { ...TH[th], kind, k, l1, l2, d, c, straight: 'none' /* owner: one pose for every ad: no per-product straightening angle (it tilted each part differently) */, so: f ? r1(96 - f.l) + 'px ' + r1(228.8 - f.t) + 'px' : '50% 50%', isLib: lib, isCss: !LIB && !['scr', 'rep', 'whs', 'wld'].includes(kind), isScr: kind === 'scr' && !lib, isRep: false, fix: isRep2 ? POSE.fix : '', aFix, aBeam, isWhs: kind === 'whs', isWld: kind === 'wld', f: f || { l: 0, t: 0, w: 0, h: 0 }, img: lib ? LIB[LK[kind]] : '', rq, boxes: kind === 'whs' ? boxes : [], gRef: this._gRef,
+      // R22 #21 (owner: "update to the new grades, families and components; match the Shop"): each ad names what is inside
+      // it, as the Shop does: the screen ad carries the Shop's own grade tags (same colours), the others their sub-parts
+      const CH = { scr: [['Original', '#26282B', '#F7C032', '#F7C032'], ['OLED Soft', '#0A5F35', '#fff', '#21B36B'], ['Incell', '#1F56C8', '#fff', '#4C86F0']], bat: ['Battery', 'Charging Connector'], bcv: ['Back Cover', 'Back cover with chassis'], cam: ['Rear camera', 'Front camera', 'Camera lens'], aud: ['Earpiece Speaker', 'Buzzer & Speaker'], wld: ['Tracked', 'Worldwide'], whs: ['Trade prices'], rep: ['Same day', 'Warranty'], sml: ['SIM tray', 'Volume flex', 'Fingerprint reader'], acc: ['Tempered glass', 'screen protector'] }[kind] || [];
+      const chips = CH.map((x) => Array.isArray(x) ? { n: x[0], bg: x[1], ink: x[2], dot: x[3] } : { n: x, bg: th === 'dark' ? 'rgba(255,255,255,.1)' : 'rgba(38,40,43,.08)', ink: th === 'dark' ? '#F1F2F3' : '#26282B', dot: th === 'dark' ? '#F7C032' : '#26282B' });
+      return { ...TH[th], kind, k, l1, l2, d, c, chips, straight: 'none' /* owner: one pose for every ad: no per-product straightening angle (it tilted each part differently) */, so: f ? r1(96 - f.l) + 'px ' + r1(228.8 - f.t) + 'px' : '50% 50%', isLib: lib, isCss: !LIB && !['scr', 'rep', 'whs', 'wld', 'aud', 'acc'].includes(kind), isScr: kind === 'scr' && !lib, isRep: false, fix: isRep2 ? POSE.fix : '', aFix, aBeam, isWhs: kind === 'whs', isWld: kind === 'wld', f: f || { l: 0, t: 0, w: 0, h: 0 }, img: lib ? LIB[LK[kind]] : '', rq, boxes: kind === 'whs' ? boxes : [], gRef: this._gRef,
         gD, gL: r1(96 - gD / 2), gT: r1(cy - gD / 2), glow: 'radial-gradient(closest-side,' + G[0] + ' 0%,' + G[1] + ' 50%,rgba(255,255,255,0) 100%)', sW: r1(pw * 0.8), sL: r1(96 - pw * 0.4), sT: r1(228.8 + ph / 2 - 4),
         aCard: K.card + dl(i), aEb: K.eb + dl(i), aL1: K.l1 + dl(i), aL2: K.l2 + dl(i), aProd: K.prod + dl(i), aFade: K.fade + dl(i), aBot: K.bot + dl(i), aHold: K.hold + dl(i), aSheen: 'none', aSheenR: 'none', dy: PROD_DY }; }); // 14 Oct §05 C: no light on the products (only the glass shines)
     const PG = { dark: ['rgba(255,255,255,.16)', 'rgba(255,255,255,.8)'], yel: ['rgba(38,40,43,.16)', 'rgba(38,40,43,.72)'], light: ['rgba(38,40,43,.14)', 'rgba(38,40,43,.62)'] };
@@ -781,13 +856,13 @@ class Component extends DCLogic {
       navLinks: [['Shop', '/shop'], ['Repair', '/repair'], ['Wholesale', '/wholesale'], ['Contact', '/contact']].map(([label, href]) => ({ label, href, go: () => {} })), // P4: the pages
       cartPop: 1, cartCount: 0, 
       z: s.z.toFixed(4), heroH: Math.round(1030 * s.z), glowX: 560, glowY: 420, clock: H.clock, ipQuery: 'Search 1,000+ parts', ipCart: s.ipCart, ipCartN: (s.ipCart || 2) + (s.ipBuys || 0), ipToastO: s.ipToast ? 1 : 0, ipToastY: s.ipToast ? 0 : 48, ipChips, ipCards: this._ipSeq || ipCards, ipAnim: this.kf('seIpScroll2', Array.from({ length: 9 }, (_, i) => -i * 195), 2.8, 'Y') + ' 22.4s',
-      showRest: !window.SE_ONLY, reel: reelAll, pgTrack, pgSegs, sbInk, sweepPh, sweepIp, ipFrom: (() => { const ps = P.filter((p) => p.category === 'SCR' && p.shot === 'samsung-sp'); return ps.length ? 'from AED ' + Math.min(...ps.map((p) => p.retail_price)) : ''; })(), reelCtl: this.reelCtl(), poster: this.posterVals(ads, cs, fmt), openFmpAt: (b, m, c, q) => this.openFmpAt(b, m, c, q), ipCartP: Math.max(0, (s.ipCart || 2) + (s.ipBuys || 0) - 1), ipOdo: s.ipBuys ? 'ipOdo .35s cubic-bezier(.2,.8,.2,1) both' : 'none', ipToastName: s.ipToastName || 'Part',
+      showRest: !window.SE_ONLY && !!s.restOn, reel: reelAll, pgTrack, pgSegs, sbInk, sweepPh, sweepIp, ipFrom: (() => { const ps = P.filter((p) => p.category === 'SCR' && p.shot === 'samsung-sp'); return ps.length ? 'from AED ' + Math.min(...ps.map((p) => p.retail_price)) : ''; })(), reelCtl: this.reelCtl(), poster: this.posterVals(ads, cs, fmt), openFmpAt: (b, m, c, q) => this.openFmpAt(b, m, c, q), ipCartP: Math.max(0, (s.ipCart || 2) + (s.ipBuys || 0) - 1), ipOdo: s.ipBuys ? 'ipOdo .35s cubic-bezier(.2,.8,.2,1) both' : 'none', ipToastName: s.ipToastName || 'Part',
       typedWords, trust: ['Tested before it ships', 'Warranty on every grade', 'Trusted since 2003'],
       // R12 (owner: repeated buttons, the shop must be the obvious next step; chat and WhatsApp must be easy to find):
       // one big way into the shop, then the two ways to talk to us. Trade prices and repairs live in the nav.
       heroBtns: [{ label: 'Open the shop', href: '/shop', target: '_self', go: () => {}, bg: '#F7C032', bd: '#F7C032', ink: '#26282B', iconBg: 'rgba(26,27,29,.12)', iShop: true, shop: true }, { label: 'WhatsApp us', href: 'https://wa.me/' + SITE.contact.whatsapp + '?text=' + encodeURIComponent('Hi Sam Electronics, I have a question.'), target: '_blank', go: () => {}, bg: 'rgba(255,255,255,.04)', bd: 'rgba(255,255,255,.32)', ink: '#FFFFFF', iconBg: '#25D366', iWa: true }, { label: 'WeChat us', href: '#wechat', target: '_self', go: (ev) => { ev.preventDefault(); window.dispatchEvent(new CustomEvent('se:wechat')); }, bg: 'rgba(255,255,255,.04)', bd: 'rgba(255,255,255,.32)', ink: '#FFFFFF', iconBg: '#25D366', iWc: true }],
 
-      rail, railPlay: s.hover ? 'paused' : 'running', totalRaw: total, brandCount: stats.length, modelCount: D ? D.models.length : 0, hasHover: !!hb,
+      rail, railPlay: 'running', /* R22 #22: the belt never stops; the hovered brand pops out of it (railPop) */ totalRaw: total, brandCount: stats.length, modelCount: D ? D.models.length : 0, hasHover: !!hb,
       panel: hb ? { id: hb.id, x: Math.min(1080, Math.max(20, s.hover.x - 170)), name: hb.name, group: BG[hb.id] && BG[hb.id] !== 'standalone' ? GRP[BG[hb.id]] : '', models: hb.models, skus: hb.skus, stock: fmt(hb.stock), top: hb.top, go: () => this.openFmpAt(hb.id) } : { id: 'apple', x: 0, name: '', group: '', models: 0, skus: 0, stock: '0', top: [], go: () => {} },
       panelEnter: () => clearTimeout(this.hideT), panelLeave: () => { this.hideT = setTimeout(() => this.setState({ hover: null }), 220); },
       offer, services,

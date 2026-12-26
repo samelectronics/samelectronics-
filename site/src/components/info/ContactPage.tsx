@@ -29,7 +29,7 @@ export function LiveChat({ initial = '' }: { initial?: string } = {}) {
   const send = async (e: React.FormEvent) => { e.preventDefault(); if (!text.trim() || !name.trim()) return; const r = await backend.send({ thread: tid || undefined, name, email: me?.email, topic: 'Website chat', text }); if (r.ok) { setTid(r.data.thread); setText(''); backend.messages(r.data.thread).then(setMsgs); } };
   return (
     <div className="lc">
-      <div className="lc-top"><span className="lc-av"><LiveSam size={34} mood="idle" /></span><span><b>{T('Chat with the team')}</b><small><i />{T('We reply here during opening hours, and by e-mail after.')}</small></span></div>
+      <div className="lc-top"><span className="lc-av"><LiveSam fit size={42} mood="idle" /></span><span><b>{T('Chat with the team')}</b><small><i />{T('We reply here during opening hours, and by e-mail after.')}</small></span></div>
       <div className="lc-msgs" ref={box}>
         <div className="lc-m staff"><p>{T('Hi! Ask us anything: stock, prices, orders, repairs. A real person from the shop answers.')}</p><small>Sam Electronics</small></div>
         {msgs.map((m) => <div key={m.id} className={'lc-m ' + m.from}><p>{m.text}</p><small>{m.from === 'staff' ? m.name : T('You')} · {new Date(m.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small></div>)}

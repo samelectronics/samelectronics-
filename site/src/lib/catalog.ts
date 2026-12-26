@@ -4,7 +4,7 @@
 // typo-tolerant search with suggestions, every filter of the "customize" panel, facet counts and sorting.
 // When Supabase is connected (src/lib/backend), products come from the `products` table instead, in the same shape.
 //
-// Prices: everything in the data is a SAMPLE until the owner sends real prices, so every price label carries "· sample".
+// Prices: the data stays the owner's working catalogue until real prices arrive; the public site never labels it "sample" (R16).
 
 export type Raw = {
   id: string; model_id: string; category: string; part: string; part_name: string; grade: string; quality: string; manufacturer: string;
@@ -21,17 +21,17 @@ export const buyable = (_p?: unknown, _trade = false) => true; // R9: everything
 export const fixedPrice = (p: { price_mode?: PriceMode; price?: number; retail_price?: number; stock_qty?: number }, trade = false) => (!p.price_mode || p.price_mode === 'exact' || (p.price_mode === 'trade' && trade)) && (p.price ?? p.retail_price ?? 0) > 0 && (p.stock_qty ?? 1) > 0;
 export type Product = Raw & {
   brand: string; brandName: string; modelName: string; series: string; device: string; catName: string; gradeName: string;
-  makerName: string; qualityName: string; img: string; imgBig: string; deal: number; dealEnds: number; price: number;
+  makerName: string; rawMaker?: string; qualityName: string; img: string; imgBig: string; deal: number; dealEnds: number; price: number;
   rating: number; reviews: number; warranty: string; hay: string; isNew: boolean; best: boolean;
 };
 type D = {
-  brands: { id: string; name: string; group: string }[]; models: { id: string; brand_id: string; series: string; name: string; device: string; model_numbers?: string[] }[];
+  brands: { id: string; name: string; group: string }[]; models: { id: string; brand_id: string; series: string; name: string; device: string; model_numbers?: string[]; soon?: boolean }[];
   categories: { id: string; name: string; one: string; part?: string; soon?: boolean }[]; gradeNames: Record<string, string>; makerNames: Record<string, string>;
   qualities: { id: string; name: string }[]; manufacturers: { id: string; name: string }[]; colours: { id: string; name: string }[];
   products: Raw[]; deals: { product_id: string; discount: number; starts: number; ends: number }[];
   contact: { wa: string; email: string; phone: string };
 };
-type Shots = { forCat: (c: string, b: string, m: string) => string; url: (id: string, w: number) => string };
+type Shots = { forCat: (c: string, b: string, m: string) => string; forPart?: (p: string, c: string, b: string, m: string) => string; url: (id: string, w: number) => string };
 const W = () => window as unknown as { SE_DATA?: D; SE_SHOTS?: Shots };
 export const shots = (): Shots | undefined => (typeof window !== 'undefined' ? W().SE_SHOTS : undefined);
 
@@ -39,14 +39,16 @@ export const data = (): D | null => (typeof window !== 'undefined' && W().SE_DAT
 export const VAT = 0.05; // UAE VAT (owner: 5%)
 export const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 // R9: prices can be shown in USD or EUR (the visitor's choice in Settings); orders and invoices stay in AED
-import { prefs, RATES } from './prefs';
+import { prefs, RATES, type Currency } from './prefs';
+// owner (CC 47): choosing a currency on one product changes only that product; the "show all prices in…" tick makes it the site-wide choice
+export const curOv: { c: Currency | null } = { c: null };
 import { swapPart } from '@/i18n/parts';
-export const aed = (n: number, sample = true) => { const c = typeof window === 'undefined' ? 'AED' : prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + (sample ? ' · sample' : ''); };
+// R16 (owner rule): the public site never labels a price "sample". The second argument is kept so existing calls stay valid.
+export const aed = (n: number, _sample = true) => { const c: Currency = typeof window === 'undefined' ? 'AED' : curOv.c || prefs().currency; return (c === 'AED' ? 'AED ' + fmt(n) : '≈ ' + c + ' ' + (n * RATES[c]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }; // eslint-disable-line @typescript-eslint/no-unused-vars
 
 /** R9 · a product's price as text: never “AED 0” — no price means we confirm it */
 export const priceText = (n: number, sample = false) => (n > 0 ? aed(n, sample) : (typeof window !== 'undefined' && (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n?.t('Ask for price')) || 'Ask for price');
 // a stable pseudo-random number per id (placeholder ratings until account holders rate)
-const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) / 4294967295; };
 const WARRANTY: Record<string, string> = { OR: '6 months', OL: '3 months', IN: '1 month', AQ: '1 month' };
 export const warrantyOf = (grade: string) => WARRANTY[grade] || '1 month';
 
@@ -65,6 +67,30 @@ export function rawProducts(): Raw[] {
   const { over, added } = overrides();
   return [...d.products, ...added].map((p) => (over[p.id] ? { ...p, ...over[p.id] } : p));
 }
+const SCREEN_MAKERS = new Set(['service-pack', 'gx', 'yk', 'zy', 'repaied']);
+const OTHER_MAKERS = new Set(['anther', 'other', '']);
+/** Owner (CC 46): "apple only has original, GX and incell" — screens for Apple are Original, GX (AAA by GX) or Incell.
+ *  Every product is still sample data (`sample: true`); this keeps the shop truthful until the real list is imported. */
+function appleScreenOk(p: Raw, M: Map<string, { brand_id: string }>) {
+  if (p.category !== 'SCR' || M.get(p.model_id)?.brand_id !== 'apple') return true;
+  return p.grade === 'OR' || p.grade === 'IN' || p.manufacturer === 'gx';
+}
+/** R17 (owner CC 46, S-10b/c): every product a shop rule keeps off the shelf, with the reason, for the Admin list
+ *  (/admin/hidden). The shop never shows these; the team fixes the grade or maker and they come back by themselves. */
+export function hiddenByRules(): { id: string; title: string; brand: string; model: string; grade: string; maker: string; why: string }[] {
+  const d = data(); if (!d) return [];
+  const M = new Map(d.models.map((m) => [m.id, m]));
+  const out: { id: string; title: string; brand: string; model: string; grade: string; maker: string; why: string }[] = [];
+  for (const p of rawProducts()) {
+    const m = M.get(p.model_id), brand = m?.brand_id || 'other';
+    const row = (why: string) => out.push({ id: p.id, title: p.title, brand, model: m?.name || p.model_id, grade: d.gradeNames[p.grade] || p.grade, maker: p.manufacturer, why });
+    if (p.visible === false || /CANCEL/i.test(p.title)) continue;
+    if (!appleScreenOk(p, M)) row('Apple screens are only Original, GX or Incell');
+    else if (p.category === 'SCR' && p.manufacturer === 'gx' && brand !== 'apple') row('GX is for Apple screens only');
+    else if (p.category !== 'SCR' && p.grade === 'IN') row('Incell is a screen grade only');
+  }
+  return out;
+}
 export function products(): Product[] {
   const d = data(); if (!d) return [];
   if (cache && cache.d === d && cache.v === ver) return cache.list;
@@ -72,21 +98,27 @@ export function products(): Product[] {
   const Q = new Map(d.qualities.map((q) => [q.id, q.name])), MK = new Map(d.manufacturers.map((q) => [q.id, q.name]));
   const now = Date.now(), DL = new Map(d.deals.filter((x) => x.ends > now - 864e5 * 30).map((x) => [x.product_id, x]));
   const S = shots();
-  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title)).map((p, i) => { // R9: Daftra's cancelled items never show
+  const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M) && !(p.category === 'SCR' && p.manufacturer === 'gx' && M.get(p.model_id)?.brand_id !== 'apple') && !(p.category !== 'SCR' && p.grade === 'IN')).map((p) => { // R9: Daftra's cancelled items never show
     const m = M.get(p.model_id), b = m ? B.get(m.brand_id) : undefined, brand = b ? b.id : 'other', dl = DL.get(p.id);
-    const pose = S ? S.forCat(p.category, brand, p.manufacturer) : p.shot;
-    // sample offers on ~1 in 9 parts (besides the deals in the data), ending at the end of the week, until the team sets real ones
-    const r = hash(p.id), rd = hash(p.id + 'deal'), wk = (() => { const t = new Date(); t.setHours(23, 59, 59, 0); t.setDate(t.getDate() + ((7 - t.getDay()) % 7)); return t.getTime(); })();
-    const deal = dl ? dl.discount : rd < 0.11 ? 5 + Math.round(rd * 180) : 0;
+    const pose = S ? (S.forPart ? S.forPart(p.part, p.category, brand, p.manufacturer) : S.forCat(p.category, brand, p.manufacturer)) : p.shot;
+    // R17 (owner CC p.48: "remove the sample, real info, finalize the website for real use"): offers come only from the deals the
+    // team sets (data / Control Room). The generated "1 in 9 parts" sample discounts are gone.
+    const deal = dl ? dl.discount : 0;
+    // owner (CC 47): Service Pack and GX are screen labels; no other part wears them (the carton already follows this)
+    // Opus pass (S.13e, S.5i): screen factories (YK, ZY, refurbished OLED) are screen labels too, and an unknown maker
+    // ("Other") is never shown, so a part never reads "Other · Other". Batteries/backs keep a real origin (Taiwan, OEM).
+    const hideMk = (p.category !== 'SCR' && SCREEN_MAKERS.has(p.manufacturer)) || OTHER_MAKERS.has(p.manufacturer);
     const out: Product = {
-      ...p, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
-      catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer,
+      ...p, manufacturer: hideMk ? '' : p.manufacturer, brand, brandName: b ? b.name : '', modelName: m ? m.name : '', series: m ? m.series : '', device: m ? m.device : 'phone',
+      catName: C.get(p.category)?.name || p.category, gradeName: d.gradeNames[p.grade] || p.grade, makerName: hideMk ? '' : MK.get(p.manufacturer) || d.makerNames[p.grade] || p.manufacturer, rawMaker: p.manufacturer,
       qualityName: Q.get(p.quality) || p.quality, img: S ? S.url(pose, 480) : '', imgBig: S ? S.url(pose, 960) : '',
-      deal, dealEnds: dl ? dl.ends : deal ? wk : 0, price: Math.round(p.retail_price * (1 - deal / 100)),
-      rating: Math.round((3.9 + r * 1.1) * 10) / 10, reviews: Math.round(4 + r * 180), warranty: warrantyOf(p.grade),
-      hay: '', isNew: i % 11 === 3, best: r > 0.82,
-      // back covers and frames come in colors (sample until the Excel lists them per product)
-      colour: p.colour || (p.category === 'BCV' || p.category === 'FRM' ? d.colours[Math.floor(hash(p.id + 'c') * Math.min(8, d.colours.length))].id : ''),
+      deal, dealEnds: dl ? dl.ends : 0, price: Math.round(p.retail_price * (1 - deal / 100)),
+      // R17: no generated stars, review counts, "new" or "best seller". Stars come only from real customer reviews (the product
+      // view reads them from the backend); "new" and "best seller" only from the badges the team sets on the product.
+      rating: 0, reviews: 0, warranty: warrantyOf(p.grade),
+      hay: '', isNew: (p.badges || []).some((x) => /^new/i.test(x)), best: (p.badges || []).some((x) => /best/i.test(x)),
+      // R17: a colour shows only when the product really has one (set in the data / Control Room); never a guessed one
+      colour: p.colour || '',
     };
     out.hay = norm([out.title, out.brandName, out.modelName, out.series, out.catName, out.part_name, out.gradeName, out.makerName, out.qualityName, p.id].join(' '));
     return out;
@@ -116,6 +148,10 @@ function words(): string[] {
   const d = data(); if (!d) return [];
   if (vocab && vocab.d === d) return vocab.words;
   const set = new Set<string>(); products().forEach((p) => p.hay.split(' ').forEach((w) => w.length > 1 && set.add(w)));
+  // R24: every model and brand name too, not only what is in stock now, so "OnePlus Nord" or "iQOO Neo" is understood and kept
+  // (before, a word that only appears in models without parts, like "Nord", was dropped and the search showed the whole brand)
+  d.models.forEach((m) => norm(m.name + ' ' + (m.series || '')).split(' ').forEach((w) => w.length > 1 && set.add(w)));
+  d.brands.forEach((b) => norm(b.name).split(' ').forEach((w) => w.length > 1 && set.add(w)));
   vocab = { d, words: [...set] }; return vocab.words;
 }
 /** each typed word → the closest real word (typos up to 1–2 letters), so "iphon 13 scren" finds "iphone 13 screen" */
@@ -132,9 +168,17 @@ export function fix(q: string): { terms: string[]; fixed: string; changed: boole
   }).filter(Boolean);
   return { terms, fixed: terms.join(' '), changed: terms.join(' ') !== raw.filter((w) => !STOP.has(w)).join(' ') };
 }
+/** "huawei p30" → "Huawei p30": a corrected search shows brand names the way the brand writes them (S-4e) */
+export function prettyQuery(q: string): string {
+  const d = data(); if (!d) return q;
+  const B = new Map(d.brands.map((b) => [b.id.toLowerCase(), b.name]));
+  return q.split(/(\s+)/).map((w) => B.get(w.toLowerCase()) || w).join('');
+}
 export function search(q: string, list = products()): Product[] {
   if (!norm(q)) return list;
   const { terms } = fix(q);
+  // words we do not know at all (nothing close in the catalogue) must not turn into "show everything"
+  if (!terms.length && norm(q).split(' ').some((w) => w && !STOP.has(w))) return [];
   return list.map((p) => {
     let sc = 0; for (const t of terms) { if (p.hay.includes(' ' + t + ' ') || p.hay.startsWith(t + ' ')) sc += 3; else if (p.hay.includes(t)) sc += 1; else return null; }
     if (norm(p.modelName) === terms.filter((t) => !['screen', 'battery', 'camera', 'flex', 'frame', 'back'].includes(t)).join(' ')) sc += 4;
@@ -146,11 +190,11 @@ export function suggest(q: string, n = 8) {
   const d = data(); if (!d || !norm(q)) return [];
   const { terms } = fix(q), t = terms.join(' ');
   const out: { kind: 'model' | 'brand' | 'part'; label: string; sub: string; q: string; brand?: string; id?: string; img?: string; price?: number; model?: string }[] = [];
-  d.brands.forEach((b) => { if (norm(b.name).startsWith(terms[0] || '')) out.push({ kind: 'brand', label: b.name, sub: d.models.filter((m) => m.brand_id === b.id).length + ' models', q: b.name, brand: b.id }); });
-  const ms = d.models.filter((m) => terms.every((x) => norm(m.name + ' ' + m.series).includes(x) || norm(d.brands.find((b) => b.id === m.brand_id)?.name || '').includes(x)));
+  if (terms[0]) d.brands.forEach((b) => { if (norm(b.name).startsWith(terms[0])) out.push({ kind: 'brand', label: b.name, sub: d.models.filter((m) => m.brand_id === b.id).length + ' models', q: b.name, brand: b.id }); });
+  const ms = !terms.length ? [] : d.models.filter((m) => terms.every((x) => norm(m.name + ' ' + m.series).includes(x) || norm(d.brands.find((b) => b.id === m.brand_id)?.name || '').includes(x)));
   const has = new Set(products().map((p) => p.model_id));
   ms.sort((a, b) => +has.has(b.id) - +has.has(a.id)).slice(0, 5).forEach((m) => out.push({ kind: 'model', label: m.name, sub: has.has(m.id) ? 'in stock' : 'ask us', q: m.name, brand: m.brand_id, model: m.id }));
-  search(t).slice(0, 5).forEach((p) => out.push({ kind: 'part', label: ptitle(p) + ' · ' + p.gradeName, sub: p.makerName, q: p.title, brand: p.brand, id: p.id, img: p.img, price: p.price, model: p.model_id }));
+  (terms.length ? search(t) : []).slice(0, 5).forEach((p) => out.push({ kind: 'part', label: ptitle(p) + ' · ' + p.gradeName, sub: p.makerName, q: p.title, brand: p.brand, id: p.id, img: p.img, price: p.price, model: p.model_id }));
   const seen = new Set<string>(); return out.filter((x) => (seen.has(x.label) ? false : (seen.add(x.label), true))).slice(0, n);
 }
 
@@ -184,6 +228,27 @@ export function facets(f: Filters) {
 }
 export const priceRange = () => { const l = products(); return l.length ? [Math.min(...l.map((p) => p.price)), Math.max(...l.map((p) => p.price))] : [0, 1000]; };
 export const similar = (p: Product, n = 8) => products().filter((x) => x.id !== p.id && (x.model_id === p.model_id || (x.category === p.category && x.brand === p.brand))).sort((a, b) => +(b.model_id === p.model_id) - +(a.model_id === p.model_id) || a.price - b.price).slice(0, n);
+/** what a repair usually needs next, by the part being viewed (category ids: SCR screen, BAT battery, BCV back cover, FLX flex, CAM camera, FRM frame, SML small parts) */
+const NEXT: Record<string, string[]> = { SCR: ['FRM', 'BAT', 'CAM', 'BCV'], BAT: ['BCV', 'FLX', 'SML', 'SCR'], BCV: ['CAM', 'FRM', 'BAT', 'SML'], FLX: ['BAT', 'SML', 'SCR', 'BCV'], CAM: ['SCR', 'FLX', 'BCV', 'FRM'], FRM: ['SCR', 'BCV', 'BAT', 'SML'], SML: ['SCR', 'BAT', 'BCV', 'FLX'] };
+/** "You may also need": one part per other family for the same model, in the order a repair needs them, in the same grade tier where we have it, in stock first */
+export const needWith = (p: Product, n = 4): Product[] => {
+  const all = products().filter((x) => x.model_id === p.model_id && x.category !== p.category && x.visible !== false);
+  const order = [...(NEXT[p.category] || []), ...[...new Set(all.map((x) => x.category))].filter((c) => !(NEXT[p.category] || []).includes(c))];
+  const out: Product[] = [];
+  for (const c of order) {
+    const pool = all.filter((x) => x.category === c); if (!pool.length) continue;
+    const pick = [...pool].sort((a, b) => +(b.stock_qty > 0) - +(a.stock_qty > 0) || +(b.grade === p.grade) - +(a.grade === p.grade) || +(b.manufacturer === p.manufacturer) - +(a.manufacturer === p.manufacturer) || a.price - b.price)[0];
+    out.push(pick); if (out.length >= n) break;
+  }
+  return out;
+};
+/** "Similar parts": the same part and grade for other models of the same brand (never the part itself, never the same model) */
+export const sameElsewhere = (p: Product, n = 6): Product[] => {
+  const pool = products().filter((x) => x.id !== p.id && x.model_id !== p.model_id && x.category === p.category && x.brand === p.brand && x.visible !== false);
+  const seen = new Set<string>();
+  return pool.sort((a, b) => +(b.grade === p.grade) - +(a.grade === p.grade) || +(b.stock_qty > 0) - +(a.stock_qty > 0) || a.price - b.price)
+    .filter((x) => (seen.has(x.model_id) ? false : (seen.add(x.model_id), true))).slice(0, n);
+};
 export const alsoFor = (p: Product) => products().filter((x) => x.model_id === p.model_id && x.category !== p.category);
 export const grades = (p: Product) => products().filter((x) => x.model_id === p.model_id && x.category === p.category);
 export const waLink = (text: string) => 'https://wa.me/' + (data()?.contact.wa || '971503420015') + '?text=' + encodeURIComponent(text);

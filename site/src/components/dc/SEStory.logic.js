@@ -36,7 +36,9 @@ class Component extends DCLogic {
     const geo = () => { const R = this.secRef.current; if (!R) return null; const top = window.scrollY + R.getBoundingClientRect().top, range = Math.max(1, R.offsetHeight - window.innerHeight); return { top, range }; };
     /* R15 (owner: "the story is so hard to scroll through, it always stops you then makes you jump down three pages"): no hold
        any more. The years play from the scroll position like a film strip; the page scrolls freely */
-    if (false) this.offStep = stepScroller({ steps: PS.length, ms: 750, exitDown: () => { const g = geo(); return g ? Math.round(g.top + g.range + 2) : window.scrollY; },
+    /* R22 #33 (owner: "Our story: one scroll = one step"): on laptops each wheel gesture moves exactly one year again;
+       the ends release the page where it is (no glide to the section's end, the R15 complaint), fast flicks pass through */
+    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ steps: PS.length, ms: 750,
       region: () => { const g = geo(); return g ? { top: g.top, bottom: g.top + g.range * PS[PS.length - 1] } : null; },
       yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.range * PS[i]) : window.scrollY; },
       index: () => { const g = geo(); if (!g) return 0; const p = (window.scrollY - g.top) / g.range; let bi = 0; PS.forEach((q, i) => { if (Math.abs(q - p) < Math.abs(PS[bi] - p)) bi = i; }); return bi; } });
@@ -45,10 +47,15 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResize); this.onResize();
     this.io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.state.br) { this.setState({ br: true }); this.countUp(); } }, { threshold: 0, rootMargin: '0px 0px -8% 0px' }); // R9: starts as soon as the maps edge in
     setTimeout(() => this.brRef.current && this.io.observe(this.brRef.current), 50);
+    // R22 #33: the stats strip plays its own entrance + count-up each time it scrolls into view, and resets when it leaves
+    this.sio = new IntersectionObserver(([e]) => { const S = e.target;
+      if (e.isIntersecting) { if (!S.classList.contains('st-in')) { S.classList.add('st-in'); this.countUp(S); } }
+      else { S.classList.remove('st-in'); cancelAnimationFrame(this.nRaf); S.querySelectorAll('[data-n]').forEach((el) => { el.textContent = String(el.dataset.from || 0); }); } }, { threshold: 0.35 });
+    setTimeout(() => { const S = this.brRef.current && this.brRef.current.parentElement && this.brRef.current.parentElement.querySelector('.st-stats'); if (S) this.sio.observe(S); }, 60);
     this.onLang = () => this.forceUpdate(); window.addEventListener('se:lang', this.onLang);
     window.seStory = (p) => { this.ov = p; this.p = p; this.frame(true); };
   }
-  componentWillUnmount() { this.offStep && this.offStep(); this.nearIO && this.nearIO.disconnect(); this.offRp && this.offRp(); this.alive = false; cancelAnimationFrame(this.raf); cancelAnimationFrame(this.nRaf); clearInterval(this.dIv); this.io && this.io.disconnect(); window.removeEventListener('resize', this.onResize); window.removeEventListener('se:lang', this.onLang); }
+  componentWillUnmount() { this.offStep && this.offStep(); this.nearIO && this.nearIO.disconnect(); this.offRp && this.offRp(); this.alive = false; cancelAnimationFrame(this.raf); cancelAnimationFrame(this.nRaf); clearInterval(this.dIv); this.io && this.io.disconnect(); this.sio && this.sio.disconnect(); window.removeEventListener('resize', this.onResize); window.removeEventListener('se:lang', this.onLang); }
   q(k) { const R = this.secRef.current; if (!R) return null; this._q = this._q || {}; const c = this._q[k]; if (c && c.isConnected) return c; return (this._q[k] = R.querySelector('[data-s="' + k + '"]')); }
   set(k, s) { const e = this.q(k); if (e) for (const n in s) { const v = s[n]; if (e.style[n] !== v) e.style[n] = v; } return e; }
   frame(force) {
@@ -73,7 +80,7 @@ class Component extends DCLogic {
     this.q('instW')?.classList.toggle('on', ik > 0);
     this.set('hint', { opacity: (1 - seg(p, 0.02, 0.08)).toFixed(3) });
   }
-  countUp() { const R = this.brRef.current; if (!R) return; const els = [...R.querySelectorAll('[data-n]')], t0 = performance.now() + 700;
+  countUp(root) { const R = root || this.brRef.current; if (!R) return; cancelAnimationFrame(this.nRaf); const els = [...R.querySelectorAll('[data-n]')], t0 = performance.now() + (root ? 250 : 700);
     const step = (now) => { const k = cl((now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
       els.forEach((el) => { const to = +el.dataset.n, from = +(el.dataset.from || 0), v = String(Math.round(from + (to - from) * e)); if (el.textContent !== v) el.textContent = v; });
       if (k < 1) this.nRaf = requestAnimationFrame(step); }; this.nRaf = requestAnimationFrame(step); }

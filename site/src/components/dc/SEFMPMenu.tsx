@@ -1,9 +1,12 @@
 // Converted from design/project/SE FMP Menu.dc.html (12 Oct 2026); maintained by hand since.
 'use client';
 import React from 'react';
+import { GradeTag } from '@/components/shop/Tags';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SEFMPMenu.logic.js';
 import DeviceIcon from '@/components/home/DeviceIcon';
+import DeviceArt from '@/components/shop/DeviceArt';
+import ModelPhoto, { hasModelPhoto, KindPhoto, latestId } from '@/components/shop/ModelPhoto';
 const DevIcon = ({ d }: { d: string }) => <DeviceIcon kind={d} size={18} />;
 import SEBrandLogo from './SEBrandLogo';
 
@@ -96,7 +99,7 @@ function render(v: Vals) {
                       <span className="fmq-gr">
                         {pt.grades.map((g: any) => (
                           <button key={g.id} type="button" className={'fmq-g' + (g.out ? ' out' : '')} onClick={g.open}>
-                            <em className={'pc-gr g-' + g.code}>{g.g}</em>
+                            <GradeTag g={g.code} name={g.g} size="sm" />
                             <b>{g.price}</b>
                           </button>
                         ))}
@@ -110,7 +113,8 @@ function render(v: Vals) {
                     <div className="fmq-devs" role="tablist">
                       {(v.devs || []).map((d: any) => (
                         <button key={d.id} type="button" role="tab" aria-selected={d.on} className={d.on ? 'on' : ''} onMouseEnter={d.pick} onClick={d.pick}>
-                          <DevIcon d={d.id} />
+                          {/* owner R18 #13: the real device photo (this brand's own model when we have one), as in the full Find My Part */}
+                          <span className="fmq-dph">{(() => { const id = latestId(v.brand, d.id, (d.mids || []) as string[]); /* R22 #1: the brand's latest model */ return id ? <ModelPhoto id={id} h={d.id === 'watch' ? 22 : d.id === 'tablet' ? 26 : 28} /> : <DeviceArt kind={d.id} brand={v.brand} h={28} />; /* never another brand's photo */ })()}</span>
                           {d.name}
                           <em>{d.n}</em>
                         </button>
@@ -121,7 +125,7 @@ function render(v: Vals) {
                   <div className="fmq-grid">
                     {(v.models || []).map((m: any) => (
                       <button key={m.id} type="button" className="fmq-m" onClick={m.pick}>
-                        <span className="fmq-mi"><DevIcon d={m.dev} /></span>
+                        <span className={'fmq-mi' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={38} /> : <DeviceArt kind={m.dev} brand={m.id.split('-')[0]} h={34} /> /* R23 #10: a drawn outline, never an empty black tile */}</span>
                         <span>
                           <b data-no-i18n="">{m.name}</b>
                           {m.code ? <i data-no-i18n="">{m.code}</i> : null}

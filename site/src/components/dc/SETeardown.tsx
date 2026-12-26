@@ -1,12 +1,14 @@
 // Converted from design/project/SE Teardown.dc.html (12 Oct 2026); maintained by hand since.
 'use client';
 import React from 'react';
+import { GradeTag } from '@/components/shop/Tags';
 import InfoTip from '@/components/home/InfoTip';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SETeardown.logic.js';
 import SEPart from './SEPart';
 import SEBrandLogo from './SEBrandLogo';
 import TdAmbience from './TdAmbience';
+import TdAtmosphere from './TdAtmosphere';
 
 function render(v: Vals) {
   return (
@@ -26,29 +28,30 @@ function render(v: Vals) {
             {'\n  '}
             <div style={cssToObj(`position:relative;height:${s(v.secH)}`)}>
               {'\n    '}
-              <div className="td-stage" style={cssToObj(`position:sticky;top:0;height:${s(v.stageH)};overflow:hidden;background:#2A2C2F`)}>
+              <div className="td-stage" style={cssToObj(`position:sticky;top:0;height:${s(v.stageH)};overflow:hidden;background:#1F2124`)}>
                 {'\n      '}
                 <div style={{ position: 'absolute', inset: '0', pointerEvents: 'none' }}>
                   {'\n        '}
                   <div
                     style={cssToObj(
-                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.wrx)}px ${s(v.studio?.wry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.wy)}px,#3E4044 0%,#393B3F 22%,#323438 46%,#2D2F32 70%,#2A2C2F 100%)`,
+                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.wrx)}px ${s(v.studio?.wry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.wy)}px,#323437 0%,#2C2E31 22%,#26282B 46%,#212326 70%,#1D1E21 100%)`,
                     )}
                   ></div>
                   {'\n        '}
                   <div
                     style={cssToObj(
-                      `position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,32,35,0) 0%,rgba(31,32,35,0) ${s(v.studio?.fl0)}%,rgba(31,32,35,.7) ${s(v.studio?.fl1)}%,#1F2023 100%)`,
+                      `position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,40,43,0) 0%,rgba(38,40,43,0) ${s(v.studio?.fl0)}%,rgba(34,36,39,.62) ${s(v.studio?.fl1)}%,#26282B 100%)`,
                     )}
                   ></div>
                   {'\n        '}
                   <div
                     style={cssToObj(
-                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.prx)}px ${s(v.studio?.pry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.fy)}px,#58595D 0%,#505155 8%,#45464A 18%,#36373A 30%,#2E2F32 44%,#28292C 60%,rgba(36,37,40,.5) 78%,rgba(36,37,40,0) 100%);opacity:${s(v.studio?.br)}`,
+                      `position:absolute;inset:0;background:radial-gradient(${s(v.studio?.prx)}px ${s(v.studio?.pry)}px at ${s(v.studio?.cx)}px ${s(v.studio?.fy)}px,#46474B 0%,#3F4044 8%,#36373A 18%,#2C2D30 30%,#252629 44%,#212225 60%,rgba(36,37,40,.5) 78%,rgba(36,37,40,0) 100%);opacity:${s(v.studio?.br)}`,
                     )}
                   ></div>
                   {'\n        '}
                   {/* (a grain layer whose data URL was cut at its ';' never drew anything and logged a console error; removed 14 Oct 2026, no visual change) */}
+                  <TdAtmosphere gated />
                   {'\n        '}
                   <div
                     style={cssToObj(
@@ -132,7 +135,7 @@ function render(v: Vals) {
                     {'\n          '}
                     <span
                       style={cssToObj(
-                        `display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.14em;color:#F7C032;white-space:nowrap;opacity:${s(v.op?.e)}`,
+                        `display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.18em;color:#F7C032;white-space:nowrap;opacity:${s(v.op?.e)}`,
                       )}
                     >
                       <span>TEARDOWN</span>
@@ -330,8 +333,8 @@ function render(v: Vals) {
                                   as 20px logos wrapping across the card from the reading start */}
                               <span className="td-q" style={cssToObj(`animation:${s(v.c?.a3)}`)}>
                                 {(Array.isArray(v.c?.grades) ? v.c?.grades : []).map((g: string) => (
-                                  <span key={g} className="td-qc">
-                                    {t(g)}
+                                  <span key={g} className="td-qc td-qt">
+                                    <GradeTag g={g} name={t(g)} size="sm" />
                                     <InfoTip name={g} kind="quality" />
                                   </span>
                                 ))}
@@ -447,36 +450,21 @@ function render(v: Vals) {
                     )}
                   >
                     {'\n          '}
-                    <span
-                      style={cssToObj(
-                        `align-self:flex-start;display:flex;align-items:center;gap:10px;height:34px;padding:0 14px 0 12px;border-radius:999px;background:rgba(52,54,58,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em;color:#D5D7DA;white-space:nowrap;opacity:${s(v.msg?.pl)};transform:translateX(${s(v.msg?.plY)}px);filter:${s(v.msg?.plB)}`,
-                      )}
-                    >
-                      <span
-                        style={{
-                          width: '8px',
-                          height: '8px',
-                          borderRadius: '50%',
-                          background: '#34C759',
-                          animation: 'tdLive 1.8s ease-out infinite',
-                        }}
-                      ></span>
-                      IN STOCK TODAY · DEIRA
-                    </span>
+                    {/* owner R22: the "IN STOCK TODAY · DEIRA" pill was out of place and is removed */}
                     {'\n          '}
                     <h2
                       style={cssToObj(
-                        `margin:0;display:flex;flex-direction:column;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${s(v.msg?.fs)}px;line-height:.98;letter-spacing:-.045em`,
+                        `margin:0;display:flex;flex-direction:column;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${s(v.msg?.fs)}px;line-height:1.04;letter-spacing:-.045em`,
                       )}
                     >
                       {(Array.isArray(v.msgLines) ? v.msgLines : []).map((__it: any, __i: number) => {
                         const v2 = { ...v, w: __it, $index: __i };
                         return ((v: Vals) => (
                           <React.Fragment key={__i}>
-                            <span style={{ display: 'block', overflow: 'hidden', padding: '0 .04em .1em 0', marginBottom: '-.1em' }}>
+                            <span className="td-msg-ln" style={{ display: 'block', overflow: 'visible', padding: '0 .04em .14em 0', marginBottom: '-.06em' }}>
                               <span
                                 style={cssToObj(
-                                  `display:inline-block;white-space:nowrap;color:transparent;background-image:linear-gradient(100deg,${s(v.w?.c)} 0%,${s(v.w?.c)} 42%,${s(v.w?.sh)} 50%,${s(v.w?.c)} 58%,${s(v.w?.c)} 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform-origin:0 70%;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform:scale(${s(v.w?.sc)});animation:${s(v.w?.anim)}`,
+                                  `display:inline-block;white-space:normal;text-wrap:balance;max-width:100%;padding-bottom:.08em;color:transparent;background-image:linear-gradient(100deg,${s(v.w?.c)} 0%,${s(v.w?.c)} 42%,${s(v.w?.sh)} 50%,${s(v.w?.c)} 58%,${s(v.w?.c)} 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform-origin:0 70%;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform:scale(${s(v.w?.sc)});animation:${s(v.w?.anim)}`,
                                 )}
                               >
                                 {t(v.w?.t)}
@@ -527,7 +515,7 @@ function render(v: Vals) {
                       {'\n          '}
                     </div>
                     {'\n          '}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: '10px' }}>
                       {'\n            '}
                       {(Array.isArray(v.chips) ? v.chips : []).map((__it: any, __i: number) => {
                         const v2 = { ...v, c: __it, $index: __i };
@@ -539,7 +527,7 @@ function render(v: Vals) {
                               onMouseEnter={v.c?.enter}
                               onMouseLeave={v.c?.leave}
                               style={cssToObj(
-                                `position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;padding:8px 8px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(62,64,68,.86),rgba(48,50,54,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px ${s(v.c?.bd)},${s(v.c?.sh)};color:#FFFFFF;text-decoration:none;opacity:${s(v.c?.o)};transform:translateY(${s(v.c?.y)}px);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s`,
+                                `position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;padding:8px 5px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(62,64,68,.86),rgba(48,50,54,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px ${s(v.c?.bd)},${s(v.c?.sh)};color:#FFFFFF;text-decoration:none;opacity:${s(v.c?.o)};transform:translateY(${s(v.c?.y)}px);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s`,
                               )}
                             >
                               <span style={cssToObj(`position:relative;width:100%;height:${s(v.chipH)}px;display:grid;place-items:center`)}>
@@ -600,9 +588,9 @@ function render(v: Vals) {
                                 style={{
                                   fontFamily: "'Space Grotesk',sans-serif",
                                   fontWeight: '600',
-                                  fontSize: '14px',
+                                  fontSize: '13px',
                                   lineHeight: '1.15',
-                                  letterSpacing: '-.01em',
+                                  letterSpacing: '-.025em',
                                   whiteSpace: 'nowrap',
                                   overflow: 'hidden',
                                   textOverflow: 'ellipsis',
@@ -1063,20 +1051,7 @@ function render(v: Vals) {
                         const v2 = { ...v, g: __it, $index: __i };
                         return ((v: Vals) => (
                           <React.Fragment key={__i}>
-                            <span
-                              style={{
-                                padding: '3px 7px',
-                                borderRadius: '6px',
-                                background: '#3D3E3F',
-                                color: '#F7C032',
-                                fontFamily: "'JetBrains Mono',monospace",
-                                fontSize: '11px',
-                                fontWeight: '600',
-                                boxShadow: 'inset 0 0 0 1px rgba(247,192,50,.4)',
-                              }}
-                            >
-                              {t(v.g)}
-                            </span>
+                            <GradeTag g={String(v.g)} name={t(v.g)} size="sm" />
                           </React.Fragment>
                         ))(v2);
                       })}

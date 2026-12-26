@@ -46,7 +46,7 @@ svg{display:block;width:100%;height:100%}
   try { window.parent.addEventListener('se:lang', () => document.querySelectorAll('text.lbl[data-en]').forEach((t) => { t.textContent = LBL(t.getAttribute('data-en')); })); } catch (e) {}
   const topo = await (await fetch('/vendor/map/countries-110m.json')).json();
   const world = topojson.feature(topo, topo.objects.countries);
-  const frame = { type: 'MultiPoint', coordinates: [[-18, 62], [92, 62], [-18, -6], [92, -6]] };
+  const frame = { type: 'MultiPoint', coordinates: [[-18, 62], [92, 62], [-18, -14], [92, -14]] /* R22: down to the Comoros */ };
   const proj = d3.geoNaturalEarth1().fitExtent([[20, 20], [W - 20, H - 20]], frame);
   const path = d3.geoPath(proj), g = d3.select('#g');
   const served = new Map(D.countries.map((c) => [c.geo, c]));
@@ -59,6 +59,9 @@ svg{display:block;width:100%;height:100%}
     const c = served.get(f.properties.name); const ll = special[f.properties.name] || d3.geoCentroid(f); const p = proj(ll);
     return { name: c.name, region: c.region, x: p[0], y: p[1] };
   });
+  // R22 (owner: "add the Comoros"): island states too small for the 110m outlines get a pin at their capital
+  const ISLE = { Comoros: [43.26, -11.7] }, have = new Set(sv.map((f) => f.properties.name));
+  D.countries.filter((c) => !have.has(c.geo) && ISLE[c.geo]).forEach((c) => { const q = proj(ISLE[c.geo]); pts.push({ name: c.name, region: c.region, x: q[0], y: q[1] }); });
   const arc = (p) => { const mx = (dubai[0] + p.x) / 2, my = (dubai[1] + p.y) / 2, dx = p.x - dubai[0], dy = p.y - dubai[1], len = Math.hypot(dx, dy) || 1, lift = Math.min(120, len * 0.28); return `M${dubai[0]},${dubai[1]} Q${mx + (dy / len) * lift * -1},${my + (dx / len) * lift * 1 - lift * 0.6} ${p.x},${p.y}`; };
   const rg = g.append('g');
   pts.forEach((p, i) => {

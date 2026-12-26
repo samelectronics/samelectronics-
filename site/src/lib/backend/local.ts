@@ -25,7 +25,7 @@ function read(): DB {
   try { d = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* blocked */ }
   return { users: [], session: null, staffSession: null, companies: [], orders: [], reviews: [], threads: [], messages: [], staff: [], apps: [], audit: [], settings: {}, ...d } as DB;
 }
-function write(d: DB) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* full */ } window.dispatchEvent(new CustomEvent('se:db')); }
+function write(d: DB): boolean { let saved = true; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { saved = false; /* full */ } window.dispatchEvent(new CustomEvent('se:db')); return saved; }
 async function seed() {
   const d = read(); if (d.staff.length) return;
   const pw = await hash('demo1234'), now = Date.now();
@@ -101,7 +101,7 @@ export const local: Backend = {
     if (!t) { t = { id: id('t'), user: d.session || undefined, name: i.name, email: i.email, topic: i.topic || 'Website chat', status: 'open', at: Date.now(), last: i.text, unread: 0 }; d.threads.unshift(t); try { const mine = JSON.parse(localStorage.getItem('se-my-threads') || '[]'); localStorage.setItem('se-my-threads', JSON.stringify([t.id, ...mine])); } catch { /* */ } }
     const from = i.from || 'visitor';
     d.messages.push({ id: id('m'), thread: t.id, from, name: i.name, text: i.text, at: Date.now() }); t.last = i.text; t.at = Date.now(); if (from === 'visitor') { t.unread++; t.status = 'open'; } else t.status = 'waiting';
-    write(d); return ok({ thread: t.id });
+    if (!write(d)) return no('We could not save your message.'); return ok({ thread: t.id });
   },
   async apply(a) { const d = read(), x: Application = { ...a, id: id('a'), status: 'new', at: Date.now() }; d.apps.unshift(x); write(d); return ok(x); },
   async staffMe() { await ready(); const d = read(); const s = d.staff.find((x) => x.id === d.staffSession); return s ? (strip(s) as Staff) : null; },

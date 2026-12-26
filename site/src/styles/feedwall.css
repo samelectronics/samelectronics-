@@ -181,7 +181,7 @@ html[dir="rtl"] .fw-strip { direction: ltr; }
 #social .fw-pc { position: absolute; display: flex; align-items: center; gap: 10px; width: 230px; padding: 8px 12px 8px 8px; border-radius: 16px; background: #fff; color: #26282B; box-shadow: 0 24px 44px -22px rgba(38,40,43,.55), 0 0 0 1px rgba(38,40,43,.05); animation: fwPcIn .7s calc(.15s + var(--j) * .12s) cubic-bezier(.2,1.2,.4,1) both, fwPcFloat 6s calc(var(--j) * -2s) ease-in-out infinite; }
 #social .fw-pc img { width: 54px; height: 54px; border-radius: 11px; object-fit: cover; background: #F2F3F4; flex: none; }
 #social .fw-pc > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-#social .fw-pc em { font: 700 9px 'JetBrains Mono', monospace; letter-spacing: .12em; font-style: normal; color: #B07F00; }
+#social .fw-pc em { font: 700 9px 'JetBrains Mono', monospace; letter-spacing: .12em; font-style: normal; color: #26282B; }
 #social .fw-pc b { font: 600 12.5px/1.25 Inter, sans-serif; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 #social .fw-pc small { font: 600 11px Inter, sans-serif; color: #E5484D; }
 #social .fw-pc.c0 { left: -6%; top: 10%; } #social .fw-pc.c1 { right: -4%; top: 34%; } #social .fw-pc.c2 { left: 2%; bottom: 10%; }
@@ -321,3 +321,179 @@ html[dir="rtl"] #social .fw-prof { transform: translateY(-50%) perspective(1600p
 #social .fw-prof .btn.b1, #social .fw-prof .btn.b2 { left: -6px !important; } #social .fw-prof .btn.b3 { right: -6px !important; }
 #social .fw-prof::after { left: 10% !important; right: 0 !important; bottom: -38px !important; height: 28px !important; }
 #social .fw-prof .grid { margin: 2px -14px -14px !important; border-radius: 0 0 36px 36px !important; }
+
+/* ═════ end-of-home rev (item 17): the profile phone is one real device ═════
+   A titanium frame, a black bezel, and a glass screen that CLIPS everything: the profile, the grid and the hearts. No stacked offset
+   shadows (they read as a flat 2D game); depth comes from the lit frame edges and one long soft shadow. */
+html body #social .fw-prof { display: block !important; padding: 0 !important; border: 0 !important; border-radius: 48px !important; overflow: visible !important; width: 262px !important; height: 524px !important;
+  background: linear-gradient(135deg, #E4E6E9 0%, #9298A0 16%, #EEF0F2 34%, #7A8087 56%, #D6D9DD 76%, #959BA2 100%) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6), inset 0 0 0 2.5px rgba(40,42,46,.28), 0 1px 0 rgba(255,255,255,.35), 0 28px 38px -16px rgba(38,40,43,.5), 0 70px 90px -44px rgba(38,40,43,.5) !important;
+  transform: translateY(-50%) perspective(1600px) rotateY(-9deg) rotateX(3deg) rotateZ(-2deg) !important; }
+html[dir="rtl"] body #social .fw-prof, html[dir="rtl"] #social .fw-prof { transform: translateY(-50%) perspective(1600px) rotateY(9deg) rotateX(3deg) rotateZ(2deg) !important; }
+html body #social .fw-prof::before { content: '' !important; position: absolute; inset: 6px; border-radius: 43px; background: #0B0C0E; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 0 0 1px rgba(0,0,0,.35); z-index: 0; }
+html body #social .fw-prof::after { content: '' !important; position: absolute; left: 8%; right: -3%; bottom: -40px; height: 30px; border-radius: 50%; z-index: -2; background: radial-gradient(closest-side, rgba(38,40,43,.4), rgba(38,40,43,0)); filter: blur(7px); }
+html body #social .fw-prof .scr { position: absolute; inset: 13px; z-index: 2; border-radius: 36px; overflow: hidden; background: #fff; padding: 50px 15px 0; display: flex; flex-direction: column; gap: 9px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+html body #social .fw-prof .isl { z-index: 6 !important; top: 22px !important; width: 74px !important; height: 21px !important; margin-left: -37px !important; }
+html body #social .fw-prof .gls { inset: 13px !important; border-radius: 36px !important; z-index: 7 !important; }
+html body #social .fw-prof .fw-edge { position: absolute; inset: 0; border-radius: 48px; z-index: 8; pointer-events: none; box-shadow: inset 3px 0 4px -1px rgba(255,255,255,.55), inset -3px 0 4px -1px rgba(20,22,26,.4), inset 0 3px 4px -1px rgba(255,255,255,.4), inset 0 -3px 4px -1px rgba(20,22,26,.35); }
+html body #social .fw-prof .btn { z-index: 1; }
+html body #social .fw-prof .scr::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 84px; height: 4px; margin-left: -42px; border-radius: 3px; background: rgba(38,40,43,.72); z-index: 5; }
+html body #social .fw-prof .grid { margin: 2px -15px 0 !important; border-radius: 0 !important; flex: 1; align-content: start; }
+/* the hearts live inside the screen: they rise from its lower corners and the glass clips them, so none can leave the display */
+html body #social .fw-prof .fw-hearts { position: absolute; inset: 0; width: auto; height: auto; z-index: 4; }
+html body #social .fw-prof .fw-hearts i { top: auto; bottom: 62px; left: calc(66% + var(--x) * 2px); }
+html body #social .fw-prof .fw-hearts i.L { left: calc(24% + var(--x) * 2px); }
+
+/* ===== H.15 (CC18, owner's 4th ask): one real phone, every piece of content clipped inside the glass ===== */
+html body #social .fw-stage { min-height: 640px; height: 640px; perspective: none; }
+html body #social .fw-stage::before { content: none !important; }
+#social .fw-glow { width: 600px; height: 600px; margin: -300px 0 0 -300px; background: radial-gradient(closest-side, rgba(255,255,255,.6), rgba(255,255,255,.18) 55%, rgba(255,255,255,0)); }
+.fx { --W: 284px; --H: 584px; --D: 11px; position: absolute; left: 50%; top: 50%; width: var(--W); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2); perspective: 1700px; z-index: 2; }
+.fx-floor { position: absolute; left: -6%; right: -14%; bottom: -46px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, rgba(60,40,0,.42), rgba(60,40,0,0)); filter: blur(6px); }
+.fx-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-17deg) rotateX(4deg) rotateZ(1.2deg); animation: fxIn .9s cubic-bezier(.2,.9,.25,1) both; }
+#social.on .fx-tilt { animation: fxIn .9s cubic-bezier(.2,.9,.25,1) both, fxSway 10s ease-in-out .9s infinite; }
+@keyframes fxIn { from { opacity: 0; transform: translateY(40px) rotateY(-30deg) rotateX(8deg) rotateZ(1.2deg); } }
+@keyframes fxSway { 50% { transform: rotateY(-11deg) rotateX(3deg) rotateZ(.6deg) translateY(-6px); } }
+/* the body: brushed titanium rim around a black bezel */
+.fx-body { position: absolute; inset: 0; border-radius: 52px; padding: 4px; transform: translateZ(0); background: linear-gradient(135deg, #E9EAEC 0%, #9A9EA4 14%, #5B5F65 30%, #C9CCD0 47%, #74787E 63%, #ADB1B6 82%, #E2E4E6 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), inset 0 0 0 2px rgba(0,0,0,.25), 0 50px 80px -40px rgba(50,32,0,.65), 0 18px 34px -20px rgba(30,20,0,.5); }
+.fx-bezel { position: relative; width: 100%; height: 100%; box-sizing: border-box; border-radius: 48px; padding: 10px; background: #08090A; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.fx-scr { position: relative; width: 100%; height: 100%; border-radius: 39px; overflow: hidden; clip-path: inset(0 round 39px); background: #fff; isolation: isolate; }
+/* the side edge and the back, so the turned phone has real thickness instead of a flat card */
+.fx-side { position: absolute; top: 34px; bottom: 34px; left: 100%; width: var(--D); transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, #C9CCD0, #7C8086 40%, #5A5E64 60%, #9EA2A7); border-radius: 2px; }
+.fx-side i { position: absolute; left: 3px; right: 3px; border-radius: 2px; background: linear-gradient(90deg, #B5B8BD, #6E7278); box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.fx-side .v1 { top: 126px; height: 74px; }
+.fx-side .v2 { display: none; }
+.fx-back { position: absolute; inset: 0; border-radius: 52px; transform: translateZ(calc(var(--D) * -1)); background: linear-gradient(135deg, #7E8288, #3E4146); }
+.fx-btn { position: absolute; left: -3px; width: 3px; border-radius: 2px 0 0 2px; background: linear-gradient(90deg, #6A6E74, #C8CBCF); }
+.fx-btn.b1 { top: 104px; height: 26px; } .fx-btn.b2 { top: 148px; height: 50px; } .fx-btn.b3 { top: 208px; height: 50px; }
+.fx-glare { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: linear-gradient(112deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 22%, rgba(255,255,255,0) 38%); mix-blend-mode: screen; }
+.fx-home { position: absolute; z-index: 8; left: 50%; bottom: 6px; width: 96px; height: 4px; margin-left: -48px; border-radius: 3px; background: #111; }
+/* the app */
+.fx-app { position: absolute; inset: 0; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #111; animation: fxApp .45s ease both; }
+@keyframes fxApp { from { opacity: 0; transform: scale(.985); } }
+.fx-sb { position: relative; z-index: 3; flex: none; height: 44px; display: flex; align-items: center; gap: 5px; padding: 0 22px 0 28px; background: #fff; font: 600 13px Inter, sans-serif; }
+.fx-sb b { flex: 1; font-weight: 600; }
+.fx-isl { position: absolute; left: 50%; top: 10px; width: 88px; height: 26px; margin-left: -44px; border-radius: 14px; background: #000; }
+.fx-isl::after { content: ''; position: absolute; right: 12px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3E4C66, #0A0C10 70%); }
+.fx-sb .sig { width: 16px; height: 10px; background: linear-gradient(90deg, #111 0 3px, transparent 3px 4.3px, #111 4.3px 7.3px, transparent 7.3px 8.6px, #111 8.6px 11.6px, transparent 11.6px 12.9px, #111 12.9px); -webkit-mask: linear-gradient(to top left, #000 50%, transparent 50%); mask: linear-gradient(to top left, #000 50%, transparent 50%); }
+.fx-sb .bat { width: 22px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.45); background: linear-gradient(90deg, #111 0 72%, transparent 72%) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat; }
+.fx-bar { position: relative; z-index: 3; flex: none; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #fff; border-bottom: 1px solid rgba(0,0,0,.06); }
+.fx-bar b { font: 700 15px Inter, sans-serif; letter-spacing: -.01em; }
+.n-tt .fx-bar b, .n-fb .fx-bar b { flex: 1; text-align: center; }
+.n-fb .fx-bar b { text-align: start; color: #1877F2; font-size: 17px; }
+.fx-bar i { width: 18px; height: 18px; flex: none; background: #111; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.fx-bar .vf { width: 13px; height: 13px; margin-inline-end: auto; background: #1D9BF0; border-radius: 50%; -webkit-mask: none; mask: none; box-shadow: inset 0 0 0 3.5px #1D9BF0, inset 0 0 0 5px #fff; }
+.fx-bar .menu { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z'/%3E%3C/svg%3E"); }
+.fx-bar .usr, .fx-bar .srch { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E"); }
+/* the profile scrolls slowly underneath the fixed bars, like someone browsing it; it never leaves the glass */
+.fx-feed { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 0 0; }
+#social.on .fx-feed { animation: fxScroll 16s cubic-bezier(.45,0,.3,1) 1.2s infinite; }
+@keyframes fxScroll { 0%, 22% { transform: translateY(0); } 48%, 70% { transform: translateY(-188px); } 94%, 100% { transform: translateY(0); } }
+.fx-cover { margin: -12px 0 -34px; height: 92px; display: grid; place-items: center; background: linear-gradient(135deg, #26282B, #3A3C40); }
+.fx-cover img { height: 54px; width: auto; }
+.fx-head { display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+.fx-head.c { flex-direction: column; gap: 8px; }
+.fx-ava { flex: none; width: 66px; height: 66px; border-radius: 50%; padding: 3px; background: var(--c); }
+.fx-ava img { width: 100%; height: 100%; border-radius: 50%; border: 2.5px solid #fff; box-sizing: border-box; background: #fff; display: block; }
+.fx-nums { flex: 1; display: flex; justify-content: space-around; text-align: center; }
+.fx-head.c .fx-nums { align-self: stretch; }
+.fx-nums span { display: flex; flex-direction: column; } .fx-nums b { font: 700 15px Inter, sans-serif; } .fx-nums small { font-size: 11px; color: #6B6F75; }
+.fx-bio { display: flex; flex-direction: column; gap: 2px; padding: 0 14px; } .fx-bio.c { text-align: center; }
+.fx-bio b { font: 700 13px Inter, sans-serif; } .fx-bio small { font-size: 11.5px; line-height: 1.35; color: #3E4146; }
+.fx-btns { display: flex; gap: 6px; padding: 0 14px; } .fx-btns i { flex: 1; text-align: center; padding: 7px 0; border-radius: 9px; font: 700 12px Inter, sans-serif; font-style: normal; background: #EFEFF0; }
+.fx-btns i.go { background: var(--c); color: #fff; }
+.n-tt .fx-btns i.go { background: #FE2C55; }
+.fx-hl { display: flex; gap: 14px; padding: 0 14px; }
+.fx-hl span { display: flex; flex-direction: column; align-items: center; gap: 4px; } .fx-hl small { font-size: 10.5px; }
+.fx-hl i { width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 0 0 1px #D8D9DB; background: #F4F4F5; display: grid; place-items: center; overflow: hidden; } .fx-hl img { width: 82%; height: 82%; object-fit: contain; }
+.fx-tabs { display: flex; border-top: 1px solid rgba(0,0,0,.08); } .fx-tabs i { flex: 1; height: 30px; position: relative; } .fx-tabs i::after { content: ''; position: absolute; left: 50%; top: 9px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 2px; box-shadow: inset 0 0 0 1.8px #9A9DA2; } .fx-tabs i.on { box-shadow: inset 0 -1.5px 0 #111; } .fx-tabs i.on::after { box-shadow: inset 0 0 0 1.8px #111; }
+.fx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: -10px; }
+.fx-t { position: relative; aspect-ratio: 1; overflow: hidden; background: #F2F3F4; }
+.fx-grid.tt .fx-t { aspect-ratio: 3 / 4; background: #26282B; }
+.fx-t:nth-child(3n+2) { background: #FBF3DC; } .fx-t:nth-child(4n) { background: #E9EAEC; }
+.fx-grid.tt .fx-t:nth-child(odd) { background: #3A3C40; }
+.fx-t img { width: 100%; height: 100%; object-fit: contain; padding: 8%; box-sizing: border-box; }
+.fx-t em { position: absolute; left: 5px; bottom: 4px; font: 700 9.5px Inter, sans-serif; font-style: normal; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.fx-t.new { animation: fxNew .7s cubic-bezier(.2,1.3,.4,1) both; }
+.fx-t.new::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--c); background: rgba(255,255,255,.35); animation: fxFlash 1.4s ease-out .2s both; }
+.n-ig .fx-t.new::after { box-shadow: inset 0 0 0 2px #DD2A7B; } .n-tt .fx-t.new::after { box-shadow: inset 0 0 0 2px #FE2C55; }
+@keyframes fxNew { from { opacity: 0; transform: scale(.6); } }
+@keyframes fxFlash { to { opacity: 0; } }
+.fx-nav { position: relative; z-index: 3; flex: none; height: 52px; padding-bottom: 8px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-around; background: #fff; border-top: 1px solid rgba(0,0,0,.06); }
+.fx-nav i { width: 20px; height: 20px; background: #111; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.fx-nav .h { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 3 10v11h6v-6h6v6h6V10z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 3 10v11h6v-6h6v6h6V10z'/%3E%3C/svg%3E"); }
+.fx-nav .s { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E"); }
+.fx-nav .p { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='5'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='5'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E"); }
+.fx-nav .r { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='5'/%3E%3Cpath d='M10 9v6l5-3z' fill='black'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='5'/%3E%3Cpath d='M10 9v6l5-3z' fill='black'/%3E%3C/svg%3E"); }
+.fx-nav .me { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; background: #fff; -webkit-mask: none; mask: none; box-shadow: 0 0 0 1.5px #111; } .fx-nav .me img { width: 100%; height: 100%; display: block; }
+/* hearts rise from the bottom corner of the screen and fade well before the glass edge */
+.fx-hearts { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.fx-hearts i { position: absolute; right: calc(26px + var(--x)); bottom: 66px; width: 24px; height: 22px; opacity: 0; background: #FF3B5C; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .1 6.6.1c2 0 4 1 5.4 2.5C13.4 1.1 15.4.1 17.4.1 21 .1 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .1 6.6.1c2 0 4 1 5.4 2.5C13.4 1.1 15.4.1 17.4.1 21 .1 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5z'/%3E%3C/svg%3E") center/contain no-repeat; animation: fxHeart 3s cubic-bezier(.3,.6,.35,1) forwards; }
+.fx-hearts i.c1 { background: #F7C032; } .fx-hearts i.c2 { background: #DD2A7B; }
+@keyframes fxHeart { 0% { opacity: 0; transform: translateY(0) scale(calc(var(--s) * .4)); } 12% { opacity: 1; transform: translateY(-14px) scale(var(--s)) rotate(var(--r)); } 70% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(var(--x) * -1.4), -230px) scale(calc(var(--s) * .8)) rotate(calc(var(--r) * -1)); } }
+/* right-to-left: the phone turns the other way and its edge shows on the left */
+html[dir="rtl"] .fx-tilt { transform: rotateY(17deg) rotateX(4deg) rotateZ(-1.2deg); }
+html[dir="rtl"] #social.on .fx-tilt { animation: fxIn .9s cubic-bezier(.2,.9,.25,1) both, fxSwayR 10s ease-in-out .9s infinite; }
+@keyframes fxSwayR { 50% { transform: rotateY(11deg) rotateX(3deg) rotateZ(-.6deg) translateY(-6px); } }
+html[dir="rtl"] .fx-side { left: auto; right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+html[dir="rtl"] .fx-btn { left: auto; right: -3px; border-radius: 0 2px 2px 0; }
+html[dir="rtl"] .fx-floor { left: -14%; right: -6%; }
+html[dir="rtl"] .fx-hearts i { right: auto; left: calc(26px + var(--x)); }
+html[dir="rtl"] .fx-glare { background: linear-gradient(248deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 22%, rgba(255,255,255,0) 38%); }
+@media (max-width: 1024px) { html body #social .fw-stage { height: 600px; min-height: 600px; } }
+@media (max-width: 640px) { html body #social .fw-stage { height: 520px; min-height: 520px; } .fx { --W: 228px; --H: 470px; } .fx-body { border-radius: 42px; } .fx-bezel { border-radius: 38px; padding: 8px; } .fx-scr { border-radius: 31px; clip-path: inset(0 round 31px); } .fx-back { border-radius: 42px; } .fx-ava { width: 54px; height: 54px; } .fx-hl i { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .fx-tilt, #social.on .fx-tilt, #social.on .fx-feed, .fx-t.new, .fx-app { animation: none !important; } .fx-hearts { display: none; } }
+html body #social.fw { padding-bottom: 72px; }
+@media (min-width: 1025px) { .fx { --W: 300px; --H: 616px; } html body #social .fw-stage { height: 680px; min-height: 680px; } }
+/* Facebook: a cover photo across the top, the avatar overlapping its lower edge, the numbers under it */
+.fx-cover { margin: -12px 0 0; height: 96px; display: flex; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(90% 120% at 30% 0%, #4A4C51, #1E1F22); }
+.fx-cover img { height: 44px; width: auto; }
+.fx-cover b { font: 700 8.5px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #F7C032; max-width: 80px; line-height: 1.5; }
+.fx-head.fb { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: -40px; }
+.fx-head.fb .fx-ava { width: 74px; height: 74px; padding: 0; background: #fff; box-shadow: 0 0 0 3px #fff; }
+.fx-head.fb .fx-nums { align-self: stretch; justify-content: flex-start; gap: 18px; text-align: start; }
+.fx-head.fb .fx-nums span { flex-direction: row; gap: 4px; align-items: baseline; }
+.fx-nums { gap: 8px; min-width: 0; }
+@media (max-width: 640px) { .fx-head { gap: 8px; padding: 0 10px; } .fx-nums b { font-size: 13px; } .fx-nums small { font-size: 9.5px; } .fx-bio, .fx-btns, .fx-hl { padding: 0 10px; } .fx-bar b { font-size: 13.5px; } }
+@media (max-width: 640px) { .fx-nums { justify-content: space-between; gap: 4px; } .fx-nums small { letter-spacing: -.01em; } }
+
+/* ── owner (final round): the phone is really interactive ── */
+#social .fw-stage { touch-action: pan-y; }
+#social .fx-tilt { rotate: y var(--py, 0deg); transition: rotate .5s cubic-bezier(.2,.8,.2,1); }
+#social .fx-body { rotate: x var(--px, 0deg); transition: rotate .5s cubic-bezier(.2,.8,.2,1); }
+#social .fw-stage:hover .fx-feed, #social .fx.open .fx-feed { animation-play-state: paused !important; }
+#social .fx-t, #social .fx-btns i { cursor: pointer; }
+#social .fx-t { transition: filter .2s, transform .2s; } #social .fx-t:hover { filter: brightness(1.06); transform: scale(.97); }
+#social .fx-btns i { transition: transform .15s, background .25s, color .25s; } #social .fx-btns i:active { transform: scale(.94); }
+#social .fx-btns i.go.done { background: #EFEFF0 !important; color: #26282B; }
+.fx-post { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; gap: 8px; padding: 46px 0 14px; background: #fff; color: #111; animation: fxPostIn .38s cubic-bezier(.2,.9,.25,1) both; }
+.n-tt .fx-post { background: #111; color: #fff; }
+.fx-post-h { display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 700 12px Inter, sans-serif; }
+.fx-post-h .bk { font: 400 26px/1 Inter, sans-serif; font-style: normal; cursor: pointer; padding: 0 4px; margin-inline-end: 2px; }
+.fx-post-h .fx-ava { width: 26px; height: 26px; flex: none; }
+.fx-post-h .fx-ava img { width: 100%; height: 100%; border-radius: 50%; }
+.fx-post-h em { margin-inline-start: auto; font: 700 8.5px 'JetBrains Mono', monospace; letter-spacing: .1em; font-style: normal; padding: 3px 6px; border-radius: 5px; background: #F7C032; color: #26282B; }
+.fx-post-img { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: radial-gradient(circle at 50% 40%, #fff, var(--bg, #F2F3F4) 75%); cursor: pointer; overflow: hidden; }
+.fx-post-img > img { width: 78%; height: 78%; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(0,0,0,.25)); animation: fxPostImg .6s cubic-bezier(.2,1.2,.3,1) both; }
+.fx-post-img .big { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; pointer-events: none;
+  background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.4C.9 8.1 3 4.5 6.6 4.5c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.6 0 5.7 3.6 4.2 7.1C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.4C.9 8.1 3 4.5 6.6 4.5c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.6 0 5.7 3.6 4.2 7.1C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); animation: fxBig .9s cubic-bezier(.2,1.4,.3,1) both; }
+.fx-post-acts { display: flex; gap: 14px; padding: 2px 12px 0; }
+.fx-post-acts i { width: 22px; height: 22px; cursor: pointer; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; transition: transform .2s; }
+.fx-post-acts i:active { transform: scale(.85); }
+.fx-post-acts .lk { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 20s-7-4.3-9-8.8C1.6 8 3.6 5 6.8 5c1.9 0 3.4 1 5.2 2.8C13.8 6 15.3 5 17.2 5c3.2 0 5.2 3 3.8 6.2C19 15.7 12 20 12 20z'/%3E%3C/svg%3E"); }
+.fx-post-acts .lk.on { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7-4.3-9-8.8C1.6 8 3.6 5 6.8 5c1.9 0 3.4 1 5.2 2.8C13.8 6 15.3 5 17.2 5c3.2 0 5.2 3 3.8 6.2C19 15.7 12 20 12 20z'/%3E%3C/svg%3E"); background: #FF3B5C; animation: fxLk .45s cubic-bezier(.2,1.6,.3,1); }
+.fx-post-acts .cm { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z'/%3E%3C/svg%3E"); }
+.fx-post-acts .sh { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M21 3 10 14M21 3l-7 18-4-7-7-4z'/%3E%3C/svg%3E"); }
+.fx-post-n { padding: 0 12px; font: 700 12px Inter, sans-serif; }
+.fx-post-c { padding: 0 12px; font: 400 11.5px/1.4 Inter, sans-serif; } .fx-post-c b { font-weight: 700; }
+.fx-post-hint { margin-top: auto; text-align: center; font: 600 10px Inter, sans-serif; opacity: .5; }
+#social .fw-try { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 4; white-space: nowrap; padding: 6px 12px; border-radius: 999px; font: 600 11.5px Inter, sans-serif; color: #26282B;
+  background: rgba(255,255,255,.72); box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(0,0,0,.35); backdrop-filter: blur(6px); }
+@keyframes fxPostIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+@keyframes fxPostImg { from { opacity: 0; transform: scale(.8) rotate(-6deg); } }
+@keyframes fxBig { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1.15); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.05) translateY(-14px); } }
+@keyframes fxLk { 40% { transform: scale(1.35); } }
+@media (max-width: 640px) { #social .fw-try { font-size: 10.5px; bottom: 2px; } }
+@media (prefers-reduced-motion: reduce) { .fx-post, .fx-post-img > img, .fx-post-img .big, #social .fx, #social .fx-tilt { animation: none !important; transition: none !important; } }

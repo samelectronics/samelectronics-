@@ -120,14 +120,16 @@ export const facts = {
     ['Azerbaijan', 'Azerbaijan', 'as'], ['Syria', 'Syria', 'me'], ['Lebanon', 'Lebanon', 'me'], ['Iraq', 'Iraq', 'me'],
     ['Iran', 'Iran', 'me'], ['Tunisia', 'Tunisia', 'af'], ['Algeria', 'Algeria', 'af'], ['Morocco', 'Morocco', 'af'],
     ['Libya', 'Libya', 'af'], ['Egypt', 'Egypt', 'af'], ['Saudi Arabia', 'Saudi Arabia', 'me'], ['Oman', 'Oman', 'me'],
-    ['Yemen', 'Yemen', 'me'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Ethiopia', 'Ethiopia', 'af'],
+    ['Yemen', 'Yemen', 'me'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Somalia', 'Somalia', 'af'], ['Ethiopia', 'Ethiopia', 'af'],
     ['Nigeria', 'Nigeria', 'af'], ['Uganda', 'Uganda', 'af'],
     // R6 §13: added by the owner (Türkiye and Azerbaijan were already listed)
     ['Russia', 'Russia', 'eu'], ['Ukraine', 'Ukraine', 'eu'], ['India', 'India', 'as'], ['Pakistan', 'Pakistan', 'as'],
     ['Burkina Faso', 'Burkina Faso', 'af'], ['Senegal', 'Senegal', 'af'],
+    // R22: added by the owner
+    ['Ghana', 'Ghana', 'af'], ['Comoros', 'Comoros', 'af'],
   ] as [name: string, geo: string, region: string][]),
   exampleCountries: confirmed(
-    'Russia, Iran, Türkiye, Iraq, Syria, Lebanon, Egypt, Yemen, Saudi Arabia, UAE, Oman, Azerbaijan, Libya, Eritrea, Ethiopia, Morocco, Algeria, Tunisia, Uganda, Nigeria, Sudan, Romania, UK, Spain, Ukraine, India, Pakistan, Burkina Faso, Senegal and more',
+    'Russia, Iran, Türkiye, Iraq, Syria, Lebanon, Egypt, Yemen, Saudi Arabia, UAE, Oman, Azerbaijan, Libya, Eritrea, Somalia, Ethiopia, Morocco, Algeria, Tunisia, Uganda, Nigeria, Sudan, Romania, UK, Spain, Ukraine, India, Pakistan, Burkina Faso, Senegal, Ghana, Comoros and more',
   ),
   shippingDetails: toConfirm(null, 'Couriers, delivery times, minimum order, number of countries.'),
 
@@ -139,11 +141,11 @@ export const facts = {
   },
   teamMembers: toConfirm(null, 'Names, years with the company and photos: use role monograms until photos arrive.'),
   teamRolesA: toConfirm(['Dispatch Technician', 'Parts Specialist', 'Accounts & Front Desk', 'Repair Engineer', 'Sales Lead', 'Founder & Managing Director'], 'Brief v3 list; merge with version B before launch.'),
-  teamRolesB: toConfirm(['T01 Parts Advisor', 'T02 Parts Flow Controller', 'T03 Bench Engineer', 'T04 Finance & Checkout', 'T05 Founder'], 'Home page "Staff Badges" list; merge with version A before launch.'),
+  teamRolesB: toConfirm(['T01 Sales Manager', 'T02 Operations & Logistics Manager', 'T03 Technical Manager', 'T04 Finance Manager', 'T05 Founder & Managing Director'], 'Home page "Staff Badges" list; merge with version A before launch.'),
 
   // 8. Named features and fixed lists
   membershipTiers: confirmed(['Connected', 'Charged', 'Supercharged', 'Fully Charged']),
-  membershipPerks: toConfirm(null, 'Perks for each Sam Circuit tier.'),
+  membershipPerks: toConfirm(null, 'Perks for each Sam Charge tier.'),
   requestTypes: confirmed(['Order parts', 'Bulk quote', 'Book a repair', 'Trade account', 'Shipping quote', 'General']),
   orderStatus: confirmed(['New', 'Quoted', 'Confirmed', 'Ready', 'Collected / Shipped', 'Closed']),
   shipmentStatus: confirmed(['Packed', 'Dispatched', 'In transit', 'Customs', 'Delivered']),
@@ -155,7 +157,7 @@ export const facts = {
 
   // 11. Sample data used in the designs
   serviceStats: sample(
-    { repairs: 'Same day', tradeMin: 10, countries: 24 },
+    { repairs: 'Same day', tradeMin: 10, countries: 25 },
     'Same-day repairs, minimum trade units and countries shipped to are marked * on the site until the owner confirms them.',
   ),
   familySample: sample(
@@ -163,7 +165,6 @@ export const facts = {
       { family: 'Screens', stock: 2211, brands: 15, from: 70 },
       { family: 'Frames', stock: 464, brands: 15, from: 60 },
       { family: 'Flex cables', stock: 1629, brands: 15, from: 25 },
-      { family: 'Logic boards', stock: 461, brands: 15, from: 25 },
       { family: 'Batteries', stock: 1760, brands: 15, from: 35 },
       { family: 'Cameras', stock: 566, brands: 11, from: 130 },
       { family: 'Small parts', stock: 377, brands: 15, from: 25 },

@@ -9,7 +9,9 @@ import { onReplay } from '@/components/perf/SectionFX';
 
 const GN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.gradeNames) || {}) /* R6 Part E: Excel qualities */;
 const LK = { SCR: 0, FRM: 1, FLX: 2, BAT: 4, CAM: 5, SML: 6, BCV: 7 };
-const TABS = [['all', 'All'], ['SCR', 'Screens'], ['BAT', 'Batteries'], ['BCV', 'Back covers'], ['CAM', 'Cameras']];
+// owner R18 #25: the tabs follow the Shop's part families (a family can hold several catalogue categories)
+const TABS = [['all', 'All'], ['display', 'Display'], ['power', 'Power & charging'], ['housing', 'Housing'], ['cameras', 'Cameras'], ['flex', 'Flex & small parts']];
+const FAM = { display: ['SCR'], power: ['BAT', 'FLX'], housing: ['BCV', 'FRM'], cameras: ['CAM'], flex: ['SML'] };
 export const STAGES = ['Packed', 'Departed Shenzhen', 'In flight', 'Customs Dubai', 'Arrived Deira'];
 const TRANSIT = 7 * 86400e3; // the sample shipment's door-to-door time
 
@@ -47,10 +49,15 @@ class Component extends DCLogic {
   /** The belt: x grows (drift 24px/s or an arrow glide) and wraps at one set's width; the sign follows the reading direction. */
   belt(dt, now) {
     const T = this.trackRef.current, B = this.beltRef.current; if (!T || !B) return; const c = B.querySelector('.dl-card'); if (!c) return;
-    const step = c.getBoundingClientRect().width + 16, n = this._n || 0, setW = n * step;
+    if (!this._stepW || now - (this._stepAt || 0) > 1500) { this._stepW = c.getBoundingClientRect().width + 16; this._stepAt = now; } /* speed: measured every 1.5 s, not every frame (each read forced a whole-page style pass) */ const step = this._stepW, n = this._n || 0, setW = n * step;
     if (!this._loop || setW <= 0) { if (B.style.transform) B.style.transform = ''; this.bx = 0; return; }
-    if (this.glide) { const k = Math.min(1, (now - this.glide.t0) / 450), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; this.bx = this.glide.from + this.glide.by * e; if (k >= 1) this.glide = null; }
-    else if (!this.hold && !this.drag) this.bx += 62 * dt; // owner (R12): "barely moving"
+    // R23 #15 (owner: "show fully, not cut — same for Deals & arrivals"): the belt rests on whole cards (3 fit exactly), slides one
+    // card at a time every few seconds, and never stops between two cards (hover only waits before the next slide)
+    if (!this.glide && !this.drag) { const off = ((this.bx % step) + step) % step, rest = off < 0.5 || step - off < 0.5;
+      if (!rest) this.glide = { t0: now, from: this.bx, by: (off > step / 2 ? step - off : -off), d: 500 };
+      else { if (this.nextAt == null) this.nextAt = now + 3200; if (this.hold) this.nextAt = Math.max(this.nextAt, now + 1600); if (now >= this.nextAt) { this.glide = { t0: now, from: this.bx, by: step, d: 750 }; this.nextAt = now + 3200 + 750; } } }
+    if (this.glide) { const k = Math.min(1, (now - this.glide.t0) / (this.glide.d || 450)), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; this.bx = this.glide.from + this.glide.by * e; if (k >= 1) this.glide = null; }
+    /* R22 #28's constant drift replaced by the steps above */
     this.bx = ((this.bx % setW) + setW) % setW;
     const rtl = document.documentElement.dir === 'rtl', tx = (rtl ? 1 : -1) * this.bx;
     B.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,0,0)';
@@ -70,7 +77,8 @@ class Component extends DCLogic {
   step() { const c = this.beltRef.current && this.beltRef.current.querySelector('.dl-card'); return c ? c.getBoundingClientRect().width + 16 : 300; }
   renderVals() {
     const s = this.state, D = s.data, lib = s.lib, pad = (n) => String(n).padStart(2, '0'), fmt = (n) => Math.round(n).toLocaleString('en-US');
-    const img = (p) => (window.SE_SHOTS ? window.SE_SHOTS.url(p.shot || window.SE_SHOTS.forCat(p.category), 480) /* owner (27 Oct): every part is its standard pose */ : lib && lib.large && LK[p.category] != null ? lib.large[LK[p.category]] : '');
+    const brandOf = (p) => { const m = D && D.models ? D.models.find((x) => x.id === p.model_id) : null; return m ? m.brand_id : 'other'; };
+    const img = (p) => (window.SE_SHOTS ? window.SE_SHOTS.url(window.SE_SHOTS.forCat(p.category, brandOf(p), p.manufacturer) /* owner R18 #25: the same picture the Shop shows for this product */, 480) /* owner (27 Oct): every part is its standard pose */ : lib && lib.large && LK[p.category] != null ? lib.large[LK[p.category]] : '');
     const pool = this.pool(), since = s.seen ? (s.now - s.seenAt) / 1000 : 0;
     const hms = (ms) => { const x = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(x / 3600), Math.floor((x % 3600) / 60), x % 60]; };
     // the flip clock lands digit by digit: each tile shows a few other digits before its real one (entrance)
@@ -79,11 +87,11 @@ class Component extends DCLogic {
     const sp = pool.length ? pool.reduce((a, b) => (b.discount > a.discount ? b : a)) : null; this._sp = sp;
     let spot = null;
     if (sp) { const p = sp.p, now = Math.round(p.retail_price * (1 - sp.discount / 100)), [h, m, sec] = hms(sp.ends - s.now);
-      spot = { title: p.title, grade: GN[p.grade], img: img(p), old: 'AED ' + fmt(p.retail_price), price: String(now).split('').map((d, i) => ({ d, i, dl: (1.25 + i * 0.08).toFixed(2) + 's' })), pct: '−' + sp.discount + '%', clock: flipDigits([Math.min(99, h), m, sec], 0.3),
+      spot = { title: p.title, grade: GN[p.grade] || p.grade, gk: p.grade, img: img(p), old: 'AED ' + fmt(p.retail_price), price: String(now).split('').map((d, i) => ({ d, i, dl: (1.25 + i * 0.08).toFixed(2) + 's' })), pct: '−' + sp.discount + '%', clock: flipDigits([Math.min(99, h), m, sec], 0.3),
         left: s.left, of: 50, stock: s.left + ' of 50 left', bar: (s.left / 50).toFixed(3), add: (ev) => this.fly(ev, ev.currentTarget.closest('[data-deal]')?.querySelector('img'), p.id) }; }
     // ---- carousel
-    const cards = pool.filter((d) => d !== sp && (s.tab === 'all' || d.p.category === s.tab)).map((d, i) => { const p = d.p, [h, m, sec] = hms(d.ends - s.now), b = s.bump[d.id], off = d.discount + (b ? b.extra : 0), dropping = !!(b && s.now - b.at < 2600);
-      return { key: d.id + s.tab, title: p.title, grade: GN[p.grade], img: img(p), price: 'AED ' + fmt(p.retail_price * (1 - off / 100)), old: 'AED ' + fmt(p.retail_price), was: dropping ? 'AED ' + fmt(p.retail_price * (1 - (d.discount + b.prev) / 100)) : '', dropping, pct: '−' + off + '%', ends: (h >= 24 ? Math.floor(h / 24) + 'd ' + pad(h % 24) : pad(h)) + ':' + pad(m) + ':' + pad(sec), stock: p.stock_qty >= 4 ? 'In stock' : p.stock_qty ? 'Only ' + p.stock_qty + ' left' : 'Restocking', low: p.stock_qty < 4, dl: (0.6 + i * 0.07).toFixed(2) + 's',
+    const cards = pool.filter((d) => d !== sp && (s.tab === 'all' || (FAM[s.tab] || []).includes(d.p.category))).map((d, i) => { const p = d.p, [h, m, sec] = hms(d.ends - s.now), b = s.bump[d.id], off = d.discount + (b ? b.extra : 0), dropping = !!(b && s.now - b.at < 2600);
+      return { key: d.id + s.tab, title: p.title, grade: GN[p.grade] || p.grade, gk: p.grade, img: img(p), price: 'AED ' + fmt(p.retail_price * (1 - off / 100)), old: 'AED ' + fmt(p.retail_price), was: dropping ? 'AED ' + fmt(p.retail_price * (1 - (d.discount + b.prev) / 100)) : '', dropping, pct: '−' + off + '%', ends: (h >= 24 ? Math.floor(h / 24) + 'd ' + pad(h % 24) : pad(h)) + ':' + pad(m) + ':' + pad(sec), stock: p.stock_qty >= 4 ? 'In stock' : p.stock_qty ? 'Only ' + p.stock_qty + ' left' : 'Restocking', low: p.stock_qty < 4, dl: (0.6 + i * 0.07).toFixed(2) + 's',
         add: (ev) => this.fly(ev, ev.currentTarget.closest('[data-deal]')?.querySelector('img'), p.id) }; });
     const loop = cards.length > 3; this._n = cards.length; this._loop = loop;
     const belt = loop ? cards.concat(cards.map((c) => ({ ...c, key: c.key + '~', clone: true, dl: '0s' }))) : cards;
@@ -91,7 +99,7 @@ class Component extends DCLogic {
     // ---- the incoming shipment: one progress value drives the bar, the plane and the stage; the countdown is the time left
     const sh = D && D.shipments[0], rem = sh ? Math.max(0, sh.lands - s.now) : 0, prog = sh ? Math.min(1, Math.max(0, 1 - rem / TRANSIT)) : 0;
     const stage = prog >= 1 ? 4 : prog >= 0.85 ? 3 : prog >= 0.2 ? 2 : prog >= 0.08 ? 1 : 0, [dh, dm, ds] = hms(rem);
-    const L = window.seI18n, ar = !!(L && L.lang() === 'ar'), eta = sh ? new Date(sh.lands).toLocaleString(ar ? 'ar-AE' : 'en-GB', { timeZone: 'Asia/Dubai', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' GST' : '';
+    const L = window.seI18n, ar = !!(L && L.lang() === 'ar'), lc = L ? L.lang() : 'en', loc = ar ? 'ar-AE' : lc === 'en' ? 'en-GB' : (() => { try { return Intl.DateTimeFormat.supportedLocalesOf([lc]).length ? lc : 'en-GB'; } catch (e) { return 'en-GB'; } })() /* the date in the visitor's language */, eta = sh ? new Date(sh.lands).toLocaleString(loc, { timeZone: 'Asia/Dubai', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' GST' : '';
     const ship = sh ? { id: sh.id, label: sh.label, eta, pct: Math.round(prog * 100) + '%', prog, clock: [[Math.floor(dh / 24), 'DAYS'], [dh % 24, 'HRS'], [dm, 'MIN'], [ds, 'SEC']] /* owner (27 Oct): a real ticking countdown, to the second */.map(([v, u]) => ({ v: pad(v), u })), stages: STAGES.map((t, i) => ({ t, on: i <= stage, cur: i === stage })),
       notify: () => window.dispatchEvent(new CustomEvent('se:flash', { detail: { t: 'We’ll message you when ' + sh.id + ' lands.' } })) } : null;
     // R9 (owner): each pre-order shows the real 3D part (the first part family it lists); Reserve sends the request on WhatsApp
@@ -108,11 +116,11 @@ class Component extends DCLogic {
     const waN = (D && D.contact && D.contact.wa) || '971503420015';
     const pre = D ? D.preorders.map((p, i) => ({ ...p, k: i, img: liveImg(p.model, p.parts) || preImg(p.parts), reserve: () => window.open('https://wa.me/' + waN + '?text=' + encodeURIComponent('*PRE-ORDER*\n\nI would like to reserve parts for the ' + p.model + ' (' + p.parts + ').\nName: \nQuantity: \n\nSent from the Sam Electronics website'), '_blank', 'noopener') })) : [];
     return { secRef: this.secRef, trackRef: this.trackRef, beltRef: this.beltRef, seen: s.seen, spot, cards, belt, loop, tabs, ship, pre, waiting: s.waiting, live: pool.filter((d) => d.ends > s.now).length, map: s.map,
-      prev: () => { this.glide = { t0: performance.now(), from: this.bx, by: -this.step() }; }, next: () => { this.glide = { t0: performance.now(), from: this.bx, by: this.step() }; },
+      prev: () => { if (this.glide) return; this.glide = { t0: performance.now(), from: this.bx, by: -this.step() }; this.nextAt = performance.now() + 4500; }, next: () => { if (this.glide) return; this.glide = { t0: performance.now(), from: this.bx, by: this.step() }; this.nextAt = performance.now() + 4500; },
       hold: () => { this.hold = true; }, free: () => { this.hold = false; },
       down: (e) => { if (e.pointerType !== 'mouse' || e.target.closest('button') || !this._loop) return; this.drag = { x: e.clientX, b: this.bx }; this.glide = null; },
       move: (e) => { const d = this.drag; if (!d) return; const rtl = document.documentElement.dir === 'rtl'; this.bx = d.b - (rtl ? -1 : 1) * (e.clientX - d.x); this.belt(0, performance.now()); },
-      up: () => { this.drag = null; },
+      up: () => { this.drag = null; this.nextAt = performance.now() + 3000; }, /* R23 #15: the belt then settles on the nearest whole card */
       all: (ev) => { ev.preventDefault(); location.href = '/shop?scope=deals'; } };
   }
 }

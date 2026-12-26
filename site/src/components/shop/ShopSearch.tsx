@@ -2,12 +2,15 @@
 // P2 · The shop's search: free typing like the home hero, forgiving typos ("iphon 13 scren" → iPhone 13 screen), with
 // suggestions (models, brands, parts) as you type and your recent searches (kept on this device, removable).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { suggest, fix, products, aed, byId, data } from '@/lib/catalog';
+import { matchSubParts } from '@/lib/subparts';
+import { suggest, fix, products, aed, byId, data, prettyQuery } from '@/lib/catalog';
 import { GradeTag } from './Tags';
+import { reportThis } from './ShareSheets';
 import { store, useStore } from '@/lib/store';
 import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { brandInk } from '@/lib/brandInk';
+import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 
 const TRY = ['iPhone 13 screen', 'A54 battery', 'Redmi Note 12 charging flex', 'S23 back cover', 'Pixel 7 camera'];
 
@@ -17,12 +20,19 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
   useEffect(() => { if (!compact) return; const f = () => setNw(window.innerWidth <= 1100); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, [compact]);
   const narrow = compact && nw;
   const st = useStore(), box = useRef<HTMLDivElement>(null), inp = useRef<HTMLInputElement>(null);
+  // S-4c (CC28): a steady yellow outline with one soft glint at a random spot every 4-7 s (not a fast racing light)
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let t = 0; const next = () => { t = window.setTimeout(() => { const el = bar.current; if (el && !document.hidden) { el.style.setProperty('--ssg', Math.round(Math.random() * 360) + 'deg'); el.classList.remove('glint'); void el.offsetWidth; el.classList.add('glint'); } next(); }, 4000 + Math.random() * 3000); };
+    next(); return () => window.clearTimeout(t);
+  }, []);
   useEffect(() => setV(q), [q]);
   useEffect(() => { const iv = window.setInterval(() => setPh((n) => (n + 1) % TRY.length), 2600); return () => window.clearInterval(iv); }, []);
   useEffect(() => { const out = (e: PointerEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); }; document.addEventListener('pointerdown', out); return () => document.removeEventListener('pointerdown', out); }, []);
   // "/" focuses the search from anywhere in the shop
   useEffect(() => { if (compact) return; const k = (e: KeyboardEvent) => { if (e.key === '/' && !(e.target as HTMLElement).closest('input,textarea')) { e.preventDefault(); inp.current?.focus(); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
-  const sug = useMemo(() => (v.trim() ? suggest(v, 9) : []), [v]);
+  const sug = useMemo(() => { if (!v.trim()) return []; const base: ReturnType<typeof suggest> = suggest(v, 9); const have = new Set(base.map((x) => x.label.toLowerCase())); const subs = matchSubParts(v).filter((x) => !have.has(x.name.toLowerCase())).slice(0, 3).map((x) => ({ kind: 'part' as const, label: x.name, sub: x.n ? x.n + ' ' + T('in stock') : T('On request'), q: x.name })); return [...base, ...subs].slice(0, 12) as ReturnType<typeof suggest>; }, [v]);
   const fx = useMemo(() => (v.trim().length > 2 ? fix(v) : null), [v]);
   const go = (s: string) => { store.searched(s); onQ(s); setV(s); setOpen(false); inp.current?.blur(); };
   const items = v.trim() ? sug.map((s) => s.q) : [...st.recent, ...TRY.filter((t) => !st.recent.includes(t)).slice(0, 4)];
@@ -34,19 +44,19 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
   };
   return (
     <div ref={box} className={'ss' + (open ? ' open' : '') + (compact ? ' sm' : '')} {...(compact ? {} : { 'data-tour-step': '1', 'data-tour-title': 'Search anything', 'data-tour-text': 'Type a model, a part or both. Spelling mistakes are fine: I will understand.' })}>
-      <div className="ss-bar">
+      <div className="ss-bar" ref={bar}>
         <svg className="ss-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input ref={inp} value={v} onChange={(e) => { setV(e.target.value); setOpen(true); setHi(-1); }} onFocus={() => setOpen(true)} onKeyDown={key}
           placeholder={narrow ? T('Search') : T('Search') + ' “' + T(TRY[ph]) + '”'} aria-label={T('Search the shop')} autoComplete="off" spellCheck={false} />
         {v ? <button type="button" className="ss-clr" onClick={() => { setV(''); onQ(''); inp.current?.focus(); }} aria-label={T('Clear')}>×</button> : <kbd className="ss-kbd">/</kbd>}
         {count != null ? <span className="ss-n" aria-live="polite"><b>{count.toLocaleString('en-US')}</b> {T('results')}</span> : null}
         {/* owner (19 Nov): Filters sits INSIDE the search, beside the send button */}
-        {onFilters ? <button type="button" className="ss-flt" onClick={onFilters} aria-label={T('Filters')} title={T('Filters')}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg>{nFilters ? <em>{nFilters}</em> : null}</button> : null}
+        {onFilters ? <button type="button" className="ss-flt" onClick={onFilters} aria-label={T('Filters')} title={T('Filters')} {...(compact ? {} : { 'data-tour-step': '1.5', 'data-tour-title': 'Customize everything', 'data-tour-text': 'Filters opens Customize everything: price, quality, manufacturer, colour, warranty and how the list looks, all in one panel.', 'data-tour-mood': 'found' })}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg><span className="ss-flt-t">{T('Filters')}</span>{nFilters ? <em>{nFilters}</em> : null}</button> : null}
         <button type="button" className="ss-go" onClick={() => go(v)}>{T('Search')}</button>
       </div>
       {open ? (
         <div className="ss-drop" role="listbox">
-          {fx && fx.changed && v.trim() ? <button type="button" className="ss-fix" onClick={() => go(fx.fixed)}>{T('Did you mean')} <b>{fx.fixed}</b>?</button> : null}
+          {fx && fx.changed && fx.fixed.trim() && v.trim() ? <button type="button" className="ss-fix" onClick={() => go(fx.fixed)}>{T('Did you mean')} <b>{prettyQuery(fx.fixed)}</b>?</button> : null}
           {!v.trim() && st.recent.length ? <span className="ss-h">{T('Recent searches')}<button type="button" onClick={() => store.forget()}>{T('Clear all')}</button></span> : null}
           {v.trim()
             ? (() => {
@@ -66,7 +76,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                         <div key={g} className="ss-grp"><span className="ss-gh">{T(g)}<i>{xs.length}</i></span>
                           {xs.map((s) => { n++; const i = n; return (
                             <button key={s.kind + s.label} type="button" role="option" aria-selected={hi === i} className={'ss-it' + (hi === i ? ' hi' : '')} onMouseEnter={() => setHi(i)} onClick={() => go(s.q)}>
-                              <span className="ss-thumb">{s.img ? <img src={s.img.replace(/-480\.webp$/, '-240.webp')} alt="" /> : s.brand ? <SEBrandLogo brand={s.brand} h={14} fit="56x16" color={brandInk(s.brand)} /> : null}</span>
+                              <span className={'ss-thumb' + (s.kind === 'model' && s.model && hasModelPhoto(s.model) ? ' mdl' : '')}>{s.kind === 'model' && s.model && hasModelPhoto(s.model) ? <ModelPhoto id={s.model} h={40} /> : s.img ? <img src={s.img.replace(/-480\.webp$/, '-240.webp')} alt="" /> : s.brand ? <SEBrandLogo brand={s.brand} h={14} fit="56x16" color={brandInk(s.brand)} /> : null}</span>
                               <span className="ss-txt"><b>{mark(s.kind === 'part' ? s.label.split(' · ')[0] : s.label)}</b><small>{s.brand && s.img ? <SEBrandLogo brand={s.brand} h={10} fit="44x12" color={brandInk(s.brand)} /> : null}{T(s.sub)}</small></span>
                               {s.kind === 'part' && s.id && byId(s.id) ? <GradeTag g={byId(s.id)!.grade} name={byId(s.id)!.gradeName} size="sm" /> : null}
                               {s.price ? <span className="ss-pr">{aed(s.price, false)}</span> : (() => { const ps = products().filter((p) => (s.kind === 'model' ? p.model_id === s.model : p.brand === s.brand)); return ps.length ? <span className="ss-cnt"><b>{ps.length} {T('parts')}</b><small>{T('from')} {aed(Math.min(...ps.map((p) => p.price)), false)}</small></span> : <span className="ss-cnt"><small>{T('ask us')}</small></span>; })()}
@@ -76,12 +86,19 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                     </div>
                     {cur ? (
                       <div className="ss-prev" key={cur.label}>
-                        <span className="ss-prev-img">{pic ? <img src={pic} alt="" /> : null}</span>
+                        <span className={'ss-prev-img' + (cur.kind === 'model' && cur.model && hasModelPhoto(cur.model) ? ' mdl' : '')}>{cur.kind === 'model' && cur.model && hasModelPhoto(cur.model) ? <ModelPhoto id={cur.model} h={150} /> : pic ? <img src={pic} alt="" /> : null}</span>
                         <span className="ss-prev-k">{cur.brand ? <SEBrandLogo brand={cur.brand} h={14} fit="64x16" color={brandInk(cur.brand)} /> : null}<i>{cur.kind === 'part' ? T('Part') : cur.kind === 'model' ? T('Model') : T('Brand')}</i></span>
-                        <b className="ss-prev-t">{cur.label}</b>
-                        <span className="ss-prev-g">{rel.slice(0, 5).map((p) => <span key={p.id}><GradeTag g={p.grade} name={p.gradeName} size="sm" /><em>{aed(p.price, false)}</em></span>)}</span>
+                        {/* S-4g (CC30-31): the grade is listed once, in the price-per-grade list below, never again in the title */}
+                        <b className="ss-prev-t">{cur.kind === 'part' ? cur.label.replace(/ · [^·]+$/, '') : cur.label}</b>
+                        <span className="ss-prev-g">{(() => {
+                          // owner (doc 1): "it shows Original twice on all parts": one row per grade, with its lowest price and how many parts
+                          const by = new Map<string, { p: (typeof rel)[number]; min: number; n: number }>();
+                          rel.forEach((p) => { const k = String(p.grade); const c = by.get(k); if (!c) by.set(k, { p, min: p.price, n: 1 }); else { c.n++; c.min = Math.min(c.min, p.price); } });
+                          return [...by.values()].slice(0, 5).map((g) => <span key={g.p.grade}><GradeTag g={g.p.grade} name={g.p.gradeName} size="sm" /><em>{g.n > 1 ? T('from') + ' ' : ''}{aed(g.min, false)}</em></span>);
+                        })()}</span>
                         <span className="ss-prev-n">{rel.length} {T('parts')}</span>
                         <button type="button" className="ss-prev-go" onClick={() => go(cur.q)}>{T('Show results')} →</button>
+                        <button type="button" data-sound="report" className="ss-prev-rep" onClick={() => reportThis({ id: cur.id, title: cur.label, kind: cur.kind })}>{T('Report a problem with this result')}</button>
                       </div>
                     ) : null}
                   </div>
@@ -101,7 +118,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                 <span className="ss-cats">{(data()?.categories || []).filter((c) => !(c as { soon?: boolean }).soon).slice(0, 7).map((c) => <button key={c.id} type="button" onClick={() => go(T(c.name))}><img src={'/assets/pose/' + ({ SCR: 'solo-scr', BAT: 'solo-bat', FLX: 'solo-flx', BCV: 'solo-bcv', FRM: 'solo-frm', CAM: 'solo-cam', SML: 'solo-sml' } as Record<string, string>)[c.id] + '-240.webp'} alt="" /><small>{T(c.name)}</small></button>)}</span>
                 <span className="ss-tools">
                   <button type="button" className="y" onClick={() => { setOpen(false); onFmp(); }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>{T('Find My Part')}<small>{T('Brand → model → part')}</small></button>
-                  <a href="/samsoom"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>{T('Ask Samsoom')}<small>{T('Describe it in your words')}</small></a>
+                  <a href="/samsoom"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /></svg>{T('Ask Samsoom')}<small>{T('Describe it in your words')}</small></a>
                   <a href="/samsoom?tool=photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5" /><circle cx="12" cy="13" r="3.6" /></svg>{T('Search by photo')}<small>{T('A label or Settings → About')}</small></a>
                 </span>
               </>}

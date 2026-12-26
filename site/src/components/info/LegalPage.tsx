@@ -8,7 +8,7 @@ const CO = 'Sam Electronics L.L.C, Al Murar, Deira, Dubai, United Arab Emirates'
 const S: [string, string, [string, string[]][]][] = [
   ['terms', 'Terms of sale', [
     ['Who we are', [`These terms apply to every sale by ${CO} ("Sam Electronics", "we"), in the shop, on this website, on WhatsApp or by phone.`]],
-    ['Prices', ['Prices are in UAE dirhams (AED). Prices shown in the shop do not include VAT; 5% UAE VAT is added at checkout and shown on the tax invoice.', 'Trade prices are only for approved trade accounts and only for the account holder’s business.', 'Prices on this website may be marked "sample" while the catalogue is being set up. A sample price is not an offer.']],
+    ['Prices', ['Prices are in UAE dirhams (AED). Prices shown in the shop do not include VAT; 5% UAE VAT is added at checkout and shown on the tax invoice.', 'Trade prices are only for approved trade accounts and only for the account holder’s business.', 'A price shown on the website is confirmed by our team before any order is charged.']],
     ['Orders', ['Placing an order is a request to buy. The contract is made when we confirm stock and price to you (by WhatsApp, e-mail or in the shop) and you pay or agree to pay.', 'Stock shown on the website is an estimate. If a part is no longer available we tell you before taking payment and offer an alternative or cancel the line.']],
     ['Payment', ['We accept cash and card in the shop, bank transfer, and payment links we send after confirming your order. Orders are released for delivery or collection once paid, unless your trade account has approved credit.']],
     ['Collection and delivery', ['Collection orders are kept for 7 days after we tell you they are ready. Delivery terms are in the shipping policy.']],
@@ -30,7 +30,7 @@ const S: [string, string, [string, string[]][]][] = [
     ['Trade orders', ['Returns of trade and bulk orders are agreed case by case with your account manager.']],
   ]],
   ['shipping', 'Shipping policy', [
-    ['In the UAE', ['Next working day delivery for most addresses. Delivery is charged at checkout (sample: AED 25, free above AED 500).']],
+    ['In the UAE', ['Next working day delivery for most addresses. Delivery is charged at checkout: AED 25, free above AED 500.']],
     ['Worldwide', ['We ship door to door with our partners (such as Sky Dragon, Emirates SkyCargo, UPS and DHL) and quote the price and time before you pay. Duties and taxes in the destination country are paid by the receiver unless agreed otherwise.']],
     ['Your own shipper', ['You may ask us to hand your order to your own shipper or cargo agent. We pack it and share the paperwork; the shipping cost and the shipper’s terms are between you and your shipper, and responsibility passes to you when we hand the parcel over.']],
     ['Damage in transit', ['Check parcels on delivery and tell us within 48 hours if anything arrives damaged, with photos. For shipments we booked, we handle the claim with the carrier.']],

@@ -28,7 +28,8 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 gap: '10px',
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
-                letterSpacing: '.14em',
+                letterSpacing: '.18em',
+                fontWeight: 700,
                 color: '#F7C032',
               }}
             >
@@ -46,14 +47,21 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 color: '#3D3E3F',
               }}
             >
-              <span>Fixed, tested,</span> <span>guaranteed.</span>
+              <span>Repaired on our bench.</span> <span>Tested before it leaves.</span>
             </h2>
+            <p className="rl-sub">Every repair comes with a written warranty, honoured at our Deira counter.</p>
             {'\n      '}
           </div>
+          {/* R22 #30: the empty top right now holds the bench promise: three graphite proof tiles */}
+          <ul className="rp-proof" aria-label="Our repair promise">
+            <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2" /></svg></i><b>Free diagnosis</b><small>Checked on the bench</small></li>
+            <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg></i><b>Written warranty</b><small>On every repair</small></li>
+            <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" /></svg></i><b>Tested before pickup</b><small>Every function checked</small></li>
+          </ul>
           {'\n      \n    '}
         </div>
         {'\n    '}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '20px' }}>
+        <div className="rp-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '20px' }}>
           {'\n      '}
           <RepairScene ticket={v.re?.ticket || { model: '', problems: '' }} full={full} />
           {'\n      '}
@@ -258,6 +266,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   ESTIMATE
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',
@@ -278,6 +287,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   BENCH TIME
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',

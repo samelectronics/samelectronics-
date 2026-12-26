@@ -1,0 +1,1530 @@
+/* Owner R20 overrides (docs/owner/HOME_SHOP_COMMENTS_R20.md), loaded last so it wins. */
+
+/* R20 #17: Original is a yellow tag with graphite text (was graphite with yellow text) */
+html body .tq.q-OR, html body .gt.q-OR, html body .pc-gr.g-OR, html body .hi-gr.g-OR { background: #F7C032 !important; background-image: none !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border-color: #F7C032 !important; --qc: #F7C032; --qd: #F7C032; --qt: #F7C032; --qb: #F7C032; --ql: #F7C032; --qi: #26282B; --c1: #F7C032 !important; --c2: #F7C032 !important; --ink: #26282B !important; }
+
+/* R20 #21: Shop "Good to know" (Questions & answers): no striped material, no rounded top; a clean graphite band that
+   starts on a straight line, like the other full-width sections */
+html.se-f-shopgrid main #faq.fq-sec, html.se-f-shopgrid body #faq.fq-sec { border-radius: 0 !important; background: #26282B !important; box-shadow: none !important; border-top: 1px solid rgba(255,255,255,.06); }
+
+/* R20 #1: the loader's exit. "All set" holds, then the screen opens: the logo and ring lift and grow a little while the
+   graphite thins out over ~0.9 s, with the hero already making its entrance underneath. */
+html body .se-bootv[data-leaving] { animation: r20BootOut .9s cubic-bezier(.4, 0, .2, 1) forwards !important; pointer-events: none; }
+html body .se-bootv[data-leaving] .se-boot-c { animation: r20BootLift .9s cubic-bezier(.4, 0, .2, 1) forwards; }
+html body .se-bootv[data-leaving] .se-boot-bg { animation: r20BootBg .6s ease-out forwards; }
+@keyframes r20BootOut { 0% { opacity: 1; } 35% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes r20BootLift { 0% { transform: none; opacity: 1; filter: none; } 100% { transform: translateY(-14px) scale(1.12); opacity: 0; filter: blur(4px); } }
+@keyframes r20BootBg { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body .se-bootv[data-leaving], html body .se-bootv[data-leaving] .se-boot-c { animation-duration: .2s !important; } }
+
+/* R20 #12: page-switch loading screen (components/site/PageSwitch.tsx). Before React: a graphite veil with the logo, so
+   the new page never shows half-built; then the screen with the ring, the page name and "All set". */
+html.se-pswitch body::before { content: ''; position: fixed; inset: 0; z-index: 199; background: #26282B; }
+html.se-pswitch body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 46px); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; z-index: 200; background: #26282B url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
+html body .ps-v { position: fixed; inset: 0; z-index: 201; display: grid; place-items: center; background: #26282B; overflow: hidden; }
+html body .ps-c { display: flex; flex-direction: column; align-items: center; gap: 0; position: relative; z-index: 1; }
+html body .ps-logo { position: relative; width: 160px; height: 160px; display: grid; place-items: center; margin-top: -32px; }
+html body .ps-logo svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+html body .ps-logo img { width: 120px; height: 120px; border-radius: 50%; position: relative; animation: bootLogo2 .5s ease-out both; }
+html body .ps-logo .se-boot-glow { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
+html body .ps-name { margin-top: 26px; font: 700 clamp(40px, 7vw, 76px)/1 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; letter-spacing: -.02em; color: #fff; text-align: center; max-width: 90vw; text-wrap: balance;
+  background: linear-gradient(100deg, #fff 0 40%, #F7C032 50%, #fff 60% 100%) 0 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: psName .55s cubic-bezier(.16, 1, .3, 1) both, psSheen 1.6s cubic-bezier(.45, 0, .2, 1) .35s both; }
+html body .ps-st { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; height: 22px; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif; color: rgba(255,255,255,.72); animation: bootLine .35s cubic-bezier(.2, .8, .2, 1) both; }
+html body .ps-st i { width: 6px; height: 6px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.8); animation: psDot 1s ease-in-out infinite; }
+html body .ps-st.ready { color: #fff; font-weight: 600; }
+@keyframes psName { from { opacity: 0; transform: translateY(18px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes psSheen { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@keyframes psDot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (max-width: 640px) { html body .ps-logo { transform: scale(.85); } }
+html body .ps-v[data-leaving], html body .ps-v[data-leaving] .se-boot-c { animation-duration: .75s !important; }
+/* the loading screens sit above every pop-up (the achievement token used to show on top) */
+html body .ps-v, html body .se-bootv { z-index: 2147482000 !important; }
+html.se-pswitch body::before { z-index: 2147481999; } html.se-pswitch body::after { z-index: 2147482000; }
+
+/* R20 #15: Sort in the site's look. One calm pill in the toolbar ("SORT  Best match ⌄", no pill inside the pill); a white
+   sheet with a hairline edge; rows are quiet, the hovered row gets a soft yellow tint (no glow, no lift), and the chosen
+   one is marked by a small yellow check and a yellow bar on its edge instead of heavy bold grey. */
+html body .shop-bar .sm-btn, html body .shop-bar .sm-btn:hover { box-shadow: none !important; background: transparent !important; border-radius: 0 !important; height: 32px; padding: 0 6px 0 2px !important; }
+html body .shop-bar .sm-btn b { font-weight: 600; color: #26282B; }
+html body .shop-bar .sm-btn svg { color: #C99A1E; transition: transform .2s; }
+html body .shop-bar .sm-wrap.open .sm-btn svg { transform: rotate(180deg); }
+html body .sm-sheet { min-width: 240px; padding: 6px !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 0 0 1px #E4E5E8, 0 18px 40px -18px rgba(38,40,43,.35) !important; }
+html body .sm-opt, html body .sm-opt:hover, html body .sm-opt.hi, html body .sm-opt.on { position: relative; padding: 10px 12px 10px 16px !important; border-radius: 9px !important; font: 500 14px Inter, 'IBM Plex Sans Arabic', sans-serif !important; color: #3D3E3F !important; background: transparent !important; box-shadow: none !important; filter: none !important; transform: none !important; translate: none !important; }
+html body .sm-opt.hi, html body .sm-opt:hover { background: #FFF8E3 !important; color: #26282B !important; }
+html body .sm-opt.on { color: #26282B !important; font-weight: 600 !important; }
+html body .sm-opt.on::before { content: ''; position: absolute; inset-inline-start: 5px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: #F7C032; }
+html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #C99A1E !important; stroke: #C99A1E !important; }
+
+/* Website chat (owner R20 #3): its own designed icon, a yellow chat bubble on a graphite tile with the store
+   logo tinted inside the bubble (cropped, not shown in full). Used in the bar, the contact rows, the sheet mark
+   and the buttons inside the option. Replaces the R19 yellow tile + glyph mask. */
+html body .blg.web, html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, html body .se-qr-logo .blg.web,
+html body .cx2.lit.web .cx2-mark .blg.web {
+  background: url(/assets/webchat-icon-128.webp?v=22) center / contain no-repeat !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: drop-shadow(0 1px 1.5px rgba(26,27,29,.22)); }
+html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit.web .cx2-mark .blg.web { background-image: url(/assets/webchat-icon-256.webp?v=22) !important; }
+html body .blg.web::before, html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before,
+html body .cx2.lit.web .cx2-mark .blg.web::before { content: none !important; display: none !important; }
+html body .shs-b .web-ic { width: 22px; height: 22px; border-radius: 0; object-fit: contain; flex: none; display: block; }
+html body .ck-sw-b .ic img.web-ic, html body .ck-a .ic img.web-ic { border-radius: 0 !important; object-fit: contain !important; filter: none !important; background: none !important; }
+/* the sheet's big mark: owner R21: one chat bubble on its own, never an icon inside another tile */
+html body .cx2.lit.web .cx2-mark { background: url(/assets/webchat-icon-256.webp?v=22) center / contain no-repeat !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: drop-shadow(0 6px 8px rgba(26,27,29,.3)); }
+html body .cx2.lit.web .cx2-mark > * { display: none !important; }
+
+/* Team (owner R20 #8): the flipped badge shows its own back (the global button hover filter flattened the 3D flip, so
+   a mirrored front showed). The back carries the member's role big, their monogram as a watermark, and what they help with. */
+html body .tm-card.no-fx:hover { filter: none !important; translate: none !important; }
+html body .tm-face.back .tm-bk-mono { position: absolute; right: -10px; bottom: -22px; font: 700 132px/1 'Space Grotesk', sans-serif; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(247,192,50,.22); pointer-events: none; z-index: 0; }
+[dir='rtl'] html body .tm-face.back .tm-bk-mono, html[dir='rtl'] body .tm-face.back .tm-bk-mono { right: auto; left: -10px; }
+html body .tm-face.back > *:not(.tm-bk-mono):not(.tm-gloss):not(.tm-slot-cut) { position: relative; z-index: 1; }
+html body .tm-face.back .tm-k { font: 600 10.5px/1.3 'JetBrains Mono', monospace !important; letter-spacing: .12em; color: #F7C032 !important; }
+html body .tm-face.back .tm-bk-role { display: block; margin: 4px 0 2px; font: 700 19px/1.15 'Space Grotesk', sans-serif; color: #fff; letter-spacing: -.01em; }
+html body .tm-face.back .tm-k2 { margin-top: 8px; }
+html body .tm-slot.f .tm-face.back { background: linear-gradient(170deg, #3D3E3F, #26282B) !important; box-shadow: inset 0 0 0 3px #F7C032 !important; }
+
+/* The Feed (owner R20 #10: "the phone is 2D paper thin"): a real phone depth (≈ 8 mm on a 72 mm body) built from 14
+   rounded metal slices between the screen and the back, so edges AND corners read as a solid titanium frame. */
+html body #social .fx { --D: 32px; }
+@media (max-width: 640px) { html body #social .fx { --D: 22px; } }
+html body #social .fx-ext { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+html body #social .fx-ext i { position: absolute; inset: 0; border-radius: 52px; transform: translateZ(calc(var(--D) * (-1 - var(--i)) / 15));
+  rotate: x var(--px, 0deg); transition: rotate .5s cubic-bezier(.2,.8,.2,1);
+  background: linear-gradient(172deg, #F2F3F5 0%, #B8BCC1 22%, #D8DADD 46%, #9EA2A8 70%, #C9CCD0 100%);
+  filter: brightness(calc(.72 + .5 * sin(var(--i) / 13 * 3.1416))); }
+html body #social .fx-back { rotate: x var(--px, 0deg); transition: rotate .5s cubic-bezier(.2,.8,.2,1); transform: translateZ(calc(var(--D) * -1)) !important; }
+html body #social .fx-side { display: none !important; }
+@media (max-width: 640px) { html body #social .fx-ext i { border-radius: 42px; } }
+@media (prefers-reduced-motion: reduce) { html body #social .fx-ext i { transition: none; } }
+
+/* Shop family tiles (owner R20 #14): every family shows its real part + carton render, larger and cropped in on the
+   product (the renders carry a wide studio margin), with a soft contact shadow so they sit on the tile, not flat */
+html body .shop-cat img { width: 132px !important; height: 104px !important; object-fit: cover !important; object-position: 46% 64% !important;
+  filter: drop-shadow(0 10px 10px rgba(38,40,43,.14)) !important; margin: -6px 0 2px !important; }
+@media (max-width: 560px) { html body .shop-cat img { width: 104px !important; height: 82px !important; } }
+
+/* My devices (owner R20 #13: "too bold and huge, and an added phone overflows its frame"): one quiet line. A plain
+   label, slim 32px chips with the phone photo CONTAINED in a small rounded window, name in regular weight, the brand
+   line dropped; Add stays a quiet link. On phones the chips scroll in one row and the switch sits under it. */
+html body .shop-hd .shop-devs { gap: 8px !important; align-items: center !important; }
+html body .shop-hd .shop-devs .sd-lab { font: 500 12.5px/1 Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(255,255,255,.62) !important; }
+html body .shop-hd .shop-devs .sd-lab svg { width: 14px; height: 14px; }
+html body .shop-hd .shop-devs .sd-dev { height: 32px !important; min-height: 0 !important; padding: 0 4px 0 3px !important; gap: 7px !important; border-radius: 999px !important;
+  background: rgba(255,255,255,.08) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; transform: none !important; max-width: 220px !important; }
+html body .shop-hd .shop-devs .sd-dev:hover { background: rgba(255,255,255,.13) !important; }
+html body .shop-hd .shop-devs .sd-dev.y { background: rgba(247,192,50,.16) !important; box-shadow: inset 0 0 0 1.5px #F7C032 !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-ph { width: 26px !important; height: 26px !important; border-radius: 50% !important; overflow: hidden !important; background: #F2F3F4 !important; flex: none !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-ph .mdl-photo, html body .shop-hd .shop-devs .sd-dev .sd-ph img { max-width: 22px !important; max-height: 22px !important; width: auto !important; height: auto !important; object-fit: contain !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-art .dv-art, html body .shop-hd .shop-devs .sd-dev .sd-ph svg { width: 22px !important; height: 22px !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-n { min-width: 0; display: block !important; }
+html body .shop-hd .shop-devs .sd-dev .sd-n b { display: block; font: 500 13px/1.2 Inter, sans-serif !important; color: inherit !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .shop-hd .shop-devs .sd-dev .sd-n small { display: none !important; }
+html body .shop-hd .shop-devs .sd-dev .x { width: 22px !important; height: 22px !important; font-size: 15px !important; border-radius: 50% !important; background: transparent !important; color: rgba(255,255,255,.55) !important; }
+html body .shop-hd .shop-devs .sd-dev .x:hover { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+html body .shop-hd .shop-devs .fit-sw { font: 500 12.5px/1.2 Inter, sans-serif !important; color: rgba(255,255,255,.72) !important; }
+html body .shop-hd .shop-devs .dp-btn { font: 500 13px/1 Inter, sans-serif !important; }
+html body .shop-hd .shop-devs .sd-list { display: contents; }
+@media (max-width: 760px) {
+  html body .shop-hd .shop-devs { flex-wrap: wrap !important; }
+  html body .shop-hd .shop-devs .sd-list { display: flex !important; flex: 1 1 100% !important; order: 2; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+  html body .shop-hd .shop-devs .sd-list::-webkit-scrollbar { display: none; }
+  html body .shop-hd .shop-devs .sd-list > .sd-dev, html body .shop-hd .shop-devs .sd-list > .dp { flex: none !important; width: auto !important; max-width: 200px !important; }
+  html body .shop-hd .shop-devs .sd-list > .dp .dp-btn { width: auto !important; white-space: nowrap; }
+  html body .shop-hd .shop-devs .fit-sw { order: 3; }
+  html body .shop-hd .shop-devs .sd-list > .dp { order: -1; }
+}
+
+/* Listing buttons (owner R20 #19: "they glitch, appear and disappear fast, hard to click, and turn graphite/black when
+   clicked"): the global hover lift moved the button out from under the pointer (hover on/off flicker), and phones painted
+   their dark tap highlight on press. Here the buttons never move; each state keeps its own colour; a press only dims a touch. */
+html body .pv :is(.pv-add, .pv-ordnow, .pv-qty button, .pv-ask .sp-btn), html body .pv-veil :is(.pv-add, .pv-ordnow, .pv-qty button, .pv-ask .sp-btn) {
+  translate: none !important; transform: none !important; filter: none !important; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color .18s ease, box-shadow .18s ease, opacity .12s ease !important; }
+html body .pv-veil .pv-add:not(:disabled), html body .pv-veil .pv-add:not(:disabled):is(:hover, :active, :focus, :focus-visible) {
+  background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .pv-veil .pv-add:not(:disabled):hover { box-shadow: 0 8px 18px -10px rgba(247,192,50,.9), inset 0 0 0 1px rgba(38,40,43,.08) !important; }
+html body .pv-veil .pv-ordnow, html body .pv-veil .pv-ordnow:is(:hover, :active, :focus, :focus-visible) { background: #fff !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: inset 0 0 0 2px #26282B !important; }
+html body .pv-veil .pv-ordnow:hover { background: #FFF3CC !important; }
+html body .pv-veil :is(.pv-add, .pv-ordnow):active { opacity: .88; }
+html body .pv-veil :is(.pv-add, .pv-ordnow):focus-visible { outline: 2px solid #F7C032 !important; outline-offset: 2px; }
+html body .pv-veil .pv-ordnow svg { stroke: currentColor !important; }
+html body :is(button, a, [role='button']) { -webkit-tap-highlight-color: transparent; }
+
+/* "About this model" lagging on phones (owner R20 #19): the photo's drop-shadow filter and the blurred veil behind the
+   scrolling sheet were repainted on every scroll frame. On touch / small screens: no filter (the soft floor shadow under
+   the photo stays), the card is its own paint layer, and the veil is a plain tint. */
+@media (max-width: 900px), (hover: none) {
+  html body .pv-about { contain: layout paint; transform: translateZ(0); }
+  html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { filter: none !important; }
+  html body .pv-veil { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(20,21,23,.62) !important; }
+}
+
+/* Report (owner R20 #18): a chat-app style preview, your message as a bubble on a soft wallpaper with time + ticks */
+html body .shs-msg.rp-chat { padding: 14px 12px !important; border-radius: 14px !important; background-color: #EFEAE2 !important;
+  background-image: radial-gradient(rgba(38,40,43,.05) 1px, transparent 1.4px) !important; background-size: 14px 14px !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.06) !important; }
+html body .rp-bub { position: relative; margin-inline-start: auto; max-width: 92%; padding: 8px 10px 6px 12px; border-radius: 12px 4px 12px 12px; background: #D9FDD3; box-shadow: 0 1px 1px rgba(38,40,43,.12); }
+html[dir='rtl'] body .rp-bub { border-radius: 4px 12px 12px 12px; }
+html body .rp-bub p { margin: 0; font: 400 13px/1.45 Inter, sans-serif; color: #26282B; overflow-wrap: anywhere; }
+html body .rp-bub small { display: block; text-align: end; margin-top: 2px; font: 500 10.5px/1 Inter, sans-serif; color: #667781; }
+html body .rp-bub small i { font-style: normal; color: #53BDEB; letter-spacing: -2px; }
+html body .rp-auto { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font: 500 12.5px/1.35 Inter, sans-serif; color: #5B5F65; }
+html body .rp-auto i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #5FD49A; box-shadow: 0 0 0 3px rgba(95,212,154,.22); }
+
+/* Breadcrumb (owner R20 #20): a minimal, faded trail at the top of every header and listing (Home › Shop › part);
+   it lights up when you point at it or tab into it, and the link under the pointer turns yellow. */
+html body .sp-crumb { display: flex !important; flex-wrap: wrap; align-items: center; gap: 2px 8px !important; font: 500 12px/1.4 Inter, sans-serif !important;
+  letter-spacing: 0 !important; text-transform: none !important; opacity: .5; transition: opacity .25s ease; }
+html body .sp-crumb:is(:hover, :focus-within) { opacity: 1; }
+html body .sp-crumb a, html body .sp-crumb span { color: inherit !important; text-decoration: none !important; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; font: inherit !important; transition: color .2s ease; }
+html body .sp-crumb a:is(:hover, :focus-visible) { color: #F7C032 !important; }
+html body .sp-crumb.dark a:is(:hover, :focus-visible), html body :is(.pv, .shs, [data-tone="light"]) .sp-crumb a:is(:hover, :focus-visible) { color: #A77A0B !important; }
+html body .sp-crumb a:active { opacity: .7; }
+html body .sp-crumb [aria-current], html body .sp-crumb > span:last-child { font-weight: 600 !important; }
+html body .sp-crumb > i { display: inline-block !important; flex: none; width: 5px !important; height: 5px !important; margin: 0 1px !important; border: solid currentColor !important; border-width: 1.5px 1.5px 0 0 !important;
+  background: none !important; border-radius: 0 !important; transform: rotate(45deg) !important; opacity: .7; }
+html[dir='rtl'] body .sp-crumb > i { transform: rotate(-135deg) !important; }
+
+/* Listing tools row (owner R20 #18/#19: "Report doesn't work", "hard to click"): R19 made Favourite position:static, so
+   its invisible tap-area ::before (absolute) stretched over the WHOLE row and swallowed the clicks meant for Compare,
+   Alert, Share and Report. Every tool is its own positioned box again, its tap area kept inside it. */
+html body .pv-tools .pv-fav { position: relative !important; top: auto !important; right: auto !important; z-index: auto !important; }
+html body .pv-tools > button, html body .pv-tools > span > button, html body .pv-tools > .lm > button { position: relative !important; }
+html body .pv-tools .pv-fav:is(:hover, :active) { transform: none !important; }
+
+/* R20 item 16 · Samsoom's reading glasses (real frame + lenses) and the printed rate sheet he pulls from his back */
+.sm-specs { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.sm-specs i { position: absolute; top: -1px; width: 32px; height: 32px; box-sizing: border-box; border-radius: 12px 12px 14px 14px; border: 3px solid #26282B;
+  background: linear-gradient(135deg, rgba(255,255,255,.55) 0 18%, rgba(255,255,255,0) 19% 58%, rgba(255,255,255,.22) 59% 66%, rgba(255,255,255,0) 67%), radial-gradient(circle at 50% 60%, rgba(190,215,235,.10), rgba(120,150,175,.22));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 2px 3px rgba(38,40,43,.35); }
+.sm-specs i.l { left: 10px; } .sm-specs i.r { right: 10px; }
+.sm-specs i::after { content: ''; position: absolute; top: 9px; width: 9px; height: 3px; background: #26282B; border-radius: 2px; }
+.sm-specs i.l::after { left: -11px; } .sm-specs i.r::after { right: -11px; }
+.sm-specs b { position: absolute; top: 8px; left: 50%; width: 14px; height: 7px; margin-left: -7px; border: 3px solid #26282B; border-bottom: 0; border-radius: 9px 9px 0 0; box-sizing: border-box; }
+.sm-paper { position: absolute; left: -34px; top: -74px; width: 52px; height: 68px; transform-origin: 50% 100%; perspective: 160px; z-index: 1; pointer-events: none; }
+.sm-paper .pg { position: absolute; inset: 0; border-radius: 2px 7px 2px 2px; transform: rotateY(-26deg) rotateX(8deg) rotate(-6deg); transform-origin: 30% 80%;
+  background: linear-gradient(100deg, #FFFFFF 0%, #F6F4EE 55%, #E4E1D8 100%); box-shadow: 0 6px 10px -4px rgba(38,40,43,.5), inset -3px 0 6px -2px rgba(140,130,110,.35), inset 0 0 0 .5px rgba(38,40,43,.18);
+  clip-path: polygon(0 0, 80% 0, 100% 14%, 100% 100%, 0 100%); padding: 7px 6px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.sm-paper .pg.back { background: #D8D4C9; transform: rotateY(-26deg) rotateX(8deg) rotate(-2deg) translate(3px, 2px); box-shadow: none; clip-path: none; padding: 0; }
+.sm-paper .pg em { font: 800 6.5px/1 'JetBrains Mono', monospace; letter-spacing: .08em; color: #26282B; font-style: normal; border-bottom: 1.5px solid #F7C032; padding-bottom: 2px; }
+.sm-paper .pg i { display: block; height: 2px; border-radius: 1px; background: #8C9096; opacity: .7; }
+.sm-paper .pg i:nth-child(2n+1) { width: 70%; } .sm-paper .pg i:nth-child(3n) { width: 86%; }
+.sm-paper .pg b { position: absolute; right: 0; top: 0; width: 9px; height: 9px; background: linear-gradient(225deg, transparent 50%, #CFCBBF 50%); }
+@keyframes smPaperIn { 0% { transform: translate(10px, 26px) scale(.4) rotate(40deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes smPaperRead { 0% { transform: rotate(-4deg) translateY(0); } 100% { transform: rotate(3deg) translateY(-2px); } }
+/* currency pop: he turns to his side to read (a real 3D turn, not a flat flip) */
+.cur-veil .fx-sam.cur-side { display: inline-block; transform: perspective(380px) rotateY(-32deg) translateX(-6px); transform-style: preserve-3d; transition: transform .4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(6px 8px 8px rgba(38,40,43,.22)); }
+.cur-pop .cur-badge { display: grid; place-items: center; font: 800 12px/1 'Space Grotesk', sans-serif; color: #26282B; background: #F7C032; }
+.cur-pop.done .cur-badge { background: #2BB673; color: #FFFFFF; }
+.cur-pop .cur-rate { margin: 8px 0 0; font: 500 12px/1.3 'JetBrains Mono', monospace; color: #8C9096; }
+
+/* R21 (owner: "keep the Report pop-up identical to the WhatsApp one"): Report uses the contact-sheet shell; only its own
+   mark (a graphite tile with a yellow flag), the reason chips and the disabled send state are added here */
+html body .cx2.lit.rpt .cx2-mark.rp-mark { background: linear-gradient(160deg, #3D3E3F, #1A1B1D) !important; color: #F7C032 !important; border-radius: 16px !important; display: grid !important; place-items: center !important; filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 16px -8px rgba(26,27,29,.55) !important; }
+html body .cx2.lit.rpt .cx2-mark.rp-mark > * { display: block !important; }
+html body .cx2.rpt .cx2-ht { display: flex; flex-direction: column; gap: 2px; }
+html body .cx2.rpt .rp-sub { font: 400 13px/1.35 Inter, sans-serif; color: #6B6F75; }
+html body .cx2.rpt .rp-about b { font: 700 17px/1.25 'Space Grotesk', sans-serif; color: #26282B; white-space: normal; }
+html body .cx2.rpt .rp-price { display: block; margin-top: 6px; font: 600 13px 'JetBrains Mono', monospace; color: #26282B; }
+html body .cx2.rpt .rp-why .shs-rs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+html body .cx2.rpt .rp-why .shs-rs button { padding: 7px 12px; border-radius: 999px; border: 1px solid #DDE0E3; background: #fff; font: 500 12.5px Inter, sans-serif; color: #26282B; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+html body .cx2.rpt .rp-why .shs-rs button.on { border-color: #F7C032; background: #FFF6D9; box-shadow: inset 0 0 0 1px #F7C032; font-weight: 600; }
+html body .cx2.rpt .rp-det textarea { width: 100%; box-sizing: border-box; margin-top: 8px; min-height: 76px; resize: vertical; border: 1px solid #DDE0E3; border-radius: 12px; padding: 10px 12px; font: 400 13.5px/1.4 Inter, sans-serif; color: #26282B; background: #fff; }
+html body .cx2.rpt .rp-det textarea:focus { outline: 0; border-color: #F7C032; box-shadow: 0 0 0 3px rgba(247,192,50,.25); }
+html body .cx2.rpt .rp-sys .cx2-pv b { font-weight: 700; }
+html body .cx2.rpt .rp-sys .rp-auto { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; font: 500 12px Inter, sans-serif; color: #4A4D52; }
+html body .cx2.rpt .rp-sys .rp-auto i { width: 7px; height: 7px; border-radius: 50%; background: #2BB673; box-shadow: 0 0 0 3px rgba(43,182,115,.18); }
+html body .cx2.rpt .cx2-acts .cx2-b.go:disabled { opacity: .45; cursor: not-allowed; filter: saturate(.6); }
+html body .cx2.rpt.web .cx2-acts .cx2-b.go { background: linear-gradient(105deg, #EDB018, #F7C032 50%, #FFD24F); border-color: #F7C032; color: #26282B; }
+html body .cx2.rpt.mail .cx2-acts .cx2-b.go { background: #26282B; border-color: #26282B; color: #fff; }
+
+/* R21 (owner: "when a mouse comes on a button or clicks it, make it lift and glow, a cool effect"): the R12 lift + glow,
+   stronger and with enough weight to reach every button (it was zero-specificity, so most buttons lost it). Hover: a
+   3px spring lift, a crisp yellow rim and a soft yellow glow under it. Press: it sinks back with a brighter glow flash.
+   Tabs, sliders and .no-fx (3D flips) stay as they are; the transition itself stays in system.css (:where), so every
+   component keeps its own animations. */
+@media (hover: hover) {
+  html :is(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt, a.cx2-b):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not([role="option"]):not([role="slider"]):not(.no-fx):is(:hover, :focus-visible) {
+    translate: 0 -3px; filter: brightness(1.05) drop-shadow(0 0 1px rgba(247,192,50,.9)) drop-shadow(0 8px 16px rgba(247,192,50,.42));
+  }
+}
+html :is(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt, a.cx2-b):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not([role="option"]):not([role="slider"]):not(.no-fx):active {
+  translate: 0 0; scale: .97; filter: brightness(1.08) drop-shadow(0 0 2px rgba(247,192,50,1)) drop-shadow(0 0 14px rgba(247,192,50,.7)); transition-duration: .08s;
+}
+/* the listing's tool row joins in now that its click bug (R20) is fixed */
+@media (hover: hover) { html body .pv-tools button:not(#a):not(#b):not(#c):is(:hover, :focus-visible) { translate: 0 -3px !important; filter: drop-shadow(0 0 1px rgba(247,192,50,.9)) drop-shadow(0 8px 16px rgba(247,192,50,.42)) !important; } }
+html body .pv-tools button:not(#a):not(#b):not(#c):active { translate: 0 0 !important; scale: .97; filter: drop-shadow(0 0 2px #F7C032) drop-shadow(0 0 14px rgba(247,192,50,.7)) !important; }
+@media (prefers-reduced-motion: reduce) { html :is(button, [role="button"]):is(:hover, :active) { translate: none !important; scale: none !important; } }
+/* Report on phones: one clean column in reading order (heading, the part, what is wrong, details, the message) */
+@media (max-width: 600px) {
+  html body .cx2.lit.rpt .cx2-main { display: flex !important; flex-direction: column !important; overflow-y: auto; gap: 10px !important; }
+  html body .cx2.lit.rpt .cx2-main > * { flex: none !important; height: auto !important; }
+  html body .cx2.lit.rpt .cx2-heading { min-height: 0 !important; }
+  html body .cx2.lit.rpt .rp-sub { font-size: 12.5px; }
+  html body .cx2.lit.rpt .rp-sys .cx2-pv { max-height: 96px; overflow: auto; }
+  html body .cx2.lit.rpt .rp-det textarea { min-height: 64px; }
+  html body .cx2.lit.rpt .rp-why .shs-rs button { padding: 6px 10px; font-size: 12px; }
+}
+html body .cx2.lit.rpt .cx2-note.rp-why { max-height: none !important; height: auto !important; overflow: visible !important; padding-bottom: 14px !important; flex: none !important; }
+html body .cx2.lit.rpt .cx2-main { grid-auto-rows: auto !important; }
+html body .cx2.lit.rpt .cx2-note.rp-why { min-height: max-content !important; }
+/* the old tile's top gloss strip has no tile to sit on any more */
+html body .cx2.lit.web .cx2-mark::after, html body .blg.web::after { content: none !important; display: none !important; }
+
+/* R22 (owner: "the boxes have a touch of black, remember graphite not black"): the Worldwide box stages are graphite
+   (#3D3E3F → #26282B) with a soft key light, never near-black */
+html body .nwb-art { background: radial-gradient(70% 60% at 50% 0%, rgba(255, 236, 190, .12), rgba(255, 236, 190, 0) 72%), linear-gradient(180deg, #3D3E3F 0%, #313235 55%, #26282B 100%) !important; }
+/* R22 (owner: "both boxes the same height"): the request console stretches to the visit card's height */
+html body #visit .vs-in > .vs-con, html body #visit .vs-in > .vs-card { align-self: stretch !important; height: auto !important; min-height: 0; box-sizing: border-box; }
+html body #visit .vs-in > .vs-con { display: flex; flex-direction: column; }
+html body #visit .vs-in > .vs-con > .vs-body { flex: 1 1 auto; }
+
+/* R22 #36 — visit timeline: slim track, open-hours band, glowing "now" dot (no stick) */
+html body #visit .vs-tl-bar { height: 6px !important; border-radius: 3px !important; background: rgba(255,255,255,.08) !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.45) !important; overflow: visible; }
+html body #visit .vs-tl-bar .fill { border-radius: 3px !important; background: linear-gradient(90deg, rgba(247,192,50,.15), rgba(247,192,50,.85)) !important; box-shadow: 0 0 8px rgba(247,192,50,.45) !important; opacity: 1 !important; }
+html body #visit .vs-tl-bar .now { top: 50% !important; bottom: auto !important; width: 12px !important; height: 12px !important; margin: -6px 0 0 -6px !important; border-radius: 50% !important; background: #FFD24A !important; box-shadow: 0 0 0 3px rgba(38,40,43,.95), 0 0 12px 3px rgba(247,192,50,.75) !important; animation: vsNowP 2.2s ease-in-out infinite; }
+html body #visit .vs-tl-bar .now::before { display: none !important; }
+@keyframes vsNowP { 50% { box-shadow: 0 0 0 3px rgba(38,40,43,.95), 0 0 20px 6px rgba(247,192,50,.55); } }
+html body #visit .vs-tl-l { margin-top: 4px; color: #8C9096 !important; letter-spacing: .04em; }
+
+/* R22 #36 — request console buttons: bright yellow primary, lifted glass secondary */
+html body #visit .vs-send .vs-btn { opacity: 1 !important; height: 50px; border-radius: 12px; font-weight: 600; }
+html body #visit .vs-send .vs-btn.yel { background: linear-gradient(180deg, #FFD053, #F7C032 55%, #E9B126) !important; color: #26282B !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 18px rgba(247,192,50,.28) !important; }
+html body #visit .vs-send .vs-btn.line { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)) !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.55), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+html body #visit .vs-send:not(.ready) .vs-btn.yel { filter: saturate(.9); }
+
+/* R22 #37 — What customers say: the standard deep graphite (was too light / pale yellow haze) */
+html body section#reviews.rv { background: radial-gradient(70% 55% at 50% 0%, rgba(255,255,255,.045), transparent 70%), linear-gradient(180deg, #2A2C2F 0%, #26282B 55%, #1F2023 100%) !important; }
+html body section#reviews.rv::before { background: radial-gradient(closest-side, rgba(247,192,50,.05), rgba(247,192,50,0)) 85% 15% / 520px 520px no-repeat !important; }
+html body section#reviews.rv::after { background: none !important; }
+
+/* R22 #44 — scrollbars: one clean thin yellow line */
+html *::-webkit-scrollbar { width: 6px !important; height: 6px !important; background: transparent !important; }
+html *::-webkit-scrollbar-track { background: transparent !important; }
+html *::-webkit-scrollbar-thumb { background: #F7C032 !important; border: 0 !important; border-radius: 3px !important; background-clip: border-box !important; }
+html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: #FFD24A !important; box-shadow: 0 0 6px rgba(247,192,50,.8); }
+html *::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
+@supports (-moz-appearance: none) { html * { scrollbar-width: thin !important; scrollbar-color: #F7C032 transparent !important; } }
+/* R22 #37 — no white mist: the belt runs edge to edge, cards clip cleanly at the screen edge */
+html body #reviews .rv-row { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* R22 #33 — Our story: graphite text (not black) */
+html body section.st h2, html body section.st h2 *, html body section.st .st-yr, html body section.st .st-card h3, html body section.st .st-card h4 { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F !important; }
+/* stats: three graphite instrument cards, yellow numbers, white labels; rise in one after another every time they come into view */
+html body section.st .st-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px !important; border: 0 !important; }
+html body section.st .st-stats > div { position: relative; border: 0 !important; border-radius: 18px !important; padding: 24px 28px !important; background: linear-gradient(160deg, #3D3E3F, #2A2C2F 60%, #26282B) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 30px rgba(38,40,43,.22) !important; overflow: hidden;
+  opacity: 0; transform: translateY(26px) scale(.97); transition: opacity .5s ease, transform .7s cubic-bezier(.2,1.2,.3,1); }
+html body section.st .st-stats > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.10) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat; pointer-events: none; }
+html body section.st .st-stats.st-in > div { opacity: 1; transform: none; }
+html body section.st .st-stats.st-in > div::after { animation: stStatSheen 1.1s .5s ease-out both; }
+html body section.st .st-stats.st-in > div:nth-child(2) { transition-delay: .12s; } html body section.st .st-stats.st-in > div:nth-child(3) { transition-delay: .24s; }
+html body section.st .st-stats.st-in > div:nth-child(2)::after { animation-delay: .62s; } html body section.st .st-stats.st-in > div:nth-child(3)::after { animation-delay: .74s; }
+@keyframes stStatSheen { from { background-position: -120% 0; } to { background-position: 220% 0; } }
+html body section.st .st-stats > div + div { border: 0 !important; }
+html body section.st .st-stats b, html body section.st .st-stats b * { color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; opacity: 1 !important; text-shadow: 0 0 18px rgba(247,192,50,.35); }
+html body section.st .st-stats small { color: #C9CCD1 !important; -webkit-text-fill-color: #C9CCD1 !important; opacity: 1 !important; }
+html body section.st .st-stats > div > span { color: #F2F3F4 !important; -webkit-text-fill-color: #F2F3F4 !important; opacity: .9 !important; }
+
+/* R22 #33 — branch maps: Google's white place card is pushed out of frame; smooth graphite fade into the card text */
+html body .st-map { overflow: hidden !important; }
+html body .st-map .st-gmap { inset: -150px -360px -150px -360px !important; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; }
+html body .st-map::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(38,40,43,0) 0%, rgba(38,40,43,.18) 22%, rgba(38,40,43,.5) 48%, rgba(38,40,43,.82) 74%, #26282B 100%); }
+html body .st-map .st-open { z-index: 2; }
+/* R22 #33 — every embedded Google map: crop Google's white place card off the top-left (pin stays centred) */
+html body .vs-map-live { overflow: hidden !important; }
+html body .vs-map-live > iframe { position: absolute !important; inset: -150px -360px !important; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; max-width: none !important; }
+html body .br2-map { overflow: hidden !important; } html body .br2-map iframe { position: absolute; inset: -150px -360px; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; max-width: none; }
+html body .stp-map { overflow: hidden !important; } html body .stp-map iframe { inset: -150px -360px !important; width: calc(100% + 720px) !important; height: calc(100% + 300px) !important; max-width: none; }
+
+/* R22 #38 — footer SAM ELECTRONICS: the light runs through the letters like a circuit streak — a hot white core,
+   a yellow body and a soft yellow halo glowing around the lit letters, then a rest; the outline breathes with it */
+html body footer .ft-mark::after {
+  background-image: linear-gradient(100deg, transparent 0 45.5%, rgba(247,192,50,0) 46%, rgba(247,192,50,.55) 48%, #FFD24A 49.3%, #FFFBEA 50%, #FFD24A 50.7%, rgba(247,192,50,.55) 52%, rgba(247,192,50,0) 54%, transparent 54.5% 100%) !important;
+  filter: drop-shadow(0 0 4px rgba(255,210,74,.95)) drop-shadow(0 0 14px rgba(247,192,50,.7)) drop-shadow(0 0 30px rgba(247,192,50,.35)) !important;
+  animation: ftLight22 5.2s cubic-bezier(.45,0,.25,1) infinite !important; }
+@keyframes ftLight22 { 0% { background-position: 120% 0; } 55%, 100% { background-position: -20% 0; } }
+html body footer .ft-mark::before { animation: ftEdge22 5.2s ease-in-out infinite !important; }
+@keyframes ftEdge22 { 0%, 100% { -webkit-text-stroke-color: rgba(255,210,74,.32); } 28% { -webkit-text-stroke-color: rgba(255,210,74,.7); } }
+@media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after, html body footer .ft-mark::before { animation: none !important; } }
+
+/* R22 #30 — Repair lab: proof tiles fill the top right; the bench card and the estimator are the same height */
+html body .rp-proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 168px)); gap: 12px; align-self: flex-end; }
+html body .rp-proof li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 15px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(160deg, #3D3E3F, #2A2C2F 60%, #26282B); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 26px rgba(38,40,43,.22);
+  opacity: 0; transform: translateY(18px); animation: rpProofIn .7s cubic-bezier(.2,1.2,.3,1) forwards; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+html body .rp-proof li:nth-child(2) { animation-range: entry 10% entry 70%; } html body .rp-proof li:nth-child(3) { animation-range: entry 20% entry 80%; }
+@supports not (animation-timeline: view()) { html body .rp-proof li { opacity: 1; transform: none; animation: none; } }
+@keyframes rpProofIn { to { opacity: 1; transform: none; } }
+html body .rp-proof li::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.09) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat; animation: rpProofSheen 6s ease-in-out infinite; }
+html body .rp-proof li:nth-child(2)::after { animation-delay: .6s; } html body .rp-proof li:nth-child(3)::after { animation-delay: 1.2s; }
+@keyframes rpProofSheen { 0%, 70% { background-position: -120% 0; } 100% { background-position: 220% 0; } }
+html body .rp-proof i { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 6px; border-radius: 10px; background: rgba(247,192,50,.14); box-shadow: inset 0 0 0 1px rgba(247,192,50,.35); }
+html body .rp-proof svg { width: 18px; height: 18px; fill: none; stroke: #F7C032; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(247,192,50,.6)); }
+html body .rp-proof b { font: 700 14px/1.2 'Space Grotesk', sans-serif; color: #fff; }
+html body .rp-proof small { font: 500 12px/1.3 Inter, sans-serif; color: #A7ABB1; }
+@media (max-width: 1100px) { html body .rp-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } }
+@media (max-width: 600px) { html body .rp-proof { grid-template-columns: 1fr; } html body .rp-proof li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 10px; } html body .rp-proof i { margin: 0; } }
+html body .rp-pair { align-items: stretch !important; }
+html body .rp-pair > .rs { height: 100% !important; align-self: stretch !important; display: flex !important; flex-direction: column; }
+html body .rp-pair > .rs > .rs-stage { flex: 1 1 0 !important; height: auto !important; min-height: 380px !important; }
+html body .rp-pair > .rs { min-height: 0 !important; box-sizing: border-box; }
+
+/* R22 #46/#48 — Filters inside the search reads as a real button ("Filters" + icon), and its active count sits inside it
+   (it used to hang off the corner, across the yellow outline of the bar) */
+html body .ss .ss-flt { width: auto !important; height: 36px; padding: 0 12px 0 10px; gap: 6px; display: inline-flex !important; align-items: center; border-radius: 10px;
+  background: #26282B !important; color: #fff !important; font: 600 13.5px Inter, sans-serif; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+html body .ss .ss-flt svg { color: #F7C032; }
+html body .ss .ss-flt:hover { background: #3D3E3F !important; box-shadow: 0 0 0 1.5px #F7C032, 0 0 12px rgba(247,192,50,.35) !important; }
+html body .ss .ss-flt em { position: static !important; min-width: 18px; height: 18px; line-height: 18px; border-radius: 9px; margin-inline-start: 2px; }
+html body .shop-dock .ss .ss-flt { height: 32px; padding: 0 10px 0 8px; font-size: 12.5px; }
+@media (max-width: 1100px) { html body .shop-dock .ss .ss-flt .ss-flt-t { display: none; } html body .shop-dock .ss .ss-flt { padding: 0 8px; } }
+@media (max-width: 700px) { html body .ss .ss-flt .ss-flt-t { display: none; } html body .ss .ss-flt { padding: 0 9px; } }
+/* the slim bar is wide enough for its count + Filters + go */
+html body .shop-dock .ss.sm { min-width: min(620px, 52vw); }
+html body .ss .ss-n { white-space: nowrap; margin-inline-end: 6px; }
+
+/* R22 #47 — Customize everything: no longer an all-white sheet. Graphite header, a fog side rail with a clear divider,
+   every section its own bordered card on a fog body, a graphite footer bar */
+html body .cz { background: #E9EBEE !important; }
+html body .cz .cz-top { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; border-bottom: 2px solid #F7C032 !important; }
+html body .cz .cz-top .cz-tt b { color: #fff !important; } html body .cz .cz-top .cz-tt small { color: #B8BCC2 !important; }
+html body .cz .cz-top .cz-live { background: rgba(255,255,255,.08) !important; color: #E6E8EB !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) !important; }
+html body .cz .cz-top .cz-live b { color: #F7C032 !important; }
+html body .cz .cz-top .sp-x { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+html body .cz .cz-nav { background: #F2F3F4 !important; border-inline-end: 1px solid #D5D8DC !important; padding: 14px 10px !important; gap: 2px; }
+html body .cz .cz-nav button { position: relative; border-radius: 9px; }
+html body .cz .cz-nav button + button::before { content: ''; position: absolute; left: 12px; right: 12px; top: -1px; height: 1px; background: #E0E2E6; }
+html body .cz .cz-nav button.on::before, html body .cz .cz-nav button.on + button::before { opacity: 0; }
+html body .cz .cz-body { background: #E9EBEE !important; padding: 18px 20px !important; }
+html body .cz .cz-sec { background: #fff !important; border: 1px solid #D5D8DC !important; border-radius: 16px !important; padding: 18px 20px 20px !important; margin: 0 0 14px !important; box-shadow: 0 1px 2px rgba(38,40,43,.05); }
+html body .cz .cz-sec > h3 { margin: -18px -20px 16px !important; padding: 13px 20px !important; border-bottom: 1px solid #E3E5E8; background: linear-gradient(180deg, #FAFAFB, #F2F3F4); border-radius: 16px 16px 0 0; }
+html body .cz .cz-sec > h3::before { content: ''; display: inline-block; width: 4px; height: 14px; margin-inline-end: 10px; border-radius: 2px; background: #F7C032; vertical-align: -1px; }
+html body .cz .cz-opt, html body .cz [class*="cz-brand"], html body .cz [class*="cz-grade"] { border-color: #D5D8DC !important; }
+html body .cz .cz-foot { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; border-top: 0 !important; }
+
+html body .cz-veil .cz .cz-top .cz-tt b, html body .cz-veil .cz .cz-top .cz-tt b * { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; }
+html body .cz-veil .cz .cz-top .cz-live, html body .cz-veil .cz .cz-top .cz-live * { -webkit-text-fill-color: currentColor !important; }
+html body .cz-veil .cz .cz-top .cz-live { color: #E6E8EB !important; } html body .cz-veil .cz .cz-top .cz-live b { color: #F7C032 !important; }
+html body .cz .cz-foot .sp-btn.ghost { background: transparent !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35) !important; }
+html body .cz .cz-foot .sp-btn:not(.ghost) { background: linear-gradient(180deg, #FFD053, #F7C032 55%, #E9B126) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 18px rgba(247,192,50,.3) !important; }
+
+/* R22 #10 — contact sheet: nothing moves between tabs (every row keeps one height) */
+@media (min-width: 701px) {
+  html body .cx2.lit .cx2-main > .cx2-destination, html body .cx2.lit .cx2-main > .cx2-note { min-height: 146px; box-sizing: border-box; }
+  html body .cx2.lit .cx2-main > .cx2-qr, html body .cx2.lit .cx2-main > .cx2-sys { min-height: 150px; box-sizing: border-box; }
+}
+/* e-mail: the app logos read at a glance (bigger in the tab and the button) */
+html body .cx2.lit .ct-swb .blg-stack { --ms: 26px !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack { --ms: 28px !important; }
+/* the e-mail send button: a clean graphite button (no white box with a hard outline) */
+html body .cx2.lit.mail .cx2-b.go { background: linear-gradient(180deg, #4A4C50, #2E3034 55%, #26282B) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 8px 20px -8px rgba(38,40,43,.6) !important; }
+html body .cx2.lit.mail .cx2-b.go .blg-stack > * { box-shadow: 0 0 0 2px #2E3034 !important; }
+/* website chat: premium yellow gradient with a moving sheen, graphite text */
+html body .cx2.lit.web .cx2-b.go { position: relative; overflow: hidden; background: linear-gradient(135deg, #FFE27D 0%, #F7C032 45%, #E9A913 100%) !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(160,105,0,.25), 0 10px 24px -8px rgba(233,169,19,.65) !important; }
+html body .cx2.lit.web .cx2-b.go::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%) -150% 0 / 220% 100% no-repeat; animation: cxWebSheen 3.6s ease-in-out infinite; }
+@keyframes cxWebSheen { 0%, 55% { background-position: -150% 0; } 100% { background-position: 250% 0; } }
+html body .cx2.lit.web .cx2-heading { background: radial-gradient(120% 140% at 0% 0%, rgba(247,192,50,.22), rgba(247,192,50,0) 60%) !important; border-radius: 14px; }
+
+/* R22 #40 — Share sheet on the contact-sheet shell */
+html body .cx2.lit.shr .shr-mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; overflow: hidden; background: radial-gradient(80% 80% at 50% 35%, #FFFFFF, #EEF0F2) !important; box-shadow: inset 0 0 0 1px #E1E3E6, 0 6px 14px rgba(38,40,43,.12) !important; }
+html body .cx2.lit.shr .shr-mark img { width: 88%; height: 88%; object-fit: contain; }
+html body .cx2.lit.shr .shr-part { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+html body .cx2.lit.shr .shr-part b { font: 700 15px/1.3 Inter, sans-serif; color: #26282B; }
+html body .cx2.lit.shr .shr-part .rp-price { font: 700 16px 'Space Grotesk', sans-serif; color: #26282B; background: #FFF3CC; padding: 2px 8px; border-radius: 6px; }
+html body .cx2.lit.shr .shr-own textarea { width: 100%; box-sizing: border-box; margin-top: 8px; min-height: 76px; resize: none; padding: 10px 12px; border-radius: 10px; border: 1px solid #D5D8DC; background: #fff; font: 500 14px Inter, sans-serif; color: #26282B; outline: none; }
+html body .cx2.lit.shr .shr-own textarea:focus { border-color: #F7C032; box-shadow: 0 0 0 3px rgba(247,192,50,.25); }
+html body .cx2.lit.shr .shr-own { display: flex; flex-direction: column; }
+html body .cx2.lit.shr .shr-cl { margin-top: 8px; align-self: flex-start; height: 30px; padding: 0 12px; border-radius: 8px; border: 0; background: #26282B; color: #fff; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
+html body .cx2.lit.shr .shr-cl.ok { background: #1F9D55; }
+html body .cx2.lit.shr .cx2-qrt { display: flex; flex-direction: column; }
+html body .cx2.lit.shr .shr-sys .cx2-pv { max-height: 96px; overflow: auto; }
+html body .cx2.lit .ct-swb .shr-more-ic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #26282B; color: #F7C032; }
+html body .cx2.lit .ct-swb .shr-more-ic svg { width: 13px; height: 13px; }
+html body .cx2.lit.shr.more .cx2-b.go { background: linear-gradient(180deg, #4A4C50, #26282B) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; }
+
+/* R22 #14/#35 — social + Google Maps/Reviews previews: the heading sits on white like every other contact sheet
+   (no loud full-width gradient strip); the brand colours live in a thin underline and in the send button */
+html body .cx2.lit.lp2 .cx2-heading { background: transparent !important; box-shadow: none !important; padding: 4px 0 16px !important; position: relative; border-radius: 0 !important; }
+html body .cx2.lit.lp2 .cx2-heading::before { display: none !important; }
+html body .cx2.lit.lp2 .cx2-heading::after { content: '' !important; display: block !important; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: var(--hb, #F7C032) !important; opacity: .9; }
+html body .cx2.lit.lp2.k-map .cx2-heading::after, html body .cx2.lit.lp2.k-review .cx2-heading::after { background: linear-gradient(90deg, #4285F4 0 25%, #EA4335 25% 50%, #FBBC05 50% 75%, #34A853 75%) !important; }
+html body .cx2.lit.lp2 .cx2-heading, html body .cx2.lit.lp2 .cx2-heading * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; text-shadow: none !important; }
+html body .cx2.lit.lp2 .cx2-heading .cx2-h { font: 700 24px/1.2 'Space Grotesk', sans-serif !important; letter-spacing: -.02em; }
+html body .cx2.lit.lp2 .lp2-mark { width: 56px !important; height: 56px !important; border-radius: 16px !important; background: #fff !important; box-shadow: inset 0 0 0 1px #E3E5E8, 0 8px 18px -8px rgba(38,40,43,.35) !important; display: grid !important; place-items: center; }
+html body .cx2.lit.lp2 .lp2-mark > * { width: 34px !important; height: 34px !important; }
+html body .cx2.lit.lp2 .lp2-view { border: 1px solid #E3E5E8 !important; }
+
+/* R22 #10 — notifications: a close X on the panel and a small dismiss X on every notification */
+html body .nb-head { display: flex; align-items: center; gap: 8px; }
+html body .nb-head > b { margin-inline-end: auto; }
+html body .nb-x { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #F2F3F5; color: #5D6166; cursor: pointer; flex: none; }
+html body .nb-x:hover { background: #26282B; color: #F7C032; }
+html body .nb-it { position: relative; }
+html body .nb-dx { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; color: #8C9096; box-shadow: 0 0 0 1px #E3E5E8; cursor: pointer; opacity: 0; transition: opacity .15s; }
+html body .nb-it:hover .nb-dx, html body .nb-dx:focus-visible { opacity: 1; }
+html body .nb-dx:hover { color: #26282B; box-shadow: 0 0 0 1.5px #F7C032; }
+@media (hover: none) { html body .nb-dx { opacity: 1; } }
+
+/* R22 #10 — one family, one size: every system notice (language, connection, VPN, screenshot) is the same card,
+   and the language card no longer changes size between "loading" and "done" */
+html body .sn2 { width: min(420px, calc(100vw - 28px)) !important; }
+html body .sn2.lp3 { min-height: 312px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+html body .sn2.lp3 .sn2-h { min-height: 2.5em; display: flex; align-items: center; justify-content: center; text-wrap: balance; }
+/* one blur for every blocking pop-up; connection notices (bottom dock) do not blur at all */
+html body :is(.wc-veil, .shs-veil, .cz-veil, .pv-veil, .ck-veil, .sp-veil, .sn2-veil, .st-veil, .stp-veil, .sc2-veil, .lpv-veil, .mc-veil, .dp-veil, .dft-veil, .cv-veil, .cr-veil, .ak-veil, .lvs-veil, .cur-veil, .se-net-veil) {
+  -webkit-backdrop-filter: blur(8px) saturate(.9) !important; backdrop-filter: blur(8px) saturate(.9) !important; }
+html body .lp3-veil { -webkit-backdrop-filter: blur(14px) saturate(.85) !important; backdrop-filter: blur(14px) saturate(.85) !important; }
+html body .sn2-dock { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* R22 #11 — currency pop: a proper exchange card. FROM → TO chips with flags and names, the rate line as a mono ticker,
+   the bar with a glowing head, and once done the example "AED 100 = € 23.40" in a graphite strip */
+html body .cur-pop { gap: 10px; }
+html body .cur-swap { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 2px; width: 100%; }
+html body .cur-chip { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px 8px 8px; border-radius: 14px; background: #F2F3F5; box-shadow: inset 0 0 0 1px #E1E3E6; text-align: start; transition: background .3s, box-shadow .3s, transform .4s cubic-bezier(.2,1.4,.3,1); }
+html body .cur-chip img { width: 30px; height: 22px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px rgba(38,40,43,.12), 0 2px 6px rgba(38,40,43,.18); }
+html body .cur-chip span { display: flex; flex-direction: column; line-height: 1.15; }
+html body .cur-chip b { font: 700 14px 'JetBrains Mono', monospace; color: #26282B; letter-spacing: .04em; }
+html body .cur-chip small { font: 500 11px Inter, sans-serif; color: #6F7378; white-space: nowrap; }
+html body .cur-chip.on { background: linear-gradient(180deg, #3D3E3F, #26282B); box-shadow: 0 0 0 2px #F7C032, 0 8px 18px -6px rgba(247,192,50,.55); }
+html body .cur-chip.on b { color: #F7C032; } html body .cur-chip.on small { color: #C9CCD1; }
+html body .cur-swap.done .cur-chip.on { transform: scale(1.06); }
+html body .cur-arrow { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #FFF3CC; color: #26282B; animation: curArrow 1.1s ease-in-out infinite; }
+html body .cur-swap.done .cur-arrow { animation: none; background: #F7C032; }
+@keyframes curArrow { 50% { transform: translateX(4px); } }
+html body .cur-pop .cur-rate { margin: 0; padding: 5px 12px; border-radius: 8px; background: #F2F3F5; font: 600 12.5px 'JetBrains Mono', monospace !important; color: #3D3E3F !important; letter-spacing: .02em; }
+html body .cur-pop .lp3-bar { position: relative; overflow: visible; }
+html body .cur-pop .lp3-bar i { box-shadow: 0 0 10px rgba(247,192,50,.75); }
+html body .cur-ex { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 12px; background: linear-gradient(180deg, #3D3E3F, #26282B); color: #fff; font: 600 15px 'Space Grotesk', sans-serif; animation: curEx .45s cubic-bezier(.2,1.3,.3,1) both; }
+html body .cur-ex i { font-style: normal; color: #8C9096; } html body .cur-ex b { color: #F7C032; font-size: 18px; }
+@keyframes curEx { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+/* R22 — the language / currency bar keeps its full width inside the centred card */
+html body .sn2.lp3 .lp3-meta { align-self: stretch; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; margin-top: auto; }
+html body .sn2.lp3 .lp3-meta .lp3-bar { flex: 1 1 auto; min-width: 0; display: block; }
+html body .sn2.lp3.cur-pop .sn2-h { min-height: 0; }
+
+/* R22 #3: models from the brand charts with no stock yet */
+html body .fp-mt small.soon { color: #B07A00 !important; font-weight: 600; }
+/* R22 #19: one logo during a page switch: the placeholder goes once the switch screen is up */
+html.se-pswitch.se-ps-live body::after { display: none !important; }
+/* R22 #22: the hovered brand lifts out of the rolling belt (a glass card under the pointer) and glides back on leave */
+.se-rail-pop { cursor: pointer; border-radius: 14px; transition: transform .34s cubic-bezier(.2,.9,.25,1.15), background .25s ease, box-shadow .25s ease; pointer-events: auto; }
+.se-rail-pop .se-rail-div { opacity: 0; }
+.se-rail-pop.on { transform: translateY(-4px) scale(1.06); background: linear-gradient(180deg,#303236,#26282B); box-shadow: 0 18px 40px -14px rgba(0,0,0,.6), 0 0 0 1px rgba(247,192,50,.55), 0 0 26px -6px rgba(247,192,50,.5); }
+.se-rail-pop.back { transition: transform .36s cubic-bezier(.4,0,.2,1), background .2s ease, box-shadow .2s ease; background: transparent; box-shadow: none; }
+
+/* R22 #39 (owner: "the breadcrumb is broken, looks like body text, poor icons: make it a proper trail"): one trail
+   everywhere: a glass capsule, a house icon on Home, chevrons between steps, the current page as a lit yellow chip */
+html body .sp-crumb, html body .sp-crumb.dark { display: inline-flex !important; align-items: center !important; gap: 2px !important; flex-wrap: nowrap !important; width: max-content !important; max-width: 100% !important;
+  padding: 4px !important; border-radius: 999px !important; font: 600 12.5px/1 Inter, sans-serif !important; letter-spacing: .01em !important;
+  background: rgba(255,255,255,.09) !important; border: 1px solid rgba(255,255,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 18px -10px rgba(0,0,0,.6) !important;
+  backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; color: rgba(255,255,255,.72) !important; opacity: 1 !important; }
+html body .sp-crumb:not(.dark):not(.sp-cine .sp-crumb):not(.shop-hd .sp-crumb) { background: #fff !important; border-color: rgba(38,40,43,.12) !important; color: #5B5E63 !important; box-shadow: 0 6px 16px -10px rgba(38,40,43,.35) !important; }
+html body .sp-crumb a, html body .sp-crumb.dark a { display: inline-flex !important; align-items: center !important; gap: 7px !important; padding: 7px 12px !important; margin: 0 !important; border-radius: 999px !important;
+  color: inherit !important; text-decoration: none !important; transition: background .2s ease, color .2s ease !important; }
+html body .sp-crumb a:hover, html body .sp-crumb a:focus-visible { background: rgba(247,192,50,.16) !important; color: #F7C032 !important; }
+html body .sp-crumb a:first-child::before { content: '' !important; display: inline-block !important; width: 14px !important; height: 14px !important; border: 0 !important; transform: none !important; opacity: .9 !important;
+  background: currentColor !important; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5.5 9v11h13V9'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5.5 9v11h13V9'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat !important; }
+html body .sp-crumb > i { width: 6px !important; height: 6px !important; margin: 0 4px !important; border: solid currentColor !important; border-width: 0 1.8px 1.8px 0 !important; background: none !important; border-radius: 0 !important; transform: rotate(-45deg) !important; opacity: .45 !important; flex: none !important; }
+html[dir='rtl'] body .sp-crumb > i { transform: rotate(135deg) !important; }
+html body .sp-crumb > span:last-child, html body .sp-crumb > [aria-current] { display: inline-flex !important; align-items: center !important; padding: 7px 13px !important; border-radius: 999px !important; color: #26282B !important; font-weight: 700 !important;
+  background: linear-gradient(180deg, #FFD460, #F7C032) !important; box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 4px 14px -6px rgba(247,192,50,.7) !important; white-space: nowrap !important; -webkit-text-fill-color: #26282B !important; text-shadow: none !important; filter: none !important; animation: none !important; }
+html body .sp-crumb > span:last-child::before { display: none !important; }
+/* R22 #41: Compare with nothing picked: Samsoom explains under the button */
+html body .shop-dock .dk-tools { position: relative !important; }
+html body .dk-b.off { opacity: .72 !important; }
+html body .cmp-hint { position: absolute !important; top: calc(100% + 12px) !important; right: 0 !important; z-index: 40 !important; display: flex !important; align-items: center !important; gap: 12px !important; width: 320px !important; padding: 12px 14px 12px 10px !important; border-radius: 16px !important;
+  background: linear-gradient(180deg, #303236, #26282B) !important; color: #fff !important; border: 1px solid rgba(247,192,50,.35) !important; box-shadow: 0 18px 40px -14px rgba(0,0,0,.55) !important; animation: cmpHintIn .32s cubic-bezier(.2,.9,.25,1.2) both, cmpHintOut .3s ease 3.9s forwards !important; }
+html body .cmp-hint::before { content: '' !important; position: absolute !important; top: -6px !important; right: 28px !important; width: 10px !important; height: 10px !important; background: #303236 !important; border-left: 1px solid rgba(247,192,50,.35) !important; border-top: 1px solid rgba(247,192,50,.35) !important; transform: rotate(45deg) !important; }
+html body .cmp-hint-sam { flex: none !important; width: 52px !important; height: 52px !important; border-radius: 50% !important; background: radial-gradient(circle at 50% 40%, #FFD460, #F7C032) !important; display: grid !important; place-items: center !important; overflow: hidden !important; }
+html body .cmp-hint b { display: block !important; font: 700 14px/1.2 'Space Grotesk', sans-serif !important; color: #F7C032 !important; margin-bottom: 3px !important; }
+html body .cmp-hint small { display: block !important; font: 500 12.5px/1.4 Inter, sans-serif !important; color: rgba(255,255,255,.8) !important; }
+@keyframes cmpHintIn { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes cmpHintOut { to { opacity: 0; transform: translateY(-4px); } }
+
+/* R22 #49: Shop "Good to know". Brushed graphite metal (fine horizontal grain + one soft top light), no white light
+   blob (that was the odd glow), the six questions as dark glass plates in two columns, the open one lit on its edge. */
+html.se-f-shopgrid body #faq.fq-sec { background:
+    radial-gradient(70% 420px at 50% 0, rgba(255,255,255,.07), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #2E3033 0%, #26282B 45%, #1F2124 100%) !important; }
+html.se-f-shopgrid body #faq .se-tex .lt, html.se-f-shopgrid body #faq .se-tex .sh { display: none !important; }
+html.se-f-shopgrid body #faq .fq-wrap { max-width: 980px !important; }
+html.se-f-shopgrid body #faq .fq-list { display: grid !important; grid-template-columns: 1fr; gap: 12px !important; }
+html.se-f-shopgrid body #faq .fq-q { background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.025)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 18px 34px -24px rgba(0,0,0,.8) !important; border: 0 !important; border-radius: 16px !important; backdrop-filter: blur(6px); transition: box-shadow .25s, transform .25s cubic-bezier(.2,1.2,.4,1), background .25s !important; }
+html.se-f-shopgrid body #faq .fq-q:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(247,192,50,.45), 0 22px 36px -22px rgba(0,0,0,.85) !important; }
+html.se-f-shopgrid body #faq .fq-q.open { background: linear-gradient(160deg, rgba(247,192,50,.10), rgba(255,255,255,.03)) !important; box-shadow: inset 3px 0 0 #F7C032, inset 0 0 0 1px rgba(247,192,50,.55), 0 0 26px -8px rgba(247,192,50,.35) !important; }
+html.se-f-shopgrid body #faq .fq-q > button { color: #fff !important; }
+html.se-f-shopgrid body #faq .fq-q b { color: #fff !important; }
+html.se-f-shopgrid body #faq .fq-q i { color: #F7C032; }
+html.se-f-shopgrid body #faq .fq-a > p { color: rgba(255,255,255,.74) !important; }
+html.se-f-shopgrid body #faq .fq-tip, html.se-f-shopgrid body #faq .fq-tip span { color: rgba(255,255,255,.72) !important; }
+@media (max-width: 900px) { html.se-f-shopgrid body #faq .fq-list { grid-template-columns: 1fr; } }
+
+/* R22 (owner, screenshot terms): "Read the full terms" is not a button. It is bold text inside the line, like "Why am I
+   seeing this?", and turns yellow (with a yellow underline) on hover, focus and press. Same for every notice link. */
+html body .sn2 .sn2-ln:not(.y) { transition: color .18s, text-decoration-color .18s; text-decoration: underline 2px transparent !important; text-underline-offset: 3px; cursor: pointer; }
+html body .sn2 .sn2-ln:not(.y):hover, html body .sn2 .sn2-ln:not(.y):focus-visible, html body .sn2 .sn2-ln:not(.y):active { color: #D99A00 !important; text-decoration: underline 2px #F7C032 !important; outline: none; }
+
+/* R22 #35 · The Feed, bold social redesign. A graphite stage lit by the chosen network's own colours (three slow glows
+   that cross-fade when the network changes), the handle running in huge outlined type, white text on the left, glass
+   network buttons, and a real-angled phone (deeper turn, thicker titanium edge). Activity arrives as the phone's own
+   notification banner inside the glass; nothing floats around the device any more. */
+html body #social.fw-r22 { background: radial-gradient(120% 90% at 70% 40%, #2E3034 0%, #232528 45%, #1A1B1D 100%) !important; color: #fff; overflow: hidden; position: relative; }
+html body #social.fw-r22::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); z-index: 0; }
+html body #social.fw-r22 .fw-in { position: relative; z-index: 1; }
+html body #social.fw-r22 .fw-orb { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; z-index: 0; transition: background 1.2s ease; animation: fwOrb 16s ease-in-out infinite; }
+html body #social.fw-r22 .fw-orb.o1 { left: 8%; top: -10%; } html body #social.fw-r22 .fw-orb.o2 { right: -6%; top: 20%; animation-delay: -5s; } html body #social.fw-r22 .fw-orb.o3 { left: 40%; bottom: -30%; animation-delay: -10s; opacity: .4; }
+@keyframes fwOrb { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(40px, -30px) scale(1.08); } 66% { transform: translate(-30px, 24px) scale(.94); } }
+html body #social.net-ig .fw-orb.o1 { background: #DD2A7B; } html body #social.net-ig .fw-orb.o2 { background: #F58529; } html body #social.net-ig .fw-orb.o3 { background: #8134AF; }
+html body #social.net-tt .fw-orb.o1 { background: #25F4EE; } html body #social.net-tt .fw-orb.o2 { background: #FE2C55; } html body #social.net-tt .fw-orb.o3 { background: #25F4EE; opacity: .3; }
+html body #social.net-fb .fw-orb.o1 { background: #1877F2; } html body #social.net-fb .fw-orb.o2 { background: #42A5F5; } html body #social.net-fb .fw-orb.o3 { background: #0A5BD3; }
+html body #social.fw-r22 .fw-wall b { color: rgba(255,255,255,.035) !important; }
+html body #social.fw-r22 .fw-wall b:nth-child(even) { color: transparent !important; -webkit-text-stroke: 1.2px rgba(255,255,255,.09) !important; }
+html body #social.fw-r22 .fw-glow { display: none !important; }
+html body #social.fw-r22 .fw-eb { color: #F7C032 !important; }
+html body #social.fw-r22 .fw-h { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body #social.fw-r22 .fw-p { color: rgba(255,255,255,.72) !important; }
+html body #social.fw-r22 .fw-net-b { background: rgba(255,255,255,.06) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; backdrop-filter: blur(10px); transition: transform .2s cubic-bezier(.2,1.2,.4,1), box-shadow .2s, background .2s !important; }
+html body #social.fw-r22 .fw-net-b small { color: rgba(255,255,255,.6) !important; }
+html body #social.fw-r22 .fw-net-b:hover { transform: translateY(-2px); background: rgba(255,255,255,.1) !important; }
+html body #social.fw-r22 .fw-net-b.on { background: rgba(255,255,255,.12) !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35), 0 12px 30px -12px var(--c, #F7C032) !important; }
+html body #social.fw-r22 .fw-qr { background: rgba(255,255,255,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px -24px rgba(0,0,0,.8) !important; backdrop-filter: blur(12px); }
+html body #social.fw-r22 .fw-try { background: rgba(255,255,255,.08) !important; color: rgba(255,255,255,.75) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; }
+html body #social.fw-r22 .fw-notes { display: none !important; }
+/* the phone: a deeper three-quarter turn, so the titanium side reads as a real edge */
+html body #social.fw-r22 .fx { --D: 30px; }
+html body #social.fw-r22 .fx-tilt { transform: rotateY(-30deg) rotateX(8deg) rotateZ(1.5deg); }
+html body #social.fw-r22.on .fx-tilt { animation: fxIn .9s cubic-bezier(.2,.9,.25,1) both, fwSway22 12s ease-in-out .9s infinite !important; }
+@keyframes fwSway22 { 0%, 100% { transform: rotateY(-30deg) rotateX(8deg) rotateZ(1.5deg); } 50% { transform: rotateY(-22deg) rotateX(5deg) rotateZ(.8deg) translateY(-10px); } }
+html[dir="rtl"] body #social.fw-r22 .fx-tilt, html[dir="rtl"] body #social.fw-r22.on .fx-tilt { transform: rotateY(30deg) rotateX(8deg) rotateZ(-1.5deg); animation: fxIn .9s both !important; }
+html body #social.fw-r22 .fx-floor { opacity: 1; filter: blur(6px); background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent) !important; }
+/* the banner inside the glass */
+html body #social .fx-ban { position: absolute; left: 8px; right: 8px; top: 46px; z-index: 8; display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 18px; background: rgba(245,246,248,.95); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); color: #1A1B1D; animation: fxBan 3.2s cubic-bezier(.2,.9,.25,1) both; pointer-events: none; }
+html body #social .fx-ban .ap { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+html body #social .fx-ban .ap img { width: 18px; height: 18px; }
+html body #social .fx-ban span { display: grid; min-width: 0; }
+html body #social .fx-ban small { font: 600 8.5px/1.2 Inter, sans-serif; letter-spacing: .06em; color: #6B7076; }
+html body #social .fx-ban b { font: 700 11.5px/1.25 Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #social .fx-ban em { font: 400 10px/1.25 Inter, sans-serif; font-style: normal; color: #4A4D52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes fxBan { 0% { opacity: 0; transform: translateY(-120%) scale(.96); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-120%) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { html body #social.fw-r22 .fw-orb, html body #social .fx-ban { animation: none; } }
+
+/* R22 #32 · Sam Charge. Cards in real card stock: no busy guilloche swirls; a fine brushed grain, one soft sheen that
+   travels on hover and a crisp edge. The left panel is clean graphite glass (no odd textured material), the card choice
+   is three proper pills with a little colour swatch, and the level track is a slim lit rail with clear stops. */
+html body #circuit .cx-guil { opacity: .12 !important; }
+html body #circuit .cx-metal { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 4px) !important; mix-blend-mode: overlay; opacity: 1 !important; }
+html body #circuit .cx-sheen { background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 46%, rgba(255,255,255,.06) 52%, transparent 62%) !important; background-size: 260% 100% !important; animation: mxSheen 6s ease-in-out infinite !important; }
+@keyframes mxSheen { 0%, 20% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
+html body #circuit .mx-panel { background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)) !important; background-image: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 30px 60px -30px rgba(0,0,0,.7) !important; border: 0 !important; backdrop-filter: blur(10px); }
+html body #circuit .mx-panel::before, html body #circuit .mx-panel::after { display: none !important; }
+html body #circuit .mx-ph { color: rgba(255,255,255,.62) !important; }
+html body #circuit .mx-ph i { background: #F7C032 !important; color: #26282B !important; }
+html body #circuit .mx-seg { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+html body #circuit .mx-seg button { height: 46px; border-radius: 12px !important; background: rgba(255,255,255,.05) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; color: rgba(255,255,255,.8) !important; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .2s cubic-bezier(.2,1.2,.4,1), box-shadow .2s, background .2s !important; }
+html body #circuit .mx-seg button:hover { transform: translateY(-2px); background: rgba(255,255,255,.09) !important; }
+html body #circuit .mx-seg button.on { background: rgba(247,192,50,.12) !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 18px -6px rgba(247,192,50,.6) !important; }
+html body #circuit .mx-seg button::after { display: none !important; }
+html body #circuit .mx-seg button i { width: 18px !important; height: 12px !important; border-radius: 3px !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 2px 4px rgba(0,0,0,.4) !important; }
+html body #circuit .mx-seg button:nth-child(1) i { background: linear-gradient(135deg, #F2F3F5, #A9ADB3) !important; }
+html body #circuit .mx-seg button:nth-child(2) i { background: linear-gradient(135deg, #4A4D52, #1A1B1D) !important; }
+html body #circuit .mx-seg button:nth-child(3) i { background: linear-gradient(135deg, #FFD86B, #F7C032) !important; }
+html body #circuit .mx-f input { background: rgba(0,0,0,.22) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; border: 0 !important; border-radius: 12px !important; color: #fff !important; transition: box-shadow .2s; }
+html body #circuit .mx-f input:focus { box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 16px -6px rgba(247,192,50,.6) !important; outline: none; }
+html body #circuit .mx-track { height: 4px !important; border-radius: 4px !important; background: rgba(255,255,255,.1) !important; }
+html body #circuit .mx-fill { background: linear-gradient(90deg, #F7C032, #FFE08A) !important; box-shadow: 0 0 12px rgba(247,192,50,.7) !important; border-radius: 4px !important; }
+
+/* R22 #21: hero phone ads name the grades (Shop colours) or the sub-parts inside each family */
+.hr-chips { position: absolute; left: 9%; top: 128px; width: 84%; height: 17px; overflow: hidden; display: flex; flex-wrap: wrap; gap: 4px; }
+.hr-chip { display: inline-flex; align-items: center; gap: 4px; height: 17px; padding: 0 6px; border-radius: 5px; font: 600 8.6px/1 Inter, sans-serif; letter-spacing: .01em; white-space: nowrap; }
+.hr-chip::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--dot); flex: none; }
+.hr-cn { display: inline-block; }
+.hr-cn::first-letter { text-transform: uppercase; }
+
+/* R22 #29 (full check): the pallet stage stretches to the builder's height; the pallet sat at the bottom and left the top half of the
+   lit stage empty. The pallet now sits in the middle of the light, a little larger, with the caption still on the floor line */
+.wf .wf-floor { justify-content: center !important; }
+.wf .wf-stage3 { margin: auto auto 8px !important; width: min(100%, 760px) !important; }
+.wf .wf-floor-cap { margin-top: auto; }
+
+/* R22 (owner: "the shine of SAM ELECTRONICS in the footer must glow more, like the circuits; now it is a bit dead"): the light that runs
+   across the wordmark is the circuits' own LED light: a hot yellow-white core with a yellow halo around it (the same glow the traces
+   carry), every ~6 s, resting between runs; the letters keep their dark brushed metal */
+html body footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0 38%, rgba(247,192,50,.18) 43%, rgba(255,214,96,.75) 47.5%, rgba(255,246,214,1) 50%, rgba(255,214,96,.75) 52.5%, rgba(247,192,50,.18) 57%, transparent 62% 100%) !important;
+  background-size: 300% 100% !important; animation: ftLed22 6.4s cubic-bezier(.45,0,.3,1) infinite !important; mix-blend-mode: normal !important;
+  filter: drop-shadow(0 0 6px rgba(247,192,50,.85)) drop-shadow(0 0 18px rgba(247,192,50,.55)) drop-shadow(0 0 42px rgba(247,192,50,.3)) !important; }
+@keyframes ftLed22 { 0%, 8% { background-position: 130% 0; } 62%, 100% { background-position: -30% 0; } }
+@media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after { animation: none !important; background-position: 50% 0 !important; } }
+
+/* R23 #14 (owner: "boxes all have their own shadows spammed; the way they get thrown at the pallet looks fake"): cartons are lowered
+   into place (a short ease down from just above, a soft 1 px settle), no bounce from far up; the stack shares one contact shadow */
+.wf-ct3.drop { animation: wfLower23 .55s cubic-bezier(.22, .9, .3, 1) both !important; }
+@keyframes wfLower23 { 0% { opacity: 0; transform: translate(var(--x), calc(var(--y) - 7%)); } 35% { opacity: 1; } 88% { transform: translate(var(--x), calc(var(--y) + .25%)); } 100% { opacity: 1; transform: translate(var(--x), var(--y)); } }
+
+/* R23 #2 (owner: "the timer glow comes in glitchy, blurry and broken"): the glow (two drop-shadows reaching ~18px) was clipped at 12px,
+   which cut a hard edge through the blur. The clip now leaves the glow its full room, the layer stays on the GPU while it drains, and
+   one softer shadow replaces the double blur */
+html body .se-et2 i, html body .se-et2[data-pill] i { filter: drop-shadow(0 0 4px rgba(247,192,50,.8)) !important; will-change: clip-path; clip-path: inset(-30px -30px -30px 0); animation-name: seEt23 !important; }
+@keyframes seEt23 { from { clip-path: inset(-30px -30px -30px 0); } to { clip-path: inset(-30px 100% -30px 0); } }
+html[dir="rtl"] body .se-et2 i, html[dir="rtl"] body .se-et2[data-pill] i { animation-name: seEt23r !important; clip-path: inset(-30px 0 -30px -30px); }
+@keyframes seEt23r { from { clip-path: inset(-30px 0 -30px -30px); } to { clip-path: inset(-30px 0 -30px 100%); } }
+
+/* R23 #5 (owner: "while the cookie bar shows, Samsoom's shortcut is pushed up, so weird; put the cookie bar on the left in English, on the
+   right in other-direction languages, and Samsoom stays down in his place"): on laptop the bar is anchored to the reading-start side and
+   stops short of Samsoom's corner; Samsoom keeps his own position */
+@media (min-width: 761px) {
+  html body .sc2-banner { left: 20px !important; right: auto !important; margin: 0 !important; width: auto !important; max-width: min(900px, calc(100vw - 150px)) !important; }
+  html[dir="rtl"] body .sc2-banner { right: 20px !important; left: auto !important; }
+  html.se-ck-on body div:has(> button[data-tour="samsoom"]) { bottom: 24px !important; }
+}
+
+/* R23 #8 (owner: language pop-up "too wide", "Samsoom circle smaller", "battery charging red to green with the percentage"):
+   a compact card with no empty well, a smaller Samsoom medallion, and a real battery on his badge that fills red → amber → green
+   with the percentage on it; the bar under the text fills in the same colour */
+html body .sn2.lp3 { width: min(340px, calc(100vw - 28px)) !important; min-height: 0 !important; padding-top: 62px !important; padding-bottom: 20px !important; }
+html body .sn2.lp3 .sn2-sam { width: 88px !important; height: 88px !important; top: -44px !important; margin-left: -44px !important; }
+html[dir="rtl"] body .sn2.lp3 .sn2-sam { margin-left: 0 !important; margin-right: -44px !important; }
+html body .sn2.lp3 .sn2-sam { overflow: visible !important; }
+html body .sn2.lp3 .sn2-sam .lp3-jump { transform: scale(.78); clip-path: circle(56% at 50% 50%); }
+html body .sn2.lp3 .sn2-h { min-height: 0 !important; margin-top: 4px; }
+html body .sn2.lp3 .lp3-meta { margin-top: 16px !important; }
+html body .sn2.lp3 .lp3-batc { left: calc(50% + 22px) !important; top: 12px !important; width: 34px !important; height: 34px !important; z-index: 3; background: #26282B !important; }
+html[dir="rtl"] body .sn2.lp3 .lp3-batc { left: auto !important; right: calc(50% + 22px) !important; }
+html body .sn2.lp3 .lp3-batc .cell { position: relative; display: block; width: 17px; height: 10px; border: 1.6px solid rgba(255,255,255,.9); border-radius: 3px; box-sizing: border-box; margin-right: 2px; }
+html body .sn2.lp3 .lp3-batc .cell::after { content: ''; position: absolute; right: -3.6px; top: 2px; width: 2px; height: 3.5px; border-radius: 1px; background: rgba(255,255,255,.9); }
+html body .sn2.lp3 .lp3-batc .cell i { position: absolute; left: 1.2px; top: 1.2px; bottom: 1.2px; right: 1.2px; border-radius: 1px; background: var(--bc); transform-origin: left center; box-shadow: 0 0 5px var(--bc); }
+
+/* R23 #9 (owner: "the same hands everywhere, and they must move, including his fingers, like a human hand does, not stay 2D
+   frozen; if he holds something I want to see his fingers move and the hand angle"): every Samsoom hand on the site is the one
+   CuteHand; each finger now bends from its knuckle on its own slow rhythm (staggered, never in unison), the thumb answers, and
+   while he holds something (paper, tool, tag…) the fingers close into a grip and tap on it */
+.smf, .smth { transform-box: fill-box; transform-origin: 50% 0; animation: smFing 3.1s cubic-bezier(.45,0,.55,1) infinite; }
+.smf0 { animation-delay: -.2s; } .smf1 { animation-delay: -.65s; } .smf2 { animation-delay: -1.1s; } .smf3 { animation-delay: -1.55s; }
+.smth { transform-origin: 0 100%; animation-name: smThumb; animation-duration: 3.4s; }
+@keyframes smFing { 0%, 100% { transform: scaleY(1) rotate(0deg); } 30% { transform: scaleY(.86) rotate(-5deg); } 55% { transform: scaleY(.95) rotate(2deg); } 75% { transform: scaleY(.9) rotate(-2deg); } }
+@keyframes smThumb { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-9deg); } 70% { transform: rotate(4deg); } }
+.sm-holding .smf { animation: smGrip 1.5s cubic-bezier(.45,0,.55,1) infinite; }
+.sm-holding .smf0 { animation-delay: 0s; } .sm-holding .smf1 { animation-delay: -.3s; } .sm-holding .smf2 { animation-delay: -.55s; } .sm-holding .smf3 { animation-delay: -.95s; }
+@keyframes smGrip { 0%, 100% { transform: scaleY(.66) rotate(-4deg); } 18% { transform: scaleY(.8) rotate(2deg); } 32% { transform: scaleY(.64) rotate(-5deg); } }
+@media (prefers-reduced-motion: reduce) { .smf, .smth, .sm-holding .smf { animation: none !important; } }
+
+/* R23 #9 · currency: the SAME Samsoom, framed closer (head, glasses, hands and the sheet fill the medallion instead of a tiny
+   full-body figure), clear reading glasses (thin graphite rims, clear lenses with a sharp glint, not dark sunglasses) and a
+   bigger, real sheet held at reading height that he actually reads (eyes run along the lines) */
+.sm-specs i { border-width: 2.4px !important; background: linear-gradient(128deg, rgba(255,255,255,.7) 0 9%, rgba(255,255,255,0) 10% 62%, rgba(255,255,255,.35) 63% 68%, rgba(255,255,255,0) 69%), rgba(225,238,248,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -3px 6px rgba(160,190,215,.18), 0 2px 3px rgba(38,40,43,.3) !important; }
+.sm-specs b { border-width: 2.4px !important; }
+.sm-specs i::after { height: 2.4px !important; }
+.sm-paper { left: -52px !important; top: -100px !important; width: 74px !important; height: 94px !important; }
+.sm-paper .pg { padding: 9px 8px !important; gap: 5px !important; }
+.sm-paper .pg em { font-size: 8px !important; }
+.sm-paper .pg i { height: 2.4px !important; background: #6E7278 !important; }
+html body .sn2.cur-pop .cur-sign { left: calc(50% + 22px) !important; top: 12px !important; width: 34px !important; height: 34px !important; z-index: 3; background: #26282B !important; color: #F7C032 !important; }
+html[dir="rtl"] body .sn2.cur-pop .cur-sign { left: auto !important; right: calc(50% + 22px) !important; }
+html body .sn2.cur-pop .cur-sign b { font: 800 13px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -.02em; }
+html body .sn2.cur-pop .cur-sign b:not(:empty) { display: block; }
+html body .sn2.cur-pop.done .cur-sign { animation: curSign .5s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes curSign { 0% { transform: scale(.6); } 100% { transform: none; } }
+html body .sn2.cur-pop .cur-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 4px; }
+html body .sn2.cur-pop .cur-c { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 8px; border-radius: 16px; background: #F3F4F6; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); }
+html body .sn2.cur-pop .cur-c img { width: 20px; height: 14px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(38,40,43,.12); }
+html body .sn2.cur-pop .cur-c b { font: 800 13px/1 'JetBrains Mono', ui-monospace, monospace; color: #26282B; }
+html body .sn2.cur-pop .cur-c.on { background: #26282B; box-shadow: 0 0 0 1.5px #F7C032, 0 0 12px rgba(247,192,50,.35); }
+html body .sn2.cur-pop .cur-c.on b { color: #F7C032; }
+html body .sn2.cur-pop .cur-to { color: #26282B; display: grid; place-items: center; animation: curTo 1.1s ease-in-out infinite; }
+html body .sn2.cur-pop .cur-line.done .cur-to { animation: none; }
+@keyframes curTo { 0%, 100% { transform: translateX(-2px); opacity: .55; } 50% { transform: translateX(2px); opacity: 1; } }
+html body .sn2.cur-pop .cur-rate { margin: 6px 0 0 !important; padding: 0 !important; background: none !important; font: 600 11.5px/1.2 'JetBrains Mono', ui-monospace, monospace !important; color: #6E7278 !important; }
+html body .sn2.cur-pop .cur-ex { margin-top: 10px; }
+
+/* R23 #11: the lifted brand glows in its own colour (as it did before); on leave it fades out in place (the real one fades back in) */
+.se-rail-pop { transition: background .3s ease, box-shadow .35s ease, opacity .38s ease, filter .38s ease !important; }
+.se-rail-pop.on { transform: none; background: linear-gradient(180deg, #303236, #26282B) !important;
+  box-shadow: 0 18px 40px -14px rgba(0,0,0,.6), 0 0 0 1.5px var(--bc), 0 0 22px -2px color-mix(in srgb, var(--bc) 70%, transparent), inset 0 0 18px -6px color-mix(in srgb, var(--bc) 55%, transparent) !important; }
+.se-rail-pop.on img, .se-rail-pop.on svg { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--bc) 80%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--bc) 45%, transparent)); transition: filter .35s ease; }
+.se-rail-pop.back { opacity: 0; filter: blur(1.5px); background: transparent !important; box-shadow: none !important; }
+
+/* R23 #15: the board's pictures are the Shop's part + carton, shown whole (no crop) on a light tile */
+html body .lb-th { width: 44px !important; height: 44px !important; border-radius: 10px !important; overflow: hidden !important; }
+html body .lb-th img { position: static !important; transform: none !important; width: 100% !important; height: 100% !important; object-fit: contain !important; padding: 2px; box-sizing: border-box; }
+html body .lb-th.ph { background: radial-gradient(120% 90% at 50% 18%, #3D3E3F 0%, #26282B 70%) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+/* R23 #15: the deals belt rests on three whole cards: no faded, half-cut cards at the edges */
+html body #deals .dl-track { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* R23 #16 (owner: "the rig phone isn't real: textures, material, size, shadows, especially the edges"): one solid machined
+   titanium band (dark chamfer, brushed band, polished lip) with a moving-light sheen, a true black display bezel, and a grounded shadow */
+html body .bt-phone { border-radius: 38px !important;
+  box-shadow: 0 0 0 1px #16171A,
+    3px 6px 4px -1px rgba(0,0,0,.55), 10px 22px 24px -2px rgba(0,0,0,.55), 26px 48px 60px -12px rgba(0,0,0,.42) !important; }
+html body .bt-phone::before { content: '' !important; display: block !important; position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important;
+  left: 0 !important; top: 0 !important; transform: none !important; border: 0 !important; border-radius: 38px !important; pointer-events: none; z-index: 3; box-shadow: inset 0 0 0 1px rgba(0,0,0,.6) !important; padding: 7px !important; box-sizing: border-box !important;
+  background: linear-gradient(115deg, #C9CDD2 0%, #7C8187 14%, #555A60 40%, #8D9298 62%, #E2E5E8 80%, #6A6F75 100%) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important; -webkit-mask-composite: xor !important; mask-composite: exclude !important; }
+html body .bt-screen { box-shadow: inset 0 0 0 3px #050506, inset 0 0 0 4px rgba(255,255,255,.06), inset 0 0 16px rgba(0,0,0,.6) !important; }
+/* the side keys: a machined power key on the right, volume keys on the left (one element, two keys via box-shadow) */
+html body .bt-phone::after { content: '' !important; display: block !important; position: absolute !important; right: -3px !important; left: auto !important; top: 92px !important; width: 4px !important; height: 50px !important; border-radius: 0 3px 3px 0 !important; z-index: 2;
+  background: linear-gradient(90deg, #3A3D42, #A9AEB4 45%, #5C6066) !important; box-shadow: -216px 0 0 0 #6E7379 !important; } /* the volume key, mirrored on the left edge */
+
+/* R23 #17 (owner: "THE FEED background MUST BE YELLOW, the phone is still 2D"): brand-yellow section, graphite type,
+   white glass chips, and a thicker phone turned further so its titanium side and depth read at first glance */
+html body #social.fw-r22 { background: radial-gradient(60% 70% at 74% 42%, rgba(255,255,255,.42), rgba(255,255,255,0) 62%), linear-gradient(160deg, #FAD04E 0%, #F7C032 48%, #EDB21F 100%) !important; color: #26282B !important; }
+html body #social.fw-r22::after { background: repeating-linear-gradient(0deg, rgba(38,40,43,.025) 0 1px, transparent 1px 3px) !important; }
+html body #social.fw-r22 .fw-orb { display: none !important; }
+html body #social.fw-r22 .fw-wall b { color: rgba(38,40,43,.045) !important; }
+html body #social.fw-r22 .fw-wall b:nth-child(even) { color: transparent !important; -webkit-text-stroke: 1.2px rgba(38,40,43,.1) !important; }
+html body #social.fw-r22 .fw-eb { color: #26282B !important; opacity: .78; }
+html body #social.fw-r22 .fw-h { color: #1A1B1D !important; -webkit-text-fill-color: #1A1B1D !important; }
+html body #social.fw-r22 .fw-p { color: rgba(38,40,43,.78) !important; }
+html body #social.fw-r22 .fw-net-b { background: rgba(255,255,255,.5) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 10px 24px -16px rgba(80,55,0,.6) !important; }
+html body #social.fw-r22 .fw-net-b small { color: rgba(38,40,43,.62) !important; }
+html body #social.fw-r22 .fw-net-b:hover { background: rgba(255,255,255,.75) !important; }
+html body #social.fw-r22 .fw-net-b.on { background: #fff !important; box-shadow: inset 0 0 0 1.5px var(--c, #26282B), 0 16px 30px -16px rgba(80,55,0,.7) !important; }
+html body #social.fw-r22 .fw-qr { background: #26282B !important; color: #fff !important; box-shadow: 0 26px 50px -24px rgba(80,55,0,.75) !important; }
+html body #social.fw-r22 .fw-try { background: rgba(38,40,43,.88) !important; color: #fff !important; box-shadow: none !important; }
+html body #social.fw-r22 .fx { --D: 40px; }
+html body #social.fw-r22 .fx-tilt, html body #social.fw-r22.on .fx-tilt { transform: rotateY(-34deg) rotateX(9deg) rotateZ(1.5deg); }
+@keyframes fwSway22 { 0%, 100% { transform: rotateY(-34deg) rotateX(9deg) rotateZ(1.5deg); } 50% { transform: rotateY(-26deg) rotateX(6deg) rotateZ(.8deg) translateY(-10px); } }
+html body #social.fw-r22 .fx-floor { left: 4% !important; right: -30% !important; bottom: -40px !important; height: 70px !important; filter: blur(10px) !important; background: radial-gradient(closest-side, rgba(70,45,0,.55), rgba(70,45,0,0)) !important; }
+html body #social.fw-r22 .fx { --D: 58px; }
+html body #social.fw-r22 .fx-ext i { background: linear-gradient(180deg, #FFFFFF 0%, #C4C8CD 10%, #E9EBEE 30%, #8F949A 55%, #D5D8DC 78%, #7E838A 100%) !important;
+  filter: brightness(calc(.62 + .62 * sin(var(--i) / 13 * 3.1416))) !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+html body #social.fw-r22 .fx-ext i:last-child { background: #3A3D42 !important; filter: none !important; }
+
+/* R23 #18 (owner: "each icon coloured like the logo in the bar"): the social pop-up's header and preview marks are the
+   same full-colour app tiles as the tab bar, never a black outline */
+html body .cx2.lit.lp2.k-social .lp2-mark { background: transparent !important; box-shadow: none !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg { --s: 56px !important; width: 56px !important; height: 56px !important; border-radius: 16px !important; box-shadow: 0 10px 22px -10px rgba(38,40,43,.5) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg.instagram { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg.facebook { background: linear-gradient(180deg, #3B8BFF, #0866FF 55%, #0758D8) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg.tiktok { background: linear-gradient(180deg, #2A2A2E, #010101) !important; }
+html body .cx2.lit.lp2.k-social .lp2-mark .blg::before { width: 60% !important; height: 60% !important; background: #fff !important; }
+html body .cx2.lit.lp2 .blg.lp2-pnet { --s: 26px; width: 26px; height: 26px; position: absolute; right: 12px; top: 12px; }
+html[dir="rtl"] body .cx2.lit.lp2 .blg.lp2-pnet { right: auto; left: 12px; }
+
+/* R23 #19 (owner: "Google Maps / review pop-ups still broken"): the same clean head as the social and WhatsApp sheets
+   (white, a real logo tile, graphite title) instead of the rainbow banner; a readable "Google ★★★★★" mark in the tab */
+html body .cx2.lit.lp2.k-map .cx2-heading, html body .cx2.lit.lp2.k-review .cx2-heading { background: transparent !important; color: #26282B !important; box-shadow: none !important; min-height: 0 !important; padding: 4px 0 16px !important; border-radius: 0 !important; }
+html body .cx2.lit.lp2.k-map .cx2-heading::before, html body .cx2.lit.lp2.k-map .cx2-heading::after, html body .cx2.lit.lp2.k-review .cx2-heading::before, html body .cx2.lit.lp2.k-review .cx2-heading::after { display: none !important; }
+html body .cx2.lit.lp2.k-map .cx2-h, html body .cx2.lit.lp2.k-review .cx2-h { color: #26282B !important; -webkit-text-fill-color: #26282B !important; text-shadow: none !important; }
+html body .cx2.lit.lp2.k-map .lp2-mark, html body .cx2.lit.lp2.k-review .lp2-mark { width: 56px !important; height: 56px !important; border-radius: 16px !important; background: #fff !important; box-shadow: inset 0 0 0 1px #E3E5E8, 0 8px 18px -8px rgba(38,40,43,.35) !important; display: grid !important; place-items: center !important; }
+html body .cx2.lit.lp2.k-map .lp2-mark > img { width: 32px !important; height: 32px !important; object-fit: contain; }
+html body .cx2.lit.lp2.k-review .lp2-mark { width: 92px !important; }
+html body .cx2.lit.lp2.k-review .lp2-mark > img { width: 76px !important; height: 40px !important; object-fit: contain; }
+html body .cx2.lit.lp2 .ct-swb .lp2-ti[src*="reviews-stars"] { width: 46px !important; height: 22px !important; object-fit: contain; }
+/* the map pane: the drawn street map shows at once and the live Google map fades in over it once loaded */
+html body .cx2.lp2.k-map .lp2-view { animation: none !important; background: #F1F3F4 !important; }
+html body .cx2.lp2.k-map .lp2-view iframe { opacity: 0; transition: opacity .5s ease; }
+html body .cx2.lp2.k-map .lp2-view iframe.ld { opacity: 1; }
+html body .cx2.lp2.k-map .lp2-street { display: block !important; }
+
+/* R23 #21 (owner: "the Samsoom screenshot pop-up isn't fast enough"): the copyright notice is visible on the very first
+   painted frame (it starts almost opaque and settles in 160ms), and its veil skips the page blur, which cost the first frames */
+html body .sn2.sn2-stop { animation: sn2Snap .16s cubic-bezier(.2,.9,.3,1) both !important; }
+@keyframes sn2Snap { from { opacity: .82; transform: scale(.975); } to { opacity: 1; transform: none; } }
+html body .sn2-veil:has(> .sn2.sn2-stop) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(20,21,23,.62) !important; animation: none !important; }
+/* R23 #21 (owner: "the Read is a button in the text; make it bold like 'Why am I seeing this?', yellow when hovered or
+   clicked"): every text link inside these notices is plain bold graphite text, no box, no underline; hover, focus and
+   press turn the text brand yellow */
+html body .sn2 .sn2-ln, html body .sn2 .sn2-ln.y { font-weight: 700 !important; color: #26282B !important; background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; text-decoration: none !important; transition: color .15s ease; cursor: pointer; }
+html body .sn2 .sn2-ln:not(.zz):hover, html body .sn2 .sn2-ln:not(.zz):focus-visible, html body .sn2 .sn2-ln:not(.zz):active { color: #E8AB00 !important; background: none !important; text-decoration: none !important; outline: none; }
+html[data-theme="dark"] body .sn2 .sn2-ln { color: #F2F3F5 !important; }
+html[data-theme="dark"] body .sn2 .sn2-ln:hover { color: #F7C032 !important; }
+
+/* R23 #9 (owner, again: "Samsoom seems 2D, weird layout and size, what you show is unprofessional; keep the same Samsoom,
+   just improve the movements"): the medallion only crops BELOW its centre, so his head, glasses, arm and the rate sheet
+   rise out of it in 3D (he was squashed flat inside a circle before); one Samsoom glides between poses; the body is one
+   conversion ticket (the currency you had, the new one with its full name, the amount counting up with the bar) */
+html body .sn2.cur-pop { width: min(368px, calc(100vw - 32px)) !important; padding-top: 58px !important; }
+html body .sn2.cur-pop .sn2-sam { width: 96px !important; height: 96px !important; top: -52px !important; margin-left: -48px !important; overflow: visible !important;
+  clip-path: path('M -90 -160 L 186 -160 L 186 48 L 96 48 A 48 48 0 0 1 0 48 L -90 48 Z') !important; }
+html[dir="rtl"] body .sn2.cur-pop .sn2-sam { margin-left: 0 !important; margin-right: -48px !important; }
+html body .sn2.cur-pop .sn2-sam .cur-sam { position: absolute !important; left: 50%; bottom: 8px; display: block; transform: translateX(-50%) scale(.8) !important; transform-origin: 50% 100%;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1) !important; filter: drop-shadow(0 6px 6px rgba(38,40,43,.22)); }
+html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side { transform: translateX(-50%) scale(.8) perspective(420px) rotateY(-26deg) !important; }
+.cur-sam .fx-strain.r { right: 6% !important; top: 14% !important; }
+.sm-paper { animation-duration: .6s, 2.4s !important; }
+@keyframes smPaperIn { 0% { transform: translate(34px, 30px) rotate(28deg) scale(.7); opacity: 0; } 35% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+html body .sn2.cur-pop .cur-sign { left: calc(50% + 26px) !important; top: 14px !important; }
+html[dir="rtl"] body .sn2.cur-pop .cur-sign { right: calc(50% + 26px) !important; }
+html body .sn2.cur-pop .sn2-h { margin-top: 2px; }
+.cur-tk { position: relative; display: grid; gap: 4px; width: 100%; margin: 14px 0 2px; padding: 4px; border-radius: 15px; background: #F4F5F7; box-shadow: inset 0 0 0 1px rgba(38,40,43,.07); box-sizing: border-box; }
+.cur-row { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 11px; height: 48px; padding: 0 14px 0 12px; border-radius: 11px; text-align: left; }
+.cur-row img { width: 26px; height: 18px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px rgba(38,40,43,.12), 0 1px 2px rgba(38,40,43,.18); }
+.cur-nm { display: grid; gap: 3px; min-width: 0; }
+.cur-nm b { font: 800 13px/1 'JetBrains Mono', ui-monospace, monospace; color: #26282B; letter-spacing: .02em; }
+.cur-nm small { font: 500 11.5px/1.1 'Inter', system-ui, sans-serif; color: #6E7278; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cur-row em { font: 700 16px/1 'Space Grotesk', system-ui, sans-serif; font-style: normal; color: #6E7278; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.cur-row.on { background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #F7C032, 0 1px 2px rgba(38,40,43,.08), 0 6px 14px rgba(38,40,43,.07); }
+.cur-row.on em { color: #26282B; font-size: 18px; }
+.cur-tk.done .cur-row.on em { animation: curPop .45s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes curPop { 0% { transform: scale(.9); } 100% { transform: none; } }
+.cur-sw { position: absolute; left: 29px; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; display: grid; place-items: center; border-radius: 50%; background: #26282B; color: #F7C032; box-shadow: 0 0 0 3px #F4F5F7; z-index: 1; }
+.cur-tk:not(.done) .cur-sw svg { animation: curSw 1.1s ease-in-out infinite; }
+@keyframes curSw { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(1.5px); } }
+html body .sn2.cur-pop .cur-rate { margin: 8px 0 0 !important; font: 600 11.5px/1.2 'JetBrains Mono', ui-monospace, monospace !important; color: #6E7278 !important; }
+html body .sn2.cur-pop .cur-rate span { font-family: 'Inter', system-ui, sans-serif; font-weight: 600; color: #3D3E3F; }
+html body .sn2.cur-pop .lp3-meta { margin-top: 12px !important; width: 100%; }
+html[data-theme="dark"] .cur-tk { background: #1A1B1D; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+html[data-theme="dark"] .cur-row.on { background: #26282B; } html[data-theme="dark"] .cur-row.on em, html[data-theme="dark"] .cur-nm b { color: #FFFFFF; }
+html[data-theme="dark"] .cur-sw { box-shadow: 0 0 0 3px #1A1B1D; }
+@media (prefers-reduced-motion: reduce) { .cur-tk .cur-sw svg, .cur-tk.done .cur-row.on em { animation: none !important; } }
+
+/* languages (German, Tagalog …): the brand strip's two buttons ran off the right edge. They may now shrink to the column,
+   and FitText scales their text down to fit (never below 78%). */
+.hb-acts > button, .hb-acts > a { flex: 0 1 auto !important; min-width: 0 !important; overflow: hidden !important; }
+
+/* languages (Yoruba, Hausa …): the teardown family chips' names and the small line under them may not spill out of the
+   chip; FitText scales them down first, "…" only as a last resort */
+#teardown a[href="#models"] > span:not(:first-child) { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+/* languages (Oromo, French, Spanish, Tagalog): the founder card's "Leading since 2003" line was cut with "…"; at 8px it
+   cannot shrink, so it wraps onto a second line inside the band instead */
+.tm-slot.f .tm-band span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-align: end; line-height: 1.25; }
+
+/* R24 #2 (owner: "the timer glow of each pop-up still has a blur with a sharp cut, not a smooth glow"): the line used to drain
+   with clip-path, a straight vertical cut through the glow. It now drains with a soft mask: the last 32px fade out, so the glow
+   tapers like a light being pulled in. The mask reaches 40px past every edge so the glow itself is never cut. */
+@property --et-p { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+html body .se-et2 i, html body .se-et2[data-pill] i {
+  clip-path: none !important; will-change: auto;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+          mask-image: linear-gradient(90deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+  -webkit-mask-size: calc(100% + 80px) 100%; mask-size: calc(100% + 80px) 100%;
+  -webkit-mask-position: -40px 0; mask-position: -40px 0;
+  -webkit-mask-repeat: repeat-y; mask-repeat: repeat-y;
+  -webkit-mask-clip: no-clip; mask-clip: no-clip;
+  animation-name: seEt24 !important;
+}
+@keyframes seEt24 { from { --et-p: 100%; } to { --et-p: 0%; } }
+html[dir="rtl"] body .se-et2 i, html[dir="rtl"] body .se-et2[data-pill] i {
+  -webkit-mask-image: linear-gradient(270deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+          mask-image: linear-gradient(270deg, #000 calc(var(--et-p) - 32px), transparent var(--et-p)) !important;
+  animation-name: seEt24 !important;
+}
+
+/* R24 #3 (owner: "the yellow circle for the time on the bar doesn't match the red and green glowing ones, they must be the same"):
+   one light for every state: same size, core, glow and the same two slow waves; only the colour changes */
+html body .se-led:is([data-s]) { animation: none !important; }
+html body .se-led:is([data-s])::before, html body .se-led:is([data-s])::after { animation-duration: 3.2s !important; animation-timing-function: cubic-bezier(.2, .6, .3, 1) !important; }
+html body .se-led:is([data-s])::before { animation-delay: 1.6s !important; }
+html body .se-led:is([data-s])::after { animation-delay: 0s !important; }
+
+/* R24 #4 (owner: "the × of each notification appears on top of the time it was sent"): the × has its own column after the
+   time (no longer floating over it); it still shows on hover (always on touch screens) */
+html body .nb-it { grid-template-columns: 34px minmax(0, 1fr) auto 22px !important; column-gap: 10px; align-items: start; }
+html body .nb-it > em { align-self: start; padding-top: 3px; white-space: nowrap; }
+html body .nb-dx { position: static !important; top: auto !important; inset-inline-end: auto !important; align-self: start; margin-top: -1px; }
+html[data-theme="dark"] body .nb-dx { background: #2B2D31; color: #C4C7CB; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+
+/* R24 #5 (owner: "'Read the full terms' is yellow in the first screenshot pop-up and black bold in the second; always black bold,
+   a yellow glow when the mouse is on it or it is clicked; now a weird line appears after the mouse leaves"): one rule for every
+   pop-up link. No underline at all (a fading transparent underline was the stray line), no box, no outline after a click. */
+html body .sn2 a.sn2-ln:not(#z), html body .sn2 a.sn2-ln.y:not(#z) {
+  color: #26282B !important; font-weight: 700 !important; background: none !important; box-shadow: none !important; padding: 0 !important;
+  border-radius: 0 !important; text-decoration: none !important; outline: none !important; text-shadow: none;
+  transition: color .2s ease, text-shadow .25s ease !important; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html body .sn2 a.sn2-ln:not(#z):hover, html body .sn2 a.sn2-ln:not(#z):active, html body .sn2 a.sn2-ln:not(#z):focus-visible {
+  color: #E8AB00 !important; text-shadow: 0 0 10px rgba(247, 192, 50, .55), 0 0 2px rgba(247, 192, 50, .35); text-decoration: none !important;
+}
+html body .sn2 a.sn2-ln:not(#z):focus:not(:focus-visible) { color: #26282B !important; text-shadow: none; }
+html[data-theme="dark"] body .sn2 a.sn2-ln:not(#z) { color: #F2F3F5 !important; }
+html[data-theme="dark"] body .sn2 a.sn2-ln:not(#z):hover { color: #F7C032 !important; }
+
+/* R24 #6: the brand belt's hover, in three smooth steps: the logo glows in the brand's colour, then the outline lights, while
+   the brand eases to a stop in place (the glide is a GPU transform; nothing else on the page re-renders until it rests) */
+html body .se-rail-pop.r24 { transition: opacity .38s ease, background .4s ease !important; background: transparent !important; box-shadow: none !important; border-radius: 14px; transform: none; will-change: transform; filter: none !important; }
+html body .se-rail-pop.r24 :is(img, svg) { transition: filter .35s ease !important; filter: none; }
+html body .se-rail-pop.r24.g1 :is(img, svg) { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bc) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--bc) 50%, transparent)) !important; }
+html body .se-rail-pop.r24::after { content: ''; position: absolute; inset: 6px 6px; border-radius: 14px; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bc) 85%, #fff 10%), 0 0 18px -2px color-mix(in srgb, var(--bc) 60%, transparent), inset 0 0 12px -4px color-mix(in srgb, var(--bc) 50%, transparent); }
+html body .se-rail-pop.r24.g2 { background: linear-gradient(180deg, rgba(48, 50, 54, .96), rgba(38, 40, 43, .96)) !important; }
+html body .se-rail-pop.r24.g2::after { opacity: 1; }
+html body .se-rail-pop.r24.back { opacity: 0 !important; }
+
+/* R24 #7: Find My Part "coming soon" categories: WhatsApp and WeChat side by side, equal width, icon + label centred;
+   WhatsApp is the yellow main action, WeChat the outlined one beside it */
+html body .fp-soon-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 460px; margin-top: 4px; }
+html body .fp-soon-acts .fp-btn { margin: 0 !important; justify-content: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 12px; min-width: 0; }
+html body .fp-soon-acts .fp-btn.wcb { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); transition: box-shadow .2s ease, background .2s ease; }
+html body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: inset 0 0 0 1.5px #F7C032; background: rgba(247, 192, 50, .06); }
+html:not([data-theme="dark"]) body .fp-soon-acts .fp-btn.wcb { box-shadow: inset 0 0 0 1.5px #D5D7DA; color: #26282B; }
+html:not([data-theme="dark"]) body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: inset 0 0 0 1.5px #F7C032; }
+@media (max-width: 520px) { html body .fp-soon-acts { grid-template-columns: 1fr; } }
+html body .se-rail-pop.r24 .se-rail-logo { transition: filter .35s ease !important; }
+html body .se-rail-pop.r24.g1 .se-rail-logo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bc) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--bc) 50%, transparent)); }
+html body .se-rail-pop.r24.g2 { background: linear-gradient(180deg, #303236, #26282B) !important; }
+/* R24 #6: the brand's info card sat 39px over the belt, on top of the glowing brand; its bottom now rests 14px above the belt
+   (the belt starts 860px down the hero), whatever the card's height */
+html body .se-bpanel { top: auto !important; bottom: calc(100% - 846px) !important; }
+
+/* R24 #9 (owner: "the teardown title's line spacing is too big"): "Every layer. / Every brand. / In stock in Deira." stepped
+   1.26x the font size (padding kept for the letters' tails); now 0.98x, the same as the section's opening title. The tails
+   keep their room (the padding stays, the lines only overlap it). Arabic keeps more room for its deeper letters. */
+html body #teardown .td-msg-ln { margin-bottom: -.28em !important; }
+html[dir='rtl'] body #teardown .td-msg-ln { margin-bottom: -.1em !important; }
+
+/* R24 #13 (owner: "the live board's flags are too big and not the same size; parts with cartons take too much space"):
+   every row's picture is one 36px tile; the part + carton picture is zoomed to its content (it had ~35% empty margin) so it
+   reads at the smaller size; a flag is always 24 x 17 px, centred in the same tile, with a hairline frame */
+html body .lb-th { width: 36px !important; height: 36px !important; border-radius: 9px !important; }
+html body .lb-th.ph img { width: 100% !important; height: 100% !important; padding: 0 !important; object-fit: contain !important; transform: scale(1.45) !important; transform-origin: 50% 55% !important; }
+html body .lb-th:not(.ph) { background: rgba(255, 255, 255, .05) !important; }
+html body .lb-th .lb-cc { display: grid !important; place-items: center; width: 100%; height: 100%; gap: 0 !important; }
+html body .lb-th img.lb-flag, html body .lb-th .lb-flag { position: static !important; transform: none !important; width: 24px !important; height: 17px !important; min-width: 24px; max-width: 24px !important; padding: 0 !important;
+  object-fit: cover !important; border-radius: 3px !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 2px 5px -2px rgba(0, 0, 0, .5) !important; filter: none !important; }
+html body .lb-row:hover .lb-th { transform: scale(1.18); }
+
+/* R24 #14 (owner: "the repair rig looks flat, make it ultra real"): the rig is now a bench. A graphite ESD mat lies in
+   perspective under the phone (its grid running away to the back), the bench lamp throws a warm pool where the phone
+   stands, and the mat's sheen fades out towards the back wall. The phone film itself got real glass reflections. */
+html body .rs-stage { background:
+  radial-gradient(42% 26% at 50% 70%, rgba(255, 214, 140, .16), rgba(255, 214, 140, 0) 70%),
+  radial-gradient(80% 55% at 50% 30%, #3C3E43 0%, #2B2D31 55%, #1F2124 100%) !important; }
+html body .rs-stage::before { content: '' !important; position: absolute !important; left: -30% !important; right: -30% !important; top: 60% !important; height: 75% !important; z-index: 0 !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .055) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 46px),
+    radial-gradient(40% 60% at 50% 12%, rgba(255, 220, 160, .14), transparent 70%),
+    linear-gradient(180deg, #2E3136, #212327 60%, #1B1C1F) !important;
+  transform: perspective(560px) rotateX(62deg); transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000 22%, #000 70%, transparent);
+          mask-image: linear-gradient(180deg, rgba(0,0,0,.35), #000 22%, #000 70%, transparent); pointer-events: none; }
+/* the mat's front lip, catching the lamp */
+html body .rs-stage .rs-floor { display: block !important; position: absolute; left: 6%; right: 6%; bottom: 0; top: auto; height: 2px !important; z-index: 0; border: 0 !important; overflow: visible;
+  background: linear-gradient(90deg, transparent, rgba(255, 230, 180, .22) 30%, rgba(255, 230, 180, .22) 70%, transparent) !important; }
+html body .rs-stage .rs-floor::before, html body .rs-stage .rs-floor::after { display: none !important; }
+html body .rs-stage canvas { filter: drop-shadow(0 30px 24px rgba(0, 0, 0, .6)) drop-shadow(0 6px 6px rgba(0, 0, 0, .35)) !important; }
+
+/* R24 #15 (owner: "Repair Lab · Deira bench: the three boxes at the top right look horrible"): no more three heavy dark
+   tiles stuck on the yellow. The promise is one calm strip: a frosted white panel with a hairline, three columns split by
+   thin rules, each a small graphite badge with the yellow icon, the line in graphite and the detail under it. It sits on the
+   baseline of the title block, one line per column, and reads like part of the section, not a sticker on it. */
+html body .rp-proof { grid-template-columns: repeat(3, auto) !important; gap: 0 !important; align-self: flex-end; padding: 6px !important; border-radius: 18px;
+  background: rgba(255, 255, 255, .42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 18px 36px -24px rgba(38, 40, 43, .45);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); }
+html body .rp-proof li { display: grid !important; grid-template-columns: 34px auto; grid-template-rows: auto auto; column-gap: 11px; row-gap: 2px; align-items: center;
+  padding: 12px 18px 12px 12px !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+html body .rp-proof li + li { box-shadow: inset 1px 0 0 rgba(38, 40, 43, .14) !important; }
+html body .rp-proof li::after { display: none !important; }
+html body .rp-proof i { grid-row: 1 / 3; width: 34px !important; height: 34px !important; margin: 0 !important; border-radius: 50% !important; background: #26282B !important; box-shadow: none !important; }
+html body .rp-proof svg { width: 17px !important; height: 17px !important; filter: none !important; }
+html body .rp-proof b { font: 700 14px/1.15 'Space Grotesk', sans-serif !important; color: #26282B !important; white-space: nowrap; align-self: end; }
+html body .rp-proof small { font: 500 12px/1.25 Inter, sans-serif !important; color: #5A5E64 !important; white-space: nowrap; align-self: start; }
+@media (max-width: 1100px) { html body .rp-proof { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100%; } html body .rp-proof b, html body .rp-proof small { white-space: normal; } }
+@media (max-width: 600px) { html body .rp-proof { grid-template-columns: 1fr !important; } html body .rp-proof li + li { box-shadow: inset 0 1px 0 rgba(38, 40, 43, .12) !important; } }
+
+/* R24 #16 (owner, on iPhone: "The Feed phone is still 2D, find out why"): Chrome builds the phone's metal side from 14
+   slices stacked in real 3D (preserve-3d), but Safari (every browser on iPhone/iPad, and Safari on Mac) flattens those
+   slices onto the face, so the phone turned into a flat card there. On Safari only, the side is now built from layered
+   metal edges on the body itself, which turn with the phone and cannot be flattened: the same thickness, light to dark. */
+@supports (background: -webkit-named-image(i)) {
+  html body #social .fx-ext, html body #social .fx-back { display: none !important; }
+  html body #social .fx-body { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55),
+    -1px 0 0 #D5D8DC, -2px 0 0 #C4C8CD, -3px 1px 0 #B3B7BC, -4px 1px 0 #A3A7AD, -5px 1px 0 #959A9F, -6px 2px 0 #8A8E94, -7px 2px 0 #7F8389,
+    -8px 2px 0 #757A80, -9px 3px 0 #6C7076, -10px 3px 0 #63676D, -11px 3px 0 #5B5F65, -12px 4px 0 #3D3E3F,
+    -26px 30px 40px -12px rgba(60, 40, 0, .45) !important; }
+  html[dir="rtl"] body #social .fx-body { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55),
+    1px 0 0 #D5D8DC, 2px 0 0 #C4C8CD, 3px 1px 0 #B3B7BC, 4px 1px 0 #A3A7AD, 5px 1px 0 #959A9F, 6px 2px 0 #8A8E94, 7px 2px 0 #7F8389,
+    8px 2px 0 #757A80, 9px 3px 0 #6C7076, 10px 3px 0 #63676D, 11px 3px 0 #5B5F65, 12px 4px 0 #3D3E3F,
+    26px 30px 40px -12px rgba(60, 40, 0, .45) !important; }
+}
+
+/* R24 #17 (owner: "Visit us · Dubai time: the bar is copy-pasted"): it was the same yellow slider + white knob as the
+   wholesale quantity. Now it reads as a day dial: a 12px graphite strip with an hour notch every hour (longer every six),
+   the opening hours lit yellow as real shifts, what has passed of today shaded, and "now" a thin glowing needle. */
+html body #visit .vs-tl-bar { height: 12px !important; border-radius: 4px !important; background: linear-gradient(180deg, #1F2124, #2A2C30) !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.06) !important; overflow: visible; }
+html body #visit .vs-tl-bar i { display: block !important; top: 2px !important; bottom: 2px !important; border-radius: 2px !important; background: linear-gradient(180deg, #FFD65C, #F7C032 60%, #E0A814) !important; box-shadow: 0 0 8px rgba(247,192,50,.35) !important; opacity: .9; }
+html body #visit .vs-tl-h { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+html body #visit .vs-tl-h u { position: absolute; bottom: 0; width: 1px; height: 4px; background: rgba(255,255,255,.22); }
+html body #visit .vs-tl-h u.m { height: 12px; top: 0; background: rgba(255,255,255,.35); }
+html body #visit .vs-tl-bar .fill { z-index: 2; border-radius: 4px 0 0 4px !important; background: rgba(26,27,29,.5) !important; box-shadow: none !important; }
+html body #visit .vs-tl-bar .now { z-index: 3; top: -5px !important; bottom: -5px !important; height: auto !important; width: 2px !important; margin: 0 0 0 -1px !important; border-radius: 1px !important; background: #FFE27A !important; box-shadow: 0 0 6px 1px rgba(247,192,50,.9), 0 0 16px rgba(247,192,50,.5) !important; }
+html body #visit .vs-tl-bar .now::before { display: block !important; content: '' !important; position: absolute; left: -3px !important; top: -4px !important; width: 8px !important; height: 5px !important; border-radius: 0 !important; background: #FFE27A !important; box-shadow: none !important; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* R24 #17 (owner: "the buttons next to WhatsApp/WeChat are cramped"): four buttons in one row become two calm rows:
+   Directions + Contact us, then WhatsApp + WeChat with their names, every button the same 48px height. */
+html body #visit .vs-card .vs-acts { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+html body #visit .vs-card .vs-acts > .vs-btn { height: 48px !important; min-height: 48px; width: auto !important; padding: 0 16px !important; justify-content: center !important; gap: 9px !important; white-space: nowrap; font-size: 15px !important; }
+html body #visit .vs-acts > .vs-btn.sq svg, html body #visit .vs-acts > .vs-btn.sq img { width: 20px !important; height: 20px !important; }
+html body #visit .vs-acts > .vs-btn.wc { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(7,193,96,.75) !important; }
+html body #visit .vs-acts > .vs-btn.wc:hover { background: rgba(7,193,96,.12) !important; }
+
+/* R24 #18 (owner: "the footer glow runs too fast"): the LED light crossed the wordmark in ~3.5 s every 6.4 s. It now glides
+   across in ~9 s, easing in and out like a slow scan, then rests 5 s before the next pass; the outline breathes with it. */
+html body footer .ft-mark::after { animation: ftLed24 14s cubic-bezier(.42,0,.58,1) infinite !important; }
+@keyframes ftLed24 { 0%, 4% { background-position: 130% 0; } 68%, 100% { background-position: -30% 0; } }
+html body footer .ft-mark::before { animation: ftEdge22 14s ease-in-out infinite !important; }
+@media (prefers-reduced-motion: reduce) { html body footer .ft-mark::after, html body footer .ft-mark::before { animation: none !important; } }
+
+/* R24 #19 (owner: "graphite, never black"): the sweep found only phone screens and camera islands in true black (real
+   glass, kept). The two UI pieces that were near-black become graphite: the chat avatar tile and the film bars. */
+html body .mt-chat-h .av { background: #26282B !important; }
+html body .fc-bars i { background: #1A1B1D !important; }
+
+/* R24 #21 (owner: "improve the something-went-wrong pop-up"): the card matches the site's pop-ups: graphite title, a soft
+   yellow-edged reason, three even buttons (Try again yellow, Report outlined graphite, Home quiet), and "Report it to us"
+   opens a 2 x 2 panel right in the card: WhatsApp / E-mail / Copy / Call, each with what it does under the name. */
+html body .ers { background: radial-gradient(70% 60% at 50% 20%, #FFFFFF, #F2F3F4 60%, #E8E9EB) !important; }
+html body .ers-card { box-shadow: 0 0 0 1px rgba(38,40,43,.06), 0 40px 80px -40px rgba(38,40,43,.5) !important; }
+html body .ers-k { color: #B07F12 !important; }
+html body .ers-why { background: #FFF8E3 !important; box-shadow: inset 3px 0 0 #F7C032; border-radius: 10px !important; }
+html body .ers-acts { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px !important; }
+html body .ers-b { justify-content: center; height: 48px !important; padding: 0 12px !important; font-size: 14.5px !important; text-align: center; line-height: 1.15; cursor: pointer; transition: transform .2s cubic-bezier(.2,.9,.3,1), box-shadow .2s, background .2s; }
+html body .ers-b:hover { transform: translateY(-1px); }
+html body .ers-b.y { box-shadow: 0 8px 18px -10px rgba(224,168,20,.9); }
+html body .ers-b:not(.y):not(.ghost) { background: #fff !important; box-shadow: inset 0 0 0 1.5px #26282B; }
+html body .ers-b:not(.y):not(.ghost).on { background: #26282B !important; color: #fff !important; }
+html body .ers-rep { margin-top: 14px; padding: 14px; border-radius: 16px; background: #F6F6F7; text-align: start; animation: ersRep .35s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes ersRep { from { opacity: 0; transform: translateY(-6px); } }
+html body .ers-rep-k { display: block; margin: 0 0 10px 2px; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #8A8E94; text-transform: uppercase; }
+html body .ers-rep-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html body .ers-r { display: flex; align-items: center; gap: 11px; min-height: 58px; padding: 9px 12px; border: 0; border-radius: 12px; background: #fff; color: #26282B; text-decoration: none; text-align: start; font: inherit; cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 14px -10px rgba(38,40,43,.35); transition: transform .2s cubic-bezier(.2,.9,.3,1), box-shadow .2s; }
+html body .ers-r:hover { transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032, 0 10px 20px -12px rgba(224,168,20,.6); }
+html body .ers-r i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #26282B; color: #F7C032; }
+html body .ers-r.wa i { background: #25D366; color: #fff; }
+html body .ers-r > span { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+html body .ers-r b { font: 700 14px/1.2 Inter, sans-serif; }
+html body .ers-r small { font: 500 12px/1.3 Inter, sans-serif; color: #6B6F75; }
+@media (max-width: 520px) { html body .ers-acts { grid-template-columns: 1fr; } html body .ers-rep-g { grid-template-columns: 1fr; } }
+
+/* R24 #20 (owner, on the Shop's model view: "the title and info are bigger than the phone itself, find a better
+   presentation"): the phone is now the hero of the card. It stands on its own lit stage (a soft spotlight and floor
+   shadow) and is the tallest thing in the card; the name is a modest 17px line; the specs are a slim two-column list with
+   hairlines instead of six chunky tiles, so the text block is never taller than the phone. On phones the device stands
+   on top, large and centred, with the details under it. */
+html body .pv-about { grid-template-columns: 168px minmax(0, 1fr) !important; align-items: stretch !important; gap: 20px !important; padding: 16px !important; border-radius: 20px !important; }
+html body .pv-about-ph { display: grid !important; place-items: center; padding: 14px 0 18px !important; border-radius: 14px;
+  background: radial-gradient(60% 50% at 50% 38%, #FFFFFF, rgba(255,255,255,0) 70%), linear-gradient(180deg, #F4F4F5, #E7E8EA) !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
+html body .pv-about-ph::after { bottom: 12px !important; left: 22% !important; right: 22% !important; }
+html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 224px !important; max-width: 92% !important; }
+html body .pv-about-b { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+html body .pv-about-b small { font-size: 10.5px !important; letter-spacing: .14em; }
+html body .pv-about-b > b { font-size: 17px !important; line-height: 1.2 !important; margin-top: 3px; }
+html body .pv-about-b > span { font-size: 12.5px !important; }
+html body .pv-about-b dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 16px !important; row-gap: 0 !important; margin: 10px 0 10px !important; }
+html body .pv-about-b .pv-spc { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0 !important; border-radius: 0 !important; background: none !important; box-shadow: inset 0 -1px 0 rgba(38,40,43,.08) !important; }
+html body .pv-about-b .pv-spc.w { grid-column: 1 / -1; }
+html body .pv-about-b .pv-spc dt { margin: 0 !important; font-size: 11px !important; flex: none; }
+html body .pv-about-b .pv-spc dd { font-size: 12px !important; text-align: end; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .pv-about-b a { font-size: 13px; }
+html[data-theme="dark"] body .pv-about-ph { background: radial-gradient(60% 50% at 50% 38%, rgba(255,255,255,.12), rgba(255,255,255,0) 70%), linear-gradient(180deg, #34363A, #26282B) !important; }
+@media (max-width: 600px) {
+  html body .pv-about { grid-template-columns: 1fr !important; gap: 12px !important; padding: 12px !important; }
+  html body .pv-about-ph { padding: 16px 0 22px !important; }
+  html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 230px !important; }
+  html body .pv-about-b { text-align: center; }
+  html body .pv-about-b dl { text-align: start; }
+}
+html body .pv-about-b .pv-spc dd { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+@media (max-width: 600px) { html body .pv-about-b dl { grid-template-columns: 1fr !important; } }
+
+/* R24 #20 (Shop on phone, "nothing crowded"): the token pop-up sat over the menu row under the header. On phones and
+   small tablets it now rises from the bottom, above Samsoom's launcher, where nothing important is covered. */
+@media (max-width: 760px) {
+  html body .mdt3-dock { top: auto !important; bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+  html.se-f-tqoffer body .mdt3-dock { top: auto !important; }
+}
+/* the product photos on a phone: one sliding row, never two rows of thumbnails */
+@media (max-width: 600px) {
+  html body .pv-thumbs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; scroll-snap-type: x mandatory; }
+  html body .pv-thumbs::-webkit-scrollbar { display: none; }
+  html body .pv-thumbs button { flex: none; width: 64px !important; height: 64px !important; scroll-snap-align: start; }
+  html body .pv-thumbs .pv-photo { flex: none; width: 180px; }
+}
+
+/* R24 #23 phone/tablet: real phone scroll-through fixes */
+/* Story stats: 3 tiles cut "2003" and "Same management" on phone. One row of three on tablet, stacked rows on phone. */
+@media (max-width: 600px) {
+  html body section.st .st-stats { grid-template-columns: 1fr !important; gap: 10px !important; }
+  html body section.st .st-stats > div { display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 16px; align-items: center; padding: 16px 18px !important; }
+  html body section.st .st-stats > div > .st-vis { display: none; }
+  html body section.st .st-stats > div > small { grid-column: 2; grid-row: 1; align-self: end; }
+  html body section.st .st-stats > div > b { grid-column: 1; grid-row: 1 / span 2; font-size: 40px !important; min-width: 3.2ch; }
+  html body section.st .st-stats > div > span { grid-column: 2; grid-row: 2; align-self: start; font-size: 13px !important; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  html body section.st .st-stats > div { padding: 18px 16px !important; }
+  html body section.st .st-stats b { font-size: 40px !important; }
+}
+/* Deals, incoming shipment: the countdown squeezed the title to one word per line. Title first, countdown under it. */
+@media (max-width: 600px) {
+  #deals .dl-ship-h { flex-direction: column !important; gap: 12px !important; }
+  #deals .dl-ship-h > * { width: 100%; }
+}
+/* Visit us: "VISIT US · DUBAI TIME" was cramped beside the big clock. Label on its own line, clock under it. */
+@media (max-width: 600px) {
+  #visit .vs-card .vs-card-top { flex-direction: column !important; align-items: flex-start !important; gap: 6px; }
+}
+
+/* R24 #23 · upright tablet hero (Hero.tsx sets data-tabp + the --hd-* sizes): stacked like the phone, at tablet size.
+   Maths: the scene is 1440 wide at zoom vw/1440 (0.53 on 768, 0.57 on 820, 0.71 on 1024); the text block is zoomed 1.6,
+   so the 70px title reads 60-80px and the 18px copy 15-20px; the 546px device pair is centred: (1440 - 546) / 2 - 836 = -389px. */
+#top[data-tabp] { height: var(--hd-h, 1100px) !important; }
+#top[data-tabp] [data-hero-scene] { height: var(--hd-scene, 1700px) !important; }
+#top[data-tabp] [data-ipad], #top[data-tabp] .se-reel[data-hero-dev], #top[data-tabp] div:has(+ [data-ipad]) { translate: -389px var(--hd-y, 900px) !important; }
+#top[data-tabp] [data-hero-rail] { translate: 0 var(--hd-rail, 840px) !important; }
+#top[data-tabp] [data-hero-scene] > div[style*="polygon(1000px"] { clip-path: polygon(1440px var(--hd-d1, 1100px), 1440px var(--hd-scene, 1700px), 0 var(--hd-scene, 1700px), 0 var(--hd-d2, 1400px)) !important; }
+html body #top[data-tabp] [data-hero-text] { zoom: 1.6 !important; left: 54px !important; top: 128px !important; width: 810px !important; }
+html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; right: 54px !important; }
+#top[data-tabp] [data-hero-text] h1 { font-size: 70px !important; line-height: 1.02 !important; }
+
+/* R24 · scroll holds on phones (Teardown, rig): no panning starts while a hold is on (the touchmove guard does the rest) */
+html.sh-on { touch-action: none; overscroll-behavior: none; }
+
+/* R24 · phone/tablet bar (owner: "the bar for phone and tablet needs rework, the logo isn't right"):
+   the logo's banner runs edge to edge of a square picture, so inside the round badge its ends were cut: the picture is
+   shrunk inside the white face so the whole "SAM ELECTRONICS" banner shows, and the badge is 40px (was 32px).
+   The bar's buttons are one family: 40×40, 12px corners, the same graphite tile, search alone in yellow. */
+@media (max-width: 1100px) {
+  html body header .lm2, html body header .lm2-face { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+  html body header .lm2-face { background: #fff !important; box-shadow: 0 0 0 1.5px #F7C032, 0 0 0 3px #1E1F22, 0 4px 10px -4px rgba(0,0,0,.6) !important; }
+  html body header .lm2-face img { transform: scale(.8) !important; object-fit: contain !important; }
+}
+@media (max-width: 760px) {
+  html body header button.se-ico, html body header button.scp-71e4b6d9, html body header button.scp-90837cfd { width: 40px !important; height: 40px !important; min-width: 40px !important; border-radius: 12px !important; padding: 0 !important; display: inline-grid !important; place-items: center !important; }
+  html body header button.se-ico, html body header button.scp-71e4b6d9 { background: rgba(255,255,255,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13) !important; border: 0 !important; color: #F2F3F4 !important; }
+  html body header button.scp-90837cfd { box-shadow: 0 6px 16px -8px rgba(247,192,50,.7) !important; }
+}
+/* R24 · Shop bar search on small phones (375px cut "Search" to "Searc"): the filter and go keys inside the pill are 34px */
+@media (max-width: 420px) {
+  html body header .ss-flt, html body header .ss-go, html body .ss.stuck .ss-flt, html body .ss.stuck .ss-go { width: 34px !important; min-width: 34px !important; height: 34px !important; padding: 0 !important; }
+  html body header .ss-bar input, html body .ss.stuck .ss-bar input { min-width: 0 !important; }
+}
+/* the Shop's docked search in the phone bar is only 170px wide: the filter key moves out of it (Filters stays on the
+   page), the go key is 34px, so "Search" reads whole; the shop name steps down a size on the smallest phones */
+@media (max-width: 420px) {
+  html body .shop-dock .ss.sm .ss-flt { display: none !important; }
+  html body .shop-dock .ss.sm .ss-go { width: 34px !important; min-width: 34px !important; padding: 0 !important; }
+}
+@media (max-width: 380px) { html body header .se-nav-name, html body header .se-nav-name > span { max-width: none !important; } html body header .se-nav-name > span:first-child { font-size: 13px !important; letter-spacing: .02em !important; white-space: nowrap !important; text-overflow: clip !important; } html body header .se-nav-name > span:last-child { font-size: 7.5px !important; letter-spacing: .1em !important; white-space: nowrap !important; } }
+
+/* R25 #5: blur the page behind the screenshot notice (the notice itself stays sharp, above it) */
+.shot-veil{position:fixed;inset:0;z-index:9590;-webkit-backdrop-filter:blur(22px) saturate(.6);backdrop-filter:blur(22px) saturate(.6);background:rgba(26,27,29,.28);animation:shotVeil .25s ease both}
+@keyframes shotVeil{from{opacity:0}to{opacity:1}}
+
+/* R25 #6 (owner: "the Home / Shop trail: no icons, no buttons, keep it minimal and creative"). A type-only trail in
+   small mono caps: the way back is a quiet grey word; a hairline joins it to where you are; the page you are on is
+   full colour with a thin yellow line drawn under it, ending in a small glowing LED (the site's own circuit motif). */
+html body nav.sp-crumb.sp-crumb, html body nav.sp-crumb.sp-crumb.dark { display: inline-flex !important; align-items: center !important; gap: 12px !important; width: max-content !important; max-width: 100% !important; padding: 0 !important; margin-bottom: 18px; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; font: 600 11px/1 'JetBrains Mono', monospace !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: #8A8D92 !important; }
+html body nav.sp-crumb.sp-crumb a { position: relative; display: inline-flex !important; gap: 0 !important; padding: 4px 0 !important; margin: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: #8A8D92 !important; text-decoration: none !important; transition: color .25s ease !important; }
+html body nav.sp-crumb.sp-crumb a::before { display: none !important; content: none !important; }
+html body nav.sp-crumb.sp-crumb a::after { content: '' !important; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+html body nav.sp-crumb.sp-crumb a:hover, html body nav.sp-crumb.sp-crumb a:focus-visible { color: #26282B !important; background: none !important; outline: none; }
+html body nav.sp-crumb.sp-crumb a:hover::after, html body nav.sp-crumb.sp-crumb a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+html body nav.sp-crumb.sp-crumb > i { display: inline-block !important; width: 22px !important; height: 1px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; transform: none !important; background: linear-gradient(90deg, rgba(138,141,146,.15), rgba(138,141,146,.7)) !important; }
+html[dir='rtl'] body nav.sp-crumb.sp-crumb > i { transform: scaleX(-1) !important; }
+html body nav.sp-crumb.sp-crumb > i::before, html body nav.sp-crumb.sp-crumb > i::after { content: none !important; display: none !important; }
+html body nav.sp-crumb.sp-crumb > span:last-child, html body nav.sp-crumb.sp-crumb > [aria-current] { position: relative; display: inline-flex !important; padding: 4px 14px 4px 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: #26282B !important; font-weight: 700 !important; }
+html body nav.sp-crumb.sp-crumb > span:last-child::before { display: none !important; }
+html body nav.sp-crumb.sp-crumb > [aria-current]::after, html body nav.sp-crumb.sp-crumb > span:last-child::after { content: '' !important; position: absolute; left: 0; right: 14px; bottom: -1px; height: 2px; border-radius: 2px; background: #F7C032; transform-origin: left; animation: crbLine .7s .15s cubic-bezier(.2,.8,.2,1) both; }
+html body nav.sp-crumb.sp-crumb > [aria-current] { background-image: radial-gradient(circle, #F7C032 0 2.5px, rgba(247,192,50,.45) 3px, rgba(247,192,50,0) 6px) !important; background-repeat: no-repeat !important; background-size: 12px 12px !important; background-position: right 0 bottom -6px !important; animation: crbLed 2.8s 1s ease-in-out infinite; }
+@keyframes crbLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes crbLed { 0%, 100% { filter: drop-shadow(0 0 0 rgba(247,192,50,0)); } 50% { filter: drop-shadow(0 0 4px rgba(247,192,50,.85)); } }
+/* on graphite (the Shop header, dark pages and heroes) */
+html body :is(.shop-hd, .sp-cine, .dark, [data-theme='dark']) nav.sp-crumb.sp-crumb, html body nav.sp-crumb.sp-crumb.dark, html[data-theme='dark'] body nav.sp-crumb.sp-crumb { color: rgba(255,255,255,.55) !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb a, html body nav.sp-crumb.sp-crumb.dark a, html[data-theme='dark'] body nav.sp-crumb.sp-crumb a { color: rgba(255,255,255,.55) !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb a:hover, html body nav.sp-crumb.sp-crumb.dark a:hover, html[data-theme='dark'] body nav.sp-crumb.sp-crumb a:hover { color: #fff !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb.dark > [aria-current], html[data-theme='dark'] body nav.sp-crumb.sp-crumb > [aria-current], html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > span:last-child { color: #fff !important; }
+html body :is(.shop-hd, .sp-cine, .dark) nav.sp-crumb.sp-crumb > i, html body nav.sp-crumb.sp-crumb.dark > i { background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.5)) !important; }
+@media (prefers-reduced-motion: reduce) { html body nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb > [aria-current]::after { animation: none !important; } }
+html body nav.sp-crumb.sp-crumb > [aria-current], html body nav.sp-crumb.sp-crumb > span:last-child, html body nav.sp-crumb.sp-crumb a { -webkit-text-fill-color: currentColor !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; opacity: 1 !important; }
+
+/* R25 #7: ONE toolbar card (what you see + sort/view) and ONE slim strip (currency · VAT · trade prices) */
+html body .shop-main .shop-top { display: flex; align-items: center; justify-content: space-between; gap: 14px 22px; flex-wrap: wrap; margin: 0 0 12px; padding: 14px 16px 14px 22px; border-radius: 18px; background: linear-gradient(180deg, #FFFFFF, #F7F8F9); box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 30px -22px rgba(38,40,43,.45); }
+html body .shop-main .shop-top .shop-scope { flex: 1 1 340px; min-width: 0; display: grid !important; gap: 6px; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body .shop-main .shop-top .ssc-l { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+html body .shop-main .shop-top .ssc-l h2 { margin: 0; font: 700 20px/1.2 'Space Grotesk', sans-serif; color: #26282B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .shop-main .shop-top .ssc-st { display: flex !important; flex-wrap: wrap; gap: 0 !important; margin: 0 !important; width: auto !important; }
+html body .shop-main .shop-top .ssc-st > div { display: inline-flex !important; flex-direction: row-reverse !important; align-items: baseline; gap: 5px !important; padding: 0 12px 0 0 !important; margin: 0 12px 0 0 !important; border: 0 !important; border-right: 1px solid rgba(38,40,43,.12) !important; background: none !important; box-shadow: none !important; }
+html body .shop-main .shop-top .ssc-st > div:last-child { border-right: 0 !important; margin-right: 0 !important; padding-right: 0 !important; }
+html body .shop-main .shop-top .ssc-st dt { font: 500 12.5px/1 Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #6B6F75 !important; }
+html body .shop-main .shop-top .ssc-st dd { margin: 0; font: 700 13.5px/1 Inter, sans-serif !important; color: #26282B !important; }
+html body .shop-main .shop-top .shop-bar { flex: 0 1 auto; justify-content: flex-end !important; padding: 0 !important; margin: 0 !important; }
+html body .shop-main .shop-meta { display: flex !important; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin: 0 0 16px !important; padding: 9px 10px 9px 16px !important; border-radius: 12px; background: linear-gradient(90deg, rgba(247,192,50,.10), rgba(247,192,50,.04) 60%, rgba(247,192,50,.08)); box-shadow: inset 0 0 0 1px rgba(247,192,50,.35); font: 500 12.5px/1.4 Inter, sans-serif; color: #3D3E3F; }
+html body .shop-main .shop-meta .sm-cur { flex: none; white-space: nowrap; }
+html body .shop-main .shop-meta .sm-cur b { color: #26282B; }
+html body .shop-main .shop-meta .sm-trade { flex: 1 1 260px; display: inline-flex; align-items: center; gap: 7px; min-width: 0; padding-left: 18px; border-left: 1px solid rgba(38,40,43,.14); color: #5B5E63; }
+html body .shop-main .shop-meta .sm-trade svg { flex: none; color: #B8891A; }
+html body .shop-main .shop-meta .sm-trade a { margin-left: 4px; font-weight: 700; color: #26282B; text-decoration: none; background: linear-gradient(#F7C032, #F7C032) 0 100% / 100% 2px no-repeat; transition: background-size .25s; white-space: nowrap; }
+html body .shop-main .shop-meta .sm-trade a:hover { background-size: 100% 100%; }
+html body .shop-main .shop-meta .cn-seg { margin-left: auto; }
+@media (max-width: 760px) {
+  html body .shop-main .shop-top { padding: 12px 12px 12px 14px; border-radius: 16px; }
+  html body .shop-main .shop-top .ssc-l h2 { font-size: 17px; }
+  html body .shop-main .shop-top .shop-bar { width: 100%; justify-content: space-between !important; }
+  html body .shop-main .shop-meta .sm-trade { order: 3; flex-basis: 100%; padding: 8px 0 0; border-left: 0; border-top: 1px solid rgba(38,40,43,.1); }
+}
+
+/* R25 #8 (owner: "the new All filters button under Quick filters feels cramped"): a roomier card: the icon in its own
+   yellow tile, the title, a short one-line hint, and the chevron in a soft round */
+html body .shop-side .sf-all { gap: 14px !important; margin: 8px 0 18px !important; padding: 14px 14px 14px 14px !important; min-height: 68px; border-radius: 16px !important; background: linear-gradient(145deg, #3D3E3F, #26282B) !important; box-shadow: 0 14px 26px -16px rgba(26,27,29,.8), inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.06) !important; }
+html body .shop-side .sf-all svg { width: 40px !important; height: 40px !important; padding: 10px; box-sizing: border-box; border-radius: 12px; color: #26282B !important; background: linear-gradient(145deg, #FFD45A, #F7C032); box-shadow: 0 6px 14px -6px rgba(247,192,50,.8), inset 0 1px 0 rgba(255,255,255,.5); }
+html body .shop-side .sf-all b { font: 700 15px/1.2 'Space Grotesk', sans-serif !important; color: #fff; }
+html body .shop-side .sf-all small { font: 500 12px/1.3 Inter, sans-serif !important; color: rgba(255,255,255,.62) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .shop-side .sf-all > i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal; font-size: 18px; line-height: 1; color: #F7C032; background: rgba(255,255,255,.07); transition: transform .25s, background .25s; }
+html body .shop-side .sf-all:hover > i { transform: translateX(3px); background: rgba(247,192,50,.18); }
+html body .shop-main .shop-top .ssc-st > div { flex-direction: row !important; }
+html body .shop-main .shop-top .ssc-st > div:not(:last-child) dd { order: -1; }
+html body .shop-main .shop-top .ssc-st > div::before, html body .shop-main .shop-top .ssc-st > div::after, html body .shop-main .shop-top .ssc-st dd::after, html body .shop-main .shop-top .ssc-st dt::after, html body .shop-main .shop-top .ssc-st dd::before, html body .shop-main .shop-top .ssc-st dt::before { content: none !important; display: none !important; }
+html body .shop-main .shop-top .ssc-st dd, html body .shop-main .shop-top .ssc-st dt { white-space: nowrap; }
+@media (max-width: 420px) { html body .shop-main .shop-top .ssc-st > div { padding-right: 9px !important; margin-right: 9px !important; } html body .shop-main .shop-top .ssc-st dt { font-size: 12px !important; } }
+
+/* R25 #9 (owner: "products in the ads are too small, too much empty space, the tags are crammed"): the product is now
+   cut tight and fills a taller stage; the text column and the picture share the width evenly; tags get real room */
+html body .ia3 .ia3-scene { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important; column-gap: 28px !important; }
+html body .ia3 .ia3-vis { height: 268px !important; overflow: visible !important; }
+html body .ia3 .ia3-vis img, html body .ia3 .ia3-part img, html body .ia3 .ia3-brand2 img { height: 258px !important; max-height: 258px !important; width: auto !important; max-width: 100% !important; object-fit: contain; }
+html body .ia3 .ia3-fix2 { width: 210px !important; height: 262px !important; }
+html body .ia3 .ia3-fix2 img { height: 100% !important; max-height: none !important; }
+html body .ia3 .ia3-ship2 .pal { height: 232px !important; max-height: 232px !important; }
+html body .ia3 .ia3-stack img { height: 200px !important; max-height: 200px !important; }
+html body .ia3 .ia3-g4 img { height: 150px !important; max-height: 150px !important; }
+html body .ia3 .ia3-chips { display: flex; flex-wrap: wrap; gap: 8px 10px !important; margin-top: 14px !important; }
+html body .ia3 .ia3-chips i { font: 700 10.5px/1 'JetBrains Mono', monospace !important; letter-spacing: .12em !important; padding: 7px 11px 7px 10px !important; border-radius: 8px !important; border: 0 !important; border-inline-start: 2px solid #F7C032 !important; background: rgba(255,255,255,.08) !important; font-style: normal; }
+html body .ia3[data-tone='w'] .ia3-chips i { background: rgba(38,40,43,.06) !important; color: #3D3E3F !important; }
+html body .ia3[data-tone='y'] .ia3-chips i { background: rgba(38,40,43,.10) !important; border-inline-start-color: #26282B !important; color: #26282B !important; }
+html body .ia3 .ia3-k { display: inline-flex !important; align-items: center; gap: 10px !important; }
+html body .ia3 .ia3-k em { margin: 0 !important; padding: 3px 7px !important; border-radius: 5px !important; font: 700 9.5px/1 Inter, sans-serif !important; letter-spacing: .04em !important; text-transform: none !important; font-style: normal; background: rgba(255,255,255,.14) !important; color: inherit !important; opacity: .85; }
+html body .ia3[data-tone='w'] .ia3-k em { background: rgba(38,40,43,.08) !important; }
+html body .ia3 .ia3-d { margin-top: 10px !important; }
+/* the repair never shows two half-faded phones: the fixed one comes in fully, THEN the cracked one goes */
+html body .ia3 .ia3-fix2 .now { opacity: 0; animation: r25Heal 4.4s .6s ease-in-out infinite both !important; }
+html body .ia3 .ia3-fix2 .was { animation: r25Hurt 4.4s .6s ease-in-out infinite both !important; }
+@keyframes r25Heal { 0%, 30% { opacity: 0; transform: scale(.97); } 40%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes r25Hurt { 0%, 40% { opacity: 1; filter: none; } 48%, 86% { opacity: 0; filter: blur(2px); } 90%, 100% { opacity: 1; filter: none; } }
+@media (max-width: 760px) {
+  html body .ia3 .ia3-scene { grid-template-columns: 1fr !important; }
+  html body .ia3 .ia3-vis { height: 210px !important; }
+  html body .ia3 .ia3-vis img, html body .ia3 .ia3-part img, html body .ia3 .ia3-brand2 img { height: 200px !important; max-height: 200px !important; }
+  html body .ia3 .ia3-fix2 { width: 160px !important; height: 204px !important; }
+  html body .ia3 .ia3-ship2 .pal { height: 180px !important; max-height: 180px !important; }
+}
+@media (max-width: 760px) { html body .ia3 .ia3-vis .ia3-fix2 img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: 100% !important; object-fit: contain !important; } }
+html body .ia3 .ia3-fix2 img { transform: none !important; scale: none !important; }
+html body .ia3 .ia3-fix2 .now { animation-name: r25Heal2 !important; }
+@keyframes r25Heal2 { 0%, 30% { opacity: 0; } 40%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+html body .ia3 .ia3-brand2 img, html body .ia3 .ia3-part img { transform: none !important; }
+html body .ia3 .ia3-film { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: center; gap: 16px !important; width: 100%; }
+html body .ia3 .ia3-film .iad2-film { width: 100% !important; max-width: 360px !important; height: 250px !important; max-height: 250px !important; object-fit: contain !important; }
+@media (max-width: 760px) { html body .ia3 .ia3-film { grid-template-columns: minmax(0, 1fr) auto !important; } html body .ia3 .ia3-film .iad2-film { height: 190px !important; max-height: 190px !important; } }
+
+/* R25 #10 currency pop-up (owner: "Samsoom off-model, the paper goes 2D, fake glasses; poor layout, huge flag"):
+   Samsoom stays upright and on-model (he reads by moving his eyes, a small head tilt, no perspective squash); thin
+   graphite reading glasses with clear lenses; the rate sheet is a real curled sheet with thickness and shading that only
+   sways a little; small rounded flags; the converted amount lands once with a soft pop instead of running numbers */
+html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side, .cur-veil .fx-sam.cur-side { transform: translateX(-50%) scale(.8) rotate(-3deg) !important; filter: none !important; }
+html body .sm-specs i { width: 27px !important; height: 25px !important; top: 2px !important; border-width: 1.8px !important; border-color: #3D3E3F !important; border-radius: 45% 45% 50% 50% !important; background: linear-gradient(135deg, rgba(255,255,255,.55) 0 12%, rgba(255,255,255,0) 13% 70%, rgba(255,255,255,.22) 71% 76%, rgba(255,255,255,0) 77%), rgba(220,235,245,.10) !important; box-shadow: 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 .5px rgba(255,255,255,.4) !important; }
+html body .sm-specs i.l { left: 12px !important; } html body .sm-specs i.r { right: 12px !important; }
+html body .sm-specs i::after { height: 1.8px !important; background: #3D3E3F !important; top: 8px !important; }
+html body .sm-specs b { width: 12px !important; margin-left: -6px !important; top: 9px !important; border-width: 1.8px !important; border-color: #3D3E3F !important; }
+html body .sm-paper { perspective: 240px !important; }
+html body .sm-paper .pg { transform: rotateY(-14deg) rotateX(6deg) rotate(-5deg) !important; border-radius: 2px 9px 3px 2px !important; background: linear-gradient(100deg, #FFFFFF 0%, #F6F4EE 38%, #E9E5DA 70%, #F7F5F0 86%, #DCD7CB 100%) !important; box-shadow: -1px 0 0 #CFCABD, 0 1px 0 #C9C4B6, 2px 3px 0 -1px #E4E0D5, 6px 10px 14px -6px rgba(26,27,29,.45) !important; animation: r25Sheet 3.2s ease-in-out infinite; }
+html body .sm-paper .pg.back { transform: rotateY(-14deg) rotateX(6deg) rotate(-1deg) translate(3px, 3px) !important; background: #E2DED3 !important; animation: none; }
+@keyframes r25Sheet { 0%, 100% { transform: rotateY(-14deg) rotateX(6deg) rotate(-5deg); } 50% { transform: rotateY(-10deg) rotateX(9deg) rotate(-3deg); } }
+html body .sn2.cur-pop .cur-row img { width: 26px !important; height: 18px !important; border-radius: 4px !important; object-fit: cover; box-shadow: 0 0 0 1px rgba(38,40,43,.12) !important; flex: none; }
+html body .sn2.cur-pop .cur-row em.in { animation: r25Land .5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes r25Land { from { transform: scale(.9); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html body .sm-paper .pg, html body .sn2.cur-pop .cur-row em.in { animation: none !important; } }
+html body .sm-specs i { width: 32px !important; height: 28px !important; top: -1px !important; background: linear-gradient(135deg, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.12) 11% 68%, rgba(255,255,255,.4) 69% 74%, rgba(255,255,255,.12) 75%) !important; }
+html body .sm-specs i.l { left: 9px !important; } html body .sm-specs i.r { right: 9px !important; }
+html body .sm-specs b { top: 8px !important; }
+
+/* R25 #11 (owner: "the language pop-up: his shadow falls outside his circle, and he jumps out of the frame when he celebrates").
+   The circle itself is now the frame: a round window that clips Samsoom AND his shadow; the celebration is a small bounce
+   that keeps his size (the old bounce replaced the .78 scale, so he grew and dropped out of the circle). */
+html body .sn2.lp3 .sn2-sam .lp3-jump { position: absolute !important; inset: 0 !important; display: grid !important; place-items: center; border-radius: 50% !important; overflow: hidden !important; clip-path: circle(50% at 50% 50%) !important; transform: none !important; animation: none !important; }
+html body .sn2.lp3 .sn2-sam .lp3-jump > * { transform: scale(.78) translateY(4px); transform-origin: 50% 60%; }
+html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: r25LangHop .9s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes r25LangHop { 0% { transform: scale(.78) translateY(4px); } 35% { transform: scale(.8) translateY(-7px); } 60% { transform: scale(.78) translateY(5px); } 100% { transform: scale(.78) translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: none !important; } }
+html body .sn2.lp3.done .sn2-sam .lp3-jump > * { transform: scale(.92) translateY(-14px); animation-name: r25LangHop2 !important; }
+@keyframes r25LangHop2 { 0% { transform: scale(.92) translateY(-14px); } 35% { transform: scale(.94) translateY(-24px); } 60% { transform: scale(.92) translateY(-11px); } 100% { transform: scale(.92) translateY(-14px); } }
+html body .sn2.lp3:not(.done) .sn2-sam .lp3-jump > * { transform: scale(.76) translateY(-10px) !important; }
+
+/* R25 #12 (owner: "the Shop bar with the search is crowded and narrow: enlarge the search, the bar may grow downward").
+   Laptop/desktop: the site bar stays as row one (logo, Compare and the usual icons, with room to breathe); the search
+   moves to its own graphite row underneath, full width and taller, with results, Filters and Go inside it. */
+@media (min-width: 1025px) {
+  html body .shop-dock.shop-dock.shop-dock { left: 0 !important; right: 0 !important; width: auto !important; top: 0 !important; height: 140px !important; pointer-events: none; }
+  html body .shop-dock.on > .shop-dock-in { pointer-events: auto; }
+  html body .shop-dock .shop-dock-in { position: relative; display: block !important; height: 140px !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  html body .shop-dock .shop-dock-in::before { content: ''; position: absolute; left: 0; right: 0; top: 74px; height: 66px; background: linear-gradient(180deg, #2E3033, #26282B); box-shadow: 0 14px 28px -16px rgba(26,27,29,.7), inset 0 1px 0 rgba(255,255,255,.05); }
+  html body .shop-dock .dk-led { position: absolute !important; top: 80px !important; left: max(24px, calc((100vw - 1360px) / 2)) !important; right: max(24px, calc((100vw - 1360px) / 2)) !important; width: auto !important; max-width: none !important; height: 52px !important; margin: 0 !important; }
+  html body .shop-dock .dk-led .ss, html body .shop-dock .dk-led .ss-bar { width: 100% !important; max-width: none !important; }
+  html body .shop-dock .dk-led .ss-bar { height: 52px !important; border-radius: 15px !important; padding-left: 18px !important; }
+  html body .shop-dock .dk-led .ss-bar input { font-size: 16px !important; }
+  html body .shop-dock .dk-tools { position: absolute !important; top: 17px !important; right: 360px !important; }
+  html body .shop-dock .shop-dock-logo { display: none !important; }
+}
+@media (min-width: 1025px) { html[data-shop-dock] body header .se-nav-name { display: flex !important; opacity: 1 !important; width: auto !important; } }
+/* the achievement toast slides in under the taller Shop bar, never on top of the search */
+@media (min-width: 1025px) { html[data-shop-dock] body .mdt-dock.mdt-dock { top: 152px !important; transition: top .3s ease; } }
+
+/* R25 #13 (owner: "Customize: a graphite bar and footer around a white body looks ugly; the bar with a lone number is
+   bland: redesign"). One light, cohesive window: a white header with a live results meter (the number, "of N parts" and
+   a thin yellow bar showing how much of the catalogue the settings keep), a soft rail for the sections, and a white
+   footer with a quiet Reset and a strong graphite "Show N results" button. Graphite is kept for the main action only. */
+html body .cz-veil .cz { background: #F6F7F8 !important; border-radius: 24px !important; box-shadow: 0 40px 90px -30px rgba(26,27,29,.6), 0 0 0 1px rgba(38,40,43,.06) !important; overflow: hidden; }
+html body .cz-veil .cz-top { background: #FFFFFF !important; color: #26282B !important; border-bottom: 1px solid rgba(38,40,43,.08) !important; box-shadow: none !important; padding: 18px 22px 16px 26px !important; gap: 18px !important; }
+html body .cz-veil .cz-top::after, html body .cz-veil .cz-top::before { display: none !important; }
+html body .cz-veil .cz-tt b { color: #26282B !important; font: 700 21px/1.15 'Space Grotesk', sans-serif !important; }
+html body .cz-veil .cz-tt small { color: #6B6F75 !important; }
+html body .cz-veil .cz-live { margin-left: auto; display: grid !important; gap: 7px; min-width: 190px; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #26282B !important; }
+html body .cz-veil .cz-live > i:not(.czl-bar) { display: none !important; }
+html body .cz-veil .czl-n { display: flex; align-items: baseline; justify-content: flex-end; gap: 7px; }
+html body .cz-veil .czl-n b { font: 700 26px/1 'Space Grotesk', sans-serif; color: #26282B; font-variant-numeric: tabular-nums; }
+html body .cz-veil .czl-n small { font: 500 12.5px/1 Inter, sans-serif; color: #6B6F75; }
+html body .cz-veil .czl-bar { display: block; height: 4px; border-radius: 4px; background: rgba(38,40,43,.08); overflow: hidden; }
+html body .cz-veil .czl-bar em { display: block; height: 100%; background: linear-gradient(90deg, #F7C032, #FFD45A); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); box-shadow: 0 0 10px rgba(247,192,50,.6); }
+html[dir='rtl'] body .cz-veil .czl-bar em { transform-origin: right; }
+html body .cz-veil .cz-top .sp-x { background: #F1F2F4 !important; color: #26282B !important; border: 0 !important; box-shadow: none !important; }
+html body .cz-veil .cz-top .sp-x:hover { background: #26282B !important; color: #F7C032 !important; }
+html body .cz-veil .cz-nav { background: #FFFFFF !important; border-right: 1px solid rgba(38,40,43,.07) !important; padding: 14px 12px !important; }
+html body .cz-veil .cz-nav button { position: relative; border-radius: 10px !important; border: 0 !important; background: none !important; color: #5B5E63 !important; font-weight: 500 !important; padding-left: 18px !important; transition: background .2s, color .2s !important; }
+html body .cz-veil .cz-nav button:hover { background: #F6F7F8 !important; color: #26282B !important; }
+html body .cz-veil .cz-nav button.on { background: #FFF6DC !important; color: #26282B !important; font-weight: 700 !important; box-shadow: none !important; }
+html body .cz-veil .cz-nav button.on::before { content: ''; position: absolute; left: 6px; top: 50%; width: 4px; height: 18px; margin-top: -9px; border-radius: 4px; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.7); }
+html body .cz-veil .cz-foot { background: #FFFFFF !important; border-top: 1px solid rgba(38,40,43,.08) !important; box-shadow: 0 -12px 28px -22px rgba(26,27,29,.35) !important; padding: 14px 22px !important; }
+html body .cz-veil .cz-foot .sp-btn.ghost { background: none !important; border: 0 !important; color: #5B5E63 !important; box-shadow: none !important; text-decoration: underline; text-decoration-color: rgba(38,40,43,.25); text-underline-offset: 4px; }
+html body .cz-veil .cz-foot .sp-btn.ghost:hover { color: #26282B !important; text-decoration-color: #F7C032; }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost) { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; color: #fff !important; border: 0 !important; border-radius: 14px !important; padding: 13px 20px 13px 22px !important; box-shadow: 0 14px 26px -14px rgba(26,27,29,.75), inset 0 1px 0 rgba(255,255,255,.1) !important; }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost) svg { color: #F7C032; transition: transform .25s; }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost):hover svg { transform: translateX(3px); }
+html body .cz-veil .cz-foot .sp-btn:not(.ghost):hover { box-shadow: 0 16px 30px -14px rgba(26,27,29,.8), 0 0 0 2px rgba(247,192,50,.6) !important; }
+html body .cz-veil .cz-sec { border-radius: 18px !important; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(38,40,43,.06), 0 10px 24px -20px rgba(38,40,43,.4) !important; }
+@media (max-width: 760px) { html body .cz-veil .cz-live { min-width: 120px; } html body .cz-veil .czl-n b { font-size: 20px; } html body .cz-veil .cz-tt b { font-size: 17px !important; } }
+html body .cz-veil .cz .cz-tt b, html body .cz-veil .cz .czl-n b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; background: none !important; }
+html body .cz-veil .cz .cz-foot .sp-btn.ghost { color: #5B5E63 !important; -webkit-text-fill-color: #5B5E63 !important; min-width: 0 !important; }
+html body .cz-veil .cz .cz-foot .sp-btn.ghost::before, html body .cz-veil .cz .cz-foot .sp-btn.ghost::after { display: none !important; }
+html body .cz-veil .cz .cz-foot .sp-btn:not(.ghost) { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+html body .cz-veil .cz .cz-live { width: 210px; }
+html body .cz-veil .cz .czl-bar { width: 100% !important; height: 4px !important; min-width: 0 !important; border-radius: 4px !important; margin: 0 !important; position: static !important; animation: none !important; }
+html body .cz-veil .cz .czl-bar em { position: static !important; width: 100% !important; }
+html body .cz-veil .cz .cz-top .cz-tt b, html body .cz-veil .cz .cz-top .cz-tt b * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html body .cz-veil .cz .cz-top .cz-tt small { color: #6B6F75 !important; -webkit-text-fill-color: #6B6F75 !important; }
+html body .cz-veil .cz .cz-top .cz-live { background: none !important; box-shadow: none !important; color: #6B6F75 !important; -webkit-text-fill-color: currentColor !important; }
+html body .cz-veil .cz .cz-top .cz-live .czl-n b { color: #26282B !important; -webkit-text-fill-color: #26282B !important; font: 700 26px/1 'Space Grotesk', sans-serif !important; }
+@media (max-width: 760px) {
+  html body .cz-veil .cz .cz-top .cz-live { width: auto !important; min-width: 0 !important; flex: 0 1 130px; }
+  html body .cz-veil .cz { max-width: 100vw !important; box-sizing: border-box; }
+  html body .cz-veil .cz .cz-top { flex-wrap: nowrap; }
+  html body .cz-veil .cz .cz-top .cz-tt { min-width: 0; flex: 1 1 auto; }
+  html body .cz-veil .cz .cz-top .cz-live .czl-n b { font-size: 20px !important; }
+}
+@media (max-width: 760px) { html body .cz-veil .cz .cz-nav button { border: 0 !important; box-shadow: none !important; } html body .cz-veil .cz .cz-nav button::after { display: none !important; } html body .cz-veil .cz .cz-nav button.on::before { left: 50%; top: auto; bottom: 3px; width: 18px; height: 3px; margin: 0 0 0 -9px; } }
+html body a.pc-img { color: #26282B; border-color: transparent; }
+
+/* R25 #15 (owner: "backgrounds: ultra-real materials with a smooth shine for every colour; the Q&A graphite has an odd
+   texture"). Every patterned overlay is gone: no checkerboard on graphite, no scan lines on yellow, no stripes behind the
+   Shop questions, the Feed or the reviews. Each colour is now one smooth satin material: a very fine grain, a studio
+   light from above, a broad soft diagonal shine that drifts slowly across, and a gentle falloff at the edges. */
+html body .se-tex .pl { display: none !important; }
+html body .se-tex .st { display: block !important; left: -40% !important; right: auto !important; top: -40% !important; width: 70% !important; height: 180% !important; transform: rotate(24deg) translateX(0); animation: r25Sheen 22s ease-in-out infinite alternate; }
+html body .se-tex.r .st { animation-delay: -11s; }
+html body .se-tex-dark .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.035) 35%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.035) 65%, rgba(255,255,255,0)) !important; }
+html body .se-tex-light .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.45) 40%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 60%, rgba(255,255,255,0)) !important; }
+html body .se-tex-yel .st { background: linear-gradient(90deg, rgba(255,250,232,0), rgba(255,250,232,.18) 38%, rgba(255,252,240,.3) 50%, rgba(255,250,232,.18) 62%, rgba(255,250,232,0)) !important; }
+@keyframes r25Sheen { from { transform: rotate(24deg) translateX(0); } to { transform: rotate(24deg) translateX(110%); } }
+html body .se-tex .gr { opacity: .28 !important; }
+html body .se-tex-dark .gr { opacity: .35 !important; }
+html body .se-tex-yel .gr { opacity: .08 !important; }
+@media (prefers-reduced-motion: reduce) { html body .se-tex .st { animation: none; } }
+
+/* the three sections that drew their own lines */
+html.se-f-shopgrid body #faq.fq-sec, html.se-f-shopgrid main #faq.fq-sec { background:
+    radial-gradient(70% 460px at 50% 0, rgba(255,255,255,.075), rgba(255,255,255,0) 70%),
+    linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.04) 46%, rgba(255,255,255,.065) 50%, rgba(255,255,255,.04) 54%, rgba(255,255,255,0) 70%),
+    radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(20,21,23,.45)),
+    linear-gradient(180deg, #3D3E3F 0%, #2C2E31 30%, #26282B 60%, #1F2124 100%) !important; }
+html body #social.fw-r22::after { background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.035) 47%, rgba(255,255,255,.055) 50%, rgba(255,255,255,.035) 53%, rgba(255,255,255,0) 70%) !important; }
+html body section#reviews.rv::after, html body #reviews.rv::after { background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.035) 47%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.035) 53%, rgba(255,255,255,0) 70%) !important; }
+
+/* R25 #16 (owner: "hero moving background text on phone"): on a phone the four rows of running words sat bunched behind the
+   search and the buttons (and faded at the left), so the motion was lost. They now spread over the whole hero (one above the
+   headline, the rest through the gaps and under the buttons), with a slightly stronger outline and no side fade. */
+@media (max-width: 760px) {
+  html body #top .hk { justify-content: space-between !important; padding: 64px 0 36px !important; gap: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; width: 100% !important; }
+  html body #top .hk b { font-size: 104px !important; -webkit-text-stroke: 1.2px rgba(255,255,255,.1) !important; }
+  html body #top .hk b i { -webkit-text-stroke: 1.2px rgba(247,192,50,.2) !important; }
+  html body #top .hk b.lit { -webkit-text-stroke: 1.2px rgba(247,192,50,.34) !important; color: rgba(247,192,50,.05) !important; }
+  html body #top .hk-row { transform: rotate(-6deg) !important; }
+}
+
+/* R25 #16 loaders: LoaderOrbit (parts orbiting in 3D, comet on the ring, sparks, shockwave + punch at "All set") */
+@property --ldoA { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ldoR { syntax: '<length>'; inherits: true; initial-value: 150px; }
+html body .se-boot-logo, html body .ps-logo { transform-style: preserve-3d; perspective: 900px; }
+html body .se-boot-logo > img, html body .ps-logo > img { position: relative; z-index: 2; transform: translateZ(1px); }
+html body .ldo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; transform-style: preserve-3d; --ldoR: calc(var(--cr) + 62px); transition: --ldoR .55s cubic-bezier(.6,0,.4,1); }
+html body .ps-logo .ldo { --ldoR: calc(var(--cr) + 48px); }
+html body .ldo.in { --ldoR: 0px; }
+/* comet: a short bright head with a fading tail racing round the progress ring */
+html body .ldo-comet { position: absolute; left: calc(-1 * var(--cr) - 4px); top: calc(-1 * var(--cr) - 4px); width: calc(2 * var(--cr) + 8px); height: calc(2 * var(--cr) + 8px); border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(247,192,50,0) 0 62%, rgba(247,192,50,.25) 80%, rgba(255,214,90,.95) 98%, #fff 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px), #000 100%, transparent 100%); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px), #000 100%, transparent 100%);
+  animation: ldoSpin .95s linear infinite; filter: drop-shadow(0 0 6px rgba(247,192,50,.8)); }
+@keyframes ldoSpin { to { transform: rotate(360deg); } }
+/* sparks thrown off the comet's head */
+html body .ldo-sparks { position: absolute; left: 0; top: 0; animation: ldoSpin .95s linear infinite; }
+html body .ldo-sparks i { position: absolute; left: -2px; top: calc(-1 * var(--cr) - 2px); width: 4px; height: 4px; border-radius: 50%; background: #FFE08A; box-shadow: 0 0 8px 2px rgba(247,192,50,.8); opacity: 0;
+  animation: ldoSpark .95s linear infinite; animation-delay: calc(var(--i) * -.12s); }
+@keyframes ldoSpark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(calc(-18px - var(--i) * 3px), calc(-14px + var(--i) * 5px)) scale(.2); } }
+/* two tilted orbits of real parts; each part keeps facing you */
+html body .ldo-ring { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: ldoA 4.2s linear infinite; --tilt: -16deg; transform: rotateZ(var(--tilt)) rotateX(70deg); }
+html body .ldo-ring.r2 { animation-duration: 5.6s; animation-direction: reverse; --tilt: 22deg; }
+@keyframes ldoA { to { --ldoA: 360deg; } }
+html body .ldo-ring i { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; transform-style: preserve-3d;
+  transform: rotateZ(calc(var(--ldoA) + var(--i) * 120deg)) translateX(var(--ldoR)) rotateZ(calc(-1 * (var(--ldoA) + var(--i) * 120deg))) rotateX(-70deg) rotateZ(calc(-1 * var(--tilt))); transition: opacity .45s ease .2s; }
+html body .ps-logo .ldo-ring i { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+html body .ldo-ring i img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.5); filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); animation: ldoBob 1.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.5s); }
+@keyframes ldoBob { from { translate: 0 -3px; rotate: -6deg; } to { translate: 0 3px; rotate: 6deg; } }
+html body .ldo.in .ldo-ring i { opacity: 0; }
+html body .ldo.in .ldo-comet, html body .ldo.in .ldo-sparks { opacity: 0; transition: opacity .3s; }
+/* "All set": a yellow shockwave and the logo punches */
+html body .ldo-wave { position: absolute; left: calc(-1 * var(--cr)); top: calc(-1 * var(--cr)); width: calc(2 * var(--cr)); height: calc(2 * var(--cr)); border-radius: 50%; border: 3px solid rgba(247,192,50,.9); opacity: 0; transform: scale(.7); }
+html body .ldo.in .ldo-wave { animation: ldoWave .9s cubic-bezier(.2,.7,.2,1) .45s 1 both; }
+html body .ldo.in .ldo-wave.w2 { animation-delay: .6s; border-width: 1.5px; }
+@keyframes ldoWave { 0% { opacity: .95; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.6); } }
+html body .se-boot-logo:has(.ldo.in) > img, html body .ps-logo:has(.ldo.in) > img { animation: ldoPunch .6s cubic-bezier(.3,1.6,.5,1) .42s 1 both; }
+@keyframes ldoPunch { 0% { transform: translateZ(1px) scale(1); } 35% { transform: translateZ(1px) scale(1.14); } 100% { transform: translateZ(1px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { html body .ldo-ring, html body .ldo-comet, html body .ldo-sparks, html body .ldo-ring i img { animation: none !important; } }
+
+/* R25 #16 / R24 phone + tablet rebuild: every text link and small control is at least a comfortable finger size on touch
+   screens. The hit area grows invisibly (padding with an equal negative margin), so nothing moves on the page. */
+@media (pointer: coarse) {
+  html body a.fq-all, html body a.ck-back, html body .sm-trade a, html body a.sx-open, html body button.rp2-more, html body .au-links button, html body .au-links a, html body #faq a,
+  html body main a[href*="control"], html body main a[href*="levels"], html body main .wf a:not([class]) { display: inline-block; padding: 12px 8px !important; margin: -12px -8px !important; }
+  html body .pc-t { padding-block: 8px !important; margin-block: -8px !important; }
+  html body .cn-seg button { min-height: 34px !important; min-width: 44px !important; }
+  html body main button:not([class]) { min-height: 36px; }
+}
+@media (pointer: coarse) { html body .au-pw button, html body form button[aria-label*='password' i] { min-height: 36px !important; min-width: 44px !important; } }
+@media (pointer: coarse) { html body a[href='/membership#grid'], html body .sp-note a[href^='/account'] { display: inline-block; padding: 12px 8px !important; margin: -12px -6px !important; } }
+
+/* R25 #16 (owner: "correct yellow use"): yellow is a light and a fill, never thin text on white. On the white and light-grey
+   sections the eyebrow is graphite with a short lit yellow LED dash in front, and "All questions" is graphite with a yellow
+   underline. Dark sections (and the Shop's graphite questions) keep their yellow eyebrows. */
+html body .sp-sec.w .sp-eb, html body .sp-sec.g .sp-eb, html body .sp-sec:not(.d):not(.y):not(.dark) .sp-eb { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F !important; display: inline-flex !important; align-items: center; gap: 10px; }
+html body .sp-sec.w .sp-eb::before, html body .sp-sec.g .sp-eb::before, html body .sp-sec:not(.d):not(.y):not(.dark) .sp-eb::before { content: ''; flex: none; width: 18px; height: 3px; border-radius: 3px; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.85); }
+html body .sp-sec.w .fq-all, html body .sp-sec.g .fq-all, html body .sp-sec.w .fq-head a { color: #26282B !important; -webkit-text-fill-color: #26282B !important; text-decoration: underline !important; text-decoration-color: #F7C032 !important; text-decoration-thickness: 2px !important; text-underline-offset: 5px; }
+html:has(.shop-hd) body #faq .sp-eb, html:has(.shop-hd) body #faq .fq-all, html:has(.shop-hd) body #faq .fq-head a { color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; text-decoration: none !important; }
+html:has(.shop-hd) body #faq .sp-eb::before { display: none; }
+html body .sp-hero .sp-eb::before, html body .sp-cine .sp-eb::before { display: none; }
+/* R25 #16 yellow use: on the light ads the last headline word is graphite on a lit yellow marker stroke, not thin yellow on cream */
+html body .ia3:not([data-tone="y"]):not([data-tone="d"]):not([data-tone="dark"]) .ia3-t span:last-child:not(.bn) { color: #26282B !important; -webkit-text-fill-color: #26282B !important; background: linear-gradient(transparent 58%, rgba(247,192,50,.85) 58%, rgba(247,192,50,.85) 92%, transparent 92%); padding: 0 .08em; text-shadow: none !important; }
+/* R25 #16 tablet: the brand-belt stock panel's two buttons never clip ("Browse all pro…"); they wrap to full lines */
+@media (max-width: 1100px) { html body .hb-acts { flex-wrap: wrap !important; row-gap: 6px !important; } html body .hb-acts > button, html body .hb-acts > a { flex: 1 1 auto !important; overflow: visible !important; justify-content: center; text-align: center; } }
+html body div:has(> button[data-tour="samsoom"]) { translate: 0 calc(-1 * var(--fab-lift, 0px)); transition: translate .35s cubic-bezier(.3,.7,.2,1); }
+@media (pointer: coarse) { html body :is(.sx-crumb, .sp-crumb) a { display: inline-block; padding: 12px 6px !important; margin: -12px -6px !important; } }
+/* R25 #16 phone: the rig's held stage reserved 56px for the nav, which is 93px on phones (logo row + tab row); the stage
+   now sticks 37px lower so the eyebrow and title are never under the nav or the Skip chip while the rig holds */
+@media (max-width: 700px) { html body .bt-pin { top: 37px !important; } }
+/* R25 #16 phone: the Skip chip is a slim pill in the eyebrow line, above the held section's title, never over it */
+@media (max-width: 760px) { html body .sh-skip { top: calc(env(safe-area-inset-top, 0px) + 98px) !important; height: 26px !important; padding: 0 12px !important; font-size: 12px !important; } }

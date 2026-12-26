@@ -6,11 +6,16 @@
 // Stock and prices are sample data from SE_DATA; a model with nothing in stock says "On request", never "0 in stock".
 'use client';
 import DeviceIcon from './DeviceIcon';
+import DeviceArt from '@/components/shop/DeviceArt';
+import { SUB_FAMILIES, partName, requestPart } from '@/lib/subparts';
+import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL, latestId } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import SEBrandLogo from '../dc/SEBrandLogo';
+import { GradeTag, MakerTag } from '@/components/shop/Tags';
+import FmpRepair from './FmpRepair';
 
-type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch' };
+type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch'; soon?: boolean };
 type Product = { id: string; model_id: string; part: string; quality: string; manufacturer: string; stock_qty: number; retail_price: number };
 type Named = { id: string; name: string };
 type Init = { b?: string | null; m?: string | null; c?: string | null; q?: string };
@@ -22,25 +27,19 @@ const CATS: Cat[] = [
   { id: 'parts', name: 'Mobile Spare Parts', ar: 'قطع غيار موبايل', detailed: true },
   { id: 'accessories', name: 'Accessories', ar: 'اكسسوار و ملحقات', detailed: false },
   { id: 'tools', name: 'Tools', ar: 'عدد صيانة', detailed: false },
-  { id: 'repair', name: 'Repair Service', ar: 'خدمة الاصلاح', detailed: false },
+  { id: 'repair', name: 'Repair Service', ar: 'خدمة الاصلاح', detailed: true },
   { id: 'phones', name: 'Mobile Phones', ar: 'هواتف متحركة', detailed: false },
   { id: 'other', name: 'Other Products', ar: 'منتجات اخرى', detailed: false },
 ];
 const STEPS = ['Brand', 'Device', 'Models', 'Parts', 'Specs'];
+const RSTEPS = ['Brand', 'Device', 'Model', 'Repair', 'Book'];
 const DEV: { id: Model['device']; name: string; one: string }[] = [
   { id: 'phone', name: 'Phones', one: 'phone' },
   { id: 'tablet', name: 'Tablets', one: 'tablet' },
   { id: 'watch', name: 'Watches', one: 'watch' },
 ];
 // the Excel's 30 parts, grouped the way a technician looks for them
-const PART_GROUPS: [string, string[]][] = [
-  ['Display', ['p01', 'p02', 'p28', 'p27', 'p30']],
-  ['Power & charging', ['p03', 'p07', 'p08', 'p09']],
-  ['Housing', ['p04', 'p05', 'p06', 'p29', 'p26']],
-  ['Cameras', ['p10', 'p11', 'p12', 'p13', 'p14']],
-  ['Audio & sensors', ['p15', 'p16', 'p17', 'p18', 'p21']],
-  ['Flex & small parts', ['p19', 'p20', 'p22', 'p23', 'p24', 'p25']],
-];
+const PART_GROUPS: [string, string[]][] = SUB_FAMILIES.map((f) => [f.name, f.parts]);
 const SWATCH: Record<string, string> = { black: '#1d1d1f', white: '#f4f4f2', blue: '#3a6ea5', gold: '#d9b77a', green: '#4c7a5a', violet: '#7d5ba6', silver: '#c9ccd1', lavender: '#b9a7d9', 'lavender-lilac': '#c8a9d8', 'yellow-lemon': '#f2dc5d', 'mint-green': '#9ed9c0', 'blue-ice': '#bcd8ec', red: '#c8302f', ping: '#f2b8c6', pink: '#f2b8c6', mint: '#a8e0c8', navy: '#25335a', orange: '#f08a24', graphite: '#4a4c50', burgundy: '#6e1f2f', cream: '#efe6d2', 'cream-beige': '#e8dcc0', bronza: '#9a6b3f', bronze: '#9a6b3f' };
 
 const Icon = ({ d, s = 22 }: { d: string; s?: number }) => (
@@ -64,7 +63,10 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const [qu, setQu] = useState<string[]>([]);
   const [mf, setMf] = useState<string[]>([]);
   const [co, setCo] = useState<string[]>([]);
+  const [fx, setFx] = useState<string[]>([]);
   useScrollLock(open);
+  // R25 #4: on a phone the step bar scrolls sideways: keep the current step in view
+  useEffect(() => { if (!open) return; const t = window.setTimeout(() => { const el = document.querySelector('.fp-steps li.on') as HTMLElement | null; const bar = el?.parentElement; if (el && bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' }); }, 60); return () => window.clearTimeout(t); }, [step, cat, open]);
 
   useEffect(() => {
     if (D) return;
@@ -103,7 +105,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   if (!open) return null;
   const ar = typeof document !== 'undefined' && document.documentElement.lang === 'ar';
   // every word goes through the dictionary here (numbers stay outside), so nothing English is left inside Arabic
-  const T = (x: string) => (ar && window.seI18n ? window.seI18n.tr(x) : x);
+  const T = (x: string) => (typeof document !== 'undefined' && document.documentElement.lang !== 'en' && window.seI18n ? window.seI18n.tr(x) : x);
   const brand = D && b ? D.brands.find((x) => x.id === b) : null;
   const bModels = D && b ? D.models.filter((m) => m.brand_id === b) : [];
   const devCount = (d: string) => bModels.filter((m) => m.device === d).length;
@@ -121,7 +123,8 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const partCount = (pid: string) => (idx && D ? scopeModels.flatMap((id) => idx.byModel[id] || []).filter((p) => p.part === pid).length : 0);
   const specCount = (key: 'quality' | 'manufacturer', id: string) => inScope.filter((p) => p[key] === id).length;
   const pName = (id: string) => (parts.find((p) => p.id === id) || { name: id }).name;
-  const canNext = step === 0 ? !!b : step === 1 ? !!dev : step === 2 ? ms.length > 0 : true;
+  const rep = cat === 'repair';
+  const canNext = step === 0 ? !!b : step === 1 ? !!dev : step === 2 ? ms.length > 0 : rep && step === 3 ? fx.length > 0 : true;
   const go = (n: number) => setStep(Math.max(0, Math.min(4, n)));
   const summary = [brand && brand.name, dev && T(DEV.find((d) => d.id === dev)?.name || ''), ms.length ? (ms.length === 1 ? D?.models.find((m) => m.id === ms[0])?.name : ms.length + ' ' + T('models')) : null, ps.length ? (ps.length === 1 ? T(pName(ps[0])) : ps.length + ' ' + T('parts')) : null].filter(Boolean).join(ar ? ' ‹ ' : ' › ');
   const shop = () => onShop(summary || T('All parts'), result.length, { b, ms, ps, qu, mf, dev });
@@ -129,14 +132,14 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
 
   return (
     <div className="fp-scrim" onClick={onClose} role="presentation" data-no-i18n="">
-      <div className="fp" role="dialog" aria-modal="true" aria-label="Find My Part" onClick={(e) => e.stopPropagation()} {...stopWheel}>
+      <div className="fp" role="dialog" aria-modal="true" aria-label={T('Find My Part')} onClick={(e) => e.stopPropagation()} {...stopWheel}>
         <header className="fp-head">
           <div className="fp-title">
             <span className="fp-eb">{T('FIND MY PART')}</span>
             <b>{T('Brand, model, part, grade. In seconds.')}</b>
           </div>
           <ol className="fp-steps">
-            {STEPS.map((s, i) => (
+            {(cat === 'repair' ? RSTEPS : STEPS).map((s, i) => (
               <li key={s} className={(i === step ? 'on' : '') + (i < step ? ' done' : '')}>
                 <button type="button" disabled={i > step} onClick={() => go(i)}>
                   <i>{i < step ? <Icon d={CHECK} s={12} /> : i + 1}</i>
@@ -148,10 +151,10 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
           <button type="button" className="fp-x" onClick={onClose} aria-label={T('Close')}><Icon d="M6 6l12 12M18 6L6 18" s={18} /></button>
         </header>
 
-        <nav className="fp-cats" aria-label="Catalog">
+        <nav className="fp-cats" aria-label={T('Catalog')}>
           {CATS.map((c) => (
-            <button key={c.id} type="button" className={c.id === cat ? 'on' : ''} onClick={() => setCat(c.id)}>
-              {ar ? c.ar : c.name}
+            <button key={c.id} type="button" className={c.id === cat ? 'on' : ''} onClick={() => { setCat(c.id); if (c.id === 'repair') { if (ms.length > 1) setMs(ms.slice(0, 1)); if (step > 2) setStep(ms.length ? 3 : 2); } else if (step > 2 && cat === 'repair') setStep(3); }}>
+              {ar ? c.ar : T(c.name)}
               {!c.detailed ? <small>{T('Soon')}</small> : null}
             </button>
           ))}
@@ -160,23 +163,26 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
         <div className="fp-body">
           {!c0.detailed ? (
             <div className="fp-soon">
-              <b>{ar ? c0.ar : c0.name}</b>
+              <b>{ar ? c0.ar : T(c0.name)}</b>
               <p>{T('This part of the catalogue is being prepared. Ask us on WhatsApp and we will check it for you today.')}</p>
-              <a className="fp-btn" href="https://wa.me/971503420015" target="_blank" rel="noreferrer">{T('Ask on WhatsApp')}</a>
-              <button type="button" className="fp-btn wcb" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>{T('Ask on WeChat')}</button>
+              {/* R24 #7 (owner: "the WhatsApp and WeChat positioning is very weird"): one row, two equal buttons */}
+              <span className="fp-soon-acts">
+                <a className="fp-btn" href="https://wa.me/971503420015" target="_blank" rel="noreferrer">{T('Ask on WhatsApp')}</a>
+                <button type="button" className="fp-btn wcb" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>{T('Ask on WeChat')}</button>
+              </span>
             </div>
           ) : step === 0 ? (
             <div className="fp-brands">
               {(D ? D.brands : []).map((x) => (
                 idx && !idx.brandModels[x.id] ? (
                   <a key={x.id} className="fp-brand fp-brand-soon" href={'https://wa.me/971503420015?text=' + encodeURIComponent('Hello Sam Electronics, I need a ' + x.name + ' part.')} target="_blank" rel="noreferrer">
-                    <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color="#FFFFFF" /></span>
+                    <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color="currentColor" /></span>
                     <span className="fp-bm">{T('Models coming soon')}</span>
                     <span className="fp-bs">{T('Ask us on WhatsApp')}</span>
                   </a>
                 ) : (
                 <button key={x.id} type="button" className={'fp-brand' + (x.id === b ? ' on' : '')} onClick={() => { if (x.id !== b) { setDev(null); setSer(null); setMs([]); } setB(x.id); go(1); }}>
-                  <span className="fp-logo"><SEBrandLogo brand={x.id} h="30" fit="132x30" color={x.id === b ? '#F7C032' : '#FFFFFF'} /></span>
+                  <span className={'fp-logo' + (x.id === b ? ' sel' : '')}><SEBrandLogo brand={x.id} h="30" fit="132x30" color="currentColor" /></span>
                   <span className="fp-bm">{idx ? idx.brandModels[x.id] || 0 : 0} {T('models')}</span>
                   <span className="fp-bs">{idx && idx.brandStock[x.id] ? k(idx.brandStock[x.id]) + ' ' + T('in stock') : T('On request')}</span>
                 </button>
@@ -189,7 +195,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                 const n = devCount(d.id), sers = [...new Set(bModels.filter((m) => m.device === d.id).map((m) => m.series).filter(Boolean))];
                 return (
                   <button key={d.id} type="button" className={'fp-dev' + (dev === d.id ? ' on' : '')} disabled={!n} onClick={() => { if (d.id !== dev) { setSer(null); setMs([]); } setDev(d.id); go(2); }}>
-                    <span className="fp-dev-ic"><DeviceIcon kind={d.id} size={92} /></span>
+                    <span className="fp-dev-ic">{KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={84} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={84} />}</span>
                     <b>{T(d.name)}</b>
                     <span>{n ? n + ' ' + T('models') : T('None listed')}</span>
                     {sers.length ? <small>{sers.join(' · ')}</small> : null}
@@ -211,20 +217,20 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                     <Icon d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5" s={16} />
                     <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={T('Search a model or model number')} />
                   </label>
-                  <button type="button" className="fp-all" onClick={() => setMs(shown.every((m) => ms.includes(m.id)) ? ms.filter((id) => !shown.some((m) => m.id === id)) : [...new Set([...ms, ...shown.map((m) => m.id)])])}>
+                  {!rep ? <button type="button" className="fp-all" onClick={() => setMs(shown.every((m) => ms.includes(m.id)) ? ms.filter((id) => !shown.some((m) => m.id === id)) : [...new Set([...ms, ...shown.map((m) => m.id)])])}>
                     {shown.length && shown.every((m) => ms.includes(m.id)) ? T('Clear these') : T('Select all') + ' ' + shown.length}
-                  </button>
+                  </button> : null}
                 </div>
                 <div className="fp-mgrid">
                   {shown.map((m) => {
                     const on = ms.includes(m.id), st = stockOf(m.id);
                     return (
-                      <button key={m.id} type="button" className={'fp-model' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMs(toggle(ms, m.id))}>
+                      <button key={m.id} type="button" className={'fp-model' + (on ? ' on' : '')} aria-pressed={on} onClick={() => { if (rep) { setMs([m.id]); setFx([]); go(3); } else setMs(toggle(ms, m.id)); }}>
                         <span className="fp-ck">{on ? <Icon d={CHECK} s={12} /> : null}</span>
-                        <span className="fp-mic"><DeviceIcon kind={m.device} size={20} /></span>
+                        <span className={'fp-mic' + (' ph')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={44} /> : <DeviceArt kind={m.device} brand={m.brand_id} h={44} />}</span>
                         <span className="fp-mt">
                           <b data-no-i18n="">{m.name}</b>
-                          <small className={st ? 'in' : ''}>{st ? st + ' ' + T('parts in stock') : T('On request')}</small>
+                          <small className={st ? 'in' : m.soon ? 'soon' : ''}>{st ? st + ' ' + T('parts in stock') : T(m.soon ? 'We will restock soon' : 'On request')}</small>
                         </span>
                       </button>
                     );
@@ -233,6 +239,8 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                 </div>
               </div>
             </div>
+          ) : rep ? (
+            <FmpRepair model={D?.models.find((m) => m.id === ms[0]) || null} stage={step === 3 ? 'fix' : 'book'} fx={fx} setFx={setFx} T={T} />
           ) : step === 3 ? (
             <div className="fp-parts">
               {PART_GROUPS.map(([g, ids]) => (
@@ -256,13 +264,13 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
               <section>
                 <h4>{T('Quality')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.qualities : []).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}>{T(x.name)}{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.qualities : []).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}><GradeTag g={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>
                 <h4>{T('Manufacturer')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.manufacturers : []).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}>{T(x.name)}{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.manufacturers : []).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}><MakerTag m={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>
@@ -285,12 +293,13 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
             ))}
           </div>
           <div className="fp-act">
-            <span className="fp-count"><b>{result.length}</b> {T('results')}</span>
+            {rep ? null : <span className="fp-count"><b>{result.length}</b> {T('results')}</span>}
             {step > 0 && c0.detailed ? <button type="button" className="fp-back" onClick={() => go(step - 1)}>{T('Back')}</button> : null}
             {step < 4 && c0.detailed ? (
               <button type="button" className="fp-btn" disabled={!canNext} onClick={() => go(step + 1)}>{T('Next')}</button>
             ) : null}
-            <button type="button" className={step === 4 ? 'fp-btn' : 'fp-ghost'} onClick={shop}>{T('Open in Shop with these filters')}</button>
+            {!rep && ps.some((id) => !partCount(id)) ? <button type="button" className="fp-ghost" onClick={() => requestPart({ part: ps.filter((id) => !partCount(id)).map(partName).join(', '), model: ms[0] ? (D?.models.find((m) => m.id === ms[0])?.name || '') : '' })}>{T('Ask for the missing parts')}</button> : null}
+            {rep ? <a className="fp-ghost" href={'/repair' + (ms[0] ? '?model=' + encodeURIComponent(ms[0]) : '')}>{T('Open the Repair Lab')}</a> : <button type="button" className={step === 4 ? 'fp-btn' : 'fp-ghost'} onClick={shop}>{T('Open in Shop with these filters')}</button>}
           </div>
         </footer>
       </div>

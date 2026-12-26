@@ -14,6 +14,9 @@
   const DEV = { p: 'phone', t: 'tablet', w: 'watch' };
   // every model in the Excel (Find My Part lists them all); `fits` = the "Also fits" groups from the MI / Oppo / Huawei lists
   const models = CAT.models.map(([id, brand, series, name, dev, fits]) => ({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: fits.map((i) => ({ names: CAT.fits[i][0], ids: CAT.fits[i][1] })) }));
+  // R22 #3 (owner: "list ALL models of every brand, even with no stock yet: we will restock soon"): every model from the
+  // owner's brand charts that the Excel does not list yet (public/se-models-extra.js) joins the list with soon: true
+  for (const [id, brand, series, name, dev] of window.SE_MODELS_EXTRA || []) models.push({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: [], soon: true });
   const partName = Object.fromEntries(CAT.parts), qName = Object.fromEntries(CAT.qualities), mName = Object.fromEntries(CAT.manufacturers);
   // owner (18 Nov): the manufacturers are Service Pack, OEM, Repaired OLED, GX, ZY, YK, Taiwan and Other (no plain "OLED")
   mName.repaied = 'Repaired OLED'; mName.anther = 'Other'; qName.ather = 'Other';
@@ -64,10 +67,12 @@
     const id = `SE-${m.code}-${cat}-${g}`, h = hash(id), c = categories.find((x) => x.id === cat);
     const retail = Math.round((tierBase[m.tier] * mul * (cat === 'SCR' ? gradeMul[g] : partMul[g] || 0.6)) / 5) * 5 + 15;
     const r = h % 20, stock = r < 2 ? 0 : r < 5 ? 1 + (h % 3) : 6 + (h % 40);
+    // owner rule: GX and ZY (the black GX and blue incell cartons) are Apple makers only; other brands list those grades under Other
+    const mk = (G[g][1] === 'gx' || G[g][1] === 'zy') && m.brand_id !== 'apple' ? 'anther' : G[g][1];
     const badges = [];
     if (h % 11 === 0) badges.push('New arrival');
     if (h % 7 === 0) badges.push('Best seller');
-    products.push({ id, model_id: m.id, category: cat, part: c.part, part_name: partName[c.part], grade: g, quality: G[g][0], manufacturer: G[g][1], title: `${m.name} ${c.one}`, shot: window.SE_SHOTS ? window.SE_SHOTS.forCat(cat, m.brand_id, G[g][1]) : null, /* Urgent 1: every product has its pose shot */
+    products.push({ id, model_id: m.id, category: cat, part: c.part, part_name: partName[c.part], grade: g, quality: G[g][0], manufacturer: mk, title: `${m.name} ${c.one}`, shot: window.SE_SHOTS ? window.SE_SHOTS.forCat(cat, m.brand_id, mk) : null, /* Urgent 1: every product has its pose shot */
       retail_price: retail, wholesale_price: Math.round(retail * 0.78), stock_qty: stock, low_stock_threshold: 3, badges, visible: true, sample: true });
   })));
 
@@ -104,10 +109,10 @@
   const countries = F ? [{ name: 'UAE', geo: 'United Arab Emirates', region: 'me' }].concat(F.countries) : [
     ['UAE', 'United Arab Emirates', 'me'], ['Saudi Arabia', 'Saudi Arabia', 'me'], ['Oman', 'Oman', 'me'], ['Iraq', 'Iraq', 'me'], ['Iran', 'Iran', 'me'],
     ['Syria', 'Syria', 'me'], ['Lebanon', 'Lebanon', 'me'], ['Yemen', 'Yemen', 'me'], ['Türkiye', 'Turkey', 'me'],
-    ['Egypt', 'Egypt', 'af'], ['Libya', 'Libya', 'af'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Ethiopia', 'Ethiopia', 'af'], ['Uganda', 'Uganda', 'af'],
+    ['Egypt', 'Egypt', 'af'], ['Libya', 'Libya', 'af'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Somalia', 'Somalia', 'af'], ['Ethiopia', 'Ethiopia', 'af'], ['Uganda', 'Uganda', 'af'],
     ['Nigeria', 'Nigeria', 'af'], ['Morocco', 'Morocco', 'af'], ['Algeria', 'Algeria', 'af'], ['Tunisia', 'Tunisia', 'af'],
     ['UK', 'United Kingdom', 'eu'], ['Spain', 'Spain', 'eu'], ['Romania', 'Romania', 'eu'], ['Russia', 'Russia', 'eu'],
-    ['Azerbaijan', 'Azerbaijan', 'as'], ['Ukraine', 'Ukraine', 'eu'], ['India', 'India', 'as'], ['Pakistan', 'Pakistan', 'as'], ['Burkina Faso', 'Burkina Faso', 'af'], ['Senegal', 'Senegal', 'af'] /* R6 §13 */
+    ['Azerbaijan', 'Azerbaijan', 'as'], ['Ukraine', 'Ukraine', 'eu'], ['India', 'India', 'as'], ['Pakistan', 'Pakistan', 'as'], ['Burkina Faso', 'Burkina Faso', 'af'], ['Senegal', 'Senegal', 'af'] /* R6 §13 */, ['Ghana', 'Ghana', 'af'], ['Comoros', 'Comoros', 'af'] /* R22 */
   ].map(([name, geo, region]) => ({ name, geo, region }));
 
   // Dubai time (GST, UTC+4). Minutes from midnight. 0 = Sunday. Owner-provided.
@@ -167,7 +172,7 @@
 
   window.SE_DATA = { brands, brandGroups: CAT.groups, models, categories, grades, gradeNames, makerNames, qualities, manufacturers, colours, screens: CAT.screens, products, deals, events, shipments, preorders, regions, countries, hours, branches, history, teamRoles, team, customerTypes, tiers, requestTypes, orderStatus, repairs, contact,
     // SAMPLE: owner to confirm (same-day repairs, minimum trade order, number of countries)
-    serviceStats: F ? F.serviceStats : { repairs: 'Same day', tradeMin: 10, countries: 24, sample: true },
+    serviceStats: F ? F.serviceStats : { repairs: 'Same day', tradeMin: 10, countries: 25, sample: true },
     // R6 §08 · SAMPLE: 'Today on the rig' counters, to be set from the Control Room
     benchToday: (F && F.benchToday) || { tested: 1294, passed: 1271, returned: 23, stickers: 1271, sample: true } };
 })();
