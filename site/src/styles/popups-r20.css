@@ -1696,3 +1696,10 @@ html[data-theme="dark"] body div.shop { background: radial-gradient(1200px 640px
 /* R27e · B24 language sweep: the "All filters" button's line under the title ("Qualität, Farbe, Garantie" in German) was cut
    by 3px; it may now take a second line instead of an ellipsis, in every language */
 html body .sf-all small { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25 !important; }
+/* R28 · the Feed phone with its real 3D body (se-feed-3d.js adds .gl-on and a WebGL canvas under the live screen): the old
+   CSS frame layers step aside; the DOM bezel + screen sit exactly in the 3D frame's opening, and one script drives the turn */
+html body #social .fx.gl-on .fx-gl { position: absolute; pointer-events: none; z-index: 0; }
+html body #social .fx.gl-on .fx-tilt { animation: none !important; rotate: none !important; transition: none !important; z-index: 1; }
+html body #social .fx.gl-on .fx-body { background: transparent !important; box-shadow: none !important; rotate: none !important; }
+html body #social .fx.gl-on .fx-ext, html body #social .fx.gl-on .fx-back, html body #social .fx.gl-on .fx-side, html body #social .fx.gl-on .fx-btn { display: none !important; }
+html body #social .fx.gl-on .fx-bezel { box-shadow: 0 0 0 .5px rgba(0,0,0,.6); }

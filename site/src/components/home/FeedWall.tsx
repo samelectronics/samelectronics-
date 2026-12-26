@@ -128,6 +128,12 @@ export default function FeedWall() {
   useEffect(() => { setPost(null); }, [net]);
   useEffect(() => { if (post !== null) setHold(true); }, [post]);
   const stage = useRef<HTMLDivElement>(null), sw = useRef<{ x: number; y: number } | null>(null);
+  // R28 (owner: "the social media phone is still 2D"): once the section is near, the phone gets its real 3D body
+  // (public/se-feed-3d.js: WebGL titanium frame, keys and camera bump, one rotation shared with the live DOM screen)
+  const gl3 = useRef(false);
+  useEffect(() => { if (!live || gl3.current) return; const fx = stage.current?.querySelector<HTMLElement>('.fx'); if (!fx) return; gl3.current = true; let stop: (() => void) | null = null, dead = false;
+    import(/* webpackIgnore: true */ new URL('/se-feed-3d.js', location.href).href).then((m) => m.mountFeedPhone(fx)).then((f) => { if (dead) f(); else stop = f; }).catch(() => { gl3.current = false; });
+    return () => { dead = true; if (stop) stop(); gl3.current = false; }; }, [live]);
   const tilt = (e: React.PointerEvent) => { const el = stage.current; if (!el || e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5; el.style.setProperty('--py', (dx * 16).toFixed(2) + 'deg'); el.style.setProperty('--px', (-dy * 10).toFixed(2) + 'deg'); };
   const untilt = () => { const el = stage.current; if (!el) return; el.style.setProperty('--py', '0deg'); el.style.setProperty('--px', '0deg'); };
   const down = (e: React.PointerEvent) => { sw.current = { x: e.clientX, y: e.clientY }; };

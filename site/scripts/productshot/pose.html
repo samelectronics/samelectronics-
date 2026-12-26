@@ -86,9 +86,24 @@ const mMetal = (c = 0xb8bcc2, r = 0.32) => new THREE.MeshPhysicalMaterial({ colo
 const mBlack = (r = 0.55) => new THREE.MeshPhysicalMaterial({ color: 0x17181a, roughness: r, roughnessMap: grainR, bumpMap: grainR, bumpScale: 0.12, metalness: 0.05, sheen: 0.25, sheenColor: new THREE.Color(0x5a5e66), sheenRoughness: 0.6, envMapIntensity: 1.0 });
 const mGold = () => new THREE.MeshPhysicalMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.25, envMapIntensity: 1.5 });
 const meshTex = (w, h) => { const t = cv(256, 256, (x, W2, H2) => { x.fillStyle = '#0b0b0c'; x.fillRect(0, 0, W2, H2); x.fillStyle = '#3a3c40'; for (let i = 6; i < W2; i += 12) for (let j = 6; j < H2; j += 12) { x.beginPath(); x.arc(i + ((j / 12) % 2) * 6, j, 3.2, 0, 7); x.fill(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w * 8, h * 8); return new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.6, metalness: 0.4 }); };
-const flexTex = () => cv(512, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#D88A2A'); g.addColorStop(1, '#B9701C'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(255,214,140,.55)'; x.lineWidth = 3; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(0, 14 + i * 12.5); x.lineTo(w, 14 + i * 12.5); x.stroke(); } });
-const mFlex = () => new THREE.MeshPhysicalMaterial({ map: flexTex(), roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.15, envMapIntensity: 1.2 });
-const connector = (w = 0.26) => { const c = new THREE.Group(); const st = RB(w, 0.16, 0.035, 0.008, mBlack(0.4)); c.add(st); const pins = RB(w * 0.8, 0.05, 0.01, 0.003, mGold()); pins.position.z = 0.02; c.add(pins); return c; };
+// R28 (owner's reference photos: "they must look real like this"): a real flex is translucent amber polyimide with dozens of
+// hair-thin copper traces, a darker coverlay band and gold fingers; display and camera flexes are black coverlay. A real
+// board-to-board connector is a steel-shelled plug on a stiffener: a matte black plate, a bright shell and a fine pin row.
+const flexTex = (black = false) => cv(1024, 160, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h);
+  if (black) { g.addColorStop(0, '#1d1e21'); g.addColorStop(0.5, '#111214'); g.addColorStop(1, '#1a1b1e'); } else { g.addColorStop(0, '#d9963c'); g.addColorStop(0.5, '#c8842c'); g.addColorStop(1, '#b37020'); }
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 26; i++) { const y = 10 + i * ((h - 20) / 25); x.strokeStyle = black ? 'rgba(90,95,104,.35)' : 'rgba(255,214,150,.42)'; x.lineWidth = 1.3; x.beginPath(); x.moveTo(0, y); for (let k = 0; k < w; k += 128) x.lineTo(k + 64, y + (((k / 128) | 0) % 2 ? 0.6 : -0.6)); x.lineTo(w, y); x.stroke(); }
+  x.fillStyle = black ? 'rgba(255,255,255,.05)' : 'rgba(110,52,8,.28)'; x.fillRect(0, 0, w, 5); x.fillRect(0, h - 5, w, 5);
+  if (!black) { x.fillStyle = 'rgba(60,28,6,.22)'; x.fillRect(w * 0.32, 0, w * 0.2, h); }
+  for (let i = 0; i < 40; i++) { x.fillStyle = 'rgba(255,255,255,' + (0.02 + rnd() * 0.04) + ')'; x.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 30, 1); } });
+const mFlex = () => new THREE.MeshPhysicalMaterial({ map: flexTex(), roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.12, envMapIntensity: 1.3, sheen: 0.3, sheenColor: new THREE.Color(0xffd9a0) });
+const mFlexB = () => new THREE.MeshPhysicalMaterial({ map: flexTex(true), roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.5 });
+const pinTex = (() => { const t = cv(256, 32, (x, w, h) => { x.fillStyle = '#2a2b2e'; x.fillRect(0, 0, w, h); for (let i = 3; i < w; i += 6) { const gg = x.createLinearGradient(0, 0, 0, h); gg.addColorStop(0, '#f2d27a'); gg.addColorStop(0.5, '#b8862e'); gg.addColorStop(1, '#e8c56a'); x.fillStyle = gg; x.fillRect(i, 3, 3, h - 6); } }); return t; })();
+const connector = (w = 0.26) => { const c = new THREE.Group();
+  const st = RB(w * 1.12, 0.17, 0.02, 0.006, mBlack(0.7)); c.add(st); // the stiffener
+  const sh = RB(w * 0.92, 0.1, 0.03, 0.006, new THREE.MeshPhysicalMaterial({ color: 0xd6d9dd, metalness: 1, roughness: 0.18, roughnessMap: brushR, clearcoat: 0.5, envMapIntensity: 2 })); sh.position.z = 0.022; c.add(sh); // the steel shell
+  const pins = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.78, 0.05), new THREE.MeshPhysicalMaterial({ map: pinTex, metalness: 0.6, roughness: 0.3 })); pins.position.z = 0.0375; c.add(pins);
+  return c; };
 // a black ESD foam service tray, the way small parts are really sold and stored: neat pockets, nothing see-through
 // owner (27 Oct): no tray. The parts themselves, separated, each with its own slight turn, as if just lifted off the bench
 // R27b (owner: "the representatives look fake"): a camera lens as it really looks: a polished, chamfered stainless bezel,
@@ -103,6 +118,64 @@ function realLens(r, deep = 0.03) { const L = new THREE.Group();
   const th = 0.55, R = r / Math.sin(th), dome = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 24, 0, PI * 2, 0, th), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.01, iridescence: 0.8, iridescenceIOR: 1.6, iridescenceThicknessRange: [300, 600], envMapIntensity: 3.2, depthWrite: false }));
   dome.rotation.x = PI / 2; dome.position.z = deep * 0.95 - R * Math.cos(th); L.add(dome);
   return L; }
+// R28 (owner's reference photo of a real OLED assembly, front and back): the back of each brand's display as it really comes:
+// the panel's dark glass rim, a matte graphite sheet with fine grain and a grey cushion-foam rim, the heat spreader (Samsung:
+// one big copper sheet; Xiaomi/Redmi/POCO/Pixel: a copper patch; Huawei/Honor/OPPO/vivo/realme/OnePlus: a silver graphite
+// sheet), the display flex folded round the bottom edge (amber polyimide over black, the long driver IC, rows of tiny
+// capacitors, a small shield can), its tail running to the side, gold test pads, the factory's small label with a
+// data-matrix code and a part number in that brand's format, a second code sticker, and a soft studio sheen over it all.
+function realBack(x, w, h, BR, r2) {
+  const R = (a, b) => a + (b - a) * r2(), rr = (X, Y, W, H, r) => { x.beginPath(); x.roundRect(X, Y, W, H, r); };
+  const grainF = (X, Y, W, H, amt) => { const id = x.getImageData(X | 0, Y | 0, W | 0, H | 0), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (r2() - 0.5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, X | 0, Y | 0); };
+  const SAM = BR === 'samsung', COP = SAM || ['xiaomi', 'redmi', 'poco', 'google', 'tecno', 'infinix'].includes(BR);
+  x.fillStyle = '#26272b'; x.fillRect(0, 0, w, h);
+  const m = w * 0.02, R0 = w * 0.07;
+  const g0 = x.createLinearGradient(0, 0, w, h); g0.addColorStop(0, '#1c1d20'); g0.addColorStop(0.45, '#0f1012'); g0.addColorStop(1, '#17181b'); x.fillStyle = g0; rr(m, m, w - 2 * m, h - 2 * m, R0); x.fill();
+  grainF(m, m, w - 2 * m, h - 2 * m, 12);
+  x.strokeStyle = '#43464c'; x.lineWidth = w * 0.014; rr(m + w * 0.012, m + w * 0.012, w - 2 * m - w * 0.024, h - 2 * m - w * 0.024, R0 * 0.85); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.06)'; x.lineWidth = 1; rr(m + w * 0.004, m + w * 0.004, w - 2 * m - w * 0.008, h - 2 * m - w * 0.008, R0); x.stroke();
+  // the heat spreader
+  let sx, sy, sw, sh;
+  if (SAM) { sx = w * 0.07; sy = w * 0.07; sw = w * 0.86; sh = h * 0.7; } else if (COP) { sw = w * R(0.56, 0.68); sh = h * R(0.3, 0.4); sx = (w - sw) / 2 + R(-0.04, 0.04) * w; sy = h * R(0.1, 0.16); } else { sw = w * R(0.64, 0.76); sh = h * R(0.36, 0.48); sx = (w - sw) / 2; sy = h * R(0.08, 0.12); }
+  const cg = x.createLinearGradient(sx, sy, sx + sw, sy + sh);
+  if (COP) { cg.addColorStop(0, '#b97445'); cg.addColorStop(0.35, '#dc9c6c'); cg.addColorStop(0.6, '#c78252'); cg.addColorStop(1, '#a5643a'); } else { cg.addColorStop(0, '#6d7076'); cg.addColorStop(0.4, '#9a9da3'); cg.addColorStop(0.7, '#7d8086'); cg.addColorStop(1, '#5e6167'); }
+  x.fillStyle = cg; rr(sx, sy, sw, sh, w * 0.02); x.fill();
+  x.save(); rr(sx, sy, sw, sh, w * 0.02); x.clip();
+  for (let k = 0; k < 900; k++) { const yy = sy + r2() * sh; x.strokeStyle = COP ? `rgba(${r2() < 0.5 ? '255,220,190' : '90,40,15'},${0.05 + r2() * 0.08})` : `rgba(${r2() < 0.5 ? '255,255,255' : '20,20,24'},${0.04 + r2() * 0.07})`; x.lineWidth = 0.6 + r2(); x.beginPath(); x.moveTo(sx, yy); x.lineTo(sx + sw, yy + (r2() - 0.5) * 2); x.stroke(); }
+  for (let k = 0; k < 14; k++) { const bx = sx + r2() * sw, by = sy + r2() * sh, br = w * R(0.04, 0.14), gb = x.createRadialGradient(bx, by, 0, bx, by, br); gb.addColorStop(0, COP ? 'rgba(120,55,20,.05)' : 'rgba(30,30,34,.05)'); gb.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gb; x.fillRect(bx - br, by - br, br * 2, br * 2); }
+  grainF(sx, sy, sw, sh, 8);
+  if (SAM) { x.fillStyle = 'rgba(20,21,24,.9)'; x.fillRect(sx, sy + sh * 0.64, sw * 0.12, sh * 0.03); x.fillRect(sx + sw * 0.82, sy + sh * 0.06, sw * 0.18, sh * 0.025); }
+  else { x.fillStyle = 'rgba(14,15,17,.85)'; x.fillRect(sx, sy + sh * R(0.6, 0.8), sw * 0.22, h * 0.012); }
+  x.restore();
+  x.strokeStyle = COP ? 'rgba(255,215,180,.35)' : 'rgba(255,255,255,.25)'; x.lineWidth = 1.2; rr(sx + 0.5, sy + 0.5, sw - 1, sh - 1, w * 0.02); x.stroke();
+  // the folded display flex (COF) at the bottom, and its tail to the side
+  const fy = h * 0.8, fh = h * 0.12, fx = w * 0.18, fw = w * 0.56;
+  const fg = x.createLinearGradient(0, fy, 0, fy + fh); fg.addColorStop(0, '#8a541c'); fg.addColorStop(0.5, '#6d4014'); fg.addColorStop(1, '#7b4a18'); x.fillStyle = fg; rr(fx, fy, fw, fh, w * 0.01); x.fill();
+  x.strokeStyle = 'rgba(255,200,130,.22)'; x.lineWidth = 0.8; for (let k = 0; k < 40; k++) { const tx = fx + fw * 0.05 + k * fw * 0.0225; x.beginPath(); x.moveTo(tx, fy + fh * 0.12); x.lineTo(tx + (k - 20) * 0.9, fy + fh * 0.88); x.stroke(); }
+  const ic = x.createLinearGradient(0, fy + fh * 0.1, 0, fy + fh * 0.2); ic.addColorStop(0, '#5e6168'); ic.addColorStop(1, '#222327'); x.fillStyle = ic; x.fillRect(fx + fw * 0.12, fy + fh * 0.1, fw * 0.76, fh * 0.09);
+  for (let row = 0; row < 3; row++) for (let k = 0; k < 16; k++) { if (r2() < 0.2) continue; const cx = fx + fw * 0.08 + k * fw * 0.055, cy = fy + fh * (0.34 + row * 0.15); x.fillStyle = r2() < 0.6 ? '#b9a77f' : '#3b3530'; x.fillRect(cx, cy, w * 0.011, h * 0.0045); x.fillStyle = '#d9dcdf'; x.fillRect(cx, cy, w * 0.0025, h * 0.0045); x.fillRect(cx + w * 0.0085, cy, w * 0.0025, h * 0.0045); }
+  const shx = fx + fw * 0.66, shy = fy + fh * 0.3, shw = fw * 0.26, shh = fh * 0.56, sg2 = x.createLinearGradient(shx, shy, shx + shw, shy + shh); sg2.addColorStop(0, '#e3e5e8'); sg2.addColorStop(0.5, '#a9adb3'); sg2.addColorStop(1, '#cfd2d6'); x.fillStyle = sg2; x.fillRect(shx, shy, shw, shh);
+  x.fillStyle = 'rgba(60,62,66,.5)'; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { x.beginPath(); x.arc(shx + shw * (0.2 + i * 0.2), shy + shh * (0.25 + j * 0.25), 1.6, 0, 7); x.fill(); }
+  const ty = fy + fh * 0.38, th2 = fh * 0.3; x.fillStyle = '#7a4a18'; x.fillRect(fx + fw, ty, w - (fx + fw), th2); x.strokeStyle = 'rgba(255,200,130,.25)'; for (let k = 1; k < 8; k++) { x.beginPath(); x.moveTo(fx + fw, ty + k * th2 / 8); x.lineTo(w, ty + k * th2 / 8); x.stroke(); }
+  // gold test pads
+  const pg = (X, Y) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const gg = x.createRadialGradient(X + i * w * 0.022, Y + j * w * 0.022, 0, X + i * w * 0.022, Y + j * w * 0.022, w * 0.008); gg.addColorStop(0, '#ffe7a0'); gg.addColorStop(0.6, '#d4a440'); gg.addColorStop(1, '#9c7424'); x.fillStyle = gg; x.beginPath(); x.arc(X + i * w * 0.022, Y + j * w * 0.022, w * 0.0075, 0, 7); x.fill(); } };
+  pg(w * 0.3, fy - h * 0.045); pg(w * 0.46, fy - h * 0.045);
+  // the factory label: brand mark, part number in the brand's format, a data-matrix code
+  const PN = { samsung: () => 'GH82-' + (30000 + Math.floor(r2() * 9000)) + 'A', xiaomi: () => '56000' + (300000 + Math.floor(r2() * 99999)), redmi: () => '56000' + (400000 + Math.floor(r2() * 99999)), poco: () => '56000' + (500000 + Math.floor(r2() * 99999)), huawei: () => '0235' + 'ABCDEFGH'[Math.floor(r2() * 8)] + (1000 + Math.floor(r2() * 8999)), honor: () => '0235' + 'ABCDEF'[Math.floor(r2() * 6)] + (2000 + Math.floor(r2() * 7999)), oppo: () => '4906' + (100 + Math.floor(r2() * 899)), realme: () => '4908' + (100 + Math.floor(r2() * 899)), oneplus: () => '1091100' + (100 + Math.floor(r2() * 899)), vivo: () => '1213' + (1000 + Math.floor(r2() * 8999)), google: () => 'G949-0' + (1000 + Math.floor(r2() * 8999)), tecno: () => 'H' + (6000000 + Math.floor(r2() * 999999)), infinix: () => 'H' + (5000000 + Math.floor(r2() * 999999)), nokia: () => '20' + 'ABCDEF'[Math.floor(r2() * 6)] + 'L' + (1000 + Math.floor(r2() * 8999)) };
+  const lx = SAM ? w * 0.12 : w * 0.1, ly = SAM ? h * 0.66 : h * 0.62, lw = w * 0.46, lh = h * 0.07;
+  x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(lx + 2, ly + 3, lw, lh); x.fillStyle = '#F3F3EF'; x.fillRect(lx, ly, lw, lh);
+  const dm = lh * 0.78, dx = lx + lw - dm - lh * 0.11, dy = ly + lh * 0.11, n = 14, c2 = dm / n; x.fillStyle = '#16171a';
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i === 0 || j === n - 1 || (j === 0 && i % 2 === 0) || (i === n - 1 && j % 2 === 1) || (i > 0 && j < n - 1 && j > 0 && i < n - 1 && r2() < 0.5)) x.fillRect(dx + i * c2, dy + j * c2, c2 + 0.2, c2 + 0.2);
+  if (BCVLOGO) { const t = document.createElement('canvas'); const hh = lh * 0.24, ww2 = Math.min(lw * 0.4, hh * (BCVLOGO.width / BCVLOGO.height || 3)); t.width = Math.max(1, Math.round(ww2)); t.height = Math.max(1, Math.round(hh)); const y2 = t.getContext('2d'); y2.drawImage(BCVLOGO, 0, 0, t.width, t.height); y2.globalCompositeOperation = 'source-in'; y2.fillStyle = '#16171a'; y2.fillRect(0, 0, t.width, t.height); x.drawImage(t, lx + lw * 0.05, ly + lh * 0.1); }
+  else { x.fillStyle = '#16171a'; x.font = '700 ' + Math.round(lh * 0.2) + 'px "Space Grotesk", Arial'; x.fillText('SAM ELECTRONICS', lx + lw * 0.05, ly + lh * 0.3); }
+  x.fillStyle = '#26282B'; x.font = '600 ' + Math.round(lh * 0.17) + 'px "JetBrains Mono", monospace'; x.fillText((PN[BR] || (() => 'SE-DSP-' + (1000 + Math.floor(r2() * 8999))))(), lx + lw * 0.05, ly + lh * 0.58);
+  x.font = '500 ' + Math.round(lh * 0.13) + 'px "JetBrains Mono", monospace'; x.fillText(String(2400 + Math.floor(r2() * 99)) + ' ' + String.fromCharCode(65 + Math.floor(r2() * 20)) + Math.floor(r2() * 9) + '  ' + (100000 + Math.floor(r2() * 899999)), lx + lw * 0.05, ly + lh * 0.82);
+  // a second, smaller code sticker near the top corner, and our yellow QC dot
+  const s2 = w * 0.085, s2x = w - m - w * 0.05 - s2, s2y = h * 0.035 + m; x.fillStyle = '#EDEDE9'; x.fillRect(s2x, s2y, s2, s2); x.fillStyle = '#16171a'; const n2 = 10, c3 = s2 * 0.8 / n2; for (let i = 0; i < n2; i++) for (let j = 0; j < n2; j++) if (i === 0 || j === n2 - 1 || r2() < 0.45) x.fillRect(s2x + s2 * 0.1 + i * c3, s2y + s2 * 0.1 + j * c3, c3, c3);
+  x.fillStyle = '#F7C032'; x.beginPath(); x.arc(lx + lw + w * 0.06, ly + lh * 0.5, w * 0.026, 0, PI * 2); x.fill(); x.fillStyle = '#26282B'; x.font = '700 ' + Math.round(w * 0.016) + 'px Inter'; x.textAlign = 'center'; x.fillText('QC', lx + lw + w * 0.06, ly + lh * 0.5 + w * 0.006); x.textAlign = 'left';
+  // studio sheen
+  const sh2 = x.createLinearGradient(0, 0, w, h * 0.7); sh2.addColorStop(0, 'rgba(255,255,255,.07)'); sh2.addColorStop(0.35, 'rgba(255,255,255,0)'); sh2.addColorStop(0.55, 'rgba(255,255,255,.03)'); sh2.addColorStop(0.62, 'rgba(255,255,255,0)'); x.fillStyle = sh2; x.fillRect(0, 0, w, h);
+}
 function floatKit(items) { const t = new THREE.Group(); let r = 5; const rr2 = () => ((r = (r * 16807) % 2147483647) / 2147483647 - 0.5);
   items.forEach(([obj, x, y]) => { obj.scale.multiplyScalar(1.22); x *= 1.25; obj.position.x += x; obj.position.y += y; obj.rotation.z += rr2() * 0.22; obj.rotation.y += rr2() * 0.35; obj.rotation.x += rr2() * 0.2; t.add(obj); }); return t; }
 function foamTray(items) { const t = new THREE.Group();
@@ -342,25 +415,9 @@ function productBase() {
     // Each brand differs in label, copper and layout; without a brand the label is ours.
     if (ITEM === 'scr') { const BR = Q.get('brand') || ''; let sd2 = 3; for (const ch of BR) sd2 = (sd2 * 31 + ch.charCodeAt(0)) % 9973; const r2 = () => (sd2 = (sd2 * 16807) % 2147483647) / 2147483647;
       const ONP = LCD !== 'frame', bw = ONP ? PW - 0.12 : PW - 0.09, bh = ONP ? PH - 0.12 : PH - 0.32, TW = 640, TH = Math.round(TW * bh / bw);
-      const bt = cv(TW, TH, (x, w, h) => { const dk = BR === 'apple' ? '#232427' : '#141517'; x.fillStyle = dk; x.fillRect(0, 0, w, h);
-        const id = x.getImageData(0, 0, w, h), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (r2() - 0.5) * 10; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0);
-        // copper foil over the display driver (Samsung-style big sheet, others a smaller patch)
-        const cw2 = w * (BR === 'samsung' ? 0.78 : 0.42 + r2() * 0.2), chh = h * (BR === 'samsung' ? 0.46 : 0.18 + r2() * 0.1), cx2 = (w - cw2) / 2 + (BR === 'samsung' ? 0 : (r2() - 0.5) * w * 0.2), cy2 = h * (BR === 'samsung' ? 0.08 : 0.12 + r2() * 0.1);
-        const cg = x.createLinearGradient(cx2, cy2, cx2 + cw2, cy2 + chh); cg.addColorStop(0, '#c98652'); cg.addColorStop(0.5, '#e0a273'); cg.addColorStop(1, '#a96a3c'); x.fillStyle = cg; x.fillRect(cx2, cy2, cw2, chh);
-        x.globalAlpha = 0.18; for (let k = 0; k < chh; k += 3) { x.fillStyle = k % 6 ? '#fff' : '#5a3216'; x.fillRect(cx2, cy2 + k, cw2, 1); } x.globalAlpha = 1;
-        // foam strips
-        x.fillStyle = '#3a3b3e'; x.fillRect(w * 0.06, h * 0.04, w * 0.88, h * 0.012); x.fillRect(w * 0.06, h * 0.95, w * 0.88, h * 0.012);
-        // the label
-        const lx = w * 0.14, ly = h * (BR === 'samsung' ? 0.6 : 0.52), lw = w * 0.72, lh = h * 0.2; x.fillStyle = '#F2F2EE'; x.fillRect(lx, ly, lw, lh);
-        if (BCVLOGO) { const t = document.createElement('canvas'); const hh = lh * 0.16, ww2 = Math.min(lw * 0.45, hh * (BCVLOGO.width / BCVLOGO.height || 3)); t.width = Math.round(ww2); t.height = Math.round(hh); const y2 = t.getContext('2d'); y2.drawImage(BCVLOGO, 0, 0, t.width, t.height); y2.globalCompositeOperation = 'source-in'; y2.fillStyle = '#1A1B1D'; y2.fillRect(0, 0, t.width, t.height); x.drawImage(t, lx + lw * 0.06, ly + lh * 0.1); }
-        else { x.fillStyle = '#1A1B1D'; x.font = '700 ' + Math.round(lh * 0.085) + 'px "Space Grotesk", Arial'; x.fillText('SAM ELECTRONICS', lx + lw * 0.06, ly + lh * 0.24); }
-        x.fillStyle = '#26282B'; x.font = '600 ' + Math.round(lh * 0.085) + 'px "JetBrains Mono", monospace'; x.fillText('DISPLAY ASSY', lx + lw * 0.06, ly + lh * 0.42); x.font = '500 ' + Math.round(lh * 0.075) + 'px "JetBrains Mono", monospace';
-        x.fillText('SE-LCD-' + (BR || 'gen').slice(0, 3).toUpperCase() + '-' + String(1000 + Math.floor(r2() * 8999)), lx + lw * 0.06, ly + lh * 0.55);
-        let bx = lx + lw * 0.06; while (bx < lx + lw * 0.66) { const b1 = 1 + Math.floor(r2() * 4); x.fillRect(bx, ly + lh * 0.64, b1, lh * 0.24); bx += b1 + 1 + Math.floor(r2() * 3); }
-        const q = lh * 0.6, qx = lx + lw - q - lw * 0.05, qy = ly + lh * 0.2, n = 13, c2 = q / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if ((i < 3 && j < 3) || (i > 9 && j < 3) || (i < 3 && j > 9) || r2() < 0.45) x.fillRect(qx + i * c2, qy + j * c2, c2, c2);
-        x.fillStyle = '#F7C032'; x.beginPath(); x.arc(lx + lw * 0.9, ly - h * 0.04, w * 0.045, 0, PI * 2); x.fill(); x.fillStyle = '#26282B'; x.font = '700 ' + Math.round(w * 0.022) + 'px Inter'; x.textAlign = 'center'; x.fillText('QC', lx + lw * 0.9, ly - h * 0.04 + w * 0.008); x.textAlign = 'left';
-        x.fillStyle = 'rgba(90,160,216,.9)'; x.fillRect(w * 0.82, h * 0.86, w * 0.18, h * 0.035); });
-      const bp = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.62, metalness: 0.05, clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 0.7 }));
+      const bt = cv(TW, TH, (x, w, h) => realBack(x, w, h, BR, r2));
+      const bpg = new THREE.ShapeGeometry(rshape(bw, bh, Math.min(S.R, bw * 0.2)), 40); { const pp = bpg.attributes.position, uv = bpg.attributes.uv; for (let i = 0; i < pp.count; i++) uv.setXY(i, pp.getX(i) / bw + 0.5, pp.getY(i) / bh + 0.5); }
+      const bp = new THREE.Mesh(bpg, new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.62, metalness: 0.05, clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 0.7 }));
       bp.rotation.y = PI; if (ONP) { bp.position.set(0, 0, -0.045 - 0.015 - 0.0012); g.add(bp); } else { bp.position.set(0, 0.1, -0.013 - 0.0128); sc.add(bp); } }
     sc.traverse((m) => { if (!m.isMesh) return; if (m.material === S.M.screen) m.material = face; else if (Array.isArray(m.material) && m.material[0] === S.M.screen) m.material = [face, m.material[1]]; });
     // the photo carries the brand's own cut-out, so the model's generic punch hole goes
@@ -375,8 +432,8 @@ function productBase() {
       // owner (27 Oct): a real screen assembly, not a black slab: a metal back plate behind the panel (its edge shows) and
       // the display flex folding out of the side the carton is on, ending in its board connector
       if (LCD !== 'frame') { const bp = RB(PW - 0.05, PH - 0.05, 0.03, 0.17, mMetal(0x9ca1a7, 0.45)); bp.position.z = -0.045; g.add(bp); }
-      const fx = SIDE * (PW / 2 + (LCD === 'frame' ? 0.03 : 0)), fl = new THREE.Group(); const r1 = RB(0.42, 0.2, 0.006, 0.01, mFlex()); r1.position.set(SIDE * 0.12, 0, 0); fl.add(r1);
-      const r2 = RB(0.34, 0.2, 0.006, 0.01, mFlex()); r2.position.set(SIDE * 0.43, 0, 0.05); r2.rotation.y = SIDE * -0.35; fl.add(r2);
+      const fx = SIDE * (PW / 2 + (LCD === 'frame' ? 0.03 : 0)), fl = new THREE.Group(); const r1 = RB(0.42, 0.2, 0.006, 0.01, mFlexB()); r1.position.set(SIDE * 0.12, 0, 0); fl.add(r1);
+      const r2 = RB(0.34, 0.2, 0.006, 0.01, mFlexB()); r2.position.set(SIDE * 0.43, 0, 0.05); r2.rotation.y = SIDE * -0.35; fl.add(r2);
       const cn = connector(0.24); cn.position.set(SIDE * 0.66, 0, 0.12); cn.rotation.y = SIDE * -0.35; fl.add(cn);
       fl.position.set(fx, -0.95, -0.065); (g.userData.late = g.userData.late || []).push(fl); } // added after sizing: the flex never shrinks the screen
     if (ITEM === 'fixed') { const b = take(S.L[7]); b.position.z = -0.14; g.add(b);
@@ -674,7 +731,7 @@ function productBase() {
     const lay = CAMS[Q.get('brand') || ''] || CAMS.apple;
     const glassM = new THREE.MeshPhysicalMaterial({ color: 0x0b0d1a, roughness: 0.04, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [220, 680], envMapIntensity: 2.4 });
     const innerM = new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: 0.2, metalness: 0.3 });
-    const canM = mMetal(0x9ea3aa, 0.28), barM = mBlack(0.3), brkM = new THREE.MeshPhysicalMaterial({ color: 0x2c2e32, roughness: 0.7, metalness: 0.2 }), flxM = mFlex();
+    const canM = mMetal(0x6c7077, 0.3), barM = mBlack(0.3), brkM = mMetal(0xcdd0d4, 0.16), ringM = new THREE.MeshPhysicalMaterial({ color: 0xe4e6e9, metalness: 1, roughness: 0.1, clearcoat: 0.7, clearcoatRoughness: 0.05, envMapIntensity: 2.4 }), flxM = mFlexB(); /* R28: a polished stainless bracket and black flex, like the real module */
     const rear = new THREE.Group(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
     for (const [x, y, k] of lay) {
       const u = new THREE.Group(), z = k === 'L' ? 0.36 : k === 'P' ? 0.3 : k === 'S' ? 0.2 : 0.3;
@@ -685,13 +742,13 @@ function productBase() {
       } else {
         const can = RB(z, z, 0.16, 0.03, canM); u.add(can);
         const rr = z * 0.4, bar = CY(rr, 0.07, barM); bar.position.z = 0.11; u.add(bar);
-        const ln = realLens(rr * 0.86, 0.04); ln.position.z = 0.145; u.add(ln); // R27b: the real lens stack
+        const ln = realLens(rr * 0.86, 0.04); ln.position.z = 0.145; u.add(ln); const boss = new THREE.Mesh(new THREE.LatheGeometry([[rr * 0.98, 0], [rr * 1.3, 0], [rr * 1.3, 0.03], [rr * 1.22, 0.06], [rr * 1.0, 0.065]].map(([a, b]) => new THREE.Vector2(a, b)), 64), ringM); boss.rotation.x = PI / 2; boss.position.z = 0.08; u.add(boss); // R27b: the real lens stack
         y0 = Math.min(y0, y - z / 2); y1 = Math.max(y1, y + z / 2); x0 = Math.min(x0, x - z / 2); x1 = Math.max(x1, x + z / 2);
       }
       u.position.set(x, y, 0.02); rear.add(u);
     }
     const bw = x1 - x0 + 0.06, bh = y1 - y0 + 0.06, bcx = (x0 + x1) / 2, bcy = (y0 + y1) / 2;
-    const brk = RB(bw, bh, 0.025, 0.035, brkM); brk.position.set(bcx, bcy, -0.07); rear.add(brk);
+    const brk = new THREE.Mesh(new THREE.ExtrudeGeometry(rshape(bw + 0.1, bh + 0.1, Math.min(0.16, (bw + 0.1) / 2 - 0.01, (bh + 0.1) / 2 - 0.01)), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 5, curveSegments: 32 }), brkM); brk.position.set(bcx, bcy, 0.035); rear.add(brk); /* R28: the bracket wraps the cans like Apple's real module */
     // flexes: one short ribbon behind each can into a spine that runs down to the connector
     const spineTop = bcy, spineBot = y0 - 0.55; const sp = RB(0.16, spineTop - spineBot, 0.008, 0.01, flxM); sp.position.set(bcx, (spineTop + spineBot) / 2, -0.1); rear.add(sp);
     const st = RB(0.24, 0.12, 0.02, 0.01, mMetal(0xc4c8cd, 0.3)); st.position.set(bcx, spineBot + 0.12, -0.09); rear.add(st);
@@ -700,7 +757,7 @@ function productBase() {
     // + the front camera module on its own flex, so the set reads as "cameras"; the set is capped below the standard height
     if (Q.get('nofront')) { g.userData.size = [bw + 0.1, bh + 0.7]; g.userData.maxK = 2.4; } else {
     const fc = new THREE.Group(), body = RB(0.3, 0.3, 0.12, 0.04, mBlack(0.35)); fc.add(body); const ln = CY(0.09, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x05060a, roughness: 0.05, clearcoat: 1, envMapIntensity: 2 })); ln.position.z = 0.065; fc.add(ln); const rg2 = CY(0.11, 0.012, mMetal(0x8c9096, 0.25)); rg2.position.z = 0.058; fc.add(rg2);
-    const fr = RB(0.14, 0.42, 0.006, 0.01, mFlex()); fr.position.set(0, -0.36, -0.02); fc.add(fr); const cn = connector(0.2); cn.position.set(0, -0.6, 0); fc.add(cn); fc.position.set(x1 - bcx - 0.12 + 0.28, -0.42, 0.02); g.add(fc);
+    const fr = RB(0.14, 0.42, 0.006, 0.01, mFlexB()); fr.position.set(0, -0.36, -0.02); fc.add(fr); const cn = connector(0.2); cn.position.set(0, -0.6, 0); fc.add(cn); fc.position.set(x1 - bcx - 0.12 + 0.28, -0.42, 0.02); g.add(fc);
     g.userData.size = [bw + 0.42, bh + 0.75]; g.userData.maxK = 2.1; } }
   else if (ITEM === 'flx') { // the charging-port flex as it is sold: the port board and its one ribbon (no coax, no second ribbon)
     const f = take(S.L[2]); const drop = []; f.traverse((m) => { if (!m.isMesh) return; if (m.geometry.type === 'TubeGeometry') drop.push(m); else if (m.position.x < -0.45 && m.position.y > -1.15) drop.push(m); else if (m.geometry.type === 'CylinderGeometry' && m.position.x < -0.6) drop.push(m); }); drop.forEach((m) => m.parent.remove(m));
