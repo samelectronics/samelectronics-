@@ -3,57 +3,65 @@
 Same style as the Apple set you sent: one part on a plain white background, whole part in frame, sharp, no watermark.
 For two-sided parts (back cover, screen) one photo with both sides side by side is perfect (like your Apple ones).
 
-## A. Per brand: 4 photos each, of the brand's latest model on the site
+## A. Per brand: 6 photos each, of the brand's latest model on the site
+The shop shows these 6 parts with a different picture for every brand:
+1. Full display screen (front + back side by side)
+2. Back cover (outside + inside side by side)
+3. Back cover WITH camera lens (the cover with the lens glass fitted)
+4. Back cover WITH chassis (cover + middle frame as one housing)
+5. Rear camera (the camera module)
+6. Battery
 
-| # | Brand | Model to search | 1. Back cover (outside + inside) | 2. Screen / LCD (front + back) | 3. Rear camera module | 4. Battery |
-|---|---|---|---|---|---|---|
-| 1 | Apple | iPhone 17 Pro Max | done ✓ | done ✓ | done ✓ | done ✓ |
-| 2 | Samsung | Galaxy S26 Ultra | needed | needed | needed | needed |
-| 3 | Google | Pixel 11 Pro XL (or Pixel 10 Pro XL) | needed | needed | needed | needed |
-| 4 | Xiaomi | Xiaomi 18 Pro Max (or 17 Ultra) | needed | needed | needed | needed |
-| 5 | Redmi | Redmi Note 17 Pro Max | needed | needed | needed | needed |
-| 6 | POCO | POCO F9 Ultra (or F7 Ultra) | needed | needed | needed | needed |
-| 7 | Huawei | Mate 90 Pro Max (or newest Mate you stock) | needed | needed | needed | needed |
-| 8 | Honor | Magic9 Pro Max (or Magic7 Pro) | needed | needed | needed | needed |
-| 9 | OPPO | Find X9 Ultra | needed | needed | needed | needed |
-| 10 | vivo | vivo X300 Ultra (or X500 Pro Max) | needed | needed | needed | needed |
-| 11 | realme | realme GT 8 Pro | needed | needed | needed | needed |
-| 12 | OnePlus | OnePlus 15T (or OnePlus 15) | needed | needed | needed | needed |
-| 13 | Tecno | Camon 50 Ultra | needed | needed | needed | needed |
-| 14 | Infinix | Note 11 Pro (newest on the site) | needed | needed | needed | needed |
-| 15 | Nokia | Nokia XR21 | needed | needed | needed | needed |
+| # | Brand | Model to search | Photos |
+|---|---|---|---|
+| 1 | Apple | iPhone 17 Pro Max | 1, 2, 5, 6 done ✓ · still need 3 and 4 |
+| 2 | Samsung | Galaxy S26 Ultra | all 6 |
+| 3 | Google | Pixel 11 Pro XL (or Pixel 10 Pro XL) | all 6 |
+| 4 | Xiaomi | Xiaomi 18 Pro Max (or 17 Ultra) | all 6 |
+| 5 | Redmi | Redmi Note 17 Pro Max | all 6 |
+| 6 | POCO | POCO F9 Ultra (or F7 Ultra) | all 6 |
+| 7 | Huawei | Mate 90 Pro Max (or newest Mate you stock) | all 6 |
+| 8 | Honor | Magic9 Pro Max (or Magic7 Pro) | all 6 |
+| 9 | OPPO | Find X9 Ultra | all 6 |
+| 10 | vivo | vivo X300 Ultra (or X500 Pro Max) | all 6 |
+| 11 | realme | realme GT 8 Pro | all 6 |
+| 12 | OnePlus | OnePlus 15T (or OnePlus 15) | all 6 |
+| 13 | Tecno | Camon 50 Ultra | all 6 |
+| 14 | Infinix | Note 11 Pro | all 6 |
+| 15 | Nokia | Nokia XR21 | all 6 |
 
 If you don't have a model, the newest model of that brand you DO have is fine: the shape matters, not the exact number.
 Priority order if you can't do all: Samsung, Xiaomi/Redmi, Huawei, Honor, OPPO, vivo, Google, then the rest.
 
-## B. One photo each, any brand (these parts look the same across brands)
-
+## B. One photo each, any brand (the shop uses one picture for every brand), exact shop names
 | Family | Part (shop name) |
 |---|---|
-| Display | Touch glass · Tempered glass / screen protector |
-| Display | Full display screen WITH frame (screen glued in its metal frame) |
-| Power & charging | Charging connector flex (the flex cable with the port) |
-| Power & charging | Charging plate / audio jack / microphone board |
-| Power & charging | Charging connector (the port alone) |
-| Housing | Back cover with chassis (the full middle frame) |
-| Housing | Screw set |
-| Housing | Pen / stylus |
+| Display | Full Display Screen with frame |
+| Display | Touch glass |
+| Display | Tempered glass |
+| Power & charging | Charging Connector Flex |
+| Power & charging | Charging Plate / Audio Jack / Microphone |
+| Power & charging | Charging Connector |
+| Housing | screw set |
+| Housing | pen |
 | Cameras | Front camera |
-| Cameras | Front camera & microphone flex |
-| Cameras | Camera lens (glass only) |
-| Cameras | Camera lens with frame (ring) |
-| Audio & sensors | Earpiece speaker |
-| Audio & sensors | Buzzer / loudspeaker |
-| Audio & sensors | Earphone (the small ear speaker) |
+| Cameras | Front camera & microphone |
+| Cameras | Camera lens |
+| Cameras | Camera lens with frame |
+| Audio & sensors | Earpiece Speaker |
+| Audio & sensors | Buzzer & Speaker |
+| Audio & sensors | Earphone |
 | Audio & sensors | Microphone |
-| Audio & sensors | Sensor & earphone flex (proximity flex) |
+| Audio & sensors | Sensor and Earphone |
 | Flex & small parts | SIM tray |
-| Flex & small parts | SIM reader & microSD card reader |
+| Flex & small parts | SIM reader & microSD card |
 | Flex & small parts | Fingerprint reader |
 | Flex & small parts | Volume flex |
-| Flex & small parts | Power (on) + volume flex |
-| Flex & small parts | Main LCD flex / bridge flex |
-| Tools | Your usual bench tools: spudger, suction cup, opening picks, screwdriver set, heat mat (one photo of each, or one photo of the kit) |
+| Flex & small parts | flex power (on) + volume |
+| Flex & small parts | Flex Main LCD Bridge |
+| Accessories | screen protector |
+| Tools | spudger, suction cup, opening picks, screwdriver set, heat mat (one photo each, or one of the whole kit) |
 
-Total: 56 brand photos (14 brands x 4) + about 24 single photos. Send them in any order; I cut each one out and
-match the light and shadow so they sit together on the site. Until a photo arrives, that spot keeps its current picture.
+Total: 6 per brand (88 still needed: 14 brands x 6 + Apple's 2) + 25 single photos. The family pictures (Display, Power,
+Housing...) are then built from these same photos put together, and every part's carton picture uses its photo too.
+Send them in any order; I cut each one out and match the light and shadow. Until a photo arrives, that spot keeps its current picture.
