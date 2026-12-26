@@ -1780,3 +1780,4 @@ html body .ldo.in .ldx-scan { animation: ldxFlash .7s ease-out .35s 1 both; }
 html body .ldx .ldx-l.bt { height: calc(var(--ldxH) * .5) !important; width: calc(var(--ldxW) * .78) !important; min-height: 0 !important; max-height: none !important; padding: 0 !important; overflow: hidden; }
 html body .ldx .ldx-l.bt b { position: absolute; left: 50%; top: 42%; translate: -50% -50%; }
 html body .ldx .ldx-l { box-sizing: border-box; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+html body .shop .dt.on b { color: #FFFFFF !important; } html body .shop .dt.on small { color: rgba(255,255,255,.66) !important; } html body .shop .dt.on span { color: #26282B !important; }

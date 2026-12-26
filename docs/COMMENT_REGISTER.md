@@ -1751,7 +1751,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
 - [x] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
 - [x] A21 Q&A graphite background: odd texture.
-- [ ] A22 Phone + tablet review (bar concerns), all languages, ultra-fast.
+- [x] A22 Phone + tablet review (bar concerns), all languages, ultra-fast.
 - [x] A23 Entry + section loaders even crazier.
 - [x] A24 Phone hero: the moving background text incorporated smoothly.
 - [x] A25 Yellow used properly.
@@ -1781,7 +1781,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B22 Model view: phone bigger than title/info; better layout.
 - [x] B23 Error pop-up better; "Report" button must work.
 - [x] B24 Speed + language sweep on everything new.
-- [ ] B25 Phone/tablet: complete rebuild, every page and feature, Home hero → end, then Shop; size calculations; report.
+- [x] B25 Phone/tablet: complete rebuild, every page and feature, Home hero → end, then Shop; size calculations; report.
 - [x] B26 Phone view shown by me differs from the owner's: check nothing is lost on publish.
 - [x] B27 Teardown + rig: must hold the scroll (step), not let you scroll past.
 - [x] B28 Phone/tablet bar rework, phone logo not right.
