@@ -66,6 +66,14 @@ export default function Guard() {
         // R25 #2 (owner in Spain, no VPN, greeted on entry): Windows names one zone for several countries ("Brussels, Copenhagen,
         // Madrid, Paris" all read Europe/Paris), so a different COUNTRY on the same clock proves nothing. Only a different clock counts.
         const clockGap = (() => { const o = g.tz ? offAt(g.tz) : null; return o == null ? false : Math.abs(o - -new Date().getTimezoneOffset() / 60) >= 1; })();
+        // R27b (owner, on an iPhone on 5G, no VPN, still greeted on entry): on phones and tablets the carrier (roaming routes
+        // through the home country, mobile address pools, iCloud Private Relay) breaks every clue except one: the connection
+        // changing country mid-visit AND the clock no longer matching. On touch devices only that counts.
+        const touch = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch { return false; } })();
+        if (touch) { splitN = 0; let f0: { cc?: string | null } | null = null; try { f0 = JSON.parse(sessionStorage.getItem('se-net0') || 'null'); } catch { /* */ }
+          if (!f0) { try { sessionStorage.setItem('se-net0', JSON.stringify({ cc: g.cc, net: g.net })); } catch { /* */ } return; }
+          if (g.cc && f0.cc && g.cc !== f0.cc && clockGap) { const key = 'cc:' + g.cc; let l2 = ''; try { l2 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ } if (l2 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'touch: connection moved ' + f0.cc + ' → ' + g.cc + ' and the clock differs'); } }
+          return; }
         if (splitN >= 2 && !(devCC0 && g.cc && devCC0 !== g.cc.toUpperCase() && clockGap)) splitN = 0;
         if (splitN >= 2) { const key = 'rtc'; let l1 = ''; try { l1 = sessionStorage.getItem('se-vpn-tz') || ''; } catch { /* */ } if (l1 !== key) { try { sessionStorage.setItem('se-vpn-tz', key); } catch { /* */ } setVpn(true); whistle(); logWarning('vpn', 'browser route and page route differ (proxy / VPN extension)'); } return; }
         if (!g.tz) return; const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -100,7 +108,7 @@ export default function Guard() {
     const vis = () => { if (document.visibilityState === 'visible') check(); };
     const nc = (navigator as unknown as { connection?: EventTarget }).connection;
     if (!location.pathname.startsWith('/staff')) {
-      window.setTimeout(check, 1200); vpnTimer = window.setInterval(check, 10000); /* every 10 s while the tab is visible (a tiny edge reply) */
+      window.setTimeout(check, 6000); /* R27b: never on the first second of a visit */ vpnTimer = window.setInterval(check, 10000); /* every 10 s while the tab is visible (a tiny edge reply) */
       nc?.addEventListener?.('change', check);
       document.addEventListener('visibilitychange', vis); window.addEventListener('online', check); window.addEventListener('focus', check);
     }

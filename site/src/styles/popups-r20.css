@@ -1558,3 +1558,21 @@ html body div:has(> button[data-tour="samsoom"]) { translate: 0 calc(-1 * var(--
   html body header .se-r2-wrap { transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1), max-height .4s cubic-bezier(.2,.8,.2,1); }
   html[data-shop-dock] body header .se-r2-wrap { opacity: 0 !important; transform: translateY(-8px); max-height: 0 !important; overflow: hidden !important; pointer-events: none !important; }
 }
+
+/* R27b phone (owner: "phone is broken"): the hero's stock pill was cut ("12,259 parts in sto"). Measured 390px: the pill gets
+   138px, its text needed 145px at 11/12px. At 10/11px with 5px padding it needs 127px, so it fits in every language that
+   keeps the short label; longer languages fade at the end instead of being cut mid-letter. */
+@media (max-width: 600px) {
+  html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s { padding-inline: 5px !important; font-size: 10px !important; letter-spacing: -.01em; }
+  html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s b { font-size: 11px !important; }
+  html body a.scp-5861bbd1 span.se-hb-info.hb-tk { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 10px), transparent); }
+}
+/* R27b phone: "Today on the rig" had 4 counters in a row; at 390px each column is 76px and "1,293" at 30px is 84px, so the
+   fourth was cut ("1,2"). Phone and small tablet: 2 x 2, the numbers keep their laptop size. */
+@media (max-width: 600px) {
+  html body .bt-cnts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 14px !important; padding-inline-end: 56px; }
+}
+/* R27b phone: Shop Q&A "More questions" turned into a 147 x 70 yellow block (a phone rule made every link a block).
+   It is a 46px button again, and the "Still stuck?" line + Ask Samsoom sit on their own row under it. */
+html body .fq-foot a.fq-more { display: inline-flex !important; align-items: center; justify-content: center; height: 46px !important; box-sizing: border-box !important; padding: 0 22px !important; margin-top: 0 !important; white-space: nowrap; border-radius: 14px !important; line-height: 1 !important; }
+@media (max-width: 600px) { html body .fq-foot { flex-direction: column; align-items: stretch; gap: 12px; } html body .fq-foot a.fq-more { width: 100%; } }

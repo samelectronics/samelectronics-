@@ -91,6 +91,18 @@ const mFlex = () => new THREE.MeshPhysicalMaterial({ map: flexTex(), roughness: 
 const connector = (w = 0.26) => { const c = new THREE.Group(); const st = RB(w, 0.16, 0.035, 0.008, mBlack(0.4)); c.add(st); const pins = RB(w * 0.8, 0.05, 0.01, 0.003, mGold()); pins.position.z = 0.02; c.add(pins); return c; };
 // a black ESD foam service tray, the way small parts are really sold and stored: neat pockets, nothing see-through
 // owner (27 Oct): no tray. The parts themselves, separated, each with its own slight turn, as if just lifted off the bench
+// R27b (owner: "the representatives look fake"): a camera lens as it really looks: a polished, chamfered stainless bezel,
+// a black barrel, the coated glass elements as darker/bluer rings inside, and a slightly domed sapphire cover that catches
+// the studio lights (a flat black disc reads as a hole). Faces +z; r = the glass radius.
+function realLens(r, deep = 0.03) { const L = new THREE.Group();
+  const bez = new THREE.Mesh(new THREE.LatheGeometry([[r * 0.98, 0], [r * 1.2, 0], [r * 1.22, deep * 0.6], [r * 1.16, deep], [r * 1.02, deep * 1.02], [r * 0.98, deep * 0.9]].map(([a, b]) => new THREE.Vector2(a, b)), 72), new THREE.MeshPhysicalMaterial({ color: 0xdfe2e6, metalness: 1, roughness: 0.12, clearcoat: 0.6, envMapIntensity: 2.2 }));
+  bez.rotation.x = PI / 2; L.add(bez);
+  const bar = new THREE.Mesh(new THREE.CircleGeometry(r * 0.99, 64), new THREE.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.5 })); bar.position.z = deep * 0.3; L.add(bar);
+  [[0.86, 0x0e1020, 0.3], [0.64, 0x1b1d3a, 0.18], [0.44, 0x07080d, 0.1], [0.22, 0x2a2350, 0.05]].forEach(([k, c, ro], i) => { const ring = new THREE.Mesh(new THREE.RingGeometry(r * k * 0.82, r * k, 64), new THREE.MeshPhysicalMaterial({ color: c, roughness: ro, metalness: 0.5, iridescence: 0.7, iridescenceIOR: 1.6, iridescenceThicknessRange: [380, 520], envMapIntensity: 1.6 })); ring.position.z = deep * (0.34 + i * 0.05); L.add(ring); });
+  const pupil = new THREE.Mesh(new THREE.CircleGeometry(r * 0.17, 40), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.2 })); pupil.position.z = deep * 0.56; L.add(pupil);
+  const th = 0.55, R = r / Math.sin(th), dome = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 24, 0, PI * 2, 0, th), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.01, iridescence: 0.8, iridescenceIOR: 1.6, iridescenceThicknessRange: [300, 600], envMapIntensity: 3.2, depthWrite: false }));
+  dome.rotation.x = PI / 2; dome.position.z = deep * 0.95 - R * Math.cos(th); L.add(dome);
+  return L; }
 function floatKit(items) { const t = new THREE.Group(); let r = 5; const rr2 = () => ((r = (r * 16807) % 2147483647) / 2147483647 - 0.5);
   items.forEach(([obj, x, y]) => { obj.scale.multiplyScalar(1.22); x *= 1.25; obj.position.x += x; obj.position.y += y; obj.rotation.z += rr2() * 0.22; obj.rotation.y += rr2() * 0.35; obj.rotation.x += rr2() * 0.2; t.add(obj); }); return t; }
 function foamTray(items) { const t = new THREE.Group();
@@ -195,10 +207,8 @@ function spkU() { const ls = new THREE.Group(); const lb = RB(0.95, 0.46, 0.13, 
   const lbl = RB(0.24, 0.12, 0.004, 0.01, new THREE.MeshPhysicalMaterial({ color: 0xe6e7e8, roughness: 0.5 })); lbl.position.set(0.32, 0.1, 0.067); ls.add(lbl);
   [[-0.47, 0.18], [0.47, 0.18], [-0.47, -0.18]].forEach(([x, y]) => { const ear = RB(0.1, 0.1, 0.03, 0.04, mBlack(0.5)); ear.position.set(x, y, -0.02); const hl = CY(0.022, 0.04, mBlack(0.95), 16); hl.position.z = 0.0; ear.add(hl); ls.add(ear); }); return ls; }
 function fcamU() { const fc = new THREE.Group(); const body = RB(0.3, 0.3, 0.13, 0.04, mBlack(0.35)); fc.add(body);
-  const ln = CY(0.09, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x05060a, roughness: 0.04, clearcoat: 1, iridescence: 0.8, iridescenceThicknessRange: [240, 620], envMapIntensity: 2.2 })); ln.position.z = 0.07; fc.add(ln);
-  const rg = CY(0.11, 0.014, mMetal(0x8c9096, 0.22)); rg.position.z = 0.062; fc.add(rg); const ir = CY(0.03, 0.006, new THREE.MeshPhysicalMaterial({ color: 0x010102, roughness: 0.1 })); ir.position.z = 0.081; fc.add(ir); return fc; }
-function lensDisc(r) { const d = new THREE.Group(); const gl = CY(r, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x0a0c16, roughness: 0.03, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [220, 680], envMapIntensity: 2.6 })); d.add(gl);
-  const pr = new THREE.Mesh(new THREE.RingGeometry(r * 0.62, r * 0.98, 48), new THREE.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.3 })); pr.position.z = 0.0105; d.add(pr); return d; }
+  const ln = realLens(0.085, 0.02); ln.position.z = 0.066; fc.add(ln); return fc; }
+function lensDisc(r) { return realLens(r * 0.9, 0.03); } // R27b: every loose lens is the real lens stack
 function flexStrip(len, domes, conn = true) { // a side-key flex: amber polyimide, steel stiffeners, metal dome switches, a connector at the end
   const f = new THREE.Group(); const rb = ribbon(len, 0.13); f.add(rb); domes.forEach((x) => { const st = stiff(0.2, 0.15); st.position.set(x, 0, -0.01); f.add(st); const dm = new THREE.Mesh(new THREE.SphereGeometry(0.06, 32, 12, 0, PI * 2, 0, 0.9), mMetal(0xd6d9dd, 0.14)); dm.rotation.x = PI / 2; dm.scale.z = 0.45; dm.position.set(x, 0, 0.004); f.add(dm); });
   if (conn) { const k = btb(0.22); k.position.set(len / 2 + 0.05, 0, 0.01); k.rotation.z = PI / 2; f.add(k); } return f; }
@@ -487,7 +497,7 @@ function productBase() {
       if (PLATE) { x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = OW * 0.03; x.shadowOffsetY = OW * 0.008; x.fillStyle = hex(islC); if (ROUND) { x.beginPath(); x.ellipse(isl.x + isl.w / 2, isl.y + isl.h / 2, isl.w / 2, isl.h / 2, 0, 0, PI * 2); x.fill(); } else { rrp(x, isl.x, isl.y, isl.w, isl.h, Math.min(isl.w, isl.h) * (PILL ? 0.5 : 0.24)); x.fill(); } x.restore(); }
       // the brand mark, printed tone-on-tone
       if (LOGOI) { const pos = { apple: [0.5, 0.47, 0.2], google: [0.5, 0.6, 0.12] }[BRD] || [0.5, 0.86, 0.3]; const lw = OW * pos[2], lh = lw * ((LOGOI.height || 1) / (LOGOI.width || 1)); const t = document.createElement('canvas'); t.width = Math.round(lw); t.height = Math.max(1, Math.round(Math.min(lh, OW * 0.22)));
-        const y2 = t.getContext('2d'); if (BRD === 'apple') { t.width = t.height = Math.round(OW * 0.15); const k = t.height / (LOGOI.height || 1); y2.drawImage(LOGOI, 0, 0, LOGOI.width * k, t.height); } else y2.drawImage(LOGOI, 0, 0, t.width, t.height); y2.globalCompositeOperation = 'source-in'; y2.fillStyle = lum(base) > 150 ? 'rgba(0,0,0,.30)' : 'rgba(255,255,255,.42)'; y2.fillRect(0, 0, t.width, t.height); x.drawImage(t, OW * pos[0] - t.width / 2, OH * pos[1] - t.height / 2); }
+        const y2 = t.getContext('2d'); if (BRD === 'apple') { t.height = Math.round(OW * 0.15); t.width = Math.round(t.height * 0.74); const k = t.height / (LOGOI.height || 1); y2.drawImage(LOGOI, 0, 0, LOGOI.width * k, t.height); } else y2.drawImage(LOGOI, 0, 0, t.width, t.height); y2.globalCompositeOperation = 'source-in'; y2.fillStyle = lum(base) > 150 ? 'rgba(0,0,0,.30)' : 'rgba(255,255,255,.42)'; y2.fillRect(0, 0, t.width, t.height); x.drawImage(t, OW * pos[0] - t.width / 2, OH * pos[1] - t.height / 2); }
       // a hairline of light on the curved edge
       x.lineWidth = OW * 0.02; x.strokeStyle = 'rgba(255,255,255,.18)'; rrp(x, 0, 0, OW, OH, rad); x.stroke(); }
     // inside face: mirrored; matte paint in the body colour, black gasket + liner tab, camera openings, QC label
@@ -508,22 +518,19 @@ function productBase() {
       const t = new THREE.CanvasTexture(cnv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       const geo = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: true, bevelThickness: T * 0.5, bevelSize: T * 0.6, bevelSegments: 6, curveSegments: 40 });
       const pos = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, pos.getY(i) / h);
-      const face = new THREE.MeshPhysicalMaterial({ map: t, roughness: inside ? 0.6 : 0.16, metalness: 0, clearcoat: inside ? 0 : 1, clearcoatRoughness: 0.05, envMapIntensity: inside ? 0.5 : 0.8 });
+      const MATTE = /^(apple|google|samsung|oneplus|huawei)$/.test(BRD); const face = new THREE.MeshPhysicalMaterial({ map: t, roughness: inside ? 0.6 : MATTE ? 0.42 : 0.12, roughnessMap: inside ? null : grainR, metalness: 0, clearcoat: inside ? 0 : MATTE ? 0.35 : 1, clearcoatRoughness: MATTE ? 0.32 : 0.04, sheen: MATTE ? 0.4 : 0, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.5, envMapIntensity: inside ? 0.5 : 1.1 }); // R27b: frosted matte glass (Apple, Pixel, Galaxy…) or deep gloss
       const m = new THREE.Mesh(geo, face); m.castShadow = true; return m; };
     const front = panel(outer, false); front.position.z = 0.02; g.add(front);
     // the raised island and its lenses, in 3D on the front panel
     const zF = 0.02 + T * 1.5, P2 = (X, Y) => [X / OW * w - w / 2, h * (1 - Y / OH)], u = w / OW;
-    const islM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hex(islC)), roughness: 0.22, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.3 });
+    const islM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hex(BRD === 'apple' ? base : islC)), roughness: BRD === 'apple' ? 0.34 : 0.2, metalness: BRD === 'apple' ? 0.15 : 0.3, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.6 }); // Apple: the anodised aluminium plateau, the body's colour
     const [icx, icy] = P2(isl.x + isl.w / 2, isl.y + isl.h / 2), IT = 0.018;
     if (PLATE) { const plate = ROUND ? CY(isl.w / 2 * u, IT, islM, 64) : RB(isl.w * u, isl.h * u, IT, Math.min(isl.w, isl.h) * u * (PILL ? 0.49 : 0.24), islM); plate.position.set(icx, icy, zF + IT / 2); g.add(plate);
       if (ROUND) { const rim = new THREE.Mesh(new THREE.TorusGeometry(isl.w / 2 * u, 0.012, 16, 96), mMetal(0xd6d8dc, 0.14)); rim.position.set(icx, icy, zF + IT); g.add(rim); } }
     const glassM = new THREE.MeshPhysicalMaterial({ color: 0x04050a, roughness: 0.03, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.01, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [260, 640], envMapIntensity: 1.7 });
     const ringM = mMetal(lum(islC) > 140 ? 0xc9ccd1 : 0x8e9298, 0.2), innerM = new THREE.MeshPhysicalMaterial({ color: 0x010102, roughness: 0.25, metalness: 0.4 });
     const LZ = PLATE ? zF + IT : zF;
-    for (const l of LEN) { const [lx, ly] = P2(l.x * S2, l.y * S2), r = l.r * S2 * u, big = l.r > LEN[0].r * 0.6;
-      const ring = CY(r * 1.08, big ? 0.03 : 0.016, ringM, 56); ring.position.set(lx, ly, LZ + (big ? 0.015 : 0.008)); g.add(ring);
-      const gl = CY(r * 0.88, 0.006, glassM, 56); gl.position.set(lx, ly, LZ + (big ? 0.032 : 0.018)); g.add(gl);
-      const el = CY(r * 0.36, 0.004, innerM, 40); el.position.set(lx, ly, LZ + (big ? 0.036 : 0.021)); g.add(el); }
+    for (const l of LEN) { const [lx, ly] = P2(l.x * S2, l.y * S2), r = l.r * S2 * u, big = l.r > LEN[0].r * 0.6; const ln = realLens(r * 0.86, big ? 0.045 : 0.025); ln.position.set(lx, ly, LZ); g.add(ln); }
     // the flash: a frosted warm disc in a thin metal ring
     for (const f of FLASH) { const [fx, fy] = P2(f.x * S2, f.y * S2), fr = Math.max(0.03, (LEN[0] ? LEN[0].r : 10) * S2 * u * 0.28); const fl = CY(fr, 0.01, new THREE.MeshPhysicalMaterial({ color: 0xf3ecd8, roughness: 0.35, clearcoat: 1 }), 32); fl.position.set(fx, fy, LZ + 0.006); g.add(fl); const fr2 = CY(fr * 1.2, 0.008, ringM, 32); fr2.position.set(fx, fy, LZ + 0.003); g.add(fr2); }
     // the clear protective film over the camera, with a peel tab and its printed note
@@ -678,9 +685,7 @@ function productBase() {
       } else {
         const can = RB(z, z, 0.16, 0.03, canM); u.add(can);
         const rr = z * 0.4, bar = CY(rr, 0.07, barM); bar.position.z = 0.11; u.add(bar);
-        const ring = CY(rr * 1.06, 0.012, mMetal(0x7b8087, 0.2)); ring.position.z = 0.085; u.add(ring);
-        const gl = CY(rr * 0.82, 0.012, glassM); gl.position.z = 0.148; u.add(gl);
-        const ins = CY(rr * 0.34, 0.006, innerM); ins.position.z = 0.156; u.add(ins);
+        const ln = realLens(rr * 0.86, 0.04); ln.position.z = 0.145; u.add(ln); // R27b: the real lens stack
         y0 = Math.min(y0, y - z / 2); y1 = Math.max(y1, y + z / 2); x0 = Math.min(x0, x - z / 2); x1 = Math.max(x1, x + z / 2);
       }
       u.position.set(x, y, 0.02); rear.add(u);
