@@ -36,12 +36,16 @@ const SG = '"Space Grotesk", Arial', IN = 'Inter, Arial', JB = '"JetBrains Mono"
 // ---------- renderer + the teardown's studio (same environment panels, same light rig) ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0x000000, 0);
-renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +(new URLSearchParams(location.search).get('exp') || 1.35);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap; // H.1.5b (owner CC8): PCFSoft ignores radius, which gave a hard, flat grey shadow; VSM blurs it
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
+const TDENV = Q.get('env') !== 'old'; // R31: the teardown's own studio (dark room, key top-left, fill right, warm rim strips): what makes its parts read real
 { const pmrem = new THREE.PMREMGenerator(renderer), envS = new THREE.Scene();
-  envS.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.06, 0.062, 0.066), side: THREE.BackSide })));
+  envS.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: TDENV ? new THREE.Color(0.035, 0.036, 0.04) : new THREE.Color(0.06, 0.062, 0.066), side: THREE.BackSide })));
+  if (TDENV) { const panel = (wd, ht, rgb, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ color: new THREE.Color(...rgb), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); envS.add(m); };
+    panel(9, 6, [7, 7, 6.8], [-7, 9, 8]); panel(5, 9, [1.1, 1.1, 1.15], [11, 0, 4]); panel(1.2, 14, [4.2, 3.4, 2.4], [-8, 2, -10]); panel(1.2, 14, [4.2, 3.4, 2.4], [8, 2, -10]); panel(20, 4, [0.35, 0.35, 0.36], [0, -9, 0]);
+    scene.environment = pmrem.fromScene(envS, 0.02).texture; } else {
   const panel = (wd, ht, rgb, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ color: new THREE.Color(...rgb), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); envS.add(m); };
   panel(9, 6, [7, 7, 6.8], [-7, 9, 8]); panel(5, 9, [1.4, 1.4, 1.45], [11, 0, 4]); panel(1.2, 14, [4.2, 3.6, 2.8], [-8, 2, -10]); panel(1.2, 14, [4.2, 3.6, 2.8], [8, 2, -10]); panel(20, 4, [0.6, 0.6, 0.6], [0, -9, 0]);
   panel(16, 7, [1.25, 1.25, 1.3], [-4, 7, 16]); // a soft studio softbox behind the camera: glass and gloss reflect it like a product shot
@@ -57,7 +61,7 @@ const scene = new THREE.Scene();
     // the big softbox right behind the camera, turned 28 degrees, its edge crossing the screen: half the glass catches it
     { const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.62), side: THREE.DoubleSide })); m.position.set(-7.2, 3, 24); m.lookAt(0, 0, 0); m.rotateZ(0.5); envS.add(m); }
   }
-  scene.environment = pmrem.fromScene(envS, 0.02).texture; }
+  scene.environment = pmrem.fromScene(envS, 0.02).texture; } }
 const cam = new THREE.PerspectiveCamera(20, W / H, 0.1, 80);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3b3e, 0.55));
 const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-2.6, 12, 5.0); key.castShadow = true;
@@ -1005,8 +1009,12 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film' 
     if (TOOL === sc2) { sc2.rotation.set(-0.5, 0.2, 0.15); } // R27: three-quarter view: the cup's dome, its stem and the ring pull all read
   } }
 stand.rotation.set(-5 * PI / 180, -SIDE * 20 * PI / 180, 0);
+// R31 (owner: "you did them well in the teardown"): a part on its own stands at the teardown's three-quarter angle, its top a
+// little toward the camera, so its thickness, side walls and depth read; cartons keep their upright pose
+if (Q.get('nobox')) stand.rotation.set(14 * PI / 180, -SIDE * 34 * PI / 180, 0);
 // owner (CC 49): 3-4 real angles of a product: view=back (turned round), side (edge-on 3/4) and tilt (leaning towards you, seen from above); same stage, light and camera
 { const V = Q.get('view'); if (V === 'back' && !prod.userData.noFlip) stand.rotation.y += PI; else if (V === 'side') stand.rotation.set(-3 * PI / 180, -SIDE * 70 * PI / 180, 0); else if (V === 'tilt' && ITEM === 'bcv') stand.rotation.set(-62 * PI / 180, 0, SIDE * 24 * PI / 180); /* R29: a bare cover lies on the bench face up, the way it is photographed; on one corner it looked like it floated */ else if (V === 'tilt') stand.rotation.set(34 * PI / 180, -SIDE * 34 * PI / 180, SIDE * 4 * PI / 180); }
+if (Q.get('rx') != null) stand.rotation.set(+Q.get('rx') * PI / 180, -SIDE * +(Q.get('ry') || 0) * PI / 180, +(Q.get('rz') || 0) * PI / 180); // R31: angle override for tests and the 3/4 studio views
 stand.updateMatrixWorld(true); { const bb = new THREE.Box3().setFromObject(stand); stand.position.y -= bb.min.y; }
 // R29 (owner: "no shadows"): a contact shadow where the part meets the surface (tight and dark at the touch line, soft around
 // it), so it sits on the bench instead of floating over a vague grey blob

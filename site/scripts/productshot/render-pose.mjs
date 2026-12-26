@@ -87,7 +87,7 @@ await p.route('http://shot.local/**', (r) => {
 p.on('pageerror', (e) => console.error('page error', e.message));
 for (const id of only) {
   const j = JOBS[id]; if (!j) { console.error('no job', id); continue; }
-  await p.goto('http://shot.local/pose.html?' + new URLSearchParams({ ...j, w: args.w || '2400' }));
+  await p.goto('http://shot.local/pose.html?' + new URLSearchParams({ ...j, ...(args.extra ? Object.fromEntries(args.extra.split(',').map((kv) => kv.split('='))) : {}), w: args.w || '2400' }));
   await p.waitForFunction(() => window.__done, null, { timeout: 300000 });
   const png = path.join(PNG, id + '.png');
   await p.locator('canvas').screenshot({ path: png, omitBackground: true });
