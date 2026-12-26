@@ -65,3 +65,7 @@ Priority order if you can't do all: Samsung, Xiaomi/Redmi, Huawei, Honor, OPPO, 
 Total: 6 per brand (88 still needed: 14 brands x 6 + Apple's 2) + 25 single photos. The family pictures (Display, Power,
 Housing...) are then built from these same photos put together, and every part's carton picture uses its photo too.
 Send them in any order; I cut each one out and match the light and shadow. Until a photo arrives, that spot keeps its current picture.
+
+## C. Model pictures missing (for the "latest model" pictures)
+- Infinix: our model pictures stop at the Note 11 / Zero 5G (2022). Screenshots of the newer models you sell (Note 40, Note 50,
+  Hot 50, GT 20 Pro, GT 30 Pro, Zero 40) let the site show the real latest Infinix. Same kind of screenshot as the other brands.
