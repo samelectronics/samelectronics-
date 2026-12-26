@@ -1862,3 +1862,43 @@ html body .sc2-panel .sc2-cat2 summary .sc2-ct u:hover { background: #F7C032 !im
 html body .sc2-panel .sc2-cat2[open] summary .sc2-ct u { background: #26282B !important; color: #FFFFFF !important; }
 html body .sc2-panel .sc2-cat2 summary .sc2-ct u::after { width: 5px; height: 5px; }
 html body .sc2-banner .sc2-btxt a { text-decoration: none !important; color: #26282B !important; font-weight: 700 !important; } html body .sc2-banner .sc2-btxt a:hover { color: #000 !important; }
+/* R30 D6 (owner: "the device info must not take too much space or be the main focus; breadcrumbs well designed").
+   Product view breadcrumb: on the light sheet it was white-on-white. Now a clean trail: graphite steps with small
+   chevrons, the part as the current step in a soft yellow chip; on phones it drops "Home" and scrolls sideways if long. */
+html body .pv .pv-bar .sp-crumb.dark { display: flex !important; align-items: center !important; gap: 2px !important; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+  font: 600 11px/1 'JetBrains Mono', monospace !important; letter-spacing: .1em !important; text-transform: uppercase; color: #8A8D92 !important; opacity: 1 !important; -webkit-mask: none !important; mask: none !important; }
+html body .pv .pv-bar .sp-crumb.dark::-webkit-scrollbar { display: none; }
+html body .pv .pv-bar .sp-crumb.dark a { color: #6A6E74 !important; padding: 6px 6px !important; border-radius: 6px; }
+html body .pv .pv-bar .sp-crumb.dark a::before { display: none !important; }
+html body .pv .pv-bar .sp-crumb.dark a:hover { color: #26282B !important; background: #ECEDEF !important; }
+html body .pv .pv-bar .sp-crumb.dark > span { color: #6A6E74 !important; padding: 6px 6px; }
+html body .pv .pv-bar .sp-crumb.dark > span:last-child { color: #26282B !important; background: rgba(247,192,50,.22); border-radius: 999px; padding: 6px 10px; font-weight: 700; }
+html body .pv .pv-bar .sp-crumb.dark i { width: 6px !important; min-width: 0 !important; height: 6px !important; padding: 0 !important; color: transparent !important; flex: 0 0 auto; border: solid #B4B7BB; border-width: 1.6px 1.6px 0 0; background: none !important; opacity: 1 !important; transform: rotate(45deg) !important; margin: 0 4px; }
+html[dir="rtl"] body .pv .pv-bar .sp-crumb.dark i { transform: rotate(-135deg) !important; }
+@media (max-width: 699px) { html body .pv .pv-bar .sp-crumb.dark > a:first-child, html body .pv .pv-bar .sp-crumb.dark > a:first-child + i { display: none !important; } }
+
+/* About this model: a compact strip under the gallery, never a second hero */
+html body .pv-about { grid-template-columns: 64px minmax(0, 1fr) !important; gap: 14px !important; padding: 12px 16px !important; align-items: center !important; }
+html body .pv-about-ph { padding: 0 !important; } html body .pv-about-ph::after { display: none !important; }
+html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 84px !important; }
+html body .pv-about-b > b { font-size: 15px !important; line-height: 1.2; }
+html body .pv-about-b > span { font-size: 12px !important; }
+html body .pv-about-b small { font-size: 9.5px !important; }
+html body .pv-about-b dl { display: flex !important; flex-wrap: wrap; gap: 2px 12px !important; margin: 6px 0 !important; }
+html body .pv-about-b dl .pv-spc { display: inline-flex !important; gap: 4px; padding: 0 !important; background: none !important; border: 0 !important; }
+html body .pv-about-b dl dt { font-size: 11px !important; color: #8A8D92 !important; } html body .pv-about-b dl dd { font-size: 11px !important; color: #26282B !important; margin: 0 !important; }
+html body .pv-about-b dl .pv-spc.w { display: none !important; }
+html body .pv-about-b a { font-size: 12px !important; }
+html body .pv .pv-bar .sp-crumb.dark i { border-style: solid !important; border-color: #B4B7BB !important; border-width: 1.6px 1.6px 0 0 !important; }
+html body .pv .pv-bar .sp-crumb.dark > span:last-child { background: rgba(247,192,50,.24) !important; border-radius: 999px !important; padding: 6px 10px !important; }
+html body .pv .pv-bar .sp-crumb.dark > span:last-child::after { display: none !important; }
+html body .pv .pv-bar .sp-crumb.dark > span:not(:last-child) { padding: 6px 6px !important; margin: 0 !important; }
+html body .pv .pv-bar .sp-crumb.dark i { margin: 0 5px !important; }
+@media (max-width: 699px) { html body .pv .pv-bar .sp-crumb.dark { font-size: 10px !important; letter-spacing: .05em !important; } html body .pv .pv-bar .sp-crumb.dark i { margin: 0 3px !important; } html body .pv .pv-bar .sp-crumb.dark a, html body .pv .pv-bar .sp-crumb.dark > span:not(:last-child) { padding: 6px 3px !important; } }
+/* the same trail on the dark Shop header: chevrons, current step in a chip, no underline */
+html body .sp-wrap > nav.sp-crumb:not(.dark) i, html body .sp-cine .sp-crumb i { width: 6px !important; height: 6px !important; padding: 0 !important; background: none !important; opacity: 1 !important; border-style: solid !important; border-color: rgba(255,255,255,.4) !important; border-width: 1.6px 1.6px 0 0 !important; transform: rotate(45deg) !important; margin: 0 6px !important; }
+html[dir="rtl"] body .sp-wrap > nav.sp-crumb:not(.dark) i { transform: rotate(-135deg) !important; }
+html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child { color: #F7C032 !important; background: rgba(247,192,50,.14) !important; border-radius: 999px !important; padding: 5px 10px !important; }
+html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child::after, html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child::before { display: none !important; }
+html body .sp-wrap > nav.sp-crumb:not(.dark) > i { background: none !important; background-image: none !important; box-shadow: none !important; clip-path: none !important; }
+html body .sp-wrap > nav.sp-crumb:not(.dark) > span:last-child { color: #FFFFFF !important; background: #3E4045 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; }
