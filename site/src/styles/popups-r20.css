@@ -1718,3 +1718,31 @@ html body #top [data-gl="1"] { background: transparent !important; box-shadow: n
 html body #top div[data-gl="1"]:not(:has([data-hero-screen])) { display: none !important; }
 html body #top .gl-on > .se-chamfer, html body #top .gl-on .se-hwb { display: none !important; }
 html body #top .gl-on [data-hero-screen] { box-shadow: 0 0 0 .6px rgba(0,0,0,.55); }
+/* R28 · A24 (owner: "phone hero: the moving background text incorporated smoothly"): on a phone the rows now run parallel
+   to the yellow diagonal (-8°), slower and calmer, and melt into the edges (soft fade at both sides and at the top and the
+   bottom of the hero) instead of being cut by the screen edge */
+@media (max-width: 760px) {
+  html body #top .hk { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%) !important; -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%) !important; mask-composite: intersect; }
+  html body #top .hk-row { transform: rotate(-8deg) !important; }
+  html body #top .hk-track { animation-duration: 70s !important; }
+  html body #top .hk-row.r1 .hk-track, html body #top .hk-row.r3 .hk-track { animation-duration: 84s !important; }
+  html body #top .hk b { transition: -webkit-text-stroke-color .6s; }
+}
+/* R28 · A25 (owner: "yellow used properly"): yellow is for accents on graphite and for buttons with graphite text; where it
+   must sit on white (review stars) it gets a fine graphite edge so it reads, instead of melting into the white */
+html body .rv-card .rv-stars, html body .rv-g-stars i { -webkit-text-stroke: .6px rgba(38,40,43,.55); text-shadow: 0 1px 0 rgba(38,40,43,.18); }
+/* R28 · A17 / B21 (owner: "Shop options, button effects, colour changes like Home; nothing crowded"): the Shop's buttons now
+   speak Home's language. Primary yellow buttons: a lit top edge, graphite text, a light sweep on hover, lift 2px and a warm
+   glow. Dark buttons: lift, yellow edge, yellow glow (Home's WhatsApp / WeChat buttons). Chips and options: a yellow edge and
+   a faint yellow wash on hover, graphite with yellow text when chosen. Every press sinks 1px. */
+html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn:not(.dark):not(.sm)) { position: relative; overflow: hidden; background-image: linear-gradient(180deg, #FFD35C 0%, #F7C032 55%, #EDB421 100%) !important; color: #26282B !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(120,80,0,.25), 0 2px 6px rgba(120,80,0,.18) !important; transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s !important; }
+html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn:not(.dark):not(.sm))::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 66%); transform: translateX(-120%); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn:not(.dark):not(.sm)):hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 26px rgba(247,192,50,.6), 0 8px 18px rgba(120,80,0,.22) !important; }
+html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn:not(.dark):not(.sm)):hover::after { transform: translateX(120%); }
+html body .shop :is(.ss-flt, .sp-btn.dark, .sp-btn.sm, .dk-b, .sm-btn, .dp-btn) { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s !important; }
+html body .shop :is(.ss-flt, .sp-btn.dark, .sp-btn.sm, .dk-b, .sm-btn, .dp-btn):hover { transform: translateY(-2px); border-color: #F7C032 !important; box-shadow: 0 0 0 1px #F7C032, 0 0 24px rgba(247,192,50,.35) !important; }
+html body .shop :is(.sp-chip, .dt, .shop-cat:not(.soon), .sf-all) { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s, background-color .25s !important; }
+html body .shop :is(.sp-chip, .dt, .shop-cat:not(.soon), .sf-all):hover { transform: translateY(-1px); border-color: #F7C032 !important; box-shadow: 0 0 0 1px rgba(247,192,50,.9), 0 6px 18px rgba(247,192,50,.22) !important; }
+html body .shop :is(.sp-chip, .dt).on, html body .shop .sp-chip[aria-pressed="true"] { background: #26282B !important; color: #F7C032 !important; border-color: #26282B !important; }
+html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn, .ss-flt, .dk-b, .sm-btn, .dp-btn, .sp-chip, .dt, .shop-cat, .sf-all):active { transform: translateY(1px) !important; transition-duration: .06s !important; }
+@media (prefers-reduced-motion: reduce) { html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn)::after { display: none; } html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn, .ss-flt, .dk-b, .sm-btn, .dp-btn, .sp-chip, .dt, .shop-cat, .sf-all):hover { transform: none; } }

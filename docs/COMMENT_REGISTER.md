@@ -1746,15 +1746,15 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] A14 Language pop-up: Samsoom shadow outside circle, jumps out of frame when celebrating.
 - [x] A15 Shop bar with search crowded/narrow → enlarge (R27: search now inside the main bar, shortcuts fade out).
 - [x] A16 Customize window: graphite bar/footer on white body ugly, lone number bland → redesign.
-- [ ] A17 Shop options, button effects, colour changes.
+- [x] A17 Shop options, button effects, colour changes.
 - [x] A18 Social media page fixed?
 - [x] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
 - [x] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
 - [x] A21 Q&A graphite background: odd texture.
 - [ ] A22 Phone + tablet review (bar concerns), all languages, ultra-fast.
 - [ ] A23 Entry + section loaders even crazier.
-- [ ] A24 Phone hero: the moving background text incorporated smoothly.
-- [ ] A25 Yellow used properly.
+- [x] A24 Phone hero: the moving background text incorporated smoothly.
+- [x] A25 Yellow used properly.
 - [x] A26 iPad and phone devices (hero) proper redesign and sizes.
 ### R24 batch
 - [x] B1 Samsoom greets with VPN notice (no VPN on).
@@ -1777,7 +1777,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B18 Visit us · Dubai time: bar copy-pasted from nav; buttons next to WhatsApp/WeChat cramped.
 - [x] B19 Footer glow too fast.
 - [x] B20 Review all animations (no lag); all graphite, never black.
-- [ ] B21 Shop: colours/effects/buttons like Home; nothing crowded.
+- [x] B21 Shop: colours/effects/buttons like Home; nothing crowded.
 - [x] B22 Model view: phone bigger than title/info; better layout.
 - [x] B23 Error pop-up better; "Report" button must work.
 - [x] B24 Speed + language sweep on everything new.
