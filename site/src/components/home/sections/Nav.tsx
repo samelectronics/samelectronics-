@@ -105,10 +105,8 @@ export default function Nav({ v }: { v: Vals }) {
             </button>
             <span id="se-status-pop" role="group" className="se-status-pop">
               <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#FFFFFF' }}>
-                <span style={{ position: 'relative', width: '8px', height: '8px', flex: 'none' }}>
-                  <span style={cssToObj(`position:absolute;inset:0;border-radius:50%;background:${s(v.st?.dot)}`)}></span>
-                  <span style={cssToObj(`position:absolute;inset:0;border-radius:50%;background:${s(v.st?.dot)};animation:${s(v.st?.ping)}`)}></span>
-                </span>
+                {/* R24 B2 (owner: the pop-up's light was a blurred ring with a sharp cut): the same smooth LED as the bar */}
+                <span className="se-led" data-s={String(v.st?.state || 'closed')} aria-hidden="true"></span>
                 {t(v.st?.short)}
               </span>
               <span style={{ display: 'block', marginTop: '4px', paddingInlineStart: '16px', fontFamily: "'JetBrains Mono',monospace", fontSize: '12px', color: '#F7C032' }}>

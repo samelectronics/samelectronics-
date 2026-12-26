@@ -1758,15 +1758,15 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] A26 iPad and phone devices (hero) proper redesign and sizes.
 ### R24 batch
 - [ ] B1 Samsoom greets with VPN notice (no VPN on).
-- [ ] B2 Pop-up time LED glow: blurred/sharp cut → smooth glow.
-- [ ] B3 Yellow time circle on the bar must match red/green glow circles.
-- [ ] B4 Notification X sits on top of the sent time.
-- [ ] B5 "Read the full terms": always black bold; yellow glow on hover/click; no stray line after.
+- [x] B2 Pop-up time LED glow: blurred/sharp cut → smooth glow.
+- [x] B3 Yellow time circle on the bar must match red/green glow circles.
+- [x] B4 Notification X sits on top of the sent time.
+- [x] B5 "Read the full terms": always black bold; yellow glow on hover/click; no stray line after.
 - [ ] B6 Brand belt: logo glows, then outline glows, then smoothly freezes while the rest keeps moving; no lag/glitch.
 - [x] B7 Find My Part coming-soon categories (e.g. Tools): WhatsApp/WeChat positioning weird.
 - [ ] B8 Review all models/brand representatives; none missing; always auto-pick the latest; watches, tablets, phones.
-- [ ] B9 Teardown title line spacing too wide.
-- [ ] B10 Token-unlocked pop-up timer too fast → slower.
+- [x] B9 Teardown title line spacing too wide.
+- [x] B10 Token-unlocked pop-up timer too fast → slower.
 - [ ] B11 Samsoom always moving/changing emotes in every pop-up (Wi-Fi one only waves).
 - [ ] B12 Tools carton: size, position, angle like the others.
 - [ ] B13 Back cover per brand (Apple logo, latest camera), realistic texture/shadows; LCDs, batteries, cameras per brand; small parts ultra real; distinct representative per brand.

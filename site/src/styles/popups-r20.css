@@ -1626,3 +1626,11 @@ html body .fq-foot a.fq-more { display: inline-flex !important; align-items: cen
   html body #top [data-hero-scene] svg.hero-ph-circ.l { clip-path: inset(0 56px 0 0); }
   html body #top [data-hero-scene] svg.hero-ph-circ.r { clip-path: inset(0 0 0 56px); }
 }
+
+/* R27e · B5 (owner: "Read the full terms" always black bold; a yellow glow on hover/click; no stray line after) */
+html body .sn2 .sn2-ln:not(.y) { color: #26282B !important; font-weight: 700 !important; text-decoration: none !important; border: 0 !important; box-shadow: none !important; transition: text-shadow .25s ease, color .25s ease; }
+html body .sn2 .sn2-ln:not(.y)::after, html body .sn2 .sn2-ln:not(.y)::before { content: none !important; }
+html body .sn2 .sn2-ln:not(.y):hover, html body .sn2 .sn2-ln:not(.y):focus-visible, html body .sn2 .sn2-ln:not(.y):active { color: #26282B !important; text-shadow: 0 0 1px rgba(247,192,50,.9), 0 0 10px rgba(247,192,50,.95), 0 0 22px rgba(247,192,50,.55); outline: none; }
+/* R27e · B2/B3 (owner: the time light's glow was cut sharp; the yellow light must match the green and red ones):
+   no hard 1px ring; one soft glow that fades out, the same for green, yellow and red, on the bar and in its pop-up */
+html body .se-led:not(.se-launcher-led) { box-shadow: 0 0 3px 1px color-mix(in srgb, var(--c) 70%, transparent), 0 0 10px 3px color-mix(in srgb, var(--c) 30%, transparent), 0 0 18px 6px color-mix(in srgb, var(--c) 10%, transparent), inset 0 -1.2px 1.4px rgba(0, 0, 0, .25) !important; }
