@@ -1746,3 +1746,37 @@ html body .shop :is(.sp-chip, .dt, .shop-cat:not(.soon), .sf-all):hover { transf
 html body .shop :is(.sp-chip, .dt).on, html body .shop .sp-chip[aria-pressed="true"] { background: #26282B !important; color: #F7C032 !important; border-color: #26282B !important; }
 html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn, .ss-flt, .dk-b, .sm-btn, .dp-btn, .sp-chip, .dt, .shop-cat, .sf-all):active { transform: translateY(1px) !important; transition-duration: .06s !important; }
 @media (prefers-reduced-motion: reduce) { html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn)::after { display: none; } html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn, .ss-flt, .dk-b, .sm-btn, .dp-btn, .sp-chip, .dt, .shop-cat, .sf-all):hover { transform: none; } }
+/* R28 · A23: the self-assembling phone behind the loader logo (see LoaderOrbit) */
+html body .ldx { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: translateZ(-2px); perspective: 1400px; --ldxW: 150px; --ldxH: 304px; --gap: 34px; }
+html body .ps-logo .ldx { --ldxW: 112px; --ldxH: 228px; --gap: 26px; }
+html body .ldx-p { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-36deg); animation: ldxTurn 7s ease-in-out infinite alternate; }
+@keyframes ldxTurn { from { transform: rotateX(56deg) rotateZ(-40deg); } to { transform: rotateX(50deg) rotateZ(-26deg); } }
+html body .ldx-l { position: absolute; left: calc(var(--ldxW) / -2); top: calc(var(--ldxH) / -2); width: var(--ldxW); height: var(--ldxH); border-radius: calc(var(--ldxW) * .16); display: grid; place-items: center;
+  transform: translateZ(calc((var(--i) - 2.5) * var(--gap) * var(--ex, 1))); transition: transform .5s cubic-bezier(.6,-.2,.3,1.2), opacity .4s; animation: ldxBreathe 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.18s); }
+@keyframes ldxBreathe { from { --ex: 1.15; } to { --ex: .72; } }
+@property --ex { syntax: '<number>'; inherits: true; initial-value: 1; }
+html body .ldx-l.bk { background: radial-gradient(circle at 26% 12%, #0d0e10 0 9%, #5b5f66 9.5% 11%, transparent 11.5%), radial-gradient(circle at 26% 24%, #0d0e10 0 9%, #5b5f66 9.5% 11%, transparent 11.5%), radial-gradient(circle at 46% 17%, #0d0e10 0 7%, #5b5f66 7.5% 9%, transparent 9.5%), linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 40%), linear-gradient(160deg, #4a4d53, #2b2d31 60%, #1f2124);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); }
+html body .ldx-l.bt { width: calc(var(--ldxW) * .78); height: calc(var(--ldxH) * .5); left: calc(var(--ldxW) * -.39); top: calc(var(--ldxH) * -.12); border-radius: 8px; background: linear-gradient(180deg, #3a3c40, #2a2c30); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 -22px 0 rgba(247,192,50,.9); }
+html body .ldx-l.bt b { font: 700 9px/1 'JetBrains Mono', monospace; color: rgba(255,255,255,.75); letter-spacing: .06em; transform: rotate(-90deg); white-space: nowrap; }
+html body .ldx-l.pcb { width: calc(var(--ldxW) * .86); height: calc(var(--ldxH) * .34); left: calc(var(--ldxW) * -.43); top: calc(var(--ldxH) * -.47); border-radius: 10px;
+  background: radial-gradient(circle, rgba(247,192,50,.65) 0 1.2px, transparent 1.6px) 0 0 / 9px 9px, linear-gradient(90deg, transparent 22%, #121314 22% 44%, transparent 44% 52%, #121314 52% 66%, transparent 66%) 0 30% / 100% 34% no-repeat, linear-gradient(160deg, #23352b, #17221c);
+  box-shadow: inset 0 0 0 1px rgba(247,192,50,.35), 0 0 18px rgba(247,192,50,.18); }
+html body .ldx-l.fr { background: transparent; box-shadow: inset 0 0 0 5px #b9bdc3, inset 0 0 0 6.5px #6f737a, inset 0 0 14px 5px rgba(0,0,0,.35); }
+html body .ldx-l.oled { background: #050506; box-shadow: inset 0 0 0 4px #0b0c0d, 0 0 0 1px rgba(255,255,255,.1); overflow: hidden; }
+html body .ldx-l.oled img { width: 48%; height: auto; opacity: 0; transform: scale(.7) rotate(36deg); transition: opacity .5s .5s, transform .6s cubic-bezier(.3,1.6,.5,1) .5s; filter: drop-shadow(0 0 14px rgba(247,192,50,.6)); }
+html body .ldx-l.gl { background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.28) 45%, rgba(255,255,255,0) 60%), rgba(170,190,210,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+html body .ldx-scan { position: absolute; left: calc(var(--ldxW) / -2 - 14px); top: calc(var(--ldxH) / -2 - 14px); width: calc(var(--ldxW) + 28px); height: calc(var(--ldxH) + 28px); border-radius: calc(var(--ldxW) * .2);
+  border: 2px solid rgba(247,192,50,.85); box-shadow: 0 0 22px rgba(247,192,50,.7), inset 0 0 22px rgba(247,192,50,.4); animation: ldxScan 1.9s cubic-bezier(.5,0,.5,1) infinite; }
+@keyframes ldxScan { 0% { transform: translateZ(calc(-3.2 * var(--gap))); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateZ(calc(3.2 * var(--gap))); opacity: 0; } }
+/* All set: the stack snaps shut, the display wakes with the logo, the scan becomes a flash */
+html body .ldo.in .ldx-l { animation: none; --ex: 0; }
+html body .ldo.in .ldx-l.oled { box-shadow: inset 0 0 0 4px #0b0c0d, 0 0 40px rgba(247,192,50,.55); background: radial-gradient(circle at 50% 45%, #3a2d08, #050506 70%); }
+html body .ldo.in .ldx-l.oled img { opacity: 1; transform: none; }
+html body .ldo.in .ldx-scan { animation: ldxFlash .7s ease-out .35s 1 both; }
+@keyframes ldxFlash { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { html body .ldx-p, html body .ldx-l, html body .ldx-scan { animation: none !important; } }
+@media (max-width: 760px) { html body .ldx { --ldxW: 104px; --ldxH: 212px; --gap: 22px; } }
+html body .ldx .ldx-l.bt { height: calc(var(--ldxH) * .5) !important; width: calc(var(--ldxW) * .78) !important; min-height: 0 !important; max-height: none !important; padding: 0 !important; overflow: hidden; }
+html body .ldx .ldx-l.bt b { position: absolute; left: 50%; top: 42%; translate: -50% -50%; }
+html body .ldx .ldx-l { box-sizing: border-box; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }

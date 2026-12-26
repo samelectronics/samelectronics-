@@ -1752,7 +1752,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
 - [x] A21 Q&A graphite background: odd texture.
 - [ ] A22 Phone + tablet review (bar concerns), all languages, ultra-fast.
-- [ ] A23 Entry + section loaders even crazier.
+- [x] A23 Entry + section loaders even crazier.
 - [x] A24 Phone hero: the moving background text incorporated smoothly.
 - [x] A25 Yellow used properly.
 - [x] A26 iPad and phone devices (hero) proper redesign and sizes.
