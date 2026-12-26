@@ -2186,3 +2186,6 @@ html[dir='rtl'] .shd-mq { direction: ltr; }
   .shop-side-x { display: grid; place-items: center; position: absolute; top: 24px; inset-inline-end: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F1F1EE; color: #26282B; cursor: pointer; z-index: 2; }
   .shop-side-x:hover { background: #F7C032; }
 }
+/* R31 sweep: long labels under the Shop numbers (Oromo, Amharic...) wrap at word gaps instead of breaking mid-word */
+.shop-stats small { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+@media (max-width: 520px) { .shop-stats small { letter-spacing: .04em !important; font-size: 11px !important; } }
