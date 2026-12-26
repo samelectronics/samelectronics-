@@ -13,6 +13,7 @@ import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { GradeTag, MakerTag, DealTag, BestTag, NewTag } from './Tags';
 import { CompareIcon } from './Icons';
 import { reportThis } from './ShareSheets';
+import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 
 export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock · request it', 'out'] : q < 4 ? ['Only ' + q + ' left (estimate)', 'low'] : q < 15 ? ['In stock (estimate)', 'ok'] : ['Plenty in stock (estimate)', 'ok']);
 
@@ -23,7 +24,10 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
     <article className={'pc' + (list ? ' list' : '')} data-out={p.stock_qty <= 0 || undefined}>
       <button type="button" className="pc-img" onClick={() => open(p)} aria-label={T('View') + ' ' + p.title}>
         <span className="pc-stage" />
-        {p.img ? <img ref={img} src={p.img} alt="" loading="lazy" decoding="async" /> : null}
+        {/* R31 (owner: "a model's part shows that phone, e.g. the iPhone 14, with its carton and part; broad parts show no phone"):
+            the model's own photo stands tilted behind, the part and its carton in front */}
+        {p.model_id && hasModelPhoto(p.model_id) ? <span className="pc-mdl" aria-hidden="true"><ModelPhoto id={p.model_id} h={150} /></span> : null}
+        {p.img ? <img ref={img} className={p.model_id && hasModelPhoto(p.model_id) ? 'pc-withmdl' : undefined} src={p.img} alt="" loading="lazy" decoding="async" /> : null}
         <span className="pc-badges">
           {p.deal ? <DealTag pct={p.deal} /> : null}
           {p.isNew ? <NewTag /> : null}
