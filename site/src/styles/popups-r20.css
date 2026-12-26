@@ -1781,3 +1781,24 @@ html body .ldx .ldx-l.bt { height: calc(var(--ldxH) * .5) !important; width: cal
 html body .ldx .ldx-l.bt b { position: absolute; left: 50%; top: 42%; translate: -50% -50%; }
 html body .ldx .ldx-l { box-sizing: border-box; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
 html body .shop .dt.on b { color: #FFFFFF !important; } html body .shop .dt.on small { color: rgba(255,255,255,.66) !important; } html body .shop .dt.on span { color: #26282B !important; }
+/* R29 · C1: the loader without parts - LED tick ring with a chase, counter-turning arcs, breathing halo */
+html body .ldo-ring, html body .ldx { display: none !important; }
+html body .ldo-halo { position: absolute; left: calc(-1 * var(--cr) - 60px); top: calc(-1 * var(--cr) - 60px); width: calc(2 * var(--cr) + 120px); height: calc(2 * var(--cr) + 120px); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(247,192,50,0) 62%, rgba(247,192,50,.16) 74%, rgba(247,192,50,0) 100%); animation: ldoHalo 1.6s ease-in-out infinite alternate; }
+@keyframes ldoHalo { from { transform: scale(.94); opacity: .55; } to { transform: scale(1.06); opacity: 1; } }
+html body .ldo-ticks { position: absolute; left: 0; top: 0; }
+html body .ldo-ticks i { position: absolute; left: -1px; top: calc(-1 * var(--cr) - 24px); width: 2px; height: 9px; border-radius: 1px; background: rgba(247,192,50,.18);
+  transform-origin: 1px calc(var(--cr) + 24px); transform: rotate(calc(var(--i) * 5deg)); animation: ldoTick 1.44s linear infinite; animation-delay: calc(var(--i) * .02s - 1.44s); }
+@keyframes ldoTick { 0% { background: #FFE6A0; box-shadow: 0 0 8px 2px rgba(247,192,50,.85); height: 13px; } 18% { background: rgba(247,192,50,.55); box-shadow: 0 0 4px rgba(247,192,50,.4); height: 10px; } 40%, 100% { background: rgba(247,192,50,.16); box-shadow: none; height: 9px; } }
+html body .ps-logo .ldo-ticks i { top: calc(-1 * var(--cr) - 16px); transform-origin: 1px calc(var(--cr) + 16px); height: 7px; }
+html body .ldo-arc { position: absolute; left: calc(-1 * var(--cr) - 40px); top: calc(-1 * var(--cr) - 40px); width: calc(2 * var(--cr) + 80px); height: calc(2 * var(--cr) + 80px); border-radius: 50%;
+  border: 2px solid transparent; border-top-color: rgba(247,192,50,.85); border-right-color: rgba(247,192,50,.25); filter: drop-shadow(0 0 6px rgba(247,192,50,.7)); animation: ldoSpin 2.2s cubic-bezier(.6,.1,.4,.9) infinite reverse; }
+html body .ldo-arc.a2 { left: calc(-1 * var(--cr) - 52px); top: calc(-1 * var(--cr) - 52px); width: calc(2 * var(--cr) + 104px); height: calc(2 * var(--cr) + 104px); border-width: 1px; border-top-color: transparent; border-bottom-color: rgba(255,255,255,.35); border-left-color: rgba(247,192,50,.5); animation-duration: 3.4s; animation-direction: normal; }
+html body .ps-logo .ldo-arc { left: calc(-1 * var(--cr) - 28px); top: calc(-1 * var(--cr) - 28px); width: calc(2 * var(--cr) + 56px); height: calc(2 * var(--cr) + 56px); }
+html body .ps-logo .ldo-arc.a2 { left: calc(-1 * var(--cr) - 36px); top: calc(-1 * var(--cr) - 36px); width: calc(2 * var(--cr) + 72px); height: calc(2 * var(--cr) + 72px); }
+/* All set: the ticks all flash full, the arcs fly outwards and fade */
+html body .ldo.in .ldo-ticks i { animation: ldoTickAll .7s ease-out 1 both; }
+@keyframes ldoTickAll { 0% { background: #FFE6A0; box-shadow: 0 0 10px 3px rgba(247,192,50,.9); } 100% { background: rgba(247,192,50,0); box-shadow: none; } }
+html body .ldo.in .ldo-arc { animation: ldoArcOut .7s cubic-bezier(.2,.7,.2,1) 1 both; }
+@keyframes ldoArcOut { to { transform: scale(1.7) rotate(120deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body .ldo-ticks i, html body .ldo-arc, html body .ldo-halo { animation: none !important; } }
