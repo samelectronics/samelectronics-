@@ -237,7 +237,7 @@ function drawCrack(x, w, h, bump) { const C = CRACK, ox = C.ix * w, oy = C.iy * 
 // takes the back half of that model's real photo (the photos show the back on the left, the front on the right), cut out on
 // its own alpha, and stands it in the part's place as a thin glass panel: same pose, light, clear-coat shine and shadow.
 const PHOTO_ID = Q.get('photo') || '';
-const PHOTO = PHOTO_ID ? await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/backs/' + (Q.get('brand') || '') + '.webp'; }) : null; // prepared by backs.py from the newest model's real photo
+const PHOTO = PHOTO_ID ? await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/backs/' + (Q.get('brand') || 'samsung') + '.webp'; }) : null; // prepared by backs.py from the newest model's real photo
 // R24 (owner: "ultra real parts for each brand"): a screen for a brand (?item=scr&brand=) shows the real display of that brand's
 // newest phone, cut from its photo by fronts.py: its own wallpaper and its own cut-out (island, pill, centre or corner hole)
 const FRONT = (Q.get('item') || 'scr') === 'scr' && Q.get('brand') ? await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/fronts/' + Q.get('brand') + '.webp'; }) : null;
@@ -527,7 +527,7 @@ function productBase() {
       huawei: [['round', 0.45, 0.15, 0.4], [[0.45, 0.15, 0.13], [0.2, 0.15, 0.06], [0.7, 0.15, 0.06], [0.45, 0.06, 0.05]], [[0.45, 0.235]]],
       honor: [['round', 0.33, 0.13, 0.3], [[0.22, 0.1, 0.085], [0.45, 0.1, 0.085], [0.33, 0.19, 0.075]], [[0.62, 0.06]]],
       google: [['pill', 0.04, 0.065, 0.96, 0.155], [[0.2, 0.11, 0.07], [0.38, 0.11, 0.07], [0.56, 0.11, 0.055]], [[0.8, 0.11]]],
-      oneplus: [['round', 0.38, 0.145, 0.36], [[0.25, 0.1, 0.09], [0.51, 0.1, 0.09], [0.25, 0.195, 0.09], [0.51, 0.195, 0.09]], [[0.82, 0.08]]],
+      oneplus: [['rect', 0.05, 0.02, 0.95, 0.2], [[0.24, 0.105, 0.1], [0.76, 0.105, 0.1]], [[0.5, 0.08]]], // R28: the OnePlus 15T's wide camera bar
       tecno: [['none'], [[0.22, 0.09, 0.1], [0.22, 0.185, 0.1], [0.22, 0.28, 0.1], [0.47, 0.09, 0.05]], [[0.47, 0.15]]],
       infinix: [['pill', 0.14, 0.02, 0.46, 0.3], [[0.3, 0.07, 0.09], [0.22, 0.16, 0.055], [0.38, 0.16, 0.055], [0.22, 0.23, 0.055]], [[0.38, 0.23]]],
       nokia: [['pill', 0.12, 0.04, 0.38, 0.29], [[0.25, 0.1, 0.075], [0.25, 0.2, 0.075]], [[0.25, 0.265]]] };

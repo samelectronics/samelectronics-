@@ -63,6 +63,9 @@ for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board
   JOBS['part-power'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'powKit', title: 'Power & Charging' };
   // R27: Display, Housing and Accessories families: all their parts together
   JOBS['part-disp'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'dispKit', title: 'Display' }; JOBS['part-hous'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'housKit', title: 'Housing' }; JOBS['part-acc'] = { item: 'sml', box: 'white', lcd: 'plain', label: '', sub: 'accKit', title: 'Accessories' };
+  // R28 (owner: "back covers all fake"): a back cover without a brand (the general carton, its sub-parts, the solo views) is
+  // drawn by the same real-cover path, shaped on the newest Galaxy and printed with no brand mark
+  for (const id of Object.keys(JOBS)) { const j = JOBS[id]; if (j.item === 'bcv' && !j.brand && !j.photo && LAT.samsung && LAT.samsung.phone) j.photo = LAT.samsung.phone; }
   for (const id of Object.keys(JOBS)) { if (/^(part|solo)-aud(-|$)/.test(id)) JOBS[id].sub = 'audKit'; if (/^(part|solo)-sml(-|$)/.test(id)) JOBS[id].sub = 'smlKit'; } }
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
 for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-') && !k.startsWith('subsolo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
