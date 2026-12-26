@@ -39,7 +39,7 @@ export default function SysNote({ tone, kicker, title, text, acts = [], onClose,
   // no hazard stripe. Serious notices (copyright, VPN) sit in the middle over a soft veil; connection notices float
   // at the bottom without blocking the page.
   const serious = tone === 'stop' || tone === 'warn';
-  const pose = sam?.mood || (icon === 'wifi-off' ? 'sad' : icon === 'wifi-slow' ? 'think' : tone === 'ok' ? 'happy' : 'idle');
+  const pose = sam?.mood || (icon === 'wifi-off' ? 'sad' : icon === 'wifi-slow' ? 'low' : tone === 'ok' ? 'happy' : tone === 'stop' ? 'low' : tone === 'warn' ? 'think' : 'idle'); // R30 D9: bad news never smiles
   const card = (
     <div className={'sn2 sn2-' + tone + (out ? ' out' : '')} role={role} aria-live={role === 'alert' ? 'assertive' : 'polite'} aria-label={kicker}>
       <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={112} pose={pose} /></span>

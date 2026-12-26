@@ -16,10 +16,12 @@ const PLAYFUL = ['wave', 'happy', 'wink', 'kiss', 'celebrate', 'blush', 'dabke',
 // emotions that fit the message (worried → thinking → fixing → waving for no internet, stop → thinking → finger-wag → globe for
 // the VPN…), one step every 2.4 s, round and round, while he keeps blinking and breathing. Tour poses (pt-…) stay scripted.
 const STORY: Record<string, string[]> = {
-  sad: ['low', 'think', 'fix', 'wave'], low: ['low', 'think', 'fix', 'wave'],
+  // R30 D9 (owner: "bad connection: sad or disappointed only, never smiling"): bad-news stories never reach a smiling or
+  // item-holding emote (those all smile); they stay between disappointed and thinking
+  sad: ['low', 'think', 'low', 'think'], low: ['low', 'think', 'low', 'think'],
   think: ['think', 'clock', 'fix', 'idle'],
-  stop: ['stop', 'think', 'nono', 'globe'],
-  nono: ['nono', 'think', 'stop', 'wink'],
+  stop: ['stop', 'think', 'nono', 'think'],
+  nono: ['nono', 'think', 'stop', 'think'],
   happy: ['happy', 'wink', 'check', 'wave'],
   celebrate: ['celebrate', 'dabke', 'happy', 'kiss'],
   idle: ['idle', 'wave', 'happy', 'blink'],
