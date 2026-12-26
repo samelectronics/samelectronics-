@@ -1748,7 +1748,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] A16 Customize window: graphite bar/footer on white body ugly, lone number bland → redesign.
 - [ ] A17 Shop options, button effects, colour changes.
 - [x] A18 Social media page fixed?
-- [ ] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
+- [x] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
 - [x] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
 - [x] A21 Q&A graphite background: odd texture.
 - [ ] A22 Phone + tablet review (bar concerns), all languages, ultra-fast.

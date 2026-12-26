@@ -1713,3 +1713,8 @@ html body .bt-rigwrap.gl-on .bt-rig, html body .bt-rigwrap.gl-on .bt-cable { pos
 html body .bt-rigwrap.gl-on .bt-rig { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
 html body .bt-rigwrap.gl-on .bt-rig::before, html body .bt-rigwrap.gl-on .bt-rig::after { display: none !important; }
 html body .bt-rigwrap.gl-on .bt-shadow { opacity: .55; }
+/* R28 · A19: hero devices with their real 3D bodies (se-dev-3d.js): the flat CSS frame and its offset slab step aside */
+html body #top [data-gl="1"] { background: transparent !important; box-shadow: none !important; }
+html body #top div[data-gl="1"]:not(:has([data-hero-screen])) { display: none !important; }
+html body #top .gl-on > .se-chamfer, html body #top .gl-on .se-hwb { display: none !important; }
+html body #top .gl-on [data-hero-screen] { box-shadow: 0 0 0 .6px rgba(0,0,0,.55); }

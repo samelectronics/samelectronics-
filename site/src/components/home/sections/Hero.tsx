@@ -28,6 +28,17 @@ function usePhoneHeroLayout() {
     go(); const t = window.setTimeout(go, 1500); addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
     return () => { clearTimeout(t); cancelAnimationFrame(raf); removeEventListener('scroll', go); removeEventListener('resize', go); document.documentElement.style.removeProperty('--fab-lift'); };
   }, []);
+  // R28 · A19 (owner: "no 2D phone anywhere"): once the page is idle, the iPad and the phone get real 3D bodies
+  // (public/se-dev-3d.js); until then (and without WebGL) the CSS frames stay, so the first paint is never slower
+  React.useEffect(() => { let dead = false; const stops: (() => void)[] = [];
+    const go = () => { if (dead) return; const ip = document.querySelector<HTMLElement>('#top [data-ipad]'), ph = document.querySelector<HTMLElement>('#top .se-reel[data-hero-dev]'); if (!ip || !ph) return;
+      import(/* webpackIgnore: true */ new URL('/se-dev-3d.js', location.href).href).then(async (m) => {
+        if (dead) return; stops.push(await m.mountDevice3D(ip, { yaw: -11, pitch: 4, roll: -3, sway: 3.5, depth: 13, color: 0xcfd2d6, phase: 0 }));
+        if (dead) return; stops.push(await m.mountDevice3D(ph, { yaw: -17, pitch: 5, roll: 4, sway: 5, depth: 20, color: 0xd6d8db, phase: 1.7, keys: [[1, 112, 56], [-1, 96, 30], [-1, 140, 46], [-1, 196, 46]] }));
+        if (dead) stops.forEach((f) => f()); }).catch(() => {}); };
+    const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
+    const t = window.setTimeout(() => (w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 2500 }) : go()), 2200);
+    return () => { dead = true; clearTimeout(t); stops.forEach((f) => f()); }; }, []);
   React.useEffect(() => {
     const top = document.getElementById('top'), txt = top?.querySelector<HTMLElement>('[data-hero-text]');
     if (!top || !txt) return;
