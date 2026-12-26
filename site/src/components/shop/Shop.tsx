@@ -133,6 +133,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   }, [dock]);
   const [ready, setReady] = useState(false), [f, setF] = useState<Filters>(EMPTY), [pid, setPid] = useState<string | null>(null), [scope, setScope] = useState<Scope>(mode === 'deals' ? 'deals' : 'all');
   const [view, setView] = useState<View>({ cols: 4, list: false, trade: true, per: 24 }), [page, setPage] = useState(1), [cz, setCz] = useState(false), [cmpOpen, setCmpOpen] = useState(false), [cmpHint, setCmpHint] = useState(0), [diffOnly, setDiffOnly] = useState(false), [side, setSide] = useState(false);
+  useEffect(() => { if (!side) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setSide(false); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [side]);
   const st = useStore(), [me] = useMe(), trade = !!me?.tradeApproved, [cv, setCv] = useState(0);
   useEffect(() => { const on = () => setCv((n) => n + 1); window.addEventListener('se:catalog', on); return () => window.removeEventListener('se:catalog', on); }, []);
   // the data is loaded by the page's scripts; wait for it, then read the link
@@ -275,7 +276,10 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
 
         <div className={'shop-body' + (sideOff ? ' side-off' : '')}>
           {/* quick filters on the left; the full panel is one tap away */}
+          {/* R31 sweep: on phone and tablet the filter panel closes by its X, a tap outside, or Escape (it only had 'Show results') */}
+          {side && <button type="button" className="shop-scrim" aria-label={T('Close')} onClick={() => setSide(false)} />}
           <aside className={'shop-side' + (side ? ' open' : '')} aria-label={T('Filters')}>
+            <button type="button" className="shop-side-x" aria-label={T('Close')} onClick={() => setSide(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
             <div className="shop-side-in">
               {/* S-6b (CC35): one Customize entry only, the one beside Sort (this big duplicate card is gone) */}
               <span className="sf-qk">{T('Quick filters')}</span>
