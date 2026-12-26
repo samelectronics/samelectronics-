@@ -1731,7 +1731,7 @@ Every comment on its own line, owner's order. Status: OPEN = not yet accepted by
 tablet and laptop. Nothing here counts as done until it is checked again in the R27 sweep and shown.
 ### R25 batch (23 Dec)
 - [x] A1 Name the brands with missing models (answered in chat).
-- [ ] A2 VPN pop-up on entry without a VPN.
+- [x] A2 VPN pop-up on entry without a VPN.
 - [ ] A3 Back cover must look like a back cover, built from the phone model (not the phone pasted). OWNER REJECTED R27 RENDERS: "all fake".
 - [ ] A4 Screen per brand built from the phone model.
 - [ ] A5 Dedicated ultra-real part per sub-part (30 sub-parts, Display→Accessories list), same carton idea, carton title per part.
@@ -1747,7 +1747,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] A15 Shop bar with search crowded/narrow → enlarge (R27: search now inside the main bar, shortcuts fade out).
 - [x] A16 Customize window: graphite bar/footer on white body ugly, lone number bland → redesign.
 - [ ] A17 Shop options, button effects, colour changes.
-- [ ] A18 Social media page fixed?
+- [x] A18 Social media page fixed?
 - [ ] A19 No 2D phone anywhere (Teardown phone is the 3D standard).
 - [ ] A20 All backgrounds: ultra-real materials, smooth shine per colour, no flat 2D colour.
 - [x] A21 Q&A graphite background: odd texture.
@@ -1757,7 +1757,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [ ] A25 Yellow used properly.
 - [ ] A26 iPad and phone devices (hero) proper redesign and sizes.
 ### R24 batch
-- [ ] B1 Samsoom greets with VPN notice (no VPN on).
+- [x] B1 Samsoom greets with VPN notice (no VPN on).
 - [x] B2 Pop-up time LED glow: blurred/sharp cut → smooth glow.
 - [x] B3 Yellow time circle on the bar must match red/green glow circles.
 - [x] B4 Notification X sits on top of the sent time.
