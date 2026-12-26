@@ -1669,3 +1669,13 @@ html body .sn2.cur-pop .sn2-sam { overflow: hidden !important; clip-path: none !
 html body .sn2.cur-pop .sn2-sam .cur-sam { bottom: 2px !important; transform: translateX(-50%) scale(.6) !important; }
 html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side { transform: translateX(-50%) scale(.6) rotate(-3deg) !important; }
 html body .sn2.cur-pop .sm-paper { left: auto !important; right: -4px !important; top: -8px !important; width: 58px !important; height: 74px !important; z-index: 4 !important; }
+/* R27e · B22 (owner: "model view: the phone first, bigger than the title and the info"): on laptop too the phone leads,
+   big and centred on its lit stage, with the name and the specs under it (as on phone) */
+@media (min-width: 601px) {
+  html body .pv-about { grid-template-columns: 1fr !important; gap: 14px !important; padding: 14px !important; }
+  html body .pv-about-ph { padding: 18px 0 26px !important; }
+  html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 270px !important; }
+  html body .pv-about-b { text-align: center; padding: 0 6px 4px; }
+  html body .pv-about-b > b { font-size: 19px !important; }
+  html body .pv-about-b dl { text-align: start; }
+}

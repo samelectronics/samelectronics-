@@ -1768,7 +1768,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B9 Teardown title line spacing too wide.
 - [x] B10 Token-unlocked pop-up timer too fast → slower.
 - [x] B11 Samsoom always moving/changing emotes in every pop-up (Wi-Fi one only waves).
-- [ ] B12 Tools carton: size, position, angle like the others.
+- [x] B12 Tools carton: size, position, angle like the others.
 - [ ] B13 Back cover per brand (Apple logo, latest camera), realistic texture/shadows; LCDs, batteries, cameras per brand; small parts ultra real; distinct representative per brand.
 - [x] B14 Live Parts Board: flags not huge, same size; parts+cartons take space; random countries.
 - [ ] B15 Repair rig phone: unreal, not 3D like Teardown; rig too; materials/shadows/depth.
@@ -1778,7 +1778,7 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] B19 Footer glow too fast.
 - [ ] B20 Review all animations (no lag); all graphite, never black.
 - [ ] B21 Shop: colours/effects/buttons like Home; nothing crowded.
-- [ ] B22 Model view: phone bigger than title/info; better layout.
+- [x] B22 Model view: phone bigger than title/info; better layout.
 - [x] B23 Error pop-up better; "Report" button must work.
 - [ ] B24 Speed + language sweep on everything new.
 - [ ] B25 Phone/tablet: complete rebuild, every page and feature, Home hero → end, then Shop; size calculations; report.
