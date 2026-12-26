@@ -1856,3 +1856,9 @@ html body .sc2-panel .sc2-cat2 dl { grid-auto-flow: row; }
   html body .sc2-banner .sc2-btxt span { font-size: 12.5px !important; line-height: 1.35 !important; color: #5C6066; }
   html body .sc2-banner .sc2-btxt span a { font-size: 12.5px !important; }
 }
+/* R30 D7b (owner: "don't like the underlines"): Read more is a small soft chip, no underline */
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u { border-bottom: 0 !important; padding: 5px 10px !important; border-radius: 999px !important; background: #E6E7E9 !important; color: #26282B !important; font-size: 12px !important; }
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u:hover { background: #F7C032 !important; }
+html body .sc2-panel .sc2-cat2[open] summary .sc2-ct u { background: #26282B !important; color: #FFFFFF !important; }
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u::after { width: 5px; height: 5px; }
+html body .sc2-banner .sc2-btxt a { text-decoration: none !important; color: #26282B !important; font-weight: 700 !important; } html body .sc2-banner .sc2-btxt a:hover { color: #000 !important; }
