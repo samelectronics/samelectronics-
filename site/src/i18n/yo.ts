@@ -4458,5 +4458,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "Ń ṣàyẹ̀wò ìwọ̀n pàṣípààrọ̀…",
   "Rate of": "Ìwọ̀n ti",
   "Reference rate": "Ìwọ̀n ìtọ́kasí",
+  "Auto": "Aládàáṣe",
+  "Follows your device setting": "Ó tẹ̀lé ètò ẹ̀rọ rẹ",
 };
 export default DICT;

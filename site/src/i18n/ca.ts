@@ -4458,5 +4458,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "Comprovant el canvi…",
   "Rate of": "Canvi de",
   "Reference rate": "Canvi de referència",
+  "Auto": "Auto",
+  "Follows your device setting": "Segueix l'ajust del dispositiu",
 };
 export default DICT;

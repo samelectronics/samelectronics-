@@ -4436,5 +4436,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "Tinitingnan ang palitan…",
   "Rate of": "Palitan ng",
   "Reference rate": "Batayang palitan",
+  "Auto": "Auto",
+  "Follows your device setting": "Sumusunod sa setting ng iyong device",
 };
 export default DICT;

@@ -28,6 +28,7 @@ import { formatWaUrl, setWaCustomer } from '@/lib/waFormat';
 import SoundSettings from './SoundSettings';
 import SitePromo from './SitePromo';
 import LiveSam from '@/components/samsoom/LiveSam';
+import { watchTheme } from '@/lib/theme';
 
 const T = (s: string) => (typeof window !== 'undefined' && window.seI18n ? window.seI18n.t(s) : s);
 // R10 B4: familiar phone parts, with the plain legal type and a "Read more" (what it stores, how long, why, an example)
@@ -97,7 +98,7 @@ export default function SiteControls() {
     const onP = (e: Event) => setP({ ...(e as CustomEvent).detail });
     const onOpen = (e: Event) => { const d = (e as CustomEvent).detail; setPanel(d === 'privacy' ? 'privacy' : 'all'); const c = prefs().consent; setDraft(c ? { memory: c.memory, signal: c.signal, booster: c.booster } : { memory: true, signal: false, booster: false }); play('open'); };
     const onLang = () => force((n) => n + 1);
-    try { const th = localStorage.getItem('se-theme'); if (th === 'dark') document.documentElement.dataset.theme = 'dark'; } catch { /* */ }
+    const unTheme = watchTheme();
     // PWA: the service worker (production only) and the install offer shown in Settings
     // owner (R18: "the phone and tablet are stuck on a very old version"): the worker is fetched past every cache, checked
     // again whenever the tab comes back, and when a new one takes over the page reloads once so the visitor sees the new site
@@ -136,7 +137,7 @@ export default function SiteControls() {
     const cart = () => play('add');
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPanel(false); }; document.addEventListener('keydown', esc);
     window.addEventListener('se:prefs', onP); window.addEventListener('se:settings', onOpen); window.addEventListener('se:lang', onLang); document.addEventListener('click', click as (e: MouseEvent) => void, true); document.addEventListener('pointerdown', press, true); window.addEventListener('se:cart', cart);
-    return () => { window.clearInterval(iv); window.removeEventListener('se:prefs', onP); window.removeEventListener('se:settings', onOpen); window.removeEventListener('se:lang', onLang); document.removeEventListener('click', click as (e: MouseEvent) => void, true); document.removeEventListener('pointerdown', press, true); document.removeEventListener('click', waLog, true); window.removeEventListener('se:cart', cart); window.removeEventListener('beforeinstallprompt', bip); document.removeEventListener('keydown', esc); };
+    return () => { unTheme(); window.clearInterval(iv); window.removeEventListener('se:prefs', onP); window.removeEventListener('se:settings', onOpen); window.removeEventListener('se:lang', onLang); document.removeEventListener('click', click as (e: MouseEvent) => void, true); document.removeEventListener('pointerdown', press, true); document.removeEventListener('click', waLog, true); window.removeEventListener('se:cart', cart); window.removeEventListener('beforeinstallprompt', bip); document.removeEventListener('keydown', esc); };
   }, []);
   if (!p) return null;
   const save = (c: { memory: boolean; signal: boolean; booster: boolean }) => { setPrefs({ consent: { ...c, at: Date.now() } }); setBanner(false); };

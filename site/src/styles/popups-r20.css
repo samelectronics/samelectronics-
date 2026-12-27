@@ -1692,7 +1692,7 @@ html body div.shop { background:
     radial-gradient(1200px 640px at 18% 0, rgba(255,255,255,.95), rgba(255,255,255,0) 62%),
     radial-gradient(900px 560px at 92% 22%, rgba(247,192,50,.055), rgba(247,192,50,0) 70%),
     linear-gradient(180deg, #FAFAF8 0%, #F6F6F3 40%, #F1F1ED 100%) !important; }
-html[data-theme="dark"] body div.shop { background: radial-gradient(1200px 640px at 18% 0, rgba(255,255,255,.06), rgba(255,255,255,0) 62%), linear-gradient(180deg, #2C2E31, #26282B 50%, #222427) !important; }
+/* R32 F4: the theme switches pop-ups only; the Shop page itself stays light (its text is built for light) */
 /* R27e · B24 language sweep: the "All filters" button's line under the title ("Qualität, Farbe, Garantie" in German) was cut
    by 3px; it may now take a second line instead of an ellipsis, in every language */
 html body .sf-all small { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25 !important; }

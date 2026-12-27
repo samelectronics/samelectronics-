@@ -4458,5 +4458,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "Truke-tasa egiaztatzen…",
   "Rate of": "Truke-tasa:",
   "Reference rate": "Erreferentziazko tasa",
+  "Auto": "Auto",
+  "Follows your device setting": "Gailuaren ezarpenari jarraitzen dio",
 };
 export default DICT;

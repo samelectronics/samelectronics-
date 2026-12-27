@@ -5360,4 +5360,6 @@ export const R8: Record<string, string> = {
   "Checking the rate…": "جارٍ التحقق من السعر…",
   "Rate of": "سعر",
   "Reference rate": "السعر المرجعي",
+  "Auto": "تلقائي",
+  "Follows your device setting": "يتبع إعداد جهازك",
 };

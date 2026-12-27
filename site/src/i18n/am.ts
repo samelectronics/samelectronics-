@@ -4460,5 +4460,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "ተመኑን በማረጋገጥ ላይ…",
   "Rate of": "የ ተመን",
   "Reference rate": "የማጣቀሻ ተመን",
+  "Auto": "ራስ-ሰር",
+  "Follows your device setting": "የመሣሪያዎን ቅንብር ይከተላል",
 };
 export default DICT;

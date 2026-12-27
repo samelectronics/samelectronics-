@@ -4460,5 +4460,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "നിരക്ക് പരിശോധിക്കുന്നു…",
   "Rate of": "നിരക്ക്",
   "Reference rate": "റഫറൻസ് നിരക്ക്",
+  "Auto": "ഓട്ടോ",
+  "Follows your device setting": "നിങ്ങളുടെ ഉപകരണത്തിന്റെ ക്രമീകരണം പിന്തുടരുന്നു",
 };
 export default DICT;

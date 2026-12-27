@@ -10,6 +10,7 @@ export default function Toast({ v }: { v: Vals }) {
       {v.hasToast ? (
         <>
           <div
+            className="se-cart-toast"
             style={{
               position: 'fixed',
               left: '50%',

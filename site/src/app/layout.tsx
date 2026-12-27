@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { THEME_BOOT } from '@/lib/theme';
 import PageSwitch from '@/components/site/PageSwitch';
 import { ReportHost } from '@/components/shop/ShareSheets';
 import CurrencyPop from '@/components/shop/CurrencyPop';
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // R16: the boot script sets the language, direction and loading classes on <html> before React starts, on purpose
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         {/* R11b: e-mail links (password reset, sign-up confirm) that land on any page are forwarded to My Bench with their sign-in code */}
         <script dangerouslySetInnerHTML={{ __html: "(function(){try{var h=location.hash||'',q=location.search||'';if(location.pathname!=='/account'&&/type=(recovery|signup|email|invite|magiclink)|access_token=|error_code=/.test(h+q)){var r=/type=recovery/.test(h+q)?'?reset=1':'?verified=1';location.replace('/account'+r+h);}}catch(e){}})();" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

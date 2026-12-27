@@ -4460,5 +4460,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "正在核对汇率…",
   "Rate of": "汇率",
   "Reference rate": "参考汇率",
+  "Auto": "自动",
+  "Follows your device setting": "跟随设备设置",
 };
 export default DICT;

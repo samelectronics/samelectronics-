@@ -4776,5 +4776,7 @@ const DICT: Record<string, string> = {
   "Checking the rate…": "در حال بررسی نرخ…",
   "Rate of": "نرخ",
   "Reference rate": "نرخ مرجع",
+  "Auto": "خودکار",
+  "Follows your device setting": "از تنظیم دستگاه شما پیروی می‌کند",
 };
 export default DICT;
