@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { isEmbed } from '@/lib/embed';
 import LangPop from '@/components/home/LangPop';
 import NetNotice from '@/components/home/NetNotice';
+import RotateNotice from '@/components/home/RotateNotice';
 import SamsoomTour from '@/components/home/SamsoomTour';
 import { installI18n } from '@/i18n/lang';
 import { loadRemoteCatalog } from '@/lib/remoteCatalog';
@@ -37,6 +38,7 @@ export default function SitePage({ children }: { children: React.ReactNode }) {
           <SiteSettings />
           <LangPop />
           <NetNotice />
+      <RotateNotice />
           <SamsoomTour />
           <FitText />
           <PageLife />

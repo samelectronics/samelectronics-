@@ -4460,5 +4460,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Gatii wabii",
   "Auto": "Ofumaan",
   "Follows your device setting": "Qindaa'ina meeshaa keetii hordofa",
+  "TIP": "GORSA",
+  "Turn your device sideways": "Meeshaa kee gara cinaachaatti garagalchi",
+  "See the full layout, just like on a computer.": "Qindaa'ina guutuu akkuma kompiitara irratti ilaali.",
 };
 export default DICT;

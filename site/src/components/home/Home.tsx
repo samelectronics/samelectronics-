@@ -8,6 +8,7 @@ import ScrollSafe from '@/components/perf/ScrollSafe';
 import LangPop from '@/components/home/LangPop';
 import SectionLife from '@/components/home/SectionLife';
 import NetNotice from '@/components/home/NetNotice';
+import RotateNotice from '@/components/home/RotateNotice';
 import StepScroll from '@/components/home/StepScroll';
 import SamsoomTour from '@/components/home/SamsoomTour';
 import SiteSettings from '@/components/site/SiteSettings';
@@ -35,6 +36,7 @@ export default function Home() {
       <LangPop />
       <SectionLife />
       <NetNotice />
+      <RotateNotice />
       <StepScroll />
       <SamsoomTour />
       <SiteSettings />

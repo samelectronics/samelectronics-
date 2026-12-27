@@ -4460,5 +4460,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Farashin tunani",
   "Auto": "Kai-tsaye",
   "Follows your device setting": "Yana bin saitin na'urarka",
+  "TIP": "SHAWARA",
+  "Turn your device sideways": "Juya na'urarka a kwance",
+  "See the full layout, just like on a computer.": "Ga cikakken tsari, kamar a kwamfuta.",
 };
 export default DICT;

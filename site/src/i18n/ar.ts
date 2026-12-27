@@ -5362,4 +5362,7 @@ export const R8: Record<string, string> = {
   "Reference rate": "السعر المرجعي",
   "Auto": "تلقائي",
   "Follows your device setting": "يتبع إعداد جهازك",
+  "TIP": "نصيحة",
+  "Turn your device sideways": "أدِر جهازك بشكل أفقي",
+  "See the full layout, just like on a computer.": "شاهد التصميم الكامل، تمامًا كما على الكمبيوتر.",
 };

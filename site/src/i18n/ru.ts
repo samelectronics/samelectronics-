@@ -4777,5 +4777,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Справочный курс",
   "Auto": "Авто",
   "Follows your device setting": "Как в настройках устройства",
+  "TIP": "СОВЕТ",
+  "Turn your device sideways": "Поверните устройство горизонтально",
+  "See the full layout, just like on a computer.": "Полный макет, как на компьютере.",
 };
 export default DICT;

@@ -4462,5 +4462,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "参考汇率",
   "Auto": "自动",
   "Follows your device setting": "跟随设备设置",
+  "TIP": "提示",
+  "Turn your device sideways": "将设备横过来",
+  "See the full layout, just like on a computer.": "查看完整版面，就像在电脑上一样。",
 };
 export default DICT;

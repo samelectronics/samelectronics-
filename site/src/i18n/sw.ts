@@ -4460,5 +4460,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Kiwango rejea",
   "Auto": "Otomatiki",
   "Follows your device setting": "Hufuata mpangilio wa kifaa chako",
+  "TIP": "DOKEZO",
+  "Turn your device sideways": "Geuza kifaa chako kwa mlalo",
+  "See the full layout, just like on a computer.": "Ona mpangilio kamili, kama kwenye kompyuta.",
 };
 export default DICT;

@@ -4438,5 +4438,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Batayang palitan",
   "Auto": "Auto",
   "Follows your device setting": "Sumusunod sa setting ng iyong device",
+  "TIP": "TIP",
+  "Turn your device sideways": "Ipihit nang pahiga ang iyong device",
+  "See the full layout, just like on a computer.": "Makikita ang buong layout, gaya sa computer.",
 };
 export default DICT;

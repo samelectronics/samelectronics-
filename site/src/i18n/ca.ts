@@ -4460,5 +4460,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Canvi de referència",
   "Auto": "Auto",
   "Follows your device setting": "Segueix l'ajust del dispositiu",
+  "TIP": "CONSELL",
+  "Turn your device sideways": "Gira el dispositiu en horitzontal",
+  "See the full layout, just like on a computer.": "Veuràs el disseny complet, com en un ordinador.",
 };
 export default DICT;

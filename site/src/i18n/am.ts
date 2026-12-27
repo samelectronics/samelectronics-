@@ -4462,5 +4462,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "የማጣቀሻ ተመን",
   "Auto": "ራስ-ሰር",
   "Follows your device setting": "የመሣሪያዎን ቅንብር ይከተላል",
+  "TIP": "ጠቃሚ ምክር",
+  "Turn your device sideways": "መሣሪያዎን በአግድም ያዙሩት",
+  "See the full layout, just like on a computer.": "ሙሉውን አቀማመጥ እንደ ኮምፒውተር ይመልከቱ።",
 };
 export default DICT;

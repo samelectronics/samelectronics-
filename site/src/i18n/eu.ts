@@ -4460,5 +4460,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Erreferentziazko tasa",
   "Auto": "Auto",
   "Follows your device setting": "Gailuaren ezarpenari jarraitzen dio",
+  "TIP": "AHOLKUA",
+  "Turn your device sideways": "Biratu gailua horizontalean",
+  "See the full layout, just like on a computer.": "Ikusi diseinu osoa, ordenagailuan bezala.",
 };
 export default DICT;

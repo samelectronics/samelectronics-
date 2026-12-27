@@ -4778,5 +4778,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "نرخ مرجع",
   "Auto": "خودکار",
   "Follows your device setting": "از تنظیم دستگاه شما پیروی می‌کند",
+  "TIP": "نکته",
+  "Turn your device sideways": "دستگاه خود را افقی بچرخانید",
+  "See the full layout, just like on a computer.": "طرح کامل را ببینید، درست مثل رایانه.",
 };
 export default DICT;

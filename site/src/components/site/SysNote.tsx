@@ -9,7 +9,7 @@ import LiveSam from '@/components/samsoom/LiveSam';
 
 export type Tone = 'info' | 'ok' | 'warn' | 'stop';
 type Act = { label: string; href?: string; on?: () => void; primary?: boolean; link?: boolean };
-export type SysNoteProps = { tone: Tone; kicker: string; title: string; text?: string; acts?: Act[]; onClose: () => void; ms?: number; icon?: 'wifi' | 'wifi-off' | 'wifi-slow'; sam?: { mood: string; badge?: 'shield' | 'camera' | 'scale' }; role?: 'status' | 'alert'; snd?: 'warn' | 'oops' | 'success' | 'notify' | 'none' };
+export type SysNoteProps = { tone: Tone; kicker: string; title: string; text?: string; acts?: Act[]; onClose: () => void; ms?: number; icon?: 'wifi' | 'wifi-off' | 'wifi-slow' | 'rotate'; sam?: { mood: string; badge?: 'shield' | 'camera' | 'scale' }; role?: 'status' | 'alert'; snd?: 'warn' | 'oops' | 'success' | 'notify' | 'none' };
 
 const WIFI = (k: 'wifi' | 'wifi-off' | 'wifi-slow') => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -19,6 +19,15 @@ const WIFI = (k: 'wifi' | 'wifi-off' | 'wifi-slow') => (
     {k === 'wifi-off' ? <path d="M3 3l18 18" /> : null}
   </svg>
 );
+
+// R32: the turn-sideways badge: a phone that turns from upright to sideways and back, in a loop (CSS .sn2-rot)
+const ROTATE = (
+  <svg className="sn2-rot" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <g className="sn2-rot-ph"><rect x="8" y="3.5" width="8" height="17" rx="2" /><path d="M11 17.5h2" /></g>
+    <path className="sn2-rot-ar" d="M3.5 9.5A9 9 0 0 1 9 3.6M20.5 14.5A9 9 0 0 1 15 20.4" /><path className="sn2-rot-ar" d="M9 3.6 6.6 3M9 3.6 8.6 6M15 20.4l2.4.6M15 20.4l.4-2.4" />
+  </svg>
+);
+const ICO = (k: NonNullable<SysNoteProps['icon']>) => (k === 'rotate' ? ROTATE : WIFI(k));
 
 const BADGE: Record<string, React.ReactNode> = {
   shield: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z" /><path d="M9 12l2.2 2.2L15.5 10" /></svg>,
@@ -44,10 +53,10 @@ export default function SysNote({ tone, kicker, title, text, acts = [], onClose,
     <div className={'sn2 sn2-' + tone + (out ? ' out' : '')} role={role} aria-live={role === 'alert' ? 'assertive' : 'polite'} aria-label={kicker}>
       <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={112} pose={pose} /></span>
       {/* item 51: every system notice carries a small circle badge at the bottom-right of Samsoom's frame (outside it, so never clipped) */}
-      <i className={'sn2-sb t-' + tone} aria-hidden="true">{icon ? WIFI(icon) : BADGE[sam?.badge || (tone === 'ok' ? 'ok' : 'info')]}</i>
+      <i className={'sn2-sb t-' + tone} aria-hidden="true">{icon ? ICO(icon) : BADGE[sam?.badge || (tone === 'ok' ? 'ok' : 'info')]}</i>
       {/* owner (doc 1): "the wifi / no-wifi icon cannot sit half inside Samsoom's round frame, cut like that": it is its own small tile
           beside the title now, never overlapping the frame */}
-      <b className="sn2-h">{icon ? <i className={'sn2-wi ' + icon + ' t-' + tone} aria-hidden="true">{WIFI(icon)}</i> : null}<span>{title}</span></b>
+      <b className="sn2-h">{icon && icon !== 'rotate' ? <i className={'sn2-wi ' + icon + ' t-' + tone} aria-hidden="true">{ICO(icon)}</i> : null}<span>{title}</span></b>
       {/* owner (19 Nov): a "read more" act is an inline text link after the line, like "Cookies" in the cookie note */}
       {text ? <p className="sn2-p">{text}{acts.filter((a) => a.link).map((a) => <React.Fragment key={a.label}> <a className="sn2-ln" href={a.href} onClick={() => a.on?.()}>{a.label}</a></React.Fragment>)}</p> : null}
       {acts.some((a) => !a.link) ? (

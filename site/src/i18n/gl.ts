@@ -4460,5 +4460,8 @@ const DICT: Record<string, string> = {
   "Reference rate": "Cambio de referencia",
   "Auto": "Auto",
   "Follows your device setting": "Segue o axuste do dispositivo",
+  "TIP": "CONSELLO",
+  "Turn your device sideways": "Xira o dispositivo en horizontal",
+  "See the full layout, just like on a computer.": "Verás o deseño completo, como nun ordenador.",
 };
 export default DICT;
