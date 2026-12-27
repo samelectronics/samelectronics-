@@ -5,7 +5,7 @@
    1. Orientation decides the layout.
       Sideways (tablet or phone): the laptop layout itself, the whole thing shrunk by vw / 1440.
       Upright: its own stacked layout, built from the laptop's elements.
-   2. One number per upright device: S (the CSS variable --rs).   tablet S = .9   phone S = .8
+   2. One number per upright device: S (the CSS variable --rs).   tablet S = .8   phone S = .75 (Hero.tsx S_TAB / S_PH)
       size on the device = laptop size x S, for every element: type, boxes, radii, gaps, strokes, pads, icons.
    3. Exceptions, and only these:
       a. tap targets: a control the finger presses is never under 40px tall (Apple asks for 44), its text still x S;
@@ -16,8 +16,8 @@
    Use: calc(<laptop px> * var(--rs)); tap height var(--rs-tap); side margin var(--rs-edge). --rs is 1 on laptop, so a rule written this way is safe everywhere.
    ============================================================================================================ */
 :root { --rs: 1; --rs-tap: 34px; --rs-edge: 48px; }
-@media (min-width: 721px) and (max-width: 1239px) and (orientation: portrait) { :root { --rs: .9; --rs-tap: 40px; --rs-edge: 5.5vw; } }
-@media (max-width: 720px) and (orientation: portrait) { :root { --rs: .8; --rs-tap: 40px; --rs-edge: 5.5vw; } }
+@media (min-width: 721px) and (max-width: 1239px) and (orientation: portrait) { :root { --rs: .8; --rs-tap: 40px; --rs-edge: 5.5vw; } }
+@media (max-width: 720px) and (orientation: portrait) { :root { --rs: .75; --rs-tap: 40px; --rs-edge: 5.5vw; } }
 
 /* ---- the bar, upright tablet and phone (laptop: one 72px row; logo 46px mark + 17px name + 9.5px tagline; Find My Part
    15px; status 13px; icons 34px, 14px apart; links 15px, 23px apart). Upright, the links take a second row, grouped
@@ -46,31 +46,35 @@
 }
 
 /* ---- the hero text keeps the laptop's left distance (80 of 1440 = 5.5%) and reads left to right, at laptop size x S.
-   Upright tablet: the text block is drawn at zoom 1.6 inside the 1440 stage, so 50px there = the laptop's 80px. */
-html body #top[data-tabp] [data-hero-text] { left: 50px !important; }
-html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; right: 50px !important; }
+   Upright tablet: Hero.tsx sets the block's zoom (S / stage zoom) and its side distance in the block's own px. */
+html body #top[data-tabp] [data-hero-text] { zoom: var(--hd-tz, 1.42) !important; left: var(--hd-tl, 56px) !important; }
+html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; right: var(--hd-tl, 56px) !important; }
 @media (max-width: 720px) and (orientation: portrait) {
   html[dir] body #top [data-hero-text] { left: 5.5vw !important; right: auto !important; width: 89vw !important; }
   html[dir='rtl'] body #top [data-hero-text] { left: auto !important; right: 5.5vw !important; }
 }
 
-/* ---- the links row (upright): the laptop's own materials. One outlined group in the laptop's control finish (1px white
-   at 16%, 10px corners, clear glass), the links white 500 at 15px x S, split by the same hairline; hover / press / the
-   current page turn yellow with the laptop's link glow. No underlines. */
+/* ---- the links row (upright): the links are the laptop's own links (white 500, 15px x S, 23px x S apart; hover / press /
+   current page turn yellow with the laptop's text glow), set into one recessed glass track: the bar's glass pressed in
+   (darker fill, inner shadow at the top, a light hairline at the foot), 10px x S corners. No boxes, no underlines. */
 @media (max-width: 1239px) and (orientation: portrait) {
-  html body header .se-r2 { align-items: center !important; height: var(--rs-tap) !important; border-top: 1px solid rgba(255, 255, 255, .08) !important; }
-  html body header .se-r2 .se-r2-wrap, html body header .se-r2 > nav, html body header .se-r2 > div:not(.se-r2-tab) { display: flex !important; }
-  /* the 40px tap area keeps the row height; the outline (34px x S + 4) is drawn inside it: clear 4px borders above and below,
-     the hairline as an inset ring on the padding box */
-  html body header .se-r2 a { position: relative; height: var(--rs-tap) !important; color: #fff !important; font-weight: 500 !important; background: transparent !important; background-clip: padding-box !important;
-    border: 0 !important; border-block: calc((var(--rs-tap) - 34px * var(--rs) - 4px) / 2) solid transparent !important; border-radius: 0 !important; margin-inline-start: -1px !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16) !important; text-decoration: none !important;
-    padding: 0 calc(23px * var(--rs)) !important; transition: color .2s ease, text-shadow .2s ease, background-color .2s ease; }
-  html body header .se-r2 a:first-of-type { border-start-start-radius: calc(10px * var(--rs)) !important; border-end-start-radius: calc(10px * var(--rs)) !important; margin-inline-start: 0 !important; }
-  html body header .se-r2 a:last-of-type { border-start-end-radius: calc(10px * var(--rs)) !important; border-end-end-radius: calc(10px * var(--rs)) !important; }
-  html body header .se-r2 a:is(:hover, :active, [aria-current="page"], .on, .active) { color: #F8C541 !important; text-shadow: 0 0 10px rgba(247, 192, 50, .65), 0 0 22px rgba(247, 192, 50, .35) !important; background: rgba(255, 255, 255, .04) !important; }
+  html body header .se-r2 { align-items: center !important; height: calc(var(--rs-tap) + 8px) !important; border-top: 1px solid rgba(255, 255, 255, .06) !important; }
+  html body header .se-r2 a { position: relative; height: var(--rs-tap) !important; color: rgba(255, 255, 255, .92) !important; font-weight: 500 !important;
+    border-inline: 0 !important; margin: 0 !important; box-shadow: none !important; text-decoration: none !important;
+    padding: 0 calc(23px * var(--rs) / 2) !important; transition: color .2s ease, text-shadow .2s ease; }
+  html body header .se-r2 a:is(:hover, :active, :focus-visible, [aria-current="page"], .on, .active) { color: #F8C541 !important; text-shadow: 0 0 10px rgba(247, 192, 50, .65), 0 0 22px rgba(247, 192, 50, .35) !important; }
   html body header .se-r2 a::after, html body header .se-r2 a::before { display: none !important; }
+  html body header .se-r2 > :is(nav, div:not(.se-r2-tab)), html body header .se-r2 .se-r2-wrap { display: flex !important; align-items: center !important; }
+  /* the track: the four links sit edge to edge and together draw it (darker glass, top inner shadow, light foot hairline);
+     it is 34px x S + 4 tall inside the 40px tap height (clear borders above and below), rounded at the two ends */
+  html body header .se-r2 a { background: rgba(0, 0, 0, .22) !important; background-clip: padding-box !important;
+    border-block: calc((var(--rs-tap) - 34px * var(--rs) - 4px) / 2) solid transparent !important;
+    box-shadow: inset 0 2px 3px -1px rgba(0, 0, 0, .45), inset 0 -1px 0 rgba(255, 255, 255, .07) !important; padding: 0 calc(23px * var(--rs) / 2 + 4px) !important; }
+  html body header .se-r2 a:first-of-type { border-start-start-radius: calc(10px * var(--rs)) !important; border-end-start-radius: calc(10px * var(--rs)) !important; padding-inline-start: calc(23px * var(--rs)) !important; }
+  html body header .se-r2 a:last-of-type { border-start-end-radius: calc(10px * var(--rs)) !important; border-end-end-radius: calc(10px * var(--rs)) !important; padding-inline-end: calc(23px * var(--rs)) !important; }
+  html body header .se-r2 a:not(:first-of-type):not(:last-of-type) { border-radius: 0 !important; }
 }
-
 /* ---- the hero text starts 43px x S under the bar, as on the laptop (Hero.tsx measures the bar and sets --hd-tt) */
 html body #top[data-up] [data-hero-text] { top: var(--hd-tt, 128px) !important; }
+/* rule 3b on the upright tablet: the typed text is 16px on screen (the block is drawn at S, so 16 / .8 in its own px) */
+html body #top[data-tabp] [data-hero-text] form.se-search-glow input { font-size: calc(16px / .8) !important; }

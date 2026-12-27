@@ -15,6 +15,7 @@ import SEPart from '../../dc/SEPart';
 
 // R13 (owner: phone/tablet need safe spacing, nothing may touch): on phones the devices sit a fixed safe gap under the
 // text block, wherever the text ends (it changes with the language and the screen width), so they never touch.
+const S_TAB = 0.8, S_PH = 0.75; // R32: the device numbers, the same as --rs in styles/resize.css
 function usePhoneHeroLayout() {
   // R25 #16 tablet: the floating Samsoom button lifts just enough to clear the brand belt's buttons while they are on screen
   React.useEffect(() => {
@@ -48,7 +49,7 @@ function usePhoneHeroLayout() {
     const geo = (devY: number, z: number, Kd: number, S: number) => {
       const sc = top.querySelector<HTMLElement>('[data-hero-scene]'); if (!sc) return;
       const sr = sc.getBoundingClientRect(), tr = txt.getBoundingClientRect(), ip = top.querySelector('[data-ipad]')?.getBoundingClientRect();
-      const g: UpGeo = { W: Math.round(top.getBoundingClientRect().width), H: Math.round(parseFloat(top.style.getPropertyValue('--hd-scene')) * z), S, z,
+      const g: UpGeo = { TR: Math.round(tr.right - sr.left), W: Math.round(top.getBoundingClientRect().width), H: Math.round(parseFloat(top.style.getPropertyValue('--hd-scene')) * z), S, z,
         M: Math.round(tr.left - sr.left), T0: Math.round(tr.top - sr.top), TE: Math.round(tr.bottom - sr.top),
         d1: Math.round((devY + 60 * Kd) * z), d2: Math.round((devY + 380 * Kd) * z), devL: Math.round((ip?.left ?? 0) - sr.left) };
       setUp((o) => (o && JSON.stringify(o) === JSON.stringify(g) ? o : g));
@@ -59,10 +60,13 @@ function usePhoneHeroLayout() {
       // R32 (owner: "sideways = the laptop layout, upright = its own look")
       const tabP = window.innerWidth > 720 && window.innerWidth < 1240 && window.innerHeight > window.innerWidth;
       top.toggleAttribute('data-tabp', tabP);
-      // R32 rule: the hero text starts 43px x S under the bar, as on the laptop (text-block units: tablet px / (1.6 zz), phone px)
+      // R32 rules (styles/resize.css): one number S per upright device, tablet .8, phone .75. The hero text starts 43px x S under
+      // the bar and 80px x (vw / 1440) from the side, as on the laptop. Upright tablet: the text block sits in the 1440 stage
+      // (zoom zz), so it is drawn at zoom S / zz and its own px are screen px / S.
       const hb = document.querySelector('header')?.getBoundingClientRect().bottom || 100;
-      if (tabP) { const zt = 1.6 * (top.getBoundingClientRect().width / 1440 || 0.57); top.style.setProperty('--hd-tt', (hb + 43 * zt) / zt + 'px'); }
-      else if (window.innerWidth <= 720) top.style.setProperty('--hd-tt', hb + 43 * 0.8 + 'px');
+      if (tabP) { const z0 = top.getBoundingClientRect().width / 1440 || 0.57;
+        top.style.setProperty('--hd-tz', String(S_TAB / z0)); top.style.setProperty('--hd-tl', (80 * z0) / S_TAB + 'px'); top.style.setProperty('--hd-tt', (hb + 43 * S_TAB) / S_TAB + 'px'); }
+      else if (window.innerWidth <= 720) top.style.setProperty('--hd-tt', hb + 43 * S_PH + 'px');
       else top.style.removeProperty('--hd-tt');
       if (tabP) {
         top.style.removeProperty('--hd-shift');
@@ -73,7 +77,7 @@ function usePhoneHeroLayout() {
         const K = 1.4, devY = end + 96, scene = devY + 571 * K + 70 + 100; // R32: +100 at the foot for the bus, as on the laptop
         top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
         top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 * K + 'px'); top.style.setProperty('--hd-d2', devY + 380 * K + 'px');
-        top.setAttribute('data-up', ''); geo(devY, zz, K, 1.6 * zz);
+        top.setAttribute('data-up', ''); geo(devY, zz, K, S_TAB);
         return;
       }
       if (window.innerWidth > 720 && window.innerWidth < 1240) { // iPad (and a sideways phone, R32): the 1440px stage is scaled down, so the text would start under the taller header; the stage moves down just enough
@@ -88,7 +92,7 @@ function usePhoneHeroLayout() {
       const devY = end + 84, scene = devY + 540 + 80 + 100; // R32: +100 at the foot for the bus, as on the laptop // 42px safe gap above the devices, 40px under them
       top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
       top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * 0.5) + 'px'); top.style.setProperty('--hd-d1', devY + 60 + 'px'); top.style.setProperty('--hd-d2', devY + 380 + 'px');
-      top.setAttribute('data-up', ''); geo(devY, 0.5, 1, 0.8);
+      top.setAttribute('data-up', ''); geo(devY, 0.5, 1, S_PH);
     };
     set(); const ro = new ResizeObserver(set); ro.observe(txt); window.addEventListener('resize', set);
     const late = window.setTimeout(set, 1800); // after the entrance animation, so the measured text box is the final one

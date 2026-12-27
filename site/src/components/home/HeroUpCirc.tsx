@@ -11,7 +11,7 @@ import { registerGutter } from '@/lib/energy';
    - the bus runs along the bottom of the hero above the brand strip, as on the laptop (graphite, since that is the yellow side);
    - the dark side's short traces sit left of the devices, above the yellow edge;
    - the yellow side carries the laptop's graphite traces: the right-edge group, the bottom stubs, a left-edge group. */
-export type UpGeo = { W: number; H: number; S: number; M: number; T0: number; TE: number; d1: number; d2: number; devL: number; z: number };
+export type UpGeo = { TR: number; W: number; H: number; S: number; M: number; T0: number; TE: number; d1: number; d2: number; devL: number; z: number };
 
 const LAPTOP_BUS = 'M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700';
 const LAPTOP_BUS2 = 'M0 822 H136 L166 792 H300';
@@ -30,20 +30,38 @@ const r = (n: number) => Math.round(n * 10) / 10;
 
 type Tr = { d: string; w: number; c?: string };
 function build(g: UpGeo) {
-  const { W, H, S: K, M, T0, TE, d1, d2 } = g;
+  const { W, H, S: K, M, T0, TE, TR, d1, d2 } = g;
+  const col = W - TR > 140 * K; // a free column right of the text (tablet): it carries the laptop's cluster, as on the laptop
   const a = 0.45 * M, b = 0.27 * M; // the laptop's 36 / 22 of its 80px margin
   const dark: Tr[] = [], yel: Tr[] = []; const padsD: [number, number, number][] = [], padsY: [number, number, number][] = [];
   const mir = (d: string) => mapPath(d, (x) => W - x, (y) => y);
   // 1 · side traces along the text (laptop: M36 78 V112 L22 126 V560 L36 574)
   const y0 = T0 - 40 * K, y1 = TE - 40 * K;
   const side = `M${r(a)} ${r(y0)} V${r(y0 + 34 * K)} L${r(b)} ${r(y0 + 48 * K)} V${r(y1)} L${r(a)} ${r(y1 + 14 * K)}`;
-  dark.push({ d: side, w: 2 }, { d: mir(side), w: 2 }); padsD.push([b, y0 + 48 * K, 5], [a, y1 + 14 * K, 5], [W - b, y0 + 48 * K, 5], [W - a, y1 + 14 * K, 5]);
+  dark.push({ d: side, w: 2 }); padsD.push([b, y0 + 48 * K, 5], [a, y1 + 14 * K, 5]);
+  if (!col) { dark.push({ d: mir(side), w: 2 }); padsD.push([W - b, y0 + 48 * K, 5], [W - a, y1 + 14 * K, 5]); }
   // laptop M0 250 H18 L30 262 V440 (left) and M0 470 H12 V690 L30 708 V740 (right, mirrored)
   const ya = T0 + 0.22 * (TE - T0), yb = T0 + 0.5 * (TE - T0);
   dark.push({ d: `M0 ${r(ya)} H${r(0.22 * M)} L${r(0.37 * M)} ${r(ya + 12 * K)} V${r(ya + 178 * K)}`, w: 1.5 });
   padsD.push([0.37 * M, ya + 12 * K, 3.5], [0.37 * M, ya + 178 * K, 4]);
-  dark.push({ d: mir(`M0 ${r(yb)} H${r(0.15 * M)} V${r(yb + 220 * K)} L${r(0.37 * M)} ${r(yb + 238 * K)} V${r(yb + 270 * K)}`), w: 1 });
-  padsD.push([W - 0.37 * M, yb + 270 * K, 3.5]);
+  if (!col) { dark.push({ d: mir(`M0 ${r(yb)} H${r(0.15 * M)} V${r(yb + 220 * K)} L${r(0.37 * M)} ${r(yb + 238 * K)} V${r(yb + 270 * K)}`), w: 1 });
+    padsD.push([W - 0.37 * M, yb + 270 * K, 3.5]); }
+  // the laptop's cluster right of the text (x 760-850, 40px past the text's 720), each trace anchored at its laptop height
+  // along the text and drawn at x S
+  if (col) {
+    const cl: [string, number, [number, number, number][]][] = [
+      ['M760 104 V150 L790 180 H820 L850 210 V260', 2, [[760, 104, 4], [790, 180, 3.5], [850, 260, 4]]],
+      ['M790 300 H810 L830 280 V200', 1.5, [[830, 200, 4]]],
+      ['M760 420 H780 L800 400 H820', 1, [[760, 420, 3.5]]],
+      ['M760 600 H790 L810 580 H850', 2, [[760, 600, 5], [810, 580, 4]]],
+      ['M760 640 V660 L780 680 H800', 2, [[800, 680, 4]]],
+    ];
+    const fxC = (x: number) => TR + (x - 720) * K;
+    for (const [d, w, pads] of cl) {
+      const y0l = +(d.match(/^M\d+ (\d+)/) || [0, 118])[1], Y0 = T0 + ((y0l - 118) * (TE - T0)) / 625, fyC = (y: number) => Y0 + (y - y0l) * K;
+      dark.push({ d: mapPath(d, fxC, fyC), w }); pads.forEach(([x, y, rr]) => padsD.push([fxC(x), fyC(y), rr]));
+    }
+  }
   // 2 · the bus: on the laptop it runs along the bottom of the hero, just above the brand strip (y 810 of 860, jogs 30px).
   //     Upright, the bottom of the hero is the yellow side, so it is the graphite bus there, both halves, as on the laptop.
   const B = H - 50 * K, half = W / 2 - 30 * K;
