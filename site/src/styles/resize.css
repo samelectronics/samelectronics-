@@ -88,3 +88,8 @@ html body #top[data-tabp] [data-hero-text] form.se-search-glow input { font-size
   html body .sn2:not(#r0) .sn2-p { font-size: 14px !important; }
 }
 @media (max-width: 1239px) and (orientation: portrait) { html body .sn2 .sn2-x { position: absolute; } html body .sn2 .sn2-x::after { content: ''; position: absolute; inset: -10px; } } /* rule 3a: the drawn × shrinks, its tap area stays 40px+ */
+/* upright tablet: the search and the button rows run the full text width too (no laptop max-width beside the wide column) */
+html body #top[data-tabp] [data-hero-text] > :is(form, div) { width: 100% !important; max-width: none !important; }
+/* rule 3a in the hero search: the button is at least 40px on screen (tablet: the block is drawn at S, so 40 / .8 there) */
+@media (max-width: 720px) and (orientation: portrait) { html body #top [data-hero-text] form.se-search-glow button { min-height: 40px !important; } }
+html body #top[data-tabp] [data-hero-text] form.se-search-glow button { min-height: calc(40px / .8) !important; }
