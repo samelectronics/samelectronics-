@@ -7,6 +7,14 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '@/dc/runtime';
 
 type L = { label: string; href: string };
+// R32: each shortcut carries its small line icon (the laptop's icon style: 1.8 stroke, round caps), in brand yellow
+const ICO: Record<string, string> = {
+  shop: 'M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0',
+  repair: 'M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z',
+  wholesale: 'M3 9l9-5 9 5-9 5zM3 9v7l9 5 9-5V9M12 14v7',
+  contact: 'M4 5h16v11H9l-5 4z',
+};
+const ico = (href: string) => ICO[(href.split('/')[1] || '').split(/[?#]/)[0]];
 export default function NavR2({ links }: { links: L[] }) {
   const [off, setOff] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -54,7 +62,10 @@ export default function NavR2({ links }: { links: L[] }) {
       <div ref={wrap} className="se-r2-wrap">
       <nav ref={ref} className="se-r2" aria-label="Shortcuts">
         {links.map((l) => (
-          <a key={l.href} href={l.href} aria-current={path && path.startsWith(l.href) ? 'true' : undefined}>{t(l.label)}</a>
+          <a key={l.href} href={l.href} aria-current={path && path.startsWith(l.href) ? 'true' : undefined}>
+            {ico(l.href) ? <svg className="se-r2-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ico(l.href)} /></svg> : null}
+            <span>{t(l.label)}</span>
+          </a>
         ))}
       </nav>
       </div>

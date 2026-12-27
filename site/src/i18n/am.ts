@@ -4465,5 +4465,8 @@ const DICT: Record<string, string> = {
   "TIP": "ጠቃሚ ምክር",
   "Turn your device sideways": "መሣሪያዎን በአግድም ያዙሩት",
   "See the full layout, just like on a computer.": "ሙሉውን አቀማመጥ እንደ ኮምፒውተር ይመልከቱ።",
+  "Samsoom’s tip": "የSamsoom ምክር",
+  "For the full layout, try your tablet sideways. Upright works fine too.": "ሙሉውን አቀማመጥ ለማየት ታብሌትዎን በአግድም ይሞክሩ። በቁመትም በደንብ ይሰራል።",
+  "For the full layout, try your phone sideways. Upright works fine too.": "ሙሉውን አቀማመጥ ለማየት ስልክዎን በአግድም ይሞክሩ። በቁመትም በደንብ ይሰራል።",
 };
 export default DICT;

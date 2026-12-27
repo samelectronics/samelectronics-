@@ -54,27 +54,37 @@ html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; r
   html[dir='rtl'] body #top [data-hero-text] { left: auto !important; right: 5.5vw !important; }
 }
 
-/* ---- the links row (upright): the links are the laptop's own links (white 500, 15px x S, 23px x S apart; hover / press /
-   current page turn yellow with the laptop's text glow), set into one recessed glass track: the bar's glass pressed in
-   (darker fill, inner shadow at the top, a light hairline at the foot), 10px x S corners. No boxes, no underlines. */
+/* ---- the links row (upright): part of the bar itself (same graphite, no box, no track). Four equal cells across the
+   full width, split by the bar's own hairline; in each a small yellow line icon and the laptop's link text (white 500,
+   15px x S). Press / current page = the laptop's hover: yellow text with its glow, the icon lit. No underlines. */
 @media (max-width: 1239px) and (orientation: portrait) {
-  html body header .se-r2 { align-items: center !important; height: calc(var(--rs-tap) + 8px) !important; border-top: 1px solid rgba(255, 255, 255, .06) !important; }
-  html body header .se-r2 a { position: relative; height: var(--rs-tap) !important; color: rgba(255, 255, 255, .92) !important; font-weight: 500 !important;
-    border-inline: 0 !important; margin: 0 !important; box-shadow: none !important; text-decoration: none !important;
-    padding: 0 calc(23px * var(--rs) / 2) !important; transition: color .2s ease, text-shadow .2s ease; }
-  html body header .se-r2 a:is(:hover, :active, :focus-visible, [aria-current="page"], .on, .active) { color: #F8C541 !important; text-shadow: 0 0 10px rgba(247, 192, 50, .65), 0 0 22px rgba(247, 192, 50, .35) !important; }
-  html body header .se-r2 a::after, html body header .se-r2 a::before { display: none !important; }
-  html body header .se-r2 > :is(nav, div:not(.se-r2-tab)), html body header .se-r2 .se-r2-wrap { display: flex !important; align-items: center !important; }
-  /* the track: the four links sit edge to edge and together draw it (darker glass, top inner shadow, light foot hairline);
-     it is 34px x S + 4 tall inside the 40px tap height (clear borders above and below), rounded at the two ends */
-  html body header .se-r2 a { background: rgba(0, 0, 0, .22) !important; background-clip: padding-box !important;
-    border-block: calc((var(--rs-tap) - 34px * var(--rs) - 4px) / 2) solid transparent !important;
-    box-shadow: inset 0 2px 3px -1px rgba(0, 0, 0, .45), inset 0 -1px 0 rgba(255, 255, 255, .07) !important; padding: 0 calc(23px * var(--rs) / 2 + 4px) !important; }
-  html body header .se-r2 a:first-of-type { border-start-start-radius: calc(10px * var(--rs)) !important; border-end-start-radius: calc(10px * var(--rs)) !important; padding-inline-start: calc(23px * var(--rs)) !important; }
-  html body header .se-r2 a:last-of-type { border-start-end-radius: calc(10px * var(--rs)) !important; border-end-end-radius: calc(10px * var(--rs)) !important; padding-inline-end: calc(23px * var(--rs)) !important; }
-  html body header .se-r2 a:not(:first-of-type):not(:last-of-type) { border-radius: 0 !important; }
+  html body header .se-r2 { display: flex !important; justify-content: stretch !important; align-items: stretch !important; gap: 0 !important; padding: 0 !important;
+    height: calc(var(--rs-tap) + 4px) !important; background: transparent !important; border-top: 1px solid rgba(255, 255, 255, .08) !important; }
+  html body header .se-r2-wrap { height: auto !important; }
+  html body header .se-r2 a { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; height: auto !important; display: flex !important; align-items: center !important; justify-content: center !important;
+    gap: calc(8px * var(--rs)) !important; padding: 0 calc(8px * var(--rs)) !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    color: #fff !important; font-weight: 500 !important; font-size: calc(15px * var(--rs)) !important; text-decoration: none !important; white-space: nowrap; transition: color .2s ease, text-shadow .2s ease, background .2s ease; }
+  html body header .se-r2 a + a { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .08) !important; }
+  html[dir='rtl'] body header .se-r2 a + a { box-shadow: inset -1px 0 0 rgba(255, 255, 255, .08) !important; }
+  html body header .se-r2 a > span { width: auto !important; overflow: hidden; text-overflow: ellipsis; }
+  html body header .se-r2 .se-r2-i { flex: none; width: calc(18px * var(--rs)) !important; height: calc(18px * var(--rs)) !important; color: #F7C032; opacity: .85; transition: opacity .2s ease, filter .2s ease; }
+  html body header .se-r2 a:is(:hover, :active, :focus-visible, [aria-current="true"]) { color: #F8C541 !important; text-shadow: 0 0 10px rgba(247, 192, 50, .65), 0 0 22px rgba(247, 192, 50, .35) !important; background: rgba(255, 255, 255, .03) !important; }
+  html body header .se-r2 a:is(:hover, :active, :focus-visible, [aria-current="true"]) .se-r2-i { opacity: 1; filter: drop-shadow(0 0 6px rgba(247, 192, 50, .6)); }
+  html body header .se-r2 a::after, html body header .se-r2 a::before, html body header .se-r2-wrap::after { display: none !important; }
+  html body header .se-r2:is(.t1, .t2, .t3) a { font-size: calc(13px * var(--rs)) !important; gap: calc(5px * var(--rs)) !important; }
 }
+@media (max-width: 420px) and (orientation: portrait) { html body header .se-r2:is(.t2, .t3) .se-r2-i { display: none !important; } }
 /* ---- the hero text starts 43px x S under the bar, as on the laptop (Hero.tsx measures the bar and sets --hd-tt) */
 html body #top[data-up] [data-hero-text] { top: var(--hd-tt, 128px) !important; }
 /* rule 3b on the upright tablet: the typed text is 16px on screen (the block is drawn at S, so 16 / .8 in its own px) */
 html body #top[data-tabp] [data-hero-text] form.se-search-glow input { font-size: calc(16px / .8) !important; }
+
+/* ---- system notices (Wi-Fi, turn sideways, VPN, screenshot, currency, battery): upright = the laptop card x S. The card
+   keeps its laptop box and type (the phone's own trims are undone) and is drawn whole at zoom S, Samsoom and badge too. */
+@media (max-width: 1239px) and (orientation: portrait) {
+  html body .sn2:not(#r0) { zoom: var(--rs); width: min(420px, calc((100vw - 28px) / var(--rs))) !important; }
+  html body .sn2:not(.lp3):not(.cur-pop):not(#r0) { padding: 70px 26px 24px !important; }
+  html body .sn2:not(#r0) .sn2-h { font-size: 19px !important; }
+  html body .sn2:not(#r0) .sn2-p { font-size: 14px !important; }
+}
+@media (max-width: 1239px) and (orientation: portrait) { html body .sn2 .sn2-x { position: absolute; } html body .sn2 .sn2-x::after { content: ''; position: absolute; inset: -10px; } } /* rule 3a: the drawn × shrinks, its tap area stays 40px+ */

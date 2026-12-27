@@ -58,6 +58,7 @@ import '@/styles/popups-r19.css'; // owner R19 pop-ups, last so it wins
 import '@/styles/popups-r20.css'; // owner R20, last so it wins
 import '@/styles/compact-r32.css'; // R32 F1: compact phone + tablet
 import '@/styles/resize.css'; // R32: the resize rules (laptop size x S), last so it wins
+import '@/styles/resize-gen.css'; // R32: generated per text style by the resize audit (laptop x S)
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),
@@ -85,6 +86,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        {/* R32 rule 1 (owner): a phone or tablet held sideways shows the laptop layout itself, shrunk to fit: the page is laid
+            out 1280 wide (the laptop layout's narrowest width) and the browser scales it to the screen. Upright = device
+            width and the upright rules (styles/resize.css). Re-checked on every turn. */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var W=1280,L='width='+W+', viewport-fit=cover',P='width=device-width, initial-scale=1, viewport-fit=cover';function fit(){var ms=document.querySelectorAll('meta[name=viewport]');if(!ms.length)return;var big=Math.max(screen.width,screen.height),touch=matchMedia('(pointer: coarse)').matches,land=matchMedia('(orientation: landscape)').matches;var want=touch&&land&&big<W?L:P;ms.forEach(function(m){if(m.getAttribute('content')!==want)m.setAttribute('content',want);});document.documentElement.toggleAttribute('data-side',want===L);}fit();document.addEventListener('DOMContentLoaded',fit);addEventListener('orientationchange',function(){setTimeout(fit,60)});matchMedia('(orientation: landscape)').addEventListener('change',fit);new MutationObserver(fit).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['content']});})();" }} />
         {/* R11b: e-mail links (password reset, sign-up confirm) that land on any page are forwarded to My Bench with their sign-in code */}
         <script dangerouslySetInnerHTML={{ __html: "(function(){try{var h=location.hash||'',q=location.search||'';if(location.pathname!=='/account'&&/type=(recovery|signup|email|invite|magiclink)|access_token=|error_code=/.test(h+q)){var r=/type=recovery/.test(h+q)?'?reset=1':'?verified=1';location.replace('/account'+r+h);}}catch(e){}})();" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

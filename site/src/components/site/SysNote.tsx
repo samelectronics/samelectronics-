@@ -20,11 +20,11 @@ const WIFI = (k: 'wifi' | 'wifi-off' | 'wifi-slow') => (
   </svg>
 );
 
-// R32: the turn-sideways badge: a phone that turns from upright to sideways and back, in a loop (CSS .sn2-rot)
+// R32: the turn-sideways badge: the standard screen-rotation sign (a tilted phone between two curved arrows, Material
+// Icons 'screen_rotation', Apache 2.0); it rocks a quarter turn and back (CSS .sn2-rot)
 const ROTATE = (
-  <svg className="sn2-rot" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <g className="sn2-rot-ph"><rect x="8" y="3.5" width="8" height="17" rx="2" /><path d="M11 17.5h2" /></g>
-    <path className="sn2-rot-ar" d="M3.5 9.5A9 9 0 0 1 9 3.6M20.5 14.5A9 9 0 0 1 15 20.4" /><path className="sn2-rot-ar" d="M9 3.6 6.6 3M9 3.6 8.6 6M15 20.4l2.4.6M15 20.4l.4-2.4" />
+  <svg className="sn2-rot" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81 1.33-1.32zm-6.25-.77c-.59-.59-1.54-.59-2.12 0L1.75 8.11c-.59.59-.59 1.54 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12L10.23 1.75zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02-6.36 6.36zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81-1.33 1.32z" />
   </svg>
 );
 const ICO = (k: NonNullable<SysNoteProps['icon']>) => (k === 'rotate' ? ROTATE : WIFI(k));

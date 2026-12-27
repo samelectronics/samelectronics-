@@ -65,7 +65,10 @@ function usePhoneHeroLayout() {
       // (zoom zz), so it is drawn at zoom S / zz and its own px are screen px / S.
       const hb = document.querySelector('header')?.getBoundingClientRect().bottom || 100;
       if (tabP) { const z0 = top.getBoundingClientRect().width / 1440 || 0.57;
-        top.style.setProperty('--hd-tz', String(S_TAB / z0)); top.style.setProperty('--hd-tl', (80 * z0) / S_TAB + 'px'); top.style.setProperty('--hd-tt', (hb + 43 * S_TAB) / S_TAB + 'px'); }
+        top.style.setProperty('--hd-tz', String(S_TAB / z0)); top.style.setProperty('--hd-tl', (80 * z0) / S_TAB + 'px'); top.style.setProperty('--hd-tt', (hb + 43 * S_TAB) / S_TAB + 'px');
+        // the text column is the full width between the two side margins (5.5% each, the laptop's 80 of 1440); the headline keeps
+        // the laptop's proportion to its column (86px in 640) so it fills the same share of the line
+        const tw = (window.innerWidth * 0.89) / S_TAB; top.style.setProperty('--hd-tw', tw + 'px'); top.style.setProperty('--hd-h1', (86 * tw) / 640 + 'px'); }
       else if (window.innerWidth <= 720) top.style.setProperty('--hd-tt', hb + 43 * S_PH + 'px');
       else top.style.removeProperty('--hd-tt');
       if (tabP) {

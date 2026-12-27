@@ -4781,5 +4781,8 @@ const DICT: Record<string, string> = {
   "TIP": "نکته",
   "Turn your device sideways": "دستگاه خود را افقی بچرخانید",
   "See the full layout, just like on a computer.": "طرح کامل را ببینید، درست مثل رایانه.",
+  "Samsoom’s tip": "نکتهٔ سمسوم",
+  "For the full layout, try your tablet sideways. Upright works fine too.": "برای دیدن طرح کامل، تبلت را افقی امتحان کنید. حالت عمودی هم خوب کار می‌کند.",
+  "For the full layout, try your phone sideways. Upright works fine too.": "برای دیدن طرح کامل، گوشی را افقی امتحان کنید. حالت عمودی هم خوب کار می‌کند.",
 };
 export default DICT;

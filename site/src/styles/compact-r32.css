@@ -238,8 +238,9 @@ html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *)
    the same number, no random sizes"). Sideways tablets and phones run the laptop scene as one piece (no rules needed).
    Upright tablet: the laptop text block, every element 0.9x (the stage runs at 0.5625, the block at zoom 1.6), centred
    as a block; the headline is no longer held at its own size. */
-html body #top[data-tabp] [data-hero-text] h1 { font-size: 86px !important; line-height: 1.02 !important; }
-html body #top[data-tabp] [data-hero-text] { width: 640px !important; }
+html body #top[data-tabp] [data-hero-text] h1 { font-size: var(--hd-h1, 86px) !important; line-height: 1.02 !important; }
+html body #top[data-tabp] [data-hero-text] { width: var(--hd-tw, 640px) !important; max-width: none !important; }
+html body #top[data-tabp] [data-hero-text] > * { max-width: 100% !important; }
 /* Upright phone: every element is the laptop size x 0.8 (--k). Two measured exceptions: the headline fills the text width
    as on the laptop (86px over 640 -> 46px over 342), and the typed text stays 16px (iPhone zooms into smaller inputs). */
 @media (max-width: 720px) {

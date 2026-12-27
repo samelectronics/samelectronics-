@@ -28,5 +28,7 @@ export default function RotateNotice() {
     return () => { window.clearInterval(iv); window.removeEventListener('resize', turn); window.removeEventListener('orientationchange', turn); };
   }, []);
   if (!on) return null;
-  return <SysNote tone="info" icon="rotate" sam={{ mood: 'happy' }} kicker={T('TIP')} title={T('Turn your device sideways')} text={T('See the full layout, just like on a computer.')} onClose={() => setOn(false)} ms={10000} snd="none" />;
+  // Samsoom suggests, he does not order: a tip, and upright stays fine
+  const tab = Math.min(window.innerWidth, window.innerHeight) > 720;
+  return <SysNote tone="info" icon="rotate" sam={{ mood: 'idle' }} kicker={T('TIP')} title={T('Samsoom’s tip')} text={T(tab ? 'For the full layout, try your tablet sideways. Upright works fine too.' : 'For the full layout, try your phone sideways. Upright works fine too.')} onClose={() => setOn(false)} ms={10000} snd="none" />;
 }

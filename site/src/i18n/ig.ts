@@ -4462,5 +4462,8 @@ const DICT: Record<string, string> = {
   "TIP": "NDỤMỌDỤ",
   "Turn your device sideways": "Tụgharịa ngwaọrụ gị n'akụkụ",
   "See the full layout, just like on a computer.": "Hụ nhazi zuru ezu, dịka na kọmputa.",
+  "Samsoom’s tip": "Ndụmọdụ Samsoom",
+  "For the full layout, try your tablet sideways. Upright works fine too.": "Maka nhazi zuru ezu, nwalee tablet gị n'akụkụ. Ọ na-arụkwa ọrụ nke ọma ka o guzoro.",
+  "For the full layout, try your phone sideways. Upright works fine too.": "Maka nhazi zuru ezu, nwalee ekwentị gị n'akụkụ. Ọ na-arụkwa ọrụ nke ọma ka o guzoro.",
 };
 export default DICT;

@@ -4463,5 +4463,8 @@ const DICT: Record<string, string> = {
   "TIP": "DOKEZO",
   "Turn your device sideways": "Geuza kifaa chako kwa mlalo",
   "See the full layout, just like on a computer.": "Ona mpangilio kamili, kama kwenye kompyuta.",
+  "Samsoom’s tip": "Dokezo la Samsoom",
+  "For the full layout, try your tablet sideways. Upright works fine too.": "Kwa mpangilio kamili, jaribu tablet yako kwa mlalo. Wima pia inafanya kazi vizuri.",
+  "For the full layout, try your phone sideways. Upright works fine too.": "Kwa mpangilio kamili, jaribu simu yako kwa mlalo. Wima pia inafanya kazi vizuri.",
 };
 export default DICT;

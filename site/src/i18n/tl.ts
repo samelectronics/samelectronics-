@@ -4441,5 +4441,8 @@ const DICT: Record<string, string> = {
   "TIP": "TIP",
   "Turn your device sideways": "Ipihit nang pahiga ang iyong device",
   "See the full layout, just like on a computer.": "Makikita ang buong layout, gaya sa computer.",
+  "Samsoom’s tip": "Payo ni Samsoom",
+  "For the full layout, try your tablet sideways. Upright works fine too.": "Para sa buong layout, subukang ipahiga ang tablet. Maayos din kapag nakatayo.",
+  "For the full layout, try your phone sideways. Upright works fine too.": "Para sa buong layout, subukang ipahiga ang phone. Maayos din kapag nakatayo.",
 };
 export default DICT;

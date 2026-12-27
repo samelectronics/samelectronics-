@@ -4463,5 +4463,8 @@ const DICT: Record<string, string> = {
   "TIP": "GORSA",
   "Turn your device sideways": "Meeshaa kee gara cinaachaatti garagalchi",
   "See the full layout, just like on a computer.": "Qindaa'ina guutuu akkuma kompiitara irratti ilaali.",
+  "Samsoom’s tip": "Gorsa Samsoom",
+  "For the full layout, try your tablet sideways. Upright works fine too.": "Qindaa'ina guutuuf, taabileetii kee cinaachaan yaali. Dhaabbiinis gaarii hojjeta.",
+  "For the full layout, try your phone sideways. Upright works fine too.": "Qindaa'ina guutuuf, bilbila kee cinaachaan yaali. Dhaabbiinis gaarii hojjeta.",
 };
 export default DICT;

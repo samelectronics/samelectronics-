@@ -4463,5 +4463,8 @@ const DICT: Record<string, string> = {
   "TIP": "AHOLKUA",
   "Turn your device sideways": "Biratu gailua horizontalean",
   "See the full layout, just like on a computer.": "Ikusi diseinu osoa, ordenagailuan bezala.",
+  "Samsoom’s tip": "Samsoomen aholkua",
+  "For the full layout, try your tablet sideways. Upright works fine too.": "Diseinu osoa ikusteko, probatu tableta horizontalean. Bertikalean ere ondo dabil.",
+  "For the full layout, try your phone sideways. Upright works fine too.": "Diseinu osoa ikusteko, probatu mugikorra horizontalean. Bertikalean ere ondo dabil.",
 };
 export default DICT;
