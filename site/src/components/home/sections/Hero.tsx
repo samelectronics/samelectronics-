@@ -2,6 +2,7 @@
 // Home v3 section "Hero". Renders against the home page's values (`v`, from HomeV3's logic class).
 'use client';
 import HeroEnergy from '../HeroEnergy';
+import HeroUpCirc, { type UpGeo } from '../HeroUpCirc';
 import HeroKinetic from '../HeroKinetic';
 import PalletDrop from '../PalletDrop';
 import React from 'react';
@@ -39,9 +40,19 @@ function usePhoneHeroLayout() {
     const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
     const t = window.setTimeout(() => (w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 2500 }) : go()), 2200);
     return () => { dead = true; clearTimeout(t); stops.forEach((f) => f()); }; }, []);
+  const [up, setUp] = React.useState<UpGeo | null>(null);
   React.useEffect(() => {
     const top = document.getElementById('top'), txt = top?.querySelector<HTMLElement>('[data-hero-text]');
     if (!top || !txt) return;
+    // R32: the upright board's live geometry in screen px (HeroUpCirc); devY in scene units, z = the scene's zoom
+    const geo = (devY: number, z: number, Kd: number, S: number) => {
+      const sc = top.querySelector<HTMLElement>('[data-hero-scene]'); if (!sc) return;
+      const sr = sc.getBoundingClientRect(), tr = txt.getBoundingClientRect(), ip = top.querySelector('[data-ipad]')?.getBoundingClientRect();
+      const g: UpGeo = { W: Math.round(top.getBoundingClientRect().width), H: Math.round(parseFloat(top.style.getPropertyValue('--hd-scene')) * z), S, z,
+        M: Math.round(tr.left - sr.left), T0: Math.round(tr.top - sr.top), TE: Math.round(tr.bottom - sr.top),
+        d1: Math.round((devY + 60 * Kd) * z), d2: Math.round((devY + 380 * Kd) * z), devL: Math.round((ip?.left ?? 0) - sr.left) };
+      setUp((o) => (o && JSON.stringify(o) === JSON.stringify(g) ? o : g));
+    };
     const set = () => {
       // R24 #23 (owner: tablet must read like the laptop, nothing tiny): an upright tablet stacks like the phone, text on top at
       // a readable size and the iPad + phone centred under it; a sideways tablet keeps the laptop composition (it fits there)
@@ -54,9 +65,11 @@ function usePhoneHeroLayout() {
         const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / zz;
         // R27e (owner: "iPad and phone devices: proper sizes"): on a tablet the pair is drawn 1.4x (CSS, grown from its top
         // centre), so the scene, the yellow band and the brand rail make room for the taller pair
-        const K = 1.4, devY = end + 96, scene = devY + 571 * K + 70;
+        // R32: the devices start under the bus line (laptop: 79px under the text, x S) plus 20px
+        const K = 1.4, devY = end + Math.ceil((79 * 1.6 * zz + 20) / zz), scene = devY + 571 * K + 70;
         top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
         top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 * K + 'px'); top.style.setProperty('--hd-d2', devY + 380 * K + 'px');
+        top.setAttribute('data-up', ''); geo(devY, zz, K, 1.6 * zz);
         return;
       }
       if (window.innerWidth > 720 && window.innerWidth < 1240) { // iPad (and a sideways phone, R32): the 1440px stage is scaled down, so the text would start under the taller header; the stage moves down just enough
@@ -66,19 +79,22 @@ function usePhoneHeroLayout() {
         const need = Math.max(0, Math.round(hb + 16 - txt.offsetTop * z));
         if (need !== cur) { top.style.setProperty('--hd-shift', need + 'px'); top.style.setProperty('--hd-shift-s', need / (z || 1) + 'px'); } // R32: the stage's own top is drawn at the stage scale
       } else { top.style.removeProperty('--hd-shift'); top.style.removeProperty('--hd-shift-s'); }
-      if (window.innerWidth > 720) { ['--hd-y', '--hd-h', '--hd-scene', '--hd-rail', '--hd-d1', '--hd-d2'].forEach((k) => top.style.removeProperty(k)); return; }
+      if (window.innerWidth > 720) { top.removeAttribute('data-up'); setUp(null); ['--hd-y', '--hd-h', '--hd-scene', '--hd-rail', '--hd-d1', '--hd-d2'].forEach((k) => top.style.removeProperty(k)); return; }
       const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / 0.5; // in scene px
-      const devY = end + 84, scene = devY + 540 + 80; // 42px safe gap above the devices, 40px under them
+      const devY = end + Math.ceil((79 * 0.8 + 20) / 0.5), scene = devY + 540 + 80; // R32: under the bus line (see the tablet) // 42px safe gap above the devices, 40px under them
       top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
       top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * 0.5) + 'px'); top.style.setProperty('--hd-d1', devY + 60 + 'px'); top.style.setProperty('--hd-d2', devY + 380 + 'px');
+      top.setAttribute('data-up', ''); geo(devY, 0.5, 1, 0.8);
     };
     set(); const ro = new ResizeObserver(set); ro.observe(txt); window.addEventListener('resize', set);
-    return () => { ro.disconnect(); window.removeEventListener('resize', set); };
+    const late = window.setTimeout(set, 1800); // after the entrance animation, so the measured text box is the final one
+    return () => { ro.disconnect(); window.removeEventListener('resize', set); clearTimeout(late); };
   }, []);
+  return up;
 }
 
 export default function Hero({ v }: { v: Vals }) {
-  usePhoneHeroLayout();
+  const up = usePhoneHeroLayout();
   return (
     <section
       id="top"
@@ -312,6 +328,7 @@ export default function Hero({ v }: { v: Vals }) {
             <circle cx="20" cy="1198" r="5" fill="#26282B" stroke="rgba(247,192,50,.8)" strokeWidth="3" />
           </svg>
             <HeroEnergy />
+            {up ? <HeroUpCirc g={up} /> : null}
           {'\n\n      '}
           {/* R6 Part D: the device group (shadows, light, iPad, phone). In Arabic it changes side as one block and keeps its composition */}
           <div data-hero-group="" style={{ position: 'absolute', inset: '0' }}>

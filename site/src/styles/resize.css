@@ -1,0 +1,46 @@
+/* ============================================================================================================
+   R32 · THE RESIZE RULES (owner: "build the rules right from the beginning; later the whole website uses them").
+   Loaded last. Every phone / tablet size is derived from the laptop value, never picked by eye.
+
+   1. Orientation decides the layout.
+      Sideways (tablet or phone): the laptop layout itself, the whole thing shrunk by vw / 1440.
+      Upright: its own stacked layout, built from the laptop's elements.
+   2. One number per upright device: S (the CSS variable --rs).   tablet S = .9   phone S = .8
+      size on the device = laptop size x S, for every element: type, boxes, radii, gaps, strokes, pads, icons.
+   3. Exceptions, and only these:
+      a. tap targets: a control the finger presses is never under 40px tall (Apple asks for 44), its text still x S;
+      b. typed text in an input stays 16px (an iPhone zooms the page into anything smaller);
+      c. display headlines fill the text width the way they do on the laptop (86px over 640px).
+   4. Side margins = the laptop's share of the width: the bar 48 / 1440 = 3.3vw, section content 80 / 1440 = 5.5vw (--rs-edge).
+   5. Colours, glows, circuits, lights: identical to the laptop; only their size follows S.
+   Use: calc(<laptop px> * var(--rs)); tap height var(--rs-tap); side margin var(--rs-edge). --rs is 1 on laptop, so a rule written this way is safe everywhere.
+   ============================================================================================================ */
+:root { --rs: 1; --rs-tap: 34px; --rs-edge: 48px; }
+@media (min-width: 721px) and (max-width: 1239px) and (orientation: portrait) { :root { --rs: .9; --rs-tap: 40px; --rs-edge: 5.5vw; } }
+@media (max-width: 720px) and (orientation: portrait) { :root { --rs: .8; --rs-tap: 40px; --rs-edge: 5.5vw; } }
+
+/* ---- the bar, upright tablet and phone (laptop: one 72px row; logo 46px mark + 17px name + 9.5px tagline; Find My Part
+   15px; status 13px; icons 34px, 14px apart; links 15px, 23px apart). Upright, the links take a second row, grouped
+   and centred like the laptop's, never stretched across the width. */
+@media (max-width: 1239px) and (orientation: portrait) {
+  /* the bar edge is the laptop's own formula (3.3vw = 48 of 1440); Find My Part follows the logo 43px x S apart, as on the laptop */
+  html body header > div.se-nav-row.se-nav-row { height: calc(72px * var(--rs)) !important; padding: 0 3.3vw !important; gap: calc(20px * var(--rs)) !important; }
+  html body header .se-nav-row > nav[data-tour="nav"] { margin-inline: calc(23px * var(--rs)) auto !important; }
+  html body header .se-nav-row > a:first-child { gap: calc(13px * var(--rs)) !important; }
+  html body header .se-nav-row > a:first-child > :first-child { width: calc(46px * var(--rs)) !important; height: calc(46px * var(--rs)) !important; min-width: 0 !important; flex: none !important; }
+  html body header .se-nav-name > span:first-child { font-size: calc(17px * var(--rs)) !important; letter-spacing: calc(1.02px * var(--rs)) !important; }
+  html body header .se-nav-name > span:last-child { font-size: calc(9.5px * var(--rs)) !important; letter-spacing: calc(1.9px * var(--rs)) !important; }
+  html body header [data-tour="fmp"] > button { height: var(--rs-tap) !important; font-size: calc(15px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; }
+  html body header .se-nav-right { gap: calc(14px * var(--rs)) !important; }
+  html body header .se-status > button { height: var(--rs-tap) !important; font-size: calc(13px * var(--rs)) !important; padding: 0 calc(12px * var(--rs)) !important; border-radius: calc(10px * var(--rs)) !important; }
+  html body header .se-nav-right button:not([aria-describedby="se-status-pop"]), html body header .se-nav-right .se-ico, html body header .scp-90837cfd, html body header .se-lm-btn {
+    width: var(--rs-tap) !important; height: var(--rs-tap) !important; min-width: var(--rs-tap) !important; border-radius: calc(10px * var(--rs)) !important; }
+  html body header .se-nav-right > button > svg, html body header .se-nav-right > * > button:not([aria-describedby="se-status-pop"]) > svg { width: calc(20px * var(--rs)) !important; height: calc(20px * var(--rs)) !important; }
+  html body header .se-r2 { justify-content: center !important; gap: 0 !important; padding: 0 3.3vw !important; height: var(--rs-tap) !important; }
+  html body header .se-r2 a { flex: 0 0 auto !important; width: auto !important; height: var(--rs-tap) !important; display: flex !important; align-items: center !important;
+    padding: 0 calc(23px * var(--rs) / 2) !important; font-size: calc(15px * var(--rs)) !important; border-radius: calc(10px * var(--rs)) !important; }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  /* phone: the bar has no room for the links, so Find My Part (its search icon) joins the buttons on the right, 14px x S apart */
+  html body header .se-nav-row > nav[data-tour="nav"] { margin-inline: auto 0 !important; }
+}

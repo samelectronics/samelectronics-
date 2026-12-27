@@ -291,3 +291,6 @@ html body #top[data-tabp] [data-hero-text] > p { margin-top: 20px !important; }
   html body header [data-tour="fmp"] > button > .se-fmp-t, html body header [data-tour="fmp"] > button > svg:last-child { display: none !important; }
   html body header [data-tour="fmp"] > button { width: 42px !important; padding: 0 !important; }
 }
+/* R32: upright layouts draw their own board (HeroUpCirc); the laptop board, its lights and the old phone strips step out */
+html body #top[data-up] [data-hero-scene] > svg:not(.hero-up-circ), html body #top[data-up] [data-hero-scene] svg.hero-ph-circ { display: none !important; }
+html body #top[data-up] [data-hero-scene] > span:has(> canvas) { display: none !important; }
