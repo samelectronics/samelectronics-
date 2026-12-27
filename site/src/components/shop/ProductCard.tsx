@@ -13,9 +13,27 @@ import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { GradeTag, MakerTag, DealTag, BestTag, NewTag } from './Tags';
 import { CompareIcon } from './Icons';
 import { reportThis } from './ShareSheets';
-import { hasModelPhoto, photoSize, photoSrc } from './ModelPhoto';
+import { photoId, photoSize, photoSrc } from './ModelPhoto';
+import cartonBox from '@/content/cartonBox.json';
+import modelBacks from '@/content/modelBacks.json';
 
 export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock · request it', 'out'] : q < 4 ? ['Only ' + q + ' left (estimate)', 'low'] : q < 15 ? ['In stock (estimate)', 'ok'] : ['Plenty in stock (estimate)', 'ok']);
+
+// R32 F2: carton box per render ([edge, top, floor] as fractions; edge = the side the phone peeks from) and the back-only
+// strip per model photo ([start as a fraction of the photo width, width in units of the photo height]), both measured offline
+const CARTON = cartonBox as unknown as Record<string, [number, number, number]>;
+const BACKS = modelBacks as unknown as Record<string, [number, number]>;
+const SHOW = 0.235, TALL = 1.1;
+function backHint(model: string | undefined, img: string) {
+  if (!model || !img) return null;
+  const k = photoId(model), sz = k ? photoSize(model) : null, b = k ? BACKS[k] : null;
+  const m = /\/pose\/(.+)-(?:240|480|960)\.webp/.exec(img), c = m ? CARTON[m[1]] : null;
+  if (!sz || !b || !c || b[1] < SHOW) return null;
+  const ar = m![1].endsWith('-ar'), H = (c[2] - c[1]) * TALL * 100, W = b[1] * H, V = SHOW * H;
+  const left = ar ? c[0] * 100 - (W - V) : c[0] * 100 - V;
+  const off = ((b[0] * sz[0]) / sz[1] / b[1]) * 100;
+  return { side: ar ? 'r' : 'l', src: photoSrc(model), box: { left: left + '%', bottom: (1 - c[2]) * 100 + '%', height: H + '%', width: W + '%' }, img: { left: -off + '%' } };
+}
 
 export default function ProductCard({ p, st, trade, open, list, fits, tour }: { p: Product; st: State; trade: boolean; open: (p: Product) => void; list?: boolean; fits?: string; tour?: boolean }) {
   const img = useRef<HTMLImageElement>(null), fav = st.favs.includes(p.id), cmp = st.compare.includes(p.id), inCart = st.cart.find((l) => l.id === p.id);
@@ -24,13 +42,14 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
     <article className={'pc' + (list ? ' list' : '')} data-out={p.stock_qty <= 0 || undefined}>
       <button type="button" className="pc-img" onClick={() => open(p)} aria-label={T('View') + ' ' + p.title}>
         <span className="pc-stage" />
-        {/* R31 E5 (owner: "the phone aligned with the carton and part, same angle; only its back, just a hint of the model"):
-            the model's back (left part of its photo) stands behind the carton on the same floor line, turned like the carton,
-            so the carton hides the rest of it. Broad parts (no model photo) show no phone. */}
-        {(() => { const sz = p.model_id && hasModelPhoto(p.model_id) ? photoSize(p.model_id) : null;
+        {/* R32 F2 (owner: "no rules, smaller than the carton, sometimes a bit of the front"): one fixed rule for every card.
+            The phone is 1.1x the carton's height and stands on the carton's floor line; exactly 0.235 of its height shows
+            beside the carton (about half its back), the rest is behind the carton. Only the measured back-only strip of the
+            photo is used, so the front can never show; a photo whose back could not be measured shows no phone. */}
+        {(() => { const hint = backHint(p.model_id, p.img);
           return (
             <span className="pc-shot">
-              {sz ? <span className="pc-mback" aria-hidden="true" style={{ aspectRatio: String((sz[0] * 0.44) / sz[1]) }}><img src={photoSrc(p.model_id)} alt="" loading="lazy" decoding="async" /></span> : null}
+              {hint ? <span className="pc-mback" data-side={hint.side} aria-hidden="true" style={hint.box}><img src={hint.src} alt="" loading="lazy" decoding="async" style={hint.img} /></span> : null}
               {p.img ? <img ref={img} src={p.img} alt="" loading="lazy" decoding="async" /> : null}
             </span>
           ); })()}
