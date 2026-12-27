@@ -234,3 +234,60 @@ html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *)
   html body #top[data-tabp] [data-hero-scene] svg.hero-ph-circ.l { left: -22px; }
   html body #top[data-tabp] [data-hero-scene] svg.hero-ph-circ.r { left: 1342px; }
 }
+/* ===== R32 hero resize (owner: "sideways = the laptop layout shrunk; upright = its own look; every element resized by
+   the same number, no random sizes"). Sideways tablets and phones run the laptop scene as one piece (no rules needed).
+   Upright tablet: the laptop text block, every element 0.9x (the stage runs at 0.5625, the block at zoom 1.6), centred
+   as a block; the headline is no longer held at its own size. */
+html body #top[data-tabp] [data-hero-text] h1 { font-size: 86px !important; line-height: 1.02 !important; }
+html body #top[data-tabp] [data-hero-text] { width: 640px !important; left: calc((1440px / 1.6 - 640px) / 2) !important; }
+html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; right: calc((1440px / 1.6 - 640px) / 2) !important; }
+/* Upright phone: every element is the laptop size x 0.8 (--k). Two measured exceptions: the headline fills the text width
+   as on the laptop (86px over 640 -> 46px over 342), and the typed text stays 16px (iPhone zooms into smaller inputs). */
+@media (max-width: 720px) {
+  html body #top [data-hero-text] { --k: .8; }
+  html body #top [data-hero-text] > span:first-child { font-size: calc(12px * var(--k)) !important; }
+  html body #top [data-hero-text] h1 { font-size: 46px !important; line-height: 1.02 !important; margin-top: calc(20px * var(--k)) !important; }
+  html body #top [data-hero-text] p { font-size: calc(18px * var(--k)) !important; line-height: 1.5 !important; margin-top: calc(24px * var(--k)) !important; }
+  html body #top [data-hero-text] form.se-search-glow { height: calc(64px * var(--k)) !important; min-height: 0 !important; margin-top: calc(20px * var(--k)) !important; }
+  html body #top [data-hero-text] form.se-search-glow input { font-size: 16px !important; }
+  html body #top [data-hero-text] form.se-search-glow button { height: calc(44px * var(--k)) !important; font-size: calc(15px * var(--k)) !important; }
+  html body #top [data-hero-text] form.se-search-glow + div { margin-top: calc(20px * var(--k)) !important; gap: calc(10px * var(--k)) !important; }
+  html body #top [data-hero-text] form.se-search-glow + div > * { gap: calc(10px * var(--k)) !important; }
+  html body #top [data-hero-text] a.scp-5861bbd1 { height: calc(52px * var(--k)) !important; min-height: 0 !important; font-size: calc(15px * var(--k)) !important; }
+  html body #top [data-hero-text] > div:last-child { margin-top: calc(20px * var(--k)) !important; }
+  html body #top [data-hero-text] > div:last-child span { font-size: calc(var(--ck, 14px) * var(--k)) !important; }
+}
+/* the bar's opening-hours pill: laptops say the full line, tablets only the live state ("Open now", "Closed now") */
+.se-st-short { display: none; }
+@media (min-width: 601px) and (max-width: 1239px) { html body header .se-st-full { display: none; } html body header .se-st-short { display: inline; } }
+/* the brand strip under the hero: inside the scaled scene its words were ~6px. On tablets and phones it is drawn 1.5x
+   (readable) and swipes sideways when it is wider than the screen, like the other phone rows */
+@media (max-width: 1239px) {
+  html body #top { --rz: 1.5; }
+  html body #top [data-hero-rail] { zoom: var(--rz); top: calc(860px / var(--rz)) !important; width: calc(1440px / var(--rz)) !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; }
+  html body #top [data-hero-rail]::-webkit-scrollbar { display: none; }
+  html body #top:is([data-tabp], [data-hd]) [data-hero-rail] { translate: 0 calc(var(--hd-rail, 840px) / var(--rz)) !important; }
+}
+/* tablets with the laptop composition: the hero grows by the strip's extra height (170 -> 255 scene px) */
+@media (min-width: 721px) and (max-width: 1239px) {
+  html body #top:not([data-tabp]) { background: #1E2022 !important; --rz: 1.25; padding-bottom: calc(100vw * 42.5 / 1440) !important; box-sizing: content-box !important; }
+}
+/* R32: the hero text rows keep the laptop rhythm (20px between rows, 24px above the intro line) times the same number */
+html body #top[data-tabp] [data-hero-text] { gap: 0 !important; row-gap: 0 !important; }
+html body #top[data-tabp] [data-hero-text] > * + * { margin-top: 20px !important; }
+html body #top[data-tabp] [data-hero-text] > p { margin-top: 20px !important; }
+@media (max-width: 720px) {
+  html body #top [data-hero-text] { gap: 0 !important; row-gap: 0 !important; }
+  html body #top [data-hero-text] > * + * { margin-top: calc(20px * var(--k)) !important; }
+  html body #top [data-hero-text] > p { margin-top: calc(20px * var(--k)) !important; }
+}
+/* R32: a sideways phone runs the laptop scene (owner: "horizontal shows like the laptop"); its short bar keeps the live
+   status as a dot and Find My Part as its icon, and the stage starts below the bar like on an iPad */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 721px) {
+  html body #top { padding-top: var(--hd-shift, 0px); box-sizing: content-box !important; }
+  html body #top > div:first-of-type { top: var(--hd-shift-s, var(--hd-shift, 0px)) !important; }
+  html body header .se-status > button > span:not(.se-led) { display: none !important; }
+  html body header .se-status > button { width: 34px !important; padding: 0 !important; justify-content: center !important; }
+  html body header [data-tour="fmp"] > button > .se-fmp-t, html body header [data-tour="fmp"] > button > svg:last-child { display: none !important; }
+  html body header [data-tour="fmp"] > button { width: 42px !important; padding: 0 !important; }
+}

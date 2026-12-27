@@ -102,7 +102,7 @@ export default function Nav({ v }: { v: Vals }) {
               {/* R16 rule 4: one status LED (solid core, tight glow, centred); it breathes only when the state is about to change */}
               <span className="se-led" data-s={String(v.st?.state || 'closed')} aria-hidden="true"></span>
               {/* R12 (owner: the bar is too much): the pill says only the essential; the full line and hours show on hover */}
-              {(() => { const sh = String(v.st?.short || ''), tm = (sh.match(/(\d{1,2}:\d{2})/) || [])[1]; void tm; return t(sh); /* owner (15 Nov): back to "Closed · opens 10:30" */ })()}
+              {(() => { const sh = String(v.st?.short || ''), tm = (sh.match(/(\d{1,2}:\d{2})/) || [])[1]; void tm; return <><span className="se-st-full">{t(sh)}</span><span className="se-st-short">{t(({ open: 'Open now', closing: 'Closing soon', opening: 'Opening soon' } as Record<string, string>)[String(v.st?.state)] || 'Closed now')}</span></>; /* owner (15 Nov): back to "Closed · opens 10:30"; R32: tablets show only the live state */ })()}
             </button>
             <span id="se-status-pop" role="group" className="se-status-pop">
               <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#FFFFFF' }}>

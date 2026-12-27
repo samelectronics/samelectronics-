@@ -45,6 +45,7 @@ function usePhoneHeroLayout() {
     const set = () => {
       // R24 #23 (owner: tablet must read like the laptop, nothing tiny): an upright tablet stacks like the phone, text on top at
       // a readable size and the iPad + phone centred under it; a sideways tablet keeps the laptop composition (it fits there)
+      // R32 (owner: "sideways = the laptop layout, upright = its own look")
       const tabP = window.innerWidth > 720 && window.innerWidth < 1240 && window.innerHeight > window.innerWidth;
       top.toggleAttribute('data-tabp', tabP);
       if (tabP) {
@@ -55,20 +56,21 @@ function usePhoneHeroLayout() {
         // centre), so the scene, the yellow band and the brand rail make room for the taller pair
         const K = 1.4, devY = end + 96, scene = devY + 571 * K + 70;
         top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
-        top.style.setProperty('--hd-h', Math.ceil((scene + 172) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 * K + 'px'); top.style.setProperty('--hd-d2', devY + 380 * K + 'px');
+        top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 * K + 'px'); top.style.setProperty('--hd-d2', devY + 380 * K + 'px');
         return;
       }
-      if (window.innerWidth > 760 && window.innerWidth < 1240) { // iPad: the 1440px stage is scaled down, so the text would start under the taller header; the stage moves down just enough
+      if (window.innerWidth > 720 && window.innerWidth < 1240) { // iPad (and a sideways phone, R32): the 1440px stage is scaled down, so the text would start under the taller header; the stage moves down just enough
         const cur = parseFloat(top.style.getPropertyValue('--hd-shift')) || 0;
         const stage = txt.offsetParent as HTMLElement | null, z = stage ? stage.getBoundingClientRect().width / 1440 : 1; // layout position, so the entrance animation cannot skew it
-        const need = Math.max(0, Math.round(112 - txt.offsetTop * z));
-        if (need !== cur) top.style.setProperty('--hd-shift', need + 'px');
-      } else top.style.removeProperty('--hd-shift');
+        const hb = document.querySelector('header')?.getBoundingClientRect().bottom || 96; // R32: from the bar's real height (iPad 96 -> 112, as before)
+        const need = Math.max(0, Math.round(hb + 16 - txt.offsetTop * z));
+        if (need !== cur) { top.style.setProperty('--hd-shift', need + 'px'); top.style.setProperty('--hd-shift-s', need / (z || 1) + 'px'); } // R32: the stage's own top is drawn at the stage scale
+      } else { top.style.removeProperty('--hd-shift'); top.style.removeProperty('--hd-shift-s'); }
       if (window.innerWidth > 720) { ['--hd-y', '--hd-h', '--hd-scene', '--hd-rail', '--hd-d1', '--hd-d2'].forEach((k) => top.style.removeProperty(k)); return; }
       const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / 0.5; // in scene px
       const devY = end + 84, scene = devY + 540 + 80; // 42px safe gap above the devices, 40px under them
       top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
-      top.style.setProperty('--hd-h', Math.ceil((scene + 172) * 0.5) + 'px'); top.style.setProperty('--hd-d1', devY + 60 + 'px'); top.style.setProperty('--hd-d2', devY + 380 + 'px');
+      top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * 0.5) + 'px'); top.style.setProperty('--hd-d1', devY + 60 + 'px'); top.style.setProperty('--hd-d2', devY + 380 + 'px');
     };
     set(); const ro = new ResizeObserver(set); ro.observe(txt); window.addEventListener('resize', set);
     return () => { ro.disconnect(); window.removeEventListener('resize', set); };

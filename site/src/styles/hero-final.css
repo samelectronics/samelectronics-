@@ -616,7 +616,7 @@ html body header:not(:is(section, article, aside, dialog, [role="dialog"]) heade
 /* iPad: the scaled Hero stage starts below the taller header (the shift is measured in Hero.tsx), so the text and the ad never sit under it */
 @media (min-width: 761px) and (max-width: 1239px) {
   html body #top { padding-top: var(--hd-shift, 0px); box-sizing: content-box !important; }
-  html body #top > div:first-of-type { top: var(--hd-shift, 0px) !important; }
+  html body #top > div:first-of-type { top: var(--hd-shift-s, var(--hd-shift, 0px)) !important; }
 }
 /* the brand strip hint: "Hover" with a mouse, "Tap" on touch */
 .se-hint-touch { display: none; }

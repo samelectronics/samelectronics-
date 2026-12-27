@@ -146,7 +146,7 @@
   header .se-help { display: none !important; }
   #top [data-hero-scene] { height: var(--hd-scene, 1930px) !important; }
   #top [data-ipad], #top .se-reel[data-hero-dev], #top div:has(+ [data-ipad]) { translate: calc((100vw / .5 - 546px) / 2 - 836px) var(--hd-y, 1170px) !important; }
-  #top [data-hero-rail] { translate: 0 var(--hd-rail, 1070px) !important; }
+  #top [data-hero-rail] { translate: 0 calc(var(--hd-rail, 1070px) / 1.5) !important; }
 }
 
 /* R13 · the bar on tablets and phones = essentials only (owner: "messy").
