@@ -93,3 +93,16 @@ html body #top[data-tabp] [data-hero-text] > :is(form, div) { width: 100% !impor
 /* rule 3a in the hero search: the button is at least 40px on screen (tablet: the block is drawn at S, so 40 / .8 there) */
 @media (max-width: 720px) and (orientation: portrait) { html body #top [data-hero-text] form.se-search-glow button { min-height: 40px !important; } }
 html body #top[data-tabp] [data-hero-text] form.se-search-glow button { min-height: calc(40px / .8) !important; }
+
+/* ---- the logo mark at any size: the white face and its picture are centred in the ring at the laptop's proportions
+   (face inset 3.3% of the mark, picture 94% of the face), so a mark of 46px x S is the laptop mark, smaller */
+@media (max-width: 1239px) and (orientation: portrait) {
+  html body header .se-nav-row .lm2-face { position: absolute !important; inset: 3.3% !important; width: auto !important; height: auto !important; margin: 0 !important; flex: none !important; }
+  html body header .se-nav-row .lm2-face img { position: static !important; width: 100% !important; height: 100% !important; margin: 0 !important; transform: scale(.94) !important; object-fit: contain !important; }
+}
+/* ---- laptop layout 1240-1360 wide (small laptops, and every phone / tablet held sideways, laid out 1280 wide): the full
+   logo (mark, name, slogan) stays; the live status uses its short form ("Closed now") to make the room */
+@media (min-width: 1240px) and (max-width: 1360px) {
+  html body header .se-nav-name { display: flex !important; }
+  html body header .se-st-full { display: none !important; } html body header .se-st-short { display: inline !important; }
+}
