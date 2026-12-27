@@ -45,6 +45,14 @@ const TDENV = Q.get('env') !== 'old'; // R31: the teardown's own studio (dark ro
   envS.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: TDENV ? new THREE.Color(0.035, 0.036, 0.04) : new THREE.Color(0.06, 0.062, 0.066), side: THREE.BackSide })));
   if (TDENV) { const panel = (wd, ht, rgb, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ color: new THREE.Color(...rgb), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); envS.add(m); };
     panel(9, 6, [7, 7, 6.8], [-7, 9, 8]); panel(5, 9, [1.1, 1.1, 1.15], [11, 0, 4]); panel(1.2, 14, [4.2, 3.4, 2.4], [-8, 2, -10]); panel(1.2, 14, [4.2, 3.4, 2.4], [8, 2, -10]); panel(20, 4, [0.35, 0.35, 0.36], [0, -9, 0]);
+    // R32 F3 (owner: "back covers are flat, push all part renders more real"): glass parts in the dark room only mirrored
+    // black, so every rounded corner read as a black rubber bumper and the face as one flat colour. They now also get the
+    // product-photo lights: the big diagonal softbox lays a reflection band across the glass, a hard strip lights the edges,
+    // tuned on a real cover: only a soft band, the room stays dark for contrast
+    if (Q.get('item') === 'bcv' && Q.get('glass') !== 'old') {
+      // one long soft reflection band crossing the glass on the diagonal (not a bright room: that washed the colour out)
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(+(Q.get('band') || 0.9), +(Q.get('band') || 0.9), +(Q.get('band') || 0.9) * 1.02), side: THREE.DoubleSide })); m.position.set(-5, 3, 24); m.lookAt(0, 0, 0); m.rotateZ(0.55); envS.add(m);
+    }
     scene.environment = pmrem.fromScene(envS, 0.02).texture; } else {
   const panel = (wd, ht, rgb, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ color: new THREE.Color(...rgb), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); envS.add(m); };
   panel(9, 6, [7, 7, 6.8], [-7, 9, 8]); panel(5, 9, [1.4, 1.4, 1.45], [11, 0, 4]); panel(1.2, 14, [4.2, 3.6, 2.8], [-8, 2, -10]); panel(1.2, 14, [4.2, 3.6, 2.8], [8, 2, -10]); panel(20, 4, [0.6, 0.6, 0.6], [0, -9, 0]);
@@ -604,12 +612,18 @@ function productBase() {
       const t = new THREE.CanvasTexture(cnv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       // R29: 2.5D glass: the edge rolls off in a wide rounded bevel that catches the softbox as a bright rim, like a real cover
       const geo = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: true, bevelThickness: inside ? T * 0.5 : T * 1.4, bevelSize: inside ? T * 0.6 : T * 2.2, bevelSegments: inside ? 6 : 14, curveSegments: 48 });
-      const pos = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, pos.getY(i) / h);
+      const pos = geo.attributes.position, uv = geo.attributes.uv;
+      // R32 F3: the bevel reaches past the printed rounded outline, where the canvas is empty: those corners sampled black and
+      // read as rubber bumpers. Each point now samples the nearest spot just inside the cover's own rounded outline instead
+      const rr = w * 0.13, ins = w * 0.012, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+      for (let i = 0; i < pos.count; i++) { let X = cl(pos.getX(i), -w / 2 + ins, w / 2 - ins), Y = cl(pos.getY(i), ins, h - ins);
+        if (Math.abs(X) > w / 2 - rr && (Y < rr || Y > h - rr)) { const cx = Math.sign(X) * (w / 2 - rr), cy = Y < h / 2 ? rr : h - rr, dx = X - cx, dy = Y - cy, d = Math.hypot(dx, dy), R = rr - ins; if (d > R) { X = cx + dx / d * R; Y = cy + dy / d * R; } }
+        uv.setXY(i, (X + w / 2) / w, Y / h); }
       const MATTE = /^(apple|google|samsung|oneplus|huawei)$/.test(BRD); const face = new THREE.MeshPhysicalMaterial({ map: t, color: inside ? 0xffffff : 0xb4b4b4, roughness: inside ? 0.6 : MATTE ? 0.32 : 0.08, roughnessMap: inside ? null : grainR, metalness: 0, clearcoat: inside ? 0 : MATTE ? 0.7 : 1, clearcoatRoughness: MATTE ? 0.2 : 0.02, sheen: MATTE ? 0.12 : 0, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.45, specularIntensity: inside ? 0.5 : 1, envMapIntensity: inside ? 0.5 : 2.1 }); // R29: deeper body tone so the studio reflections read // R27b: frosted matte glass (Apple, Pixel, Galaxy…) or deep gloss
       const m = new THREE.Mesh(geo, face); m.castShadow = true; return m; };
     const front = panel(outer, false); front.position.z = 0.02; g.add(front);
     // the raised island and its lenses, in 3D on the front panel
-    const zF = 0.02 + T * 1.5, P2 = (X, Y) => [X / OW * w - w / 2, h * (1 - Y / OH)], u = w / OW;
+    const zF = 0.02 + T * 2.4 + 0.001 /* R32 F3: the R29 bevel (1.4 T thick) raised the glass face to 0.02 + 2.4 T; at 1.5 T the lenses, coatings and island sat buried inside the glass and only the metal rims showed, like empty washers */, P2 = (X, Y) => [X / OW * w - w / 2, h * (1 - Y / OH)], u = w / OW;
     const islM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hex(BRD === 'apple' ? base : islC)), roughness: BRD === 'apple' ? 0.34 : 0.2, metalness: BRD === 'apple' ? 0.15 : 0.3, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.6 }); // Apple: the anodised aluminium plateau, the body's colour
     const [icx, icy] = P2(isl.x + isl.w / 2, isl.y + isl.h / 2), IT = 0.018;
     if (PLATE) { const plate = ROUND ? CY(isl.w / 2 * u, IT, islM, 64) : RB(isl.w * u, isl.h * u, IT, Math.min(isl.w, isl.h) * u * (PILL ? 0.49 : 0.24), islM); plate.position.set(icx, icy, zF + IT / 2); g.add(plate);
