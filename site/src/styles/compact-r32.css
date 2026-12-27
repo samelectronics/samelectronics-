@@ -222,3 +222,15 @@ html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *)
   html body .se-r2-wrap::after { background: linear-gradient(to right, rgba(48, 50, 53, 0), rgb(48, 50, 53)) !important; }
   html[dir="rtl"] body .se-r2-wrap::after { background: linear-gradient(to left, rgba(48, 50, 53, 0), rgb(48, 50, 53)) !important; }
 }
+/* R32 hero step 2 (owner: "keep all effects, colours and the look of the laptop; circuits the same"): the laptop circuit
+   board is no longer faded on phones (it was stepped back to 35%), and the upright tablet, whose scene is taller than the
+   laptop drawing, gets the same full-height side circuits as the phone, so its whole dark side carries live traces too. */
+@media (max-width: 720px) {
+  html body #top [data-hero-scene] > svg:not(.hero-ph-circ) { opacity: 1 !important; }
+  html body #top [data-hero-scene] svg.hero-ph-circ { opacity: 1 !important; }
+}
+@media (min-width: 721px) {
+  html body #top[data-tabp] [data-hero-scene] svg.hero-ph-circ { display: block; position: absolute; top: 0; pointer-events: none; z-index: 1; -webkit-mask-image: none !important; mask-image: none !important; filter: drop-shadow(0 0 6px rgba(247,192,50,.35)); height: var(--hd-scene, 1930px); }
+  html body #top[data-tabp] [data-hero-scene] svg.hero-ph-circ.l { left: -22px; }
+  html body #top[data-tabp] [data-hero-scene] svg.hero-ph-circ.r { left: 1342px; }
+}
