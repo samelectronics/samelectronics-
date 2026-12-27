@@ -207,3 +207,18 @@ html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *)
   html:not(.hf3) body header .se-status > button { font-size: 12px !important; padding: 0 10px !important; }
   html body header [data-tour="fmp"] > button > svg:last-child { display: none !important; }
 }
+/* R32 (owner: "the bar colour isn't the same as the laptop; the laptop doesn't use one colour, it's a blurred glass"): phone
+   and tablet now wear the laptop bar's exact material: the graphite glass gradient (#3D3E3F → #303235, nearly opaque),
+   10px blur + 1.2 saturation, and the fine light hairline under it. The second row (Shop · Repair · Wholesale · Contact)
+   and its pull tab are the same glass, so the bar reads as one piece, as on the laptop. */
+@media (max-width: 1100px) {
+  html body header:not(:is(section, article, aside, dialog, [role="dialog"]) header) {
+    background: linear-gradient(rgba(61, 62, 63, .98), rgba(48, 50, 53, .97)) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.2) !important; backdrop-filter: blur(10px) saturate(1.2) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .1) !important;
+  }
+  html body header .se-r2 { background: transparent !important; }
+  html body header .se-r2-tab { background: rgb(48, 50, 53) !important; }
+  html body .se-r2-wrap::after { background: linear-gradient(to right, rgba(48, 50, 53, 0), rgb(48, 50, 53)) !important; }
+  html[dir="rtl"] body .se-r2-wrap::after { background: linear-gradient(to left, rgba(48, 50, 53, 0), rgb(48, 50, 53)) !important; }
+}
