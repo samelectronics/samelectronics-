@@ -192,9 +192,18 @@ html:not([data-theme="dark"]) body .sc2-bacts .st-btn.st-grey { background: #F1F
 html:not([data-theme="dark"]) body .sc2-bacts .st-btn.st-dark { background: #26282B !important; color: #FFFFFF !important; }
 /* R32 F4: the page stays light in dark mode, so the maker tag on a (light) product card keeps its light look */
 html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *) .tmk { color: #3D3E3F !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px #C9CCD0 !important; }
-/* R32 F1 (found in the tablet check): on tablets the opening-hours button is squeezed to its coloured dot, but its words kept
-   their own 13px size and spilled across the bar icons. Only the dot shows there now; the hours still open on tap */
+/* R32 F1 (owner: "on tablet the bar shows Find My Part fully and the time, you have space for that"): like the laptop,
+   the tablet top row keeps the full yellow Find My Part button (icon + words + arrow) and the full opening-hours pill
+   (dot + "Closed · opens tomorrow 10:30"); the page links sit on the second row. HeaderFit still tightens it step by step
+   for very long languages, so it can never overflow. */
 @media (min-width: 601px) and (max-width: 1100px) {
-  html body header .se-status > button > :not(.se-led) { display: none !important; }
-  html body header .se-status > button { overflow: hidden !important; justify-content: center !important; padding: 0 !important; }
+  html body header [data-tour="fmp"] > button { width: auto !important; max-width: none !important; min-width: 0 !important; padding: 0 14px !important; gap: 8px !important; justify-content: center !important; }
+  html body header [data-tour="fmp"] > button > .se-fmp-t { display: inline !important; }
+  html:not(.hf3) body header .se-status { display: block !important; }
+  html:not(.hf3) body header .se-status > button { width: auto !important; max-width: none !important; padding: 0 12px !important; font-size: 12.5px !important; gap: 8px !important; }
+  html body header .se-nav-right { gap: 6px !important; }
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  html:not(.hf3) body header .se-status > button { font-size: 12px !important; padding: 0 10px !important; }
+  html body header [data-tour="fmp"] > button > svg:last-child { display: none !important; }
 }
