@@ -1,0 +1,161 @@
+/* R32 F1 (owner, 27 Dec): "on phone everything looks huge and messy ... like Amazon, easy and clean, no huge sizing".
+   Phone and tablet keep a touch layout, but the frame shrinks: slim bar, small category chips, short ads, smaller
+   headings and pop-ups, tighter product cards. Text you read stays 12-14 px (Amazon-size), so nothing gets cramped.
+   Loaded last so it wins. */
+
+/* ---------- PHONE (up to 600 px) ---------- */
+@media (max-width: 600px) {
+  /* bar: 103 -> 82 px */
+  html body header .se-nav-row { height: 48px !important; min-height: 48px !important; padding-inline: 12px !important; }
+  html body header .se-nav-row .lm2, html body header .se-nav-row .lm2-face { width: 34px !important; height: 34px !important; }
+  html body header .se-nav-name > span { font-size: 11.5px !important; }
+  html body header .se-nav-right button, html body header .se-nav-row button.se-ico { width: 36px !important; height: 36px !important; min-width: 36px !important; border-radius: 11px !important; }
+  html body header .se-nav-right button svg { width: 17px; height: 17px; }
+  html body header .ss.sm .ss-bar { height: 38px !important; min-height: 38px !important; }
+  html body header .ss.sm .ss-bar input { font-size: 14px !important; }
+  html body header .ss.sm .ss-go { width: 30px !important; height: 30px !important; }
+  html body header .se-r2, html body header .se-r2-wrap { height: 34px !important; }
+  html body header .se-r2 { padding: 3px 6px !important; }
+  html body header .se-r2 a { height: 28px !important; font-size: 13px !important; border-radius: 9px !important; }
+
+  /* headings: no more 44-56 px billboards on a 390 px screen */
+  html body main h1 { font-size: clamp(26px, 7.6vw, 32px) !important; line-height: 1.05 !important; }
+  html body main section h2 { font-size: clamp(20px, 6.2vw, 25px) !important; line-height: 1.1 !important; }
+
+  /* Shop top: 417 px hero -> about 270 */
+  html body .shop-hd { padding: 14px 0 16px !important; min-height: 0 !important; }
+  html body .shop-hd .shop-hd-row { gap: 10px !important; margin-bottom: 10px !important; }
+  html body .shop-hd .shop-stats b { font-size: 20px !important; }
+  html body .shop-hd .shop-stats small { font-size: 10px !important; }
+  html body .shop-hd .shop-scan .ss, html body .shop-hd .shop-scan .ss-bar { height: 46px !important; min-height: 46px !important; }
+  html body .shop-hd .shop-devs { margin-top: 8px !important; }
+
+  /* deal tabs: four 90-120 px boxes -> one row of pills */
+  html body .deals-tabs { display: flex !important; gap: 8px !important; overflow-x: auto; scrollbar-width: none; padding: 2px 0 !important; margin-block: 12px 4px !important; }
+  html body .deals-tabs::-webkit-scrollbar { display: none; }
+  html body .deals-tabs .dt { flex-direction: row !important; flex: none !important; width: auto !important; min-height: 0 !important; height: 40px !important; padding: 0 12px 0 14px !important; display: inline-flex !important; align-items: center; gap: 8px; border-radius: 20px !important; }
+  html body .deals-tabs .dt b { padding: 0 !important; font-size: 13.5px !important; white-space: nowrap; }
+  html body .deals-tabs .dt small { display: none !important; }
+  html body .deals-tabs .dt span { position: static !important; padding: 1px 7px !important; font-size: 11.5px !important; }
+
+  /* part families: 120x160 tiles -> 84x96 chips */
+  html body .shop-cats { gap: 8px !important; padding-block: 6px !important; }
+  html body .shop-cats .shop-cat { width: 86px !important; min-width: 86px !important; height: 100px !important; padding: 6px 4px 8px !important; border-radius: 14px !important; }
+  html body .shop-cats .shop-cat img, html body .shop-cats .shop-cat picture, html body .shop-cats .shop-cat .shop-cat-img { height: 54px !important; width: auto !important; max-width: 100%; }
+  html body .shop-cats .shop-cat b { font-size: 12px !important; line-height: 1.15 !important; }
+  html body .shop-cats .shop-cat small { font-size: 10px !important; }
+
+  /* the big ad block: one short banner, the side tiles go (ads still appear between the results) */
+  html body .sxp { margin-block: 8px 12px !important; }
+  html body .sxp .sxp-side { display: none !important; }
+  /* ads shrink whole, like a picture (zoom keeps every line and the animation inside), so nothing is cut */
+  html body .sxp .sxp-main { zoom: .64; border-radius: 24px !important; }
+  html body .shop-grid > .ia3 { zoom: .66; }
+
+  /* product cards: 375 -> about 300 px */
+  html body .shop-grid { gap: 8px !important; }
+  html body .pc .pc-img { height: 128px !important; }
+  html body .pc .pc-side { transform: scale(.86); transform-origin: top right; }
+  html body .pc .pc-body { padding: 9px 10px 10px !important; gap: 3px !important; }
+  html body .pc .pc-t { font-size: 13.5px !important; padding: 6px 0 2px !important; line-height: 1.25 !important; }
+  html body .pc .pc-sub { font-size: 12px !important; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  html body .pc .pc-price { font-size: 16px !important; }
+  html body .pc .pc-trade { font-size: 11px !important; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  html body .pc .pc-stock { font-size: 11px !important; }
+  html body .pc .pc-acts { padding-top: 6px !important; }
+  html body .pc .pc-add { height: 38px !important; min-height: 38px !important; font-size: 13px !important; border-radius: 11px !important; }
+
+  /* tour bubble and the first-visit pill: smaller */
+  html body .tq-offer { zoom: .84; }
+  html body .mdt3-dock { zoom: .82; }
+}
+
+/* ---------- PHONE Home: stacks become swipe rows (Amazon-style), less dead space ---------- */
+@media (max-width: 600px) {
+  html body #families .wo-grid, html body #families .wwo-boxes, html body #deals .dl-below,
+  html body #story .st-br-g, html body #team .tm-row, html body .wf-who-g, html body .nwb-g, html body .st-cards {
+    display: flex !important; flex-wrap: nowrap !important; grid-template-columns: none !important; flex-direction: row !important;
+    overflow-x: auto !important; overflow-y: visible; scroll-snap-type: x mandatory; scroll-padding-inline: 24px;
+    gap: 12px !important; margin-inline: -24px !important; padding: 4px 24px 14px !important; scrollbar-width: none; height: auto !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent);
+  }
+  html body #families .wo-grid::-webkit-scrollbar, html body #families .wwo-boxes::-webkit-scrollbar, html body #deals .dl-below::-webkit-scrollbar,
+  html body #story .st-br-g::-webkit-scrollbar, html body #team .tm-row::-webkit-scrollbar,
+  html body .wf-who-g::-webkit-scrollbar, html body .nwb-g::-webkit-scrollbar, html body .st-cards::-webkit-scrollbar { display: none; }
+  html body .wf-who-g > *, html body .st-cards > * { flex: 0 0 62% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: start; margin: 0 !important; grid-column: auto !important; }
+  html body .nwb-g > * { flex: 0 0 80% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: start; margin: 0 !important; }
+  /* Story numbers: three across instead of three full-width rows */
+  html body section.st .st-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html body section.st .st-stats > div { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; width: auto !important; min-width: 0 !important; padding: 12px 10px !important; border-radius: 14px !important; }
+  html body section.st .st-stats > div > :first-child { font-size: 26px !important; line-height: 1 !important; }
+  html body section.st .st-stats > div small, html body section.st .st-stats > div span, html body section.st .st-stats > div p { font-size: 10.5px !important; line-height: 1.25 !important; }
+  /* Wholesale: shorter pallet stage, smaller key numbers */
+  html body .wf-stage3 img, html body .wf-stage3 { max-height: 180px !important; }
+  html body .wf-stage3 img { width: auto !important; margin-inline: auto; display: block; }
+  html body .wf-nums b, html body .wf-nums strong { font-size: 30px !important; }
+  html body #families .wo-grid > * { flex: 0 0 58% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: start; }
+  html body #families .wwo-boxes > *, html body #deals .dl-below > *, html body #story .st-br-g > * { flex: 0 0 84% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: start; margin: 0 !important; }
+  html body #team .tm-row > * { flex: 0 0 70% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: center; margin: 0 !important; }
+  /* the gaps between sections: 80 px -> 44 px */
+  html body #repair, html body #network, html body #circuit, html body #social, html body #reviews { padding-top: 44px !important; padding-bottom: 44px !important; }
+  html body #finale { padding-top: 44px !important; padding-bottom: 32px !important; }
+  html body #top { padding-bottom: 40px !important; }
+}
+@media (max-width: 600px) { html body .wf-floor { zoom: .66; } }
+
+/* ---------- TABLET (601-1100 px): same rules, more room ---------- */
+@media (min-width: 601px) and (max-width: 1100px) {
+  html body header .se-nav-row { height: 52px !important; min-height: 52px !important; }
+  html body header .se-nav-right button, html body header .se-nav-row button.se-ico { width: 38px !important; height: 38px !important; min-width: 38px !important; border-radius: 11px !important; }
+  html body header .se-r2, html body header .se-r2-wrap { height: 38px !important; }
+  html body header .se-r2 a { height: 30px !important; font-size: 14px !important; }
+  html body main h1 { font-size: clamp(32px, 5.2vw, 46px) !important; line-height: 1.04 !important; }
+  html body main section h2 { font-size: clamp(24px, 3.9vw, 34px) !important; line-height: 1.08 !important; }
+  /* Shop top */
+  html body .shop-hd { padding: 18px 0 20px !important; min-height: 0 !important; }
+  html body .deals-tabs { display: flex !important; gap: 10px !important; overflow-x: auto; scrollbar-width: none; margin-block: 14px 6px !important; }
+  html body .deals-tabs .dt { flex-direction: row !important; flex: none !important; width: auto !important; min-height: 0 !important; height: 42px !important; padding: 0 14px 0 16px !important; display: inline-flex !important; align-items: center; gap: 8px; border-radius: 21px !important; }
+  html body .deals-tabs .dt b { padding: 0 !important; font-size: 14px !important; white-space: nowrap; }
+  html body .deals-tabs .dt small { display: none !important; }
+  html body .deals-tabs .dt span { position: static !important; padding: 1px 8px !important; font-size: 12px !important; }
+  html body .shop-cats .shop-cat { height: 118px !important; padding: 8px 6px 10px !important; }
+  html body .shop-cats .shop-cat img { height: 64px !important; width: auto !important; }
+  html body .sxp .sxp-main, html body .sxp .sxp-side { zoom: .78; }
+  html body .shop-grid > .ia3 { zoom: .8; }
+  /* product cards */
+  html body .pc .pc-img { height: 150px !important; }
+  html body .pc .pc-body { padding: 10px 12px 12px !important; }
+  html body .pc .pc-t { font-size: 14px !important; }
+  html body .pc .pc-sub, html body .pc .pc-trade { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  html body .pc .pc-add { height: 40px !important; min-height: 40px !important; }
+  html body .tq-offer { zoom: .9; }
+  /* gaps between Home sections */
+  html body #repair, html body #network, html body #circuit, html body #social, html body #reviews { padding-top: 56px !important; padding-bottom: 56px !important; }
+}
+
+/* ---------- TABLET Home: pairs sit side by side like the laptop; the three promo boxes swipe ---------- */
+@media (min-width: 601px) and (max-width: 1100px) {
+  html body #deals .dl-main, html body #deals .dl-below, html body .wf-pb, html body #story .st-br-g, html body #samsoom .mt-in, html body #social .fw-in {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 16px !important; align-items: start !important;
+  }
+  html body #deals .dl-main > *, html body #deals .dl-below > *, html body .wf-pb > *, html body #story .st-br-g > *, html body #samsoom .mt-in > *, html body #social .fw-in > * { width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
+  html body #families .wwo-boxes { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important; scroll-snap-type: x mandatory; gap: 14px !important; scrollbar-width: none; padding-bottom: 12px !important; }
+  html body #families .wwo-boxes::-webkit-scrollbar { display: none; }
+  html body #families .wwo-boxes > * { flex: 0 0 47% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: start; margin: 0 !important; }
+}
+
+/* ---------- Product view on phone: shorter picture, smaller thumbs, tighter text ---------- */
+@media (max-width: 600px) {
+  html body .pv-gal > .pv-stage, html body .pv-stage { aspect-ratio: 1 / .66 !important; border-radius: 18px !important; }
+  html body .pv-thumbs button { width: 48px !important; height: 48px !important; border-radius: 11px !important; padding: 4px !important; }
+  html body .pv-thumbs { gap: 7px !important; }
+  html body .pv-t { font-size: 22px !important; line-height: 1.12 !important; }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  html body .pv-gal > .pv-stage, html body .pv-stage { aspect-ratio: 1 / .7 !important; }
+  html body .pv-thumbs button { width: 56px !important; height: 56px !important; }
+}
+@media (max-width: 600px) {
+  html body .pv-thumbs .pv-photo { flex: 1 1 0 !important; width: auto !important; min-width: 110px !important; font-size: 10.5px !important; line-height: 1.3 !important; white-space: normal !important; }
+  html body .pv-thumbs { padding-inline-end: 2px !important; }
+}
