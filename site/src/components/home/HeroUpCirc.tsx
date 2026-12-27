@@ -8,7 +8,7 @@ import { registerGutter } from '@/lib/energy';
    tablet ~0.9, phone 0.8), so a 2px laptop trace is 1.8px / 1.6px, a 5px pad 4.5px / 4px, a 30px jog 27px / 24px.
    Placement rules (all measured live, so every language and screen fits):
    - side traces sit inside the text margin at the laptop's 27% / 45% of that margin (22 and 36 of its 80px);
-   - the bus line runs under the ticks row at the laptop's distance (67px under the text, jogs 30px), on both sides;
+   - the bus runs along the bottom of the hero above the brand strip, as on the laptop (graphite, since that is the yellow side);
    - the dark side's short traces sit left of the devices, above the yellow edge;
    - the yellow side carries the laptop's graphite traces: the right-edge group, the bottom stubs, a left-edge group. */
 export type UpGeo = { W: number; H: number; S: number; M: number; T0: number; TE: number; d1: number; d2: number; devL: number; z: number };
@@ -44,15 +44,16 @@ function build(g: UpGeo) {
   padsD.push([0.37 * M, ya + 12 * K, 3.5], [0.37 * M, ya + 178 * K, 4]);
   dark.push({ d: mir(`M0 ${r(yb)} H${r(0.15 * M)} V${r(yb + 220 * K)} L${r(0.37 * M)} ${r(yb + 238 * K)} V${r(yb + 270 * K)}`), w: 1 });
   padsD.push([W - 0.37 * M, yb + 270 * K, 3.5]);
-  // 2 · the bus under the ticks row, both halves (laptop: 37px under the text to the jog, 67px to the line)
-  const B = TE + 67 * K, half = W / 2 - 30 * K;
+  // 2 · the bus: on the laptop it runs along the bottom of the hero, just above the brand strip (y 810 of 860, jogs 30px).
+  //     Upright, the bottom of the hero is the yellow side, so it is the graphite bus there, both halves, as on the laptop.
+  const B = H - 50 * K, half = W / 2 - 30 * K;
   const fx = (x: number) => (x / 700) * half, fy = (y: number) => B + (y - 810) * K;
   const bus = mapPath(LAPTOP_BUS, fx, fy), bus2 = mapPath(LAPTOP_BUS2, fx, fy);
-  dark.push({ d: bus, w: 2.5 }, { d: mir(bus), w: 2.5 }, { d: bus2, w: 1 }, { d: mir(bus2), w: 1 });
-  for (const [x, y, rr] of [[170, 780, 4], [460, 810, 4], [700, 780, 5], [300, 792, 3]] as const) { padsD.push([fx(x), fy(y), rr], [W - fx(x), fy(y), rr]); }
+  yel.push({ d: bus, w: 2.5 }, { d: mir(bus), w: 2.5 }, { d: bus2, w: 1 }, { d: mir(bus2), w: 1 });
+  for (const [x, y, rr] of [[170, 780, 4], [460, 810, 4], [700, 780, 5], [300, 792, 3]] as const) { padsY.push([fx(x), fy(y), rr], [W - fx(x), fy(y), rr]); }
   // 3 · short traces on the dark side, left of the devices, above the yellow edge (laptop M760 600 H790 L810 580 H850 + M760 640 V660 L780 680 H800)
-  const yg = Math.min(B + 70 * K, d2 - 120 * K);
-  if (yg > B + 30 * K) {
+  const yg = d2 - 130 * K;
+  if (yg > TE + 40 * K) {
     dark.push({ d: `M0 ${r(yg)} H${r(30 * K)} L${r(50 * K)} ${r(yg - 20 * K)} H${r(90 * K)}`, w: 2 }, { d: `M${r(20 * K)} ${r(yg + 40 * K)} V${r(yg + 60 * K)} L${r(40 * K)} ${r(yg + 80 * K)} H${r(60 * K)}`, w: 2 });
     padsD.push([50 * K, yg - 20 * K, 4], [60 * K, yg + 80 * K, 4], [20 * K, yg + 40 * K, 3.5]);
   }
@@ -70,9 +71,6 @@ function build(g: UpGeo) {
     yel.push({ d: mapPath('M1440 620 H1420 L1404 636 V700', fxL, fyL), w: 1.5 }); padsY.push([fxL(1404), fyL(636), 3.5]);
   }
   const fyB = (y: number) => H - (860 - y) * K;
-  for (const [cx, dir] of [[0.715 * W, -1], [0.9 * W, 1], [0.285 * W, 1], [0.1 * W, -1]] as const) {
-    yel.push({ d: `M${r(cx)} ${r(fyB(806))} L${r(cx + dir * 16 * K)} ${r(fyB(822))} V${r(H)}`, w: 2.5 }); padsY.push([cx, fyB(806), 4.5]);
-  }
   yel.push({ d: mapPath('M1440 770 H1380 L1360 790 V860', fxR, fyB), w: 4, c: 'rgba(26,27,29,.12)' });
   padsY.push([fxR(1360), fyB(790), 3.5]);
   return { dark, yel, padsD, padsY };

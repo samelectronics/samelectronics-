@@ -59,14 +59,18 @@ function usePhoneHeroLayout() {
       // R32 (owner: "sideways = the laptop layout, upright = its own look")
       const tabP = window.innerWidth > 720 && window.innerWidth < 1240 && window.innerHeight > window.innerWidth;
       top.toggleAttribute('data-tabp', tabP);
+      // R32 rule: the hero text starts 43px x S under the bar, as on the laptop (text-block units: tablet px / (1.6 zz), phone px)
+      const hb = document.querySelector('header')?.getBoundingClientRect().bottom || 100;
+      if (tabP) { const zt = 1.6 * (top.getBoundingClientRect().width / 1440 || 0.57); top.style.setProperty('--hd-tt', (hb + 43 * zt) / zt + 'px'); }
+      else if (window.innerWidth <= 720) top.style.setProperty('--hd-tt', hb + 43 * 0.8 + 'px');
+      else top.style.removeProperty('--hd-tt');
       if (tabP) {
         top.style.removeProperty('--hd-shift');
         const zz = top.getBoundingClientRect().width / 1440 || 0.57;
         const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / zz;
         // R27e (owner: "iPad and phone devices: proper sizes"): on a tablet the pair is drawn 1.4x (CSS, grown from its top
         // centre), so the scene, the yellow band and the brand rail make room for the taller pair
-        // R32: the devices start under the bus line (laptop: 79px under the text, x S) plus 20px
-        const K = 1.4, devY = end + Math.ceil((79 * 1.6 * zz + 20) / zz), scene = devY + 571 * K + 70;
+        const K = 1.4, devY = end + 96, scene = devY + 571 * K + 70 + 100; // R32: +100 at the foot for the bus, as on the laptop
         top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
         top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * zz) + 'px'); top.style.setProperty('--hd-d1', devY + 60 * K + 'px'); top.style.setProperty('--hd-d2', devY + 380 * K + 'px');
         top.setAttribute('data-up', ''); geo(devY, zz, K, 1.6 * zz);
@@ -81,7 +85,7 @@ function usePhoneHeroLayout() {
       } else { top.style.removeProperty('--hd-shift'); top.style.removeProperty('--hd-shift-s'); }
       if (window.innerWidth > 720) { top.removeAttribute('data-up'); setUp(null); ['--hd-y', '--hd-h', '--hd-scene', '--hd-rail', '--hd-d1', '--hd-d2'].forEach((k) => top.style.removeProperty(k)); return; }
       const end = (txt.getBoundingClientRect().bottom - top.getBoundingClientRect().top) / 0.5; // in scene px
-      const devY = end + Math.ceil((79 * 0.8 + 20) / 0.5), scene = devY + 540 + 80; // R32: under the bus line (see the tablet) // 42px safe gap above the devices, 40px under them
+      const devY = end + 84, scene = devY + 540 + 80 + 100; // R32: +100 at the foot for the bus, as on the laptop // 42px safe gap above the devices, 40px under them
       top.style.setProperty('--hd-y', devY - 178 + 'px'); top.style.setProperty('--hd-scene', scene + 'px'); top.style.setProperty('--hd-rail', scene - 860 + 'px');
       top.style.setProperty('--hd-h', Math.ceil((scene + 172 * 1.5) * 0.5) + 'px'); top.style.setProperty('--hd-d1', devY + 60 + 'px'); top.style.setProperty('--hd-d2', devY + 380 + 'px');
       top.setAttribute('data-up', ''); geo(devY, 0.5, 1, 0.8);

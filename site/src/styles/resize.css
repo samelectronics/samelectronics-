@@ -44,3 +44,33 @@
   /* phone: the bar has no room for the links, so Find My Part (its search icon) joins the buttons on the right, 14px x S apart */
   html body header .se-nav-row > nav[data-tour="nav"] { margin-inline: auto 0 !important; }
 }
+
+/* ---- the hero text keeps the laptop's left distance (80 of 1440 = 5.5%) and reads left to right, at laptop size x S.
+   Upright tablet: the text block is drawn at zoom 1.6 inside the 1440 stage, so 50px there = the laptop's 80px. */
+html body #top[data-tabp] [data-hero-text] { left: 50px !important; }
+html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; right: 50px !important; }
+@media (max-width: 720px) and (orientation: portrait) {
+  html[dir] body #top [data-hero-text] { left: 5.5vw !important; right: auto !important; width: 89vw !important; }
+  html[dir='rtl'] body #top [data-hero-text] { left: auto !important; right: 5.5vw !important; }
+}
+
+/* ---- the links row (upright): the laptop's own materials. One outlined group in the laptop's control finish (1px white
+   at 16%, 10px corners, clear glass), the links white 500 at 15px x S, split by the same hairline; hover / press / the
+   current page turn yellow with the laptop's link glow. No underlines. */
+@media (max-width: 1239px) and (orientation: portrait) {
+  html body header .se-r2 { align-items: center !important; height: var(--rs-tap) !important; border-top: 1px solid rgba(255, 255, 255, .08) !important; }
+  html body header .se-r2 .se-r2-wrap, html body header .se-r2 > nav, html body header .se-r2 > div:not(.se-r2-tab) { display: flex !important; }
+  /* the 40px tap area keeps the row height; the outline (34px x S + 4) is drawn inside it: clear 4px borders above and below,
+     the hairline as an inset ring on the padding box */
+  html body header .se-r2 a { position: relative; height: var(--rs-tap) !important; color: #fff !important; font-weight: 500 !important; background: transparent !important; background-clip: padding-box !important;
+    border: 0 !important; border-block: calc((var(--rs-tap) - 34px * var(--rs) - 4px) / 2) solid transparent !important; border-radius: 0 !important; margin-inline-start: -1px !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16) !important; text-decoration: none !important;
+    padding: 0 calc(23px * var(--rs)) !important; transition: color .2s ease, text-shadow .2s ease, background-color .2s ease; }
+  html body header .se-r2 a:first-of-type { border-start-start-radius: calc(10px * var(--rs)) !important; border-end-start-radius: calc(10px * var(--rs)) !important; margin-inline-start: 0 !important; }
+  html body header .se-r2 a:last-of-type { border-start-end-radius: calc(10px * var(--rs)) !important; border-end-end-radius: calc(10px * var(--rs)) !important; }
+  html body header .se-r2 a:is(:hover, :active, [aria-current="page"], .on, .active) { color: #F8C541 !important; text-shadow: 0 0 10px rgba(247, 192, 50, .65), 0 0 22px rgba(247, 192, 50, .35) !important; background: rgba(255, 255, 255, .04) !important; }
+  html body header .se-r2 a::after, html body header .se-r2 a::before { display: none !important; }
+}
+
+/* ---- the hero text starts 43px x S under the bar, as on the laptop (Hero.tsx measures the bar and sets --hd-tt) */
+html body #top[data-up] [data-hero-text] { top: var(--hd-tt, 128px) !important; }
