@@ -19,10 +19,15 @@ export default function PointsSim() {
         <div className="ps-out"><span><b className="mono">{y.toLocaleString('en-US')}</b><small>{T('points a year')}</small></span><span><b>{T(LV[lvl][0])}</b><small>{T('your level after a year')}</small></span></div>
         <ul className="ps-when">{LV.slice(1).map(([n, t]) => { const mo = Math.ceil(t / m); return <li key={n} className={y >= t ? 'on' : ''}><span>{T(n)}</span><span className="mono">{mo <= 1 ? T('first month') : mo <= 36 ? mo + ' ' + T('months') : T('3 years +')}</span></li>; })}</ul>
       </div>
+      {/* R33 G21 (owner: "the rig on the left looks cheap"): the battery is a real unit now: a machined graphite shell with a metal
+          cap, glass cells that light from inside, the charge read out on top and the level names under their cells, level and readable */}
       <div className="ps-bat" aria-hidden="true">
-        <div className="ps-cells">{LV.map(([n], i) => <i key={n} className={i < lvl ? 'on' : i === lvl ? 'on cur' : i === lvl + 1 ? 'next' : ''} style={i === lvl + 1 ? { ['--f' as string]: pct } : undefined}><small>{T(n)}</small></i>)}</div>
-        <span className="ps-nub" />
-        <svg className="ps-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
+        <div className="ps-read"><span className="ps-read-l"><svg className="ps-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>{T(LV[lvl][0])}</span><span className="mono ps-pct">{Math.round(((lvl + (next ? pct : 0)) / (LV.length - 1)) * 100)}%</span></div>
+        <div className="ps-shell">
+          <div className="ps-cells">{LV.map(([n], i) => <i key={n} className={i < lvl ? 'on' : i === lvl ? 'on cur' : i === lvl + 1 ? 'next' : ''} style={i === lvl + 1 ? { ['--f' as string]: pct } : undefined}><em /></i>)}</div>
+          <span className="ps-nub" />
+        </div>
+        <div className="ps-lbl">{LV.map(([n], i) => <span key={n} className={i <= lvl ? 'on' : ''}>{T(n)}</span>)}</div>
       </div>
       
     </div>

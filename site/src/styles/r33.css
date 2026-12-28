@@ -548,3 +548,38 @@ html body .fp-dev.all .fp-dev-trio .t-watch img { max-height: 44px !important; }
 html body .fmq-devs { overflow-x: auto; scrollbar-width: none; }
 html body .fmq-devs::-webkit-scrollbar { display: none; }
 html body .fmq-devs button { flex: none; white-space: nowrap; padding: 0 10px; }
+
+/* R33 G21 (owner: "Sam Charge card page: the rig looks cheap"): the points battery as a real unit. A machined graphite shell
+   with a bevelled rim and a metal terminal cap, a floor shadow under it, glass cells that light from inside with a soft
+   highlight, a light that runs through the charged cells, the charge read out above and the level names below, level. */
+html body :is(.sp-sec, .ms2, div) .ps .sp-eb.sp-eb.sp-eb { color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; opacity: 1 !important; }
+html body .ps-bat { display: grid !important; gap: 12px; padding: 0 !important; align-items: stretch !important; }
+html body .ps-read { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+html body .ps-read-l { display: inline-flex; align-items: center; gap: 8px; font: 700 15px 'Space Grotesk', Inter, 'IBM Plex Sans Arabic', sans-serif; color: #fff; }
+html body .ps-bolt { position: static !important; width: 18px !important; height: 18px !important; fill: #F7C032; filter: drop-shadow(0 0 6px rgba(247,192,50,.7)); }
+html body .ps-pct { font: 700 15px 'JetBrains Mono', monospace; color: #F7C032; letter-spacing: .02em; }
+html body .ps-shell { position: relative; display: flex; align-items: center; padding-inline-end: 16px; }
+html body .ps-shell::after { content: ''; position: absolute; left: 6%; right: 10%; bottom: -16px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); filter: blur(2px); pointer-events: none; }
+html body .ps-cells { position: relative; z-index: 1; flex: 1; gap: 7px !important; padding: 10px !important; min-height: 140px !important; border: 0 !important; border-radius: 20px !important;
+  background: linear-gradient(180deg, #17181A, #1E1F22) padding-box, linear-gradient(160deg, #6A6E74, #3A3C40 35%, #26282B 60%, #55585E) border-box !important;
+  border: 3px solid transparent !important; box-shadow: inset 0 2px 8px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.05), 0 1px 0 rgba(255,255,255,.08), 0 18px 30px -18px rgba(0,0,0,.8) !important; }
+html body .ps-cells i { border-radius: 10px !important; padding: 0 !important; background: linear-gradient(180deg, #2A2C30, #222326) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -2px 6px rgba(0,0,0,.4) !important; overflow: hidden; }
+html body .ps-cells i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 38%); pointer-events: none; }
+html body .ps-cells i.on { background: radial-gradient(120% 70% at 50% 100%, #FFE08A, rgba(255,224,138,0) 70%), linear-gradient(180deg, #FFD35A, #F7C032 55%, #DCA422) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -3px 8px rgba(150,100,0,.35), 0 0 16px rgba(247,192,50,.35) !important; }
+html body .ps-cells i.on em { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%); background-size: 100% 60%; background-repeat: no-repeat; animation: psRun 2.6s cubic-bezier(.4,0,.2,1) infinite; animation-delay: calc(var(--d, 0) * 1s); opacity: .55; }
+html body .ps-cells i:nth-child(2) em { --d: .18; } html body .ps-cells i:nth-child(3) em { --d: .36; } html body .ps-cells i:nth-child(4) em { --d: .54; } html body .ps-cells i:nth-child(5) em { --d: .72; }
+html body .ps-cells i.next::before { background: linear-gradient(180deg, rgba(247,192,50,.55), rgba(220,164,34,.7)) !important; box-shadow: 0 -1px 0 rgba(255,230,150,.9), 0 -6px 14px rgba(247,192,50,.35); }
+html body .ps-cells i.cur { animation: psPulse 2.4s ease-in-out infinite !important; }
+html body .ps-nub { position: absolute !important; inset-inline-end: 0; width: 14px !important; height: 52px !important; border-radius: 0 8px 8px 0 !important; background: linear-gradient(180deg, #74787E, #45484D 45%, #2E3033 55%, #5C5F65) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 8px rgba(0,0,0,.45); }
+html[dir="rtl"] body .ps-nub { border-radius: 8px 0 0 8px !important; }
+html body .ps-lbl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; padding: 6px 29px 0 13px; }
+html[dir="rtl"] body .ps-lbl { padding: 6px 13px 0 29px; }
+html body .ps-lbl span { font: 700 10.5px 'JetBrains Mono', 'IBM Plex Sans Arabic', monospace; letter-spacing: .03em; color: #8E9196; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+html body .ps-lbl span.on { color: #F7C032; }
+@keyframes psRun { 0% { background-position: 0 -120%; } 60%, 100% { background-position: 0 260%; } }
+@media (prefers-reduced-motion: reduce) { html body .ps-cells i.on em, html body .ps-cells i.cur { animation: none !important; } }
+@media (max-width: 560px) { html body .ps-cells { min-height: 104px !important; padding: 7px !important; gap: 5px !important; } html body .ps-lbl { gap: 5px; padding: 4px 25px 0 10px; } html body .ps-lbl span { font-size: 9px; } }
+/* R33 self-check (G-S8 family): "Apply for a Supply card" on the yellow Sam Supply band was a white button with only a graphite
+   outline. It is a filled graphite button with white text now, like every other main action on a yellow surface. */
+html body .sp-btn.ms2-cta.dark { background: #26282B !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: 0 8px 18px -10px rgba(38,40,43,.6) !important; border: 0 !important; }
+html body .sp-btn.ms2-cta.dark:hover { background: #3D3E3F !important; box-shadow: 0 0 0 3px rgba(255,255,255,.55), 0 10px 22px -10px rgba(38,40,43,.7) !important; }
