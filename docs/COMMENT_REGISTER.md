@@ -1821,3 +1821,52 @@ tablet and laptop. Nothing here counts as done until it is checked again in the 
 - [x] F2 Model hint on part cards: phone smaller than the carton, sometimes shows a bit of its front (badly cut), no rule (e.g. always hidden 50%): messy. Make it follow one rule. — Done: one fixed rule on every card. Phone = 1.1× carton height, on the carton floor line, 0.235 of its height shows beside the carton (about half its back), rest hidden. Only the measured back-only strip of each photo is used (2,472 phone photos; fronts, tablets, watches and side views get no phone). Carton box measured for all 332 renders; Arabic mirrors to the right. Picture area is now a square so the rule holds on laptop, tablet and phone.
 - [x] F3 Back covers still meh, very flat; check every part render and push them more real. — Done: two real faults found and fixed in the cover renderer. (1) The glass bevel sampled empty canvas past the rounded outline, so every corner showed a black "rubber bumper"; corners now sample the cover itself and catch a bright rim. (2) Since R29 thickened the bevel, the whole camera (lens glass, coatings, flash, island plate) sat buried under the glass and only the metal rims showed; it now sits on the real surface. Plus one soft reflection band across the glass. All 209 cover renders redone (solo, tilt, inside, carton, Arabic, Cover+Lens, Cover+Chassis, Housing); the 8 protected Apple owner-photo ids untouched. Screens and cameras unchanged.
 - [x] F4 Review every Samsoom pop-up: same rules and look, professional; test his emotes; dark system setting = all pop-ups dark, light = all light; airplane/offline pop-up must appear like the Wi-Fi problem one; the site crash/error message must match the branding. Test on phone and tablet too. — Done: pop-ups follow the device setting live (Quick settings: Auto / Light / Dark, Auto by default, applied before first paint). The theme changes pop-ups only: the Shop page no longer turns dark (its text vanished) and card maker tags stay light. Cookie banner and add-to-cart pill now white in light mode. Crash screen on brand (graphite studio + yellow LED, card follows theme; the bare fallback follows the system). Offline (airplane) uses the same notice as the Wi-Fi one, tested going offline and back. All 28 emotes + 7 pop-up stories checked light and dark at /preview/samsoom; crash screen at /preview/error (both hidden, not indexed). Tested 1440/820/390 in light and dark; fn 19/19.
+
+## R33 (owner, 28 Dec, after the R32 deploy) — open
+Home
+- [ ] G1 Hero: iPad + phone look moved/tilted; put them back flat and where they were. Circuits around the iPad must hide behind it, none ending in open air.
+- [ ] G2 Hero eyebrow: dot separator missing between "SINCE 2003" and "WHOLESALE & RETAIL".
+- [ ] G3 Loading screen: remove the messy ring of different lines around the logo.
+- [ ] G4 Pop-up buttons (WhatsApp sheet, e-mail options, Send e-mail): graphite turns grey with grey text on hover/press (ghost). Fix to one button family.
+- [ ] G5 Pop-up brand icons (WhatsApp, WeChat, e-mail, socials, Google): all ~10% smaller and one size; e-mail ones are huge.
+- [ ] G6 Send e-mail sheet shows 4 apps only: add a "More options" button.
+- [ ] G7 Website chat: replace the cartoon icon; remove the sharp rectangular gradient behind "Chat with us"; WhatsApp/website chat/e-mail rows must share one hover effect (lift, soft glow, shine).
+- [ ] G8 Language picker + every Samsoom pop-up got smaller/narrower on laptop: restore the laptop size (R32 shrink must apply upright only).
+- [ ] G9 Theme default = light; Auto (system) only as a manual option.
+- [ ] G10 Samsoom emotes: always a pause (neutral face) between two emotes; serious pop-ups (VPN, screenshot) rest on a neutral, realistic face.
+- [ ] G11 Translating pop-up: at 100% he jumps then slides to the right of his frame. Fix.
+- [ ] G12 Tab-icon notification LED (grey/yellow) no longer shows.
+- [ ] G13 Circuit random speed/timing must apply to graphite traces too, not only yellow.
+- [ ] G14 Samsoom hands identical everywhere (welcome + language picker show grey gloves).
+- [ ] G15 iPad ad: full rework. Brand circuit lines clash with the ad's circuit; black boxes behind title words (want a brand-colour reveal); quality and manufacturer tags must match the shop's; show the shop in real use (not just a Live demo tag); better end message and logo reveal.
+- [ ] G16 Brand ticker: hover does not always freeze/apply; add an × at the top so the opened card can stay open while reading.
+- [ ] G17 Teardown ad: ending far too fast. Stop tilting phones site-wide (real, straight).
+- [ ] G18 Quality tags: the (i) button joins the tag as one piece (like What we offer).
+- [ ] G19 What we offer: parts rework — one size and placement rule, real LCDs/protectors (no fake sharp edges), believable arrangement.
+- [ ] G20 Circuits in What we offer and other pages must match the Home hero (not cartoon/3D).
+- [ ] G21 Rig page: graphite not black; rig not tilted, real. Rig phone + teardown ads: light rays far too fast (flash). Sam Circuit card page: the rig on the left looks cheap.
+- [ ] G22 DEALS & ARRIVALS bar (top right): continuous smooth movement, no lag/freeze/skip.
+- [ ] G23 Story timeline: broken graphite circuit top-right at the branches map; restore the scroll-linked circuits and progress bar.
+- [ ] G24 Feed: screen drifts out of the phone frame (one piece); Instagram brand glow missing; TikTok black-on-black button; fill the empty right side (no text bars).
+- [ ] G25 Request console: visit-us hours bar → use the hours pop-up style; WeChat button green; no clear/glassy graphite default buttons (shine only as an effect).
+- [ ] G26 Google reviews background: the hero's steel material.
+- [ ] G27 Pre-footer show: must start when you arrive (logo lit, spotlights down are already done before).
+- [ ] G28 Every button effect, animation and quality: one shared family per button type, precise detail.
+Shop
+- [ ] G29 Buttons with different effects (My devices, Add a device, Only parts..., selected phone): one family.
+- [ ] G30 Find My Part: check every model file was cut and included; sort newest first; multi-select on hover-open; an All button (phones+tablets+watches); multi-select across brands; Book a repair: follow-up options beyond WhatsApp (notification, bill, details); smarter rewards/achievements/notifications.
+- [ ] G31 Part family representatives: rework quality, styling, structure, sizing.
+- [ ] G32 Ads show parts too big: keep breathing room.
+- [ ] G33 Full filters button too tight to the scroll bar.
+- [ ] G34 Scroll bars: all scroll with a touchpad; brand colours everywhere, no default grey.
+- [ ] G35 Currency Samsoom pop-up (and all Samsoom pop-ups): same sizing as the others, not long.
+- [ ] G36 Achievements reveal: bring back suspense sound while tokens animate in, then the ta-da.
+- [ ] G37 "Showing: ..." line: better than big bold text. "How to get trade prices" link: no gap, no underline, no odd yellow fill; shared button rules.
+- [ ] G38 Phone backs behind cartons: one size rule; the model back must not be taller than the rest; all parts the same size and position rule (back cover vs front).
+- [ ] G39 Product quick view button: centred again (now broken, on top).
+- [ ] G40 Shop search bar: broken/ugly; send button not a plain yellow box with odd motion; search clashes with Compare; sizing.
+- [ ] G41 Manufacturer tags: bring back their own colours (now black).
+- [ ] G42 Breadcrumb (shop header + product pop-up): no boxes, tight spacing, no grey rectangular fill on hover.
+- [ ] G43 "Done shopping" pop-up: two white outlined buttons already glowing; no outline-only buttons anywhere (Order it).
+- [ ] G44 About this model: rework, title and product display messy.
+- [ ] G45 Cookies "Choose" panel: broken/ugly effects; redo.
