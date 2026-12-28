@@ -3,6 +3,7 @@
 // Logic class from design/project/SE Teardown.dc.html, unchanged except for this header, the export
 // and webpackIgnore on runtime imports. Converted 12 Oct 2026; maintained by hand since.
 import React from 'react';
+import { innerCanScroll } from '@/lib/innerScroll';
 import { comingSoon } from '@/components/g17/ComingSoon';
 import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { registerScene } from '@/dc/gl-budget';
@@ -164,7 +165,7 @@ class Component extends DCLogic {
       const q = Math.round(this.td.p * 1000) / 1000; if (q !== this.state.p || Math.abs(ent - this.state.ent) > 0.01) this.setState({ p: q, ent }); };
     // one gesture = one step; input while animating (and trackpad inertia) is swallowed; the two ends release the page
     this.gUsed = false; this.lastW = 0;
-    this.onWheel = (e) => { if (this.isMob() || this.props.fw || !e.deltaY) return;
+    this.onWheel = (e) => { if (this.isMob() || this.props.fw || !e.deltaY || innerCanScroll(e)) return; /* R33 G34 */
       /* owner (final Home): the tail of the push that left the show (trackpad momentum, a fast wheel burst) is swallowed for a short window after release,
          so it cannot carry the page several sections down; a pause or a fresh, stronger push is current input and scrolls the page at once */
       if (this.mode !== 'film') { const n2 = performance.now(), d2 = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);

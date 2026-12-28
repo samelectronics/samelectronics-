@@ -1995,19 +1995,21 @@ html *::-webkit-scrollbar-corner { background: transparent !important; }
 .mc-btn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px 0 8px; border: 0; border-radius: 999px; background: #F2F3F4; color: #26282B; font: 600 14px Inter, sans-serif; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); transition: background .2s, transform .2s; }
 .mc-btn:hover { background: #FFF4D2; transform: translateY(-1px); }
 .mc-logos { display: inline-flex; }
-.mc-logos i, .mc-row i, .mc-dot { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; font-style: normal; box-shadow: 0 0 0 2px #fff, 0 3px 6px -2px rgba(0,0,0,.35); }
+.mc-logos i, :where(.mc-veil) .mc-row i, .mc-dot { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; font-style: normal; box-shadow: 0 0 0 2px #fff, 0 3px 6px -2px rgba(0,0,0,.35); }
 .mc-logos i { margin-inline-end: -8px; animation: mcOn 4s calc(var(--i) * .5s) infinite both; }
 .mc-logos i svg { width: 17px; height: 17px; }
 @keyframes mcOn { 0%, 6% { opacity: 0; transform: scale(.4) translateY(6px); } 16%, 78% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: scale(.7); } }
 .mc-veil { position: fixed; inset: 0; z-index: 9900; display: grid; place-items: center; padding: 20px; background: rgba(31,32,35,.55); backdrop-filter: blur(6px); }
-.mc { position: relative; width: min(440px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 24px; border-radius: 24px; background: #fff; color: #26282B; box-shadow: 0 0 0 1.5px #F7C032, 0 36px 80px -28px rgba(0,0,0,.7); display: flex; flex-direction: column; gap: 14px; animation: lvsCard .4s cubic-bezier(.2,1.2,.35,1) both; }
+/* R33 G-S3: the e-mail chooser's .mc / .mc-row are scoped to its veil (zero added specificity): unscoped, they also hit the
+   member card (.mc wrapper, .mc-row chip row), which drew a white mount round every card and a grey band across it */
+:where(.mc-veil) > .mc { position: relative; width: min(440px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 24px; border-radius: 24px; background: #fff; color: #26282B; box-shadow: 0 0 0 1.5px #F7C032, 0 36px 80px -28px rgba(0,0,0,.7); display: flex; flex-direction: column; gap: 14px; animation: lvsCard .4s cubic-bezier(.2,1.2,.35,1) both; }
 .mc-x { position: absolute; right: 14px; top: 14px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #F2F3F4; color: #26282B; display: grid; place-items: center; cursor: pointer; }
 .mc-h { display: flex; align-items: center; gap: 10px; padding-inline-end: 40px; font: 700 20px 'Space Grotesk', sans-serif; }
 .mc-list { display: flex; flex-direction: column; gap: 8px; }
-.mc-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: 0; border-radius: 14px; background: #F7F8F9; color: #26282B; font: 600 16px Inter, sans-serif; text-align: start; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(38,40,43,.07); transition: background .2s, transform .2s; }
-.mc-row:hover { background: #FFF4D2; transform: translateX(2px); } .mc-row span { flex: 1; } .mc-row svg { color: #8A8E94; }
-.mc-row i { width: 36px; height: 36px; box-shadow: none; } .mc-row i svg { width: 22px; height: 22px; }
-html[dir='rtl'] .mc-row svg { transform: scaleX(-1); }
+:where(.mc-veil) .mc-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: 0; border-radius: 14px; background: #F7F8F9; color: #26282B; font: 600 16px Inter, sans-serif; text-align: start; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(38,40,43,.07); transition: background .2s, transform .2s; }
+:where(.mc-veil) .mc-row:hover { background: #FFF4D2; transform: translateX(2px); } :where(.mc-veil) .mc-row span { flex: 1; } :where(.mc-veil) .mc-row svg { color: #8A8E94; }
+:where(.mc-veil) .mc-row i { width: 36px; height: 36px; box-shadow: none; } :where(.mc-veil) .mc-row i svg { width: 22px; height: 22px; }
+html[dir='rtl'] :where(.mc-veil) .mc-row svg { transform: scaleX(-1); }
 .mc-meta { display: flex; flex-direction: column; gap: 6px; } .mc-meta > span { display: flex; gap: 10px; align-items: baseline; font: 500 14px Inter, sans-serif; }
 .mc-meta small { flex: none; width: 64px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #8A8E94; }
 .mc-msg { margin: 0; max-height: 220px; overflow: auto; padding: 14px; border-radius: 14px; background: #F2F3F4; font: 400 13.5px/1.5 Inter, sans-serif; white-space: pre-wrap; word-break: break-word; }
@@ -2027,7 +2029,7 @@ html[dir='rtl'] .mc-row svg { transform: scaleX(-1); }
 .mc-btn > .ct-ic { width: 18px; height: 18px; }
 .mc h2.mc-h { margin: 0 0 11px; }
 .mc h2.mc-h:focus { outline: none; }
-.mc-row > .ct-ic { width: 30px; height: 22px; color: #565b62; background-color: currentColor !important; }
+:where(.mc-veil) .mc-row > .ct-ic { width: 30px; height: 22px; color: #565b62; background-color: currentColor !important; }
 .mc-b.y { text-decoration: none; }
 
 .se-itp .se-itp-h { font-size: 19px; line-height: 1.17; }

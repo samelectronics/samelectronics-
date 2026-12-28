@@ -58,7 +58,7 @@ class Component extends DCLogic {
     // never replays it.
     try { const H = document.documentElement; H.classList.add('se-intro'); const wait = () => { const top = document.getElementById('top'); if (top && top.hasAttribute('data-in')) this.introT = setTimeout(() => { H.classList.add('se-intro-done'); H.classList.remove('se-intro'); }, 3600); else this.introR = requestAnimationFrame(wait); }; wait(); } catch (e) {}
     this.buyIv = setInterval(() => { if (document.hidden || window.scrollY > 600 || this.state.fmpOpen) return; const D = this.state.data; if (!D) return; const p = D.products.find((x) => x.stock_qty > 3 && x.category === 'SCR'); if (!p) return; this.flyToCart(); }, 12000);
-    this.onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openSearch(); } else if (e.key === 'Escape') this.setState({ posterI: null, spOpen: false, chatOpen: false, fmpOpen: false, drawerMap: false, drawerCart: false }); };
+    this.onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openSearch(); } else if (e.key === 'Escape') this.setState({ hover: null, posterI: null, spOpen: false, chatOpen: false, fmpOpen: false, drawerMap: false, drawerCart: false }); };
     window.addEventListener('keydown', this.onKey);
     this.onLib = (e) => this.setState({ lib: e.detail }); window.addEventListener('se:parts-lib', this.onLib); this.libT = setTimeout(() => { if (!window.seParts) return; const lb = window.seParts.peek(); if (lb && lb.large && lb.large.length >= 8) this.setState({ lib: lb }); else window.seParts.get(); }, 400);
     window.__seHome = this; // R10 B12: the live page instance (the shared reel controller opens posters on it)
@@ -726,10 +726,14 @@ class Component extends DCLogic {
       clearTimeout(t2); clearTimeout(t3);
       document.removeEventListener('pointermove', watch); window.removeEventListener('scroll', back);
       c.classList.add('back');
-      this.hideT = setTimeout(() => this.setState({ hover: null }), 120);
+      // R33 G16: the brand card stays open (pinned) after the logo goes back into the belt; the × or Esc closes it
       el.style.transition = 'opacity .42s ease .08s'; el.style.opacity = '';
       setTimeout(() => { glide.cancel(); c.remove(); if (this._pop && this._pop.c === c) this._pop = null; setTimeout(() => { el.style.transition = ''; }, 500); }, 440);
     };
+    // R33 G16 (owner: "sometimes it doesn't freeze and apply the rules like the others"): sliding from one brand straight onto the
+    // next fired the new brand's hover while this copy was still easing back (440 ms), so it was ignored; the pointer was already
+    // on it, so it never fired again. The next brand now ends this copy at once and takes over.
+    this._pop.kill = () => { back(); glide.cancel(); c.remove(); el.style.transition = ''; el.style.opacity = ''; if (this._pop && this._pop.c === c) this._pop = null; };
     document.addEventListener('pointermove', watch, { passive: true }); window.addEventListener('scroll', back, { passive: true });
   }
   renderVals() {
@@ -752,7 +756,7 @@ class Component extends DCLogic {
     /* 14 Oct §06: three copies, so no gap at any width */ const BC = { apple: '#F5F5F7', samsung: '#5B7BFF', google: '#4F8CF7', xiaomi: '#FF6900', redmi: '#FF3B30', poco: '#FFD100', huawei: '#FF3B4E', honor: '#7FD0FF', oppo: '#2BCB8B', realme: '#FFC915', oneplus: '#FF3341', vivo: '#5B78FF', infinix: '#5BD96A', tecno: '#3D8BFF', nokia: '#3D8BFF' }; // R6 §04: each brand in its own color on hover
     const GRP = Object.fromEntries(((D && D.brandGroups) || []).map((g) => [g.id, g.name])), BG = Object.fromEntries(((D && D.brands) || []).map((b) => [b.id, b.group]));
     const rail = [...stats, ...stats, ...stats].map((b, i, all) => { const hv = s.hover && s.hover.id === b.id, l = Math.max(1, Math.round((b.stock / maxS) * 4)), nx = all[(i + 1) % all.length]; return { id: b.id, grpEnd: BG[b.id] !== BG[nx.id] || BG[b.id] === 'standalone', color: hv ? BC[b.id] || '#F7C032' : 'rgba(255,255,255,.85)', glow: 'none', lift: hv ? -2 : 0, /* Urgent 2: quiet white at 85%, its own color only on hover */ raw: b.stock, bars: [0, 1, 2, 3].map((i) => ({ h: 5 + i * 4, c: i < l ? '#F7C032' : 'rgba(255,255,255,.2)' })),
-      enter: (e) => { if (this._pop) return; clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const el = e.currentTarget, hr = h.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; const hv = { id: b.id, x: (r.left - hr.left + r.width / 2) / sc }; this.railPop(el, () => this.setState({ hover: hv })); }, leave: () => { if (this._pop) return; this.hideT = setTimeout(() => this.setState({ hover: null }), 220); } }; });
+      enter: (e) => { if (this._pop) { if (this._pop.el === e.currentTarget) return; this._pop.kill && this._pop.kill(); } clearTimeout(this.hideT); const h = this.heroRef.current; if (!h) return; const el = e.currentTarget, hr = h.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = hr.width / h.offsetWidth || 1; const hv = { id: b.id, x: (r.left - hr.left + r.width / 2) / sc }; this.railPop(el, () => this.setState({ hover: hv })); }, leave: () => {} /* R33 G16: the card stays pinned until the × or Esc */ }; });
     const hb = s.hover && stats.find((b) => b.id === s.hover.id);
     // iPad inventory
     if (!this._ip && D) { let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const pool = P.filter((p) => p.stock_qty > 0 && p.model_id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } this._ip = pool.slice(0, 26); }
@@ -864,7 +868,7 @@ class Component extends DCLogic {
 
       rail, railPlay: 'running', /* R22 #22: the belt never stops; the hovered brand pops out of it (railPop) */ totalRaw: total, brandCount: stats.length, modelCount: D ? D.models.length : 0, hasHover: !!hb,
       panel: hb ? { id: hb.id, x: Math.min(1080, Math.max(20, s.hover.x - 170)), name: hb.name, group: BG[hb.id] && BG[hb.id] !== 'standalone' ? GRP[BG[hb.id]] : '', models: hb.models, skus: hb.skus, stock: fmt(hb.stock), top: hb.top, go: () => this.openFmpAt(hb.id) } : { id: 'apple', x: 0, name: '', group: '', models: 0, skus: 0, stock: '0', top: [], go: () => {} },
-      panelEnter: () => clearTimeout(this.hideT), panelLeave: () => { this.hideT = setTimeout(() => this.setState({ hover: null }), 220); },
+      panelEnter: () => clearTimeout(this.hideT), panelLeave: () => {}, panelClose: (ev) => { ev && ev.stopPropagation && ev.stopPropagation(); clearTimeout(this.hideT); this.setState({ hover: null }); },
       offer, services,
       ...this.memo('A', s, () => this.extA(s, D, P, fmt, cl, pad, bars, KIND)),
       ...this.memo('B', s, () => this.extB(s, D, P, fmt, cl, pad)),

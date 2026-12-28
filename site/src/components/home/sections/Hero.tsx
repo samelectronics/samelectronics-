@@ -1773,6 +1773,11 @@ export default function Hero({ v }: { v: Vals }) {
               {'\n        '}
               {/* owner (27 Oct): one layout for every brand. Row 1: the logo (capped width, never squeezed) and the stock;
                   row 2: the brand's group on its own line, so long logos (OnePlus…) never collide or wrap. */}
+              {/* R33 G16 (owner: "should we include an x button on top to close it, so you can keep it opened for the customer
+                  to scroll up and read the card"): the card stays open once a brand is hovered; this closes it (Esc too) */}
+              <button type="button" className="se-bp-x" aria-label="Close" onClick={v.panelClose}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
               <div className="se-bp-head">
                 <span className="se-bp-logo"><SEBrandLogo brand={v.panel?.id} color="#FFFFFF" h="24" /></span>
                 <span className="se-bp-stock">

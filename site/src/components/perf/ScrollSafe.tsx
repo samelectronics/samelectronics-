@@ -6,6 +6,7 @@
 //  · calm window: right after a programmatic jump (e.g. Skip), leftover momentum is ignored (window.__seCalmUntil);
 //  · never interferes inside menus, lists, dialogs or anything that scrolls on its own, or while a section owns the scroll.
 import { useEffect } from 'react';
+import { innerCanScroll } from '@/lib/innerScroll';
 
 type W = Window & { __seCalmUntil?: number; __seOwnScroll?: boolean; __seRigHold?: boolean };
 
@@ -26,6 +27,7 @@ export default function ScrollSafe() {
     let winStart = 0, winSum = 0;
     const onWheel = (e: WheelEvent) => {
       const now = performance.now();
+      if (innerCanScroll(e)) return; // R33 G34: a box under the pointer that can scroll takes it, even in the calm window
       if (!e.ctrlKey && (w.__seCalmUntil || 0) > now) { e.preventDefault(); return; } // leftover momentum after a jump: ignored
       if (e.ctrlKey || e.defaultPrevented || w.__seOwnScroll) return;
       if (innerScroller(e.target)) return;

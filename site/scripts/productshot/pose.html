@@ -88,6 +88,9 @@ let sd = 7; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
 const paper = (x, w, h, base, amt = 6) => { x.fillStyle = base; x.fillRect(0, 0, w, h); const id = x.getImageData(0, 0, w, h), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0); };
 const barcode = (x, X, Y, w, h, seed = 7) => { x.fillStyle = '#111'; let r = seed; for (let i = X; i < X + w; ) { r = (r * 9301 + 49297) % 233280; const bw = 1.4 + (r / 233280) * 4.2; if ((r >> 3) % 2) x.fillRect(i, Y, bw, h); i += bw + 1.4 + ((r >> 5) % 3); } };
 const qr = (x, X, Y, s, seed = 3) => { const n = 25, c = s / n; let r = seed; x.fillStyle = '#111'; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { r = (r * 9301 + 49297) % 233280; if (r % 2) x.fillRect(X + i * c, Y + j * c, c + 0.3, c + 0.3); } [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([a, b]) => { x.fillStyle = '#111'; x.fillRect(X + a * c, Y + b * c, 7 * c, 7 * c); x.fillStyle = '#fff'; x.fillRect(X + (a + 1) * c, Y + (b + 1) * c, 5 * c, 5 * c); x.fillStyle = '#111'; x.fillRect(X + (a + 2) * c, Y + (b + 2) * c, 3 * c, 3 * c); }); };
+// R33 G38: an outline whose closing arc ends on its start point has that point twice; ExtrudeGeometry's bevel folds there
+// (the notch at a cover's corner). Every extruded outline goes through this first
+const noDup = (q) => { const pts = q.getPoints(48).filter((v, i, A) => i === 0 || v.distanceTo(A[i - 1]) > 1e-5); if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-5) pts.pop(); const o = new THREE.Shape(pts); o.holes = (q.holes || []).map((h) => { const hp = h.getPoints(48).filter((v, i, A) => i === 0 || v.distanceTo(A[i - 1]) > 1e-5); if (hp.length > 2 && hp[0].distanceTo(hp[hp.length - 1]) < 1e-5) hp.pop(); return new THREE.Path(hp); }); return o; };
 const rshape = (w, h, r) => { const s = new THREE.Shape(), x0 = -w / 2, y0 = -h / 2; s.moveTo(x0 + r, y0); s.lineTo(x0 + w - r, y0); s.absarc(x0 + w - r, y0 + r, r, -PI / 2, 0); s.lineTo(x0 + w, y0 + h - r); s.absarc(x0 + w - r, y0 + h - r, r, 0, PI / 2); s.lineTo(x0 + r, y0 + h); s.absarc(x0 + r, y0 + h - r, r, PI / 2, PI); s.lineTo(x0, y0 + r); s.absarc(x0 + r, y0 + r, r, PI, PI * 1.5); return s; };
 
 // small builders for the kit parts (owner, 27 Oct)
@@ -309,8 +312,8 @@ function flexStrip(len, domes, conn = true) { // a side-key flex: amber polyimid
 const SUBB = {
   // Display
   p28: (g) => { const w = PW * 0.96, h = PH * 0.97, R = 0.2; const sh = (W2, H2, r) => { const q = new THREE.Shape(); q.moveTo(-W2 / 2 + r, -H2 / 2); q.lineTo(W2 / 2 - r, -H2 / 2); q.absarc(W2 / 2 - r, -H2 / 2 + r, r, -PI / 2, 0); q.lineTo(W2 / 2, H2 / 2 - r); q.absarc(W2 / 2 - r, H2 / 2 - r, r, 0, PI / 2); q.lineTo(-W2 / 2 + r, H2 / 2); q.absarc(-W2 / 2 + r, H2 / 2 - r, r, PI / 2, PI); q.lineTo(-W2 / 2, -H2 / 2 + r); q.absarc(-W2 / 2 + r, -H2 / 2 + r, r, PI, PI * 1.5); return q; };
-    const gm = new THREE.MeshPhysicalMaterial({ color: 0x1c2330, transparent: true, opacity: 0.42, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 3, iridescence: 0.15, side: THREE.DoubleSide, depthWrite: false });
-    const sheet = new THREE.Mesh(new THREE.ExtrudeGeometry(sh(w, h, R), { depth: 0.012, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 6, curveSegments: 48 }), gm); g.add(sheet);
+    const gm = new THREE.MeshPhysicalMaterial({ color: 0xeef3f7, transparent: true, opacity: 0.15, roughness: 0.015, clearcoat: 1, clearcoatRoughness: 0.005, envMapIntensity: 3.2, iridescence: 0.12, side: THREE.DoubleSide, depthWrite: false }); /* R33 G19: clear glass, not a grey slab */
+    const sheet = new THREE.Mesh(new THREE.ExtrudeGeometry(noDup(sh(w, h, R)), { depth: 0.012, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 6, curveSegments: 48 }), gm); g.add(sheet);
     const bd = sh(w - 0.02, h - 0.02, R - 0.01); bd.holes.push(sh(w - 0.13, h - 0.2, R - 0.06)); const border = new THREE.Mesh(new THREE.ShapeGeometry(bd, 48), new THREE.MeshPhysicalMaterial({ color: 0x0a0b0d, roughness: 0.3, clearcoat: 0.6 })); border.position.z = -0.002; g.add(border);
     const tail = ribbon(0.36, 0.7); tail.position.set(0, -h / 2 - 0.3, -0.004); g.add(tail); const ic = RB(0.2, 0.1, 0.02, 0.01, mBlack(0.3)); ic.position.set(0, -h / 2 - 0.2, 0.006); g.add(ic); const k = btb(0.3); k.position.set(0, -h / 2 - 0.66, 0.008); g.add(k);
     const hole = CY(0.05, 0.004, new THREE.MeshPhysicalMaterial({ color: 0x060607, roughness: 0.2 })); hole.position.set(0, h / 2 - 0.17, 0.024); g.add(hole);
@@ -383,9 +386,23 @@ const screenPart = (withFrame) => { const q = new THREE.Group(), sc = new THREE.
   sc.traverse((m) => { if (!m.isMesh) return; if (m.material === S.M.screen) m.material = dm; else if (Array.isArray(m.material) && m.material[0] === S.M.screen) m.material = [dm, m.material[1]]; }); q.add(sc);
   if (withFrame) { const f = S.L[1].clone(true); f.position.set(0, 0, -0.08); q.add(f); } else { const bp = RB(PW - 0.05, PH - 0.05, 0.03, 0.17, mMetal(0x9ca1a7, 0.45)); bp.position.z = -0.045; q.add(bp); }
   const fl = RB(0.34, 0.5, 0.006, 0.02, mFlex()); fl.position.set(0, -PH / 2 - 0.2, -0.05); q.add(fl); const cn = connector(0.24); cn.position.set(0, -PH / 2 - 0.45, -0.04); q.add(cn); return q; };
-const temperedGlass = (blue) => { const q = new THREE.Group(); const gm = new THREE.MeshPhysicalMaterial({ color: 0xdfe8ef, transparent: true, opacity: 0.32, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 2.6, side: THREE.DoubleSide, depthWrite: false });
-  const pl = RB(PW * 0.98, PH * 0.98, 0.012, 0.2, gm); q.add(pl); const edge = RB(PW * 0.98, PH * 0.98, 0.002, 0.2, new THREE.MeshPhysicalMaterial({ color: 0x111214, transparent: true, opacity: 0.5, roughness: 0.3, depthWrite: false })); edge.scale.set(1, 1, 1); edge.position.z = -0.007; edge.visible = true; edge.scale.set(1, 1, 1);
-  const tab = RB(0.22, 0.12, 0.004, 0.02, new THREE.MeshPhysicalMaterial({ color: blue ? 0x5aa0d8 : 0x8fd18a, roughness: 0.45 })); tab.position.set(PW * 0.38, PH * 0.47, 0.01); q.add(tab); q.add(edge); const inner = RB(PW * 0.9, PH * 0.92, 0.003, 0.16, new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.05, clearcoat: 1, envMapIntensity: 2, depthWrite: false })); inner.position.z = 0.008; q.add(inner); return q; }; // the black full-glue print round the edge, the clear window inside
+// R33 G19 (owner: "the protectors look fake, their sharp edges are so fake"): RB clamps its corner radius to half the depth, so a
+// 0.012-thick plate came out with square corners and read as a grey card. Real tempered glass: the phone's own corner radius, a
+// 2.5D bevel that catches a bright rim of light, a black full-glue print round the edge with the earpiece slot in it, a near-clear
+// window, and the coloured peel tab.
+const rrS = (w, h, r, cx = 0, cy = 0, P = THREE.Shape) => { const s = new P(), x0 = cx - w / 2, y0 = cy - h / 2; s.moveTo(x0 + r, y0); s.lineTo(x0 + w - r, y0); s.absarc(x0 + w - r, y0 + r, r, -PI / 2, 0); s.lineTo(x0 + w, y0 + h - r); s.absarc(x0 + w - r, y0 + h - r, r, 0, PI / 2); s.lineTo(x0 + r, y0 + h); s.absarc(x0 + r, y0 + h - r, r, PI / 2, PI); s.lineTo(x0, y0 + r); s.absarc(x0 + r, y0 + r, r, PI, PI * 1.5); return s; };
+const temperedGlass = (blue) => { const q = new THREE.Group(), w = PW * 0.98, h = PH * 0.98, R = Math.min(S.R || 0.22, 0.3), D = 0.012;
+  const gm = new THREE.MeshPhysicalMaterial({ color: 0xf3f7fa, transparent: true, opacity: 0.13, roughness: 0.015, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.005, envMapIntensity: 3.2, side: THREE.DoubleSide, depthWrite: false });
+  const sheet = new THREE.Mesh(new THREE.ExtrudeGeometry(noDup(rrS(w, h, R)), { depth: D, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.014, bevelSegments: 5, curveSegments: 48 }), gm); sheet.position.z = -D / 2; q.add(sheet);
+  // the black print: wider at the top where the earpiece sits, thin on the sides
+  const bd = rrS(w - 0.025, h - 0.025, R - 0.012); bd.holes.push(rrS(w - 0.13, h - 0.27, Math.max(0.05, R - 0.07), 0, -0.035, THREE.Path));
+  const print = new THREE.Mesh(new THREE.ShapeGeometry(bd, 48), new THREE.MeshPhysicalMaterial({ color: 0x0b0c0e, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6 })); print.position.z = -D / 2 - 0.001; q.add(print);
+  const slot = new THREE.Mesh(new THREE.ShapeGeometry(rrS(0.3, 0.04, 0.02, 0, h / 2 - 0.075), 24), new THREE.MeshPhysicalMaterial({ color: 0x3a3d42, roughness: 0.5 })); slot.position.z = -D / 2 - 0.0005; q.add(slot);
+  // the polished 2.5D rim: a fine bright line all the way round the front edge
+  const rim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rrS(w + 0.02, h + 0.02, R + 0.01).getPoints(96).map((v) => new THREE.Vector3(v.x, v.y, D / 2 + 0.006))), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 })); q.add(rim);
+  const rim2 = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rrS(w - 0.004, h - 0.004, R - 0.002).getPoints(96).map((v) => new THREE.Vector3(v.x, v.y, D / 2 + 0.007))), new THREE.LineBasicMaterial({ color: 0xdfe6ec, transparent: true, opacity: 0.35 })); q.add(rim2);
+  const tab = new THREE.Mesh(new THREE.ExtrudeGeometry(noDup(rrS(0.24, 0.13, 0.03)), { depth: 0.004, bevelEnabled: false, curveSegments: 12 }), new THREE.MeshPhysicalMaterial({ color: blue ? 0x5aa0d8 : 0x8fd18a, roughness: 0.4, transparent: true, opacity: 0.92 })); tab.position.set(w / 2 - 0.2, h / 2 - 0.05, D / 2 + 0.002); q.add(tab);
+  return q; };
 SUBB.dispKit = (g) => { // full display (screen + plate) · screen with frame · touch glass · tempered glass
   const a = screenPart(true); a.position.set(0.55, 0.06, -0.55); a.rotation.y = -0.32; a.scale.setScalar(0.9); g.add(a);
   const b = screenPart(false); b.position.set(-0.15, 0, 0); b.rotation.y = -0.12; g.add(b);
@@ -406,7 +423,7 @@ SUBB.housKit = (g) => { // back cover · middle frame · screw set · lens with 
 SUBB.accKit = (g) => { // screen protector + tempered glass, in their sleeves, and a privacy glass
   const a = temperedGlass(true); a.rotation.y = -0.25; a.position.set(0.35, 0.05, -0.4); g.add(a);
   const b = temperedGlass(false); b.rotation.y = -0.05; b.position.set(-0.3, -0.05, 0.1); g.add(b);
-  const sl = RB(PW * 0.62, PH * 0.42, 0.01, 0.05, new THREE.MeshPhysicalMaterial({ map: cv(400, 560, (x, w, h) => { x.fillStyle = '#F2F3F4'; x.fillRect(0, 0, w, h); x.fillStyle = '#F7C032'; x.fillRect(0, h * 0.86, w, h * 0.05); x.fillStyle = '#26282B'; x.font = '700 34px "Space Grotesk", Arial'; x.fillText('Tempered Glass', 24, 80); x.font = '500 20px Inter, Arial'; x.fillText('9H · 2.5D edge · clean kit', 24, 118); x.font = '600 18px "JetBrains Mono", monospace'; x.fillText('1. Wet wipe   2. Dry   3. Dust sticker', 24, h * 0.7); }), roughness: 0.55 }));
+  const sl = RB(PW * 0.62, PH * 0.42, 0.01, 0.05, new THREE.MeshPhysicalMaterial({ map: cv(400, 560, (x, w, h) => { x.fillStyle = '#F2F3F4'; x.fillRect(0, 0, w, h); x.fillStyle = '#F7C032'; x.fillRect(0, h * 0.86, w, h * 0.05); x.fillStyle = '#26282B'; x.font = '700 34px "Space Grotesk", Arial'; x.fillText('Tempered Glass', 24, 80); x.font = '500 20px Inter, Arial'; x.fillText('9H · 2.5D edge · clean kit', 24, 118); x.font = '600 17px "JetBrains Mono", monospace'; x.fillText('1. Wet wipe  2. Dry', 24, h * 0.66); x.fillText('3. Dust sticker', 24, h * 0.66 + 26); }), roughness: 0.55 }));
   sl.rotation.set(-0.08, 0.3, 0.04); sl.position.set(-0.75, -0.95, 0.7); g.add(sl);
   g.userData.size = [2.4, 3.1]; };
 // post-processing that turns a family's part into one of its sub-parts
@@ -605,13 +622,13 @@ function productBase() {
       x.fillStyle = 'rgba(0,0,0,.35)'; if (!PLATE) {} else if (ROUND) { x.beginPath(); x.ellipse(mx(isl.x + isl.w / 2), isl.y + isl.h / 2, isl.w / 2 + 6, isl.h / 2 + 6, 0, 0, PI * 2); x.lineWidth = 6; x.strokeStyle = 'rgba(0,0,0,.4)'; x.stroke(); } else { x.lineWidth = 6; x.strokeStyle = 'rgba(0,0,0,.4)'; rrp(x, mx(isl.x + isl.w) - 6, isl.y - 6, isl.w + 12, isl.h + 12, Math.min(isl.w, isl.h) * 0.24); x.stroke(); }
       x.fillStyle = '#EDEEEA'; x.fillRect(OW * 0.2, OH * 0.8, OW * 0.4, OH * 0.05); x.fillStyle = '#26282B'; x.font = '600 ' + Math.round(OH * 0.017) + 'px "JetBrains Mono", monospace'; x.fillText('SE-BCV-' + (BRD || 'gx').slice(0, 3).toUpperCase() + '  QC ✓', OW * 0.22, OH * 0.82); x.fillRect(OW * 0.22, OH * 0.832, OW * 0.3, OH * 0.008);
       // the gasket's liner tab, peeking out at the bottom
-      x.fillStyle = 'rgba(120,170,215,.85)'; x.fillRect(OW * 0.44, OH - OW * 0.07, OW * 0.12, OW * 0.07); }
+      x.fillStyle = 'rgba(120,170,215,.85)'; x.fillRect(OW * 0.16, 0, OW * 0.12, OW * 0.06); } // R33 G38: at the bottom centre it poked out past the front cover's corner and read as a broken notch; now at the top, on the side that shows
     const h = PH * 0.96, w = h * OW / OH, T = 0.022;
-    const shape = (() => { const q = new THREE.Shape(), r = w * 0.13; q.moveTo(-w / 2 + r, 0); q.lineTo(w / 2 - r, 0); q.absarc(w / 2 - r, r, r, -PI / 2, 0); q.lineTo(w / 2, h - r); q.absarc(w / 2 - r, h - r, r, 0, PI / 2); q.lineTo(-w / 2 + r, h); q.absarc(-w / 2 + r, h - r, r, PI / 2, PI); q.lineTo(-w / 2, r); q.absarc(-w / 2 + r, r, r, PI, PI * 1.5); return q; })();
+    const shape = (() => { const q = new THREE.Shape(), r = w * 0.13; q.moveTo(-w / 2 + r, 0); q.lineTo(w / 2 - r, 0); q.absarc(w / 2 - r, r, r, -PI / 2, 0); q.lineTo(w / 2, h - r); q.absarc(w / 2 - r, h - r, r, 0, PI / 2); q.lineTo(-w / 2 + r, h); q.absarc(-w / 2 + r, h - r, r, PI / 2, PI); q.lineTo(-w / 2, r); q.absarc(-w / 2 + r, r, r, PI, PI * 1.5); /* R33 G38: the closing arc ends on the start point; that doubled point folded the 2.5D bevel into a notch at the bottom-left corner. Rebuild from the sampled outline without the repeat */ const pts = q.getPoints(48).filter((v, i, A) => i === 0 || v.distanceTo(A[i - 1]) > 1e-5); if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-5) pts.pop(); return new THREE.Shape(pts); })();
     const panel = (cnv, inside) => {
       const t = new THREE.CanvasTexture(cnv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       // R29: 2.5D glass: the edge rolls off in a wide rounded bevel that catches the softbox as a bright rim, like a real cover
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: true, bevelThickness: inside ? T * 0.5 : T * 1.4, bevelSize: inside ? T * 0.6 : T * 2.2, bevelSegments: inside ? 6 : 14, curveSegments: 48 });
+      const geo = new THREE.ExtrudeGeometry(noDup(shape), { depth: T, bevelEnabled: true, bevelThickness: inside ? T * 0.5 : T * 1.4, bevelSize: inside ? T * 0.6 : T * 2.2, bevelSegments: inside ? 6 : 14, curveSegments: 48 });
       const pos = geo.attributes.position, uv = geo.attributes.uv;
       // R32 F3: the bevel reaches past the printed rounded outline, where the canvas is empty: those corners sampled black and
       // read as rubber bumpers. Each point now samples the nearest spot just inside the cover's own rounded outline instead
@@ -644,7 +661,7 @@ function productBase() {
       const fm = new THREE.MeshPhysicalMaterial({ map: ft, transparent: true, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5, depthWrite: false, side: THREE.DoubleSide });
       const film = new THREE.Mesh(ROUND ? new THREE.CircleGeometry(fw / 2, 64) : new THREE.PlaneGeometry(fw, fh), fm); // a plane: its print reads the right way round film.position.set(icx, icy, fz); g.add(film);
       const tab = RB(0.11, 0.065, 0.003, 0.015, new THREE.MeshPhysicalMaterial({ color: 0x5aa0d8, roughness: 0.45, clearcoat: 0.6 })); tab.position.set(icx + fw / 2 + 0.015, icy + fh * 0.32, fz); tab.rotation.z = 0.5; g.add(tab); }
-    const back = panel(inner, true); back.rotation.y = -0.38; back.position.set(-w * 0.42, h * 0.035, -0.22); back.scale.setScalar(0.94);
+    const back = panel(inner, true); back.rotation.y = -0.38; back.position.set(-w * 0.42, 0, -0.36); /* R33 G38: at z -0.22 the turned panel's near edge pierced the front cover (the "cut" notch at its corner); (owner: "the backcover to represent the model is bigger and taller than the rest"): the inside view was shrunk to 0.94 and lifted, so the front read as the bigger part; both are the same cover, so the same size, on the same baseline */
     // R28: the product gallery's other two views of the same real cover: "back" = the inside on its own, square to the
     // camera (it is drawn mirrored, as seen from inside); "tilt" = the cover alone, turned to the light
     const VW = Q.get('view');
@@ -670,7 +687,7 @@ function productBase() {
     const w = PW * 0.96, h = PH * 0.97, R = Math.min(w, h) * 0.15;
     const rr = (W, H, r, path) => { const q = path || new THREE.Shape(); q.moveTo(-W / 2 + r, -H / 2); q.lineTo(W / 2 - r, -H / 2); q.absarc(W / 2 - r, -H / 2 + r, r, -PI / 2, 0, false); q.lineTo(W / 2, H / 2 - r); q.absarc(W / 2 - r, H / 2 - r, r, 0, PI / 2, false); q.lineTo(-W / 2 + r, H / 2); q.absarc(-W / 2 + r, H / 2 - r, r, PI / 2, PI, false); q.lineTo(-W / 2, -H / 2 + r); q.absarc(-W / 2 + r, -H / 2 + r, r, PI, 1.5 * PI, false); return q; };
     const gm = new THREE.MeshPhysicalMaterial({ color: 0xf2f8fc, transparent: true, opacity: 0.2, roughness: 0.0, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.0, envMapIntensity: 3.2, iridescence: 0.18, iridescenceIOR: 1.4, specularIntensity: 1, side: THREE.DoubleSide, depthWrite: false });
-    const sheet = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(w - 0.03, h - 0.03, R - 0.015), { depth: 0.01, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.015, bevelSegments: 8, curveSegments: 48 }), gm); sheet.position.z = -0.006; sheet.renderOrder = 2; g.add(sheet);
+    const sheet = new THREE.Mesh(new THREE.ExtrudeGeometry(noDup(rr(w - 0.03, h - 0.03, R - 0.015)), { depth: 0.01, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.015, bevelSegments: 8, curveSegments: 48 }), gm); sheet.position.z = -0.006; sheet.renderOrder = 2; g.add(sheet);
     // the crisp polished rim: a thin bright line where the curved edge catches the softbox
     const rim = new THREE.Mesh(new THREE.ShapeGeometry((() => { const o = rr(w, h, R); o.holes.push(rr(w - 0.012, h - 0.012, R - 0.006, new THREE.Path())); return o; })(), 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 })); rim.position.z = 0.017; g.add(rim);
     const bw = w - 0.034, bh = h - 0.034, ins = 0.032, inb = 0.04;
@@ -710,7 +727,7 @@ function productBase() {
     sd.rotation.z = PI; sd.scale.setScalar(1.5); sd.position.set(-0.42, 1.3, 0); sd.rotation.y = 0.3; g.add(sd); // upright, bit up
     const sh = new THREE.Shape(); sh.moveTo(-0.05, 0); sh.lineTo(0.05, 0); sh.lineTo(0.05, 0.9); sh.quadraticCurveTo(0.05, 1.18, 0.012, 1.3); sh.lineTo(-0.012, 1.3); sh.quadraticCurveTo(-0.05, 1.18, -0.05, 0.9); sh.lineTo(-0.05, 0);
     const nylon = new THREE.MeshPhysicalMaterial({ color: 0x24262b, roughness: 0.3, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.25, sheen: 0.5, sheenColor: new THREE.Color(0x8a9099), envMapIntensity: 1.7 }); // R27: a dark graphite nylon that shows its bevels, not a black blob
-    const sp = new THREE.Group(); sp.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 4, curveSegments: 24 }), nylon));
+    const sp = new THREE.Group(); sp.add(new THREE.Mesh(new THREE.ExtrudeGeometry(noDup(sh), { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 4, curveSegments: 24 }), nylon));
     for (let k = 0; k < 6; k++) { const g2 = RB(0.1, 0.012, 0.006, 0.003, mBlack(0.7)); g2.position.set(0, 0.08 + k * 0.035, 0.034); sp.add(g2); }
     sp.scale.setScalar(1.15); sp.position.set(0.02, 0, 0); sp.rotation.set(0, -0.2, -0.06); g.add(sp); // standing, pick end up, leaning on the screwdriver
     const cupP = [[0, 0.06], [0.05, 0.058], [0.12, 0.035], [0.2, 0.008], [0.21, 0], [0.205, 0.004]].map(([r, y]) => new THREE.Vector2(r, y));
@@ -825,7 +842,7 @@ function productBase() {
     }
     const bw = x1 - x0 + 0.06, bh = y1 - y0 + 0.06, bcx = (x0 + x1) / 2, bcy = (y0 + y1) / 2;
     if (BST !== 'none') { const dmax = Math.max(bw, bh) + 0.12, shp = BST === 'round' ? rshape(dmax, dmax, dmax / 2 - 0.001) : rshape(bw + 0.1, bh + 0.1, Math.min(0.16, (bw + 0.1) / 2 - 0.01, (bh + 0.1) / 2 - 0.01));
-      const brk = new THREE.Mesh(new THREE.ExtrudeGeometry(shp, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 5, curveSegments: 48 }), brkM); brk.position.set(bcx, bcy, 0.035); rear.add(brk); }
+      const brk = new THREE.Mesh(new THREE.ExtrudeGeometry(noDup(shp), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 5, curveSegments: 48 }), brkM); brk.position.set(bcx, bcy, 0.035); rear.add(brk); }
     else rear.children.forEach((u) => { const tail = RB(0.1, 0.34, 0.006, 0.01, flxM); tail.position.set(u.position.x, u.position.y - 0.3, -0.1); rear.add(tail); }); /* Samsung: every camera its own module and its own short flex into the spine */ /* R28: the bracket wraps the cans like Apple's real module */
     // flexes: one short ribbon behind each can into a spine that runs down to the connector
     const spineTop = bcy, spineBot = y0 - 0.55; const sp = RB(0.16, spineTop - spineBot, 0.008, 0.01, flxM); sp.position.set(bcx, (spineTop + spineBot) / 2, -0.1); rear.add(sp);
@@ -1011,7 +1028,7 @@ if ((ITEM === 'crack' || ITEM === 'fixed' || ITEM === 'open' || ITEM === 'film' 
   sd.scale.setScalar(1.45); const sdL = new THREE.Group(); sd.rotation.z = PI / 2; sd.position.y = 0.093 * 1.45; sdL.add(sd); sdL.rotation.y = SIDE * 0.5; sdL.position.set(SIDE * 0.95, 0, 0.75); tools.add(sdL); // lying on the bench
   // 2 · nylon spudger: a long tapered flat blade with bevelled edges and a rounded pick end (black anti-static nylon)
   const sh = new THREE.Shape(); sh.moveTo(-0.05, 0); sh.lineTo(0.05, 0); sh.lineTo(0.05, 0.9); sh.quadraticCurveTo(0.05, 1.18, 0.012, 1.3); sh.lineTo(-0.012, 1.3); sh.quadraticCurveTo(-0.05, 1.18, -0.05, 0.9); sh.lineTo(-0.05, 0);
-  const spg = new THREE.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 4, curveSegments: 24 });
+  const spg = new THREE.ExtrudeGeometry(noDup(sh), { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 4, curveSegments: 24 });
   const nylon = new THREE.MeshPhysicalMaterial({ color: 0x24262b, roughness: 0.3, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.25, sheen: 0.5, sheenColor: new THREE.Color(0x8a9099), envMapIntensity: 1.7 }); // R27: a dark graphite nylon that shows its bevels, not a black blob
   const sp = new THREE.Mesh(spg, nylon); const grip = new THREE.Group(); grip.add(sp);
   for (let k = 0; k < 6; k++) { const g2 = RB(0.1, 0.012, 0.006, 0.003, mBlack(0.7)); g2.position.set(0, 0.08 + k * 0.035, 0.034); grip.add(g2); }

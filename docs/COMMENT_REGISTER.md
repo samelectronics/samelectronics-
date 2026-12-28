@@ -1843,11 +1843,11 @@ Home
 - [x] G14 Samsoom hands identical everywhere (welcome + language picker show grey gloves).
   - Verified: the shared glove gradient id broke when its first copy sat in a hidden pop-up; each hand now has its own id. Hands are yellow in the language picker.
 - [~] G15 (words now centred in the part not under the phone; full rework still open) iPad ad: full rework. Brand circuit lines clash with the ad's circuit; black boxes behind title words (want a brand-colour reveal); quality and manufacturer tags must match the shop's; show the shop in real use (not just a Live demo tag); better end message and logo reveal.
-- [ ] G16 Brand ticker: hover does not always freeze/apply; add an × at the top so the opened card can stay open while reading.
+- [x] G16 Brand ticker: hover does not always freeze/apply; add an × at the top so the opened card can stay open while reading. — Done (build verified, hover pending in the tablet/phone pass): sliding from one brand straight onto the next was ignored while the first logo eased back (0.44 s), and the pointer was already on the new one so it never fired again; the new brand now takes over at once. The brand card stays open after hovering until its new × (or Esc) closes it, so it can be read.
 - [x] G17 Teardown ad: ending far too fast. Stop tilting phones site-wide (real, straight).
 - [x] G18 Quality tags: the (i) button joins the tag as one piece (like What we offer).
-- [ ] G19 What we offer: parts rework — one size and placement rule, real LCDs/protectors (no fake sharp edges), believable arrangement.
-- [ ] G20 Circuits in What we offer and other pages must match the Home hero (not cartoon/3D).
+- [x] G19 What we offer: parts rework — one size and placement rule, real LCDs/protectors (no fake sharp edges), believable arrangement. — Done (verified 1440): the tempered glass in the Accessories and Display kits was a grey card with square corners (its corner radius was clamped to half its 0.012 thickness); it is now clear glass with the phone's own rounded corners, a 2.5D bevel with a bright polished rim, a black full-glue print with the earpiece slot and a peel tab. The touch glass is clear, not a grey slab. On Home all eight family renders now fill their frames by one rule (the shared bounding box fills 85% of the stage height, centred), so no kit looks like a "mini screen".
+- [x] G20 Circuits in What we offer and other pages must match the Home hero (not cartoon/3D). — Done (verified 1440, Home families gutters at 2x): the light-section pulse is slimmer (halo 5px, band 2.8px, head 7px) and a deeper yellow, matching the hero's hairline style instead of a thick 3D tube.
 - [~] G21 (graphite + flat + slower rays done; Sam Circuit card console still open) Rig page: graphite not black; rig not tilted, real. Rig phone + teardown ads: light rays far too fast (flash). Sam Circuit card page: the rig on the left looks cheap.
 - [x] G22 DEALS & ARRIVALS bar (top right): continuous smooth movement, no lag/freeze/skip.
 - [x] G23 Story timeline: broken graphite circuit top-right at the branches map; restore the scroll-linked circuits and progress bar.
@@ -1864,16 +1864,16 @@ Home
 Shop
 - [x] G29 Buttons with different effects (My devices, Add a device, Only parts..., selected phone): one family.
 - [ ] G30 Find My Part: check every model file was cut and included; sort newest first; multi-select on hover-open; an All button (phones+tablets+watches); multi-select across brands; Book a repair: follow-up options beyond WhatsApp (notification, bill, details); smarter rewards/achievements/notifications.
-- [ ] G31 Part family representatives: rework quality, styling, structure, sizing.
-- [ ] G32 Ads show parts too big: keep breathing room.
+- [x] G31 Part family representatives: rework quality, styling, structure, sizing. — Done with G19: same renderer fixes and one size and placement rule for every family card.
+- [x] G32 Ads show parts too big: keep breathing room. — Done (verified 1440): every shop ad picture is scaled by one factor so the tallest is about 210px in a 320px ad (was 262px), leaving about 55px of air above and below and clearing the corner button.
 - [x] G33 Full filters button too tight to the scroll bar.
-- [ ] G34 Scroll bars: all scroll with a touchpad; brand colours everywhere, no default grey.
+- [x] G34 Scroll bars: all scroll with a touchpad; brand colours everywhere, no default grey. — Done: (1) touchpad: the page's own wheel rules (held sections, the calm window after a jump, the scroll hold, the teardown and showcase stages) called preventDefault on every wheel event, even over a box that scrolls on its own, so a list or pop-up inside those moments could only be moved by dragging its bar; any box under the pointer that can still move now gets the scroll. (2) colour: Chrome, Edge and Safari already draw the one site bar everywhere; Firefox had a grey and a yellow rule fighting and now uses the same yellow thumb.
 - [x] G35 Currency Samsoom pop-up (and all Samsoom pop-ups): same sizing as the others, not long.
   - Verified: compact; badge 34×34, Samsoom 87×109.
 - [x] G36 Achievements reveal: bring back suspense sound while tokens animate in, then the ta-da.
   - Code: a rising suspense note per landing token, then the ta-da after the last one (sound not audible in QA).
 - [x] G37 "Showing: ..." line: better than big bold text. "How to get trade prices" link: no gap, no underline, no odd yellow fill; shared button rules.
-- [ ] G38 Phone backs behind cartons: one size rule; the model back must not be taller than the rest; all parts the same size and position rule (back cover vs front).
+- [x] G38 Phone backs behind cartons: one size rule; the model back must not be taller than the rest; all parts the same size and position rule (back cover vs front). — Done (verified on all 15 brands): the inside view was shrunk to 0.94 and lifted, so the model cover read as bigger and taller; both are now the same size on one baseline. The "cut" at the cover's bottom corner was two faults: the turned inside panel pierced the front cover, and the outline's doubled closing point folded the 2.5D bevel into a notch (every extruded outline is now cleaned first). 193 cover renders redone; the protected Apple screen shots untouched.
 - [x] G39 Product quick view button: centred again (now broken, on top).
 - [x] G40 Shop search bar: broken/ugly; send button not a plain yellow box with odd motion; search clashes with Compare; sizing.
 - [x] G41 Manufacturer tags: bring back their own colours (now black).
@@ -1884,10 +1884,11 @@ Shop
 - [ ] G46 (self) Self-review items found while fixing are added below as G-S#.
 - [x] G-S1 (self) Shop "Hide filters" and "Sort" were thin outline boxes: now soft filled, graphite when on.
 - [x] G-S2 (self) Shop dock Compare was a see-through ghost button: now solid graphite.
-- [ ] G-S3 (self) /membership: card art shows a white frame, a white stripe across the card and overlapping "Fully Charged" text.
-- [ ] G-S4 (self) Product pop-up: the achievement token toast covers the product title while it shows.
+- [x] G-S3 (self) /membership: card art shows a white frame, a white stripe across the card and overlapping "Fully Charged" text. — Done: two class-name clashes with the e-mail chooser (.mc and .mc-row) drew a white mount and a grey band on every member card; those rules are now scoped to the chooser. The level column no longer shrinks into the card number.
+- [x] G-S4 (self) Product pop-up: the achievement token toast covers the product title while it shows. — Done: when a pop-up or the tour offer holds the top of the screen, the toast shows at the bottom centre instead.
 - [ ] G-S5 (self) iPad film "Every grade." chips use the old tag style, not the shop's grade tags (part of G15).
 - [x] G-S6 (self-review) Inner-page hero breadcrumbs: dash separator and a yellow underline under the current page → chevron, current page yellow, no line.
+- [x] G-S8 (self) Outline-only buttons left site-wide: the header opening-hours chip, the footer Staff link and Find My Part's secondary button ("Open in Shop with these filters" / "Open the Repair Lab"); all now filled.
 - [x] G-S7 (self-review) Story's sticky stage painted over its side circuits; they now sit above the stage, in the side strips only.
 
 ## R33b Samsoom AI chat (owner doc, "Complete Comments (2)" pp. 58-65) — open

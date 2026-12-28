@@ -4,6 +4,7 @@
 // plays. Each swipe is handed to the section (next step / previous), a small "Skip" chip releases at once, and three quick
 // swipes in a row also let the visitor through. Returns release().
 import { T } from '@/components/site/ui';
+import { innerCanScroll } from '@/lib/innerScroll';
 
 let active = null;
 /** owner (19 Nov): any jump the visitor asks for (menu, buttons, Skip) lets go of a hold first */
@@ -35,7 +36,7 @@ export function holdAt(el, { onSwipe, onRelease, at } = {}) {
     if (Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx)) { used = true; swipe(Math.sign(dy)); }
   };
   let lastW = 0;
-  const wh = (e) => { e.preventDefault(); const n = performance.now(); if (n - lastW < 450) { lastW = n; return; } lastW = n; swipe(Math.sign(e.deltaY)); };
+  const wh = (e) => { if (innerCanScroll(e)) return; /* R33 G34 */ e.preventDefault(); const n = performance.now(); if (n - lastW < 450) { lastW = n; return; } lastW = n; swipe(Math.sign(e.deltaY)); };
   const key = (e) => { const d = ['ArrowDown', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0; if (!d) return; e.preventDefault(); swipe(d); };
   const chip = document.createElement('button');
   chip.type = 'button'; chip.className = 'sh-skip'; chip.textContent = T('Skip') + ' ›';

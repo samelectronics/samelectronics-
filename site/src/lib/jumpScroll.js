@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { innerCanScroll } from './innerScroll';
 // R6 Part B · the shared scroll rules.
 // 1. jumpTo(y): a fast programmatic scroll (logo, nav links, progress bar). While it runs the scroll-driven sections
 //    (teardown, story) are in "jump" mode: they never hold the page, they snap silently to their end (going down) or
@@ -52,7 +53,7 @@ export function stepScroller(o) {
   const goY = (y1) => { const y0 = window.scrollY, t0 = performance.now(), dur = o.ms || 700; busyUntil = t0 + dur; passUntil = t0 + dur + 900; cancelAnimationFrame(sraf); window.__seOwnScroll = true;
     const f = (t) => { const k = Math.min(1, (t - t0) / dur); window.scrollTo(0, y0 + (y1 - y0) * EASE(k)); if (k < 1) sraf = requestAnimationFrame(f); else window.__seOwnScroll = false; }; sraf = requestAnimationFrame(f); };
   const onWheel = (e) => {
-    const r = o.region(); if (!r || !e.deltaY) return; const y = window.scrollY; if (y < r.top - 2 || y > r.bottom + 2) return;
+    const r = o.region(); if (!r || !e.deltaY || innerCanScroll(e)) return; // R33 G34: a box under the pointer that scrolls gets the scroll const y = window.scrollY; if (y < r.top - 2 || y > r.bottom + 2) return;
     const now = performance.now(); if ((o.noPass ? (window.__seJumpForced || 0) > now : jumping()) || now < passUntil) return; // jump / pass-through: never hold (noPass: only a real jump: logo, links)
     const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1), dir = Math.sign(dy);
     const quiet = now - lastW >= 250; lastW = now; if (quiet) { acc = 0; used = false; rel = false; gSum = 0; fresh.push(now); while (fresh.length && now - fresh[0] > 1400) fresh.shift(); }

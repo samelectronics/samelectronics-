@@ -394,3 +394,60 @@ html body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn):hover { transf
 html body .sb-cmp { border: 0 !important; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
 html body .sb-cmp:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1.5px rgba(247,192,50,.6) !important; }
 html body footer .se-lm-btn { border: 0 !important; background: rgba(255,255,255,.08) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; }
+
+/* R33 G19/G31 (owner: "the parts the sizing of them is horrible, they must be all same sizes in total, I'm seeing mini screens"):
+   every family render shares one stage and one bounding box (about 65% x 62% of the square, centred at 43% / 51.5%), but the
+   card showed the whole square at 208px with its empty margin, so each kit sat small in a big dark frame. The square is now
+   sized so that box fills 85% of the 182px stage height and its centre lands on the stage centre, the same for all eight.
+   Arabic uses the mirrored (-ar) renders, so the horizontal anchor mirrors too. */
+@media (min-width: 761px) {
+  html body #families .wo-pose { width: 250px !important; height: 250px !important; top: -28px !important; margin-left: -107px !important; }
+  html[dir='rtl'] body #families .wo-pose { margin-left: -143px !important; }
+}
+
+/* R33 G32 (owner: "the ads show the parts too huge now; I asked for them to be increased but not huge huge either, leave
+   some proper breathing space"): the repair phone stood 262px tall in a 320px ad and the pallet 232px, so both nearly
+   touched the edges and crowded the corner button. One factor for every ad picture, whatever its kind, keeps the tallest
+   at about 210px: roughly 55px of air above and below. "scale" (not transform), because the float animations own transform. */
+@media (min-width: 761px) {
+  html body .ia3 .ia3-vis > * { scale: .8; transform-origin: 50% 55%; }
+}
+
+/* R33 self-check (no outline-only buttons, R33 G28): the last two left site-wide. The header's opening-hours chip and the
+   footer's Staff link were a hairline border on nothing; both now sit on a soft graphite fill like the other header chips. */
+html body .se-status { background: rgba(255, 255, 255, .07) !important; }
+html body .se-status:hover { background: rgba(255, 255, 255, .12) !important; }
+html body footer .scp-280e4324 { background: rgba(255, 255, 255, .08) !important; border-color: transparent !important; }
+html body footer .scp-280e4324:hover { background: rgba(247, 192, 50, .16) !important; color: #FFFFFF !important; }
+
+/* R33 G-S4 (self): the achievement token toast sits top-centre under the bar. With the product pop-up open it covered the
+   product's title, and with the tour offer showing it stacked under it over the page heading. When something already
+   holds the top of the screen, the toast drops to the bottom centre instead (clear of the cookie note on the left and
+   Samsoom on the right). */
+html:is(:has(.pv-veil), :has([role='dialog'][aria-modal='true']), .se-f-tqoffer) body .mdt3-dock.mdt3-dock { top: auto !important; bottom: 26px !important; z-index: 10050; }
+
+/* R33 G16: the brand card's close button (the card now stays open until it is closed) */
+html body .se-bpanel { padding-top: 18px; }
+html body .se-bpanel .se-bp-head { padding-inline-end: 34px; }
+html body .se-bpanel .se-bp-x { position: absolute; top: 12px; inset-inline-end: 12px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #FFFFFF; cursor: pointer; transition: background .2s, transform .2s, color .2s; z-index: 2; }
+html body .se-bpanel .se-bp-x:hover { background: #F7C032; color: #26282B; transform: rotate(90deg); }
+html body .se-bpanel .se-bp-x:focus-visible { outline: 2px solid #F7C032; outline-offset: 2px; }
+
+/* R33 G34 (owner: "scroll bars ... must have the same colour and branding as the website, no default ugly"): Chrome, Edge
+   and Safari already draw the one site bar everywhere (R16 yellow thumb, A34 reset). Firefox had two rules fighting
+   (a grey #6F7378 thumb in system.css and a yellow one in popups-r20.css); it now gets the same yellow thumb on the
+   soft graphite track as every other browser. */
+@supports (-moz-appearance: none) {
+  html, html * { scrollbar-color: #F7C032 rgba(38, 40, 43, .22) !important; } /* colour only: lists that hide their bar keep scrollbar-width: none */
+}
+
+/* R33 G-S3: on the card, the level column shrank below its own word ("Fully Charged" 97px in an 86px column) and ran
+   into the card number; the column keeps its width, there is room for both (97 + 14 + 98 of 247px) */
+html body .mc .cx-card .bot > span:first-child { flex: none; }
+
+/* R33 G28 self-check: Find My Part's secondary button ("Open in Shop with these filters", "Open the Repair Lab") was a
+   1.5px outline on nothing. Filled like the site's other secondary buttons: soft grey on the white panel, graphite tint
+   on the dark one; hover lifts with the yellow rim. */
+html body .fp-ghost.fp-ghost { box-shadow: none !important; background: #EEF0F2 !important; color: #26282B !important; transition: background .2s, transform .2s, box-shadow .2s; }
+html body .fp-ghost.fp-ghost:hover { background: #E4E6E9 !important; transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(38, 40, 43, .45) !important; }
+html[data-theme='dark'] body .fp-ghost.fp-ghost { background: rgba(255, 255, 255, .1) !important; color: #FFFFFF !important; }

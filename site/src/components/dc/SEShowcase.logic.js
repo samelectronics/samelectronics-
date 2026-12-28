@@ -4,6 +4,7 @@
 // Each ad runs on its own clock t (about 7.5s; the Service Pack lead has its box-opening moment and runs 9.5s).
 // Every element is a pure function of t, written to the DOM each frame, so pause, arrows and capture are exact.
 import React from 'react';
+import { innerCanScroll } from '@/lib/innerScroll';
 import { DCLogic } from '@/dc/runtime';
 import { onReplay } from '@/components/perf/SectionFX';
 
@@ -46,7 +47,7 @@ class Component extends DCLogic {
     this.scNear = true; this.scIO = new IntersectionObserver(([e]) => { this.scNear = e.isIntersecting; }, { rootMargin: '100% 0px' }); setTimeout(() => { const S = this.secRef.current; if (S && this.scIO) this.scIO.observe(S); }, 0);
     this.onScroll = () => { const S = this.secRef.current; if (!S || !this.scNear || !this.pinOn()) return; const pin = S.querySelector('.sc-pin'); if (pin) { const top = Math.min(0, window.innerHeight - pin.offsetHeight); if (this._pt !== top) { this._pt = top; pin.style.top = top + 'px'; } }
       if (this.scrolling) return; const r = S.getBoundingClientRect(), f = (this._pt || 0) - r.top, i = Math.max(0, Math.min(ADS.length - 1, Math.round(f / this.SH()))); if (i !== this.state.i && f > -10 && f < this.SH() * (ADS.length - 1) + 10) { this.t = 0.02; this.setState({ i }); } };
-    this.onWheel = (e) => { if (!this.pinOn() || !e.deltaY) return; const S = this.secRef.current; if (!S) return; const r = S.getBoundingClientRect(), f = (this._pt || 0) - r.top; if (f < -2 || f > this.SH() * (ADS.length - 1) + 2) return; // only while the stage is held
+    this.onWheel = (e) => { if (!this.pinOn() || !e.deltaY || innerCanScroll(e)) return; /* R33 G34 */ const S = this.secRef.current; if (!S) return; const r = S.getBoundingClientRect(), f = (this._pt || 0) - r.top; if (f < -2 || f > this.SH() * (ADS.length - 1) + 2) return; // only while the stage is held
       const now = performance.now(), quiet = now - (this.lastW || 0) >= 250; this.lastW = now; if (quiet) { this.gAcc = 0; this.gUsed = false; this.gRel = false; }
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1), dir = Math.sign(dy), i = this.state.i;
       if (this.gRel) return; // this gesture already released the page: let it scroll on
