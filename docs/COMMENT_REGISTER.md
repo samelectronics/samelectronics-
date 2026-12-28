@@ -1870,3 +1870,25 @@ Shop
 - [ ] G43 "Done shopping" pop-up: two white outlined buttons already glowing; no outline-only buttons anywhere (Order it).
 - [ ] G44 About this model: rework, title and product display messy.
 - [ ] G45 Cookies "Choose" panel: broken/ugly effects; redo.
+- [ ] G46 (self) Self-review items found while fixing are added below as G-S#.
+
+## R33b Samsoom AI chat (owner doc, "Complete Comments (2)" pp. 58-65) — open
+- [ ] H1 Entry: Samsoom's top cut off; no info boxes; a short, warm, interactive welcome, clean and clear.
+- [ ] H2 One "Chat with us" only (it appears twice). Top bar: no text-as-buttons, no plain white/black; one consistent, professional button rule.
+- [ ] H3 Modes (Chat/Search/Compare/Quote): simplify. Keep what differs for real: Chat = instant answer; Search = live look-through of the site (and the signed-in account) that takes time and shows its steps ("Searching…", "Reading…") with a running timer, then "Thought for Ns" and starts typing.
+- [ ] H4 Tone presets (friendly/detailed/fun/direct): replan to a reasoned set (friendly ≈ fun). Every picker/dropdown site-wide = the custom picker, never the native grey one.
+- [ ] H5 Babble sound: slower and in step with the text (now the text is far faster than his voice).
+- [ ] H6 Under each message: copy, thumbs up/down, report, and Read aloud in Samsoom's own cute voice (no robotic voice), with emotion, speed in settings (default casual-fast), all 24 languages.
+- [ ] H7 "+" menu: attach a photo/file first; only extras that earn their place; icons not cheap yellow/graphite.
+- [ ] H8 Settings: a proper centred settings window (like big AI apps), not a side drawer; no cheap yellow/graphite highlight. Add needed options.
+- [ ] H9 Chat history: auto-saved (on device when signed out; on account when signed in); delete asks "Are you sure…" (Samsoom "hmm"); Trash with restore, gone after 14 days.
+- [ ] H10 Disclaimer: "Prices and stock are confirmed by the team" through any of our channels (not only WhatsApp); yellowish, clickable, opens our contacts pop-up.
+- [ ] H11 Download chat: a branded PDF report (title, chat ID, user, where, first/last message date-time, chat name, Samsoom/user turns).
+- [ ] H12 No mouse-glow circles in work areas (Samsoom AI, shop filters): universal rule.
+- [ ] H13 Layout: professional like ChatGPT/Claude: clean, constant, no embarrassing look.
+- [ ] H14 Chat reference ID per chat (users don't lose it; can share it with staff on a problem report; staff get a notification with the reference; no spying, opt-in).
+- [ ] H15 Auto chat titles from context.
+- [ ] H16 Suggestions under answers: relevant and accurate; visually separate from the message (not same font/colour as the text).
+- [ ] H17 Samsoom is dumb/repetitive: understand casual words, answer simple things well, no "Beep boop… Oh no, sorry to hear that" to "help me find iphne 13" (typo tolerance, intent, empathy only when fitting). Free ways to make him smarter.
+- [ ] H18 Action buttons in answers: present, distinct, eye-catching (not plain text).
+- [ ] H19 All 24 languages reviewed in every letter.
