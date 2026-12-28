@@ -1,4 +1,4 @@
-import json,sys
+import json,sys,re
 import os
 S=os.environ.get('RS_OUT','.')
 import glob
@@ -17,6 +17,7 @@ P="html body:not(#r0):not(#r1) "
 n=0
 for k,g in sorted(rules.items()):
     if k in drop or '.sn2' in k: continue  # the notice card is scaled whole (resize.css)
+    if re.fullmatch(r'\.[a-z]{1,2}', k): continue  # R33: a bare one- or two-letter class (.a) is shared by unrelated parts (the two-line page titles), never size it site-wide
     lf=g['lf']; d=[]
     d.append(f"font-size: max({r(min(lf,11))}px, calc({r(lf)}px * var(--rs))) !important")
     if g['lh'] and 0.8<g['lh']<2.5: d.append(f"line-height: {r(g['lh'])} !important")
@@ -34,7 +35,7 @@ for f in sorted(glob.glob(os.path.join(S,'aud-pg-*-gen.json'))):
     seen=set()
     for g in json.load(open(f)):
         k=g['sel']
-        if '.sn2' in k or k in seen: continue
+        if '.sn2' in k or k in seen or re.fullmatch(r'\.[a-z]{1,2}', k): continue
         seen.add(k)
         if k in rules and k not in drop and rules[k]['lf']==g['lf'] and rules[k].get('btn')==g.get('btn'): continue  # already covered site-wide
         lf=g['lf']; d=[f"font-size: max({r(min(lf,11))}px, calc({r(lf)}px * var(--rs))) !important"]

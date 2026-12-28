@@ -188,7 +188,6 @@
   html body:not(#r0):not(#r1) #wholesale .wf-tick-i > span { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #wholesale .wf-tick-k { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #wholesale .wf-unit > span { font-size: max(11px, calc(14px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .a { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(1.92px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .big.dl-add { font-size: max(11px, calc(16px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(14px * var(--rs)) calc(0px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: calc(10px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .big.pt.pt-exact > b { font-size: max(11px, calc(38px * var(--rs))) !important; letter-spacing: calc(-0.76px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .bt-bscr > b { font-size: max(11px, calc(40px * var(--rs))) !important; }
@@ -216,7 +215,6 @@
   html body:not(#r0):not(#r1) .cn-seg > button { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; letter-spacing: calc(0.63px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .cn-t { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .crb-full { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .ct { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .ct-pl { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1.55 !important; }
   html body:not(#r0):not(#r1) .ct-pl > b { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1.55 !important; }
   html body:not(#r0):not(#r1) .ct-swb.mail { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; }
@@ -729,7 +727,6 @@
   html[data-pg="membership"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .sp-h2 { font-size: max(11px, calc(44px * var(--rs))) !important; line-height: 1.08 !important; letter-spacing: calc(-1.32px * var(--rs)) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .brand > small { font-size: max(9.5px, calc(9.5px * var(--rs))) !important; letter-spacing: calc(1.9px * var(--rs)) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .no { font-size: max(10px, calc(10px * var(--rs))) !important; letter-spacing: calc(0.5px * var(--rs)) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .c0.ms-show-c > b { font-size: max(11px, calc(22px * var(--rs))) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .c0.ms-show-c > small { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .c0.ms-show-c > em { font-size: max(11px, calc(14px * var(--rs))) !important; line-height: 1.5 !important; }

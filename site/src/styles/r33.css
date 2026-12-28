@@ -583,3 +583,7 @@ html body .ps-lbl span.on { color: #F7C032; }
    outline. It is a filled graphite button with white text now, like every other main action on a yellow surface. */
 html body .sp-btn.ms2-cta.dark { background: #26282B !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: 0 8px 18px -10px rgba(38,40,43,.6) !important; border: 0 !important; }
 html body .sp-btn.ms2-cta.dark:hover { background: #3D3E3F !important; box-shadow: 0 0 0 3px rgba(255,255,255,.55), 0 10px 22px -10px rgba(38,40,43,.7) !important; }
+/* R33 self-check (tablet sweep): Sam Charge "See the card" under each card was a white outline; now a filled soft graphite chip
+   that turns yellow when its card is hovered, like the rest of the site's secondary actions on graphite. */
+html body .ms-show-go { background: rgba(255,255,255,.1) !important; box-shadow: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .ms-show-c:hover .ms-show-go, html body .ms-show-c:focus-visible .ms-show-go { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: 0 6px 16px -8px rgba(247,192,50,.7) !important; }
