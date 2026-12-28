@@ -600,3 +600,17 @@ html body .shop-bar .shop-fbtn:active, html body .shop-bar .shop-cz2:active { ba
 html[data-theme="dark"] body .shop-bar .shop-fbtn, html[data-theme="dark"] body .shop-bar .shop-cz2 { background: #2B2D31 !important; color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
 /* the filter sheet's "Show N results" was a white box with a graphite ring: filled graphite like every main action in a sheet */
 html body .sp-btn.shop-side-done { background: #26282B !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: 0 8px 18px -10px rgba(26,27,29,.55) !important; border: 0 !important; }
+/* R33 phone sweep (narrow phones, 375px): the live board tile labels (JUST LANDED, SHIPPED TODAY) were cut; they now wrap
+   onto two short lines instead of being clipped, and the Visit buttons share one height */
+@media (max-width: 430px) {
+  html body:not(#r0):not(#r1) #board .lb-tile .lb-k { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.15 !important; letter-spacing: .06em !important; align-items: flex-start; }
+  html body #board .lb-tile .lb-k i { margin-top: 3px; }
+  html body:not(#r0):not(#r1) #visit .vs-acts > .vs-btn { min-height: 48px !important; height: 48px !important; padding-left: 10px !important; padding-right: 10px !important; gap: 7px !important; }
+}
+/* the map-pin icon in Directions was squeezed to 0px wide (it left an empty gap before the word) */
+html body #visit .vs-btn > svg { flex: none !important; }
+/* upright tablet / phone: the four Visit buttons share one height and one text size (Directions was bigger, Contact us shorter) */
+@media (max-width: 1239px) and (orientation: portrait) {
+  html body:not(#r0):not(#r1) #visit .vs-acts > .vs-btn { min-height: 48px !important; height: 48px !important; font-size: max(13px, calc(15px * var(--rs, 1))) !important; }
+  html body:not(#r0):not(#r1) #visit .vs-acts > .vs-btn > span { font-size: inherit !important; }
+}
