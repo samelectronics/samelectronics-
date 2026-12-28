@@ -118,7 +118,9 @@ export default function LangPop() {
         <small className="lp3-eb">{T.eb}</small>
         <b className="sn2-h">{done ? T.done : T.load}</b>
         {done && T.sub ? <p className="sn2-p">{T.sub}</p> : null}
-        {!done ? <span className="lp3-meta"><span className="lp3-bar"><i style={{ transform: `scaleX(${pct / 100})` }} /></span><em dir="ltr">{pct}%</em></span> : null}
+        {/* R33 G11: at 100% the bar row used to vanish, the card got shorter and, being centred, the whole card (with
+            Samsoom) jumped. The row now stays as an invisible spacer so the card keeps its height and place */}
+        {!done || !T.sub ? <span className={'lp3-meta' + (done ? ' gone' : '')} aria-hidden={done || undefined}><span className="lp3-bar"><i style={{ transform: `scaleX(${pct / 100})` }} /></span><em dir="ltr">{pct}%</em></span> : null}
       </div>
     </div>
   );

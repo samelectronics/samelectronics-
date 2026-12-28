@@ -10,7 +10,7 @@
 // other, so two pulses never meet on one trace; then it rests and repeats. Gutters start at different moments.
 type Pt = [number, number];
 export type EnergyTone = 'dark' | 'light' | 'yel';
-export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number; paths: string[]; pads: [number, number, number][]; joints: [number, number][]; tone: EnergyTone; seed: number; bare?: boolean; serial?: boolean; clip?: Pt[] };
+export type GutterSpec = { host: HTMLElement; side: 1 | -1; W: number; H: number; paths: string[]; pads: [number, number, number][]; joints: [number, number][]; tone: EnergyTone; seed: number; bare?: boolean; serial?: boolean; clip?: Pt[]; scrolly?: boolean };
 
 const SPEED = 160;        // px per second (owner R20 #2: was 230; "lightning speed", now smooth and gentle)
 const TAIL = 150;         // px, the same for every pulse
@@ -69,7 +69,7 @@ class Gutter {
   cv = document.createElement('canvas'); x: CanvasRenderingContext2D; trs: Trace[]; start: number[] = []; cycle = 0; dpr = Math.min(1.5, window.devicePixelRatio || 1);
   vis = false; t0 = -1; phase: number; done = false; cache: HTMLCanvasElement | null = null; drawTotal: number;
   // owner R18 #3: every trace runs its own endless laps, each lap a new random speed and a near-zero pause
-  laps: { t: number; sp: number; tail: number; k: number }[] = [];
+  laps: { t: number; sp: number; tail: number; k: number }[] = []; sx = 0; sy0: number | null = null;
   constructor(public s: GutterSpec) {
     this.trs = s.paths.map(trace);
     // one after the other: the next trace starts when the previous pulse is more than half way along it
@@ -81,7 +81,7 @@ class Gutter {
     });
     const end = Math.max(...this.trs.map((tr, i) => this.start[i] + (tr.len + TAIL) / speed)); this.cycle = end + (s.bare ? .25 : REST);
     this.phase = ((s.seed * 2.713) % 1) * this.cycle; this.drawTotal = this.trs.reduce((a, tr) => a + tr.len, 0);
-    this.cv.setAttribute('aria-hidden', 'true'); this.cv.style.cssText = `position:absolute;top:0;${s.side > 0 ? 'left' : 'right'}:0;width:${s.W}px;height:${Math.round(s.H)}px;pointer-events:none;z-index:0`;
+    this.cv.setAttribute('aria-hidden', 'true'); this.cv.className = 'se-gut'; /* R33: the class the section code checks before adding gutters (without it the story got its gutters 6 times) */ this.cv.style.cssText = `position:absolute;top:0;${s.side > 0 ? 'left' : 'right'}:0;width:${s.W}px;height:${Math.round(s.H)}px;pointer-events:none;z-index:0`;
     this.cv.width = Math.round(s.W * this.dpr); this.cv.height = Math.round(s.H * this.dpr); this.x = this.cv.getContext('2d')!; this.x.scale(this.dpr, this.dpr);
   }
   statics(ctx: CanvasRenderingContext2D, reveal: number[] | null) {
@@ -105,7 +105,8 @@ class Gutter {
     const pulseCore = bare ? (this.s.tone === 'dark' ? '247,205,64' : '52,54,57') : L.core;
     x.clearRect(0, 0, this.s.W, this.s.H);
     if (this.t0 < 0) this.t0 = now;
-    const el = now - this.t0, drawing = !still && !this.done && !this.s.bare;
+    if (this.s.scrolly) { const y = window.scrollY; if (this.sy0 !== null) this.sx += Math.min(400, Math.abs(y - this.sy0)) * 0.0035; this.sy0 = y; } /* R33 G23: scrolling pushes the pulses along (always forward), so the circuits move with you */
+    const el = now - this.t0 + this.sx, drawing = !still && !this.done && !this.s.bare;
     if (this.s.clip) { x.save(); x.beginPath(); this.s.clip.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.clip(); }
     if (drawing) { // extend around the corners, one trace after the other
       const rev = this.trs.map((tr, i) => (el - i * 0.22) * DRAW); this.statics(x, rev);
@@ -129,7 +130,7 @@ class Gutter {
       const roll = (t: number) => { const sp = spd * (0.75 + Math.random() * 0.5); /* owner R20 #2: calm laps (was 0.45x–1.7x, some ran like lightning) */ return { t, sp, tail: TAIL * (0.7 + Math.random() * 0.8), k: 0.6 + Math.random() * 0.4 }; };
       if (!L0) { L0 = roll(el); const span = (tr.len + L0.tail) / L0.sp; L0.t = el - Math.random() * span; this.laps[i] = L0; }
       let head = (el - L0.t) * L0.sp;
-      if (head > tr.len + L0.tail) { L0 = roll(el + Math.random() * 0.18); this.laps[i] = L0; head = (el - L0.t) * L0.sp; }
+      if (head > tr.len + L0.tail) { L0 = roll(el + (bare ? 0.2 + Math.random() * 1.4 : Math.random() * 0.18)); this.laps[i] = L0; head = (el - L0.t) * L0.sp; } /* R33 G13: on the hero board every trace, yellow AND graphite, waits a random beat before its next pulse, so neither side runs in step */
       if (head < 0) return;
       const sp = L0.sp, tail = L0.tail, kI = L0.k, soft = sp < spd * 0.8 ? 1.25 : 1;
       const h = Math.min(head, tr.len), fade = head > tr.len ? Math.max(0, 1 - (head - tr.len) / tail) : 1;

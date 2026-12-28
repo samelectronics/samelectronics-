@@ -1034,14 +1034,17 @@ function CuteHand({ point }: { point: boolean }) {
       <g className="smth"><rect x="16.2" y="5.4" width="2.9" height="6.6" rx="1.45" transform="rotate(-36 17.65 8.7)" /></g>
     </g>
   );
+  // R33 G14: one id per hand. With a shared id every hand painted from the FIRST copy on the page; when that copy sat in
+  // a hidden pop-up the gradient did not render and the hands fell back to their dark outline (the "grey gloves")
+  const gid = 'samCute' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <g>
       <defs>
-        <linearGradient id="samCute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
       </defs>
       <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.1" strokeLinecap="round" />
       {parts('#26282B', '#26282B')}
-      {parts('url(#samCute)')}
+      {parts('url(#' + gid + ')')}
       <path d={X.slice(0, 3).map((x, k) => 'M' + (x + 1.25) + ' 11.6V' + (Math.min(L[k], L[k + 1]) - 1.2)).join('')} stroke="rgba(38,40,43,.5)" strokeWidth=".55" strokeLinecap="round" fill="none" />
       <path d="M8.6 5.6c1.1-1.1 2.6-1.5 4.2-1.3" stroke="rgba(255,255,255,.8)" strokeWidth="1" strokeLinecap="round" fill="none" />
       {point ? <path d="M7.6 12.6c1.6.7 3.6.8 6.9.1" stroke="rgba(38,40,43,.4)" strokeWidth=".6" strokeLinecap="round" fill="none" /> : null}

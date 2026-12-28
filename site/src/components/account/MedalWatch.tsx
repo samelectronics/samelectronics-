@@ -10,7 +10,7 @@ import { MEDALS, unlock, visitMedal, level, XP, LEVELS, got } from '@/lib/achiev
 import LiveSam from '@/components/samsoom/LiveSam';
 const LEVELS_AT = (i: number) => LEVELS[i].at;
 import { T } from '@/components/site/ui';
-import { play } from '@/lib/sound';
+import { play, playRise } from '@/lib/sound';
 
 // R24 #10 (owner: "the token-unlocked pop-up timer is too fast"): 3.6 s left no time to read the token, the points and the
 // level line; now 7 s (still a slim pill that never blocks anything, and it pauses while the pointer is on it)
@@ -66,7 +66,9 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
   const g = got(), L = LEVELS[i], earned = MEDALS.filter((x) => g[x.id]).sort((a, b) => XP[b.tier] - XP[a.tier]).slice(0, 14);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
   // owner (end of home p.25): "a sound effect of each achievement flying in, then they make a show and spread in order": a soft tick as each token lands
-  useEffect(() => { const ts = earned.slice(0, 10).map((_, k) => window.setTimeout(() => play('tab'), 800 + k * 90 + 420)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // R33 G36 (owner: "bring back the suspense sound while the tokens come in, then the ta-da"): each landing token is one
+  // note higher (the same rising scale as the tour steps), and once the last one lands the ta-da plays
+  useEffect(() => { const n = Math.min(10, earned.length), ts = Array.from({ length: n }, (_, k) => window.setTimeout(() => playRise(k, n + 1), 800 + k * 90 + 420)); ts.push(window.setTimeout(() => play('tada'), 800 + n * 90 + 620)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="lvs-veil" role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="lvs">

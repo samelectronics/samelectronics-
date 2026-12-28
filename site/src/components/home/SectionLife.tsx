@@ -76,7 +76,7 @@ function gutter(sec: HTMLElement, gw: number, side: 1 | -1, t: string, s0: numbe
   // Nov (doc 4): one shared energy system draws every gutter circuit (lib/energy): same comet, same speed, one trace after the other,
   // traces extend around their corners on entry. No SVG, no per-trace CSS animation.
   if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-  registerGutter({ host: box, side, W, H: Math.round(H), paths: paths.map((p) => p.d), pads, joints, tone: t as EnergyTone, seed: s0 });
+  registerGutter({ host: box, side, W, H: Math.round(H), paths: paths.map((p) => p.d), pads, joints, tone: t as EnergyTone, seed: s0, scrolly: sec.id === 'story' });
 }
 
 // owner (R8): every section gets a quiet material under its content, the way the hero has one: graphite sections a fine
@@ -149,7 +149,7 @@ export default function SectionLife() {
         const tn = tone(sec); /* read before any write below */ markEntries(sec); io!.observe(sec); texture(sec, tn, k); sec.querySelectorAll('[data-se-rise]').forEach((el) => { if (!(el as HTMLElement).dataset.seObs) { (el as HTMLElement).dataset.seObs = '1'; eio!.observe(el); } });
         // R10 U2: every home section gets the same circuits, only in its empty side gutters (sections with their own
         // hero-style circuits keep theirs: story, finale)
-        const host = sec.id === 'quality' ? (sec.querySelector('.bt-pin') as HTMLElement | null) || undefined : undefined;
+        const host = sec.id === 'quality' ? (sec.querySelector('.bt-pin') as HTMLElement | null) || undefined : sec.id === 'story' ? (sec.querySelector('.st-pin') as HTMLElement | null) || undefined : undefined; /* R33 G23: the story's stage is pinned while you scroll its timeline; its circuits live on the pinned stage so they stay with you, and their pulses run with your scrolling */
         if (window.innerWidth >= 1100 && !OWN.has(sec.id) && !(host || sec).querySelector(':scope > .se-gut')) { const t = tn, e = contentEdges(host || sec);
           const hs = Array.from(sec.id).reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 100000, 7); const g = Math.max(e.l, e.r, sec.id === 'story' ? 80 : 0); /* R15 (owner: "where are the circuits that scroll with you along the timeline?"): the story's album fills the width, so it gets the standard 80 px gutters */ /* owner (17 Nov): both sides always get their circuits (one stray wide element no longer kills the left one) */ gutter(sec, g, 1, t, hs + 101, host); gutter(sec, g, -1, t, hs * 3 + 977, host); }
       }

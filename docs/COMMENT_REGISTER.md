@@ -1833,11 +1833,15 @@ Home
 - [x] G7 Website chat: replace the cartoon icon; remove the sharp rectangular gradient behind "Chat with us"; WhatsApp/website chat/e-mail rows must share one hover effect (lift, soft glow, shine).
 - [x] G8 Language picker + every Samsoom pop-up got smaller/narrower on laptop: restore the laptop size (R32 shrink must apply upright only).
 - [x] G9 Theme default = light; Auto (system) only as a manual option.
-- [ ] G10 Samsoom emotes: always a pause (neutral face) between two emotes; serious pop-ups (VPN, screenshot) rest on a neutral, realistic face.
-- [ ] G11 Translating pop-up: at 100% he jumps then slides to the right of his frame. Fix.
+- [~] G10 Samsoom emotes: always a pause (neutral face) between two emotes; serious pop-ups (VPN, screenshot) rest on a neutral, realistic face.
+  - Built: 1.4 s neutral 'idle' breath between emotes; serious stories (low/stop/nono) rest on a new flat-mouth 'calm' face. Visual check of the VPN/screenshot notices still to do in the sweep.
+- [x] G11 Translating pop-up: at 100% he jumps then slides to the right of his frame. Fix.
+  - Verified: the meta row keeps its space when done and the veil is pinned from the top; position stays at y=292 from 16% to 100%.
 - [x] G12 Tab-icon notification LED (grey/yellow) no longer shows.
-- [ ] G13 Circuit random speed/timing must apply to graphite traces too, not only yellow.
-- [ ] G14 Samsoom hands identical everywhere (welcome + language picker show grey gloves).
+- [x] G13 Circuit random speed/timing must apply to graphite traces too, not only yellow.
+  - Code: every hero trace (yellow and graphite) rests a random 0.2–1.6 s between laps; the iPad routes now also run on the graphite side.
+- [x] G14 Samsoom hands identical everywhere (welcome + language picker show grey gloves).
+  - Verified: the shared glove gradient id broke when its first copy sat in a hidden pop-up; each hand now has its own id. Hands are yellow in the language picker.
 - [~] G15 (words now centred in the part not under the phone; full rework still open) iPad ad: full rework. Brand circuit lines clash with the ad's circuit; black boxes behind title words (want a brand-colour reveal); quality and manufacturer tags must match the shop's; show the shop in real use (not just a Live demo tag); better end message and logo reveal.
 - [ ] G16 Brand ticker: hover does not always freeze/apply; add an × at the top so the opened card can stay open while reading.
 - [x] G17 Teardown ad: ending far too fast. Stop tilting phones site-wide (real, straight).
@@ -1846,12 +1850,17 @@ Home
 - [ ] G20 Circuits in What we offer and other pages must match the Home hero (not cartoon/3D).
 - [~] G21 (graphite + flat + slower rays done; Sam Circuit card console still open) Rig page: graphite not black; rig not tilted, real. Rig phone + teardown ads: light rays far too fast (flash). Sam Circuit card page: the rig on the left looks cheap.
 - [x] G22 DEALS & ARRIVALS bar (top right): continuous smooth movement, no lag/freeze/skip.
-- [ ] G23 Story timeline: broken graphite circuit top-right at the branches map; restore the scroll-linked circuits and progress bar.
-- [ ] G24 Feed: screen drifts out of the phone frame (one piece); Instagram brand glow missing; TikTok black-on-black button; fill the empty right side (no text bars).
+- [x] G23 Story timeline: broken graphite circuit top-right at the branches map; restore the scroll-linked circuits and progress bar.
+  - Verified: the story registered its side circuits 6 times (one stray, cut short). Now 2, hosted on the pinned stage so they stay with you, and their pulses advance with your scrolling. Progress bar fills with scroll.
+- [x] G24 Feed: screen drifts out of the phone frame (one piece); Instagram brand glow missing; TikTok black-on-black button; fill the empty right side (no text bars).
+  - Verified: one rig tilts the whole phone (glass no longer slides against the metal), 22 depth slices, glass clips banner and hearts. Instagram ring drawn as a gradient border plus brand glows for all three. TikTok Follow white with its cyan/red edge. A tilted wall of our posts drifts behind the phone (no text rows). Facebook numbers fit.
 - [x] G25 Request console: visit-us hours bar → use the hours pop-up style; WeChat button green; no clear/glassy graphite default buttons (shine only as an effect).
-- [ ] G26 Google reviews background: the hero's steel material.
-- [ ] G27 Pre-footer show: must start when you arrive (logo lit, spotlights down are already done before).
-- [ ] G28 Every button effect, animation and quality: one shared family per button type, precise detail.
+- [x] G26 Google reviews background: the hero's steel material.
+  - Verified: Reviews wears the hero's 135° graphite, 6 px diamond plate, sheen band and warm light (R22 had flattened it).
+- [x] G27 Pre-footer show: must start when you arrive (logo lit, spotlights down are already done before).
+  - Verified: the show was armed 45% of a screen before the section; it now starts when the section's top reaches mid-screen.
+- [~] G28 Every button effect, animation and quality: one shared family per button type, precise detail.
+  - Self-audit: 16 outline-only buttons on Home + inner-page ghosts, the complaint card, branch-card 'Open in Maps' and the footer language button are now filled, one hover (lift + yellow rim). Remaining: per-button effect audit in the sweep.
 Shop
 - [x] G29 Buttons with different effects (My devices, Add a device, Only parts..., selected phone): one family.
 - [ ] G30 Find My Part: check every model file was cut and included; sort newest first; multi-select on hover-open; an All button (phones+tablets+watches); multi-select across brands; Book a repair: follow-up options beyond WhatsApp (notification, bill, details); smarter rewards/achievements/notifications.
@@ -1859,8 +1868,10 @@ Shop
 - [ ] G32 Ads show parts too big: keep breathing room.
 - [x] G33 Full filters button too tight to the scroll bar.
 - [ ] G34 Scroll bars: all scroll with a touchpad; brand colours everywhere, no default grey.
-- [ ] G35 Currency Samsoom pop-up (and all Samsoom pop-ups): same sizing as the others, not long.
-- [ ] G36 Achievements reveal: bring back suspense sound while tokens animate in, then the ta-da.
+- [x] G35 Currency Samsoom pop-up (and all Samsoom pop-ups): same sizing as the others, not long.
+  - Verified: compact; badge 34×34, Samsoom 87×109.
+- [x] G36 Achievements reveal: bring back suspense sound while tokens animate in, then the ta-da.
+  - Code: a rising suspense note per landing token, then the ta-da after the last one (sound not audible in QA).
 - [x] G37 "Showing: ..." line: better than big bold text. "How to get trade prices" link: no gap, no underline, no odd yellow fill; shared button rules.
 - [ ] G38 Phone backs behind cartons: one size rule; the model back must not be taller than the rest; all parts the same size and position rule (back cover vs front).
 - [x] G39 Product quick view button: centred again (now broken, on top).
@@ -1876,6 +1887,8 @@ Shop
 - [ ] G-S3 (self) /membership: card art shows a white frame, a white stripe across the card and overlapping "Fully Charged" text.
 - [ ] G-S4 (self) Product pop-up: the achievement token toast covers the product title while it shows.
 - [ ] G-S5 (self) iPad film "Every grade." chips use the old tag style, not the shop's grade tags (part of G15).
+- [x] G-S6 (self-review) Inner-page hero breadcrumbs: dash separator and a yellow underline under the current page → chevron, current page yellow, no line.
+- [x] G-S7 (self-review) Story's sticky stage painted over its side circuits; they now sit above the stage, in the side strips only.
 
 ## R33b Samsoom AI chat (owner doc, "Complete Comments (2)" pp. 58-65) — open
 - [ ] H1 Entry: Samsoom's top cut off; no info boxes; a short, warm, interactive welcome, clean and clear.

@@ -261,3 +261,136 @@ html[data-theme="dark"] body .shop-bar .shop-sidebtn, html[data-theme="dark"] bo
 html body .shop-dock .dk-b { background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #303235) !important; border: 0 !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 16px -10px rgba(0,0,0,.6) !important; transition: transform .2s ease, box-shadow .2s ease !important; }
 html body .shop-dock .dk-b:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1.5px rgba(247,192,50,.7), 0 10px 18px -10px rgba(0,0,0,.6) !important; }
 html body .shop-dock .dk-b.off { color: rgba(255,255,255,.72) !important; }
+
+/* G11 · translating pop-up: the finished state keeps the bar row as an invisible spacer (no jump); Samsoom's celebrate
+   stays centred in his circle (no sideways slide), with one soft hop */
+html body .lp3 .lp3-meta.gone { visibility: hidden; }
+
+/* G35 · currency pop-up = the language pop-up's size: Samsoom fills his circle like there (was 60% scale), the sign badge
+   is the same 34px dark disc as the battery, the eyebrow is the same mono caps, and the conversion is ONE compact line
+   (AED 100 → €25.10) instead of two stacked rows, so the card is no taller than the others */
+html body .sn2.cur-pop .sn2-sam .cur-sam { transform: translateX(-50%) scale(.78) !important; bottom: 0 !important; }
+html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side { transform: translateX(-50%) scale(.78) rotate(-3deg) !important; }
+html body .sn2.cur-pop i.sn2-sb.cur-sign { width: 34px !important; height: 34px !important; display: grid !important; place-items: center; border-radius: 50% !important; background: #26282B !important; box-shadow: 0 0 0 4px #fff, 0 6px 14px -6px rgba(0,0,0,.45) !important; }
+html body .sn2.cur-pop i.sn2-sb.cur-sign b { font: 700 17px/1 'Space Grotesk', Inter, sans-serif !important; color: #F7C032 !important; }
+html body .sn2.cur-pop .lp3-eb { font: 600 10.5px/1 'JetBrains Mono', ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: #8C9096 !important; }
+html body .sn2.cur-pop .cur-tk { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) !important; align-items: center; gap: 6px !important; margin: 12px 0 0 !important; padding: 5px !important; }
+html body .sn2.cur-pop .cur-tk .cur-row { min-height: 0 !important; padding: 8px 10px !important; gap: 8px !important; }
+html body .sn2.cur-pop .cur-tk .cur-row img { width: 20px !important; height: 14px !important; }
+html body .sn2.cur-pop .cur-tk .cur-nm small { display: none !important; }
+html body .sn2.cur-pop .cur-tk .cur-row em { margin-inline-start: auto; font-size: 14px !important; }
+html body .sn2.cur-pop .cur-tk .cur-sw { position: static !important; transform: rotate(-90deg) !important; margin: 0 auto !important; }
+html body .sn2.cur-pop .cur-rate { margin-top: 8px !important; }
+/* G11: the card is pinned by its top edge (a little above the middle), so a change of height at 100% can never move it */
+html body .lp3-veil { place-items: start center !important; padding-top: max(110px, calc(50vh - 100px)) !important; }
+/* G40: every Search button with its word also shows the arrow, like the Home hero's (the Shop's sticky bar hid it) */
+@media (min-width: 1100px) { html body .ss button.ss-go:has(.ss-go-t) svg.ss-go-ic { display: block !important; width: 15px !important; height: 15px !important; order: 2; } html body .ss button.ss-go:has(.ss-go-t) { display: inline-flex !important; align-items: center; gap: 6px; } }
+
+/* G42 everywhere (self-review): inner-page hero breadcrumbs had a dash between steps and a yellow line under the current
+   page. Same as the shop: a small chevron, the current page in yellow, no line under anything */
+html body :is(.sp-hero-l, .sp-cine, .sx-hero) nav.sp-crumb.sp-crumb.sp-crumb > span:last-child::after, html body :is(.sp-hero-l, .sp-cine, .sx-hero) nav.sp-crumb.sp-crumb.sp-crumb > span:last-child::before { display: none !important; content: none !important; }
+html body :is(.sp-hero-l, .sp-cine, .sx-hero) nav.sp-crumb.sp-crumb.sp-crumb > :is(span:last-child, [aria-current]) { color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; background: none !important; box-shadow: none !important; }
+html body :is(.sp-hero-l, .sp-cine, .sx-hero) nav.sp-crumb.sp-crumb.sp-crumb > i { display: inline-block !important; width: 6px !important; height: 6px !important; min-width: 0 !important; margin: 0 2px !important; background: none !important; background-image: none !important; border: 0 !important; border-top: 1.5px solid rgba(255,255,255,.4) !important; border-right: 1.5px solid rgba(255,255,255,.4) !important; transform: rotate(45deg) !important; opacity: 1 !important; }
+html[dir="rtl"] body :is(.sp-hero-l, .sp-cine, .sx-hero) nav.sp-crumb.sp-crumb.sp-crumb > i { transform: rotate(-135deg) !important; }
+
+/* Self-review: hero second buttons ("How fees work", "Browse the shop", "Compare the cards"…) were outline-only ghosts.
+   On the dark heroes they are solid graphite (lighter than the stage) with the soft yellow rim on hover */
+html body .sp-hero-l .sp-btn.ghost, html body .sp-cine .sp-btn.ghost { background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 20px -14px rgba(0,0,0,.7) !important; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease !important; }
+html body .sp-hero-l .sp-btn.ghost:hover, html body .sp-cine .sp-btn.ghost:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1.5px rgba(247,192,50,.75), 0 12px 22px -12px rgba(0,0,0,.7) !important; }
+
+/* G23 · story: its sticky yellow stage painted over the side circuits; they sit above it (only in the empty side strips) */
+html body #story .st-pin > canvas.se-gut { z-index: 1 !important; }
+
+/* G28 · ONE button family, no outline-only buttons anywhere on Home (self-audit found 16):
+   on yellow → solid graphite; on graphite → a lighter graphite fill; on white → a soft grey fill. No border lines; the
+   hover is the same everywhere: lift 2px + soft yellow rim; press pushes back down. */
+html body :is(#quality .bt-how, #story .st-more) { background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #303235) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 20px -12px rgba(26,27,29,.6) !important; }
+html body :is(#quality .bt-how, #story .st-more) svg { stroke: #F7C032 !important; color: #F7C032 !important; }
+html body :is(#wholesale .wf-btn.line, #wholesale .wf-add, #wholesale .wf-send2.more, #story .st-btn.line, #story .st-btn.dark, #samsoom .mt-go2, #visit .vs-fullbtn, #finale .fz4-btn.duo, #finale .fz4-btn.ghost, footer .ft-msg-b, .scp-4cbed5d4) {
+  background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; border: 0 !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 18px -12px rgba(0,0,0,.7) !important; }
+html body #wholesale .wf-real { border: 0 !important; background: linear-gradient(180deg, rgba(247,192,50,.2), rgba(247,192,50,.12)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; }
+html body :is(#repair .rp-more, .scp-8a3ebd05) { background: #F1F2F3 !important; border: 0 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: none !important; }
+html body :is(#quality .bt-how, #story .st-more, #wholesale .wf-btn.line, #wholesale .wf-add, #wholesale .wf-send2.more, #wholesale .wf-real, #story .st-btn.line, #story .st-btn.dark, #samsoom .mt-go2, #visit .vs-fullbtn, #finale .fz4-btn.duo, #finale .fz4-btn.ghost, footer .ft-msg-b, .scp-4cbed5d4, #repair .rp-more, .scp-8a3ebd05) { transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, background-color .2s ease !important; }
+html body :is(#quality .bt-how, #story .st-more, #wholesale .wf-btn.line, #wholesale .wf-add, #wholesale .wf-send2.more, #wholesale .wf-real, #story .st-btn.line, #story .st-btn.dark, #samsoom .mt-go2, #visit .vs-fullbtn, #finale .fz4-btn.duo, #finale .fz4-btn.ghost, footer .ft-msg-b, .scp-4cbed5d4, #repair .rp-more, .scp-8a3ebd05):hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 0 0 1.5px rgba(247,192,50,.75), 0 12px 22px -12px rgba(0,0,0,.55) !important; }
+html body :is(#quality .bt-how, #story .st-more, #wholesale .wf-btn.line, #wholesale .wf-add, #wholesale .wf-send2.more, #story .st-btn.line, #story .st-btn.dark, #samsoom .mt-go2, #visit .vs-fullbtn, #finale .fz4-btn.duo, #finale .fz4-btn.ghost, footer .ft-msg-b, .scp-4cbed5d4, #repair .rp-more, .scp-8a3ebd05):active { transform: translateY(0); }
+html[data-theme="dark"] body :is(#repair .rp-more, .scp-8a3ebd05) { background: #2B2D31 !important; color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+/* the finale's own rule (#finale.fz5 …) out-ranks the list above: same fill on its dark photo stage, frosted */
+html body #finale.fz5 .fz4-btn:is(.duo, .ghost) { background: linear-gradient(180deg, rgba(74,76,80,.92), rgba(52,54,58,.92)) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 22px -12px rgba(0,0,0,.7) !important; border: 0 !important; }
+html body #finale.fz5 .fz4-btn:is(.duo, .ghost):hover { color: #fff !important; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1.5px rgba(247,192,50,.75), 0 12px 24px -12px rgba(0,0,0,.7) !important; }
+/* self-review · branch cards: "Open in Maps" was a faint outline pill on the dark map: a filled frosted chip */
+html body #story .st-open { border: 0 !important; background: rgba(38,40,43,.78) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: rgba(255,255,255,.88) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1) !important; }
+html body #story .st-open:hover { color: #F7C032 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1.5px rgba(247,192,50,.6) !important; }
+
+/* G24 · Feed phone as ONE part: a single rig carries the back, the extruded body and the front; the pointer tilt turns the rig.
+   The layers no longer turn on their own (that slid the glass against the metal). 22 thin slices, no gaps between plates. */
+html body #social .fx-rig { position: absolute; inset: 0; transform-style: preserve-3d; rotate: x var(--px, 0deg); transition: rotate .5s cubic-bezier(.2,.8,.2,1); }
+html body #social :is(.fx-body, .fx-back, .fx-ext i) { rotate: none !important; }
+html body #social .fx-ext i { transform: translateZ(calc(var(--D) * (-1 - var(--i)) / 23)) !important; }
+html body #social.fw-r22 .fx-ext i { filter: brightness(calc(.72 + .5 * sin(var(--i) / 21 * 3.1416))) !important; }
+/* the glass clips everything inside it (banner, hearts), also while the phone sways */
+html body #social .fx-scr { transform: translateZ(0); will-change: transform; contain: paint; }
+@media (prefers-reduced-motion: reduce) { html body #social .fx-rig { transition: none; } }
+/* Facebook's numbers row fits the glass ("214 following" was cut at the edge) */
+html body #social .fx-head.fb .fx-nums { gap: 10px !important; justify-content: flex-start !important; flex-wrap: nowrap; }
+html body #social .fx-head.fb .fx-nums b { font-size: 12.5px !important; }
+html body #social .fx-head.fb .fx-nums small { font-size: 10px !important; }
+
+/* G24 · each network chip gets its brand ring when chosen. Instagram's brand is a gradient, which a ring colour can't hold,
+   so it had none: its ring is drawn as a gradient border. TikTok: black ring with its cyan/red edge glow. */
+html body #social.fw-r22 .fw-net-b { position: relative; }
+html body #social.fw-r22 .fw-net-b.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: var(--c); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body #social.fw-r22 .fw-net-b.on { box-shadow: 0 16px 30px -16px rgba(80,55,0,.7) !important; }
+html body #social.fw-r22.net-ig .fw-net-b.on { box-shadow: 0 14px 30px -14px rgba(221,42,123,.55), 0 4px 14px -6px rgba(245,133,41,.45) !important; }
+html body #social.fw-r22.net-tt .fw-net-b.on { box-shadow: -3px 6px 16px -8px rgba(37,244,238,.75), 3px 10px 18px -8px rgba(254,44,85,.7) !important; }
+html body #social.fw-r22.net-fb .fw-net-b.on { box-shadow: 0 14px 30px -14px rgba(24,119,242,.6) !important; }
+
+/* G24 · TikTok's Follow on the graphite scan card was black on black: white button, TikTok-black text, its cyan/red edge */
+html body #social.net-tt .fw-qr .fw-follow { background: #fff !important; color: #111 !important; -webkit-text-fill-color: #111 !important; box-shadow: -2px 0 0 rgba(37,244,238,.9), 2px 0 0 rgba(254,44,85,.9), 0 10px 20px -12px rgba(0,0,0,.6) !important; }
+html body #social.net-ig .fw-qr .fw-follow { background: linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF) !important; }
+
+/* G24 · the feed wall behind the phone (replaces the faint text rows) */
+html body #social .fw-wall { display: none !important; }
+html body #social .fw-reel { position: absolute; z-index: 0; top: -70px; bottom: -70px; left: -60px; right: -90px; display: flex; justify-content: center; gap: 16px; pointer-events: none;
+  transform: perspective(1500px) rotateY(-24deg) rotateX(7deg) rotateZ(1.2deg); transform-origin: 50% 50%;
+  -webkit-mask: radial-gradient(62% 54% at 52% 50%, #000 52%, rgba(0,0,0,.5) 72%, transparent 92%); mask: radial-gradient(62% 54% at 52% 50%, #000 52%, rgba(0,0,0,.5) 72%, transparent 92%); opacity: .92; }
+html[dir="rtl"] body #social .fw-reel { transform: perspective(1500px) rotateY(24deg) rotateX(7deg) rotateZ(-1.2deg); }
+html body #social .fw-reel .c { flex: none; width: 124px; display: flex; flex-direction: column; gap: 16px; animation: fwReelUp 70s linear infinite; will-change: transform; }
+html body #social .fw-reel .c1, html body #social .fw-reel .c3 { animation-name: fwReelDn; margin-top: -90px; animation-duration: 84s; }
+html body #social .fw-reel .c2 { animation-duration: 60s; }
+html body #social:not(.on) .fw-reel .c { animation-play-state: paused; }
+@keyframes fwReelUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes fwReelDn { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+html body #social .fw-reel i { position: relative; flex: none; width: 124px; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 18px 30px -18px rgba(80,55,0,.6); }
+html body #social .fw-reel i.t1 { background: #FFF4D6; } html body #social .fw-reel i.t2 { background: linear-gradient(160deg, #3D3E3F, #26282B); }
+html body #social .fw-reel img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+html body #social .fw-reel em { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px 3px 5px; border-radius: 99px; background: rgba(255,255,255,.92); font: 700 10px/1 Inter, sans-serif; font-style: normal; color: #26282B; box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); }
+html body #social .fw-reel em svg { width: 11px; height: 11px; fill: #FF3B5C; }
+html body #social .fw-reel .c > i:nth-child(odd) em svg { fill: #F7C032; }
+@media (max-width: 1100px) { html body #social .fw-reel { gap: 12px; } html body #social .fw-reel .c, html body #social .fw-reel i { width: 96px; } }
+@media (max-width: 640px) { html body #social .fw-reel { gap: 10px; left: -30px; right: -30px; opacity: .75; } html body #social .fw-reel .c, html body #social .fw-reel i { width: 72px; } html body #social .fw-reel i { border-radius: 13px; } }
+@media (prefers-reduced-motion: reduce) { html body #social .fw-reel .c { animation: none; } }
+
+/* G26 · What customers say wears the HOME HERO's steel-graphite exactly (R22 had flattened it to plain graphite):
+   the 135° base, the 6 px diamond plate fading from the start side, the 28° sheen band and the warm brand light */
+html body section#reviews.rv.rv { background: radial-gradient(680px 680px at 12% 10%, rgba(255,219,110,.2), rgba(247,192,50,.1) 42%, rgba(247,192,50,.035) 70%, rgba(247,192,50,0)), linear-gradient(135deg, #3D3E3F 0%, #26282B 48%, #1A1B1D 100%) !important; }
+html body section#reviews.rv.rv::before { content: '' !important; display: block !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .6;
+  background: linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.03) 75%), linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.03) 75%) !important;
+  background-size: 6px 6px !important; background-position: 0 0, 3px 3px !important; -webkit-mask-image: linear-gradient(90deg, #000, transparent 60%); mask-image: linear-gradient(90deg, #000, transparent 60%); }
+html[dir="rtl"] body section#reviews.rv.rv::before { -webkit-mask-image: linear-gradient(270deg, #000, transparent 60%); mask-image: linear-gradient(270deg, #000, transparent 60%); }
+html body section#reviews.rv.rv::after { content: '' !important; display: block !important; position: absolute; z-index: -1; inset: auto; left: 24%; top: -30%; width: 260px; height: 170%; transform: rotate(28deg); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent) !important; animation: rvSheen 14s ease-in-out infinite alternate; }
+@keyframes rvSheen { from { translate: 0 0; } to { translate: 340px 0; } }
+html body section#reviews.rv.rv > .se-tex { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html body section#reviews.rv.rv::after { animation: none; } }
+
+/* G28 everywhere (self-audit, inner pages): the last outline-only buttons. Ghost buttons on light pages = soft grey fill;
+   inside dark cards/panels = lighter graphite fill. Same lift + yellow rim on hover as every other button. */
+html body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn) { background: #EEF0F2 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border: 0 !important; box-shadow: inset 0 1px 0 #fff, 0 6px 14px -10px rgba(38,40,43,.5) !important; }
+html body :is([data-tone="dark"], .dark, .vs-card, .ct-card, #visit) .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn), html[data-theme="dark"] body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn) { background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 18px -12px rgba(0,0,0,.7) !important; }
+html body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn) { transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease !important; }
+html body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn):hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 1.5px rgba(247,192,50,.75), 0 10px 20px -12px rgba(38,40,43,.55) !important; }
+html body .sb-cmp { border: 0 !important; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
+html body .sb-cmp:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1.5px rgba(247,192,50,.6) !important; }
+html body footer .se-lm-btn { border: 0 !important; background: rgba(255,255,255,.08) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; }

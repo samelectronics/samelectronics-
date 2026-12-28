@@ -18,13 +18,17 @@ const PLAYFUL = ['wave', 'happy', 'wink', 'kiss', 'celebrate', 'blush', 'dabke',
 const STORY: Record<string, string[]> = {
   // R30 D9 (owner: "bad connection: sad or disappointed only, never smiling"): bad-news stories never reach a smiling or
   // item-holding emote (those all smile); they stay between disappointed and thinking
-  sad: ['low', 'think', 'low', 'think'], low: ['low', 'think', 'low', 'think'],
-  think: ['think', 'clock', 'fix', 'idle'],
-  stop: ['stop', 'think', 'nono', 'think'],
-  nono: ['nono', 'think', 'stop', 'think'],
-  happy: ['happy', 'wink', 'check', 'wave'],
-  celebrate: ['celebrate', 'dabke', 'happy', 'kiss'],
-  idle: ['idle', 'wave', 'happy', 'blink'],
+  // R33 G10 (owner: "always a pause, a neutral face, between two emotes; serious pop-ups rest on a neutral, realistic
+  // face"): every story now breathes between emotes, and the serious ones (VPN, screenshots, bad connection) mostly rest
+  // on 'calm' (open eyes, straight mouth) with one gesture now and then
+  sad: ['low', 'calm', 'calm', 'think', 'calm', 'calm'], low: ['low', 'calm', 'calm', 'think', 'calm', 'calm'],
+  think: ['think', 'idle', 'clock', 'idle', 'fix', 'idle'],
+  stop: ['stop', 'calm', 'calm', 'think', 'calm', 'calm'],
+  nono: ['nono', 'calm', 'calm', 'think', 'calm', 'calm'],
+  happy: ['happy', 'idle', 'wink', 'idle', 'check', 'idle', 'wave', 'idle'],
+  celebrate: ['celebrate', 'idle', 'dabke', 'idle', 'happy', 'idle', 'kiss', 'idle'],
+  idle: ['idle', 'wave', 'idle', 'happy', 'idle', 'blink'],
+  calm: ['calm'],
 };
 // `pose` (R9 tour): a scripted pose such as 'pt-smile' held for as long as it is set (no random emotes); `pointA` aims the arm.
 const reduceNow = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

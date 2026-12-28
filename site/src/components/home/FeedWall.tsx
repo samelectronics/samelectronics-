@@ -49,8 +49,11 @@ function Device({ net, k, hearts, a }: { net: (typeof NET)[number]; k: number; h
     <div className={'fx n-' + net.id + (a.post !== null ? ' open' : '')} style={{ ['--c' as string]: net.c } as React.CSSProperties} aria-hidden="true">
       <span className="fx-floor" />
       <div className="fx-tilt">
+        {/* R33 G24 (owner: "the screen sometimes drifts out of the frame, treat them as one part"): the pointer tilt used to turn
+            each layer around its own centre, so the glass slid against the metal; now one rig turns, every layer with it */}
+        <div className="fx-rig">
         <span className="fx-back" />
-        {/* owner R20 #10: a real 3D phone, the whole rounded body is extruded (metal slices) instead of a paper-thin plate */}<span className="fx-ext">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ ['--i' as string]: i } as React.CSSProperties} />)}</span>
+        {/* owner R20 #10: a real 3D phone, the whole rounded body is extruded (metal slices) instead of a paper-thin plate */}<span className="fx-ext">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ ['--i' as string]: i } as React.CSSProperties} />)}</span>
         <span className="fx-side"><i className="v1" /><i className="v2" /></span>
         <div className="fx-body">
           <span className="fx-btn b1" /><span className="fx-btn b2" /><span className="fx-btn b3" />
@@ -99,6 +102,7 @@ function Device({ net, k, hearts, a }: { net: (typeof NET)[number]; k: number; h
               <span className="fx-glare" />
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -161,7 +165,11 @@ export default function FeedWall() {
         </div>
         <div className="fw-stage" ref={stage} aria-label={T('Our latest posts')} onPointerMove={tilt} onPointerLeave={() => { untilt(); if (post === null) setHold(false); }} onPointerEnter={() => setHold(true)} onPointerDown={down} onPointerUp={up}>
           <span className="fw-glow" aria-hidden="true" />
-          <span className="fw-wall" aria-hidden="true">{[0, 1, 2, 3, 4].map((r) => <b key={r} className={'r' + r}><bdi>{'@SAMELECTRONICS.UAE · '.repeat(6)}</bdi></b>)}</span>
+          {/* R33 G24 (owner: "the right side is kinda empty, add something creative, not those ugly bars of text"): the feed spills
+              out of the phone, a tilted wall of our posts drifting past behind it, two columns up, two down */}
+          <span className="fw-reel" aria-hidden="true">{[0, 1, 2, 3].map((c) => (
+            <span key={c} className={'c c' + c}>{[0, 1].flatMap((d) => WALL.map((src, i) => { const j = (i + c * 3) % WALL.length; return <i key={d + '-' + i} className={'t' + ((j + c) % 3)}><img src={WALL[j]} alt="" loading="lazy" decoding="async" />{(j + c) % 4 === 1 ? <em><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.3 5.4 3.3 1.5-2 3.3-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" /></svg>{(1.2 + ((j * 7 + c * 3) % 9) * 0.7).toFixed(1)}K</em> : null}</i>; }))}</span>
+          ))}</span>
           <span className="fw-orb o1" aria-hidden="true" /><span className="fw-orb o2" aria-hidden="true" /><span className="fw-orb o3" aria-hidden="true" />
           <Device net={N} k={k} hearts={hearts} a={act} />
           <small className="fw-try">{T('Tap a post · double-tap to like · swipe to switch')}</small>
