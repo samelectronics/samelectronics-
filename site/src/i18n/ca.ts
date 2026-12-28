@@ -4483,5 +4483,7 @@ const DICT: Record<string, string> = {
   "Print or save the slip": "Imprimeix o desa el resguard",
   "Updates by": "Avisos per",
   "Booked a repair.": "Has reservat una reparació.",
+  "The right part.": "La peça correcta.",
+  "The first time.": "A la primera.",
 };
 export default DICT;

@@ -4485,5 +4485,7 @@ const DICT: Record<string, string> = {
   "Print or save the slip": "打印或保存预约单",
   "Updates by": "通知方式",
   "Booked a repair.": "预约了一次维修。",
+  "The right part.": "对的配件。",
+  "The first time.": "一次到位。",
 };
 export default DICT;

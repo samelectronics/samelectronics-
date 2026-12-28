@@ -5384,4 +5384,6 @@ export const R8: Record<string, string> = {
   "Print or save the slip": "اطبع الإيصال أو احفظه",
   "Updates by": "التحديثات عبر",
   "Booked a repair.": "حجزت إصلاحاً.",
+  "The right part.": "القطعة الصحيحة.",
+  "The first time.": "من أول مرة.",
 };

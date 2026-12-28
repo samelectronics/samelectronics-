@@ -4801,5 +4801,7 @@ const DICT: Record<string, string> = {
   "Print or save the slip": "چاپ یا ذخیره رسید",
   "Updates by": "اطلاع‌رسانی با",
   "Booked a repair.": "یک تعمیر رزرو کردید.",
+  "The right part.": "قطعهٔ درست.",
+  "The first time.": "همان بار اول.",
 };
 export default DICT;

@@ -4485,5 +4485,7 @@ const DICT: Record<string, string> = {
   "Print or save the slip": "ደረሰኙን አትም ወይም አስቀምጥ",
   "Updates by": "ዝመናዎች በ",
   "Booked a repair.": "ጥገና አስይዘዋል።",
+  "The right part.": "ትክክለኛው መለዋወጫ።",
+  "The first time.": "በመጀመሪያው ጊዜ።",
 };
 export default DICT;

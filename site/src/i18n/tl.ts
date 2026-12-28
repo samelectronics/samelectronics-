@@ -4461,5 +4461,7 @@ const DICT: Record<string, string> = {
   "Print or save the slip": "I-print o i-save ang slip",
   "Updates by": "Update sa",
   "Booked a repair.": "Nag-book ng repair.",
+  "The right part.": "Ang tamang piyesa.",
+  "The first time.": "Sa unang beses pa lang.",
 };
 export default DICT;

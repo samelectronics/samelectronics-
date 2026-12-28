@@ -4482,5 +4482,7 @@ const DICT: Record<string, string> = {
   "Print or save the slip": "Bipụta ma ọ bụ chekwaa akwụkwọ",
   "Updates by": "Mmelite site na",
   "Booked a repair.": "I debanyere ndozi.",
+  "The right part.": "Akụkụ kwesịrị ekwesị.",
+  "The first time.": "Na nke mbụ.",
 };
 export default DICT;

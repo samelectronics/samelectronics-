@@ -4483,5 +4483,7 @@ const DICT: Record<string, string> = {
   "Print or save the slip": "Buga ko ajiye takardar",
   "Updates by": "Sabbin bayanai ta",
   "Booked a repair.": "Ka yi ajiyar gyara.",
+  "The right part.": "Sashin da ya dace.",
+  "The first time.": "Tun farko.",
 };
 export default DICT;
