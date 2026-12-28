@@ -48,7 +48,7 @@ function styled(a: { t: string; act?: string; emote?: string; parts?: string[] }
 }
 const KEY = 'se-chats';
 const read = (): Chat[] => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
-const write = (l: Chat[]) => { try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 30))); } catch { /* */ } };
+const write = (l: Chat[]) => { try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 30))); } catch { /* */ } window.dispatchEvent(new CustomEvent('se:chats-w')); /* R34: saved to the account when signed in */ };
 const START: [string, string, string][] = [
   ['01', 'Find my part', 'Do you have the Galaxy A54 screen in Service Pack?'],
   ['02', 'Which grade?', 'What is the difference between Original, OLED and Incell?'],
@@ -253,7 +253,9 @@ export default function AskPage() {
     { const q0 = new URLSearchParams(location.search).get('q'); if (q0) { history.replaceState(null, '', location.pathname); window.setTimeout(() => { askRef.current?.(q0); }, 600); } }
     { const tq = new URLSearchParams(location.search).get('tool'); if (tq === 'photo') setTmenu(true); else if (tq && ['fit', 'track', 'stock', 'price', 'book', 'trade'].includes(tq)) setTool(tq as ToolKey); }
     const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown }; setCanTalk(!!(w.SpeechRecognition || w.webkitSpeechRecognition)); setTouchDev(matchMedia('(pointer: coarse)').matches);
-    document.documentElement.classList.add('ak-page'); return () => document.documentElement.classList.remove('ak-page');
+    // R34: chats from the customer's account arrive after sign-in: show them at once
+    const synced = () => setChats(read()); window.addEventListener('se:chats-sync', synced);
+    document.documentElement.classList.add('ak-page'); return () => { document.documentElement.classList.remove('ak-page'); window.removeEventListener('se:chats-sync', synced); };
   }, []);
   const cur = chats.find((c) => c.id === id) || null, msgs = cur ? cur.msgs : [];
   useEffect(() => { const b = box.current; if (!b) return; if (!msgs.length && !typing) b.scrollTo({ top: 0 }); else b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' }); }, [msgs.length, typing]); // R34: the welcome always shows from the top

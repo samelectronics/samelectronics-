@@ -143,3 +143,5 @@ export async function setNewPassword(pw: string, code?: string): Promise<string 
   if (/session|expired|missing/i.test(error.message)) return 'This reset link has expired. Ask for a new one from the sign-in page.';
   return error.message;
 }
+/** R34: the shared client, for the account sync (src/lib/accountSync.ts) */
+export const client = db;
