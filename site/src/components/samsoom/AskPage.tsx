@@ -57,6 +57,16 @@ const START: [string, string, string][] = [
   ['05', 'Shipping', 'Do you ship to Nigeria?'],
   ['06', 'My phone won’t charge', 'My phone is not charging, what should I do?'],
 ];
+// R34 (owner: "keep him professional: he greets you when you enter, and the greeting changes in a fun way"): one line,
+// picked by the hour in Dubai-or-local time, a returning visit, or the visitor's name; never the same twice in a row
+const GREET: Record<string, string[]> = {
+  morning: ['Good morning! Ready to bring a phone back to life?', 'Morning! Screen trouble or battery blues?', 'Rise and shine! Which phone needs me today?'],
+  afternoon: ['Good afternoon! What is your phone up to?', 'Afternoon! Let’s find that part together.', 'Hey! Lunch is over, let’s fix a phone.'],
+  evening: ['Good evening! What can I dig up for you?', 'Evening! Tell me the phone, I’ll find the part.', 'Hello! Still fixing phones this late? Same here.'],
+  night: ['Night owl? Me too. What do you need?', 'Still awake? So am I. Which phone is it?', 'Late-night repair? I’m all yours.'],
+  back: ['Welcome back! Picking up where we left off?', 'Back again? I was hoping you’d come by.', 'Hey, you’re back! What are we fixing today?'],
+};
+const SUBS = ['A part, a price, a repair, or just say hello.', 'Name your phone and I’ll do the digging.', 'Ask me anything about parts, repairs or the shop.'];
 const TOPICS: [string, string][] = [['Find a part', 'iPhone 13 screen'], ['Opening hours', 'Are you open right now?'], ['Repair price', 'How much to fit an iPhone 13 battery?'], ['Shipping', 'Do you ship worldwide?'], ['Grades', 'What is the difference between the grades?'], ['Wholesale', 'How do I get trade prices?']];
 const shrink = (f: File, max: number, q = 0.82): Promise<string> => new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d')!.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', q)); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('bad image')); }; im.src = u; });
 const CODES: [string, string][] = [['iPhone', 'Settings → General → About → Model Number. Tap it once to see the A-number (e.g. A2633). Or read it on the SIM tray slot.'], ['Samsung', 'Settings → About phone → Model number (SM-A546B…). Also on the box label.'], ['Xiaomi / Redmi / POCO', 'Settings → About phone → All specs → Model.'], ['Huawei / Honor', 'Settings → About phone → Model.'], ['Google Pixel', 'Settings → About phone → Model (e.g. GD1YQ).'], ['Any phone', 'Dial *#06# for the IMEI and send it to us: we find the exact model.']];
@@ -216,6 +226,25 @@ export default function AskPage() {
   const file = useRef<HTMLInputElement>(null), cam = useRef<HTMLInputElement>(null), [touchDev, setTouchDev] = useState(false), rec = useRef<{ stop: () => void } | null>(null);
   const pickImg = async (f?: File | null) => { if (!f || !/^image\//.test(f.type)) return; try { setImg({ big: await shrink(f, 1400), small: await shrink(f, 220, 0.7) }); } catch { /* unreadable */ } };
   const box = useRef<HTMLDivElement>(null), inp = useRef<HTMLTextAreaElement>(null);
+  // R34 (owner: "he used to stay in his frame when I scrolled"): the chat fills exactly the space under the site header,
+  // whatever that header measures on this screen, so the page itself never scrolls and Samsoom's bar never slides away
+  const frame = useRef<HTMLDivElement>(null);
+  const [hi, setHi] = useState<[string, string, number[]]>(['Hello. What can I find for you?', SUBS[0], [0, 1, 3]]);
+  useEffect(() => {
+    let n = 0; try { n = +(localStorage.getItem('se-ask-visits') || 0); localStorage.setItem('se-ask-visits', String(n + 1)); } catch { /* private mode */ }
+    const h = new Date().getHours(), part = h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : h >= 17 && h < 23 ? 'evening' : 'night';
+    const pool = n > 0 && Math.random() < 0.4 ? GREET.back : GREET[part];
+    let last = ''; try { last = sessionStorage.getItem('se-ask-hi') || localStorage.getItem('se-ask-hi') || ''; } catch { /* */ }
+    const opts = pool.filter((x) => x !== last), line = opts[Math.floor(Math.random() * opts.length)] || pool[0];
+    try { localStorage.setItem('se-ask-hi', line); } catch { /* */ }
+    const idx = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, 3);
+    setHi([line, SUBS[Math.floor(Math.random() * SUBS.length)], idx]);
+  }, []);
+  useEffect(() => {
+    const fit = () => { const el = frame.current; if (!el) return; const top = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY)); el.style.setProperty('--ak-top', top + 'px'); if (window.scrollY) window.scrollTo(0, 0); };
+    fit(); const t = setTimeout(fit, 600); window.addEventListener('resize', fit); window.visualViewport?.addEventListener('resize', fit);
+    return () => { clearTimeout(t); window.removeEventListener('resize', fit); window.visualViewport?.removeEventListener('resize', fit); };
+  }, []);
   useEffect(() => { askRef.current = (t: string) => { void ask(t); }; });
   // R33 QA: the brain can be asked directly (no chat is saved), so a long list of real phrasings can be checked in seconds
   useEffect(() => { (window as unknown as { seSamBrain?: unknown }).seSamBrain = (q: string, h: string[] = []) => think(q, { history: h, tr: (x: string) => T(x) }) || unknown(q, { history: h, tr: (x: string) => T(x) }); }, []);
@@ -227,7 +256,7 @@ export default function AskPage() {
     document.documentElement.classList.add('ak-page'); return () => document.documentElement.classList.remove('ak-page');
   }, []);
   const cur = chats.find((c) => c.id === id) || null, msgs = cur ? cur.msgs : [];
-  useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' }); }, [msgs.length, typing]);
+  useEffect(() => { const b = box.current; if (!b) return; if (!msgs.length && !typing) b.scrollTo({ top: 0 }); else b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' }); }, [msgs.length, typing]); // R34: the welcome always shows from the top
   const save = (fn: (l: Chat[]) => Chat[]) => { const next = fn(read()); write(next); setChats(next); };
   const local = (text: string): { t: string; act?: string; emote?: string; parts?: string[] } => {
     const found = search(text).filter((p) => p.stock_qty > 0).slice(0, 4);
@@ -346,7 +375,7 @@ export default function AskPage() {
   const lastBot = msgs.length && !msgs[msgs.length - 1].me ? msgs.length - 1 : -1;
 
   return (
-    <div className={'ak' + (cfg.big ? ' big' : '')}>
+    <div ref={frame} className={'ak' + (cfg.big ? ' big' : '')}>
       <aside className={'ak-side' + (side ? ' open' : '')}>
         <button type="button" className="ak-new" onClick={fresh}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M12 5v14M5 12h14" /></svg>{T('New chat')}</button>
         <label className="ak-find"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg><input value={find} onChange={(e) => setFind(e.target.value)} placeholder={T('Search chats')} aria-label={T('Search chats')} /></label>
@@ -466,18 +495,13 @@ export default function AskPage() {
         ) : null}
         <div className="ak-msgs" ref={box}>
           {!msgs.length ? (
-            <div className="ak-hello">
-              <div className="ak-card">
-                <span className="ak-big"><LiveSam size={140} mood="idle" play={mood} /></span>
-                <div>
-                  <span className="ak-kick">{T('Samsoom · Sam Electronics assistant')}</span>
-                  <h1 className="sp-h2">{who ? T('Hi') + ', ' + who.name.split(' ')[0] + '.' : T('Hello. What can I find for you?')}</h1>
-                  <p className="sp-p">{T('A part, a price, a repair — or just say hello.')}</p>
-                </div>
-              </div>
+            <div className="ak-hello ak-hello2">
+              <span className="ak-frame"><LiveSam size={132} mood="idle" play={mood} /></span>
+              <span className="ak-kick">{T('Samsoom · Sam Electronics assistant')}</span>
+              <h1 className="sp-h2 ak-hi" key={hi[0]}>{who ? T('Hi') + ', ' + who.name.split(' ')[0] + '! ' : ''}{T(hi[0])}</h1>
+              <p className="sp-p ak-hi-s">{T(hi[1])}</p>
               {news.length ? <div className="ak-news" role="status"><b>{T('Good news on your alerts')}</b>{news.map((n) => { const p = byId(n.id); return p ? <a key={n.id + n.what} href={'/shop?p=' + p.id}><span>{p.modelName} · {T(p.catName)} · {p.gradeName}</span><em>{n.what === 'back' ? T('Back in stock') : priceText(n.from || 0) + ' → ' + priceText(n.to || 0)}</em></a> : null; })}</div> : null}
-              <span className="ak-sub">{T('Start with one of these')}</span>
-              <div className="ak-start">{START.slice(0, 4).map(([n, t, qq]) => <button key={t} type="button" onClick={() => ask(T(qq))}><em>{n}</em><span><b>{T(t)}</b><small>{T(qq)}</small></span></button>)}</div>
+              <div className="ak-chips">{hi[2].map((k) => { const [, t, qq] = START[k]; return <button key={t} type="button" onClick={() => ask(T(qq))}>{T(t)}</button>; })}</div>
               <button type="button" className="ak-codebtn" onClick={() => setCodes(!codes)} aria-expanded={codes}>{T('Where do I find my model code?')}</button>
               {codes ? <div className="ak-codes">{CODES.map(([b, d]) => <div key={b}><b>{b}</b><span>{T(d)}</span></div>)}<button type="button" className="sp-btn sm" onClick={() => { setCodes(false); file.current?.click(); }}>{T('Send Samsoom a screenshot')}</button></div> : null}
             </div>

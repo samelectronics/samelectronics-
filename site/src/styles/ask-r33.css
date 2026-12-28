@@ -181,3 +181,45 @@ html body .ak .ak-pick-b:hover, html body .ak .ak-pick-b.on { background: #FFF4D
 html[data-theme='dark'] body .ak .ak-pick-b { background: #3A3D41; color: #fff; }
 html[data-theme='dark'] body .ak .ak-pick-b:hover, html[data-theme='dark'] body .ak .ak-pick-b.on { background: #4A4D52; }
 html[data-theme='dark'] body .ak .ak-pick-b svg { color: #B8BCC2; }
+/* R34: the chat is exactly as tall as the room under the header (measured), so the page never scrolls */
+html body .ak { height: calc(100dvh - var(--ak-top, 74px)) !important; min-height: 0 !important; }
+/* R34 welcome: a clean, centred hello (no boxes). Samsoom sits in his frame, one greeting that changes, three small chips */
+html body .ak .ak-hello2 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; max-width: 560px; margin: auto; padding: 24px 16px; min-height: 100%; justify-content: center; }
+html body .ak .ak-hello2 .ak-frame { display: grid; place-items: center; width: 156px; height: 156px; border-radius: 44px; background: radial-gradient(120% 120% at 30% 20%, #FFF7DF 0%, #FCEBB8 55%, #F7D77A 100%); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 18px 40px -18px rgba(38,40,43,.35), 0 0 0 6px rgba(247,192,50,.12); margin-bottom: 18px; overflow: hidden; }
+html body .ak .ak-hello2 .ak-kick { font: 600 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8C9096; margin-bottom: 10px; }
+html body .ak .ak-hello2 .ak-hi { margin: 0 0 8px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; color: var(--ak-ink, #26282B); animation: akHi .55s cubic-bezier(.2,.8,.2,1) both; text-wrap: balance; }
+html body .ak .ak-hello2 .ak-hi-s { margin: 0 0 22px; color: #6B6F75; animation: akHi .55s .08s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes akHi { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html body .ak .ak-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; animation: akHi .55s .16s cubic-bezier(.2,.8,.2,1) both; }
+html body .ak .ak-chips button { height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #F0F1F2; color: #26282B; font: 500 14px/1 Inter, system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
+html body .ak .ak-chips button:hover { background: #F7C032; transform: translateY(-1px); }
+html body .ak .ak-hello2 .ak-codebtn { margin-top: 4px; }
+html[data-theme='dark'] body .ak .ak-hello2 .ak-frame { background: radial-gradient(120% 120% at 30% 20%, #4A4D52 0%, #3A3D41 60%, #2E3034 100%); box-shadow: 0 18px 40px -18px rgba(0,0,0,.6), 0 0 0 6px rgba(247,192,50,.10); }
+html[data-theme='dark'] body .ak .ak-chips button { background: #3A3D41; color: #fff; }
+html[data-theme='dark'] body .ak .ak-chips button:hover { background: #F7C032; color: #26282B; }
+html[data-theme='dark'] body .ak .ak-hello2 .ak-hi { color: #fff; }
+html[data-theme='dark'] body .ak .ak-hello2 .ak-hi-s { color: #B8BCC2; }
+@media (max-width: 640px) { html body .ak .ak-hello2 .ak-frame { width: 128px; height: 128px; border-radius: 36px; } html body .ak .ak-chips button { height: 36px; font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { html body .ak .ak-hello2 .ak-hi, html body .ak .ak-hello2 .ak-hi-s, html body .ak .ak-chips { animation: none; } }
+/* never cut Samsoom off: centre only while it fits, otherwise start at the top */
+html body .ak .ak-hello2 { justify-content: flex-start; min-height: 0; margin: 0 auto; padding-top: max(16px, calc((100% - 520px) / 2)); }
+@supports (justify-content: safe center) { html body .ak .ak-hello2 { justify-content: safe center; min-height: 100%; padding-top: 16px; } }
+@media (max-width: 640px) { html body .ak .ak-hello2 { padding-top: 12px; } html body .ak .ak-hello2 .ak-frame { margin-bottom: 12px; } html body .ak .ak-hello2 .ak-hi { font-size: 22px; } html body .ak .ak-hello2 .ak-hi-s { margin-bottom: 14px; } }
+html body .ak .ak-hello2 > * { flex-shrink: 0; }
+@media (max-width: 640px) {
+  html body .ak .ak-hello2 { padding: 8px 12px 0; }
+  html body .ak .ak-hello2 .ak-frame { width: 96px; height: 96px; border-radius: 28px; margin-bottom: 10px; }
+  html body .ak .ak-hello2 .ak-frame > * { transform: scale(.74); }
+  html body .ak .ak-hello2 .ak-hi { font-size: 20px; margin-bottom: 6px; }
+  html body .ak .ak-hello2 .ak-hi-s { font-size: 13.5px; margin-bottom: 12px; }
+  html body .ak .ak-chips { gap: 6px; margin-bottom: 8px; }
+  html body .ak .ak-chips button { height: 34px; padding: 0 14px; }
+}
+html body .ak .ak-hello2 .ak-frame { position: relative; }
+html body .ak .ak-hello2 .ak-frame > * { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 640px) {
+  html body .ak .ak-hello2 { justify-content: flex-start !important; min-height: 0 !important; padding-top: 14px; }
+  html body .ak .ak-hello2 .ak-frame > * { transform: translate(-50%, -50%) scale(.74); }
+}
+@media (max-width: 640px) { html body .ak .ak-chips button:nth-child(3) { display: none; } }
+@media (max-width: 640px) and (max-height: 760px) { html body .ak .ak-hello2 .ak-codebtn { display: none; } }
