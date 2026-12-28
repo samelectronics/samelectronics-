@@ -1886,7 +1886,8 @@ Shop
 - [x] G-S2 (self) Shop dock Compare was a see-through ghost button: now solid graphite.
 - [x] G-S3 (self) /membership: card art shows a white frame, a white stripe across the card and overlapping "Fully Charged" text. — Done: two class-name clashes with the e-mail chooser (.mc and .mc-row) drew a white mount and a grey band on every member card; those rules are now scoped to the chooser. The level column no longer shrinks into the card number.
 - [x] G-S4 (self) Product pop-up: the achievement token toast covers the product title while it shows. — Done: when a pop-up or the tour offer holds the top of the screen, the toast shows at the bottom centre instead.
-- [ ] G-S5 (self) iPad film "Every grade." chips use the old tag style, not the shop's grade tags (part of G15).
+- [x] G-S5 (self) iPad film "Every grade." chips use the old tag style, not the shop's grade tags (part of G15). — Done with G15: the film draws the Shop's own grade and maker tags.
+- [ ] G-S9 (self) Samsoom AI page: "Where do I find my model code?" is an outline-only button (fix inside the H-list rework).
 - [x] G-S6 (self-review) Inner-page hero breadcrumbs: dash separator and a yellow underline under the current page → chevron, current page yellow, no line.
 - [x] G-S8 (self) Outline-only buttons left site-wide: the header opening-hours chip, the footer Staff link and Find My Part's secondary button ("Open in Shop with these filters" / "Open the Repair Lab"); all now filled.
 - [x] G-S7 (self-review) Story's sticky stage painted over its side circuits; they now sit above the stage, in the side strips only.
