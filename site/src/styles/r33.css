@@ -540,7 +540,10 @@ html body .frx-sends .frx-soft:hover { background: #E4E6E9 !important; }
 html[data-theme='dark'] body .frx-sends .frx-soft { background: rgba(255, 255, 255, .1) !important; color: #FFFFFF !important; }
 html:not([data-theme='dark']) body .frx-done p { color: #5B5E63; }
 /* the "All kinds" card holds three devices: its stage widens to fit them instead of spilling past the card */
-html body .fp-dev.all .fp-dev-ic { width: 176px !important; }
+html body .fp-dev.all .fp-dev-ic { width: min(176px, 100%) !important; max-width: 100%; overflow: hidden; }
+html body .fp-dev.all .fp-dev-trio { max-width: 100%; }
+html body .fp-dev.all .fp-dev-trio > span { min-width: 0; flex: 0 1 auto; }
+html body .fp-dev.all .fp-dev-trio img { max-width: 100%; object-fit: contain; }
 html body .fp-dev.all .fp-dev-trio { gap: 2px; }
 html body .fp-dev.all .fp-dev-trio img { max-height: 70px !important; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .18)); }
 html body .fp-dev.all .fp-dev-trio .t-watch img { max-height: 44px !important; }
@@ -587,3 +590,13 @@ html body .sp-btn.ms2-cta.dark:hover { background: #3D3E3F !important; box-shado
    that turns yellow when its card is hovered, like the rest of the site's secondary actions on graphite. */
 html body .ms-show-go { background: rgba(255,255,255,.1) !important; box-shadow: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html body .ms-show-c:hover .ms-show-go, html body .ms-show-c:focus-visible .ms-show-go { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: 0 6px 16px -8px rgba(247,192,50,.7) !important; }
+
+/* R33 phone sweep: on a phone the All kinds card is narrow, so its three device photos shrink to fit inside it */
+@media (max-width: 560px) { html body .fp-dev.all .fp-dev-trio img { max-height: 46px !important; } html body .fp-dev.all .fp-dev-trio .t-watch img { max-height: 30px !important; } }
+/* R33 phone sweep: the phone/tablet results bar uses its own Filters and Customize chips (the laptop ones are hidden there);
+   they were white with a thin ring (outline look). Same soft filled family as the laptop bar's Sort and Filters. */
+html body .shop-bar .shop-fbtn, html body .shop-bar .shop-cz2 { border: 0 !important; background: #F1F2F3 !important; box-shadow: none !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border-radius: 11px !important; }
+html body .shop-bar .shop-fbtn:active, html body .shop-bar .shop-cz2:active { background: #E6E7E9 !important; }
+html[data-theme="dark"] body .shop-bar .shop-fbtn, html[data-theme="dark"] body .shop-bar .shop-cz2 { background: #2B2D31 !important; color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+/* the filter sheet's "Show N results" was a white box with a graphite ring: filled graphite like every main action in a sheet */
+html body .sp-btn.shop-side-done { background: #26282B !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: 0 8px 18px -10px rgba(26,27,29,.55) !important; border: 0 !important; }
