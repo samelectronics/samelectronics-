@@ -7,6 +7,7 @@
 // here is written to the account a moment later. Guests and sites without Supabase keep everything on the device only.
 // Recent searches, recently viewed and named lists stay on the device (they are personal browsing, not account data).
 import { get, store, type Line, type Device } from './store';
+import { isEmbed } from './embed';
 
 type Row = { kind: string; ref: string; qty: number };
 type Chat = { id: string; title: string; at: number; msgs: { img?: string }[]; binAt?: number } & Record<string, unknown>;
@@ -90,7 +91,7 @@ async function pushChats() {
 const sent = new Map<string, string>();
 
 export async function startAccountSync() {
-  if (started || typeof window === 'undefined' || !(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)) return; started = true;
+  if (started || typeof window === 'undefined' || isEmbed() /* the home page's demo iPad never touches the account */ || !(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)) return; started = true;
   window.addEventListener('se:store', () => { window.clearTimeout(tI); tI = window.setTimeout(pushItems, 900); });
   window.addEventListener('se:chats-w', () => { window.clearTimeout(tC); tC = window.setTimeout(pushChats, 1500); });
   try {

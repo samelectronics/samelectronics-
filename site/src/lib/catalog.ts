@@ -96,7 +96,7 @@ export function products(): Product[] {
   if (cache && cache.d === d && cache.v === ver) return cache.list;
   const B = new Map(d.brands.map((b) => [b.id, b])), M = new Map(d.models.map((m) => [m.id, m])), C = new Map(d.categories.map((c) => [c.id, c]));
   const Q = new Map(d.qualities.map((q) => [q.id, q.name])), MK = new Map(d.manufacturers.map((q) => [q.id, q.name]));
-  const now = Date.now(), DL = new Map(d.deals.filter((x) => x.ends > now - 864e5 * 30).map((x) => [x.product_id, x]));
+  const now = Date.now(), DL = new Map(d.deals.filter((x) => x.ends > now && (!x.starts || x.starts <= now)).map((x) => [x.product_id, x])); // R34: only running offers (the order is priced the same way)
   const S = shots();
   const list = rawProducts().filter((p) => p.visible !== false && !/CANCEL/i.test(p.title) && appleScreenOk(p, M) && !(p.category === 'SCR' && p.manufacturer === 'gx' && M.get(p.model_id)?.brand_id !== 'apple') && !(p.category !== 'SCR' && p.grade === 'IN')).map((p) => { // R9: Daftra's cancelled items never show
     const m = M.get(p.model_id), b = m ? B.get(m.brand_id) : undefined, brand = b ? b.id : 'other', dl = DL.get(p.id);
