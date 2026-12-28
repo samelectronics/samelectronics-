@@ -5,6 +5,7 @@
 // Answers come from Samsoom's own brain (brain2: free, no AI service). Photos are read in the browser (free).
 // Every answer can be copied, rated and followed up with one tap; a person is always one tap away (WhatsApp, WeChat).
 import '@/styles/ask.css';
+import '@/styles/ask-r33.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { search, data, byId, type Product, priceText } from '@/lib/catalog';
@@ -21,14 +22,14 @@ import ToolPanel, { TOOLS, ToolIcon, cardLine, type ToolKey, type ToolOut } from
 import { checkWatches, watchBase } from '@/lib/watch';
 
 type Msg = { cmp?: string[]; mode?: string; t: string; me: boolean; emote?: string | null; own?: boolean; parts?: string[]; img?: string; act?: string; at?: number; sug?: [string, string][]; rate?: 1 | -1; steps?: string[]; ms?: number };
-type Chat = { id: string; title: string; named: boolean; msgs: Msg[]; at: number; quote?: { id: string; qty: number }[]; ref?: string };
+type Chat = { id: string; title: string; named: boolean; msgs: Msg[]; at: number; quote?: { id: string; qty: number }[]; ref?: string; binAt?: number };
 // owner (18 Nov): "add more useful tools: modes, tones (friendly by default, direct, …), search mode, comparison; settings"
 type Tone = 'friendly' | 'direct' | 'detailed';
 // compare/quote stay accepted so an old saved setting never breaks, but they are no longer offered
  type Mode = 'chat' | 'search' | 'compare' | 'quote';
-type Cfg = { tone: Tone; mode: Mode; voice: boolean; speak: boolean; sugs: boolean; big: boolean; enter: boolean; rate: number; pitch: number };
+type Cfg = { tone: Tone; mode: Mode; voice: boolean; speak: boolean; sugs: boolean; big: boolean; enter: boolean; rate: number; pitch: number; steps: boolean; share: boolean };
 const CFG_KEY = 'se-sam-cfg';
-const CFG0: Cfg = { tone: 'friendly', mode: 'chat', voice: true, speak: false, sugs: true, big: false, enter: true, rate: 1, pitch: 1.15 }; // owner (18 Nov): suggestions off by default
+const CFG0: Cfg = { tone: 'friendly', mode: 'chat', voice: true, speak: false, sugs: true, big: false, enter: true, rate: 1.15, pitch: 1.15, steps: true, share: false }; // owner (18 Nov): suggestions off by default
 const readCfg = (): Cfg => { try { const v = JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); return { ...CFG0, ...v }; } catch { return CFG0; } };
 const MICON: Record<string, string> = {"chat": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\" /><path d=\"M20 20l-3.5-3.5\" />", "compare": "<path d=\"M4 6h7v12H4zM13 6h7v12h-7z\" />", "quote": "<path d=\"M7 3h10v18l-5-3-5 3z\" /><path d=\"M10 8h4M10 12h4\" />"};
 // R16 (owner: "why this mix? fun and friendly are similar, and are Compare and Quote actually different?"):
@@ -59,24 +60,58 @@ const START: [string, string, string][] = [
 const TOPICS: [string, string][] = [['Find a part', 'iPhone 13 screen'], ['Opening hours', 'Are you open right now?'], ['Repair price', 'How much to fit an iPhone 13 battery?'], ['Shipping', 'Do you ship worldwide?'], ['Grades', 'What is the difference between the grades?'], ['Wholesale', 'How do I get trade prices?']];
 const shrink = (f: File, max: number, q = 0.82): Promise<string> => new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d')!.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', q)); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('bad image')); }; im.src = u; });
 const CODES: [string, string][] = [['iPhone', 'Settings → General → About → Model Number. Tap it once to see the A-number (e.g. A2633). Or read it on the SIM tray slot.'], ['Samsung', 'Settings → About phone → Model number (SM-A546B…). Also on the box label.'], ['Xiaomi / Redmi / POCO', 'Settings → About phone → All specs → Model.'], ['Huawei / Honor', 'Settings → About phone → Model.'], ['Google Pixel', 'Settings → About phone → Model (e.g. GD1YQ).'], ['Any phone', 'Dial *#06# for the IMEI and send it to us: we find the exact model.']];
-const ACT: Record<string, [string, string]> = { visit: ['Opening hours & directions', '/contact#visit'], repair: ['Repair Lab', '/repair'], wholesale: ['Wholesale', '/wholesale'], network: ['Worldwide shipping', '/worldwide'], models: ['Brands & grades', '/brands'], fmp: ['Open the shop', '/shop'], story: ['Our story', '/story'], circuit: ['Sam Charge', '/membership'], whatsapp: ['WhatsApp the team', 'https://wa.me/971503420015'], person: ['Talk to a person', '#person'] };
+const ACT: Record<string, [string, string]> = { visit: ['Opening hours & directions', '/contact#visit'], repair: ['Repair Lab', '/repair'], wholesale: ['Wholesale', '/wholesale'], network: ['Worldwide shipping', '/worldwide'], models: ['Brands & grades', '/brands'], fmp: ['Open the shop', '/shop'], story: ['Our story', '/story'], circuit: ['Sam Charge', '/membership'], whatsapp: ['WhatsApp the team', 'https://wa.me/971503420015'], person: ['Talk to a person', '#person'], team: ['Contact the team', '#team'], pay: ['Ways to pay', '/payments'] };
+// R33 H18 (owner: "action buttons more present, different, eye-catching, not plain text"): every action is a real
+// button with its own icon, set apart from the words of the answer
+const ACT_IC: Record<string, string> = {
+  person: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>',
+  team: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4.5" height="6.5" rx="1.6"/><rect x="17" y="13" width="4.5" height="6.5" rx="1.6"/><path d="M19 19.5c0 1.4-1.6 2-4 2h-2"/>',
+  whatsapp: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4.5" height="6.5" rx="1.6"/><rect x="17" y="13" width="4.5" height="6.5" rx="1.6"/><path d="M19 19.5c0 1.4-1.6 2-4 2h-2"/>',
+  visit: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+  repair: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  wholesale: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  network: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  models: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  fmp: '<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  story: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>',
+  circuit: '<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+  pay: '<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+};
+function ActBtn({ k, onPerson, onTeam, chatRef }: { k: string; onPerson: () => void; onTeam: () => void; chatRef: string }) {
+  const a = ACT[k]; if (!a) return null;
+  const ic = <span className="ak-go-i" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: ACT_IC[k] || ACT_IC.fmp }} /></span>;
+  const arrow = <svg className="ak-go-a" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+  // WhatsApp-only links are gone: "the team" opens every way to reach them (call, WhatsApp, WeChat, e-mail, visit)
+  if (k === 'person') return <button type="button" className="ak-go" onClick={onPerson}>{ic}<span>{T(a[0])}</span>{arrow}</button>;
+  if (k === 'team' || k === 'whatsapp') return <button type="button" className="ak-go" onClick={onTeam}>{ic}<span>{T(ACT.team[0])}</span>{arrow}</button>;
+  void chatRef;
+  return <a className="ak-go" href={a[1]}>{ic}<span>{T(a[0])}</span>{arrow}</a>;
+}
+
 /** one-tap follow-ups that fit the answer */
-function followUps(a: { act?: string; parts?: string[] }, q?: string): [string, string][] {
-  // R16 AI round: when the visitor asked about a model, the chips are about THAT phone, not generic ones
+function followUps(a: { act?: string; parts?: string[]; t?: string }, q?: string): [string, string][] {
+  // R33 H16 (owner: "related questions must actually relate, not tell me a joke"): chips follow the phone in the talk and
+  // what was just answered; small talk gets none at all
   if (q) {
     const lk = lookup(q), f = awareFollow(lk.model, lk.cat, 'en');
     if (lk.model && f.length) return f.slice(0, 3).map((x) => [x, x] as [string, string]);
   }
   if (a.parts && a.parts.length) return [['Fitting price', 'How much with fitting?'], ['The cheapest one', 'Which is the cheapest?'], ['Compare the grades', 'What is the difference between the grades?']];
   switch (a.act) {
-    case 'visit': return [['Where are you?', 'Where is the shop?'], ['Open on Friday?', 'Are you open on Friday?'], ['Call the shop', 'How can I contact you?']];
-    case 'network': return [['Find my part', 'iPhone 13 screen'], ['Trade prices', 'How do I get trade prices?']];
-    case 'repair': return [['iPhone 13 screen fitted', 'iPhone 13 screen repair price'], ['Are you open now?', 'Are you open right now?']];
-    case 'whatsapp': return [['Find my part', 'Galaxy A54 screen'], ['Opening hours', 'Are you open right now?']];
-    case 'models': return [['iPhone 13 screen', 'iPhone 13 screen'], ['Galaxy A54 battery', 'Galaxy A54 battery']];
-    default: return [['Find my part', 'iPhone 13 screen'], ['Are you open now?', 'Are you open right now?'], ['Tell me a joke', 'Tell me a joke']];
+    case 'visit': return [['Open on Friday?', 'Are you open on Friday?'], ['Getting there', 'How do I get to the shop?'], ['Contact', 'How can I contact you?']];
+    case 'network': return [['Shipping time', 'How long does shipping take?'], ['Trade prices', 'How do I get trade prices?']];
+    case 'repair': return [['Same day?', 'Do you fit it the same day?'], ['Warranty', 'What warranty do I get?'], ['Book a repair', 'Book a repair']];
+    case 'models': return [['Grades', 'What is the difference between the grades?'], ['Which phones?', 'Which phones do you fix?']];
+    case 'wholesale': return [['Trade prices', 'How do I get trade prices?'], ['Shipping', 'Do you ship to my country?']];
+    case 'circuit': return [['Points', 'How do points work?'], ['Levels', 'What are the levels?']];
+    case 'pay': return [['Pay later', 'Can I pay in instalments?'], ['Shipping', 'Do you ship to my country?']];
+    case 'fmp': return [['Which phones?', 'Which phones do you fix?'], ['Grades', 'What is the difference between the grades?']];
+    default: return [];
   }
 }
+// R33 H5 (owner: "the message is way faster than his voice"): he babbles only the line that types on screen, on the
+// same clock as the letters; a list under it appears row by row and is never 'spoken' after the text is already there
+const sayPart = (t: string) => (/\n•/.test(t) ? t.split('\n')[0] : t).slice(0, 220);
 const hhmm = (t?: number) => (t ? new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '');
 
 /** an answer laid out like a receipt: a title line, then rows (label · value), then the closing line */
@@ -93,6 +128,20 @@ function Rich({ text }: { text: string }) {
   );
 }
 
+/** R33 H3 (owner: "show the steps it is doing and its progress, then stop counting, show how long it took, and type"):
+ *  while Samsoom works, each step appears with a live timer; the finished answer keeps a quiet "Thought for 1.8 s" line */
+function ThinkLive({ steps, t0, per, photo }: { steps: string[]; t0: number; per: number; photo?: boolean }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { const iv = window.setInterval(() => setNow(Date.now()), 100); return () => window.clearInterval(iv); }, []);
+  const el = Math.max(0, now - t0), k = photo ? Math.min(steps.length - 1, Math.floor(el / 2200)) : Math.min(steps.length - 1, Math.floor(el / per));
+  return (
+    <div className="ak-think" role="status" aria-live="polite">
+      <span className="ak-think-h"><i className="ak-spin" aria-hidden="true" />{T('Thinking')}<em>{(el / 1000).toFixed(1)}s</em></span>
+      <ol>{steps.slice(0, k + 1).map((st, i) => <li key={st} className={i < k ? 'ok' : 'on'}>{i < k ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg> : <i className="ak-dot" aria-hidden="true" />}<span>{T(st)}{i === k ? '…' : ''}</span></li>)}</ol>
+    </div>
+  );
+}
+
 /** R16: dialogs live at the body level, so no ancestor's position/filter can drag them off centre.
  *  Mounted flag starts true and is only read on the client, so there is no post-mount state update. */
 function Portal({ children }: { children: React.ReactNode }) {
@@ -102,38 +151,43 @@ function Portal({ children }: { children: React.ReactNode }) {
 export default function AskPage() {
   const [chats, setChats] = useState<Chat[]>([]), [id, setId] = useState<string | null>(null), [q, setQ] = useState(''), [typing, setTyping] = useState<false | 'think' | 'photo'>(false), [mood, setMood] = useState<string | undefined>('wave');
   const [ren, setRen] = useState<string | null>(null), [rname, setRname] = useState(''), [side, setSide] = useState(false), [img, setImg] = useState<{ big: string; small: string } | null>(null), [codes, setCodes] = useState(false);
-  const [cfg, setCfgS] = useState<Cfg>(CFG0), [menu, setMenu] = useState<'' | 'contact' | 'settings'>('');
+  const [cfg, setCfgS] = useState<Cfg>(CFG0), [menu, setMenu] = useState<'' | 'contact' | 'settings' | 'bin'>('');
   const setCfg = (c: Partial<Cfg>) => setCfgS((o) => { const n = { ...o, ...c }; try { localStorage.setItem(CFG_KEY, JSON.stringify(n)); } catch { /* */ } return n; });
   // owner (18 Nov): report an answer with a quick 'why?'; the team gets it in the Control Room inbox as a complaint
   const [who, setWho] = useState<{ name: string; plan: string; lv: number; kind: string; level: number; email?: string; phone?: string } | null>(null);
   const [toneOpen, setToneOpen] = useState(false), [tool, setTool] = useState<ToolKey | null>(null), [tmenu, setTmenu] = useState(false), [news, setNews] = useState<{ id: string; what: 'back' | 'drop'; from?: number; to?: number }[]>([]);
   useEffect(() => { const t = setTimeout(() => { try { setNews(checkWatches()); } catch { /* catalogue not ready */ } }, 1200); return () => clearTimeout(t); }, []);
   useEffect(() => { backend.me().then((u) => { if (!u) return; const c = (u as unknown as { card?: { kind: string; level: number } }).card; const kinds: Record<string, [string, string[]]> = { circuit: ['Sam Charge', ['Connected', 'Charged', 'Supercharged', 'Fully Charged', 'Lightning']], grid: ['Sam Supply', ['Node', 'Hub', 'Network', 'Backbone', 'Mainframe']], circle: ['Sam Partner', ['Member']] }; const k = c && kinds[c.kind]; setWho({ kind: c?.kind || '', level: c?.level || 0, email: u.email, phone: (u as { phone?: string }).phone, name: u.name || u.email, plan: k ? k[0] + ' · ' + T(k[1][Math.min(c!.level || 0, k[1].length - 1)]) : T('No card yet'), lv: c?.level || 0 }); }).catch(() => {}); }, []);
+  const [repShare, setRepShare] = useState(false);
   const [find, setFind] = useState(''), [rep, setRep] = useState<number | null>(null), [why, setWhy] = useState(''), [repTxt, setRepTxt] = useState(''), [repDone, setRepDone] = useState<number[]>([]);
+  useEffect(() => { if (rep !== null) setRepShare(cfg.share); }, [rep]); // eslint-disable-line react-hooks/exhaustive-deps
   const report = async (i: number) => {
     const m = msgs[i], prev = [...msgs.slice(0, i)].reverse().find((x) => x.me);
     const me = await backend.me().catch(() => null);
-    await backend.send({ name: me?.name || T('Website visitor'), email: me?.email || undefined, topic: 'Complaint · Samsoom answer', text: '[' + (why || 'Other') + ']\n' + (repTxt.trim() ? repTxt.trim() + '\n\n' : '') + 'Q: ' + (prev?.t || '') + '\nA: ' + m.t + '\nPage: /samsoom' }).catch(() => null);
+    await backend.send({ name: me?.name || T('Website visitor'), email: me?.email || undefined, topic: 'Complaint · Samsoom answer', text: '[' + (why || 'Other') + ']\n' + (repTxt.trim() ? repTxt.trim() + '\n\n' : '') + 'Q: ' + (prev?.t || '') + '\nA: ' + m.t + '\nChat reference: ' + chatRef + '\nPage: /samsoom' + (repShare ? '\n\n— ' + 'The visitor shared this chat with the team' + ' —\n' + msgs.slice(-14).map((x) => (x.me ? 'Visitor' : 'Samsoom') + ' (' + hhmm(x.at) + '): ' + x.t.slice(0, 400)).join('\n') : '') }).catch(() => null);
     setRepDone((l) => [...l, i]); setRep(null); setWhy(''); setRepTxt('');
   };
+  const [setTab, setSetTab] = useState<'gen' | 'voice' | 'chat' | 'data'>('gen');
+  const [thinking, setThinking] = useState<{ steps: string[]; t0: number; per: number } | null>(null);
   const [listening, setListening] = useState(false), [canTalk, setCanTalk] = useState(false), [copied, setCopied] = useState<number | null>(null), [playing, setPlaying] = useState<number | null>(null);
   // R16 (owner): deleting a chat asks properly ("are you sure?") and it waits in the bin for 14 days; a chat is a
   // branded PDF report, not a .txt file; every chat carries a reference the visitor can quote to the team
-  const [confirmDel, setConfirmDel] = useState<{ what: string } | null>(null);
+  const [confirmDel, setConfirmDel] = useState<{ what: string } | null>(null), [refCopied, setRefCopied] = useState(false);
   const [bin, setBin] = useState<Chat[]>(() => { try { const v = JSON.parse(localStorage.getItem('se-chats-bin') || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } });
-  const binWrite = (l: Chat[]) => { const keep = l.filter((c) => Date.now() - (c.at || 0) < 14 * 864e5); setBin(keep); try { localStorage.setItem('se-chats-bin', JSON.stringify(keep.slice(0, 40))); } catch { /* */ } };
-  const toBin = (ids: string[]) => { const gone = read().filter((c) => ids.includes(c.id)); binWrite([...gone, ...bin]); write(read().filter((c) => !ids.includes(c.id))); setChats(read()); setConfirmDel(null); if (ids.includes(String(id))) fresh(); };
-  const restore = (cid: string) => { const back = bin.find((c) => c.id === cid); if (!back) return; write([back, ...read()]); binWrite(bin.filter((c) => c.id !== cid)); };
+  const binWrite = (l: Chat[]) => { const keep = l.filter((c) => Date.now() - (c.binAt || c.at || 0) < 14 * 864e5); setBin(keep); try { localStorage.setItem('se-chats-bin', JSON.stringify(keep.slice(0, 40))); } catch { /* */ } };
+  const toBin = (ids: string[]) => { const gone = read().filter((c) => ids.includes(c.id)).map((c) => ({ ...c, binAt: Date.now() })); /* R33: 14 days from the day it was deleted */ binWrite([...gone, ...bin]); write(read().filter((c) => !ids.includes(c.id))); setChats(read()); setConfirmDel(null); if (ids.includes(String(id))) fresh(); };
+  const restore = (cid: string) => { const back = bin.find((c) => c.id === cid); if (!back) return; const { binAt: _b, ...kept } = back; void _b; write([kept, ...read()]); setChats(read()); binWrite(bin.filter((c) => c.id !== cid)); };
   /** a branded chat report: the shop's header, the chat's reference, who, when it started and ended, then the turns */
-  const downloadPdf = () => {
+  const downloadPdf = (only?: string) => {
     const esc = (x: string) => x.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch] || ch));
     const ref = (c: Chat) => c.ref || ('SMC-' + c.id.replace(/^c/, '').toUpperCase().slice(-6));
-    const rows = chats.map((c) => {
+    const rows = chats.filter((c) => !only || c.id === only).map((c) => {
       const first = c.msgs[0]?.at, last = c.msgs[c.msgs.length - 1]?.at;
       const when = (t?: number) => (t ? new Date(t).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
       return '<section class="c"><h2>' + esc(c.title) + '</h2><dl>'
         + '<dt>Reference</dt><dd>' + esc(ref(c)) + '</dd>'
         + '<dt>Visitor</dt><dd>' + esc(who ? who.name + (who.plan ? ' · ' + who.plan : '') : 'Guest') + '</dd>'
+        + '<dt>Where</dt><dd>Samsoom AI chat · ' + esc(location.host + '/samsoom?c=' + c.id) + '</dd>'
         + '<dt>First message</dt><dd>' + when(first) + '</dd><dt>Last message</dt><dd>' + when(last) + '</dd>'
         + '<dt>Messages</dt><dd>' + c.msgs.length + '</dd><dt>Exported</dt><dd>' + when(Date.now()) + '</dd></dl>'
         + c.msgs.map((m) => '<p class="' + (m.me ? 'me' : 'sam') + '"><b>' + (m.me ? 'Visitor' : 'Samsoom') + '</b> <i>' + when(m.at) + '</i><br>' + esc(m.t).replace(/\n/g, '<br>') + '</p>').join('')
@@ -159,15 +213,17 @@ export default function AskPage() {
     const txt = chats.map((c) => '# ' + c.title + ' · ' + (c.ref || '') + '\n' + c.msgs.map((m) => (m.me ? T('You') : 'Samsoom') + ': ' + m.t).join('\n')).join('\n\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = 'samsoom-chats.txt'; a.click();
   };
-  const file = useRef<HTMLInputElement>(null), rec = useRef<{ stop: () => void } | null>(null);
+  const file = useRef<HTMLInputElement>(null), cam = useRef<HTMLInputElement>(null), [touchDev, setTouchDev] = useState(false), rec = useRef<{ stop: () => void } | null>(null);
   const pickImg = async (f?: File | null) => { if (!f || !/^image\//.test(f.type)) return; try { setImg({ big: await shrink(f, 1400), small: await shrink(f, 220, 0.7) }); } catch { /* unreadable */ } };
   const box = useRef<HTMLDivElement>(null), inp = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { askRef.current = (t: string) => { void ask(t); }; });
+  // R33 QA: the brain can be asked directly (no chat is saved), so a long list of real phrasings can be checked in seconds
+  useEffect(() => { (window as unknown as { seSamBrain?: unknown }).seSamBrain = (q: string, h: string[] = []) => think(q, { history: h, tr: (x: string) => T(x) }) || unknown(q, { history: h, tr: (x: string) => T(x) }); }, []);
   useEffect(() => {
     setCfgS(readCfg()); const l = read(); setChats(l); const c = new URLSearchParams(location.search).get('c'); if (c && l.some((x) => x.id === c)) setId(c);
     { const q0 = new URLSearchParams(location.search).get('q'); if (q0) { history.replaceState(null, '', location.pathname); window.setTimeout(() => { askRef.current?.(q0); }, 600); } }
     { const tq = new URLSearchParams(location.search).get('tool'); if (tq === 'photo') setTmenu(true); else if (tq && ['fit', 'track', 'stock', 'price', 'book', 'trade'].includes(tq)) setTool(tq as ToolKey); }
-    const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown }; setCanTalk(!!(w.SpeechRecognition || w.webkitSpeechRecognition));
+    const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown }; setCanTalk(!!(w.SpeechRecognition || w.webkitSpeechRecognition)); setTouchDev(matchMedia('(pointer: coarse)').matches);
     document.documentElement.classList.add('ak-page'); return () => document.documentElement.classList.remove('ak-page');
   }, []);
   const cur = chats.find((c) => c.id === id) || null, msgs = cur ? cur.msgs : [];
@@ -189,6 +245,13 @@ export default function AskPage() {
     const me: Msg = { t: text, me: true, at: Date.now(), ...(pic ? { img: pic.small } : {}) };
     save((l) => l.map((c) => (c.id === cid ? { ...c, msgs: [...c.msgs.map((m) => ({ ...m, sug: undefined })), me], at: Date.now() } : c)));
     setTyping(pic ? 'photo' : 'think'); setMood('think');
+    // chat answers at once (a short think); Search really looks through the live catalogue and the visitor's account, step by step
+    let plan = aw.plan.map((x) => x.label);
+    const isSearch = !pic && cfg.mode === 'search';
+    if (isSearch) { const lk0 = lookup(text); plan = ['Reading your question', 'Searching the live catalogue', lk0.list.length ? T('Reading') + ' ' + lk0.list.length + ' ' + T('matching parts') : 'Looking through the whole site', ...(who ? ['Checking your account'] : []), 'Writing the answer']; }
+    plan = plan.map((x) => T(x));
+    const per = pic ? 2200 : isSearch ? 720 : 300;
+    setThinking({ steps: plan, t0, per });
     const intent: ToolKey | null = pic ? null
       : /\b(track|where('?s| is)? my order|order status|my order)\b|طلبي|تتبع/i.test(text) ? 'track'
       : /\b(book|appointment|reserve|booking)\b.*\b(repair|fix|slot|time)?|حجز|موعد/i.test(text) ? 'book'
@@ -197,10 +260,10 @@ export default function AskPage() {
       : /\b(does it fit|will it fit|fit check|fits my|compatible)\b|يناسب/i.test(text) ? 'fit'
       : /\b(trade list|bulk (list|order)|parts list)\b/i.test(text) ? 'trade' : null;
     if (intent) {
-      await new Promise((r) => setTimeout(r, 380));
+      await new Promise((r) => setTimeout(r, Math.max(380, plan.length * per)));
       const L: Record<string, string> = { track: 'Sure, let us find your order. I opened the order tracker below.', book: 'Happy to book you in. Pick the problem, a day and a time below.', stock: 'I can watch that for you. Find the part below and I will ring the bell when it is back.', price: 'I can watch the price for you. Find the part below.', fit: 'Let us check what fits. Tell me your phone below.', trade: 'Paste your parts list below, one part per line.' };
-      setTyping(false); setMood('happy'); setTool(intent);
-      const bot: Msg = { t: T(L[intent]), me: false, emote: 'happy', own: true, at: Date.now(), steps: aw.plan.map((s) => s.label), ms: Date.now() - t0 };
+      setTyping(false); setThinking(null); setMood('happy'); setTool(intent);
+      const bot: Msg = { t: T(L[intent]), me: false, emote: 'happy', own: true, at: Date.now(), steps: plan, ms: Date.now() - t0 };
       save((l) => l.map((c) => (c.id === cid ? { ...c, msgs: [...c.msgs, bot], at: Date.now() } : c)));
       return;
     }
@@ -230,11 +293,11 @@ export default function AskPage() {
       else if (cfg.mode === 'compare') { if (lk.list.length > 1) { cmp = lk.list.slice(0, 8).map((p) => p.id); ans = { ...ans, t: (lk.model || '') + ' · ' + T('every grade side by side') + ':', parts: undefined, emote: 'found' }; } else ans = { ...ans, t: T('Tell me a model and a part to compare, for example: iPhone 13 screen.'), parts: undefined }; }
       else if (cfg.mode === 'quote') { const pick = lk.list.find((p) => p.stock_qty > 0) || lk.list[0]; if (pick) { save((l) => l.map((c) => (c.id === cid ? { ...c, quote: [...(c.quote || []).filter((x) => x.id !== pick.id), { id: pick.id, qty: ((c.quote || []).find((x) => x.id === pick.id)?.qty || 0) + 1 }] } : c))); ans = { ...ans, t: T('Added to your quote') + ': ' + pick.modelName + ' · ' + pick.gradeName + '. ' + T('Ask for the next part, or send the quote below.'), parts: lk.list.slice(0, 3).map((p) => p.id), emote: 'happy' }; } else ans = { ...ans, t: T('Tell me the model and the part to add, for example: Galaxy A54 battery.'), parts: undefined }; }
     }
-    await new Promise((r) => setTimeout(r, 450));
-    setTyping(false); setMood(ans.emote || 'happy'); if (cfg.voice) import('@/lib/voice').then((m) => m.babble(String(ans.t || ''))).catch(() => {});
+    { const left = plan.length * per - (Date.now() - t0); if (left > 0 && !pic) await new Promise((r) => setTimeout(r, left)); }
+    setTyping(false); setThinking(null); setMood(ans.emote || 'happy'); if (cfg.voice) import('@/lib/voice').then((m) => m.babble(sayPart(String(ans.t || '')))).catch(() => {});
     // R16 (owner: "the voice reader is awful — can Samsoom read it with HIS cute voice, with feelings, in every language?")
     if (cfg.speak) import('@/lib/voice').then((m) => m.samSpeak(String(ans.t || ''), { rate: cfg.rate, pitch: cfg.pitch })).catch(() => { /* silent */ });
-    const bot: Msg = { ...(cmp ? { cmp } : {}), mode: cfg.mode, t: ans.t, me: false, emote: ans.emote || null, own: true, parts: ans.parts, at: Date.now(), sug: followUps(ans, text), steps: aw.plan.map((s) => s.label), ms: Date.now() - t0, ...(ans.act ? { act: ans.act } : {}) };
+    const bot: Msg = { ...(cmp ? { cmp } : {}), mode: cfg.mode, t: ans.t, me: false, emote: ans.emote || null, own: true, parts: ans.parts, at: Date.now(), sug: followUps(ans, text), steps: plan, ms: Date.now() - t0, ...(ans.act ? { act: ans.act } : {}) };
     save((l) => l.map((c) => (c.id === cid ? { ...c, msgs: [...c.msgs, bot], at: Date.now() } : c)));
     if (ans.act === 'person') window.setTimeout(() => window.dispatchEvent(new CustomEvent('se:person')), 700); // R16: the hand-over opens the contact window by itself
   };
@@ -245,7 +308,7 @@ export default function AskPage() {
     const bot: Msg = { t: o.t, me: false, emote: o.emote || 'happy', own: true, parts: o.parts, at: Date.now(), sug: followUps(o), mode: 'tool', ...(o.act ? { act: o.act } : {}) };
     const me: Msg = { t: title, me: true, at: Date.now() };
     save((l) => l.map((c) => (c.id === cid ? { ...c, msgs: [...c.msgs.map((m) => ({ ...m, sug: undefined })), me, bot], at: Date.now() } : c)));
-    setMood(o.emote || 'happy'); if (cfg.voice) import('@/lib/voice').then((m) => m.babble(o.t)).catch(() => {});
+    setMood(o.emote || 'happy'); if (cfg.voice) import('@/lib/voice').then((m) => m.babble(sayPart(o.t))).catch(() => {});
     if (o.emote !== 'celebrate' || tool !== 'book') setTool(null);
   };
   const openTool = (k: ToolKey) => { setTmenu(false); if (k === 'photo') { file.current?.click(); return; } setTool(k); };
@@ -294,18 +357,20 @@ export default function AskPage() {
               {ren === c.id ? (
                 <form onSubmit={(e) => { e.preventDefault(); save((l) => l.map((x) => (x.id === c.id ? { ...x, title: rname.trim() || x.title, named: true } : x))); setRen(null); }}><input autoFocus value={rname} onChange={(e) => setRname(e.target.value)} onBlur={() => setRen(null)} /></form>
               ) : (
-                <button type="button" className="ak-open" onClick={() => { setId(c.id); setSide(false); history.replaceState(null, '', '/samsoom?c=' + c.id); }}><b>{c.title}</b><small>{new Date(c.at).toLocaleDateString()} · {c.msgs.length} {T('messages')}</small></button>
+                <button type="button" className="ak-open" onClick={() => { setId(c.id); setSide(false); history.replaceState(null, '', '/samsoom?c=' + c.id); }}><b>{c.title}</b><small>{new Date(c.at).toLocaleDateString()} · {c.msgs.length} {c.msgs.length === 1 ? T('message') : T('messages')}</small></button>
               )}
               <span className="ak-tools">
                 <button type="button" onClick={() => { setRen(c.id); setRname(c.title); }} aria-label={T('Rename')} title={T('Rename')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z" /></svg></button>
-                <button type="button" onClick={() => { save((l) => l.filter((x) => x.id !== c.id)); if (id === c.id) fresh(); }} aria-label={T('Delete')} title={T('Delete')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg></button>
+                <button type="button" onClick={() => setConfirmDel({ what: c.id })} aria-label={T('Delete')} title={T('Delete')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg></button>
               </span>
             </div>
           )) : <small className="ak-none">{T('Your conversations will appear here.')}</small>}
         </div>
         <div className="ak-people">
-          <span className="ak-h">{T('Prefer a person?')}</span>
-          <button type="button" className="ak-contact" onClick={() => { setMenu(''); window.dispatchEvent(new CustomEvent('se:chatwith')); }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /></svg>{T('Chat with us')}</button>
+          {/* R33 H2 (owner: "chat with us is spammed twice, one only"): the person button lives once, in the top bar.
+              R33 H9: the bin keeps deleted chats for 14 days */}
+          <button type="button" className="ak-binbtn" onClick={() => setMenu('bin')} disabled={!bin.length}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13" /></svg><span>{T('Bin')}</span>{bin.length ? <em>{bin.length}</em> : null}</button>
+
           <div className="ak-acct">
             <a href="/account" className="ak-me"><span className={'ak-me-av lv' + (who?.lv || 0)}>{who ? who.name.trim().charAt(0).toUpperCase() : <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>}</span><span><b>{who ? who.name : T('Guest')}</b><small>{who ? who.plan : T('Sign in for your card perks')}</small></span></a>
             <button type="button" className="ak-me-set" onClick={() => setMenu(menu === 'settings' ? '' : 'settings')} aria-label={T('Samsoom settings')} title={T('Samsoom settings')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg></button>
@@ -316,10 +381,11 @@ export default function AskPage() {
       <section className="ak-main">
         <header className="ak-top">
           <button type="button" className="ak-menu" onClick={() => setSide(!side)} aria-label={T('Chats')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg></button>
-          <span className="ak-who"><span className="ak-av" data-sam-talk=""><LiveSam fit size={42} mood="idle" /></span><span><b>Samsoom</b><small><i />{typing ? (typing === 'photo' ? T('Reading your photo…') : T('Typing…')) : T('Online · replies instantly')}</small></span></span>
-          <span className="ak-title">{cur ? cur.title : T('New chat')}</span>
+          <span className={'ak-who' + (cur ? ' has-t' : '')}><span className="ak-av" data-sam-talk=""><LiveSam fit size={42} mood="idle" /></span><span><b>Samsoom</b><small><i />{typing ? (typing === 'photo' ? T('Reading your photo…') : T('Typing…')) : T('Online · replies instantly')}</small></span></span>
+          {cur ? <span className="ak-title"><b title={cur.title}>{cur.title}</b><button type="button" className={'ak-ref' + (refCopied ? ' on' : '')} onClick={() => { navigator.clipboard?.writeText(chatRef).catch(() => {}); setRefCopied(true); window.setTimeout(() => setRefCopied(false), 1500); }} title={T('Chat reference: give it to the team if you need help with this chat')} aria-label={T('Copy the chat reference')}><span>{refCopied ? T('Copied') : chatRef}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg></button></span> : <span className="ak-title" />}
           <span className="ak-acts">
             {/* R16: ONE way to reach a person. The person button is the only one in the bar; settings lives in the sidebar */}
+            {cur ? <button type="button" className="ak-ic" onClick={() => downloadPdf(cur.id)} aria-label={T('Download this chat (PDF)')} title={T('Download this chat (PDF)')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg></button> : null}
             <button type="button" className="ak-human" onClick={() => { setMenu(''); window.dispatchEvent(new CustomEvent('se:chatwith')); }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /></svg><span>{T('Talk to a person')}</span></button>
           </span>
         </header>
@@ -344,36 +410,58 @@ export default function AskPage() {
           </div>
           </Portal>
         ) : null}
+        {menu === 'bin' ? (
+          <Portal><span className="ak-scrim" aria-hidden="true" onClick={() => setMenu('')} />
+          <div className="ak-pop ak-set ak-binpop" role="dialog" aria-modal="true" aria-label={T('Bin')}>
+            <span className="ak-set-h"><b>{T('Bin')}</b><button type="button" className="ak-set-x" onClick={() => setMenu('')} aria-label={T('Close')} data-close="">×</button></span>
+            <small className="ak-bin-note">{T('Deleted chats wait here for 14 days, then they are gone for good.')}</small>
+            <div className="ak-bin-l">{bin.length ? bin.map((c) => { const left = Math.max(1, 14 - Math.floor((Date.now() - (c.binAt || c.at || 0)) / 864e5)); return (
+              <div key={c.id} className="ak-bin-i"><span><b>{c.title}</b><small>{c.msgs.length} {c.msgs.length === 1 ? T('message') : T('messages')} · {left} {left === 1 ? T('day left') : T('days left')}</small></span>
+                <button type="button" className="ak-set-b" onClick={() => restore(c.id)}>{T('Restore')}</button>
+                <button type="button" className="ak-bin-x" onClick={() => binWrite(bin.filter((x) => x.id !== c.id))} aria-label={T('Delete forever')} title={T('Delete forever')}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>); }) : <small className="ak-bin-none">{T('The bin is empty.')}</small>}</div>
+            {bin.length ? <span className="ak-set-a"><button type="button" className="ak-pop-del" onClick={() => binWrite([])}>{T('Empty the bin')}</button></span> : null}
+          </div></Portal>
+        ) : null}
         {menu === 'settings' ? (
           <Portal><span className="ak-scrim" aria-hidden="true" onClick={() => setMenu('')} />
-          <div className="ak-pop wide ak-set" role="dialog" aria-modal="true" aria-label={T('Samsoom settings')}>
-            <span className="ak-set-h"><b>{T('Samsoom settings')}</b><button type="button" className="ak-set-x" onClick={() => setMenu('')} aria-label={T('Close')} data-close="">×</button></span>
-            <section><span className="ak-pop-l">{T('Answers')}</span>
-              <small className="ak-set-d">{T('How Samsoom talks to you')}</small>
-              <div className="ak-seg">{TONES.map(([k, l, d]) => <button key={k} type="button" className={cfg.tone === k ? 'on' : ''} onClick={() => setCfg({ tone: k })} aria-pressed={cfg.tone === k}><b>{T(l)}</b><small>{T(d)}</small></button>)}</div>
-              <small className="ak-set-d">{T('Mode for new messages')}</small>
-              <div className="ak-seg">{MODES.map(([k, l, d]) => <button key={k} type="button" className={cfg.mode === k ? 'on' : ''} onClick={() => setCfg({ mode: k })} aria-pressed={cfg.mode === k}><b>{T(l)}</b><small>{T(d)}</small></button>)}</div>
-            </section>
-            <section><span className="ak-pop-l">{T('His voice')}</span>
-              <label className="ak-sw"><span><b>{T('Samsoom talks while he answers')}</b><small>{T('His little robot voice, in step with the text')}</small></span><input type="checkbox" checked={cfg.voice} onChange={(e) => setCfg({ voice: e.target.checked })} /><i /></label>
-              <label className="ak-sw"><span><b>{T('Read answers aloud')}</b><small>{T('In Samsoom’s own voice, in every language')}</small></span><input type="checkbox" checked={cfg.speak} onChange={(e) => { setCfg({ speak: e.target.checked }); if (!e.target.checked) import('@/lib/voice').then((m) => m.stopSpeak()).catch(() => { /* */ }); }} /><i /></label>
-              <span className="ak-range"><span><b>{T('Reading speed')}</b><small>{T('Calm')} · {T('Brisk')}</small></span><input type="range" min={0.6} max={1.4} step={0.05} value={cfg.rate} onChange={(e) => setCfg({ rate: Number(e.target.value) })} aria-label={T('Reading speed')} /></span>
-              <span className="ak-range"><span><b>{T('His pitch')}</b><small>{T('Low')} · {T('Cute')}</small></span><input type="range" min={0.8} max={1.4} step={0.05} value={cfg.pitch} onChange={(e) => setCfg({ pitch: Number(e.target.value) })} aria-label={T('His pitch')} /></span>
-              <button type="button" className="ak-set-b" onClick={() => { setCfg({ speak: true }); import('@/lib/voice').then((m) => m.samSpeak(T('Hi! I am Samsoom. Tell me your phone model and I will find the part.'), { rate: cfg.rate, pitch: cfg.pitch })).catch(() => { /* */ }); }}>{T('Hear his voice')}</button>
-            </section>
-            <section><span className="ak-pop-l">{T('Chat')}</span>
-              <label className="ak-sw"><span><b>{T('Show related questions')}</b><small>{T('Under each answer')}</small></span><input type="checkbox" checked={cfg.sugs} onChange={(e) => setCfg({ sugs: e.target.checked })} /><i /></label>
-              <label className="ak-sw"><span><b>{T('Larger text')}</b><small>{T('Easier to read')}</small></span><input type="checkbox" checked={cfg.big} onChange={(e) => setCfg({ big: e.target.checked })} /><i /></label>
-              <label className="ak-sw"><span><b>{T('Enter sends the message')}</b><small>{T('Off: Enter adds a new line')}</small></span><input type="checkbox" checked={cfg.enter} onChange={(e) => setCfg({ enter: e.target.checked })} /><i /></label>
-            </section>
-            <section><span className="ak-pop-l">{T('Your data')}</span>
-              <small className="ak-set-d">{T('Chats are kept only on this device.')}</small>
-              <span className="ak-set-a">
-                <button type="button" className="ak-set-b" disabled={!chats.length} onClick={downloadPdf}>{T('Download my chats (PDF)')}</button>
-                <button type="button" className="ak-set-b" disabled={!chats.length} onClick={downloadTxt}>{T('Download as text')}</button>
-                <button type="button" className="ak-pop-del" disabled={!chats.length} onClick={() => setConfirmDel({ what: 'all' })}>{T('Move all chats to the bin')}</button>
-              </span>
-            </section>
+          <div className="ak-pop wide ak-set ak-set2" role="dialog" aria-modal="true" aria-label={T('Samsoom settings')}>
+            <span className="ak-set-h"><b>{T('Settings')}</b><button type="button" className="ak-set-x" onClick={() => setMenu('')} aria-label={T('Close')} data-close="">×</button></span>
+            <div className="ak-set-body">
+              <nav className="ak-set-nav" aria-label={T('Settings')}>{([['gen', 'General'], ['voice', 'Voice'], ['chat', 'Chat'], ['data', 'History & data']] as [typeof setTab, string][]).map(([k, l]) => <button key={k} type="button" className={setTab === k ? 'on' : ''} aria-current={setTab === k} onClick={() => setSetTab(k)}>{T(l)}</button>)}</nav>
+              <div className="ak-set-pane">
+                {setTab === 'gen' ? <>
+                  <span className="ak-pop-l">{T('How Samsoom talks to you')}</span>
+                  <div className="ak-opts">{TONES.map(([k, l, d]) => <button key={k} type="button" className={cfg.tone === k ? 'on' : ''} onClick={() => setCfg({ tone: k })} aria-pressed={cfg.tone === k}><span><b>{T(l)}</b><small>{T(d)}</small></span><i aria-hidden="true" /></button>)}</div>
+                  <span className="ak-pop-l">{T('Mode for new messages')}</span>
+                  <div className="ak-opts">{MODES.map(([k, l, d]) => <button key={k} type="button" className={cfg.mode === k ? 'on' : ''} onClick={() => setCfg({ mode: k })} aria-pressed={cfg.mode === k}><span><b>{T(l)}</b><small>{T(d)}</small></span><i aria-hidden="true" /></button>)}</div>
+                  <label className="ak-sw"><span><b>{T('Larger text')}</b><small>{T('Easier to read')}</small></span><input type="checkbox" checked={cfg.big} onChange={(e) => setCfg({ big: e.target.checked })} /><i /></label>
+                  <label className="ak-sw"><span><b>{T('Enter sends the message')}</b><small>{T('Off: Enter adds a new line')}</small></span><input type="checkbox" checked={cfg.enter} onChange={(e) => setCfg({ enter: e.target.checked })} /><i /></label>
+                </> : null}
+                {setTab === 'voice' ? <>
+                  <label className="ak-sw"><span><b>{T('Samsoom talks while he answers')}</b><small>{T('His little robot voice, in step with the text')}</small></span><input type="checkbox" checked={cfg.voice} onChange={(e) => setCfg({ voice: e.target.checked })} /><i /></label>
+                  <label className="ak-sw"><span><b>{T('Read answers aloud')}</b><small>{T('In Samsoom’s own voice, in every language')}</small></span><input type="checkbox" checked={cfg.speak} onChange={(e) => { setCfg({ speak: e.target.checked }); if (!e.target.checked) import('@/lib/voice').then((m) => m.stopSpeak()).catch(() => { /* */ }); }} /><i /></label>
+                  <span className="ak-range"><span><b>{T('Reading speed')}</b><small>{T('Calm')} · {T('Brisk')}</small></span><input type="range" min={0.6} max={1.4} step={0.05} value={cfg.rate} onChange={(e) => setCfg({ rate: Number(e.target.value) })} aria-label={T('Reading speed')} /></span>
+                  <span className="ak-range"><span><b>{T('His pitch')}</b><small>{T('Low')} · {T('Cute')}</small></span><input type="range" min={0.8} max={1.4} step={0.05} value={cfg.pitch} onChange={(e) => setCfg({ pitch: Number(e.target.value) })} aria-label={T('His pitch')} /></span>
+                  <button type="button" className="ak-set-b" onClick={() => { import('@/lib/voice').then((m) => m.samSpeak(T('Hi! I am Samsoom. Tell me your phone model and I will find the part.'), { rate: cfg.rate, pitch: cfg.pitch })).catch(() => { /* */ }); }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path d="M15.5 9a4 4 0 0 1 0 6" /></svg>{T('Hear his voice')}</button>
+                </> : null}
+                {setTab === 'chat' ? <>
+                  <label className="ak-sw"><span><b>{T('Show related questions')}</b><small>{T('Under each answer')}</small></span><input type="checkbox" checked={cfg.sugs} onChange={(e) => setCfg({ sugs: e.target.checked })} /><i /></label>
+                  <label className="ak-sw"><span><b>{T('Show his thinking steps')}</b><small>{T('What he is doing and how long it took')}</small></span><input type="checkbox" checked={cfg.steps} onChange={(e) => setCfg({ steps: e.target.checked })} /><i /></label>
+                </> : null}
+                {setTab === 'data' ? <>
+                  <span className="ak-pop-l">{T('Saving')}</span>
+                  <small className="ak-set-d">{T('Your chats are saved automatically on this device, and deleted chats wait in the bin for 14 days.')}</small>
+                  <label className="ak-sw"><span><b>{T('Let the team read a chat when I report a problem')}</b><small>{T('Only the chat you report, with its reference. Off by default.')}</small></span><input type="checkbox" checked={cfg.share} onChange={(e) => setCfg({ share: e.target.checked })} /><i /></label>
+                  <span className="ak-pop-l">{T('Your chats')}</span>
+                  <span className="ak-set-a">
+                    <button type="button" className="ak-set-b" disabled={!chats.length} onClick={() => downloadPdf()}>{T('Download my chats (PDF)')}</button>
+                    <button type="button" className="ak-set-b" disabled={!chats.length} onClick={downloadTxt}>{T('Download as text')}</button>
+                    <button type="button" className="ak-set-b" disabled={!bin.length} onClick={() => setMenu('bin')}>{T('Open the bin')}{bin.length ? ' · ' + bin.length : ''}</button>
+                    <button type="button" className="ak-pop-del" disabled={!chats.length} onClick={() => setConfirmDel({ what: 'all' })}>{T('Move all chats to the bin')}</button>
+                  </span>
+                </> : null}
+              </div>
+            </div>
           </div></Portal>
         ) : null}
         <div className="ak-msgs" ref={box}>
@@ -398,9 +486,9 @@ export default function AskPage() {
               {!m.me ? <span className="ak-mav" data-sam-talk=""><LiveSam fit size={34} mood="idle" play={i === msgs.length - 1 ? m.emote || undefined : undefined} /></span> : null}
               <div className="ak-col">
                 <span className="ak-meta">{m.me ? T('You') : 'Samsoom'}{m.at ? ' · ' + hhmm(m.at) : ''}{!m.me && m.ms ? ' · ' + Math.max(1, Math.round(m.ms / 100) / 10) + 's' : ''}</span>
-                {!m.me && m.steps && m.steps.length && !m.own ? (
+                {!m.me && cfg.steps !== false && m.steps && m.steps.length ? (
                   <details className="ak-plan">
-                    <summary><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>{T('Worked through')} {m.steps.length} {T('steps')}</summary>
+                    <summary><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>{T('Thought for')} {Math.max(0.1, Math.round((m.ms || 0) / 100) / 10).toFixed(1)}s · {m.steps.length} {T('steps')}</summary>
                     <ol>{m.steps.map((s) => <li key={s}>{T(s)}</li>)}</ol>
                   </details>
                 ) : null}
@@ -409,7 +497,7 @@ export default function AskPage() {
                   {m.me ? <p>{m.t}</p> : /\n•/.test(m.t) ? <Rich text={m.t} /> : <p>{i === msgs.length - 1 && m.own ? <Typed text={m.t} /> : m.t}</p>}
                   {m.cmp ? <div className="ak-cmp" role="table">{[['Grade', 'Maker', 'Warranty', 'Stock', 'Price']].map((h) => <div key="h" className="ak-cmp-r h" role="row">{h.map((x) => <span key={x} role="columnheader">{T(x)}</span>)}<span /></div>)}{m.cmp.map((pid) => { const p = byId(pid); return p ? <div key={pid} className="ak-cmp-r" role="row"><span><b>{p.gradeName}</b></span><span>{p.makerName}</span><span>{T(p.warranty || '')}</span><span className={p.stock_qty > 0 ? 'in' : 'out'}>{p.stock_qty > 0 ? T('in stock') : T('ask us')}</span><span><b>{priceText(p.price)}</b></span><button type="button" onClick={(e) => flyToCart(null, p.id, e)} aria-label={T('Add to cart')}>+</button></div> : null; })}</div> : null}
                   {m.parts ? <div className="ak-parts">{m.parts.map((pid) => { const p = byId(pid); return p ? <PartCard key={pid} p={p} line={cardLine(p.price, who)} /> : null; })}</div> : null}
-                  {m.act === 'person' ? <button type="button" className="ak-go" onClick={person}>{T(ACT.person[0])}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button> : m.act && ACT[m.act] ? <a className={'ak-go' + (m.act === 'whatsapp' ? ' wa' : '')} href={ACT[m.act][1] + (m.act === 'whatsapp' ? '?text=' + encodeURIComponent('Hello Sam Electronics, I was chatting with Samsoom (ref ' + chatRef + '). ') : '')} target={ACT[m.act][1].startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{T(ACT[m.act][0])}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a> : null}
+                  {m.act && ACT[m.act] ? <ActBtn k={m.act} onPerson={person} onTeam={() => setMenu('contact')} chatRef={chatRef} /> : null}
                 </div>
                 {!m.me ? (
                   <span className="ak-tools2">
@@ -425,14 +513,15 @@ export default function AskPage() {
                     <b>{T('What went wrong?')}</b>
                     <span className="ak-rep-c">{['Wrong answer', 'Wrong price or stock', 'Did not understand me', 'Not helpful', 'Something else'].map((r) => <button key={r} type="button" className={why === r ? 'on' : ''} onClick={() => setWhy(r)}>{T(r)}</button>)}</span>
                     <textarea rows={2} value={repTxt} onChange={(e) => setRepTxt(e.target.value)} placeholder={T('Tell us more (optional)')} />
+                    <label className="ak-rep-share"><input type="checkbox" checked={repShare} onChange={(e) => setRepShare(e.target.checked)} /><i aria-hidden="true" /><span>{T('Let the team read this chat')} <em>{chatRef}</em></span></label>
                     <span className="ak-rep-a"><button type="button" onClick={() => setRep(null)}>{T('Cancel')}</button><button type="submit" className="y" disabled={!why}>{T('Send report')}</button></span>
                   </form>
                 ) : repDone.includes(i) ? <small className="ak-rep-ok">{T('Thanks. The team has your report and will look at it.')}</small> : null}
-                {cfg.sugs && i === lastBot && m.sug && !typing ? <div className="ak-rel"><span className="ak-rel-h"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6h16M4 12h10M4 18h7" /></svg>{T('Related')}</span>{m.sug.map(([l, qq]) => <button key={l} type="button" onClick={() => ask(T(qq))}><span>{T(qq)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></button>)}</div> : null}
+                {cfg.sugs && i === lastBot && m.sug && m.sug.length && !typing ? <div className="ak-rel ak-rel2" role="group" aria-label={T('Ask next')}><span className="ak-rel-h">{T('Ask next')}</span><span className="ak-rel-l">{m.sug.map(([l, qq]) => <button key={l} type="button" onClick={() => ask(T(qq))}><span>{T(qq)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M9 7h8v8" /></svg></button>)}</span></div> : null}
               </div>
             </div>
           ))}
-          {typing ? <div className="ak-m"><span className="ak-mav"><LiveSam fit size={34} mood="think" /></span><div className="ak-col"><span className="ak-meta">Samsoom</span><div className="ak-bub ak-typing">{typing === 'photo' ? <span className="ak-reading">{T('Reading your photo…')}</span> : null}<i /><i /><i /></div></div></div> : null}
+          {typing ? <div className="ak-m"><span className="ak-mav"><LiveSam fit size={34} mood="think" /></span><div className="ak-col"><span className="ak-meta">Samsoom</span>{thinking ? <ThinkLive steps={thinking.steps} t0={thinking.t0} per={thinking.per} photo={typing === 'photo'} /> : <div className="ak-bub ak-typing"><i /><i /><i /></div>}</div></div> : null}
         </div>
         <div className="ak-dock">
           {cfg.mode === 'quote' && qItems.length ? (
@@ -444,11 +533,19 @@ export default function AskPage() {
           ) : null}
 
           
-          {tmenu ? <><button type="button" className="ak-tveil" aria-label={T('Close')} data-close="" onClick={() => setTmenu(false)} /><div className="ak-tmenu" role="menu">{TOOLS.map(([k, l, d]) => <button key={k} type="button" role="menuitem" onClick={() => openTool(k)} className={k === 'trade' && who?.kind !== 'grid' ? 'lk' : ''}><span className="ak-tmi"><ToolIcon k={k} /></span><span><b>{T(l)}</b><small>{T(d)}</small></span>{k === 'trade' && who?.kind !== 'grid' ? <em>{T('Sam Supply')}</em> : null}</button>)}</div></> : null}
+          {tmenu ? <><button type="button" className="ak-tveil" aria-label={T('Close')} data-close="" onClick={() => setTmenu(false)} /><div className="ak-tmenu" role="menu">
+            {/* R33 H7 (owner: "the + is mainly to send a photo or a file; only extras that earn their place; no cheap icons") */}
+            <span className="ak-tm-h">{T('Add to your message')}</span>
+            <button type="button" role="menuitem" onClick={() => openTool('photo')}><span className="ak-tmi"><ToolIcon k="photo" /></span><span><b>{T('Photo or screenshot')}</b><small>{T('Samsoom reads the model from it')}</small></span></button>
+            {touchDev ? <button type="button" role="menuitem" onClick={() => { setTmenu(false); cam.current?.click(); }}><span className="ak-tmi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" /><circle cx="12" cy="13.5" r="3.5" /></svg></span><span><b>{T('Take a photo')}</b><small>{T('Of the label, the box or Settings › About')}</small></span></button> : null}
+            <span className="ak-tm-h">{T('Samsoom can also')}</span>
+            {TOOLS.filter(([k]) => ['fit', 'track', 'book', 'stock', 'trade'].includes(k)).map(([k, l, d]) => <button key={k} type="button" role="menuitem" onClick={() => openTool(k)} className={k === 'trade' && who?.kind !== 'grid' ? 'lk' : ''}><span className="ak-tmi"><ToolIcon k={k} /></span><span><b>{T(l)}</b><small>{T(d)}</small></span>{k === 'trade' && who?.kind !== 'grid' ? <em>{T('Sam Supply')}</em> : null}</button>)}
+          </div></> : null}
           {tool ? <ToolPanel key={tool} k={tool} who={who} close={() => setTool(null)} setMood={setMood} out={(o) => toolOut(o, T(TOOLS.find((x) => x[0] === tool)?.[1] || ''))} /> : null}
           {img ? <div className="ak-att"><img src={img.small} alt="" /><span>{T('Photo ready: Samsoom will read the model on it')}</span><button type="button" onClick={() => setImg(null)} aria-label={T('Remove the photo')}>×</button></div> : null}
           <form className="ak-in" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
             <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { pickImg(e.target.files?.[0]); e.target.value = ''; }} />
+            <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { pickImg(e.target.files?.[0]); e.target.value = ''; }} />
             <textarea ref={inp} rows={1} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && cfg.enter) { e.preventDefault(); ask(q); } }} placeholder={listening ? T('Listening…') : cfg.mode === 'search' ? T('Search the catalogue: model and part…') : cfg.mode === 'compare' ? T('Compare grades: model and part…') : cfg.mode === 'quote' ? T('Add to the quote: model and part…') : T('Message Samsoom…')} aria-label={T('Message Samsoom')} />
             <div className="ak-bar">
               <button type="button" className={'ak-plus' + (tmenu ? ' on' : '')} onClick={() => setTmenu(!tmenu)} aria-expanded={tmenu} aria-label={T('Tools')} title={T('Tools')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></button>
@@ -464,7 +561,7 @@ export default function AskPage() {
             </div>
           </form>
           {/* R16: not just WhatsApp any more — it opens the contact window (call, WhatsApp, WeChat, e-mail) */}
-          <button type="button" className="ak-note ak-note-b" onClick={() => setMenu('contact')}>{T('Samsoom can make mistakes. Prices and stock are confirmed by the team.')} <u>{T('Check with us')}</u></button>
+          <p className="ak-note ak-note-b">{T('Samsoom can make mistakes. Prices and stock are confirmed by the team.')} <button type="button" className="ak-note-c" onClick={() => setMenu('contact')}>{T('Check with us')}</button></p>
         </div>
       </section>
     </div>

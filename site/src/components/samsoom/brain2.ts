@@ -18,7 +18,11 @@ const AR: [RegExp, string][] = [[/ (ايفون|ايفن|آيفون) /g, ' iphone
 const digits = (n: string) => n.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
 const script = (n0: string) => { const n = digits(n0); return AR.reduce((x, [r, v]) => x.replace(r, v).replace(r, v), n.replace(/(苹果|三星|小米|айфон|самсунг)/g, ' $1 ')); };
 /** small typos word by word (iphon → iphone, scren → screen, batery → battery) */
-const typo = (n0: string) => { const n = script(n0); return ' ' + n.trim().split(' ').map((w) => (w.length < 4 || /\d/.test(w) || !/^[a-z]+$/.test(w) || VOCAB.includes(w) ? w : VOCAB.find((v) => v[0] === w[0] && lev(w, v) <= (v.length > 6 ? 2 : 1)) || w)).join(' ') + ' '; };
+// R33 H17 (owner: "he fails casual words"): chat spelling becomes plain words before anything else reads it
+const SLANG: Record<string, string> = { u: 'you', ya: 'you', yu: 'you', ur: 'your', urs: 'yours', r: 'are', pls: 'please', plz: 'please', pleas: 'please', thx: 'thanks', thnx: 'thanks', tnx: 'thanks', ty: 'thanks', wat: 'what', wut: 'what', wht: 'what', whats: 'what is', wats: 'what is', hw: 'how', hows: 'how is', cn: 'can', wanna: 'want to', gonna: 'going to', gimme: 'give me', lemme: 'let me', b4: 'before', '2day': 'today', '2moro': 'tomorrow', tmrw: 'tomorrow', tmr: 'tomorrow', tom: 'tomorrow', rn: 'right now', asap: 'asap', idk: 'i do not know', btw: 'by the way', abt: 'about', bcz: 'because', cuz: 'because', coz: 'because', msg: 'message', ph: 'phone', fone: 'phone', mob: 'phone', mobile: 'phone', batt: 'battery', btry: 'battery', scrn: 'screen', screan: 'screen', skreen: 'screen', lcd: 'screen', price: 'price', hmuch: 'how much', howmuch: 'how much', ok: 'okay', k: 'okay', kk: 'okay', okk: 'okay', yep: 'yes', yup: 'yes', ya2: 'yes', yeah: 'yes', yea: 'yes', nah: 'no', nope: 'no', helo: 'hello', hii: 'hi', hiii: 'hi', heyy: 'hey', gm: 'good morning', gn: 'good night', bday: 'birthday', iphne: 'iphone', ifone: 'iphone', iphon: 'iphone', aiphone: 'iphone', samsng: 'samsung', samsong: 'samsung', glaxy: 'galaxy', galaxi: 'galaxy' };
+const slang = (n: string) => ' ' + n.trim().split(' ').map((w) => SLANG[w] ?? w).join(' ') + ' ';
+const KEEP = new Set(['better', 'letter', 'butter', 'bitter', 'water', 'later', 'cover', 'clever', 'never', 'other', 'scene', 'green', 'where', 'there', 'their', 'these', 'those', 'cheap', 'chat', 'charge', 'change', 'phone', 'phones', 'fine', 'nice', 'cool', 'good', 'great', 'thanks', 'about', 'store', 'stock', 'still', 'sell', 'selling', 'buy', 'buying', 'card', 'cards', 'pay', 'paying', 'order', 'orders', 'number', 'restart', 'restarting', 'dropped', 'hello']);
+const typo = (n00: string) => { const n0 = slang(n00); const n = script(n0); return ' ' + n.trim().split(' ').map((w) => (w.length < 4 || /\d/.test(w) || !/^[a-z]+$/.test(w) || VOCAB.includes(w) || KEEP.has(w) ? w : VOCAB.find((v) => v[0] === w[0] && lev(w, v) <= (v.length > 6 ? 2 : 1)) || w)).join(' ') + ' '; };
 /** every language → the English meaning words, added in front so the rest of the brain reads any language */
 const canon = (n: string) => { const add = Object.keys(CANON).filter((k) => has(n, CANON[k])); return add.length ? ' ' + add.join(' ') + n : n; };
 const aed = (n: number) => 'AED ' + Math.round(n).toLocaleString('en-US');
@@ -26,7 +30,7 @@ const aed = (n: number) => 'AED ' + Math.round(n).toLocaleString('en-US');
 const CAT: Record<string, string[]> = {
   SCR: ['screen', 'screens', 'display', 'lcd', 'oled screen', 'glass', 'touch'],
   BAT: ['battery', 'batteries', 'batt'],
-  FLX: ['flex', 'charging', 'port', 'charger', 'connector'],
+  FLX: ['flex', 'charging', 'port', 'connector'],
   BCV: ['back cover', 'back glass', 'backglass', 'cover'],
   FRM: ['frame', 'housing', 'chassis'],
   CAM: ['camera', 'cam', 'lens'],
@@ -48,19 +52,26 @@ function aliases(): [string, Model][] {
     const base = N(m.name.replace(/\([^)]*\)/g, ' ')).trim();
     if (base && base !== n) { out.push([base, m]); if (m.brand_id === 'samsung' && /^[a-z]\d/.test(base)) out.push(['galaxy ' + base, m]); const nb = base.replace(/^(redmi|poco|galaxy)\s+/, ''); if (nb !== base && /^[a-z]/.test(nb)) out.push([nb, m]); }
     const par = (m.name.match(/\(([^)]+)\)/) || [])[1];
-    if (par) { const pn = N(par).trim(); out.push([pn, m]); const p2 = pn.replace(/\s*[45]g$/, ''); if (p2 !== pn && /^[a-z]/.test(p2)) { out.push([p2, m]); out.push(['galaxy ' + p2, m]); } }
+    if (par) { const pn = N(par).trim(); if (/\d/.test(pn) || pn.length >= 4) out.push([pn, m]); const py = pn.replace(/\s+(19|20)\d\d$/, ''); if (py !== pn && /^[a-z]+\d/.test(py)) { out.push([py, m]); if (m.brand_id === 'samsung') out.push(['galaxy ' + py, m]); } /* R33: never a region code like (ME) — 'tell me a joke' matched a Vivo */ const p2 = pn.replace(/\s*[45]g$/, ''); if (p2 !== pn && /^[a-z]/.test(p2)) { out.push([p2, m]); out.push(['galaxy ' + p2, m]); } }
     const ns = n.replace(/\s+/g, ''); if (ns !== n && /\d/.test(ns)) out.push([ns, m]);
+    // R33: "Note 10+" is also "note 10 plus" (the + is lost in normalising, so it matched the plain Note 10)
+    if (/\+/.test(m.name)) { const pl = N(m.name.replace(/\([^)]*\)/g, ' ').replace(/\+/g, ' plus ')).trim(); out.push([pl, m]); if (m.brand_id === 'samsung') out.push(['galaxy ' + pl, m]); }
   }
-  out.sort((a, b) => b[0].length - a[0].length);
+  // equal names: the phone we stock parts for wins, then the better-known brand (A52 is a Galaxy before an Oppo)
+  const stocked = new Set(products().map((p) => p.model_id));
+  const RANK: Record<string, number> = { apple: 0, samsung: 1, xiaomi: 2, redmi: 2, google: 3, huawei: 3 };
+  const pri = (m: Model) => (stocked.has(m.id) ? 0 : 10) + (RANK[m.brand_id] ?? 5) + (/-x$/.test(m.id) ? 1 : 0);
+  out.sort((a, b) => b[0].length - a[0].length || pri(a[1]) - pri(b[1]));
   aliasCache = { len: d.models.length, list: out };
   return out;
 }
+const NP = (s: string) => N(String(s || '').replace(/([\p{L}\p{N}])\+(?=\s|$)/gu, '$1 plus'));
 export function findModel(n: string): Model | null {
   const flat = n.replace(/\s+/g, '');
   for (const [a, m] of aliases()) if (n.includes(' ' + a + ' ') || (a.length > 5 && !a.includes(' ') && flat.includes(a))) return m;
   return null;
 }
-const findCat = (n: string) => Object.keys(CAT).find((k) => has(n, CAT[k])) || null;
+const findCat = (n: string) => (has(n, CAT.BCV) ? 'BCV' : Object.keys(CAT).find((k) => has(n, CAT[k]))) || null;
 const findGrade = (n: string) => Object.keys(GRADE).find((k) => has(n, GRADE[k])) || null;
 type Country = { name: string; geo: string; region: string };
 function findCountry(n: string) {
@@ -74,7 +85,7 @@ function findCountry(n: string) {
 /** what the visitor said earlier (the last model / part they mentioned) */
 function memory(history: string[]) {
   let model: Model | null = null, cat: string | null = null;
-  for (const h of history) { const n = canon(typo(N(h))); model = findModel(n) || model; cat = findCat(n) || cat; }
+  for (const h of history) { const n = canon(typo(NP(h))); model = findModel(n) || model; cat = findCat(n) || cat; }
   return { model, cat };
 }
 
@@ -94,7 +105,7 @@ type Tone = 'upset' | 'hurry' | 'sad' | 'cheer' | 'casual' | 'polite' | 'plain';
 function toneOf(raw: string, n: string): Tone {
   if (has(n, TALK.angry) || /!{3,}|\?{3,}/.test(raw) || (raw.length > 8 && raw === raw.toUpperCase() && /[A-Z]{5}/.test(raw))) return 'upset';
   if (has(n, ['asap', 'urgent', 'quick', 'quickly', 'hurry', 'fast', 'right now', 'dringend', 'schnell', 'urgent', 'vite', 'urgente', 'rapido', 'subito', 'urgente', 'срочно', 'быстро', '急', '马上', 'فوری', 'سریع', 'جلدی', 'ضروري', 'بسرعه', 'مستعجل', 'जल्दी', 'तुरंत', 'വേഗം', 'ቶሎ', 'haraka', 'da sauri', 'ngwa ngwa', 'kiakia', 'madali'])) return 'hurry';
-  if (has(n, ['sad', 'upset', 'worried', 'help me', 'please help', 'my phone died', 'traurig', 'triste', 'triste', 'preoccupato', 'грустно', '难过', 'ناراحت', 'پریشان', 'زعلان', 'حزين', 'दुखी', 'परेशान', 'വിഷമം', 'ያሳዝናል', 'huzuni', 'bakin ciki', 'malungkot'])) return 'sad';
+  if (has(n, ['sad', 'upset', 'worried', 'my phone died', 'traurig', 'triste', 'triste', 'preoccupato', 'грустно', '难过', 'ناراحت', 'پریشان', 'زعلان', 'حزين', 'दुखी', 'परेशान', 'വിഷമം', 'ያሳዝናል', 'huzuni', 'bakin ciki', 'malungkot'])) return 'sad';
   if (/(!!|😀|😃|😄|😁|😍|🥰|😂|🤣|🔥|🎉|❤|💛)/u.test(raw)) return 'cheer';
   if (has(n, ['bro', 'bruh', 'dude', 'mate', 'man', 'yo', 'sup', 'habibi', 'akhi', 'يا رجل', 'خيو', 'حبيبي', 'يا زلمه', 'داداش', 'bhai', 'यार', 'भाई', 'tío', 'tio', 'wey', 'mec', 'alter', 'брат', 'бро', 'kaka', 'mshkaji', 'pare', 'tol', 'idol'])) return 'casual';
   if (has(n, ['please', 'could you', 'would you', 'kindly', 'bitte', 'sil vous plait', 's il te plait', 'por favor', 'per favore', 'si us plau', 'mesedez', 'va rog', 'пожалуйста', '请', '麻烦', 'لطفا', 'براہ کرم', 'من فضلك', 'لو سمحت', 'कृपया', 'ദയവായി', 'እባክህ', 'maaloo', 'tafadhali', 'don allah', 'biko', 'jọwọ', 'pakiusap', 'paki'])) return 'polite';
@@ -120,8 +131,8 @@ const FACTS = ['The first iPhone came out in 2007. Our shop was already four yea
 
 export function think(q: string, ctx: Ctx): Answer {
   const T = ctx.tr, raw = q.trim(); if (!raw) return null;
-  const W = (w: string) => String(w).replace(/^\s*1\s+months?/i, '1 ' + T('month')).replace(/months?/i, T('months'));
-  const n0 = typo(N(raw)), n = canon(n0), mem = memory(ctx.history);
+  const W = (w: string) => (/^\s*1\s+months?/i.test(String(w)) ? '1 ' + T('month') : String(w).replace(/months?/i, T('months'))); // R33: was '1 months'
+  const n0 = typo(NP(raw)), n = canon(n0), mem = memory(ctx.history);
   const d = data(); if (!d) return null;
   const tone = toneOf(raw, n0), op = opener(tone, T), words = n0.trim().split(' ').filter(Boolean).length, short = words <= 4 && raw.length <= 24;
   const say = (t: string, x: Omit<NonNullable<Answer>, 't'> = {}): Answer => ({ t: op + t, ...x });
@@ -140,7 +151,7 @@ export function think(q: string, ctx: Ctx): Answer {
   const biz = !!(model || cat) || Object.keys(CANON).some((k) => has(n0, CANON[k]));
 
   // upset: always a person, right away
-  if (talk('angry')) return plain(T(pick('angry', ['I’m sorry about that. Let me get a real person to help you right away.', 'I hear you, and I’m sorry. The team on WhatsApp can sort this out for you now.', 'Sorry I let you down. Tell me what went wrong, or talk to the team directly.'])), { act: 'whatsapp', emote: 'blush' });
+  if (talk('angry')) return plain(T(pick('angry', ['I’m sorry about that. Let me get a real person to help you right away.', 'I hear you, and I’m sorry. Let me bring in a person from the team right now.', 'Sorry I let you down. Tell me what went wrong, or talk to the team directly.'])), { act: 'team', emote: 'blush' });
 
   // R16 (owner: "Samsoom can't even pass me to a person"): asking for a person always works, in any words, at once
   if (/\b(person|human|agent|staff|employee|someone real|real person|real human|customer service|customer support|talk to (someone|somebody|you|the team|a person)|speak (to|with) (someone|somebody|a person|the team)|call me|operator)\b/i.test(raw) || /(موظف|انسان|إنسان|بشري|شخص حقيقي|خدمة العملاء|كلم حدا|بدي احكي مع|اريد التحدث|أريد التحدث|ابي اكلم|اكلم احد|احد من الفريق)/.test(raw))
@@ -149,6 +160,40 @@ export function think(q: string, ctx: Ctx): Answer {
   // R16: a black or dead screen is first aid, then the model (never an old model from earlier messages)
   if (/(black screen|screen (is |went |goes |turned )?black|no display|display (is )?(not working|dead)|screen (is )?(not working|dead)|شاشه سوداء|الشاشه سوداء|الشاشه سودا|الشاشه لا تعمل|الشاشه طافيه)/i.test(N(raw)) && !findModel(n))
     return say(T('A black screen is usually the display itself, or the phone may simply be switched off. Hold the power button for 15 seconds to restart it. If you hear sounds or feel vibration but see nothing, the screen needs replacing. Tell me your model and I’ll show you the screen price for each grade.'), { act: 'fmp', emote: 'think' });
+
+  // R33 H17 (owner: "he fails casual words and answers simple stuff dumbly"): the small everyday lines people really type
+  const lo = ' ' + n0.trim() + ' ';
+  const rx = (r: RegExp) => r.test(lo);
+  if (rx(/ (are you there|you there|anyone there|hello \?|still there|you awake) /) || /^\s*(hello|hi|hey)?\s*\?+\s*$/.test(raw)) return plain(T(pick('ping', ['I’m here! What can I find for you?', 'Right here. Ask me anything about your phone.', 'Still here and fully charged. What do you need?'])), { emote: 'wave' });
+  if (!model && !cat && (rx(/ (lol|lmao|haha+|hehe+|hihi|rofl|xd) /) || /(😂|🤣|😆|😹)/u.test(raw))) return plain(T(pick('laugh', ['Glad I made you smile! Anything I can find for you?', 'Hehe! Now, what are we fixing today?', 'Happy phone, happy owner. What do you need?'])), { emote: 'happy' });
+  if (!model && !cat && short && rx(/ (cool|nice|great|awesome|perfect|alright|all right|got it|i see|makes sense|sounds good|amazing|sweet|good to know) /) && !rx(/ (nice one|you are) /)) return plain(T(pick('ack', ['Great! Anything else I can help with?', 'Glad that helps. What else do you need?', 'Perfect. I’m here if you need more.'])), { emote: 'happy' });
+  if (!model && rx(/ (fine|good|great|well|ok|okay) /) && talk('thanks') && short) return plain(T(pick('finethx', ['Glad you’re well! What can I do for you today?', 'Good to hear! Need a part or a repair price?'])), { emote: 'happy' });
+  if (rx(/ (keeps? restarting|restarts|reboot(ing|s)?|boot ?loop|stuck on (the )?(logo|apple|samsung)|wont turn on|will not turn on|doesnt turn on|does not turn on|not turning on|dead phone|phone (is )?dead) /)) return say(T(pick('boot', ['That sounds like a power or software problem. Charge it for 30 minutes, then hold the power button (and volume down) for 15 seconds. If it still restarts or stays dark, bring it to our bench: it is often the battery or the charging port.', 'Let’s try a forced restart first: hold power and volume down for 15 seconds. If it keeps restarting, the battery is the usual cause, and we can test it in Deira while you wait.'])), { act: 'repair', emote: 'tool' });
+  if (!model && rx(/ (dropped|fell|it fell|i dropped|fell down|fell off) /) && !talk('water')) return say(T(pick('drop', ['Oh no! Is the screen cracked, or does the phone not turn on? Tell me what you see and the model, and I’ll find the right part.', 'Ouch! Does the screen still work? Tell me the model and what happened, and I’ll show you the parts and the repair price.'])), { emote: 'sad' });
+  if (!model && rx(/ (instagram|insta|tiktok|facebook|socials?|social media) /)) return plain(T('We’re @samelectronics.uae on Instagram, TikTok and Facebook.'), { act: 'team', emote: 'happy' });
+  if (!model && rx(/ (your|ur|the shop s|shop) (phone )?number |whatsapp number|phone number|call you|number to call/)) { const C0 = (d as unknown as { contact?: { phone?: string; mobile?: string } }).contact || {}; return plain(T('The shop:') + ' ' + (C0.phone || '+971 4 273 3031') + ' · WhatsApp ' + (C0.mobile || '+971 50 342 0015') + '. ' + T('Tap below for every way to reach the team.'), { act: 'team', emote: 'happy' }); }
+  if (rx(/ (pay|paying|payment|payments|pay by|card|cash|visa|mastercard|apple pay|installments?|tabby|tamara|bank transfer) /) && !model && !cat) return say(T('At the counter you can pay cash or card. Online, the ways to pay that are switched on show at checkout, and trade orders can also pay by bank transfer.'), { act: 'pay', emote: 'tag' });
+  if (!model && rx(/ (buy|take|trade in|trade|sell you) (my )?(old|used|second hand|broken)? ?(phones?|mobiles?|devices?|iphone) /) && rx(/ (old|used|second hand|broken|trade in|sell you|do you buy|you buy) /)) return say(T('That one is for the team: they can tell you if we can take your old phone. Tap below to reach them.'), { act: 'team', emote: 'think' });
+  if (!model && !cat && rx(/ (sell|selling|have|buy) (new )?(phones?|mobiles?|smartphones?|devices?) /)) return say(T('New phones are coming to the shop soon. Today we sell spare parts and fix phones on our bench in Deira.'), { act: 'fmp', emote: 'think' });
+  if (rx(/ (chargers?|charging cables?|cables?|cases?|covers? for|earphones|headphones|airpods|earbuds|power ?banks?|screen protectors?|tempered glass|accessor\w*) /) && !rx(/ (port|flex|connector|back cover|back glass) /)) return say(T('Accessories (chargers, cables, cases, protectors) are coming to the shop soon. The team can tell you what is on the shelf today.'), { act: 'team', emote: 'think' });
+
+  // R33 H17: "how long" means what the talk is about: a repair (30–45 min on the bench) or a delivery (quoted with the order)
+  if (rx(/ (how long|how much time|how many (days|minutes|hours)|when will (it|i) (get|be)|same day|while i wait) /) && !rx(/ (open|close|closing|opening) /)) {
+    const mt = ctx.history.slice(-4).join(' ').toLowerCase();
+    if (rx(/ (ship|shipping|deliver|delivery|arrive) /) || /ship|deliver|send to|courier/.test(mt)) return say(T('It depends on the country and the courier. The team gives you the delivery time with the shipping quote, and you can follow every step in My Bench → Orders.'), { act: 'network', emote: 'think' });
+    if (rx(/ (repair|fix|fit|fitted|fitting|replace|bench) /) || cat || mem.cat || /repair|fit|fix|screen|battery|port|camera/.test(mt)) return say(T('Most repairs take 30–45 minutes on our bench in Deira, so you can wait in the shop. Bigger jobs, like board repairs, can take longer; the team tells you when you arrive.'), { act: 'repair', emote: 'tool' });
+  }
+  if (rx(/ (which (one|grade|is better|should i)|what should i (get|buy|choose)|recommend|best (one|grade|choice|option)|worth it|is it good) /) && !rx(/ (phone to buy|new phone|cheap|cheapest|price|cost) /)) return say(T('Keeping the phone for years: Original, the genuine part with the longest warranty. Best value: OLED, the same deep blacks and smooth touch for less. Tightest budget: Incell, a good LCD screen that does the job. Tell me your model and I’ll show you the prices side by side.'), { act: 'models', emote: 'think' });
+  if (rx(/ (member|membership|sam charge|loyalty|points?|rewards?|my card|levels?) /) && !model) return say(T('Sam Charge is our free membership. Create an account and your card is ready: AED 1 = 1 point on every part and every repair, and your level goes up as you collect points.'), { act: 'circuit', emote: 'happy' });
+  if (rx(/ (discount|cheaper|deal|deals|offer|offers|coupon|promo|promo code|sale|best price|last price) /) && !model && !cat) return say(T('Today’s offers are in the shop, marked with a deal tag. Sam Charge members also collect points on every order, and for bulk orders the team quotes trade prices.'), { act: 'fmp', emote: 'tag' });
+  if (rx(/ (min order|minimum order|minimum|moq|smallest order) /)) return say(T('Tell the team what you need and they quote it the same day: trade prices unlock once your trade account is approved.'), { act: 'wholesale', emote: 'tag' });
+  // R33 self-check: parking and "how do I get there" had no answer (parking was even one of his own suggestion chips)
+  if (rx(/ (parking|park my car|park the car|where (can|do) i park|by car) /)) return say(T('Al Murar is a busy market area: parking near the shop is paid and can be tight, so the metro is often easier. Tap below for the map and directions.'), { act: 'visit', emote: 'globe' });
+  if (rx(/ (get to (the )?(shop|store|you)|reach (the )?(shop|store|you)|find (the )?(shop|store|you)|how do i get there|how to get there|by metro|nearest metro|which metro) /)) return say(T('We’re in Al Murar, Deira, Dubai.') + ' Plus Code ' + ((d as unknown as { contact?: { plus?: string } }).contact?.plus || '78G4+3H2') + '. ' + T('Tap below for the map and directions.'), { act: 'visit', emote: 'globe' });
+  if (rx(/ (can i come|come now|come today|come by|drop by|pass by|visit (you|now|today)|walk in|on my way|coming now) /)) {
+    const H0 = shopStatus(((d as unknown as { hours: Record<number, [number, number][]> }).hours || {}), Date.now()) as { short: string; open: boolean };
+    return say((H0.open ? T('Yes, we’re open right now.') + ' ' : T('Right now:') + ' ' + T(H0.short || '') + ' ' + T('(Dubai time).') + ' ') + T('Come any time we’re open: no booking needed for a quick repair. Tap below for directions.'), { act: 'visit', emote: 'wave' });
+  }
 
   // a sum: "25*4", "120 + 75"
   const sum = raw.replace(/[x×]/g, '*').replace(/÷/g, '/').replace(/,/g, '.').replace(/[=?]\s*$/, '');
@@ -164,7 +209,7 @@ export function think(q: string, ctx: Ctx): Answer {
   }
 
   // order tracking
-  if (/\bse[- ]?\d{3,}/i.test(raw) || has(n0, CANON.order)) return say(T('You can follow every order, step by step, in My Bench → Orders. Sign in with the e-mail you ordered with; the team also updates you on WhatsApp.'), { act: 'whatsapp', emote: 'parcel' });
+  if (/\bse[- ]?\d{3,}/i.test(raw) || has(n0, CANON.order)) return say(T('You can follow every order, step by step, in My Bench → Orders. Sign in with the e-mail you ordered with; the team also sends you updates the way you chose.'), { act: 'team', emote: 'parcel' });
 
   // phone troubles: real first-aid advice before a part
   if (talk('water')) return say(T(pick('water', ['Act fast: switch it off, don’t charge it, and skip the rice. Dry the outside and bring it to us as soon as you can; we open and clean it on the bench.', 'Water and phones don’t mix! Turn it off now and don’t plug it in. The sooner we clean the board, the better the chances.'])), { act: 'repair', emote: 'tool' });
@@ -183,6 +228,8 @@ export function think(q: string, ctx: Ctx): Answer {
     if (talk('date')) { let s = ''; try { s = new Date().toLocaleDateString(window.seI18n ? window.seI18n.lang() : 'en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Dubai' }); } catch { s = new Date().toDateString(); } return plain(T('Today is') + ' ' + s + '.', { emote: 'clock' }); }
     if (talk('weather')) return plain(T(pick('wx', ['I can’t see the sky from inside the phone, but Dubai is usually sunny and warm. Perfect weather to come by the shop!', 'No window in here, sorry! Your weather app knows best. And if your phone overheats in the sun, I can help with that.'])), { emote: 'think' });
     if (talk('joke')) return plain(T(pick('joke', JOKES)), { emote: 'happy' });
+    // R33: "another one" / "one more" right after a joke is another joke
+    if (/^\s*(another( one)?|one more|more|again|another joke)\s*[!?.]*\s*$/i.test(raw) && ctx.history.length && has(N(ctx.history[ctx.history.length - 1]), TALK.joke)) return plain(T(pick('joke', JOKES)), { emote: 'happy' });
     if (talk('fact')) return plain(T(pick('fact', FACTS)), { emote: 'think' });
     if (talk('bored')) return plain(T(pick('bored', ['Let’s fix that! Want a phone fact, a joke, or should we find your phone a new battery?', 'Boredom, my old enemy! Ask me for a joke, or let’s see what your phone needs.'])), { emote: 'dabke' });
     if (talk('love')) return plain(T(pick('love', ['Aww, you just made my screen blush!', 'Thank you! You’re pretty great too.', 'That charged my battery to 100%!'])), { emote: 'kiss' });
@@ -195,7 +242,10 @@ export function think(q: string, ctx: Ctx): Answer {
       const h = +new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', hour12: false });
       const part = h < 12 ? 'Good morning!' : h < 18 ? 'Good afternoon!' : 'Good evening!';
       const lines = tone === 'casual' ? ['Hey hey! What’s up? Need a part?', 'Yo! Samsoom here. What are we fixing?'] : ['Hi! What can I find for you today?', 'Hello there! Looking for a part, a repair, or just saying hi?', 'Hey! Tell me your phone model and I’ll take it from there.', 'Welcome! Ask me anything about phones and parts.'];
-      return plain((Math.random() < 0.4 ? T(part) + ' ' : '') + T(pick('greet', lines)), { emote: 'wave' });
+      // R33: "good morning" is answered with the time of day once, never "Good morning! Hey!"
+      const said = /good (morning|afternoon|evening)|bonjour|buenos|guten|sabah|صباح|مساء/i.test(raw);
+      const calm = lines.filter((l) => !/^(hey|hi|hello|yo|welcome)\b/i.test(l));
+      return plain(said ? T(part) + ' ' + T(pick('greet2', ['What can I find for you today?', 'Tell me your phone model and I’ll take it from there.', 'Looking for a part or a repair?'])) : (Math.random() < 0.4 && calm.length ? T(part) + ' ' + T(pick('greet', calm)) : T(pick('greet', lines))), { emote: 'wave' });
     }
     if (short && talk('yes')) return plain(T(pick('yes', ['Great! Tell me what you need.', 'Perfect. What’s the phone model?', 'Okay! Ask me anything.'])), { emote: 'happy' });
     if (short && talk('no')) return plain(T(pick('no', ['No problem. I’m here if you change your mind.', 'Alright! Anything else I can help with?'])), { emote: 'think' });
@@ -204,7 +254,7 @@ export function think(q: string, ctx: Ctx): Answer {
   // the shop's story
   if (want(['owner', 'founder', 'who owns', 'boss', 'manager', 'صاحب', 'inhaber', 'proprietaire', 'dueno', 'proprietario', 'владелец', '老板', 'مالک', 'مالک', 'मालिक'])) return say(T('Sam Electronics is a family business, run by the same management since 2003, first as Syria Tell, on the same street in Deira.'), { act: 'story', emote: 'happy' });
   if (want(['madrid', 'spain', 'europe branch', 'اسبانيا', 'مدريد', 'espana', 'spanien', 'espagne', 'spagna', 'испания', '西班牙', 'اسپانیا'])) return say(T('Our second branch is coming to Plaza Mayor in Madrid. The opening date will be announced on the website and our channels.'), { act: 'story', emote: 'globe' });
-  if (want(['since when', 'how long', 'how old', 'history', 'established', 'founded', 'seit wann', 'depuis quand', 'desde cuando', 'da quando', 'с какого', '多久', 'از کی', 'کب سے', 'من متى', 'कब से'])) return say(T('We have been in Deira since 2003, first as Syria Tell. Same family, same street.'), { act: 'story', emote: 'happy' });
+  if (want(['since when', 'how long have you', 'how long has the shop', 'how old', 'history', 'established', 'founded', 'seit wann', 'depuis quand', 'desde cuando', 'da quando', 'с какого', '多久', 'از کی', 'کب سے', 'من متى', 'कब से'])) return say(T('We have been in Deira since 2003, first as Syria Tell. Same family, same street.'), { act: 'story', emote: 'happy' });
 
   // grades: explain or compare
   if ((want(['difference', 'compare', 'versus', 'vs', 'better', 'which grade', 'what is oled', 'what is incell']) && (grade || want(['grades', 'grade', 'oled', 'incell', 'original', 'aaa']))) || (want(['grades']) && !model)) {
@@ -217,7 +267,7 @@ export function think(q: string, ctx: Ctx): Answer {
   if (model) {
     const forModel = P.filter((p) => p.model_id === model!.id);
     const repair = want(['repair', 'fit', 'fitting', 'fitted', 'install', 'replace', 'تركيب', 'تبديل']);
-    if (!forModel.length) return say(T('We have') + ' ' + model.name + ' ' + T('on our list, but no parts are online for it yet. The team can check the shelf for you on WhatsApp.'), { act: 'whatsapp', emote: 'think' });
+    if (!forModel.length) return say(T('We have') + ' ' + model.name + ' ' + T('on our list, but no parts are online for it yet. The team can check the shelf for you.'), { act: 'team', emote: 'think' });
     if (!cat) {
       const byCat = new Map<string, Product[]>(); forModel.forEach((p) => { const l = byCat.get(p.category) || []; l.push(p); byCat.set(p.category, l); });
       const lines = [...byCat.entries()].map(([, l]) => '• ' + T(l[0].catName) + ': ' + T('from') + ' ' + aed(Math.min(...l.map((x) => x.price))) + ' (' + l.length + ' ' + (l.length > 1 ? T('grades') : T('grade')) + ')');
@@ -225,7 +275,7 @@ export function think(q: string, ctx: Ctx): Answer {
     }
     let list = forModel.filter((p) => p.category === cat);
     const one = (d.categories as { id: string; one?: string; name: string }[]).find((c) => c.id === cat);
-    if (!list.length) return say(T('No') + ' ' + T(one?.one || one?.name || '').toLowerCase() + ' ' + T('for') + ' ' + model.name + ' ' + T('online yet. The team can check the shelf for you on WhatsApp.'), { act: 'whatsapp', emote: 'think' });
+    if (!list.length) return say(T('No') + ' ' + T(one?.one || one?.name || '').toLowerCase() + ' ' + T('for') + ' ' + model.name + ' ' + T('online yet. The team can check the shelf for you.'), { act: 'team', emote: 'think' });
     if (grade) { const g = list.filter((p) => p.grade === grade); if (g.length) list = g; }
     list = list.sort((a, b) => b.price - a.price);
     if (want(['cheapest'])) list = [...list].sort((a, b) => a.price - b.price).slice(0, 1);
@@ -283,9 +333,9 @@ export function think(q: string, ctx: Ctx): Answer {
 export function unknown(q: string, ctx: Ctx): NonNullable<Answer> {
   const T = ctx.tr, mem = memory(ctx.history);
   if (mem.model && q.trim().split(/\s+/).length <= 4 && Math.random() < 0.6) return { t: T('Still about your') + ' ' + mem.model.name + '? ' + T('Tell me the part: screen, battery, camera or charging port.'), emote: 'think', act: 'fmp' };
-  const l = ['Hmm, I’m not sure I got that. Could you say it another way?', 'That one is new to me! Try a phone model and a part, like “A54 battery”.', 'I’m better with phones than with that. Ask me about parts, repairs, hours or shipping.', 'I didn’t quite get it. The team on WhatsApp can help, or try other words.', 'Let me think… no, that one beat me! Try asking about a part, a repair or our hours.'];
+  const l = ['Hmm, I’m not sure I got that. Could you say it another way?', 'That one is new to me! Try a phone model and a part, like “A54 battery”.', 'I’m better with phones than with that. Ask me about parts, repairs, hours or shipping.', 'I didn’t quite get it. Try other words, or ask the team.', 'Let me think… no, that one beat me! Try asking about a part, a repair or our hours.'];
   const i = l.indexOf(pick('unk', l));
-  return { t: T(l[i]), emote: i === 4 ? 'blush' : 'think', act: i === 3 ? 'whatsapp' : undefined };
+  return { t: T(l[i]), emote: i === 4 ? 'blush' : 'think', act: i === 3 ? 'team' : undefined };
 }
 
 /** photo reading, free: the text on the photo is read in the browser (Tesseract), then the model is found in it */
@@ -308,14 +358,14 @@ export async function readPhoto(src: string, ctx: Ctx, extra = ''): Promise<NonN
     const rest = think(m.name + ' ' + extra, ctx);
     return { t: T('I read your photo: it is a') + ' ' + m.name + (a ? ' (A' + a + ')' : sm ? ' (SM-' + sm + ')' : '') + '.\n' + (rest ? rest.t : ''), parts: rest?.parts, act: rest?.act || 'fmp', emote: 'found' };
   }
-  if (/\b\d{15}\b/.test(text.replace(/\s/g, ''))) return { t: T('I can see an IMEI number on the photo. Send it to the team on WhatsApp and they will find the exact model.'), act: 'whatsapp', emote: 'think' };
+  if (/\b\d{15}\b/.test(text.replace(/\s/g, ''))) return { t: T('I can see an IMEI number on the photo. Send it to the team and they will find the exact model.'), act: 'team', emote: 'think' };
   return { t: T(pick('photo', ['I looked closely but couldn’t read a model on this photo. A screenshot of Settings → About phone works best, or just tell me the model.', 'I can read text on photos, but I couldn’t find a model on this one. Try the label on the box, or type the model, and I’ll take it from there.'])), act: 'whatsapp', emote: 'think' };
 }
 
 /** Owner (18 Nov): tools for Samsoom's modes (search, compare, quote). Reads a question in any site language and returns
  *  the model, the part and the matching products from the real catalogue (cheapest first, in stock first). */
 export function lookup(q: string): { model: string | null; cat: string | null; grade: string | null; list: Product[] } {
-  const n = canon(typo(N(q.trim())));
+  const n = canon(typo(NP(q.trim())));
   const m = findModel(n), cat = findCat(n), grade = findGrade(n);
   let list = products();
   if (m) list = list.filter((p) => p.model_id === m.id);

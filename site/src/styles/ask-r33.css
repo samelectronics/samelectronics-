@@ -1,0 +1,183 @@
+/* R33 · Samsoom AI page (owner doc pp. 58–65, H1–H19). Loaded after ask.css, so these rules win over its older layers. */
+
+/* ── top bar: the chat's name as a title, its reference as a small copy chip (H13, H14) ── */
+html body .ak .ak-title { display: flex !important; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; max-width: none; overflow: visible; }
+html body .ak .ak-title b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px/1.2 'Space Grotesk', Inter, sans-serif; color: var(--ak-ink); }
+html body .ak .ak-ref { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(var(--ak-l), calc(.06 * var(--ak-k))); color: var(--ak-mut); font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .02em; cursor: pointer; transition: background .2s, color .2s; }
+html body .ak .ak-ref:hover { background: rgba(var(--ak-l), calc(.1 * var(--ak-k))); color: var(--ak-ink); }
+html body .ak .ak-ref.on { background: #F7C032; color: #26282B; }
+@media (max-width: 1100px) { html body .ak .ak-title { display: flex !important; } }
+@media (max-width: 760px) { html body .ak .ak-ref { display: none; } html body .ak .ak-title b { font-size: 14px; } }
+
+/* ── messages: the visitor's words in a soft bubble, Samsoom's answer on the page (H1) ── */
+html body .ak .ak-m.me .ak-bub { background: #F0F1F2 !important; color: #26282B !important; border-radius: 20px !important; border-end-end-radius: 6px !important; box-shadow: none !important; }
+html body .ak .ak-m.me .ak-bub p { color: #26282B !important; }
+html[data-theme='dark'] body .ak .ak-m.me .ak-bub { background: #3A3D41 !important; color: #ECECEC !important; }
+html[data-theme='dark'] body .ak .ak-m.me .ak-bub p { color: #ECECEC !important; }
+
+/* ── action buttons: real pills with their own icon, set apart from the text (H18) ── */
+html body .ak .ak-go { display: inline-flex !important; align-items: center; gap: 9px; height: 40px !important; padding: 0 14px 0 6px !important; margin-top: 4px; border: 0; border-radius: 999px !important; background: #26282B !important; color: #fff !important; font: 600 13.5px Inter, sans-serif !important; text-decoration: none !important; cursor: pointer; box-shadow: 0 8px 20px -14px rgba(0,0,0,.6) !important; transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s; }
+html body .ak .ak-go:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -14px rgba(0,0,0,.65) !important; opacity: 1 !important; text-decoration: none !important; }
+html body .ak .ak-go .ak-go-i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #F7C032; color: #26282B; flex: none; }
+html body .ak .ak-go .ak-go-i svg { color: #26282B !important; }
+html body .ak .ak-go .ak-go-a { color: rgba(255,255,255,.55) !important; transition: transform .2s; }
+html body .ak .ak-go:hover .ak-go-a { transform: translateX(2px); color: #F7C032 !important; }
+html[dir='rtl'] body .ak .ak-go { padding: 0 6px 0 14px !important; }
+html[dir='rtl'] body .ak .ak-go .ak-go-a { transform: scaleX(-1); }
+html[data-theme='dark'] body .ak .ak-go { background: #F7C032 !important; color: #26282B !important; }
+html[data-theme='dark'] body .ak .ak-go .ak-go-i { background: #26282B; }
+html[data-theme='dark'] body .ak .ak-go .ak-go-i svg { color: #F7C032 !important; }
+html[data-theme='dark'] body .ak .ak-go .ak-go-a { color: rgba(38,40,43,.6) !important; }
+
+/* ── live thinking: steps appear one by one with a running clock (H3) ── */
+html body .ak .ak-think { display: flex; flex-direction: column; gap: 8px; min-width: min(320px, 100%); max-width: 460px; padding: 12px 16px 13px; border-radius: 14px; background: var(--ak-field); }
+html body .ak .ak-think-h { display: flex; align-items: center; gap: 9px; font: 600 13.5px Inter, sans-serif; color: var(--ak-ink); }
+html body .ak .ak-think-h em { margin-inline-start: auto; font: 500 12px 'JetBrains Mono', monospace; font-style: normal; color: var(--ak-mut); font-variant-numeric: tabular-nums; }
+html body .ak .ak-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(var(--ak-l), calc(.14 * var(--ak-k))); border-top-color: #F7C032; animation: akSpin33 .8s linear infinite; flex: none; }
+@keyframes akSpin33 { to { transform: rotate(360deg); } }
+html body .ak .ak-think ol { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+html body .ak .ak-think li { display: flex; align-items: center; gap: 9px; font: 400 13px/1.4 Inter, sans-serif; color: var(--ak-mut); animation: akStep33 .35s cubic-bezier(.2,.8,.2,1) both; }
+html body .ak .ak-think li.on { color: var(--ak-ink); }
+html body .ak .ak-think li svg { flex: none; width: 14px; color: var(--ak-ink2); }
+html body .ak .ak-think li .ak-dot { flex: none; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #F7C032; animation: akPulse33 1s ease-in-out infinite; }
+@keyframes akStep33 { from { opacity: 0; transform: translateY(4px); } }
+@keyframes akPulse33 { 50% { transform: scale(.6); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { html body .ak .ak-spin, html body .ak .ak-think li .ak-dot { animation: none; } }
+html body .ak .ak-plan summary { font-size: 12px; }
+
+/* ── "+" menu: photo first, then a short list of what he can do, in calm neutral tiles (H7) ── */
+html body .ak .ak-tmenu { padding: 8px !important; gap: 2px; }
+html body .ak .ak-tm-h { padding: 8px 10px 4px; font: 600 10.5px Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--ak-mut); }
+html body .ak .ak-tm-h:not(:first-child) { margin-top: 4px; border-top: 1px solid rgba(var(--ak-l), calc(.06 * var(--ak-k))); padding-top: 12px; }
+html body .ak .ak-tmenu .ak-tmi { background: rgba(var(--ak-l), calc(.06 * var(--ak-k))) !important; color: var(--ak-ink) !important; box-shadow: none !important; border-radius: 10px; }
+html body .ak .ak-tmenu button:hover .ak-tmi { background: rgba(var(--ak-l), calc(.1 * var(--ak-k))) !important; }
+html body .ak .ak-tmenu em { color: var(--ak-mut) !important; background: rgba(var(--ak-l), calc(.07 * var(--ak-k))) !important; border: 0 !important; }
+
+/* ── welcome: filled starter cards and a filled help chip, no outlines (G-S9) ── */
+html body .ak .ak-hello .ak-start > button { background: #F4F4F2 !important; border: 0 !important; box-shadow: none !important; }
+html body .ak .ak-hello .ak-start > button:hover { background: #ECECE9 !important; border: 0 !important; box-shadow: 0 12px 24px -20px rgba(0,0,0,.5) !important; }
+html body .ak .ak-hello .ak-start > button em { background: #F7C032 !important; color: #26282B !important; }
+html[data-theme='dark'] body .ak .ak-hello .ak-start > button { background: rgba(255,255,255,.06) !important; }
+html[data-theme='dark'] body .ak .ak-hello .ak-start > button:hover { background: rgba(255,255,255,.1) !important; }
+html[data-theme='dark'] body .ak .ak-hello .ak-start > button b { color: #ECECEC !important; }
+html[data-theme='dark'] body .ak .ak-hello .ak-start > button small { color: #9A9EA4 !important; }
+html body .ak .ak-hello .ak-codebtn { border: 0 !important; background: rgba(var(--ak-l), calc(.06 * var(--ak-k))) !important; color: var(--ak-ink2) !important; border-radius: 999px; padding: 8px 16px !important; text-decoration: none !important; }
+html body .ak .ak-hello .ak-codebtn:hover { background: rgba(var(--ak-l), calc(.1 * var(--ak-k))) !important; color: var(--ak-ink) !important; }
+
+/* ── "Ask next": filled chips that read as questions to tap (H16) ── */
+html body .ak .ak-rel2 { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding-top: 0; border-top: 0 !important; }
+html body .ak .ak-rel2 .ak-rel-h { font: 600 10.5px Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--ak-mut); padding: 0; }
+html body .ak .ak-rel-l { display: flex; flex-wrap: wrap; gap: 8px; }
+html body .ak .ak-rel2 .ak-rel-l button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; max-width: 100%; padding: 0 12px 0 14px; border: 0 !important; border-top: 0 !important; border-radius: 999px; background: rgba(var(--ak-l), calc(.06 * var(--ak-k))) !important; color: var(--ak-ink) !important; font: 500 13px Inter, sans-serif; text-align: start; cursor: pointer; transition: background .2s, transform .2s; }
+html body .ak .ak-rel2 .ak-rel-l button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .ak .ak-rel2 .ak-rel-l button svg { flex: none; color: var(--ak-mut) !important; }
+html body .ak .ak-rel2 .ak-rel-l button:hover { background: #F7C032 !important; color: #26282B !important; transform: translateY(-1px); }
+html body .ak .ak-rel2 .ak-rel-l button:hover svg { color: #26282B !important; }
+html[dir='rtl'] body .ak .ak-rel2 .ak-rel-l button svg { transform: scaleX(-1); }
+
+/* ── disclaimer: plain words, and "Check with us" as a soft yellow chip, no underline (H10) ── */
+html body .ak .ak-note-b { margin: 0; text-align: center; cursor: default; }
+html body .ak .ak-note-c { display: inline-flex; align-items: center; height: 22px; margin-inline-start: 4px; padding: 0 9px; border: 0; border-radius: 999px; background: rgba(247,192,50,.22); color: #26282B; font: 600 11.5px Inter, sans-serif; text-decoration: none; cursor: pointer; transition: background .2s; vertical-align: 1px; }
+html body .ak .ak-note-c:hover { background: #F7C032; }
+html[data-theme='dark'] body .ak .ak-note-c { background: rgba(247,192,50,.16); color: #F7C032; }
+html[data-theme='dark'] body .ak .ak-note-c:hover { background: #F7C032; color: #26282B; }
+
+/* ── sidebar: one person button (top bar), and the bin (H2, H9) ── */
+html body .ak .ak-binbtn { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ak-ink2); font: 500 13.5px Inter, sans-serif; text-align: start; cursor: pointer; }
+html body .ak .ak-binbtn:hover:not(:disabled) { background: rgba(var(--ak-l), calc(.06 * var(--ak-k))); color: var(--ak-ink); }
+html body .ak .ak-binbtn:disabled { opacity: .45; cursor: default; }
+html body .ak .ak-binbtn span { flex: 1; }
+html body .ak .ak-binbtn em { font: 600 11px 'JetBrains Mono', monospace; font-style: normal; padding: 1px 7px; border-radius: 999px; background: rgba(var(--ak-l), calc(.08 * var(--ak-k))); color: var(--ak-ink); }
+
+/* ── settings: one clean two-pane window, black-and-white selection (H8) ── */
+body > .ak-pop.ak-set.ak-set2 { width: min(780px, calc(100vw - 32px)) !important; max-height: min(86vh, 620px) !important; height: min(86vh, 620px); display: flex !important; flex-direction: column; overflow: hidden !important; padding: 0 !important; }
+body > .ak-set2 .ak-set-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+body > .ak-set2 .ak-set-nav { display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; background: #F7F7F5; border-inline-end: 1px solid rgba(38,40,43,.07); }
+body > .ak-set2 .ak-set-nav button { height: 38px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #4A4D52; font: 500 13.5px Inter, sans-serif; text-align: start; cursor: pointer; }
+body > .ak-set2 .ak-set-nav button:hover { background: rgba(38,40,43,.05); color: #26282B; }
+body > .ak-set2 .ak-set-nav button.on { background: #fff; color: #26282B; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(38,40,43,.06); }
+body > .ak-set2 .ak-set-pane { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 18px 22px 22px; }
+body > .ak-set2 .ak-set-pane .ak-pop-l { margin: 8px 0 0 !important; }
+body > .ak-set2 .ak-set-pane .ak-pop-l:first-child { margin-top: 0 !important; }
+body > .ak-set2 .ak-opts { display: flex; flex-direction: column; gap: 6px; }
+body > .ak-set2 .ak-opts button { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 14px; border: 0; border-radius: 12px; background: #F4F4F2; text-align: start; cursor: pointer; transition: background .2s; }
+body > .ak-set2 .ak-opts button:hover { background: #ECECE9; }
+body > .ak-set2 .ak-opts button > span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+body > .ak-set2 .ak-opts button b { font: 600 13.5px Inter, sans-serif; color: #26282B !important; }
+body > .ak-set2 .ak-opts button small { font: 400 12px/1.35 Inter, sans-serif; color: #6B6F75 !important; }
+body > .ak-set2 .ak-opts button i { flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(38,40,43,.3); background: #fff; transition: box-shadow .2s; }
+body > .ak-set2 .ak-opts button.on { background: #fff; box-shadow: 0 0 0 1.5px #26282B; }
+body > .ak-set2 .ak-opts button.on i { box-shadow: inset 0 0 0 6px #26282B; }
+body > .ak-set2 .ak-sw { padding: 8px 0; }
+body > .ak-set2 .ak-sw input:checked + i { background: #26282B !important; }
+body > .ak-set2 .ak-sw input:checked + i::after { background: #fff !important; }
+body > .ak-set2 .ak-range { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+body > .ak-set2 .ak-range > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+body > .ak-set2 .ak-range b { font: 500 13.5px Inter, sans-serif; }
+body > .ak-set2 .ak-range small { font: 400 11.5px Inter, sans-serif; }
+body > .ak-set2 .ak-range input[type='range'] { width: 100%; accent-color: #26282B; }
+body > .ak-set2 .ak-set-b { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 0 !important; border-radius: 10px; background: #F0F1F2 !important; color: #26282B !important; font: 600 13px Inter, sans-serif; align-self: flex-start; }
+body > .ak-set2 .ak-set-b:hover:not(:disabled) { background: #E6E7E9 !important; }
+body > .ak-set2 .ak-set-a { display: flex; flex-wrap: wrap; gap: 8px; }
+body > .ak-set2 .ak-set-a .ak-set-b { align-self: auto; }
+body > .ak-set2 .ak-pop-del { height: 38px; padding: 0 16px; border: 0 !important; border-radius: 10px; background: #FBECEC !important; color: #B02A2F !important; font: 600 13px Inter, sans-serif; cursor: pointer; }
+body > .ak-set2 .ak-set-d { line-height: 1.5; }
+@media (max-width: 640px) {
+  body > .ak-pop.ak-set.ak-set2 { height: min(88vh, 680px); max-height: 88vh !important; }
+  body > .ak-set2 .ak-set-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  body > .ak-set2 .ak-set-nav { flex-direction: row; gap: 4px; overflow-x: auto; padding: 8px 10px; border-inline-end: 0; border-bottom: 1px solid rgba(38,40,43,.07); scrollbar-width: none; }
+  body > .ak-set2 .ak-set-nav button { flex: none; height: 34px; padding: 0 12px; font-size: 13px; }
+  body > .ak-set2 .ak-set-pane { padding: 14px 16px 18px; }
+}
+
+/* ── the bin (H9) ── */
+body > .ak-pop.ak-set.ak-binpop { width: min(520px, calc(100vw - 32px)) !important; padding: 0 0 16px !important; }
+body > .ak-binpop .ak-bin-note { display: block; padding: 12px 18px 4px; font: 400 12.5px/1.5 Inter, sans-serif; }
+body > .ak-binpop .ak-bin-l { display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow: auto; padding: 8px 14px; }
+body > .ak-binpop .ak-bin-i { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-radius: 12px; background: #F4F4F2; }
+body > .ak-binpop .ak-bin-i > span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+body > .ak-binpop .ak-bin-i b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13.5px Inter, sans-serif; }
+body > .ak-binpop .ak-bin-i small { font: 400 11.5px Inter, sans-serif; }
+body > .ak-binpop .ak-set-b { height: 34px; padding: 0 14px; border: 0 !important; border-radius: 9px; background: #26282B !important; color: #fff !important; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
+body > .ak-binpop .ak-bin-x { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 9px; background: transparent; color: #6B6F75; cursor: pointer; }
+body > .ak-binpop .ak-bin-x:hover { background: #FBECEC; color: #B02A2F; }
+body > .ak-binpop .ak-bin-none { display: block; padding: 18px 4px; text-align: center; font: 400 13px Inter, sans-serif; }
+body > .ak-binpop .ak-set-a { padding: 6px 14px 0; }
+body > .ak-binpop .ak-pop-del { height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: #FBECEC !important; color: #B02A2F !important; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
+
+/* ── report form: share this chat with the team, opt-in (H14) ── */
+html body .ak .ak-rep-share { display: flex; align-items: center; gap: 9px; margin: 2px 0; cursor: pointer; font: 500 12.5px Inter, sans-serif; color: var(--ak-ink2); }
+html body .ak .ak-rep-share input { position: absolute; opacity: 0; pointer-events: none; }
+html body .ak .ak-rep-share i { flex: none; width: 18px; height: 18px; border-radius: 5px; background: rgba(var(--ak-l), calc(.1 * var(--ak-k))); transition: background .2s; position: relative; }
+html body .ak .ak-rep-share input:checked + i { background: #26282B; }
+html body .ak .ak-rep-share input:checked + i::after { content: ''; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+html body .ak .ak-rep-share input:focus-visible + i { box-shadow: 0 0 0 3px rgba(247,192,50,.45); }
+html body .ak .ak-rep-share em { font: 500 11px 'JetBrains Mono', monospace; font-style: normal; color: var(--ak-mut); }
+body > .ak-set2 .ak-range input[type='range']::-webkit-slider-thumb { background: #26282B !important; box-shadow: 0 0 0 3px #fff, 0 1px 4px rgba(0,0,0,.3) !important; }
+body > .ak-set2 .ak-range input[type='range']::-moz-range-thumb { background: #26282B !important; border: 0; box-shadow: 0 0 0 3px #fff, 0 1px 4px rgba(0,0,0,.3) !important; }
+body > .ak-set2 .ak-range input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(38,40,43,.35) !important; }
+/* the "Keep it" choice of the delete dialog was an outline-only button: filled now, like every other button */
+body > .ak-pop.ak-del .ak-set-b:not(.y) { background: #F0F1F2 !important; border: 0 !important; color: #26282B !important; }
+body > .ak-pop.ak-del .ak-set-b:not(.y):hover { background: #E6E7E9 !important; }
+/* phones: with a chat open, the bar shows Samsoom's face and the chat's name (his name and status would crowd it out) */
+@media (max-width: 640px) {
+  html body .ak .ak-who.has-t > span:not(.ak-av) { display: none; }
+  html body .ak .ak-title b { font-size: 14px; }
+  /* the + menu never runs up under the site header: it scrolls inside itself */
+  html body .ak .ak-tmenu { max-height: calc(100dvh - 300px); overflow-y: auto; overscroll-behavior: contain; }
+}
+/* sweep: the "Sign in for your card perks" line was cut short in 9 languages; it may take two lines */
+html body .ak .ak-me small { white-space: normal; overflow: hidden; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+/* sweep (owner rule: no outline-only buttons): the part-card bell and +, and the composer's + are filled, not rings */
+html body .ak .ak-bell, html body .ak .ak-add, html body .ak .ak-plus { background: #F0F1F2; border-color: transparent; }
+html body .ak .ak-bell:hover, html body .ak .ak-add:hover, html body .ak .ak-plus:hover { background: #F7C032; color: #26282B; }
+html[data-theme='dark'] body .ak .ak-bell, html[data-theme='dark'] body .ak .ak-add, html[data-theme='dark'] body .ak .ak-plus { background: #3A3D41; color: #fff; }
+html body .ak .ak-add { background: #F0F1F2 !important; border-color: transparent !important; }
+html body .ak .ak-add:hover { background: #F7C032 !important; color: #26282B !important; }
+html[data-theme='dark'] body .ak .ak-add { background: #3A3D41 !important; color: #fff !important; }
+/* sweep: the tone picker was a white pill with a thin ring (outline-only on the white box, and glaring in dark mode) */
+html body .ak .ak-pick-b { background: #F0F1F2; border-color: transparent; }
+html body .ak .ak-pick-b:hover, html body .ak .ak-pick-b.on { background: #FFF4D6; border-color: transparent; }
+html[data-theme='dark'] body .ak .ak-pick-b { background: #3A3D41; color: #fff; }
+html[data-theme='dark'] body .ak .ak-pick-b:hover, html[data-theme='dark'] body .ak .ak-pick-b.on { background: #4A4D52; }
+html[data-theme='dark'] body .ak .ak-pick-b svg { color: #B8BCC2; }
