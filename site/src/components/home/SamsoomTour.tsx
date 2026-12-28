@@ -137,15 +137,19 @@ export default function SamsoomTour() {
       // owner (18 Nov): "I never got the 'want a tour of this page?' message". It now waits until nothing else is on
       // screen (cookie banner, pop-ups, notices) and only counts as seen once it has really been shown.
       const k = 'se-pt:' + location.pathname; let had = true; try { had = !!localStorage.getItem(k); } catch { /* */ }
-      if (!had) { const t0 = Date.now(); ot = window.setInterval(() => {
+      // R34 sweep: while the offer is on its way, the medal toast already sits where it will go (bottom), so it never jumps
+      if (!had) { const t0 = Date.now(); document.documentElement.setAttribute('data-tq-wait', ''); ot = window.setInterval(() => {
         if (Date.now() - t0 < 2500) return;
         if (document.querySelector('.sc2-banner, .sc2-veil, .st-veil, .sn2, .lp, .se-net-veil, .pv-veil, [role="dialog"][aria-modal="true"]')) return;
         window.clearInterval(ot); try { localStorage.setItem(k, '1'); } catch { /* */ } setOffer(true); import('@/lib/sound').then((m) => m.play('notify')).catch(() => {});
       }, 600); }
     }
     (window as unknown as { seWalk?: () => void }).seWalk = () => { setOffer(false); walk(); };
-    return () => { window.clearInterval(iv); window.clearInterval(ot); window.removeEventListener('se:help', help); };
+    return () => { window.clearInterval(iv); window.clearInterval(ot); document.documentElement.removeAttribute('data-tq-wait'); window.removeEventListener('se:help', help); };
   }, []);
+  // the medal toast's 'offer on its way' mark stays while the offer is showing and goes once it is closed
+  const offerWas = React.useRef(false);
+  useEffect(() => { if (offer) offerWas.current = true; else if (offerWas.current) document.documentElement.removeAttribute('data-tq-wait'); }, [offer]);
   const wasOn = React.useRef(false);
   useEffect(() => { if (phase !== 'off') wasOn.current = true; else if (wasOn.current) (window as unknown as { __seTourIdle?: boolean }).__seTourIdle = true; }, [phase]);
   // Give each prompt a full reading interval, even after a stalled or hidden tab.

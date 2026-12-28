@@ -424,7 +424,7 @@ html body footer .scp-280e4324:hover { background: rgba(247, 192, 50, .16) !impo
    product's title, and with the tour offer showing it stacked under it over the page heading. When something already
    holds the top of the screen, the toast drops to the bottom centre instead (clear of the cookie note on the left and
    Samsoom on the right). */
-html:is(:has(.pv-veil), :has([role='dialog'][aria-modal='true']), .se-f-tqoffer) body .mdt3-dock.mdt3-dock { top: auto !important; bottom: 26px !important; z-index: 10050; }
+html:is(:has(.pv-veil), :has([role='dialog'][aria-modal='true']), .se-f-tqoffer, [data-tq-wait]) body .mdt3-dock.mdt3-dock { top: auto !important; bottom: 26px !important; z-index: 10050; }
 
 /* R33 G16: the brand card's close button (the card now stays open until it is closed) */
 html body .se-bpanel { padding-top: 18px; }
