@@ -61,15 +61,15 @@ html body .sm-opt.on svg, html body .sm-opt.on svg * { color: #26282B !important
    and the buttons inside the option. Replaces the R19 yellow tile + glyph mask. */
 html body .blg.web, html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit .cx2-b.go .blg.web, html body .se-qr-logo .blg.web,
 html body .cx2.lit.web .cx2-mark .blg.web {
-  background: url(/assets/webchat-icon-128.webp?v=22) center / contain no-repeat !important; border-radius: 0 !important;
+  background: url(/icons/webchat-tile.svg?v=33) center / contain no-repeat !important; border-radius: 0 !important;
   box-shadow: none !important; filter: drop-shadow(0 1px 1.5px rgba(26,27,29,.22)); }
-html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit.web .cx2-mark .blg.web { background-image: url(/assets/webchat-icon-256.webp?v=22) !important; }
+html body .cx2.lit .cx2-mark .blg.web, html body .cx2.lit.web .cx2-mark .blg.web { background-image: url(/icons/webchat-tile.svg?v=33) !important; }
 html body .blg.web::before, html body .cx2.lit .cx2-mark .blg.web::before, html body .cx2.lit .cx2-b.go .blg.web::before,
 html body .cx2.lit.web .cx2-mark .blg.web::before { content: none !important; display: none !important; }
 html body .shs-b .web-ic { width: 22px; height: 22px; border-radius: 0; object-fit: contain; flex: none; display: block; }
 html body .ck-sw-b .ic img.web-ic, html body .ck-a .ic img.web-ic { border-radius: 0 !important; object-fit: contain !important; filter: none !important; background: none !important; }
 /* the sheet's big mark: owner R21: one chat bubble on its own, never an icon inside another tile */
-html body .cx2.lit.web .cx2-mark { background: url(/assets/webchat-icon-256.webp?v=22) center / contain no-repeat !important; border-radius: 0 !important;
+html body .cx2.lit.web .cx2-mark { background: url(/icons/webchat-tile.svg?v=33) center / contain no-repeat !important; border-radius: 0 !important;
   box-shadow: none !important; filter: drop-shadow(0 6px 8px rgba(26,27,29,.3)); }
 html body .cx2.lit.web .cx2-mark > * { display: none !important; }
 

@@ -11,8 +11,8 @@ export default function LoaderOrbit({ ready, ring }: { ready: boolean; ring: num
           a ring of 72 LED ticks with a bright chase running round it, a counter-turning glowing arc, a breathing halo,
           the comet with its sparks, and the shockwave at "All set". */}
       <span className="ldo-halo" />
-      <span className="ldo-ticks">{Array.from({ length: 72 }, (_, i) => <i key={i} style={v(i)} />)}</span>
-      <span className="ldo-arc" /><span className="ldo-arc a2" />
+      {/* R33 G3 (owner: "that weird ring of different lines around the logo looks cheap and messy"): the LED tick ring and the
+          counter-turning arcs are gone; only the progress ring, its comet and the soft halo remain */}
       <span className="ldo-comet" />
       <span className="ldo-sparks">{Array.from({ length: 8 }, (_, i) => <i key={i} style={v(i)} />)}</span>
       <span className="ldo-wave" /><span className="ldo-wave w2" />

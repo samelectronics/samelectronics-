@@ -31,12 +31,12 @@ function usePhoneHeroLayout() {
     return () => { clearTimeout(t); cancelAnimationFrame(raf); removeEventListener('scroll', go); removeEventListener('resize', go); document.documentElement.style.removeProperty('--fab-lift'); };
   }, []);
   // R28 · A19 (owner: "no 2D phone anywhere"): once the page is idle, the iPad and the phone get real 3D bodies
-  // (public/se-dev-3d.js); until then (and without WebGL) the CSS frames stay, so the first paint is never slower
+  // (public/se-dev-3d.js), standing straight and still (R33 G1: owner wants them flat, never tilted or swaying); until then (and without WebGL) the CSS frames stay, so the first paint is never slower
   React.useEffect(() => { let dead = false; const stops: (() => void)[] = [];
     const go = () => { if (dead) return; const ip = document.querySelector<HTMLElement>('#top [data-ipad]'), ph = document.querySelector<HTMLElement>('#top .se-reel[data-hero-dev]'); if (!ip || !ph) return;
       import(/* webpackIgnore: true */ new URL('/se-dev-3d.js', location.href).href).then(async (m) => {
-        if (dead) return; stops.push(await m.mountDevice3D(ip, { yaw: -11, pitch: 4, roll: -3, sway: 3.5, depth: 13, color: 0xcfd2d6, phase: 0 }));
-        if (dead) return; stops.push(await m.mountDevice3D(ph, { yaw: -17, pitch: 5, roll: 4, sway: 5, depth: 20, color: 0xd6d8db, phase: 1.7, keys: [[1, 112, 56], [-1, 96, 30], [-1, 140, 46], [-1, 196, 46]] }));
+        if (dead) return; stops.push(await m.mountDevice3D(ip, { yaw: 0, pitch: 0, roll: 0, sway: 0, depth: 13, color: 0xcfd2d6, phase: 0 }));
+        if (dead) return; stops.push(await m.mountDevice3D(ph, { yaw: 0, pitch: 0, roll: 0, sway: 0, depth: 20, color: 0xd6d8db, phase: 1.7, keys: [[1, 112, 56], [-1, 96, 30], [-1, 140, 46], [-1, 196, 46]] }));
         if (dead) stops.forEach((f) => f()); }).catch(() => {}); };
     const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
     const t = window.setTimeout(() => (w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 2500 }) : go()), 2200);
@@ -205,18 +205,18 @@ export default function Hero({ v }: { v: Vals }) {
             {'\n        '}
             <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.50)" strokeWidth="2">
               <path d="M36 78 V112 L22 126 V560 L36 574" pathLength="1" className="hero-board-trace no-draw"></path>
-              <path d="M760 600 H790 L810 580 H850" pathLength="1" className="hero-board-trace"></path>
+              <path d="M760 600 H790 L810 580 H910" pathLength="1" className="hero-board-trace"></path>
             </g>
             {'\n        '}
             <g clipPath="url(#seDarkSide)" stroke="rgba(247,192,50,.45)">
               {'\n          '}
-              <path d="M760 640 V660 L780 680 H800" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
+              <path d="M760 640 V660 L780 680 H910" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M760 104 V150 L790 180 H820 L850 210 V260" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
+              <path d="M760 104 V150 L790 180 H820 L860 220 H910" pathLength="1" className="hero-board-trace" strokeWidth="2"></path>
               {'\n          '}
-              <path d="M790 300 H810 L830 280 V200" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
+              <path d="M790 300 H810 L830 280 V250 L850 230 H910" pathLength="1" className="hero-board-trace" strokeWidth="1.5"></path>
               {'\n          '}
-              <path d="M760 420 H780 L800 400 H820" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
+              <path d="M760 420 H780 L800 400 H910" pathLength="1" className="hero-board-trace" strokeWidth="1"></path>
               {'\n          '}
               <path d="M0 810 H140 L170 780 H430 L460 810 H620 L650 780 H700" pathLength="1" className="hero-board-trace" strokeWidth="2.5"></path>
               {'\n          '}
@@ -256,6 +256,9 @@ export default function Hero({ v }: { v: Vals }) {
               <clipPath id="seDarkSide">
                 <polygon points="0,0 1000,0 740,860 0,860"></polygon>
               </clipPath>
+              <clipPath id="seLightSide">
+                <polygon points="1000,0 1440,0 1440,860 740,860"></polygon>
+              </clipPath>
             </defs>
             <line x1="960" y1="0" x2="660" y2="860" stroke="#F7C032" strokeWidth="16" opacity=".14" style={{ display: 'none' /* R12 (owner): the pulsing shadow on the diagonal is gone */ }}></line>
             <line x1="960" y1="0" x2="660" y2="860" stroke="#F7C032" strokeWidth="7" opacity=".3" style={{ display: 'none' /* R12 (owner): the pulsing shadow on the diagonal is gone */ }}></line
@@ -270,18 +273,22 @@ export default function Hero({ v }: { v: Vals }) {
               style={{ display: 'none' }}
             ></line>
             {'\n        '}
+            {/* R33 G1: the traces that run toward the iPad cross the diagonal in graphite and tuck under the iPad */}
+            <g clipPath="url(#seLightSide)" stroke="rgba(38,40,43,.55)" strokeWidth="2" fill="none">
+              <path d="M760 600 H790 L810 580 H910"></path>
+              <path d="M760 640 V660 L780 680 H910"></path>
+              <path d="M760 104 V150 L790 180 H820 L860 220 H910" strokeWidth="2"></path>
+              <path d="M790 300 H810 L830 280 V250 L850 230 H910" strokeWidth="1.5"></path>
+              <path d="M760 420 H780 L800 400 H910" strokeWidth="1"></path>
+            </g>
             <g className="hero-board-pads" clipPath="url(#seDarkSide)" fill="#f7c032">
               {'\n          '}
               <circle cx="22" cy="126" r="5"></circle>
               <circle cx="36" cy="574" r="5"></circle>
-              <circle cx="760" cy="600" r="5"></circle>
-              <circle cx="810" cy="580" r="4"></circle>
-              <circle cx="800" cy="680" r="4"></circle>
-              <circle cx="760" cy="104" r="4"></circle>
+              {/* R33 G1: traces near the iPad run on under it (no pad ends in open air beside it) */}<circle cx="760" cy="600" r="5"></circle>
+                                          <circle cx="760" cy="104" r="4"></circle>
               <circle cx="790" cy="180" r="3.5"></circle>
-              <circle cx="850" cy="260" r="4"></circle>
-              <circle cx="830" cy="200" r="4"></circle>
-              <circle cx="760" cy="420" r="3.5"></circle>
+                                          <circle cx="760" cy="420" r="3.5"></circle>
               <circle cx="170" cy="780" r="4"></circle>
               <circle cx="460" cy="810" r="4"></circle>
               <circle cx="700" cy="780" r="5"></circle>
@@ -1363,7 +1370,7 @@ export default function Hero({ v }: { v: Vals }) {
             }}
           >
             {/* Home Hero PDF p.1: the extra yellow dash before the eyebrow looked weird, so it is gone */}
-            <span style={{ color: '#F7C032', fontWeight: '600' }}>SINCE 2003</span><span>WHOLESALE & RETAIL · SHIPPED WORLDWIDE</span>{/* R16 (owner): the site speaks for the company, not one branch, so Al Murar, Deira is gone */}
+            <span style={{ color: '#F7C032', fontWeight: '600' }}>SINCE 2003</span><span aria-hidden="true">·</span><span>WHOLESALE & RETAIL · SHIPPED WORLDWIDE</span>{/* R16 (owner): the site speaks for the company, not one branch, so Al Murar, Deira is gone */}
           </span>
           {'\n      '}
           <h1

@@ -41,6 +41,10 @@
   function create(cv, opts) {
     const main = cv.getContext('2d'); let x = main;
     const W = cv.width, H = cv.height, u = W / 100, VID = opts && opts.video;
+    // R33 G15: on the Home hero the phone overlaps the iPad's right edge, so every centred line and every fitted width uses
+    // the part of the screen you can really see (the page reports it at most once a second); 1 = the whole screen
+    let vfC = 1, vfT = -1e9; const VF = () => { const n = performance.now(); if (opts && typeof opts.visible === 'function' && n - vfT > 1000) { vfT = n; const v = +opts.visible(); vfC = v > 0.6 && v < 1 ? v : 1; } return vfC; };
+    const CX = () => W * VF() / 2;
     const img = (src) => { const im = new Image(); im.decoding = 'async'; im.src = src; return im; };
     const ok = (im) => im && im.complete && im.naturalWidth;
     const logo = img((opts && opts.logo) || '/assets/se-logo-512.webp');
@@ -68,7 +72,7 @@
     const glow = (cx, cy, r, rgb, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(0.5, 'rgba(' + rgb + ',' + a * 0.3 + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(cx - r, cy - r, r * 2, r * 2); };
     const txt = (s, size, col, X, Yy, o) => { o = o || {}; x.save(); x.font = (o.w || 800) + ' ' + size + 'px ' + (o.mono ? F.jb : F.sg); x.fillStyle = col; x.textAlign = o.al || 'center'; x.textBaseline = o.bl || 'middle'; x.direction = RTL() ? 'rtl' : 'ltr'; if (o.track !== undefined && 'letterSpacing' in x) x.letterSpacing = o.track * size + 'px'; if (o.a !== undefined) x.globalAlpha *= o.a; x.fillText(s, X, Yy); x.restore(); };
     const wCache = new Map(); const width = (s, size, wt, mono) => { const wk = s + '|' + size + '|' + wt + '|' + (mono ? 1 : 0); const hit = wCache.get(wk); if (hit !== undefined) return hit; if (wCache.size > 4000) wCache.clear(); x.save(); x.font = (wt || 800) + ' ' + size + 'px ' + (mono ? F.jb : F.sg); const w = x.measureText(s).width; x.restore(); wCache.set(wk, w); return w; };
-    const fitSize = (s, size, maxW, wt) => { const w = width(s, size, wt); return w > maxW ? size * maxW / w : size; };
+    const fitSize = (s, size, maxW, wt) => { maxW *= VF(); const w = width(s, size, wt); return w > maxW ? size * maxW / w : size; };
     const mono = (s, X, Yy, col, o) => txt(s, (o && o.size) || 2.9 * u, col, X, Yy, Object.assign({ mono: true, w: 600, track: 0.14 }, o || {}));
     const ctr = (v, k) => Math.round(v * eo5(k)).toLocaleString('en-US');
 
@@ -152,9 +156,9 @@
     // a caption block (eyebrow, title, line) with a smooth fade and reading time
     const caption = (l, eyebrow, title, sub, y0) => {
       const a = sm(0, 0.55, l), yy = y0 + (1 - a) * 2 * u, sz = fitSize(title, 6.4 * u, 86 * u, 800); x.save(); x.globalAlpha = a;
-      mono(eyebrow, W / 2, yy, Y, { size: 2.9 * u });
-      txt(title, sz, '#FFFFFF', W / 2, yy + 8 * u, { w: 800 });
-      if (sub) txt(sub, fitSize(sub, 3.6 * u, 84 * u, 500), 'rgba(244,242,238,.82)', W / 2, yy + 16.5 * u, { w: 500 });
+      mono(eyebrow, CX(), yy, Y, { size: 2.9 * u });
+      txt(title, sz, '#FFFFFF', CX(), yy + 8 * u, { w: 800 });
+      if (sub) txt(sub, fitSize(sub, 3.6 * u, 84 * u, 500), 'rgba(244,242,238,.82)', CX(), yy + 16.5 * u, { w: 500 });
       x.restore();
     };
     // the Shop recording, framed full width with a safe margin and a smooth graphite shade that carries the caption
@@ -197,9 +201,9 @@
       const n = titles.length, idx = Math.min(n - 1, Math.floor(l / (d / n))), ll = l - idx * (d / n), per = d / n;
       const ca = sm(0, 0.45, ll) * (idx < n - 1 || true ? 1 - sm(per - 0.45, per, ll) : 1);
       x.save(); x.globalAlpha = ca; const cy0 = fy + fh + 12 * u;
-      mono(eyebrow[idx] || eyebrow[0], W / 2, cy0, Y, { size: 2.9 * u });
-      txt(titles[idx][0], fitSize(titles[idx][0], 7 * u, 86 * u, 800), sm(0.25, 0.75, ll) < 1 ? 'rgb(' + Math.round(lerp(247, 255, sm(0.25, 0.75, ll))) + ',' + Math.round(lerp(192, 255, sm(0.25, 0.75, ll))) + ',' + Math.round(lerp(50, 255, sm(0.25, 0.75, ll))) + ')' : '#FFFFFF', W / 2, cy0 + 9 * u + (1 - sm(0, 0.45, ll)) * 1.5 * u, { w: 800 });
-      x.fillStyle = Y; const ul = eio(K(ll, 0.2, 0.5)); x.fillRect(W / 2 - 14 * u * ul, cy0 + 16 * u, 28 * u * ul, 0.5 * u);
+      mono(eyebrow[idx] || eyebrow[0], CX(), cy0, Y, { size: 2.9 * u });
+      txt(titles[idx][0], fitSize(titles[idx][0], 7 * u, 86 * u, 800), sm(0.25, 0.75, ll) < 1 ? 'rgb(' + Math.round(lerp(247, 255, sm(0.25, 0.75, ll))) + ',' + Math.round(lerp(192, 255, sm(0.25, 0.75, ll))) + ',' + Math.round(lerp(50, 255, sm(0.25, 0.75, ll))) + ')' : '#FFFFFF', CX(), cy0 + 9 * u + (1 - sm(0, 0.45, ll)) * 1.5 * u, { w: 800 });
+      x.fillStyle = Y; const ul = eio(K(ll, 0.2, 0.5)); x.fillRect(CX() - 14 * u * ul, cy0 + 16 * u, 28 * u * ul, 0.5 * u);
       x.restore();
       // where we are in the Shop: search, compare, cart
       const steps = [UP(T('Search')), UP(T('Compare')), UP(T('Add to cart'))], cur = step === undefined ? 0 : step + (n > 1 ? idx : 0), yy = fy + fh + 36 * u;
@@ -214,7 +218,7 @@
     const wall = (s0, l, cy, bz, col, a, rows) => { rows = rows || 3; const run = (s0 + '   ').repeat(4), dr = l * 11 * u; x.save(); x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = col;
       for (let r = -rows; r <= rows; r++) { if (!r) continue; x.globalAlpha = a * sm(0, 0.25, l); x.fillText(run, (r % 2 ? dr : -dr) - W * 0.45 - ((r * 13 + 21) % 7) * u, cy + r * bz * 0.95); } x.restore(); };
     // two circuits draw themselves in from the edges and plug into the title, then a light keeps running along them
-    const rails = (l, cy, half, col, rgb, k0) => { const cx = W / 2, k = eio(K(l, k0 || 0, 0.55));
+    const rails = (l, cy, half, col, rgb, k0) => { const cx = CX(), k = eio(K(l, k0 || 0, 0.55));
       [[-1, -5.5], [1, 5.5]].forEach(([sd, dy], j) => { const ex = cx + sd * (half + 3 * u), sx = sd < 0 ? 0 : W, mx = lerp(sx, ex, 0.45), P = [[sx, cy + dy * u * 2.2], [mx, cy + dy * u * 2.2], [mx + sd * 4 * u, cy + dy * u * 0.3], [ex, cy + dy * u * 0.3]];
         trace(P, k, col, false); x.fillStyle = col; x.globalAlpha = k; x.beginPath(); x.arc(ex, cy + dy * u * 0.3, 0.8 * u, 0, 6.283); x.fill(); x.globalAlpha = 1;
         if (k >= 1) { const L = polyLen(P), q = ((l - (k0 || 0) - 0.55 + j * 0.45) % 1.1) / 1.1; comet(P, eio(q) * L * 1.5, L * 0.45, rgb, 1); } }); };
@@ -233,7 +237,7 @@
     // and arrives on the ring, the ring flares, the logo lands with a small overshoot and the name slams in
     S.push({ id: 'logo', d: 4.8, f: (l, t) => {
       field('g', t, 5, 1);
-      const cx = W / 2, cy = H * 0.38, R = 17.5 * u;
+      const cx = CX(), cy = H * 0.38, R = 17.5 * u;
       // two soft spotlights find the logo
       x.save(); x.globalCompositeOperation = 'lighter'; const sp = sm(0.9, 1.7, l);
       [-1, 1].forEach((sd) => beam(cx + sd * 40 * u, 0, cx + sd * 3 * u, cy + R, 9 * u, 34 * u, '255,224,150', 0.34 * sp));
@@ -273,7 +277,7 @@
     } });
     // 2 · the slogan words: fast, heavy, one size. Each lands with a punch (a small push-in), a shock ring and a flash of brand light.
     const wordScene = (key, tone, d, entrance, extra) => ({ id: 'w-' + key, d, f: (l, t) => {
-      field(tone, t, 11 + key.length, 1); const s = UP(T(key)) + '.', sz = wordSize(), fg = tone === 'g' ? Y : G, cx = W / 2, cy = H * 0.46;
+      field(tone, t, 11 + key.length, 1); const s = UP(T(key)) + '.', sz = wordSize(), fg = tone === 'g' ? Y : G, cx = CX(), cy = H * 0.46;
       glow(cx, cy, 52 * u, tone === 'g' ? '247,192,50' : '255,255,255', (tone === 'g' ? 0.32 : 0.45) * Math.exp(-Math.pow((l - 0.22) * 5, 2)));
       // H.1.4k (owner CC7 red: "boom pam silenced… quality warranty price"): the word repeated huge and tinted behind, drifting
       x.save(); const bz = sz * 1.7, dr = (l * 10) * u; x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = tone === 'g' ? Y : tone === 'y' ? '#FFFFFF' : Y;
@@ -298,7 +302,7 @@
       glow(cx, cy, 36 * u, '247,192,50', 0.22 * sm(0.2, 0.7, l));
     }));
     S.push({ id: 'rw', d: 2.2, f: (l, t) => {
-      field('y', t, 17, 1); const a = UP(T('Retail & wholesale')), parts = a.split(/\s*&\s*/), p1 = parts[0] || a, p2 = parts[1] || '', sz = Math.min(wordSize(), fitSize(p1, 15 * u, 74 * u, 800), p2 ? fitSize(p2, 15 * u, 74 * u, 800) : 99 * u), cx = W / 2;
+      field('y', t, 17, 1); const a = UP(T('Retail & wholesale')), parts = a.split(/\s*&\s*/), p1 = parts[0] || a, p2 = parts[1] || '', sz = Math.min(wordSize(), fitSize(p1, 15 * u, 74 * u, 800), p2 ? fitSize(p2, 15 * u, 74 * u, 800) : 99 * u), cx = CX();
       if (!p2) { rise(a, sz, G, cx, H * 0.46, l - 0.05, 0.035, 0.4, 800, 0); return; }
       const e1 = eo5(K(l, 0.03, 0.5)), e2 = eo5(K(l, 0.22, 0.5));
       x.save(); x.beginPath(); x.rect(0, 0, W, H * 0.46 + sz * 0.05); x.clip(); txt(p1, sz, G, cx - (1 - e1) * W, H * 0.4, {}); x.restore();
@@ -313,7 +317,7 @@
       // R23 #7 (owner: "only the yellow ones collided with the brand colours, not all brand colour"): the board goes back to its original
       // look. Where the brand colour sits with yellow (Apple's grey, Poco's and realme's yellow) the circuits stay yellow; where yellow
       // fights the brand colour (blue, red, orange, green) the circuits turn a quiet silver instead, so only the logo carries the colour
-      const CLASH = !/^(apple|poco|realme)$/.test(name); field('g', t, 41 + i, 1, CLASH ? '214,218,224' : undefined); const cx = W / 2, cy = H * 0.46, im = tinted(name, '#FFFFFF'); if (!im) return;
+      const CLASH = !/^(apple|poco|realme)$/.test(name); field('g', t, 41 + i, 1, CLASH ? '214,218,224' : undefined); const cx = CX(), cy = H * 0.46, im = tinted(name, '#FFFFFF'); if (!im) return;
       wall(UP(name === 'oneplus' ? 'OnePlus' : name), l, cy, 24 * u, bc, 0.13, 2);
       const ar = im.width / im.height, w0 = Math.sqrt(400 * u * u * ar), w = Math.min(64 * u, w0, 30 * u * ar), h = w / ar, /* H.1.4s: every brand at the same optical size */ X = cx - w / 2, Yy = cy - h / 2, e = eo5(K(l, 0.06, 0.55));
       glow(cx, cy, 52 * u * eo5(K(l, 0, 0.8)), hx(bc), 0.34 * sm(0, 0.35, l) * (1 - sm(1.0, 1.3, l)));
@@ -327,7 +331,7 @@
       x.save(); x.globalAlpha = sm(0.15, 0.5, l); mono(String(i + 1).padStart(2, '0') + ' / ' + String(facts().brands).padStart(2, '0'), cx, H * 0.2, Y, { size: 3 * u }); x.restore();
     } }));
     S.push({ id: 'bcount', d: 3.0, f: (l, t) => {
-      field('y', t, 53, 1); const n = facts().brands, cx = W / 2, k = K(l, 0.1, 1.4), sz = 40 * u;
+      field('y', t, 53, 1); const n = facts().brands, cx = CX(), k = K(l, 0.1, 1.4), sz = 40 * u;
       wall(SHOW.map(UP).join(' · '), l, H * 0.43, 13 * u, '#FFFFFF', 0.3, 4);
       const top = block(l, H * 0.43 + sz * 0.02, G, 0.6); x.save(); x.beginPath(); x.rect(0, 0, W, top); x.clip(); txt(ctr(n, k), sz, G, cx, H * 0.43, { w: 800 }); x.restore();
       x.save(); x.beginPath(); x.rect(0, top, W, H); x.clip(); txt(ctr(n, k), sz, Y, cx, H * 0.43, { w: 800 }); x.restore();
@@ -335,7 +339,7 @@
     } });
     // owner (final Home): each Shop feature is introduced by bold animated type, then shown in use
     const featScene = (id, num, a, b, tone) => ({ id: 'ft-' + id, d: 1.5, f: (l, t) => {
-      field(tone, t, 120 + num, 1); const A = UP(T(a)), B = b ? UP(T(b)) : '', cx = W / 2, cy = H * 0.46, fg = tone === 'g' ? '#FFFFFF' : G, hot = tone === 'g' ? Y : '#FFFFFF';
+      field(tone, t, 120 + num, 1); const A = UP(T(a)), B = b ? UP(T(b)) : '', cx = CX(), cy = H * 0.46, fg = tone === 'g' ? '#FFFFFF' : G, hot = tone === 'g' ? Y : '#FFFFFF';
       const sz = Math.min(fitSize(A, 13 * u, 76 * u, 800), B ? fitSize(B, 13 * u, 76 * u, 800) : 99 * u), e = eo5(K(l, 0.03, 0.5)), e2 = eo5(K(l, 0.16, 0.5));
       wall(A + ' ' + B, l, cy, sz * 1.6, tone === 'g' ? Y : '#FFFFFF', tone === 'g' ? 0.06 : 0.12, 3);
       const alt = tone === 'g' ? Y : G, edge = B ? cy + sz * 0.1 : H, top = B ? block(l, edge, alt, 0.1, sz * 1.25) : H;
@@ -353,7 +357,7 @@
     S.push({ id: 'shop2', d: 7.9, vid: true, f: (l, t) => shopScene(l, t, 7.9, 7.3, [UP(T('Compare')) + ' · 02', UP(T('Add to cart')) + ' · 03'], [[T('Compare'), ''], [T('Add to cart'), '']], 1, POSTER.s2) });
     // 5 · grades: all ten of the Shop's own grade tags, two columns, rising in a wave with a light that walks down them
     S.push({ id: 'grades', d: 6.0, f: (l, t) => {
-      field('g', t, 61, 1); const cx = W / 2; wall(ALLG.map(([, n]) => UP(T(n))).join(' · '), l, H * 0.55, 15 * u, Y, 0.05, 4); mono(UP(T('Grades')), cx, 15 * u, Y, { size: 3 * u }); txt(T('Every grade.'), fitSize(T('Every grade.'), 8 * u, 86 * u, 800), '#FFFFFF', cx, 23 * u, { w: 800 });
+      field('g', t, 61, 1); const cx = CX(); wall(ALLG.map(([, n]) => UP(T(n))).join(' · '), l, H * 0.55, 15 * u, Y, 0.05, 4); mono(UP(T('Grades')), cx, 15 * u, Y, { size: 3 * u }); txt(T('Every grade.'), fitSize(T('Every grade.'), 8 * u, 86 * u, 800), '#FFFFFF', cx, 23 * u, { w: 800 });
       const cw = 41 * u, ch = 11.5 * u, gx = 3.4 * u, gy = 3.6 * u, x0 = cx - cw - gx / 2, y0 = 36 * u, cur = Math.floor(Math.max(0, l - 1.6) / 0.34) % ALLG.length;
       ALLG.forEach(([c, n], i) => {
         const col = i % 2, row = Math.floor(i / 2), k0 = 0.35 + i * 0.16, e = back(K(l, k0, 0.6)); if (e <= 0) return;
@@ -373,7 +377,7 @@
     // R18 #12 (owner: "the every maker needs redesign, it's so boring"): the makers run as huge kinetic rows of type on graphite, each in
     // its own tag colour, alternating directions; one row at a time lights up and its real Shop tag stamps onto it
     S.push({ id: 'makers', d: 4.6, f: (l, t) => {
-      field('g', t, 71, 0.7); const cx = W / 2, n = MAKERS.length, top = 25 * u, bot = H - 9 * u, rh = (bot - top) / n, cur = Math.floor(Math.max(0, l - 1.1) / 0.48) % n, lit = l > 1.1;
+      field('g', t, 71, 0.7); const cx = CX(), n = MAKERS.length, top = 25 * u, bot = H - 9 * u, rh = (bot - top) / n, cur = Math.floor(Math.max(0, l - 1.1) / 0.48) % n, lit = l > 1.1;
       const ti = T('Every maker.'), tz = fitSize(ti, 9 * u, 86 * u, 800), te = eo5(K(l, 0, 0.45));
       x.save(); x.beginPath(); x.rect(0, 0, W, top - 4 * u); x.clip(); txt(ti, tz, '#FFFFFF', cx, 15 * u + (1 - te) * 10 * u, { w: 800, a: cl(te * 2) }); x.restore();
       mono(String(lit ? cur + 1 : 0).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') + ' · ' + UP(T('Makers')), cx, 6.5 * u, Y, { size: 2.8 * u, a: sm(0.2, 0.6, l) });
@@ -395,7 +399,7 @@
     // 7 · the same Shop screen for everyone and for an approved trade account
     S.push(featScene('trade', 3, 'Unlock', 'wholesale prices', 'y'));
     S.push({ id: 'trade', d: 7.0, vid: true, f: (l, t) => {
-      field('g', t, 81, 0.8); const cx = W / 2, v2 = vid2(), pw = 45 * u, ph = 80 * u, Y0 = 25 * u;
+      field('g', t, 81, 0.8); const cx = CX(), v2 = vid2(), pw = 45 * u, ph = 80 * u, Y0 = 25 * u;
       const A = 8.2 + l * 0.8, rdA = seek(VID, A, 'a'), rdB = v2 ? seek(v2, CLIP.trade + A, 'b') : false; // the same moment in both recordings
       mono(UP(T('Retail & wholesale')), cx, 9 * u, Y, { size: 2.9 * u }); x.save(); x.globalAlpha = sm(0, 0.5, l); txt(T('Trade prices.'), fitSize(T('Trade prices.'), 7.4 * u, 86 * u, 800), '#FFFFFF', cx, 16.5 * u, { w: 800 }); x.restore();
       const crop = [300, 150, 340, 610];
@@ -428,7 +432,7 @@
     S.push({ id: 'device', d: 7.5, vid: true, f: (l, t) => shopScene(l, t, 7.5, 39.18, [UP(T('Add a device')) + ' · 05'], [[T('Add your device'), '']], -1, POSTER.dv) });
     S.push(featScene('ask', 6, 'Ask', 'Samsoom', 'g'));
     S.push({ id: 'samsoom', d: 10, f: (l0, t) => {
-      field('g', t, 91, 0.9); const cx = W / 2; let l = l0;
+      field('g', t, 91, 0.9); const cx = CX(); let l = l0;
       if (l0 < 1.5) { // native-script phrases enter from opposite sides, then Samsoom is revealed
         const pa = eo5(K(l0, 0, 0.55)), out = sm(1.15, 1.5, l0), c1 = '你好!', c2 = 'مرحباً', z = fitSize(c1, 22 * u, 60 * u, 800), z2 = fitSize(c2, 22 * u, 60 * u, 800);
         txt(c1, z, Y, cx - (1 - pa) * W * 0.9 - out * W * 0.4, H * 0.36, { a: cl(pa * 2) * (1 - out), w: 800 }); txt(c2, z2, '#FFFFFF', cx + (1 - pa) * W * 0.9 + out * W * 0.4, H * 0.56, { a: cl(pa * 2) * (1 - out), w: 800 });
@@ -461,7 +465,7 @@
     } });
     // 9 · the ending: a statement, the yellow flood, the glass breaks, the final lockup
     const endMsg = (l, t) => {
-      field('g', t, 101, 1); const cx = W / 2, words = UP(T('Tested before it ships.')).split(' '), half = Math.ceil(words.length / 2), A = words.slice(0, half).join(' '), B = words.slice(half).join(' ');
+      field('g', t, 101, 1); const cx = CX(), words = UP(T('Tested before it ships.')).split(' '), half = Math.ceil(words.length / 2), A = words.slice(0, half).join(' '), B = words.slice(half).join(' ');
       const sz = Math.min(fitSize(A, 15.5 * u, 88 * u, 800), fitSize(B, 15.5 * u, 88 * u, 800)), e = eio(K(l, 1.3, 0.8)), R = e * Math.hypot(W, H) * 0.9;
       if (e > 0) { x.save(); x.fillStyle = Y; x.beginPath(); x.arc(cx, H * 0.5, R, 0, 6.283); x.fill(); x.restore(); } // no outline rim: it read as a bubble (H.1.4i)
       [[A, 0.4, 0.04], [B, 0.55, 0.26]].forEach(([w, yy, k0]) => {
@@ -474,7 +478,7 @@
     // beats before the statement. Each slams in on its own colour with the word repeated huge and tinted behind it.
     S.push({ id: 'beats', d: 1.62, f: (l, t) => {
       const B = ['Every part.', 'Every model.', 'Every grade.'], per = 0.54, i = Math.min(2, Math.floor(l / per)), ll = l - i * per, tone = ['y', 'g', 'w'][i];
-      field(tone, t, 140 + i, 0.6); const cx = W / 2, cy = H * 0.48, w = UP(T(B[i])), fg = tone === 'g' ? Y : G, sz = fitSize(w, 19 * u, 88 * u, 800);
+      field(tone, t, 140 + i, 0.6); const cx = CX(), cy = H * 0.48, w = UP(T(B[i])), fg = tone === 'g' ? Y : G, sz = fitSize(w, 19 * u, 88 * u, 800);
       // the tinted wall of type behind
       x.save(); const bz = sz * 1.9, drift = (ll * 9 + i * 17) * u; x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left';
       for (let r = -2; r <= 2; r++) { const yy = cy + r * bz * 0.92, off = (r % 2 ? 1 : -1) * drift - W * 0.5; x.globalAlpha = tone === 'g' ? 0.07 : 0.09; x.fillStyle = tone === 'g' ? Y : tone === 'y' ? '#FFFFFF' : Y; x.fillText(w + '  ' + w + '  ' + w, off, yy); }
@@ -487,7 +491,7 @@
     } });
     S.push({ id: 'endmsg', d: 3.4, f: endMsg });
     const finalLock = (l, t) => {
-      field('g', t, 5, 1); const cx = W / 2, cy = H * 0.37, k = eo5(K(l, 0, 0.9)); glow(cx, cy, 34 * u, '247,192,50', 0.45 * k + 0.1 * Math.sin(t * 2));
+      field('g', t, 5, 1); const cx = CX(), cy = H * 0.37, k = eo5(K(l, 0, 0.9)); glow(cx, cy, 34 * u, '247,192,50', 0.45 * k + 0.1 * Math.sin(t * 2));
       x.save(); x.lineCap = 'round'; [[2.4 * u, 0.1], [1.2 * u, 0.26], [0.5 * u, 0.9]].forEach(([w, a]) => { x.strokeStyle = 'rgba(255,214,96,' + (a * (0.7 + 0.3 * Math.sin(t * 2))) + ')'; x.lineWidth = w; x.beginPath(); x.arc(cx, cy, 18.5 * u, -Math.PI / 2, -Math.PI / 2 + 6.2832 * eio(K(l, 0, 0.9))); x.stroke(); }); x.restore();
       logoAt(cx, cy, 27 * u * (0.9 + 0.1 * k), k); const wm = 'SAM ELECTRONICS', sz = fitSize(wm, 9 * u, 84 * u, 800); txt(wm, sz, '#FFFFFF', cx, H * 0.58, { a: sm(0.3, 0.9, l) });
       x.fillStyle = Y; const ln = eio(K(l, 0.5, 0.7)); x.fillRect(cx - 24 * u * ln, H * 0.58 + sz * 0.8, 48 * u * ln, 0.5 * u);

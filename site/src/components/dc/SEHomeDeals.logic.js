@@ -53,10 +53,10 @@ class Component extends DCLogic {
     if (!this._loop || setW <= 0) { if (B.style.transform) B.style.transform = ''; this.bx = 0; return; }
     // R23 #15 (owner: "show fully, not cut — same for Deals & arrivals"): the belt rests on whole cards (3 fit exactly), slides one
     // card at a time every few seconds, and never stops between two cards (hover only waits before the next slide)
-    if (!this.glide && !this.drag) { const off = ((this.bx % step) + step) % step, rest = off < 0.5 || step - off < 0.5;
-      if (!rest) this.glide = { t0: now, from: this.bx, by: (off > step / 2 ? step - off : -off), d: 500 };
-      else { if (this.nextAt == null) this.nextAt = now + 3200; if (this.hold) this.nextAt = Math.max(this.nextAt, now + 1600); if (now >= this.nextAt) { this.glide = { t0: now, from: this.bx, by: step, d: 750 }; this.nextAt = now + 3200 + 750; } } }
-    if (this.glide) { const k = Math.min(1, (now - this.glide.t0) / (this.glide.d || 450)), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; this.bx = this.glide.from + this.glide.by * e; if (k >= 1) this.glide = null; }
+    // R33 G22 (owner: "it should move continuously and smoothly; right now it lags, freezes, then skips"): one constant glide
+    // (34 px/s); hovering eases it to a stop and leaving eases it back up, so it never jumps. Dragging still moves it by hand.
+    if (this.glide) { const k = Math.min(1, (now - this.glide.t0) / (this.glide.d || 600)), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; this.bx = this.glide.from + this.glide.by * e; if (k >= 1) this.glide = null; this.v = 0; } /* the arrows still jump one card, smoothly */
+    else if (!this.drag) { const want = this.hold ? 0 : 34; this.v = (this.v == null ? want : this.v) + (want - (this.v == null ? want : this.v)) * (1 - Math.exp(-dt * 4)); this.bx += this.v * dt; }
     /* R22 #28's constant drift replaced by the steps above */
     this.bx = ((this.bx % setW) + setW) % setW;
     const rtl = document.documentElement.dir === 'rtl', tx = (rtl ? 1 : -1) * this.bx;

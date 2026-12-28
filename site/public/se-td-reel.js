@@ -217,7 +217,7 @@
       { d: 0.7, f: (l) => slam('HONEST.', l, 'light', 'spin') },
       { d: 2.4, f: (l) => trust(l) },
       { d: 2.2, f: (l) => years(l) },
-      { d: 2.0, f: (l) => finale(l) },
+      { d: 3.0, f: (l) => finale(l * 0.67) }, /* R33 G17: the close holds, not rushed */
     ];
     // R16 · kinetic type: words slam in from alternating sides, one solid, one yellow, one outline, the last on a yellow bar
     function kin(words, l, th, tag) {
@@ -263,10 +263,11 @@
       { d: 1.0, f: (l) => prod(3, l, 'light', 'punch', 'CAMERAS', '494', 'FRONT · REAR · LENSES') },
       { d: 1.0, f: (l) => prod(2, l, 'yel', 'flip', 'BACK COVERS', '1,436', 'EVERY COLOUR · WITH OR WITHOUT CHASSIS') },
       { d: 1.0, f: (l) => prod(5, l, 'dark', 'drop', 'FLEX & SMALL', '331', 'FLEX · SIM TRAYS · BUTTONS · SPEAKERS') },
-      { d: 0.72, f: (l) => strobe(l) },
-      { d: 9 * 0.22, f: (l) => grades(l) },
-      { d: 7 * 0.24, f: (l) => makers(l) },
-      { d: 1.7, f: (l) => finale(l) },
+      /* R33 G17 (owner: "the ending is so fast, fast-motioned"): the closing beats hold long enough to read */
+      { d: 1.1, f: (l) => strobe(l * 0.65) },
+      { d: 9 * 0.36, f: (l) => grades(l * 0.61) },
+      { d: 7 * 0.38, f: (l) => makers(l * 0.63) },
+      { d: 3.0, f: (l) => finale(l * 0.57) },
     ];
     const BT = BEATS.reduce((a2, b2) => a2 + b2.d, 0);
     // owner R18 #18 ("the backgrounds are so bland, sometimes even black… use graphite… more filled"): every fill is a lit studio
@@ -298,7 +299,7 @@
       x.restore(); };
     const streaks = (l, th, ang) => { if (REEL === 'ipad') { tech(l, th); return; } x.save(); if (REEL === 'ipad') { x.globalAlpha = 0.32; x.filter = 'blur(' + (1.2 * u).toFixed(1) + 'px)'; } /* R15: softer, real light, not neon bars */ x.translate(W / 2, H / 2); x.rotate(ang); const lightBg = th === 'light'; x.globalCompositeOperation = lightBg ? 'multiply' : 'screen';
       const base = lightBg ? '232,200,120' : th === 'yel' ? '255,250,232' : '255,214,120', hot = lightBg ? '214,150,20' : '255,255,255';
-      for (let k2 = 0; k2 < 3; k2++) { const sp = 1.05 + k2 * 0.12, off = (((l * sp + k2 * 0.27) % 1) - 0.5) * H * 2.4, len = W * (1.1 + (k2 % 2) * 0.5), x0 = -len / 2 + Math.sin(l * 2 + k2) * W * 0.15;
+      for (let k2 = 0; k2 < 3; k2++) { const sp = 0.3 + k2 * 0.05, /* R33 G21 (owner: the light rays pass like a flash): a slow sweep of light, about 3s each */ off = (((l * sp + k2 * 0.27) % 1) - 0.5) * H * 2.4, len = W * (1.1 + (k2 % 2) * 0.5), x0 = -len / 2 + Math.sin(l * 2 + k2) * W * 0.15;
         const a = (lightBg ? 0.35 : th === 'yel' ? 0.6 : 0.7) * (k2 % 2 ? 0.75 : 1);
         // owner (17 Nov): "the rays were reduced, they don't show much": a wide soft glow band behind every line again
         { const r = 9 * u; x.save(); x.translate(x0 + len / 2, off); x.scale(len / 2 / r, 1); const rg = x.createRadialGradient(0, 0, 0, 0, 0, r); rg.addColorStop(0, 'rgba(' + base + ',' + a * 0.55 + ')'); rg.addColorStop(0.35, 'rgba(' + base + ',' + a * 0.2 + ')'); rg.addColorStop(1, 'rgba(' + base + ',0)'); x.fillStyle = rg; x.fillRect(-r, -r, r * 2, r * 2); x.restore(); }

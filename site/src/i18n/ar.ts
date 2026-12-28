@@ -5368,4 +5368,5 @@ export const R8: Record<string, string> = {
   "Samsoom’s tip": "نصيحة سمسوم",
   "For the full layout, try your tablet sideways. Upright works fine too.": "لرؤية التصميم كاملًا، جرّب الجهاز اللوحي بشكل أفقي. الوضع العمودي يعمل جيدًا أيضًا.",
   "For the full layout, try your phone sideways. Upright works fine too.": "لرؤية التصميم كاملًا، جرّب الهاتف بشكل أفقي. الوضع العمودي يعمل جيدًا أيضًا.",
+  "More options": "خيارات أخرى",
 };

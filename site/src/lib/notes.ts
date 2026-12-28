@@ -16,7 +16,10 @@ export function tabDot(unread: number) {
   window.clearInterval(fvIv);
   // speed: the icon links are rewritten only when the picture really changes, and the visible-tab blink steps every 0.5 s
   let cur = '';
-  const set = (href: string) => { if (href === cur) return; cur = href; links.forEach((l) => { l.href = href; }); };
+  // R33 G12: the page head can gain more icon links after this first runs (Next adds its own favicon links later, and the
+  // browser shows the LAST one, which carried no LED). Every tick the icon links are read again and any that differ are set.
+  const set = (href: string) => { if (href === cur && !document.querySelector('link[rel~="icon"]:not([data-se])')) return; cur = href;
+    document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]').forEach((l) => { l.setAttribute('data-se', ''); if (l.href !== href) l.href = href; }); };
   // owner R20 #9: while the visitor is on another tab the icon must NOT go grey or lose its dot: it blinks and shines to
   // pull them back (bright ring glow + a light sweep across the logo, dot kept). sh = sweep position 0..1, or -1 for none.
   // R22 #4 (owner: "no emoji, a more attractive icon, never white, a smooth shine running across it, the dot blinking like

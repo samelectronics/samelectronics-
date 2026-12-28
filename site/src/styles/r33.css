@@ -1,0 +1,263 @@
+/* R33 (owner, 28 Dec). Loaded last. Upright phone/tablet rules in resize.css carry an id in their selector and still win there.
+   ------------------------------------------------------------------------------------------------------------------
+   G8 · one Samsoom card. Every Samsoom pop-up (notices, language, currency) is the same 420px card with the same 116px
+   circle, the same badge spot and the same padding, so none of them reads smaller or narrower than the others. */
+html body .sn2.lp3, html body .sn2.cur-pop { width: min(420px, calc(100vw - 28px)) !important; padding: 70px 26px 24px !important; }
+html body .sn2.lp3 .sn2-sam, html body .sn2.cur-pop .sn2-sam { width: 116px !important; height: 116px !important; top: -58px !important; margin-left: -58px !important; margin-right: 0 !important; }
+html[dir="rtl"] body .sn2.lp3 .sn2-sam, html[dir="rtl"] body .sn2.cur-pop .sn2-sam, html body .sn2.lp3[dir="rtl"] .sn2-sam { left: 50% !important; right: auto !important; margin-left: -58px !important; margin-right: 0 !important; }
+html body .sn2.lp3 .lp3-batc, html body .sn2.cur-pop .cur-sign { left: calc(50% + 26px) !important; right: auto !important; top: 20px !important; }
+/* G11 · the language card's Samsoom stays centred in his circle from the first frame to the last: one size (112, like
+   every other card), no scale tricks; the celebration is a straight hop up and down, never a slide sideways */
+html body .sn2.lp3 .sn2-sam .lp3-jump { inset: 0 !important; display: grid !important; place-items: center !important; }
+html body .sn2.lp3:not(.done) .sn2-sam .lp3-jump > * { transform: translateY(-4px) !important; }
+html body .sn2.lp3 .sn2-sam .lp3-jump > *, html body .sn2.lp3.done .sn2-sam .lp3-jump > * { transform: translateY(-4px); transform-origin: 50% 100% !important; margin: 0 !important; position: relative !important; left: auto !important; right: auto !important; }
+html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: r33Hop 1s cubic-bezier(.3,1.3,.5,1) both !important; }
+@keyframes r33Hop { 0% { transform: translateY(-4px); } 30% { transform: translateY(-16px); } 55% { transform: translateY(0); } 75% { transform: translateY(-7px); } 100% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: none !important; } }
+
+/* G41 · manufacturer tags get their own colours back, on a rule: qualities are SOLID chips in the quality family
+   (graphite/yellow, greens, blue, oranges, greys); makers are OUTLINED pills with a lit dot, in a separate jewel family
+   (violet, cyan, magenta, fuchsia, teal, crimson, graphite, slate), so a maker never shares a colour with a quality. */
+html body .tmk.k-sp { --kc: #6D28D9; } html body .tmk.k-oem { --kc: #0E7490; } html body .tmk.k-ro { --kc: #BE185D; } html body .tmk.k-gx { --kc: #A21CAF; }
+html body .tmk.k-zy { --kc: #0F766E; } html body .tmk.k-yk { --kc: #9F1239; } html body .tmk.k-tw { --kc: #3D3E3F; } html body .tmk.k-ot { --kc: #64748B; }
+html body .tmk { gap: 6px !important; color: var(--kc) !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kc) 42%, transparent) !important; font-weight: 700 !important; }
+html body .tmk::before { content: '' !important; display: block !important; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--kc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--kc) 18%, transparent), 0 0 5px color-mix(in srgb, var(--kc) 60%, transparent) !important; }
+html[data-theme="dark"] body .tmk, html body .shop-cine .tmk, html body .ia3[data-tone="d"] .tmk, html body .shop-dock .tmk, html body .sxp-tile.d .tmk { background: rgba(255,255,255,.06) !important; color: color-mix(in srgb, var(--kc) 45%, #fff) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kc) 55%, rgba(255,255,255,.2)) !important; }
+html[data-theme="dark"] body .tmk::before, html body .shop-cine .tmk::before, html body .shop-dock .tmk::before { background: color-mix(in srgb, var(--kc) 55%, #fff); }
+html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *) .tmk { color: var(--kc) !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kc) 42%, transparent) !important; }
+
+/* G39 · "Quick view" sits in the centre of the part photo again and fades up on hover (a later tap-area rule had made it
+   position:relative, which dropped it to the top of the card) */
+html body .pc .pc-quick { position: absolute !important; left: 50% !important; top: 50% !important; bottom: auto !important; right: auto !important; transform: translate(-50%, calc(-50% + 8px)) !important; padding: 9px 16px !important; border-radius: 99px !important; background: rgba(38,40,43,.9) !important; color: #fff !important; font: 600 13px Inter, sans-serif !important; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12) !important; backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .3s cubic-bezier(.2,.8,.2,1) !important; z-index: 3; white-space: nowrap; }
+html body .pc:hover .pc-quick, html body .pc:focus-within .pc-quick { opacity: 1; transform: translate(-50%, -50%) !important; }
+html body .pc .pc-quick::before { display: none !important; }
+
+/* G40 · the shop's sticky search (in the top bar): the send button says what it does (arrow + "Search") instead of an
+   empty yellow square, carries no sweeping shine, keeps the bar's height, and the bar keeps clear of Compare */
+@media (min-width: 1100px) {
+  html body header .ss.sm .ss-go, html body .ss.stuck .ss-go { display: inline-flex !important; align-items: center; gap: 6px; width: auto !important; min-width: 0 !important; height: 34px !important; padding: 0 14px 0 12px !important; border-radius: 9px !important; font: 600 13.5px Inter, sans-serif !important; }
+  html body header .ss.sm .ss-go .ss-go-ic, html body .ss.stuck .ss-go .ss-go-ic { display: block !important; width: 15px; height: 15px; }
+  html body header .ss.sm .ss-go .ss-go-t, html body .ss.stuck .ss-go .ss-go-t { display: inline !important; }
+  html body header .ss.sm { margin-inline-end: 16px !important; }
+  html body .shop-dock .ss .ss-go { display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; width: auto !important; min-width: 0 !important; height: 34px !important; padding: 0 14px 0 12px !important; border-radius: 9px !important; font: 600 13.5px/1 Inter, sans-serif !important; }
+  html body .shop-dock .ss .ss-go .ss-go-ic { display: block !important; width: 15px; height: 15px; }
+  html body .shop-dock .ss .ss-go .ss-go-t { display: inline !important; font-size: 13.5px !important; }
+}
+@media (max-width: 1099px) {
+  html body .shop-dock .ss .ss-go { font-size: 0 !important; display: grid !important; place-items: center; }
+  html body .shop-dock .ss .ss-go .ss-go-ic { display: block !important; width: 16px; height: 16px; }
+  html body .shop-dock .ss .ss-go .ss-go-t { display: none !important; }
+}
+html body header .ss .ss-go::after, html body .ss .ss-go::after { display: none !important; }
+
+/* G33 · the filter column keeps a clear lane for its scroll bar: everything inside sits 14px off the bar, and the
+   All filters button has room for its shadow on every side */
+@media (min-width: 1001px) {
+  html body .shop-side { padding-inline: 6px 14px !important; scrollbar-gutter: stable; box-sizing: border-box; }
+  html body .shop-side .sf-all { width: 100% !important; margin: 10px 0 20px !important; }
+}
+
+/* G5 · contact sheet brand marks: about 10% smaller and ONE size per place — header mark 50px, tab icons 20px, the icon on
+   the main button 18px; e-mail shows its four provider logos at the same height as every other mark (no big white box) */
+html body .cx2.lit .cx2-mark { width: 50px !important; height: 50px !important; min-width: 50px; }
+html body .cx2.lit .cx2-mark .blg:not(.web) { --s: 27px; width: 27px !important; height: 27px !important; }
+html body .cx2.lit.mail .cx2-mark { width: auto !important; min-width: 0; height: 50px !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+html body .cx2.lit .cx2-mark .blg-stack { padding: 0 !important; background: none !important; box-shadow: none !important; }
+html body .cx2.lit .cx2-mark .blg-stack .blg-app, html body .cx2.lit .cx2-mark .blg-stack img { width: 28px !important; height: 28px !important; }
+html body .cx2.lit .cx2-mark .blg-stack .blg-app + .blg-app { margin-inline-start: -8px !important; }
+html body .cx2.lit .ct-swb .blg, html body .cx2.lit .ct-swb .blg.web { --s: 20px; width: 20px !important; height: 20px !important; }
+html body .cx2.lit .ct-swb .blg-stack .blg-app, html body .cx2.lit .ct-swb .blg-stack img { width: 17px !important; height: 17px !important; }
+html body .cx2.lit .cx2-b.go .blg, html body .cx2.lit .cx2-b.go .blg.web { --s: 18px; width: 18px !important; height: 18px !important; }
+html body .cx2.lit .cx2-b.go .blg-stack .blg-app, html body .cx2.lit .cx2-b.go .blg-stack img { width: 18px !important; height: 18px !important; }
+html body .cx2.lit .cx2-b.go .blg-stack .blg-app + .blg-app { margin-inline-start: -6px !important; }
+
+/* G7 · website chat: our own graphite tile with the yellow chat bubble (no cartoon face); its header has no rectangular
+   yellow wash behind it — every channel header is the same clean row */
+html body .cx2.lit.web .cx2-mark { background: url(/icons/webchat-tile.svg?v=33) center / contain no-repeat !important; border-radius: 14px !important; box-shadow: 0 8px 18px -10px rgba(26,27,29,.55) !important; }
+html body .cx2.lit.web .cx2-heading { background: none !important; border-radius: 0; }
+html body .cx2.lit .cx2-heading::before { display: none !important; }
+html body .blg.web { border-radius: 26% !important; }
+
+/* G4 · one button family inside the contact sheets: the main button keeps its own colour on hover/press (it lifts and
+   glows, it never turns grey with grey text); the second button is a white filled button with a soft shadow, not an outline */
+html body .cx2.lit .cx2-b { transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, filter .22s ease !important; }
+html body .cx2.lit .cx2-b:not(.go) { background: #fff !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border: 0 !important; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(38,40,43,.08), 0 6px 14px -8px rgba(26,27,29,.35) !important; }
+html body .cx2.lit .cx2-b:not(.go):hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 10px 20px -10px rgba(26,27,29,.4), 0 0 18px rgba(247,192,50,.25) !important; }
+html body .cx2.lit .cx2-b.go.mail, html body .cx2.lit .cx2-b.go.mail:hover, html body .cx2.lit .cx2-b.go.mail:active, html body .cx2.lit .cx2-b.go.mail[aria-expanded="true"] { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .cx2.lit .cx2-b.go:hover { transform: translateY(-2px); filter: saturate(1.06) brightness(1.04); box-shadow: 0 12px 22px -12px rgba(26,27,29,.55), 0 0 22px rgba(247,192,50,.28) !important; }
+html body .cx2.lit .cx2-b:active { transform: translateY(1px) !important; transition-duration: .06s !important; }
+html body .cx2.lit .cx2-copy, html body .cx2.lit .cx2-copy:hover { background: #fff !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 4px 10px -6px rgba(26,27,29,.35) !important; }
+html body .cx2.lit .cx2-copy:hover { box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 6px 14px -8px rgba(26,27,29,.4) !important; transform: translateY(-1px); }
+/* the e-mail picker: real app rows plus "More options" (the device's own share / mail choices) */
+html body .cx2.lit .cx2-mails .cx2-more { grid-column: 1 / -1; justify-content: center; }
+html body .cx2.lit .cx2-mails .cx2-more i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: #26282B; color: #F7C032; flex: none; }
+
+/* G7 · one hover family for every "reach us" row (Chat with us chooser, e-mail apps, Samsoom page contact list): the row
+   lifts 2px, a soft yellow ring and glow come up, and one slow light sweeps across it once. No colour jumps, no slides. */
+html body :is(.cc-row, .cx2-mails a, .ak-pop-row) { position: relative; overflow: hidden; isolation: isolate; transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease, background-color .24s ease !important; }
+html body :is(.cc-row, .cx2-mails a, .ak-pop-row)::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.55) 48%, rgba(255,236,170,.35) 52%, transparent 70%); transform: translateX(-120%); transition: transform 0s; }
+html body :is(.cc-row, .cx2-mails a, .ak-pop-row):is(:hover, :focus-visible) { transform: translateY(-2px) !important; box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.9), 0 10px 22px -12px rgba(26,27,29,.45), 0 0 20px rgba(247,192,50,.22) !important; outline: none; }
+html body :is(.cc-row, .cx2-mails a, .ak-pop-row):is(:hover, :focus-visible)::after { transform: translateX(120%); transition: transform .9s cubic-bezier(.3,.6,.2,1); }
+html body :is(.cc-row, .cx2-mails a, .ak-pop-row):active { transform: translateY(0) !important; transition-duration: .06s !important; }
+@media (prefers-reduced-motion: reduce) { html body :is(.cc-row, .cx2-mails a, .ak-pop-row)::after { display: none; } }
+
+/* G18 · a quality tag and its (i) are one piece everywhere (the What-we-offer capsule): the teardown cards now use it too */
+html body .td-qc.td-qt { display: inline-flex !important; align-items: center; gap: 0 !important; padding: 2px 3px 2px 2px !important; border-radius: 999px !important; background: rgba(255,255,255,.06) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; border: 0 !important; }
+html body .td-qc.td-qt .se-i { width: 16px !important; height: 16px !important; min-width: 16px !important; margin: 0 0 0 3px !important; opacity: .72; transform: none !important; }
+html body .td-qc.td-qt .se-i:hover { opacity: 1; }
+html body .td-qc.td-qt .se-i svg { width: 12px; height: 12px; }
+html[dir="rtl"] body .td-qc.td-qt .se-i { margin: 0 3px 0 0 !important; }
+
+/* G25 · Request console + Visit us
+   – the day bar takes the hours pop-up's look: one thin rounded track, the open hours as soft yellow spans, a glowing
+     "now" dot; no hour notches, no dark fill creeping across;
+   – WeChat is its own green, filled (not a dark tile with a green outline);
+   – every default button is SOLID: Directions / Send on WhatsApp yellow, Contact us / Email it graphite; the shine is an
+     effect on hover, never a glassy see-through default. */
+html body #visit .vs-tl-bar { height: 6px !important; border-radius: 99px !important; background: rgba(255,255,255,.1) !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.35) !important; overflow: visible !important; }
+html body #visit .vs-tl-bar i { display: block !important; top: 0 !important; bottom: 0 !important; border-radius: 99px !important; background: linear-gradient(90deg, rgba(247,192,50,.75), #F7C032) !important; box-shadow: 0 0 8px rgba(247,192,50,.45) !important; }
+html body #visit .vs-tl-h, html body #visit .vs-tl-bar .fill { display: none !important; }
+html body #visit .vs-tl-bar .now { top: 50% !important; bottom: auto !important; width: 12px !important; height: 12px !important; margin: -6px 0 0 -6px !important; border-radius: 50% !important; background: #fff !important; box-shadow: 0 0 0 3px rgba(247,192,50,.9), 0 0 14px rgba(247,192,50,.8) !important; }
+html body #visit .vs-tl-bar .now::before { display: none !important; }
+html body #visit .vs-acts > .vs-btn.wc, html body #visit .vs-btn.wc { background: linear-gradient(180deg, #1AD06F, #07C160) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: 0 10px 20px -12px rgba(7,193,96,.8) !important; }
+html body #visit .vs-acts > .vs-btn.wa, html body #visit .vs-btn.wa { background: linear-gradient(180deg, #3BE07E, #25D366) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; }
+html body #visit .vs-btn.line { background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #303235) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 20px -12px rgba(0,0,0,.7) !important; backdrop-filter: none !important; }
+html body #visit .vs-btn { position: relative; overflow: hidden; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, filter .22s ease !important; }
+html body #visit .vs-btn::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); }
+html body #visit .vs-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+html body #visit .vs-btn:hover::after { transform: translateX(120%); transition: transform .9s cubic-bezier(.3,.6,.2,1); }
+html body #visit .vs-btn:active { transform: translateY(1px); transition-duration: .06s !important; }
+
+/* G28 · no outline-only buttons on dark surfaces: the hero's WhatsApp / WeChat rows, "View all brands" and the teardown's
+   "Shop all parts" become solid graphite buttons (a lit top edge and depth instead of a see-through box with a border);
+   on hover they lift with a soft yellow rim, like every other button */
+html body :is(a, button).scp-5861bbd1[style*="solid rgba(255, 255, 255"], html body :is(a, button).scp-71e4b6d9[style*="solid rgba(255, 255, 255"],
+html body #visit .vs-btn.line, html body .rv-btn.line {
+  background: linear-gradient(180deg, #45474B 0%, #3D3E3F 45%, #323437 100%) !important; border-color: rgba(255,255,255,.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 22px -14px rgba(0,0,0,.75) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease !important; }
+html body :is(a, button).scp-5861bbd1[style*="solid rgba(255, 255, 255"]:hover, html body :is(a, button).scp-71e4b6d9[style*="solid rgba(255, 255, 255"]:hover,
+html body .rv-btn.line:hover {
+  transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 0 1.5px rgba(247,192,50,.65), 0 12px 24px -14px rgba(0,0,0,.8), 0 0 18px rgba(247,192,50,.22) !important; }
+/* on the light Google card the second button is a white filled one, not an outline */
+html body .rv-btn.line { background: #fff !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 8px 18px -10px rgba(26,27,29,.35) !important; }
+
+/* G29 · My devices row: one button family. The fit switch, each saved phone and "Add a device" are the same solid
+   graphite pill (38px, 12px radius, lit top edge); hover = lift + soft yellow rim + one light sweep; the phone you are
+   shopping for (and the switch when on) carries the yellow ring. */
+html body :is(.shop-hd, .shop, main) .shop-devs { gap: 10px !important; align-items: center; }
+html body :is(.shop-hd, .shop, main) .shop-devs :is(.fit-sw, .sd-dev, .dp .dp-btn, .dp-btn) {
+  position: relative; overflow: hidden; display: inline-flex !important; align-items: center; gap: 9px; height: 38px !important; min-height: 38px; box-sizing: border-box;
+  padding: 0 14px 0 10px !important; border: 0 !important; border-radius: 12px !important; cursor: pointer;
+  background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #323437) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+  font: 600 13.5px/1 Inter, system-ui, sans-serif !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 18px -12px rgba(0,0,0,.8) !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease !important; }
+html body :is(.shop-hd, .shop, main) .shop-devs :is(.fit-sw, .sd-dev, .dp .dp-btn, .dp-btn)::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-120%); }
+html body :is(.shop-hd, .shop, main) .shop-devs :is(.fit-sw, .sd-dev, .dp .dp-btn, .dp-btn):hover { transform: translateY(-2px) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 0 0 1.5px rgba(247,192,50,.7), 0 12px 22px -12px rgba(0,0,0,.85), 0 0 16px rgba(247,192,50,.25) !important; }
+html body :is(.shop-hd, .shop, main) .shop-devs :is(.fit-sw, .sd-dev, .dp .dp-btn, .dp-btn):hover::after { transform: translateX(120%); transition: transform .9s cubic-bezier(.3,.6,.2,1); }
+html body :is(.shop-hd, .shop, main) .shop-devs :is(.fit-sw, .sd-dev, .dp .dp-btn, .dp-btn):active { transform: translateY(1px) !important; transition-duration: .06s !important; }
+html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev[aria-pressed="true"], html body :is(.shop-hd, .shop, main) .shop-devs .fit-sw[aria-checked="true"] { box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 0 0 2px #F7C032, 0 0 18px rgba(247,192,50,.35) !important; }
+html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev { padding-inline: 5px 8px !important; max-width: 240px; }
+html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev .sd-ph { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #fff; overflow: hidden; flex: none; }
+html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev .sd-ph img { width: 20px; height: 26px; object-fit: contain; }
+html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev .sd-n b { color: #fff; font-weight: 600; } html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev .sd-n small { display: none; }
+html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev .x { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.1) !important; color: #E4E6E8 !important; }
+html body :is(.shop-hd, .shop, main) .shop-devs .sd-dev .x:hover { background: rgba(247,192,50,.25) !important; color: #fff !important; }
+html body :is(.shop-hd, .shop, main) .shop-devs .dp-btn svg, html body :is(.shop-hd, .shop, main) .shop-devs .dp-btn::before { flex: none; }
+html body :is(.shop-hd, .shop, main) .shop-devs .dp-btn > svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: #F7C032; color: #26282B; stroke: #26282B; box-sizing: content-box; }
+html body :is(.shop-hd, .shop, main) .shop-devs .fit-sw i { flex: none; position: relative; width: 30px; height: 18px; border-radius: 99px; background: rgba(255,255,255,.16); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
+html body :is(.shop-hd, .shop, main) .shop-devs .fit-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .22s ease; }
+html body :is(.shop-hd, .shop, main) .shop-devs .fit-sw[aria-checked="true"] i { background: #F7C032; }
+html body :is(.shop-hd, .shop, main) .shop-devs .fit-sw[aria-checked="true"] i::before { transform: translateX(12px); }
+html[dir="rtl"] body :is(.shop-hd, .shop, main) .shop-devs .fit-sw[aria-checked="true"] i::before { transform: translateX(-12px); }
+
+/* G42 · breadcrumbs (shop header, every page hero): plain words, no boxes. A small chevron between steps, tight spacing;
+   the page you are on is the yellow word; hover only brightens the text (no grey rectangle, no fill). */
+html body .sp-crumb { display: flex !important; align-items: center; gap: 8px !important; flex-wrap: wrap; font: 600 11px/1 'JetBrains Mono', ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase; }
+html body .sp-crumb a, html body .sp-crumb span, html body .sp-crumb [aria-current="page"] { padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; height: auto !important; min-height: 0 !important; text-decoration: none !important; }
+html body .sp-crumb a { color: rgba(255,255,255,.55) !important; transition: color .2s ease; }
+html body .sp-crumb a:hover, html body .sp-crumb a:focus-visible { color: #fff !important; background: none !important; outline: none; }
+html body .sp-crumb > span, html body .sp-crumb [aria-current="page"] { color: #F7C032 !important; }
+html body .sp-crumb i { display: inline-block !important; width: 6px !important; height: 6px !important; margin: 0 2px !important; border: 0 !important; border-top: 1.5px solid rgba(255,255,255,.35) !important; border-right: 1.5px solid rgba(255,255,255,.35) !important; background: none !important; transform: rotate(45deg); }
+html body .sp-crumb i::before { content: none !important; }
+html[dir="rtl"] body .sp-crumb i { transform: rotate(-135deg); }
+html body .sp-crumb.dark a { color: #6B6F75 !important; } html body .sp-crumb.dark a:hover { color: #26282B !important; } html body .sp-crumb.dark i { border-color: rgba(38,40,43,.35) !important; }
+
+/* G37 · "Showing" line: calm label + value, not a big bold heading; "How to get trade prices" is a small yellow-tint
+   link button with an arrow, sitting right after the sentence (no underline, no gap, no half-filled yellow). */
+html body .shop-main .shop-meta .sm-trade a { display: inline-flex !important; align-items: center; gap: 5px; margin-inline-start: 6px !important; padding: 4px 10px !important; border-radius: 99px !important; background: rgba(247,192,50,.18) !important; background-size: auto !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; font-weight: 700 !important; text-decoration: none !important; transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease !important; }
+html body .shop-main .shop-meta .sm-trade a::after { content: '→'; font-weight: 700; transition: transform .2s ease; }
+html[dir="rtl"] body .shop-main .shop-meta .sm-trade a::after { content: '←'; }
+html body .shop-main .shop-meta .sm-trade a:hover { background: #F7C032 !important; transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(247,192,50,.9) !important; }
+html body .shop-main .shop-meta .sm-trade a:hover::after { transform: translateX(2px); }
+html body .shop-scope .ssc-l { display: flex !important; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+html body .shop-scope .ssc-l small { font: 600 10.5px/1 'JetBrains Mono', ui-monospace, monospace !important; letter-spacing: .16em; text-transform: uppercase; color: #8C9096 !important; }
+html body .shop-scope .ssc-l h2 { font: 650 16px/1.25 Inter, system-ui, sans-serif !important; letter-spacing: -.005em !important; color: #26282B !important; margin: 0 !important; }
+html body .shop-scope .ssc-st { display: flex !important; gap: 6px !important; margin-top: 8px !important; }
+html body .shop-scope .ssc-st > div { display: inline-flex !important; align-items: baseline; gap: 5px; padding: 4px 9px !important; border: 0 !important; border-radius: 99px; background: #F3F4F5; }
+html body .shop-scope .ssc-st dd { order: -1; font: 700 12.5px/1 Inter, sans-serif !important; color: #26282B !important; font-variant-numeric: tabular-nums; margin: 0; }
+html body .shop-scope .ssc-st dt { font: 500 12px/1 Inter, sans-serif !important; color: #6B6F75 !important; }
+html body .shop-scope .ssc-st > div:nth-child(3) dd { order: 0; }
+html body .sp-crumb.dark > span, html body .sp-crumb.dark [aria-current="page"] { color: #26282B !important; font-weight: 700 !important; }
+
+/* G43 · product pop-up buttons: nothing is outline-only. Order now = solid graphite; in "Done shopping?" the two choices
+   are solid (keep shopping = graphite, checkout = yellow) and nothing glows before you point at it; E-mail and Website
+   chat are graphite like their tiles; "Add … to My devices" is a soft yellow pill, not a dashed outline. */
+html body .pv .pv-ordnow, html body .pv-ordnow { background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #303235) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 12px 24px -14px rgba(26,27,29,.7) !important; }
+html body .pv-ordnow svg { stroke: #F7C032 !important; }
+html body .pv-ask .sp-btn.ghost { background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #303235) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 20px -14px rgba(26,27,29,.7) !important; }
+html body .pv-ask .sp-btn { animation: none !important; }
+html body .pv-ask .sp-btn:not(:hover)::after { opacity: 0 !important; }
+html body .pv-ask-via .sp-btn.mail, html body .pv-ask-via .sp-btn.web { background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #303235) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14) !important; }
+html body .pv-ask-via .sp-btn.mail .ct-ic, html body .pv-ask-via .sp-btn.web .ct-ic { background-color: #F7C032 !important; }
+html body :is(.pv-ordnow, .pv-ask .sp-btn, .pv-ask-via .sp-btn) { transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, filter .2s ease !important; }
+html body :is(.pv-ordnow, .pv-ask .sp-btn, .pv-ask-via .sp-btn):hover { transform: translateY(-2px); filter: brightness(1.05); }
+html body button.pv-fits:not(.ok) { border: 0 !important; background: #FFF3CC !important; color: #26282B !important; box-shadow: none !important; border-radius: 99px !important; }
+html body button.pv-fits:not(.ok):hover { background: #F7C032 !important; transform: translateY(-1px); }
+
+/* G45 · cookie "Choose" panel: calm, precise. Each choice is a white card with a hairline; pointing at it brings a soft
+   yellow rim (no moving blobs, no fuzzy halo); the switch only changes colour and slides its knob (no glow cloud, no jump);
+   the always-on Battery switch is a quiet half-yellow with a small lock; "Read more" is a text button with a chevron. */
+html body .sc2-panel .sc2-cat2 { background: #fff !important; background-image: none !important; border: 0 !important; border-radius: 16px !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 16px -12px rgba(26,27,29,.3) !important; transition: box-shadow .22s ease !important; transform: none !important; }
+html body .sc2-panel .sc2-cat2::before, html body .sc2-panel .sc2-cat2::after { display: none !important; }
+html body .sc2-panel .sc2-cat2:hover { box-shadow: 0 0 0 1.5px rgba(247,192,50,.7), 0 10px 22px -14px rgba(26,27,29,.35) !important; }
+html body .sc2-panel .sc2-cat2[open] { box-shadow: 0 0 0 1.5px #F7C032, 0 10px 22px -14px rgba(26,27,29,.35) !important; }
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u, html body .sc2-panel .sc2-cat2[open] summary .sc2-ct u { padding: 2px 0 !important; border-radius: 0 !important; background: none !important; color: #26282B !important; font: 650 12.5px/1 Inter, sans-serif !important; box-shadow: none !important; }
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u:hover { background: none !important; color: #000 !important; }
+html body .sc2-panel .sc2-cat2 summary .sc2-ct u::after { transition: transform .2s ease; }
+html body .sc2-panel .sc2-sw, html body .sc2-panel .sc2-sw:hover, html body .sc2-panel .sc2-sw:focus { transform: none !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.18) !important; filter: none !important; animation: none !important; }
+html body .sc2-panel .sc2-sw::before, html body .sc2-panel .sc2-sw::after { display: none !important; }
+html body .sc2-panel .sc2-sw.on { background: linear-gradient(180deg, #FFD566, #F7C032) !important; }
+html body .sc2-panel .sc2-sw i { box-shadow: 0 1px 3px rgba(0,0,0,.3) !important; transition: transform .25s cubic-bezier(.2,.8,.2,1) !important; }
+html body .sc2-panel .sc2-sw.lock { background: rgba(247,192,50,.45) !important; cursor: default; opacity: 1 !important; }
+html body .sc2-panel .sc2-sw.lock i { display: grid; place-items: center; }
+html body .sc2-panel .sc2-sw.lock i::before { content: ''; width: 8px; height: 9px; background: #8C6A12; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+html body .sc2-panel .st-btn.st-grey { background: #fff !important; color: #26282B !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 8px 16px -10px rgba(26,27,29,.35) !important; }
+html body .sc2-panel .st-btn.st-grey:hover { box-shadow: 0 0 0 1.5px rgba(247,192,50,.7), 0 10px 20px -10px rgba(26,27,29,.4) !important; }
+html body #visit .vs-acts > .vs-btn.wc:hover, html body #visit .vs-acts > .vs-btn.wa:hover { filter: brightness(1.06); transform: translateY(-2px); }
+/* G42 in the product pop-up bar: the last step is bold graphite text, no pill; hover only darkens the word */
+html body .pv .pv-bar .sp-crumb.dark { gap: 8px !important; }
+html body .pv .pv-bar .sp-crumb.dark a, html body .pv .pv-bar .sp-crumb.dark > span, html body .pv .pv-bar .sp-crumb.dark > span:last-child { padding: 4px 0 !important; background: none !important; border-radius: 0 !important; }
+html body .pv .pv-bar .sp-crumb.dark a:hover { background: none !important; color: #26282B !important; }
+html body .pv .pv-bar .sp-crumb.dark > span:last-child { color: #26282B !important; font-weight: 700 !important; box-shadow: none !important; }
+html body .pv .pv-bar .sp-crumb.dark i { margin: 0 !important; border-color: #B4B7BB !important; }
+html[data-theme="dark"] body .pv .pv-bar .sp-crumb.dark > span:last-child, html[data-theme="dark"] body .pv .pv-bar .sp-crumb.dark a:hover { color: #F2F3F5 !important; }
+
+/* Self-review (G37 neighbours): "Hide filters" and "Sort" were thin outline boxes. They join the soft filled family:
+   light grey fill, no outline, graphite text; hover = white with the soft yellow rim; pressed/open = graphite. */
+html body .shop-bar .shop-sidebtn, html body .shop-bar .shop-sort.sm-wrap { border: 0 !important; background: #F1F2F3 !important; box-shadow: none !important; color: #26282B !important; border-radius: 11px !important; transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease !important; }
+html body .shop-bar .shop-sort .sm-btn { border: 0 !important; background: none !important; box-shadow: none !important; }
+html body .shop-bar .shop-sidebtn:hover, html body .shop-bar .shop-sort.sm-wrap:hover { background: #fff !important; box-shadow: 0 0 0 1.5px rgba(247,192,50,.75), 0 8px 16px -10px rgba(26,27,29,.35) !important; transform: translateY(-1px); }
+html body .shop-bar .shop-sidebtn[aria-pressed="true"], html body .shop-bar .shop-sort.sm-wrap.open { background: #3D3E3F !important; color: #fff !important; box-shadow: none !important; }
+html body .shop-bar .shop-sort.sm-wrap.open .sm-k, html body .shop-bar .shop-sort.sm-wrap.open .sm-btn { color: #fff !important; }
+html body .shop-bar .shop-vw { border: 0 !important; background: #F1F2F3 !important; box-shadow: none !important; }
+html[data-theme="dark"] body .shop-bar .shop-sidebtn, html[data-theme="dark"] body .shop-bar .shop-sort.sm-wrap, html[data-theme="dark"] body .shop-bar .shop-vw { background: #2B2D31 !important; color: #F2F3F5 !important; }
+/* G40 follow-up: the dock Search button keeps its arrow and sits 6px inside the bar's rim; Compare in the dock is a solid
+   graphite button (it was a see-through ghost), soft yellow rim on hover, dimmed but still solid while empty */
+@media (min-width: 1100px) {
+  html body .shop-dock .ss button.ss-go { margin-inline-end: 6px !important; padding: 0 14px 0 16px !important; }
+  html body .shop-dock .ss button.ss-go svg.ss-go-ic { display: block !important; width: 15px !important; height: 15px !important; order: 2; opacity: 1 !important; visibility: visible !important; }
+}
+html body .shop-dock .dk-b { background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #303235) !important; border: 0 !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 16px -10px rgba(0,0,0,.6) !important; transition: transform .2s ease, box-shadow .2s ease !important; }
+html body .shop-dock .dk-b:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1.5px rgba(247,192,50,.7), 0 10px 18px -10px rgba(0,0,0,.6) !important; }
+html body .shop-dock .dk-b.off { color: rgba(255,255,255,.72) !important; }

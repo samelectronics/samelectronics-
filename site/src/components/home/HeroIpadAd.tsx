@@ -13,7 +13,10 @@ export default function HeroIpadAd() {
     let seen = false, chk = 0, lastIdle = 0, wait = false, ad: Ad | null = null, raf = 0, vis = false, t0 = 0, iv = 0, W = 0, H = 0, tt = 0;
     const G = window as unknown as { SEIpadAd?: { create: (cv: HTMLCanvasElement, o: object) => Ad }; SETdAd?: { create: (cv: HTMLCanvasElement, o: object) => Ad }; SE_SHOTS?: unknown };
     const size = () => { const d = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), w = Math.round(el.offsetWidth * d), h = Math.round(el.offsetHeight * d); if (w && h && (w !== W || h !== H)) { W = w; H = h; c.width = w; c.height = h; ad = null; } };
-    const start = () => { size(); if (ad) return true; if (!W || !(G.SEIpadAd || G.SETdAd) || !G.SE_SHOTS) return false; ad = G.SEIpadAd ? G.SEIpadAd.create(c, { video: vd.current }) : G.SETdAd!.create(c, { reel: 'ipad', video: vd.current }); adRef.current = ad; ad.hold?.(hold.current); return true; };
+    // R33 G15 (owner: the "SAM ELECTRONICS" intro is cut by the phone): how much of the screen, from the left, is not under
+    // the phone that overlaps it, so the film centres its words in what you can really see
+    const visible = () => { const r = el.getBoundingClientRect(); if (!r.width) return 1; const hit = document.elementsFromPoint(Math.min(innerWidth - 1, r.right - 4), Math.max(0, Math.min(innerHeight - 1, r.top + r.height * 0.6))).find((e) => e !== el && !el.contains(e) && !e.contains(el)); if (!hit) return 1; const L = hit.getBoundingClientRect().left; return L > r.left + r.width * 0.6 && L < r.right ? (L - r.left) / r.width : 1; };
+    const start = () => { size(); if (ad) return true; if (!W || !(G.SEIpadAd || G.SETdAd) || !G.SE_SHOTS) return false; ad = G.SEIpadAd ? G.SEIpadAd.create(c, { video: vd.current, visible }) : G.SETdAd!.create(c, { reel: 'ipad', video: vd.current }); adRef.current = ad; ad.hold?.(hold.current); return true; };
     // speed: the Shop footage (1.5 MB) is not needed until the film reaches the Shop scene (~27 s), so it starts downloading a few seconds in, not with the page
     // Speed pass: it now starts once the film itself has been playing for ~6 s (the Shop scene is at ~27 s), so it no longer
     // competes with the page, the language prompt and the first pictures

@@ -4784,5 +4784,6 @@ const DICT: Record<string, string> = {
   "Samsoom’s tip": "Samsoom की सलाह",
   "For the full layout, try your tablet sideways. Upright works fine too.": "पूरा लेआउट देखने के लिए टैबलेट को आड़ा करके देखें। खड़ा रखने पर भी सब ठीक चलता है।",
   "For the full layout, try your phone sideways. Upright works fine too.": "पूरा लेआउट देखने के लिए फ़ोन को आड़ा करके देखें। खड़ा रखने पर भी सब ठीक चलता है।",
+  "More options": "और विकल्प",
 };
 export default DICT;

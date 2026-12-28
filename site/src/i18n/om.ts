@@ -4466,5 +4466,6 @@ const DICT: Record<string, string> = {
   "Samsoom’s tip": "Gorsa Samsoom",
   "For the full layout, try your tablet sideways. Upright works fine too.": "Qindaa'ina guutuuf, taabileetii kee cinaachaan yaali. Dhaabbiinis gaarii hojjeta.",
   "For the full layout, try your phone sideways. Upright works fine too.": "Qindaa'ina guutuuf, bilbila kee cinaachaan yaali. Dhaabbiinis gaarii hojjeta.",
+  "More options": "Filannoo dabalataa",
 };
 export default DICT;

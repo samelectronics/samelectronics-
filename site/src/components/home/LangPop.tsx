@@ -65,7 +65,7 @@ function FixSam() {
   return (
     <span className="fx-sam">
       {f.dust ? <span className={'fx-cloud ' + (f.reach === 'L' ? 'l' : 'r')} key={'c' + k} aria-hidden="true"><i /><i /><i /><i /><i /></span> : null}
-      <SESamsoom mood={f.mood} reach={f.reach} tongue={f.tongue} prop={f.prop} squint={f.squint} lookX={f.lx} lookY={f.ly} size={88} />
+      <SESamsoom mood={f.mood} reach={f.reach} tongue={f.tongue} prop={f.prop} squint={f.squint} lookX={f.lx} lookY={f.ly} size={112} />
     </span>
   );
 }

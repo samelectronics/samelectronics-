@@ -4468,5 +4468,6 @@ const DICT: Record<string, string> = {
   "Samsoom’s tip": "Samsoom 的小提示",
   "For the full layout, try your tablet sideways. Upright works fine too.": "想看完整版面，可以把平板横过来。竖着用也没问题。",
   "For the full layout, try your phone sideways. Upright works fine too.": "想看完整版面，可以把手机横过来。竖着用也没问题。",
+  "More options": "更多选项",
 };
 export default DICT;

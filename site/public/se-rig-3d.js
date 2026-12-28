@@ -30,8 +30,8 @@ export async function mountRig3D(wrap) {
   const grp = new THREE.Group(); scene.add(grp);
   // brushed graphite: fine horizontal grain in the roughness, so the light runs along the machining
   const grain = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 1400; i++) { const v = 90 + Math.random() * 90 | 0; x.strokeStyle = `rgba(${v},${v},${v},.5)`; x.beginPath(); const y = Math.random() * 256; x.moveTo(0, y); x.lineTo(256, y + Math.random() - 0.5); x.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t; })();
-  const body = new THREE.MeshPhysicalMaterial({ color: 0x33363b, metalness: 0.85, roughness: 0.38, roughnessMap: grain, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 1.1 });
-  const bayM = new THREE.MeshPhysicalMaterial({ color: 0x141517, metalness: 0.3, roughness: 0.7 });
+  const body = new THREE.MeshPhysicalMaterial({ color: 0x4a4d52, metalness: 0.5, roughness: 0.42, roughnessMap: grain, clearcoat: 0.35, clearcoatRoughness: 0.28, envMapIntensity: 1.35 /* R33 G21: graphite, not black */ });
+  const bayM = new THREE.MeshPhysicalMaterial({ color: 0x26282b, metalness: 0.3, roughness: 0.7 });
   const titan = new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 1, roughness: 0.22, clearcoat: 0.5, clearcoatRoughness: 0.1, envMapIntensity: 1.4 });
   const backG = new THREE.MeshPhysicalMaterial({ color: 0x2a2c30, metalness: 0.3, roughness: 0.35, clearcoat: 1 });
   let geo = null, cw = 0, ch = 0;
@@ -74,7 +74,7 @@ export async function mountRig3D(wrap) {
     cam.aspect = cw / ch; cam.fov = (2 * Math.atan(ch / 2 / P) * 180) / Math.PI; cam.position.set(0, 0, P); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
     const t = (now - t0) / 1000, sg = rtl() ? 1 : -1, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     intro = Math.min(1, intro + 1 / 60); const e = 1 - Math.pow(1 - intro, 3);
-    const yaw = sg * (14 + (reduce ? 0 : Math.sin(t * 0.4) * 3)) * e, pitch = (7 + (reduce ? 0 : Math.sin(t * 0.31 + 1) * 1.2)) * e;
+    const yaw = 0 * sg * e, pitch = 0; /* R33 G21 (owner: the rig must be real, not tilted): it stands straight */
     rig.style.transform = `rotateY(${yaw.toFixed(3)}deg) rotateX(${pitch.toFixed(3)}deg)`;
     grp.rotation.set((-pitch * Math.PI) / 180, (yaw * Math.PI) / 180, 0, 'YXZ');
     r.render(scene, cam); };
