@@ -614,3 +614,19 @@ html body #visit .vs-btn > svg { flex: none !important; }
   html body:not(#r0):not(#r1) #visit .vs-acts > .vs-btn { min-height: 48px !important; height: 48px !important; font-size: max(13px, calc(15px * var(--rs, 1))) !important; }
   html body:not(#r0):not(#r1) #visit .vs-acts > .vs-btn > span { font-size: inherit !important; }
 }
+/* R33 phone sweep, very narrow phones (320-359px, e.g. iPhone SE 1st gen, small Androids):
+   the bar name "SAM ELECTRONICS" was cut, the second-row links ended in "Whole..." and the tour offer was cut short */
+@media (max-width: 359px) {
+  html body header .se-nav-name > span:first-child { white-space: normal !important; font-size: 12px !important; line-height: 1.05 !important; letter-spacing: .03em !important; max-width: 92px; }
+  html body header .se-nav-name > span:last-child { display: none !important; }
+  html body header .se-r2 a { gap: 4px !important; padding-left: 2px !important; padding-right: 2px !important; font-size: 11.5px !important; }
+  html body header .se-r2 a .se-r2-i { width: 12px !important; height: 12px !important; }
+  html body .tq-offer > b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.2 !important; font-size: 11.5px !important; }
+}
+@media (max-width: 359px) { html body .tq-offer { width: calc(100vw - 20px) !important; max-width: none !important; left: 10px !important; right: auto !important; transform: none !important; } html body .tq-offer > b { flex: 1 1 auto; min-width: 0; } }
+/* R33 sweep (all sizes): the Complaints "What is it about?" cards and the outcome chips were white with a grey outline;
+   now soft filled tiles; the picked one is yellow-tinted with the yellow ring it already had */
+html body .cp-types button, html body .cp-chips button { border-color: transparent !important; background: #F2F3F4 !important; }
+html body .cp-types button:hover, html body .cp-chips button:hover { background: #ECEDEF !important; box-shadow: 0 8px 18px -12px rgba(26,27,29,.35) !important; }
+html body .cp-chips button.on { background: #26282B !important; border-color: #26282B !important; color: #F7C032 !important; box-shadow: none !important; }
+html body .cp-types button.on { background: #FFF4D2 !important; border-color: #F7C032 !important; box-shadow: inset 0 0 0 1px #F7C032 !important; }
