@@ -106,3 +106,14 @@ html body #top[data-tabp] [data-hero-text] form.se-search-glow button { min-heig
   html body header .se-nav-name { display: flex !important; }
   html body header .se-st-full { display: none !important; } html body header .se-st-short { display: inline !important; }
 }
+/* the drifting background words (upright) hang from the top of the hero, so the hero's final height (measured after the
+   fonts and the entrance) never moves them: no layout jump while the page loads */
+html body #top[data-up] .hk:not(#r0) { justify-content: flex-start !important; }
+
+/* ---- inner pages (upright): rule 4, content sits 5.5% in from each side like the laptop's 80 of 1440; the page title
+   block uses the whole width between those margins (the laptop's right-hand column is empty upright, so no dead space) */
+@media (max-width: 1239px) and (orientation: portrait) {
+  html body .sp-root .sp-wrap:not(#r0) { box-sizing: border-box !important; width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: var(--rs-edge) !important; }
+  html body .sp-root .sp-hero-in:not(#r0) { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .sp-root .sp-hero-l:not(#r0) { max-width: none !important; width: 100% !important; }
+}
