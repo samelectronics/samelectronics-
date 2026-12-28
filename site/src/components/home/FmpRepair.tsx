@@ -10,6 +10,14 @@ import { backend, useMe } from '@/lib/backend';
 import { saveJob } from '@/components/account/BenchTools';
 import ModelPhoto, { hasModelPhoto } from '@/components/shop/ModelPhoto';
 import DeviceArt from '@/components/shop/DeviceArt';
+import { notify } from '@/lib/notes';
+import { unlock } from '@/lib/achievements';
+import { site } from '@/content/facts';
+
+// R33 G30 (owner: "why when you book a repair in Find My Part does it only offer WhatsApp follow-up? Make it smarter: get a
+// notification with your booking bill and all the details"): the visitor picks every way they want updates; the booking
+// lands in the bell with its bill, a booking slip shows every detail with a button per chosen channel, and it earns a token.
+const UPD: [string, string][] = [['site', 'Notifications on this website'], ['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail'], ['sms', 'SMS']];
 
 type Rep = { id: string; g: string; name: string; cat: string | null; labour?: number; time?: string };
 type M = { id: string; brand_id: string; name: string; device: 'phone' | 'tablet' | 'watch' };
@@ -26,7 +34,9 @@ export default function FmpRepair({ model, stage, fx, setFx, T, onBook }: { mode
   const [me] = useMe();
   const [when, setWhen] = useState<'walk' | string>('walk'), [day, setDay] = useState(0), [how, setHow] = useState<'shop' | 'courier'>('shop');
   const [name, setName] = useState(''), [phone, setPhone] = useState(''), [note, setNote] = useState(''), [job, setJob] = useState(''), [busy, setBusy] = useState(false);
-  const nm = name || me?.name || '', ph = phone || me?.phone || '';
+  const [upd, setUpd] = useState<string[]>(['site', 'wa']), [mail, setMail] = useState(''), [slip, setSlip] = useState<[string, string][]>([]), [copied, setCopied] = useState(false);
+  const nm = name || me?.name || '', ph = phone || me?.phone || '', em = mail || (me as { email?: string } | null)?.email || '';
+  const okMail = !upd.includes('mail') || /^\S+@\S+\.\S+$/.test(em);
   const groups = useMemo(() => [...new Set(R.filter((r) => r.id !== INSPECT).map((r) => r.g))], [R]);
   const est = (r: Rep) => {
     if (!model || !r.cat) return null;
@@ -93,26 +103,45 @@ export default function FmpRepair({ model, stage, fx, setFx, T, onBook }: { mode
   );
 
   const book = async () => {
-    if (!nm.trim() || ph.replace(/\D/g, '').length < 7 || busy) return;
+    if (!nm.trim() || ph.replace(/\D/g, '').length < 7 || !upd.length || !okMail || busy) return;
     setBusy(true);
     const jb = 'SE-R' + Date.now().toString(36).toUpperCase().slice(-6);
     const whenTxt = when === 'walk' ? 'Walk in any time we are open' : D0 ? D0.label + ' ' + pad(Math.floor(+when / 60)) + ':' + pad(+when % 60) + ' (Dubai)' : '';
     const what = inspect ? 'Inspection (not sure what is wrong)' : chosen.map((r) => r.name + (est(r) != null ? ' · ' + aed(est(r)!, false) + ' est.' : ' · quote after check')).join('\n');
-    const text = waCard('Repair booking', [['Job', jb], ['Model', model.name], ['Repair', what], ['When', whenTxt], ['How', how === 'shop' ? 'Brings it to the shop' : 'Courier pick-up (UAE)'], ['Estimate', known.length ? aed(total, false) + (quoteLater ? ' + rest after check' : '') : 'After the free check'], ['Note', note]], { name: nm, phone: ph });
+    const updTxt = UPD.filter(([id]) => upd.includes(id)).map(([id, l]) => (id === 'mail' && em ? l + ' (' + em + ')' : l)).join(', ');
+    const rows: [string, string][] = [['Job', jb], ['Model', model.name], ['Repair', what], ['When', whenTxt], ['How', how === 'shop' ? 'Brings it to the shop' : 'Courier pick-up (UAE)'], ['Estimate', known.length ? aed(total, false) + (quoteLater ? ' + rest after check' : '') : 'After the free check'], ['Updates by', updTxt], ['Note', note]];
+    const text = waCard('Repair booking', rows, { name: nm, phone: ph });
     try { await backend.send({ name: nm, topic: 'Repair booking', text }); } catch { /* offline: WhatsApp below still works */ }
     saveJob({ job: jb, model: model.name, repair: inspect ? 'Inspection' : chosen.map((r) => r.name).join(', '), total: known.length ? aed(total) : 'After the free check', when: whenTxt, at: Date.now() });
-    setJob(jb); setBusy(false); onBook?.();
+    if (upd.includes('site')) notify({ id: 'job-' + jb, kind: 'repair', t: 'Repair booked · ' + jb, d: model.name + ' · ' + (inspect ? 'Inspection' : chosen.map((r) => r.name).join(', ')) + ' · ' + (known.length ? aed(total, false) + (quoteLater ? ' +' : '') : 'after the free check') + ' · ' + whenTxt, href: '/account#overview' });
+    unlock('booked');
+    setSlip(rows.filter(([, v]) => v)); setJob(jb); setBusy(false); onBook?.();
   };
 
-  if (job) return (
-    <div className="frx frx-done">
-      <span className="frx-tick" aria-hidden="true" />
-      <b>{T('Booked. Your job number')}</b>
-      <strong className="mono">{job}</strong>
-      <p>{T('We confirm on WhatsApp shortly. Your booking is also saved in your account.')}</p>
-      <a className="fp-btn" href={waLink('Hello Sam Electronics, my repair booking ' + job + ' (' + model.name + ').')} target="_blank" rel="noreferrer">{T('Message us on WhatsApp')}</a>
-    </div>
-  );
+  if (job) {
+    const plain = ['Sam Electronics · Repair booking', ...slip.map(([k, v]) => k + ': ' + v)].join('\n');
+    const copy = () => { try { navigator.clipboard.writeText(plain); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch {} };
+    const print = () => { const w = window.open('', '_blank', 'width=520,height=700'); if (!w) return; const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' } as Record<string, string>)[c]);
+      w.document.write('<!doctype html><title>' + esc(job) + '</title><style>body{font:14px Inter,Arial,sans-serif;color:#26282B;padding:28px}h1{font-size:18px;margin:0 0 4px}small{color:#6B6F75}table{width:100%;border-collapse:collapse;margin-top:18px}td{padding:8px 0;border-bottom:1px solid #ECEDEF;vertical-align:top;white-space:pre-line}td:first-child{width:34%;color:#6B6F75}</style><h1>Sam Electronics · Repair booking</h1><small>' + esc(site.contact.address || '') + '</small><table>' + slip.map(([k, v]) => '<tr><td>' + esc(k) + '</td><td>' + esc(v) + '</td></tr>').join('') + '</table>');
+      w.document.close(); w.focus(); w.print(); };
+    return (
+      <div className="frx frx-done">
+        <span className="frx-tick" aria-hidden="true" />
+        <b>{T('Booked. Your job number')}</b>
+        <strong className="mono">{job}</strong>
+        <p>{T('Your booking slip is below and in your notifications. We confirm shortly on the channels you picked.')}</p>
+        <dl className="frx-slip">{slip.filter(([k]) => k !== 'Job').map(([k, v]) => <div key={k}><dt>{T(k)}</dt><dd data-no-i18n="">{v}</dd></div>)}</dl>
+        <div className="frx-sends">
+          {upd.includes('wa') ? <a className="fp-btn" href={waLink(plain)} target="_blank" rel="noreferrer">{T('Send to WhatsApp')}</a> : null}
+          {upd.includes('wc') ? <button type="button" className="fp-btn wcb" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>{T('Send on WeChat')}</button> : null}
+          {upd.includes('mail') ? <a className="fp-btn" href={'mailto:' + site.contact.email + '?cc=' + encodeURIComponent(em) + '&subject=' + encodeURIComponent('Repair booking ' + job) + '&body=' + encodeURIComponent(plain)}>{T('Send by e-mail')}</a> : null}
+          {upd.includes('sms') ? <a className="fp-btn" href={'sms:' + site.contact.mobile.replace(/[^\d+]/g, '') + '?body=' + encodeURIComponent(plain)}>{T('Send by SMS')}</a> : null}
+          <button type="button" className="fp-btn frx-soft" onClick={copy}>{copied ? T('Copied') : T('Copy details')}</button>
+          <button type="button" className="fp-btn frx-soft" onClick={print}>{T('Print or save the slip')}</button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="frx">
@@ -140,9 +169,13 @@ export default function FmpRepair({ model, stage, fx, setFx, T, onBook }: { mode
         <section className="frx-you">
           <h4>{T('Your details')}</h4>
           <label><span>{T('Your name')}</span><input value={nm} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
-          <label><span>{T('Phone (WhatsApp)')}</span><input value={ph} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" /></label>
+          <label><span>{T('Phone')}</span><input value={ph} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" /></label>
+          <div className="w frx-upd"><span>{T('Send me updates by')}</span>
+            <div>{UPD.map(([id, l]) => { const on = upd.includes(id); return <button key={id} type="button" className={'frx-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setUpd(on ? upd.filter((x) => x !== id) : [...upd, id])}>{on ? <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}{T(l)}</button>; })}</div>
+          </div>
+          {upd.includes('mail') ? <label className="w"><span>{T('E-mail')}</span><input value={em} onChange={(e) => setMail(e.target.value)} inputMode="email" autoComplete="email" /></label> : null}
           <label className="w"><span>{T('What happened?')}</span><input value={note} onChange={(e) => setNote(e.target.value)} placeholder={T('Dropped it, no picture, battery drains fast…')} /></label>
-          <button type="button" className="fp-btn frx-go" disabled={!nm.trim() || ph.replace(/\D/g, '').length < 7 || busy} onClick={book}>{busy ? T('Booking…') : T('Book online')}</button>
+          <button type="button" className="fp-btn frx-go" disabled={!nm.trim() || ph.replace(/\D/g, '').length < 7 || !upd.length || !okMail || busy} onClick={book}>{busy ? T('Booking…') : T('Book online')}</button>
         </section>
       </div>
     </div>

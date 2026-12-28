@@ -165,17 +165,19 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}<span className="pv-photo">{T('Real photos of this exact part arrive with the owner’s pictures.')}</span></div>
             {model ? (() => { const sp = specOf(model.id), n = D.products.filter((x) => x.model_id === model.id).length, rows = ([['Released', sp?.year ? String(sp.year) : ''], ['Display', sp?.display || ''], ['Chip', sp?.chip || ''], ['Battery', sp?.battery || ''], ['Storage', sp?.storage?.join(' · ') || '']] as [string, string][]).filter((r) => r[1]);
               return (
-                <aside className="pv-about" aria-label={T('About this model')}>
-                  {/* R31 E3 (owner): the model's name on the left above its photo, the facts on the right */}
-                  <div className="pv-about-l">
-                    <small>{T('ABOUT THIS MODEL')}</small>
-                    <b>{model.name}</b>
-                    <span>{p.brandName}{model.series ? ' · ' + model.series : ''} · {T(model.device === 'tablet' ? 'Tablet' : model.device === 'watch' ? 'Watch' : 'Phone')}</span>
-                    {hasModelPhoto(model.id) ? <span className="pv-about-ph"><ModelPhoto id={model.id} h={168} /></span> : null}
-                  </div>
-                  <div className="pv-about-b">
-                    {rows.length ? <dl>{rows.map(([k, v]) => <div key={k} className={'pv-spc' + (k === 'Storage' ? ' w' : '')}><dt>{T(k)}</dt><dd>{v}</dd></div>)}</dl> : null}
-                    <a href={'/brands#' + model.id}>{n} {T(n === 1 ? 'part for this model' : 'parts for this model')} →</a>
+                <aside className="pv-ab2" aria-label={T('About this model')}>
+                  {/* R33 G44 (owner: "About this model needs a rework, the title and the product display are messy"): the photo
+                      stands on its own soft stage on the left; the name, the facts as tiles (no ruled lines) and the parts link
+                      sit together on the right */}
+                  {hasModelPhoto(model.id) ? <span className="pv-ab2-ph"><ModelPhoto id={model.id} h={150} /></span> : null}
+                  <div className="pv-ab2-b">
+                    <div className="pv-ab2-h">
+                      <small>{T('ABOUT THIS MODEL')}</small>
+                      <b>{model.name}</b>
+                      <span>{p.brandName}{model.series ? ' · ' + model.series : ''} · {T(model.device === 'tablet' ? 'Tablet' : model.device === 'watch' ? 'Watch' : 'Phone')}</span>
+                    </div>
+                    {rows.length ? <dl>{rows.map(([k, v]) => <div key={k} className={'pv-ab2-t' + (k === 'Storage' ? ' w' : '')}><dt>{T(k)}</dt><dd>{v}</dd></div>)}</dl> : null}
+                    <a className="pv-ab2-go" href={'/brands#' + model.id}>{n} {T(n === 1 ? 'part for this model' : 'parts for this model')}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
                   </div>
                 </aside>
               ); })() : null}

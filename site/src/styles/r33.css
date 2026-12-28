@@ -451,3 +451,100 @@ html body .mc .cx-card .bot > span:first-child { flex: none; }
 html body .fp-ghost.fp-ghost { box-shadow: none !important; background: #EEF0F2 !important; color: #26282B !important; transition: background .2s, transform .2s, box-shadow .2s; }
 html body .fp-ghost.fp-ghost:hover { background: #E4E6E9 !important; transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(38, 40, 43, .45) !important; }
 html[data-theme='dark'] body .fp-ghost.fp-ghost { background: rgba(255, 255, 255, .1) !important; color: #FFFFFF !important; }
+
+/* R33 G44 · About this model, rebuilt (owner: "rework, the title and product display are messy"). One card: the model photo
+   on a soft lit stage on the left, then the eyebrow, the model's name and line, the facts as small tiles (no ruled lines)
+   and the parts link as a filled chip. Light and dark. */
+html body .pv-gal > .pv-ab2 { order: 3; }
+html body .pv-ab2 { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 20px; align-items: stretch; margin-top: 4px; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, #FFFFFF, #F6F7F8); color: #26282B; box-shadow: 0 0 0 1px rgba(38, 40, 43, .07), 0 16px 34px -24px rgba(38, 40, 43, .45); contain: layout paint; }
+html body .pv-ab2:not(:has(.pv-ab2-ph)) { grid-template-columns: minmax(0, 1fr); }
+html body .pv-ab2-ph { position: relative; display: grid; place-items: center; min-height: 176px; padding: 12px 0 20px; border-radius: 14px; overflow: hidden; background: radial-gradient(70% 60% at 50% 38%, #FFFFFF 0%, #EEF0F2 70%, #E4E6E9 100%); box-shadow: inset 0 0 0 1px rgba(38, 40, 43, .05); }
+html body .pv-ab2-ph::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 12px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(38, 40, 43, .22), transparent); }
+html body .pv-ab2-ph img { position: relative; z-index: 1; max-height: 142px; width: auto; max-width: 86%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(38, 40, 43, .22)); }
+html body .pv-ab2-b { display: flex; flex-direction: column; gap: 12px; min-width: 0; justify-content: center; }
+html body .pv-ab2-h { display: flex; flex-direction: column; gap: 2px; }
+html body .pv-ab2-h small { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #8A8E94; }
+html body .pv-ab2-h b { font: 700 20px/1.15 'Space Grotesk', sans-serif; color: #26282B; }
+html body .pv-ab2-h span { font: 500 12.5px Inter, sans-serif; color: #6B6F75; }
+html body .pv-ab2 dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; }
+html body .pv-ab2-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 7px 10px; border-radius: 10px; background: #F0F1F3; }
+html body .pv-ab2-t.w { grid-column: 1 / -1; }
+html body .pv-ab2-t dt { font: 600 9.5px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #8A8E94; }
+html body .pv-ab2-t dd { margin: 0; font: 600 12.5px/1.3 Inter, sans-serif; color: #26282B; overflow-wrap: anywhere; }
+html body .pv-ab2-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 10px; background: #26282B; color: #FFFFFF; font: 600 12.5px Inter, sans-serif; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
+html body .pv-ab2-go:hover { background: #3D3E3F; transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032; }
+html[dir='rtl'] body .pv-ab2-go svg { transform: scaleX(-1); }
+html[data-theme='dark'] body .pv-ab2 { background: linear-gradient(160deg, #2E3034, #232528); color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
+html[data-theme='dark'] body .pv-ab2-ph { background: radial-gradient(70% 60% at 50% 38%, #3A3C40, #26282B); }
+html[data-theme='dark'] body .pv-ab2-h b, html[data-theme='dark'] body .pv-ab2-t dd { color: #FFFFFF; }
+html[data-theme='dark'] body .pv-ab2-t { background: rgba(255, 255, 255, .06); }
+html[data-theme='dark'] body .pv-ab2-go { background: #F7C032; color: #26282B; }
+@media (max-width: 560px) { html body .pv-ab2 { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 12px; } html body .pv-ab2-ph { min-height: 140px; } html body .pv-ab2-ph img { max-height: 118px; } }
+
+/* R33 G30 · Find My Part: ticks in the header's quick menu, the picked bar, "All kinds", picks kept across brands */
+html body .fmq-m { position: relative; }
+html body .fmq-tick { position: absolute; top: 6px; inset-inline-end: 6px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; background: rgba(38, 40, 43, .1); color: #26282B; cursor: pointer; transition: background .15s, transform .15s; z-index: 1; }
+html body .fmq-m:hover .fmq-tick { background: rgba(38, 40, 43, .18); }
+html body .fmq-tick:hover { transform: scale(1.12); }
+html body .fmq-tick.on { background: #F7C032 !important; color: #26282B; box-shadow: 0 2px 6px -2px rgba(247, 192, 50, .8); }
+html body .fmq-m.on { background: #FFF6DC !important; box-shadow: inset 0 0 0 1.5px #F7C032 !important; }
+html[data-theme='dark'] body .fmq-tick { background: rgba(255, 255, 255, .12); color: #26282B; }
+html[data-theme='dark'] body .fmq-m.on { background: rgba(247, 192, 50, .14) !important; }
+html body .fmq-np { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #F7C032; color: #26282B; font: 700 10.5px Inter, sans-serif; font-style: normal; }
+html body .fmq-selbar { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #26282B; color: #FFFFFF; animation: fmqSel .25s cubic-bezier(.2, .8, .2, 1); }
+html body .fmq-selbar > span { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+html body .fmq-selbar b { font: 600 13px Inter, sans-serif; }
+html body .fmq-selbar small { font: 500 10.5px 'JetBrains Mono', monospace; color: #B5B8BD; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .fmq-selx { height: 32px; padding: 0 12px; border: none; border-radius: 9px; background: rgba(255, 255, 255, .1); color: #FFFFFF; font: 600 12px Inter, sans-serif; cursor: pointer; }
+html body .fmq-selx:hover { background: rgba(255, 255, 255, .18); }
+html body .fmq-selgo { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: none; border-radius: 9px; background: #F7C032; color: #26282B; font: 700 12px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+html body .fmq-selgo:hover { filter: brightness(1.05); transform: translateY(-1px); }
+html[dir='rtl'] body .fmq-selgo svg { transform: scaleX(-1); }
+@keyframes fmqSel { from { opacity: 0; transform: translateY(6px); } }
+html body .fmq-devs .fmq-dph.all { display: inline-flex; gap: 1px; width: auto; }
+html body .fmq-devs .fmq-dph.all svg { width: 14px; height: 14px; }
+/* full panel */
+html body .fp-brand { position: relative; }
+html body .fp-bpick { position: absolute; top: 8px; inset-inline-end: 8px; padding: 2px 8px; border-radius: 99px; background: #F7C032; color: #26282B; font: 700 10.5px Inter, sans-serif; }
+html body .fp-picked { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; padding: 8px 10px; border-radius: 12px; background: #FFF6DC; }
+html body .fp-picked small { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #8A6A10; margin-inline-end: 4px; }
+html[data-theme='dark'] body .fp-picked { background: rgba(247, 192, 50, .12); }
+html[data-theme='dark'] body .fp-picked small { color: #F7C032; }
+html body .fp-dev-trio { display: inline-flex; align-items: flex-end; justify-content: center; gap: 4px; }
+html body .fp-dev-trio > span { display: inline-grid; place-items: end center; }
+html body .fp-dev-trio img { max-height: 62px; width: auto; }
+html body .fp-dev-trio .t-watch img { max-height: 40px; }
+
+/* R33 G30 · repair booking: update channels, the booking slip and its send buttons (light panel by default, dark too) */
+html body .frx-upd { grid-column: 1 / -1; display: grid; gap: 6px; }
+html body .frx-upd > span { font: 500 11.5px/1.2 Inter, sans-serif; color: #6B6F75; }
+html body .frx-upd > div { display: flex; flex-wrap: wrap; gap: 6px; }
+html body .frx-chip { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border: 0; border-radius: 99px; background: #F1F2F3; color: #3D3E3F; font: 600 12.5px Inter, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
+html body .frx-chip:hover { background: #E7E9EB; transform: translateY(-1px); }
+html body .frx-chip.on { background: #F7C032; color: #26282B; box-shadow: 0 6px 14px -8px rgba(247, 192, 50, .9); }
+html[data-theme='dark'] body .frx-upd > span { color: rgba(255, 255, 255, .6); }
+html[data-theme='dark'] body .frx-chip { background: rgba(255, 255, 255, .08); color: #FFFFFF; }
+html[data-theme='dark'] body .frx-chip.on { background: #F7C032; color: #26282B; }
+html body .frx-slip { display: grid; gap: 0; width: min(460px, 100%); margin: 4px 0 0; padding: 6px 16px; border-radius: 14px; background: #F6F7F8; text-align: start; }
+html body .frx-slip > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #E8E9EB; }
+html body .frx-slip > div:last-child { border-bottom: 0; }
+html body .frx-slip dt { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #8A8E94; padding-top: 2px; }
+html body .frx-slip dd { margin: 0; font: 500 13px/1.4 Inter, sans-serif; color: #26282B; white-space: pre-line; overflow-wrap: anywhere; }
+html[data-theme='dark'] body .frx-slip { background: rgba(255, 255, 255, .05); }
+html[data-theme='dark'] body .frx-slip > div { border-color: rgba(255, 255, 255, .08); }
+html[data-theme='dark'] body .frx-slip dd { color: #FFFFFF; }
+html body .frx-sends { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+html body .frx-sends .fp-btn { padding: 11px 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 13px; }
+html body .frx-sends .frx-soft { background: #EEF0F2 !important; color: #26282B !important; box-shadow: none !important; }
+html body .frx-sends .frx-soft:hover { background: #E4E6E9 !important; }
+html[data-theme='dark'] body .frx-sends .frx-soft { background: rgba(255, 255, 255, .1) !important; color: #FFFFFF !important; }
+html:not([data-theme='dark']) body .frx-done p { color: #5B5E63; }
+/* the "All kinds" card holds three devices: its stage widens to fit them instead of spilling past the card */
+html body .fp-dev.all .fp-dev-ic { width: 176px !important; }
+html body .fp-dev.all .fp-dev-trio { gap: 2px; }
+html body .fp-dev.all .fp-dev-trio img { max-height: 70px !important; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .18)); }
+html body .fp-dev.all .fp-dev-trio .t-watch img { max-height: 44px !important; }
+/* the quick menu's kind tabs: one line each, the row scrolls sideways if a brand has every kind */
+html body .fmq-devs { overflow-x: auto; scrollbar-width: none; }
+html body .fmq-devs::-webkit-scrollbar { display: none; }
+html body .fmq-devs button { flex: none; white-space: nowrap; padding: 0 10px; }

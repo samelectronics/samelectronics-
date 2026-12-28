@@ -15,13 +15,16 @@ import SEBrandLogo from '../dc/SEBrandLogo';
 import { GradeTag, MakerTag } from '@/components/shop/Tags';
 import FmpRepair from './FmpRepair';
 
-type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch'; soon?: boolean };
+type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch'; soon?: boolean; nw?: number };
+type Dev = Model['device'] | 'all';
 type Product = { id: string; model_id: string; part: string; quality: string; manufacturer: string; stock_qty: number; retail_price: number };
 type Named = { id: string; name: string };
 type Init = { b?: string | null; m?: string | null; c?: string | null; q?: string };
 type Data = { brands: Named[]; models: Model[]; products: Product[]; qualities: Named[]; manufacturers: Named[]; colours: Named[] };
 type Cat = { id: string; name: string; ar: string; detailed: boolean };
-declare global { interface Window { SE_DATA?: Data & Record<string, unknown>; SE_CATALOG?: { parts: Named[] } & Record<string, unknown> } }
+declare global { interface Window { SE_DATA?: Data & Record<string, unknown>; SE_CATALOG?: { parts: Named[] } & Record<string, unknown>; seFmpPick?: string[] } }
+// R33 G30 (owner: "sort them by date, latest on top"): newest first by the owner's brand charts (se-model-new.js)
+const byNew = (x: Model, y: Model) => (x.nw ?? 1e9) - (y.nw ?? 1e9);
 
 const CATS: Cat[] = [
   { id: 'parts', name: 'Mobile Spare Parts', ar: 'قطع غيار موبايل', detailed: true },
@@ -33,7 +36,9 @@ const CATS: Cat[] = [
 ];
 const STEPS = ['Brand', 'Device', 'Models', 'Parts', 'Specs'];
 const RSTEPS = ['Brand', 'Device', 'Model', 'Repair', 'Book'];
-const DEV: { id: Model['device']; name: string; one: string }[] = [
+const DEV: { id: Dev; name: string; one: string }[] = [
+  // R33 G30 (owner: "add an All button to show all kinds, phones tablets and watches, not just one at a time")
+  { id: 'all', name: 'All kinds', one: 'device' },
   { id: 'phone', name: 'Phones', one: 'phone' },
   { id: 'tablet', name: 'Tablets', one: 'tablet' },
   { id: 'watch', name: 'Watches', one: 'watch' },
@@ -55,7 +60,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const [cat, setCat] = useState('parts');
   const [step, setStep] = useState(0);
   const [b, setB] = useState<string | null>(null);
-  const [dev, setDev] = useState<Model['device'] | null>(null);
+  const [dev, setDev] = useState<Dev | null>(null);
   const [ser, setSer] = useState<string | null>(null);
   const [q, setQ] = useState('');
   const [ms, setMs] = useState<string[]>([]);
@@ -77,9 +82,12 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   // open at the place the visitor came from (a brand in the menu, a model, a part category, a search)
   useEffect(() => {
     if (!open || !D) return;
-    const m = init.m ? D.models.find((x) => x.id === init.m) : null;
+    // R33 G30: models ticked in the header's quick menu (several, from several brands) arrive here already picked
+    const pick = (window.seFmpPick || []).filter((id) => D.models.some((x) => x.id === id)); window.seFmpPick = undefined;
+    const m = pick.length ? D.models.find((x) => x.id === pick[0]) || null : init.m ? D.models.find((x) => x.id === init.m) : null;
     const bb = m ? m.brand_id : init.b || null;
-    setCat('parts'); setB(bb); setDev(m ? m.device : null); setSer(m ? m.series : null); setMs(m ? [m.id] : []); setQ(init.q || '');
+    const pm = pick.map((id) => D.models.find((x) => x.id === id)!), oneDev = pick.length && pm.every((x) => x.device === pm[0].device);
+    setCat('parts'); setB(bb); setDev(m ? (pick.length > 1 && !oneDev ? 'all' : m.device) : null); setSer(pick.length > 1 ? null : m ? m.series : null); setMs(pick.length ? pick : m ? [m.id] : []); setQ(init.q || '');
     const cp = init.c ? (D as unknown as { categories: { id: string; part: string }[] }).categories.find((c) => c.id === init.c) : null;
     setPs(cp && cp.part ? [cp.part] : []); setQu([]); setMf([]); setCo([]);
     setStep(m ? (cp ? 4 : 3) : bb ? 1 : init.q ? 2 : 0);
@@ -108,14 +116,14 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const T = (x: string) => (typeof document !== 'undefined' && document.documentElement.lang !== 'en' && window.seI18n ? window.seI18n.tr(x) : x);
   const brand = D && b ? D.brands.find((x) => x.id === b) : null;
   const bModels = D && b ? D.models.filter((m) => m.brand_id === b) : [];
-  const devCount = (d: string) => bModels.filter((m) => m.device === d).length;
-  const dModels = bModels.filter((m) => !dev || m.device === dev);
+  const devCount = (d: string) => bModels.filter((m) => d === 'all' || m.device === d).length;
+  const dModels = bModels.filter((m) => !dev || dev === 'all' || m.device === dev);
   const series = [...new Set(dModels.map((m) => m.series).filter(Boolean))] as string[];
   const qq = q.toLowerCase().replace(/[\s-]/g, '');
   const stockOf = (id: string) => (idx ? idx.units(idx.byModel[id] || []) : 0);
   const shown = (D && !b && qq ? D.models : dModels)
     .filter((m) => (!ser || m.series === ser) && (!qq || (m.name + m.model_numbers.join('')).toLowerCase().replace(/[\s-]/g, '').includes(qq)))
-    .sort((x, y) => (stockOf(y.id) > 0 ? 1 : 0) - (stockOf(x.id) > 0 ? 1 : 0));
+    .sort(byNew);
   // the products the current choice points at (models ∩ parts ∩ quality ∩ manufacturer)
   const scopeModels = ms.length ? ms : dModels.map((m) => m.id);
   const inScope = (idx && D ? scopeModels.flatMap((id) => idx.byModel[id] || []) : []).filter((p) => (!ps.length || ps.includes(p.part)));
@@ -126,8 +134,10 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const rep = cat === 'repair';
   const canNext = step === 0 ? !!b : step === 1 ? !!dev : step === 2 ? ms.length > 0 : rep && step === 3 ? fx.length > 0 : true;
   const go = (n: number) => setStep(Math.max(0, Math.min(4, n)));
-  const summary = [brand && brand.name, dev && T(DEV.find((d) => d.id === dev)?.name || ''), ms.length ? (ms.length === 1 ? D?.models.find((m) => m.id === ms[0])?.name : ms.length + ' ' + T('models')) : null, ps.length ? (ps.length === 1 ? T(pName(ps[0])) : ps.length + ' ' + T('parts')) : null].filter(Boolean).join(ar ? ' ‹ ' : ' › ');
-  const shop = () => onShop(summary || T('All parts'), result.length, { b, ms, ps, qu, mf, dev });
+  const msBrands = D ? [...new Set(ms.map((id) => D.models.find((m) => m.id === id)?.brand_id).filter(Boolean))] as string[] : [];
+  const multiB = msBrands.length > 1 || (msBrands.length === 1 && msBrands[0] !== b);
+  const summary = [multiB ? msBrands.map((x) => D?.brands.find((y) => y.id === x)?.name).join(' + ') : brand && brand.name, dev && T(DEV.find((d) => d.id === dev)?.name || ''), ms.length ? (ms.length === 1 ? D?.models.find((m) => m.id === ms[0])?.name : ms.length + ' ' + T('models')) : null, ps.length ? (ps.length === 1 ? T(pName(ps[0])) : ps.length + ' ' + T('parts')) : null].filter(Boolean).join(ar ? ' ‹ ' : ' › ');
+  const shop = () => onShop(summary || T('All parts'), result.length, { b: multiB ? msBrands.join(',') : b, ms, ps, qu, mf, dev: dev === 'all' ? null : dev });
   const c0 = CATS.find((c) => c.id === cat) || CATS[0];
 
   return (
@@ -181,10 +191,11 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                     <span className="fp-bs">{T('Ask us on WhatsApp')}</span>
                   </a>
                 ) : (
-                <button key={x.id} type="button" className={'fp-brand' + (x.id === b ? ' on' : '')} onClick={() => { if (x.id !== b) { setDev(null); setSer(null); setMs([]); } setB(x.id); go(1); }}>
+                <button key={x.id} type="button" className={'fp-brand' + (x.id === b ? ' on' : '')} onClick={() => { if (x.id !== b) { setDev(null); setSer(null); /* R33 G30: picks from other brands stay */ } setB(x.id); go(1); }}>
                   <span className={'fp-logo' + (x.id === b ? ' sel' : '')}><SEBrandLogo brand={x.id} h="30" fit="132x30" color="currentColor" /></span>
                   <span className="fp-bm">{idx ? idx.brandModels[x.id] || 0 : 0} {T('models')}</span>
                   <span className="fp-bs">{idx && idx.brandStock[x.id] ? k(idx.brandStock[x.id]) + ' ' + T('in stock') : T('On request')}</span>
+                  {(() => { const n = D ? ms.filter((id) => D.models.find((m) => m.id === id)?.brand_id === x.id).length : 0; return n ? <span className="fp-bpick">{n} {T('picked')}</span> : null; })()}
                 </button>
                 )
               ))}
@@ -192,10 +203,10 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
           ) : step === 1 ? (
             <div className="fp-devs">
               {DEV.map((d) => {
-                const n = devCount(d.id), sers = [...new Set(bModels.filter((m) => m.device === d.id).map((m) => m.series).filter(Boolean))];
+                const n = devCount(d.id), sers = d.id === 'all' ? [] : [...new Set(bModels.filter((m) => m.device === d.id).map((m) => m.series).filter(Boolean))];
                 return (
-                  <button key={d.id} type="button" className={'fp-dev' + (dev === d.id ? ' on' : '')} disabled={!n} onClick={() => { if (d.id !== dev) { setSer(null); setMs([]); } setDev(d.id); go(2); }}>
-                    <span className="fp-dev-ic">{KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={84} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={84} />}</span>
+                  <button key={d.id} type="button" className={'fp-dev' + (dev === d.id ? ' on' : '') + (d.id === 'all' ? ' all' : '')} disabled={!n} onClick={() => { if (d.id !== dev) setSer(null); setDev(d.id); go(2); }}>
+                    <span className="fp-dev-ic">{d.id === 'all' ? <span className="fp-dev-trio">{(['phone', 'tablet', 'watch'] as const).filter((kd) => devCount(kd)).map((kd) => <span key={kd} className={'t-' + kd}>{KIND_MODEL[kd] && latestId(b, kd, bModels.filter((m) => m.device === kd).map((m) => m.id)) ? <KindPhoto kind={kd} h={kd === 'watch' ? 40 : 62} brand={b} ids={bModels.filter((m) => m.device === kd).map((m) => m.id)} /> : <DeviceArt kind={kd} brand={b || undefined} h={kd === 'watch' ? 40 : 62} />}</span>)}</span> : KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={84} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={84} />}</span>
                     <b>{T(d.name)}</b>
                     <span>{n ? n + ' ' + T('models') : T('None listed')}</span>
                     {sers.length ? <small>{sers.join(' · ')}</small> : null}
@@ -221,6 +232,9 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                     {shown.length && shown.every((m) => ms.includes(m.id)) ? T('Clear these') : T('Select all') + ' ' + shown.length}
                   </button> : null}
                 </div>
+                {(() => { const other = ms.filter((id) => !dModels.some((m) => m.id === id)); return other.length ? (
+                  <div className="fp-picked"><small>{T('Also picked')}</small>{other.map((id) => <button key={id} type="button" className="fp-tag" onClick={() => setMs(ms.filter((y) => y !== id))} data-no-i18n="">{D?.models.find((x) => x.id === id)?.name || id}<Icon d="M7 7l10 10M17 7L7 17" s={11} /></button>)}</div>
+                ) : null; })()}
                 <div className="fp-mgrid">
                   {shown.map((m) => {
                     const on = ms.includes(m.id), st = stockOf(m.id);

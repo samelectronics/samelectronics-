@@ -33,6 +33,7 @@ export const MEDALS: Medal[] = [
   { id: 'star', t: 'Collector', d: 'Starred a part.', tier: 'bronze', group: 'shop', path: '/shop' },
   { id: 'order', t: 'First order', d: 'Placed your first order.', tier: 'gold', group: 'shop', path: '/shop' },
   { id: 'chat', t: 'Hello, Samsoom', d: 'Chatted with Samsoom.', tier: 'bronze', group: 'shop', path: '/samsoom' },
+  { id: 'booked', t: 'On the bench', d: 'Booked a repair.', tier: 'silver', group: 'shop', path: '/repair' },
   { id: 'contact', t: 'On first-name terms', d: 'Messaged the team on WhatsApp or WeChat.', tier: 'bronze', group: 'shop', path: '/contact' },
   // the bench
   { id: 'avatar', t: 'Face on the bench', d: 'Added your photo.', tier: 'bronze', group: 'bench', path: '/account#overview' },

@@ -17,6 +17,14 @@
   // R22 #3 (owner: "list ALL models of every brand, even with no stock yet: we will restock soon"): every model from the
   // owner's brand charts that the Excel does not list yet (public/se-models-extra.js) joins the list with soon: true
   for (const [id, brand, series, name, dev] of window.SE_MODELS_EXTRA || []) models.push({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: [], soon: true });
+  // R33 G30 (owner: "sort them by date, latest on top"): nw = the model's newest-first place in the owner's brand charts
+  // (public/se-model-new.js; lower = newer, compared within a brand). Skipped if the lists ever drift apart.
+  const NW = window.SE_MODEL_NEW; if (NW && NW.length === models.length) models.forEach((m, i) => { m.nw = NW[i]; });
+  // R33 G30 (owner: "check all the model files"): a few chart names were misread by the text reader (Al2 for A12, Renol16c,
+  // a stray letter after the name); they are corrected here, and the ones that only repeat a model already listed (or are
+  // not a real model) are left out. After the newest-first places are read, so the two lists stay aligned.
+  const NAME_FIX = {"huawei-huawei-matepad-11-55-x":"Huawei MatePad 11.5 S","huawei-huawei-nova-171-ultra-x":"Huawei nova 17 Ultra","huawei-huawei-osta-01-pro-x":null,"oppo-oppo-ad7e-x":"Oppo A17e","oppo-oppo-al2-x":"Oppo A12","oppo-oppo-al2e-x":"Oppo A12e","oppo-oppo-al2s-x":"Oppo A12s","oppo-oppo-al6e-x":"Oppo A16e","oppo-oppo-al6s-x":"Oppo A16s","oppo-oppo-al7-x":null,"oppo-oppo-find-x3-lite-hae-x":null,"oppo-oppo-renol16c-x":"Oppo Reno16c","realme-realme-c5is-x":"Realme C51s","realme-realme-c75-x":null,"realme-realme-x9-x":null,"vivo-vivo-23x-x":null,"vivo-vivo-500-pro-x":null,"vivo-vivo-vs0-x":null,"vivo-vivo-x38-x":null,"vivo-vivo-x5-x":null,"vivo-vivo-x70-x":null,"vivo-vivo-x9-x":null};
+  for (let i = models.length - 1; i >= 0; i--) { const f = NAME_FIX[models[i].id]; if (f === undefined) continue; if (f === null) models.splice(i, 1); else models[i].name = f; }
   const partName = Object.fromEntries(CAT.parts), qName = Object.fromEntries(CAT.qualities), mName = Object.fromEntries(CAT.manufacturers);
   // owner (18 Nov): the manufacturers are Service Pack, OEM, Repaired OLED, GX, ZY, YK, Taiwan and Other (no plain "OLED")
   mName.repaied = 'Repaired OLED'; mName.anther = 'Other'; qName.ather = 'Other';

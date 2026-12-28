@@ -6,6 +6,7 @@ export const DC_SCRIPTS: string[] = [
   "se-catalog.js",
   "se-shots.js",
   "se-models-extra.js",
+  "se-model-new.js",
   "se-data.js",
   "image-slot.js",
   "se-parts-lib.js",

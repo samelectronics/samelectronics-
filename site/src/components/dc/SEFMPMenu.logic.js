@@ -7,7 +7,7 @@ import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { SUB_FAMILIES, partName } from '@/lib/subparts';
 
 class Component extends DCLogic {
-  state = { open: false, b: 'apple', dev: 'phone', q: '', m: null, data: window.SE_DATA || null };
+  state = { open: false, b: 'apple', dev: 'phone', q: '', m: null, sel: [], data: window.SE_DATA || null };
   componentDidMount() { if (!this.state.data) this.iv = setInterval(() => { if (window.SE_DATA) { clearInterval(this.iv); this.setState({ data: window.SE_DATA }); } }, 80); }
   componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.t); }
   fire(d) { this.setState({ open: false }); window.dispatchEvent(new CustomEvent('se:fmp', { detail: d })); }
@@ -18,13 +18,16 @@ class Component extends DCLogic {
     // Hero 4 (owner): one brand per row with its own divider; the right side follows the Excel: the brand's devices
     // (phones / tablets / watches) first, then its models, in-stock first, the rest "On request" (never "0 in stock")
     const curB = Br.find((x) => x.id === s.b) || { name: '', id: s.b }, bm = Mo.filter((m) => m.brand_id === s.b), devs = ['phone', 'tablet', 'watch'].map((d) => ({ id: d, n: bm.filter((m) => m.device === d).length })).filter((d) => d.n);
+    // R33 G30 (owner: "add an All button to show all kinds"): one more tab with every kind together
+    if (devs.length > 1) devs.unshift({ id: 'all', n: bm.length });
     const dev = devs.some((d) => d.id === s.dev) ? s.dev : (devs[0] || { id: 'phone' }).id;
     // R10 B5 (owner): quick view = brand tabs -> every model as a searchable grid (with its model code) -> every part for
     // that model with grade chips and prices. A part opens the shop already filtered to it; "See it all" opens the full
     // Find My Part. A search looks across every brand, by name, model code or a compatible name.
     const nq = (s.q || '').trim().toLowerCase().replace(/[\s-]/g, ''), hay = (m) => (m.name + (m.model_numbers || []).join('') + (m.fits || []).map((g) => g.names.join('')).join('')).toLowerCase().replace(/[\s-]/g, '');
-    const ms = (nq ? Mo.filter((m) => hay(m).includes(nq)) : bm.filter((m) => m.device === dev)).sort((x, y) => (this._mq[y.id] || 0) - (this._mq[x.id] || 0));
-    const DN = { phone: 'Phones', tablet: 'Tablets', watch: 'Watches' }, L = window.seI18n, T = (x) => (L ? L.t(x) : x);
+    // R33 G30 (owner: "sort them by date, latest on top"): newest first by the owner's brand charts (se-model-new.js)
+    const ms = (nq ? Mo.filter((m) => hay(m).includes(nq)) : bm.filter((m) => dev === 'all' || m.device === dev)).sort((x, y) => (x.nw ?? 1e9) - (y.nw ?? 1e9));
+    const DN = { all: 'All', phone: 'Phones', tablet: 'Tablets', watch: 'Watches' }, L = window.seI18n, T = (x) => (L ? L.t(x) : x);
     const GN = (D && D.gradeNames) || {}, Ca = (D && D.categories) || [], mObj = s.m ? Mo.find((m) => m.id === s.m) : null, fx = (n) => Math.round(n).toLocaleString('en-US');
     const shopUrl = (o) => { const u = new URLSearchParams(); Object.entries(o).forEach(([k2, v2]) => v2 && u.set(k2, v2)); return '/shop?' + u.toString(); };
     const go = (url) => { this.setState({ open: false }); location.href = url; };
@@ -39,15 +42,21 @@ class Component extends DCLogic {
     return {
       open: s.open, chevR: s.open ? 180 : 0, brandsK: T('BRANDS'),
       enter: () => { this._in = true; clearTimeout(this.t); this.t = setTimeout(() => this.setState({ open: true }), 120); },
-      leave: () => { this._in = false; clearTimeout(this.t); if (this._typing) return; this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); },
+      leave: () => { this._in = false; clearTimeout(this.t); if (this._typing || this._keep) return; this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); },
       openAll: () => this.fire({}),
-      brands: Br.map((b) => { const on = b.id === s.b && !nq, q = this._bq[b.id] || 0; return { id: b.id, on, q: q ? k(q) + ' ' + T('in stock') : T('On request'), hover: () => this.setState({ b: b.id, m: null, q: '' }), pick: () => this.setState({ b: b.id, m: null, q: '' }) }; }),
+      brands: Br.map((b) => { const on = b.id === s.b && !nq, q = this._bq[b.id] || 0, np = s.sel.filter((id) => (Mo.find((x) => x.id === id) || {}).brand_id === b.id).length; return { id: b.id, on, np, q: q ? k(q) + ' ' + T('in stock') : T('On request'), hover: () => this.setState({ b: b.id, m: null, q: '' }), pick: () => this.setState({ b: b.id, m: null, q: '' }) }; }),
       brand: s.b,
       devs: nq ? [] : devs.map((d) => ({ id: d.id, name: T(DN[d.id]), n: d.n, on: d.id === dev, mids: bm.filter((m) => m.device === d.id).map((m) => m.id), pick: () => this.setState({ dev: d.id }) })),
       q: s.q, ph: T('Search a model (e.g. iPhone 15 or S911)'), setQ: (e) => this.setState({ q: e.target.value, m: null }), focusQ: () => { this._typing = true; clearTimeout(this.t); }, blurQ: () => { this._typing = false; if (!this._in) this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); }, keyQ: (e) => { if (e.key === 'Escape') { this._typing = false; this.setState({ open: false, m: null, q: '' }); } },
       none: !ms.length ? T('No model matches. Try the full Find My Part.') : '',
       cur: { name: mObj ? ((Br.find((x) => x.id === mObj.brand_id) || curB).name + ' › ' + mObj.name) : nq ? T('Search results') : curB.name, n: mObj ? parts.length + ' ' + T('parts') : nq ? ms.length + ' ' + T('models') : bm.length + ' ' + T('models') + ' · ' + (this._bq[s.b] ? k(this._bq[s.b]) + ' ' + T('parts in stock') : T('On request')), see: mObj ? T('See it all') + ' · ' + mObj.name : T('See it all') + ' · ' + curB.name, all: () => this.fire(mObj ? { b: mObj.brand_id, m: mObj.id } : { b: s.b }) },
-      models: ms.map((m) => { const q = this._mq[m.id] || 0; return { id: m.id, name: m.name, code: (m.model_numbers || [])[0] || '', dev: m.device, q: q ? k(q) + ' ' + T('parts in stock') : T('On request'), in: !!q, pick: () => this.setState({ m: m.id }) }; }),
+      // R33 G30 (owner: "allow multi select in the Find My Part shortcut when the mouse opens it, and go between brands"):
+      // every model has a tick; ticks stay while you hover other brands; the bar under the list sends them all on
+      models: ms.map((m) => { const q = this._mq[m.id] || 0, on = s.sel.includes(m.id); return { id: m.id, name: m.name, code: (m.model_numbers || [])[0] || '', dev: m.device, q: q ? k(q) + ' ' + T('parts in stock') : T('On request'), in: !!q, on, pick: () => this.setState({ m: m.id }),
+        tick: (e) => { e.stopPropagation(); e.preventDefault(); this.setState({ sel: on ? s.sel.filter((x) => x !== m.id) : [...s.sel, m.id] }); } }; }),
+      sel: s.sel.length ? { n: s.sel.length, t: s.sel.length === 1 ? T('1 model picked') : T('{n} models picked').replace('{n}', String(s.sel.length)), brands: [...new Set(s.sel.map((id) => (Mo.find((x) => x.id === id) || {}).brand_id))].map((id) => (Br.find((x) => x.id === id) || { name: id }).name).join(' · '),
+        clear: () => this.setState({ sel: [] }), go: T('Find parts for these'), clearT: T('Clear'),
+        send: () => { window.seFmpPick = s.sel.slice(); this.setState({ open: false, sel: [] }); window.dispatchEvent(new CustomEvent('se:fmp', { detail: {} })); /* the plain event opens the full panel; the picks ride on window.seFmpPick */ } } : null,
       model: mObj ? { name: mObj.name, code: (mObj.model_numbers || []).slice(0, 3).join(' · '), back: () => this.setState({ m: null }), backT: T('All models'), parts, empty: !parts.length ? T('Parts for this model are on request. Ask us on WhatsApp.') : '' } : null
     };
   }
