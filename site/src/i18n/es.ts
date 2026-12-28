@@ -4945,5 +4945,6 @@ const DICT: Record<string, string> = {
   "A part, a price, a repair, or just say hello.": "Una pieza, un precio, una reparación, o solo di hola.",
   "Name your phone and I’ll do the digging.": "Dime tu móvil y yo me encargo de buscar.",
   "Ask me anything about parts, repairs or the shop.": "Pregúntame lo que quieras sobre piezas, reparaciones o la tienda.",
+  "Model code": "Código de modelo",
 };
 export default DICT;

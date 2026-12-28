@@ -4933,5 +4933,6 @@ const DICT: Record<string, string> = {
   "A part, a price, a repair, or just say hello.": "एक पार्ट, एक दाम, एक रिपेयर, या बस हैलो कहिए।",
   "Name your phone and I’ll do the digging.": "अपना फ़ोन बताइए, खोज मैं करूँगा।",
   "Ask me anything about parts, repairs or the shop.": "पार्ट्स, रिपेयर या दुकान के बारे में कुछ भी पूछिए।",
+  "Model code": "मॉडल कोड",
 };
 export default DICT;

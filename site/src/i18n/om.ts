@@ -4615,5 +4615,6 @@ const DICT: Record<string, string> = {
   "A part, a price, a repair, or just say hello.": "Meeshaa, gatii, suphaa, ykn akkam jedhi qofa.",
   "Name your phone and I’ll do the digging.": "Bilbila kee maqaa dhahi, barbaacha ani nan godha.",
   "Ask me anything about parts, repairs or the shop.": "Waa'ee meeshaalee, suphaa ykn suuqii waan kamiyyuu na gaafadhu.",
+  "Model code": "Koodii moodeelaa",
 };
 export default DICT;

@@ -4617,5 +4617,6 @@ const DICT: Record<string, string> = {
   "A part, a price, a repair, or just say hello.": "መለዋወጫ፣ ዋጋ፣ ጥገና፣ ወይም ሰላም ብቻ ይበሉ።",
   "Name your phone and I’ll do the digging.": "ስልክዎን ይንገሩኝ፣ ፍለጋውን እኔ እሰራለሁ።",
   "Ask me anything about parts, repairs or the shop.": "ስለ መለዋወጫዎች፣ ጥገና ወይም ሱቁ ማንኛውንም ይጠይቁኝ።",
+  "Model code": "የሞዴል ኮድ",
 };
 export default DICT;

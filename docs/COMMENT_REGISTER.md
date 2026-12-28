@@ -1926,3 +1926,10 @@ Shop
   page-switch loader lifting (unchanged from before; borderline). Money: the order total on the server now matches the cart
   exactly (offers, rounding, trade prices, coupons, delivery), order lines clean, company limited to the customer's own.
 - [ ] R34-5 AI models (Groq, OpenRouter): owner wants to fix these together later. Found: both keys valid, both model names retired by the providers; the script answers first. Left for the joint session.
+
+## R35 · 29 Dec 2026 (Mazen: AI, account saving, security note, Google, Samsoom welcome)
+- [ ] R35-1 AI models: fix together (joint session). Groq and OpenRouter keys work; both model names were retired by the providers.
+- [x] R35-2 "Is the database connected, so every user has his AI chats and stuff saved on his account?" Yes for signed-in customers (chats, cart, hearts, saved, compare, alerts, My devices); guests keep them on the device until they sign in, then they merge.
+- [ ] R35-3 Security note (leaked-password check): needs Supabase Pro; on the free plan set a stronger password rule instead (owner, dashboard).
+- [x] R35-4 Google / Safari: robots and a 666-page sitemap were already live; added a slot for the Google and Bing verification codes (Vercel env vars). Owner: Search Console + Bing Webmaster Tools.
+- [x] R35-5 Samsoom welcome: "the frame doesn't match the pop-ups (round); suggestions aren't nice; the changing message isn't professional, the spacing". Done: the same round yellow frame as every pop-up, a small online label, the greeting changes in place every 5 s (fixed height, nothing moves; off with reduced motion), one spacing scale, four suggestion cards with icons (title + example on laptop/tablet, title only on phone). Checked laptop, tablet, phone, Arabic.

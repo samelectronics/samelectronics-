@@ -4617,5 +4617,6 @@ const DICT: Record<string, string> = {
   "A part, a price, a repair, or just say hello.": "配件、价格、维修，或者只是打个招呼。",
   "Name your phone and I’ll do the digging.": "告诉我你的手机，剩下的我来找。",
   "Ask me anything about parts, repairs or the shop.": "关于配件、维修或店铺，尽管问我。",
+  "Model code": "型号代码",
 };
 export default DICT;

@@ -57,6 +57,17 @@ const START: [string, string, string][] = [
   ['05', 'Shipping', 'Do you ship to Nigeria?'],
   ['06', 'My phone won’t charge', 'My phone is not charging, what should I do?'],
 ];
+// R35: one simple line icon per suggestion card, drawn like the site's other icons
+const ic = (d: React.ReactNode) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
+const START_IC: Record<string, React.ReactNode> = {
+  '01': ic(<><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></>),
+  '02': ic(<><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></>),
+  '03': ic(<><path d="M3 12V4h8l10 10-8 8L3 12z" /><circle cx="7.5" cy="8" r="1.5" /></>),
+  '04': ic(<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>),
+  '05': ic(<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>),
+  '06': ic(<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />),
+  code: ic(<><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></>),
+};
 // R34 (owner: "keep him professional: he greets you when you enter, and the greeting changes in a fun way"): one line,
 // picked by the hour in Dubai-or-local time, a returning visit, or the visitor's name; never the same twice in a row
 const GREET: Record<string, string[]> = {
@@ -230,6 +241,9 @@ export default function AskPage() {
   // whatever that header measures on this screen, so the page itself never scrolls and Samsoom's bar never slides away
   const frame = useRef<HTMLDivElement>(null);
   const [hi, setHi] = useState<[string, string, number[]]>(['Hello. What can I find for you?', SUBS[0], [0, 1, 3]]);
+  // R35 (owner: "the changing message isn't professional, the spacing"): the greeting now changes in place every few
+  // seconds, sliding from one line to the next inside a box as tall as the longest line, so nothing around it moves
+  const [lines, setLines] = useState<string[]>(['Hello. What can I find for you?']), [li, setLi] = useState(0);
   useEffect(() => {
     let n = 0; try { n = +(localStorage.getItem('se-ask-visits') || 0); localStorage.setItem('se-ask-visits', String(n + 1)); } catch { /* private mode */ }
     const h = new Date().getHours(), part = h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : h >= 17 && h < 23 ? 'evening' : 'night';
@@ -239,6 +253,7 @@ export default function AskPage() {
     try { localStorage.setItem('se-ask-hi', line); } catch { /* */ }
     const idx = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, 3);
     setHi([line, SUBS[Math.floor(Math.random() * SUBS.length)], idx]);
+    setLines([line, ...pool.filter((x) => x !== line), ...(pool === GREET.back ? [] : GREET.back.slice(0, 1).filter(() => n > 0))]);
   }, []);
   useEffect(() => {
     const fit = () => { const el = frame.current; if (!el) return; const top = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY)); el.style.setProperty('--ak-top', top + 'px'); if (window.scrollY) window.scrollTo(0, 0); };
@@ -258,6 +273,12 @@ export default function AskPage() {
     document.documentElement.classList.add('ak-page'); return () => { document.documentElement.classList.remove('ak-page'); window.removeEventListener('se:chats-sync', synced); };
   }, []);
   const cur = chats.find((c) => c.id === id) || null, msgs = cur ? cur.msgs : [];
+  useEffect(() => {
+    if (lines.length < 2 || msgs.length) return;
+    if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = window.setInterval(() => { if (!document.hidden) setLi((x) => (x + 1) % lines.length); }, 4800);
+    return () => window.clearInterval(t);
+  }, [lines, msgs.length]);
   useEffect(() => { const b = box.current; if (!b) return; if (!msgs.length && !typing) b.scrollTo({ top: 0 }); else b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' }); }, [msgs.length, typing]); // R34: the welcome always shows from the top
   const save = (fn: (l: Chat[]) => Chat[]) => { const next = fn(read()); write(next); setChats(next); };
   const local = (text: string): { t: string; act?: string; emote?: string; parts?: string[] } => {
@@ -497,14 +518,18 @@ export default function AskPage() {
         ) : null}
         <div className="ak-msgs" ref={box}>
           {!msgs.length ? (
-            <div className="ak-hello ak-hello2">
-              <span className="ak-frame"><LiveSam size={132} mood="idle" play={mood} /></span>
-              <span className="ak-kick">{T('Samsoom · Sam Electronics assistant')}</span>
-              <h1 className="sp-h2 ak-hi" key={hi[0]}>{who ? T('Hi') + ', ' + who.name.split(' ')[0] + '! ' : ''}{T(hi[0])}</h1>
-              <p className="sp-p ak-hi-s">{T(hi[1])}</p>
+            <div className="ak-hello3">
+              <span className="ak3-frame" aria-hidden="true"><LiveSam fit size={112} mood="idle" play={mood} /></span>
+              <span className="ak3-kick"><i />{T('Samsoom · Sam Electronics assistant')}</span>
+              <h1 className="ak3-hi">
+                {lines.map((l, k) => <span key={l} className={'ak3-line' + (k === li ? ' on' : k === (li + lines.length - 1) % lines.length ? ' was' : '')} aria-hidden={k !== li}>{who ? T('Hi') + ', ' + who.name.split(' ')[0] + '! ' : ''}{T(l)}</span>)}
+              </h1>
+              <p className="ak3-sub">{T(hi[1])}</p>
               {news.length ? <div className="ak-news" role="status"><b>{T('Good news on your alerts')}</b>{news.map((n) => { const p = byId(n.id); return p ? <a key={n.id + n.what} href={'/shop?p=' + p.id}><span>{p.modelName} · {T(p.catName)} · {p.gradeName}</span><em>{n.what === 'back' ? T('Back in stock') : priceText(n.from || 0) + ' → ' + priceText(n.to || 0)}</em></a> : null; })}</div> : null}
-              <div className="ak-chips">{hi[2].map((k) => { const [, t, qq] = START[k]; return <button key={t} type="button" onClick={() => ask(T(qq))}>{T(t)}</button>; })}</div>
-              <button type="button" className="ak-codebtn" onClick={() => setCodes(!codes)} aria-expanded={codes}>{T('Where do I find my model code?')}</button>
+              <div className="ak3-cards">
+                {hi[2].map((k) => { const [no, t, qq] = START[k]; return <button key={t} type="button" className="ak3-card" onClick={() => ask(T(qq))}><span className="ak3-ic" aria-hidden="true">{START_IC[no]}</span><span className="ak3-tx"><b>{T(t)}</b><small>{T(qq)}</small></span></button>; })}
+                <button type="button" className={'ak3-card' + (codes ? ' on' : '')} onClick={() => setCodes(!codes)} aria-expanded={codes}><span className="ak3-ic" aria-hidden="true">{START_IC.code}</span><span className="ak3-tx"><b>{T('Model code')}</b><small>{T('Where do I find my model code?')}</small></span></button>
+              </div>
               {codes ? <div className="ak-codes">{CODES.map(([b, d]) => <div key={b}><b>{b}</b><span>{T(d)}</span></div>)}<button type="button" className="sp-btn sm" onClick={() => { setCodes(false); file.current?.click(); }}>{T('Send Samsoom a screenshot')}</button></div> : null}
             </div>
           ) : msgs.map((m, i) => (
