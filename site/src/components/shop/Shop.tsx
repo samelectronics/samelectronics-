@@ -1,4 +1,5 @@
 'use client';
+import { FAMILIES as FAMS } from '@/content/families';
 import { HeroTitle, HeroBack } from '@/components/site/HeroType';
 // P2 · THE SHOP (owner: "professional, like Amazon, so detailed"). Built from the home's language: graphite header with
 // live circuits, the search like the hero, Find My Part, then categories, adverts, quick filters, a "Customize everything"
@@ -37,16 +38,7 @@ const LIST_KEYS = ['brands', 'models', 'cats', 'parts', 'grades', 'makers', 'qua
 const URLK: Record<(typeof LIST_KEYS)[number], string> = { brands: 'brand', models: 'model', cats: 'cat', parts: 'part', grades: 'grade', makers: 'maker', qualities: 'quality', warranty: 'warranty', device: 'device', colours: 'colour' };
 // owner (CC 47–49): six part families, then Accessories (screen protectors, later covers) and Tools; whole logic boards are not sold, so they have no tile.
 // A family groups the catalogue categories behind it; tapping it filters to all of them.
-const FAMILIES: { id: string; name: string; cats: string[]; img?: string; soon?: 'req' | 'soon'; sub?: string }[] = [
-  { id: 'display', name: 'Display', cats: ['SCR'], img: 'part-disp', sub: 'display' }, // R27: the whole display family together
-  { id: 'power', name: 'Power & charging', cats: ['BAT', 'FLX'], img: 'part-power', sub: 'power' }, // R25 #3: the family's own parts together
-  { id: 'housing', name: 'Housing', cats: ['BCV', 'FRM'], img: 'part-hous', sub: 'housing' },
-  { id: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam', sub: 'cameras' },
-  { id: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', soon: 'req', sub: 'audio' },
-  { id: 'small', name: 'Flex & small parts', cats: ['SML'], img: 'part-sml', sub: 'flex' },
-  { id: 'acc', name: 'Accessories', cats: [], img: 'part-acc', soon: 'req', sub: 'accessories' },
-  { id: 'tools', name: 'Tools', cats: ['TLS'], img: 'part-tools', soon: 'soon' },
-];
+const FAMILIES = FAMS; // R36 F1: the one family list (src/content/families.ts)
 const CAT_IMG: Record<string, string> = { SCR: 'samsung-sp', BAT: 'part-bat', FLX: 'part-flx', BCV: 'part-bcv', FRM: 'part-frm', CAM: 'part-cam', SML: 'part-sml', TLS: 'part-board' };
 const SORTS: [Filters['sort'], string][] = [['best', 'Best match'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['deal', 'Biggest discount'], ['stock', 'Most in stock'], ['new', 'Newest'], ['name', 'Name A–Z']];
 type Scope = 'all' | 'deals' | 'new' | 'limited';
@@ -184,6 +176,12 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   useEffect(() => {
     const sync = () => dockIc.current?.querySelectorAll<HTMLElement>('[data-mirror]').forEach((b) => { const src = document.querySelector(b.dataset.mirror!) as HTMLElement | null; if (src && b.innerHTML !== src.innerHTML) { b.innerHTML = src.innerHTML; b.className = src.className + (b.classList.contains('mn') ? ' mn' : ''); } });
     sync(); const iv = window.setInterval(sync, 800); window.addEventListener('se:store', sync); return () => { window.clearInterval(iv); window.removeEventListener('se:store', sync); };
+  }, []);
+  // R36 J2: a family picked in the search dropdown opens that family here, exactly like its tile (filters + its sub-parts)
+  useEffect(() => {
+    const on = (e: Event) => { const fm = FAMILIES.find((x) => x.id === (e as CustomEvent).detail); if (!fm) return; setFam(fm.id); setF((o) => ({ ...o, q: '', cats: fm.cats.length ? [...fm.cats] : o.cats }));
+      requestAnimationFrame(() => document.querySelector('.shop-cats, .shop-cat.on')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
+    window.addEventListener('se:shopfam', on); return () => window.removeEventListener('se:shopfam', on);
   }, []);
   if (!ready || !D || !fc) return <div className="shop-wait"><span /><span /><span /></div>;
 

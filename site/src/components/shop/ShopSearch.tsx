@@ -3,6 +3,7 @@
 // suggestions (models, brands, parts) as you type and your recent searches (kept on this device, removable).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { matchSubParts } from '@/lib/subparts';
+import { FAMILIES } from '@/content/families'; // R36 J2: search shows the same part families as everywhere else
 import { suggest, fix, products, aed, byId, data, prettyQuery } from '@/lib/catalog';
 import { GradeTag } from './Tags';
 import { reportThis } from './ShareSheets';
@@ -115,7 +116,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                 <span className="ss-pop">{items.slice(st.recent.length).map((t, k) => <button key={t} type="button" className={'sp-chip' + (hi === st.recent.length + k ? ' y' : '')} onClick={() => go(T(t))}>{T(t)}</button>)}</span>
                 {/* owner (18 Nov): a richer start: browse by part, and the quick tools */}
                 <span className="ss-h">{T('Browse by part')}</span>
-                <span className="ss-cats">{(data()?.categories || []).filter((c) => !(c as { soon?: boolean }).soon).slice(0, 7).map((c) => <button key={c.id} type="button" onClick={() => go(T(c.name))}><img src={'/assets/pose/' + ({ SCR: 'solo-scr', BAT: 'solo-bat', FLX: 'solo-flx', BCV: 'solo-bcv', FRM: 'solo-frm', CAM: 'solo-cam', SML: 'solo-sml' } as Record<string, string>)[c.id] + '-240.webp'} alt="" /><small>{T(c.name)}</small></button>)}</span>
+                <span className="ss-cats ss-fams">{FAMILIES.filter((fm) => fm.soon !== 'soon').map((fm) => <button key={fm.id} type="button" onClick={() => { setOpen(false); inp.current?.blur(); window.dispatchEvent(new CustomEvent('se:shopfam', { detail: fm.id })); }}><img src={'/assets/pose/' + (fm.solo || ({ audio: 'solo-aud', acc: 'solo-glass' } as Record<string, string>)[fm.id] || fm.img) + '-240.webp'} alt="" loading="lazy" /><small>{T(fm.name)}</small>{fm.soon === 'req' ? <em>{T('On request')}</em> : null}</button>)}</span>
                 <span className="ss-tools">
                   <button type="button" className="y" onClick={() => { setOpen(false); onFmp(); }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>{T('Find My Part')}<small>{T('Brand → model → part')}</small></button>
                   <a href="/samsoom"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /></svg>{T('Ask Samsoom')}<small>{T('Describe it in your words')}</small></a>

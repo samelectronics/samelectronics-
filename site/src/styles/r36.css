@@ -1,0 +1,664 @@
+/* ===== R36 · owner 29 Dec: last file, wins over every earlier round ===== */
+
+/* C4 · one scrollbar everywhere (page, lists, pop-ups, chats): never the flat "dead" yellow, never grey or graphite on
+   hover; always the glowing brand yellow: a lit core, a bright edge and an inner glow, brighter while held. */
+html::-webkit-scrollbar, body::-webkit-scrollbar, html body *::-webkit-scrollbar { width: 10px !important; height: 10px !important; background: transparent !important; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, html body *::-webkit-scrollbar-track { background: rgba(38, 40, 43, .10) !important; border-radius: 999px !important; margin: 3px !important; box-shadow: inset 0 0 0 1px rgba(38, 40, 43, .06) !important; }
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, html body *::-webkit-scrollbar-thumb,
+html body *:hover::-webkit-scrollbar-thumb, html body *:focus-within::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #E5A312 0%, #F7C032 30%, #FFDD73 50%, #F7C032 70%, #E5A312 100%) padding-box !important;
+  border: 1.5px solid transparent !important; border-radius: 999px !important; min-height: 40px;
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 214, .55), inset 0 0 6px rgba(255, 214, 90, .95) !important;
+}
+html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover, html body *::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:active, body::-webkit-scrollbar-thumb:active, html body *::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(90deg, #F2B21C 0%, #FFC93C 28%, #FFE58A 50%, #FFC93C 72%, #F2B21C 100%) padding-box !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 200, .9), inset 0 0 8px rgba(255, 200, 40, 1) !important;
+}
+html::-webkit-scrollbar-corner, html body *::-webkit-scrollbar-corner { background: transparent !important; }
+html::-webkit-scrollbar-button, html body *::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
+/* small boxes (lists, menus, chats) keep a slimmer bar of the same light */
+html body :where([role='listbox'], [role='menu'], .se-lm-list, .se-hs-list, .nb-list, .dp-list, .ss-drop, .st-l2-scroll, .bsel-list, .se-qs-langs, .fmq-grid, .fmq-parts, .fmq-brands, .ak-msgs, .ak-tmenu)::-webkit-scrollbar { width: 7px !important; height: 7px !important; }
+/* the page's own bar sits on a graphite rail so the yellow reads as lit, on light and dark pages alike */
+html::-webkit-scrollbar { background: #26282B !important; }
+html::-webkit-scrollbar-track { background: linear-gradient(90deg, #1A1B1D, #2C2E31 50%, #1A1B1D) !important; margin: 0 !important; border-radius: 0 !important; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .05) !important; }
+html[data-theme='dark']::-webkit-scrollbar-track, html[data-theme='dark'] body *::-webkit-scrollbar-track { background: rgba(255, 255, 255, .07) !important; }
+@supports (-moz-appearance: none) { html, html * { scrollbar-width: thin !important; scrollbar-color: #FFC93C rgba(38, 40, 43, .12) !important; } }
+
+/* J7 · owner: "when the bar turns into search + compare on scroll, the buttons at the top right stop working". The docked
+   search's full-width wrapper caught every click over the bar; now only the search and its tools take clicks. */
+@media (min-width: 1025px) {
+  html body .shop-dock.on > .shop-dock-in, html body .shop-dock > .shop-dock-in { pointer-events: none !important; }
+  html body .shop-dock.on .dk-led, html body .shop-dock.on .dk-tools, html body .shop-dock.on .dk-led *, html body .shop-dock.on .dk-tools * { pointer-events: auto !important; }
+}
+
+/* A3 · Find My Part: kinds are multi-select. Each card / tab carries a round tick: empty when off, lit yellow when on. */
+html body .fp-dev { position: relative; }
+html body .fp-dev-tick { position: absolute; top: 14px; inset-inline-end: 14px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: transparent;
+  background: rgba(38, 40, 43, .06); box-shadow: inset 0 0 0 1.5px rgba(38, 40, 43, .22); transition: background .25s, box-shadow .25s, color .2s, transform .3s cubic-bezier(.2, .9, .3, 1.4); }
+html[data-theme='dark'] body .fp-dev-tick { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .22); }
+html body .fp-dev.on .fp-dev-tick { color: #26282B; background: linear-gradient(180deg, #FFD566, #F7C032); box-shadow: 0 0 0 3px rgba(247, 192, 50, .22), 0 4px 12px -2px rgba(247, 192, 50, .7); transform: scale(1.06); }
+html body .fmq-tick { width: 14px; height: 14px; border-radius: 50%; display: inline-grid; place-items: center; color: transparent; box-shadow: inset 0 0 0 1.5px rgba(140, 144, 150, .75); flex: none; transition: all .2s; }
+html body .fmq-devs button { color: inherit; }
+html body .fmq-devs button.on .fmq-tick { color: #26282B; background: #F7C032; box-shadow: 0 0 6px rgba(247, 192, 50, .8); opacity: 1; }
+
+/* D1 · owner: "the time box in the bar now has sharp edges: restore it". The opening-hours box is a soft pill again,
+   on every size (the resize rules had squared it to 10px x S). */
+html body header .se-status > button { border-radius: 999px !important; padding-inline: calc(14px * var(--rs, 1)) !important; }
+
+/* D6 · owner: "the WhatsApp us / WeChat us buttons are so transparent they don't look like buttons any more".
+   Solid raised graphite keys with a lit top edge and the app's own colour tile; the one button rule on hover/press:
+   a soft yellow glow, a small lift and a shine that crosses once. */
+html body #top a.se-hb-chat { position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #3B3D41 0%, #2C2E31 55%, #242629 100%) !important; border: 1px solid rgba(255, 255, 255, .11) !important; color: #F5F6F7 !important;
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, .85), 0 2px 0 rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .35) !important;
+  transition: transform .28s cubic-bezier(.2, .9, .3, 1.2), box-shadow .28s, border-color .28s !important; }
+html body #top a.se-hb-chat::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .16) 48%, rgba(255, 236, 170, .1) 52%, transparent 70%); transform: translateX(-120%); }
+html body #top a.se-hb-chat:hover, html body #top a.se-hb-chat:focus-visible { transform: translateY(-2px); border-color: rgba(247, 192, 50, .55) !important;
+  box-shadow: 0 0 0 1px rgba(247, 192, 50, .25), 0 16px 30px -12px rgba(247, 192, 50, .45), 0 2px 0 rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .18) !important; }
+html body #top a.se-hb-chat:hover::after { transform: translateX(120%); transition: transform .85s cubic-bezier(.3, .7, .2, 1); }
+html body #top a.se-hb-chat:active { transform: translateY(0) scale(.985); transition-duration: .08s !important; }
+html body #top a.se-hb-chat > span:first-child { box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .3); }
+html body #top a.se-hb-chat svg:last-child { color: #F7C032; }
+
+/* D5 · owner: "the mouse glow used to be a richer, sharper yellow; now it looks dead yellow / graphite". A lit core in
+   the brand yellow (a hot centre, then a clear falloff) instead of a flat wash; screen blend so it lights the graphite
+   rather than greying it. The section light everywhere else gets the same recipe, a little softer. */
+html body #top [data-hero-glow] { mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 226, 120, .42) 0%, rgba(255, 205, 70, .30) 16%, rgba(247, 192, 50, .17) 38%, rgba(247, 192, 50, .06) 66%, rgba(247, 192, 50, 0) 100%) !important; }
+html body .se-mglow i { mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 226, 120, .34) 0%, rgba(255, 205, 70, .22) 18%, rgba(247, 192, 50, .12) 42%, rgba(247, 192, 50, .04) 70%, rgba(247, 192, 50, 0) 100%); }
+html body [data-tone="light"] > .se-mglow i { mix-blend-mode: multiply; background: radial-gradient(closest-side, rgba(247, 192, 50, .30), rgba(247, 192, 50, .12) 40%, rgba(247, 192, 50, 0)); }
+html body .se-mglow[data-y] i { mix-blend-mode: soft-light; background: radial-gradient(closest-side, rgba(255, 255, 255, .7), rgba(255, 255, 255, .2) 45%, rgba(255, 255, 255, 0)); }
+
+/* B1 · owner: "the loading screen: I don't like the cheap ring around the logo, it used to be more like the branding before, more
+   professional; now it's cheap and thick". The logo's own heavy rim plus a 7px glow band hugging it read as one fat ring. Now:
+   the logo disc with one fine brand hairline (as on the bar), a clear dark gap, and the loading ring as a thin LED line further out. */
+html body .se-boot-logo > img.se-boot-img { clip-path: circle(46.6%) !important; }
+html body .se-boot-logo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 149px; height: 149px; margin: -74.5px 0 0 -74.5px; border-radius: 50%; z-index: 3; pointer-events: none;
+  box-shadow: 0 0 0 1.5px #F7C032, 0 0 0 4px rgba(26, 27, 29, .9), 0 0 18px 2px rgba(247, 192, 50, .22); }
+html body .se-boot-logo > svg { transform: rotate(-90deg) scale(1.12) !important; }
+html body .se-boot-logo > svg circle.se-boot-ring { stroke-width: 1.25px; }
+html body .se-boot-logo > svg circle.se-boot-ringg { stroke-width: 3.5px; stroke: rgba(247, 192, 50, .16); }
+html body .se-boot-logo > svg circle:first-child { stroke: rgba(255, 255, 255, .06); stroke-width: 1px; }
+html body .se-boot-glow { opacity: .55; }
+/* B2 · "the moving sliding bold techy text in the background: is it nice, well sized?" They were huge (up to 170px) and ran right
+   behind the logo and the status line. Smaller, finer, and they fade out around the centre so the logo stays clean. */
+@media (min-width: 1100px) { html body .sbk-row b { font-size: clamp(52px, 9.5vh, 112px) !important; } html body .se-boot-bg { gap: 3.6vh !important; } }
+@media (max-width: 1099px) { html body .sbk-row b { font-size: clamp(40px, 7.5vh, 86px) !important; -webkit-text-stroke-width: 1.2px !important; } }
+html body .sbk-row b { -webkit-text-stroke-width: 1.1px; letter-spacing: .01em; }
+html body .sbk-row b i { width: 7px !important; height: 7px !important; margin: 0 28px !important; }
+html body .se-boot-bg { -webkit-mask-image: radial-gradient(ellipse 30% 34% at 50% 50%, transparent 0, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 30% 34% at 50% 50%, transparent 0, transparent 55%, #000 100%); }
+html body .se-boot-logo .ldo { transform: scale(1.12); }
+html body .se-boot-logo { transform-style: flat !important; }
+html body .se-boot-logo > img.se-boot-img { transform: none !important; }
+html body .se-boot-logo:has(.ldo.in) > img { animation: none !important; }
+html body .se-boot-logo:has(.ldo.in) { animation: r36BootPunch .6s cubic-bezier(.3, 1.6, .5, 1) .42s 1 both; }
+@keyframes r36BootPunch { 0% { transform: scale(1); } 35% { transform: scale(1.07); } 100% { transform: scale(1); } }
+/* the page-switch loader: the same logo treatment as the first loader */
+html body .ps-logo > img { clip-path: circle(46.6%); }
+html body .ps-logo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; z-index: 3; pointer-events: none;
+  box-shadow: 0 0 0 1.25px #F7C032, 0 0 0 3.5px rgba(26, 27, 29, .9), 0 0 14px 2px rgba(247, 192, 50, .22); }
+html body .ps-logo > svg { transform: rotate(-90deg) scale(1.1) !important; }
+html body .ps-logo > svg circle:nth-child(2) { stroke-width: 3.5px; stroke: rgba(247, 192, 50, .16); }
+html body .ps-logo > svg circle:nth-child(3) { stroke-width: 1.25px; }
+html body .ps-logo > svg circle:first-child { stroke: rgba(255, 255, 255, .06); stroke-width: 1px; }
+html body .ps-logo .ldo { transform: scale(1.1); }
+html body .ps-logo { transform-style: flat !important; }
+html body .ps-logo:has(.ldo.in) > img { animation: none !important; }
+
+/* E2 · achievements: always at the top (even over an open sheet), stacked: the newest in front, the older ones tucked just
+   below it, smaller and dimmer */
+html body .mdt3-dock.r36-stack, html:is(:has(.pv-veil), :has([role='dialog'][aria-modal='true']), .se-f-tqoffer, [data-tq-wait]) body .mdt3-dock.r36-stack { top: 84px !important; bottom: auto !important; z-index: 10050; display: grid; justify-items: center; }
+html[data-shop-dock] body .mdt3-dock.r36-stack { top: 84px !important; }
+@media (max-width: 560px) { html body .mdt3-dock.r36-stack { top: 70px !important; } }
+html body .r36-stack > .r36-md { grid-area: 1 / 1; z-index: calc(10 - var(--k)); transform: translateY(calc(var(--k) * 13px)) scale(calc(1 - var(--k) * .06)); opacity: calc(1 - var(--k) * .28); transition: transform .45s cubic-bezier(.2, .9, .3, 1.15), opacity .45s; }
+html body .r36-stack > .r36-md:not([style*='--k: 0']) .se-et2 { opacity: .5; }
+/* E1 · the X, and the pill's link under everything else */
+html body .r36-md { padding-inline-end: 44px; overflow: hidden; isolation: isolate; }
+html body .r36-md-go { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+html body .r36-md > :not(.r36-md-go):not(.r36-md-x) { position: relative; z-index: 0; pointer-events: none; }
+html body .r36-md-x { position: absolute; z-index: 2; inset-inline-end: 9px; top: 50%; margin-top: -13px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .08); color: #C9CDD2; transition: background .2s, color .2s, transform .2s; }
+html body .r36-md-x:hover { background: #F7C032; color: #26282B; transform: scale(1.08); }
+html body .r36-md:hover .se-et2 i { animation-play-state: paused !important; }
+/* E3 · the landing: a lit top edge, a shine that crosses once, sparks off the token, a halo in the token's colour */
+html body .mdt3.r36-md.r36-md { box-shadow: inset 0 1px 0 rgba(255, 233, 160, .35), 0 0 0 1px rgba(247, 192, 50, .28), 0 0 26px -6px rgba(247, 192, 50, .45), 0 18px 40px -16px rgba(0, 0, 0, .7) !important;
+  animation: r36MdIn .7s cubic-bezier(.2, 1.3, .35, 1) both !important; }
+@keyframes r36MdIn { 0% { opacity: 0; transform: translateY(-26px) scale(.86); filter: blur(4px); } 60% { opacity: 1; filter: blur(0); } }
+html body .r36-shine { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 240, 200, .28) 48%, rgba(255, 255, 255, .45) 50%, rgba(255, 240, 200, .28) 52%, transparent 65%); transform: translateX(-130%); animation: r36MdShine 1.1s cubic-bezier(.3, .6, .2, 1) .35s 1 both; }
+@keyframes r36MdShine { to { transform: translateX(130%); } }
+html body .r36-md .mdt3-tok { position: relative; }
+html body .r36-halo { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: radial-gradient(closest-side, var(--mdc, rgba(247, 192, 50, .55)), transparent); animation: r36Halo 2.2s ease-in-out .5s infinite; z-index: -1; }
+html body .r36-md.t-bronze { --mdc: rgba(214, 140, 74, .55); } html body .r36-md.t-silver { --mdc: rgba(210, 218, 228, .5); } html body .r36-md.t-gold { --mdc: rgba(247, 192, 50, .6); } html body .r36-md.t-platinum { --mdc: rgba(190, 230, 255, .5); }
+@keyframes r36Halo { 0%, 100% { transform: scale(.8); opacity: .55; } 50% { transform: scale(1.15); opacity: 1; } }
+html body .r36-sparks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 2; }
+html body .r36-sparks u { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #FFE08A; box-shadow: 0 0 6px #F7C032; opacity: 0; transform: rotate(var(--a)) translateX(0); animation: r36Spark .8s cubic-bezier(.1, .7, .3, 1) .45s 1 both; }
+@keyframes r36Spark { 0% { opacity: 1; transform: rotate(var(--a)) translateX(4px) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(34px) scale(.4); } }
+@media (prefers-reduced-motion: reduce) { html body .r36-shine, html body .r36-sparks u, html body .r36-halo { animation: none !important; } }
+
+/* E9 · the contact list shows the real app icons, each filling its tile */
+html body .cc-card.cc3 .cc-li:is(.here, .mail, .tel, .map, .wa, .wc) { background: transparent !important; box-shadow: none !important; }
+html body .cc-card.cc3 .cc-li > .blg, html body .cc-card.cc3 .cc-li > img { width: 34px !important; height: 34px !important; --s: 34px; }
+html body .cc-card.cc3 .cc-li > .blg-stack { transform: scale(.9); }
+
+/* E6 · WhatsApp and WeChat: one app-tile family everywhere (the hero keys, the sheets, the nudge, the contact list):
+   a rounded square with the app's own green in a soft vertical light, a lit top edge, a small contact shadow, a white glyph */
+html body .blg.wa, html body .blg.wc { border-radius: 27% !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 3px 8px -3px rgba(0, 0, 0, .35) !important; }
+html body .blg.wa { background: linear-gradient(180deg, #3BE07F, #1FB955) !important; }
+html body .blg.wc { background: linear-gradient(180deg, #2AD77B, #06AE53) !important; }
+html body :is(.ln-b, .cx2-b.go, .st-btn, .vs-btn).wc .blg, html body :is(.ln-b, .cx2-b.go, .st-btn, .vs-btn).wa .blg { box-shadow: none !important; background: none !important; }
+
+/* E4 · the currency and language cards: wide, horizontal. Samsoom in his circle on the left, the words on the right; the
+   currency change is one slim ticket line (flag, code, amount → flag, code, amount), not two big boxes */
+html body .sn2.lp3.lp3 { width: min(640px, calc(100vw - 28px)) !important; display: grid !important; grid-template-columns: 136px minmax(0, 1fr) !important; column-gap: 26px !important; align-items: center !important; justify-items: start !important; text-align: start !important; padding: 26px 30px 24px !important; }
+html body .sn2.lp3.lp3 > .sn2-sam { position: relative !important; left: auto !important; top: auto !important; margin: 0 !important; width: 136px !important; height: 136px !important; grid-column: 1; grid-row: 1 / span 8; align-self: center !important; }
+html body .sn2.lp3.lp3 > :not(.sn2-sam):not(.sn2-sb) { grid-column: 2; width: 100%; }
+html body .sn2.lp3.lp3 .lp3-batc, html body .sn2.cur-pop.cur-pop .cur-sign { left: 132px !important; right: auto !important; top: calc(50% - 64px) !important; }
+html body .sn2.lp3.lp3 .sn2-h { font-size: 22px !important; line-height: 1.15 !important; margin: 2px 0 0 !important; }
+html body .lp3-veil { place-items: center !important; padding-top: 16px !important; }
+html body .sn2.cur-pop.cur-pop .cur-tk { display: flex !important; align-items: center !important; gap: 14px !important; margin: 14px 0 0 !important; padding: 12px 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-top: 1px solid #ECEEF0 !important; border-bottom: 1px solid #ECEEF0 !important; border-radius: 0 !important; }
+html body .sn2.cur-pop.cur-pop .cur-tk .cur-row { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; min-height: 0 !important; }
+html body .sn2.cur-pop.cur-pop .cur-tk .cur-row img { width: 22px !important; height: 15px !important; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+html body .sn2.cur-pop.cur-pop .cur-tk .cur-row b { font: 700 12px/1 'JetBrains Mono', monospace !important; letter-spacing: .08em; color: #6B6F75 !important; }
+html body .sn2.cur-pop.cur-pop .cur-tk .cur-row em { font: 600 15px/1 'Space Grotesk', Inter, sans-serif !important; color: #8C9096 !important; margin: 0 !important; }
+html body .sn2.cur-pop.cur-pop .cur-tk .cur-row.on b { color: #26282B !important; }
+html body .sn2.cur-pop.cur-pop .cur-tk .cur-row.on em { font-size: 22px !important; font-weight: 700 !important; color: #26282B !important; }
+html body .sn2.cur-pop.cur-pop .cur-tk .cur-sw { position: static !important; transform: rotate(-90deg) !important; margin: 0 !important; width: 24px !important; height: 24px !important; border-radius: 50% !important; display: grid !important; place-items: center !important; background: #F7C032 !important; color: #26282B !important; flex: none; }
+html body .sn2.cur-pop.cur-pop .cur-rate { margin: 10px 0 0 !important; text-align: start !important; }
+@media (max-width: 560px) {
+  html body .sn2.lp3.lp3 { grid-template-columns: 96px minmax(0, 1fr) !important; column-gap: 16px !important; padding: 20px 18px !important; }
+  html body .sn2.lp3.lp3 > .sn2-sam { width: 96px !important; height: 96px !important; }
+  html body .sn2.lp3.lp3 .lp3-batc, html body .sn2.cur-pop.cur-pop .cur-sign { left: 90px !important; top: calc(50% - 50px) !important; }
+  html body .sn2.lp3.lp3 .sn2-h { font-size: 18px !important; }
+  html body .sn2.cur-pop.cur-pop .cur-tk { flex-wrap: wrap; }
+}
+html[data-theme='dark'] body .mdt3.r36-md { background: linear-gradient(180deg, #34363A, #232528) !important; }
+html:not([data-theme='dark']) body .r36-md-x { background: #EEF0F2; color: #6B6F75; }
+html body .sn2.lp3.lp3 { row-gap: 0 !important; align-content: center !important; min-height: 0 !important; height: auto !important; }
+html body .sn2.lp3.lp3 > .sn2-sam { grid-row: 1 / span 6 !important; }
+html body .sn2.lp3.lp3 :is(.sn2-h, .sn2-p, .lp3-eb, .cur-rate) { text-align: start !important; justify-self: start !important; }
+html body .sn2.lp3.lp3 .lp3-meta { margin-top: 14px !important; }
+
+/* F3 · the phone back behind the carton: its hidden edge melts away instead of ending in a hard line */
+html body .pc-img .pc-mback[data-side="l"] { -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+html body .pc-img .pc-mback[data-side="r"] { -webkit-mask-image: linear-gradient(270deg, #000 70%, transparent); mask-image: linear-gradient(270deg, #000 70%, transparent); }
+
+/* G6 · the one button family (also used by the rig's end buttons): icon tile, label, arrow; lift, glow and a shine on hover */
+html body .r36-acts { display: flex !important; gap: 12px !important; flex-wrap: wrap; }
+html body a.r36-k { position: relative; overflow: hidden; display: inline-flex !important; align-items: center; gap: 12px; height: calc(52px * var(--rs, 1)); padding: 0 calc(16px * var(--rs, 1)) 0 calc(11px * var(--rs, 1)); border-radius: 10px; font: 600 calc(15px * var(--rs, 1))/1 Inter, system-ui, sans-serif; text-decoration: none !important; white-space: nowrap; transition: transform .2s, box-shadow .25s, border-color .25s; min-width: calc(230px * var(--rs, 1)); }
+html body a.r36-k > span { flex: 1; }
+html body a.r36-k > i { display: grid; place-items: center; width: calc(30px * var(--rs, 1)); height: calc(30px * var(--rs, 1)); border-radius: 8px; flex: none; }
+html body a.r36-k.y { background: linear-gradient(180deg, #FFCB45, #F7C032) !important; color: #26282B !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 22px -12px rgba(247, 192, 50, .8); border: 0; }
+html body a.r36-k.y > i { background: rgba(38, 40, 43, .12); color: #26282B; }
+html body a.r36-k.g { background: linear-gradient(180deg, #3B3D41, #2C2E31 55%, #242629) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .11); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 10px 22px -12px rgba(0, 0, 0, .7); }
+html body a.r36-k.g > i { background: rgba(247, 192, 50, .14); color: #F7C032; }
+html body a.r36-k.g .ar { color: #F7C032; }
+html body a.r36-k::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); transform: translateX(-120%); transition: transform .6s ease; pointer-events: none; }
+html body a.r36-k:hover { transform: translateY(-2px); }
+html body a.r36-k:hover::after { transform: translateX(120%); }
+html body a.r36-k.y:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 4px rgba(247, 192, 50, .18), 0 14px 28px -12px rgba(247, 192, 50, .9); }
+html body a.r36-k.g:hover { border-color: rgba(247, 192, 50, .55); box-shadow: 0 0 0 4px rgba(247, 192, 50, .1), 0 14px 28px -14px rgba(247, 192, 50, .5); }
+html body a.r36-k:active { transform: scale(.985); }
+
+/* R36 E4 (final): Samsoom is pinned on the left and the text column sits centred beside it, so a short card
+   (language) has no empty strip at the bottom and the headings start on the left like the other lines. */
+html body .sn2.lp3.lp3 { display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: stretch !important; padding: 24px 28px 24px 188px !important; min-height: 188px !important; }
+html body .sn2.lp3.lp3 > .sn2-sam { position: absolute !important; left: 26px !important; top: 50% !important; transform: translateY(-50%) !important; }
+html body .sn2.lp3.lp3 .lp3-batc, html body .sn2.cur-pop.cur-pop .cur-sign { top: calc(50% - 68px) !important; left: 128px !important; }
+html body .sn2.lp3.lp3 .sn2-h { justify-content: flex-start !important; text-align: start !important; }
+html body .sn2.lp3.lp3[dir='rtl'] { padding: 24px 188px 24px 28px !important; }
+html body .sn2.lp3.lp3[dir='rtl'] > .sn2-sam { left: auto !important; right: 26px !important; }
+html body .sn2.lp3.lp3[dir='rtl'] .lp3-batc { left: auto !important; right: 128px !important; }
+@media (max-width: 560px) {
+  html body .sn2.lp3.lp3 { padding: 18px 16px 18px 128px !important; min-height: 132px !important; }
+  html body .sn2.lp3.lp3 > .sn2-sam { left: 16px !important; }
+  html body .sn2.lp3.lp3 .lp3-batc, html body .sn2.cur-pop.cur-pop .cur-sign { top: calc(50% - 50px) !important; left: 86px !important; }
+  html body .sn2.lp3.lp3[dir='rtl'] { padding: 18px 128px 18px 16px !important; }
+  html body .sn2.lp3.lp3[dir='rtl'] > .sn2-sam { right: 16px !important; }
+  html body .sn2.lp3.lp3[dir='rtl'] .lp3-batc { right: 86px !important; }
+}
+
+/* R36 H1: Repair Lab hero, right side: the 3D repair film on a lit studio plinth with two status chips */
+.sp-cine .cine-r.cine-r-repair { width: 520px; inset-inline-end: 3%; transform: translateY(-52%) !important; }
+.r36-rpf.rp-film { position: relative; width: 100%; height: 400px; aspect-ratio: auto; border-radius: 0; overflow: visible; }
+.r36-rpf.rp-film > :is(.r36-rpf-halo, .r36-rpf-floor, .r36-rpf-chip) { width: auto; height: auto; }
+.r36-rpf canvas { position: relative; z-index: 2; width: 100% !important; height: 100% !important; display: block; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); }
+.r36-rpf.rp-film > .r36-rpf-halo { position: absolute; inset: 6% 12% 14%; width: auto; height: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(247, 192, 50, .30), rgba(247, 192, 50, .08) 55%, transparent 75%); filter: blur(10px); z-index: 1; animation: r36Halo 6s ease-in-out infinite; }
+.r36-rpf.rp-film > .r36-rpf-floor { position: absolute; left: 14%; right: 14%; bottom: 2%; width: auto; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent); z-index: 1; }
+.r36-rpf-floor::after { content: ''; position: absolute; left: 10%; right: 10%; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(247, 192, 50, .7), transparent); box-shadow: 0 0 12px rgba(247, 192, 50, .6); }
+.r36-rpf-chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font: 600 12.5px/1 var(--font-body, inherit); color: #fff; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(61, 62, 63, .92), rgba(26, 27, 29, .92)); box-shadow: 0 10px 24px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .10); backdrop-filter: blur(6px); animation: r36ChipF 7s ease-in-out infinite; }
+.r36-rpf-chip b { width: 8px; height: 8px; border-radius: 50%; background: #F7C032; box-shadow: 0 0 10px rgba(247, 192, 50, .9); }
+.r36-rpf-chip.a { top: 12%; inset-inline-start: -2%; }
+.r36-rpf-chip.b { bottom: 14%; inset-inline-end: -2%; animation-delay: -3.5s; }
+@keyframes r36Halo { 50% { opacity: .65; transform: scale(1.06); } }
+@keyframes r36ChipF { 50% { transform: translateY(-6px); } }
+section.sp-hero.sp-cine:has(.cine-r-repair) .cine-word { opacity: 0 !important; }
+@media (max-width: 1400px) { .sp-cine .cine-r.cine-r-repair { width: 440px; } .r36-rpf { height: 340px; } }
+@media (prefers-reduced-motion: reduce) { .r36-rpf-halo, .r36-rpf-chip { animation: none; } }
+
+/* R36 H2: Sam Charge card builder (Home, left box) — "cheap and cartoonish". Now a machined graphite console:
+   brushed surface with a lit top edge, numbered yellow step badges, card faces in their real materials, an
+   engraved name field and a level rail that stays inside the panel. */
+html body #circuit.mx .mx-panel { position: relative; gap: 14px; padding: 26px 26px 28px; border-radius: 22px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px), linear-gradient(162deg, #3D3E3F 0%, #2E3033 38%, #232528 70%, #1A1B1D 100%);
+  box-shadow: 0 34px 60px -24px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.4); }
+html body #circuit.mx .mx-panel::before { content: ''; position: absolute; inset: 0 0 auto; height: 120px; pointer-events: none; background: radial-gradient(120% 100% at 20% 0%, rgba(255,255,255,.09), transparent 70%); }
+html body #circuit.mx .mx-panel::after { content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(247,192,50,.65), transparent); box-shadow: 0 0 14px rgba(247,192,50,.5); }
+html body #circuit.mx .mx-ph { position: relative; gap: 12px; color: rgba(255,255,255,.72); }
+html body #circuit.mx .mx-ph:not(:first-child) { margin-top: 10px; padding-top: 20px; border-top: 0; }
+html body #circuit.mx .mx-ph:not(:first-child)::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,.02)); }
+html body #circuit.mx .mx-ph i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 10.5px/1 'JetBrains Mono', monospace; letter-spacing: 0; color: #26282B;
+  background: radial-gradient(circle at 35% 30%, #FFE7A3, #F7C032 55%, #E2A91C); box-shadow: 0 0 0 3px rgba(247,192,50,.14), 0 0 14px rgba(247,192,50,.45); }
+html body #circuit.mx .mx-panel .mx-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 16px; background: #1A1B1D; box-shadow: inset 0 2px 8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.05); }
+html body #circuit.mx .mx-panel .mx-seg button { flex-direction: column; gap: 9px; padding: 12px 6px 10px !important; border-radius: 11px !important; color: rgba(255,255,255,.55) !important; font: 700 11px/1 'JetBrains Mono', monospace; letter-spacing: .14em;
+  transition: background .25s, color .25s, box-shadow .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
+html body #circuit.mx .mx-panel .mx-seg button:hover { color: #fff !important; transform: translateY(-1px); }
+html body #circuit.mx .mx-panel .mx-seg button.on { color: #fff !important; background: linear-gradient(180deg, #3D3E3F, #2B2D30) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(247,192,50,.6), 0 10px 22px -8px rgba(0,0,0,.8), 0 0 22px -4px rgba(247,192,50,.35) !important; }
+html body #circuit.mx .mx-panel .mx-seg button i { position: relative; flex: none; width: 52px !important; height: 33px !important; border-radius: 5px !important; overflow: hidden; box-shadow: 0 6px 12px -4px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.18) !important; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+html body #circuit.mx .mx-panel .mx-seg button i::before { content: ''; position: absolute; left: 7px; top: 11px; width: 10px; height: 8px; border-radius: 2px; background: linear-gradient(135deg, #FFE7A3, #F7C032 60%, #D99E12); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+html body #circuit.mx .mx-panel .mx-seg button i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 46%, transparent 60%); transform: translateX(-110%); transition: transform .7s ease; }
+html body #circuit.mx .mx-panel .mx-seg button.on i { transform: translateY(-2px) rotate(-4deg) scale(1.06); }
+html body #circuit.mx .mx-panel .mx-seg button.on i::after, html body #circuit.mx .mx-panel .mx-seg button:hover i::after { transform: translateX(110%); }
+html body #circuit.mx .mx-panel .mx-seg .k-circle i { background: linear-gradient(135deg, #FFFFFF, #D9DBDE 45%, #A9ADB2 80%, #E8E9EB) !important; }
+html body #circuit.mx .mx-panel .mx-seg .k-circuit i { background: linear-gradient(135deg, #55585D, #26282B 55%, #3D3E3F) !important; }
+html body #circuit.mx .mx-panel .mx-seg .k-grid i { background: linear-gradient(135deg, #FFE7A3, #F7C032 50%, #E2A91C) !important; }
+html body #circuit.mx .mx-panel .mx-seg .k-grid i::before { background: linear-gradient(135deg, #F4F5F6, #C9CCD0); }
+html body #circuit.mx .mx-panel .mx-f input { height: 50px; padding: 0 16px; border: 0 !important; border-radius: 13px; background: #1A1B1D; color: #fff; font: 600 15px/1 'Space Grotesk', sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.07); transition: box-shadow .25s; }
+html body #circuit.mx .mx-panel .mx-f input::placeholder { color: rgba(255,255,255,.35); letter-spacing: .04em; text-transform: none; font-weight: 500; }
+html body #circuit.mx .mx-panel .mx-f input:focus { outline: 0; box-shadow: inset 0 2px 8px rgba(0,0,0,.6), 0 0 0 2px rgba(247,192,50,.65), 0 0 22px rgba(247,192,50,.25); }
+html body #circuit.mx .mx-panel .mx-lv { gap: 16px; }
+html body #circuit.mx .mx-panel .mx-track { height: 26px; margin: 0 12px; padding: 0; }
+html body #circuit.mx .mx-panel .mx-track::before { left: 0; right: 0; height: 6px; margin-top: -3px; border-radius: 3px; background: #1A1B1D; box-shadow: inset 0 1px 3px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.06); }
+html body #circuit.mx .mx-panel .mx-fill { left: 0; height: 6px; margin-top: -3px; width: calc(100% * var(--p)); border-radius: 3px; background: linear-gradient(90deg, #E2A91C, #F7C032 60%, #FFE7A3); box-shadow: 0 0 14px rgba(247,192,50,.65); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+html body #circuit.mx .mx-panel .mx-track button { width: 16px; height: 16px; margin: 0 -8px; flex: none; background: #3D3E3F; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 4px #26282B; }
+html body #circuit.mx .mx-panel .mx-track button.on { background: radial-gradient(circle at 35% 30%, #FFE7A3, #F7C032 60%, #E2A91C); box-shadow: 0 0 0 4px #26282B, 0 0 12px rgba(247,192,50,.75); }
+html body #circuit.mx .mx-panel .mx-track button[aria-checked='true'] { scale: 1.45; box-shadow: 0 0 0 3px #26282B, 0 0 0 5px rgba(247,192,50,.35), 0 0 18px rgba(247,192,50,.9); }
+html[data-theme='light'] body #circuit.mx .mx-panel { color: #fff; }
+
+/* R36 H3: one steel-graphite for every graphite surface outside Home (page heroes, Shop/Deals header, Membership show,
+   every graphite band): the Home hero's 135° base, a clearly visible brushed-steel sheet at the top-start that fades away
+   diagonally as you go lower, fine diamond plate on the same diagonal, and one soft white shine crossing it. */
+:root { --r36-steel: linear-gradient(160deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.06) 22%, rgba(255,255,255,.015) 46%, rgba(255,255,255,0) 62%),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,0) 1px 3px),
+  linear-gradient(118deg, rgba(255,255,255,0) 34%, rgba(255,255,255,.045) 40%, rgba(255,255,255,.09) 42%, rgba(255,255,255,.045) 44%, rgba(255,255,255,0) 50%),
+  linear-gradient(135deg, #3D3E3F 0%, #26282B 48%, #1A1B1D 100%); }
+html body :is(.sp-cine .cine-wall, .shop-cine .cine-wall, section.ms-show, section.sp-sec.g, section#reviews.rv.rv.rv) { background: var(--r36-steel) !important; background-attachment: scroll !important; }
+html body :is(.sp-cine .cine-wall, .shop-cine .cine-wall, section.ms-show, section.sp-sec.g) { -webkit-mask-image: none; }
+/* brushed grain only shows on the steel sheet: fade it out diagonally with the sheet */
+html body :is(section.ms-show, section.sp-sec.g) { position: relative; isolation: isolate; }
+html body :is(section.ms-show, section.sp-sec.g) > .se-tex { opacity: .35; }
+html[dir='rtl'] body :is(.sp-cine .cine-wall, .shop-cine .cine-wall, section.ms-show, section.sp-sec.g) { background: linear-gradient(200deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.06) 22%, rgba(255,255,255,.015) 46%, rgba(255,255,255,0) 62%),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,0) 1px 3px),
+  linear-gradient(242deg, rgba(255,255,255,0) 34%, rgba(255,255,255,.045) 40%, rgba(255,255,255,.09) 42%, rgba(255,255,255,.045) 44%, rgba(255,255,255,0) 50%),
+  linear-gradient(225deg, #3D3E3F 0%, #26282B 48%, #1A1B1D 100%) !important; }
+
+/* R36 H6: Follow-us heading in brand graphite (was near-black) */
+html body #social .fw-h { color: #26282B !important; -webkit-text-fill-color: #26282B; }
+/* R36 H6: the feed phone "sometimes detaches from its frame / the frame disappears" — Safari flattens or drops the
+   22-slice 3D extrusion under filters and paint containment. On Safari the phone is one flat piece that still tilts in
+   perspective as a whole, and its metal edge is drawn as stacked shadows on the body, so nothing can separate. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  html body #social :is(.fx-tilt, .fx-rig) { transform-style: flat !important; }
+  html body #social :is(.fx-ext, .fx-back) { display: none !important; }
+  html body #social .fx-body { box-shadow: -2px 1px 0 #B8BCC1, -4px 2px 0 #9EA2A8, -6px 3px 0 #85898F, -8px 4px 0 #6E7278, -10px 5px 0 #5B5F65, -14px 18px 30px rgba(38,40,43,.45) !important; }
+  html[dir='rtl'] body #social .fx-body { box-shadow: 2px 1px 0 #B8BCC1, 4px 2px 0 #9EA2A8, 6px 3px 0 #85898F, 8px 4px 0 #6E7278, 10px 5px 0 #5B5F65, 14px 18px 30px rgba(38,40,43,.45) !important; }
+}
+
+/* R36 H8: Request console / Visit card time bar — one clean glowing yellow bar: the day so far fills in glowing yellow,
+   the opening hours sit on the track as soft lit bands, and "now" is a bright yellow bead with a slow pulse. No notches. */
+html body #visit .vs-tl .vs-tl-bar { height: 12px !important; border-radius: 6px !important; overflow: visible; background: #1A1B1D !important; box-shadow: inset 0 2px 4px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.06) !important; }
+html body #visit .vs-tl .vs-tl-bar > i { display: block !important; top: 3px !important; bottom: 3px !important; border-radius: 3px !important; background: rgba(247,192,50,.22) !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.38) !important; }
+html body #visit .vs-tl .vs-tl-h { display: none !important; }
+html body #visit .vs-tl .vs-tl-bar .fill { display: block !important; top: 0 !important; bottom: 0 !important; border-radius: 6px !important; z-index: 1; background: linear-gradient(90deg, rgba(247,192,50,.25), rgba(247,192,50,.75) 70%, #FFD866) !important; box-shadow: 0 0 14px rgba(247,192,50,.55), inset 0 1px 0 rgba(255,255,255,.35) !important; }
+html body #visit .vs-tl .vs-tl-bar .now { z-index: 2; top: 50% !important; bottom: auto !important; width: 16px !important; height: 16px !important; margin: -8px 0 0 -8px !important; border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 30%, #FFF6D6, #F7C032 55%, #E2A91C) !important; box-shadow: 0 0 0 3px #26282B, 0 0 16px 4px rgba(247,192,50,.75) !important; animation: r36Now 2.4s ease-in-out infinite; }
+@keyframes r36Now { 50% { box-shadow: 0 0 0 3px #26282B, 0 0 26px 8px rgba(247,192,50,.55); } }
+html body #visit .vs-tl .vs-tl-l { margin-top: 4px; color: rgba(255,255,255,.45); }
+@media (prefers-reduced-motion: reduce) { html body #visit .vs-tl .vs-tl-bar .now { animation: none; } }
+
+/* R36 H9 (owner: "the Google reviews part has a weird cheap glow at the top left"): the yellow radial blob is gone; the section
+   wears the same steel-graphite as every other graphite surface (set above) */
+html body section#reviews.rv.rv.rv::before { -webkit-mask-image: linear-gradient(160deg, #000, transparent 55%) !important; mask-image: linear-gradient(160deg, #000, transparent 55%) !important; }
+
+/* R36 H10: the finale is a real infinite studio — a lit wall, a soft cove where wall turns into floor (no hard line),
+   an endless floor that runs off into darkness, a warm light pool where the promises stand, contact shadows, vignette. */
+html body section#finale.fz5 { background:
+  radial-gradient(120% 80% at 50% 38%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%),
+  radial-gradient(38% 9% at 50% 76%, rgba(255,236,190,.10), rgba(255,236,190,0) 100%),
+  radial-gradient(70% 7% at 50% 60%, rgba(255,255,255,.09), rgba(255,255,255,0) 100%),
+  linear-gradient(180deg, #33353A 0%, #2C2E32 36%, #26282B 54%, #2F3135 60%, #2A2C2F 66%, #1F2023 80%, #141516 100%) !important; }
+html body section#finale.fz5::after { content: ''; position: absolute; left: 0; right: 0; top: 60%; height: 40%; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
+html body section#finale.fz5 .fz4-pro > span { box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 34px 40px -22px rgba(0,0,0,.85), 0 60px 70px -40px rgba(0,0,0,.6) !important; }
+html body section#finale.fz5 .fz6-floor { bottom: auto; top: 70%; width: 1100px; margin-left: -550px; height: 220px; }
+
+/* R36 H11: the footer language button is the same as the menu bar's: globe + language initials (EN, FR, ع…) + chevron */
+html body .se-lm.up .se-lm-btn { gap: 7px; padding-inline: 12px 10px; }
+html body .se-lm.up .se-lm-btn > b { display: inline-block !important; font: 700 12.5px/1 'Space Grotesk', sans-serif; letter-spacing: .06em; color: #fff; }
+html body .se-lm.up .se-lm-btn > .chev { display: inline-block !important; opacity: .7; transform: rotate(180deg); }
+
+/* R36 I1: the "sent" toast carries a second line (where to follow it) and one action (Open / Sign in) */
+html body .se-toast .se-toast-sub { display: block; margin-top: 3px; font: 500 12px/1.35 Inter, sans-serif; opacity: .72; }
+html body .se-toast .se-toast-act { flex: none; margin-inline-start: 6px; padding: 7px 12px; border-radius: 999px; font: 700 12px/1 Inter, sans-serif; color: #26282B; text-decoration: none;
+  background: linear-gradient(180deg, #FFD866, #F7C032); box-shadow: 0 4px 10px -4px rgba(247,192,50,.8), inset 0 1px 0 rgba(255,255,255,.5); transition: transform .2s; }
+html body .se-toast .se-toast-act:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -4px rgba(247,192,50,.9), inset 0 1px 0 rgba(255,255,255,.5); }
+
+/* R36 J1 (owner: the shop's "where you are" design is unchanged, redesign it): one breadcrumb for every page. A recessed
+   capsule; Home is a small chip with a house; yellow chevrons between steps; the page you are on is a lit yellow pill.
+   Light pages (.dark = dark text) get the same capsule in white steel. */
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb { display: inline-flex !important; align-items: center; gap: calc(6px * var(--rs, 1)) !important; width: auto !important; max-width: 100%;
+  padding: calc(4px * var(--rs, 1)) calc(5px * var(--rs, 1)) !important; border-radius: 999px !important; border: 0 !important;
+  background: linear-gradient(180deg, rgba(0,0,0,.28), rgba(255,255,255,.04)) !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06), 0 1px 0 rgba(255,255,255,.06) !important;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); overflow: hidden; white-space: nowrap; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb > a, html body:not(#r0):not(#r1):not(#r2) .sp-crumb > span {
+  display: inline-flex !important; align-items: center; gap: 6px; padding: calc(6px * var(--rs, 1)) calc(11px * var(--rs, 1)) !important; border-radius: 999px !important; border: 0 !important;
+  font: 600 calc(12px * var(--rs, 1))/1 Inter, system-ui, sans-serif !important; letter-spacing: .02em !important; text-transform: none !important; text-decoration: none !important;
+  color: rgba(255,255,255,.72) !important; background: transparent !important; box-shadow: none !important; transition: color .2s, background .2s, transform .2s; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb > a:first-child { padding-inline-start: calc(7px * var(--rs, 1)) !important; background: rgba(255,255,255,.07) !important; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb > a:first-child::before { content: ''; flex: none; width: calc(15px * var(--rs, 1)); height: calc(15px * var(--rs, 1)); background: #F7C032;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center / contain no-repeat; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb > a:hover { color: #fff !important; background: rgba(247,192,50,.14) !important; transform: translateY(-1px); }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb > i { flex: none; display: block !important; width: 6px !important; height: 6px !important; margin: 0 1px !important; border: 0 !important; border-top: 1.8px solid #F7C032 !important; border-right: 1.8px solid #F7C032 !important;
+  border-radius: 1px !important; background: none !important; box-shadow: none !important; opacity: .85; transform: rotate(45deg); }
+html[dir="rtl"] body:not(#r0):not(#r1):not(#r2) .sp-crumb > i { transform: rotate(-135deg); }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb > :is(span[aria-current], span:last-child) { color: #26282B !important; font-weight: 700 !important;
+  background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 0 0 1px rgba(255,216,102,.5), 0 4px 14px -4px rgba(247,192,50,.85), inset 0 1px 0 rgba(255,255,255,.55) !important; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb.dark { background: linear-gradient(180deg, #E9EBEE, #F7F8FA) !important; box-shadow: inset 0 1px 3px rgba(38,40,43,.18), inset 0 0 0 1px rgba(38,40,43,.06), 0 1px 0 #fff !important; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb.dark > a, html body:not(#r0):not(#r1):not(#r2) .sp-crumb.dark > span { color: rgba(38,40,43,.7) !important; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb.dark > a:first-child { background: #fff !important; box-shadow: 0 1px 2px rgba(38,40,43,.12) !important; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb.dark > a:first-child::before { background: #26282B; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb.dark > a:hover { color: #26282B !important; background: rgba(247,192,50,.22) !important; }
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb.dark > :is(span[aria-current], span:last-child) { color: #26282B !important; }
+@media (max-width: 640px) { html body:not(#r0):not(#r1):not(#r2) .shop-hd .sp-crumb > a:first-child { padding-inline-end: calc(11px * var(--rs, 1)) !important; } }
+
+/* R36 J2: search dropdown families = the shop's eight families (on-request ones say so) */
+html body .ss-drop .ss-fams > button { position: relative; }
+html body .ss-drop .ss-fams > button em { display: block; margin-top: 2px; font: 600 9.5px/1 "JetBrains Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: #B98A12; }
+
+/* R36 J4 (owner: the full filter pop-up is awful: divider lines everywhere and a weird grey background). One clean sheet:
+   white in light mode, graphite in dark; no rule lines; sections are soft floating cards; the section list is a column of
+   pills (the open one lit yellow). J5: every part of it follows the theme. */
+html body .cz-veil .cz { background: #FFFFFF !important; border: 0 !important; box-shadow: 0 40px 90px -30px rgba(0,0,0,.55), 0 0 0 1px rgba(38,40,43,.06) !important; }
+html body .cz-veil .cz .cz-top { background: #FFFFFF !important; border: 0 !important; box-shadow: 0 10px 24px -20px rgba(38,40,43,.35) !important; position: relative; z-index: 2; }
+html body .cz-veil .cz .cz-nav { background: #FFFFFF !important; border: 0 !important; box-shadow: none !important; padding: 14px 10px 14px 14px !important; display: flex !important; flex-direction: column; gap: 3px; }
+html body .cz-veil .cz .cz-nav > button { border: 0 !important; border-radius: 12px !important; margin: 0 !important; padding: 10px 14px !important; background: transparent !important; box-shadow: none !important;
+  color: rgba(38,40,43,.72) !important; font: 600 14px/1.1 Inter, sans-serif !important; text-align: start; transition: background .2s, color .2s, transform .2s; }
+html body .cz-veil .cz .cz-nav > button::before, html body .cz-veil .cz .cz-nav > button::after { display: none !important; }
+html body .cz-veil .cz .cz-nav > button:hover { background: #F4F5F7 !important; color: #26282B !important; transform: translateX(2px); }
+html[dir="rtl"] body .cz-veil .cz .cz-nav > button:hover { transform: translateX(-2px); }
+html body .cz-veil .cz .cz-nav > button.on { color: #26282B !important; font-weight: 700 !important; background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 6px 16px -8px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.55) !important; }
+html body .cz-veil .cz .cz-body { background: #FFFFFF !important; border: 0 !important; box-shadow: none !important; }
+html body .cz-veil .cz .cz-sec { background: #FFFFFF !important; border: 0 !important; border-radius: 18px !important; box-shadow: 0 1px 2px rgba(38,40,43,.06), 0 10px 26px -18px rgba(38,40,43,.35), inset 0 0 0 1px rgba(38,40,43,.05) !important; overflow: visible !important; }
+html body .cz-veil .cz .cz-sec > h3 { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-bottom: 4px !important; }
+html body .cz-veil .cz .cz-sec > h3::before { background: #F7C032 !important; box-shadow: 0 0 8px rgba(247,192,50,.7) !important; }
+html body .cz-veil .cz :is(.cz-opts, .cz-brands, .cz-grades, .cz-models, .cz-presets) > * { border-color: transparent !important; }
+html body .cz-veil .cz :is(.cz-opt, .cz-brand) { border: 0 !important; background: #F6F7F9 !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.05) !important; transition: background .2s, box-shadow .2s, transform .2s; }
+html body .cz-veil .cz :is(.cz-opt, .cz-brand):hover { background: #FFFFFF !important; transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(38,40,43,.35), 0 0 0 1px rgba(247,192,50,.45) !important; }
+html body .cz-veil .cz :is(.cz-opt, .cz-brand).on { background: #FFF8E2 !important; box-shadow: 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(247,192,50,.8) !important; }
+html body .cz-veil .cz .cz-foot { background: #FFFFFF !important; border: 0 !important; box-shadow: 0 -10px 24px -20px rgba(38,40,43,.35) !important; }
+html body .cz-veil .cz .cz-foot .sp-btn.ghost { text-decoration: none !important; }
+html body .cz-veil .cz :is(input[type="number"], input[type="text"], input[type="search"]) { border: 0 !important; background: #F4F5F7 !important; box-shadow: inset 0 1px 3px rgba(38,40,43,.14) !important; }
+/* dark */
+html[data-theme='dark'] body .cz-veil .cz, html[data-theme='dark'] body .cz-veil .cz :is(.cz-top, .cz-nav, .cz-body, .cz-foot) { background: #26282B !important; color: #fff; }
+html[data-theme='dark'] body .cz-veil .cz { box-shadow: 0 40px 90px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06) !important; }
+html[data-theme='dark'] body .cz-veil .cz .cz-nav > button { color: rgba(255,255,255,.66) !important; }
+html[data-theme='dark'] body .cz-veil .cz .cz-nav > button:hover { background: rgba(255,255,255,.06) !important; color: #fff !important; }
+html[data-theme='dark'] body .cz-veil .cz .cz-nav > button.on { color: #26282B !important; }
+html[data-theme='dark'] body .cz-veil .cz .cz-sec { background: #2E3034 !important; box-shadow: 0 10px 26px -18px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.05) !important; }
+html[data-theme='dark'] body .cz-veil .cz .cz-sec > h3, html[data-theme='dark'] body .cz-veil .cz .cz-tt b { color: #fff !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand) { background: #35373B !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05) !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand):hover { background: #3B3D42 !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand).on { background: rgba(247,192,50,.14) !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(input[type="number"], input[type="text"], input[type="search"]) { background: #1F2023 !important; color: #fff !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.5) !important; }
+
+/* J2: bigger part pictures in the search dropdown */
+html body .ss-drop .ss-fams > button img { width: 64px !important; height: 64px !important; filter: drop-shadow(0 8px 8px rgba(38,40,43,.2)); }
+
+/* R36 J9 (owner: "Showing" the same size as the rest, bold is fine; sort buttons follow the universal rules; no odd box
+   outline when clicked; never behind the products). */
+html body:not(#r0):not(#r1):not(#r2) .shop-scope .ssc-l > small { font: 700 calc(15px * var(--rs, 1))/1.2 Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(38,40,43,.55) !important; margin-inline-end: 6px; }
+html body .shop-scope .ssc-l { display: flex; align-items: baseline; flex-wrap: wrap; }
+html body .shop-top, html body .shop-top .shop-bar { position: relative; z-index: 30; }
+html body .shop-top .sm-sheet { z-index: 60 !important; }
+html body .shop-bar :is(button, .sm-btn):focus { outline: none !important; }
+html body .shop-bar :is(button, .sm-btn):focus-visible { outline: none !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(247,192,50,.85) !important; }
+html body .shop-bar :is(.shop-sidebtn, .sm-btn, .shop-fbtn) { border: 0 !important; background: linear-gradient(180deg, #FFFFFF, #F1F2F4) !important; box-shadow: 0 1px 2px rgba(38,40,43,.1), 0 6px 14px -10px rgba(38,40,43,.4), inset 0 1px 0 #fff !important; transition: transform .2s, box-shadow .2s !important; }
+html body .shop-bar :is(.shop-sidebtn, .sm-btn, .shop-fbtn):hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 10px 22px -10px rgba(247,192,50,.8), inset 0 1px 0 #fff !important; }
+html[data-theme='dark'] body .shop-bar :is(.shop-sidebtn, .sm-btn, .shop-fbtn) { background: linear-gradient(180deg, #3A3C40, #2C2E32) !important; color: #fff !important; box-shadow: 0 6px 14px -10px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08) !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .shop-scope .ssc-l > small { color: rgba(255,255,255,.55) !important; }
+/* J10 (owner: "How to get trade prices" is bold text, not a separate button) */
+html body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a, html body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a:hover { display: inline !important; padding: 0 !important; margin: 0 0 0 4px !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; transform: none !important; font-weight: 800 !important; color: #26282B !important; text-decoration: none !important; }
+html body .shop-meta .sm-trade a::after { content: ' →'; display: inline !important; position: static !important; background: none !important; transition: margin .2s; }
+html body .shop-meta .sm-trade a:hover::after { margin-inline-start: 3px; transform: none !important; }
+html body .shop-meta .sm-trade a:hover { color: #B98A12 !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a { color: #fff !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a:hover { color: #F7C032 !important; }
+/* R36 J12: the QR's centre is the chosen app (WhatsApp / WeChat), else our own logo */
+html body .shr-qr .se-qr-logo img.shr-qr-se { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #fff; }
+
+/* R36 J7: when a drawer or a pop-up opens (cart, menu, any dialog) the sticky search bar steps under it, so its Compare
+   and search never cover the drawer's own header or block its buttons */
+html:has(aside[data-drawer], .cz-veil, .wc-veil, .ct-veil, [role="dialog"][aria-modal="true"]) body .shop-dock.shop-dock.shop-dock:not(:has(.ss.open)) { z-index: 1 !important; pointer-events: none !important; filter: blur(4px); opacity: .5; transition: opacity .2s, filter .2s; }
+/* R36 J6: the "nothing to compare yet" note is light by default and graphite only in dark mode */
+html body .cmp-hint { background: linear-gradient(180deg, #FFFFFF, #F6F7F9) !important; color: #26282B !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 18px 40px -14px rgba(38,40,43,.45), 0 0 24px -8px rgba(247,192,50,.55) !important; }
+html body .cmp-hint::before { background: #FFFFFF !important; border-left: 1px solid rgba(247,192,50,.55) !important; border-top: 1px solid rgba(247,192,50,.55) !important; }
+html body .cmp-hint b { color: #26282B !important; }
+html body .cmp-hint small { color: rgba(38,40,43,.72) !important; }
+html[data-theme='dark'] body .cmp-hint { background: linear-gradient(180deg, #303236, #26282B) !important; color: #fff !important; box-shadow: 0 0 0 1px rgba(247,192,50,.35), 0 18px 40px -14px rgba(0,0,0,.6) !important; }
+html[data-theme='dark'] body .cmp-hint::before { background: #303236 !important; border-color: rgba(247,192,50,.35) !important; }
+html[data-theme='dark'] body .cmp-hint b { color: #F7C032 !important; }
+html[data-theme='dark'] body .cmp-hint small { color: rgba(255,255,255,.8) !important; }
+/* R36 J12: the share sheet keeps its part picture in every tab (the e-mail tab left an empty gap) and "The part" card
+   shows the part itself: picture, grade, title and price */
+html body .cx2.lit.shr .cx2-mark.shr-mark { display: grid !important; place-items: center; flex: none !important; width: 52px !important; height: 52px !important; padding: 4px !important; border-radius: 14px !important;
+  background: #fff !important; box-shadow: 0 6px 14px -8px rgba(38,40,43,.45), inset 0 0 0 1px rgba(38,40,43,.06) !important; overflow: hidden; }
+html body .cx2.lit.shr .cx2-mark.shr-mark > img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+html body .cx2.lit.shr .cx2-heading { justify-content: flex-start !important; }
+html body .cx2.lit.shr .shr-part { position: relative; padding-inline-end: 112px !important; min-height: 120px; }
+html body .cx2.lit.shr .shr-part .shr-pimg { position: absolute; inset-inline-end: 10px; top: 50%; width: 96px; height: 96px; transform: translateY(-50%); border-radius: 14px; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, #FFFFFF, #EEF0F2); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
+html body .cx2.lit.shr .shr-part .shr-pimg img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(38,40,43,.25)); }
+html[data-theme='dark'] body .cx2.lit.shr .shr-part .shr-pimg { background: radial-gradient(circle at 50% 40%, #3A3C40, #2A2C30); }
+
+/* R36 J14 · Save to a list: the part on top, "Your lists" as its own area (search once there are a few), an empty state
+   with Samsoom, "Create a new list" as a separate step, and Open in My Bench at the foot */
+html body .shs-part { display: flex; align-items: center; gap: 14px; padding: 12px; margin-bottom: 14px; border-radius: 16px; background: linear-gradient(180deg, #FFFFFF, #F6F7F9); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06), 0 8px 20px -16px rgba(38,40,43,.5); }
+html body .shs-part-img { flex: none; width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #fff, #EDEFF2); }
+html body .shs-part-img img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(38,40,43,.25)); }
+html body .shs-part > span:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+html body .shs-part b { font: 700 15px/1.25 Inter, sans-serif; color: #26282B; }
+html body .shs-part small { font: 700 13px/1 Inter, sans-serif; color: #26282B; padding: 4px 8px; border-radius: 8px; background: #FFF4D2; }
+html body .shs-area { padding: 12px; border-radius: 16px; background: #F6F7F9; box-shadow: inset 0 1px 3px rgba(38,40,43,.08); }
+html body .shs-area-h { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; }
+html body .shs-area-h b { font: 700 13px/1 Inter, sans-serif; color: #26282B; }
+html body .shs-area-h em { font: 700 11px/1 "JetBrains Mono", monospace; font-style: normal; padding: 4px 7px; border-radius: 999px; background: #26282B; color: #F7C032; }
+html body .shs-find { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 0 12px; height: 40px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); color: rgba(38,40,43,.5); }
+html body .shs-find:focus-within { box-shadow: 0 0 0 2px rgba(247,192,50,.8), 0 6px 16px -10px rgba(247,192,50,.9); }
+html body .shs-find input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 500 14px Inter, sans-serif; color: #26282B; }
+html body .shs-area .shs-lists { max-height: 240px; overflow: auto; }
+html body .shs-empty { display: flex; align-items: center; gap: 14px; padding: 6px 4px; }
+html body .shs-empty img { flex: none; width: 64px; height: auto; filter: drop-shadow(0 8px 10px rgba(38,40,43,.2)); animation: r36SamBob 3.2s ease-in-out infinite; }
+html body .shs-empty b { display: block; font: 700 15px/1.2 'Space Grotesk', Inter, sans-serif; color: #26282B; margin-bottom: 4px; }
+html body .shs-empty small { font: 500 13px/1.4 Inter, sans-serif; color: rgba(38,40,43,.65); }
+@keyframes r36SamBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+html body .shs-none.sm { margin: 4px 2px; font-size: 13px; }
+html body .shs-mk { margin-top: 12px; padding: 12px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(247,192,50,.5), 0 10px 24px -16px rgba(247,192,50,.9); display: grid; gap: 8px; }
+html body .shs-mk .shs-area-h { margin-bottom: 2px; justify-content: space-between; }
+html body .shs-mk-x { border: 0; background: none; font: 600 12.5px Inter, sans-serif; color: rgba(38,40,43,.6); cursor: pointer; }
+html body .shs-mk-x:hover { color: #26282B; }
+html body .shs-mk-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; height: 46px; border: 0; border-radius: 14px; cursor: pointer;
+  font: 700 14px Inter, sans-serif; color: #26282B; background: linear-gradient(180deg, #FFFFFF, #F1F2F4); box-shadow: 0 1px 2px rgba(38,40,43,.1), 0 8px 18px -12px rgba(38,40,43,.45), inset 0 1px 0 #fff; transition: transform .2s, box-shadow .2s; }
+html body .shs-mk-open span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #F7C032; font-size: 16px; line-height: 1; box-shadow: 0 0 10px rgba(247,192,50,.7); }
+html body .shs-mk-open:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 12px 24px -12px rgba(247,192,50,.9), inset 0 1px 0 #fff; }
+html body a.shs-all.shs-bench { display: flex !important; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; height: 44px; border-radius: 14px; text-decoration: none !important;
+  font: 700 14px Inter, sans-serif; color: #fff !important; background: linear-gradient(180deg, #3A3C40, #26282B); box-shadow: 0 10px 22px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); transition: transform .2s, box-shadow .2s; }
+html body a.shs-all.shs-bench:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.5), 0 14px 26px -12px rgba(247,192,50,.6); }
+html body a.shs-all.shs-bench svg { color: #F7C032; }
+html[data-theme='dark'] body :is(.shs-part, .shs-mk, .shs-find, .shs-mk-open) { background: #2E3034; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+html[data-theme='dark'] body .shs-area { background: #232528; box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+html[data-theme='dark'] body :is(.shs-part b, .shs-area-h b, .shs-empty b, .shs-mk-open, .shs-find input) { color: #fff; }
+html[data-theme='dark'] body .shs-empty small { color: rgba(255,255,255,.65); }
+html[data-theme='dark'] body .shs-part-img { background: radial-gradient(circle at 50% 40%, #3A3C40, #2A2C30); }
+@media (prefers-reduced-motion: reduce) { html body .shs-empty img { animation: none; } }
+
+/* R36 J15 (owner: no dead-yellow hover and no graphite outline; every button = a soft yellow glow, a lift and a shine).
+   The shop, the product view, the filter sheet and the shop's pop-ups share one hover: lift 1-2px, soft yellow rim and
+   glow, colour kept (never flattened); the main yellow buttons keep their own light sweep; pressing pushes back down. */
+html body :is(.shop-main, .shop-hd, .pv, .cz, .shs, .cx2, .cmp, .shop-dock) :is(.sp-btn, .sp-chip, .pc-add, .shs-b, .cx2-b, .shop-cz2, .dk-b, .shs-mk-open, .cz-preset) {
+  outline: none !important; border-color: transparent !important;
+  transition: transform .22s cubic-bezier(.2,.9,.3,1.2), box-shadow .22s, filter .22s !important; }
+html body :is(.shop-main, .shop-hd, .pv, .cz, .shs, .cx2, .cmp, .shop-dock) :is(.sp-btn, .sp-chip, .pc-add, .shs-b, .cx2-b, .shop-cz2, .dk-b, .shs-mk-open, .cz-preset):is(:hover, :focus-visible):not(:disabled) {
+  transform: translateY(-2px); filter: none !important; opacity: 1;
+  box-shadow: 0 0 0 1px rgba(247,192,50,.5), 0 12px 26px -12px rgba(247,192,50,.85), 0 0 22px -10px rgba(247,192,50,.7) !important; }
+html body :is(.shop-main, .shop-hd, .pv, .cz, .shs, .cx2, .cmp, .shop-dock) :is(.sp-btn, .sp-chip, .pc-add, .shs-b, .cx2-b, .shop-cz2, .dk-b, .shs-mk-open, .cz-preset):active:not(:disabled) { transform: translateY(0) scale(.98); transition-duration: .08s !important; }
+@media (prefers-reduced-motion: reduce) { html body :is(.shop-main, .shop-hd, .pv, .cz, .shs, .cx2, .cmp, .shop-dock) :is(.sp-btn, .sp-chip, .pc-add, .shs-b, .cx2-b, .shop-cz2, .dk-b, .shs-mk-open, .cz-preset) { transition: none !important; } }
+
+/* R36 J16 (owner: Q&A background like Home: steel at the top on a diagonal, fading lower, with shine and texture).
+   The light sections' steel: a brushed light-steel sheet on a 160° diagonal at the top that fades into the page,
+   fine brushed lines, and one soft shine band. Dark theme uses the graphite steel. */
+html body section.fq-sec { position: relative; isolation: isolate; background:
+  linear-gradient(160deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 26%),
+  linear-gradient(118deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 38%, rgba(255,255,255,0) 46%),
+  repeating-linear-gradient(90deg, rgba(38,40,43,.018) 0 1px, rgba(255,255,255,0) 1px 3px),
+  linear-gradient(170deg, #DADDE1 0%, #E8EAED 18%, #F2F3F4 40%, #F7F7F5 70%) !important; }
+html body section.fq-sec::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; z-index: -1; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9), rgba(255,255,255,0)); }
+html[dir='rtl'] body section.fq-sec { background:
+  linear-gradient(200deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 26%),
+  linear-gradient(242deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 38%, rgba(255,255,255,0) 46%),
+  repeating-linear-gradient(90deg, rgba(38,40,43,.018) 0 1px, rgba(255,255,255,0) 1px 3px),
+  linear-gradient(190deg, #DADDE1 0%, #E8EAED 18%, #F2F3F4 40%, #F7F7F5 70%) !important; }
+html[data-theme='dark'] body section.fq-sec { background: var(--r36-steel) !important; }
+html body .fq-foot .fq-more-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+html body .fq-foot button.fq-more.fq-full { border: 0; cursor: pointer; padding: 10px 16px; border-radius: 999px; font: 700 13.5px Inter, sans-serif; color: #26282B;
+  background: linear-gradient(180deg, #FFD866, #F7C032); box-shadow: 0 8px 18px -10px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.55); transition: transform .2s, box-shadow .2s; }
+html body .fq-foot button.fq-more.fq-full:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 12px 24px -10px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.55); }
+
+/* R36 J8 · Shop ads share one set of rules (owner: tags huge and ugly, odd boxes, different colours, the position bar huge
+   and touching the edges; rules for title, text and animation placement):
+   - one small tag for every ad (side tiles, film, in-list ads, topic ads): 9.5px mono caps in a slim pill; graphite pill
+     with yellow letters on yellow/white ads, a soft yellow pill on graphite ads; "Ad" sits inside it after a thin rule;
+   - the film's position bar is a compact track (max 220px) inset 24px from the corner, never edge to edge;
+   - chips inside ads are filled (no outline and no side bar);
+   - every ad keeps 24px inner padding: tag, then title, then text, then the button, left-aligned (right in RTL). */
+html body:not(#r0):not(#r1):not(#r2) :is(.sxp-tile .sxp-k, .ia3-k, .cad-k) { display: inline-flex !important; align-items: center; gap: 6px !important; align-self: flex-start;
+  padding: 4px 9px !important; border: 0 !important; border-radius: 999px !important; font: 700 calc(9.5px * var(--rs, 1))/1 'JetBrains Mono', ui-monospace, monospace !important; letter-spacing: .14em !important;
+  background: #26282B !important; color: #F7C032 !important; box-shadow: 0 4px 10px -6px rgba(0,0,0,.5) !important; }
+html body:not(#r0):not(#r1):not(#r2) :is(.sxp-tile.d .sxp-k, .ia3[data-tone='d'] .ia3-k, .cad .cad-k) { background: rgba(247,192,50,.16) !important; color: #F7C032 !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.22) !important; }
+html body .ia3-k em { font-style: normal; opacity: .7; padding-inline-start: 6px; border-inline-start: 1px solid currentColor; }
+html body .ia3-k .ia3-badge { display: none !important; }
+html body .sxp-reel .reel-bar { inset-inline: auto !important; left: 24px !important; top: 20px !important; width: min(220px, 34%); gap: 4px !important; z-index: 6; }
+html[dir='rtl'] body .sxp-reel .reel-bar { left: auto !important; right: 24px !important; }
+html body .sxp-reel .reel-bar i { height: 3px !important; border-radius: 3px !important; overflow: hidden; }
+html body .ia3 .ia3-dots { inset-inline-start: 24px; }
+html body .ia3 .ia3-chips i, html body .ia3[data-tone] .ia3-chips i { border: 0 !important; border-inline-start: 0 !important; border-radius: 999px !important; padding: 6px 11px !important; font-size: 10px !important;
+  background: rgba(255,255,255,.1) !important; color: rgba(255,255,255,.9) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; }
+html body .ia3[data-tone='w'] .ia3-chips i { background: #EEF0F2 !important; color: #3D3E3F !important; box-shadow: none !important; }
+html body .ia3[data-tone='y'] .ia3-chips i { background: rgba(38,40,43,.12) !important; color: #26282B !important; box-shadow: none !important; }
+html body .ia3 .ia3-chips i::before { content: ''; display: inline-block; width: 5px; height: 5px; margin-inline-end: 6px; border-radius: 50%; background: #F7C032; vertical-align: middle; box-shadow: 0 0 6px rgba(247,192,50,.8); }
+html body .ia3[data-tone='y'] .ia3-chips i::before { background: #26282B; box-shadow: none; }
+/* J4: price shortcuts and other chips inside the filter sheet are filled, never outline-only */
+html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button) { border: 0 !important; background: #F1F2F4 !important; color: #26282B !important; box-shadow: none !important; }
+html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button):hover { background: #FFF4D2 !important; box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 8px 18px -10px rgba(247,192,50,.85) !important; }
+html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button):is(.on, [aria-pressed="true"]) { background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 6px 14px -8px rgba(247,192,50,.95) !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button) { background: #35373B !important; color: #fff !important; }
+/* J16: on the shop the Q&A is a graphite section: it gets the Home steel (diagonal sheen at the top fading lower, brushed
+   lines, a shine band) on top of its graphite */
+html.se-f-shopgrid body #faq.fq-sec.fq-sec, html.se-f-shopgrid main #faq.fq-sec.fq-sec { background: var(--r36-steel) !important; }
+html[dir='rtl'].se-f-shopgrid body #faq.fq-sec.fq-sec { background: var(--r36-steel-rtl, var(--r36-steel)) !important; }
+html.se-f-shopgrid body #faq.fq-sec .fq-foot a.fq-more { background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px -12px rgba(0,0,0,.7) !important; }
+html.se-f-shopgrid body #faq.fq-sec .fq-foot a.fq-more:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(247,192,50,.45), 0 12px 24px -12px rgba(247,192,50,.6), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+
+/* R36 K2 (owner: on the Samsoom page the welcome cards nearly hit the chat input and the greeting sits too low): the
+   welcome starts near the top and always keeps a clear gap above the input. */
+html body .ak .ak-hello3 { justify-content: flex-start !important; padding: clamp(18px, 6vh, 64px) 16px 48px !important; }
+html body .ak .ak3-frame { width: 104px !important; height: 104px !important; margin-bottom: 14px; }
+html body .ak .ak3-sub { margin-bottom: 24px !important; }
+html body .ak .ak3-cards { margin-bottom: 24px; }
+/* R36 K3 (owner: the features and buttons are bland white with no brand effects): the house finish on the Samsoom page.
+   Cards are lit white tiles with a soft yellow corner light, a lift, a yellow rim and a shine on hover; the input glows
+   yellow when you type; the mode switch is a recessed track; send lights up yellow once there is something to send. */
+html body .ak .ak3-frame { box-shadow: 0 0 0 6px #FFFFFF, 0 0 0 7px rgba(247,192,50,.35), 0 0 42px -6px rgba(247,192,50,.75), 0 18px 36px -14px rgba(38,40,43,.4) !important; }
+html body .ak .ak3-card { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 0% 0%, rgba(247,192,50,.10), rgba(247,192,50,0) 45%), linear-gradient(180deg, #FFFFFF, #F7F8FA) !important;
+  box-shadow: inset 0 0 0 1px rgba(38,40,43,.06), 0 1px 2px rgba(38,40,43,.06), 0 10px 22px -16px rgba(38,40,43,.4) !important; }
+html body .ak .ak3-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 65%); transform: translateX(-120%); transition: transform .8s ease; }
+html body .ak .ak3-card:hover::after { transform: translateX(120%); }
+html body .ak .ak3-card:hover, html body .ak .ak3-card.on { transform: translateY(-2px); box-shadow: 0 0 0 1.5px #F7C032, 0 0 24px -8px rgba(247,192,50,.8), 0 14px 26px -14px rgba(38,40,43,.35) !important; }
+html body .ak .ak3-ic { background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 6px 14px -6px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.55) !important; }
+html body .ak .ak-in { transition: box-shadow .25s; }
+html body .ak .ak-in:focus-within { box-shadow: 0 0 0 1.5px rgba(247,192,50,.85), 0 0 30px -8px rgba(247,192,50,.65), 0 18px 36px -22px rgba(38,40,43,.45) !important; }
+html body .ak .ak-seg2 { background: #EEF0F2 !important; box-shadow: inset 0 1px 3px rgba(38,40,43,.14) !important; border: 0 !important; }
+html body .ak .ak-seg2 > button[aria-selected="true"] { background: linear-gradient(180deg, #3A3C40, #26282B) !important; color: #fff !important; box-shadow: 0 4px 10px -4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1) !important; }
+html body .ak .ak-seg2 > button[aria-selected="true"] svg { color: #F7C032; stroke: #F7C032; }
+html body .ak .ak-pick-b { background: #FFF6DA !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.45) !important; transition: box-shadow .2s, transform .2s; }
+html body .ak .ak-pick-b:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(247,192,50,.8), 0 8px 18px -10px rgba(247,192,50,.9) !important; }
+html body .ak .ak-send:not(:disabled) { background: linear-gradient(180deg, #FFD866, #F7C032) !important; color: #26282B !important; box-shadow: 0 8px 18px -8px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.55) !important; transition: transform .2s, box-shadow .2s; }
+html body .ak .ak-send:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 12px 24px -8px rgba(247,192,50,1), inset 0 1px 0 rgba(255,255,255,.55) !important; }
+html body .ak .ak-new { border-radius: 12px !important; background: linear-gradient(180deg, #FFD866, #F7C032) !important; color: #26282B !important; font-weight: 700 !important; box-shadow: 0 8px 18px -10px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.5) !important; transition: transform .2s, box-shadow .2s; }
+html body .ak .ak-new:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 12px 22px -10px rgba(247,192,50,1) !important; }
+html[data-theme='dark'] body .ak .ak3-card { background: radial-gradient(120% 140% at 0% 0%, rgba(247,192,50,.12), rgba(247,192,50,0) 45%), linear-gradient(180deg, #303236, #2A2C30) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06) !important; }
+html[data-theme='dark'] body .ak .ak3-card::after { background: linear-gradient(110deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.12) 50%, rgba(255,255,255,0) 65%); }
+html[data-theme='dark'] body .ak .ak-seg2 { background: #1F2023 !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.6) !important; }
+html[data-theme='dark'] body .ak .ak-pick-b { background: rgba(247,192,50,.12) !important; color: #fff !important; }
+@media (prefers-reduced-motion: reduce) { html body .ak .ak3-card::after { display: none; } }
+/* K6: "Latest" brings the chat back to the newest line once the visitor has scrolled up */
+html body .ak .ak-dock { position: relative; }
+html body .ak .ak-latest { position: absolute; z-index: 6; inset-inline-start: 50%; bottom: calc(100% + 12px); translate: -50% 0; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #3A3C40, #26282B); color: #fff; font: 600 13px/1 Inter, sans-serif; cursor: pointer; box-shadow: 0 0 0 1px rgba(247,192,50,.45), 0 10px 22px -10px rgba(0,0,0,.6); animation: ak3Up .3s cubic-bezier(.2,.8,.2,1) both; }
+html[dir='rtl'] body .ak .ak-latest { translate: 50% 0; }
+html body .ak .ak-latest svg { color: #F7C032; }
+html body .ak .ak-latest:hover { box-shadow: 0 0 0 1.5px #F7C032, 0 0 22px -6px rgba(247,192,50,.8), 0 10px 22px -10px rgba(0,0,0,.6); }
+/* K8: the live chat says where the conversation is kept, and a failed send says so */
+html body .lc .lc-sent { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #FFF6DA; color: #26282B; font: 500 12.5px/1.4 Inter, sans-serif; }
+html body .lc .lc-sent i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2EBD6B; box-shadow: 0 0 0 3px rgba(46,189,107,.18); }
+html body .lc .lc-sent span { flex: 1; min-width: 0; }
+html body .lc .lc-sent a { flex: none; padding: 6px 12px; border-radius: 999px; background: linear-gradient(180deg, #3A3C40, #26282B); color: #fff; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+html body .lc .lc-sent a:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 8px 18px -8px rgba(247,192,50,.8); }
+html body .lc .lc-err { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(226,74,74,.1); color: #B23A3A; font: 500 12.5px/1.4 Inter, sans-serif; }
+html body .lc .lc-in .sp-btn:disabled { opacity: .55; cursor: default; transform: none; }
+html[data-theme='dark'] body .lc .lc-sent { background: rgba(247,192,50,.12); color: #fff; }
+html body .ak .ak-rep-ok a { margin-inline-start: 6px; color: #26282B; font-weight: 700; text-decoration: none; padding: 2px 8px; border-radius: 999px; background: #F7C032; }
+/* K2: the changing greeting hands over cleanly: the old line leaves quickly, the new one arrives just after */
+html body .ak .ak3-line { transition: opacity .28s ease, transform .5s cubic-bezier(.2,.8,.2,1), filter .28s ease !important; }
+html body .ak .ak3-line.on { transition-delay: .22s, .22s, .22s !important; }
+/* K7: the button Samsoom points at gets a yellow ring that pulses three times */
+html body .se-pin { position: relative; z-index: 5; outline: 0 !important; animation: sePin 1.3s ease-out 3; box-shadow: 0 0 0 2px #F7C032, 0 0 0 6px rgba(247,192,50,.35), 0 0 26px 4px rgba(247,192,50,.65) !important; border-radius: 12px; }
+@keyframes sePin { 0% { box-shadow: 0 0 0 2px #F7C032, 0 0 0 0 rgba(247,192,50,.6), 0 0 18px 2px rgba(247,192,50,.6); } 70% { box-shadow: 0 0 0 2px #F7C032, 0 0 0 14px rgba(247,192,50,0), 0 0 26px 4px rgba(247,192,50,.65); } 100% { box-shadow: 0 0 0 2px #F7C032, 0 0 0 6px rgba(247,192,50,.35), 0 0 26px 4px rgba(247,192,50,.65); } }
+@media (prefers-reduced-motion: reduce) { html body .se-pin { animation: none; } }
+/* J13: the report sheet follows the pop-up rules: reason chips are filled (never outline-only), the part shows its picture */
+html body .cx2.rpt .shs-rs button { border: 0 !important; background: #F1F2F4 !important; color: #26282B !important; box-shadow: none !important; transition: background .2s, box-shadow .2s, transform .2s; }
+html body .cx2.rpt .shs-rs button:hover { background: #FFF4D2 !important; transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 8px 18px -10px rgba(247,192,50,.85) !important; }
+html body .cx2.rpt .shs-rs button.on { background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 6px 14px -8px rgba(247,192,50,.95) !important; }
+html body .cx2.rpt .rp-about.has-img { position: relative; padding-inline-end: 112px; }
+html body .cx2.rpt .rp-pimg { position: absolute; inset-inline-end: 14px; top: 50%; translate: 0 -50%; width: 88px; height: 88px; display: grid; place-items: center; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #FFFFFF, #EEF0F2); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
+html body .cx2.rpt .rp-pimg img { max-width: 80%; max-height: 80%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
+html[data-theme='dark'] body .cx2.rpt .shs-rs button { background: #35373B !important; color: #fff !important; }
+html[data-theme='dark'] body .cx2.rpt .shs-rs button.on { color: #26282B !important; }
+html[data-theme='dark'] body .cx2.rpt .rp-pimg { background: radial-gradient(circle at 50% 40%, #3A3C40, #2A2C30); }
+/* J14: the create form reads top to bottom: icon, name, description, then Create; the icon picks are filled tiles */
+html body .shs .shs-new.shs-mk { display: flex !important; flex-direction: column; gap: 10px; }
+html body .shs .shs-new.shs-mk > * { width: 100%; margin: 0 !important; grid-column: auto !important; }
+html body .shs .shs-new.shs-mk > .shs-b { order: 9; }
+html body .shs .shs-mk [role="radiogroup"] button, html body .shs .shs-mk .shs-ics button { border: 0 !important; background: #F1F2F4 !important; box-shadow: none !important; }
+html body .shs .shs-mk [role="radiogroup"] button:is(.on, [aria-checked="true"]), html body .shs .shs-mk .shs-ics button:is(.on, [aria-checked="true"]) { background: linear-gradient(180deg, #3A3C40, #26282B) !important; color: #F7C032 !important; }
+html[data-theme='dark'] body .shs .shs-mk [role="radiogroup"] button, html[data-theme='dark'] body .shs .shs-mk .shs-ics button { background: #35373B !important; color: #fff !important; }
+/* J1 fix: hero styles that paint text yellow (gradient text) must never reach the breadcrumb: its text uses its own colour */
+html body:not(#r0):not(#r1):not(#r2) .sp-crumb > :is(a, span) { -webkit-text-fill-color: currentColor !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; }
+/* H2 fix: the card picks grow to fit the mini card AND its label, so Rewards / Supply / Partner are never cut */
+html body #circuit.mx .mx-panel .mx-seg { height: auto !important; align-items: stretch !important; }
+html body #circuit.mx .mx-panel .mx-seg button { height: auto !important; min-height: 78px !important; padding: 10px 8px 9px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 7px !important; overflow: visible !important; line-height: 1.1 !important; }
+/* H12: the shared rise for page blocks that had no animation (PageLife adds .se-auto-rise only below the fold) */
+html body .se-auto-rise { opacity: 0; transform: translateY(20px) scale(.985); transition: opacity .65s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--ar, 0) * 70ms); }
+html body .se-auto-rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html body .se-auto-rise { opacity: 1; transform: none; transition: none; } }
+/* J8 extra (owner: "the bold sliding titles should be the same speed and size in every ad"): one outline word style for
+   the inline ads, the context ads and the side tiles: same 46px size, same stroke, same 40s glide */
+html body :is(.ia3-word, .cad-word) { animation: ia3Word 40s linear infinite !important; bottom: -10px !important; }
+html body :is(.ia3-word, .cad-word) b, html body .sxp-tile .clip-big { font: 800 46px/1 'Space Grotesk', sans-serif !important; letter-spacing: -.03em !important; -webkit-text-stroke-width: 1.2px !important; }
+html body .sxp-tile .clip-big { animation: ia3Word 40s linear infinite !important; }
+@media (max-width: 760px) { html body :is(.ia3-word, .cad-word) b, html body .sxp-tile .clip-big { font-size: 34px !important; } }

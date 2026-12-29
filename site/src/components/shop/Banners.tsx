@@ -9,16 +9,18 @@ import ShopReel from './ShopReel';
 import ContextAd, { type Ctx } from './ContextAd';
 
 type Side = { k: string; t: string; d: string; cta: string; href: string; img: string; c: string; wide?: boolean };
+// R36 J8 (owner: the colour sequence like Home, yellow → graphite → white): each slot turns yellow → graphite → white, and
+// the second slot runs one step ahead, so the two tiles beside the film never show the same colour at the same time.
 const SIDE: Side[][] = [
   [
     { k: 'FOR REPAIR SHOPS', t: 'Trade prices on every grade', d: 'Apply once, see both prices in the shop.', cta: 'Apply', href: '/wholesale', img: '/assets/pose/samsung-sp-480.webp', c: 'y' },
-    { k: 'WORLDWIDE', t: 'Pallets to every country', d: 'Packed in Deira, tracked to your door.', cta: 'Ship with us', href: '/worldwide', img: '/assets/pallet/pallet-600.webp', c: 'w', wide: true },
     { k: 'SAM CHARGE', t: 'Points on every part', d: 'Your first purchase activates the card.', cta: 'Get the card', href: '/membership', img: '/assets/pose/solo-bat-480.webp', c: 'd' },
+    { k: 'WORLDWIDE', t: 'Pallets to every country', d: 'Packed in Deira, tracked to your door.', cta: 'Ship with us', href: '/worldwide', img: '/assets/pallet/pallet-600.webp', c: 'w', wide: true },
   ],
   [
-    { k: 'REPAIR LAB', t: 'Fitted while you wait', d: 'Fitting from AED 25.', cta: 'Book a repair', href: '/repair', img: '/assets/pose/rep-fixed-480.webp', c: 'w' },
-    { k: 'BENCH TESTED', t: 'Every screen passes the rig', d: 'Display, touch, True Tone and battery.', cta: 'Shop screens', href: '/shop?cat=SCR', img: '/assets/pose/solo-scr-480.webp', c: 'd' },
     { k: 'ASK SAMSOOM', t: 'Not sure which part?', d: 'Tell me the model, I find the part.', cta: 'Ask now', href: '/samsoom', img: '/assets/pose/solo-cam-480.webp', c: 'y' },
+    { k: 'BENCH TESTED', t: 'Every screen passes the rig', d: 'Display, touch, True Tone and battery.', cta: 'Shop screens', href: '/shop?cat=SCR', img: '/assets/pose/solo-scr-480.webp', c: 'd' },
+    { k: 'REPAIR LAB', t: 'Fitted while you wait', d: 'Fitting from AED 25.', cta: 'Book a repair', href: '/repair', img: '/assets/pose/rep-fixed-480.webp', c: 'w' },
   ],
 ];
 type Slide = { k: string; t: string; a: string; d: string; cta: string; go: () => void; img: string; bg: string; ink: string; film?: boolean };

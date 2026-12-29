@@ -23,7 +23,9 @@ export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock · request it'
 // strip per model photo ([start as a fraction of the photo width, width in units of the photo height]), both measured offline
 const CARTON = cartonBox as unknown as Record<string, [number, number, number]>;
 const BACKS = modelBacks as unknown as Record<string, [number, number]>;
-const SHOW = 0.235, TALL = 1.1;
+// R36 F3 (owner: "the phone backs are bigger than the carton and cut sharply at the top; they must hide behind the carton
+// smoothly"): the phone is now 0.9x the carton's height, so the edge where its strip ends is always behind the carton
+const SHOW = 0.235, TALL = 0.9;
 function backHint(model: string | undefined, img: string) {
   if (!model || !img) return null;
   const k = photoId(model), sz = k ? photoSize(model) : null, b = k ? BACKS[k] : null;
@@ -70,7 +72,7 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
           <CompareIcon />
         </button>
         {/* owner (doc 1): a report button on any product or search result: a small flag that appears when you hover or focus the card (always there on a touch screen) */}
-        <button type="button" data-sound="report" className="pc-ic pc-rep" onClick={(e) => { e.stopPropagation(); reportThis({ id: p.id, title: ptitle(p), price: aed(p.price, false), link: (typeof location !== 'undefined' ? location.origin : '') + '/shop?p=' + p.id }); }} title={T('Report a problem')} aria-label={T('Report a problem')}>
+        <button type="button" data-sound="report" className="pc-ic pc-rep" onClick={(e) => { e.stopPropagation(); reportThis({ id: p.id, img: p.img, title: ptitle(p), price: aed(p.price, false), link: (typeof location !== 'undefined' ? location.origin : '') + '/shop?p=' + p.id }); }} title={T('Report a problem')} aria-label={T('Report a problem')}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
         </button>
       </div>

@@ -59,11 +59,11 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
             <span className="cx2-ht"><h2 className="cx2-h">{T('Share this part')}</h2><small className="rp-sub">{T('Send it to a friend, a colleague or your shop.')}</small></span>
           </div>
           <div className="cx2-destination">
-            <div className="cx2-val shr-part"><small>{T('The part')}</small><span className="shr-g"><GradeTag g={p.grade} name={p.gradeName} /></span><b>{ptitle(p)}</b><span className="rp-price" dir="ltr">{aed(p.price, false)}</span></div>
+            <div className="cx2-val shr-part"><span className="shr-pimg" aria-hidden="true"><img src={p.img} alt="" /></span><small>{T('The part')}</small><span className="shr-g"><GradeTag g={p.grade} name={p.gradeName} /></span><b>{ptitle(p)}</b><span className="rp-price" dir="ltr">{aed(p.price, false)}</span></div>
           </div>
           <label className="cx2-note shr-own"><small>{T('Add your own message (optional)')}</small><textarea rows={3} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} /></label>
           <div className="cx2-qr shr-qr">
-            <span className="cx2-qrw"><QrCode text={link} logo={<BrandLogo k="web" />} /></span>
+            <span className="cx2-qrw"><QrCode text={link} logo={ch === 'wa' || ch === 'wc' ? <BrandLogo k={ch} /> : <img className="shr-qr-se" src="/assets/se-logo-128.webp" alt="" />} /></span>
             <span className="cx2-qrt"><b>{T('Scan with your phone')}</b><small>{T('Opens this part')}</small>
               <button type="button" className={'shr-cl' + (cp === 'link' ? ' ok' : '')} onClick={() => copy(link, 'link')}>{cp === 'link' ? '✓ ' + T('Copied') : T('Copy link')}</button></span>
           </div>
@@ -94,32 +94,47 @@ export const LIST_ICONS: Record<string, string> = {
 };
 export function ListIcon({ k, size = 16 }: { k?: string; size?: number }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={LIST_ICONS[k || 'tag'] || LIST_ICONS.tag} /></svg>; }
 export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: string; ids: string[]; icon?: string; note?: string }[]; onClose: () => void }) {
+  // R36 J14 (owner: redesign Save to list: "create new list" on its own, a search, open in My Bench, a separate area for the
+  // lists made, and a "No lists" state with Samsoom). The part sits on top; your lists below (searchable once there are a
+  // few); making a new list is its own step.
   const [nm, setNm] = useState(''), [sh, setSh] = useState<string | null>(null), [ic, setIc] = useState('bolt'), [ds, setDs] = useState('');
+  const [q, setQ] = useState(''), [mk, setMk] = useState(!kits.length);
   const shk = sh ? kits.find((k) => k.name === sh) : null;
   if (shk) return <ListShareSheet name={shk.name} ids={shk.ids} onClose={() => setSh(null)} />;
   // owner (CC p.47, A54): a list left without a name is named automatically with the date, so it can be found later
   const autoName = (T('Parts list') + ' · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })).slice(0, 40);
   const flip = (name: string) => { const had = kits.find((k) => k.name === name)?.ids.includes(p.id); store.toList(name, p.id); toast((had ? T('Removed from') : T('Added to')) + ' ' + name, had ? 'off' : 'ok'); };
+  const shown = q.trim() ? kits.filter((k) => (k.name + ' ' + (k.note || '')).toLowerCase().includes(q.trim().toLowerCase())) : kits;
   return (
     <Sheet title={T('Save to a list')} sub={ptitle(p)} onClose={onClose}>
-      {kits.length ? (
-        <div className="shs-lists">
-          {kits.map((k) => { const on = k.ids.includes(p.id); return (
-            <button type="button" key={k.name} className={'shs-row' + (on ? ' on' : '')} aria-pressed={on} onClick={() => flip(k.name)}>
-              <em className="shs-ico"><ListIcon k={k.icon} /></em><i aria-hidden="true">{on ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
-              <span><b>{k.name}</b>{k.note ? <small className="shs-note">{k.note}</small> : null}<small>{k.ids.length} {T(k.ids.length === 1 ? 'part' : 'parts')}</small></span>
-              {k.ids.length ? <span role="button" tabIndex={0} className="shs-rsh" aria-label={T('Share this list')} title={T('Share this list')} onClick={(e) => { e.stopPropagation(); setSh(k.name); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); setSh(k.name); } }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /></span> : null}
-            </button>
-          ); })}
-        </div>
-      ) : <p className="shs-none">{T('No lists yet. Make one for each job or order, e.g. “Shop order June”.')}</p>}
-      <div className="shs-icons" role="radiogroup" aria-label={T('Pick an icon for the list')}>{Object.keys(LIST_ICONS).map((k) => <button type="button" key={k} role="radio" aria-checked={ic === k} className={ic === k ? 'on' : ''} onClick={() => setIc(k)}><ListIcon k={k} size={18} /></button>)}</div>
-      <form className="shs-new" onSubmit={(e) => { e.preventDefault(); const n = nm.trim() || autoName; store.toList(n, p.id, ic, ds); toast(T('Added to') + ' ' + n); setNm(''); setDs(''); }}>
-        <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={autoName} aria-label={T('New list name')} maxLength={40} />
-        <input className="shs-in" value={ds} onChange={(e) => setDs(e.target.value)} placeholder={T('Short description (optional)')} aria-label={T('Short description (optional)')} maxLength={80} />
-        <button type="submit" className="shs-b y" >{T('Create')}</button>
-      </form>
-      <a className="shs-all" href="/account#saved">{T('See my lists')} →</a>
+      <div className="shs-part"><span className="shs-part-img"><img src={p.img} alt="" /></span><span><GradeTag g={p.grade} name={p.gradeName} /><b>{ptitle(p)}</b><small dir="ltr">{aed(p.price, false)}</small></span></div>
+      <div className="shs-area">
+        <div className="shs-area-h"><b>{T('Your lists')}</b>{kits.length ? <em>{kits.length}</em> : null}</div>
+        {kits.length > 2 ? <label className="shs-find"><Ic d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={T('Search my lists')} aria-label={T('Search my lists')} /></label> : null}
+        {kits.length ? (
+          shown.length ? <div className="shs-lists">
+            {shown.map((k) => { const on = k.ids.includes(p.id); return (
+              <button type="button" key={k.name} className={'shs-row' + (on ? ' on' : '')} aria-pressed={on} onClick={() => flip(k.name)}>
+                <em className="shs-ico"><ListIcon k={k.icon} /></em><i aria-hidden="true">{on ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
+                <span><b>{k.name}</b>{k.note ? <small className="shs-note">{k.note}</small> : null}<small>{k.ids.length} {T(k.ids.length === 1 ? 'part' : 'parts')}</small></span>
+                {k.ids.length ? <span role="button" tabIndex={0} className="shs-rsh" aria-label={T('Share this list')} title={T('Share this list')} onClick={(e) => { e.stopPropagation(); setSh(k.name); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); setSh(k.name); } }}><Ic d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /></span> : null}
+              </button>
+            ); })}
+          </div> : <p className="shs-none sm">{T('No list matches')} “{q}”</p>
+        ) : (
+          <div className="shs-empty"><img src="/assets/samsoom/sam-12.webp" alt="" /><span><b>{T('No lists yet')}</b><small>{T('Make one for each job or order, e.g. “Shop order June”.')}</small></span></div>
+        )}
+      </div>
+      {mk ? (
+        <form className="shs-new shs-mk" onSubmit={(e) => { e.preventDefault(); const n = nm.trim() || autoName; store.toList(n, p.id, ic, ds); toast(T('Added to') + ' ' + n); setNm(''); setDs(''); setMk(false); }}>
+          <div className="shs-area-h"><b>{T('Create a new list')}</b>{kits.length ? <button type="button" className="shs-mk-x" onClick={() => setMk(false)}>{T('Cancel')}</button> : null}</div>
+          <div className="shs-icons" role="radiogroup" aria-label={T('Pick an icon for the list')}>{Object.keys(LIST_ICONS).map((k) => <button type="button" key={k} role="radio" aria-checked={ic === k} className={ic === k ? 'on' : ''} onClick={() => setIc(k)}><ListIcon k={k} size={18} /></button>)}</div>
+          <input className="shs-in" value={nm} onChange={(e) => setNm(e.target.value)} placeholder={autoName} aria-label={T('New list name')} maxLength={40} />
+          <input className="shs-in" value={ds} onChange={(e) => setDs(e.target.value)} placeholder={T('Short description (optional)')} aria-label={T('Short description (optional)')} maxLength={80} />
+          <button type="submit" className="shs-b y">{T('Create')}</button>
+        </form>
+      ) : <button type="button" className="shs-mk-open" onClick={() => setMk(true)}><span aria-hidden="true">+</span>{T('Create a new list')}</button>}
+      <a className="shs-all shs-bench" href="/account#saved"><Ic d="M4 5h16v14H4zM4 9h16M9 5v14" />{T('Open in My Bench')}<span aria-hidden="true">→</span></a>
     </Sheet>
   );
 }
@@ -160,7 +175,7 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
 // owner (doc 1, Shop): "a report button must be available for any search result or product, and a full continue pop-up for the
 // details, like the one we did before". One host listens for `se:report` (from a product, a search result or a card) and opens a
 // sheet in the same family as Share: what you are reporting, the reason, your own words, and then the contact sheet sends it.
-export type ReportDetail = { id?: string; title: string; price?: string; link?: string; kind?: string };
+export type ReportDetail = { id?: string; title: string; price?: string; link?: string; kind?: string; img?: string };
 const REASONS = ['Wrong price', 'Wrong photo', 'Wrong model or fit', 'Out of stock but shown', 'Wrong description', 'Something else'];
 export const reportThis = (d: ReportDetail) => window.dispatchEvent(new CustomEvent('se:report', { detail: d }));
 
@@ -194,7 +209,7 @@ export function ReportHost() {
             <span className="cx2-ht"><h2 className="cx2-h">{T('Report a problem')}</h2><small className="rp-sub">{T('Tell us what looks wrong and we will check it.')}</small></span>
           </div>
           <div className="cx2-destination">
-            <div className="cx2-val rp-about"><small>{T('About')}</small><b>{d.title}</b>{d.price ? <span className="rp-price" dir="ltr">{d.price}</span> : null}</div>
+            <div className={'cx2-val rp-about' + (d.img ? ' has-img' : '')}>{d.img ? <span className="rp-pimg" aria-hidden="true"><img src={d.img} alt="" /></span> : null}<small>{T('About')}</small><b>{d.title}</b>{d.price ? <span className="rp-price" dir="ltr">{d.price}</span> : null}</div>
           </div>
           <div className="cx2-note rp-why"><small>{T('What is wrong?')}</small>
             <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>

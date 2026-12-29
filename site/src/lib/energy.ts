@@ -96,11 +96,26 @@ class Gutter {
     this.s.pads.forEach(([px, py, r]) => { // a pad appears when the trace that ends on it has arrived; solid and lit with a halo ring, as on the Live Board
       let ok = true; if (reveal) { ok = this.trs.some((tr, i) => full(i) && Math.hypot(tr.pts[tr.pts.length - 1][0] - px, tr.pts[tr.pts.length - 1][1] - py) < 3); }
       if (!ok) return; const rr = Math.max(2.6, r * 0.72);
+      if (this.s.tone === 'light') { /* R36 H7 (owner: "circuit glows on Deals look cartoonish"): on light sections a pad is a crisp
+        graphite ring with a small yellow core, no blurred halo, like the hero board */ ctx.save(); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(38,40,43,.45)'; ctx.fillStyle = '#F2F3F5'; ctx.beginPath(); ctx.arc(px, py, rr + 0.8, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#F7C032'; ctx.beginPath(); ctx.arc(px, py, Math.max(1.4, rr * 0.5), 0, 7); ctx.fill(); ctx.restore(); return; }
       ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.stroke();
       ctx.save(); ctx.shadowColor = `rgba(${L.halo},.75)`; ctx.shadowBlur = 7; ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.fill(); ctx.restore(); });
+    if (this.s.tone === 'light') { ctx.fillStyle = 'rgba(38,40,43,.5)'; this.s.joints.forEach(([jx, jy]) => { ctx.beginPath(); ctx.arc(jx, jy, 1.8, 0, 7); ctx.fill(); }); return; }
     ctx.fillStyle = L.node; this.s.joints.forEach(([jx, jy]) => { ctx.save(); ctx.shadowColor = `rgba(${L.halo},.7)`; ctx.shadowBlur = 5; ctx.beginPath(); ctx.arc(jx, jy, 2.8, 0, 7); ctx.fill(); ctx.restore(); });
   }
+  /* R36 H4 (owner: "make the circuits move as you scroll, so it feels like you're moving while the timeline stays put — the
+     circuits themselves, not their glow"): on the story the whole circuit picture is drawn to a buffer and laid twice, one
+     under the other, shifted by the scroll, so traces slide in from below, bend and run off the top as you scroll. */
+  buf: HTMLCanvasElement | null = null; bx: CanvasRenderingContext2D | null = null; vx: CanvasRenderingContext2D | null = null;
   frame(now: number, still: boolean) {
+    if (!this.s.scrolly) return this.frameIn(now, still);
+    if (!this.buf) { this.buf = document.createElement('canvas'); this.buf.width = this.cv.width; this.buf.height = this.cv.height; this.bx = this.buf.getContext('2d')!; this.bx.scale(this.dpr, this.dpr); this.vx = this.x; }
+    this.x = this.bx!; try { this.frameIn(now, still); } finally { this.x = this.vx!; }
+    const H = this.s.H, off = still ? 0 : ((window.scrollY * 0.55) % H + H) % H, v = this.x;
+    v.clearRect(0, 0, this.s.W, H); v.drawImage(this.buf, 0, -off, this.s.W, H); v.drawImage(this.buf, 0, H - off, this.s.W, H);
+  }
+  frameIn(now: number, still: boolean) {
     const x = this.x, L = LOOK[this.s.tone], bare = this.s.bare;
     const pulseCore = bare ? (this.s.tone === 'dark' ? '247,205,64' : '52,54,57') : L.core;
     x.clearRect(0, 0, this.s.W, this.s.H);

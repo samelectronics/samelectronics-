@@ -9,7 +9,7 @@ import EdgeTimer from './EdgeTimer';
 
 export const toast = (text: string, kind: 'ok' | 'off' = 'ok') => { if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('se:toast', { detail: { text, kind } })); };
 
-type Item = { id: number; text: string; kind: 'ok' | 'off'; out?: boolean };
+type Item = { id: number; text: string; kind: 'ok' | 'off'; out?: boolean; sub?: string; act?: { label: string; href: string } };
 export default function Toaster() {
   const [list, setList] = useState<Item[]>([]), [hold, setHold] = useState<number | null>(null);
   const [top, setTop] = useState<number | null>(null);
@@ -18,7 +18,7 @@ export default function Toaster() {
     const on = (e: Event) => {
       const d = (e as CustomEvent).detail; const text = String(typeof d === 'string' ? d : d?.text || '');
       const kind: 'ok' | 'off' = typeof d === 'object' && d?.kind === 'off' ? 'off' : /^(removed|alert removed|deleted|cleared|unstarred)/i.test(text) ? 'off' : 'ok';
-      if (!text) return; const hb = document.querySelector('body > header, header.se-nav, header')?.getBoundingClientRect().bottom; if (hb && hb > 0) setTop(Math.round(hb + 10)); const id = ++n; setList((l) => [...l.filter((x) => !x.out).slice(-2), { id, text, kind }]); play(kind === 'off' ? 'close' : 'bell');
+      if (!text) return; const hb = document.querySelector('body > header, header.se-nav, header')?.getBoundingClientRect().bottom; if (hb && hb > 0) setTop(Math.round(hb + 10)); const id = ++n; setList((l) => [...l.filter((x) => !x.out).slice(-2), { id, text, kind, sub: typeof d === 'object' && d?.sub ? String(d.sub) : undefined, act: typeof d === 'object' && d?.act ? d.act : undefined }]); play(kind === 'off' ? 'close' : 'bell');
     };
     window.addEventListener('se:toast', on); return () => window.removeEventListener('se:toast', on);
   }, []);
@@ -30,9 +30,9 @@ export default function Toaster() {
         <div key={x.id} className={'se-toast ' + x.kind + (x.out ? ' out' : '') + (hold === x.id ? ' hold' : '')}
           onPointerDown={() => setHold(x.id)} onPointerUp={() => setHold(null)} onPointerCancel={() => setHold(null)} onPointerLeave={() => setHold((h) => (h === x.id ? null : h))}>
           <i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">{x.kind === 'off' ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="m5 12.5 4.5 4.5L19 7.5" />}</svg></i>
-          <span dir="auto">{t(x.text)}</span>
+          <span dir="auto">{t(x.text)}{x.sub ? <small className="se-toast-sub">{t(x.sub)}</small> : null}</span>{x.act ? <a className="se-toast-act" href={x.act.href}>{t(x.act.label)}</a> : null}
           <button type="button" className="se-toast-x" aria-label={t('Close')} onClick={() => close(x.id)}>✕</button>
-          <EdgeTimer ms={3400} r={999} tone={x.kind === 'off' ? 'r' : 'g'} onEnd={() => close(x.id)} />
+          <EdgeTimer ms={x.sub ? 7000 : 3400} r={999} tone={x.kind === 'off' ? 'r' : 'g'} onEnd={() => close(x.id)} />
         </div>
       ))}
     </div>

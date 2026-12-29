@@ -1937,3 +1937,113 @@ Shop
 - [x] R35-6 Social sign-in (owner: "look how many options, why not enable them like Apple"): Google, Microsoft, Facebook and Apple buttons on the sign-in screen, each appearing by itself once switched on in Supabase (none show until then). New accounts take the name from Google/Apple. The developer/niche ones (GitHub, GitLab, Bitbucket, Figma, Notion, Twitch, Discord, Spotify, Slack, Zoom, Kakao, WorkOS, Keycloak, SAML, Web3) are not for a phone-parts shop and stay off.
 - [x] R35-7 Samsoom smart, not robotic (Mazen: "will he answer uniquely and smartly match 'I have a budget of this, help me choose'?"). Two causes found: (1) the AI only got "614 parts, brands…", so it guessed prices; now it gets the real shelf for the phone in the chat (every part, grade, maker, AED price, fitted price, stock, warranty, offers; follow-ups keep the phone) plus a grade guide and rules for choosing within a budget. (2) The built-in brain answered first and the AI only got leftovers; now the AI answers first and the built-in brain is the instant back-up (photos and "talk to a person" stay instant). Social sign-in: Google switched on by the owner and checked (button live, Google sign-in page opens); Microsoft needs an Azure directory (skipped); Facebook later.
 - [x] R35-8 Samsoom live checks after deploy, and fixes: (1) Arabic letters أ إ آ were split by the text cleaner ("لآيفون" read as "لا يفون"), so Arabic questions often found no phone; fixed for every Arabic word, plus joined prefixes (ل/ب/و + brand). (2) A phone that is not in the catalogue (e.g. Galaxy S22) made the AI invent prices; now it gets "NOT LISTED" with nothing to guess from and says so honestly. (3) "Fitted AED 95" was read as 95 extra; now "part only / total with fitting", and the price steps between grades are worked out for the AI. (4) Both free providers can hit their per-minute limit; each now tries its second model (Groq gpt-oss-20b, OpenRouter's free router) before the built-in brain. (5) Arabic "I want to talk to a person" and "when do you open" now answered at once. (6) After deploy: an unlisted phone (S22) showed the previous phone's part cards; now no cards, and a short follow-up only keeps the earlier phone when it is the same brand ("battery for my iphone" keeps the iPhone 11; "samsung s23" switches).
+
+## R36 · 29 Dec 2026 · model photos + big Home / pop-ups / Shop / Samsoom list (owner via Mazen)
+
+Uploads: Allo_Model_Photos_1.zip, Allo_Windows_Photos.zip, Allo_Photo_Gallery.html, Allo_Photo_Gallery.pdf (14 p).
+
+### A · Find My Part + model photos
+- [x] A1 Examine the new photos (several file types), pick the best per model, cut them out cleanly, full check on every model.
+- [x] A2 Every model appears in Find My Part; add devices even when we hold no parts for them.
+- [x] A3 Find My Part: remove the "All" option; multi-select Phones / Tablets / Watches.
+
+### B · Loader
+- [x] B1 The ring around the logo looks cheap and thick; back to the earlier, more professional branding.
+- [x] B2 Review the moving bold techy background text (size, taste, improve).
+
+### C · Scroll (critical)
+- [x] C1 Gentle scroll on the Home hero drags you half way down the site.
+- [x] C2 Touchpad scrolling does not work.
+- [x] C3 Dragging the scrollbar quickly is laggy: speed / optimisation / loading.
+- [x] C4 Scrollbars everywhere: never the dead yellow; always the glowing brand yellow; one universal style.
+- [x] C5 Every scrollable area: touchpad works and a manual scrollbar is there (incl. the product listing).
+
+### D · Header bar + Home hero
+- [x] D1 The time box in the bar now has sharp corners: restore the rounded one.
+- [x] D2 Hero circuits next to the iPad and the phone/tablet positions are broken; restore them from the comments PDF screenshots.
+- [x] D3 Very soft float on the phone and tablet, with a shadow that moves with the float ("as if flying").
+- [x] D4 The iPad ad in the hero is cheap: keep its ideas and text, but rebuild it cinematic and studio-grade. One rule set for underlines, bold sliding techy words and colours ("boom pam").
+- [x] D5 The mouse glow used to be a richer, sharper yellow; now it looks dead yellow / graphite.
+- [x] D6 Hero WhatsApp / WeChat buttons are so transparent they no longer read as buttons.
+
+### E · Pop-ups (universal rules)
+- [x] E1 Every timed pop-up has an X; hovering or pressing pauses the timer or takes you where needed.
+- [x] E2 Achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits slightly below the newer one, still up top.
+- [x] E3 The achievement-earned pop-up used to look better; now it's bland. The sound must be cinematic.
+- [x] E4 Currency pop-up: still cheap, not wide horizontally; flag/currency tiles are huge cheap boxes. Same for the language pop-up.
+- [x] E5 Samsoom inside every round frame follows one rule: language pop-up too zoomed out (celebrating one is fine); the "How would you like to contact us" one is too zoomed in (full body not shown).
+- [x] E6 WhatsApp / WeChat icons look cartoonish and not like one button family.
+- [x] E7 Cookies pop-up "Choose": is that really the best?
+- [x] E8 Google Maps / Google Reviews pop-up: the QR centre shows the website-chat icon; it must be the Google Reviews one.
+- [x] E9 The Contact us pop-up option icons were never updated.
+- [x] E10 Tutorials: restore the build-up suspense (each press adds tension, and at the end Samsoom bursts out with the sound).
+
+### F · Part families (everywhere)
+- [x] F1 Change a family once and it changes everywhere (not fixed last time).
+- [x] F2 Screens: no repeated tiny screens or huge back covers; show front and back at the same level and size. All parts share one horizontal and vertical run length, none bigger, no repeats; 3D ultra-real lighting, shadows, colours, textures, materials.
+- [x] F3 Phone back-cover representatives are bigger than the carton and cut sharply at the top; they must hide behind the carton smoothly. Shared size and position rules for all.
+
+### G · Teardown + ads
+- [x] G1 Teardown parts lost the glow outline when opened.
+- [x] G2 Better / more teardown parts (3D ultra-real), plus an Accessories teardown play.
+- [x] G3 Final call: hovering a family brings the part out of the phone; Tools come out behind the phone, Accessories from the front (a screen protector peels off).
+- [x] G4 The ad in Teardown and in the Rig are still cheap and bland (same issue as the iPad).
+- [x] G5 Scroll is held until all three lines (Quality / Warranty / Price) are ticked; right now it lets you through before Price.
+- [x] G6 Phone rig: the two buttons at the very end don't follow the button rules.
+
+### H · Other pages
+- [x] H1 Repair Lab: the top-right fill is bland.
+- [x] H2 Membership: the left card-customisation box is cheap and cartoonish.
+- [x] H3 Every page uses the Home hero graphite: more visible steel at the top that fades diagonally lower; maybe a soft white shine crossing it.
+- [x] H4 Timeline: the circuits themselves move as you scroll (they change direction, end and start), not only their glow; the timeline stays put. (Asked before.)
+- [x] H5 Samsoom AI page: make it look more like the real Samsoom chat section.
+- [x] H6 Social media page: text is black, not graphite; the phone sometimes detaches from its frame, or the frame disappears; treat it as one piece.
+- [x] H7 Circuits must be the same kind and quality everywhere (Deals page glows look cartoonish).
+- [x] H8 Request console: the right-hand time bar needs to be a clean glowing yellow bar showing where we are, covering the hours.
+- [x] H9 Google Reviews page: odd cheap glow at the top left.
+- [x] H10 The page before the footer: a real infinite studio (endless floor fading into darkness, wall, lighting, shadows).
+- [x] H11 Footer language button must match the bar's (with EN initials).
+- [x] H12 Many pages still lack proper animations, and speed is slow.
+
+### I · Notifications + follow-up
+- [x] I1 Booking or sending anything: save it to the account, and send a "your message was sent" notification. Not signed in: ask them to sign in to follow up. Signed in: tell them where to follow it and when they'll get answers. Check everything tied to the notification centre, and what should be but isn't.
+
+### J · Shop
+- [x] J1 The shop header "where you are" (breadcrumb) design is unchanged; redesign it.
+- [x] J2 The search dropdown's part families are outdated or missing: match ours, and update everywhere.
+- [x] J3 Search open = one outline: the closed bar's outline extends down around the dropdown, with no sharp cut (both bar search and header search).
+- [x] J4 The full filter pop-up is awful: divider lines everywhere and a weird grey background.
+- [x] J5 Light mode = everything light, dark mode = everything dark (no white unless designed); pop-ups especially.
+- [x] J6 Empty-compare message: light by default, dark with the system; maybe a new Samsoom pop-up with a website demo video.
+- [x] J7 When the bar turns into search + compare on scroll, the top-right buttons stop working.
+- [x] J8 Ads: the tags above are huge and ugly; odd box inside the ad, different colours; the big ads don't share rules. Colour sequence like Home (yellow → graphite → white); shared speed and sizing for sliding titles; the ad position bar is huge and hits the border edges; rules for title, text and animation placement.
+- [x] J9 Sort / Showing bar: "Showing" text same size as the rest (bold is fine); sort buttons follow the universal rules; no odd box outline when clicked; never behind the products.
+- [x] J10 "How to get trade prices": bold text, not a separate button.
+- [x] J11 Product titles in a form Google can read (SEO structured data).
+- [x] J12 Share this part: the QR centre always shows the website-chat logo; the e-mail option is an empty gap. Use each app's real icon (like Contact us) and show the part preview (picture, title). All these pop-ups share one size.
+- [x] J13 Report pop-up: check design and rules.
+- [x] J14 Save to list: redesign (separate "create new list", search, open in My Bench; a separate area for lists made; "No lists" state with Samsoom).
+- [x] J15 Buttons: no dead-yellow hover or graphite outline; every button = soft yellow glow, a lift and a shine gradient.
+- [x] J16 Q&A: option to view the full list; background like Home (steel top diagonal fading lower, with shine and texture).
+- [x] J17 Anything else missing in the Shop.
+
+### K · Samsoom
+- [x] K1 Rename to "Samsoom Assistant"; the shortcut matches the real chat section, with the same abilities, and is linked to it.
+- [x] K2 Samsoom AI page: the welcome cards almost collide with the chat input; the greeting runs too low.
+- [x] K3 Features and buttons are bland white with no brand effects.
+- [x] K4 Read aloud only babbles: it needs a real voice reading the text.
+- [x] K5 Sending a new message while he's still typing: stop the old babble and typing; no collisions.
+- [x] K6 Auto-scroll at his typing pace; if the user scrolls or holds, hand over control.
+- [x] K7 Check the voice recorder, image upload, live-activity pinpointing.
+- [x] K8 Talk to a person / report: the temporary pop-up never sends or shows what was sent. Add an option to open the full thing in My Bench (sign in if needed); save it, follow-ups, notifications.
+
+### Z · Sweep
+- [x] Z1 After all edits: a full sweep of all languages, phone and tablet: design, look and function match the laptop. Be strict and test everything; also add things the owner forgot.
+
+**R36 done · checks (29 Dec 2026)**
+- Samsoom Assistant: renamed everywhere; welcome starts higher with room above the input; brand cards, glow, yellow send; real voice reads aloud (device voice, sentence by sentence, mouth in sync; babble only when the device has no voice); a new message stops the old typing and voice; follows his typing, hands over when you scroll, "Latest" brings you back; mic errors explained; photo reading checked; live answers (where is a button, my messages, cart, orders, what is happening now) light up the button in yellow. Home chat uses the same live answers.
+- Talk to a person: sends for guests and signed-in users, shows what was sent, saves to My Bench › Messages with an "Open in My Bench" link (guests: sign in prompt). Tested with the database send blocked (no test rows left in the live database).
+- Shop: filled filter chips, steel Q&A with "See all", light compare hint, report sheet with the part picture and filled reason chips, Save to list order fixed, breadcrumb current page readable on every page (was yellow on yellow on Repair, Wholesale, Membership, Contact), one size and speed for the sliding words in every ad.
+- Membership card picks no longer cut their labels; visit bar fill checked; repair hero film checked.
+- H12: every page section that had no motion now rises in, staggered, as it scrolls into view (nothing can stay hidden; reduced motion respected).
+- Sweep: 8 pages × laptop / tablet 820 / phone 390 in English, and 6 pages × 3 devices in Arabic (RTL), German and Chinese: 0 page errors, 0 overflow; screenshots reviewed by eye.

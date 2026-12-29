@@ -16,7 +16,8 @@ import { play, playRise } from '@/lib/sound';
 // level line; now 7 s (still a slim pill that never blocks anything, and it pauses while the pointer is on it)
 const MS = 7000;
 export default function MedalWatch() {
-  const path = usePathname(), [show, setShow] = useState<string | null>(null), [lv, setLv] = useState<number | null>(null);
+  const path = usePathname(), [shows, setShows] = useState<string[]>([]), [lv, setLv] = useState<number | null>(null);
+  const drop = (id: string) => setShows((a) => a.filter((x) => x !== id));
   useEffect(() => { if (path && !path.startsWith('/staff')) { visitMedal(path); if (path === '/account') { /* the bench itself */ } } }, [path]);
   useEffect(() => { (window as unknown as { __seLvl?: () => { name: string; xp: number } }).__seLvl = () => level(); }, []);
   useEffect(() => {
@@ -28,7 +29,10 @@ export default function MedalWatch() {
     let t = 0;
     // the Find My Part panel is a working screen: the medal waits until it is closed so the list stays usable
     const busy = () => !!document.querySelector('.fp-scrim');
-    const run = (id: string) => { setShow(id); play('tada');
+    // R36 E2 (owner: "achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits
+    // slightly below the newer one"): a small stack at the top, newest in front, at most three
+    // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da
+    const run = (id: string) => { setShows((a) => [id, ...a.filter((x) => x !== id)].slice(0, 3)); playRise(4, 8); window.setTimeout(() => playRise(6, 8), 110); window.setTimeout(() => play('tada', true), 240);
       // owner (doc 1): when a level is completed, a big, quick, fun pop-up: the tokens fly in and spread, the level, the reward, buttons and a cross
       const md = MEDALS.find((x) => x.id === id), L0 = level(); if (md && L0.i > 0 && L0.xp - XP[md.tier] < LEVELS_AT(L0.i)) window.setTimeout(() => { setLv(L0.i); play('success'); }, 900); };
     const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t);
@@ -37,25 +41,31 @@ export default function MedalWatch() {
     window.addEventListener('se:medal', got2);
     return () => { on.forEach(([k, f]) => window.removeEventListener(k, f)); window.removeEventListener('se:medal', got2); window.clearTimeout(t); };
   }, []);
-  const m = show ? MEDALS.find((x) => x.id === show) : null;
   const showLv = lv !== null && !path?.startsWith('/staff') ? <LevelShow i={lv} onClose={() => setLv(null)} /> : null;
-  if (!m || path?.startsWith('/staff')) return showLv;
-  // owner (19 Nov): achievements drop in from the top with a timer: the chip flips in, its name and tier, the points it
-  // adds, and the level bar filling towards the next reward
-  const L = level(), up = L.i > 0 && L.xp - XP[m.tier] < LEVELS_AT(L.i);
-  // owner (R11): "something small, not huge, a quicker timer; it must never interrupt": one slim pill at the top, the token
-  // flips in, its name, the points, and the level line. The whole pill opens My Bench; it never blocks clicks elsewhere.
+  if (!shows.length || path?.startsWith('/staff')) return showLv;
+  // owner (R11): "something small, not huge, a quicker timer; it must never interrupt": a slim pill at the top, the token
+  // flips in, its name, the points, and the level line. The pill opens My Bench; it never blocks clicks elsewhere.
+  // R36 E1: every timed pop-up has an X, and the timer holds while the pointer is on it
+  // R36 E3 (owner: "it used to look better, now it's bland"): a light sweeps across the pill as it lands, sparks burst from
+  // the token and a halo in the token's own colour breathes behind it
+  const L = level();
   const TN: Record<string, string> = { bronze: 'Bronze token', silver: 'Steel token', gold: 'Gold token', platinum: 'Platinum token' };
   return (
     <>
     {showLv}
-    <div className="mdt-dock mdt3-dock" key={m.id}>
-      <a className={'mdt3 t-' + m.tier} role="status" aria-live="polite" href="/account#medals" onClick={() => setShow(null)}>
-        <span className="mdt3-tok"><Medal tier={m.tier} size={40} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
-        <span className="mdt3-tx"><small>{T(TN[m.tier])} · <em>+{XP[m.tier]} {T('points')}</em></small><b>{T(m.t)}</b></span>
-        <span className="mdt3-lv"><small>{up ? T('Level up') : T('Lv') + ' ' + (L.i + 1)}</small><b>{T(L.name)}</b><span className="bar"><i style={{ width: L.pct + '%' }} /></span></span>
-        <EdgeTimer ms={MS} r={999} onEnd={() => setShow(null)} />
-      </a>
+    <div className="mdt-dock mdt3-dock r36-stack" style={{ ['--n' as string]: shows.length } as React.CSSProperties}>
+      {shows.filter((id) => MEDALS.some((x) => x.id === id)).map((id, k) => { const m = MEDALS.find((x) => x.id === id)!; const up = L.i > 0 && L.xp - XP[m.tier] < LEVELS_AT(L.i);
+        return (
+          <div key={id} className={'mdt3 r36-md t-' + m.tier} role="status" aria-live="polite" style={{ ['--k' as string]: k } as React.CSSProperties}>
+            <a className="r36-md-go" href="/account#medals" onClick={() => drop(id)} aria-label={T(m.t)} />
+            <span className="mdt3-tok"><i className="r36-halo" aria-hidden="true" /><i className="r36-sparks" aria-hidden="true">{Array.from({ length: 10 }, (_, j) => <u key={j} style={{ ['--a' as string]: j * 36 + 'deg' } as React.CSSProperties} />)}</i><Medal tier={m.tier} size={40} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
+            <span className="mdt3-tx"><small>{T(TN[m.tier])} · <em>+{XP[m.tier]} {T('points')}</em></small><b>{T(m.t)}</b></span>
+            <span className="mdt3-lv"><small>{up ? T('Level up') : T('Lv') + ' ' + (L.i + 1)}</small><b>{T(L.name)}</b><span className="bar"><i style={{ width: L.pct + '%' }} /></span></span>
+            <button type="button" className="r36-md-x" aria-label={T('Close')} onClick={() => drop(id)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+            <i className="r36-shine" aria-hidden="true" />
+            <EdgeTimer ms={MS} r={999} onEnd={() => drop(id)} />
+          </div>
+        ); })}
     </div>
     </>
   );

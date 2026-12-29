@@ -18,6 +18,7 @@ import BrandSelect from './BrandSelect';
 import { refreshRates } from '@/lib/prefs';
 import LinkPreview from './LinkPreview';
 import HeaderFit from './HeaderFit';
+import WaLog from './WaLog';
 import CmpFull from '@/components/shop/CmpFull';
 import WeChatSheet from './WeChatSheet';
 import React, { useEffect, useState } from 'react';
@@ -149,6 +150,7 @@ export default function SiteControls() {
       <ChatChoice />
       <OffscreenPause />
       <Toaster />
+      <WaLog />
       <MedalWatch />
       <RequestPartHost />
       <MouseGlow />
@@ -164,7 +166,7 @@ export default function SiteControls() {
           <div className="sc2-btxt"><b>{T('Your privacy, your choice')}</b><span>{T('We use a few small files to make the site work. Pick what you allow.')} <a href="/cookies">{T('Cookies')}</a></span></div>
           <div className="sc2-bacts">
             <button type="button" className="st-btn st-grey" onClick={() => save({ memory: false, signal: false, booster: false })}>{T('Deny all')}</button>
-            <button type="button" className="st-btn st-dark" onClick={() => window.dispatchEvent(new CustomEvent('se:settings', { detail: 'privacy' }))}>{T('Choose')}</button>
+            <button type="button" className="st-btn st-dark" onClick={() => window.dispatchEvent(new CustomEvent('se:settings', { detail: 'privacy' }))}>{T('Customize')}</button>{/* R36 E7 (owner: "'Choose': is that really the best?"): the usual consent wording, the button opens the per-kind switches */}
             <button type="button" className="st-btn st-go" data-sound="success" onClick={() => save({ memory: true, signal: true, booster: true })}>{T('Accept all')}</button>
           </div>
         </div>
