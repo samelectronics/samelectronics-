@@ -34,6 +34,19 @@ export const supabase: Backend = {
   async verify(email, code) { const { error } = await (await db()).auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'signup' }); if (error) return no(error.message); const u = await this.me(); return u ? ok(u) : no('Signed in, but the profile is missing.'); },
   async resend(email) { const { error } = await (await db()).auth.resend({ type: 'signup', email: email.trim(), options: { emailRedirectTo: location.origin + '/account?verified=1' } }); return error ? no(error.message) : ok({}); },
   async signIn(email, password) { const { error } = await (await db()).auth.signInWithPassword({ email: email.trim(), password }); if (error) return no(error.message); const u = await this.me(); return u ? ok(u) : no('Profile missing.'); },
+  // R35: the social sign-ins switched on in Supabase (Authentication → Sign In / Providers). The buttons appear by
+  // themselves once a provider is on; nothing to change in the code.
+  async socialProviders() {
+    try {
+      const r = await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string } });
+      const j = (await r.json()) as { external?: Record<string, boolean> };
+      return ['google', 'apple', 'facebook'].filter((k) => j.external?.[k]);
+    } catch { return []; }
+  },
+  async socialSignIn(provider) {
+    const { error } = await (await db()).auth.signInWithOAuth({ provider: provider as 'google' | 'apple' | 'facebook', options: { redirectTo: location.origin + '/account' } });
+    return error ? no(error.message) : ok(null);
+  },
   async signOut() { await (await db()).auth.signOut(); },
   async resetPassword(email) { const { error } = await (await db()).auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + '/account?reset=1' }); return error ? no(error.message) : ok({}); },
   async updateMe(p) {

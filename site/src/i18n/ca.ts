@@ -4616,5 +4616,7 @@ const DICT: Record<string, string> = {
   "Name your phone and I’ll do the digging.": "Digues-me el teu mòbil i jo m’encarrego de buscar.",
   "Ask me anything about parts, repairs or the shop.": "Pregunta’m el que vulguis sobre peces, reparacions o la botiga.",
   "Model code": "Codi del model",
+  "or": "o",
+  "Continue with": "Continua amb",
 };
 export default DICT;

@@ -4934,5 +4934,7 @@ const DICT: Record<string, string> = {
   "Name your phone and I’ll do the digging.": "اسم گوشی‌ات را بگو، جستجو با من.",
   "Ask me anything about parts, repairs or the shop.": "هر چیزی درباره قطعات، تعمیر یا مغازه بپرس.",
   "Model code": "کد مدل",
+  "or": "یا",
+  "Continue with": "ادامه با",
 };
 export default DICT;

@@ -4618,5 +4618,7 @@ const DICT: Record<string, string> = {
   "Name your phone and I’ll do the digging.": "告诉我你的手机，剩下的我来找。",
   "Ask me anything about parts, repairs or the shop.": "关于配件、维修或店铺，尽管问我。",
   "Model code": "型号代码",
+  "or": "或",
+  "Continue with": "继续使用",
 };
 export default DICT;

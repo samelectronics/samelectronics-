@@ -4618,5 +4618,7 @@ const DICT: Record<string, string> = {
   "Name your phone and I’ll do the digging.": "ስልክዎን ይንገሩኝ፣ ፍለጋውን እኔ እሰራለሁ።",
   "Ask me anything about parts, repairs or the shop.": "ስለ መለዋወጫዎች፣ ጥገና ወይም ሱቁ ማንኛውንም ይጠይቁኝ።",
   "Model code": "የሞዴል ኮድ",
+  "or": "ወይም",
+  "Continue with": "ቀጥል በ",
 };
 export default DICT;

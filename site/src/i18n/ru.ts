@@ -4933,5 +4933,7 @@ const DICT: Record<string, string> = {
   "Name your phone and I’ll do the digging.": "Назовите телефон, а поиски я беру на себя.",
   "Ask me anything about parts, repairs or the shop.": "Спрашивайте что угодно о деталях, ремонте или магазине.",
   "Model code": "Код модели",
+  "or": "или",
+  "Continue with": "Продолжить через",
 };
 export default DICT;

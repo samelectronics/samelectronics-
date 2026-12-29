@@ -20,6 +20,13 @@ const nice = (m: string) => {
 };
 const strength = (p: string) => [p.length >= 8, /[A-Z]/.test(p) && /[a-z]/.test(p), /\d/.test(p), /[^A-Za-z0-9]/.test(p), p.length >= 12].filter(Boolean).length;
 
+const SOCIAL_NAME: Record<string, string> = { google: 'Google', apple: 'Apple', facebook: 'Facebook' };
+const SOCIAL_IC: Record<string, React.ReactNode> = {
+  google: <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z" /><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" /><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" /><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" /></svg>,
+  apple: <svg width="18" height="20" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" /></svg>,
+  facebook: <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z" /><path fill="#fff" d="M16.7 15.5l.5-3.5h-3.4V9.7c0-1 .5-1.9 2-1.9h1.5V4.9s-1.4-.2-2.7-.2c-2.7 0-4.5 1.6-4.5 4.7V12h-3v3.5h3v8.4a12 12 0 0 0 3.7 0v-8.4h2.9z" /></svg>,
+};
+
 export default function Auth({ onDone }: { onDone: () => void }) {
   const [mode, setMode] = useState<Mode>(() => (typeof location !== 'undefined' && new URLSearchParams(location.search).get('signup') ? 'up' : 'in')), [busy, setBusy] = useState(false), [err, setErr] = useState(() => (typeof location !== 'undefined' && /error_code=/.test(location.hash) ? T('That e-mail link has expired or was already used. Ask for a new one below.') : '')), [info, setInfo] = useState('');
   const [f, setF] = useState({ name: '', email: '', password: '', phone: '', kind: 'customer' as 'customer' | 'wholesale', agree: false, code: '' });
@@ -27,6 +34,9 @@ export default function Auth({ onDone }: { onDone: () => void }) {
   React.useEffect(() => { if (wait <= 0) return; const t = setTimeout(() => setWait(wait - 1), 1000); return () => clearTimeout(t); }, [wait]);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => { setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : k === 'code' ? e.target.value.replace(/[^0-9]/g, '').slice(0, 8) : e.target.value }); if (bad.includes(k)) setBad(bad.filter((x) => x !== k)); };
   const inv = (k: string) => (bad.includes(k) ? { 'aria-invalid': true as const } : {});
+  // R35: Google / Apple / Facebook, shown only when switched on in Supabase (the demo backend shows none)
+  const [social, setSocial] = useState<string[]>([]);
+  React.useEffect(() => { if (live && backend.socialProviders) backend.socialProviders().then(setSocial).catch(() => {}); }, []);
   const go = (m: Mode) => { setMode(m); setErr(''); setInfo(''); setBad([]); };
   const run = async (fn: () => Promise<void>) => { setBusy(true); setErr(''); try { await fn(); } finally { setBusy(false); } };
   const s = strength(f.password);
@@ -122,6 +132,12 @@ export default function Auth({ onDone }: { onDone: () => void }) {
         {info ? <div className="sp-note" style={{ background: 'rgba(43,182,115,.12)', color: '#157A4A' }}>{info}</div> : null}
         {err ? <div className="sp-note au-err" role="alert" style={{ background: 'rgba(229,72,77,.1)', color: '#9B1C20', whiteSpace: 'pre-line' }}>{err}</div> : null}
         <button type="submit" className="sp-btn au-go" disabled={busy}>{busy ? <span className="au-spin" /> : null}{mode === 'in' ? T('Sign in') : mode === 'up' ? T('Create account') : mode === 'code' ? T('Confirm') : T('Send reset link')}</button>
+        {(mode === 'in' || mode === 'up') && social.length ? (
+          <div className="au-social">
+            <span className="au-or"><i />{T('or')}<i /></span>
+            {social.map((p) => <button key={p} type="button" className={'au-sb au-sb-' + p} disabled={busy} onClick={() => run(async () => { const r = await backend.socialSignIn!(p); if (!r.ok) setErr(nice(r.error)); })}>{SOCIAL_IC[p]}<span>{T('Continue with') + ' ' + SOCIAL_NAME[p]}</span></button>)}
+          </div>
+        ) : null}
         <span className="au-links">
           {mode === 'in' ? <button type="button" onClick={() => go('forgot')}>{T('Forgot your password?')}</button> : null}
           {mode === 'code' || mode === 'forgot' ? <button type="button" onClick={() => go('in')}>← {T('Back to sign in')}</button> : null}

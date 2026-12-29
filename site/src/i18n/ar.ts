@@ -5518,4 +5518,6 @@ export const R8: Record<string, string> = {
   "A part, a price, a repair, or just say hello.": "قطعة، سعر، تصليح، أو قل مرحباً فقط.",
   "Name your phone and I’ll do the digging.": "قل لي اسم هاتفك وأنا أتولى البحث.",
   "Ask me anything about parts, repairs or the shop.": "اسألني أي شيء عن القطع أو التصليح أو المحل.",
+  "or": "أو",
+  "Continue with": "المتابعة باستخدام",
 };

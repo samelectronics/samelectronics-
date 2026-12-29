@@ -44,6 +44,9 @@ export interface Backend {
   verify(email: string, code: string): Promise<Result<User>>;
   resend(email: string): Promise<Result<{ demoCode?: string }>>;
   signIn(email: string, password: string): Promise<Result<User>>;
+  /** R35: sign in with Google, Apple or Facebook (only the providers switched on in Supabase; the demo backend has none) */
+  socialProviders?(): Promise<string[]>;
+  socialSignIn?(provider: string): Promise<Result<null>>;
   signOut(): Promise<void>;
   resetPassword(email: string): Promise<Result<{ demoCode?: string }>>;
   updateMe(p: Partial<User>): Promise<Result<User>>;

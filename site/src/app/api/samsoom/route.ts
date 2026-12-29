@@ -7,9 +7,9 @@
  * Yes. This route lets Samsoom be answered by a real language model on the FREE tier of a provider, with one
  * free API key, at no cost per message:
  *
- *   GROQ_API_KEY        Groq        free tier, very fast (llama-3.3-70b-versatile)   console.groq.com/keys
+ *   GROQ_API_KEY        Groq        free tier, very fast (picks gpt-oss-120b or the best it has)  console.groq.com/keys
  *   GEMINI_API_KEY      Google AI   free tier (gemini-2.5-flash)                      aistudio.google.com/apikey
- *   OPENROUTER_API_KEY  OpenRouter  free models (:free)                               openrouter.ai/keys
+ *   OPENROUTER_API_KEY  OpenRouter  free models (:free; picks the best free one it lists)  openrouter.ai/keys
  *   CEREBRAS_API_KEY    Cerebras    free tier, very fast                              cloud.cerebras.ai
  *   MISTRAL_API_KEY     Mistral     free tier                                         console.mistral.ai
  *   ANTHROPIC_API_KEY   Claude      paid (as it was before this round)
@@ -79,24 +79,63 @@ function dubaiNow() {
   return new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai', weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
+/**
+ * R35 (owner and Mazen, 29 Dec: "let's fix the AI models together"). Providers retire model names without warning
+ * (Groq dropped llama-3.3-70b-versatile; OpenRouter ended the free llama-3.3-70b). So a model name is no longer fixed
+ * here: each engine asks its provider which models this key can use, picks the best one from a preference list, and
+ * remembers it for six hours. If the provider says the model is gone, it looks again once and retries.
+ * The owner can still pin a model in Vercel (GROQ_MODEL, OPENROUTER_MODEL, ...) and that always wins.
+ */
+type Pick = { model: string; at: number };
+const picked = new Map<string, Pick>();
+const SIX_H = 6 * 3600 * 1000;
+async function choose(id: string, listUrl: string, key: string, prefer: RegExp[], keep: (m: { id: string; pricing?: { prompt?: string; completion?: string } }) => boolean, fallback: string, fresh = false): Promise<string> {
+  const pin = process.env[id.toUpperCase() + '_MODEL'];
+  if (pin) return pin;
+  const had = picked.get(id);
+  if (had && !fresh && Date.now() - had.at < SIX_H) return had.model;
+  try {
+    const r = await fetch(listUrl, { headers: { authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(8000) });
+    if (r.ok) {
+      const j = (await r.json()) as { data?: { id: string; active?: boolean; pricing?: { prompt?: string; completion?: string } }[] };
+      const ids = (j.data || []).filter((m) => m.active !== false && keep(m)).map((m) => m.id);
+      for (const re of prefer) { const hit = ids.find((x) => re.test(x)); if (hit) { picked.set(id, { model: hit, at: Date.now() }); return hit; } }
+    }
+  } catch { /* the list is a nicety: fall back to the known default */ }
+  picked.set(id, { model: fallback, at: Date.now() });
+  return fallback;
+}
+
 /** an OpenAI-compatible chat completion (Groq, OpenRouter, Cerebras and Mistral all speak it) */
-const oai = (url: string, model: string, extra: Record<string, string> = {}) =>
+const oai = (url: string, pick: (key: string, fresh?: boolean) => Promise<string>, extra: Record<string, string> = {}, more: (model: string) => Record<string, unknown> = () => ({})) =>
   async (key: string, sys: string, msgs: Turn[]) => {
-    const r = await fetch(url, {
+    const once = async (model: string) => fetch(url, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key, ...extra },
-      body: JSON.stringify({ model, temperature: 0.6, max_tokens: 700, messages: [{ role: 'system', content: sys }, ...msgs.map((m) => ({ role: m.role, content: m.text }))] }),
-      signal: AbortSignal.timeout(20000),
+      // reasoning models (gpt-oss and others) think before they answer: keep that short so the reply stays quick
+      body: JSON.stringify({ model, temperature: 0.6, max_tokens: 1200, ...more(model), messages: [{ role: 'system', content: sys }, ...msgs.map((m) => ({ role: m.role, content: m.text }))] }),
+      signal: AbortSignal.timeout(25000),
     });
+    let r = await once(await pick(key));
+    // the model was retired or is no longer free: look again once, then retry
+    if (r.status === 404 || r.status === 400) { const t = await r.text(); if (/model|not found|unavailable|decommission|does not exist/i.test(t)) r = await once(await pick(key, true)); else throw new Error(r.status + ' ' + t.slice(0, 160)); }
     if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 160));
     const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
     return j.choices?.[0]?.message?.content || '';
   };
 
+const isFree = (m: { id: string; pricing?: { prompt?: string; completion?: string } }) => m.id.endsWith(':free') || (m.pricing?.prompt === '0' && m.pricing?.completion === '0');
+const groqPick = (key: string, fresh?: boolean) => choose('groq', 'https://api.groq.com/openai/v1/models', key,
+  [/^openai\/gpt-oss-120b$/, /^moonshotai\/kimi-k2/, /^qwen\/qwen3/, /^openai\/gpt-oss-20b$/, /^meta-llama\/llama-4/, /llama-3\.3-70b/, /^(?!.*(whisper|tts|guard|safeguard|orpheus|playai)).*/],
+  () => true, 'openai/gpt-oss-120b', fresh);
+const orPick = (key: string, fresh?: boolean) => choose('openrouter', 'https://openrouter.ai/api/v1/models', key,
+  [/^z-ai\/glm-5[^/]*:free$/, /^nvidia\/.*nemotron.*(ultra|super).*:free$/, /^google\/gemma-4-31b.*:free$/, /^deepseek\/.*:free$/, /^qwen\/.*:free$/, /^meta-llama\/.*:free$/, /^prime-intellect\/intellect.*:free$/, /:free$/],
+  isFree, 'openrouter/free', fresh);
+
 type Engine = { id: string; key: string; model: string; where: string; ask: (key: string, sys: string, msgs: Turn[], pic?: string) => Promise<string> };
 
 const ENGINES: Engine[] = [
-  { id: 'groq', key: 'GROQ_API_KEY', model: 'llama-3.3-70b-versatile', where: 'console.groq.com/keys', ask: oai('https://api.groq.com/openai/v1/chat/completions', 'llama-3.3-70b-versatile') },
+  { id: 'groq', key: 'GROQ_API_KEY', model: 'best available (gpt-oss-120b first)', where: 'console.groq.com/keys', ask: oai('https://api.groq.com/openai/v1/chat/completions', groqPick, {}, (m) => (/gpt-oss/.test(m) ? { reasoning_effort: 'low' } : {})) },
   {
     id: 'gemini', key: 'GEMINI_API_KEY', model: 'gemini-2.5-flash', where: 'aistudio.google.com/apikey',
     ask: async (key, sys, msgs, pic) => {
@@ -117,9 +156,9 @@ const ENGINES: Engine[] = [
       return (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
     },
   },
-  { id: 'openrouter', key: 'OPENROUTER_API_KEY', model: 'meta-llama/llama-3.3-70b-instruct:free', where: 'openrouter.ai/keys', ask: oai('https://openrouter.ai/api/v1/chat/completions', 'meta-llama/llama-3.3-70b-instruct:free', { 'HTTP-Referer': 'https://samelectronics.ae', 'X-Title': 'Samsoom' }) },
-  { id: 'cerebras', key: 'CEREBRAS_API_KEY', model: 'llama-3.3-70b', where: 'cloud.cerebras.ai', ask: oai('https://api.cerebras.ai/v1/chat/completions', 'llama-3.3-70b') },
-  { id: 'mistral', key: 'MISTRAL_API_KEY', model: 'mistral-small-latest', where: 'console.mistral.ai', ask: oai('https://api.mistral.ai/v1/chat/completions', 'mistral-small-latest') },
+  { id: 'openrouter', key: 'OPENROUTER_API_KEY', model: 'best free model', where: 'openrouter.ai/keys', ask: oai('https://openrouter.ai/api/v1/chat/completions', orPick, { 'HTTP-Referer': 'https://samelectronics.vercel.app', 'X-Title': 'Samsoom' }, () => ({ reasoning: { effort: 'low', exclude: true } })) },
+  { id: 'cerebras', key: 'CEREBRAS_API_KEY', model: 'llama-3.3-70b', where: 'cloud.cerebras.ai', ask: oai('https://api.cerebras.ai/v1/chat/completions', async () => process.env.CEREBRAS_MODEL || 'llama-3.3-70b') },
+  { id: 'mistral', key: 'MISTRAL_API_KEY', model: 'mistral-small-latest', where: 'console.mistral.ai', ask: oai('https://api.mistral.ai/v1/chat/completions', async () => process.env.MISTRAL_MODEL || 'mistral-small-latest') },
   {
     id: 'claude', key: 'ANTHROPIC_API_KEY', model: 'claude-opus-5-5', where: 'console.anthropic.com (paid)',
     ask: async (key, sys, msgs, pic) => {
@@ -148,11 +187,17 @@ function ready(): Engine[] {
 }
 
 export async function GET() {
-  // a health check the owner can open in the browser: which engine answers, and where each free key comes from
+  // a health check the owner can open in the browser: which engine answers, the model each one picked today, and
+  // where each free key comes from
   const on = ready();
+  const now = await Promise.all(on.map(async (e) => {
+    const key = process.env[e.key] || '';
+    const m = e.id === 'groq' ? await groqPick(key) : e.id === 'openrouter' ? await orPick(key) : e.model;
+    return { id: e.id, model: m, where: e.where };
+  }));
   return Response.json({
-    engine: on[0] ? on[0].id + ' · ' + on[0].model : 'own brain (no key set)',
-    answering: on.map((e) => ({ id: e.id, model: e.model, where: e.where })),
+    engine: now[0] ? now[0].id + ' · ' + now[0].model : 'own brain (no key set)',
+    answering: now,
     keys: ENGINES.map((e) => ({ id: e.id, env: e.key, where: e.where })),
     note: 'With no key the chat still works: the page answers with Samsoom’s own free brain.',
   });
