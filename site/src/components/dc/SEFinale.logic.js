@@ -18,7 +18,7 @@ class Component extends DCLogic {
     /* R15 (owner: "where is the entry animation for the numbers, counting up?"): they sit at 0 until the band is really on
        screen, then count up; again every time it comes back */
     this.sio = new IntersectionObserver(([e]) => { const r = this.secRef.current; if (!r) return; if (e.isIntersecting) { cancelAnimationFrame(this.raf); this.count(); } else r.querySelectorAll('[data-fn]').forEach((el) => (el.textContent = '0')); }, { threshold: 0.6 });
-    setTimeout(() => { const st = this.secRef.current && this.secRef.current.querySelector('.fz4-stats'); if (st) this.sio.observe(st); }, 60);
+    setTimeout(() => { const st = this.secRef.current && this.secRef.current.querySelector('.fnl-st'); if (st) this.sio.observe(st); }, 60);
     this.onLang = () => this.forceUpdate(); window.addEventListener('se:lang', this.onLang);
     window.seFinale = (t) => { this.capture = true; this.setState({ on: true }, () => { const R = this.secRef.current; if (!R) return; R.getAnimations({ subtree: true }).forEach((a) => { a.pause(); a.currentTime = t * 1000 + (a.effect && a.effect.getTiming ? 0 : 0); }); if (t > 3) R.querySelectorAll('[data-fn]').forEach((el) => (el.textContent = Number(el.getAttribute('data-fn')).toLocaleString('en-US'))); }); };
   }

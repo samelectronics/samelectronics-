@@ -2,9 +2,6 @@
    One rule per decision, loaded after every section stylesheet so each section follows it. */
 
 /* ── Standard buttons: every section's main buttons are one size (52px, 16px text), whatever the section ── */
-:is(.lb-cta, .dl-all, .fz-btn, .st-more, .wf-btn, .cx-btn, .vs-btn, .vs-fullbtn, .wh-cta, .sc-btn, .rv-btn, #families .wwo-boxes [data-w$='b'] > a) {
-  height: 52px !important; min-height: 52px; padding-inline: 22px !important; border-radius: 12px !important; font-size: 16px !important; font-weight: 600 !important; box-sizing: border-box; white-space: nowrap;
-}
 
 /* ── U5 · one title palette. Dark sections: white + yellow second line. Yellow sections: graphite. Light (white / fog)
    sections: graphite, never golden-yellow on white (the second line keeps its own weight, no highlighter) ── */
@@ -16,7 +13,6 @@
 :root { --stat-n: 40px; --stat-l: 13px; }
 .wf-nums b, .wf-nums b.wf-sd { font-size: var(--stat-n) !important; line-height: 1.1 !important; }
 .wf-nums > div > span { font-size: var(--stat-l) !important; }
-.fz-stats b { font-size: var(--stat-n) !important; line-height: 1.1; } .fz-stats small { font-size: 11.5px !important; }
 .mt-facts span { min-height: 96px; box-sizing: border-box; justify-content: center; padding: 16px 18px !important; }
 .mt-facts b { font-size: var(--stat-n) !important; line-height: 1.1; } .mt-facts small { font-size: var(--stat-l) !important; }
 /* the bench stage is scaled to the screen, so its stats are counter-scaled to the same visual size */
@@ -531,8 +527,7 @@ html[data-sam-speaking] .sam-zap-run, [data-tour='samsoom']:hover .sam-zap-run, 
 .ft-soc-x.mail svg { color: #fff; }
 .ft-soc-x.wa { color: #25D366; } .ft-soc-x.wc { color: #25D366; }
 /* universal rule (owner 16 Nov): wherever WhatsApp is offered, WeChat sits beside it, same look, same words */
-.fz2-btn.wcb .ct-ic, .sp-btn.wc .ct-ic { color: #25D366; }
-.fz2-btn.wcb { border: 0; cursor: pointer; font: inherit; }
+.sp-btn.wc .ct-ic { color: #25D366; }
 .fp-btn.wcb, .wf-send.wcb { border: 0; cursor: pointer; font: inherit; margin-inline-start: 8px; }
 .st-opt.st-opt-wc { border: 0; width: 100%; cursor: pointer; font: inherit; text-align: start; }
 .st-brand.wc, .st-menu .st-opt > .st-brand.wc { background: #25D366 !important; } .st-brand.wc::after { -webkit-mask-image: url(/icons/wechat.svg); mask-image: url(/icons/wechat.svg); }
@@ -603,11 +598,9 @@ html[data-theme="dark"] .cc-w { background: rgba(255,255,255,.06); color: #fff; 
 .cr-door-help .cr-person { gap: 7px; cursor: pointer; border: 0; color: inherit; font: inherit; }
 /* Owner (16 Nov): every WhatsApp button shows the WhatsApp icon and every WeChat button the WeChat icon, everywhere.
    Buttons that were built without one get it here (buttons that already have an icon are left alone). */
-:is(.sp-btn.wa, .fp-btn:is([href*="wa.me"]), .wf-send:is([href*="wa.me"]), .pt-ask.wa, .ln-b.wa, .st-opt-wa):not(:has(svg, .ct-ic, img, .st-brand))::before,
-:is(.sp-btn.wc, .fp-btn.wcb, .wf-send.wcb, .fz2-btn.wcb, .pt-ask.wc):not(:has(svg, .ct-ic, img, .st-brand))::before {
+:is(.sp-btn.wa, .fp-btn:is([href*="wa.me"]), .wf-send:is([href*="wa.me"]), .pt-ask.wa, .ln-b.wa, .st-opt-wa):not(:has(svg, .ct-ic, img, .st-brand))::before {
   content: ''; display: inline-block; flex: none; width: 18px; height: 18px; margin-inline-end: 8px; vertical-align: -3px; background: currentColor;
   -webkit-mask: url(/icons/whatsapp.svg) center / contain no-repeat; mask: url(/icons/whatsapp.svg) center / contain no-repeat; }
-:is(.sp-btn.wc, .fp-btn.wcb, .wf-send.wcb, .fz2-btn.wcb, .pt-ask.wc):not(:has(svg, .ct-ic, img, .st-brand))::before { -webkit-mask-image: url(/icons/wechat.svg); mask-image: url(/icons/wechat.svg); }
 /* Owner (16 Nov): the hero iPad shows the REAL shop: graphite dock, the shop's own hero, tabs, category tiles and the
    same product cards (grey picture, grade badge, price · sample, stock, yellow Add to cart). */
 .hero-shop.hi { background: #F7F7F5; }
@@ -1825,7 +1818,7 @@ html body footer .ft-mark {
 
 /* R16 · rule 53 (owner: "ALL small titles before the big titles of each page MUST FOLLOW THE SAME FONT SIZE, not one page this size and another that"):
    every section eyebrow, on Home and on the inner pages, is one size, one tracking, one weight. */
-.sp-eb, .lb-eb, .bt-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .mt-eb, .fw-eb, .vs-eb, .rv-eb, .fz4-eb { font-size: 12px !important; letter-spacing: .18em !important; font-weight: 700 !important; }
+.sp-eb, .lb-eb, .bt-eb, .dl-eb, .wf-eb, .cx-eb, .st-eb, .tm-eb, .mt-eb, .fw-eb, .vs-eb, .rv-eb { font-size: 12px !important; letter-spacing: .18em !important; font-weight: 700 !important; }
 
 /* A flat status core with one diffuse wave leaves the state legible at small sizes. */
 .se-led { width: 8px; height: 8px; animation: none !important;

@@ -20,10 +20,13 @@ class Component extends DCLogic {
       this.later(1200, () => this.cycle());
       this.mm = (e) => { if (this.state.mood !== 'idle') return; const n = performance.now(); if (n - (this._t || 0) < 90) return; this._t = n; const r = this.rootRef.current && this.rootRef.current.getBoundingClientRect(); if (!r) return; const cl = (v) => Math.max(-1, Math.min(1, v)); const lx = Math.round(cl((e.clientX - (r.left + 28)) / 420) * 10) / 10, ly = Math.round(cl((e.clientY - (r.top + 28)) / 420) * 10) / 10; if (lx !== this.state.lx || ly !== this.state.ly) this.setState({ lx, ly }); };
       window.addEventListener('mousemove', this.mm, { passive: true });
+      // R40: a hint that opened over a clear spot must not travel over buttons, prices or steps once the page moves: it folds back into the circle
+      this.sy = window.scrollY; this.sc = () => { const y = window.scrollY; if (this.state.open && Math.abs(y - this.sy) > 24) this.setState({ open: false }); if (!this.state.open) this.sy = y; };
+      window.addEventListener('scroll', this.sc, { passive: true });
     }
     this.measure();
   }
-  componentWillUnmount() { this.dead = true; this.sch && this.sch.stop(); this.tm.forEach(clearTimeout); window.removeEventListener('mousemove', this.mm); }
+  componentWillUnmount() { this.dead = true; this.sch && this.sch.stop(); this.tm.forEach(clearTimeout); window.removeEventListener('mousemove', this.mm); window.removeEventListener('scroll', this.sc); }
   componentDidUpdate() { this.measure(); }
   later(d, f) { this.tm.push(setTimeout(f, d)); }
   // owner R20 #7: more "oh, they have this too" lines, mixed in between the page hints
@@ -53,12 +56,12 @@ class Component extends DCLogic {
     if (force) { this.setState({ mi, open: true }); return; }
     const msg = this.msgs()[mi], w = Math.min(280, 60 + msg.length * 8.2 + 18), rtl = document.documentElement.dir === 'rtl';
     const x0 = rtl ? r.left : r.right - w, x1 = x0 + w, y0 = r.top + 4, y1 = r.bottom - 4, root = this.rootRef.current;
-    const BAD = 'a,button,input,select,textarea,[role="button"],img,canvas,video,iframe,h1,h2,h3,h4,p,li,blockquote,figure,[class*="card"],[class*="btn"]';
+    const BAD = 'a,button,input,select,textarea,[role="button"],img,canvas,video,iframe,h1,h2,h3,h4,p,li,blockquote,figure,[class*="card"],[class*="btn"],small,b,em,dt,dd,label';
     for (let i = 0; i <= 6; i++) for (const y of [y0, (y0 + y1) / 2, y1]) {
       const x = x0 + ((x1 - x0) * i) / 6;
       for (const el of document.elementsFromPoint(x, y)) { if (root.contains(el)) continue; if (el.closest(BAD)) return; }
     }
-    this.setState({ mi, open: true });
+    this.sy = window.scrollY; this.setState({ mi, open: true });
   }
   wake() { if (this.ign >= 3) { this.ign = 0; this.tm.forEach(clearTimeout); this.tm = []; this.cycle(); } else this.ign = 0; }
   measure() { const el = this.txtRef.current; if (!el) return; /* speed: only when the label text or language changed (it forced a layout on every update) */ const key = el.textContent + '|' + document.documentElement.lang + '|' + (document.fonts ? document.fonts.status : ''); if (key === this._mk) return; this._mk = key; const w = Math.ceil(el.scrollWidth); if (w && w !== this.state.tw) this.setState({ tw: w }); }

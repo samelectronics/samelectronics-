@@ -233,10 +233,7 @@ section.st p, section.st .st-k { color: #3A3D42; }
 
 /* owner (19 Nov): "grey with black? keep it graphite": on the yellow sections both title lines are one graphite (no grey
    second line, no white); the dark panels inside are graphite, not near-black */
-#repair h2 > span, #repair h2 > span:nth-child(2), #repair h2 > span:last-child:not(:first-child),
-section.st .st-h > *, section.st .st-h > * *, .st .st-h > *:nth-child(2), .st .st-h > *:nth-child(2) *,
-section.fd h2 > *, section.fd h2 > * *, section.fd .fd-h > span, section.fd .fd-h > span *,
-.fz4-h .a, .fz4-h .b, .fz4-h .b * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; text-shadow: none !important; }
+#repair h2 > span, #repair h2 > span:nth-child(2), #repair h2 > span:last-child:not(:first-child), section.st .st-h > *, section.st .st-h > * *, .st .st-h > *:nth-child(2), .st .st-h > *:nth-child(2) *, section.fd h2 > *, section.fd h2 > * *, section.fd .fd-h > span, section.fd .fd-h > span * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; text-shadow: none !important; }
 #repair .rf { background: linear-gradient(180deg, #34373B, #2A2C30) !important; }
 #repair .rs { background: linear-gradient(160deg, #36393D, #2A2C30) !important; }
 #repair .rs-today { background: rgba(255,255,255,.05) !important; }

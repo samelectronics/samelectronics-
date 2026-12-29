@@ -284,7 +284,6 @@
   html body:not(#r0):not(#r1) .dt > b { font-size: max(11px, calc(18px * var(--rs))) !important; line-height: 1.15 !important; }
   html body:not(#r0):not(#r1) .dt > small { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .dt > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .duo.fz4-btn { font-size: max(11px, calc(15px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(22px * var(--rs)) !important; border-radius: calc(14px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .fp-bm { font-size: max(11px, calc(12.5px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .fp-bs { font-size: max(11px, calc(11.5px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .fp-btn { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
@@ -310,10 +309,6 @@
   html body:not(#r0):not(#r1) .fw-h { font-size: max(11px, calc(52px * var(--rs))) !important; line-height: 1.06 !important; letter-spacing: calc(-1.82px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .fw-p { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.5 !important; }
   html body:not(#r0):not(#r1) .fw-try { font-size: max(11px, calc(11.5px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .fz4-btn.ghost { font-size: max(11px, calc(15px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(22px * var(--rs)) !important; border-radius: calc(14px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .fz4-btn.y { font-size: max(11px, calc(15px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(22px * var(--rs)) !important; border-radius: calc(14px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .fz4-eb { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(2.16px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .fz4-p { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.6 !important; }
   html body:not(#r0):not(#r1) .g-AA.pc-gr { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .g-AQ.pc-gr { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .g-AQ.pv-g > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
