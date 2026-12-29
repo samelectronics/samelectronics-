@@ -35,16 +35,21 @@ export function DevBack({ brand = '', size = 44 }: { brand?: string; size?: numb
 export const kindOf = (id: string) => (data()?.models.find((m) => m.id === id)?.device || 'phone') as Kind;
 
 export default function DevicePicker({ onPick, have }: { onPick: (m: { id: string; name: string }) => void; have: string[] }) {
-  const [open, setOpen] = useState(false), [q, setQ] = useState(''), [brand, setBrand] = useState(''), [kind, setKind] = useState<'' | Kind>(''), box = useRef<HTMLSpanElement>(null), pane = useRef<HTMLDivElement>(null), inp = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false), [q, setQ] = useState(''), [brand, setBrand] = useState('apple'), [kinds, setKinds] = useState<Kind[]>(['phone']), box = useRef<HTMLSpanElement>(null), pane = useRef<HTMLDivElement>(null), inp = useRef<HTMLInputElement>(null);
   const D = data();
   const stocked = useMemo(() => new Set(products().map((p) => p.model_id)), [open]);
   useEffect(() => { const out = (e: PointerEvent) => { if (box.current && !box.current.contains(e.target as Node) && !(pane.current && pane.current.contains(e.target as Node))) setOpen(false); }; const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); }; document.addEventListener('pointerdown', out); document.addEventListener('keydown', esc); return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); }; }, []);
   useEffect(() => { if (open) window.setTimeout(() => inp.current?.focus(), 40); }, [open]);
   if (!D) return null;
-  const brands = D.brands.filter((b) => D.models.some((m) => m.brand_id === b.id && stocked.has(m.id) && (!kind || m.device === kind)));
-  const s = q.trim().toLowerCase();
-  const list = D.models.filter((m) => (!kind || m.device === kind) && (s ? (m.name + ' ' + (D.brands.find((b) => b.id === m.brand_id)?.name || '')).toLowerCase().includes(s) : (!brand || m.brand_id === brand) && stocked.has(m.id)))
-    .sort((a, b) => +stocked.has(b.id) - +stocked.has(a.id)).slice(0, 60);
+  // R40 H18 (owner: "every model in Add device even if we don't have it; remove All; let me pick several"): every model of the
+  // brand is here, newest first, phones / tablets / watches each in their own group; a tap adds or removes, the panel stays open
+  const s = q.trim().toLowerCase().replace(/[\s-]/g, ''), bOf = (id: string) => D.brands.find((b) => b.id === id)?.name || '';
+  const brands = D.brands.filter((b) => D.models.some((m) => m.brand_id === b.id));
+  const nw = (m: unknown) => (m as { nw?: number }).nw ?? 1e9;
+  const list = (s ? D.models.filter((m) => (bOf(m.brand_id) + m.name + (m.model_numbers || []).join('')).toLowerCase().replace(/[\s-]/g, '').includes(s)).slice(0, 120) : D.models.filter((m) => m.brand_id === brand && kinds.includes((m.device || 'phone') as Kind))).sort((a, b) => nw(a) - nw(b));
+  const KN: [Kind, string][] = [['phone', 'Phones'], ['tablet', 'Tablets'], ['watch', 'Watches']];
+  const groups = KN.map(([k, l]) => ({ k, l, ms: list.filter((m) => (m.device || 'phone') === k) })).filter((g) => g.ms.length);
+  const nOf = (k: Kind) => D.models.filter((m) => m.brand_id === brand && (m.device || 'phone') === k).length;
   return (
     <span ref={box} className={'dp' + (open ? ' open' : '')}>
       <button type="button" className="dp-btn" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -55,16 +60,20 @@ export default function DevicePicker({ onPick, have }: { onPick: (m: { id: strin
       {open && typeof document !== 'undefined' ? createPortal(
         <div className="dp-veil">
         <div ref={pane} className="dp-panel dp-modal" role="dialog" aria-modal="true" aria-label={T('Add a device')}>
-          <span className="dp-head"><span className="dp-sam" aria-hidden="true"><LiveSam fit size={56} pose="happy" /></span><span><b>{T('Add a device')}</b><small>{T('Save the devices you fix most. I will mark every part that fits them.')}</small></span><button type="button" className="dp-x" aria-label={T('Close')} onClick={() => setOpen(false)}>×</button></span>
+          <span className="dp-head"><span className="dp-sam" aria-hidden="true"><LiveSam fit size={56} pose="happy" /></span><span><b>{T('Add a device')}</b><small>{T('Save the devices you fix most. I will mark every part that fits them.')}</small></span><button type="button" className="dp-x" aria-label={T('Close')} onClick={() => setOpen(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button></span>
           <label className="dp-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input ref={inp} value={q} onChange={(e) => setQ(e.target.value)} placeholder={T('Type your model, e.g. A54')} /></label>
-          <span className="dp-kinds" role="tablist">{([['', 'All'], ['phone', 'Phones'], ['tablet', 'Tablets'], ['watch', 'Watches']] as ['' | Kind, string][]).map(([k, l]) => <button key={l} type="button" role="tab" aria-selected={kind === k} className={kind === k ? 'on' : ''} onClick={() => { setKind(k); setBrand(''); }}>{k ? <span className="dp-kph"><KindPhoto kind={k} h={30} /></span> : null}{T(l)}</button>)}</span>
-          {!s ? <span className="dp-brands"><button type="button" className={!brand ? 'on' : ''} onClick={() => setBrand('')}>{T('All')}</button>{brands.map((b) => <button key={b.id} type="button" className={brand === b.id ? 'on' : ''} onClick={() => setBrand(b.id)}>{b.name}</button>)}</span> : null}
-          <span className="dp-list">
-            {list.length ? list.map((m) => { const on = have.includes(m.id); return (
-              <button key={m.id} type="button" className={'dp-it' + (on ? ' on' : '')} onClick={() => { onPick({ id: m.id, name: m.name }); setOpen(false); setQ(''); }}>
-                {hasModelPhoto(m.id) ? <span className="dp-bk dp-ph"><ModelPhoto id={m.id} h={64} /></span> : <span className="dp-bk dp-ph dp-art"><DeviceArt kind={m.device || 'phone'} brand={m.brand_id} h={46} /></span>}<span className="dp-tx"><b>{m.name}</b><small>{D.brands.find((b) => b.id === m.brand_id)?.name}{stocked.has(m.id) ? '' : ' · ' + T('ask us')}</small></span>{on ? <i>✓</i> : null}
-              </button>); }) : <span className="dp-none">{T('No model matches. Ask Samsoom and we will check.')}</span>}
+          {!s ? <span className="dp-brands">{brands.map((b) => <button key={b.id} type="button" aria-pressed={brand === b.id} className={brand === b.id ? 'on' : ''} onClick={() => { setBrand(b.id); if (!D.models.some((m) => m.brand_id === b.id && kinds.includes((m.device || 'phone') as Kind))) setKinds(['phone']); }}>{b.name}</button>)}</span> : null}
+          {!s ? <span className="dp-kinds" role="group">{KN.map(([k, l]) => { const on = kinds.includes(k), n = nOf(k); return <button key={k} type="button" aria-pressed={on} disabled={!n} className={on && n ? 'on' : ''} onClick={() => { const nx = on ? kinds.filter((x) => x !== k) : [...kinds, k]; if (nx.length) setKinds(nx); }}><span className="dp-kph"><KindPhoto kind={k} h={30} brand={brand} ids={D.models.filter((m) => m.brand_id === brand && m.device === k).map((m) => m.id)} /></span>{T(l)} <em>{n}</em></button>; })}</span> : null}
+          <span className="dp-list" key={brand + kinds.join() + (s ? 's' : '')}>
+            {groups.length ? groups.map((g) => <React.Fragment key={g.k}>
+              {groups.length > 1 ? <span className="dp-gh">{T(g.l)} <em>{g.ms.length}</em></span> : null}
+              {g.ms.map((m) => { const on = have.includes(m.id); return (
+              <button key={m.id} type="button" aria-pressed={on} className={'dp-it' + (on ? ' on' : '')} onClick={() => onPick({ id: m.id, name: m.name })}>
+                {hasModelPhoto(m.id) ? <span className="dp-bk dp-ph"><ModelPhoto id={m.id} h={56} /></span> : <span className="dp-bk dp-ph dp-art"><DeviceArt kind={m.device || 'phone'} brand={m.brand_id} h={46} /></span>}<span className="dp-tx"><b data-no-i18n="">{m.name}</b><small className={stocked.has(m.id) ? 'in' : ''}>{T(stocked.has(m.id) ? 'Parts in stock' : 'On request')}</small></span><i className="dp-ck" aria-hidden="true">{on ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</i>
+              </button>); })}
+            </React.Fragment>) : <span className="dp-none">{T('No model matches. Ask Samsoom and we will check.')}</span>}
           </span>
+          <span className="dp-foot"><b>{have.length}</b> <span>{T('My devices')}</span><button type="button" className="dp-done" onClick={() => { setOpen(false); setQ(''); }}>{T('Done')}</button></span>
         </div>
         </div>, document.body) : null}
     </span>

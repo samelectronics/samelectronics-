@@ -27,8 +27,8 @@ export default function MedalWatch() {
     ];
     on.forEach(([k, f]) => window.addEventListener(k, f));
     let t = 0;
-    // the Find My Part panel is a working screen: the medal waits until it is closed so the list stays usable
-    const busy = () => !!document.querySelector('.fp-scrim');
+    // R40: any open pop-up is a working screen: the medal waits until it is closed so the list stays usable
+    const busy = () => !!document.querySelector('.fp-scrim, .dp-veil, .sgp-veil, .sn2, [role="dialog"][aria-modal="true"]');
     // R36 E2 (owner: "achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits
     // slightly below the newer one"): a small stack at the top, newest in front, at most three
     // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da

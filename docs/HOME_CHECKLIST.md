@@ -15,7 +15,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H7 Ads not redesigned or tested: iPad hero, teardown, rig
 - [ ] H8 Button rules, icons and logos still broken
 - [ ] H9 Tutorial, achievements, noises and sounds off
-- [ ] H10 Find My Part mixes watches with phones; the tick on a selected device covers the text
+- [~] H10 Find My Part mixes watches with phones; the tick on a selected device covers the text → phones / tablets / watches each in their own group (full window, header menu, Add a device); the tick sits beside the picture, measured clear of the text (fmps.cjs: laptop, tablet, phone, dark, Arabic, Malayalam)
 - [ ] H11 Colours still an issue; pop-ups don't share rules (contact us inside Samsoom shows a different white style)
 - [ ] H12 Animations and speed still an issue
 - [ ] H13 Samsoom lost his touches and his jokes
@@ -26,7 +26,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H17 More original, nicer design; section by section, given time
 
 ## 2 · Your long list (still applies)
-- [ ] H18 Models: best photo per model, cut well; every model in Find My Part and Add device even if not stocked; no 'All'; pick several
+- [~] H18 Models: best photo per model, cut well; every model in Find My Part and Add device even if not stocked; no 'All'; pick several → no 'All' or 'Select all' anywhere; several series, models and devices at once; every one of 3,494 models listed; newest first works again (it had silently switched itself off: two models added on 28/29 Dec; now matched by name, withNw 3494/3494). Photos: not re-checked one by one
 - [~] H19 Loading screen: no cheap thick ring, back to the more branded, professional one
   - same as above; the logo no longer jumps when a page switches (measured)
 - [~] H20 Loading screen: sliding bold techy words, nice and well sized?

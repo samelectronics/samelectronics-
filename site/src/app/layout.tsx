@@ -66,7 +66,8 @@ import '@/styles/r37.css'; // R37: Complete Comments pp 65-111, last of all
 import '@/styles/r38.css'; // R38: My Bench, sign-up, contact (Complete Comments pp 87-111)
 import '@/styles/r40.css'; // R40: the one shared material + one Q&A look, last of all
 import '@/styles/stage.css'; // R40: the stage pop-up family (language, currency, globe menu)
-import '@/styles/badge-icons.css'; // R40: the badge icons that act
+import '@/styles/badge-icons.css';
+import '@/styles/fmp-r40.css'; // R40: the badge icons that act
 import '@/styles/finale-room.css'; // R40: the closing studio
 
 export const metadata: Metadata = {

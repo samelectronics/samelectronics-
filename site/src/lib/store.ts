@@ -48,7 +48,7 @@ export const store = {
   /** R10: the product page's Save is a real toggle (it stays in the cart if it is there) */
   save(id: string) { const sv = get().saved; set({ saved: sv.includes(id) ? sv.filter((x) => x !== id) : [id, ...sv] }); return !sv.includes(id); },
   alert(id: string) { const on = !get().alerts.includes(id); set({ alerts: toggle(get().alerts, id) }); if (on) notify({ kind: 'stock', t: 'Alert set', d: 'We will tell you here when the price drops or stock is back.', href: '/account#saved' }); },
-  device(d: Device) { const l = get().devices; set({ devices: l.some((x) => x.model_id === d.model_id) ? l.filter((x) => x.model_id !== d.model_id) : [...l, d].slice(-8) }); },
+  device(d: Device) { const l = get().devices; set({ devices: l.some((x) => x.model_id === d.model_id) ? l.filter((x) => x.model_id !== d.model_id) : [...l, d].slice(-24) }); },
   searched(q: string) { q = q.trim(); if (q.length < 2) return; set({ recent: [q, ...get().recent.filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 8) }); },
   forget(q?: string) { set({ recent: q ? get().recent.filter((x) => x !== q) : [] }); },
   clearViewed() { set({ viewed: [] }); },

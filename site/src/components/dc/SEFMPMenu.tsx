@@ -4,10 +4,8 @@ import React from 'react';
 import { GradeTag } from '@/components/shop/Tags';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SEFMPMenu.logic.js';
-import DeviceIcon from '@/components/home/DeviceIcon';
 import DeviceArt from '@/components/shop/DeviceArt';
 import ModelPhoto, { hasModelPhoto, KindPhoto, latestId } from '@/components/shop/ModelPhoto';
-const DevIcon = ({ d }: { d: string }) => <DeviceIcon kind={d} size={18} />;
 import SEBrandLogo from './SEBrandLogo';
 
 function render(v: Vals) {
@@ -116,7 +114,7 @@ function render(v: Vals) {
                         <button key={d.id} type="button" aria-pressed={d.on} className={d.on ? 'on' : ''} onClick={d.pick}>
                           <span className="fmq-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
                           {/* owner R18 #13: the real device photo (this brand's own model when we have one), as in the full Find My Part */}
-                          <span className={'fmq-dph' + (d.id === 'all' ? ' all' : '')}>{d.id === 'all' ? <><DevIcon d="phone" /><DevIcon d="tablet" /><DevIcon d="watch" /></> : (() => { const id = latestId(v.brand, d.id, (d.mids || []) as string[]); /* R22 #1: the brand's latest model */ return id ? <ModelPhoto id={id} h={d.id === 'watch' ? 22 : d.id === 'tablet' ? 26 : 28} /> : <DeviceArt kind={d.id} brand={v.brand} h={28} />; /* never another brand's photo */ })()}</span>
+                          <span className="fmq-dph">{(() => { const id = latestId(v.brand, d.id, (d.mids || []) as string[]); /* R22 #1: the brand's latest model */ return id ? <ModelPhoto id={id} h={d.id === 'watch' ? 22 : d.id === 'tablet' ? 26 : 28} /> : <DeviceArt kind={d.id} brand={v.brand} h={28} />; /* never another brand's photo */ })()}</span>
                           {d.name}
                           <em>{d.n}</em>
                         </button>
@@ -125,7 +123,9 @@ function render(v: Vals) {
                   ) : null}
                   {v.none ? <p className="fmq-none">{v.none}</p> : null}
                   <div className="fmq-grid">
-                    {(v.models || []).map((m: any) => (
+                    {(v.groups || []).map((g: any) => <React.Fragment key={g.id}>
+                    {g.name ? <span className="fmq-gh">{g.name} <em>{g.n}</em></span> : null}
+                    {g.models.map((m: any) => (
                       <button key={m.id} type="button" className={'fmq-m' + (m.on ? ' on' : '')} onClick={m.pick}>
                         <span className={'fmq-tick' + (m.on ? ' on' : '')} role="checkbox" aria-checked={m.on} aria-label={m.name} tabIndex={0} onClick={m.tick} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') m.tick(e); }}>{m.on ? <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</span>
                         <span className={'fmq-mi' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={38} /> : <DeviceArt kind={m.dev} brand={m.id.split('-')[0]} h={34} /> /* R23 #10: a drawn outline, never an empty black tile */}</span>
@@ -135,7 +135,7 @@ function render(v: Vals) {
                           <small className={m.in ? 'in' : ''}>{m.q}</small>
                         </span>
                       </button>
-                    ))}
+                    ))}</React.Fragment>)}
                   </div>
                 </>
               )}

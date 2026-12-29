@@ -18,8 +18,8 @@
   // owner's brand charts that the Excel does not list yet (public/se-models-extra.js) joins the list with soon: true
   for (const [id, brand, series, name, dev] of window.SE_MODELS_EXTRA || []) models.push({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: [], soon: true });
   // R33 G30 (owner: "sort them by date, latest on top"): nw = the model's newest-first place in the owner's brand charts
-  // (public/se-model-new.js; lower = newer, compared within a brand). Skipped if the lists ever drift apart.
-  const NW = window.SE_MODEL_NEW; if (NW && NW.length === models.length) models.forEach((m, i) => { m.nw = NW[i]; });
+  // (public/se-model-new.js; lower = newer, compared within a brand). By id, so a new model can never switch it off.
+  const NW = window.SE_MODEL_NEW; if (NW) { const at = new Map(NW.map((id, i) => [id, i])); models.forEach((m) => { const i = at.get(m.id); if (i !== undefined) m.nw = i; }); }
   // R33 G30 (owner: "check all the model files"): a few chart names were misread by the text reader (Al2 for A12, Renol16c,
   // a stray letter after the name); they are corrected here, and the ones that only repeat a model already listed (or are
   // not a real model) are left out. After the newest-first places are read, so the two lists stay aligned.
