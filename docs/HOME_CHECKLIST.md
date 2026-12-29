@@ -46,9 +46,9 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
   - cause found: the hero phone swallowed the wheel (0 px in 8 swipes). Now it scrolls; ads change by arrows or sideways swipe. 5 other pages: 240 px sent, 240 px moved
 - [~] H32 Dragging the scroll bar fast is very laggy; speed
   - live drawings rest while flying past, 3D prepared in slices: test stretches 12.4 to 5.8 s and 13.5 to 7.1 s, longest freeze 4.5 to 2.1 s, on a computer with no graphics card; real laptop still to be felt
-- [ ] H33 Teardown: parts lost the glow outline when opened
-- [ ] H34 Teardown: better, ultra-real 3D parts, some more; Accessories get their own play
-- [ ] H35 Final call: Accessories come off the front (screen protector peels off), Tools come from behind the phone without changing it
+- [~] H33 Teardown: parts lost the glow outline when opened → glow now follows the real edge of the open part (mask + soft light), pictures of all 8 steps + 8 families
+- [~] H34 Teardown: better, ultra-real 3D parts, some more; Accessories get their own play → real audio parts instead of a whole board (earpiece, sensors, microphone, motor, loudspeaker); pointer, labels and caption sit on the part
+- [~] H35 Final call: Accessories come off the front (screen protector peels off), Tools come from behind the phone without changing it → protector is bending glass that curls off the front and stands beside the phone; screwdriver, tweezers, spudger, pick and suction cup slide out from behind; the phone makes room
 - [~] H36 Tutorial: the press sound builds suspense step by step, then Samsoom bursts out → rising notes + boom built; owner must listen
 - [~] H37 Achievement earned: a real show with a cinema sound → built; owner must watch and listen
 - [~] H38 Currency pop-up: wide, no huge boxes, nicer flags and signs → viewed laptop and phone
@@ -102,14 +102,14 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] A1.2 (iPad 'THE SHOP · 04 Cart. WhatsApp. Done.' screenshot + black/white arrow+hand cursor reference image)
 - [ ] A1.3 "for the phone ads brother to side can we maybe think of imrpvoments i like how theyre more clam and dont change any ruels of them im jsut speaking about the layout basic layout the stuff ewere advertismng we t
 - [ ] A1.4 "the yellow circle showing light is yellow if u have notification and like grey if nothing ... it works sometimes not pls implement some proper rules for it and should we rely on different colors or like a way 
-- [ ] B1 "background sound ... weird sound effect its like a vacuum sound sucking air then boom a drum hits but then this keeps on repeating continulsuly in teardown ... when the text appears and the phone goes up start
+- [~] B1 "background sound ... weird sound effect its like a vacuum sound sucking air then boom a drum hits but then this keeps on repeating continulsuly in teardown ... when the text appears and the phone goes up start → one entry sound, then a quiet distant bed, code checked; ear test is the owner's
 - [ ] B2 "teardown text, the title it looksoemtimes weird in othe rlamaguges and not properly centered aligned, also some tex tis a bit cut from the bottom the y in any shows part of tue leg cut"
-- [ ] B3 "I just took a screenshot and when i was done it had me in the final call playing ad already?? ... it should have frozen the screena dn waited for me not speed up"
-- [ ] B4 "when phone opens iup i dotn want to see empty nothing, i need ut to start with the first highlight already not just stay there blank ... nothing inside that box"
+- [~] B3 "I just took a screenshot and when i was done it had me in the final call playing ad already?? ... it should have frozen the screena dn waited for me not speed up" → the film waits while the window is not in focus or the screenshot notice is on (autoWait)
+- [~] B4 "when phone opens iup i dotn want to see empty nothing, i need ut to start with the first highlight already not just stay there blank ... nothing inside that box" → one scroll opens the phone on the first highlight; the card box is never empty between steps
 - [ ] B5 "also is there any imrpoivment we can amke here im asking and being serious ... creativity?"
-- [ ] B6 "dust needs to be realived man, its so dead now barely vissbale ... those circles ... must be there in abckrgdound at different fade spots moving like dust"
+- [~] B6 "dust needs to be realived man, its so dead now barely vissbale ... those circles ... must be there in abckrgdound at different fade spots moving like dust" → dust neutral and clearly visible at three depths; yellow circles only at the final call as asked later
 - [ ] B7 "i for info button isnt constant every one is different we had the enw verison in shop being with samsoom and clean ... pls ensure we use same box sizes fonts and look and design and default whitoe dark system 
-- [ ] B8 "teardown, when scrolling, the phone tickling and showing the highlight of another part makes a sound like the sliding sound and a beep sound too. The hell is that?? ... I don't want that playful sliding sound 
+- [~] B8 "teardown, when scrolling, the phone tickling and showing the highlight of another part makes a sound like the sliding sound and a beep sound too. The hell is that?? ... I don't want that playful sliding sound  → step = latch tick, thud, breath of air; no slide, no beep; ear test is the owner's
 - [ ] B9 "Regarding the background ... teardown is not as realistic ... give it some quality and time ... the depth, the light ... i feel you lowered some of the websites' quality everywhere after all the edits"
 - [ ] B10 "for the teardown ad, dude, I never asked u to slow it down ... The teardown ad is independent of the other ads ... improvements; love it but the presentation of the components needs improvement and ... qualiti
 - [ ] B11 "when phone closes up make sure the quality is top level and real ... not looking broken and no kicking me down to what we offer scroll gently"

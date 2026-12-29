@@ -525,6 +525,7 @@ function render(v: Vals) {
                               href="#models"
                               onClick={v.c?.go}
                               onMouseEnter={v.c?.enter}
+                              onMouseMove={v.c?.move}
                               onMouseLeave={v.c?.leave}
                               style={cssToObj(
                                 `position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;padding:8px 5px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(62,64,68,.86),rgba(48,50,54,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px ${s(v.c?.bd)},${s(v.c?.sh)};color:#FFFFFF;text-decoration:none;opacity:${s(v.c?.o)};transform:translateY(${s(v.c?.y)}px);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s`,

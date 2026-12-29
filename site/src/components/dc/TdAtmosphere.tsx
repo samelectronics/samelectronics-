@@ -31,8 +31,8 @@ export default function TdAtmosphere({ gated = false }: { gated?: boolean }) {
       for (let i = 0; i < 120; i++) { const z = i % 3, sp = 4 + z * 6 + hash(i + 70) * 5,
         x = (((hash(i) * W + Math.sin(t * 0.22 + i) * 12 * (z + 1) + Math.sin(t * 0.07 + i * 3) * 20 + t * (2 + z * 1.5)) % W) + W) % W,
         y = (((hash(i + 500) * H - t * sp) % H) + H) % H, r = z === 0 ? 0.7 + hash(i + 5) * 0.5 : z === 1 ? 1.4 + hash(i + 5) * 1.2 : 5 + hash(i + 5) * 6,
-        al = z === 0 ? 0.34 : z === 1 ? 0.24 : 0.09, soft = z === 2 ? 1 : z === 1 ? 0.55 : 0.2;
-        const g = ctx.createRadialGradient(x, y, r * (1 - soft) * 0.4, x, y, r); g.addColorStop(0, 'rgba(196,178,146,' + al + ')'); g.addColorStop(1, 'rgba(196,178,146,0)');
+        al = z === 0 ? 0.5 : z === 1 ? 0.36 : 0.13, soft = z === 2 ? 1 : z === 1 ? 0.55 : 0.2;
+        const g = ctx.createRadialGradient(x, y, r * (1 - soft) * 0.4, x, y, r); g.addColorStop(0, 'rgba(205,208,214,' + al + ')'); g.addColorStop(1, 'rgba(205,208,214,0)');
         ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
       // end of home p.10: "dust needs to be revived, those circles must be there in the background at different fade spots, moving like dust":
       // soft out-of-focus rings and discs, each breathing in and out on its own clock (so every one sits at a different fade level), drifting up and sideways
