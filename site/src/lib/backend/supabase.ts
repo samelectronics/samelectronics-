@@ -40,11 +40,11 @@ export const supabase: Backend = {
     try {
       const r = await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string } });
       const j = (await r.json()) as { external?: Record<string, boolean> };
-      return ['google', 'apple', 'facebook'].filter((k) => j.external?.[k]);
+      return ['google', 'azure', 'facebook', 'apple'].filter((k) => j.external?.[k]);
     } catch { return []; }
   },
   async socialSignIn(provider) {
-    const { error } = await (await db()).auth.signInWithOAuth({ provider: provider as 'google' | 'apple' | 'facebook', options: { redirectTo: location.origin + '/account' } });
+    const { error } = await (await db()).auth.signInWithOAuth({ provider: provider as 'google' | 'apple' | 'facebook' | 'azure', options: { redirectTo: location.origin + '/account', ...(provider === 'azure' ? { scopes: 'email' } : {}) } });
     return error ? no(error.message) : ok(null);
   },
   async signOut() { await (await db()).auth.signOut(); },
