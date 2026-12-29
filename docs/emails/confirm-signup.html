@@ -1,21 +1,58 @@
-<!-- Sam Electronics · "Confirm signup" e-mail. Paste into Supabase › Authentication › Email Templates › Confirm signup -->
-<div style="margin:0;padding:32px 12px;background:#F2F3F4;font-family:Arial,Helvetica,sans-serif;color:#26282B">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden">
-    <tr><td style="background:#26282B;padding:28px 24px;text-align:center">
-      <img src="https://samelectronics.vercel.app/assets/se-logo-email.png" width="72" height="72" alt="Sam Electronics" style="border-radius:50%;border:3px solid #F7C032">
-      <div style="margin-top:12px;color:#ffffff;font-size:18px;font-weight:bold;letter-spacing:3px">SAM ELECTRONICS</div>
-      <div style="margin-top:4px;color:#F7C032;font-size:11px;letter-spacing:3px">QUALITY · WARRANTY · PRICE</div>
+<!-- Sam Electronics · Confirm signup. Paste into Supabase › Authentication › Email Templates › Confirm signup. Built by site/scripts/emails.mjs -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Your Sam Electronics code is inside. It works once.</div>
+<div style="margin:0;padding:36px 12px;background:#1A1B1D;background-image:radial-gradient(120% 70% at 50% 0%,rgba(247,192,50,.16),rgba(247,192,50,0) 60%),linear-gradient(180deg,#26282B,#1A1B1D);font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#26282B">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto">
+    <tr><td style="padding:0 6px 22px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td style="width:58px"><img src="https://samelectronics.vercel.app/assets/se-logo-email.png" width="50" height="50" alt="Sam Electronics" style="display:block;border-radius:50%;border:2px solid #F7C032"></td>
+        <td style="padding-left:12px"><div style="color:#fff;font-size:16px;font-weight:800;letter-spacing:2.5px">SAM ELECTRONICS</div><div style="margin-top:3px;color:#F7C032;font-size:10px;font-weight:600;letter-spacing:2.5px">QUALITY · WARRANTY · PRICE</div></td>
+      </tr></table>
     </td></tr>
-    <tr><td style="padding:32px 28px;text-align:center">
-      <div style="font-size:22px;font-weight:bold">Welcome to Sam Electronics!</div>
-      <div style="margin-top:10px;font-size:15px;line-height:1.5;color:#4A4D52">Type this code on the website to confirm your e-mail and open your Bench:</div>
-      <div style="margin:24px auto;display:inline-block;padding:16px 26px;background:#26282B;border-radius:14px;color:#F7C032;font-size:34px;font-weight:bold;letter-spacing:10px;font-family:'Courier New',monospace">{{ .Token }}</div>
-      <div style="font-size:14px;color:#4A4D52">Or press the button:</div>
-      <a href="{{ .ConfirmationURL }}" style="display:inline-block;margin-top:12px;padding:14px 28px;background:#F7C032;color:#26282B;border-radius:12px;font-weight:bold;font-size:15px;text-decoration:none">Confirm my e-mail</a>
-      <div style="margin-top:26px;font-size:12px;color:#8C9096">The code works once and expires in 1 hour. If you didn't create an account, ignore this e-mail.</div>
+    <tr><td style="background:#fff;border-radius:22px;overflow:hidden">
+      <div style="height:4px;background:#F7C032;background-image:linear-gradient(90deg,#F7C032,#FFD86B,#F7C032)"></div>
+      <div style="padding:34px 32px 8px">
+        <div style="color:#8A6A10;font-size:11px;font-weight:700;letter-spacing:2.5px">WELCOME</div>
+        <div style="margin-top:8px;font-size:24px;line-height:1.25;font-weight:800;color:#26282B">Welcome to Sam Electronics.</div>
+        <div style="margin-top:10px;font-size:15px;line-height:1.6;color:#5A5D62">Type this code on the website to confirm your e-mail and open your Bench.</div>
+      </div>
+      <div style="padding:18px 32px 4px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#8C9096">YOUR CODE</div>
+        <div style="margin-top:8px;display:inline-block;padding:14px 22px;background:#26282B;border-radius:14px;color:#F7C032;font-size:28px;font-weight:700;letter-spacing:8px;font-family:'SFMono-Regular',Menlo,Consolas,'Courier New',monospace">{{ .Token }}</div>
+      </div>
+      <div style="padding:20px 32px 6px"><div style="font-size:13px;color:#8C9096;margin-bottom:10px">Or open it in one tap:</div><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:13px 26px;background:#F7C032;color:#26282B;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none">Confirm my e-mail</a></div>
+      <div style="padding:16px 32px 26px;font-size:12px;line-height:1.55;color:#8C9096">The code works once and expires in 1 hour. Didn't create an account? Ignore this e-mail: nothing happens without the code.</div>
+      <div style="margin:0 20px;padding:20px 20px 12px;background:#F7F7F5;border-radius:16px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#8A6A10">IN YOUR BENCH</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px">
+          <tr><td style="padding:7px 0;vertical-align:top;width:22px"><div style="width:8px;height:8px;margin-top:6px;border-radius:50%;background:#F7C032"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">Orders</b> · every order with its status, from the site, WhatsApp or e-mail.</td></tr>
+          <tr><td style="padding:7px 0;vertical-align:top;width:22px"><div style="width:8px;height:8px;margin-top:6px;border-radius:50%;background:#F7C032"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">My devices</b> · the shop marks every part that fits your phones.</td></tr>
+          <tr><td style="padding:7px 0;vertical-align:top;width:22px"><div style="width:8px;height:8px;margin-top:6px;border-radius:50%;background:#F7C032"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">Sam Rewards</b> · AED 1 = 1 point on every part and repair.</td></tr>
+          <tr><td style="padding:7px 0;vertical-align:top;width:22px"><div style="width:8px;height:8px;margin-top:6px;border-radius:50%;background:#F7C032"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">Messages</b> · real people at the counter answer during opening hours.</td></tr>
+        </table>
+      </div>
+      <div style="padding:22px 20px 8px">
+        <div style="padding:0 4px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8C9096">TALK TO THE SHOP</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;table-layout:fixed"><tr>
+          <td style="padding:4px"><a href="tel:+97142733031" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">&#9742;</span>Call</a></td>
+          <td style="padding:4px"><a href="https://wa.me/971503420015" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">&#9993;</span>WhatsApp</a></td>
+          <td style="padding:4px"><a href="mailto:samelectronics.uae@gmail.com" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">@</span>E-mail</a></td>
+          <td style="padding:4px"><a href="https://maps.app.goo.gl/EsZiUQy8HmzfJg6QA" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">&#10148;</span>Directions</a></td>
+        </tr></table>
+      </div>
+      <div style="padding:14px 32px 28px;font-size:13px;line-height:1.6;color:#5A5D62">
+        <b style="color:#26282B">Sam Electronics L.L.C</b><br>
+        Al Murar, Deira, Dubai, United Arab Emirates<br>
+        Shop <span style="white-space:nowrap">+971 4 273 3031</span> · WhatsApp <span style="white-space:nowrap">+971 50 342 0015</span><br>
+        <span style="color:#8C9096">Open every day · today's hours are on <a href="https://samelectronics.vercel.app/contact" style="color:#8A6A10;font-weight:600;text-decoration:none">the website</a></span>
+      </div>
     </td></tr>
-    <tr><td style="background:#F8F8F6;padding:18px;text-align:center;font-size:12px;color:#6A6D72">
-      Al Murar, Deira, Dubai · +971 4 273 3031 · WhatsApp +971 50 342 0015
+    <tr><td style="padding:22px 10px 0;text-align:center;font-size:12px;line-height:1.7;color:#9A9DA2">
+      <a href="https://instagram.com/samelectronics.uae" style="color:#F7C032;text-decoration:none;font-weight:600">Instagram</a> &nbsp;·&nbsp;
+      <a href="https://tiktok.com/@samelectronics.uae" style="color:#F7C032;text-decoration:none;font-weight:600">TikTok</a> &nbsp;·&nbsp;
+      <a href="https://facebook.com/samelectronics.uae" style="color:#F7C032;text-decoration:none;font-weight:600">Facebook</a> &nbsp;·&nbsp;
+      <a href="https://samelectronics.vercel.app" style="color:#F7C032;text-decoration:none;font-weight:600">samelectronics.vercel.app</a><br>
+      Phone parts, repairs and wholesale from Deira, shipped worldwide.<br>
+      You get this e-mail because someone used this address on our website.
     </td></tr>
   </table>
 </div>

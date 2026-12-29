@@ -28,6 +28,7 @@ export function CardStack({ name }: { name: string }) {
 /** Two questions, one answer: which card is yours and the exact next step. */
 export function CardFinder({ signedIn }: { signedIn: boolean }) {
   const [who, setWho] = useState<'' | 'me' | 'biz'>(''), [lic, setLic] = useState<'' | 'y' | 'n'>('');
+  useEffect(() => { if (who === 'me' || lic) import('@/lib/achievements').then((m) => m.unlock('finder')).catch(() => {}); }, [who, lic]);
   const res: CardKind | '' = who === 'me' ? 'circuit' : who === 'biz' && lic === 'y' ? 'grid' : who === 'biz' && lic === 'n' ? 'circuit' : '';
   const why = res === 'grid' ? 'Your trade licence opens the Sam Supply card: trade prices on every part, and a level that follows your monthly volume.' : who === 'biz' ? 'Start with Sam Rewards today: points on every part. Apply for Sam Supply the day your trade licence is ready.' : 'Sam Rewards: register online, your first purchase activates it, and AED 1 = 1 point on parts and repairs.';
   return (

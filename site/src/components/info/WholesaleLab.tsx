@@ -86,7 +86,7 @@ export function ListQuote() {
   const r = ok.reduce((s, x) => s + x.p.retail_price * x.qty, 0), w = ok.reduce((s, x) => s + (x.p.wholesale_price > 0 ? x.p.wholesale_price : x.p.retail_price) * x.qty, 0);
   const send = () => {
     const txt = 'Trade list\n' + rows.map((x) => x.p ? '• ' + x.qty + ' × ' + x.p.modelName + ' · ' + x.p.catName + ' · ' + x.p.gradeName : '• ' + x.line + ' · (please check)').join('\n') + '\nEstimate at retail: ' + aed(r, false);
-    openChatChoice(txt, 'Trade list');
+    openChatChoice(txt, 'Trade list'); import('@/lib/achievements').then((m) => m.unlock('listquote')).catch(() => {});
   };
   return (
     <div className="wl-q" data-rise>

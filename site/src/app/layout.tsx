@@ -4,6 +4,7 @@ import PageSwitch from '@/components/site/PageSwitch';
 import { ReportHost } from '@/components/shop/ShareSheets';
 import CurrencyPop from '@/components/shop/CurrencyPop';
 import Guard from '@/components/site/Guard';
+import FormBubble from '@/components/site/FormBubble';
 import Script from 'next/script';
 import { DC_FONT_CSS, DC_SCRIPTS } from '@/dc/head';
 import { windowFacts } from '@/content/facts';
@@ -62,6 +63,7 @@ import '@/styles/resize-gen.css'; // R32: generated per text style by the resize
 import '@/styles/r33.css'; // R33: owner's 28 Dec round, last
 import '@/styles/r36.css'; // R36: owner's 29 Dec round
 import '@/styles/r37.css'; // R37: Complete Comments pp 65-111, last of all
+import '@/styles/r38.css'; // R38: My Bench, sign-up, contact (Complete Comments pp 87-111)
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),
@@ -127,6 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ReportHost />
         <CurrencyPop />
         <Guard />
+        <FormBubble />
       </body>
     </html>
   );

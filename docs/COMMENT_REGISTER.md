@@ -1014,205 +1014,205 @@ Every individual comment from Complete Comments (126 pp), Updated Comments (23 p
 
 → *Required:* My Bench / account page: header style; remove irrelevant ring; improve sign in/up; list all capabilities; propose better name than 'My Bench'
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm. Name ideas instead of My Bench: My Counter, Workbench, Sam Desk.
 
 **MB2** (p87-88) — "btw forthat ugly font dude it shows in top corner logo and here too ... used everyhwehre in the wbesit eand i would love to have u change to a betetr alternative ... letters distant apart making it look cheap"
 
 → *Required:* Site-wide: replace the wide-tracked mono/caps font used in logo wordmark subtitle ('QUALITY · WARRANTY · PRICE', 'MY BENCH · SIGN IN') with a better alternative
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB3** (p88) — (logo lockup + 'What you get with an account' + create account) "idk purpose better looking altenratves that would match more"
 
 → *Required:* Logo lockup subtitle alternatives
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB4** (p89) — "for create an acocutna s attest i tried only filling one and look it onl said my nae was misiing when more than just that was ... check the rules for all those signs in and create accounts ... country code and then a drop down with country flag first then country code ... whatsapp number thing know when someosn lying ... depending on country code a certain amount of numebrs ... always display the purpose of any errors ... terms and conditions or staff words highlighted yellow/underlined clickable ... UNIGERSAL RULE DONT USE BALCK, use graphite"
 
 → *Required:* Sign-up: show ALL missing fields (done #2); country-code picker with flags; per-country phone validation; specific error messages; highlighted clickable Terms/Privacy keywords; graphite not black
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB5** (p89) — "btw for all sign ins and ups and craitng acocutn can u pls allow the google or apple or email otpions ... "
 
 → *Required:* Social sign-in (Google / Apple / e-mail) — needs provider accounts; free options only
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm. Google sign-in kept on top; Apple sign-in needs a paid Apple developer account (owner decision).
 
 **MB6** (p91) — "funny enough when u wait to receive code it allows u to enter a max number, yet the code i got ssent by email a sponge rtha than that ... chekc that for all sign in and ups anc rceaitng acocutn pages"
 
 → *Required:* Verification-code input: max length must match the real code length (6–8 digits) on all sign-in/up pages (fix DONE #1 — re-verify)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB7** (p91-92) — "btw love the cusomized email look!!! improve: more the right colros, update the font the logo the look tis kidna plain ... missing stuff liek full contact option location ... friendlier background instead of bland graphite something like home hero ... cooler and more detailed info!! ... any other email from sam electronics should carry same branding"
 
 → *Required:* All system e-mails: richer branded template (logo, font, contact, location, hero-like background)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm. Four branded templates in docs/emails/ (built by site/scripts/emails.mjs); the owner pastes each into Supabase › Authentication › Email Templates.
 
 **MB8** (p92-93) — "then dude the text look at it the confirm bro that doesnt follow the rules of the text size its just suddenly so big ... i cant enter my ebcnh because fo the code issue"
 
 → *Required:* E-mail 'Confirm my e-mail' text size rule; code entry bug
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm. Code box 28px, body 15px, title 24px; same scale on phone.
 
 **MB9** (p93) — "also for he a enw cod is ent on the way can we make it live so when it arrives it should say it was usccedully sent?"
 
 → *Required:* 'New code sent' live status feedback
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB10** (p93) — "then of the otpiosn showing in loigins and creating account are we missing anything pls think wisely"
 
 → *Required:* Review sign-in/create-account options; suggest missing
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB11** (p93) — "oh? btw even though i just tried logging in with an acocutn i never logged in with it just assumed i did and elt me in??dude this is something seripois pls chekc it man??"
 
 → *Required:* SECURITY: login accepted an account never signed in with — audit auth flow
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB12** (p94) — "once logge din or entered into the my bench can u maybe make sam elcotnrics team send an email top the users email or sms or whatever maybe oh!! for the code revceicied let them choose sms or email"
 
 → *Required:* Welcome message after login; verification code via SMS or e-mail choice
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm. SMS code shown as a preference marked "soon" until an SMS provider is connected.
 
 **MB13** (p94-95) — "now inside in profile this is hwo it looks, i feel we can irpvoe oit tho brother, ... lacking anything a rpofole should ... structure ... suggest and enhance quality ... more proffesional"
 
 → *Required:* Account/profile area redesign + suggestions
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB14** (p95) — "for each option now: [Overview, Tokens & training, Orders, Cart saved & stars, Points & card, Companies, Repairs & warranty, My devices, Samsoom chats, Messages, Notifications] why did you choose this order particularly?? ... most important first ... icons — are these the best?"
 
 → *Required:* Account nav: justify/reorder menu; better icons
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB15** (p96) — "when inside the first one shown the tokens and training, ... layout andd design it seems a bit cheap ... suggest and imrpvoe! and for the names of the levels i dont liek them at all they dont sound cool or similar to put branding and some may even be confusing"
 
 → *Required:* Tokens & training page redesign; rename levels (Connected/Charged/Overclocked/Mainframe…) with brand-fit names — propose
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB16** (p96) — "bellow same issue it doesnt looom so nice man the levels and stuff ... just a box ... icon like a cool thing idk iw as thinking battery gettting fuller ... or a medal for eahc ... professional and high quality"
 
 → *Required:* Level cards: premium visuals (battery filling / medal)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB17** (p96-97) — "for the sasmsoom tutporials man hold up tho ... medals stuff first then samsoom and bellow it medals type??? ... doesnt seem logical ... why am i looking at samsooms 10 times in a row give each thing its own preview from website ... when clicked dont show me live (chaneg that tile it shoudl be train opr try it out) it takes u to the section and shows u the tutorial that section already had??? ... samsooms own specialoized thing ... tutorial vidoes ... for imrptannt stuff ... in each section at a apatircualr spot like in log ins or ceting aoccutn admin or user a real tutprial and option for samsoom to go live with u and walk you through ... reasonable tutprial in the my bench ... video preview not samsoom then description title points badge type interactive creative fun"
 
 → *Required:* Training tab: logical order; unique preview per lesson (website/video not repeated Samsoom); 'Show me live' → real guided try-it; tutorial videos for important stuff; guided walkthrough option
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB18** (p97-99) — "for the diesng of the badges tokens ... absuootly ugly and disgsuting ... titles ended some serious rewokring ... each badge unique design and look, more premium and real looking not flat 2ds ... complete construction ... how are u dividing them token badges emdal achievement what are u calling them?? ... prepare something for the future a option for claim raweds ... profile icon appears with the badge in a small circle on the down side of users profile picture ... cool and serious strong names ... more u level up better badge looking ... like a game ... strong branding"
 
 → *Required:* Badges/tokens: full redesign — unique 3D premium art per badge, one terminology, strong names, level-up evolving look, profile-picture mini badge, future rewards claim
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB19** (p100) — "think of more rewards, tokens and badges ... useful and necessary ... stuff users wouldnt expect ... visit 3 countries we supply ... each achievement clickable and pops up and shows its better ... unclaimed greyish and dark, claimed bright first then unclaimed below ... badge story"
 
 → *Required:* More badges; click→popup detail; claimed first then unclaimed; badge story
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB20** (p100) — "Btw suttrie this out, for all system messages make sure u format theme igth just send an order to website chat and i got it ll embossed upw ehe nt eveythigs cramped together isntea dof seeing eac thing in its own line nd proepper line rbeakers and dividers this is horrible and means that evenw ahtsapp and other ways to communicate would break too, then for wesit echat if uw anan opena shrotut fine but show aj option for closing the pop up and an option for opening chat ... website profile picore i prefer not showing smaosom there because customers may think tis the AI not real eprseon"
 
 → *Required:* System/order messages: structured formatting with line breaks+dividers for WhatsApp/WeChat/e-mail/website chat; website chat popup: close + open-chat; no Samsoom avatar in shop-staff chat
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB21** (p101) — "for orders i just realized that i palced an rodr throug wbsite but ntohings showing ehre dude? ... show requested status ... once confirmed green, if requested yellow, if declined red and reason ... control room admin option ... notification on website, sound and bell updated and emoted, small popup, system message to phone/email branded; turn off in settings ... orders look professional"
 
 → *Required:* Orders: show every placed order (any channel) with status (yellow requested / green confirmed / red declined+reason), admin control; notifications (bell+sound+popup+e-mail/phone)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm. If placing the order fails, the list is now sent to the team as an Order request message (no order is lost).
 
 **MB22** (p101) — "for the cart saved and stars i dont like it at all so cheap ... white boxes not propepr presentation of cart or showing total ... designed better ... whole my bench is cheap ... premium looks or features suggest and enhance"
 
 → *Required:* Cart/Saved/Stars page redesign + totals; premium features
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB23** (p102) — "points and card absoslutly hroprible ... restructure redesigned ... confusing ... not clear or detailed suggest more"
 
 → *Required:* Points & card page rebuild
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB24** (p102) — "as i said earlier eevythigns must be designed by us according the brand, ive noticed this message sometimes please fill out this field its not maching the website coros"
 
 → *Required:* Browser-native validation bubble ('Please fill out this field') must be custom branded
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB25** (p103) — "for the companies now hrorbel amn again so unproffisonal ... cheap ... bland nothing there at all, i wanan eb looking at a real business profile for the company ... allow options for regsietring ti ... profile pciire for the logo, more information ... make some sections required to be yield out and be more smart some ask for number and stuf and i byspassed them by include a leter it accepted it?? that system cna be tricked easily"
 
 → *Required:* Companies: real business profile (logo, info), smarter validation (numbers can't be letters), more registration options
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB26** (p104) — "make lcoaiton ro at east country and city required and branch elebling if its one branch then n topion for it more select how many and locations foe ach required or no kust location of the cnetered one needed liek co8ntry city suggest more diea spls remember i want it professional"
 
 → *Required:* Companies locations: country+city required, branch count/locations, suggest more
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB27** (p104-105) — "again for the repairs and warranty sam issue ... design no structure no planning ... replan restructure ... suggest are we msisign anything useful or necessary or cool"
 
 → *Required:* Repairs & warranty tab redesign + suggestions
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB28** (p105) — "same comments towards the my devices its so bland and ugly and nto helpgul or fucntional also why the hell is samsoom in the corner liek that its so weird dude the box is so wide then smasooms box so tiny ... redesigned ... maybe show lke rbands options for the find my device make it easier to sue directly or searhc freely not band as is now"
 
 → *Required:* My devices redesign: brand pickers, free search, fix Samsoom placement/box proportion
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB29** (p105-106) — "enhance samsoom chats too ... bland not very expressive and empty ... show notififxaiotns is samsoom sent something but suer didntrad it ... show more info"
 
 → *Required:* Samsoom chats tab: expressive, unread indicator, more info
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB30** (p106) — "for the messages its kinda unproffisonal ... why the hell is the system notices appearing here??? they mustn open a new chat everytiem ... particular system chat where customer scnat chat but it shows all system message ... notifications show as number not just green tick ... attractive look red maybe like the bell ... linked to notification center"
 
 → *Required:* Messages tab: system notices in a dedicated read-only system chat (not new chat each time); unread count badges (red like bell); link to notification center
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB31** (p106-107) — "same applies to ntoificiaotns place, otis unrpoffisonala nd bland again redesigned purpose suggest improve iw ant this my bench to be so premium creative and useful too ofc"
 
 → *Required:* Notifications tab redesign
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB32** (p107) — "BTW AS I SAID EARLEIR ANY SERIOUS PLACES LIEK SHOP MY BENCH CUSOTMZIAITON IN MY SHOP COTRNOL ROOM WE CNAT HAVE THE MOUSE DOING THE GLOW IN BAKCGROUND MAN ITS INTERUPTIJG AND NOT PROFFISONAL"
 
 → *Required:* No mouse glow in Shop, My Bench, customization, Control Room (universal)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 **MB33** (p107) — "pls review profile and settings ar eus rue tats all info we can allow customer ot put why not allow more ik be rcetaive think of more make certain ended stuff necessary liek whatspp number full anime email, phone number optional ... country cit ... what esle cna we adk for? for seetigns and options u srue that all we need? ..."
 
 → *Required:* Profile & settings: more fields (required WhatsApp, full name, e-mail; optional phone, country, city…), more settings options
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm. Extra profile fields (DOB, job, address, country, city) are kept on the device until a database column is added.
 
 **MB34** (p108) — "review everything u can claealry do ebtetr ehre in my nbechn its using cheap layouts and looks and sturcures and icons and btutons ... allow samsoom to have access to peoples my bench to eb abe; to use some knowledge for there to hep customers too ... like gold! ... check the sizes ... not consisten or right like soem are too huge"
 
 → *Required:* My Bench overall review; Samsoom read access (with consent) to account data; consistent sizes
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-A, checked on local build at laptop 1440, tablet 820, phone 390 and Arabic; owner to confirm.
 
 
 ## CONTACT section (p108+)

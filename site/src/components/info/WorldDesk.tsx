@@ -39,7 +39,7 @@ export default function WorldDesk({ countries, onQuote }: { countries: C[]; onQu
         <div className="wd-tabs" role="tablist">{[['all', 'All'], ['me', 'Middle East'], ['af', 'Africa'], ['eu', 'Europe'], ['as', 'Asia']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={reg === k} className={reg === k ? 'on' : ''} onClick={() => setReg(k)}>{T(l)}<small>{k === 'all' ? list.length : list.filter((c) => c.region === k).length}</small></button>)}</div>
         <div className="wd-grid">
           {shown.map((c, i) => (
-            <button key={c.name} type="button" className={'wd-c' + (c.name === P.name ? ' on' : '')} style={{ ['--i' as string]: i }} onClick={() => setPick(c.name)} aria-pressed={c.name === P.name}>
+            <button key={c.name} type="button" className={'wd-c' + (c.name === P.name ? ' on' : '')} style={{ ['--i' as string]: i }} onClick={() => { setPick(c.name); try { const k = 'se-globe', v: string[] = JSON.parse(localStorage.getItem(k) || '[]'); if (!v.includes(c.name)) { v.push(c.name); localStorage.setItem(k, JSON.stringify(v)); } if (v.length >= 3) import('@/lib/achievements').then((m) => m.unlock('globe')); } catch { /* */ } }} aria-pressed={c.name === P.name}>
               <img src={'/flags/' + c.at[0] + '.svg'} alt="" loading="lazy" />
               <span><b>{T(c.name)}</b><small className="mono">{c.at[1]} · {c.d.toLocaleString('en-US')} km</small></span>
             </button>

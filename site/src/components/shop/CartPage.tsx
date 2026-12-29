@@ -60,7 +60,14 @@ export default function CartPage() {
     const tab = via === 'wa' ? window.open('', '_blank') : null;
     const r = await backend.placeOrder({ email: form.email, name: form.name, phone: form.phone, lines: lines.map(({ l, p }) => ({ id: p.id, title: p.title, grade: p.gradeName, qty: l.qty, unit: unit(p), ...(fixed(p) ? {} : { confirm: true }) })), sub: sub - disc, vat, ship, total, delivery: del, address: form.address, country: form.country, note: '[' + qid + '] [Sent by ' + ({ wa: 'WhatsApp', wc: 'WeChat', mail: 'e-mail', web: 'website' } as const)[via] + '] ' + (toConfirm ? '[Prices to confirm: ' + toConfirm + '] ' : '') + (cp ? '[Coupon ' + cp.code + ' −' + disc.toFixed(2) + '] ' : '') + form.note, pay: toConfirm ? 'whatsapp' : pay, company: form.company || undefined, ...(cp ? { coupon: cp.code } : {}), ...(toConfirm ? { pending: true } : {}) });
     setBusy(false);
-    if (!r.ok) { tab?.close(); setPv(false); return setErr(T(r.error)); }
+    // MB21 (owner: "I placed an order and it never showed"): if the order cannot be saved, the list still reaches the
+    // team as a message, so nothing typed into the cart is ever lost
+    if (!r.ok) {
+      const list = lines.map(({ l, p }) => '• ' + l.qty + ' × ' + p.title + ' · ' + p.gradeName).join('\n');
+      const s = await backend.send({ name: form.name, email: form.email, topic: 'Order request', text: 'ORDER REQUEST (saved as a message because the order could not be placed: ' + r.error + ')\n' + list + '\nPhone: ' + form.phone }).catch(() => ({ ok: false }));
+      tab?.close(); setPv(false);
+      return setErr(s.ok ? T('We could not place the order, so we sent your list to the team as a message. They reply in My Bench › Messages.') : T(r.error));
+    }
     const msg = listMsg(r.data.no);
     if (via === 'wa') { const link = waLink(msg); if (tab) tab.location.href = link; else window.open(link, '_blank', 'noopener'); }
     if (via === 'wc') window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc', text: msg } }));
