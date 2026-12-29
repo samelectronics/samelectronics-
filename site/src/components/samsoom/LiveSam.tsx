@@ -44,7 +44,7 @@ export default function LiveSam({ size = 64, mood = 'idle', play, rest: rest0, c
     if (!fit) return;
     const f = box.current?.parentElement; if (!f) return;
     const w = f.getBoundingClientRect().width, r = getComputedStyle(f).borderRadius;
-    if (w >= 90 && (r.includes('50%') || parseFloat(r) >= w / 2 - 1)) setFitSize(Math.round(w * 1.04));
+    if (w >= 90 && (r.includes('50%') || parseFloat(r) >= w / 2 - 1)) setFitSize(Math.round(w * 1.04)); else setFitSize(null); // R43: moved from a big frame into a small one he kept the big size and hung out of the circle
   }, [fit, size]);
   // the story: which step of this pose's emotions is showing
   const story = pose && !reduceNow() ? STORY[pose] : undefined, [st, setSt] = useState(0);

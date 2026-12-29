@@ -87,9 +87,9 @@ export default function SamsoomTour() {
   // owner (R10): each finished tour ends with a different goodbye (kiss, thumbs up, wink, celebrate, blush), never the same twice in a row
   const byeEmote = React.useMemo(() => { const L = ['kiss', 'happy', 'wink', 'celebrate', 'blush']; let n = 0; try { n = Number(localStorage.getItem('se-tour-ends') || 0) || 0; } catch { /* */ } return L[n % L.length]; }, [phase === 'bye']); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (phase !== 'bye') return; try { localStorage.setItem('se-tour-ends', String((Number(localStorage.getItem('se-tour-ends') || 0) || 0) + 1)); } catch { /* */ } }, [phase]);
-  const [offer, setOffer] = useState(false), [jump, setJump] = useState(false), [mute, setMute] = useState(false);
+  const [offer, setOffer] = useState(false), [jump, setJump] = useState(false), [fin, setFin] = useState(false), [mute, setMute] = useState(false);
   useEffect(() => { setMute(isMuted()); const f = () => setMute(isMuted()); window.addEventListener('se:sam-mute', f); return () => window.removeEventListener('se:sam-mute', f); }, []);
-  useEffect(() => { if (phase !== 'walk') setJump(false); }, [phase]);
+  useEffect(() => { if (phase !== 'walk') setJump(false); if (phase !== 'walk' && phase !== 'bye') setFin(false); }, [phase]);
   const [steps, setSteps] = useState<Step[]>([]), [ci, setCi] = useState(0), [, force] = useReducer((n: number) => n + 1, 0);
   const done = () => { try { localStorage.setItem('se-tour2', '1'); } catch { /* private mode */ } };
   const closeLang = () => { const m = document.querySelector('.se-lm.open .se-lm-btn') as HTMLElement | null; if (m) m.click(); };
@@ -193,7 +193,7 @@ export default function SamsoomTour() {
     return () => { cancelAnimationFrame(raf); window.clearTimeout(tabT); };
   }, [phase, i, steps]);
 
-  const next = () => { if (i >= steps.length - 1) { if (lesson.current) { const id = lesson.current; lesson.current = null; import('@/lib/achievements').then((a) => a.unlock('lesson-' + id)).catch(() => {}); } tourEnd(); setJump(true); window.setTimeout(() => bye(3200), 650); } else setI(i + 1); };
+  const next = () => { if (jump) return; if (i >= steps.length - 1) { if (lesson.current) { const id = lesson.current; lesson.current = null; import('@/lib/achievements').then((a) => a.unlock('lesson-' + id)).catch(() => {}); } tourEnd(); setJump(true); setFin(true); /* R43: he bursts out on the boom's hit (340 ms in) */ window.setTimeout(() => bye(3800), 330); } else setI(i + 1); };
   // he talks on every step (and the tour builds a little); the bubble types along
   useEffect(() => { if (phase !== 'walk' || !steps[i]) return; tourStep(i, steps.length); const st = steps[i]; const stop = babble(T(st.t) + '. ' + T(st.d)); return () => stop(); }, [phase, i]);
   useEffect(() => { if (phase === 'hello') { const stop = babble(T('Welcome to Sam Electronics!') + ' ' + (cfg().greeting ? T(cfg().greeting!) : T('I’m Samsoom, your parts assistant. Want a quick walk around? It takes 20 seconds.'))); return () => stop(); } if (phase === 'recall') { const stop = babble(T('You called me?')); return () => stop(); } if (phase === 'store') { const stop = babble(T('Where are you shopping from today?') + ' ' + T('Our Deira store in Dubai is open now. Allo Madrid opens soon, and I can let you know the day it does.')); return () => stop(); } }, [phase]);
@@ -253,7 +253,8 @@ export default function SamsoomTour() {
   );
   if (phase === 'hello' || phase === 'bye' || phase === 'recall') {
     return (
-      <div className="st-veil" role="dialog" aria-modal="true" aria-label={T('Welcome')} onClick={(e) => { if (e.target === e.currentTarget && phase !== 'bye') bye(1); }}>
+      <div className={'st-veil' + (fin && phase === 'bye' ? ' lvs-cine st-fin' : '')} role="dialog" aria-modal="true" aria-label={T('Welcome')} onClick={(e) => { if (e.target === e.currentTarget && phase !== 'bye') bye(1); }}>
+        {fin && phase === 'bye' ? <><i className="lvs-rays" aria-hidden="true" /><i className="lvs-wave" aria-hidden="true" /><i className="lvs-wave b" aria-hidden="true" /><span className="st-burst" aria-hidden="true">{Array.from({ length: 26 }, (_, k) => <i key={k} style={{ ['--a' as string]: (k * 360) / 26 + 'deg', ['--d' as string]: 170 + (k % 5) * 46 + 'px', ['--t' as string]: (k % 6) * 0.03 + 's' } as React.CSSProperties} />)}</span></> : null}
         <div className={'st-hello' + (phase === 'bye' ? ' bye' : '')}>
           {/* R42 (owner's rule: every pop-up has an X) */}
           {phase !== 'bye' ? <button type="button" className="sgp-x" aria-label={T('Close')} onClick={() => bye()}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button> : null}
@@ -324,7 +325,7 @@ export default function SamsoomTour() {
         </span>
         <span className="st-bacts">
           <button type="button" className="st-btn st-grey" data-sound="back" disabled={i === 0} onClick={() => setI(Math.max(0, i - 1))}>{T('Back')}</button>
-          <button type="button" className="st-btn st-dark" data-no-sound="" onClick={next}>{i === steps.length - 1 ? T('Done') : T('Next')}</button>
+          <button type="button" className="st-btn st-dark st-beat" style={{ ['--k' as string]: steps.length > 1 ? i / (steps.length - 1) : 1 } as React.CSSProperties} data-no-sound="" onClick={next}>{i === steps.length - 1 ? T('Done') : T('Next')}</button>
         </span>
       </div>
     </div>

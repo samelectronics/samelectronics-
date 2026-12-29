@@ -27,14 +27,17 @@ export default function MedalWatch() {
     ];
     on.forEach(([k, f]) => window.addEventListener(k, f));
     let t = 0;
+    // the last level that had its show, so two tokens earned together can never hide a level-up (comparing points did)
+    const seen = () => { try { const v = localStorage.getItem('se-lvl'); return v === null ? 0 : +v || 0; } catch { return 99; } }, mark = (i: number) => { try { localStorage.setItem('se-lvl', String(i)); } catch { /* private mode */ } };
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('se-lvl') === null) mark(level().i);
     // R40: any open pop-up is a working screen: the medal waits until it is closed so the list stays usable
     const busy = () => !!document.querySelector('.fp-scrim, .dp-veil, .sgp-veil, .sn2, [role="dialog"][aria-modal="true"]');
     // R36 E2 (owner: "achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits
     // slightly below the newer one"): a small stack at the top, newest in front, at most three
     // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da
-    const run = (id: string) => { setShows((a) => [id, ...a.filter((x) => x !== id)].slice(0, 3)); boom(false);
+    const run = (id: string) => { setShows((a) => [id, ...a.filter((x) => x !== id)].slice(0, 3)); window.setTimeout(() => boom(false), 240); /* its hit (120 ms in) falls on the token's landing */
       // owner (doc 1): when a level is completed, a big, quick, fun pop-up: the tokens fly in and spread, the level, the reward, buttons and a cross
-      const md = MEDALS.find((x) => x.id === id), L0 = level(); if (md && L0.i > 0 && L0.xp - XP[md.tier] < LEVELS_AT(L0.i)) window.setTimeout(() => setLv(L0.i), 1500); };
+      const L0 = level(); if (L0.i > seen()) { mark(L0.i); window.setTimeout(() => setLv(L0.i), 1500); } };
     const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t);
       // the panel mounts a moment after its event, so look again before deciding
       window.setTimeout(() => { if (!busy()) { run(id); return; } const iv = window.setInterval(() => { if (!busy()) { window.clearInterval(iv); run(id); } }, 500); window.setTimeout(() => window.clearInterval(iv), 180000); }, 700); };
@@ -58,11 +61,11 @@ export default function MedalWatch() {
         return (
           <div key={id} className={'mdt3 r36-md t-' + m.tier} role="status" aria-live="polite" style={{ ['--k' as string]: k } as React.CSSProperties}>
             <a className="r36-md-go" href="/account#medals" onClick={() => drop(id)} aria-label={T(m.t)} />
-            <span className="mdt3-tok"><i className="r36-halo" aria-hidden="true" /><i className="r36-sparks" aria-hidden="true">{Array.from({ length: 10 }, (_, j) => <u key={j} style={{ ['--a' as string]: j * 36 + 'deg' } as React.CSSProperties} />)}</i><Medal tier={m.tier} size={40} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
+            <span className="mdt3-tok"><i className="r36-halo" aria-hidden="true" /><i className="r36-sparks" aria-hidden="true">{Array.from({ length: 10 }, (_, j) => <u key={j} style={{ ['--a' as string]: j * 36 + 'deg' } as React.CSSProperties} />)}</i><Medal tier={m.tier} size={58} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
             <span className="mdt3-tx"><small>{T(TN[m.tier])} · <em>+{XP[m.tier]} {T('points')}</em></small><b>{T(m.t)}</b></span>
             <span className="mdt3-lv"><small>{up ? T('Level up') : T('Lv') + ' ' + (L.i + 1)}</small><b>{T(L.name)}</b><span className="bar"><i style={{ width: L.pct + '%' }} /></span></span>
             <button type="button" className="r36-md-x" aria-label={T('Close')} onClick={() => drop(id)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-            <i className="r36-shine" aria-hidden="true" />
+            <i className="r36-shine" aria-hidden="true" /><i className="r43-hit" aria-hidden="true" />
             <EdgeTimer ms={MS} r={999} onEnd={() => drop(id)} />
           </div>
         ); })}
@@ -78,9 +81,17 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
   // owner (end of home p.25): "a sound effect of each achievement flying in, then they make a show and spread in order": a soft tick as each token lands
   // R33 G36 (owner: "bring back the suspense sound while the tokens come in, then the ta-da"): each landing token is one
   // note higher (the same rising scale as the tour steps), and once the last one lands the ta-da plays
-  useEffect(() => { const n = Math.min(10, earned.length), ts = Array.from({ length: n }, (_, k) => window.setTimeout(() => playRise(k, n + 1), 800 + k * 90 + 420)); ts.push(window.setTimeout(() => boom(true), 800 + n * 90 + 420)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // R43 (owner: "it must be cinematic … like a cinema, boom pam"): in the dark the tokens fly in one by one, each a note higher,
+  // and gather in a ring; the ring is pulled into the middle; on the impact of the boom the card slams in with a shock wave.
+  // boom() has its own 340 ms swell before the hit, so the picture and the hit are timed on the same number
+  const calm = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ring = earned.slice(0, 10), n = ring.length, land = (k: number) => 260 + k * 130, swell = calm ? 0 : land(n) + 260, hit = calm ? 0 : swell + 340;
+  useEffect(() => { const ts = calm ? [] : ring.map((_, k) => window.setTimeout(() => playRise(k, n + 1), land(k) + 330)); ts.push(window.setTimeout(() => boom(true), swell)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className="lvs-veil" role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="lvs-veil lvs-cine" style={{ ['--hit' as string]: hit + 'ms', ['--in' as string]: swell + 'ms' } as React.CSSProperties} role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <i className="lvs-rays" aria-hidden="true" />
+      {calm ? null : <span className="lvs-ring" aria-hidden="true">{ring.map((x, k) => <span key={x.id} style={{ ['--a' as string]: (k * 360) / n + 'deg', ['--t' as string]: land(k) + 'ms' } as React.CSSProperties}><Medal tier={x.tier} size={76} group={x.group} /></span>)}</span>}
+      <i className="lvs-wave" aria-hidden="true" /><i className="lvs-wave b" aria-hidden="true" />
       <div className="lvs">
         <span className="lvs-sparks" aria-hidden="true">{Array.from({ length: 28 }, (_, k) => <i key={k} style={{ ['--a' as string]: (k * 360) / 28 + 'deg', ['--d' as string]: 120 + (k % 5) * 38 + 'px', ['--t' as string]: (k % 7) * 0.05 + 's' } as React.CSSProperties} />)}</span>
         <button type="button" className="lvs-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
@@ -95,7 +106,7 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
         </span>
         <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={60} group={x.group} /></span>)}</span>
         <span className="lvs-acts"><a className="lvs-b y" href="/account#medals" onClick={onClose}>{T('See my bench')}</a><button type="button" className="lvs-b" onClick={onClose}>{T('Keep going')}</button></span>
-        <EdgeTimer ms={11000} r={28} onEnd={onClose} />
+        <EdgeTimer ms={11000 + hit} r={28} onEnd={onClose} />
       </div>
     </div>
   );

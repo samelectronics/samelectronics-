@@ -179,3 +179,5 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] AD5 iPad, teardown and rig ads all look cheap: redo the design, not the timing.
 - [ ] AD6 Part pictures are still ugly: quality control on every one, not only the same size.
 - [ ] AD7 Work one thing at a time, Home first; look at the design critically before calling it done.
+- [ ] AD8 (30 Dec) "i wanted the parts without a plastic tray or anything, floating pls, just like u layed them out but floating instead": no tray, no holder under any part; same layout, same size, floating with a soft real shadow.
+- [ ] AD9 (30 Dec) "the back covers still look cheap as hell, very cheap and unreal": rebuild the back cover material, lens rings, edge and light; every brand.
