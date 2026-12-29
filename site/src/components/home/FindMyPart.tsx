@@ -16,7 +16,8 @@ import { GradeTag, MakerTag } from '@/components/shop/Tags';
 import FmpRepair from './FmpRepair';
 
 type Model = { id: string; brand_id: string; series: string | null; name: string; model_numbers: string[]; device: 'phone' | 'tablet' | 'watch'; soon?: boolean; nw?: number };
-type Dev = Model['device'] | 'all';
+// R36 (owner: "remove the All option; let me pick phones, tablets and watches together"): one or more kinds, comma-joined
+type Dev = string;
 type Product = { id: string; model_id: string; part: string; quality: string; manufacturer: string; stock_qty: number; retail_price: number };
 type Named = { id: string; name: string };
 type Init = { b?: string | null; m?: string | null; c?: string | null; q?: string };
@@ -37,8 +38,6 @@ const CATS: Cat[] = [
 const STEPS = ['Brand', 'Device', 'Models', 'Parts', 'Specs'];
 const RSTEPS = ['Brand', 'Device', 'Model', 'Repair', 'Book'];
 const DEV: { id: Dev; name: string; one: string }[] = [
-  // R33 G30 (owner: "add an All button to show all kinds, phones tablets and watches, not just one at a time")
-  { id: 'all', name: 'All kinds', one: 'device' },
   { id: 'phone', name: 'Phones', one: 'phone' },
   { id: 'tablet', name: 'Tablets', one: 'tablet' },
   { id: 'watch', name: 'Watches', one: 'watch' },
@@ -87,7 +86,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
     const m = pick.length ? D.models.find((x) => x.id === pick[0]) || null : init.m ? D.models.find((x) => x.id === init.m) : null;
     const bb = m ? m.brand_id : init.b || null;
     const pm = pick.map((id) => D.models.find((x) => x.id === id)!), oneDev = pick.length && pm.every((x) => x.device === pm[0].device);
-    setCat('parts'); setB(bb); setDev(m ? (pick.length > 1 && !oneDev ? 'all' : m.device) : null); setSer(pick.length > 1 ? null : m ? m.series : null); setMs(pick.length ? pick : m ? [m.id] : []); setQ(init.q || '');
+    setCat('parts'); setB(bb); setDev(m ? (pick.length > 1 && !oneDev ? [...new Set(pick.map((id) => D.models.find((x) => x.id === id)?.device).filter(Boolean))].join(',') || m.device : m.device) : null); setSer(pick.length > 1 ? null : m ? m.series : null); setMs(pick.length ? pick : m ? [m.id] : []); setQ(init.q || '');
     const cp = init.c ? (D as unknown as { categories: { id: string; part: string }[] }).categories.find((c) => c.id === init.c) : null;
     setPs(cp && cp.part ? [cp.part] : []); setQu([]); setMf([]); setCo([]);
     setStep(m ? (cp ? 4 : 3) : bb ? 1 : init.q ? 2 : 0);
@@ -116,8 +115,9 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const T = (x: string) => (typeof document !== 'undefined' && document.documentElement.lang !== 'en' && window.seI18n ? window.seI18n.tr(x) : x);
   const brand = D && b ? D.brands.find((x) => x.id === b) : null;
   const bModels = D && b ? D.models.filter((m) => m.brand_id === b) : [];
-  const devCount = (d: string) => bModels.filter((m) => d === 'all' || m.device === d).length;
-  const dModels = bModels.filter((m) => !dev || dev === 'all' || m.device === dev);
+  const devCount = (d: string) => bModels.filter((m) => m.device === d).length;
+  const devOn = (d: string) => !!dev && dev.split(',').includes(d);
+  const dModels = bModels.filter((m) => !dev || devOn(m.device));
   const series = [...new Set(dModels.map((m) => m.series).filter(Boolean))] as string[];
   const qq = q.toLowerCase().replace(/[\s-]/g, '');
   const stockOf = (id: string) => (idx ? idx.units(idx.byModel[id] || []) : 0);
@@ -136,8 +136,8 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const go = (n: number) => setStep(Math.max(0, Math.min(4, n)));
   const msBrands = D ? [...new Set(ms.map((id) => D.models.find((m) => m.id === id)?.brand_id).filter(Boolean))] as string[] : [];
   const multiB = msBrands.length > 1 || (msBrands.length === 1 && msBrands[0] !== b);
-  const summary = [multiB ? msBrands.map((x) => D?.brands.find((y) => y.id === x)?.name).join(' + ') : brand && brand.name, dev && T(DEV.find((d) => d.id === dev)?.name || ''), ms.length ? (ms.length === 1 ? D?.models.find((m) => m.id === ms[0])?.name : ms.length + ' ' + T('models')) : null, ps.length ? (ps.length === 1 ? T(pName(ps[0])) : ps.length + ' ' + T('parts')) : null].filter(Boolean).join(ar ? ' ‹ ' : ' › ');
-  const shop = () => onShop(summary || T('All parts'), result.length, { b: multiB ? msBrands.join(',') : b, ms, ps, qu, mf, dev: dev === 'all' ? null : dev });
+  const summary = [multiB ? msBrands.map((x) => D?.brands.find((y) => y.id === x)?.name).join(' + ') : brand && brand.name, dev && dev.split(',').map((x) => T(DEV.find((d) => d.id === x)?.name || '')).join(' + '), ms.length ? (ms.length === 1 ? D?.models.find((m) => m.id === ms[0])?.name : ms.length + ' ' + T('models')) : null, ps.length ? (ps.length === 1 ? T(pName(ps[0])) : ps.length + ' ' + T('parts')) : null].filter(Boolean).join(ar ? ' ‹ ' : ' › ');
+  const shop = () => onShop(summary || T('All parts'), result.length, { b: multiB ? msBrands.join(',') : b, ms, ps, qu, mf, dev: dev || null });
   const c0 = CATS.find((c) => c.id === cat) || CATS[0];
 
   return (
@@ -203,10 +203,12 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
           ) : step === 1 ? (
             <div className="fp-devs">
               {DEV.map((d) => {
-                const n = devCount(d.id), sers = d.id === 'all' ? [] : [...new Set(bModels.filter((m) => m.device === d.id).map((m) => m.series).filter(Boolean))];
+                const n = devCount(d.id), sers = [...new Set(bModels.filter((m) => m.device === d.id).map((m) => m.series).filter(Boolean))];
+                // R36: a tap adds or removes this kind (several can be on together); Next goes on with all of them
                 return (
-                  <button key={d.id} type="button" className={'fp-dev' + (dev === d.id ? ' on' : '') + (d.id === 'all' ? ' all' : '')} disabled={!n} onClick={() => { if (d.id !== dev) setSer(null); setDev(d.id); go(2); }}>
-                    <span className="fp-dev-ic">{d.id === 'all' ? <span className="fp-dev-trio">{(['phone', 'tablet', 'watch'] as const).filter((kd) => devCount(kd)).map((kd) => <span key={kd} className={'t-' + kd}>{KIND_MODEL[kd] && latestId(b, kd, bModels.filter((m) => m.device === kd).map((m) => m.id)) ? <KindPhoto kind={kd} h={kd === 'watch' ? 40 : 62} brand={b} ids={bModels.filter((m) => m.device === kd).map((m) => m.id)} /> : <DeviceArt kind={kd} brand={b || undefined} h={kd === 'watch' ? 40 : 62} />}</span>)}</span> : KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={84} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={84} />}</span>
+                  <button key={d.id} type="button" aria-pressed={devOn(d.id)} className={'fp-dev' + (devOn(d.id) ? ' on' : '')} disabled={!n} onClick={() => { const next = toggle(dev ? dev.split(',') : [], d.id); setSer(null); setDev(next.length ? DEV.map((x) => x.id).filter((x) => next.includes(x)).join(',') : null); }}>
+                    <span className="fp-dev-tick" aria-hidden="true"><Icon d={CHECK} s={14} /></span>
+                    <span className="fp-dev-ic">{KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={84} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={84} />}</span>
                     <b>{T(d.name)}</b>
                     <span>{n ? n + ' ' + T('models') : T('None listed')}</span>
                     {sers.length ? <small>{sers.join(' · ')}</small> : null}

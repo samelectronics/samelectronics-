@@ -111,9 +111,10 @@ function render(v: Vals) {
               ) : (
                 <>
                   {(v.devs || []).length ? (
-                    <div className="fmq-devs" role="tablist">
+                    <div className="fmq-devs" role="group">
                       {(v.devs || []).map((d: any) => (
-                        <button key={d.id} type="button" role="tab" aria-selected={d.on} className={d.on ? 'on' : ''} onMouseEnter={d.pick} onClick={d.pick}>
+                        <button key={d.id} type="button" aria-pressed={d.on} className={d.on ? 'on' : ''} onClick={d.pick}>
+                          <span className="fmq-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
                           {/* owner R18 #13: the real device photo (this brand's own model when we have one), as in the full Find My Part */}
                           <span className={'fmq-dph' + (d.id === 'all' ? ' all' : '')}>{d.id === 'all' ? <><DevIcon d="phone" /><DevIcon d="tablet" /><DevIcon d="watch" /></> : (() => { const id = latestId(v.brand, d.id, (d.mids || []) as string[]); /* R22 #1: the brand's latest model */ return id ? <ModelPhoto id={id} h={d.id === 'watch' ? 22 : d.id === 'tablet' ? 26 : 28} /> : <DeviceArt kind={d.id} brand={v.brand} h={28} />; /* never another brand's photo */ })()}</span>
                           {d.name}

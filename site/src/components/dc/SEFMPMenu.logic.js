@@ -18,16 +18,15 @@ class Component extends DCLogic {
     // Hero 4 (owner): one brand per row with its own divider; the right side follows the Excel: the brand's devices
     // (phones / tablets / watches) first, then its models, in-stock first, the rest "On request" (never "0 in stock")
     const curB = Br.find((x) => x.id === s.b) || { name: '', id: s.b }, bm = Mo.filter((m) => m.brand_id === s.b), devs = ['phone', 'tablet', 'watch'].map((d) => ({ id: d, n: bm.filter((m) => m.device === d).length })).filter((d) => d.n);
-    // R33 G30 (owner: "add an All button to show all kinds"): one more tab with every kind together
-    if (devs.length > 1) devs.unshift({ id: 'all', n: bm.length });
-    const dev = devs.some((d) => d.id === s.dev) ? s.dev : (devs[0] || { id: 'phone' }).id;
+    // R36 (owner: "remove the All option; multi-select phones, tablets and watches"): one or more kinds are on together
+    const want = String(s.dev || '').split(',').filter((x) => devs.some((d) => d.id === x)), dset = want.length ? want : [(devs[0] || { id: 'phone' }).id];
     // R10 B5 (owner): quick view = brand tabs -> every model as a searchable grid (with its model code) -> every part for
     // that model with grade chips and prices. A part opens the shop already filtered to it; "See it all" opens the full
     // Find My Part. A search looks across every brand, by name, model code or a compatible name.
     const nq = (s.q || '').trim().toLowerCase().replace(/[\s-]/g, ''), hay = (m) => (m.name + (m.model_numbers || []).join('') + (m.fits || []).map((g) => g.names.join('')).join('')).toLowerCase().replace(/[\s-]/g, '');
     // R33 G30 (owner: "sort them by date, latest on top"): newest first by the owner's brand charts (se-model-new.js)
-    const ms = (nq ? Mo.filter((m) => hay(m).includes(nq)) : bm.filter((m) => dev === 'all' || m.device === dev)).sort((x, y) => (x.nw ?? 1e9) - (y.nw ?? 1e9));
-    const DN = { all: 'All', phone: 'Phones', tablet: 'Tablets', watch: 'Watches' }, L = window.seI18n, T = (x) => (L ? L.t(x) : x);
+    const ms = (nq ? Mo.filter((m) => hay(m).includes(nq)) : bm.filter((m) => dset.includes(m.device))).sort((x, y) => (x.nw ?? 1e9) - (y.nw ?? 1e9));
+    const DN = { phone: 'Phones', tablet: 'Tablets', watch: 'Watches' }, L = window.seI18n, T = (x) => (L ? L.t(x) : x);
     const GN = (D && D.gradeNames) || {}, Ca = (D && D.categories) || [], mObj = s.m ? Mo.find((m) => m.id === s.m) : null, fx = (n) => Math.round(n).toLocaleString('en-US');
     const shopUrl = (o) => { const u = new URLSearchParams(); Object.entries(o).forEach(([k2, v2]) => v2 && u.set(k2, v2)); return '/shop?' + u.toString(); };
     const go = (url) => { this.setState({ open: false }); location.href = url; };
@@ -46,7 +45,7 @@ class Component extends DCLogic {
       openAll: () => this.fire({}),
       brands: Br.map((b) => { const on = b.id === s.b && !nq, q = this._bq[b.id] || 0, np = s.sel.filter((id) => (Mo.find((x) => x.id === id) || {}).brand_id === b.id).length; return { id: b.id, on, np, q: q ? k(q) + ' ' + T('in stock') : T('On request'), hover: () => this.setState({ b: b.id, m: null, q: '' }), pick: () => this.setState({ b: b.id, m: null, q: '' }) }; }),
       brand: s.b,
-      devs: nq ? [] : devs.map((d) => ({ id: d.id, name: T(DN[d.id]), n: d.n, on: d.id === dev, mids: bm.filter((m) => m.device === d.id).map((m) => m.id), pick: () => this.setState({ dev: d.id }) })),
+      devs: nq ? [] : devs.map((d) => ({ id: d.id, name: T(DN[d.id]), n: d.n, on: dset.includes(d.id), mids: bm.filter((m) => m.device === d.id).map((m) => m.id), pick: () => { const on = dset.includes(d.id), nx = on ? dset.filter((x) => x !== d.id) : [...dset, d.id]; if (!nx.length) return; this.setState({ dev: ['phone', 'tablet', 'watch'].filter((x) => nx.includes(x)).join(',') }); } })),
       q: s.q, ph: T('Search a model (e.g. iPhone 15 or S911)'), setQ: (e) => this.setState({ q: e.target.value, m: null }), focusQ: () => { this._typing = true; clearTimeout(this.t); }, blurQ: () => { this._typing = false; if (!this._in) this.t = setTimeout(() => this.setState({ open: false, m: null }), 220); }, keyQ: (e) => { if (e.key === 'Escape') { this._typing = false; this.setState({ open: false, m: null, q: '' }); } },
       none: !ms.length ? T('No model matches. Try the full Find My Part.') : '',
       cur: { name: mObj ? ((Br.find((x) => x.id === mObj.brand_id) || curB).name + ' › ' + mObj.name) : nq ? T('Search results') : curB.name, n: mObj ? parts.length + ' ' + T('parts') : nq ? ms.length + ' ' + T('models') : bm.length + ' ' + T('models') + ' · ' + (this._bq[s.b] ? k(this._bq[s.b]) + ' ' + T('parts in stock') : T('On request')), see: mObj ? T('See it all') + ' · ' + mObj.name : T('See it all') + ' · ' + curB.name, all: () => this.fire(mObj ? { b: mObj.brand_id, m: mObj.id } : { b: s.b }) },
