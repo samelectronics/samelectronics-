@@ -1,33 +1,33 @@
 /* R40 (owner: "none of pages or sections share same material textures like home hero, they're all different bland"):
    ONE material, in three colours. This file is loaded last and is the only place a full-width surface gets its background.
    The recipe is the Home hero's, layer for layer:
-     1 the hero's 135° base          2 a brushed steel sheet at the top corner that fades away diagonally as you go lower
+     1 the hero's 135° base          2 steel: diagonal reflections, strong at the top corner, fading away as you go lower
      3 the hero's fine carbon weave  4 one soft white shine crossing (still in headers, slowly drifting in sections)
    Graphite = the hero's left side, yellow = the hero's right side, white = the same metal painted white. */
 :root {
-  --m-w: 45deg, rgba(255,255,255,.018) 25%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,.018) 75%;
-  --m-wd: 45deg, rgba(38,40,43,.012) 25%, rgba(38,40,43,0) 25%, rgba(38,40,43,0) 75%, rgba(38,40,43,.012) 75%;
-  --m-shine: linear-gradient(118deg, rgba(255,255,255,0) 32%, rgba(255,255,255,.035) 38%, rgba(255,255,255,.075) 42%, rgba(255,255,255,.035) 46%, rgba(255,255,255,0) 52%);
-  --m-dark: linear-gradient(160deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.065) 22%, rgba(255,255,255,.018) 44%, rgba(255,255,255,0) 60%) 0 0 / 100% min(100%, 900px) no-repeat,
+  --m-w: 45deg, rgba(255,255,255,.026) 25%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,.026) 75%;
+  --m-wd: 45deg, rgba(38,40,43,.018) 25%, rgba(38,40,43,0) 25%, rgba(38,40,43,0) 75%, rgba(38,40,43,.018) 75%;
+  --m-shine: linear-gradient(118deg, rgba(255,255,255,0) 50%, rgba(255,255,255,.03) 55%, rgba(255,255,255,.085) 59%, rgba(255,255,255,.03) 63%, rgba(255,255,255,0) 68%);
+  --m-dark: linear-gradient(118deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 8%, rgba(255,255,255,.12) 15%, rgba(255,255,255,.028) 24%, rgba(255,255,255,.092) 31%, rgba(255,255,255,.01) 40%, rgba(255,255,255,.05) 47%, rgba(255,255,255,0) 58%),
     linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px,
-    linear-gradient(135deg, #3D3E3F 0%, #26282B 48%, #1A1B1D 100%);
-  --m-white: linear-gradient(160deg, rgba(176,183,192,.42) 0%, rgba(196,202,210,.2) 22%, rgba(210,215,221,.06) 44%, rgba(210,215,221,0) 60%) 0 0 / 100% min(100%, 900px) no-repeat,
+    linear-gradient(135deg, #313235 0%, #26282B 42%, #1A1B1D 100%);
+  --m-white: linear-gradient(118deg, rgba(150,159,170,0.42) 0%, rgba(150,159,170,0.12) 8%, rgba(150,159,170,0.32) 15%, rgba(150,159,170,0.08) 24%, rgba(150,159,170,0.22) 31%, rgba(150,159,170,0.05) 40%, rgba(150,159,170,0.12) 47%, rgba(150,159,170,0) 58%),
     linear-gradient(var(--m-wd)) 0 0 / 6px 6px, linear-gradient(var(--m-wd)) 3px 3px / 6px 6px,
-    linear-gradient(135deg, #FFFFFF 0%, #F6F7F8 48%, #ECEEF0 100%);
-  --m-yel: linear-gradient(160deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.12) 22%, rgba(255,255,255,.03) 44%, rgba(255,255,255,0) 60%) 0 0 / 100% min(100%, 900px) no-repeat,
-    repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, rgba(255,255,255,0) 1px 4px),
+    linear-gradient(135deg, #FFFFFF 0%, #F7F8F9 45%, #E9EBEE 100%);
+  --m-yel: linear-gradient(118deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.12) 8%, rgba(255,255,255,0.32) 15%, rgba(255,255,255,0.08) 24%, rgba(255,255,255,0.22) 31%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.12) 47%, rgba(255,255,255,0) 58%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,0) 1px 4px),
     #F7C032;
 }
 html[dir='rtl'] {
-  --m-shine: linear-gradient(242deg, rgba(255,255,255,0) 32%, rgba(255,255,255,.035) 38%, rgba(255,255,255,.075) 42%, rgba(255,255,255,.035) 46%, rgba(255,255,255,0) 52%);
-  --m-dark: linear-gradient(200deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.065) 22%, rgba(255,255,255,.018) 44%, rgba(255,255,255,0) 60%) 0 0 / 100% min(100%, 900px) no-repeat,
+  --m-shine: linear-gradient(242deg, rgba(255,255,255,0) 50%, rgba(255,255,255,.03) 55%, rgba(255,255,255,.085) 59%, rgba(255,255,255,.03) 63%, rgba(255,255,255,0) 68%);
+  --m-dark: linear-gradient(242deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 8%, rgba(255,255,255,.12) 15%, rgba(255,255,255,.028) 24%, rgba(255,255,255,.092) 31%, rgba(255,255,255,.01) 40%, rgba(255,255,255,.05) 47%, rgba(255,255,255,0) 58%),
     linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px,
-    linear-gradient(225deg, #3D3E3F 0%, #26282B 48%, #1A1B1D 100%);
-  --m-white: linear-gradient(200deg, rgba(176,183,192,.42) 0%, rgba(196,202,210,.2) 22%, rgba(210,215,221,.06) 44%, rgba(210,215,221,0) 60%) 0 0 / 100% min(100%, 900px) no-repeat,
+    linear-gradient(225deg, #313235 0%, #26282B 42%, #1A1B1D 100%);
+  --m-white: linear-gradient(242deg, rgba(150,159,170,0.42) 0%, rgba(150,159,170,0.12) 8%, rgba(150,159,170,0.32) 15%, rgba(150,159,170,0.08) 24%, rgba(150,159,170,0.22) 31%, rgba(150,159,170,0.05) 40%, rgba(150,159,170,0.12) 47%, rgba(150,159,170,0) 58%),
     linear-gradient(var(--m-wd)) 0 0 / 6px 6px, linear-gradient(var(--m-wd)) 3px 3px / 6px 6px,
-    linear-gradient(225deg, #FFFFFF 0%, #F6F7F8 48%, #ECEEF0 100%);
-  --m-yel: linear-gradient(200deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.12) 22%, rgba(255,255,255,.03) 44%, rgba(255,255,255,0) 60%) 0 0 / 100% min(100%, 900px) no-repeat,
-    repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, rgba(255,255,255,0) 1px 4px),
+    linear-gradient(225deg, #FFFFFF 0%, #F7F8F9 45%, #E9EBEE 100%);
+  --m-yel: linear-gradient(242deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.12) 8%, rgba(255,255,255,0.32) 15%, rgba(255,255,255,0.08) 24%, rgba(255,255,255,0.22) 31%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.12) 47%, rgba(255,255,255,0) 58%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,0) 1px 4px),
     #F7C032;
 }
 
@@ -42,15 +42,16 @@ html body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section.sp-sec.y, section#qual
 /* one drifting shine and one quiet warm light, identical in every section; the old per-section overlays are off */
 html body:not(#m0):not(#m1) .se-tex :is(.pl, .gr, .lt) { display: none !important; }
 html body:not(#m0):not(#m1) .se-tex { opacity: 1 !important; display: block !important; }
-html body:not(#m0):not(#m1) .se-tex .st { left: 12% !important; top: -30% !important; width: 260px !important; height: 160% !important; transform: rotate(28deg); -webkit-mask-image: none !important; mask-image: none !important; animation: m40Shine 26s ease-in-out infinite alternate !important; }
+html body:not(#m0):not(#m1) .se-tex .st { left: 18% !important; top: -30% !important; width: 300px !important; height: 160% !important; transform: rotate(28deg); -webkit-mask-image: none !important; mask-image: none !important; animation: m40Shine 26s ease-in-out infinite alternate !important; }
 html body:not(#m0):not(#m1) .se-tex.r .st { animation-delay: -13s !important; }
 html[dir='rtl'] body:not(#m0):not(#m1) .se-tex .st { left: auto !important; right: 12% !important; animation-name: m40ShineR !important; }
 @keyframes m40Shine { from { transform: translateX(0) rotate(28deg); } to { transform: translateX(56vw) rotate(28deg); } }
 @keyframes m40ShineR { from { transform: translateX(0) rotate(-28deg); } to { transform: translateX(-56vw) rotate(-28deg); } }
-html body:not(#m0):not(#m1) .se-tex-dark .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.065), rgba(255,255,255,0)) !important; }
+html body:not(#m0):not(#m1) .se-tex-dark .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.1), rgba(255,255,255,0)) !important; }
 html body:not(#m0):not(#m1) .se-tex-light .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0)) !important; }
 html body:not(#m0):not(#m1) .se-tex-yel .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.3), rgba(255,255,255,0)) !important; }
 @media (prefers-reduced-motion: reduce) { html body:not(#m0):not(#m1) .se-tex .st { animation: none !important; } }
+html body:not(#m0):not(#m1) .se-tex-dark .led { left: 34%; top: 260px; width: 760px; height: 760px; margin: -380px 0 0 -380px; background: radial-gradient(closest-side, rgba(255,205,70,.17), rgba(247,192,50,.08) 40%, rgba(247,192,50,0)); }
 /* sections that painted their own stripes, blobs or sheens on top */
 html body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section#social.fw, section#reviews.rv):is(::before, ::after), html body:not(#m0):not(#m1) section.fq-sec::before { display: none !important; }
 
@@ -92,8 +93,8 @@ html:not([data-theme='dark']) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop { b
 html:not([data-theme='dark']) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop .shop-main { background: none !important; }
 
 /* the teardown studio wears the hero's steel too: sheet at the top corner, weave and shine over the studio light */
-.td-mat::after { content: ''; position: absolute; inset: 0; background: var(--m-shine), linear-gradient(160deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.055) 22%, rgba(255,255,255,.015) 44%, rgba(255,255,255,0) 60%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
-html[dir='rtl'] .td-mat::after { background: var(--m-shine), linear-gradient(200deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.055) 22%, rgba(255,255,255,.015) 44%, rgba(255,255,255,0) 60%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
+.td-mat::after { content: ''; position: absolute; inset: 0; background: var(--m-shine), linear-gradient(118deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.035) 8%, rgba(255,255,255,.095) 15%, rgba(255,255,255,.02) 24%, rgba(255,255,255,.07) 31%, rgba(255,255,255,0) 58%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
+html[dir='rtl'] .td-mat::after { background: var(--m-shine), linear-gradient(242deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.035) 8%, rgba(255,255,255,.095) 15%, rgba(255,255,255,.02) 24%, rgba(255,255,255,.07) 31%, rgba(255,255,255,0) 58%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
 
 /* no outline-only buttons: the "dark" button is a filled graphite one again, everywhere */
 html body:not(#m0):not(#m1) :is(.sp-btn.dark, .pv-ordnow, .shs-b.wb) { background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 20px -14px rgba(0,0,0,.8) !important; }
@@ -107,3 +108,21 @@ html body:not(#m0):not(#m1) section.fq-sec .fq-none { color: #fff; }
 html body:not(#m0):not(#m1) section.fq-sec .fq-search svg { color: #26282B !important; stroke: #26282B; flex: none; opacity: 1; }
 /* Contact on a phone: the hours card ran past the right edge */
 @media (max-width: 900px) { html body .ct-visit2 { grid-template-columns: minmax(0, 1fr); } html body .ct-visit2 > * { min-width: 0; } html body .ct-hours { padding-inline: 16px; } html body .ct-hours .vw-days > * { min-width: 0; column-gap: 8px; } }
+
+/* ---------- Loading screens (first visit + page switch) ----------
+   Hero steel behind, the logo as it is (no outline, no spinner), one circle of light that fills up. "All set": the circle
+   blooms once and a shine crosses the logo. */
+html body :is(.se-bootv, .ps-v) { background: var(--m-shine), var(--m-dark) !important; }
+html.se-boot body::before, html.se-pswitch body::before { background: var(--m-shine), var(--m-dark) !important; }
+html body .se-boot-bg { background: none !important; }
+.lmk { position: relative; width: 208px; height: 208px; display: grid; place-items: center; }
+.lmk svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.lmk > img { width: 160px; height: 160px; border-radius: 50%; animation: bootLogo2 .5s ease-out both; }
+.lmk::after { content: ''; position: absolute; left: 24px; top: 24px; width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 62%) 130% 0 / 280% 100% no-repeat; opacity: 0; }
+.lmk-glow { position: absolute; left: 50%; top: 50%; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,96,.26) 30%, rgba(247,192,50,.15) 46%, rgba(247,192,50,.05) 70%, rgba(247,192,50,0)); animation: bootGlow 2.8s ease-in-out infinite; }
+.lmk.in .lmk-g { animation: lmkBloom .8s ease-out both; }
+.lmk.in::after { animation: lmkShine .75s cubic-bezier(.4,0,.2,1) .05s both; }
+@keyframes lmkBloom { 0% { opacity: 1; } 30% { opacity: 2.4; stroke: #FFE9A8; } 100% { opacity: 1.2; } }
+@keyframes lmkShine { 0% { opacity: 1; background-position: 130% 0; } 100% { opacity: 1; background-position: -40% 0; } }
+@media (prefers-reduced-motion: reduce) { .lmk-glow, .lmk.in .lmk-g, .lmk.in::after { animation: none; } }
+@media (max-width: 640px) { .ps-v .lmk { transform: scale(.85); } }

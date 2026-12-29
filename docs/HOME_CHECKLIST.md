@@ -1,0 +1,145 @@
+# Home checklist (R40)
+
+Everything the owner wrote for Home and the rules shared by the whole site: the angry message, the long list, and the
+Complete Comments document. A box is ticked only after the thing was looked at AND used on the built site, with a short
+note of what was checked. Older ticks elsewhere do not count here. Sounds and how motion feels are for the owner to confirm.
+
+## 1 · Your angry message (what is wrong now)
+- [ ] H1 Many comments ignored, some repeated; not every button and feature tested
+- [ ] H2 Scroll bars still not the same
+- [ ] H3 Language and currency pop-ups got worse: keep Samsoom, look like the welcome pop-up
+- [ ] H4 Notification sounds don't share the rules, collide and make weird noises
+- [ ] H5 Achievement pop-up got bigger; elements and text collide
+- [ ] H6 Backgrounds: rules not followed, sections don't share the Home hero material
+- [ ] H7 Ads not redesigned or tested: iPad hero, teardown, rig
+- [ ] H8 Button rules, icons and logos still broken
+- [ ] H9 Tutorial, achievements, noises and sounds off
+- [ ] H10 Find My Part mixes watches with phones; the tick on a selected device covers the text
+- [ ] H11 Colours still an issue; pop-ups don't share rules (contact us inside Samsoom shows a different white style)
+- [ ] H12 Animations and speed still an issue
+- [ ] H13 Samsoom lost his touches and his jokes
+- [ ] H14 Part family pictures: horrible, cartoonish, wrong size, wrong place
+- [ ] H15 Loading screen still cheap: black outline plus a spinning thing, when there is already a glow loading circle
+- [ ] H16 When something is fixed, fix it everywhere it appears
+- [ ] H17 More original, nicer design; section by section, given time
+
+## 2 · Your long list (still applies)
+- [ ] H18 Models: best photo per model, cut well; every model in Find My Part and Add device even if not stocked; no 'All'; pick several
+- [ ] H19 Loading screen: no cheap thick ring, back to the more branded, professional one
+- [ ] H20 Loading screen: sliding bold techy words, nice and well sized?
+- [ ] H21 Scrolling gently on the hero drags you half way across the site
+- [ ] H22 Scroll bars: never dead yellow, always the glowing brand yellow, the same everywhere
+- [ ] H23 Time box in the bar lost its rounded edges
+- [ ] H24 Hero circuits next to the iPad and the phone / tablet positions: back to the screenshots in the PDF
+- [ ] H25 Hero phone and tablet: very soft float, shadow moving with it
+- [ ] H26 iPad ad: keep ideas and text, rebuild like a cinema studio, 'boom pam'; no underlines; bold sliding words on every scene; no bland colours
+- [ ] H27 Mouse glow: richer yellow, sharper, glowing, not dead yellow
+- [ ] H28 WhatsApp / WeChat buttons in the hero look transparent, not like buttons
+- [ ] H29 Pop-ups always have an X; mouse on or press stops the timer or takes you where needed
+- [ ] H30 Achievements always at the top; with more than one, the older goes slightly below the newer
+- [ ] H31 Touchpad doesn't scroll
+- [ ] H32 Dragging the scroll bar fast is very laggy; speed
+- [ ] H33 Teardown: parts lost the glow outline when opened
+- [ ] H34 Teardown: better, ultra-real 3D parts, some more; Accessories get their own play
+- [ ] H35 Final call: Accessories come off the front (screen protector peels off), Tools come from behind the phone without changing it
+- [ ] H36 Tutorial: the press sound builds suspense step by step, then Samsoom bursts out
+- [ ] H37 Achievement earned: a real show with a cinema sound
+- [ ] H38 Currency pop-up: wide, no huge boxes, nicer flags and signs
+- [ ] H39 Language pop-up: wide and nice
+- [ ] H40 Samsoom in round frames always framed the same, not zoomed out (language, contact us)
+- [ ] H41 WhatsApp and WeChat icons look cartoonish; check every button
+- [ ] H42 Cookies pop-up: the best it can be
+- [ ] H43 Families: change them everywhere; every part the same width and height; screens show front and back side by side at one size; no repeating; ultra-real 3D light, shadow, colour, material
+- [ ] H44 Teardown ad and rig ad still cheap and bland
+- [ ] H45 Rig: hold the scroll until Quality, Warranty and Price are all ticked, then the ad
+- [ ] H46 Rig: the two buttons at the very end don't follow the button rules
+- [ ] H47 Anything booked or sent is saved to the account, says it was sent, asks to sign in if signed out, and answers give a notification
+- [ ] H48 Sam Charge box on the left (choosing the card) is cheap and cartoonish
+- [ ] H49 Hero steel graphite: more visible steel, fading diagonally lower, a soft white shine crossing
+- [ ] H50 Timeline: the circuits themselves scroll with you, end and start, change direction; the timeline stays
+- [ ] H51 Google reviews QR shows the website chat icon; must be Google
+- [ ] H52 Social section: text graphite, not black; the phone never leaves or loses its frame
+- [ ] H53 Circuits: one kind, look and quality everywhere (deals glow looked fake)
+- [ ] H54 Contact us pop-up: updated option icons
+- [ ] H55 Request console: the time bar is one clean glowing yellow bar: where we are and the hours covered
+- [ ] H56 Google reviews section: weird glow at the top left
+- [ ] H57 Section before the footer: a real infinite studio, floor and wall, light and shadow
+- [ ] H58 Footer language button the same as the one in the bar (with EN)
+- [ ] H59 Things that don't move at all; proper animations everywhere
+- [ ] H60 Look for anything forgotten, then the full sweep: languages, phone, tablet, design and function like the laptop
+
+## 3 · Complete Comments document, Home (words are in COMMENT_REGISTER.md)
+- [ ] P1 "This week we must finalzie with the Sam elecotrnics website... be very very detailed and picky im not accepting something u coded and considered done, ur a full stack developer and web designer"
+- [ ] P2 "since sam eelcotrnics is the website of the company not jsut one branc remove al murrar deira which makes more space and keeper est as is? what do u think?"
+- [ ] P3 "language icon man what even is that? its horribly unprofessional and ugly and so cheap... include a letter of eahc lamaguge ... calligraphy art ... islamic art wiring style"
+- [ ] P4 "for the other buttons howare they looking in ur opinion any suggestions? i want u to be my partner ... always tell me what if or hey i have this idea"
+- [ ] P5 "brother pls chekc those circuits in home and this applies everywhere ... circles ... cheap layers of a hsining so called pulse... cartoonish ... circuit liens them sleeves ... flat color moving or weird flat c
+- [ ] P6 "why the hell in home hero is the searhc not like the one of shop? ... must be imekmditly linked to the shops earch and function ... even the find my part search too ... iphone 14 screen and ntohign right aepar
+- [ ] P7 "whatsapp us ... contact pop ups ... show preview of system message and a pclae for u to write the message... QR place holde ris broken ... huge QR doesnt work to scan... only whatsapp shows a QR ... i have bee
+- [ ] P8 "system automatic message it seems weird idk yellowish ... improve its look ... overall pop up i love it bit any beter ways?"
+- [ ] P9 "icon for the website chat, we ned to get thai fixed"
+- [ ] P10 "the I for info button now needs fixing too, samsoom deosnt even pop up here to explain it like other areas and the option for reading more?? ... when mouse is on or presse dit always works and pops the info on
+- [ ] P11 "now the sounds issue, brother all buttons ive relasized and sounds are so slow to respond man? they take time before playing"
+- [ ] P12 "something wrong with the depth of pags ... home hero felt richer ... the grey the yellow ... deep in color and wow, also the mouse effect of glowing liek the light of yellowness faded and blurred in background
+- [ ] P13 "the samsoom icon to the bottom right used to pen a min chat now ... takes u to the page of the actual AI ... samsoom must be provide quick access to customers and pop how it used to on side just fic its look a
+- [ ] P14 "when clicking on the buttons on bar to the right top, they show a frame liek a square ... they msutn do that only the naviagtionnenu has that frame ... wait not tis isnt showing theres a bg or lag"
+- [ ] P15 "the effect of clicking a button and the bounce is nice but too fun this is a profofisonal creatieve modern techy and bold wbesite what bettr effects can we offer"
+- [ ] P16 "Samsoom is great but in the part where hes yo called me or just big looking in a big circle, makes rue ntohig tis edge i love to have him as big as possible as long as he never colldies with edges ofhsi frame"
+- [ ] P17 "Vpn detected thing ... really cheap the options are so long ... samsooms whistle and look is chepa ajd unreal that whistle looks so falke ... giving him ... circular hands alike a circuit not ahnad with five f
+- [ ] P18 "green cricle shine or red or yellow for closed for stock whereve ru sue them ... cheap ... same issue with the circuits ... weird srpead of light ... hours time box of bar ... not even centered"
+- [ ] P19 "screenshot sounds ... first time without having signed the terms ... DANDAN-DANDAN ... when agre to it and screenshot ... should do mroe of a elss sound not warning ... study the sludns more they must follow a
+- [ ] P20 "THE IPAD, HORRIBLE WORK... where the hell is the bold technological energy and modernsm ... light ray coming diagonally ... shine ... turtle speed... effects rabitt speed ... nothing special... entry bold text
+- [ ] P21 (SAM iPad screenshots, 'Pick a grade' mock) "DUDE???"
+- [ ] P22 "after that we will focus on the website of allo madrid which will basically be the same look and function as sam elecotnrics just some different features ofc, then finally the apps for both on the android stor
+- [ ] A1.1 "the SINCE 2003 AL MURAR, DEIRA · WHOLESALE & RETAIL · SHIPPED WORLDWIDE brother is not right, its posotiong there is just long and outside the like area of the actuall title it self"
+- [ ] A1.2 (iPad 'THE SHOP · 04 Cart. WhatsApp. Done.' screenshot + black/white arrow+hand cursor reference image)
+- [ ] A1.3 "for the phone ads brother to side can we maybe think of imrpvoments i like how theyre more clam and dont change any ruels of them im jsut speaking about the layout basic layout the stuff ewere advertismng we t
+- [ ] A1.4 "the yellow circle showing light is yellow if u have notification and like grey if nothing ... it works sometimes not pls implement some proper rules for it and should we rely on different colors or like a way 
+- [ ] B1 "background sound ... weird sound effect its like a vacuum sound sucking air then boom a drum hits but then this keeps on repeating continulsuly in teardown ... when the text appears and the phone goes up start
+- [ ] B2 "teardown text, the title it looksoemtimes weird in othe rlamaguges and not properly centered aligned, also some tex tis a bit cut from the bottom the y in any shows part of tue leg cut"
+- [ ] B3 "I just took a screenshot and when i was done it had me in the final call playing ad already?? ... it should have frozen the screena dn waited for me not speed up"
+- [ ] B4 "when phone opens iup i dotn want to see empty nothing, i need ut to start with the first highlight already not just stay there blank ... nothing inside that box"
+- [ ] B5 "also is there any imrpoivment we can amke here im asking and being serious ... creativity?"
+- [ ] B6 "dust needs to be realived man, its so dead now barely vissbale ... those circles ... must be there in abckrgdound at different fade spots moving like dust"
+- [ ] B7 "i for info button isnt constant every one is different we had the enw verison in shop being with samsoom and clean ... pls ensure we use same box sizes fonts and look and design and default whitoe dark system 
+- [ ] B8 "teardown, when scrolling, the phone tickling and showing the highlight of another part makes a sound like the sliding sound and a beep sound too. The hell is that?? ... I don't want that playful sliding sound 
+- [ ] B9 "Regarding the background ... teardown is not as realistic ... give it some quality and time ... the depth, the light ... i feel you lowered some of the websites' quality everywhere after all the edits"
+- [ ] B10 "for the teardown ad, dude, I never asked u to slow it down ... The teardown ad is independent of the other ads ... improvements; love it but the presentation of the components needs improvement and ... qualiti
+- [ ] B11 "when phone closes up make sure the quality is top level and real ... not looking broken and no kicking me down to what we offer scroll gently"
+- [ ] B12 "the blurred moving yellow cicles arent liek the shop one in ehaders ... theyre like barely moving and barely there living"
+- [ ] C1 "scrolling form teardown to the what we offer ... smooth fade and shadowy effect ... but the yellow faded glow by mouse is cut in a ugly way ... allow any kind of mouse glow to smoothly continue or slowly fade 
+- [ ] D1 "make this a universal rule: circuits that are yellow cant have a white light; it must be a smooth yellow, like an energy light with shine, not weird highlights or 2d bland color"
+- [ ] D2 "this page man, do iu have any suggestions? it looks a bit bland and boring ... cover mroe details ... the colors i felet ehyre black not graphite?? i dotn see detials in the rpesention of products or shadows o
+- [ ] D3 "all energy light must have this shine and real look, not a cheap 2d look ... applies to the bar progress bar it shows as a bland color ... its electicoricy"
+- [ ] D4 "for the boxes now bellow ... the frame fiven to each playing ... phone repair the pallet getting filled with boxes ... none of them may go outside of that frame or touch anythign outside the boxes ... drop for
+- [ ] D5 "i already told ye for the title of each page the samll title no mroe green coircle this is a title placer not acitivty"
+- [ ] D6 "same comments the citucit not following same color code, also the rig must feel like its rel form bottom it does but form the top oit dfoesnt at all theres no proerpper shadow ... where the hell is the ad play
+- [ ] D7 "for the deals and arrivals the shine that plays across the ads moving on the right side, like left to right its not balanced, ... some boxes do it some dont ... no sequence ... background where the products ar
+- [ ] D8 "stock up page love it but for the steps of obrainign a trading account ... each light up ... i didnt mean ring it i meant make the grey rgaphtie it self become lie yellow like light up as a bulb then the spend
+- [ ] D9 "the yellow in the pallet builder looks so dead and cheap whats going on here?"
+- [ ] D10 "love how ehre ins tock up the liek boxes and elements have a flow behind them like yellow led making them appear more rich and premium not 2d cna we have that everywhere man?"
+- [ ] D11 "any improvements ot make here? oin the repair lab page? idk the playing thing ... improve tools placement, also rgapnhite no black ... background of the phone a ssid earlier ... not studio like ... shaddows li
+- [ ] D12 "the WORLDWIDE NETWORK for the 4 boxes shown, the one showing a carton being apcked is cartoonish not rleaisitc or the quality standards ... also check all of those boxes any imrpoiments"
+- [ ] D13 "for the page about the sam circuit, we ended a better name pls here, its kinda idk not so attractive"
+- [ ] D14 "the cars are great but dude theyre not the same the rgey one shows a car with colorful logo the yellow shows a heavy logo islevr liek the whtioe does that too, now ... asked for the logo to be like dug in not 
+- [ ] D14b "the material of the card doesnt seem to be real ... it must look like a real card dude, then the diesng of thepage is sitl;l awful nto fun the select ur card buttons show the cards cheaply ... the steps to obt
+- [ ] E1 "in our story same issue again like as C comments when moving down form teardoown to whatw e offer the mouse fefects gets cut off rather than contouring smoothly dude"
+- [ ] E2 "for this page also can we improve the maps liek the madrid one doesnt follow the structure and layout as the map box of uae also idk man the bottom after them is kinda idk do uib agve ideas to make it more pro
+- [ ] F1 "BTW AS A RULE EVERYWHERE ... PAGES AND ELEMTNS WOITH ANAIMTIONS ON ENTRY SOEMTIMES DO NOT SHOW ON THE EPREFE TITMING LIKE SOMETIME U SCROLL AND LIKE THE PAGE IS JSUT BALNK NTOHIGN APEARED YET PLS MAKE SURE U A
+- [ ] G1 "for the team apge, brother same issue still the metal like thing on sides are cit opff"
+- [ ] G2 "the lanyards are still like boxy and they move liek those old games bro on sec theryre right then suddenly boom theyre on left its like what? dude they must be as smooth as liquid"
+- [ ] G3 "i said this 10 tiems already ... repepating myself"
+- [ ] H1 "okay now for the social feed ... THE PHONE IS SOME 2D GAME THE SCREEN IS EVEN BROKEN CONTENTS GOING OUTSIDE OF THE PHONE ITSELF ... 4TH TIME I ASK"
+- [ ] H2 "MAKE THIS UNIVERSAL ALL SMALL TITLES BEFOE THE ACUTAL BIG TITLES OF EACH PAGE MUST FOLLOW SAME FONT SIZE"
+- [ ] I1 "for the request console brother pls the right sdie is a bit idk amn it can be improved no? ... not yet ready ready"
+- [ ] I2 "FOR THE DIRECITONS POP UP AND GOGOLE REVEOIW ITS NTO RIGHT PLS UPDATE IT BASE DON THE UAPDTES ONES FOR COTNACT US ... WHY PHONE IN HERE? ITS MROE RELATED TO COTNACT ONE NOT THIS POP UP, also the icons and logo
+- [ ] J1 "in what cusomers say page the material used for grey is nto right ay all look at it and compare it to the home hero man"
+- [ ] J2 "for a pghone on ur bench page before footer loveeeeee it so amazing but pls make sure the entry animation always works not jsut once also its a bit late tho u woudl be btto m for it to turn the spotlights and 
+- [ ] J3 "also the QUALITY WARRNATY PRICE I TOLD U ABOUT THIS BEOFRE MAN THEY DOT MATCH A LOT AND THAT WIERD LINE UNDEER EAHC ONE OF THEM SINT NICE IDK DUDE THE ICONS ARE CHEAP TOO MAYBE ADD SOEM DUST LIEK TERDWODNW TO 
+- [ ] J4 "THEN FINALLY FOR FOOTER MAN, THAT SHINE EFFECT LIGHT ISNT RIGHT ... ON THE LETETRS OF SAM EELCTORNJCS ... CHEAP WIERD BLURRED LIGHT NOT A SMOOTH LED REAL SHINE MAKE IT MORE CINAMAITC"
+- [ ] K1 "I forgot count) Shop — brother i just received slow wifi i think and i didnt get any warning or notifying from samsoom liek the style of the copyright notice"
+- [ ] K2 "UNIVERSAL, WHENEVER SAMSOOM APEARS IN CHIS CIRCLUALR FRAME MAKE SURE HES ALWAYS MOVING NOT EVERY JUST STANDIGN STILL"
+- [ ] K3 "FOR THE TIME LENGTH OF EAHC EMSSAGE ... I ASKED FOR A SMOOTH CIR UIT YELLOWISH AND SAME COLOR AS SAM ELECOTRNICS YELLOW LIKE RUNNIGN RIGHT UDNER BOX BUT STIKED TO IT AS IF ITS PART OF IT ... THE POP UPS LOOK A
+- [ ] K4 "THE ACHEIEVMTNS NEED TO BE IMRPOVED ... POP UPS ARENT NCIE ... NOT HEAVY AND WOW LOOKING ... PLS finalize them and plan them out better, and the different levels"
+- [ ] K5 "Maybe idk when u collec tall of them form one level a huge pop up shows ... entropy ... sound effect of each achievement flying in ... spread in order then the level the message ... buttons and x on top ... qu
+- [ ] K6 "ill soon upload multiple files showing each model of each brand ... include them all instead of those cheap drawn ones in find my part and my device list ... each model real look ... in screens-at-tilt angle .

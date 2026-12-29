@@ -3,7 +3,7 @@
 html.se-boot body::before { content: ''; position: fixed; inset: 0; z-index: 199; background: #26282B; }
 /* Speed pass: the logo is in that first paint too (same size and place as the loading screen's), so a slow phone shows the brand
    about 2 s in instead of a blank graphite screen until React starts; the loading screen then takes over without a blink */
-html.se-boot body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 40px); width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; z-index: 200; background: #26282B url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
+html.se-boot body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 40px); width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; z-index: 200; background: url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
 
 .se-bootv[data-leaving] { animation: bootFade .4s ease-in .02s forwards; }
 .se-boot-img { position: relative; width: 160px; height: 160px; display: block; border-radius: 50%; clip-path: circle(50%); animation: bootLogo2 .5s ease-out both; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }

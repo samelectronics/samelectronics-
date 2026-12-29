@@ -74,13 +74,6 @@ html body .se-mglow[data-y] i { mix-blend-mode: soft-light; background: radial-g
 /* B1 · owner: "the loading screen: I don't like the cheap ring around the logo, it used to be more like the branding before, more
    professional; now it's cheap and thick". The logo's own heavy rim plus a 7px glow band hugging it read as one fat ring. Now:
    the logo disc with one fine brand hairline (as on the bar), a clear dark gap, and the loading ring as a thin LED line further out. */
-html body .se-boot-logo > img.se-boot-img { clip-path: circle(46.6%) !important; }
-html body .se-boot-logo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 149px; height: 149px; margin: -74.5px 0 0 -74.5px; border-radius: 50%; z-index: 3; pointer-events: none;
-  box-shadow: 0 0 0 1.5px #F7C032, 0 0 0 4px rgba(26, 27, 29, .9), 0 0 18px 2px rgba(247, 192, 50, .22); }
-html body .se-boot-logo > svg { transform: rotate(-90deg) scale(1.12) !important; }
-html body .se-boot-logo > svg circle.se-boot-ring { stroke-width: 1.25px; }
-html body .se-boot-logo > svg circle.se-boot-ringg { stroke-width: 3.5px; stroke: rgba(247, 192, 50, .16); }
-html body .se-boot-logo > svg circle:first-child { stroke: rgba(255, 255, 255, .06); stroke-width: 1px; }
 html body .se-boot-glow { opacity: .55; }
 /* B2 · "the moving sliding bold techy text in the background: is it nice, well sized?" They were huge (up to 170px) and ran right
    behind the logo and the status line. Smaller, finer, and they fade out around the centre so the logo stays clean. */
@@ -89,23 +82,7 @@ html body .se-boot-glow { opacity: .55; }
 html body .sbk-row b { -webkit-text-stroke-width: 1.1px; letter-spacing: .01em; }
 html body .sbk-row b i { width: 7px !important; height: 7px !important; margin: 0 28px !important; }
 html body .se-boot-bg { -webkit-mask-image: radial-gradient(ellipse 30% 34% at 50% 50%, transparent 0, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 30% 34% at 50% 50%, transparent 0, transparent 55%, #000 100%); }
-html body .se-boot-logo .ldo { transform: scale(1.12); }
-html body .se-boot-logo { transform-style: flat !important; }
-html body .se-boot-logo > img.se-boot-img { transform: none !important; }
-html body .se-boot-logo:has(.ldo.in) > img { animation: none !important; }
-html body .se-boot-logo:has(.ldo.in) { animation: r36BootPunch .6s cubic-bezier(.3, 1.6, .5, 1) .42s 1 both; }
-@keyframes r36BootPunch { 0% { transform: scale(1); } 35% { transform: scale(1.07); } 100% { transform: scale(1); } }
 /* the page-switch loader: the same logo treatment as the first loader */
-html body .ps-logo > img { clip-path: circle(46.6%); }
-html body .ps-logo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; z-index: 3; pointer-events: none;
-  box-shadow: 0 0 0 1.25px #F7C032, 0 0 0 3.5px rgba(26, 27, 29, .9), 0 0 14px 2px rgba(247, 192, 50, .22); }
-html body .ps-logo > svg { transform: rotate(-90deg) scale(1.1) !important; }
-html body .ps-logo > svg circle:nth-child(2) { stroke-width: 3.5px; stroke: rgba(247, 192, 50, .16); }
-html body .ps-logo > svg circle:nth-child(3) { stroke-width: 1.25px; }
-html body .ps-logo > svg circle:first-child { stroke: rgba(255, 255, 255, .06); stroke-width: 1px; }
-html body .ps-logo .ldo { transform: scale(1.1); }
-html body .ps-logo { transform-style: flat !important; }
-html body .ps-logo:has(.ldo.in) > img { animation: none !important; }
 
 /* E2 · achievements: always at the top (even over an open sheet), stacked: the newest in front, the older ones tucked just
    below it, smaller and dimmer */

@@ -7,7 +7,7 @@
 // the full loading screen), not for staff pages, not inside frames, not with reduced motion.
 import React, { useEffect, useRef, useState } from 'react';
 import { T } from '@/components/site/ui';
-import LoaderOrbit from '@/components/site/LoaderOrbit';
+import LoaderMark, { MARK_C } from '@/components/site/LoaderMark';
 
 const NAMES: Record<string, string> = {
   '': 'Home', shop: 'Shop', deals: 'Deals', repair: 'Repair Lab', wholesale: 'Wholesale', worldwide: 'Worldwide', story: 'Our story',
@@ -15,12 +15,12 @@ const NAMES: Record<string, string> = {
   payments: 'Payments', cart: 'Cart', samsoom: 'Ask Samsoom', notices: 'Site notices', complaints: 'Complaints', m: 'Phone model', p: 'Part',
 };
 const BG_ROWS = [['Quality', 'Warranty', 'Price'], ['Screens', 'Batteries', 'Cameras', 'Back covers'], ['Original', 'Tested', 'Same day'], ['Flex cables', 'Trade prices', 'Shipping'], ['Repairs', 'Worldwide', 'Wholesale']]; // R30 D2: five rows, so the drifting words fill a phone screen too
-const MIN = 1.1, MAX = 3, HARD = 5, R = 70;
+const MIN = 1.1, MAX = 3, HARD = 5;
 
 export default function PageSwitch() {
   const [on, setOn] = useState(false), [ready, setReady] = useState(false), [leaving, setLeaving] = useState(false);
   const [name, setName] = useState('');
-  const ring = useRef<SVGCircleElement>(null), ringG = useRef<SVGCircleElement>(null);
+  const ring = useRef<SVGCircleElement>(null), ringG = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -30,7 +30,7 @@ export default function PageSwitch() {
     // R22 #19 (owner: "opening the Shop or going back Home shows two logos crashing together"): the pre-paint placeholder
     // logo hides the moment this screen (with its own logo in the ring) is painted
     requestAnimationFrame(() => html.classList.add('se-ps-live'));
-    const t0 = performance.now() / 1000, C = 2 * Math.PI * R;
+    const t0 = performance.now() / 1000, C = MARK_C;
     let raf = 0, shown = 0.06, last = 0, readyAt = 0, leaveAt = 0, fonts = false;
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => (fonts = true));
     const pageReady = () => {
@@ -59,23 +59,14 @@ export default function PageSwitch() {
   }, []);
 
   if (!on) return null;
-  const C = 2 * Math.PI * R, nm = T(name);
+  const nm = T(name);
   return (
     <div className="se-bootv ps-v" data-leaving={leaving ? '' : undefined} role="status" aria-live="polite">
       <div className="se-boot-bg" aria-hidden="true">
         {BG_ROWS.map((r, i) => { const w = r.map((x) => T(x)); const run = w.concat(w, w); return <div key={i} className={'sbk-row k' + i}><div className="sbk-track">{[0, 1].map((h) => <span key={h}>{run.map((x, j) => <b key={j} className={(i + j) % 4 === 1 ? 'lit' : ''}>{x}<i /></b>)}</span>)}</div></div>; })}
       </div>
       <div className="se-boot-c ps-c">
-        <div className="ps-logo">
-          <span className="se-boot-glow" aria-hidden="true" />
-          <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" fill="none">
-            <circle cx="80" cy="80" r={R} stroke="rgba(255,255,255,.08)" strokeWidth="2" />
-            <circle ref={ringG} cx="80" cy="80" r={R} stroke="rgba(247,192,50,.22)" strokeWidth="7" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} />
-            <circle ref={ring} cx="80" cy="80" r={R} stroke="#F7C032" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} />
-          </svg>
-          <LoaderOrbit ready={ready} ring={R} />
-          <img src="/assets/se-logo-320.webp" alt="" width={120} height={120} />
-        </div>
+        <LoaderMark ring={ring} glow={ringG} ready={ready} />
         <b className="ps-name">{nm}</b>
         <span key={ready ? 'r' : 'l'} className={'ps-st' + (ready ? ' ready' : '')}>
           {ready ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7C032" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> : <i aria-hidden="true" />}

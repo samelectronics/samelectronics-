@@ -7,7 +7,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { type Vals } from '@/dc/runtime';
 import SESamsoom from '@/components/dc/SESamsoom';
-import LoaderOrbit from '@/components/site/LoaderOrbit';
+import LoaderMark, { MARK_C } from '@/components/site/LoaderMark';
 
 type Msg = { icon: string; t: Record<string, string> };
 // R10 A2: a pool of 15 messages; 4 are picked per visit, then Samsoom wakes up. Written in the 12 languages a first-time
@@ -32,7 +32,7 @@ const POOL: Msg[] = [
 const WAKE_MSG: Record<string, string> = { en: 'Waking Samsoom up', ar: 'نوقظ سمسوم', es: 'Despertando a Samsoom', fr: 'On réveille Samsoom', fa: 'بیدار کردن سامسوم', ru: 'Будим Samsoom', hi: 'Samsoom को जगा रहे हैं', ur: 'سمسوم کو جگا رہے ہیں', de: 'Samsoom wird geweckt', zh: '正在唤醒 Samsoom', pt: 'Acordando o Samsoom', it: 'Svegliamo Samsoom' };
 const READY_MSG: Record<string, string> = { en: 'All set', ar: 'كل شيء جاهز', es: 'Todo listo', fr: 'Tout est prêt', fa: 'همه چیز آماده است', ru: 'Всё готово', hi: 'सब तैयार है', ur: 'سب تیار ہے', de: 'Alles bereit', zh: '一切就绪', pt: 'Tudo pronto', it: 'Tutto pronto' };
 const WAKE = 0.9; // s for Samsoom: asleep → yawn → blink → wave
-const MIN = 3, MAX = 5, STEP = 0.6, R = 92; // owner R20 #1: 3–5 s (never past 5 s), so the page is really loaded behind it; ring radius = 80 (logo) + 12
+const MIN = 3, MAX = 5, STEP = 0.6; // owner R20 #1: 3–5 s (never past 5 s), so the page is really loaded behind it
 const ICON = 22; // every icon (Samsoom included) sits in the same 22px box
 
 /** the language the visitor will most likely read: their saved choice, else the browser's */
@@ -76,7 +76,7 @@ export default function BootIntro({ v }: { v: Vals }) {
   const [mood, setMood] = useState('sleep');
   const [leaving, setLeaving] = useState(false);
   const [ready, setReady] = useState(false); // R10 (owner): the ring always completes, then a tick, then the screen fades
-  const ring = useRef<SVGCircleElement>(null), ringG = useRef<SVGCircleElement>(null);
+  const ring = useRef<SVGCircleElement>(null), ringG = useRef<SVGGElement>(null);
   const done = useRef(v.bootSkip as () => void);
   done.current = v.bootSkip as () => void;
   const [hl] = useState(() => (typeof window === 'undefined' ? 'en' : loaderLang())); const ar = hl === 'ar' || hl === 'fa' || hl === 'ur';
@@ -102,7 +102,7 @@ export default function BootIntro({ v }: { v: Vals }) {
     const heroReady = () => { const top = document.getElementById('top'); if (!top || !top.querySelector('h1')) return false; return Array.from(top.querySelectorAll('img')).filter((im) => { const r = im.getBoundingClientRect(); return r.width > 40 && r.top < innerHeight && r.bottom > 0; }).every((im) => im.complete); };
     timers.push(window.setTimeout(() => (tasks.hero = true), 3000));
     let lastT = 0, shown = 0, raf = 0, exitAt = 0, lineN = 0, wakeAt = 0, readyAt = 0, leaveAt = 0;
-    const C = 2 * Math.PI * R;
+    const C = MARK_C;
     const frame = (now: number) => {
       const t = now / 1000, tm = t - m0;
       if (!tasks.hero && heroReady()) tasks.hero = true;
@@ -148,7 +148,7 @@ export default function BootIntro({ v }: { v: Vals }) {
   }, [on]);
 
   if (!on) return null;
-  const C = 2 * Math.PI * R, last = line >= 4, msg = ready ? READY_MSG : last ? WAKE_MSG : picks[Math.min(line, 3)].t;
+  const last = line >= 4, msg = ready ? READY_MSG : last ? WAKE_MSG : picks[Math.min(line, 3)].t;
   return (
     <div
       className="se-bootv"
@@ -165,18 +165,7 @@ export default function BootIntro({ v }: { v: Vals }) {
         <svg className="sbt" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">{TRACES.map((d, k) => <g key={k} style={{ ['--k' as string]: k } as React.CSSProperties}><path className="b" d={d} /><path className="r" d={d} pathLength={100} /></g>)}</svg>
       </div>
       <div className="se-boot-c" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div className="se-boot-logo" style={{ position: 'relative', width: '208px', height: '208px', display: 'grid', placeItems: 'center' }}>
-          {/* soft breathing glow: a radial gradient that fades out well inside its own box, so no edge can show */}
-          <span className="se-boot-glow" aria-hidden="true" />
-          <svg viewBox="0 0 208 208" width="208" height="208" aria-hidden="true" style={{ position: 'absolute', inset: '0', transform: 'rotate(-90deg)', overflow: 'visible' }} fill="none">
-            <circle cx="104" cy="104" r={R} stroke="rgba(255,255,255,.08)" strokeWidth="2" />
-            {/* LED glow = a wider faint copy of the ring (no CSS filter, whose box used to show as a square) */}
-            <circle cx="104" cy="104" r={R} stroke="rgba(247,192,50,.22)" strokeWidth="7" strokeLinecap="round" ref={ringG} strokeDasharray={C} strokeDashoffset={C} className="se-boot-ringg" />
-            <circle ref={ring} cx="104" cy="104" r={R} stroke="#F7C032" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} className="se-boot-ring" />
-          </svg>
-          <LoaderOrbit ready={ready} ring={R} />
-          <img src="/assets/se-logo-320.webp" alt="Sam Electronics" width={160} height={160} className="se-boot-img" />
-        </div>
+        <LoaderMark ring={ring} glow={ringG} ready={ready} />
         <div className="se-boot-line" style={{ marginTop: '32px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <span key={ready ? 'ready' : line} className={'se-boot-txt' + (ready ? ' ready' : '')} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', font: (ar ? "500 15px 'IBM Plex Sans Arabic'" : "500 15px Inter") + ', sans-serif', color: 'rgba(255,255,255,.8)', whiteSpace: 'nowrap' }}>
             <span className="se-boot-ic" style={{ width: ICON + 'px', height: ICON + 'px', display: 'grid', placeItems: 'center', flex: 'none' }}>

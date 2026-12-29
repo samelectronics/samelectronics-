@@ -20,13 +20,9 @@ html body .se-bootv[data-leaving] .se-boot-bg { animation: r20BootBg .6s ease-ou
 /* R20 #12: page-switch loading screen (components/site/PageSwitch.tsx). Before React: a graphite veil with the logo, so
    the new page never shows half-built; then the screen with the ring, the page name and "All set". */
 html.se-pswitch body::before { content: ''; position: fixed; inset: 0; z-index: 199; background: #26282B; }
-html.se-pswitch body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 46px); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; z-index: 200; background: #26282B url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
+html.se-pswitch body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 46px); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; z-index: 200; background: url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
 html body .ps-v { position: fixed; inset: 0; z-index: 201; display: grid; place-items: center; background: #26282B; overflow: hidden; }
 html body .ps-c { display: flex; flex-direction: column; align-items: center; gap: 0; position: relative; z-index: 1; }
-html body .ps-logo { position: relative; width: 160px; height: 160px; display: grid; place-items: center; margin-top: -32px; }
-html body .ps-logo svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
-html body .ps-logo img { width: 120px; height: 120px; border-radius: 50%; position: relative; animation: bootLogo2 .5s ease-out both; }
-html body .ps-logo .se-boot-glow { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
 html body .ps-name { margin-top: 26px; font: 700 clamp(40px, 7vw, 76px)/1 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; letter-spacing: -.02em; color: #fff; text-align: center; max-width: 90vw; text-wrap: balance;
   background: linear-gradient(100deg, #fff 0 40%, #F7C032 50%, #fff 60% 100%) 0 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   animation: psName .55s cubic-bezier(.16, 1, .3, 1) both, psSheen 1.6s cubic-bezier(.45, 0, .2, 1) .35s both; }
@@ -36,7 +32,6 @@ html body .ps-st.ready { color: #fff; font-weight: 600; }
 @keyframes psName { from { opacity: 0; transform: translateY(18px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes psSheen { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 @keyframes psDot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@media (max-width: 640px) { html body .ps-logo { transform: scale(.85); } }
 html body .ps-v[data-leaving], html body .ps-v[data-leaving] .se-boot-c { animation-duration: .75s !important; }
 /* the loading screens sit above every pop-up (the achievement token used to show on top) */
 html body .ps-v, html body .se-bootv { z-index: 2147482000 !important; }
@@ -1460,41 +1455,10 @@ html body section#reviews.rv::after, html body #reviews.rv::after { background: 
 /* R25 #16 loaders: LoaderOrbit (parts orbiting in 3D, comet on the ring, sparks, shockwave + punch at "All set") */
 @property --ldoA { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @property --ldoR { syntax: '<length>'; inherits: true; initial-value: 150px; }
-html body .se-boot-logo, html body .ps-logo { transform-style: preserve-3d; perspective: 900px; }
-html body .se-boot-logo > img, html body .ps-logo > img { position: relative; z-index: 2; transform: translateZ(1px); }
-html body .ldo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; transform-style: preserve-3d; --ldoR: calc(var(--cr) + 62px); transition: --ldoR .55s cubic-bezier(.6,0,.4,1); }
-html body .ps-logo .ldo { --ldoR: calc(var(--cr) + 48px); }
-html body .ldo.in { --ldoR: 0px; }
 /* comet: a short bright head with a fading tail racing round the progress ring */
-html body .ldo-comet { position: absolute; left: calc(-1 * var(--cr) - 4px); top: calc(-1 * var(--cr) - 4px); width: calc(2 * var(--cr) + 8px); height: calc(2 * var(--cr) + 8px); border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(247,192,50,0) 0 62%, rgba(247,192,50,.25) 80%, rgba(255,214,90,.95) 98%, #fff 100%);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px), #000 100%, transparent 100%); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px), #000 100%, transparent 100%);
-  animation: ldoSpin .95s linear infinite; filter: drop-shadow(0 0 6px rgba(247,192,50,.8)); }
-@keyframes ldoSpin { to { transform: rotate(360deg); } }
 /* sparks thrown off the comet's head */
-html body .ldo-sparks { position: absolute; left: 0; top: 0; animation: ldoSpin .95s linear infinite; }
-html body .ldo-sparks i { position: absolute; left: -2px; top: calc(-1 * var(--cr) - 2px); width: 4px; height: 4px; border-radius: 50%; background: #FFE08A; box-shadow: 0 0 8px 2px rgba(247,192,50,.8); opacity: 0;
-  animation: ldoSpark .95s linear infinite; animation-delay: calc(var(--i) * -.12s); }
-@keyframes ldoSpark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(calc(-18px - var(--i) * 3px), calc(-14px + var(--i) * 5px)) scale(.2); } }
 /* two tilted orbits of real parts; each part keeps facing you */
-html body .ldo-ring { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: ldoA 4.2s linear infinite; --tilt: -16deg; transform: rotateZ(var(--tilt)) rotateX(70deg); }
-html body .ldo-ring.r2 { animation-duration: 5.6s; animation-direction: reverse; --tilt: 22deg; }
-@keyframes ldoA { to { --ldoA: 360deg; } }
-html body .ldo-ring i { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; transform-style: preserve-3d;
-  transform: rotateZ(calc(var(--ldoA) + var(--i) * 120deg)) translateX(var(--ldoR)) rotateZ(calc(-1 * (var(--ldoA) + var(--i) * 120deg))) rotateX(-70deg) rotateZ(calc(-1 * var(--tilt))); transition: opacity .45s ease .2s; }
-html body .ps-logo .ldo-ring i { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
-html body .ldo-ring i img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.5); filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); animation: ldoBob 1.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.5s); }
-@keyframes ldoBob { from { translate: 0 -3px; rotate: -6deg; } to { translate: 0 3px; rotate: 6deg; } }
-html body .ldo.in .ldo-ring i { opacity: 0; }
-html body .ldo.in .ldo-comet, html body .ldo.in .ldo-sparks { opacity: 0; transition: opacity .3s; }
 /* "All set": a yellow shockwave and the logo punches */
-html body .ldo-wave { position: absolute; left: calc(-1 * var(--cr)); top: calc(-1 * var(--cr)); width: calc(2 * var(--cr)); height: calc(2 * var(--cr)); border-radius: 50%; border: 3px solid rgba(247,192,50,.9); opacity: 0; transform: scale(.7); }
-html body .ldo.in .ldo-wave { animation: ldoWave .9s cubic-bezier(.2,.7,.2,1) .45s 1 both; }
-html body .ldo.in .ldo-wave.w2 { animation-delay: .6s; border-width: 1.5px; }
-@keyframes ldoWave { 0% { opacity: .95; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.6); } }
-html body .se-boot-logo:has(.ldo.in) > img, html body .ps-logo:has(.ldo.in) > img { animation: ldoPunch .6s cubic-bezier(.3,1.6,.5,1) .42s 1 both; }
-@keyframes ldoPunch { 0% { transform: translateZ(1px) scale(1); } 35% { transform: translateZ(1px) scale(1.14); } 100% { transform: translateZ(1px) scale(1); } }
-@media (prefers-reduced-motion: reduce) { html body .ldo-ring, html body .ldo-comet, html body .ldo-sparks, html body .ldo-ring i img { animation: none !important; } }
 
 /* R25 #16 / R24 phone + tablet rebuild: every text link and small control is at least a comfortable finger size on touch
    screens. The hit area grows invisibly (padding with an equal negative margin), so nothing moves on the page. */
@@ -1747,63 +1711,12 @@ html body .shop :is(.sp-chip, .dt).on, html body .shop .sp-chip[aria-pressed="tr
 html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn, .ss-flt, .dk-b, .sm-btn, .dp-btn, .sp-chip, .dt, .shop-cat, .sf-all):active { transform: translateY(1px) !important; transition-duration: .06s !important; }
 @media (prefers-reduced-motion: reduce) { html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn)::after { display: none; } html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn, .ss-flt, .dk-b, .sm-btn, .dp-btn, .sp-chip, .dt, .shop-cat, .sf-all):hover { transform: none; } }
 /* R28 · A23: the self-assembling phone behind the loader logo (see LoaderOrbit) */
-html body .ldx { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: translateZ(-2px); perspective: 1400px; --ldxW: 150px; --ldxH: 304px; --gap: 34px; }
-html body .ps-logo .ldx { --ldxW: 112px; --ldxH: 228px; --gap: 26px; }
-html body .ldx-p { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-36deg); animation: ldxTurn 7s ease-in-out infinite alternate; }
-@keyframes ldxTurn { from { transform: rotateX(56deg) rotateZ(-40deg); } to { transform: rotateX(50deg) rotateZ(-26deg); } }
-html body .ldx-l { position: absolute; left: calc(var(--ldxW) / -2); top: calc(var(--ldxH) / -2); width: var(--ldxW); height: var(--ldxH); border-radius: calc(var(--ldxW) * .16); display: grid; place-items: center;
-  transform: translateZ(calc((var(--i) - 2.5) * var(--gap) * var(--ex, 1))); transition: transform .5s cubic-bezier(.6,-.2,.3,1.2), opacity .4s; animation: ldxBreathe 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.18s); }
-@keyframes ldxBreathe { from { --ex: 1.15; } to { --ex: .72; } }
 @property --ex { syntax: '<number>'; inherits: true; initial-value: 1; }
-html body .ldx-l.bk { background: radial-gradient(circle at 26% 12%, #0d0e10 0 9%, #5b5f66 9.5% 11%, transparent 11.5%), radial-gradient(circle at 26% 24%, #0d0e10 0 9%, #5b5f66 9.5% 11%, transparent 11.5%), radial-gradient(circle at 46% 17%, #0d0e10 0 7%, #5b5f66 7.5% 9%, transparent 9.5%), linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 40%), linear-gradient(160deg, #4a4d53, #2b2d31 60%, #1f2124);
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); }
-html body .ldx-l.bt { width: calc(var(--ldxW) * .78); height: calc(var(--ldxH) * .5); left: calc(var(--ldxW) * -.39); top: calc(var(--ldxH) * -.12); border-radius: 8px; background: linear-gradient(180deg, #3a3c40, #2a2c30); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 -22px 0 rgba(247,192,50,.9); }
-html body .ldx-l.bt b { font: 700 9px/1 'JetBrains Mono', monospace; color: rgba(255,255,255,.75); letter-spacing: .06em; transform: rotate(-90deg); white-space: nowrap; }
-html body .ldx-l.pcb { width: calc(var(--ldxW) * .86); height: calc(var(--ldxH) * .34); left: calc(var(--ldxW) * -.43); top: calc(var(--ldxH) * -.47); border-radius: 10px;
-  background: radial-gradient(circle, rgba(247,192,50,.65) 0 1.2px, transparent 1.6px) 0 0 / 9px 9px, linear-gradient(90deg, transparent 22%, #121314 22% 44%, transparent 44% 52%, #121314 52% 66%, transparent 66%) 0 30% / 100% 34% no-repeat, linear-gradient(160deg, #23352b, #17221c);
-  box-shadow: inset 0 0 0 1px rgba(247,192,50,.35), 0 0 18px rgba(247,192,50,.18); }
-html body .ldx-l.fr { background: transparent; box-shadow: inset 0 0 0 5px #b9bdc3, inset 0 0 0 6.5px #6f737a, inset 0 0 14px 5px rgba(0,0,0,.35); }
-html body .ldx-l.oled { background: #050506; box-shadow: inset 0 0 0 4px #0b0c0d, 0 0 0 1px rgba(255,255,255,.1); overflow: hidden; }
-html body .ldx-l.oled img { width: 48%; height: auto; opacity: 0; transform: scale(.7) rotate(36deg); transition: opacity .5s .5s, transform .6s cubic-bezier(.3,1.6,.5,1) .5s; filter: drop-shadow(0 0 14px rgba(247,192,50,.6)); }
-html body .ldx-l.gl { background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.28) 45%, rgba(255,255,255,0) 60%), rgba(170,190,210,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
-html body .ldx-scan { position: absolute; left: calc(var(--ldxW) / -2 - 14px); top: calc(var(--ldxH) / -2 - 14px); width: calc(var(--ldxW) + 28px); height: calc(var(--ldxH) + 28px); border-radius: calc(var(--ldxW) * .2);
-  border: 2px solid rgba(247,192,50,.85); box-shadow: 0 0 22px rgba(247,192,50,.7), inset 0 0 22px rgba(247,192,50,.4); animation: ldxScan 1.9s cubic-bezier(.5,0,.5,1) infinite; }
-@keyframes ldxScan { 0% { transform: translateZ(calc(-3.2 * var(--gap))); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateZ(calc(3.2 * var(--gap))); opacity: 0; } }
 /* All set: the stack snaps shut, the display wakes with the logo, the scan becomes a flash */
-html body .ldo.in .ldx-l { animation: none; --ex: 0; }
-html body .ldo.in .ldx-l.oled { box-shadow: inset 0 0 0 4px #0b0c0d, 0 0 40px rgba(247,192,50,.55); background: radial-gradient(circle at 50% 45%, #3a2d08, #050506 70%); }
-html body .ldo.in .ldx-l.oled img { opacity: 1; transform: none; }
-html body .ldo.in .ldx-scan { animation: ldxFlash .7s ease-out .35s 1 both; }
-@keyframes ldxFlash { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
-@media (prefers-reduced-motion: reduce) { html body .ldx-p, html body .ldx-l, html body .ldx-scan { animation: none !important; } }
-@media (max-width: 760px) { html body .ldx { --ldxW: 104px; --ldxH: 212px; --gap: 22px; } }
-html body .ldx .ldx-l.bt { height: calc(var(--ldxH) * .5) !important; width: calc(var(--ldxW) * .78) !important; min-height: 0 !important; max-height: none !important; padding: 0 !important; overflow: hidden; }
-html body .ldx .ldx-l.bt b { position: absolute; left: 50%; top: 42%; translate: -50% -50%; }
-html body .ldx .ldx-l { box-sizing: border-box; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
 html body .shop .dt.on b { color: #FFFFFF !important; } html body .shop .dt.on small { color: rgba(255,255,255,.66) !important; } html body .shop .dt.on span { color: #26282B !important; }
 /* R29 · C1: the loader without parts - LED tick ring with a chase, counter-turning arcs, breathing halo */
-html body .ldo-ring, html body .ldx { display: none !important; }
-html body .ldo-halo { position: absolute; left: calc(-1 * var(--cr) - 60px); top: calc(-1 * var(--cr) - 60px); width: calc(2 * var(--cr) + 120px); height: calc(2 * var(--cr) + 120px); border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(247,192,50,0) 62%, rgba(247,192,50,.16) 74%, rgba(247,192,50,0) 100%); animation: ldoHalo 1.6s ease-in-out infinite alternate; }
-@keyframes ldoHalo { from { transform: scale(.94); opacity: .55; } to { transform: scale(1.06); opacity: 1; } }
-html body .ldo-ticks { position: absolute; left: 0; top: 0; }
-html body .ldo-ticks i { position: absolute; left: -1px; top: calc(-1 * var(--cr) - 24px); width: 2px; height: 9px; border-radius: 1px; background: rgba(247,192,50,.18);
-  transform-origin: 1px calc(var(--cr) + 24px); transform: rotate(calc(var(--i) * 5deg)); animation: ldoTick 1.44s linear infinite; animation-delay: calc(var(--i) * .02s - 1.44s); }
-@keyframes ldoTick { 0% { background: #FFE6A0; box-shadow: 0 0 8px 2px rgba(247,192,50,.85); height: 13px; } 18% { background: rgba(247,192,50,.55); box-shadow: 0 0 4px rgba(247,192,50,.4); height: 10px; } 40%, 100% { background: rgba(247,192,50,.16); box-shadow: none; height: 9px; } }
-html body .ps-logo .ldo-ticks i { top: calc(-1 * var(--cr) - 16px); transform-origin: 1px calc(var(--cr) + 16px); height: 7px; }
-html body .ldo-arc { position: absolute; left: calc(-1 * var(--cr) - 40px); top: calc(-1 * var(--cr) - 40px); width: calc(2 * var(--cr) + 80px); height: calc(2 * var(--cr) + 80px); border-radius: 50%;
-  border: 2px solid transparent; border-top-color: rgba(247,192,50,.85); border-right-color: rgba(247,192,50,.25); filter: drop-shadow(0 0 6px rgba(247,192,50,.7)); animation: ldoSpin 2.2s cubic-bezier(.6,.1,.4,.9) infinite reverse; }
-html body .ldo-arc.a2 { left: calc(-1 * var(--cr) - 52px); top: calc(-1 * var(--cr) - 52px); width: calc(2 * var(--cr) + 104px); height: calc(2 * var(--cr) + 104px); border-width: 1px; border-top-color: transparent; border-bottom-color: rgba(255,255,255,.35); border-left-color: rgba(247,192,50,.5); animation-duration: 3.4s; animation-direction: normal; }
-html body .ps-logo .ldo-arc { left: calc(-1 * var(--cr) - 28px); top: calc(-1 * var(--cr) - 28px); width: calc(2 * var(--cr) + 56px); height: calc(2 * var(--cr) + 56px); }
-html body .ps-logo .ldo-arc.a2 { left: calc(-1 * var(--cr) - 36px); top: calc(-1 * var(--cr) - 36px); width: calc(2 * var(--cr) + 72px); height: calc(2 * var(--cr) + 72px); }
 /* All set: the ticks all flash full, the arcs fly outwards and fade */
-html body .ldo.in .ldo-ticks i { animation: ldoTickAll .7s ease-out 1 both; }
-@keyframes ldoTickAll { 0% { background: #FFE6A0; box-shadow: 0 0 10px 3px rgba(247,192,50,.9); } 100% { background: rgba(247,192,50,0); box-shadow: none; } }
-html body .ldo.in .ldo-arc { animation: ldoArcOut .7s cubic-bezier(.2,.7,.2,1) 1 both; }
-@keyframes ldoArcOut { to { transform: scale(1.7) rotate(120deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { html body .ldo-ticks i, html body .ldo-arc, html body .ldo-halo { animation: none !important; } }
 /* R30 D1: calmer loader - one ring of LED ticks with its chase, the progress ring and comet; no extra arcs or halo */
-html body .ldo-arc, html body .ldo-halo { display: none !important; }
 /* R30 D2: five drifting rows of words; on a phone they stay big (about a fifth of the screen height each), as on a laptop */
 .sbk-row.k3 { animation-delay: .3s; } .sbk-row.k4 { animation-delay: .4s; }
 .sbk-row.k3 .sbk-track { animation-name: sbkR; animation-duration: 32s; }
