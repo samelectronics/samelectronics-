@@ -61,14 +61,14 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H45 Rig: hold the scroll until Quality, Warranty and Price are all ticked, then the ad **R41 29 Dec: ad waits for the three ticks (standby logo before); laptop scroll, phone (ar) and tablet by real swipes; both end buttons full size, graphite and white, in view at 1440x900 and 1920; at 1280x720 they sit just under the fold.**
 - [~] H46 Rig: the two buttons at the very end don't follow the button rules → same button keys
 - [ ] H47 Anything booked or sent is saved to the account, says it was sent, asks to sign in if signed out, and answers give a notification
-- [ ] H48 Sam Charge box on the left (choosing the card) is cheap and cartoonish
+- [~] H48 Sam Charge box on the left (choosing the card) is cheap and cartoonish **R42 29 Dec: card picker now shows the three real cards in small, plain labels, level names under the line; viewed laptop en/ar, tablet ar, phone en.**
 - [~] H49 Hero steel graphite: more visible steel, fading diagonally lower, a soft white shine crossing → measured against the PDF hero picture (61-39 vs 65-37), viewed laptop and phone
-- [ ] H50 Timeline: the circuits themselves scroll with you, end and start, change direction; the timeline stays
+- [~] H50 Timeline: the circuits themselves scroll with you, end and start, change direction; the timeline stays **R42 29 Dec: new board of traces that travels with the scroll, bends, ends on pads and starts again; the timeline stays. Viewed at 4 scroll positions, laptop/tablet/phone.**
 - [ ] H51 Google reviews QR shows the website chat icon; must be Google
-- [ ] H52 Social section: text graphite, not black; the phone never leaves or loses its frame
+- [~] H52 Social section: text graphite, not black; the phone never leaves or loses its frame **R42 29 Dec: text graphite, notification on solid glass, tip under the phone, Follow button no longer a square on phone/tablet.**
 - [ ] H53 Circuits: one kind, look and quality everywhere (deals glow looked fake)
 - [~] H54 Contact us pop-up: updated option icons → real app icons, viewed laptop, phone, dark, Arabic
-- [ ] H55 Request console: the time bar is one clean glowing yellow bar: where we are and the hours covered
+- [~] H55 Request console: the time bar is one clean glowing yellow bar: where we are and the hours covered **R42 29 Dec: one yellow bar 09:00-23:00 with the real shift times, lit up to now (checked open 17:20 and closed); console sends by WhatsApp, WeChat, e-mail or website, same size, tested with a fake backend.**
 - [ ] H56 Google reviews section: weird glow at the top left
 - [~] H57 Section before the footer: a real infinite studio, floor and wall, light and shadow → rebuilt: lit wall rolling into an endless floor, cast shadow, reflection, no black strip; viewed laptop and phone
 - [ ] H58 Footer language button the same as the one in the bar (with EN)
@@ -123,26 +123,26 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] D6 "same comments the citucit not following same color code, also the rig must feel like its rel form bottom it does but form the top oit dfoesnt at all theres no proerpper shadow ... where the hell is the ad play
 - [ ] D7 "for the deals and arrivals the shine that plays across the ads moving on the right side, like left to right its not balanced, ... some boxes do it some dont ... no sequence ... background where the products ar
 - [ ] D8 "stock up page love it but for the steps of obrainign a trading account ... each light up ... i didnt mean ring it i meant make the grey rgaphtie it self become lie yellow like light up as a bulb then the spend
-- [ ] D9 "the yellow in the pallet builder looks so dead and cheap whats going on here?"
+- [~] D9 "the yellow in the pallet builder looks so dead and cheap whats going on here?" **R42 29 Dec: pallet stage relit in brand yellow, no mustard.**
 - [ ] D10 "love how ehre ins tock up the liek boxes and elements have a flow behind them like yellow led making them appear more rich and premium not 2d cna we have that everywhere man?"
-- [ ] D11 "any improvements ot make here? oin the repair lab page? idk the playing thing ... improve tools placement, also rgapnhite no black ... background of the phone a ssid earlier ... not studio like ... shaddows li
-- [ ] D12 "the WORLDWIDE NETWORK for the 4 boxes shown, the one showing a carton being apcked is cartoonish not rleaisitc or the quality standards ... also check all of those boxes any imrpoiments"
+- [~] D11 "any improvements ot make here? oin the repair lab page? idk the playing thing ... improve tools placement, also rgapnhite no black ... background of the phone a ssid earlier ... not studio like ... shaddows li **R42 29 Dec: grid removed, graphite studio with a lit floor; top-right box not redone yet.**
+- [~] D12 "the WORLDWIDE NETWORK for the 4 boxes shown, the one showing a carton being apcked is cartoonish not rleaisitc or the quality standards ... also check all of those boxes any imrpoiments" **R42 29 Dec: packing box replaced by real cartons on a moving bench, never empty.**
 - [ ] D13 "for the page about the sam circuit, we ended a better name pls here, its kinda idk not so attractive"
 - [ ] D14 "the cars are great but dude theyre not the same the rgey one shows a car with colorful logo the yellow shows a heavy logo islevr liek the whtioe does that too, now ... asked for the logo to be like dug in not 
-- [ ] D14b "the material of the card doesnt seem to be real ... it must look like a real card dude, then the diesng of thepage is sitl;l awful nto fun the select ur card buttons show the cards cheaply ... the steps to obt
+- [~] D14b "the material of the card doesnt seem to be real ... it must look like a real card dude, then the diesng of thepage is sitl;l awful nto fun the select ur card buttons show the cards cheaply ... the steps to obt **R42 29 Dec: see H48; second chip-like square removed, Arabic card mirrored so nothing overlaps.**
 - [ ] E1 "in our story same issue again like as C comments when moving down form teardoown to whatw e offer the mouse fefects gets cut off rather than contouring smoothly dude"
-- [ ] E2 "for this page also can we improve the maps liek the madrid one doesnt follow the structure and layout as the map box of uae also idk man the bottom after them is kinda idk do uib agve ideas to make it more pro
+- [~] E2 "for this page also can we improve the maps liek the madrid one doesnt follow the structure and layout as the map box of uae also idk man the bottom after them is kinda idk do uib agve ideas to make it more pro **R42 29 Dec: every map centred on its own pin (pin was cut), white cards; phone shows all five eras in one view. Bottom of the page not redone yet.**
 - [~] F1 "BTW AS A RULE EVERYWHERE ... PAGES AND ELEMTNS WOITH ANAIMTIONS ON ENTRY SOEMTIMES DO NOT SHOW ON THE EPREFE TITMING LIKE SOMETIME U SCROLL AND LIKE THE PAGE IS JSUT BALNK NTOHIGN APEARED YET PLS MAKE SURE U A → one entrance for the whole of Home, written once: about 350 elements needed 1 to 2.2 s to appear, now about 8 finish after .95 s (ent.cjs reads each one's own clock); blur removed; family tags 2.4 s → 1 s; story cards no longer pale
-- [ ] G1 "for the team apge, brother same issue still the metal like thing on sides are cit opff"
+- [~] G1 "for the team apge, brother same issue still the metal like thing on sides are cit opff" **R42 29 Dec: rail and the last badge shadow complete at 1440.**
 - [ ] G2 "the lanyards are still like boxy and they move liek those old games bro on sec theryre right then suddenly boom theyre on left its like what? dude they must be as smooth as liquid"
 - [ ] G3 "i said this 10 tiems already ... repepating myself"
 - [ ] H1 "okay now for the social feed ... THE PHONE IS SOME 2D GAME THE SCREEN IS EVEN BROKEN CONTENTS GOING OUTSIDE OF THE PHONE ITSELF ... 4TH TIME I ASK"
 - [ ] H2 "MAKE THIS UNIVERSAL ALL SMALL TITLES BEFOE THE ACUTAL BIG TITLES OF EACH PAGE MUST FOLLOW SAME FONT SIZE"
-- [ ] I1 "for the request console brother pls the right sdie is a bit idk amn it can be improved no? ... not yet ready ready"
+- [~] I1 "for the request console brother pls the right sdie is a bit idk amn it can be improved no? ... not yet ready ready" **R42 29 Dec: see H55.**
 - [ ] I2 "FOR THE DIRECITONS POP UP AND GOGOLE REVEOIW ITS NTO RIGHT PLS UPDATE IT BASE DON THE UAPDTES ONES FOR COTNACT US ... WHY PHONE IN HERE? ITS MROE RELATED TO COTNACT ONE NOT THIS POP UP, also the icons and logo
 - [ ] J1 "in what cusomers say page the material used for grey is nto right ay all look at it and compare it to the home hero man"
-- [ ] J2 "for a pghone on ur bench page before footer loveeeeee it so amazing but pls make sure the entry animation always works not jsut once also its a bit late tho u woudl be btto m for it to turn the spotlights and 
-- [ ] J3 "also the QUALITY WARRNATY PRICE I TOLD U ABOUT THIS BEOFRE MAN THEY DOT MATCH A LOT AND THAT WIERD LINE UNDEER EAHC ONE OF THEM SINT NICE IDK DUDE THE ICONS ARE CHEAP TOO MAYBE ADD SOEM DUST LIEK TERDWODNW TO 
+- [~] J2 "for a pghone on ur bench page before footer loveeeeee it so amazing but pls make sure the entry animation always works not jsut once also its a bit late tho u woudl be btto m for it to turn the spotlights and  **R42 29 Dec: closing studio graphite, no black; entry replay not re-measured in this round.**
+- [~] J3 "also the QUALITY WARRNATY PRICE I TOLD U ABOUT THIS BEOFRE MAN THEY DOT MATCH A LOT AND THAT WIERD LINE UNDEER EAHC ONE OF THEM SINT NICE IDK DUDE THE ICONS ARE CHEAP TOO MAYBE ADD SOEM DUST LIEK TERDWODNW TO  **R42 29 Dec: icons and lines are gone (plain words); dust not added.**
 - [ ] J4 "THEN FINALLY FOR FOOTER MAN, THAT SHINE EFFECT LIGHT ISNT RIGHT ... ON THE LETETRS OF SAM EELCTORNJCS ... CHEAP WIERD BLURRED LIGHT NOT A SMOOTH LED REAL SHINE MAKE IT MORE CINAMAITC"
 - [ ] K1 "I forgot count) Shop — brother i just received slow wifi i think and i didnt get any warning or notifying from samsoom liek the style of the copyright notice"
 - [ ] K2 "UNIVERSAL, WHENEVER SAMSOOM APEARS IN CHIS CIRCLUALR FRAME MAKE SURE HES ALWAYS MOVING NOT EVERY JUST STANDIGN STILL"

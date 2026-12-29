@@ -2065,3 +2065,5 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 
 - 29 Dec (R41): the iPad, teardown and rig ads rebuilt in one cinema style; rig section relaid for phone and tablet, end buttons fixed, ad waits for the three ticks. Waiting for the owner to look.
 - 29 Dec evening: the owner REJECTED all three R41 ads and the part pictures (AD1-AD7 in HOME_CHECKLIST.md). Reopened.
+
+- R42 (29 Dec, evening): owner asked to finish everything on Home, then pop-ups and universal rules, then the ads. First part: hours bar, request console channels, card picker, story circuits and maps, repair and closing studios, pallet light, packing bench, phone layout of Our story, Samsoom keeps off text and late buttons.

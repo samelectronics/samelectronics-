@@ -2,6 +2,7 @@
 'use client';
 
 import React from 'react';
+import StoryCircuits from '@/components/home/StoryCircuits';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic, { CX } from './SEStory.logic.js';
 import BrandLogo from '@/components/site/BrandLogo';
@@ -94,7 +95,7 @@ function render(v: Vals) {
     <section id="story" className="st">
       <div className="st-pin-wrap" ref={v.secRef} data-steps="0,0.15,0.2625,0.375,0.4875,0.6,0.72,1">
         <div className="st-pin">
-          {/* R10: the shared gutter circuits (SectionLife) replace the old ones that crossed the text */}
+          <StoryCircuits />
           <div className="st-sun" aria-hidden="true" />
           <div className="st-grain" aria-hidden="true" />
           <div className="st-box" style={{ ['--sc' as string]: v.sc } as React.CSSProperties}>

@@ -120,7 +120,7 @@ function markEntries(sec: HTMLElement) {
 // owner (28 Oct): the small corner circuits stay only where the owner kept them; every other section is clean
 // R8: tall sections that felt bare (What we offer) get a few more clusters down their sides, still only in the empty
 // gutters and alternating left / right like the hero: fractions of the section height where each one sits
-const OWN = new Set(['finale']); // these draw their own hero-style circuits
+const OWN = new Set(['finale', 'story']); // these draw their own hero-style circuits
 
 export default function SectionLife() {
   useEffect(() => {

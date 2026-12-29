@@ -202,19 +202,19 @@ export default function SECircuit() {
           <p className="cx-p">One for customers, one for suppliers, and one we give to our most loyal customers. Each is earned its own way.</p>
 
           <div className="mx-panel">
-            <span className="mx-ph"><i>01</i>{T('Choose your card')}</span>
+            <span className="mx-ph">{T('Choose your card')}</span>
             <div className="mx-seg" role="tablist" aria-label={T('Choose your card')}>
               {ORDER.map((k) => (
                 <button key={k} type="button" role="tab" aria-selected={kind === k} className={'k-' + MAT[k] + (kind === k ? ' on' : '')} onClick={() => pick(k)} data-sound="tab">
-                  <i aria-hidden="true" /><b data-no-i18n="">{CARDS[k].name.replace('SAM ', '')}</b>
+                  <span className="mx-mini" aria-hidden="true"><span className={'cx-card k-' + MAT[k] + ' mx-face'}><CardFace k={k} name="" shop="" lvl={0} /></span></span><span className="mx-nm"><b data-no-i18n="">{CARDS[k].name.replace('SAM ', '')}</b><small>{T(CARDS[k].kind)}</small></span>
                 </button>
               ))}
             </div>
-            <span className="mx-ph"><i>02</i>{T('Name on the card')}</span>
+            <span className="mx-ph">{T('Name on the card')}</span>
             <label className="mx-f"><input value={name} onChange={(e) => setName(e.target.value)} maxLength={22} placeholder={T('Type your name')} /></label>
             {C.shop ? <label className="mx-f"><span>{T('Shop or company')}</span><input value={shop} onChange={(e) => setShop(e.target.value)} maxLength={28} placeholder="e.g. Al Murar Mobiles" /></label> : null}
             {hasLv ? (
-              <><span className="mx-ph"><i>03</i>{T('Level')}</span>
+              <><span className="mx-ph">{T('Level')}</span>
               <div className="mx-lv">
                 <span className="mx-lv-h"><b>{T(C.levels[lvl])}</b><em>{T(C.req[lvl])}</em></span>
                 <span className="mx-track" role="radiogroup" aria-label={T('Level')} style={{ ['--p' as string]: String(lvl / (C.levels.length - 1)) }}>
@@ -223,7 +223,7 @@ export default function SECircuit() {
                 </span>
               </div></>
             ) : (
-              <><span className="mx-ph"><i>03</i>{T('Level')}</span><div className="mx-lv inv"><span className="mx-lv-h"><b>{T('By invitation only')}</b></span><em>{T('No levels and no points: management chooses who receives it.')}</em></div></>
+              <><span className="mx-ph">{T('Level')}</span><div className="mx-lv inv"><span className="mx-lv-h"><b>{T('By invitation only')}</b></span><em>{T('No levels and no points: management chooses who receives it.')}</em></div></>
             )}
           </div>
           <a className="cx-btn mx-cta" href={wa} target="_blank" rel="noopener noreferrer">{T(C.cta)}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>

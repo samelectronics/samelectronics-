@@ -71,18 +71,11 @@ function render(v: Vals) {
               </div>
               {v.need ? <p className="vs-need" role="alert">Fill in every field to send: the full form is open and your answers are kept.</p> : null}
               <div className={'vs-send' + (v.complete ? ' ready' : '')}>
-                <button type="button" className={'vs-btn yel' + (v.sent === 'wa' ? ' hit' : '')} onClick={v.sendWa}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                    {WA}
-                  </svg>
-                  Send on WhatsApp
-                </button>
-                <button type="button" className={'vs-btn line' + (v.sent === 'mail' ? ' hit' : '')} onClick={v.sendMail}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                    {MAIL}
-                  </svg>
-                  Email it
-                </button>
+                {/* R42 (owner: "when u book, WhatsApp us is yellow and bigger; also we have more than WhatsApp"): every way to
+                    reach us, all the same size, each in its own colour; the sheet opens with the work order written in it */}
+                {([['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail'], ['web', 'Website']] as const).map(([m, l]) => (
+                  <button key={m} type="button" className={'vs-btn vs-go ' + m + (v.sent === m ? ' hit' : '')} onClick={() => v.sendTo(m)}><i className={'ct-ic ' + m} aria-hidden="true" /><span>{l}</span></button>
+                ))}
                 {sending ? (
                   <span key={'ok' + v.sentN} className="vs-thumb" aria-hidden="true">
                     <SESamsoom mood="thanks" size={44} still={true} />
@@ -146,22 +139,18 @@ function render(v: Vals) {
             </span>
             {v.count ? <em>{v.count}</em> : null}
           </div>
-          <div className="vs-tl se-ltr" /* R6 Part D: the day runs 00 → 24 left to right in both languages, like the times */>
-            <span className="vs-tl-bar">
-              {(v.shifts || []).map((s: any) => (
-                <i key={s.t} style={{ left: s.l, width: s.w }} />
+          {/* R42 H55 (owner: "one clean glowing yellow bar that shows where we are at and covers the hours covered"): the bar is
+              the opening day, 09:00 to 23:00; each open shift is a lit yellow tube that fills as the day passes; the times
+              written under it are the real opening and closing times */}
+          <div className="vs-day se-ltr" role="img" aria-label={(v.shifts || []).map((s: any) => s.t).join(', ')}>
+            <span className="vs-day-b">
+              {(v.day || []).map((s: any) => (
+                <i key={s.a} style={{ left: s.l + '%', width: s.w + '%' }} className={s.k >= 100 ? 'done' : s.k > 0 ? 'cur' : ''}><u style={{ width: s.k + '%' }} /></i>
               ))}
-              {/* R24 #17: the day as a real dial strip: one notch per hour, open hours lit, closed hours dark */}
-              <span className="vs-tl-h">{Array.from({ length: 23 }, (_, h) => <u key={h} style={{ left: ((h + 1) / 24) * 100 + '%' }} className={(h + 1) % 6 === 0 ? 'm' : ''} />)}</span>
-              <em className="fill" style={{ width: v.nowAt }} />
-              <b className="now" style={{ left: v.nowAt }} />
+              {v.dayAt !== null ? <b style={{ left: v.dayAt + '%' }} /> : null}
             </span>
-            <span className="vs-tl-l" aria-hidden="true" data-no-i18n="">
-              <span>00</span>
-              <span>06</span>
-              <span>12</span>
-              <span>18</span>
-              <span>24</span>
+            <span className="vs-day-l" aria-hidden="true" data-no-i18n="">
+              {(v.day || []).map((s: any) => <React.Fragment key={s.a}><em style={{ left: s.l + '%' }}>{s.a}</em><em className="e" style={{ left: s.l + s.w + '%' }}>{s.b}</em></React.Fragment>)}
             </span>
           </div>
           <ul className="vs-week vs-week2">

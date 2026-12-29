@@ -40,7 +40,7 @@ class Component extends DCLogic {
     this.onLang = () => this.forceUpdate(); window.addEventListener('se:lang', this.onLang);
     window.seVisit = (o) => { if (o.now) this.ovNow = o.now; this.setState({ ...(o.now ? { now: o.now } : {}), ...(o.type ? { type: o.type } : {}), ...(o.vals ? { vals: { ...this.state.vals, ...o.vals } } : {}), ...(o.send ? { sent: o.send, sentN: this.state.sentN + 1 } : {}) }); };
   }
-  componentWillUnmount() { this.offRp && this.offRp(); clearInterval(this.iv); clearInterval(this.dIv); clearTimeout(this.sT); this.io && this.io.disconnect(); window.removeEventListener('se:lang', this.onLang); }
+  componentWillUnmount() { this.offRp && this.offRp(); clearInterval(this.iv); clearInterval(this.dIv); clearTimeout(this.sT); if (this.onSent) window.removeEventListener('se:sent', this.onSent); this.io && this.io.disconnect(); window.removeEventListener('se:lang', this.onLang); }
   needAll() { this.setState({ full: true, need: Date.now() }); setTimeout(() => { const R = this.secRef.current, el = R && [...R.querySelectorAll('.vs-con input, .vs-con select, .vs-con textarea')].find((x) => !x.value || !String(x.value).trim()); if (el) { el.focus({ preventScroll: true }); el.closest('.vs-f')?.classList.add('need'); } }, 120); }
   send(via, url) { window.open(url, '_blank', 'noopener'); this.setState({ sent: via, sentN: this.state.sentN + 1 }); clearTimeout(this.sT); this.sT = setTimeout(() => this.setState({ sent: null }), 3600); }
   renderVals() {
@@ -75,10 +75,12 @@ class Component extends DCLogic {
       lines: fields.filter((f) => f.val.trim()).map((f) => ({ k: f.label.toUpperCase(), v: f.val })).concat(note.trim() ? [{ k: 'COMMENT', v: note.trim() }] : []), sent: s.sent, sentN: s.sentN, need: s.need && Date.now() - s.need < 8000, complete: filled >= fields.length,
       // R9 (owner): never send a half request. Until every field is filled, Send opens the full form (what was typed stays)
       // and points at the first empty field; only a complete request goes to WhatsApp or email
+      sendTo: (m) => { if (filled < fields.length) return this.needAll(); window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: m, text: body } })); const on = (e) => { window.removeEventListener('se:sent', on); this.setState({ sent: e.detail === 'mail' ? 'mail' : 'wa', sentN: this.state.sentN + 1 }); clearTimeout(this.sT); this.sT = setTimeout(() => this.setState({ sent: null }), 3600); }; if (this.onSent) window.removeEventListener('se:sent', this.onSent); this.onSent = on; window.addEventListener('se:sent', on); }, /* the slip tears off only when the customer really sent it */
       sendWa: (e) => { e.preventDefault(); if (filled < fields.length) return this.needAll(); this.send('wa', wa + '?text=' + encodeURIComponent(body)); },
       sendMail: (e) => { e.preventDefault(); if (filled < fields.length) return this.needAll(); this.send('mail', 'mailto:' + email + '?subject=' + encodeURIComponent(no + ' · ' + rt) + '&body=' + encodeURIComponent(body)); },
       clock: hm(m) + ':' + pad(sec), open: !!cur, soon, dot: SS.dot, state: SS.state, status, sub, count, today: DAYS[day],
       shifts: sh.map(([a, b]) => ({ l: ((a / 1440) * 100).toFixed(2) + '%', w: (((b - a) / 1440) * 100).toFixed(2) + '%', t: hm(a) + '–' + hm(b) })), nowAt: (((m + sec / 60) / 1440) * 100).toFixed(3) + '%', week, weekG,
+      day: sh.map(([a, b]) => ({ a: hm(a), b: hm(b), l: +(((a - 540) / 840) * 100).toFixed(2), w: +(((b - a) / 840) * 100).toFixed(2), k: +(Math.max(0, Math.min(1, (m + sec / 60 - a) / (b - a))) * 100).toFixed(2) })), dayAt: sh.length && m >= 540 && m <= 1380 ? +(((m + sec / 60 - 540) / 840) * 100).toFixed(2) : null,
       address: C.address || 'Al Murar, Deira, Dubai, UAE', plus: C.plus || '78G4+3H2', phone: C.phone || '+971 4 273 3031', tel: 'tel:' + (C.tel || '+97142733031'),
       wa: wa + '?text=' + encodeURIComponent('Hi Sam Electronics, I found you on your website.'),
       dir: 'https://maps.app.goo.gl/EsZiUQy8HmzfJg6QA' /* R10 G2 */ };
