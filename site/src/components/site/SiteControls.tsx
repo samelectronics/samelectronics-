@@ -26,6 +26,7 @@ import { prefs, setPrefs, type Prefs } from '@/lib/prefs';
 import { play, type Snd } from '@/lib/sound';
 import { installBrandSelects } from '@/lib/brandSelect';
 import { formatWaUrl, setWaCustomer } from '@/lib/waFormat';
+import { CookieBites } from './BadgeIcons';
 import StageCard from './StageCard';
 import SoundSettings from './SoundSettings';
 import SitePromo from './SitePromo';
@@ -58,7 +59,7 @@ export default function SiteControls() {
     if (!banner || panel) { h.classList.remove('se-ck-on'); h.style.removeProperty('--se-ck-h'); return; }
     let ro: ResizeObserver | null = null;
     const raf = requestAnimationFrame(() => {
-      const el = document.querySelector<HTMLElement>('.sgb'); if (!el) return;
+      const el = document.querySelector<HTMLElement>('.ckn'); if (!el) return;
       const set = () => { h.style.setProperty('--se-ck-h', Math.round(el.getBoundingClientRect().height + 16) + 'px'); h.classList.add('se-ck-on'); };
       set(); if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(set); ro.observe(el); }
     });
@@ -139,14 +140,14 @@ export default function SiteControls() {
       <LinkPreview />
       <HeaderFit />
       <CmpFull />
-      {/* R40 H42 (owner: "check the cookies pop-up, is it really the best you can do?"): Samsoom caught eating one (owner, 29 Dec: "with a cookie,
-          crumbs on his cheeks, chewing, silly and funny"), one line says it plainly, three clear answers; "Customize" opens the
-          same stage card as every other pop-up with the four kinds side by side */}
+      {/* R40 H42 (owner, 29 Dec: "the initial cookies pop-up must be bottom and minimal like the old one, on the left side, not an actual pop-up
+          unless Customize is pressed"): the slim bar of before in the corner, never blocking the page, its round cookie eaten bite by bite; "Customize" opens the
+          real pop-up with the four kinds side by side */}
       {banner && !panel ? (
-        <div className="sgb" role="dialog" aria-label={T('Your privacy, your choice')}>
-          <span className="sgb-ck" aria-hidden="true"><LiveSam size={88} mood="cookie" /></span>
-          <div className="sgb-t"><b>{T('Your privacy, your choice')}</b><span>{T('We use a few small files to make the site work. Pick what you allow.')}</span></div>
-          <div className="sgb-a">
+        <div className="ckn" role="dialog" aria-label={T('Your privacy, your choice')}>
+          <span className="ckn-c" aria-hidden="true"><CookieBites size={33} /></span>
+          <div className="ckn-t"><b>{T('Your privacy, your choice')}</b><span>{T('We use a few small files to make the site work. Pick what you allow.')} <a href="/cookies">{T('Cookies')}</a></span></div>
+          <div className="ckn-a">
             <button type="button" className="sgb-b" onClick={() => save({ memory: false, signal: false, booster: false })}>{T('Deny all')}</button>
             <button type="button" className="sgb-b d" onClick={() => window.dispatchEvent(new CustomEvent('se:settings', { detail: 'privacy' }))}>{T('Customize')}</button>{/* R36 E7 (owner: "'Choose': is that really the best?") */}
             <button type="button" className="sgb-b y" data-sound="success" onClick={() => save({ memory: true, signal: true, booster: true })}>{T('Accept all')}</button>
@@ -154,8 +155,8 @@ export default function SiteControls() {
         </div>
       ) : null}
       {panel ? (
-        <StageCard wide label={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')} closeLabel={T('Close')} onClose={() => { setPanel(false); play('close'); }} sam={panel === 'all' ? null : <LiveSam size={222} mood="cookie" />} /* settings: no Samsoom (owner, 29 Dec: "not relevant there") */
-          eyebrow={T(panel === 'all' ? 'Settings' : 'Cookies')} title={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')}>
+        <StageCard wide label={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')} closeLabel={T('Close')} onClose={() => { setPanel(false); play('close'); }} sam={panel === 'all' ? null : <LiveSam size={150} mood="cookie" />} badge={<CookieBites />} bdg="ck" /* settings: no Samsoom (owner, 29 Dec: "not relevant there") */
+          title={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')}>
           {panel === 'all' ? <div className="sgk-s">
             <h4>{T('Sound effects')}</h4>
             <SoundSettings currency />

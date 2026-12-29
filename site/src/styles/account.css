@@ -154,7 +154,7 @@ html[dir='rtl'] .au-tabs i { left: auto; right: 4px; } html[dir='rtl'] .au-tabs 
 .ss-row input[type=range] { width: min(220px, 45vw); accent-color: #F7C032; }
 .ss-sw { flex: none; position: relative; width: 46px; height: 26px; border: 0; border-radius: 999px; background: #D5D7DA; cursor: pointer; transition: background .2s; }
 .ss-sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
-.ss-sw.on { background: #F7C032; } .ss-sw.on i { transform: translateX(20px); } html[dir='rtl'] .ss-sw.on i { transform: translateX(-20px); }
+.ss-sw.on { background: #F7C032; } .ss-sw.on i { transform: translateX(20px); } html[dir='rtl'] .ss-sw i { left: auto; right: 3px; } html[dir='rtl'] .ss-sw.on i { transform: translateX(-20px); }
 .ss-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: #F2F3F4; }
 .ss-seg button { height: 32px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: #4A4D52; font: 600 13px Inter, sans-serif; cursor: pointer; }
 .ss-seg button.on { background: #26282B; color: #F7C032; }

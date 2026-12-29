@@ -140,7 +140,7 @@ export default function SamsoomTour() {
       // R34 sweep: while the offer is on its way, the medal toast already sits where it will go (bottom), so it never jumps
       if (!had) { const t0 = Date.now(); document.documentElement.setAttribute('data-tq-wait', ''); ot = window.setInterval(() => {
         if (Date.now() - t0 < 2500) return;
-        if (document.querySelector('.sgb, .sc2-veil, .st-veil, .sn2, .lp, .se-net-veil, .pv-veil, [role="dialog"][aria-modal="true"]')) return;
+        if (document.querySelector('.ckn, .sgp-veil, .sc2-veil, .st-veil, .sn2, .lp, .se-net-veil, .pv-veil, [role="dialog"][aria-modal="true"]')) return;
         window.clearInterval(ot); try { localStorage.setItem(k, '1'); } catch { /* */ } setOffer(true); import('@/lib/sound').then((m) => m.play('notify')).catch(() => {});
       }, 600); }
     }
@@ -227,10 +227,10 @@ export default function SamsoomTour() {
       <div className="st-veil st-veil-lang" role="dialog" aria-modal="true" aria-label="Choose your language" data-no-i18n="">
         <span className="st-cine" aria-hidden="true"><i /><i /><i /></span>
         <div className="st-lang2">
-          <div className="st-l2-sam">
-            <span className="st-l2-bubble" key={ci} lang={cl} dir={LANG_SET.has(cl) ? 'rtl' : 'ltr'}>{ct}</span>
-            <span className="st-l2-spot" aria-hidden="true" />
-            <span className="st-l2-av"><LiveSam size={150} mood="idle" play="wave" /><span className="st-l2-floor" aria-hidden="true" /></span>
+          {/* R40: the same studio stage as every other pop-up */}
+          <div className="lgm-st st-l2-st"><i className="sgp-spot" aria-hidden="true" /><i className="sgp-fl" aria-hidden="true" />
+            <span className="lgm-bub" key={ci} lang={cl} dir={LANG_SET.has(cl) ? 'rtl' : 'ltr'}>{ct}</span>
+            <span className="sgp-sam"><LiveSam size={176} mood="idle" play="wave" /></span>
           </div>
           <div className="st-l2-list">
             <button type="button" className="st-l2-x" onClick={() => setPhase(nextAfterLang())} aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>

@@ -160,3 +160,12 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [x] Settings pop-up: no Samsoom, no empty space (single clean card; scroll top bug fixed; dark mode labels fixed)
 - [~] Samsoom in pop-ups and the language picker stands in a real studio (lit wall, floor, cast shadow)
 - [~] Cookie cheeks: not separate circles, the phone's own frame and screen stretch
+
+### Pop-ups, second round (owner, 29 Dec)
+- [~] Samsoom stands on the side only in the first-visit "Choose your language"; every other pop-up has him in his round studio, centred on the screen. Evidence: allp.cjs / net.cjs measured the horizontal centre at 0 px off on laptop, tablet, phone, Arabic and dark.
+- [~] Nothing sits at the bottom except the first cookie question: the slim bar of before, bottom left; only Customize opens a real pop-up (ckn.cjs: opens, X returns to the bar, accept closes, stays away after reload).
+- [~] One size for Samsoom in every circle (fill.cjs: 65 to 69 % of the frame on laptop and phone; it was 54 to 88 %).
+- [~] Cheeks: rosy and chewing inside his face, crumbs, nothing outside the frame.
+- [~] Airplane mode notice (orange plane, "Try again"). Browsers never name airplane mode: on a phone or tablet it shows when every connection is gone at once; a laptop notice mentions both Wi-Fi and airplane mode.
+- [~] Every badge icon moves: plane, Wi-Fi, no Wi-Fi, slow, camera, shield, scale, chat, currency, battery, and the cookie eaten bite by bite, then whole again (bdg.cjs, bar.cjs frames).
+- [~] Samsoom's corner pill: words are measured before it opens, never empty; folds on scroll (pill.cjs, 0 empty moments in English, Arabic, Malayalam).

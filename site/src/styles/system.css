@@ -632,7 +632,7 @@ html[data-theme="dark"] .cc-w { background: rgba(255,255,255,.06); color: #fff; 
 .hi-addb { display: flex; align-items: center; justify-content: center; gap: 4px; height: 20px; margin: auto 8px 0; border-radius: 6px; background: #F7C032; color: #26282B; font: 700 7.5px Inter, sans-serif; }
 .hi-card.press .hi-addb { background: #FFD566; }
 /* The site inside the hero iPad: only the page itself, no overlays (no banner, Samsoom, tour, toasts, pop-ups). */
-html.se-embed :is(.sgb, .st-veil, .st-cine, .st-hello, .st-bub, .st-offer2, .se-netp, .md-toast, .lp, .cc-veil, .wc-veil, .ln-hold, .se-launch, [aria-label="Ask Samsoom"], .ln-wrap, .se-lnudge) { display: none !important; }
+html.se-embed :is(.ckn, .sgp-veil, .st-veil, .st-cine, .st-hello, .st-bub, .st-offer2, .se-netp, .md-toast, .lp, .cc-veil, .wc-veil, .ln-hold, .se-launch, [aria-label="Ask Samsoom"], .ln-wrap, .se-lnudge) { display: none !important; }
 html.se-embed { scrollbar-width: none; } html.se-embed::-webkit-scrollbar { display: none; }
 html.se-embed body { overflow-x: hidden; }
 .hi-real { position: absolute; left: 0; right: 0; top: 22px; bottom: 0; z-index: 7; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .8s ease; background: #F7F7F5; }
@@ -955,23 +955,8 @@ html[data-theme="dark"] .tq-offer { background: #2B2D31; color: #F2F3F5; } html[
 .sn2-dock:not(.low) { left: 0; right: 0; top: 0; bottom: 0; width: auto; transform: none; display: grid; place-items: center; padding: 70px 14px 14px; }
 .sn2-dock.low { width: min(400px, calc(100vw - 28px)); }
 /* language switch = Samsoom card (LangPop) */
-.lp3-veil { position: fixed; inset: 0; z-index: 9800; display: grid; place-items: center; padding: 90px 16px 16px; background: rgba(20,21,23,.45); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); animation: sn2Fade .25s ease-out both; }
-.lp3-veil.lp-out { animation: sn2FadeOut .25s ease-in both; }
-.lp3 { width: min(400px, calc(100vw - 28px)); }
-.lp3-eb { display: block; margin-bottom: 4px; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #8C9096; }
-.lp3-meta { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
-.lp3-bar { flex: 1; height: 8px; border-radius: 999px; background: #EEF0F2; overflow: hidden; }
-.lp3-bar i { display: block; height: 100%; background: linear-gradient(90deg, #F7C032, #FFD566); transform-origin: left; border-radius: inherit; }
-.lp3-meta em { font: 700 13px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; min-width: 40px; text-align: end; }
-.lp3-bat .cell { position: relative; display: block; width: 18px; height: 10px; border: 2px solid currentColor; border-radius: 3px; }
-.lp3-bat .cell::after { content: ''; position: absolute; right: -4px; top: 2px; width: 2px; height: 4px; border-radius: 1px; background: currentColor; }
-.lp3-bat .cell i { position: absolute; inset: 1px; display: block; background: #2BB673; transform-origin: left; border-radius: 1px; }
-.lp3.done .lp3-bat { background: #2BB673; color: #fff; }
-.lp3.done .lp3-jump { display: block; animation: lp3Jump .8s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes lp3Jump { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-26px) scale(1.06, .96); } 60% { transform: translateY(0) scale(1.04, .94); } 80% { transform: translateY(-8px); } 100% { transform: none; } }
-.lp3.done { animation: lp3Pop .5s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes lp3Pop { 50% { transform: scale(1.03); } }
-html[data-theme="dark"] .lp3-bar { background: #3A3D42; } html[data-theme="dark"] .lp3-meta em { color: #F2F3F5; }
 /* screenshot terms + the watermark that every allowed screenshot carries */
 .shot-terms .st-list { margin: 12px 0 0; padding: 0; list-style: none; text-align: start; display: flex; flex-direction: column; gap: 8px; }
 .shot-terms .st-list li { position: relative; padding-inline-start: 18px; font: 400 14px/1.5 Inter, sans-serif; color: #4A4D52; }

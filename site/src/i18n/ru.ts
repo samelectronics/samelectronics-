@@ -5514,5 +5514,8 @@ const DICT: Record<string, string> = {
   "Light": "Светлая",
   "Dark": "Тёмная",
   "Quick settings": "Быстрые настройки",
+  "Is airplane mode on?": "Включён авиарежим?",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Устройство разом потеряло все соединения. Выключите авиарежим и продолжайте с того же места.",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Проверьте Wi-Fi и что авиарежим выключен. Открытые страницы остаются доступны.",
 };
 export default DICT;

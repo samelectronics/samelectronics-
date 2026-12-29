@@ -22,7 +22,6 @@ html[data-theme="dark"] .st-x { background: #2B2D31; color: #C4C7CB; }
 html[data-theme="dark"] .st-x:hover { background: #2B2D31; color: #FFFFFF; }
 html[data-theme="dark"] .st-btn.st-grey { background: linear-gradient(180deg, #2B2D31, #2B2D31); color: #FFFFFF; }
 html[data-theme="dark"] .st-lang2 { background: #2B2D31; }
-html[data-theme="dark"] .st-l2-floor { background: radial-gradient(closest-side, rgba(0, 0, 0, .5), rgba(255,255,255,0.0)); }
 html[data-theme="dark"] .st-l2-list::before { background: linear-gradient(#2B2D31, rgba(255, 255, 255, 0)); }
 html[data-theme="dark"] .st-l2-i { background: #2B2D31; color: #FFFFFF; }
 html[data-theme="dark"] .st-l2-i small { color: #C4C7CB; }
@@ -43,24 +42,16 @@ html[data-theme="dark"] .nb-all { border-top: 1px solid rgba(255,255,255,0.088);
 html[data-theme="dark"] .se-qs-tabs { border-bottom: 1px solid rgba(255,255,255,.1); }
 html[data-theme="dark"] .se-qs-sw i { background: #2B2D31; }
 html[data-theme="dark"] .se-qs-link { border-top: 1px solid rgba(255,255,255,.1) !important; }
-html[data-theme="dark"] .st-veil-lang .st-l2-floor { background: radial-gradient(closest-side, rgba(247, 192, 50, .35), rgba(255,255,255,0.0)); }
 html[data-theme="dark"] .st-l2-more { background: linear-gradient(180deg, rgba(255, 255, 255, 0), #2B2D31 45%, #2B2D31 70%) !important; }
 html[data-theme="dark"] .st-veil-lang .st-l2-i.det small, html[data-theme="dark"] .st-veil-lang .st-l2-i.det svg { color: #FFFFFF; }
 html[data-theme="dark"] .st-veil-lang .st-l2-more { background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(28, 29, 32, .94) 45%, #1C1D20 70%) !important; }
 html[data-theme="dark"] .st-veil-lang .st-l2-list::before { background: linear-gradient(#232427, rgba(255,255,255,0.0)); }
-html[data-theme="dark"] .st-veil-lang .st-l2-floor { background: radial-gradient(closest-side, rgba(255,255,255,0.585), rgba(255,255,255,0.0)) !important; }
 html[data-theme="dark"] .st-veil.st-veil-lang .st-lang2 { background: #2B2D31 !important; }
 html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-list { background: #2B2D31 !important; }
 html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-list::before { background: linear-gradient(#2B2D31, rgba(255, 255, 255, 0)) !important; }
 html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-i { background: #2B2D31 !important; color: #FFFFFF !important; }
 html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-i small { color: #C4C7CB !important; }
 html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-more { background: linear-gradient(180deg, rgba(255, 255, 255, 0), #2B2D31 45%, #2B2D31 70%) !important; }
-html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-sam { background: radial-gradient(120px 40px at 50% 0, rgba(255, 250, 240, .28) 0%, rgba(255, 250, 240, .08) 45%, rgba(255, 250, 240, 0) 100%),
-    radial-gradient(260px 300px at 50% -6%, rgba(255, 246, 228, .14) 0%, rgba(255, 246, 228, .07) 35%, rgba(255, 246, 228, 0) 100%),
-    radial-gradient(190px 46px at 50% 90%, #58595D 0%, #4A4B4F 14%, #3A3B3E 32%, #2F3033 52%, rgba(255,255,255,0.0) 100%),
-    linear-gradient(180deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.0) 70%, rgba(34, 35, 38, .6) 100%),
-    radial-gradient(360px 300px at 50% 42%, #3E4044 0%, #393B3F 25%, #323438 50%, #2D2F32 75%, #2A2C2F 100%),
-    #2A2C2F !important; }
 html[data-theme="dark"] .st-mute { background: rgba(255,255,255,0.104); color: #FFFFFF; }
 html[data-theme="dark"] .st-mute { background: rgba(255,255,255,0.091) !important; }
 html[data-theme="dark"] .stp-mono-soon i { border: 1.5px dashed rgba(255,255,255,.1); }

@@ -5200,5 +5200,8 @@ const DICT: Record<string, string> = {
   "Light": "ഇളം",
   "Dark": "ഇരുണ്ട",
   "Quick settings": "ദ്രുത ക്രമീകരണങ്ങൾ",
+  "Is airplane mode on?": "എയർപ്ലെയ്ൻ മോഡ് ഓണാണോ?",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "നിങ്ങളുടെ ഉപകരണത്തിന്റെ എല്ലാ കണക്ഷനും ഒരുമിച്ച് നഷ്ടപ്പെട്ടു. എയർപ്ലെയ്ൻ മോഡ് ഓഫാക്കി നിർത്തിയിടത്തുനിന്ന് തുടരൂ.",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "വൈഫൈ പരിശോധിക്കുക, എയർപ്ലെയ്ൻ മോഡ് ഓഫാണെന്ന് ഉറപ്പാക്കുക. തുറന്ന പേജുകൾ തുടർന്നും കാണാം.",
 };
 export default DICT;

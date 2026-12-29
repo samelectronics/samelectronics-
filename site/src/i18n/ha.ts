@@ -5198,5 +5198,8 @@ const DICT: Record<string, string> = {
   "Light": "Haske",
   "Dark": "Duhu",
   "Quick settings": "Saituna masu sauri",
+  "Is airplane mode on?": "Shin yanayin jirgin sama a kunne yake?",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Na'urarka ta rasa duk haɗin intanet lokaci guda. Kashe yanayin jirgin sama ka ci gaba daga inda ka tsaya.",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Duba Wi-Fi ɗinka da cewa yanayin jirgin sama a kashe yake. Shafukan da aka buɗe za su ci gaba da nunawa.",
 };
 export default DICT;

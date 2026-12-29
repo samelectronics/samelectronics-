@@ -53,7 +53,6 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
       {open ? (
         <span className="lgm" role="dialog" aria-label={tr('Quick settings')}>
           {/* R40 H39: the same family as the welcome pop-up: Samsoom's stage beside a wide sheet; all 24 languages in view, nothing to scroll */}
-          <span className="lgm-st" aria-hidden="true"><i className="sgp-spot" /><i className="sgp-fl" /><span className="lgm-bub" lang={hov || cur} key={hov || cur}>{HELLO[hov || cur] || HELLO.en}</span><span className="sgp-sam"><LiveSam size={176} mood="idle" play="wave" /></span></span>
           <span className="lgm-b">
             <span className="lgm-top">
               <span className="lgm-tabs" role="tablist">

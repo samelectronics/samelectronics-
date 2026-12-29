@@ -5198,5 +5198,8 @@ const DICT: Record<string, string> = {
   "Light": "Argia",
   "Dark": "Iluna",
   "Quick settings": "Ezarpen azkarrak",
+  "Is airplane mode on?": "Hegaldi modua piztuta dago?",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Zure gailuak konexio guztiak batera galdu ditu. Itzali hegaldi modua eta jarraitu utzi zenuen lekutik.",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Begiratu Wi-Fia eta hegaldi modua itzalita dagoela. Irekitako orriak ikusgai daude.",
 };
 export default DICT;

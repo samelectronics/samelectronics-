@@ -45,7 +45,7 @@ function render(v: Vals) {
           {'\n    '}
           <span
             style={cssToObj(
-              `position:absolute;left:60px;right:18px;top:0;height:56px;display:flex;align-items:center;justify-content:${s(v.jc)};overflow:hidden;opacity:${s(v.txtO)};transition:opacity .25s;-webkit-mask-image:${s(v.mask)};mask-image:${s(v.mask)}`,
+              `position:absolute;left:60px;right:${s(v.rt)}px;top:0;height:56px;display:flex;align-items:center;justify-content:${s(v.jc)};overflow:hidden;opacity:${s(v.txtO)};transition:opacity 0s linear ${s(v.txtD)};-webkit-mask-image:${s(v.mask)};mask-image:${s(v.mask)}`,
             )}
           >
             {'\n      '}

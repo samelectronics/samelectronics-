@@ -5198,5 +5198,8 @@ const DICT: Record<string, string> = {
   "Light": "Clar",
   "Dark": "Fosc",
   "Quick settings": "Ajustos ràpids",
+  "Is airplane mode on?": "Està activat el mode avió?",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "El teu dispositiu ha perdut totes les connexions alhora. Desactiva el mode avió i continua on eres.",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Comprova el Wi-Fi i que el mode avió estigui desactivat. Les pàgines obertes es continuen veient.",
 };
 export default DICT;

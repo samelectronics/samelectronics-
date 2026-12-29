@@ -9,6 +9,7 @@ import { play } from '@/lib/sound';
 import LiveSam from '@/components/samsoom/LiveSam';
 import { site } from '@/content/facts';
 import StageCard from '@/components/site/StageCard';
+import { BADGE } from '@/components/site/BadgeIcons';
 import BrandLogo from '@/components/site/BrandLogo';
 
 const LiveChat = dynamic(() => import('@/components/info/ContactPage').then((m) => m.LiveChat), { ssr: false }) as React.ComponentType<{ initial?: string }>;
@@ -67,7 +68,7 @@ export default function ChatChoice() {
   // R40 H40 / H54 (owner: "in 'how would you like to contact us' Samsoom is too zoomed in, his full body isn't showing";
   // "pop-ups must share rules"): the same stage card as welcome, language and currency; he stands full-body on his stage
   if (mode !== 'person') return (
-    <StageCard wide label={T('Chat with us')} closeLabel={T('Close')} onClose={() => { setOpen(false); play('close'); }} sam={<LiveSam size={216} mood="idle" play="wave" />} eyebrow={T('Contact us')} title={T('How would you like to reach us?')}>
+    <StageCard wide label={T('Chat with us')} closeLabel={T('Close')} onClose={() => { setOpen(false); play('close'); }} sam={<LiveSam size={150} mood="idle" play="wave" />} badge={BADGE.chat} title={T('How would you like to reach us?')}>
       <p className="sgp-p sgc-p">{T('Pick any way. A person from the shop replies, Samsoom answers straight away.')}</p>
       <span className="sgc-g">{rows}</span>
     </StageCard>

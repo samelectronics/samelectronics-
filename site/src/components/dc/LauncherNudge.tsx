@@ -10,7 +10,7 @@ import { openContact } from '@/components/site/WeChatSheet';
 import BrandLogo from '@/components/site/BrandLogo';
 
 type K = '' | 'note' | 'wa' | 'wc';
-const busy = () => !!document.querySelector('.st-veil, .st-walk, .st-menu, .wc-veil, [aria-modal="true"], .sgb, .sc2-veil, .st-offer2') || document.hidden;
+const busy = () => !!document.querySelector('.st-veil, .st-walk, .st-menu, .wc-veil, [aria-modal="true"], .ckn, .sgp-veil, .sc2-veil, .st-offer2') || document.hidden;
 const ss = (k: string, v?: string) => { try { if (v != null) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
 
 // owner (16 Nov, again): no white note or sign next to Samsoom at all. WhatsApp / WeChat live in the contact sheet

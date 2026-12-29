@@ -83,7 +83,6 @@ html body #top[data-tabp] [data-hero-text] form.se-search-glow input { font-size
    keeps its laptop box and type (the phone's own trims are undone) and is drawn whole at zoom S, Samsoom and badge too. */
 @media (max-width: 1239px) and (orientation: portrait) {
   html body .sn2:not(#r0) { zoom: var(--rs); width: min(420px, calc((100vw - 28px) / var(--rs))) !important; }
-  html body .sn2:not(.lp3):not(.cur-pop):not(#r0) { padding: 70px 26px 24px !important; }
   html body .sn2:not(#r0) .sn2-h { font-size: 19px !important; }
   html body .sn2:not(#r0) .sn2-p { font-size: 14px !important; }
 }

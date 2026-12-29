@@ -295,7 +295,6 @@ function render(v: Vals) {
                     position: 'absolute',
                     right: '-2px',
                     top: '52px',
-                    opacity: v.cookie ? 0 : 1,
                     width: '2.6px',
                     height: '26px',
                     borderRadius: '2px',
@@ -319,7 +318,6 @@ function render(v: Vals) {
                     position: 'absolute',
                     left: '-2px',
                     top: '64px',
-                    opacity: v.cookie ? 0 : 1,
                     width: '2.6px',
                     height: '22px',
                     borderRadius: '2px',
@@ -603,8 +601,8 @@ function render(v: Vals) {
                     ) : null}
                     {'\n              '}
                     {v.cookie ? (
-                      /* stuffed cheeks that take turns, and the evidence all over his face */
-                      <span className="sm-ckf" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none">{([[17, 13, 3.3], [25, 22, 2.4], [12, 26, 2], [31, 12, 1.7], [82, 14, 3.1], [74, 23, 2.5], [88, 25, 2.1], [35, 41, 2.4], [62, 43, 2.9], [49, 48, 1.9], [70, 34, 1.7]] as const).map(([x, y, q], k) => <path key={k} d={`M${x - q} ${y}l${q * .7}-${q} ${q * 1.1} ${q * .3} ${q * .3} ${q}-${q * .9} ${q * .8}z`} fill={k % 4 === 1 ? '#3D3E3F' : '#8F6113'} />)}</svg></span>
+                      /* rosy cheeks that take turns while he chews, inside his own face (owner, 29 Dec: no need to go outside his frame), and the crumbs */
+                      <span className="sm-ckf" aria-hidden="true"><i className="l" /><i className="r" /><svg viewBox="0 0 100 60" preserveAspectRatio="none">{([[17, 13, 3.3], [25, 22, 2.4], [12, 26, 2], [31, 12, 1.7], [82, 14, 3.1], [74, 23, 2.5], [88, 25, 2.1], [35, 41, 2.4], [62, 43, 2.9], [49, 48, 1.9], [70, 34, 1.7]] as const).map(([x, y, q], k) => <path key={k} d={`M${x - q} ${y}l${q * .7}-${q} ${q * 1.1} ${q * .3} ${q * .3} ${q}-${q * .9} ${q * .8}z`} fill={k % 4 === 1 ? '#3D3E3F' : '#8F6113'} />)}</svg></span>
                     ) : null}
                     <div data-sm-mouth=""
                       style={{
@@ -750,25 +748,6 @@ function render(v: Vals) {
                 {'\n        '}
               </div>
               {'\n        '}
-              {v.cookie ? <svg className="sm-ckp" aria-hidden="true" width="200" height="250" viewBox="0 0 200 250">
-                  {/* the phone itself stretches (owner: "not independent circles: a part of the face that expanded"): frame, black edge and
-                      screen are one skin that bows out where the mouthful is, and thins as it stretches */}
-                  <defs>
-                    <linearGradient id="smCkS" gradientUnits="userSpaceOnUse" x1="39" y1="0" x2="66" y2="0"><stop offset="0" stopColor="#F2B62A" /><stop offset=".25" stopColor="#FACA46" /><stop offset=".62" stopColor="#F9C73F" /><stop offset="1" stopColor="#F7C032" stopOpacity="0" /></linearGradient>
-                    <radialGradient id="smCkH" gradientUnits="userSpaceOnUse" cx="52" cy="112" r="13"><stop offset="0" stopColor="#FFF3C4" stopOpacity=".85" /><stop offset="1" stopColor="#FFF3C4" stopOpacity="0" /></radialGradient>
-                    <radialGradient id="smCkU" gradientUnits="userSpaceOnUse" cx="53" cy="126" r="11"><stop offset="0" stopColor="#FF6E78" stopOpacity=".5" /><stop offset="1" stopColor="#FF6E78" stopOpacity="0" /></radialGradient>
-                    <linearGradient id="smCkFr" gradientUnits="userSpaceOnUse" x1="0" y1="88" x2="0" y2="156"><stop offset="0" stopColor="#3D4045" /><stop offset=".35" stopColor="#5A5E65" /><stop offset="1" stopColor="#25272A" /></linearGradient>
-                    <g id="smCkG">
-                      <path d="M52 90C52 101 33 103 33 121S52 141 52 156L55.6 156V90Z" fill="url(#smCkFr)" />
-                      <path d="M54.6 90.6C54.6 103 36.2 105 36.2 121S54.6 139 54.6 155.4L57.4 154V92Z" fill="#0B0C0D" />
-                      <path d="M57.4 91.6C57.4 106 39.6 107.4 39.6 121S57.4 136.6 57.4 154.4C69 143 69 103 57.4 91.6Z" fill="url(#smCkS)" />
-                      <path d="M57.4 91.6C57.4 106 39.6 107.4 39.6 121S57.4 136.6 57.4 154.4C69 143 69 103 57.4 91.6Z" fill="url(#smCkH)" />
-                      <path d="M57.4 91.6C57.4 106 39.6 107.4 39.6 121S57.4 136.6 57.4 154.4C69 143 69 103 57.4 91.6Z" fill="url(#smCkU)" />
-                      <path d="M50 115l2-2.4 2.6.8.4 2.6-2.6 1.6zM54 124l1.4-1.8 2 .6.2 2-2 1zM46.4 122l1-1.4 1.6.6v1.6z" fill="#8F6113" />
-                    </g>
-                  </defs>
-                  <g className="l"><use href="#smCkG" /></g><g transform="translate(200 0) scale(-1 1)"><g className="r"><use href="#smCkG" /></g></g>
-                </svg> : null}
               {v.cookie ? <span className="sm-ckc" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span> : null}
               {v.chin ? (
                 <svg width="200" height="250" viewBox="0 0 200 250" style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', transformOrigin: '52px 140px', animation: v.chinAnim }} fill="none" strokeLinecap="round" aria-hidden="true">

@@ -10,6 +10,7 @@ import React, { useEffect, useState } from 'react';
 import { isEmbed } from '@/lib/embed';
 import { prefs } from '@/lib/prefs';
 import SysNote from './SysNote';
+import { BADGE } from './BadgeIcons';
 import LiveSam from '@/components/samsoom/LiveSam';
 import { logWarning } from '@/lib/warnings';
 
@@ -165,7 +166,7 @@ export default function Guard() {
       {terms ? (
         <div className="sn2-veil" onClick={(e) => { if (e.target === e.currentTarget) setTerms(false); }}>
           <div className="sn2 sn2-warn shot-terms" role="dialog" aria-modal="true" aria-label={tr('Screenshot terms')}>
-            <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={92} pose="think" /></span><i className="sn2-sb t-warn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.4" /></svg></i>
+            <span className="sn2-sam" aria-hidden="true"><LiveSam fit size={92} pose="think" /></span><i className="sn2-sb t-warn" aria-hidden="true">{BADGE.camera}</i>
             <b className="sn2-h">{tr('Screenshot terms')}</b>
             {/* owner (19 Nov): a short overview; the full terms are one small yellow link away */}
             <p className="sn2-p st-sum">{tr('Screenshots are for your own use, and every one carries our watermark. Sharing or publishing them needs our permission.')} <a className="sn2-ln" href="/notices#copyright" target="_blank" rel="noopener">{tr('Read the full terms')}</a></p>

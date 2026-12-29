@@ -53,7 +53,7 @@ class Component extends DCLogic {
   // it); otherwise Samsoom just plays his emote and the hint waits for the next cycle.
   hint(mi, force) {
     const r = this.rootRef.current && this.rootRef.current.getBoundingClientRect(); if (!r) return;
-    if (force) { this.setState({ mi, open: true }); return; }
+    if (force) { this.show(mi); return; }
     const msg = this.msgs()[mi], w = Math.min(280, 60 + msg.length * 8.2 + 18), rtl = document.documentElement.dir === 'rtl';
     const x0 = rtl ? r.left : r.right - w, x1 = x0 + w, y0 = r.top + 4, y1 = r.bottom - 4, root = this.rootRef.current;
     const BAD = 'a,button,input,select,textarea,[role="button"],img,canvas,video,iframe,h1,h2,h3,h4,p,li,blockquote,figure,[class*="card"],[class*="btn"],small,b,em,dt,dd,label';
@@ -61,7 +61,15 @@ class Component extends DCLogic {
       const x = x0 + ((x1 - x0) * i) / 6;
       for (const el of document.elementsFromPoint(x, y)) { if (root.contains(el)) continue; if (el.closest(BAD)) return; }
     }
-    this.sy = window.scrollY; this.setState({ mi, open: true });
+    this.show(mi);
+  }
+  // R40: the words go in first (hidden, measured), then the pill opens exactly to their size: never empty, never cut while it moves
+  show(mi) {
+    this.sy = window.scrollY; this.setState({ mi, open: false });
+    this.later(60, () => { this.measure(); this.later(30, () => {
+      if (this.dead || Math.abs(window.scrollY - this.sy) > 24) return;
+      this.setState({ open: true }); this.later(320, () => { this._mk = ''; this.measure(); }); // once more: a late font changes the width
+    }); });
   }
   wake() { if (this.ign >= 3) { this.ign = 0; this.tm.forEach(clearTimeout); this.tm = []; this.cycle(); } else this.ign = 0; }
   measure() { const el = this.txtRef.current; if (!el) return; /* speed: only when the label text or language changed (it forced a layout on every update) */ const key = el.textContent + '|' + document.documentElement.lang + '|' + (document.fonts ? document.fonts.status : ''); if (key === this._mk) return; this._mk = key; const w = Math.ceil(el.scrollWidth); if (w && w !== this.state.tw) this.setState({ tw: w }); }
@@ -70,10 +78,10 @@ class Component extends DCLogic {
     const w = s.open ? Math.round(60 + Math.min(tw, MAXT) + 18) : 56;
     const dur = Math.max(4, (tw - MAXT) / 28 + 3);
     return {
-      rootRef: this.rootRef, txtRef: this.txtRef, click: () => { this.wake(); this.props.onOpen && this.props.onOpen(); }, poke: () => this.wake(), jc: over ? 'flex-start' : 'center', mood: s.mood, still: !!this.rm, lx: s.lx, ly: s.ly,
-      w, msg, mi: s.mi, txtO: s.open ? 1 : 0,
-      padL: over ? 10 : 0, padR: over ? 14 : 0, tx: over ? -(tw - MAXT) : 0, tick: over && s.open && !this.rm ? 'lnTick ' + dur.toFixed(1) + 's linear .6s infinite' : 'lnIn .3s cubic-bezier(.2,.8,.2,1) both',
-      mask: over ? 'linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 14px),transparent)' : 'none',
+      rootRef: this.rootRef, txtRef: this.txtRef, click: () => { this.wake(); this.props.onOpen && this.props.onOpen(); }, poke: () => this.wake(), jc: 'left', mood: s.mood, still: !!this.rm, lx: s.lx, ly: s.ly,
+      w, msg, mi: s.mi, txtO: s.open ? 1 : 0, txtD: s.open ? '0s' : '.3s',
+      padL: over ? 10 : 0, padR: over ? 14 : 0, tx: over ? -(tw - MAXT) : 0, tick: over && s.open && !this.rm ? 'lnTick ' + dur.toFixed(1) + 's linear .6s infinite' : 'none',
+      mask: over ? 'linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 14px),transparent)' : 'linear-gradient(90deg,#000 calc(100% - 12px),transparent)', rt: over ? 18 : 6,
       dotAnim: this.rm ? 'none' : 'seBreath 2.8s ease-in-out infinite'
     };
   }

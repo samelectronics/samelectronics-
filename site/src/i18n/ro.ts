@@ -5197,5 +5197,8 @@ const DICT: Record<string, string> = {
   "Light": "Deschis",
   "Dark": "Închis",
   "Quick settings": "Setări rapide",
+  "Is airplane mode on?": "Este pornit modul avion?",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Dispozitivul tău a pierdut toate conexiunile deodată. Oprește modul avion și continuă de unde ai rămas.",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Verifică Wi-Fi-ul și dacă modul avion este oprit. Paginile deschise rămân vizibile.",
 };
 export default DICT;

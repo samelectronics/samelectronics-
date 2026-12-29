@@ -112,7 +112,7 @@ export default function LangPop() {
   return (
     <div data-no-i18n="">
       <StageCard out={phase === 'out'} done={done} label={done ? T.done : T.load} lang={to} dir={rtl(to) ? 'rtl' : 'ltr'} closeLabel={T.close} onClose={() => shut.current()} hold={(on) => { held.current = on; if (!on && due.current) shut.current(); }}
-        sam={done ? <LiveSam fit size={150} pose="celebrate" /> : <FixSam />} eyebrow={T.eb} title={done ? T.done : T.load} pct={pct}
+        sam={done ? <LiveSam size={150} pose="celebrate" /> : <FixSam />} title={done ? T.done : T.load} pct={pct}
         badge={<span className="sgp-cell" dir="ltr" style={{ ['--bc' as string]: batCol(pct) } as React.CSSProperties}><i style={{ transform: `scaleX(${Math.max(0.06, pct / 100)})` }} /></span>}>
         <span className="sgp-row">{from !== to ? row(from, false) : null}{from !== to ? <Arrow /> : null}{row(to, true)}</span>
         <p className="sgp-p">{done && T.sub ? T.sub : '\u00a0'}</p>

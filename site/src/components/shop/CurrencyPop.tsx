@@ -88,8 +88,8 @@ export default function CurrencyPop() {
   const base = 100 / (from === 'AED' ? 1 : RATES[from]);
   return (
     <StageCard out={phase === 'out'} done={done} label={NAME[cur]} closeLabel="Close" onClose={() => shut.current()} hold={(on) => { held.current = on; if (!on && due.current) shut.current(); }}
-      sam={<ReadSam t={t} done={done} dt={Math.max(0, t - 3200)} />} badge={<b dir="ltr">{cur === 'AED' ? 'AED' : SIGN[cur]}</b>} pct={pct}
-      eyebrow={<><span>Currency</span> · <span dir="ltr">{cur}</span></>} title={done ? NAME[cur] : t < 900 ? 'Getting the rate sheet…' : 'Checking the rate…'}>
+      sam={<ReadSam t={t} done={done} dt={Math.max(0, t - 3200)} />} badge={<b className="bi-sym" dir="ltr">{cur === 'AED' ? 'AED' : SIGN[cur]}</b>} pct={pct}
+      title={done ? NAME[cur] : t < 900 ? 'Getting the rate sheet…' : 'Checking the rate…'}>
       <span className="sgp-row">{side(from, base, false)}<Arrow />{side(cur, base, true)}</span>
       {/* R25 #10: the real reference rate and the month it is from (refreshed monthly), never a number that runs */}
       <p className="sgp-p">{rateTxt ? <>{monthTxt ? <><span>Rate of</span> <span data-no-i18n="">{monthTxt}</span></> : <span>Reference rate</span>} · <bdi dir="ltr">{rateTxt}</bdi></> : '\u00a0'}</p>

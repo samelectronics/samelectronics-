@@ -5198,5 +5198,8 @@ const DICT: Record<string, string> = {
   "Light": "Nyepesi",
   "Dark": "Nyeusi",
   "Quick settings": "Mipangilio ya haraka",
+  "Is airplane mode on?": "Je, hali ya ndege imewashwa?",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Kifaa chako kimepoteza miunganisho yote kwa pamoja. Zima hali ya ndege uendelee ulipoishia.",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Angalia Wi-Fi yako na kwamba hali ya ndege imezimwa. Kurasa zilizofunguliwa zinaendelea kuonekana.",
 };
 export default DICT;

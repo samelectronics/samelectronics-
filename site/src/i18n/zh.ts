@@ -5200,5 +5200,8 @@ const DICT: Record<string, string> = {
   "Light": "浅色",
   "Dark": "深色",
   "Quick settings": "快速设置",
+  "Is airplane mode on?": "是否开启了飞行模式？",
+  "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "您的设备同时失去了所有连接。请关闭飞行模式，然后从刚才的地方继续。",
+  "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "请检查 Wi-Fi，并确认飞行模式已关闭。已打开的页面仍可查看。",
 };
 export default DICT;

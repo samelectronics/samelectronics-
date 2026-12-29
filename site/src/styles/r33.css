@@ -2,18 +2,9 @@
    ------------------------------------------------------------------------------------------------------------------
    G8 · one Samsoom card. Every Samsoom pop-up (notices, language, currency) is the same 420px card with the same 116px
    circle, the same badge spot and the same padding, so none of them reads smaller or narrower than the others. */
-html body .sn2.lp3, html body .sn2.cur-pop { width: min(420px, calc(100vw - 28px)) !important; padding: 70px 26px 24px !important; }
-html body .sn2.lp3 .sn2-sam, html body .sn2.cur-pop .sn2-sam { width: 116px !important; height: 116px !important; top: -58px !important; margin-left: -58px !important; margin-right: 0 !important; }
-html[dir="rtl"] body .sn2.lp3 .sn2-sam, html[dir="rtl"] body .sn2.cur-pop .sn2-sam, html body .sn2.lp3[dir="rtl"] .sn2-sam { left: 50% !important; right: auto !important; margin-left: -58px !important; margin-right: 0 !important; }
-html body .sn2.lp3 .lp3-batc, html body .sn2.cur-pop .cur-sign { left: calc(50% + 26px) !important; right: auto !important; top: 20px !important; }
 /* G11 · the language card's Samsoom stays centred in his circle from the first frame to the last: one size (112, like
    every other card), no scale tricks; the celebration is a straight hop up and down, never a slide sideways */
-html body .sn2.lp3 .sn2-sam .lp3-jump { inset: 0 !important; display: grid !important; place-items: center !important; }
-html body .sn2.lp3:not(.done) .sn2-sam .lp3-jump > * { transform: translateY(-4px) !important; }
-html body .sn2.lp3 .sn2-sam .lp3-jump > *, html body .sn2.lp3.done .sn2-sam .lp3-jump > * { transform: translateY(-4px); transform-origin: 50% 100% !important; margin: 0 !important; position: relative !important; left: auto !important; right: auto !important; }
-html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: r33Hop 1s cubic-bezier(.3,1.3,.5,1) both !important; }
 @keyframes r33Hop { 0% { transform: translateY(-4px); } 30% { transform: translateY(-16px); } 55% { transform: translateY(0); } 75% { transform: translateY(-7px); } 100% { transform: translateY(-4px); } }
-@media (prefers-reduced-motion: reduce) { html body .sn2.lp3.done .sn2-sam .lp3-jump > * { animation: none !important; } }
 
 /* G41 · manufacturer tags get their own colours back, on a rule: qualities are SOLID chips in the quality family
    (graphite/yellow, greens, blue, oranges, greys); makers are OUTLINED pills with a lit dot, in a separate jewel family
@@ -248,25 +239,11 @@ html body .shop-dock .dk-b.off { color: rgba(255,255,255,.72) !important; }
 
 /* G11 · translating pop-up: the finished state keeps the bar row as an invisible spacer (no jump); Samsoom's celebrate
    stays centred in his circle (no sideways slide), with one soft hop */
-html body .lp3 .lp3-meta.gone { visibility: hidden; }
 
 /* G35 · currency pop-up = the language pop-up's size: Samsoom fills his circle like there (was 60% scale), the sign badge
    is the same 34px dark disc as the battery, the eyebrow is the same mono caps, and the conversion is ONE compact line
    (AED 100 → €25.10) instead of two stacked rows, so the card is no taller than the others */
-html body .sn2.cur-pop .sn2-sam .cur-sam { transform: translateX(-50%) scale(.78) !important; bottom: 0 !important; }
-html body .sn2.cur-pop .sn2-sam .cur-sam.cur-side { transform: translateX(-50%) scale(.78) rotate(-3deg) !important; }
-html body .sn2.cur-pop i.sn2-sb.cur-sign { width: 34px !important; height: 34px !important; display: grid !important; place-items: center; border-radius: 50% !important; background: #26282B !important; box-shadow: 0 0 0 4px #fff, 0 6px 14px -6px rgba(0,0,0,.45) !important; }
-html body .sn2.cur-pop i.sn2-sb.cur-sign b { font: 700 17px/1 'Space Grotesk', Inter, sans-serif !important; color: #F7C032 !important; }
-html body .sn2.cur-pop .lp3-eb { font: 600 10.5px/1 'JetBrains Mono', ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: #8C9096 !important; }
-html body .sn2.cur-pop .cur-tk { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) !important; align-items: center; gap: 6px !important; margin: 12px 0 0 !important; padding: 5px !important; }
-html body .sn2.cur-pop .cur-tk .cur-row { min-height: 0 !important; padding: 8px 10px !important; gap: 8px !important; }
-html body .sn2.cur-pop .cur-tk .cur-row img { width: 20px !important; height: 14px !important; }
-html body .sn2.cur-pop .cur-tk .cur-nm small { display: none !important; }
-html body .sn2.cur-pop .cur-tk .cur-row em { margin-inline-start: auto; font-size: 14px !important; }
-html body .sn2.cur-pop .cur-tk .cur-sw { position: static !important; transform: rotate(-90deg) !important; margin: 0 auto !important; }
-html body .sn2.cur-pop .cur-rate { margin-top: 8px !important; }
 /* G11: the card is pinned by its top edge (a little above the middle), so a change of height at 100% can never move it */
-html body .lp3-veil { place-items: start center !important; padding-top: max(110px, calc(50vh - 100px)) !important; }
 /* G40: every Search button with its word also shows the arrow, like the Home hero's (the Shop's sticky bar hid it) */
 @media (min-width: 1100px) { html body .ss button.ss-go:has(.ss-go-t) svg.ss-go-ic { display: block !important; width: 15px !important; height: 15px !important; order: 2; } html body .ss button.ss-go:has(.ss-go-t) { display: inline-flex !important; align-items: center; gap: 6px; } }
 
