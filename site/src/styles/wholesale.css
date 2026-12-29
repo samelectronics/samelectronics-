@@ -33,11 +33,11 @@
 .wf-seen .wf-h > span:nth-child(2) > span { animation-delay: .5s; }
 .wf-stamp { position: relative; align-self: flex-start; margin-top: 18px; padding: 10px 16px 8px; border: 4px solid #26282B; border-radius: 10px; font: 700 26px/1 'Space Grotesk', sans-serif; letter-spacing: .12em; color: #26282B; white-space: nowrap; opacity: 0; transform: scale(1.8) rotate(-14deg); box-shadow: inset 0 0 0 2px #F7C032, inset 0 0 0 4px rgba(26, 27, 29, .9); }
 .wf-stamp::after { content: ''; position: absolute; inset: -6px; pointer-events: none; background-image: url(/assets/noise/n-3152f13352.webp); }
-.wf-seen .wf-stamp { animation: wfStamp .5s 1s cubic-bezier(.2, .8, .2, 1) both; }
+.wf-seen .wf-stamp { animation: wfStamp .45s .45s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes wfStamp { 0% { opacity: 0; transform: scale(1.8) rotate(-14deg); } 55% { opacity: 1; transform: scale(.95) rotate(-8deg); } 65% { transform: translate(2px, 1px) scale(1) rotate(-8deg); } 75% { transform: translate(-2px, -1px) rotate(-8deg); } 85% { transform: translate(1px, 0) rotate(-8deg); } 100% { opacity: 1; transform: rotate(-8deg); } }
 .wf-tr p { margin: 0 0 22px; font: 400 18px/1.55 Inter, sans-serif; color: #26282B; text-wrap: pretty; }
 .wf-tr, .wf-tl .wf-eb { opacity: 0; }
-.wf-seen .wf-tr, .wf-seen .wf-tl .wf-eb { animation: lbFade .6s .5s both; }
+.wf-seen .wf-tr, .wf-seen .wf-tl .wf-eb { animation: lbFade .4s .1s both; }
 .wf-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 .wf-btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 12px; font: 600 16px Inter, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .2s, box-shadow .2s; }
 .wf-btn:hover { transform: translateY(-2px); }
@@ -48,7 +48,7 @@
 
 /* ---------- numbers band ---------- */
 .wf-nums { display: grid; grid-template-columns: repeat(4, 1fr); margin: 56px 0 48px; border-top: 2px solid #26282B; border-bottom: 2px solid #26282B; opacity: 0; }
-.wf-seen .wf-nums { animation: lbFade .5s .8s both; }
+.wf-seen .wf-nums { animation: lbFade .4s .2s both; }
 .wf-nums > div { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 20px; }
 .wf-nums > div + div { border-inline-start: 1px solid rgba(26, 27, 29, .35); }
 .wf-nums small { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .16em; color: rgba(26, 27, 29, .7); }
@@ -107,7 +107,7 @@
 .wf-floor::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 46%; background: linear-gradient(180deg, rgba(70, 64, 56, .12), rgba(70, 64, 56, 0)); }
 .wf-pool { position: absolute; left: 50%; top: 8%; width: 760px; height: 620px; margin-left: -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 246, 220, .7), rgba(255, 240, 210, .25) 55%, rgba(255, 240, 210, 0)); pointer-events: none; }
 .wf-stage { position: relative; z-index: 1; width: 406px; height: 352px; margin: 0 auto 34px; opacity: 0; transform: scale(1.22); transform-origin: 50% 100%; }
-.wf-seen .wf-stage { animation: lbFade .01s 1.2s both; }
+.wf-seen .wf-stage { animation: lbFade .01s .2s both; }
 .wf-pallet { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .wf-seen .wf-pallet { animation: wfPallet .9s 1.2s cubic-bezier(.3, .7, .2, 1) both; }
 @keyframes wfPallet { 0% { transform: translateX(-560px); } 70% { transform: translateX(10px); } 82% { transform: translateX(-3px) scaleY(.97); } 100% { transform: none; } }
@@ -264,7 +264,7 @@ html[dir='rtl'] .wf-seen .wf-tape-t { animation-direction: reverse; }
 .wf-hits .none { padding: 10px; color: #B9BCC0; font: 500 13px Inter, sans-serif; }
 /* the real pallet stage (isometric renders; cartons placed on their cells) */
 .wf-stage3 { position: relative; z-index: 2; width: min(100%, 700px); aspect-ratio: 1200 / 1008; margin: 0 auto 8px; opacity: 0; }
-.wf-seen .wf-stage3 { animation: lbFade .4s 1.1s both; }
+.wf-seen .wf-stage3 { animation: lbFade .4s .2s both; }
 .wf-stage3[data-roll] { animation: wfRollIn .9s .55s cubic-bezier(.2, .8, .2, 1) both !important; }
 @keyframes wfRollIn { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }
 .wf-stage3 > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }

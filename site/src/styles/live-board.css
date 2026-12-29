@@ -13,7 +13,7 @@
 .lb-seen .lb-h > span > span { animation: lbRise .7s cubic-bezier(.16, 1, .3, 1) both; }
 .lb-seen .lb-h > span:nth-child(2) > span { animation-delay: .1s; }
 .lb-p { margin: 0; max-width: 430px; font: 400 17px/1.55 Inter, sans-serif; color: #C9CBCE; opacity: 0; }
-.lb-seen .lb-p { animation: lbFade .7s .2s ease-out both; }
+.lb-seen .lb-p { animation: lbFade .5s .1s ease-out both; }
 
 .lb-main { display: grid; grid-template-columns: 330px 96px minmax(0, 1fr); align-items: start; }
 .lb-tiles { display: flex; flex-direction: column; gap: 16px; }
@@ -49,7 +49,7 @@
 .lb-pulse { stroke: #FFE9A8; stroke-width: 3; fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: .22 1; stroke-dashoffset: .22; filter: drop-shadow(0 0 4px rgba(247, 192, 50, .9)); animation: lbPulse .9s cubic-bezier(.45, 0, .55, 1) both; }
 
 .lb-board { position: relative; height: 464px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgba(31, 32, 35, .9); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 40px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .06), 0 30px 60px -24px rgba(0, 0, 0, .7); opacity: 0; }
-.lb-seen .lb-board { animation: lbFade .4s 1.2s both; }
+.lb-seen .lb-board { animation: lbFade .4s .15s both; }
 .lb-board::after { content: ''; position: absolute; left: 0; right: 0; top: -40%; height: 40%; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .07), rgba(255, 255, 255, 0)); pointer-events: none; transform: translateY(0); }
 .lb-seen .lb-board::after { animation: lbPower 1s 1.25s ease-in-out both; }
 .lb-bh { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 18px; border-bottom: 1px solid rgba(255, 255, 255, .06); font: 500 13px 'JetBrains Mono', monospace; color: #D5D7DA; flex: none; }
@@ -116,7 +116,7 @@
 .lb-sline { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .lb-seen .lb-sline { animation: lbDraw 1.2s .6s ease-out both; }
 .lb-sfill { opacity: 0; }
-.lb-seen .lb-sfill { animation: lbFade .8s 1.4s both; }
+.lb-seen .lb-sfill { animation: lbFade .5s .5s both; }
 
 @keyframes lbRise { to { transform: none; } }
 @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }

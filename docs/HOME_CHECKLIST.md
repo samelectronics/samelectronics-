@@ -13,7 +13,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H6 Backgrounds: rules not followed, sections don't share the Home hero material
   - R40: diagonal steel reflections like the hero on every graphite, white and yellow section; looked at 13 Home views on laptop
 - [ ] H7 Ads not redesigned or tested: iPad hero, teardown, rig
-- [ ] H8 Button rules, icons and logos still broken
+- [~] H8 Button rules, icons and logos still broken → outline-only buttons found by script (outl.cjs) and turned into solid graphite keys: bulk list, add to request, talk to a person, full form, e-mail it, contact us, footer
 - [ ] H9 Tutorial, achievements, noises and sounds off
 - [~] H10 Find My Part mixes watches with phones; the tick on a selected device covers the text → phones / tablets / watches each in their own group (full window, header menu, Add a device); the tick sits beside the picture, measured clear of the text (fmps.cjs: laptop, tablet, phone, dark, Arabic, Malayalam)
 - [ ] H11 Colours still an issue; pop-ups don't share rules (contact us inside Samsoom shows a different white style)
@@ -59,7 +59,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H43 Families: change them everywhere; every part the same width and height; screens show front and back side by side at one size; no repeating; ultra-real 3D light, shadow, colour, material
 - [ ] H44 Teardown ad and rig ad still cheap and bland
 - [ ] H45 Rig: hold the scroll until Quality, Warranty and Price are all ticked, then the ad
-- [ ] H46 Rig: the two buttons at the very end don't follow the button rules
+- [~] H46 Rig: the two buttons at the very end don't follow the button rules → same button keys
 - [ ] H47 Anything booked or sent is saved to the account, says it was sent, asks to sign in if signed out, and answers give a notification
 - [ ] H48 Sam Charge box on the left (choosing the card) is cheap and cartoonish
 - [~] H49 Hero steel graphite: more visible steel, fading diagonally lower, a soft white shine crossing → measured against the PDF hero picture (61-39 vs 65-37), viewed laptop and phone
@@ -132,7 +132,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] D14b "the material of the card doesnt seem to be real ... it must look like a real card dude, then the diesng of thepage is sitl;l awful nto fun the select ur card buttons show the cards cheaply ... the steps to obt
 - [ ] E1 "in our story same issue again like as C comments when moving down form teardoown to whatw e offer the mouse fefects gets cut off rather than contouring smoothly dude"
 - [ ] E2 "for this page also can we improve the maps liek the madrid one doesnt follow the structure and layout as the map box of uae also idk man the bottom after them is kinda idk do uib agve ideas to make it more pro
-- [ ] F1 "BTW AS A RULE EVERYWHERE ... PAGES AND ELEMTNS WOITH ANAIMTIONS ON ENTRY SOEMTIMES DO NOT SHOW ON THE EPREFE TITMING LIKE SOMETIME U SCROLL AND LIKE THE PAGE IS JSUT BALNK NTOHIGN APEARED YET PLS MAKE SURE U A
+- [~] F1 "BTW AS A RULE EVERYWHERE ... PAGES AND ELEMTNS WOITH ANAIMTIONS ON ENTRY SOEMTIMES DO NOT SHOW ON THE EPREFE TITMING LIKE SOMETIME U SCROLL AND LIKE THE PAGE IS JSUT BALNK NTOHIGN APEARED YET PLS MAKE SURE U A → one entrance for the whole of Home, written once: about 350 elements needed 1 to 2.2 s to appear, now about 8 finish after .95 s (ent.cjs reads each one's own clock); blur removed; family tags 2.4 s → 1 s; story cards no longer pale
 - [ ] G1 "for the team apge, brother same issue still the metal like thing on sides are cit opff"
 - [ ] G2 "the lanyards are still like boxy and they move liek those old games bro on sec theryre right then suddenly boom theyre on left its like what? dude they must be as smooth as liquid"
 - [ ] G3 "i said this 10 tiems already ... repepating myself"

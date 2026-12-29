@@ -12,7 +12,7 @@
 .mt-seen .mt-h > span > span { animation: lbRise .8s cubic-bezier(.16, 1, .3, 1) both; }
 .mt-seen .mt-h > span:nth-child(2) > span { animation-delay: .1s; }
 .mt-p { max-width: 520px; margin: 14px 0 0; font: 400 17px/1.55 Inter, sans-serif; color: #26282B; opacity: 0; }
-.mt-seen .mt-p { animation: lbFade .6s .4s both; }
+.mt-seen .mt-p { animation: lbFade .4s .1s both; }
 .mt-stage { position: relative; height: 400px; margin-top: 4px; }
 .mt-pool { position: absolute; left: 50%; bottom: 0; width: 520px; height: 120px; margin-left: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 209, .75), rgba(255, 244, 209, 0)); }
 .mt-fly { position: absolute; left: 50%; top: 0; margin-left: -180px; opacity: 0; transform: translateX(760px) rotate(16deg); }
@@ -60,7 +60,7 @@
 
 /* the chat: graphite glass, hero-card style */
 .mt-chat { position: relative; display: flex; flex-direction: column; height: 640px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; box-shadow: 0 40px 80px -30px rgba(90, 55, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); opacity: 0; transform: translateX(60px); }
-.mt-seen .mt-chat { animation: lbSlide .8s 1.2s cubic-bezier(.16, 1, .3, 1) both; }
+.mt-seen .mt-chat { animation: lbSlide .65s .15s cubic-bezier(.16, 1, .3, 1) both; }
 .mt-chat-h { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
 .mt-chat-h .av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #050506; box-shadow: inset 0 0 0 2px #4A4D52; }
 .mt-chat-h .av span { width: 18px; height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, #FFD24A 0 6px, transparent 6px 12px); filter: drop-shadow(0 0 3px #F7C032); }

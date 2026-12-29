@@ -26,7 +26,7 @@
 .st-node { position: absolute; top: 3px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px rgba(26, 27, 29, .2), 0 2px 4px rgba(0, 0, 0, .08); transition: background .3s, box-shadow .3s, transform .3s; }
 .st-node.on { background: #F7C032; box-shadow: inset 0 0 0 2px #26282B, 0 0 0 5px rgba(247, 192, 50, .25); transform: scale(1.12); }
 .st-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
-.st-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 16px; border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .86)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 1px rgba(26, 27, 29, .06), 0 18px 34px -20px rgba(80, 60, 20, .35); opacity: .4; transform: translateY(26px); transition: opacity .6s, transform .7s cubic-bezier(.16, 1, .3, 1), box-shadow .6s; }
+.st-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 16px; border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .86)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 1px rgba(26, 27, 29, .06), 0 18px 34px -20px rgba(80, 60, 20, .35); opacity: .9; transform: translateY(14px); transition: opacity .4s, transform .7s cubic-bezier(.16, 1, .3, 1), box-shadow .6s; }
 .st-card.on { opacity: 1; transform: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 1px rgba(26, 27, 29, .06), 0 24px 44px -20px rgba(80, 60, 20, .45); }
 .st-card.now.on { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 2px #F7C032, 0 24px 44px -20px rgba(80, 60, 20, .45); }
 /* instant-photo frame, slightly rotated */
@@ -105,7 +105,7 @@
 .st-btn.yel { background: #F7C032; }
 .st-btn.line { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(26, 27, 29, .25); }
 .st-btn.dark { background: #26282B; color: #fff; }
-.st-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; border-top: 2px solid #26282B; border-bottom: 2px solid #26282B; opacity: 0; transition: opacity .6s .5s; }
+.st-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; border-top: 2px solid #26282B; border-bottom: 2px solid #26282B; opacity: 0; transition: opacity .4s .05s; }
 .st-br.in .st-stats { opacity: 1; }
 .st-stats > div { display: flex; flex-direction: column; gap: 6px; padding: 22px 26px; }
 .st-stats > div + div { border-inline-start: 1px solid rgba(26, 27, 29, .2); }

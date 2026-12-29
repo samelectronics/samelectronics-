@@ -34,7 +34,7 @@ class Component extends DCLogic {
     this.offRp = onReplay(() => this.secRef.current, () => { cancelAnimationFrame(this.nRaf); this.setState({ seen: false }); }); // 14 Oct · H-G2: replay from the start
     const sp = window.seParts, pk = sp && sp.peek && sp.peek(); if (pk) this.setState({ lib: pk });
     this.onLib = (e) => this.setState({ lib: e.detail }); window.addEventListener('se:parts-lib', this.onLib);
-    this.io = new IntersectionObserver(([e]) => { this.vis = e.isIntersecting; if (e.isIntersecting && !this.state.seen) { this.setState({ seen: true }); this.roll(); } }, { threshold: 0.25 });
+    this.io = new IntersectionObserver(([e]) => { this.vis = e.isIntersecting; if (e.isIntersecting && !this.state.seen) { this.setState({ seen: true }); this.roll(); } }, { threshold: 0.06 });
     setTimeout(() => this.secRef.current && this.io.observe(this.secRef.current), 50);
     this.iv = setInterval(() => { if (this.vis && !document.hidden) { const t = this.state.tick + 1; this.setState({ tick: t, ...(t % 4 === 0 && !this.state.hold ? { chI: (this.state.chI + 1) % CH.length } : {}) }); } }, 1600); // owner (27 Oct): one phone, switching channel every ~6s
     this.onLang = () => this.forceUpdate(); window.addEventListener('se:lang', this.onLang);

@@ -77,10 +77,10 @@ class Component extends DCLogic {
     this.placeHost(vh);
     const D = this.vals || {}; const items = [], hr = this.host.current ? this.host.current.getBoundingClientRect() : { left: 0, top: 0 }; const hcw = this.host.current ? this.host.current.clientWidth : 0; /* read with hr, before the writes below */
     // ----- Part A -----
-    const tA = clk('A', 0.75), aEl = this.q('A');
+    const tA = clk('A', 0.92) * 2.4 /* R40 F1: everything in the cards is there within a second (the tags used to come after 2.4 s and left an empty gap) */, aEl = this.q('A');
     { const eb = this.q('eb'), s = window.seI18n ? window.seI18n.t('WHAT WE OFFER') : 'WHAT WE OFFER', n = Math.round(cl(tA / 0.7) * s.length); if (eb && eb.textContent !== s.slice(0, n)) eb.textContent = s.slice(0, n);
       [0, 1].forEach((i) => set('hl' + i, { transform: 'translateY(' + ((1 - ex((tA - 0.1 * i) / 0.6)) * 110).toFixed(2) + '%)' }));
-      const ik = ex((tA - 0.3) / 0.6); set('intro', { opacity: ik.toFixed(3), transform: 'translateY(' + ((1 - ik) * 14).toFixed(1) + 'px)', filter: ik < 1 ? 'blur(' + ((1 - ik) * 6).toFixed(1) + 'px)' : 'none' }); }
+      const ik = ex((tA - 0.3) / 0.6); set('intro', { opacity: ik.toFixed(3), transform: 'translateY(' + ((1 - ik) * 14).toFixed(1) + 'px)'  }); }
     for (let i = 0; i < 8; i++) {
       this.hv[i] = this.hvT[i] ? Math.min(1, this.hv[i] + dt / 0.5) : Math.max(0, this.hv[i] - dt / 0.4); const he = eio(this.hv[i]);
       const k = cl((tA - 0.4 - i * 0.06) / 0.7), e = ex(k), y = 24 * (1 - e) - 6 * he, /* R6 §06 A: lifts in under its light, no bounce */ op = cl(k * 2.5).toFixed(3);
@@ -103,9 +103,9 @@ class Component extends DCLogic {
     }
     // ----- band wipes + text films -----
     const W0 = this._W0 || (this._W0 = R.clientWidth); ['R', 'W', 'G'].forEach((b) => { const el = this.q(b), wp = this.q(b + 'wipe'); if (!el || !wp) return; const r = this.rc(b, el), H = r.height, k = this.ov[b] != null ? 1 : cl((vh - r.top) / (vh * 0.6)), o = H * 0.268, X = -o + k * (W0 + o * 2); wp.style.clipPath = 'none'; /* Issue 2: boxes, not full-width bands: no wipe across the page */ });
-    const tR = clk('R', 0.6), tW = clk('W', 0.6), tG = clk('G', 0.6);
-    const txt = (b, t) => { const k1 = ex((t - 0.4) / 0.5); set(b + 'eb', { transform: 'translateX(' + ((1 - k1) * -100).toFixed(1) + '%)' }); [0, 1].forEach((i) => set(b + 'h' + i, { transform: 'translateY(' + ((1 - ex((t - 0.55 - i * 0.1) / 0.6)) * 110).toFixed(2) + '%)' }));
-      const pk = ex((t - 0.9) / 0.6); set(b + 'p', { opacity: pk.toFixed(3), transform: 'translateY(' + ((1 - pk) * 16).toFixed(1) + 'px)', filter: pk < 1 ? 'blur(' + ((1 - pk) * 6).toFixed(1) + 'px)' : 'none' });
+    const tR = clk('R', 0.8), tW = clk('W', 0.8), tG = clk('G', 0.8);
+    const txt = (b, t0) => { const t = t0 * 2.2;  const k1 = ex((t - 0.4) / 0.5); set(b + 'eb', { transform: 'translateX(' + ((1 - k1) * -100).toFixed(1) + '%)' }); [0, 1].forEach((i) => set(b + 'h' + i, { transform: 'translateY(' + ((1 - ex((t - 0.55 - i * 0.1) / 0.6)) * 110).toFixed(2) + '%)' }));
+      const pk = ex((t - 0.9) / 0.6); set(b + 'p', { opacity: pk.toFixed(3), transform: 'translateY(' + ((1 - pk) * 16).toFixed(1) + 'px)' });
       const sk = ex((t - 1.2) / 0.5); set(b + 's', { opacity: sk.toFixed(3), transform: 'translateY(' + ((1 - sk) * 14).toFixed(1) + 'px)' });
       ((D['st' + b]) || []).forEach((s, j) => { const e = this.q(s.id); if (!e) return; const c = eo((t - 1.2 - j * 0.12) / 1.0), v = Math.round(s.from + (s.n - s.from) * c), tx = s.n >= 1000 && s.n < 3000 ? String(v) : v.toLocaleString('en-US'); if (e.textContent !== tx) e.textContent = tx; });
       const bk = ex((t - 1.6) / 0.6); set(b + 'b', { opacity: bk.toFixed(3), transform: 'translateY(' + ((1 - bk) * 18).toFixed(1) + 'px) scale(' + (0.96 + 0.04 * bk).toFixed(3) + ')' }); };

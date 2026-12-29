@@ -133,8 +133,8 @@ function render(v: Vals) {
               const y = 52 + k * 120;
               return (
                 <g key={x.id}>
-                  <path d={`M0 ${y} H96`} className="lb-lane" style={{ animationDelay: 0.8 + k * 0.1 + 's' }} pathLength={1} />
-                  <circle cx="92" cy={y} r="3.5" className="lb-node" style={{ animationDelay: 1.1 + k * 0.1 + 's' }} />
+                  <path d={`M0 ${y} H96`} className="lb-lane" style={{ animationDelay: 0.2 + k * 0.08 + 's' }} pathLength={1} />
+                  <circle cx="92" cy={y} r="3.5" className="lb-node" style={{ animationDelay: 0.35 + k * 0.08 + 's' }} />
                   {pulse && pulse.k === x.id ? <path key={pulse.id} d={`M96 ${y} H0`} className="lb-pulse" pathLength={1} /> : null}
                 </g>
               );

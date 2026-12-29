@@ -171,3 +171,11 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: linea
 /* ---- H28 · WhatsApp / WeChat: solid keys (the same graphite as the Search button), nothing shows through ---- */
 html body #top a.se-hb-chat { background: linear-gradient(180deg, #505255 0%, #434548 46%, #3A3C3F 100%) !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   box-shadow: 0 14px 24px -12px rgba(0, 0, 0, .75), 0 2px 0 #141517, inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .05) !important; }
+
+/* ---- H8 / H46 · no button is ever just an outline: every second button on Home is the same solid, lifted graphite key as
+        the hero's WhatsApp / WeChat ---- */
+html body :is(.wf-btn.line, .wf-add, .wf-send2.more, .mt-go2, .vs-fullbtn, #visit .vs-btn.line, #visit .vs-send .vs-btn.line, #story .st-btn.line, #story .st-btn.dark, footer .ft-msg-b, footer .scp-c7f2fba0, footer .scp-4cbed5d4) {
+  background: linear-gradient(180deg, #505255 0%, #434548 46%, #3A3C3F 100%) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important;
+  box-shadow: 0 12px 20px -12px rgba(0, 0, 0, .7), 0 2px 0 #1A1B1D, inset 0 1px 0 rgba(255, 255, 255, .2) !important; }
+html body :is(.wf-btn.line, .wf-add, .wf-send2.more, .mt-go2, .vs-fullbtn, #visit .vs-btn.line, #visit .vs-send .vs-btn.line, #story .st-btn.line, #story .st-btn.dark, footer .ft-msg-b, footer .scp-c7f2fba0, footer .scp-4cbed5d4):hover {
+  background: linear-gradient(180deg, #5C5F62 0%, #4C4E52 46%, #414346 100%) !important; box-shadow: 0 16px 24px -12px rgba(0, 0, 0, .75), 0 2px 0 #1A1B1D, inset 0 1px 0 rgba(255, 255, 255, .26), 0 0 20px -4px rgba(247, 192, 50, .55) !important; }
