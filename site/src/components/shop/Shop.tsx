@@ -381,7 +381,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
                 <span className="sp-acts" style={{ justifyContent: 'center' }}><button type="button" className="sp-btn sm" onClick={() => setF({ ...EMPTY })}>{T('Clear filters')}</button><button type="button" className="sp-btn sm ghost" onClick={() => window.dispatchEvent(new CustomEvent('se:chat', { detail: { q: f.q || 'Do you have this part?' } }))}>{T('Ask Samsoom')}</button></span>
               </div>
             )}
-            {shown.length < res.length ? <div className="shop-more" ref={moreRef}><span>{T('Showing')} {shown.length} {T('of')} {fmt(res.length)}</span><i><em style={{ width: (shown.length / res.length) * 100 + '%' }} /></i><button type="button" className="sp-btn dark" onClick={() => setPage(page + 1)}>{T('Show more')}</button></div> : null}
+            {shown.length < res.length ? <div className="shop-more" ref={moreRef}><span>{T('Showing')} {shown.length} {T('of')} {fmt(res.length)}</span><i><em style={{ width: (shown.length / res.length) * 100 + '%' }} /></i><button type="button" className="sp-btn" onClick={() => setPage(page + 1)}>{T('Show more')}</button></div> : null}
           </div>
         </div>
       </div>

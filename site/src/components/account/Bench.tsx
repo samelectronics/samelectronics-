@@ -54,7 +54,7 @@ export default function Bench({ me, refresh }: { me: User; refresh: () => void }
     <div className="b3" data-no-glow="">
       {/* MB1: the bench opens like the shop does: a cinematic band, your name, your numbers */}
       <header className="b3-hero">
-        <div className="b3-hero-bg" aria-hidden="true"><i /><i /><span>BENCH</span></div>
+        <div className="b3-hero-bg" aria-hidden="true"><i /><i /></div>
         <div className="sp-wrap b3-hero-in">
           <nav className="b3-crumb" aria-label={T('Breadcrumb')}><a href="/">{T('Home')}</a><i>›</i><button type="button" onClick={() => go('overview')}>{T('My Bench')}</button>{sec !== 'overview' ? <><i>›</i><b>{T(label)}</b></> : null}</nav>
           <div className="b3-hero-row">

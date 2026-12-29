@@ -1,5 +1,5 @@
-<!-- Sam Electronics · Confirm signup. Paste into Supabase › Authentication › Email Templates › Confirm signup. Built by site/scripts/emails.mjs -->
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">Your Sam Electronics code is inside. It works once.</div>
+<!-- Sam Electronics · Confirm signup. Paste into Supabase › Authentication › Email Templates › Confirm signup. Built by site/scripts/emails.mjs. Icons load from the website (/assets/mail). -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Welcome to Sam Electronics. One quick step to open your Bench.</div>
 <div style="margin:0;padding:36px 12px;background:#1A1B1D;background-image:radial-gradient(120% 70% at 50% 0%,rgba(247,192,50,.16),rgba(247,192,50,0) 60%),linear-gradient(180deg,#26282B,#1A1B1D);font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#26282B">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto">
     <tr><td style="padding:0 6px 22px">
@@ -11,9 +11,13 @@
     <tr><td style="background:#fff;border-radius:22px;overflow:hidden">
       <div style="height:4px;background:#F7C032;background-image:linear-gradient(90deg,#F7C032,#FFD86B,#F7C032)"></div>
       <div style="padding:34px 32px 8px">
-        <div style="color:#8A6A10;font-size:11px;font-weight:700;letter-spacing:2.5px">WELCOME</div>
-        <div style="margin-top:8px;font-size:24px;line-height:1.25;font-weight:800;color:#26282B">Welcome to Sam Electronics.</div>
-        <div style="margin-top:10px;font-size:15px;line-height:1.6;color:#5A5D62">Type this code on the website to confirm your e-mail and open your Bench.</div>
+        <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+          <td style="width:56px;vertical-align:middle"><img src="https://samelectronics.vercel.app/assets/mail/k-welcome.png" width="44" height="44" alt="" style="display:block;border:0"></td>
+          <td style="padding-left:12px;vertical-align:middle;color:#8A6A10;font-size:11px;font-weight:700;letter-spacing:2.5px">WELCOME TO THE SHOP</td>
+        </tr></table>
+        <div style="margin-top:16px;font-size:24px;line-height:1.25;font-weight:800;color:#26282B">Welcome to Sam Electronics.</div>
+        <div style="margin-top:14px;font-size:15px;line-height:1.6;color:#26282B;font-weight:600">{{ if .Data.name }}Hi {{ .Data.name }},{{ else }}Hello,{{ end }}</div>
+        <div style="margin-top:6px;font-size:15px;line-height:1.65;color:#5A5D62">Thank you for joining us. We have sold phone parts and repaired phones from the same street in Deira since 2003, and your new account brings the counter to you. One quick step: type this code on the website to confirm your e-mail.</div>
       </div>
       <div style="padding:18px 32px 4px">
         <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#8C9096">YOUR CODE</div>
@@ -21,8 +25,12 @@
       </div>
       
       <div style="padding:20px 32px 6px"><div style="font-size:13px;color:#8C9096;margin-bottom:10px">Or open it in one tap:</div><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:13px 26px;background:#F7C032;color:#26282B;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none">Confirm my e-mail</a></div>
-      <div style="padding:16px 32px 26px;font-size:12px;line-height:1.55;color:#8C9096">The code works once and expires in 1 hour. Didn't create an account? Ignore this e-mail: nothing happens without the code.</div>
-      <div style="margin:0 20px;padding:20px 20px 12px;background:#F7F7F5;border-radius:16px">
+      <div style="padding:16px 32px 18px;font-size:12px;line-height:1.55;color:#8C9096">The code works once and expires in 1 hour. Didn't create an account? You can ignore this e-mail: nothing happens without the code.</div>
+      <div style="margin:6px 20px 0;padding:18px 18px 8px;background:#F7F7F5;border-radius:16px">
+        <div style="padding:0 2px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8A6A10">GOOD TO KNOW</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr><td style="width:40px;padding:6px 12px 10px 0;vertical-align:top"><img src="https://samelectronics.vercel.app/assets/mail/r-clock.png" width="28" height="28" alt="" style="display:block;border:0"></td><td style="padding:6px 0 10px;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">Answered by real people</b><br>The counter replies on WhatsApp and chat during opening hours, usually within minutes.</td></tr><tr><td style="width:40px;padding:6px 12px 10px 0;vertical-align:top"><img src="https://samelectronics.vercel.app/assets/mail/r-shield.png" width="28" height="28" alt="" style="display:block;border:0"></td><td style="padding:6px 0 10px;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">Warranty on every part</b><br>Up to 6 months, written on your invoice and kept in your Bench.</td></tr></table>
+      </div>
+      <div style="margin:10px 20px 0;padding:20px 20px 12px;background:#F7F7F5;border-radius:16px">
         <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#8A6A10">IN YOUR BENCH</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px">
           <tr><td style="padding:7px 0;vertical-align:top;width:22px"><div style="width:8px;height:8px;margin-top:6px;border-radius:50%;background:#F7C032"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">Orders</b> · every order with its status, from the site, WhatsApp or e-mail.</td></tr>
@@ -31,13 +39,14 @@
           <tr><td style="padding:7px 0;vertical-align:top;width:22px"><div style="width:8px;height:8px;margin-top:6px;border-radius:50%;background:#F7C032"></div></td><td style="padding:7px 0;font-size:14px;line-height:1.5;color:#5A5D62"><b style="color:#26282B">Messages</b> · real people at the counter answer during opening hours.</td></tr>
         </table>
       </div>
+      <div style="padding:20px 32px 4px;font-size:15px;line-height:1.6;color:#5A5D62">Speak soon,<br><b style="color:#26282B">The team at the counter</b><br><span style="font-size:13px">Sam Electronics, Deira · since 2003</span></div>
       <div style="padding:22px 20px 8px">
         <div style="padding:0 4px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8C9096">TALK TO THE SHOP</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;table-layout:fixed"><tr>
-          <td style="padding:4px"><a href="tel:+97142733031" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">&#9742;</span>Call</a></td>
-          <td style="padding:4px"><a href="https://wa.me/971503420015" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">&#9993;</span>WhatsApp</a></td>
-          <td style="padding:4px"><a href="mailto:samelectronics.uae@gmail.com" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">@</span>E-mail</a></td>
-          <td style="padding:4px"><a href="https://maps.app.goo.gl/EsZiUQy8HmzfJg6QA" style="display:block;padding:11px 6px;background:#3D3E3F;border-radius:12px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><span style="display:block;color:#F7C032;font-size:16px;line-height:1;margin-bottom:5px">&#10148;</span>Directions</a></td>
+          <td style="padding:4px"><a href="tel:+97142733031" style="display:block;padding:12px 6px 11px;background:#3D3E3F;border-radius:14px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><img src="https://samelectronics.vercel.app/assets/mail/c-call.png" width="30" height="30" alt="" style="display:block;margin:0 auto 7px;border:0">Call</a></td>
+          <td style="padding:4px"><a href="https://wa.me/971503420015" style="display:block;padding:12px 6px 11px;background:#3D3E3F;border-radius:14px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><img src="https://samelectronics.vercel.app/assets/mail/c-whatsapp.png" width="30" height="30" alt="" style="display:block;margin:0 auto 7px;border:0">WhatsApp</a></td>
+          <td style="padding:4px"><a href="mailto:samelectronics.uae@gmail.com" style="display:block;padding:12px 6px 11px;background:#3D3E3F;border-radius:14px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><img src="https://samelectronics.vercel.app/assets/mail/c-mail.png" width="30" height="30" alt="" style="display:block;margin:0 auto 7px;border:0">E-mail</a></td>
+          <td style="padding:4px"><a href="https://maps.app.goo.gl/EsZiUQy8HmzfJg6QA" style="display:block;padding:12px 6px 11px;background:#3D3E3F;border-radius:14px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;text-align:center"><img src="https://samelectronics.vercel.app/assets/mail/c-maps.png" width="30" height="30" alt="" style="display:block;margin:0 auto 7px;border:0">Directions</a></td>
         </tr></table>
       </div>
       <div style="padding:14px 32px 28px;font-size:13px;line-height:1.6;color:#5A5D62">
@@ -48,12 +57,14 @@
       </div>
     </td></tr>
     <tr><td style="padding:22px 10px 0;text-align:center;font-size:12px;line-height:1.7;color:#9A9DA2">
-      <a href="https://instagram.com/samelectronics.uae" style="color:#F7C032;text-decoration:none;font-weight:600">Instagram</a> &nbsp;·&nbsp;
-      <a href="https://tiktok.com/@samelectronics.uae" style="color:#F7C032;text-decoration:none;font-weight:600">TikTok</a> &nbsp;·&nbsp;
-      <a href="https://facebook.com/samelectronics.uae" style="color:#F7C032;text-decoration:none;font-weight:600">Facebook</a> &nbsp;·&nbsp;
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 12px"><tr>
+        <td style="padding:0 5px"><a href="https://instagram.com/samelectronics.uae"><img src="https://samelectronics.vercel.app/assets/mail/s-instagram.png" width="32" height="32" alt="Instagram" style="display:block;border:0"></a></td>
+        <td style="padding:0 5px"><a href="https://tiktok.com/@samelectronics.uae"><img src="https://samelectronics.vercel.app/assets/mail/s-tiktok.png" width="32" height="32" alt="TikTok" style="display:block;border:0"></a></td>
+        <td style="padding:0 5px"><a href="https://facebook.com/samelectronics.uae"><img src="https://samelectronics.vercel.app/assets/mail/s-facebook.png" width="32" height="32" alt="Facebook" style="display:block;border:0"></a></td>
+      </tr></table>
       <a href="https://samelectronics.vercel.app" style="color:#F7C032;text-decoration:none;font-weight:600">samelectronics.vercel.app</a><br>
       Phone parts, repairs and wholesale from Deira, shipped worldwide.<br>
-      You get this e-mail because someone used this address on our website.
+      You get this e-mail because this address was used to create an account on our website.
     </td></tr>
   </table>
 </div>

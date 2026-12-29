@@ -21,7 +21,7 @@ export function PageHero({ eb, title, accent, sub, crumb, children, right }: { e
         <i className="cine-floor" /><i className="cine-grain" />
         <HeroBack word={String(word)} />
       </div>
-      <span className="cine-word" style={{ ['--n' as string]: String(word).length }} aria-hidden="true" data-no-i18n="">{word}</span>
+      {/* R39 (owner): no big background word on any page header, like Shop */}
       <div className="sp-wrap sp-hero-in">
         <div className="sp-hero-l">
           {crumb ? (
