@@ -214,3 +214,44 @@ html body #quality.bt .bt-w { font-size: max(11px, calc(72px * var(--rs))); line
 html[dir='rtl'] body #quality.bt .bt-w { font-size: calc(64px * var(--rs)); line-height: 1.2; letter-spacing: 0; }
 html body:not(#r0):not(#r1):not(#r2) #quality.bt .bt-w > :is(.bt-w-o, .bt-w-f) { font-size: inherit !important; line-height: inherit !important; letter-spacing: inherit !important; }
 html[dir='rtl'] body .sh-skip { right: auto !important; left: 14px !important; transform: none !important; }
+
+/* R41 · one mouse light for the whole page: no fade band at a section's edge, the light simply runs on into the next one (C1, E1) */
+html body .se-mglow { -webkit-mask-image: none !important; mask-image: none !important; opacity: 1 !important; border-radius: 0; }
+
+/* R41 · the Teardown's floor runs into the showroom: graphite (never black), landing on the exact white What we offer starts
+   with, and the mouse light lies on it too, so nothing is cut at the border (C1) */
+html body #teardown .td-stage::after { background: linear-gradient(180deg, rgba(38,40,43,0) 0%, rgba(38,40,43,.55) 55%, #26282B 100%) !important; }
+html body #teardown::after { --tdh: 260px; height: var(--tdh); background: radial-gradient(330px circle at var(--mgx, -999px) calc(var(--mgb, 9999px) * -1 + var(--tdh)), rgba(247,192,50,var(--mgk, 0)), rgba(247,192,50,calc(var(--mgk, 0) * .4)) 40%, rgba(247,192,50,0)), linear-gradient(180deg, #26282B 0%, #26282B 4%, #27292C 8%, #292B2E 12%, #2E3032 17%, #343638 21%, #3C3E41 25%, #47484B 29%, #535457 33%, #616265 38%, #707173 42%, #808283 46%, #919294 50%, #A2A2A4 54%, #B2B3B4 58%, #C1C2C2 62%, #CFD0D0 67%, #DBDCDC 71%, #E6E6E6 75%, #EEEEEF 79%, #F4F4F5 83%, #F9F9F9 88%, #FBFBFB 92%, #FCFCFC 96%, #FCFCFC 100%) !important; background-blend-mode: multiply, normal !important; }
+@media (max-width: 860px) { html body #teardown::after { height: 170px; background: linear-gradient(180deg, #26282B 0%, #26282B 4%, #27292C 8%, #292B2E 12%, #2E3032 17%, #343638 21%, #3C3E41 25%, #47484B 29%, #535457 33%, #616265 38%, #707173 42%, #808283 46%, #919294 50%, #A2A2A4 54%, #B2B3B4 58%, #C1C2C2 62%, #CFD0D0 67%, #DBDCDC 71%, #E6E6E6 75%, #EEEEEF 79%, #F4F4F5 83%, #F9F9F9 88%, #FBFBFB 92%, #FCFCFC 96%, #FCFCFC 100%) !important; } }
+
+/* R41 (B2: "the text is a bit cut from the bottom") · the mask a title slides out of has room for tails and dots in every
+   language: y and g in English, the dots under في in Arabic, the lower vowels in Hindi */
+html body :is(h1, h2, h3) > span:has(> span:only-child):not(.td-msg-ln):not(#x) { padding-block: .12em .26em !important; margin-block: -.12em -.26em !important; }
+html[dir='rtl'] body :is(h1, h2, h3) > span:has(> span:only-child):not(.td-msg-ln):not(#x) { padding-block: .14em .4em !important; margin-block: -.14em -.4em !important; }
+/* these icons already flip as a whole in right-to-left languages: the shared arrow rule must not flip them back */
+html[dir='rtl'] body :is(a.wo-shop, .cx-btn, .fnl-acts .sgb-b, .wf-real) > svg path { transform: none !important; }
+/* the Teardown on upright screens: graphite to the very end, so its floor meets the fade without a step */
+@media (max-width: 1100px) and (max-aspect-ratio: 10/11) { html body #teardown { background-color: #26282B; } }
+
+/* R41 · What we offer (H14, H43): one main part per family, all at one height, and a short line of what is inside */
+html body #families .wo-line { font: 400 calc(14px * var(--rs, 1))/1.45 Inter, sans-serif; color: #C9CCD1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* R41 · the family cards on upright screens. Phone: two real columns (an older "swipe row" rule squeezed all eight cards
+   into a thin strip); tablet: four columns whose pictures stay inside their frame. Photo grid and text grid share the rows. */
+@media (max-width: 700px) {
+  html body #families.sp-sec .wo-grid, html body:not(#f0) #families .wo-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: 478px 352px 346px 346px !important; gap: 12px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  html body:not(#f0) #families .wo-stage { left: 8px; right: 8px; top: 8px; height: 132px; }
+  html body:not(#f0) #families .wo-pose { width: 178px !important; height: 178px !important; top: -18px !important; margin-left: -77px !important; }
+  html[dir='rtl'] body:not(#f0) #families .wo-pose { margin-left: -101px !important; }
+  html body:not(#f0) #families .wo-body { left: 12px; right: 12px; top: 150px; bottom: 12px; gap: 6px; }
+  html body:not(#f0) #families .wo-line { font-size: 12px; line-height: 1.4; }
+  html body:not(#f0) #families .wo-chips { max-height: none !important; }
+  html body:not(#f0) #families .wo-foot { margin-top: auto; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  html body:not(#f0) #families .wo-grid { grid-template-rows: 526px 440px !important; }
+  html body:not(#f0) #families .wo-stage { height: 160px; }
+  html body:not(#f0) #families .wo-pose { width: 208px !important; height: 208px !important; top: -18px !important; margin-left: -89px !important; }
+  html[dir='rtl'] body:not(#f0) #families .wo-pose { margin-left: -119px !important; }
+  html body:not(#f0) #families .wo-body { top: 180px; }
+}

@@ -253,7 +253,7 @@ function render(v: Vals) {
                   inset: '0',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4,minmax(0,300px))',
-                  gridTemplateRows: '436px 436px', /* H.4: room for three full tag rows */
+                  gridTemplateRows: '436px 392px', /* H.4: room for three full tag rows; the second row has one, so it is shorter */
                   gap: '24px',
                   justifyContent: 'space-between',
                 }}
@@ -289,7 +289,7 @@ function render(v: Vals) {
                   zIndex: '2',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4,minmax(0,300px))',
-                  gridTemplateRows: '436px 436px', /* H.4: room for three full tag rows */
+                  gridTemplateRows: '436px 392px', /* H.4: room for three full tag rows; the second row has one, so it is shorter */
                   gap: '24px',
                   justifyContent: 'space-between',
                 }}
@@ -320,6 +320,7 @@ function render(v: Vals) {
                               {' models'}
                             </span>
                           )}
+                          {v.f?.line ? <span className="wo-line">{String(v.f.line)}</span> : null}
                           <span data-w={`ch${s(v.f?.i)}`} className="wo-chips">
                             {(Array.isArray(v.f?.chips) ? v.f?.chips : []).map((c: any, j: number) => (
                               <span key={j} className="wo-tagw">

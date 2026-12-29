@@ -25,8 +25,19 @@ class Component extends DCLogic {
       window.addEventListener('scroll', this.sc, { passive: true });
     }
     this.measure();
+    // R41 (owner: Samsoom never sits on a button): when the page comes to rest he steps up to the nearest clear spot
+    this.dg = () => { clearTimeout(this.dgT); this.dgT = setTimeout(() => this.dodge(), 260); };
+    window.addEventListener('scroll', this.dg, { passive: true }); window.addEventListener('resize', this.dg); this.later(1500, () => this.dodge());
   }
-  componentWillUnmount() { this.dead = true; this.sch && this.sch.stop(); this.tm.forEach(clearTimeout); window.removeEventListener('mousemove', this.mm); window.removeEventListener('scroll', this.sc); }
+  dodge() {
+    const root = this.rootRef.current; if (this.dead || !root) return;
+    const r = root.getBoundingClientRect(), up = this.dy || 0, y0 = r.top + up, rtl = document.documentElement.dir === 'rtl', d = r.height || 56;
+    const x0 = rtl ? r.left : r.right - d, hit = (dy) => { for (const [fx, fy] of [[0, 0], [1, 0], [0, 1], [1, 1], [.5, .5], [.5, 0], [.5, 1], [0, .5], [1, .5]]) for (const el of document.elementsFromPoint(x0 + 2 + fx * (d - 4), y0 - dy + 2 + fy * (d - 4))) {
+      if (root.contains(el)) continue; const b = el.closest('a,button,input,select,textarea,[role="button"]'); if (b) { const q = b.getBoundingClientRect(); if (q.width * q.height < innerWidth * innerHeight * .12) return true; } } return false; };
+    let dy = 0; if (hit(0)) for (let k = 12; k <= 216; k += 12) if (!hit(k)) { dy = k + (hit(k + 8) ? 0 : 8); break; }
+    if (dy !== up) { this.dy = dy; root.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; root.style.transform = dy ? 'translateY(-' + dy + 'px)' : ''; }
+  }
+  componentWillUnmount() { this.dead = true; clearTimeout(this.dgT); window.removeEventListener('scroll', this.dg); window.removeEventListener('resize', this.dg); this.sch && this.sch.stop(); this.tm.forEach(clearTimeout); window.removeEventListener('mousemove', this.mm); window.removeEventListener('scroll', this.sc); }
   componentDidUpdate() { this.measure(); }
   later(d, f) { this.tm.push(setTimeout(f, d)); }
   // owner R20 #7: more "oh, they have this too" lines, mixed in between the page hints

@@ -2064,3 +2064,4 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [ ] R40-6 The rest of the Home list (loading screen, scroll, scrollbar, hero circuits, iPad ad, mouse glow, buttons, pop-ups, teardown, rig, families, sounds). To do next.
 
 - 29 Dec (R41): the iPad, teardown and rig ads rebuilt in one cinema style; rig section relaid for phone and tablet, end buttons fixed, ad waits for the three ticks. Waiting for the owner to look.
+- 29 Dec evening: the owner REJECTED all three R41 ads and the part pictures (AD1-AD7 in HOME_CHECKLIST.md). Reopened.

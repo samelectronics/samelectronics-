@@ -5518,5 +5518,6 @@ const DICT: Record<string, string> = {
   "Is airplane mode on?": "کیا ایئرپلین موڈ آن ہے؟",
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "آپ کے آلے کے تمام کنکشن ایک ساتھ ختم ہو گئے۔ ایئرپلین موڈ بند کریں اور وہیں سے جاری رکھیں۔",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "اپنا وائی فائی چیک کریں اور یہ کہ ایئرپلین موڈ بند ہے۔ کھلے صفحات نظر آتے رہیں گے۔",
+  "Screwdrivers, spudgers and suction cups": "اسکرو ڈرائیور، اسپجر اور سکشن کپ",
 };
 export default DICT;

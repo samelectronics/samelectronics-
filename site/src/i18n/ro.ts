@@ -5201,5 +5201,6 @@ const DICT: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Dispozitivul tău a pierdut toate conexiunile deodată. Oprește modul avion și continuă de unde ai rămas.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Verifică Wi-Fi-ul și dacă modul avion este oprit. Paginile deschise rămân vizibile.",
   "Take any phone apart.": "Demontează orice telefon.",
+  "Screwdrivers, spudgers and suction cups": "Șurubelnițe, spatule și ventuze",
 };
 export default DICT;

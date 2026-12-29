@@ -5180,5 +5180,6 @@ const DICT: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Sabay-sabay nawala ang lahat ng koneksyon ng device mo. I-off ang airplane mode at ituloy kung saan ka huminto.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Tingnan ang Wi-Fi mo at kung naka-off ang airplane mode. Mananatiling bukas ang mga page.",
   "Take any phone apart.": "Kalasin ang kahit anong phone.",
+  "Screwdrivers, spudgers and suction cups": "Mga screwdriver, spudger at suction cup",
 };
 export default DICT;

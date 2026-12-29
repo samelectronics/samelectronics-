@@ -24,7 +24,7 @@ class Component extends DCLogic {
   T = { rise0: 0.10, rise1: 0.15, pwr0: 0.165, pwr1: 0.185, lay0: 0.19, lay1: 0.26, l0: 0.27, ls: 0.055, ld: 0.05, b8: 0.655, sh0: 0.68, sh1: 0.745, re0: 0.75, rs: 0.0143, st0: 0.852, st1: 0.89, fin0: 0.89 };
   // owner R20 #5: every layer is labelled with its Shop family (Display · Housing · Power & charging · Cameras ·
   // Audio & sensors · Flex & small parts) and its button opens that whole family in the Shop (all its categories)
-  L = [['Screen', 'SCR', 'DISPLAY', 'Shop display', 'scr'], ['Frame', 'FRM', 'HOUSING', 'Shop housing', 'frm'], ['Flex cables', 'FLX', 'POWER & CHARGING', 'Shop power & charging', 'flx'], ['Audio & sensors', 'AUD', 'AUDIO & SENSORS', 'Ask for a part', 'aud'] /* H.2.8a (owner CC47: "we sell parts not whole boards"): this layer is the earpiece, microphone and sensors (Shop family Audio & sensors, on request) */, ['Battery', 'BAT', 'POWER & CHARGING', 'Shop power & charging', 'bat'], ['Cameras', 'CAM', 'CAMERAS', 'Shop cameras', 'cam'], ['Small parts', 'SML:1', 'FLEX & SMALL PARTS', 'Shop flex & small parts', 'sml'], ['Back glass', 'BCV', 'HOUSING', 'Shop housing', 'bcv']];
+  L = [['Screen', 'SCR', 'DISPLAY', 'Shop display', 'scr'], ['Frame', 'FRM', 'HOUSING', 'Shop housing', 'frm'], ['Flex cables', 'FLX', 'POWER & CHARGING', 'Shop power & charging', 'flx'], ['Audio & sensors', 'AUD', 'AUDIO & SENSORS', 'Ask for a part', 'aud'] /* H.2.8a (owner CC47: "we sell parts not whole boards"): this layer is the earpiece, microphone and sensors (Shop family Audio & sensors, on request) */, ['Battery', 'BAT', 'POWER & CHARGING', 'Shop power & charging', 'bat'], ['Cameras', 'CAM', 'CAMERAS', 'Shop cameras', 'cam'], ['Small parts', 'SML', 'FLEX & SMALL PARTS', 'Shop flex & small parts', 'sml'], ['Back glass', 'BCV', 'HOUSING', 'Shop housing', 'bcv']];
   // desktop steps: Intro · 01–08 · Reassembly · Final call (p on the shared timeline)
   S = [0.15, 0.185, 0.32, 0.375, 0.43, 0.485, 0.54, 0.595, 0.65, 0.668, 0.85, 1];
   opBusy() { return !this.isMob() && this.state.oT < 3.4; }
@@ -307,7 +307,8 @@ class Component extends DCLogic {
     const LAYER = { display: 0, power: 4, housing: 7, cameras: 5, audio: 3, small: 6, acc: 8, tools: 9 };
     const xi = (k) => (window.SE_SHOTS ? window.SE_SHOTS.url(k, 240) : '');
     const chips = FAMILIES.map((f, i) => { const on = s.hov === i, k = chIn(i), img = xi(f.img), cd = f.cats.join(','), req = f.soon === 'req', ly = LAYER[f.id];
-      const stock = req ? (f.id === 'acc' ? 'Screen protectors' : 'On request') : fmt(stat(cd || 'TLS').stock) + ' in stock';
+      const none = P.length > 0 && !P.some((x) => (cd || 'TLS').split(',').includes(x.category)); /* R41: nothing in the catalogue yet: say so, no invented number */
+      const stock = req || none ? (f.id === 'acc' ? 'Screen protectors' : 'On request') : fmt(stat(cd || 'TLS').stock) + ' in stock';
       return { t: f.name, kind: f.id, stock, img, hasImg: !!img, noImg: !img, o: k.toFixed(3), y: on ? -4 : Math.round((1 - k) * 14), rt: on ? 'perspective(240px) rotateY(-18deg) rotateZ(-3deg) scale(1.07)' : 'none', ln: on ? 1 : 0, sh: on ? '0 18px 36px rgba(0,0,0,.34)' : '0 10px 24px rgba(0,0,0,.18)', bd: on ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.1)',
         go: (ev) => { ev && ev.preventDefault && ev.preventDefault(); if (f.id === 'audio') { window.dispatchEvent(new CustomEvent('se:request-part', { detail: { part: 'p15' } })); return; } window.dispatchEvent(new CustomEvent('se:shop', { detail: { cat: f.id === 'acc' ? 'acc' : cd || 'TLS', family: f.id } })); },
         enter: () => { if (performance.now() - (this.lastMM || 0) > 200) return; this.td.hover = ly; this.setState({ hov: i }); }, move: (ev) => { if (this.td.hover === ly && this.state.hov === i) return; if (!ev.movementX && !ev.movementY) return; this.td.hover = ly; this.setState({ hov: i }); } /* R40: a real move of the mouse always opens the part, even when the browser was busy as it arrived */, leave: () => { if (this.td.hover === ly) this.td.hover = null; if (this.state.hov === i) this.setState({ hov: -1 }); } }; });
@@ -381,7 +382,7 @@ class Component extends DCLogic {
       railFill: (allLit ? 1 : Math.max(0, act) / 7).toFixed(3),
       prev: () => this.goStep(Math.max(-1, act - 1)), next: () => this.goStep(Math.min(7, act + 1)), replay: () => { this.stopAuto(); this.at(0.02); setTimeout(() => this.play(), 200); },
       openFmp: (ev) => { ev && ev.preventDefault && ev.preventDefault(); window.dispatchEvent(new CustomEvent('se:fmp', { detail: {} })); }, shopAll: go('models'),
-      card: { cat: a[2], name: a[0], kind: a[4], stock: fmt(cs.stock), brands: fmt(cs.brands), grades: cs.grades, cta: a[3], go: go('models') } };
+      card: { cat: a[2], name: a[0], kind: a[4], req: a[4] === 'aud', stock: a[4] === 'aud' ? '5' : fmt(cs.stock), brands: fmt(a[4] === 'aud' ? stat('*').brands : cs.brands), grades: a[4] === 'aud' ? [] : cs.grades, cta: a[3], go: go('models') } };
   }
 }
 

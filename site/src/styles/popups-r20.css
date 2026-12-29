@@ -1667,7 +1667,7 @@ html body .shop .dt.on b { color: #FFFFFF !important; } html body .shop .dt.on s
       repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
       radial-gradient(55% 32% at 74% 36%, rgba(247,192,50,.13), rgba(247,192,50,0) 72%),
       radial-gradient(90% 26% at 50% 0%, rgba(226,232,238,.08), rgba(226,232,238,0) 80%),
-      radial-gradient(80% 55% at 50% 38%, #3A3C41 0%, #303236 34%, #26282B 70%, #1C1D20 100%) !important;
+      radial-gradient(80% 55% at 50% 38%, #3A3C41 0%, #303236 34%, #292B2E 70%, #26282B 100%) !important;
   }
 }
 /* R30 D7 (owner: "cookies: is that the best design?"): the choices lead, not four big yellow "Read more" bars. Each

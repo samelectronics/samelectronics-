@@ -5202,5 +5202,6 @@ const DICT: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Zure gailuak konexio guztiak batera galdu ditu. Itzali hegaldi modua eta jarraitu utzi zenuen lekutik.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Begiratu Wi-Fia eta hegaldi modua itzalita dagoela. Irekitako orriak ikusgai daude.",
   "Take any phone apart.": "Desmuntatu edozein telefono.",
+  "Screwdrivers, spudgers and suction cups": "Bihurkinak, espatulak eta bentosak",
 };
 export default DICT;

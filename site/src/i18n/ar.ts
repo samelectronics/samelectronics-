@@ -6120,4 +6120,5 @@ export const R8: Record<string, string> = {
   "Is airplane mode on?": "هل وضع الطيران مُفعّل؟",
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "فقد جهازك كل الاتصالات دفعة واحدة. أوقف وضع الطيران وتابع من حيث توقفت.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "تحقق من الواي فاي ومن إيقاف وضع الطيران. الصفحات المفتوحة تبقى ظاهرة.",
+  "Screwdrivers, spudgers and suction cups": "مفكات وأدوات فتح وكؤوس شفط",
 };

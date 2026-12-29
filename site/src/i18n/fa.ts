@@ -5518,5 +5518,6 @@ const DICT: Record<string, string> = {
   "Is airplane mode on?": "آیا حالت هواپیما روشن است؟",
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "دستگاه شما همهٔ اتصال‌ها را یک‌باره از دست داد. حالت هواپیما را خاموش کنید و از همان‌جا ادامه دهید.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "وای‌فای را بررسی کنید و مطمئن شوید حالت هواپیما خاموش است. صفحه‌های باز همچنان دیده می‌شوند.",
+  "Screwdrivers, spudgers and suction cups": "پیچ‌گوشتی، اسپاتول و ساکشن کاپ",
 };
 export default DICT;

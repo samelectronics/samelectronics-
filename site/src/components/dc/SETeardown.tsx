@@ -178,7 +178,7 @@ function render(v: Vals) {
                                 >
                                   <span
                                     style={cssToObj(
-                                      `display:inline-block;color:transparent;background-image:linear-gradient(105deg,#FFFFFF 0%,#FFFFFF 46.5%,#FFE9A8 48%,#F7C032 49.2%,#FFFFFF 50%,#F7C032 50.8%,#FFE9A8 52%,#FFFFFF 53.5%,#FFFFFF 100%) /* R6 §05 B: a real yellow scanner light, leaving the letters white */;background-size:${v.w?.bs ? v.w.bs + 'px' : '300%'} 100%;background-position:${v.w?.bs ? v.w.bx + 'px' : s(v.w?.bp) + '%'} 0;background-repeat:no-repeat;background-color:#FFFFFF;-webkit-background-clip:text;background-clip:text;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform-origin:50% 100%;transform:translateY(${s(v.w?.y)}px) scale(${s(v.w?.sc)});will-change:transform,filter`,
+                                      `display:inline-block;padding:.1em 0 .24em;margin:-.1em 0 -.24em;color:transparent;background-image:linear-gradient(105deg,#FFFFFF 0%,#FFFFFF 46.5%,#FFE9A8 48%,#F7C032 49.2%,#FFFFFF 50%,#F7C032 50.8%,#FFE9A8 52%,#FFFFFF 53.5%,#FFFFFF 100%) /* R6 §05 B: a real yellow scanner light, leaving the letters white */;background-size:${v.w?.bs ? v.w.bs + 'px' : '300%'} 100%;background-position:${v.w?.bs ? v.w.bx + 'px' : s(v.w?.bp) + '%'} 0;background-repeat:no-repeat;background-color:#FFFFFF;-webkit-background-clip:text;background-clip:text;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform-origin:50% 100%;transform:translateY(${s(v.w?.y)}px) scale(${s(v.w?.sc)});will-change:transform,filter`,
                                     )}
                                   >
                                     {t(v.w?.w)}
@@ -464,7 +464,7 @@ function render(v: Vals) {
                             <span className="td-msg-ln" style={{ display: 'block', overflow: 'visible', padding: '0 .04em .06em 0', marginBottom: '-.1em' }}>
                               <span
                                 style={cssToObj(
-                                  `display:inline-block;white-space:normal;text-wrap:balance;max-width:100%;padding-bottom:.08em;color:transparent;background-image:linear-gradient(100deg,${s(v.w?.c)} 0%,${s(v.w?.c)} 42%,${s(v.w?.sh)} 50%,${s(v.w?.c)} 58%,${s(v.w?.c)} 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform-origin:0 70%;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform:scale(${s(v.w?.sc)});animation:${s(v.w?.anim)}`,
+                                  `display:inline-block;white-space:normal;text-wrap:balance;max-width:100%;padding:.12em 0 .24em;margin:-.12em 0 -.16em;color:transparent;background-image:linear-gradient(100deg,${s(v.w?.c)} 0%,${s(v.w?.c)} 42%,${s(v.w?.sh)} 50%,${s(v.w?.c)} 58%,${s(v.w?.c)} 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform-origin:0 70%;opacity:${s(v.w?.o)};filter:${s(v.w?.f)};transform:scale(${s(v.w?.sc)});animation:${s(v.w?.anim)}`,
                                 )}
                               >
                                 {t(v.w?.t)}
@@ -786,7 +786,7 @@ function render(v: Vals) {
               {'\n    '}
               <div
                 style={cssToObj(
-                  `position:absolute;inset:0;background:linear-gradient(180deg,#26282B 0%,#26282B 70%,#141517 100%);opacity:${s(v.bg?.g)};pointer-events:none`,
+                  `position:absolute;inset:0;background:linear-gradient(180deg,#26282B 0%,#26282B 100%);opacity:${s(v.bg?.g)};pointer-events:none`,
                 )}
               ></div>
               {'\n    \n    '}
@@ -1029,7 +1029,7 @@ function render(v: Vals) {
                       {'\n          '}
                       <span style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                         <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '10.5px', color: 'rgba(255,255,255,.85)' }}>
-                          IN STOCK
+                          {v.card?.req ? <span style={{ textTransform: 'uppercase' }}>{t('named parts')}</span> : t('IN STOCK')}
                         </span>
                         <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: '700', fontSize: '20px' }}>
                           {t(v.card?.stock)}
@@ -1040,7 +1040,7 @@ function render(v: Vals) {
                         <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '10.5px', color: 'rgba(255,255,255,.85)' }}>
                           BRANDS
                         </span>
-                        <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '18px', fontWeight: '700', color: '#F7C032' }}>
+                        <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '20px', fontWeight: '700', color: '#F7C032' }}>
                           {t(v.card?.brands)}
                         </span>
                       </span>
@@ -1068,14 +1068,14 @@ function render(v: Vals) {
                           placeItems: 'center',
                           height: '44px',
                           borderRadius: '10px',
-                          border: '1px solid rgba(255,255,255,.2)',
-                          background: 'transparent',
+                          border: '0',
+                          background: 'rgba(255,255,255,.12)',
                           color: '#FFFFFF',
                           cursor: 'pointer',
                         }}
                       >
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                          <path d="M15 6l-6 6 6 6"></path>
+                          <path d="m15 6-6 6 6 6"></path>
                         </svg>
                       </button>
                       {'\n          '}
@@ -1108,8 +1108,8 @@ function render(v: Vals) {
                           placeItems: 'center',
                           height: '44px',
                           borderRadius: '10px',
-                          border: '1px solid rgba(255,255,255,.2)',
-                          background: 'transparent',
+                          border: '0',
+                          background: 'rgba(255,255,255,.12)',
                           color: '#FFFFFF',
                           cursor: 'pointer',
                         }}

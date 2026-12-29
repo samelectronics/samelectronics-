@@ -5204,5 +5204,6 @@ const DICT: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "您的设备同时失去了所有连接。请关闭飞行模式，然后从刚才的地方继续。",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "请检查 Wi-Fi，并确认飞行模式已关闭。已打开的页面仍可查看。",
   "Take any phone apart.": "拆开任何手机。",
+  "Screwdrivers, spudgers and suction cups": "螺丝刀、撬棒和吸盘",
 };
 export default DICT;

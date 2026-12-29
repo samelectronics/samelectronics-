@@ -5202,5 +5202,6 @@ const DICT: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Na'urarka ta rasa duk haɗin intanet lokaci guda. Kashe yanayin jirgin sama ka ci gaba daga inda ka tsaya.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Duba Wi-Fi ɗinka da cewa yanayin jirgin sama a kashe yake. Shafukan da aka buɗe za su ci gaba da nunawa.",
   "Take any phone apart.": "Kwance kowace waya.",
+  "Screwdrivers, spudgers and suction cups": "Sukudireba, spudger da kofunan tsotsa",
 };
 export default DICT;
