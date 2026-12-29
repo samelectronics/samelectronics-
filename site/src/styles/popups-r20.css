@@ -296,12 +296,6 @@ html body section#reviews.rv::before { background: radial-gradient(closest-side,
 html body section#reviews.rv::after { background: none !important; }
 
 /* R22 #44 — scrollbars: one clean thin yellow line */
-html *::-webkit-scrollbar { width: 6px !important; height: 6px !important; background: transparent !important; }
-html *::-webkit-scrollbar-track { background: transparent !important; }
-html *::-webkit-scrollbar-thumb { background: #F7C032 !important; border: 0 !important; border-radius: 3px !important; background-clip: border-box !important; }
-html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: #FFD24A !important; box-shadow: 0 0 6px rgba(247,192,50,.8); }
-html *::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
-@supports (-moz-appearance: none) { html * { scrollbar-width: thin !important; scrollbar-color: #F7C032 transparent !important; } }
 /* R22 #37 — no white mist: the belt runs edge to edge, cards clip cleanly at the screen edge */
 html body #reviews .rv-row { -webkit-mask-image: none !important; mask-image: none !important; }
 
@@ -674,8 +668,6 @@ html[dir="rtl"] body .se-et2 i, html[dir="rtl"] body .se-et2[data-pill] i { anim
    right in other-direction languages, and Samsoom stays down in his place"): on laptop the bar is anchored to the reading-start side and
    stops short of Samsoom's corner; Samsoom keeps his own position */
 @media (min-width: 761px) {
-  html body .sc2-banner { left: 20px !important; right: auto !important; margin: 0 !important; width: auto !important; max-width: min(900px, calc(100vw - 150px)) !important; }
-  html[dir="rtl"] body .sc2-banner { right: 20px !important; left: auto !important; }
   html.se-ck-on body div:has(> button[data-tour="samsoom"]) { bottom: 24px !important; }
 }
 
@@ -1750,31 +1742,10 @@ html body .shop .dt.on b { color: #FFFFFF !important; } html body .shop .dt.on s
 /* R30 D7 (owner: "cookies: is that the best design?"): the choices lead, not four big yellow "Read more" bars. Each
    category: icon, name, type, one line, its switch; "Details" is a quiet text link with a chevron that turns when open;
    the details read as small label-over-value pairs (no squeezed two columns on a phone); the open card gets a yellow edge */
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u { display: inline-flex !important; align-items: center; gap: 6px; width: max-content !important; min-width: 0 !important; max-width: max-content !important; justify-self: start !important; align-self: start !important; height: auto !important; min-height: 0 !important; padding: 2px 0 !important; margin-top: 6px !important;
-  background: none !important; box-shadow: none !important; border-radius: 0 !important; color: #26282B !important; font: 600 12.5px/1.2 Inter, sans-serif !important; text-decoration: none !important; border-bottom: 2px solid #F7C032 !important; transform: none !important; }
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u:hover { background: none !important; box-shadow: none !important; color: #000 !important; }
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u::after { content: '' !important; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; }
-html body .sc2-panel .sc2-cat2[open] summary .sc2-ct u::after { transform: translateY(1px) rotate(225deg); }
-html body .sc2-panel .sc2-cat2[open] { box-shadow: inset 3px 0 0 #F7C032; }
-html[dir="rtl"] body .sc2-panel .sc2-cat2[open] { box-shadow: inset -3px 0 0 #F7C032; }
-html body .sc2-panel .sc2-cat2 dl { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; margin: 4px 14px 14px 62px !important; padding: 12px 14px !important; background: #FFFFFF; border-radius: 10px; }
-html body .sc2-panel .sc2-cat2 dl dt { font: 600 10px/1.2 'JetBrains Mono', monospace !important; letter-spacing: .12em; text-transform: uppercase; color: #6A6E74 !important; margin: 0 !important; grid-column: auto; }
-html body .sc2-panel .sc2-cat2 dl dd { font: 400 13px/1.45 Inter, sans-serif !important; color: #26282B !important; margin: -4px 0 4px !important; }
-html body .sc2-panel .sc2-cat2 dl { grid-auto-flow: row; }
 @media (max-width: 600px) {
-  html body .sc2-panel .sc2-cat2 dl { grid-template-columns: 1fr !important; margin: 2px 12px 12px !important; }
-  html body .sc2-panel .sc2-cat2 dl dt { grid-column: 1 !important; }
   /* phone banner: the title, then the line with the Cookies link under it, then the three buttons */
-  html body .sc2-banner .sc2-btxt { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
-  html body .sc2-banner .sc2-btxt span { font-size: 12.5px !important; line-height: 1.35 !important; color: #5C6066; }
-  html body .sc2-banner .sc2-btxt span a { font-size: 12.5px !important; }
 }
 /* R30 D7b (owner: "don't like the underlines"): Read more is a small soft chip, no underline */
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u { border-bottom: 0 !important; padding: 5px 10px !important; border-radius: 999px !important; background: #E6E7E9 !important; color: #26282B !important; font-size: 12px !important; }
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u:hover { background: #F7C032 !important; }
-html body .sc2-panel .sc2-cat2[open] summary .sc2-ct u { background: #26282B !important; color: #FFFFFF !important; }
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u::after { width: 5px; height: 5px; }
-html body .sc2-banner .sc2-btxt a { text-decoration: none !important; color: #26282B !important; font-weight: 700 !important; } html body .sc2-banner .sc2-btxt a:hover { color: #000 !important; }
 /* R30 D6 (owner: "the device info must not take too much space or be the main focus; breadcrumbs well designed").
    Product view breadcrumb: on the light sheet it was white-on-white. Now a clean trail: graphite steps with small
    chevrons, the part as the current step in a soft yellow chip; on phones it drops "Home" and scrolls sideways if long. */

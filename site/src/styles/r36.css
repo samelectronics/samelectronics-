@@ -2,28 +2,8 @@
 
 /* C4 · one scrollbar everywhere (page, lists, pop-ups, chats): never the flat "dead" yellow, never grey or graphite on
    hover; always the glowing brand yellow: a lit core, a bright edge and an inner glow, brighter while held. */
-html::-webkit-scrollbar, body::-webkit-scrollbar, html body *::-webkit-scrollbar { width: 10px !important; height: 10px !important; background: transparent !important; }
-html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, html body *::-webkit-scrollbar-track { background: rgba(38, 40, 43, .10) !important; border-radius: 999px !important; margin: 3px !important; box-shadow: inset 0 0 0 1px rgba(38, 40, 43, .06) !important; }
-html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, html body *::-webkit-scrollbar-thumb,
-html body *:hover::-webkit-scrollbar-thumb, html body *:focus-within::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #E5A312 0%, #F7C032 30%, #FFDD73 50%, #F7C032 70%, #E5A312 100%) padding-box !important;
-  border: 1.5px solid transparent !important; border-radius: 999px !important; min-height: 40px;
-  box-shadow: inset 0 0 0 1px rgba(255, 246, 214, .55), inset 0 0 6px rgba(255, 214, 90, .95) !important;
-}
-html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover, html body *::-webkit-scrollbar-thumb:hover,
-html::-webkit-scrollbar-thumb:active, body::-webkit-scrollbar-thumb:active, html body *::-webkit-scrollbar-thumb:active {
-  background: linear-gradient(90deg, #F2B21C 0%, #FFC93C 28%, #FFE58A 50%, #FFC93C 72%, #F2B21C 100%) padding-box !important;
-  box-shadow: inset 0 0 0 1px rgba(255, 244, 200, .9), inset 0 0 8px rgba(255, 200, 40, 1) !important;
-}
-html::-webkit-scrollbar-corner, html body *::-webkit-scrollbar-corner { background: transparent !important; }
-html::-webkit-scrollbar-button, html body *::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
 /* small boxes (lists, menus, chats) keep a slimmer bar of the same light */
-html body :where([role='listbox'], [role='menu'], .se-lm-list, .se-hs-list, .nb-list, .dp-list, .ss-drop, .st-l2-scroll, .bsel-list, .se-qs-langs, .fmq-grid, .fmq-parts, .fmq-brands, .ak-msgs, .ak-tmenu)::-webkit-scrollbar { width: 7px !important; height: 7px !important; }
 /* the page's own bar sits on a graphite rail so the yellow reads as lit, on light and dark pages alike */
-html::-webkit-scrollbar { background: #26282B !important; }
-html::-webkit-scrollbar-track { background: linear-gradient(90deg, #1A1B1D, #2C2E31 50%, #1A1B1D) !important; margin: 0 !important; border-radius: 0 !important; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .05) !important; }
-html[data-theme='dark']::-webkit-scrollbar-track, html[data-theme='dark'] body *::-webkit-scrollbar-track { background: rgba(255, 255, 255, .07) !important; }
-@supports (-moz-appearance: none) { html, html * { scrollbar-width: thin !important; scrollbar-color: #FFC93C rgba(38, 40, 43, .12) !important; } }
 
 /* J7 · owner: "when the bar turns into search + compare on scroll, the buttons at the top right stop working". The docked
    search's full-width wrapper caught every click over the bar; now only the search and its tools take clicks. */

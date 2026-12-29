@@ -91,11 +91,7 @@ html body .cx2.lit .cx2-copy { color: var(--lit-g); text-decoration-color: var(-
 html body .cx2.lit .cx2-qr .cx2-code { border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 14px -8px rgba(20,22,26,.35); }
 /* system message: our colours, a soft thin scrollbar that shows only while scrolling (HH p.2) */
 html body .cx2.lit .cx2-sys { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
-html body .cx2.lit .cx2-pv { scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .3s; }
-html body .cx2.lit .cx2-pv[data-scrolling] { scrollbar-color: rgba(38,40,43,.35) transparent; }
-html body .cx2.lit .cx2-pv::-webkit-scrollbar { width: 6px; } html body .cx2.lit .cx2-pv::-webkit-scrollbar-track { background: transparent; }
-html body .cx2.lit .cx2-pv::-webkit-scrollbar-thumb { border-radius: 6px; background: transparent; }
-html body .cx2.lit .cx2-pv[data-scrolling]::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--lit-y-hi), var(--lit-y-lo)); }
+html body .cx2.lit .cx2-pv { transition: scrollbar-color .3s; }
 
 /* Call: today + the week, today lit */
 html body .cx2.lit .cx2-hours { justify-content: center; }

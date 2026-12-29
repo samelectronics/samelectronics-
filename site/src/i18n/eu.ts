@@ -5195,5 +5195,8 @@ const DICT: Record<string, string> = {
   "48 h": "48 h",
   "30 days": "30 egun",
   "2 years": "2 urte",
+  "Light": "Argia",
+  "Dark": "Iluna",
+  "Quick settings": "Ezarpen azkarrak",
 };
 export default DICT;

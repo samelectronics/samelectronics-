@@ -10,7 +10,7 @@ import { MEDALS, unlock, visitMedal, level, XP, LEVELS, got } from '@/lib/achiev
 import LiveSam from '@/components/samsoom/LiveSam';
 const LEVELS_AT = (i: number) => LEVELS[i].at;
 import { T } from '@/components/site/ui';
-import { play, playRise } from '@/lib/sound';
+import { boom, playRise } from '@/lib/sound';
 
 // R24 #10 (owner: "the token-unlocked pop-up timer is too fast"): 3.6 s left no time to read the token, the points and the
 // level line; now 7 s (still a slim pill that never blocks anything, and it pauses while the pointer is on it)
@@ -32,9 +32,9 @@ export default function MedalWatch() {
     // R36 E2 (owner: "achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits
     // slightly below the newer one"): a small stack at the top, newest in front, at most three
     // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da
-    const run = (id: string) => { setShows((a) => [id, ...a.filter((x) => x !== id)].slice(0, 3)); playRise(4, 8); window.setTimeout(() => playRise(6, 8), 110); window.setTimeout(() => play('tada', true), 240);
+    const run = (id: string) => { setShows((a) => [id, ...a.filter((x) => x !== id)].slice(0, 3)); boom(false);
       // owner (doc 1): when a level is completed, a big, quick, fun pop-up: the tokens fly in and spread, the level, the reward, buttons and a cross
-      const md = MEDALS.find((x) => x.id === id), L0 = level(); if (md && L0.i > 0 && L0.xp - XP[md.tier] < LEVELS_AT(L0.i)) window.setTimeout(() => { setLv(L0.i); play('success'); }, 900); };
+      const md = MEDALS.find((x) => x.id === id), L0 = level(); if (md && L0.i > 0 && L0.xp - XP[md.tier] < LEVELS_AT(L0.i)) window.setTimeout(() => setLv(L0.i), 1500); };
     const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t);
       // the panel mounts a moment after its event, so look again before deciding
       window.setTimeout(() => { if (!busy()) { run(id); return; } const iv = window.setInterval(() => { if (!busy()) { window.clearInterval(iv); run(id); } }, 500); window.setTimeout(() => window.clearInterval(iv), 180000); }, 700); };
@@ -78,7 +78,7 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
   // owner (end of home p.25): "a sound effect of each achievement flying in, then they make a show and spread in order": a soft tick as each token lands
   // R33 G36 (owner: "bring back the suspense sound while the tokens come in, then the ta-da"): each landing token is one
   // note higher (the same rising scale as the tour steps), and once the last one lands the ta-da plays
-  useEffect(() => { const n = Math.min(10, earned.length), ts = Array.from({ length: n }, (_, k) => window.setTimeout(() => playRise(k, n + 1), 800 + k * 90 + 420)); ts.push(window.setTimeout(() => play('tada'), 800 + n * 90 + 620)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const n = Math.min(10, earned.length), ts = Array.from({ length: n }, (_, k) => window.setTimeout(() => playRise(k, n + 1), 800 + k * 90 + 420)); ts.push(window.setTimeout(() => boom(true), 800 + n * 90 + 420)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="lvs-veil" role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="lvs">

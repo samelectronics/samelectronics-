@@ -30,7 +30,7 @@
 .fp-cats button.on { background: rgba(247, 192, 50, .12); color: #F7C032; box-shadow: inset 0 0 0 1px rgba(247, 192, 50, .35); }
 .fp-cats small { padding: 2px 6px; border-radius: 5px; background: rgba(255, 255, 255, .07); color: #8C9096; font: 600 9.5px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
 
-.fp-body { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 26px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+.fp-body { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 26px; }
 
 /* brands: one identical card each, no family headings */
 .fp-brands { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
@@ -150,10 +150,10 @@
 .fmq-q:focus-within { box-shadow: inset 0 0 0 1.5px #F7C032; color: #F7C032; }
 .fmq-q input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: #fff; font: 500 13px Inter, sans-serif; }
 .fmq-q input::placeholder { color: #8C9096; }
-.fmq-grid { max-height: 340px; overflow: auto; scrollbar-width: thin; padding-inline-end: 2px; align-content: start; }
+.fmq-grid { max-height: 340px; overflow: auto; padding-inline-end: 2px; align-content: start; }
 .fmq-m i { display: block; font: 500 10px 'JetBrains Mono', monospace; font-style: normal; color: #F7C032; opacity: .85; margin: 1px 0; }
 .fmq-none { margin: 4px 4px 10px; font: 500 12.5px Inter, sans-serif; color: #9DA1A6; }
-.fmq-parts { display: flex; flex-direction: column; gap: 8px; max-height: 392px; overflow: auto; scrollbar-width: thin; }
+.fmq-parts { display: flex; flex-direction: column; gap: 8px; max-height: 392px; overflow: auto; }
 .fmq-ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px 4px; }
 .fmq-ph span { display: flex; flex-direction: column; align-items: flex-end; text-align: end; }
 .fmq-ph b { font: 700 15px 'Space Grotesk', sans-serif; }
@@ -191,7 +191,6 @@ html:not([data-theme="dark"]) .fp-x { background: #F2F3F4; color: #26282B; } htm
 html:not([data-theme="dark"]) .fp-cats button { color: #5C6066; } html:not([data-theme="dark"]) .fp-cats button:hover { background: #F2F3F4; color: #26282B; }
 html:not([data-theme="dark"]) .fp-cats button.on { background: #FFF6DC; color: #26282B; box-shadow: inset 0 0 0 1px #F7C032; }
 html:not([data-theme="dark"]) .fp-cats small { background: #ECEDEF; color: #6B6F75; }
-html:not([data-theme="dark"]) .fp-body { scrollbar-color: #F7C032 transparent; }
 html:not([data-theme="dark"]) :is(.fp-brand, .fp-dev, .fp-model, .fp-part, .fp-chip) { color: #26282B; background: #F6F7F8; box-shadow: inset 0 0 0 1px #E6E7E8; }
 html:not([data-theme="dark"]) :is(.fp-brand, .fp-dev:not(:disabled), .fp-model, .fp-part, .fp-chip):hover { background: #fff; box-shadow: inset 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(0, 0, 0, .25); }
 html:not([data-theme="dark"]) :is(.fp-brand.on, .fp-dev.on, .fp-model.on, .fp-part.on) { background: #FFF6DC; box-shadow: inset 0 0 0 1.5px #F7C032; }

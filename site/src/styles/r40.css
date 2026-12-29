@@ -1,33 +1,39 @@
-/* R40 (owner: "none of pages or sections share same material textures like home hero, they're all different bland"):
-   ONE material, in three colours. This file is loaded last and is the only place a full-width surface gets its background.
-   The recipe is the Home hero's, layer for layer:
-     1 the hero's 135° base          2 steel: diagonal reflections, strong at the top corner, fading away as you go lower
-     3 the hero's fine carbon weave  4 one soft white shine crossing (still in headers, slowly drifting in sections)
-   Graphite = the hero's left side, yellow = the hero's right side, white = the same metal painted white. */
+/* R40 · ONE material, in three colours, taken by measurement from the owner's own picture of the Home hero (Complete Comments PDF,
+   23 Nov: graphite 61 → 39 top-left to bottom-right, one soft light about 7 points up, yellow 244/191/54).
+   Owner (29 Dec): "you made it cheap with all the lightness; I don't see the rich colour of graphite and yellow; the steel was
+   more visible from the top and less visible the more diagonally down." So: deep solid colour first; the fine carbon grain is
+   clear in the top corner and dissolves diagonally; ONE broad, quiet light; no stripes, ever.
+   Read bottom to top: solid colour · grain · the diagonal that deepens the colour and covers the grain · the light. */
 :root {
-  --m-w: 45deg, rgba(255,255,255,.026) 25%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,.026) 75%;
-  --m-wd: 45deg, rgba(38,40,43,.018) 25%, rgba(38,40,43,0) 25%, rgba(38,40,43,0) 75%, rgba(38,40,43,.018) 75%;
-  --m-shine: linear-gradient(118deg, rgba(255,255,255,0) 50%, rgba(255,255,255,.03) 55%, rgba(255,255,255,.085) 59%, rgba(255,255,255,.03) 63%, rgba(255,255,255,0) 68%);
-  --m-dark: linear-gradient(118deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 8%, rgba(255,255,255,.12) 15%, rgba(255,255,255,.028) 24%, rgba(255,255,255,.092) 31%, rgba(255,255,255,.01) 40%, rgba(255,255,255,.05) 47%, rgba(255,255,255,0) 58%),
+  --m-w: 45deg, rgba(255,255,255,.05) 25%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,.05) 75%;
+  --m-wd: 45deg, rgba(38,40,43,.03) 25%, rgba(38,40,43,0) 25%, rgba(38,40,43,0) 75%, rgba(38,40,43,.03) 75%;
+  --m-shine: linear-gradient(112deg, rgba(255,255,255,0) 54%, rgba(255,255,255,.035) 66%, rgba(255,255,255,0) 80%);
+  --m-dark: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.055) 35%, rgba(255,255,255,0) 54%),
+    linear-gradient(135deg, rgba(36,38,41,0) 0%, rgba(36,38,41,.55) 28%, #26282B 56%, #1A1B1D 100%),
     linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px,
-    linear-gradient(135deg, #313235 0%, #26282B 42%, #1A1B1D 100%);
-  --m-white: linear-gradient(118deg, rgba(150,159,170,0.42) 0%, rgba(150,159,170,0.12) 8%, rgba(150,159,170,0.32) 15%, rgba(150,159,170,0.08) 24%, rgba(150,159,170,0.22) 31%, rgba(150,159,170,0.05) 40%, rgba(150,159,170,0.12) 47%, rgba(150,159,170,0) 58%),
+    #404144;
+  --m-white: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.9) 36%, rgba(255,255,255,0) 56%),
+    linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(248,249,250,.7) 30%, #F6F7F8 58%, #ECEEF1 100%),
     linear-gradient(var(--m-wd)) 0 0 / 6px 6px, linear-gradient(var(--m-wd)) 3px 3px / 6px 6px,
-    linear-gradient(135deg, #FFFFFF 0%, #F7F8F9 45%, #E9EBEE 100%);
-  --m-yel: linear-gradient(118deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.12) 8%, rgba(255,255,255,0.32) 15%, rgba(255,255,255,0.08) 24%, rgba(255,255,255,0.22) 31%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.12) 47%, rgba(255,255,255,0) 58%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,0) 1px 4px),
+    #FFFFFF;
+  --m-yel: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.06) 36%, rgba(255,255,255,0) 56%),
+    linear-gradient(135deg, rgba(247,192,50,0) 40%, rgba(240,172,14,.36) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.075) 0 1px, rgba(255,255,255,0) 1px 4px),
     #F7C032;
 }
 html[dir='rtl'] {
-  --m-shine: linear-gradient(242deg, rgba(255,255,255,0) 50%, rgba(255,255,255,.03) 55%, rgba(255,255,255,.085) 59%, rgba(255,255,255,.03) 63%, rgba(255,255,255,0) 68%);
-  --m-dark: linear-gradient(242deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 8%, rgba(255,255,255,.12) 15%, rgba(255,255,255,.028) 24%, rgba(255,255,255,.092) 31%, rgba(255,255,255,.01) 40%, rgba(255,255,255,.05) 47%, rgba(255,255,255,0) 58%),
+  --m-shine: linear-gradient(248deg, rgba(255,255,255,0) 54%, rgba(255,255,255,.035) 66%, rgba(255,255,255,0) 80%);
+  --m-dark: linear-gradient(248deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.055) 35%, rgba(255,255,255,0) 54%),
+    linear-gradient(225deg, rgba(36,38,41,0) 0%, rgba(36,38,41,.55) 28%, #26282B 56%, #1A1B1D 100%),
     linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px,
-    linear-gradient(225deg, #313235 0%, #26282B 42%, #1A1B1D 100%);
-  --m-white: linear-gradient(242deg, rgba(150,159,170,0.42) 0%, rgba(150,159,170,0.12) 8%, rgba(150,159,170,0.32) 15%, rgba(150,159,170,0.08) 24%, rgba(150,159,170,0.22) 31%, rgba(150,159,170,0.05) 40%, rgba(150,159,170,0.12) 47%, rgba(150,159,170,0) 58%),
+    #404144;
+  --m-white: linear-gradient(248deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.9) 36%, rgba(255,255,255,0) 56%),
+    linear-gradient(225deg, rgba(255,255,255,0) 0%, rgba(248,249,250,.7) 30%, #F6F7F8 58%, #ECEEF1 100%),
     linear-gradient(var(--m-wd)) 0 0 / 6px 6px, linear-gradient(var(--m-wd)) 3px 3px / 6px 6px,
-    linear-gradient(225deg, #FFFFFF 0%, #F7F8F9 45%, #E9EBEE 100%);
-  --m-yel: linear-gradient(242deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.12) 8%, rgba(255,255,255,0.32) 15%, rgba(255,255,255,0.08) 24%, rgba(255,255,255,0.22) 31%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.12) 47%, rgba(255,255,255,0) 58%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,0) 1px 4px),
+    #FFFFFF;
+  --m-yel: linear-gradient(248deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.06) 36%, rgba(255,255,255,0) 56%),
+    linear-gradient(225deg, rgba(247,192,50,0) 40%, rgba(240,172,14,.36) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.075) 0 1px, rgba(255,255,255,0) 1px 4px),
     #F7C032;
 }
 
@@ -47,11 +53,11 @@ html body:not(#m0):not(#m1) .se-tex.r .st { animation-delay: -13s !important; }
 html[dir='rtl'] body:not(#m0):not(#m1) .se-tex .st { left: auto !important; right: 12% !important; animation-name: m40ShineR !important; }
 @keyframes m40Shine { from { transform: translateX(0) rotate(28deg); } to { transform: translateX(56vw) rotate(28deg); } }
 @keyframes m40ShineR { from { transform: translateX(0) rotate(-28deg); } to { transform: translateX(-56vw) rotate(-28deg); } }
-html body:not(#m0):not(#m1) .se-tex-dark .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.12), rgba(255,255,255,0)) !important; }
+html body:not(#m0):not(#m1) .se-tex-dark .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.06), rgba(255,255,255,0)) !important; }
 html body:not(#m0):not(#m1) .se-tex-light .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,0)) !important; }
-html body:not(#m0):not(#m1) .se-tex-yel .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.34), rgba(255,255,255,0)) !important; }
+html body:not(#m0):not(#m1) .se-tex-yel .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.16), rgba(255,255,255,0)) !important; }
 @media (prefers-reduced-motion: reduce) { html body:not(#m0):not(#m1) .se-tex .st { animation: none !important; } }
-html body:not(#m0):not(#m1) .se-tex-dark .led { animation: none; left: 34%; top: 260px; width: 760px; height: 760px; margin: -380px 0 0 -380px; background: radial-gradient(closest-side, rgba(255,205,70,.17), rgba(247,192,50,.08) 40%, rgba(247,192,50,0)); }
+html body:not(#m0):not(#m1) .se-tex-dark .led { animation: none; left: 34%; top: 260px; width: 760px; height: 760px; margin: -380px 0 0 -380px; background: radial-gradient(closest-side, rgba(247,192,50,.12), rgba(247,192,50,.055) 40%, rgba(247,192,50,0)); }
 /* the pointer light only exists while the pointer is in the section */
 html body .se-tex .sh { visibility: hidden; transition: opacity .45s ease, visibility 0s .45s !important; }
 html body .se-tex.lit .sh { visibility: visible; transition: opacity .45s ease, visibility 0s !important; }
@@ -131,3 +137,37 @@ html body .se-boot-bg { background: none !important; }
 /* page switch: the logo sits at one exact spot (centre, 70px up) before and after React draws it, however long the page name is */
 html body .ps-c { position: absolute; top: calc(50% - 174px); left: 0; right: 0; }
 html.se-pswitch body::after { width: 160px; height: 160px; margin: -80px 0 0 -80px; top: calc(50% - 70px); }
+
+/* ---- H23 · the opening-hours box in the bar: its glass sat on a square wrapper around the round button ---- */
+html body header .se-status { border-radius: 999px !important; }
+
+/* ---- H24 · hero circuits as in the owner's PDF: every pad wears its soft ring again ---- */
+#top .hero-board-pads circle { stroke: rgba(247, 192, 50, .34); stroke-width: 6px; paint-order: stroke; }
+#top .hero-board-pads:not([fill="#f7c032"]) circle { stroke: rgba(38, 40, 43, .2); }
+
+/* ---- H27 · the mouse glow: light is ADDED to the steel in a pure, saturated yellow (screen blending turned it khaki),
+        with a small hot core and a quick falloff, so it reads as a lamp and not as a stain ---- */
+html body #top [data-hero-glow] { mix-blend-mode: plus-lighter;
+  background: radial-gradient(closest-side, rgba(255, 178, 10, .50) 0%, rgba(255, 174, 6, .34) 12%, rgba(250, 168, 0, .19) 28%, rgba(247, 164, 0, .085) 50%, rgba(247, 164, 0, .025) 74%, rgba(247, 164, 0, 0) 100%) !important; }
+html body .se-mglow i { mix-blend-mode: plus-lighter;
+  background: radial-gradient(closest-side, rgba(255, 178, 10, .42) 0%, rgba(255, 174, 6, .28) 13%, rgba(250, 168, 0, .15) 30%, rgba(247, 164, 0, .065) 52%, rgba(247, 164, 0, .02) 75%, rgba(247, 164, 0, 0) 100%); }
+
+/* ---- H22 / H2 · ONE scroll bar for the whole site (every older rule was deleted, not overridden): a tube of light in the
+        pure brand yellow on a graphite rail. Same width, same light on the page, in every list, menu and pop-up, upright
+        or sideways. Nothing else may style a scroll bar. ---- */
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track { background: linear-gradient(90deg, transparent 3px, rgba(38, 40, 43, .16) 3px calc(100% - 3px), transparent calc(100% - 3px)); }
+::-webkit-scrollbar-track:horizontal { background: linear-gradient(180deg, transparent 3px, rgba(38, 40, 43, .16) 3px calc(100% - 3px), transparent calc(100% - 3px)); }
+::-webkit-scrollbar-thumb { min-height: 44px; min-width: 44px; border-radius: 999px; background: linear-gradient(90deg, rgba(247, 192, 50, 0) 0%, rgba(247, 192, 50, .34) 20%, #F7C032 29%, #FFD95E 42%, #FFF0B8 50%, #FFD95E 58%, #F7C032 71%, rgba(247, 192, 50, .34) 80%, rgba(247, 192, 50, 0) 100%); }
+::-webkit-scrollbar-thumb:horizontal { background: linear-gradient(180deg, rgba(247, 192, 50, 0) 0%, rgba(247, 192, 50, .34) 20%, #F7C032 29%, #FFD95E 42%, #FFF0B8 50%, #FFD95E 58%, #F7C032 71%, rgba(247, 192, 50, .34) 80%, rgba(247, 192, 50, 0) 100%); }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: linear-gradient(90deg, rgba(247, 192, 50, .18) 0%, rgba(247, 192, 50, .6) 14%, #F7C032 22%, #FFE07A 38%, #FFFFFF 50%, #FFE07A 62%, #F7C032 78%, rgba(247, 192, 50, .6) 86%, rgba(247, 192, 50, .18) 100%); }
+::-webkit-scrollbar-thumb:horizontal:hover, ::-webkit-scrollbar-thumb:horizontal:active { background: linear-gradient(180deg, rgba(247, 192, 50, .18) 0%, rgba(247, 192, 50, .6) 14%, #F7C032 22%, #FFE07A 38%, #FFFFFF 50%, #FFE07A 62%, #F7C032 78%, rgba(247, 192, 50, .6) 86%, rgba(247, 192, 50, .18) 100%); }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { background: #26282B; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: linear-gradient(90deg, #1A1B1D, #303236 50%, #1A1B1D); }
+@supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: #F7C032 rgba(38, 40, 43, .16); } html { scrollbar-color: #F7C032 #26282B; } }
+
+/* ---- H28 · WhatsApp / WeChat: solid keys (the same graphite as the Search button), nothing shows through ---- */
+html body #top a.se-hb-chat { background: linear-gradient(180deg, #505255 0%, #434548 46%, #3A3C3F 100%) !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, .75), 0 2px 0 #141517, inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .05) !important; }

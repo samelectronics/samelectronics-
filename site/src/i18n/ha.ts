@@ -5195,5 +5195,8 @@ const DICT: Record<string, string> = {
   "48 h": "Awa 48",
   "30 days": "Kwanaki 30",
   "2 years": "Shekaru 2",
+  "Light": "Haske",
+  "Dark": "Duhu",
+  "Quick settings": "Saituna masu sauri",
 };
 export default DICT;

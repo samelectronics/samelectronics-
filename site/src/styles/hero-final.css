@@ -28,12 +28,6 @@ header .se-nav-right .nb.open .nb-btn { color: #F7C032; }
 .cx2.wa .cx2-acts .cx2-b.go:hover { background: #1fbd5b; border-color: #1fbd5b; } .cx2.wc .cx2-acts .cx2-b.go:hover { background: #06ad58; border-color: #06ad58; }
 
 /* p.2: the system message scroll bar is slim, rounded, in our colours (graphite + brand yellow) and only shows while scrolling */
-.cx2-pv { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-.cx2-pv[data-scrolling] { scrollbar-color: rgba(247, 192, 50, .85) transparent; }
-.cx2-pv::-webkit-scrollbar { width: 6px; }
-.cx2-pv::-webkit-scrollbar-track { background: transparent; margin-block: 6px; }
-.cx2-pv::-webkit-scrollbar-thumb { background: transparent; border-radius: 99px; transition: background .3s; }
-.cx2-pv[data-scrolling]::-webkit-scrollbar-thumb { background: rgba(38, 40, 43, .55); }
 
 /* p.5: status lights (open / closing / closed / stock): a luminous core with two soft waves that ease out, centred in their pill.
    One light, one colour per state, a real glow: no flat disc, no spread of light, no outline. */
@@ -314,12 +308,11 @@ html body section#reviews::after { display: none; }
 html body section#reviews::before { display: none; }
 
 /* end-of-home rev (item 9): the Hero WhatsApp / WeChat buttons keep a soft top light only, no hard reflection */
-html body #top a.scp-5861bbd1:not(.hb-tk) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .07) 0, rgba(255, 255, 255, .015) 46%, rgba(0, 0, 0, .10) 100%) !important; }
+html body #top a.scp-5861bbd1:not(.hb-tk):not(.se-hb-chat) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .07) 0, rgba(255, 255, 255, .015) 46%, rgba(0, 0, 0, .10) 100%) !important; }
 
 /* end-of-home rev (item 13): every "Read more" link shares one colour and one body size, checked on both the light and dark popups */
-.sc2-panel .sc2-ct u, .sc2-panel .sc2-cat2[open] .sc2-ct u, .ck-more, .se-itp .se-itp-m { color: #26282B !important; font: 650 13px Inter, sans-serif !important; text-decoration: none; }
-.sc2-panel .sc2-ct u { text-decoration: underline; text-decoration-color: #F7C032; text-underline-offset: 3px; text-decoration-thickness: 2px; }
-html[data-theme="dark"] .sc2-panel .sc2-ct u, html[data-theme="dark"] .sc2-panel .sc2-cat2[open] .sc2-ct u, html[data-theme="dark"] .ck-more, html[data-theme="dark"] .se-itp .se-itp-m { color: #F2F3F5 !important; }
+.ck-more, .se-itp .se-itp-m { color: #26282B !important; font: 650 13px Inter, sans-serif !important; text-decoration: none; }
+html[data-theme="dark"] .ck-more, html[data-theme="dark"] .se-itp .se-itp-m { color: #F2F3F5 !important; }
 
 /* end-of-home rev (item 19): Quality / Warranty / Price are pure type: no icon tiles and no underline; a clear number, a strong title, a readable line */
 html body .fz4-pro .fz6-ic { display: none !important; }
@@ -356,10 +349,6 @@ html body .fz4-pro small { font-size: 14px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { .hb-tk .tk-s.on > *, .hb-tk .tk-logo1 img, .hb-tk .tk-gname { animation: none !important; } }
 
 /* end-of-home rev (item 8): the cookie choice panel: a clear heading with a live count, and a saved confirmation */
-.sc2-panel .sc2-h4 { display: flex; align-items: center; gap: 8px; }
-.sc2-panel .sc2-h4 svg { color: #E0A82A; flex: none; }
-.sc2-panel .sc2-sum { margin-inline-start: auto; font: 700 11px 'JetBrains Mono', monospace; font-style: normal; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px; background: rgba(247,192,50,.18); color: #26282B; }
-html[data-theme="dark"] .sc2-panel .sc2-sum { color: #F7C032; }
 html body #finale.fz5 .fz4-pro > span { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; padding: 8px 26px !important; border-inline-start: 1px solid rgba(255,255,255,.1) !important; }
 html body #finale.fz5 .fz4-pro > span:first-child { border-inline-start: 0 !important; }
 html body #finale.fz5 .fz4-pro em { position: static !important; order: -1; font: 600 11px 'JetBrains Mono', monospace !important; letter-spacing: .24em; color: #F7C032 !important; opacity: .9; }
@@ -745,14 +734,8 @@ html body .sm-opt.on { font-weight: 600; } html body .sm-opt.on svg, html body .
 /* ===== A34 · ONE scrollbar for the whole site: rounded, graphite thumb on a soft track, yellow on hover (UC p.19: "so sharp in terms of edges").
    The standard scrollbar-width/color properties made Chrome ignore our rounded ::-webkit-scrollbar, and each list picked its own colour. ===== */
 @supports not (-moz-appearance: none) {
-  html, html *, html *::before, html *::after { scrollbar-width: auto !important; scrollbar-color: auto !important; }
   html body #deals .dl-tabs, html body #deals .dl-track, html body .ak-topics, html body .dp-modal .dp-brands, html body .fp-cats, html body .lb-tabs, html body .pv-tabs, html body .rcv-list, html body .se-r2, html body .sp-crumb, html body .pv-row, html.se-embed, html.se-scroll-locked { scrollbar-width: none !important; }
 }
-html body *::-webkit-scrollbar { width: 11px; height: 11px; }
-html body *::-webkit-scrollbar-track { background: rgba(38,40,43,.07) !important; border-radius: 11px; }
-html body *::-webkit-scrollbar-thumb { background: #3D3E3F !important; border: 2.5px solid transparent !important; border-radius: 11px !important; background-clip: padding-box !important; box-shadow: none; }
-html body *::-webkit-scrollbar-thumb:hover { background: #F7C032 !important; background-clip: padding-box !important; box-shadow: none; }
-html body *::-webkit-scrollbar-corner { background: transparent; }
 html body .pv-tabs::-webkit-scrollbar, html body .pv-row::-webkit-scrollbar, html body .rcv-list::-webkit-scrollbar { display: none; }
 
 /* the open product owns the scroll: the page behind is locked, so only the product's own bar shows (UC p.19, A34) */
@@ -1084,10 +1067,6 @@ html body .lvs-acts { animation: lvsUp .45s 1.9s both !important; }
 /* U.7h / U.16a (CC2-3 red: "the scroll bar of the system message is bulky… only appear when scrolling"; CC37 "one colour, not Windows default";
    UC19 "sharp edges"): inside any panel, sheet or list the slim rounded thumb is invisible until the pointer is over that area (or it has focus,
    or it is being dragged); the page's own scrollbar stays as it is. */
-html body *::-webkit-scrollbar-thumb { background: transparent !important; background-clip: padding-box !important; }
-html body *:hover::-webkit-scrollbar-thumb, html body *:focus-within::-webkit-scrollbar-thumb { background: rgba(111,115,120,.75) !important; background-clip: padding-box !important; }
-html body *::-webkit-scrollbar-thumb:hover, html body *::-webkit-scrollbar-thumb:active { background: #F7C032 !important; background-clip: padding-box !important; }
-html body *::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
 
 /* H.11.1f (CC16: "the select-your-card buttons are cheap"). Each choice is now a little real card on a glass tile: the card's own material
    (Rewards graphite, Supply gold, Partner pearl white, as the cards render) with its chip and the recessed ring emblem, the name and who it is for underneath (never cut).

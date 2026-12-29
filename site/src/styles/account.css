@@ -158,7 +158,6 @@ html[dir='rtl'] .au-tabs i { left: auto; right: 4px; } html[dir='rtl'] .au-tabs 
 .ss-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: #F2F3F4; }
 .ss-seg button { height: 32px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: #4A4D52; font: 600 13px Inter, sans-serif; cursor: pointer; }
 .ss-seg button.on { background: #26282B; color: #F7C032; }
-.sc2-panel .ss-row b { color: inherit; } .sc2-panel .ss-row { border-color: rgba(127,127,127,.18); }
 /* R11 · auth forms: readable labels and hints, the terms box on the same line as its text, our own messages */
 .au-form .sp-field { color: #26282B !important; font: 600 13.5px Inter, sans-serif !important; }
 .au-form .sp-field input { font-size: 15px !important; color: #26282B; }

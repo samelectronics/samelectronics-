@@ -218,22 +218,6 @@ html body button.pv-fits:not(.ok):hover { background: #F7C032 !important; transf
 /* G45 · cookie "Choose" panel: calm, precise. Each choice is a white card with a hairline; pointing at it brings a soft
    yellow rim (no moving blobs, no fuzzy halo); the switch only changes colour and slides its knob (no glow cloud, no jump);
    the always-on Battery switch is a quiet half-yellow with a small lock; "Read more" is a text button with a chevron. */
-html body .sc2-panel .sc2-cat2 { background: #fff !important; background-image: none !important; border: 0 !important; border-radius: 16px !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 16px -12px rgba(26,27,29,.3) !important; transition: box-shadow .22s ease !important; transform: none !important; }
-html body .sc2-panel .sc2-cat2::before, html body .sc2-panel .sc2-cat2::after { display: none !important; }
-html body .sc2-panel .sc2-cat2:hover { box-shadow: 0 0 0 1.5px rgba(247,192,50,.7), 0 10px 22px -14px rgba(26,27,29,.35) !important; }
-html body .sc2-panel .sc2-cat2[open] { box-shadow: 0 0 0 1.5px #F7C032, 0 10px 22px -14px rgba(26,27,29,.35) !important; }
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u, html body .sc2-panel .sc2-cat2[open] summary .sc2-ct u { padding: 2px 0 !important; border-radius: 0 !important; background: none !important; color: #26282B !important; font: 650 12.5px/1 Inter, sans-serif !important; box-shadow: none !important; }
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u:hover { background: none !important; color: #000 !important; }
-html body .sc2-panel .sc2-cat2 summary .sc2-ct u::after { transition: transform .2s ease; }
-html body .sc2-panel .sc2-sw, html body .sc2-panel .sc2-sw:hover, html body .sc2-panel .sc2-sw:focus { transform: none !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.18) !important; filter: none !important; animation: none !important; }
-html body .sc2-panel .sc2-sw::before, html body .sc2-panel .sc2-sw::after { display: none !important; }
-html body .sc2-panel .sc2-sw.on { background: linear-gradient(180deg, #FFD566, #F7C032) !important; }
-html body .sc2-panel .sc2-sw i { box-shadow: 0 1px 3px rgba(0,0,0,.3) !important; transition: transform .25s cubic-bezier(.2,.8,.2,1) !important; }
-html body .sc2-panel .sc2-sw.lock { background: rgba(247,192,50,.45) !important; cursor: default; opacity: 1 !important; }
-html body .sc2-panel .sc2-sw.lock i { display: grid; place-items: center; }
-html body .sc2-panel .sc2-sw.lock i::before { content: ''; width: 8px; height: 9px; background: #8C6A12; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
-html body .sc2-panel .st-btn.st-grey { background: #fff !important; color: #26282B !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 8px 16px -10px rgba(26,27,29,.35) !important; }
-html body .sc2-panel .st-btn.st-grey:hover { box-shadow: 0 0 0 1.5px rgba(247,192,50,.7), 0 10px 20px -10px rgba(26,27,29,.4) !important; }
 html body #visit .vs-acts > .vs-btn.wc:hover, html body #visit .vs-acts > .vs-btn.wa:hover { filter: brightness(1.06); transform: translateY(-2px); }
 /* G42 in the product pop-up bar: the last step is bold graphite text, no pill; hover only darkens the word */
 html body .pv .pv-bar .sp-crumb.dark { gap: 8px !important; }
@@ -437,8 +421,7 @@ html body .se-bpanel .se-bp-x:focus-visible { outline: 2px solid #F7C032; outlin
    and Safari already draw the one site bar everywhere (R16 yellow thumb, A34 reset). Firefox had two rules fighting
    (a grey #6F7378 thumb in system.css and a yellow one in popups-r20.css); it now gets the same yellow thumb on the
    soft graphite track as every other browser. */
-@supports (-moz-appearance: none) {
-  html, html * { scrollbar-color: #F7C032 rgba(38, 40, 43, .22) !important; } /* colour only: lists that hide their bar keep scrollbar-width: none */
+@supports (-moz-appearance: none) { /* colour only: lists that hide their bar keep scrollbar-width: none */
 }
 
 /* R33 G-S3: on the card, the level column shrank below its own word ("Fully Charged" 97px in an 86px column) and ran

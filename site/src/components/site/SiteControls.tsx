@@ -22,10 +22,11 @@ import WaLog from './WaLog';
 import CmpFull from '@/components/shop/CmpFull';
 import WeChatSheet from './WeChatSheet';
 import React, { useEffect, useState } from 'react';
-import { prefs, setPrefs, type Currency, type Pack, type Prefs } from '@/lib/prefs';
+import { prefs, setPrefs, type Prefs } from '@/lib/prefs';
 import { play, type Snd } from '@/lib/sound';
 import { installBrandSelects } from '@/lib/brandSelect';
 import { formatWaUrl, setWaCustomer } from '@/lib/waFormat';
+import StageCard from './StageCard';
 import SoundSettings from './SoundSettings';
 import SitePromo from './SitePromo';
 import LiveSam from '@/components/samsoom/LiveSam';
@@ -63,10 +64,6 @@ function CookieBite() {
   );
 }
 
-function Switch({ on, set, label, locked }: { on: boolean; set?: (v: boolean) => void; label: string; locked?: boolean }) {
-  return <button type="button" role="switch" aria-checked={on} aria-label={label} className={'sc2-sw' + (on ? ' on' : '') + (locked ? ' lock' : '')} data-sound="toggle" onClick={() => !locked && set && set(!on)}><i /></button>;
-}
-
 export default function SiteControls() {
   const [p, setP] = useState<Prefs | null>(null), [banner, setBanner] = useState(false), [panel, setPanel] = useState<false | 'all' | 'privacy'>(false), [, force] = useState(0);
   const [inst, setInst] = useState<null | { prompt: () => void }>(null);
@@ -79,7 +76,7 @@ export default function SiteControls() {
     if (!banner || panel) { h.classList.remove('se-ck-on'); h.style.removeProperty('--se-ck-h'); return; }
     let ro: ResizeObserver | null = null;
     const raf = requestAnimationFrame(() => {
-      const el = document.querySelector<HTMLElement>('.sc2-banner'); if (!el) return;
+      const el = document.querySelector<HTMLElement>('.sgb'); if (!el) return;
       const set = () => { h.style.setProperty('--se-ck-h', Math.round(el.getBoundingClientRect().height + 16) + 'px'); h.classList.add('se-ck-on'); };
       set(); if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(set); ro.observe(el); }
     });
@@ -160,53 +157,46 @@ export default function SiteControls() {
       <LinkPreview />
       <HeaderFit />
       <CmpFull />
+      {/* R40 H42 (owner: "check the cookies pop-up, is it really the best you can do?"): the cookie stays the mark (owner, 29 Dec:
+          not Samsoom), one line says it plainly, three clear answers; "Customize" opens the
+          same stage card as every other pop-up with the four kinds side by side */}
       {banner && !panel ? (
-        <div className="sc2-banner" role="dialog" aria-label={T('Your privacy, your choice')}>
-          <span className="sc2-cookie" aria-hidden="true"><CookieBite /></span>
-          <div className="sc2-btxt"><b>{T('Your privacy, your choice')}</b><span>{T('We use a few small files to make the site work. Pick what you allow.')} <a href="/cookies">{T('Cookies')}</a></span></div>
-          <div className="sc2-bacts">
-            <button type="button" className="st-btn st-grey" onClick={() => save({ memory: false, signal: false, booster: false })}>{T('Deny all')}</button>
-            <button type="button" className="st-btn st-dark" onClick={() => window.dispatchEvent(new CustomEvent('se:settings', { detail: 'privacy' }))}>{T('Customize')}</button>{/* R36 E7 (owner: "'Choose': is that really the best?"): the usual consent wording, the button opens the per-kind switches */}
-            <button type="button" className="st-btn st-go" data-sound="success" onClick={() => save({ memory: true, signal: true, booster: true })}>{T('Accept all')}</button>
+        <div className="sgb" role="dialog" aria-label={T('Your privacy, your choice')}>
+          <span className="sgb-ck" aria-hidden="true"><CookieBite /></span>
+          <div className="sgb-t"><b>{T('Your privacy, your choice')}</b><span>{T('We use a few small files to make the site work. Pick what you allow.')}</span></div>
+          <div className="sgb-a">
+            <button type="button" className="sgb-b" onClick={() => save({ memory: false, signal: false, booster: false })}>{T('Deny all')}</button>
+            <button type="button" className="sgb-b d" onClick={() => window.dispatchEvent(new CustomEvent('se:settings', { detail: 'privacy' }))}>{T('Customize')}</button>{/* R36 E7 (owner: "'Choose': is that really the best?") */}
+            <button type="button" className="sgb-b y" data-sound="success" onClick={() => save({ memory: true, signal: true, booster: true })}>{T('Accept all')}</button>
           </div>
         </div>
       ) : null}
       {panel ? (
-        <div className="sc2-veil" onClick={(e) => { if (e.target === e.currentTarget) { setPanel(false); play('close'); } }}>
-          <div className="sc2-panel" role="dialog" aria-modal="true" aria-label={T('Settings')}>
-            <header><b>{T('Settings')}</b><button type="button" className="st-x" data-sound="close" onClick={() => setPanel(false)}>{T('Close')} ✕</button></header>
-            {panel === 'all' ? (
-              <section>
-                <h4>{T('Sound effects')}</h4>
-                <SoundSettings currency={false} />
-              </section>
-            ) : null}
-            <section>
-              <h4 className="sc2-h4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z" /></svg>{T('Your privacy, your choice')}<em className="sc2-sum">{1 + (draft.memory ? 1 : 0) + (draft.signal ? 1 : 0) + (draft.booster ? 1 : 0)} / 4 {T('on')}</em></h4>
-              {CATS.map((c) => (
-                <details key={c.k} className="sc2-cat sc2-cat2">
-                  <summary>
-                    <span className="sc2-cic" aria-hidden="true"><CatIcon k={c.k} /></span>
-                    <span className="sc2-ct"><b>{T(c.n)}</b><em>{T(c.type)}</em><small>{T(c.d)}</small><u>{T('Read more')}</u></span>
-                    <span onClick={(e) => e.preventDefault()}>{c.k === 'core' ? <Switch on locked label={T(c.n)} /> : <Switch on={draft[c.k as 'memory']} label={T(c.n)} set={(v) => setDraft({ ...draft, [c.k]: v })} />}</span>
-                  </summary>
-                  <dl><dt>{T('What it stores')}</dt><dd>{T(c.what)}</dd><dt>{T('How long')}</dt><dd>{T(c.long)}</dd><dt>{T('Why')}</dt><dd>{T(c.why)}</dd><dt>{T('Example')}</dt><dd>{T(c.ex)}</dd></dl>
-                </details>
-              ))}
-              <a className="sc2-more" href="/cookies">{T('The full cookies page')} →</a>
-              <div className="sc2-pacts"><button type="button" className="st-btn st-grey" onClick={() => { save({ memory: false, signal: false, booster: false }); setPanel(false); toast(T('Saved: only essential files are on'), 'off'); }}>{T('Deny all')}</button><button type="button" className="st-btn st-go" data-sound="success" onClick={() => { save(draft); setPanel(false); toast(T('Your choice is saved')); }}>{T('Save my choice')}</button></div>
-            </section>
-            {panel === 'all' ? (
-              <section>
-                <h4>{T('Price')}</h4>
-                <div className="sc2-row"><span>AED · USD · EUR</span><span className="sc2-seg">{(['AED', 'USD', 'EUR'] as Currency[]).map((c) => <button key={c} type="button" className={p.currency === c ? 'on' : ''} onClick={() => { setPrefs({ currency: c }); window.dispatchEvent(new CustomEvent('se:catalog')); }}>{c}</button>)}</span></div>
-                <div className="sc2-row"><span>{T('Language')}</span><button type="button" className="st-btn st-dark sc2-small" onClick={() => { setPanel(false); (window as unknown as { seTour?: () => void }).seTour?.(); }}>{T('Change language')}</button></div>
-                <div className="sc2-row"><span>{T('More settings')}</span><a className="st-btn st-go sc2-small" href="/account#profile">{T('Open My Bench')}</a></div>
-                {inst ? <div className="sc2-row"><span>{T('Install the app')}</span><button type="button" className="st-btn st-go sc2-small" onClick={() => { inst.prompt(); setInst(null); }}>{T('Install')}</button></div> : null}
-              </section>
-            ) : null}
-          </div>
-        </div>
+        <StageCard wide label={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')} closeLabel={T('Close')} onClose={() => { setPanel(false); play('close'); }} sam={panel === 'all' ? <LiveSam size={150} mood="idle" /> : <span className="sgk-ck"><CookieBite /></span>}
+          eyebrow={T(panel === 'all' ? 'Settings' : 'Cookies')} title={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')}>
+          {panel === 'all' ? <div className="sgk-s">
+            <h4>{T('Sound effects')}</h4>
+            <SoundSettings currency />
+            <div className="ss-row"><span><b>{T('Language')}</b></span><button type="button" className="sgk-b" onClick={() => { setPanel(false); (window as unknown as { seTour?: () => void }).seTour?.(); }}>{T('Change language')}</button></div>
+            <div className="ss-row"><span><b>{T('More settings')}</b></span><a className="sgk-b" href="/account#profile">{T('Open My Bench')}</a></div>
+            {inst ? <div className="ss-row"><span><b>{T('Install the app')}</b></span><button type="button" className="sgk-b" onClick={() => { inst.prompt(); setInst(null); }}>{T('Install')}</button></div> : null}
+            <h4>{T('Your privacy, your choice')}</h4>
+          </div> : null}
+          <span className="sgk-g">
+            {CATS.map((c, i) => { const on = c.k === 'core' || draft[c.k as 'memory']; return (
+              <span key={c.k} className={'sgk-c' + (on ? ' on' : '')} style={{ ['--k' as string]: i } as React.CSSProperties}>
+                <span className="sgk-h"><i aria-hidden="true"><CatIcon k={c.k} /></i><span><b>{T(c.n)}</b><small>{T(c.type)}</small></span>
+                  <button type="button" role="switch" aria-checked={on} aria-label={T(c.n)} disabled={c.k === 'core'} className={'lgm-sw' + (on ? ' on' : '')} onClick={() => setDraft({ ...draft, [c.k]: !draft[c.k as 'memory'] })}><i /></button></span>
+                <span className="sgk-d">{T(c.d)}</span>
+                <details><summary>{T('Read more')}</summary><dl><dt>{T('What it stores')}</dt><dd>{T(c.what)}</dd><dt>{T('How long')}</dt><dd>{T(c.long)}</dd><dt>{T('Why')}</dt><dd>{T(c.why)}</dd><dt>{T('Example')}</dt><dd>{T(c.ex)}</dd></dl></details>
+              </span>); })}
+          </span>
+          <span className="sgk-f">
+            <a href="/cookies">{T('The full cookies page')} <em>→</em></a>
+            <button type="button" className="sgk-b" onClick={() => { save({ memory: false, signal: false, booster: false }); setPanel(false); toast(T('Saved: only essential files are on'), 'off'); }}>{T('Deny all')}</button>
+            <button type="button" className="sgk-b y" data-sound="success" onClick={() => { save(draft); setPanel(false); toast(T('Your choice is saved')); }}>{T('Save my choice')}</button>
+          </span>
+        </StageCard>
       ) : null}
     </>
   );

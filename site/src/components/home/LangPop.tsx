@@ -5,6 +5,8 @@
 // by setLang (localStorage).
 import React, { useEffect, useRef, useState } from 'react';
 import LiveSam from '@/components/samsoom/LiveSam';
+import StageCard from '@/components/site/StageCard';
+import { LANGS, langLabel } from '@/i18n/lang';
 import SESamsoom from '@/components/dc/SESamsoom';
 // Hero 3 (owner): the battery charges with a percentage counting up, the end is a drawn tick, the card fits its text
 // (nothing centred awkwardly) and has real color and detail: graphite case, segmented green charge, yellow accents.
@@ -65,7 +67,7 @@ function FixSam() {
   return (
     <span className="fx-sam">
       {f.dust ? <span className={'fx-cloud ' + (f.reach === 'L' ? 'l' : 'r')} key={'c' + k} aria-hidden="true"><i /><i /><i /><i /><i /></span> : null}
-      <SESamsoom mood={f.mood} reach={f.reach} tongue={f.tongue} prop={f.prop} squint={f.squint} lookX={f.lx} lookY={f.ly} size={112} />
+      <SESamsoom mood={f.mood} reach={f.reach} tongue={f.tongue} prop={f.prop} squint={f.squint} lookX={f.lx} lookY={f.ly} size={150} />
     </span>
   );
 }
@@ -75,7 +77,8 @@ const batCol = (p: number) => { const h = Math.round(Math.max(0, Math.min(100, p
 export default function LangPop() {
   const [phase, setPhase] = useState<Phase>('off');
   const [to, setTo] = useState<Lang>('ar');
-  const [pct, setPct] = useState(0);
+  const [pct, setPct] = useState(0), [from, setFrom] = useState<Lang>('en');
+  const held = useRef(false), due = useRef(false), shut = useRef<() => void>(() => {});
   const stepRef = useRef(0);
   const raf = useRef(0);
   const timers = useRef<number[]>([]);
@@ -85,43 +88,36 @@ export default function LangPop() {
   useEffect(() => {
     const W = window as unknown as { __seLangPop?: boolean };
     W.__seLangPop = true;
-    const close = () => { clear(); setPhase('out'); later(260, () => setPhase('off')); };
+    const close = () => { cancelAnimationFrame(raf.current); clear(); setPhase((p) => (p === 'off' ? p : 'out')); later(260, () => setPhase('off')); };
+    shut.current = close; const autoClose = () => { if (held.current) due.current = true; else close(); };
     const onPop = (e: Event) => {
       const l = (e as CustomEvent).detail as Lang;
-      clear(); setTo(l); setPhase('load'); setPct(0); stepRef.current = 0; cancelAnimationFrame(raf.current);
+      clear(); due.current = false; setFrom((window.seI18n && window.seI18n.lang()) || 'en'); setTo(l); setPhase('load'); setPct(0); stepRef.current = 0; cancelAnimationFrame(raf.current);
       // owner (26 Oct): the switch is heavy work (the whole page re-translates) and it used to freeze the battery halfway.
       // Now it runs FIRST, while the battery waits at 0%; the battery then charges smoothly (1.6s), the tick draws, and
       // the card stays until the tick has fully played.
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (window.seI18n) window.seI18n.now(l as never);
-        later(120, () => { const t0 = performance.now(); const step = (n: number) => { const k = Math.min(1, (n - t0) / 3000) /* R10: long enough to watch Samsoom fix himself */, e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; const pc = Math.min(99, Math.round(e * 100)); setPct(pc); { const st = Math.floor(pc / 12); if (st > stepRef.current) { stepRef.current = st; import('@/lib/sound').then((m) => m.playRise(st - 1, 10)).catch(() => {}); } } /* R23 #8: the charge builds up in rising notes */ if (k < 1) raf.current = requestAnimationFrame(step); else { const t1 = performance.now(); const wait = () => { if ((window.seI18n && window.seI18n.lang() === l) || performance.now() - t1 > 8000) { setPct(100); later(150, () => { setPhase('done'); import('@/lib/sound').then((m) => m.play('tada')).catch(() => {}); }); later(1650, close); } else { setPct(99); later(120, wait); } }; wait(); } }; raf.current = requestAnimationFrame(step); });
+        later(120, () => { const t0 = performance.now(); const step = (n: number) => { const k = Math.min(1, (n - t0) / 3000) /* R10: long enough to watch Samsoom fix himself */, e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; const pc = Math.min(99, Math.round(e * 100)); setPct(pc); { const st = Math.floor(pc / 12); if (st > stepRef.current) { stepRef.current = st; import('@/lib/sound').then((m) => m.playRise(st - 1, 10)).catch(() => {}); } } /* R23 #8: the charge builds up in rising notes */ if (k < 1) raf.current = requestAnimationFrame(step); else { const t1 = performance.now(); const wait = () => { if ((window.seI18n && window.seI18n.lang() === l) || performance.now() - t1 > 8000) { setPct(100); later(150, () => { setPhase('done'); import('@/lib/sound').then((m) => m.play('tada')).catch(() => {}); }); later(2400, autoClose); } else { setPct(99); later(120, wait); } }; wait(); } }; raf.current = requestAnimationFrame(step); });
       }));
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     window.addEventListener('se:lang-pop', onPop);
-    window.addEventListener('keydown', onKey);
-    return () => { W.__seLangPop = false; clear(); cancelAnimationFrame(raf.current); window.removeEventListener('se:lang-pop', onPop); window.removeEventListener('keydown', onKey); };
+    return () => { W.__seLangPop = false; clear(); cancelAnimationFrame(raf.current); window.removeEventListener('se:lang-pop', onPop); };
   }, []);
 
   if (phase === 'off') return null;
   const T = TXT[to] || TXT.en, done = phase === 'done' || phase === 'out';
-  // owner (18 Nov night): the language switch is a Samsoom card like the other notices: Samsoom (tired, low battery)
-  // charges up with the battery on his badge, then jumps and celebrates "Mission accomplished!"
+  const nm = (l: Lang) => LANGS.find((x) => x.id === l)?.name || l, rtl = (l: Lang) => /^(ar|fa|ur)$/.test(l);
+  const row = (l: Lang, on: boolean) => <span className={'sgp-side' + (on ? ' on' : '')} lang={l}><b dir={rtl(l) ? 'rtl' : 'ltr'}>{nm(l)}</b><small lang={to}>{langLabel(l as never, to as never)}</small></span>;
   return (
-    <div className={'lp lp3-veil' + (phase === 'out' ? ' lp-out' : '')} data-no-i18n="" role="dialog" aria-modal="true" aria-live="polite" aria-label={done ? T.done : T.load}>
-      <div className={'sn2 lp3' + (done ? ' done' : '')} dir={to === 'ar' || to === 'fa' || to === 'ur' ? 'rtl' : 'ltr'} lang={to}>
-        <span className="sn2-sam" aria-hidden="true">
-          <span className="lp3-jump" key={done ? 'd' : 'l'}>{done ? <LiveSam fit size={112} pose="celebrate" /> : <FixSam />}</span>
-                  </span>
-        {/* R23 #8: the battery lives alone in its own small circle at Samsoom's bottom right; it charges red → green, never a tick */}
-        <i className="sn2-sb lp3-batc" aria-hidden="true"><span className="cell" dir="ltr" style={{ ['--bc' as string]: batCol(pct) } as React.CSSProperties}><i style={{ transform: `scaleX(${Math.max(0.06, pct / 100)})` }} /></span></i>
-        <small className="lp3-eb">{T.eb}</small>
-        <b className="sn2-h">{done ? T.done : T.load}</b>
-        {done && T.sub ? <p className="sn2-p">{T.sub}</p> : null}
-        {/* R33 G11: at 100% the bar row used to vanish, the card got shorter and, being centred, the whole card (with
-            Samsoom) jumped. The row now stays as an invisible spacer so the card keeps its height and place */}
-        {!done || !T.sub ? <span className={'lp3-meta' + (done ? ' gone' : '')} aria-hidden={done || undefined}><span className="lp3-bar"><i style={{ transform: `scaleX(${pct / 100})` }} /></span><em dir="ltr">{pct}%</em></span> : null}
-      </div>
+    <div data-no-i18n="">
+      <StageCard out={phase === 'out'} done={done} label={done ? T.done : T.load} lang={to} dir={rtl(to) ? 'rtl' : 'ltr'} closeLabel={T.close} onClose={() => shut.current()} hold={(on) => { held.current = on; if (!on && due.current) shut.current(); }}
+        sam={done ? <LiveSam fit size={150} pose="celebrate" /> : <FixSam />} eyebrow={T.eb} title={done ? T.done : T.load} pct={pct}
+        badge={<span className="sgp-cell" dir="ltr" style={{ ['--bc' as string]: batCol(pct) } as React.CSSProperties}><i style={{ transform: `scaleX(${Math.max(0.06, pct / 100)})` }} /></span>}>
+        <span className="sgp-row">{from !== to ? row(from, false) : null}{from !== to ? <Arrow /> : null}{row(to, true)}</span>
+        <p className="sgp-p">{done && T.sub ? T.sub : '\u00a0'}</p>
+      </StageCard>
     </div>
   );
 }
+export const Arrow = () => <i className="sgp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i>;

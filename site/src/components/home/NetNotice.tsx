@@ -32,6 +32,7 @@ export default function NetNotice() {
     let strikes = (nav && nav.domContentLoadedEventEnd > 7000) || performance.now() > 9000 ? 1 : 0;
     const probe = async () => {
       if (slowSeen.current || document.hidden || !navigator.onLine) return;
+      if (document.querySelector('[aria-modal="true"], .st-walk, .sgb')) { window.setTimeout(probe, 6000); return; } // R40: a slow line can wait, it never lands on top of an open pop-up
       const t0 = performance.now();
       try {
         const r = await fetch('/assets/se-logo-metal-1024.webp?probe=' + Date.now(), { cache: 'no-store' }); const b = await r.blob(); const ms = performance.now() - t0;

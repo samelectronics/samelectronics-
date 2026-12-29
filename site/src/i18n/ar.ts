@@ -6114,4 +6114,7 @@ export const R8: Record<string, string> = {
   "48 h": "48 ساعة",
   "30 days": "30 يومًا",
   "2 years": "سنتان",
+  "Light": "فاتح",
+  "Dark": "داكن",
+  "Quick settings": "إعدادات سريعة",
 };

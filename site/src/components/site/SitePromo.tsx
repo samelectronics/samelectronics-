@@ -14,7 +14,7 @@ export default function SitePromo() {
     const path = location.pathname; if (path.startsWith('/staff')) return;
     if (p.on && active(p.from, p.to) && (p.pages === 'all' || (p.pages === 'home' && path === '/') || (p.pages === 'shop' && path.startsWith('/shop')))) {
       let seen = false; try { seen = localStorage.getItem('se-pop-seen') === p.id; } catch { /* */ }
-      if (!seen) { setPop(p); const t = window.setTimeout(function tryShow() { if (document.querySelector('.sc2-banner, .sc2-veil, .st-veil, .st-offer')) { window.setTimeout(tryShow, 4000); return; } setShow(true); try { localStorage.setItem('se-pop-seen', p.id); } catch { /* */ } }, Math.max(2, p.delay) * 1000); return () => window.clearTimeout(t); }
+      if (!seen) { setPop(p); const t = window.setTimeout(function tryShow() { if (document.querySelector('.sgb, .sc2-veil, .st-veil, .st-offer')) { window.setTimeout(tryShow, 4000); return; } setShow(true); try { localStorage.setItem('se-pop-seen', p.id); } catch { /* */ } }, Math.max(2, p.delay) * 1000); return () => window.clearTimeout(t); }
     }
   }, []);
   const E = ev ? EVENTS[ev.id] : null;

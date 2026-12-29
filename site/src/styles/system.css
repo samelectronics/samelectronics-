@@ -555,7 +555,6 @@ html:not([data-theme="dark"]) .se-qs-row { color: #26282B !important; }
 html:not([data-theme="dark"]) .se-qs-sw { background: #DADCDF !important; } html:not([data-theme="dark"]) .se-qs-sw.on { background: #F7C032 !important; }
 html:not([data-theme="dark"]) .se-qs-seg { background: #F2F3F4 !important; } html:not([data-theme="dark"]) .se-qs-seg button { color: #5C6066 !important; } html:not([data-theme="dark"]) .se-qs-seg button.on { color: #26282B !important; }
 html:not([data-theme="dark"]) .se-qs-link { color: #26282B !important; border-top-color: #ECEDEF !important; }
-html:not([data-theme="dark"]) .se-qs-langs { scrollbar-color: #F7C032 #F2F3F4; }
 
 /* footer: the message row under the social links */
 .ft-msg { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -585,11 +584,6 @@ html:not([data-theme="dark"]) .lp { background: rgba(38, 40, 43, .14); }
 html:not([data-theme="dark"]) .se-netp { background: #FFFFFF !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 14px 30px -12px rgba(0,0,0,.3) !important; }
 html:not([data-theme="dark"]) .se-netp small { color: #6B6F75; }
 html:not([data-theme="dark"]) .se-netp button { background: #F2F3F4; color: #26282B; }
-html:not([data-theme="dark"]) .sc2-banner { background: rgba(255,255,255,.97) !important; color: #26282B !important; box-shadow: 0 30px 60px -20px rgba(0,0,0,.35), inset 0 0 0 1px rgba(38,40,43,.08) !important; }
-html:not([data-theme="dark"]) .sc2-banner .sc2-btxt span { color: #5C6066; }
-html:not([data-theme="dark"]) .sc2-banner .sc2-btxt a { color: #26282B; font-weight: 600; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-html:not([data-theme="dark"]) .sc2-banner .sc2-cookie { background: #FFF6DC; }
-html:not([data-theme="dark"]) .sc2-banner .st-grey { background: #F2F3F4 !important; color: #26282B !important; }
 html[data-theme="dark"] .st-bub { background: linear-gradient(180deg, #2E3034, #26282B) !important; color: #fff !important; }
 html[data-theme="dark"] .st-bub .st-btx, html[data-theme="dark"] .st-bub p { color: #E4E5E7 !important; }
 html[data-theme="dark"] .st-bub .st-tools .st-x, html[data-theme="dark"] .st-bub .st-x, html[data-theme="dark"] .st-bub .st-tools .st-mute { background: rgba(255,255,255,.08) !important; color: #fff !important; box-shadow: none !important; }
@@ -645,7 +639,7 @@ html[data-theme="dark"] .cc-w { background: rgba(255,255,255,.06); color: #fff; 
 .hi-addb { display: flex; align-items: center; justify-content: center; gap: 4px; height: 20px; margin: auto 8px 0; border-radius: 6px; background: #F7C032; color: #26282B; font: 700 7.5px Inter, sans-serif; }
 .hi-card.press .hi-addb { background: #FFD566; }
 /* The site inside the hero iPad: only the page itself, no overlays (no banner, Samsoom, tour, toasts, pop-ups). */
-html.se-embed :is(.sc2-banner, .st-veil, .st-cine, .st-hello, .st-bub, .st-offer2, .se-netp, .md-toast, .lp, .cc-veil, .wc-veil, .ln-hold, .se-launch, [aria-label="Ask Samsoom"], .ln-wrap, .se-lnudge) { display: none !important; }
+html.se-embed :is(.sgb, .st-veil, .st-cine, .st-hello, .st-bub, .st-offer2, .se-netp, .md-toast, .lp, .cc-veil, .wc-veil, .ln-hold, .se-launch, [aria-label="Ask Samsoom"], .ln-wrap, .se-lnudge) { display: none !important; }
 html.se-embed { scrollbar-width: none; } html.se-embed::-webkit-scrollbar { display: none; }
 html.se-embed body { overflow-x: hidden; }
 .hi-real { position: absolute; left: 0; right: 0; top: 22px; bottom: 0; z-index: 7; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .8s ease; background: #F7F7F5; }
@@ -723,7 +717,7 @@ html[data-theme="dark"] .gd-card { background: #2E3034; color: #fff; } html[data
 @keyframes seVtIn { from { opacity: 0; transform: translateY(14px); } }
 main, body > div > main { animation: sePageIn .5s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes sePageIn { from { opacity: 0; transform: translateY(10px); } }
-.cc-card, .wc-card, .sc2-panel { animation-name: seCardIn !important; animation-duration: .38s !important; animation-timing-function: cubic-bezier(.2,1.1,.4,1) !important; animation-fill-mode: both !important; }
+.cc-card, .wc-card { animation-name: seCardIn !important; animation-duration: .38s !important; animation-timing-function: cubic-bezier(.2,1.1,.4,1) !important; animation-fill-mode: both !important; }
 @keyframes seCardIn { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 .wc-veil, .cc-veil, .pv-veil, .sc2-veil { animation: seVeilIn .25s ease-out both; }
 @keyframes seVeilIn { from { opacity: 0; } }
@@ -810,9 +804,9 @@ html[data-theme="dark"] .sn-tile.sam { background: radial-gradient(circle at 50%
 
 /* owner (18 Nov): "we don't use the underlined / highlighted text look". Links and small text buttons are plain and bold;
    hover just dims them. */
-.au-agree a, .au-shell .au-links a, .au-shell .au-links button, .pv-code-open, .sc2-panel .sc2-more, .fz-h span, .shop-clear, .ss-h button, .pv-rate button, .cart-paylink, .pt-trade a, .au-links a, .au-links button, .cmp-view, .sc2-banner .sc2-btxt a, .cc-more a, .gd-more, .wf-acct a, .st-menu-close, .ak-codebtn, .ak-tone button { text-decoration: none !important; }
-.au-agree a, .sc2-banner .sc2-btxt a, .gd-more, .cc-more a, .pt-trade a, .cart-paylink, .au-links a, .au-links button { font-weight: 600; }
-.au-agree a:hover, .sc2-banner .sc2-btxt a:hover, .gd-more:hover, .cc-more a:hover, .pt-trade a:hover, .cart-paylink:hover, .au-links a:hover, .au-links button:hover, .cmp-view:hover, .pv-code-open:hover { opacity: .75; }
+.au-agree a, .au-shell .au-links a, .au-shell .au-links button, .pv-code-open, .fz-h span, .shop-clear, .ss-h button, .pv-rate button, .cart-paylink, .pt-trade a, .au-links a, .au-links button, .cmp-view, .cc-more a, .gd-more, .wf-acct a, .st-menu-close, .ak-codebtn, .ak-tone button { text-decoration: none !important; }
+.au-agree a, .gd-more, .cc-more a, .pt-trade a, .cart-paylink, .au-links a, .au-links button { font-weight: 600; }
+.au-agree a:hover, .gd-more:hover, .cc-more a:hover, .pt-trade a:hover, .cart-paylink:hover, .au-links a:hover, .au-links button:hover, .cmp-view:hover, .pv-code-open:hover { opacity: .75; }
 
 /* owner (18 Nov): the hold that lets an animation play on phone/tablet: a small Skip chip at the bottom */
 .sh-skip { position: fixed; z-index: 2147482000; left: 50%; bottom: calc(18px + var(--se-ck-h, 0px) + env(safe-area-inset-bottom)); transform: translateX(-50%); height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(38,40,43,.92); color: #fff; font: 600 13.5px Inter, sans-serif; box-shadow: 0 10px 26px -10px rgba(0,0,0,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: shIn .3s ease-out both; }
@@ -1267,8 +1261,6 @@ html body a.wo-shop, html body a.wo-btn { white-space: normal !important; height
 .sn2-t, .se-toast-t, .mdt-t, .tq-t { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .se-et .run { filter: none; } }
 /* R11 · cookie icon: graphite disc, yellow LED ring, the cookie inside */
-.sc2-cookie { width: 52px !important; height: 52px !important; background: radial-gradient(circle at 50% 35%, #3D3E3F, #26282B 70%) !important; box-shadow: 0 0 0 2px #F7C032, 0 0 14px rgba(247,192,50,.45), inset 0 2px 6px rgba(255,255,255,.08) !important; }
-.sc2-cookie .sc2-ck { width: 32px; height: 32px; animation: ckTilt 3.2s ease-in-out infinite !important; transform-origin: 50% 60%; }
 @keyframes ckTilt { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 /* ── R11 · every button has the hero shop button's life: a springy lift, the icon hops, a soft press ── */
 :is(a, button):is([class*="-btn"], [class*=" btn"], .sp-btn, .sn2-b, .lpv-btn, .st-btn, .wf-btn, .vs-btn, .wo-btn, .wo-shop, .ck-a, .ck-sw-b, .dt, .scp-5861bbd1, .scp-90837cfd, .se-cta, .h4-btn):not(:disabled):not([aria-disabled="true"]) {
@@ -1368,9 +1360,6 @@ html body a.scp-5861bbd1 .se-hb-info > span.hb-live { border-radius: 999px !impo
 /* R11 (owner: "love the yellow glow behind the SAM ELECTRONICS title, make it fully across, not just the centre") */
 html body footer:has(.ft-mark)::before { left: 0 !important; right: 0 !important; width: auto !important; transform: none !important; bottom: -50px !important; height: 190px !important; background: radial-gradient(60% 100% at 50% 100%, rgba(247,192,50,.24), rgba(247,192,50,.08) 55%, transparent 80%), linear-gradient(0deg, rgba(247,192,50,.10), transparent 70%) !important; }
 /* R12 (owner): the cookie banner is back to its full-width bottom strip, so visitors decide before they browse */
-html body .sc2-banner::before { content: ''; position: absolute; left: 22%; right: 22%; top: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #F7C032, transparent); box-shadow: 0 0 12px rgba(247,192,50,.8); }
-html body .sc2-banner .sc2-btxt b { font: 700 18px/1.2 'Space Grotesk', sans-serif !important; }
-html body .sc2-banner { animation: sc2Rise .55s cubic-bezier(.2,1.2,.35,1) both; }
 @keyframes sc2Rise { from { opacity: 0; transform: translateY(24px) scale(.97); } }
 /* ── R11 · tokens, badges and the small earned pill ── */
 .md3 { display: inline-block; flex: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
@@ -1486,7 +1475,7 @@ html body span.rp-k.rp-kd, html body section span.rp-k.rp-kd { -webkit-text-fill
 /* R12 (owner: "the send sheet takes more than the whole screen and buttons can't be pressed; keep it a Mac-sized window like
    the language chooser"): a compact window; the channel bar stays on top, the middle scrolls, the send buttons are pinned */
 html body .wc-card.ct-card { width: min(780px, calc(100vw - 32px)) !important; max-height: min(640px, calc(100dvh - 48px)) !important; display: flex !important; flex-direction: column; overflow: hidden !important; padding: 22px 24px 18px !important; }
-html body .ct-card .ct-cols { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-inline-end: 4px; scrollbar-width: thin; }
+html body .ct-card .ct-cols { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-inline-end: 4px; }
 html body .ct-card .ct-r .ct-acts { position: sticky; bottom: 0; background: inherit; padding-top: 10px; margin-top: 10px; box-shadow: 0 -14px 14px -8px #fff; z-index: 2; }
 /* R16: the old 96px cap on the QR is gone; the code is now short and drawn at 148px (see rule 10 below) */
 html body .ct-card .wc-p { font-size: 13.5px !important; margin: 2px 0 8px !important; }
@@ -1513,7 +1502,7 @@ html body .ct-card .ct-swb { flex: 1 1 0; min-width: 0; justify-content: center;
 html body .ct-card .ct-r .ct-acts { background: #fff !important; }
 html[data-theme="dark"] body .ct-card .ct-r .ct-acts { background: #2B2D31 !important; }
 html body .ct-card .ct-pv i { font-style: normal; color: #7A7E84; font-size: 12px; }
-html[data-contact-open] .mdt3-dock, html[data-contact-open] .tq-offer, html[data-contact-open] .sc2-banner { display: none !important; }
+html[data-contact-open] .mdt3-dock, html[data-contact-open] .tq-offer { display: none !important; }
 /* R12 · new language icon: the two tiles swap places a little on hover */
 .se-lm-ic2 { overflow: visible; } .se-lm-ic2 path, .se-lm-ic2 text { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 :hover > .se-lm-ic2 path:first-of-type, :hover > .se-lm-ic2 text:first-of-type { transform: translate(1px, -1.5px); }
@@ -1816,12 +1805,6 @@ html body footer .ft-mark {
 /* R16 · rule 9 (owner: "for the bars that scroll manually, stick to ONE colour and effect: some are really bold, some grey, some turn yellow once touched,
    some stay grey; I need something matching the branding, not the default Windows theme"): one scrollbar everywhere, whatever the surface.
    A slim rounded track, a brand-yellow thumb that brightens and glows when you touch it. The page's own bar and every inner list share it. */
-html *, html *::before, html *::after { scrollbar-width: thin; scrollbar-color: #F7C032 rgba(38, 40, 43, .22); }
-html *::-webkit-scrollbar { width: 9px !important; height: 9px !important; background: transparent !important; }
-html *::-webkit-scrollbar-track { background: rgba(38, 40, 43, .22) !important; border-radius: 999px !important; margin: 3px; }
-html *::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FFD566, #F7C032 55%, #E0A820) !important; border-radius: 999px !important; border: 2px solid transparent !important; background-clip: padding-box !important; box-shadow: none !important; min-height: 38px; }
-html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: linear-gradient(180deg, #FFE08A, #FFC93C 55%, #F0B52A) !important; background-clip: padding-box !important; box-shadow: 0 0 10px rgba(247, 192, 50, .7) !important; }
-html *::-webkit-scrollbar-corner { background: transparent !important; }
 /* the horizontal rails that hide their bar on purpose (chips, topics) keep it hidden */
 .ak-topics { scrollbar-width: none !important; } .ak-topics::-webkit-scrollbar { display: none !important; }
 
@@ -1889,7 +1872,6 @@ html[data-theme="dark"] .se-itp .se-itp-m { background: rgba(255,255,255,.07); c
 .st-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 18px -10px rgba(20,21,23,.55); }
 .st-btn.st-go:hover:not(:disabled) { background: #FACB4C; } .st-btn.st-dark:hover:not(:disabled) { background: #323438; } .st-btn.st-grey:hover:not(:disabled) { background: #E7E9EC; }
 /* the cookie bar keeps its compact row but follows the same weight and radius */
-.sc2-bacts .st-btn { height: 40px !important; border-radius: 11px !important; }
 
 /* owner (Nov, doc 4): "grey on grey, is that the best you can do?" The quality chips in the Shop button's live strip were dark text on a dark
    pill. They now use the tag colour code (A+ indigo, OLED green, ORIG gold) with clear lettering, and the brand-logo strip fades softly at
@@ -1938,12 +1920,6 @@ footer .ft-mark::after { content: attr(data-t); position: absolute; left: 0; top
    by default, some turn yellow when touched, some stay grey; match the site's branding, not the default Windows theme".
    One rule for every scroll bar on the site: slim, rounded, a graphite thumb (readable on both dark and light surfaces) that
    turns brand yellow when you touch it. The earlier per-component variants are overridden here. */
-html *::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
-html *::-webkit-scrollbar-track { background: transparent !important; border-radius: 8px; }
-html *::-webkit-scrollbar-thumb { background: #6F7378 !important; border-radius: 8px !important; border: 2px solid transparent !important; background-clip: padding-box !important; transition: background .2s; }
-html *::-webkit-scrollbar-thumb:hover, html *::-webkit-scrollbar-thumb:active { background: #F7C032 !important; background-clip: padding-box !important; }
-html *::-webkit-scrollbar-corner { background: transparent !important; }
-@supports (-moz-appearance: none) { html * { scrollbar-width: thin !important; scrollbar-color: #6F7378 transparent !important; } }
 
 /* tablet bar (761–900px): the Find My Part label was spilling out of its 36px icon button because a later, more specific rule showed
    it again. The label is hidden here with a rule that outranks it, so a long language never collides with the status pill. */
@@ -2067,8 +2043,7 @@ html body a.scp-5861bbd1 span.se-hb-info.hb-tk .tk-s {
 /* CC p.13: the bell is yellow when there is something new and quiet grey when there is nothing */
 header .se-nav-right .nb-btn.has { color: #F7C032; }
 header .se-nav-right .nb-btn:not(.has) { color: rgba(255, 255, 255, .55); }
-header .se-nav-right .nb-btn:not(.has):hover { color: #F7C032; }
-html[data-chat-open] .sc2-banner { display: none !important; } /* the chat input is never covered by the cookie banner */
+header .se-nav-right .nb-btn:not(.has):hover { color: #F7C032; } /* the chat input is never covered by the cookie banner */
 .pv-tabs { scrollbar-width: none; } .pv-tabs::-webkit-scrollbar { display: none; height: 0; } /* owner (CC p.58): no useless scroll bar under the tabs */
 /* owner (CC p.58): Favourite (heart, quick label) and Save (bookmark, named lists with their own icon) are two different things */
 .pv-fav { position: absolute; top: 14px; right: 14px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #26282B; box-shadow: 0 0 0 1px rgba(38,40,43,.1), 0 8px 18px -8px rgba(0,0,0,.35); cursor: pointer; transition: transform .15s, color .15s, background .15s; }

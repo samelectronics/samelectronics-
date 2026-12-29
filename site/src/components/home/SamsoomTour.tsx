@@ -140,7 +140,7 @@ export default function SamsoomTour() {
       // R34 sweep: while the offer is on its way, the medal toast already sits where it will go (bottom), so it never jumps
       if (!had) { const t0 = Date.now(); document.documentElement.setAttribute('data-tq-wait', ''); ot = window.setInterval(() => {
         if (Date.now() - t0 < 2500) return;
-        if (document.querySelector('.sc2-banner, .sc2-veil, .st-veil, .sn2, .lp, .se-net-veil, .pv-veil, [role="dialog"][aria-modal="true"]')) return;
+        if (document.querySelector('.sgb, .sc2-veil, .st-veil, .sn2, .lp, .se-net-veil, .pv-veil, [role="dialog"][aria-modal="true"]')) return;
         window.clearInterval(ot); try { localStorage.setItem(k, '1'); } catch { /* */ } setOffer(true); import('@/lib/sound').then((m) => m.play('notify')).catch(() => {});
       }, 600); }
     }
@@ -182,10 +182,10 @@ export default function SamsoomTour() {
     if (s.el && e0) { const r = e0.getBoundingClientRect(); const ph = innerWidth < 700, clear = ph ? innerHeight * 0.58 : innerHeight - 40; if (r.top < (ph ? 110 : 90) || r.bottom > clear) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: ph ? r.top + scrollY - 120 : r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
     if (s.open) { const b = document.querySelector(s.open) as HTMLElement | null; if (b && !document.querySelector('.se-lm.open')) b.click(); } else closeLang();
     // the step's tab (Language / Settings) is chosen once the menu has opened
-    let tabT = 0; if (s.open && s.tab !== undefined) { const pick = (n: number) => { const tb = document.querySelectorAll<HTMLElement>('.se-lm.open .se-qs-tabs [role="tab"]')[s.tab!]; if (tb) { if (tb.getAttribute('aria-selected') !== 'true') tb.click(); } else if (n < 20) tabT = window.setTimeout(() => pick(n + 1), 60); }; tabT = window.setTimeout(() => pick(0), s.tab ? 500 : 60); }
+    let tabT = 0; if (s.open && s.tab !== undefined) { const pick = (n: number) => { const tb = document.querySelectorAll<HTMLElement>('.se-lm.open .lgm-tabs [role="tab"]')[s.tab!]; if (tb) { if (tb.getAttribute('aria-selected') !== 'true') tb.click(); } else if (n < 20) tabT = window.setTimeout(() => pick(n + 1), 60); }; tabT = window.setTimeout(() => pick(0), s.tab ? 500 : 60); }
     const tick = () => {
       const e = el(); let r: DOMRect | null = e ? e.getBoundingClientRect() : null;
-      if (e && s.open) { const l = e.querySelector('.se-lm-list') as HTMLElement | null; if (l) { const a = r!, b = l.getBoundingClientRect(); r = new DOMRect(Math.min(a.left, b.left), Math.min(a.top, b.top), Math.max(a.right, b.right) - Math.min(a.left, b.left), Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top)); } }
+      if (e && s.open) { const l = e.querySelector('.lgm') as HTMLElement | null; if (l) { const a = r!, b = l.getBoundingClientRect(); r = new DOMRect(Math.min(a.left, b.left), Math.min(a.top, b.top), Math.max(a.right, b.right) - Math.min(a.left, b.left), Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top)); } }
       setBox((b) => (r && (!b || Math.abs(b.x - r.x) > 0.5 || Math.abs(b.y - r.y) > 0.5 || Math.abs(b.width - r.width) > 0.5 || Math.abs(b.height - r.height) > 0.5) ? r : b));
       raf = requestAnimationFrame(tick);
     };

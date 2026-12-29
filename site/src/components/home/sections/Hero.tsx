@@ -130,36 +130,10 @@ export default function Hero({ v }: { v: Vals }) {
         <div data-hero-scene="" style={{ position: 'absolute', left: '0', top: '0', width: '1440px', height: '860px', overflow: 'hidden' }}>
           {'\n      '}
           <div
-            style={{ position: 'absolute', inset: '0', background: 'linear-gradient(135deg,#3D3E3F 0%,#26282B 48%,#1A1B1D 100%)' /* R6 §03 D: the pre-14 Oct contrast, restored */ }}
+            data-hero-steel="" style={{ position: 'absolute', inset: '0', background: 'var(--m-dark)' /* R40 H49: the one steel every section wears */ }}
           ></div>
           <HeroKinetic />
           {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              inset: '0',
-              opacity: '.6',
-              backgroundImage:
-                'linear-gradient(45deg,rgba(255,255,255,.03) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.03) 75%),linear-gradient(45deg,rgba(255,255,255,.03) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.03) 75%)',
-              backgroundSize: '6px 6px',
-              backgroundPosition: '0 0,3px 3px',
-              WebkitMaskImage: 'linear-gradient(90deg,#000,transparent 55%)',
-              maskImage: 'linear-gradient(90deg,#000,transparent 55%)',
-            }}
-          ></div>
-          {'\n      '}
-          <div
-            style={{
-              position: 'absolute',
-              left: '360px',
-              top: '-260px',
-              width: '240px',
-              height: '1400px',
-              transform: 'rotate(28deg)',
-              background: 'linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent)',
-              pointerEvents: 'none',
-            }}
-          ></div>
           {'\n      '}
           <div
             data-hero-glow=""
@@ -173,29 +147,10 @@ export default function Hero({ v }: { v: Vals }) {
               position: 'absolute',
               inset: '0',
               clipPath: 'polygon(1000px 0,1440px 0,1440px 860px,740px 860px)',
-              background: '#F7C032',
+              background: 'var(--m-yel)', backgroundSize: '760px 100%', backgroundPosition: '680px 0', backgroundRepeat: 'no-repeat', // the reflections start at the slant, not hidden under the graphite side
             }}
           >
             {'\n        '}
-            <div
-              style={{
-                position: 'absolute',
-                left: '760px',
-                top: '60px',
-                width: '760px',
-                height: '720px',
-                borderRadius: '50%',
-                background: 'radial-gradient(closest-side,#F7C032 0%,rgba(247,192,50,.8) 35%,rgba(247,192,50,0) 100%)',
-              }}
-            ></div>
-            {'\n        '}
-            <div
-              style={{
-                position: 'absolute',
-                inset: '0',
-                backgroundImage: 'repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px)',
-              }}
-            ></div>
             {'\n      '}
           </div>
           {'\n      '}

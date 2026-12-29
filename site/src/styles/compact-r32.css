@@ -185,11 +185,6 @@ html[data-theme="dark"] body .ers-tech { background: #1A1B1D !important; }
 html[data-theme="dark"] body :is(.ers-rep, .ers-r) { background: #34373C !important; color: #F2F3F5 !important; }
 /* R32 F4: the add-to-cart pill and the cookie banner follow the pop-up theme too (white in light, graphite in dark) */
 html:not([data-theme="dark"]) body .se-cart-toast { background: #FFFFFF !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), inset 0 -2px 0 #F7C032, 0 18px 36px -14px rgba(38,40,43,.35) !important; }
-html:not([data-theme="dark"]) body .sc2-banner { background: rgba(255,255,255,.97) !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 30px 60px -24px rgba(38,40,43,.4), inset 0 -2px 0 #F7C032 !important; }
-html:not([data-theme="dark"]) body .sc2-btxt span { color: #5D6166 !important; }
-html:not([data-theme="dark"]) body .sc2-btxt a { color: #26282B !important; font-weight: 600; }
-html:not([data-theme="dark"]) body .sc2-bacts .st-btn.st-grey { background: #F1F2F3 !important; color: #26282B !important; }
-html:not([data-theme="dark"]) body .sc2-bacts .st-btn.st-dark { background: #26282B !important; color: #FFFFFF !important; }
 /* R32 F4: the page stays light in dark mode, so the maker tag on a (light) product card keeps its light look */
 html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *) .tmk { color: #3D3E3F !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px #C9CCD0 !important; }
 /* R32 F1 (owner: "on tablet the bar shows Find My Part fully and the time, you have space for that"): like the laptop,
