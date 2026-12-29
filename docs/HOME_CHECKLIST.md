@@ -7,9 +7,9 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 ## 1 · Your angry message (what is wrong now)
 - [ ] H1 Many comments ignored, some repeated; not every button and feature tested
 - [ ] H2 Scroll bars still not the same
-- [ ] H3 Language and currency pop-ups got worse: keep Samsoom, look like the welcome pop-up
-- [ ] H4 Notification sounds don't share the rules, collide and make weird noises
-- [ ] H5 Achievement pop-up got bigger; elements and text collide
+- [~] H3 Language and currency pop-ups got worse: keep Samsoom, look like the welcome pop-up → rebuilt on the welcome card; viewed laptop/tablet/phone; X, Escape, outside, hold-to-pause and self-close clicked (29 Dec); studio stage
+- [~] H4 Notification sounds don't share the rules, collide and make weird noises → one sound desk (limiter, ranks, one event at a time); owner must listen
+- [~] H5 Achievement pop-up got bigger; elements and text collide → viewed top/stacked/X on laptop; no overlaps
 - [~] H6 Backgrounds: rules not followed, sections don't share the Home hero material
   - R40: diagonal steel reflections like the hero on every graphite, white and yellow section; looked at 13 Home views on laptop
 - [ ] H7 Ads not redesigned or tested: iPad hero, teardown, rig
@@ -39,9 +39,9 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H25 Hero phone and tablet: very soft float, shadow moving with it
 - [ ] H26 iPad ad: keep ideas and text, rebuild like a cinema studio, 'boom pam'; no underlines; bold sliding words on every scene; no bland colours
 - [ ] H27 Mouse glow: richer yellow, sharper, glowing, not dead yellow
-- [ ] H28 WhatsApp / WeChat buttons in the hero look transparent, not like buttons
-- [ ] H29 Pop-ups always have an X; mouse on or press stops the timer or takes you where needed
-- [ ] H30 Achievements always at the top; with more than one, the older goes slightly below the newer
+- [~] H28 WhatsApp / WeChat buttons in the hero look transparent, not like buttons → solid lifted graphite keys, viewed laptop and phone
+- [~] H29 Pop-ups always have an X; mouse on or press stops the timer or takes you where needed → clicked on every stage-card pop-up; bug fixed: X while hovering froze the next one's timer
+- [~] H30 Achievements always at the top; with more than one, the older goes slightly below the newer → viewed with two at once
 - [~] H31 Touchpad doesn't scroll
   - cause found: the hero phone swallowed the wheel (0 px in 8 swipes). Now it scrolls; ads change by arrows or sideways swipe. 5 other pages: 240 px sent, 240 px moved
 - [~] H32 Dragging the scroll bar fast is very laggy; speed
@@ -49,28 +49,28 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H33 Teardown: parts lost the glow outline when opened
 - [ ] H34 Teardown: better, ultra-real 3D parts, some more; Accessories get their own play
 - [ ] H35 Final call: Accessories come off the front (screen protector peels off), Tools come from behind the phone without changing it
-- [ ] H36 Tutorial: the press sound builds suspense step by step, then Samsoom bursts out
-- [ ] H37 Achievement earned: a real show with a cinema sound
-- [ ] H38 Currency pop-up: wide, no huge boxes, nicer flags and signs
-- [ ] H39 Language pop-up: wide and nice
-- [ ] H40 Samsoom in round frames always framed the same, not zoomed out (language, contact us)
+- [~] H36 Tutorial: the press sound builds suspense step by step, then Samsoom bursts out → rising notes + boom built; owner must listen
+- [~] H37 Achievement earned: a real show with a cinema sound → built; owner must watch and listen
+- [~] H38 Currency pop-up: wide, no huge boxes, nicer flags and signs → viewed laptop and phone
+- [~] H39 Language pop-up: wide and nice → viewed laptop, phone menu, tablet menu
+- [~] H40 Samsoom in round frames always framed the same, not zoomed out (language, contact us) → no round crops: full body on the same studio stage everywhere
 - [ ] H41 WhatsApp and WeChat icons look cartoonish; check every button
-- [ ] H42 Cookies pop-up: the best it can be
+- [~] H42 Cookies pop-up: the best it can be → Samsoom eats the cookie (bite, the phone itself bulges, crumbs); owner loved the opening; viewed laptop, tablet, phone, Arabic
 - [ ] H43 Families: change them everywhere; every part the same width and height; screens show front and back side by side at one size; no repeating; ultra-real 3D light, shadow, colour, material
 - [ ] H44 Teardown ad and rig ad still cheap and bland
 - [ ] H45 Rig: hold the scroll until Quality, Warranty and Price are all ticked, then the ad
 - [ ] H46 Rig: the two buttons at the very end don't follow the button rules
 - [ ] H47 Anything booked or sent is saved to the account, says it was sent, asks to sign in if signed out, and answers give a notification
 - [ ] H48 Sam Charge box on the left (choosing the card) is cheap and cartoonish
-- [ ] H49 Hero steel graphite: more visible steel, fading diagonally lower, a soft white shine crossing
+- [~] H49 Hero steel graphite: more visible steel, fading diagonally lower, a soft white shine crossing → measured against the PDF hero picture (61-39 vs 65-37), viewed laptop and phone
 - [ ] H50 Timeline: the circuits themselves scroll with you, end and start, change direction; the timeline stays
 - [ ] H51 Google reviews QR shows the website chat icon; must be Google
 - [ ] H52 Social section: text graphite, not black; the phone never leaves or loses its frame
 - [ ] H53 Circuits: one kind, look and quality everywhere (deals glow looked fake)
-- [ ] H54 Contact us pop-up: updated option icons
+- [~] H54 Contact us pop-up: updated option icons → real app icons, viewed laptop, phone, dark, Arabic
 - [ ] H55 Request console: the time bar is one clean glowing yellow bar: where we are and the hours covered
 - [ ] H56 Google reviews section: weird glow at the top left
-- [ ] H57 Section before the footer: a real infinite studio, floor and wall, light and shadow
+- [~] H57 Section before the footer: a real infinite studio, floor and wall, light and shadow → rebuilt: lit wall rolling into an endless floor, cast shadow, reflection, no black strip; viewed laptop and phone
 - [ ] H58 Footer language button the same as the one in the bar (with EN)
 - [ ] H59 Things that don't move at all; proper animations everywhere
 - [ ] H60 Look for anything forgotten, then the full sweep: languages, phone, tablet, design and function like the laptop
@@ -155,3 +155,8 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [x] Arabic, Farsi, Urdu on phone: the hero text was pushed off the right edge. Fixed, looked at in all three + Arabic tablet.
 - [x] Phone hero: the top line began with a stray dot, "SINCE 2003" was hidden. Fixed.
 - [x] Slow computers: a late scroll was taken for a scroll-bar drag and the whole teardown was skipped. Fixed, 12 steps play in order.
+
+## Added 29 Dec (owner, live)
+- [x] Settings pop-up: no Samsoom, no empty space (single clean card; scroll top bug fixed; dark mode labels fixed)
+- [~] Samsoom in pop-ups and the language picker stands in a real studio (lit wall, floor, cast shadow)
+- [~] Cookie cheeks: not separate circles, the phone's own frame and screen stretch

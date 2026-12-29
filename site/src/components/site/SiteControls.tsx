@@ -154,7 +154,7 @@ export default function SiteControls() {
         </div>
       ) : null}
       {panel ? (
-        <StageCard wide label={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')} closeLabel={T('Close')} onClose={() => { setPanel(false); play('close'); }} sam={panel === 'all' ? <LiveSam size={150} mood="idle" /> : <LiveSam size={208} mood="cookie" />}
+        <StageCard wide label={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')} closeLabel={T('Close')} onClose={() => { setPanel(false); play('close'); }} sam={panel === 'all' ? null : <LiveSam size={222} mood="cookie" />} /* settings: no Samsoom (owner, 29 Dec: "not relevant there") */
           eyebrow={T(panel === 'all' ? 'Settings' : 'Cookies')} title={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')}>
           {panel === 'all' ? <div className="sgk-s">
             <h4>{T('Sound effects')}</h4>
