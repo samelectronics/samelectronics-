@@ -1221,49 +1221,49 @@ Every individual comment from Complete Comments (126 pp), Updated Comments (23 p
 
 → *Required:* Contact header = Shop header style; no time bar
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. Header matches the other page headers; the time bar is gone; a live conversation card plays on the right (laptop).
 
 **CT2** (p109) — "okay after the header we have the contact options cancel this whole eciton out completely pls ... absolutely horrible and ugly ... complete redesign and repallning ... following nothign from the wbesites ules higltighehred here or look oh home man?? sugeget and enhance"
 
 → *Required:* Contact 'Switchboard' options section: scrap + redesign following Home/site rules
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. Switchboard replaced by the Contact Desk: pick a need, the best channel lights up with a ready-written message; every channel shows a live LED and how fast it answers.
 
 **CT3** (p110) — (map card 'Al Murar, Deira, Dubai'; 'A real person, right here' live chat + send message; 'Answers to common questions' FAQ) — covered by CT2/CT4
 
 → *Required:* -
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. Visit: week hours with today lit, map, shop-front photo frame for the owner's picture.
 
 **CT4** (p111) — (Privacy requests) "Loook how fracking ugly and unproffisonal this is ... full redsign ... any creativity or cool ideas to represent stuff"
 
 → *Required:* Privacy requests section redesign
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. Privacy: three doors (copy / correct / delete), the path a request takes with a moving light, policy shelf.
 
 **CT5** (p111) — "look from what i noticed none of the sections have anaimtions or entry animations none ... against our idea ... none of thesesecitons have moving stuff home showed moving elements bars liens fun represtanion of info these sceitons lack all of that, i also noticed there are not photo frames spots were they may be cool to include. btw we also have amazon and noon where would it be nice and suitable to include that like check us out on …."
 
 → *Required:* All non-Home sections: entry animations, moving elements, photo-frame slots; where to feature Amazon & Noon (logos supplied p112)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. Entry rise on every block, moving lines and LEDs, photo frame; new "Find us on Amazon and Noon" strip with the owner's logos (links are search pages until the owner sends the store pages).
 
 **CT6** (p112-113) — "brother for emails i need u to fous on them theyre aprt of the system ... branding logo fonts sizes info to create invoices and stuff ... send them trousers when neede dlike for"
 
 → *Required:* E-mail system: branded templates, invoices (continues p113)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. 12 branded e-mails from one layout, including order, repair and tax-invoice templates; plan in docs/emails/PLAN.md.
 
 **CT7** (p113) — (continuing e-mail) "...roers adns uff i need this smartly planned u know more than me so pls dive deeper and extend more. other than that, ill move to cotnrol room but pls, each section must be finalzed for good and i want them fun creative interactive moving unique informatave and functional! also many sections dont use same textures of colros as home hero pls careful: [3 zoom screenshots: hero circuit-eyebrow, yellow circuit texture, light bg 'WHAT WE OFFER'] check and zoom in on website pls"
 
 → *Required:* E-mail system plan (invoices, reminders, etc.) + every non-Home section must use the SAME textures/colours as Home hero (check by zooming)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. Sending needs the company domain + a mail service + one edge function: steps in docs/emails/PLAN.md. Same textures/colours as Home hero used on the new dark panels.
 
 **CT8** (p114) — "then most importanntly never forget this: [protocol list repeated, items 'FOR THE OTHER SECITONS OF STORE…' + 1-7 steps]"
 
 → *Required:* Protocol restated (= SHOP S44/43)
 
-*Status:* not yet verified against current build
+*Status:* DONE R38-B, checked on local build at laptop 1440, tablet, phone 390 and Arabic; owner to confirm. Protocol followed: laptop, tablet, phone, Arabic checked on local build.
 
 
 ## CONTROL ROOM (p114+)
