@@ -104,14 +104,6 @@ function render(v: Vals) {
                   ))}
                 </span>
               </div>
-              <div className="dl-stock">
-                <span className="dl-stock-bar">
-                  <i style={{ ['--k' as string]: spot.bar } as React.CSSProperties} key={spot.left} />
-                </span>
-                <span className="dl-stock-t">
-                  <b key={spot.left}>{spot.left}</b> of 50 left
-                </span>
-              </div>
               <button type="button" className="dl-add big" onClick={spot.add}>
                 Add to cart
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
@@ -292,9 +284,6 @@ function render(v: Vals) {
                 <span className="dl-k">PRE-ORDERS · NEXT GENERATION</span>
                 <h4>Reserve the parts before the phones land.</h4>
               </div>
-              <span className="dl-wait">
-                <b key={v.waiting}>{v.waiting}</b> shops waiting
-              </span>
             </div>
             {/* R6 §10: a continuous top → bottom loop, paused on hover */}
             <div className="dl-pre-vp">

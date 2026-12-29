@@ -6121,4 +6121,7 @@ export const R8: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "فقد جهازك كل الاتصالات دفعة واحدة. أوقف وضع الطيران وتابع من حيث توقفت.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "تحقق من الواي فاي ومن إيقاف وضع الطيران. الصفحات المفتوحة تبقى ظاهرة.",
   "Screwdrivers, spudgers and suction cups": "مفكات وأدوات فتح وكؤوس شفط",
+  "Add a personal note (optional)": "أضف ملاحظة شخصية (اختياري)",
+  "Write your message": "اكتب رسالتك",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "عبر واتساب أو وي تشات أو البريد الإلكتروني أو هنا على الموقع.",
 };

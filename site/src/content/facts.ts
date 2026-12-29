@@ -195,6 +195,8 @@ export const site = {
     social: v(facts.contact.social),
     /** R10 G2 (owner): the shop's exact place on Google Maps; every "directions / open in Maps" link uses it. */
     mapsLink: 'https://maps.app.goo.gl/EsZiUQy8HmzfJg6QA',
+    /** R42: our own Google listing, where reviews are read and written; every review button and QR uses it. */
+    reviewLink: 'https://maps.app.goo.gl/wiMCNcX3SqyPpM9S6',
     /** Google Maps query for the shop (Plus Code + city), URL-encoded. */
     mapsQuery: encodeURIComponent(v(facts.contact.plusCode) + ' Dubai'),
   },

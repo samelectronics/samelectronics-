@@ -200,7 +200,7 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .lvs-tokens { gap: 12px !important; margin: 26px 0 10px !important; position: relative; }
 .lvs-tokens::before { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 150%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: -1;
   background: radial-gradient(closest-side, rgba(247,192,50,.45), rgba(247,192,50,.12) 60%, rgba(247,192,50,0)); animation: lvsGlow 1.6s .8s ease-out both; }
-.lvs-tokens > span { filter: drop-shadow(0 8px 10px rgba(110,72,0,.4)); }
+.lvs-tokens > span { filter: drop-shadow(0 8px 10px rgba(38, 40, 43,.4)); }
 @keyframes lvsGlow { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .lvs { animation: lvsCard .6s cubic-bezier(.2,1.25,.35,1) both, lvsShake .5s 1.1s ease-in-out both; }
 @keyframes lvsShake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } 100% { transform: none; } }
@@ -911,7 +911,7 @@ html[dir="rtl"] .lp2-pin { left: auto; right: 10px; }
 /* H.16.1a (CC19: "the right side… can be improved, not ready"): the Visit panel is the console's twin in the same graphite
    material, so the two halves read as one piece. Week grouped into four rows, the map takes the free height with the
    address on it, one row of actions: Directions, Contact us, and WhatsApp / WeChat as brand squares. */
-html body #visit .vs-card { background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; gap: 14px; box-shadow: 0 40px 80px -36px rgba(90, 55, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+html body #visit .vs-card { background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; gap: 14px; box-shadow: 0 40px 80px -36px rgba(38, 40, 43, .8), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); }
 html body #visit .vs-card::before { opacity: .9; }
 #visit .vs-card .vs-clock { color: #fff; font-size: 30px; }
 #visit .vs-card .vs-status { color: #C9CCD1; } #visit .vs-card .vs-status b { color: #fff; }

@@ -5202,5 +5202,8 @@ const DICT: Record<string, string> = {
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Lelee Wi-Fi gị na na ọnọdụ ụgbọelu agbanyụọla. Ibe ndị mepere emepe ka na-egosi.",
   "Take any phone apart.": "Tọghasịa ekwentị ọ bụla.",
   "Screwdrivers, spudgers and suction cups": "Skrudraịva, spudger na iko mmịpụta",
+  "Add a personal note (optional)": "Tinye ndetu nke gị (nhọrọ)",
+  "Write your message": "Dee ozi gị",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "Na WhatsApp, WeChat, site na email ma ọ bụ ebe a na weebụsaịtị.",
 };
 export default DICT;

@@ -57,12 +57,12 @@ html body #social .fw-wall b.r2 { color: rgba(255, 255, 255, .28); }
 html body #social .fx-tilt { transform: rotateY(-24deg) rotateX(7deg) rotateZ(1.5deg); }
 html[dir="rtl"] body #social .fx-tilt { transform: rotateY(24deg) rotateX(7deg) rotateZ(-1.5deg); }
 html body #social .fx-floor { bottom: -54px; height: 64px; background: radial-gradient(closest-side, rgba(38, 40, 43, .55), rgba(38, 40, 43, .18) 55%, rgba(38, 40, 43, 0)); filter: blur(8px); }
-html body #social .fx-body { box-shadow: 30px 40px 60px -20px rgba(70, 48, 0, .45), 60px 80px 120px -40px rgba(70, 48, 0, .35); }
+html body #social .fx-body { box-shadow: 30px 40px 60px -20px rgba(38, 40, 43, .45), 60px 80px 120px -40px rgba(38, 40, 43, .35); }
 html body #social .fw-glow { background: radial-gradient(closest-side, rgba(255, 255, 255, .7), rgba(255, 244, 214, .25) 50%, rgba(255, 255, 255, 0)) !important; }
 /* live activity cards: frosted glass, one slides in while the last one leaves */
 html body #social .fw-notes { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
 html body #social .fw-note { position: absolute; display: flex; align-items: center; gap: 10px; min-width: 210px; padding: 10px 14px 10px 10px; border-radius: 16px; background: rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 18px 40px -16px rgba(70, 48, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 18px 40px -16px rgba(38, 40, 43, .45), inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(255, 255, 255, .5);
   opacity: 0; transform: translateY(18px) scale(.92); transition: opacity .6s, transform .7s cubic-bezier(.2, .9, .25, 1.15); color: #26282B; }
 html body #social .fw-note.on { opacity: 1; transform: none; }
 html body #social .fw-note.was { opacity: 0; transform: translateY(-16px) scale(.96); }

@@ -104,7 +104,7 @@
 .rv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .rv-eb { font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #F7C032; }
 .rv-h { max-width: 560px; margin: 14px 0 0; font: 700 46px/1.06 'Space Grotesk', sans-serif; letter-spacing: -.035em; }
-.rv-g { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: 0 20px 44px -20px rgba(90, 60, 10, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); }
+.rv-g { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: 0 20px 44px -20px rgba(38, 40, 43, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); }
 .rv-g-logo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: #F2F3F4; }
 .rv-g-t { display: flex; flex-direction: column; gap: 4px; }
 .rv-g-n { display: flex; align-items: center; gap: 10px; }
@@ -124,7 +124,7 @@
 .rv-row.rtl .rv-track { animation-direction: reverse; animation-duration: 54s; }
 .rv-row:hover .rv-track { animation-play-state: paused; }
 @keyframes rvMove { to { transform: translateX(-50%); } }
-.rv-card { position: relative; display: flex; flex-direction: column; gap: 12px; width: 360px; margin: 0; padding: 22px 22px 18px; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px -14px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); box-sizing: border-box; }
+.rv-card { position: relative; display: flex; flex-direction: column; gap: 12px; width: 360px; margin: 0; padding: 22px 22px 18px; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px -14px rgba(38, 40, 43, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); box-sizing: border-box; }
 .rv-q { position: absolute; right: 18px; top: 2px; font: 700 64px/1 'Space Grotesk', sans-serif; color: #F7C032; }
 .rv-card blockquote { margin: 0; padding-inline-end: 30px; font: 500 15px/1.5 Inter, sans-serif; color: #26282B; }
 .rv-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 400 12px Inter, sans-serif; color: #5E6064; }

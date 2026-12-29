@@ -5181,5 +5181,8 @@ const DICT: Record<string, string> = {
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Tingnan ang Wi-Fi mo at kung naka-off ang airplane mode. Mananatiling bukas ang mga page.",
   "Take any phone apart.": "Kalasin ang kahit anong phone.",
   "Screwdrivers, spudgers and suction cups": "Mga screwdriver, spudger at suction cup",
+  "Add a personal note (optional)": "Magdagdag ng personal na tala (opsyonal)",
+  "Write your message": "Isulat ang iyong mensahe",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "Sa WhatsApp, WeChat, e-mail o dito mismo sa website.",
 };
 export default DICT;

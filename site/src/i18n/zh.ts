@@ -5205,5 +5205,8 @@ const DICT: Record<string, string> = {
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "请检查 Wi-Fi，并确认飞行模式已关闭。已打开的页面仍可查看。",
   "Take any phone apart.": "拆开任何手机。",
   "Screwdrivers, spudgers and suction cups": "螺丝刀、撬棒和吸盘",
+  "Add a personal note (optional)": "添加个人备注（可选）",
+  "Write your message": "写下您的留言",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "通过 WhatsApp、微信、电子邮件或直接在本网站发送。",
 };
 export default DICT;

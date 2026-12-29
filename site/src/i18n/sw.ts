@@ -5203,5 +5203,8 @@ const DICT: Record<string, string> = {
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Angalia Wi-Fi yako na kwamba hali ya ndege imezimwa. Kurasa zilizofunguliwa zinaendelea kuonekana.",
   "Take any phone apart.": "Fungua simu yoyote.",
   "Screwdrivers, spudgers and suction cups": "Bisibisi, spudger na vikombe vya kunyonya",
+  "Add a personal note (optional)": "Ongeza ujumbe wako binafsi (si lazima)",
+  "Write your message": "Andika ujumbe wako",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "Kwa WhatsApp, WeChat, barua pepe au hapa kwenye tovuti.",
 };
 export default DICT;

@@ -77,8 +77,8 @@
 /* the four grades side by side */
 .gq { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .gq > .gc-note { grid-column: 1 / -1; font: 400 13px Inter, sans-serif; color: #26282B; }
-.gq-c { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 22px; background: #26282B; color: #fff; box-shadow: 0 26px 44px -28px rgba(70, 50, 0, .6); transition: transform .3s cubic-bezier(.2, 1, .3, 1); }
-.gq-c:hover { transform: translateY(-6px); } .gq-c.g-OR { box-shadow: inset 0 0 0 2px #fff, 0 26px 44px -28px rgba(70, 50, 0, .6); }
+.gq-c { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 22px; background: #26282B; color: #fff; box-shadow: 0 26px 44px -28px rgba(38, 40, 43, .6); transition: transform .3s cubic-bezier(.2, 1, .3, 1); }
+.gq-c:hover { transform: translateY(-6px); } .gq-c.g-OR { box-shadow: inset 0 0 0 2px #fff, 0 26px 44px -28px rgba(38, 40, 43, .6); }
 .gq-top { display: flex; justify-content: space-between; align-items: center; } .gq-top small { font: 600 12px 'JetBrains Mono', monospace; color: #6A6D72; }
 .gq-t { font: 700 24px/1.1 'Space Grotesk', sans-serif; letter-spacing: -.02em; } .gq-d { font: 400 13.5px/1.45 Inter, sans-serif; color: #B5B8BC; }
 .gq-ms { display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }

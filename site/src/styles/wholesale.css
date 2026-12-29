@@ -12,7 +12,7 @@
 
 /* ---------- tape across the top edge ---------- */
 .wf-tape { position: relative; z-index: 2; height: 46px; margin: 26px -2% 64px; transform: rotate(-.8deg); }
-.wf-tape-in { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 100% 0 0); background: linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, .05) 62%, rgba(255, 255, 255, .14) 82%, rgba(0, 0, 0, .1)), linear-gradient(90deg, #F2B520, #FFCB3D 30%, #F7C032 60%, #EDB21E); box-shadow: 0 1px 0 rgba(120, 80, 0, .35), 0 -1px 0 rgba(120, 80, 0, .25), 0 10px 18px -8px rgba(110, 70, 0, .55); }
+.wf-tape-in { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 100% 0 0); background: linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, .05) 62%, rgba(255, 255, 255, .14) 82%, rgba(0, 0, 0, .1)), linear-gradient(90deg, #F2B520, #FFCB3D 30%, #F7C032 60%, #EDB21E); box-shadow: 0 1px 0 rgba(120, 80, 0, .35), 0 -1px 0 rgba(120, 80, 0, .25), 0 10px 18px -8px rgba(38, 40, 43, .55); }
 .wf-tape-in::before { content: ''; position: absolute; inset: 0; opacity: .5; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 90px, rgba(255, 255, 255, .22) 90px 92px, rgba(255, 255, 255, 0) 92px 210px), repeating-linear-gradient(0deg, rgba(120, 80, 0, .05) 0 1px, transparent 1px 3px); }
 .wf-tape-t { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 22px; white-space: nowrap; padding-left: 28px; font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: .2em; color: #26282B; }
 .wf-tape-t i { font-style: normal; font-size: 10px; opacity: .6; }
@@ -57,7 +57,7 @@
 .wf-nums > div > span { font: 500 14px Inter, sans-serif; color: #26282B; }
 
 /* ---------- the Pallet Builder ---------- */
-.wf-pb { display: grid; grid-template-columns: 470px minmax(0, 1fr); border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(90, 55, 0, .8), 0 0 0 1px rgba(26, 27, 29, .25); }
+.wf-pb { display: grid; grid-template-columns: 470px minmax(0, 1fr); border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(38, 40, 43, .8), 0 0 0 1px rgba(26, 27, 29, .25); }
 .wf-ctl { display: flex; flex-direction: column; gap: 16px; padding: 26px 28px 28px; background: linear-gradient(180deg, #2A2C2F, #1F2023); color: #fff; }
 .wf-ctl-h { display: flex; justify-content: space-between; }
 .wf-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -151,7 +151,7 @@
 /* ---------- who we supply ---------- */
 .wf-who { margin-top: 64px; }
 .wf-who-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
-.wf-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 20px; border-radius: 20px; background: linear-gradient(180deg, #2E3033, #222326); color: #fff; box-shadow: 0 20px 40px -24px rgba(90, 55, 0, .8); }
+.wf-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 20px; border-radius: 20px; background: linear-gradient(180deg, #2E3033, #222326); color: #fff; box-shadow: 0 20px 40px -24px rgba(38, 40, 43, .8); }
 .wf-card h3 { margin: 6px 0 0; font: 700 20px 'Space Grotesk', sans-serif; letter-spacing: -.01em; }
 .wf-card p { margin: 0; font: 400 14px/1.5 Inter, sans-serif; color: #C9CBCE; }
 .wf-sc { position: relative; height: 120px; border-radius: 14px; overflow: hidden; background: radial-gradient(70% 90% at 50% 20%, rgba(255, 220, 140, .16), rgba(255, 220, 140, 0)), linear-gradient(180deg, #34363A, #2A2C2F); }
@@ -207,7 +207,7 @@
 @keyframes wfWire { to { transform: none; } }
 
 /* ---------- trade ticker (full width) ---------- */
-.wf-tick { position: relative; display: flex; align-items: center; height: 64px; margin: 64px 0 40px; background: #26282B; color: #fff; box-shadow: 0 16px 30px -18px rgba(90, 55, 0, .8); }
+.wf-tick { position: relative; display: flex; align-items: center; height: 64px; margin: 64px 0 40px; background: #26282B; color: #fff; box-shadow: 0 16px 30px -18px rgba(38, 40, 43, .8); }
 .wf-tick-k { position: relative; z-index: 2; flex: none; display: flex; align-items: center; gap: 10px; height: 100%; padding: 0 22px 0 clamp(24px, 4vw, 84px); background: #1F2023; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #F7C032; }
 .wf-tick-k i { width: 8px; height: 8px; border-radius: 50%; background: #2BB673; box-shadow: 0 0 8px #2BB673; animation: wfBreathe 1.6s ease-in-out infinite; }
 .wf-tick-vp { position: relative; flex: 1; height: 100%; overflow: hidden; }
@@ -223,7 +223,7 @@
 .wf-fade.r { right: 0; background: linear-gradient(270deg, #26282B, rgba(38, 40, 43, 0)); }
 
 /* ---------- partner with us: graphite with a faint world map ---------- */
-.wf-partner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 36px 40px; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg, #2E3033, #1F2023); color: #fff; box-shadow: 0 30px 60px -30px rgba(90, 55, 0, .8); }
+.wf-partner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 36px 40px; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg, #2E3033, #1F2023); color: #fff; box-shadow: 0 30px 60px -30px rgba(38, 40, 43, .8); }
 .wf-map { position: absolute; inset: 0; pointer-events: none; }
 .wf-map svg { position: absolute; right: -40px; top: -10px; width: 760px; height: 300px; fill: rgba(255, 255, 255, .08); }
 .wf-partner-t { position: relative; display: flex; flex-direction: column; gap: 8px; max-width: 620px; }

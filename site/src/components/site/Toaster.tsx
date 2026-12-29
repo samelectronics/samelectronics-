@@ -18,7 +18,7 @@ export default function Toaster() {
     const on = (e: Event) => {
       const d = (e as CustomEvent).detail; const text = String(typeof d === 'string' ? d : d?.text || '');
       const kind: 'ok' | 'off' = typeof d === 'object' && d?.kind === 'off' ? 'off' : /^(removed|alert removed|deleted|cleared|unstarred)/i.test(text) ? 'off' : 'ok';
-      if (!text) return; const hb = document.querySelector('body > header, header.se-nav, header')?.getBoundingClientRect().bottom; if (hb && hb > 0) setTop(Math.round(hb + 10)); const id = ++n; setList((l) => [...l.filter((x) => !x.out).slice(-2), { id, text, kind, sub: typeof d === 'object' && d?.sub ? String(d.sub) : undefined, act: typeof d === 'object' && d?.act ? d.act : undefined }]); play(kind === 'off' ? 'close' : 'bell');
+      if (!text) return; const hb = document.querySelector('body > header, header.se-nav, header')?.getBoundingClientRect().bottom; if (hb && hb > 0) setTop(Math.round(hb + 10)); const id = ++n; setList((l) => [{ id, text, kind, sub: typeof d === 'object' && d?.sub ? String(d.sub) : undefined, act: typeof d === 'object' && d?.act ? d.act : undefined }, ...l.filter((x) => !x.out).slice(0, 2)]); /* R42 (owner): the newest on top, older ones slip below it */ play(kind === 'off' ? 'close' : 'bell');
     };
     window.addEventListener('se:toast', on); return () => window.removeEventListener('se:toast', on);
   }, []);

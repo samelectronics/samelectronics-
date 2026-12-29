@@ -724,11 +724,11 @@ html body #social.fw-r22 .fw-wall b:nth-child(even) { color: transparent !import
 html body #social.fw-r22 .fw-eb { color: #26282B !important; opacity: .78; }
 html body #social.fw-r22 .fw-h { color: #1A1B1D !important; -webkit-text-fill-color: #1A1B1D !important; }
 html body #social.fw-r22 .fw-p { color: rgba(38,40,43,.78) !important; }
-html body #social.fw-r22 .fw-net-b { background: rgba(255,255,255,.5) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 10px 24px -16px rgba(80,55,0,.6) !important; }
+html body #social.fw-r22 .fw-net-b { background: rgba(255,255,255,.5) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 10px 24px -16px rgba(38, 40, 43,.6) !important; }
 html body #social.fw-r22 .fw-net-b small { color: rgba(38,40,43,.62) !important; }
 html body #social.fw-r22 .fw-net-b:hover { background: rgba(255,255,255,.75) !important; }
-html body #social.fw-r22 .fw-net-b.on { background: #fff !important; box-shadow: inset 0 0 0 1.5px var(--c, #26282B), 0 16px 30px -16px rgba(80,55,0,.7) !important; }
-html body #social.fw-r22 .fw-qr { background: #26282B !important; color: #fff !important; box-shadow: 0 26px 50px -24px rgba(80,55,0,.75) !important; }
+html body #social.fw-r22 .fw-net-b.on { background: #fff !important; box-shadow: inset 0 0 0 1.5px var(--c, #26282B), 0 16px 30px -16px rgba(38, 40, 43,.7) !important; }
+html body #social.fw-r22 .fw-qr { background: #26282B !important; color: #fff !important; box-shadow: 0 26px 50px -24px rgba(38, 40, 43,.75) !important; }
 html body #social.fw-r22 .fw-try { background: rgba(38,40,43,.88) !important; color: #fff !important; box-shadow: none !important; }
 html body #social.fw-r22 .fx { --D: 40px; }
 html body #social.fw-r22 .fx-tilt, html body #social.fw-r22.on .fx-tilt { transform: rotateY(-34deg) rotateX(9deg) rotateZ(1.5deg); }
@@ -959,11 +959,11 @@ html body .rp-proof small { font: 500 12px/1.25 Inter, sans-serif !important; co
   html body #social .fx-body { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55),
     -1px 0 0 #D5D8DC, -2px 0 0 #C4C8CD, -3px 1px 0 #B3B7BC, -4px 1px 0 #A3A7AD, -5px 1px 0 #959A9F, -6px 2px 0 #8A8E94, -7px 2px 0 #7F8389,
     -8px 2px 0 #757A80, -9px 3px 0 #6C7076, -10px 3px 0 #63676D, -11px 3px 0 #5B5F65, -12px 4px 0 #3D3E3F,
-    -26px 30px 40px -12px rgba(60, 40, 0, .45) !important; }
+    -26px 30px 40px -12px rgba(38, 40, 43, .45) !important; }
   html[dir="rtl"] body #social .fx-body { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55),
     1px 0 0 #D5D8DC, 2px 0 0 #C4C8CD, 3px 1px 0 #B3B7BC, 4px 1px 0 #A3A7AD, 5px 1px 0 #959A9F, 6px 2px 0 #8A8E94, 7px 2px 0 #7F8389,
     8px 2px 0 #757A80, 9px 3px 0 #6C7076, 10px 3px 0 #63676D, 11px 3px 0 #5B5F65, 12px 4px 0 #3D3E3F,
-    26px 30px 40px -12px rgba(60, 40, 0, .45) !important; }
+    26px 30px 40px -12px rgba(38, 40, 43, .45) !important; }
 }
 
 /* R24 #17 (owner: "Visit us · Dubai time: the bar is copy-pasted"): it was the same yellow slider + white knob as the

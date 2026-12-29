@@ -36,7 +36,7 @@
 .bt-rigwrap { position: absolute; left: 752px; top: 22px; width: 620px; height: 806px; }
 .bt-shadow { position: absolute; left: 30px; right: 30px; top: 590px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(110, 72, 0, .45), rgba(110, 72, 0, 0)); filter: blur(6px); }
 .bt-cable { position: absolute; left: 28px; top: 608px; width: 120px; height: 220px; }
-.bt-rig { position: absolute; left: 0; top: 0; width: 620px; height: 616px; border-radius: 28px; background: radial-gradient(120% 70% at 12% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 1px, rgba(0, 0, 0, .025) 1px 2px, transparent 2px 4px), linear-gradient(165deg, #EEF0F2, #CDD0D4 40%, #B3B7BC); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(80, 84, 90, .28), 0 30px 60px -20px rgba(110, 72, 0, .55), 0 6px 14px rgba(110, 72, 0, .2); }
+.bt-rig { position: absolute; left: 0; top: 0; width: 620px; height: 616px; border-radius: 28px; background: radial-gradient(120% 70% at 12% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 1px, rgba(0, 0, 0, .025) 1px 2px, transparent 2px 4px), linear-gradient(165deg, #EEF0F2, #CDD0D4 40%, #B3B7BC); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(80, 84, 90, .28), 0 30px 60px -20px rgba(38, 40, 43, .55), 0 6px 14px rgba(38, 40, 43, .2); }
 .bt-top { position: absolute; left: 16px; right: 16px; top: 14px; height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 14px; background: linear-gradient(180deg, #2A2C2F, #1E1F22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 0 rgba(255, 255, 255, .7); }
 .bt-leds { display: flex; gap: 8px; }
 .bt-leds i { width: 9px; height: 9px; border-radius: 50%; background: #3A2B10; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6); transition: background .2s, box-shadow .2s; }
@@ -105,13 +105,13 @@
 .bt-gauge i { position: absolute; left: 59px; bottom: -18px; width: 2px; height: 56px; border-radius: 1px; background: #fff; transform-origin: 1px 100%; transform: rotate(-60deg); box-shadow: 0 0 6px rgba(255, 255, 255, .6); }
 .bt-ptag { position: absolute; right: 30px; top: 100%; margin-top: 38px; width: 120px; transform-origin: 60px 0; opacity: 0; z-index: 5; }
 .bt-string { display: block; width: 1.5px; height: 44px; margin-left: 59px; background: #3D3E3F; }
-.bt-tag { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 10px 12px; border-radius: 10px 10px 12px 12px; clip-path: polygon(50% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); background: linear-gradient(160deg, #FFFFFF, #ECEDEF); box-shadow: 0 10px 20px rgba(110, 72, 0, .3); color: #26282B; }
+.bt-tag { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 10px 12px; border-radius: 10px 10px 12px 12px; clip-path: polygon(50% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); background: linear-gradient(160deg, #FFFFFF, #ECEDEF); box-shadow: 0 10px 20px rgba(38, 40, 43, .3); color: #26282B; }
 .bt-tag small { font: 600 9px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #5E6064; }
 .bt-tag b { font: 700 22px 'Space Grotesk', sans-serif; }
 .bt-slot { position: absolute; left: 180px; width: 280px; bottom: 14px; height: 10px; border-radius: 5px; background: #26282B; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .7); }
 .bt-orderwrap { position: absolute; left: 190px; top: 602px; width: 260px; height: 200px; overflow: hidden; }
 .bt-o-brand { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed rgba(38, 40, 43, .28); } .bt-o-brand img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; } .bt-o-brand span { display: flex; flex-direction: column; line-height: 1.15; } .bt-o-brand b { font: 700 11px 'Space Grotesk', sans-serif; letter-spacing: .08em; color: #26282B; } .bt-o-brand small { font: 500 7.5px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #6B6F75; } /* owner (Nov): every receipt carries the shop's logo and name, like a real one */
-.bt-order { position: relative; width: 260px; padding: 14px 16px 22px; box-sizing: border-box; background: linear-gradient(180deg, #F1F2F4, #FFFFFF 20%, #F8F9FB); font: 500 12px/1.6 'JetBrains Mono', monospace; color: #26282B; box-shadow: 0 8px 14px rgba(110, 72, 0, .25); transform: translateY(-100%); transform-origin: top center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px), 75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px), 55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px), 35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px), 15% 100%, 10% calc(100% - 6px), 5% 100%, 0 calc(100% - 6px)); }
+.bt-order { position: relative; width: 260px; padding: 14px 16px 22px; box-sizing: border-box; background: linear-gradient(180deg, #F1F2F4, #FFFFFF 20%, #F8F9FB); font: 500 12px/1.6 'JetBrains Mono', monospace; color: #26282B; box-shadow: 0 8px 14px rgba(38, 40, 43, .25); transform: translateY(-100%); transform-origin: top center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px), 75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px), 55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px), 35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px), 15% 100%, 10% calc(100% - 6px), 5% 100%, 0 calc(100% - 6px)); }
 .bt-o-h { display: flex; justify-content: space-between; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px dashed rgba(38, 40, 43, .4); }
 .bt-o-r { display: flex; justify-content: space-between; gap: 10px; }
 .bt-o-r span:first-child { color: #8C9096; }
@@ -198,7 +198,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
    with a bevelled, light-catching edge and real depth below it; the bay is a dark anodised tray; the phone has a
    titanium frame, a black glass border and a reflective screen, and the Sam Electronics logo powers on with a glow and a
    turn as the section comes into view (scroll-driven, so it plays each time you arrive). */
-.bt-rig { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), 0 2px 0 #C9CCD0, 0 5px 0 #A9ADB2, 0 8px 0 #8E9298, 0 30px 46px -10px rgba(60, 40, 0, .45), 0 60px 90px -30px rgba(0, 0, 0, .35) !important; }
+.bt-rig { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), 0 2px 0 #C9CCD0, 0 5px 0 #A9ADB2, 0 8px 0 #8E9298, 0 30px 46px -10px rgba(38, 40, 43, .45), 0 60px 90px -30px rgba(0, 0, 0, .35) !important; }
 .bt-bay { background: radial-gradient(80% 60% at 50% 10%, #3A3C41, #24262A 60%, #1C1D20) !important; box-shadow: inset 0 3px 10px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 255, 255, .7) !important; }
 .bt-phone { background: linear-gradient(90deg, #6C7075 0%, #E8EAEC 2.5%, #A2A6AB 6%, #C9CCD0 16%, #B3B7BB 50%, #C4C7CB 84%, #979BA0 94%, #E2E4E6 97.5%, #63676C 100%) !important; box-shadow: 0 0 0 .7px rgba(12, 13, 14, .6), 0 22px 30px -6px rgba(0, 0, 0, .55), 0 6px 10px rgba(0, 0, 0, .35) !important; }
 .bt-screen { inset: 5px !important; border-radius: 30px !important; box-shadow: inset 0 0 0 4px #050506; }
@@ -225,8 +225,8 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
     0 1px 0 #B9BDC2, 0 2px 0 #AEB2B7, 0 3px 0 #A3A7AD, 0 4px 0 #989CA2, 0 5px 0 #8D9197,
     0 6px 0 #82868C, 0 7px 0 #777B81, 0 8px 0 #6C7076, 0 9px 0 #61656B, 0 10px 0 #565A60,
     0 11px 2px rgba(0,0,0,.35),
-    0 26px 30px -8px rgba(70,44,0,.5),
-    0 60px 80px -24px rgba(70,44,0,.45),
+    0 26px 30px -8px rgba(38, 40, 43,.5),
+    0 60px 80px -24px rgba(38, 40, 43,.45),
     -30px 90px 120px -40px rgba(40,24,0,.35) !important;
 }
 /* moving specular sheen across the metal, slow like turning it under a lamp */
@@ -322,7 +322,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
 .bt-island { box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); background: radial-gradient(circle at 78% 50%, #1B2A3A 0 2.5px, #0A0B0D 3.5px, #000 4.5px) !important; }
 
 /* braided cable plugs into a strain-relief boot */
-.bt-cable { filter: drop-shadow(4px 10px 8px rgba(70,44,0,.45)); }
+.bt-cable { filter: drop-shadow(4px 10px 8px rgba(38, 40, 43,.45)); }
 
 @media (prefers-reduced-motion: reduce) { .bt-rig::before { animation: none !important; } }
 
@@ -386,7 +386,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
   background-size: 600px 300px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
 }
 .bt-rigwrap::before, .bt-rigwrap::after { content: ''; position: absolute; top: 612px; width: 70px; height: 14px; border-radius: 0 0 8px 8px; z-index: -1;
-  background: linear-gradient(180deg, #1E1F22, #2C2E32 60%, #151618); box-shadow: 0 6px 8px rgba(60,38,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+  background: linear-gradient(180deg, #1E1F22, #2C2E32 60%, #151618); box-shadow: 0 6px 8px rgba(38, 40, 43,.45), inset 0 1px 0 rgba(255,255,255,.08); }
 .bt-rigwrap::before { left: 40px; }
 .bt-rigwrap::after { left: 510px; }
 .bt-rail { box-shadow: 0 3px 4px rgba(0,0,0,.6), 0 10px 12px -4px rgba(0,0,0,.5) !important; }
@@ -400,7 +400,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
   box-shadow:
     0 1px 0 #A9ADB2, 0 2px 0 #9FA3A8, 0 3px 0 #95999E, 0 4px 0 #8B8F94, 0 5px 0 #81858A,
     0 6px 0 #777B80, 0 7px 0 #6D7176, 0 8px 0 #63676C, 0 9px 0 #595D62, 0 10px 0 #4F5358,
-    0 11px 2px rgba(0,0,0,.35), 0 26px 30px -8px rgba(70,44,0,.5), 0 60px 80px -24px rgba(70,44,0,.45) !important;
+    0 11px 2px rgba(0,0,0,.35), 0 26px 30px -8px rgba(38, 40, 43,.5), 0 60px 80px -24px rgba(38, 40, 43,.45) !important;
 }
 .bt-rig::before, .bt-rig::after { display: none !important; }
 .bt-tiles .bt-tile, .bt-top, .bt-bay { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 10px 16px -8px rgba(0,0,0,.85), inset 0 0 0 1px rgba(0,0,0,.6) !important; }
@@ -427,7 +427,7 @@ html body .bt-rig::before, html body .bt-rig::after { opacity: .25 !important; }
    top face catching the studio light (a lighter 5 px lip with a bright machined edge), a top-lit front gradient, a deeper
    base and a contact shadow on the wall, so it reads as a solid instrument from every edge */
 html body .bt-rig { background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,0) 16%), radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 45%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), linear-gradient(180deg, #3A3D42, #2A2C30 55%, #232528) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.06), 0 -5px 0 -1px #50535A, 0 -6px 0 -1px rgba(255,255,255,.34), 0 -7px 6px -3px rgba(60,42,0,.22), 0 1px 0 #4A4D52, 0 3px 0 #1C1D20, 0 6px 0 #141517, 0 9px 10px -4px rgba(40,28,0,.5), 0 34px 60px -18px rgba(0,0,0,.5) !important; }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.06), 0 -5px 0 -1px #50535A, 0 -6px 0 -1px rgba(255,255,255,.34), 0 -7px 6px -3px rgba(38, 40, 43,.22), 0 1px 0 #4A4D52, 0 3px 0 #1C1D20, 0 6px 0 #141517, 0 9px 10px -4px rgba(40,28,0,.5), 0 34px 60px -18px rgba(0,0,0,.5) !important; }
 html body .bt-bay { border-radius: 10px !important; background: #17181A !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 4px 14px rgba(0,0,0,.6) !important; }
 html body .bt-pix { background:
   linear-gradient(90deg, transparent calc(50% - .5px), rgba(255,255,255,.35) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),

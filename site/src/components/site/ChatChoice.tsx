@@ -4,6 +4,7 @@
 // Opened by the 'se:chatwith' event from every "Chat with us" button.
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { stay } from '@/lib/stay';
 import { T } from '@/components/site/ui';
 import { play } from '@/lib/sound';
 import LiveSam from '@/components/samsoom/LiveSam';
@@ -12,7 +13,7 @@ import StageCard from '@/components/site/StageCard';
 import { BADGE } from '@/components/site/BadgeIcons';
 import BrandLogo from '@/components/site/BrandLogo';
 
-const LiveChat = dynamic(() => import('@/components/info/ContactPage').then((m) => m.LiveChat), { ssr: false }) as React.ComponentType<{ initial?: string }>;
+const LiveChat = dynamic(stay(() => import('@/components/info/ContactPage').then((m) => m.LiveChat)), { ssr: false }) as React.ComponentType<{ initial?: string }>;
 /** text (optional): a ready message (e.g. a bulk list) carried into whichever way the visitor picks */
 export const openChatChoice = (text?: string, subject?: string) => window.dispatchEvent(new CustomEvent('se:chatwith', { detail: { text, subject } }));
 /** Owner (16 Nov): ONE button to reach a real person; it opens every way to reach us. */

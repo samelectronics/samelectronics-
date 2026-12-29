@@ -56,21 +56,30 @@ class Component extends DCLogic {
       let F = 1.6 * gust * Math.sin(0.9 * t - i * 0.7) /* only a faint breath of air at rest; pushes and the drop make the real swings */; /* R11 (owner: 'they move a bit then freeze'): the wind pushed them past the soft limit, where they sat pinned for seconds; it was also near their own rhythm (resonance). Now a free swing of ~6–8°, never pinned */ /* owner (17 Nov): always moving, like wind, a little livelier */ /* owner (16 Nov): they barely moved, as if screwed in: a real swing now */
       // owner (15 Nov): the mouse BRUSHES them: a passing pointer gives a push in its direction (by its speed), then they
       // swing freely and settle by themselves. A resting pointer does nothing (they never get stuck pushed aside).
-      if (this.mvx && this.mx != null && this.cx) { const dx = this.cx[i] - this.mx, ady = Math.abs(this.my - 300); if (Math.abs(dx) < 180 && ady < 380) b.w += this.mvx * (1 - Math.abs(dx) / 180) * 3.2; }
-      const sdt = Math.min(dt, 0.034); /* Item 16: a late frame never makes a visible jump; time just slows a touch */ b.w += (-K * b.th - C * b.w + F) * sdt; b.th += b.w * sdt; /* owner (end of home p.18: 'they move like old games, right then suddenly boom left, smooth as liquid'): a fast pointer sweep piled up impulses, so the badge whipped through 24° in 50 ms. Swing speed and angle are now capped like a real card on a cord, and the wind is blended in, so it flows. */ b.w = Math.max(-46, Math.min(46, b.w)); b.th = Math.max(-19, Math.min(19, b.th));
+      // R42: one push per pass, as the pointer goes by the strap (it used to add up on every frame, so a quick sweep threw them)
+      if (this.mx != null && this.cx) { const side = this.mx > this.cx[i] ? 1 : -1; if (b.side && side !== b.side && Math.abs(this.my - 300) < 380) { const v = this.mvx || 0; b.push = Math.sign(-v || -side) * Math.min(26, 8 + Math.abs(v) * 0.4); } b.side = side; } else b.side = 0;
+      // R42 (owner: "as smooth as liquid"): a push is poured into the swing over a few frames instead of hitting it in one
+      if (b.push) { const k = 1 - Math.exp(-dt * 7), d = b.push * k; b.push -= d; b.w += d; if (Math.abs(b.push) < 0.05) b.push = 0; }
+      const sdt = Math.min(dt, 0.034); /* Item 16: a late frame never makes a visible jump; time just slows a touch */ b.w += (-K * b.th - C * b.w + F) * sdt; b.th += b.w * sdt; /* owner (end of home p.18: 'they move like old games, right then suddenly boom left, smooth as liquid'): a fast pointer sweep piled up impulses, so the badge whipped through 24° in 50 ms. Swing speed and angle are now capped like a real card on a cord, and the wind is blended in, so it flows. */ // R42: no hard walls (they made the kink): the air resists more the faster and the wider it swings
+      b.w -= b.w * (Math.abs(b.w) * 0.035 + Math.pow(b.th / 16, 4) * 2.4) * sdt; b.w = Math.max(-120, Math.min(120, b.w));
+      // R42: the card hangs from the clip by itself: it lags behind the strap and swings through a moment later, like a real one
+      b.q = b.q || 0; b.qw = b.qw || 0; b.qw += (-34 * (b.q - b.th) - 5.2 * (b.qw - b.w * 0.35)) * sdt; b.q += b.qw * sdt;
     });
+    // R42: neighbours touch softly instead of sliding over each other
+    for (let i = 0; i < this.b.length - 1; i++) { const l = this.b[i], r = this.b[i + 1], ov = (r.th + ((r.q || 0) - r.th) * 0.6) - (l.th + ((l.q || 0) - l.th) * 0.6) - 4.5; if (ov > 0) { const k = Math.min(dt, 0.034) * 150 * ov; l.w += k; r.w -= k; } }
     this.mvx = (this.mvx || 0) * Math.pow(0.0005, dt); // the brush fades within a fraction of a second
   }
   paint() {
     const R = this.secRef.current; if (!R) return;
-    if (!this._g) { this._g = [...R.querySelectorAll('[data-g]')]; this._h = [...R.querySelectorAll('[data-holo]')]; this._c = [...R.querySelectorAll('.tm-card')]; }
+    if (!this._g) { this._g = [...R.querySelectorAll('[data-g]')]; this._h = [...R.querySelectorAll('[data-holo]')]; this._c = [...R.querySelectorAll('.tm-card')]; this._bg = this._g.map((g) => g.querySelector('.tm-badge')); this._ln = this._g.map((g) => g.querySelector('.tm-lan')); }
     if (!this._g[0] || !this._g[0].isConnected) { this._g = null; return; }
     this.b.forEach((b, i) => { const g = this._g[i], h = this._h[i]; if (!g) return; const y = this.t < b.dropAt ? -720 : b.y;
-      if (b.pth != null && Math.abs(b.th - b.pth) < 0.004 && Math.abs(y - b.py) < 0.05) return; /* owner (17 Nov): repaint every real change, so the swing never looks frozen at its slow ends */ b.pth = b.th; b.py = y; // sub-pixel changes are skipped (fewer repaints at idle)
+      const rel = 4 * Math.tanh(((b.q || 0) - b.th) / 4);
+      if (b.pth != null && Math.abs(b.th - b.pth) < 0.004 && Math.abs(y - b.py) < 0.05 && Math.abs(rel - (b.pr || 0)) < 0.004) return; b.pr = rel; /* owner (17 Nov): repaint every real change, so the swing never looks frozen at its slow ends */ b.pth = b.th; b.py = y; // sub-pixel changes are skipped (fewer repaints at idle)
       // R10: never swing into a neighbour (laptops have less room between badges): the drawn angle is limited by the free gap
       const room = this._room || (this._room = (() => { const sl = R.querySelector('.tm-slot'), cd = R.querySelector('.tm-card'); if (!sl || !cd) return 6; const gap = Math.max(4, sl.getBoundingClientRect().width - cd.getBoundingClientRect().width); return Math.max(12, Math.min(18, Math.atan(gap / 2 / 300) * 180 / Math.PI * 2)); /* R11 (owner): they swing visibly */ })());
       const th = room * Math.tanh(b.th / room); /* soft limit: never a hard stop that looks stuck */
-      g.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotate(' + th.toFixed(2) + 'deg)';
+      g.style.transform = 'translateY(' + y.toFixed(2) + 'px) rotate(' + th.toFixed(3) + 'deg)'; const bg = this._bg && this._bg[i], ln = this._ln && this._ln[i]; if (bg) bg.style.transform = 'rotate(' + rel.toFixed(3) + 'deg)'; if (ln) ln.style.transform = 'skewX(' + (-rel * 0.5).toFixed(3) + 'deg)';
       if (h) h.style.transform = 'translateX(' + (b.th * 9 + Math.sin(this.t * 0.7 + i) * 8).toFixed(1) + '%)'; });
     // owner R22 (official titles): Sales Manager → Operations & Logistics Manager → Technical Manager → Finance Manager → Founder & Managing Director
     const tk = this.q('ticket'); if (!tk || !this.cx) return;
@@ -96,7 +105,7 @@ class Component extends DCLogic {
       badges: ROLES.map((r, i) => ({ ...r, i, name: r.founder ? name : '', years: r.founder ? yr - since + ' years with us' : '', bio: r.founder ? name + ', leading the business since ' + since + '.' : r.bio,
         ask: r.founder ? 'Ask ' + name.split(' ')[0] : 'Ask on WhatsApp', /* R8: one short label so it always fits */ flipped: this.state.flip === i,
         href: wa + '?text=' + encodeURIComponent('Hi Sam Electronics, I have a question for the ' + (r.founder ? 'founder' : r.role) + '.'),
-        flip: (e) => { if (e.target.closest('a')) return; this.b[i].w += 34; const c = e.currentTarget; c.classList.add('anim'); clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('anim'), 1100); const was = this.state.flip; if (was >= 0 && was !== i) { const o = this._c && this._c[was]; if (o) { o.classList.add('anim'); clearTimeout(o._t); o._t = setTimeout(() => o.classList.remove('anim'), 1100); } } this.setState({ flip: was === i ? -1 : i }); } })),
+        flip: (e) => { if (e.target.closest('a')) return; this.b[i].push = 16; const c = e.currentTarget; c.classList.add('anim'); clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('anim'), 1100); const was = this.state.flip; if (was >= 0 && was !== i) { const o = this._c && this._c[was]; if (o) { o.classList.add('anim'); clearTimeout(o._t); o._t = setTimeout(() => o.classList.remove('anim'), 1100); } } this.setState({ flip: was === i ? -1 : i }); } })),
       move: (e) => { if (!this.cx) this.measure(); const st = this.secRef.current?.querySelector('.tm-stage'); if (!st) return; const r = st.getBoundingClientRect(), nx = e.clientX - r.left, now = performance.now(); if (this.mx != null && this._mt) { const v = (nx - this.mx) / Math.max(8, now - this._mt) * 1000; this.mvx = Math.max(-900, Math.min(900, v)) * 0.06; } this._mt = now; this.mx = nx; this.my = e.clientY - r.top; },
       leave: () => { this.mx = null; this._mt = 0; },
       ref: () => this.measure() };

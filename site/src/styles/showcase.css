@@ -7,7 +7,7 @@
 .sc-h { display: flex; flex-direction: column; margin: 16px 0 0; font: 700 52px/1.04 'Space Grotesk', sans-serif; letter-spacing: -.035em; }
 .sc-h span:last-child { color: rgba(38, 40, 43, .6); }
 .sc-p { margin: 0; max-width: 420px; font: 400 17px/1.55 Inter, sans-serif; color: #3D3E3F; }
-.sc-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 560px; border-radius: 28px; overflow: hidden; box-shadow: 0 1px 2px rgba(38, 40, 43, .08), 0 40px 80px -30px rgba(38, 40, 43, .45), 0 18px 36px -18px rgba(110, 72, 0, .25); }
+.sc-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 560px; border-radius: 28px; overflow: hidden; box-shadow: 0 1px 2px rgba(38, 40, 43, .08), 0 40px 80px -30px rgba(38, 40, 43, .45), 0 18px 36px -18px rgba(38, 40, 43, .25); }
 .sc-bars { position: absolute; left: 28px; right: 28px; top: 20px; z-index: 5; display: flex; gap: 6px; }
 .sc-bars button { flex: 1; height: 14px; padding: 5px 0; border: none; background: transparent; cursor: pointer; }
 .sc-bars button::before { content: ''; display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .25); }
@@ -33,24 +33,24 @@
 .sc-haze.b { right: -10%; bottom: -12%; width: 360px; height: 360px; animation-duration: 23s; animation-direction: alternate-reverse; }
 .sc-shadow { position: absolute; left: 50%; top: 452px; width: 220px; height: 26px; margin-left: -110px; border-radius: 50%; background: radial-gradient(closest-side, rgba(110, 72, 0, .5), rgba(110, 72, 0, 0)); filter: blur(4px); opacity: 0; }
 .sc-prod { position: absolute; left: 50%; top: 70px; width: 380px; height: 380px; margin-left: -190px; opacity: 0; transform-style: preserve-3d; will-change: transform, opacity; }
-.sc-prod img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 20px 22px rgba(110, 72, 0, .35)); }
+.sc-prod img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 20px 22px rgba(38, 40, 43, .35)); }
 .sc-sheen { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: screen; }
 .sc-sheen i { position: absolute; top: -10%; bottom: -10%; left: 0; width: 40%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .45), rgba(255, 255, 255, 0)); transform: translateX(-120%); }
-.sc-badge { position: absolute; right: 44px; top: 70px; display: flex; flex-direction: column; align-items: center; padding: 12px 16px; border-radius: 14px; background: #26282B; color: #fff; box-shadow: 0 10px 24px rgba(110, 72, 0, .35); opacity: 0; }
+.sc-badge { position: absolute; right: 44px; top: 70px; display: flex; flex-direction: column; align-items: center; padding: 12px 16px; border-radius: 14px; background: #26282B; color: #fff; box-shadow: 0 10px 24px rgba(38, 40, 43, .35); opacity: 0; }
 .sc-badge small { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #B9BCC0; }
 .sc-badge b { font: 700 26px 'Space Grotesk', sans-serif; color: #F7C032; }
 .sc-nav { position: absolute; right: 28px; bottom: 26px; display: flex; gap: 10px; z-index: 4; }
-.sc-nav button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer; color: #F7C032; background: linear-gradient(180deg, #3D3E3F, #26282B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 18px rgba(110, 72, 0, .3); transition: transform .2s; }
+.sc-nav button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer; color: #F7C032; background: linear-gradient(180deg, #3D3E3F, #26282B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 18px rgba(38, 40, 43, .3); transition: transform .2s; }
 .sc-nav button:hover { transform: scale(1.07); }
 /* the Service Pack box (no maker branding: plain genuine service packaging) */
 .sc-box { position: absolute; left: 50%; top: 300px; width: 260px; height: 170px; margin-left: -130px; perspective: 900px; opacity: 0; z-index: 1; }
 .sc-box-back { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(180deg, #DADDE1, #B7BBC1); }
 .sc-box-flap { position: absolute; left: 0; right: 0; top: 0; height: 64px; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, #FFFFFF, #E4E6E9); transform-origin: top center; box-shadow: 0 2px 4px rgba(0, 0, 0, .2); z-index: 3; }
-.sc-box-front { position: absolute; left: 0; right: 0; bottom: 0; height: 128px; display: flex; flex-direction: column; justify-content: center; padding: 0 22px; border-radius: 4px 4px 10px 10px; background: linear-gradient(180deg, #FFFFFF, #ECEDEF); box-shadow: 0 16px 28px rgba(110, 72, 0, .35); z-index: 4; }
+.sc-box-front { position: absolute; left: 0; right: 0; bottom: 0; height: 128px; display: flex; flex-direction: column; justify-content: center; padding: 0 22px; border-radius: 4px 4px 10px 10px; background: linear-gradient(180deg, #FFFFFF, #ECEDEF); box-shadow: 0 16px 28px rgba(38, 40, 43, .35); z-index: 4; }
 .sc-box-front small { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .2em; color: #8C9096; }
 .sc-box-front b { font: 700 24px 'Space Grotesk', sans-serif; letter-spacing: -.02em; color: #26282B; }
 .sc-box-front i { display: block; width: 90px; height: 4px; margin-top: 10px; border-radius: 2px; background: #F7C032; }
-.sc-seal { position: absolute; right: -16px; bottom: 18px; width: 74px; height: 74px; display: grid; place-items: center; text-align: center; border-radius: 50%; font: 700 9px/1.2 'JetBrains Mono', monospace; letter-spacing: .12em; color: #26282B; background: radial-gradient(circle at 35% 30%, #F7C032, #F7C032 70%); box-shadow: inset 0 0 0 2px #26282B, inset 0 0 0 5px #F7C032, inset 0 0 0 6px rgba(26, 27, 29, .5), 0 6px 14px rgba(110, 72, 0, .35); opacity: 0; z-index: 5; }
+.sc-seal { position: absolute; right: -16px; bottom: 18px; width: 74px; height: 74px; display: grid; place-items: center; text-align: center; border-radius: 50%; font: 700 9px/1.2 'JetBrains Mono', monospace; letter-spacing: .12em; color: #26282B; background: radial-gradient(circle at 35% 30%, #F7C032, #F7C032 70%); box-shadow: inset 0 0 0 2px #26282B, inset 0 0 0 5px #F7C032, inset 0 0 0 6px rgba(26, 27, 29, .5), 0 6px 14px rgba(38, 40, 43, .35); opacity: 0; z-index: 5; }
 @keyframes scHaze { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, 30px) scale(1.15); } }
 @media (max-width: 900px) { .sc-stage { grid-template-columns: 1fr; height: auto; } .sc-r { height: 460px; } .sc-top { flex-direction: column; align-items: flex-start; } }
 /* 14 Oct §10 · held stage (desktop) and the complete content per grade */
@@ -70,7 +70,7 @@ html[dir='rtl'] .sc-q li b { transform-origin: right center; }
    Laid out from the reading start, so Arabic mirrors the arrangement (never the renders). */
 .sc-un { position: absolute; inset: 0; perspective: 1400px; }
 .sc-un > span { position: absolute; display: block; will-change: transform, opacity; opacity: 0; }
-.sc-un img { display: block; height: 100%; width: auto; filter: drop-shadow(0 18px 20px rgba(110, 72, 0, .3)); }
+.sc-un img { display: block; height: 100%; width: auto; filter: drop-shadow(0 18px 20px rgba(38, 40, 43, .3)); }
 .sc-ubox { inset-inline-start: 46px; bottom: 96px; height: 286px; z-index: 1; }
 .sc-ulid { position: absolute; left: 0; right: 5%; top: -4px; height: 24px; border-radius: 3px 3px 1px 1px; box-shadow: 0 2px 4px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .5); transform-origin: 20% 100%; }
 .sc-uback { inset-inline-start: 352px; bottom: 100px; height: 300px; z-index: 2; }
@@ -89,7 +89,7 @@ html[dir='rtl'] .sc-ulid { transform-origin: 80% 100%; }
 .sc-ubox { bottom: 112px; height: 278px; }
 .sc-uback { bottom: 112px; height: 292px; }
 .sc-ufront { bottom: 72px; }
-.sc-un img { filter: drop-shadow(0 14px 14px rgba(110, 72, 0, .28)); }
+.sc-un img { filter: drop-shadow(0 14px 14px rgba(38, 40, 43, .28)); }
 /* Urgent 4 · nav: flat graphite circles with a #F7C032 arrow */
 .sc-nav { right: 24px; bottom: 22px; gap: 8px; }
 html[dir='rtl'] .sc-nav { right: auto; left: 24px; }
@@ -99,7 +99,7 @@ html[dir='rtl'] .sc-nav { right: auto; left: 24px; }
 html[dir='rtl'] .sc-nav svg { transform: scaleX(-1); }
 /* owner (27 Oct) · the quality's real boxes, from the standard stage (one picture, enters from the side, then floats) */
 .sc-un { position: absolute; inset: 0; display: grid; place-items: center; }
-.sc-pose { position: relative; z-index: 2; width: 92%; max-height: 92%; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(110, 72, 0, .28)); animation: scPoseIn .9s cubic-bezier(.16, 1, .3, 1) both, scPoseFloat 5s 1s ease-in-out infinite; }
+.sc-pose { position: relative; z-index: 2; width: 92%; max-height: 92%; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(38, 40, 43, .28)); animation: scPoseIn .9s cubic-bezier(.16, 1, .3, 1) both, scPoseFloat 5s 1s ease-in-out infinite; }
 .sc-pose.wide { width: 104%; max-width: none; }
 @keyframes scPoseIn { from { opacity: 0; translate: 60px 10px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
 @keyframes scPoseFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }

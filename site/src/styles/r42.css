@@ -117,3 +117,50 @@ html body #visit .vs-send .vs-thumb { position: absolute; }
   html body:not(#r0):not(#r1) #wholesale .wf-tiers li { padding: 8px 4px !important; text-align: center; align-items: center; } html body:not(#r0):not(#r1) #wholesale .wf-tiers li b { font-size: 13px !important; } html body:not(#r0):not(#r1) #wholesale .wf-tiers li span { font-size: 11px !important; white-space: nowrap; letter-spacing: -.02em !important; } html body:not(#r0):not(#r1) #wholesale .wf-tiers li small { font-size: 10px !important; white-space: nowrap; }
   html body:not(#r0):not(#r1) #wholesale .wf-send2 { padding: 0 6px !important; font-size: 12.5px !important; white-space: nowrap; gap: 6px; }
 }
+
+/* ==== pop-ups: one backdrop for every one of them ==== */
+html body :is(.st-veil:not(.st-veil-lang), .sgp-veil, .sn2-veil, .sc2-veil, .fp-scrim, .fm-scrim, .sp-veil, .b3-modal, .pv-veil, .cz-veil, .cv-veil, .shs-veil, .dp-veil, .ck-veil, .stp-veil, .ct-veil, .wc-veil, .gd-veil, .lpv-veil, .lvs-veil, .mc-veil), html body .sn2-veil:has(> .sn2.sn2-stop) { background: rgba(26,27,29,.52) !important; -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; }
+html body :is(.sn2-p, .sgp-c p, .st-hello p) { hyphens: manual !important; -webkit-hyphens: manual !important; text-wrap: pretty; }
+/* messages: the older ones are a touch smaller under the newest */
+html body .se-toasts .se-toast:nth-child(n + 2) { scale: .96; opacity: .94; } html body .se-toasts .se-toast { transition: scale .3s, opacity .3s; }
+/* an achievement and a message at the same moment: the message waits right under it, they never cover each other */
+html body:has(.mdt3-dock) .se-toasts { translate: 0 calc(78px + 13px); } html body .se-toasts { transition: translate .35s cubic-bezier(.2,.8,.2,1); }
+/* one close button for every pop-up: soft grey rounded square, yellow with a quarter turn when touched */
+html body :is(.cx2 .cx2-x, .cx2.lit .cx2-x, .sn2 .sn2-x, .se-soon-x, .wc-x, .stp-x, .shs-x, .mc-x, .lvs-x, .dp-x, .cv-x, .b3-x, .fp-x, .fm-x, .cdt-x) { border-radius: 11px !important; border: 0 !important; background: #F0F1F3 !important; color: #26282B !important; -webkit-text-fill-color: #26282B; box-shadow: none !important; transition: background .2s, transform .2s !important; }
+@media (hover: hover) { html body :is(.cx2 .cx2-x, .cx2.lit .cx2-x, .sn2 .sn2-x, .se-soon-x, .wc-x, .stp-x, .shs-x, .mc-x, .lvs-x, .dp-x, .cv-x, .b3-x, .fp-x, .fm-x, .cdt-x):hover { background: #F7C032 !important; color: #26282B !important; transform: rotate(90deg) !important; } }
+html[data-theme="dark"] body :is(.cx2 .cx2-x, .cx2.lit .cx2-x, .sn2 .sn2-x, .se-soon-x, .wc-x, .stp-x, .shs-x, .mc-x, .lvs-x, .dp-x, .cv-x, .b3-x, .fp-x, .fm-x, .cdt-x):not(:hover) { background: #34373B !important; color: #fff !important; -webkit-text-fill-color: #fff; }
+/* link sheets: one 'Copy link' (the big one below), one row of stars, the real yellow */
+html body .cx2.lp2:is(.k-map, .k-review, .k-social, .k-web) .cx2-copy { display: none !important; }
+html body .cx2.lp2.k-review .lp2-rate .st { display: none !important; } html body .cx2.lp2.k-review .lp2-rate { justify-content: center; }
+html body .cx2.lit.lp2.k-review .cx2-acts .cx2-b.go, html body .cx2.lit.web .cx2-b.go { background: linear-gradient(180deg, #FFD15C, #F7C032 60%) !important; color: #26282B !important; }
+/* on the grey top bar of the contact sheets the X is white, so it reads as a button */
+html body .cx2 .cx2-top .cx2-x:not(:hover) { background: #fff !important; box-shadow: 0 1px 3px rgba(38,40,43,.16) !important; }
+/* phone: the open tab shows its name, the others only their logo, so every channel is in view; the QR stays in its box */
+@media (max-width: 600px) {
+  html body:not(#r0):not(#r1) .cx2 .ct-switch { overflow: visible !important; }
+  html body:not(#r0):not(#r1) .cx2 .ct-switch .ct-swb:not(.on) { font-size: 0 !important; gap: 0 !important; }
+  html body:not(#r0):not(#r1) .cx2 .cx2-qr { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; align-items: center !important; gap: 14px !important; padding: 12px !important; min-height: 0 !important; }
+  html body:not(#r0):not(#r1) .cx2 .cx2-qr > .cx2-qrw { margin: 0 !important; position: relative !important; inset: auto !important; transform: none !important; }
+  html body:not(#r0):not(#r1) .cx2.mail .cx2-acts .cx2-b.go .blg-stack { display: none !important; } html body:not(#r0):not(#r1) .cx2 .cx2-acts .cx2-b { white-space: nowrap !important; }
+}
+@media (max-width: 600px) { html body:not(#r0):not(#r1) .cx2 .ct-switch .ct-swb:not(.on) .blg-stack > :nth-child(n + 2) { display: none !important; } }
+html body .sn2 .sn2-x { width: 34px !important; height: 34px !important; top: 14px !important; inset-inline-end: 14px !important; }
+/* no lamp parked in a corner of the graphite sections (reviews showed it as a muddy patch); the light comes only with the pointer */
+html body:not(#m0):not(#m1) .se-tex-dark .led { display: none !important; }
+/* lanyards: the card turns around its clip */
+html body .tm-badge { transform-origin: 50% -10px; will-change: transform; } html body .tm-lan { transform-origin: 50% 100%; }
+/* pre-orders: a solid button, and air between the picture and the text */
+html body .dl-pre li button { background: linear-gradient(180deg, #FFD15C, #F7C032 60%) !important; color: #26282B !important; -webkit-text-fill-color: #26282B; border: 0 !important; box-shadow: 0 6px 14px -8px rgba(0,0,0,.6) !important; } html body .dl-pre li { column-gap: 14px !important; }
+html body .dl-flap > i { background: rgba(0,0,0,.32) !important; box-shadow: none !important; }
+/* footer letters: one light, not two. It enters from the left, crosses the metal with a white core and a warm falloff, and lights the floor under it */
+@property --fx { syntax: '<percentage>'; inherits: true; initial-value: -30%; }
+@keyframes r42Foot { 0% { --fx: -30%; } 58%, 100% { --fx: 130%; } }
+html body footer .ft-mark.ft-mark { animation: r42Foot 9s cubic-bezier(.45, .05, .3, 1) infinite !important; background: linear-gradient(180deg, #6A6E74 0%, #44474C 36%, #2C2E32 68%, #1E1F22 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+html body footer .ft-mark.ft-mark::after { animation: none !important; background: linear-gradient(104deg, rgba(247,192,50,0) calc(var(--fx) - 22%), rgba(247,192,50,.05) calc(var(--fx) - 16%), rgba(247,192,50,.2) calc(var(--fx) - 10%), rgba(249,204,84,.55) calc(var(--fx) - 5%), rgba(255,228,150,.9) calc(var(--fx) - 1.8%), #FFFDF4 var(--fx), rgba(255,228,150,.85) calc(var(--fx) + 1.4%), rgba(249,204,84,.35) calc(var(--fx) + 3.6%), rgba(247,192,50,.08) calc(var(--fx) + 7%), rgba(247,192,50,0) calc(var(--fx) + 10%)) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+html body footer .ft-mark.ft-mark::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: -.16em; height: .5em; pointer-events: none; background: radial-gradient(22% 50% at calc(var(--fx) - 2%) 50%, rgba(247,192,50,.34), rgba(247,192,50,.1) 55%, rgba(247,192,50,0)); }
+@media (prefers-reduced-motion: reduce) { html body footer .ft-mark.ft-mark { animation: none !important; } }
+/* footer: the staff button is a solid one like its neighbour */
+html body footer .scp-280e4324 { border: 0 !important; background: rgba(255,255,255,.08) !important; }
+@media (min-width: 1241px) { html body:not(#r0):not(#r1) #visit .vs-send .vs-go { padding: 0 4px !important; gap: 6px !important; font-size: 13px !important; } html body:not(#r0):not(#r1) #visit .vs-send .vs-go .ct-ic { width: 16px; height: 16px; } }
+/* visit us: clean white studio, no brown veil and no dark inner shadow at the bottom */
+html body #visit.vs { box-shadow: none !important; } html body #visit.vs::after { display: none !important; } html body .mt-vig { display: none !important; }

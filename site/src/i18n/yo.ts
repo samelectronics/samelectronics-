@@ -5203,5 +5203,8 @@ const DICT: Record<string, string> = {
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Yẹ Wi-Fi rẹ wò, kí o sì rí i pé ipò ọkọ̀ òfurufú wà ní pípa. Àwọn ojú ìwé tó ṣí sílẹ̀ ṣì ń hàn.",
   "Take any phone apart.": "Tú fóònù èyíkéyìí.",
   "Screwdrivers, spudgers and suction cups": "Àwọn sikirudiréfà, spudger àti ife ìfàmọ́ra",
+  "Add a personal note (optional)": "Fi àkọsílẹ̀ tìrẹ kún un (kò pọn dandan)",
+  "Write your message": "Kọ ìfiránṣẹ́ rẹ",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "Lórí WhatsApp, WeChat, ímeèlì tàbí níbí lórí wẹ́ẹ̀bùsáìtì.",
 };
 export default DICT;

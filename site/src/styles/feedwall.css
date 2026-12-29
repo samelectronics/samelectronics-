@@ -7,11 +7,11 @@
 .fw-nets { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
 .fw-net-b { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border: 0; border-radius: 16px; background: rgba(255,255,255,.55); color: #26282B; cursor: pointer; font: inherit; text-align: start; transition: background .25s, transform .25s, box-shadow .25s; }
 .fw-net-b:hover { transform: translateY(-2px); }
-.fw-net-b.on { background: #fff; box-shadow: 0 14px 28px -16px rgba(60,40,0,.55); }
+.fw-net-b.on { background: #fff; box-shadow: 0 14px 28px -16px rgba(38, 40, 43,.55); }
 .fw-ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--c); }
 .fw-ico img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
 .fw-net-b span:last-child { display: flex; flex-direction: column; } .fw-net-b b { font: 700 15px 'Space Grotesk', sans-serif; } .fw-net-b small { font-size: 12px; color: #5D6166; }
-.fw-qr { margin-top: 16px; display: flex; gap: 18px; align-items: center; padding: 14px; border-radius: 20px; background: #26282B; color: #fff; max-width: 420px; box-shadow: 0 24px 46px -24px rgba(60,40,0,.6); animation: sdIn .4s both; }
+.fw-qr { margin-top: 16px; display: flex; gap: 18px; align-items: center; padding: 14px; border-radius: 20px; background: #26282B; color: #fff; max-width: 420px; box-shadow: 0 24px 46px -24px rgba(38, 40, 43,.6); animation: sdIn .4s both; }
 .fw-qr-svg { flex: none; width: 104px; height: 104px; padding: 8px; border-radius: 12px; background: #fff; box-sizing: border-box; } .fw-qr-svg svg { width: 100%; height: 100%; display: block; }
 .fw-qr > span:last-child { display: flex; flex-direction: column; gap: 4px; } .fw-qr small { color: #9DA1A6; font-size: 12px; } .fw-qr b { font: 700 20px 'Space Grotesk', sans-serif; }
 .fw-follow { margin-top: 6px; align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 11px; background: var(--c); color: #fff; font: 700 14px Inter, sans-serif; text-decoration: none; }

@@ -5205,5 +5205,8 @@ const DICT: Record<string, string> = {
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "ዋይፋይዎን እና የአውሮፕላን ሁነታ መጥፋቱን ያረጋግጡ። የተከፈቱ ገጾች መታየታቸውን ይቀጥላሉ።",
   "Take any phone apart.": "ማንኛውንም ስልክ ይፍቱ።",
   "Screwdrivers, spudgers and suction cups": "ዊንዲቨሮች፣ መክፈቻዎች እና መምጠጫ ኩባያዎች",
+  "Add a personal note (optional)": "የግል ማስታወሻ ያክሉ (አማራጭ)",
+  "Write your message": "መልዕክትዎን ይጻፉ",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "በWhatsApp፣ በWeChat፣ በኢሜይል ወይም እዚሁ በድረ-ገጹ ላይ።",
 };
 export default DICT;

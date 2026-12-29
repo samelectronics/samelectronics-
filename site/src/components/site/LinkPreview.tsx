@@ -34,7 +34,7 @@ function classify(href: string): P | null {
   let u: URL; try { u = new URL(href, location.href); } catch { return null; }
   if (!/^https?:$/.test(u.protocol) || u.host === location.host) return null;
   if (/wa\.me|whatsapp\.com|weixin/i.test(u.host)) return null; // WhatsApp / WeChat have their own sheet
-  if (/writereview|\/local\/reviews|g\.page\/r\/|review/i.test(u.href) && /google|g\.page/i.test(u.host)) return { kind: 'review', href: u.href, label: 'Google' };
+  if (u.href === site.contact.reviewLink || /writereview|\/local\/reviews|g\.page\/r\/|review/i.test(u.href) && /google|g\.page/i.test(u.host)) return { kind: 'review', href: u.href, label: 'Google' };
   if (isMap(u)) return { kind: 'map', href: u.href, label: 'Google Maps' };
   for (const [rx, n] of SOC) if (rx.test(u.host)) return { kind: 'social', href: u.href, label: u.pathname.replace(/\/$/, '').split('/').filter(Boolean).pop() || u.host, net: n };
   return { kind: 'web', href: u.href, label: u.host.replace(/^www\./, '') };
@@ -64,7 +64,7 @@ export default function LinkPreview() {
   const close = () => setP(null);
   // owner (R12): "Follow, Google Maps, directions and reviews should open like the WhatsApp sheet: a bar on top to switch to
   // the others, with their logos and names". Places: directions · reviews · call. Social: Instagram · TikTok · Facebook.
-  const revHref = (Array.from(document.querySelectorAll('a[href]')) as HTMLAnchorElement[]).find((a) => /google/i.test(a.href) && /review/i.test(a.href + a.textContent))?.href || 'https://search.google.com/local/writereview?placeid=';
+  const revHref = site.contact.reviewLink; // R42: the short listing link was read as a map, so the review button opened Directions
   const PLACE: P[] = [{ kind: 'map', href: site.contact.mapsLink, label: 'Google Maps' }, { kind: 'review', href: revHref, label: 'Google' }, ...(p.kind === 'tel' ? [{ kind: 'tel' as Kind, href: 'tel:' + site.contact.storeTel, label: site.contact.storeTel }] : [])]; // owner (CC 24): the phone belongs to the Contact one, not the directions pop-up
   const SOCIAL: P[] = [['Instagram', 'https://instagram.com/samelectronics.uae'], ['TikTok', 'https://www.tiktok.com/@samelectronics.uae'], ['Facebook', 'https://facebook.com/samelectronics.uae']].map(([n, h]) => ({ kind: 'social' as Kind, href: h, label: 'samelectronics.uae', net: n }));
   const group = p.kind === 'social' ? SOCIAL : ['map', 'review', 'tel'].includes(p.kind) ? PLACE : null;
@@ -74,7 +74,7 @@ export default function LinkPreview() {
   const copy = async () => { try { await navigator.clipboard.writeText(copyTxt); } catch { /* */ } setCopied(true); play('success'); };
   const open = () => { play('link'); if (p.kind === 'tel' || p.kind === 'mail') location.href = p.href; else window.open(p.href, '_blank', 'noopener'); window.setTimeout(close, 250); };
   const head = { review: t('Review Sam Electronics on Google'), map: t('Directions to Sam Electronics'), tel: t('Call Sam Electronics'), mail: t('E-mail Sam Electronics'), social: p.net || '', /* R23 #18 (owner): the title is the page's network only, no username */ web: t('You are leaving Sam Electronics') }[p.kind];
-  const go = { review: t('Write a review'), map: t('Open in Google Maps'), tel: t('Call now'), mail: t('Open my e-mail app'), social: t('Open') + ' ' + (p.net || ''), web: t('Open the page') }[p.kind];
+  const go = { review: t('Write a review'), map: t('Open in Google Maps'), tel: t('Call now'), mail: t('Open my e-mail app'), social: t('Follow') + ' · ' + (p.net || ''), web: t('Open the page') }[p.kind];
   const subj = p.kind === 'mail' ? new URLSearchParams(p.href.split('?')[1] || '').get('subject') || '' : '';
   // owner (CC19-20): "directions and Google review must follow the updated contact sheet… the icons and logos aren't right".
   // Every preview now wears the contact sheet's own frame: the same tab bar, a brand-colour header with the real logo in a
@@ -89,7 +89,7 @@ export default function LinkPreview() {
     <div className="wc-veil ct-veil lp2-veil" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className={'cx2 lit lp2 k-' + p.kind + (p.net ? ' n-' + p.net.toLowerCase() : '')} role="dialog" aria-modal="true" aria-label={head}>
         <div className="cx2-top">
-          {group ? <span className="ct-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" data-no-sound="" aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? <BrandLogo k="call" /> : x.kind === 'social' ? <BrandLogo k={(x.net || '').toLowerCase()} /> : <img className="lp2-ti" src={tabLogo(x)} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : <span />}
+          {group ? <span className="ct-switch" role="tablist">{group.map((x) => <button key={x.kind + (x.net || '')} type="button" role="tab" data-no-sound="" aria-label={tabName(x)} aria-selected={tabOn(x)} className={'ct-swb' + (tabOn(x) ? ' on' : '')} onClick={() => { if (!tabOn(x)) { setCopied(false); setP(x); play('tab'); } }}>{x.kind === 'tel' ? <BrandLogo k="call" /> : x.kind === 'social' ? <BrandLogo k={(x.net || '').toLowerCase()} /> : <img className="lp2-ti" src={tabLogo(x)} alt="" aria-hidden="true" />}{tabName(x)}</button>)}</span> : <span />}
           <button type="button" className="cx2-x no-fx" aria-label={t('Close')} onClick={close}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         <div className="cx2-main lp2-main">
@@ -112,7 +112,7 @@ export default function LinkPreview() {
             {p.kind === 'mail' ? <span className="lp2-mail"><small>{t('Write with')}</small>{MAILERS.map(([n, logo, url]) => <a key={n} className="lp2-mt" href={url(p.label, subj)} target={logo === 'mail-app' ? undefined : '_blank'} rel="noopener noreferrer" data-direct="" onClick={() => { play('link'); window.setTimeout(close, 250); }}><img src={'/assets/mail/' + logo + '.webp'} alt="" aria-hidden="true" /><b>{t(n)}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></a>)}</span> : null}
             {p.kind === 'social' || p.kind === 'web' ? <span className="lp2-prof">{known ? <BrandLogo k={(p.net || '').toLowerCase()} className="lp2-pnet" /> : <i className="lp2-pweb" aria-hidden="true">{(p.net || p.label).slice(0, 1).toUpperCase()}</i>}<span className="lp2-pava"><img src="/assets/se-logo-128.webp" alt="" aria-hidden="true" /></span><b>Sam Electronics</b><small dir="ltr">{p.href.replace(/^https?:\/\//, '').replace(/^www\./, '').slice(0, 48)}</small></span> : null}
           </div>
-          <div className="cx2-qr"><span className="cx2-qrw"><QrCode text={p.href} logo={p.kind === 'social' && known ? <BrandLogo k={(p.net || '').toLowerCase()} /> : p.kind === 'map' ? <img src="/icons/google-maps.svg" alt="" /> : p.kind === 'review' ? <img src="/icons/google.svg" alt="" /> /* R36 E8: the Google Reviews code carries Google's G, not the website-chat icon */ : <BrandLogo k="web" />} /></span><small>{t(qrNote)}</small></div>
+          <div className="cx2-qr"><span className="cx2-qrw"><QrCode text={p.href} logo={p.kind === 'social' && known ? <BrandLogo k={(p.net || '').toLowerCase()} /> : p.kind === 'map' ? <img src="/icons/google-maps.svg" alt="" /> : p.kind === 'review' ? <img src="/icons/google-g.svg" alt="" /> /* R36 E8: the Google Reviews code carries Google's G, not the website-chat icon */ : <BrandLogo k="web" />} /></span><small>{t(qrNote)}</small></div>
         </div>
         <div className="cx2-acts">
           <button type="button" className="cx2-b" data-no-sound="" onClick={copy}>{copied ? t('Copied') + ' ✓' : p.kind === 'tel' ? t('Copy number') : p.kind === 'mail' ? t('Copy address') : t('Copy link')}</button>

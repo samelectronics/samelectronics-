@@ -294,7 +294,7 @@ html body #social .fx-head.fb .fx-nums small { font-size: 10px !important; }
 html body #social.fw-r22 .fw-net-b { position: relative; }
 html body #social.fw-r22 .fw-net-b.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
   background: var(--c); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-html body #social.fw-r22 .fw-net-b.on { box-shadow: 0 16px 30px -16px rgba(80,55,0,.7) !important; }
+html body #social.fw-r22 .fw-net-b.on { box-shadow: 0 16px 30px -16px rgba(38, 40, 43,.7) !important; }
 html body #social.fw-r22.net-ig .fw-net-b.on { box-shadow: 0 14px 30px -14px rgba(221,42,123,.55), 0 4px 14px -6px rgba(245,133,41,.45) !important; }
 html body #social.fw-r22.net-tt .fw-net-b.on { box-shadow: -3px 6px 16px -8px rgba(37,244,238,.75), 3px 10px 18px -8px rgba(254,44,85,.7) !important; }
 html body #social.fw-r22.net-fb .fw-net-b.on { box-shadow: 0 14px 30px -14px rgba(24,119,242,.6) !important; }
@@ -315,7 +315,7 @@ html body #social .fw-reel .c2 { animation-duration: 60s; }
 html body #social:not(.on) .fw-reel .c { animation-play-state: paused; }
 @keyframes fwReelUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @keyframes fwReelDn { from { transform: translateY(-50%); } to { transform: translateY(0); } }
-html body #social .fw-reel i { position: relative; flex: none; width: 124px; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 18px 30px -18px rgba(80,55,0,.6); }
+html body #social .fw-reel i { position: relative; flex: none; width: 124px; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 18px 30px -18px rgba(38, 40, 43,.6); }
 html body #social .fw-reel i.t1 { background: #FFF4D6; } html body #social .fw-reel i.t2 { background: linear-gradient(160deg, #3D3E3F, #26282B); }
 html body #social .fw-reel img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
 html body #social .fw-reel em { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px 3px 5px; border-radius: 99px; background: rgba(255,255,255,.92); font: 700 10px/1 Inter, sans-serif; font-style: normal; color: #26282B; box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); }

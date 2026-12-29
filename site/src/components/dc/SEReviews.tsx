@@ -6,6 +6,7 @@ import { type Vals, createDC, DCLogic } from '@/dc/runtime';
 import { onReplay } from '@/components/perf/SectionFX';
 
 import { REVIEWS, RATING, COUNT } from '@/content/reviews';
+import { site } from '@/content/facts';
 export { REVIEWS };
 
 class Logic extends DCLogic {
@@ -26,9 +27,7 @@ class Logic extends DCLogic {
     this.raf = requestAnimationFrame(step);
   }
   renderVals() {
-    const go = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sam Electronics Al Murar Deira Dubai');
-    return { secRef: this.secRef, seen: this.state.seen, rating: RATING.toFixed(1), google: go,
-      write: () => window.open('https://maps.app.goo.gl/wiMCNcX3SqyPpM9S6', '_blank', 'noopener') }; // R9 (owner): our own Google listing
+    return { secRef: this.secRef, seen: this.state.seen, rating: RATING.toFixed(1), google: site.contact.reviewLink }; // R42: one button, one job: both old buttons led to the same page
   }
 }
 
@@ -97,9 +96,6 @@ function render(v: Vals) {
               <a href={v.google} target="_blank" rel="noopener noreferrer" className="rv-btn dark">
                 Review us on Google
               </a>
-              <button type="button" className="rv-btn line" onClick={v.write}>
-                Write a review
-              </button>
             </span>
           </div>
         </div>

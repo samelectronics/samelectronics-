@@ -5203,5 +5203,8 @@ const DICT: Record<string, string> = {
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Prüfe dein WLAN und ob der Flugmodus aus ist. Offene Seiten bleiben sichtbar.",
   "Take any phone apart.": "Jedes Handy zerlegen.",
   "Screwdrivers, spudgers and suction cups": "Schraubendreher, Spudger und Saugnäpfe",
+  "Add a personal note (optional)": "Persönliche Notiz hinzufügen (optional)",
+  "Write your message": "Schreiben Sie Ihre Nachricht",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "Per WhatsApp, WeChat, E-Mail oder hier auf der Website.",
 };
 export default DICT;

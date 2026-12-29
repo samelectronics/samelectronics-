@@ -5519,5 +5519,8 @@ const DICT: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "آپ کے آلے کے تمام کنکشن ایک ساتھ ختم ہو گئے۔ ایئرپلین موڈ بند کریں اور وہیں سے جاری رکھیں۔",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "اپنا وائی فائی چیک کریں اور یہ کہ ایئرپلین موڈ بند ہے۔ کھلے صفحات نظر آتے رہیں گے۔",
   "Screwdrivers, spudgers and suction cups": "اسکرو ڈرائیور، اسپجر اور سکشن کپ",
+  "Add a personal note (optional)": "ذاتی نوٹ شامل کریں (اختیاری)",
+  "Write your message": "اپنا پیغام لکھیں",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "واٹس ایپ، وی چیٹ، ای میل سے یا یہیں ویب سائٹ پر۔",
 };
 export default DICT;

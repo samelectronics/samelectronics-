@@ -64,14 +64,14 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H48 Sam Charge box on the left (choosing the card) is cheap and cartoonish **R42 29 Dec: card picker now shows the three real cards in small, plain labels, level names under the line; viewed laptop en/ar, tablet ar, phone en.**
 - [~] H49 Hero steel graphite: more visible steel, fading diagonally lower, a soft white shine crossing → measured against the PDF hero picture (61-39 vs 65-37), viewed laptop and phone
 - [~] H50 Timeline: the circuits themselves scroll with you, end and start, change direction; the timeline stays **R42 29 Dec: new board of traces that travels with the scroll, bends, ends on pads and starts again; the timeline stays. Viewed at 4 scroll positions, laptop/tablet/phone.**
-- [ ] H51 Google reviews QR shows the website chat icon; must be Google
+- [~] H51 Google reviews QR shows the website chat icon; must be Google **R42: the reviews QR now has the coloured Google G; both review buttons open the Google reviews card (they opened Directions before); viewed on laptop, phone, Arabic tablet.**
 - [~] H52 Social section: text graphite, not black; the phone never leaves or loses its frame **R42 29 Dec: text graphite, notification on solid glass, tip under the phone, Follow button no longer a square on phone/tablet.**
 - [ ] H53 Circuits: one kind, look and quality everywhere (deals glow looked fake)
 - [~] H54 Contact us pop-up: updated option icons → real app icons, viewed laptop, phone, dark, Arabic
 - [~] H55 Request console: the time bar is one clean glowing yellow bar: where we are and the hours covered **R42 29 Dec: one yellow bar 09:00-23:00 with the real shift times, lit up to now (checked open 17:20 and closed); console sends by WhatsApp, WeChat, e-mail or website, same size, tested with a fake backend.**
-- [ ] H56 Google reviews section: weird glow at the top left
+- [~] H56 Google reviews section: weird glow at the top left **R42: the parked lamp behind the title is gone here and in every graphite section; viewed at 1440.**
 - [~] H57 Section before the footer: a real infinite studio, floor and wall, light and shadow → rebuilt: lit wall rolling into an endless floor, cast shadow, reflection, no black strip; viewed laptop and phone
-- [ ] H58 Footer language button the same as the one in the bar (with EN)
+- [~] H58 Footer language button the same as the one in the bar (with EN) **R42: footer button shows the globe and EN, same menu as the bar; staff button solid.**
 - [ ] H59 Things that don't move at all; proper animations everywhere
 - [ ] H60 Look for anything forgotten, then the full sweep: languages, phone, tablet, design and function like the laptop
 
@@ -134,16 +134,16 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] E2 "for this page also can we improve the maps liek the madrid one doesnt follow the structure and layout as the map box of uae also idk man the bottom after them is kinda idk do uib agve ideas to make it more pro **R42 29 Dec: every map centred on its own pin (pin was cut), white cards; phone shows all five eras in one view. Bottom of the page not redone yet.**
 - [~] F1 "BTW AS A RULE EVERYWHERE ... PAGES AND ELEMTNS WOITH ANAIMTIONS ON ENTRY SOEMTIMES DO NOT SHOW ON THE EPREFE TITMING LIKE SOMETIME U SCROLL AND LIKE THE PAGE IS JSUT BALNK NTOHIGN APEARED YET PLS MAKE SURE U A → one entrance for the whole of Home, written once: about 350 elements needed 1 to 2.2 s to appear, now about 8 finish after .95 s (ent.cjs reads each one's own clock); blur removed; family tags 2.4 s → 1 s; story cards no longer pale
 - [~] G1 "for the team apge, brother same issue still the metal like thing on sides are cit opff" **R42 29 Dec: rail and the last badge shadow complete at 1440.**
-- [ ] G2 "the lanyards are still like boxy and they move liek those old games bro on sec theryre right then suddenly boom theyre on left its like what? dude they must be as smooth as liquid"
+- [~] G2 "the lanyards are still like boxy and they move liek those old games bro on sec theryre right then suddenly boom theyre on left its like what? dude they must be as smooth as liquid" **R42: the card hangs from its clip on its own spring, one capped push per mouse pass, no hard stops: fastest jump 150 to about 10 deg/s, no overlap (ftb.cjs).**
 - [ ] G3 "i said this 10 tiems already ... repepating myself"
 - [ ] H1 "okay now for the social feed ... THE PHONE IS SOME 2D GAME THE SCREEN IS EVEN BROKEN CONTENTS GOING OUTSIDE OF THE PHONE ITSELF ... 4TH TIME I ASK"
 - [ ] H2 "MAKE THIS UNIVERSAL ALL SMALL TITLES BEFOE THE ACUTAL BIG TITLES OF EACH PAGE MUST FOLLOW SAME FONT SIZE"
 - [~] I1 "for the request console brother pls the right sdie is a bit idk amn it can be improved no? ... not yet ready ready" **R42 29 Dec: see H55.**
-- [ ] I2 "FOR THE DIRECITONS POP UP AND GOGOLE REVEOIW ITS NTO RIGHT PLS UPDATE IT BASE DON THE UAPDTES ONES FOR COTNACT US ... WHY PHONE IN HERE? ITS MROE RELATED TO COTNACT ONE NOT THIS POP UP, also the icons and logo
-- [ ] J1 "in what cusomers say page the material used for grey is nto right ay all look at it and compare it to the home hero man"
+- [~] I2 "FOR THE DIRECITONS POP UP AND GOGOLE REVEOIW ITS NTO RIGHT PLS UPDATE IT BASE DON THE UAPDTES ONES FOR COTNACT US ... WHY PHONE IN HERE? ITS MROE RELATED TO COTNACT ONE NOT THIS POP UP, also the icons and logo **R42: Directions, reviews and social cards share the contact-card frame, X, tabs, one Copy link, no phone tab; viewed on three devices.**
+- [~] J1 "in what cusomers say page the material used for grey is nto right ay all look at it and compare it to the home hero man" **R42: same hero steel as the other graphite sections, lamp removed.**
 - [~] J2 "for a pghone on ur bench page before footer loveeeeee it so amazing but pls make sure the entry animation always works not jsut once also its a bit late tho u woudl be btto m for it to turn the spotlights and  **R42 29 Dec: closing studio graphite, no black; entry replay not re-measured in this round.**
 - [~] J3 "also the QUALITY WARRNATY PRICE I TOLD U ABOUT THIS BEOFRE MAN THEY DOT MATCH A LOT AND THAT WIERD LINE UNDEER EAHC ONE OF THEM SINT NICE IDK DUDE THE ICONS ARE CHEAP TOO MAYBE ADD SOEM DUST LIEK TERDWODNW TO  **R42 29 Dec: icons and lines are gone (plain words); dust not added.**
-- [ ] J4 "THEN FINALLY FOR FOOTER MAN, THAT SHINE EFFECT LIGHT ISNT RIGHT ... ON THE LETETRS OF SAM EELCTORNJCS ... CHEAP WIERD BLURRED LIGHT NOT A SMOOTH LED REAL SHINE MAKE IT MORE CINAMAITC"
+- [~] J4 "THEN FINALLY FOR FOOTER MAN, THAT SHINE EFFECT LIGHT ISNT RIGHT ... ON THE LETETRS OF SAM EELCTORNJCS ... CHEAP WIERD BLURRED LIGHT NOT A SMOOTH LED REAL SHINE MAKE IT MORE CINAMAITC" **R42: two clashing lights replaced by one sweep with a white core, warm falloff and a floor glow; viewed at four moments.**
 - [ ] K1 "I forgot count) Shop — brother i just received slow wifi i think and i didnt get any warning or notifying from samsoom liek the style of the copyright notice"
 - [ ] K2 "UNIVERSAL, WHENEVER SAMSOOM APEARS IN CHIS CIRCLUALR FRAME MAKE SURE HES ALWAYS MOVING NOT EVERY JUST STANDIGN STILL"
 - [ ] K3 "FOR THE TIME LENGTH OF EAHC EMSSAGE ... I ASKED FOR A SMOOTH CIR UIT YELLOWISH AND SAME COLOR AS SAM ELECOTRNICS YELLOW LIKE RUNNIGN RIGHT UDNER BOX BUT STIKED TO IT AS IF ITS PART OF IT ... THE POP UPS LOOK A

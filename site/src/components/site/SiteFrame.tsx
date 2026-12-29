@@ -5,6 +5,7 @@
 // links point at the real pages instead of scrolling the home page.
 import React from 'react';
 import dynamic from 'next/dynamic';
+import { stay } from '@/lib/stay';
 import { type Vals, createDC, t } from '@/dc/runtime';
 import HomeLogic from '../dc/HomeV3.logic.js';
 import SELauncher from '../dc/SELauncher';
@@ -17,7 +18,7 @@ import Toast from '../home/sections/Toast';
 import ComingSoon from '../g17/ComingSoon';
 import { jumpTo } from '@/lib/jumpScroll';
 
-const FindMyPart = dynamic(() => import('../home/FindMyPart'), { ssr: false });
+const FindMyPart = dynamic(stay(() => import('../home/FindMyPart')), { ssr: false });
 
 /** where each home-page section lives as a page */
 export const ROUTES: Record<string, string> = {

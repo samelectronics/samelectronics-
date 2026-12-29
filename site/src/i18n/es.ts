@@ -5531,5 +5531,8 @@ const DICT: Record<string, string> = {
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Tu dispositivo perdió todas las conexiones a la vez. Desactiva el modo avión y sigue donde lo dejaste.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Revisa tu Wi-Fi y que el modo avión esté apagado. Las páginas abiertas siguen visibles.",
   "Screwdrivers, spudgers and suction cups": "Destornilladores, espátulas y ventosas",
+  "Add a personal note (optional)": "Añade una nota personal (opcional)",
+  "Write your message": "Escribe tu mensaje",
+  "On WhatsApp, WeChat, by e-mail or here on the website.": "Por WhatsApp, WeChat, correo o aquí en la web.",
 };
 export default DICT;
