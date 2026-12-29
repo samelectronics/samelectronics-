@@ -12,7 +12,7 @@ import { search, data, byId, type Product, priceText } from '@/lib/catalog';
 import { emoteFor } from './brain';
 import { think, unknown, readPhoto, lookup } from './brain2';
 // R16 AI round: the awareness layer (site map, live catalogue tools, language matrix, thinking plan, chat id)
-import { aware, followUps as awareFollow, autoTitle, chatId } from './aware';
+import { aware, followUps as awareFollow, autoTitle, chatId, shelfFor } from './aware';
 import { store, useStore } from '@/lib/store';
 import { backend } from '@/lib/backend';
 import { T, flyToCart } from '@/components/site/ui';
@@ -330,12 +330,16 @@ export default function AskPage() {
     else if (lang && lang !== 'en') { try { const m = await import('@/i18n/multi'); await m.loadDict(lang as Parameters<typeof m.loadDict>[0]); trFn = (x: string) => m.trOther(lang as Parameters<typeof m.trOther>[0], T(x)); } catch { /* keep the site language */ } }
     const ctx = { history: hist.filter((h) => h.role === 'user').slice(0, -1).map((h) => h.text), tr: trFn };
     const own = pic ? await readPhoto(pic.big, ctx, text === T('Here is a photo of my phone. What does it need?') ? '' : text) : think(text, ctx);
-    if (own) { ans = own; } else try {
-      const r = await fetch('/api/samsoom', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist, lang: window.seI18n ? window.seI18n.lang() : 'en' }) });
+    // R35 (Mazen: "will he answer uniquely, not robotically, and smartly match 'I have this budget, help me choose'?"):
+    // the AI answers first, reading the real shelf for the phone being talked about; his own brain is the instant
+    // back-up (no key, a slow engine, an error). A photo and a hand-over to a person stay his own, at once.
+    if (own && (pic || own.act === 'person')) { ans = own; } else try {
+      const shelf = shelfFor(hist.filter((h) => h.role === 'user').map((h) => h.text));
+      const r = await fetch('/api/samsoom', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(20000), body: JSON.stringify({ messages: hist, lang: window.seI18n ? window.seI18n.lang() : 'en', shelf }) });
       const j = r.ok ? await r.json() : { fallback: true };
-      const lk = local(text);
-      ans = j && !j.fallback && j.text ? (lk.parts ? { ...lk, t: j.text } : { t: j.text, act: j.action, emote: emoteFor(text, j.text) || 'happy' }) : lk;
-    } catch { ans = local(text); }
+      const lk = own || local(text);
+      ans = j && !j.fallback && j.text ? (lk.parts ? { ...lk, t: j.text, act: j.action || lk.act } : { t: j.text, act: j.action, emote: emoteFor(text, j.text) || 'happy' }) : lk;
+    } catch { ans = own || local(text); }
     ans = styled(ans, cfg.tone);
     // modes: search shows the catalogue for every message, compare lines the grades up, quote collects a price list
     let cmp: string[] | undefined;

@@ -222,3 +222,55 @@ export function shelfSummary() {
 }
 
 export { findModel, catSearch };
+
+/* ───────────────────────────── 7. the shelf the AI reads (R35) ───────────────────────────── */
+
+const GRADE_GUIDE: Record<string, string> = {
+  OR: 'exactly what the phone came with; best brightness, colour, touch and battery life; dearest',
+  OL: 'close to original, deep blacks, a fair price',
+  AQ: 'a solid aftermarket everyday part, good value',
+  IN: 'the lowest price, bright and reliable, best for older phones or a tight budget; uses a little more battery',
+};
+
+/**
+ * R35 (Mazen: "will he smartly match questions like: I have a budget of this, I want this, help me choose?").
+ * The AI used to get only "614 parts, these brands", so it could not see a single price and guessed. Now it gets the
+ * real shelf for the phone being talked about (from this message or, for a follow-up, the earlier ones): every part,
+ * grade, maker, price in AED, the price fitted at the bench, stock and warranty. With no phone named yet it gets the
+ * price range of the part asked about and a note to ask which phone it is.
+ */
+export function shelfFor(userTexts: string[]): string {
+  const d = data(); if (!d) return '';
+  const recent = userTexts.slice(-6).reverse();
+  let model: string | null = null, cat: string | null = null;
+  for (const t of recent) {
+    const lk = lookup(t);
+    if (!cat && lk.cat) cat = lk.cat;
+    if (lk.model) { model = lk.model; break; }
+  }
+  const all = products().filter((p) => p.visible !== false);
+  const line = (p: Product) => {
+    const ask = p.price_mode === 'whatsapp' || p.price_mode === 'call' || p.price_mode === 'trade' || !(p.price > 0);
+    const price = ask ? 'price on request' : 'AED ' + Math.round(p.price) + ' (fitted at our bench AED ' + Math.round(p.price + repairFee(p.price)) + ')';
+    return `- ${p.catName}${p.part_name && p.part_name !== p.catName ? ' (' + p.part_name + ')' : ''} · ${p.gradeName}${p.makerName ? ' by ' + p.makerName : ''} · ${price}${p.deal ? ' · on offer -' + p.deal + '%' : ''} · ${p.stock_qty > 0 ? 'in stock' : 'out of stock'} · warranty ${warrantyOf(p.grade)}`;
+  };
+  const grades = 'Grade guide: ' + Object.keys(GRADE_GUIDE).filter((g) => d.gradeNames[g]).map((g) => `${d.gradeNames[g]}: ${GRADE_GUIDE[g]}`).join('; ') + '.';
+  if (model) {
+    let list = all.filter((p) => p.modelName === model);
+    const forCat = cat ? list.filter((p) => p.category === cat) : [];
+    const focus = forCat.length ? forCat : list;
+    focus.sort((a, b) => (b.stock_qty > 0 ? 1 : 0) - (a.stock_qty > 0 ? 1 : 0) || a.price - b.price);
+    const others = forCat.length ? [...new Set(list.filter((p) => p.category !== cat).map((p) => p.catName))] : [];
+    list = focus.slice(0, 30);
+    if (!list.length) return `${model}: no parts listed online yet; the team can check the shelf on WhatsApp. ${grades}`;
+    return `${model}${forCat.length ? ' · ' + forCat[0].catName : ''} (cheapest first):\n${list.map(line).join('\n')}${others.length ? `\nAlso on the shelf for ${model}: ${others.join(', ')}.` : ''}\n${grades}`;
+  }
+  if (cat) {
+    const c = all.filter((p) => p.category === cat && p.price > 0);
+    if (c.length) {
+      const lo = Math.min(...c.map((p) => p.price)), hi = Math.max(...c.map((p) => p.price));
+      return `No phone model named yet. ${c[0].catName}: ${c.length} listed, from AED ${Math.round(lo)} to AED ${Math.round(hi)} depending on the phone and grade. Ask which phone it is before recommending one. ${grades}`;
+    }
+  }
+  return `${d.models.length} models, ${all.length} parts; brands: ${d.brands.map((b) => b.name).join(', ')}. No phone model named yet: ask which phone before recommending a part. ${grades}`;
+}
