@@ -159,9 +159,9 @@ export default function SamsoomChat({ v }: { v: Vals }) {
                   <span data-sam-talk="" style={{ display: 'contents' }}><SESamsoom mood={mood} size={30} /></span>
                 </span>
                 <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: '600', fontSize: '16px' }}>Samsoom</span>
+                  <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: '600', fontSize: '16px' }}>{T('Samsoom Assistant')}</span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#5FD49A' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#2BB673' }}></span>Online
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#2BB673' }}></span>{T('Online')}
                   </span>
                 </span>
               </span>

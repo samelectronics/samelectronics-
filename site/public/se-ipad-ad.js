@@ -120,12 +120,44 @@
       [[g(0.16), 1.5 * u], [g(0.34), 0.8 * u], [g(0.95), 0.36 * u]].forEach(([st, w]) => { x.strokeStyle = st; x.lineWidth = w; x.beginPath(); seg.forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.stroke(); });
       x.restore();
     };
+    const studio = (t, crgb) => {
+      const kx = W * (0.5 + Math.sin(t * 0.21) * 0.08), kr = H * 0.75, kb = 0.16 + 0.04 * Math.sin(t * 0.6);
+      x.save(); x.globalCompositeOperation = 'lighter';
+      let g = x.createRadialGradient(kx, -H * 0.08, 0, kx, -H * 0.08, kr); g.addColorStop(0, 'rgba(' + (crgb ? '214,222,236' : '255,226,160') + ',' + kb.toFixed(3) + ')'); g.addColorStop(0.45, 'rgba(' + (crgb ? '214,222,236' : '255,206,110') + ',' + (kb * 0.35).toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.restore();
+      // the floor: darker below the horizon, a fine lit line across it, the brand light pooling in the middle
+      const hy = H * 0.8; g = x.createLinearGradient(0, hy, 0, H); g.addColorStop(0, 'rgba(10,11,12,0)'); g.addColorStop(0.08, 'rgba(10,11,12,.28)'); g.addColorStop(1, 'rgba(10,11,12,.55)'); x.fillStyle = g; x.fillRect(0, hy, W, H - hy);
+      x.save(); x.globalCompositeOperation = 'lighter';
+      g = x.createLinearGradient(0, 0, W, 0); const hc = crgb || '247,192,50'; g.addColorStop(0, 'rgba(' + hc + ',0)'); g.addColorStop(0.5, 'rgba(' + hc + ',.55)'); g.addColorStop(1, 'rgba(' + hc + ',0)'); x.fillStyle = g; x.fillRect(0, hy - 0.08 * u, W, 0.16 * u);
+      g = x.createRadialGradient(W / 2, hy, 0, W / 2, hy, W * 0.55); g.addColorStop(0, 'rgba(' + hc + ',.16)'); g.addColorStop(1, 'rgba(' + hc + ',0)'); x.save(); x.translate(W / 2, hy); x.scale(1, 0.22); x.translate(-W / 2, -hy); x.fillStyle = g; x.fillRect(0, hy - W * 0.55, W, W * 1.1); x.restore();
+      x.restore();
+    };
+    // yellow and white scenes: a soft top light and a gentle falloff to the corners, so they read as lit paper, not a flat fill
+    const lightStudio = (tone, t) => {
+      const g = x.createRadialGradient(W * (0.5 + Math.sin(t * 0.25) * 0.1), H * 0.18, 0, W / 2, H * 0.3, H * 0.8); g.addColorStop(0, 'rgba(255,255,255,' + (tone === 'y' ? 0.3 : 0.5) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      const f = x.createLinearGradient(0, H * 0.7, 0, H); f.addColorStop(0, 'rgba(120,80,0,0)'); f.addColorStop(1, tone === 'y' ? 'rgba(150,96,0,.16)' : 'rgba(60,50,30,.07)'); x.fillStyle = f; x.fillRect(0, H * 0.7, W, H * 0.3);
+    };
+    // film grain, one small tile reused (cheap), shifted every frame
+    let GR = null; const grain = () => { if (!GR) { const c = mk(160, 160), q = c.getContext('2d'), d = q.createImageData(160, 160); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } q.putImageData(d, 0, 0); GR = x.createPattern(c, 'repeat'); }
+      x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 0.045; x.globalCompositeOperation = 'overlay'; x.translate(-Math.random() * 160, -Math.random() * 160); x.fillStyle = GR; x.fillRect(0, 0, W + 160, H + 160); x.restore(); };
+    // R36 D4 one rule for underlines: a bar that fades at both ends, drawn on from the centre, with a glint that crosses it once;
+    // yellow on graphite and on white, graphite on yellow
+    const uline = (cx, y, w, k, tone, th) => { if (k <= 0) return; const col = tone === 'y' ? '38,40,43' : '247,192,50', hw = w / 2 * eio(k), h = (th || 0.8) * u;
+      const g = x.createLinearGradient(cx - hw, 0, cx + hw, 0); g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(0.18, 'rgba(' + col + ',1)'); g.addColorStop(0.82, 'rgba(' + col + ',1)'); g.addColorStop(1, 'rgba(' + col + ',0)');
+      x.save(); if (tone !== 'y') { x.shadowColor = 'rgba(247,192,50,.6)'; x.shadowBlur = 1.6 * u; } x.fillStyle = g; x.fillRect(cx - hw, y - h / 2, hw * 2, h); x.restore();
+      const q = K(k, 0.55, 0.45); if (q > 0 && q < 1) { const gx = cx - hw + 2 * hw * eio(q), gg = x.createLinearGradient(gx - 6 * u, 0, gx + 6 * u, 0); gg.addColorStop(0, 'rgba(255,255,255,0)'); gg.addColorStop(0.5, 'rgba(255,255,255,.9)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gg; x.fillRect(gx - 6 * u, y - h / 2, 12 * u, h); } };
+    // R36 D4 bold sliding techy words: one move. The word slides in fast with a motion trail and settles; no split slices
+    const slideIn = (s, sz, fg, cx, cy, k, dir, wt) => { const e = eo5(k), v = 1 - e, off = v * W * 0.75 * (dir || 1); if (k <= 0) return;
+      [[0.5, 0.18], [0.3, 0.1], [0.15, 0.05]].forEach(([f, a]) => { if (v > 0.02) txt(s, sz, fg, cx - off - (dir || 1) * v * f * W * 0.4, cy, { a: a * cl(k * 4), w: wt || 800 }); });
+      txt(s, sz, fg, cx - off, cy, { a: cl(k * 4), w: wt || 800 }); };
     const CIRC = [[[0, 11], [13, 11], [13, 21], [27, 21]], [[100, 27], [87, 27], [87, 41], [79, 41]], [[0, 112], [11, 112], [11, 124], [30, 124]], [[100, 122], [85, 122], [85, 108], [74, 108]], [[0, 62], [8, 62], [8, 74]], [[100, 80], [93, 80], [93, 92]]];
     const field = (tone, t, seed, amt, crgb) => {
       // R22 #20 (owner: "the yellow collides with the colours of the brand"): a brand page passes its own colour for the circuits
       paint(tone); const tn = TONE[tone], A = amt === undefined ? 1 : amt, dark = tone === 'g', rgb = crgb || (dark ? '247,192,50' : '38,40,43');
       // soft studio light from above (graphite only)
-      if (dark) { x.save(); x.globalCompositeOperation = 'lighter'; [[0.2, 0.0, -1], [0.8, 0.0, 1]].forEach(([bx, by, sd], i) => { const sw = Math.sin(t * 0.35 + i * 2) * 0.03 * W; beam(bx * W + sw, by * H, W / 2 + sd * 6 * u, H * 0.66, 7 * u, 40 * u, crgb ? '232,236,242' : '255,224,150', 0.2); }); x.restore(); }
+      // R36 D4 (owner: "the iPad ad is pure cheapness… make it cinematic, studio grade"): a real studio instead of two grey cones:
+      // a warm key light breathing high above, a cyclorama floor with a lit horizon, the brand light pooling on it
+      if (dark) studio(t, crgb); else lightStudio(tone, t);
       // the board: faint traces with a continuous light running on every one, all at once, each on its own loop
       x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
       CIRC.forEach((c, i) => {
@@ -237,8 +269,9 @@
     // R18 #12 (owner: "the Quality · Warranty · Price restyle… running techy bold titles and energy… I want that level of creativity on
     // the others… the play between colours… the circuits can get drawn"): three shared moves, each scene using its own mix of them
     // a tinted wall of the scene's own words running behind, rows drifting in opposite directions
-    const wall = (s0, l, cy, bz, col, a, rows) => { rows = rows || 3; const run = (s0 + '   ').repeat(4), dr = l * 11 * u; x.save(); x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = col;
-      for (let r = -rows; r <= rows; r++) { if (!r) continue; x.globalAlpha = a * sm(0, 0.25, l); x.fillText(run, (r % 2 ? dr : -dr) - W * 0.45 - ((r * 13 + 21) % 7) * u, cy + r * bz * 0.95); } x.restore(); };
+    // R36 D4: the walls are outlined letters now (a hairline, like a blueprint), fading out toward the top and bottom
+    const wall = (s0, l, cy, bz, col, a, rows) => { rows = rows || 3; const run = (s0 + '   ').repeat(4), dr = l * 11 * u; x.save(); x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.strokeStyle = col; x.lineWidth = Math.max(1, 0.16 * u);
+      for (let r = -rows; r <= rows; r++) { if (!r) continue; x.globalAlpha = Math.min(1, a * 2.6) * sm(0, 0.25, l) * (1 - Math.abs(r) / (rows + 1.2)); x.strokeText(run, (r % 2 ? dr : -dr) - W * 0.45 - ((r * 13 + 21) % 7) * u, cy + r * bz * 0.95); } x.restore(); };
     // two circuits draw themselves in from the edges and plug into the title, then a light keeps running along them
     const rails = (l, cy, half, col, rgb, k0) => { const cx = CX(), k = eio(K(l, k0 || 0, 0.55));
       [[-1, -5.5], [1, 5.5]].forEach(([sd, dy], j) => { const ex = cx + sd * (half + 3 * u), sx = sd < 0 ? 0 : W, mx = lerp(sx, ex, 0.45), P = [[sx, cy + dy * u * 2.2], [mx, cy + dy * u * 2.2], [mx + sd * 4 * u, cy + dy * u * 0.3], [ex, cy + dy * u * 0.3]];
@@ -258,7 +291,11 @@
         a = cx - tw / 2 - pad, b = cx + tw / 2 + pad, kin = eio(K(l, k0, 0.26)), kout = eio(K(l, k0 + 0.3, 0.3)), rtl = RTL(), top = cy - sz * 0.6, hh = sz * 1.16;
       if (kin >= 1) { if (o.mono) mono(s, cx, cy, fg, { size: sz, w: o.w || 700 }); else txt(s, sz, fg, cx, cy, { w: o.w || 800 }); }
       const L = rtl ? lerp(b, a, kin) : lerp(a, b, kout), R = rtl ? lerp(b, a, kout) : lerp(a, b, kin), x0 = Math.min(L, R), x1 = Math.max(L, R);
-      if (x1 - x0 > 0.5 && kout < 1) { x.save(); x.fillStyle = bar; x.shadowColor = bar === '#FFFFFF' ? 'rgba(255,255,255,.5)' : 'rgba(247,192,50,.55)'; x.shadowBlur = 2.4 * u; x.fillRect(x0, top, x1 - x0, hh); x.restore(); } };
+      // R36 D4 (owner: the wipe read as a broken white box): the bar is the scene's opposite brand colour, lit along its length,
+      // with a bright leading edge; on yellow it is graphite, on graphite and white it is yellow
+      if (x1 - x0 > 0.5 && kout < 1) { const yb = bar === '#FFFFFF' || bar === G || bar === '#26282B', c0 = yb ? '#2E3034' : '#FFD45C', c1 = yb ? '#1E1F22' : '#F2B51F';
+        x.save(); const g = x.createLinearGradient(0, top, 0, top + hh); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.shadowColor = yb ? 'rgba(0,0,0,.35)' : 'rgba(247,192,50,.55)'; x.shadowBlur = 2.4 * u; x.fillRect(x0, top, x1 - x0, hh); x.restore();
+        const lead = (rtl ? kin < 1 : kin < 1) ? (rtl ? x0 : x1) : (rtl ? x1 : x0); x.save(); x.fillStyle = yb ? '#F7C032' : '#FFFFFF'; x.shadowColor = yb ? 'rgba(247,192,50,.9)' : 'rgba(255,255,255,.9)'; x.shadowBlur = 2 * u; x.fillRect(lead - 0.25 * u, top, 0.5 * u, hh); x.restore(); } };
     // ---------- scenes ----------
     const S = [];
     // 1 · LOGO (also the idle loop while a first visitor is choosing a language): an LED ring draws on, light runs in along the circuits
@@ -300,7 +337,7 @@
       x.save(); x.translate(cx, cy); x.scale(sc, sc); x.translate(-cx, -cy); logoAt(cx, cy, 25 * u, k); x.restore();
       const wm = 'SAM ELECTRONICS', sz = fitSize(wm, 9.4 * u, 86 * u, 800);
       rise(wm, sz, '#FFFFFF', cx, H * 0.6, l - 1.9, 0.032, 0.42, 800, 0.04);
-      const ln = eio(K(l, 2.7, 0.6)); x.fillStyle = Y; x.fillRect(cx - 26 * u * ln, H * 0.6 + sz * 0.8, 52 * u * ln, 0.55 * u);
+      uline(cx, H * 0.6 + sz * 0.8, 52 * u, K(l, 2.7, 0.7), 'g', 0.6);
       x.save(); x.globalAlpha = sm(3.0, 3.6, l); mono(UP(T('Quality · Warranty · Price')), cx, H * 0.6 + sz * 0.8 + 6.5 * u, 'rgba(244,242,238,.92)', { size: 3 * u }); x.restore();
     } });
     // 2 · the slogan words: fast, heavy, one size. Each lands with a punch (a small push-in), a shock ring and a flash of brand light.
@@ -308,8 +345,8 @@
       field(tone, t, 11 + key.length, 1); const s = UP(T(key)) + '.', sz = wordSize(), fg = tone === 'g' ? Y : G, cx = CX(), cy = H * 0.46;
       glow(cx, cy, 52 * u, tone === 'g' ? '247,192,50' : '255,255,255', (tone === 'g' ? 0.32 : 0.45) * Math.exp(-Math.pow((l - 0.22) * 5, 2)));
       // H.1.4k (owner CC7 red: "boom pam silenced… quality warranty price"): the word repeated huge and tinted behind, drifting
-      x.save(); const bz = sz * 1.7, dr = (l * 10) * u; x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = tone === 'g' ? Y : tone === 'y' ? '#FFFFFF' : Y;
-      for (let r = -3; r <= 3; r++) { if (r === 0) continue; x.globalAlpha = (tone === 'g' ? 0.06 : 0.1) * sm(0, 0.25, l); x.fillText(s + ' ' + s + ' ' + s, (r % 2 ? dr : -dr) - W * 0.4, cy + r * bz * 0.95); }
+      x.save(); const bz = sz * 1.7, dr = (l * 10) * u; x.font = '800 ' + bz + 'px ' + F.sg; x.textBaseline = 'middle'; x.textAlign = 'left'; x.strokeStyle = tone === 'g' ? Y : tone === 'y' ? '#FFFFFF' : '#C9A23A'; x.lineWidth = Math.max(1, 0.16 * u);
+      for (let r = -3; r <= 3; r++) { if (r === 0) continue; x.globalAlpha = (tone === 'g' ? 0.2 : 0.3) * sm(0, 0.25, l) * (1 - Math.abs(r) / 4.2); x.strokeText(s + ' ' + s + ' ' + s, (r % 2 ? dr : -dr) - W * 0.4, cy + r * bz * 0.95); }
       x.restore();
       const pz = 1 + 0.05 * (1 - eo5(K(l, 0.02, 0.4)));
       x.save(); x.translate(cx, cy); x.scale(pz, pz); x.translate(-cx, -cy);
@@ -318,12 +355,11 @@
       x.restore();
     } });
     S.push(wordScene('Quality', 'y', 1.35, (s, sz, fg, cx, cy, l) => {
-      rise(s, sz, fg, cx, cy, l - 0.05, 0.05, 0.4, 800, 0); const e = eio(K(l, 0.6, 0.45)); x.fillStyle = G; x.fillRect(cx - 38 * u * e, cy + sz * 0.62, 76 * u * e, 0.9 * u);
+      rise(s, sz, fg, cx, cy, l - 0.05, 0.05, 0.4, 800, 0); uline(cx, cy + sz * 0.66, 76 * u, K(l, 0.55, 0.6), 'y', 1.1);
     }));
     S.push(wordScene('Warranty', 'w', 1.35, (s, sz, fg, cx, cy, l) => {
-      const e = eo5(K(l, 0.03, 0.55)); x.save(); x.beginPath(); x.rect(0, 0, W, cy); x.clip(); txt(s, sz, fg, cx - (1 - e) * W * 0.7, cy, { a: cl(e * 3) }); x.restore();
-      x.save(); x.beginPath(); x.rect(0, cy, W, H); x.clip(); txt(s, sz, fg, cx + (1 - e) * W * 0.7, cy, { a: cl(e * 3) }); x.restore();
-      const g = eio(K(l, 0.6, 0.45)); x.fillStyle = Y; x.fillRect(cx - 36 * u * g, cy + sz * 0.62, 72 * u * g, 1.1 * u);
+      slideIn(s, sz, fg, cx, cy, K(l, 0.03, 0.55), RTL() ? -1 : 1);
+      uline(cx, cy + sz * 0.66, 72 * u, K(l, 0.55, 0.6), 'w', 1.1);
     }));
     S.push(wordScene('Price', 'g', 1.5, (s, sz, fg, cx, cy, l) => {
       const e = eo5(K(l, 0.03, 0.45)), sc = lerp(1.9, 1, e); x.save(); x.translate(cx, cy); x.scale(sc, sc); txt(s, sz, fg, 0, 0, { a: cl(e * 2.4) }); x.restore();
@@ -354,6 +390,8 @@
       sg.addColorStop(0, 'rgba(' + hx(bc) + ',0)'); sg.addColorStop(0.5, 'rgba(' + hx(bc) + ',1)'); sg.addColorStop(1, 'rgba(' + hx(bc) + ',0)');
       tb.globalCompositeOperation = 'source-atop'; tb.fillStyle = sg; tb.fillRect(X, Yy, w, h); tb.globalCompositeOperation = 'source-over';
       x.save(); x.globalAlpha = cl(e * 1.5); x.translate(cx, cy + (1 - e) * 2.4 * u); x.scale(0.93 + 0.07 * e, 0.93 + 0.07 * e); x.translate(-cx, -cy); x.drawImage(bufC, 0, 0); x.restore();
+      // R36 D4: the brand's own light pools on the studio floor under its logo
+      { const fy = H * 0.8; x.save(); x.globalCompositeOperation = 'lighter'; const pg = x.createRadialGradient(cx, fy, 0, cx, fy, w * 0.9); pg.addColorStop(0, 'rgba(' + hx(bc) + ',' + (0.3 * cl(e)).toFixed(3) + ')'); pg.addColorStop(1, 'rgba(' + hx(bc) + ',0)'); x.translate(cx, fy); x.scale(1, 0.18); x.translate(-cx, -fy); x.fillStyle = pg; x.fillRect(cx - w, fy - w, w * 2, w * 2); x.restore(); }
       // R33 G15 (owner: "brand circuit lines clash with the ad's circuit"): no second set of circuits in the brand colour on top of the
       // board's own; the board's circuits stay faint and neutral and only the logo, its bloom and the hairline carry the brand colour
       const dl = eio(K(l, 0.3, 0.5)); x.fillStyle = bc; x.fillRect(cx - (w / 2 + 3 * u) * dl, Yy + h + 3.4 * u, (w + 6 * u) * dl, 0.55 * u);
@@ -606,10 +644,13 @@
       // the punch: lands on every scene start (not the split reveal, which is its own move)
       if (s.id !== 'shatter' && r < 0.55) {
         const pc = bufP.getContext('2d'); pc.setTransform(1, 0, 0, 1, 0, 0); pc.clearRect(0, 0, W, H); pc.drawImage(cv, 0, 0);
-        const k = Math.exp(-r * 11), sh = k * 1.4 * u, sx = Math.sin(r * 140) * sh, sy = Math.cos(r * 170) * sh * 0.7, sc = 1 + (s.vid ? 0.012 : 0.055) * k;
-        x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.translate(W / 2 + sx, H / 2 + sy); x.scale(sc, sc); x.translate(-W / 2, -H / 2); x.drawImage(bufP, 0, 0); x.restore();
-        if (r < 0.16 && !s.vid && s.id !== 'final') { /* H.1.4r: no glitch slices through the logo lockup */ for (let q = 0; q < 4; q++) { const y0 = H * (0.1 + 0.22 * q + hash(i * 7 + q) * 0.1), hh = H * 0.07, off = (hash(i * 13 + q * 3 + Math.floor(r * 60)) - 0.5) * 7 * u * (1 - r / 0.16); x.save(); x.beginPath(); x.rect(0, y0, W, hh); x.clip(); x.drawImage(bufP, off, 0); x.restore(); } }
-        x.save(); x.globalCompositeOperation = 'lighter'; const fa = 0.17 * Math.exp(-r * 30); if (fa > 0.01) { x.fillStyle = 'rgba(255,236,170,' + fa.toFixed(3) + ')'; x.fillRect(0, 0, W, H); }
+        // R36 D4 (owner: "cheap… make it cinematic"): the cut lands as a camera push with a short zoom blur and one anamorphic
+        // lens streak across the frame; the old shake and glitch slices read as a broken picture
+        const k = Math.exp(-r * 9), sc = 1 + (s.vid ? 0.012 : 0.06) * k;
+        x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.translate(W / 2, H / 2); x.scale(sc, sc); x.translate(-W / 2, -H / 2); x.drawImage(bufP, 0, 0); x.restore();
+        if (!s.vid && k > 0.08) { x.save(); [0.035, 0.07, 0.11].forEach((z, q) => { x.globalAlpha = 0.22 * k * (1 - q * 0.25); const z2 = sc + z * k; x.setTransform(z2, 0, 0, z2, W / 2 * (1 - z2), H / 2 * (1 - z2)); x.drawImage(bufP, 0, 0); }); x.restore(); }
+        x.save(); x.globalCompositeOperation = 'lighter'; const fa = Math.exp(-r * 7);
+        if (fa > 0.02 && s.id !== 'final') { const sy0 = H * 0.46, sg = x.createLinearGradient(0, 0, W, 0); sg.addColorStop(0, 'rgba(255,214,110,0)'); sg.addColorStop(0.5, 'rgba(255,236,190,' + (0.5 * fa).toFixed(3) + ')'); sg.addColorStop(1, 'rgba(255,214,110,0)'); x.fillStyle = sg; x.fillRect(0, sy0 - 0.35 * u, W, 0.7 * u); glow(W / 2, sy0, 22 * u, '255,226,150', 0.22 * fa); }
         x.restore();
       } else if (!s.vid && s.id !== 'shatter' && s.id !== 'final') {
         // between punches the picture keeps drifting in, so nothing is ever still
@@ -617,6 +658,7 @@
         const sc = 1 + 0.03 * Math.min(1, r / Math.max(0.5, s.dd)); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.translate(W / 2, H / 2); x.scale(sc, sc); x.translate(-W / 2, -H / 2); x.drawImage(bufP, 0, 0); x.restore();
       }
       if (i === S.length - 1) { const k = sm(s.d - 0.6, s.d, l); if (k > 0) { x.globalAlpha = k; paint('g'); x.globalAlpha = 1; } }
+      x = main; grain();
       if (s.vid && l > s.d - 0.8) { const sc = snap.getContext('2d'); sc.clearRect(0, 0, W, H); sc.drawImage(cv, 0, 0); }
     }
     return { draw, hold: (b) => { held = !!b; if (held) { if (VID) VID.pause(); if (VID2) VID2.pause(); } }, dur: TOT, logoT: 1.3, closeStart: 0, closeLen: S[0].dd, scenes: S.map((s) => ({ id: s.id, t0: s.t0, d: s.dd })) };

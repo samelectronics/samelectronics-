@@ -3,6 +3,7 @@
 // Logic class from design/project/Sam Electronics Home v3.dc.html, unchanged except for this header, the export
 // and webpackIgnore on runtime imports. Converted 12 Oct 2026; maintained by hand since.
 import { think, unknown } from '@/components/samsoom/brain2';
+import { liveAnswer } from '@/components/samsoom/live';
 import React from 'react';
 import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { shopStatus } from '@/lib/shopStatus';
@@ -72,7 +73,7 @@ class Component extends DCLogic {
     const obsAll = () => { const r = this.rootRef.current; if (r) r.querySelectorAll('section, footer').forEach((el) => { if (!el.__seObs) { el.__seObs = 1; this.playIO.observe(el); } }); };
     obsAll(); [600, 2000, 3500, 5500, 8000, 12000, 20000].forEach((t) => setTimeout(obsAll, t)); /* speed: sections below the teardown are now built one by one while idle */
     // owner (p.18): a very fast scroll must never leave a section blank: any section on screen that the observer has not marked yet is marked here
-    this._safeIv = setInterval(() => { if (document.hidden) return; const vh = window.innerHeight; document.querySelectorAll('section:not([data-in]), footer:not([data-in])').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) el.setAttribute('data-in', ''); }); }, 3000); /* R22 #5 speed: a safety net only (the IntersectionObserver reveals sections); measuring every section 6x a second cost ~1 s per minute of scrolling */
+    this._safeIv = setInterval(() => { if (document.hidden || performance.now() - (this._lastScr || 0) < 600) return; /* R36 speed: never while the page is being scrolled */ const vh = window.innerHeight; document.querySelectorAll('section:not([data-in]), footer:not([data-in])').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) el.setAttribute('data-in', ''); }); }, 3000); /* R22 #5 speed: a safety net only (the IntersectionObserver reveals sections); measuring every section 6x a second cost ~1 s per minute of scrolling */
     // owner (28 Oct): the sections below the teardown load in their own chunk, often after 2s (slow line, the loading
     // screen); they were never watched, so they never got data-in and every animation in them stayed PAUSED. Now any section
     // that appears (or is re-mounted) is watched at once.
@@ -82,7 +83,7 @@ class Component extends DCLogic {
     const tickMin = () => { this.setState({ now: Date.now() }); this.t = setTimeout(tickMin, 60000 - (Date.now() % 60000) + 30); };
     this.t = setTimeout(tickMin, 60000 - (Date.now() % 60000) + 30);
     this.onVis = () => { if (!document.hidden) this.setState({ now: Date.now() }); }; document.addEventListener('visibilitychange', this.onVis);
-    this.onScroll = () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.measure(); }); };
+    this.onScroll = () => { this._lastScr = performance.now(); if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.measure(); }); };
     window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onScroll);
     this.measure(); setTimeout(() => this.measure(), 600);
     this.io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) { if (e.target === this.storyRef.current) this.setState({ storySeen: false }); return; } if (e.target === this.railRef.current && !this.counted) { this.counted = true; this.count(); } if (e.target === this.offerRef.current) this.setState({ seen: e.isIntersecting }); if (e.target === this.storyRef.current) this.setState({ storySeen: e.isIntersecting }); if (this.seenRefs && this.seenRefs[e.target.id]) this.setState({ ['seen_' + e.target.id]: true }); }), { threshold: 0.12 });
@@ -423,6 +424,13 @@ class Component extends DCLogic {
     const t0 = Date.now(), lang = window.seI18n ? window.seI18n.lang() : 'en';
     const land = (r) => { const wait = Math.max(0, 650 - (Date.now() - t0)); setTimeout(() => { if (!this.dead) import('@/lib/voice').then((m) => m.babble(String(r.t || ''))).catch(() => {}); }, wait); setTimeout(() => !this.dead && this.setState((s) => ({ chatTyping: false, chatMsgs: [...(s.chatMsgs || []), { t: r.t, act: r.act, lbl: r.lbl, emote: r.emote, own: true, n: (s.chatMsgs || []).length + 1 }] })), wait); };
     const local = () => land(this.reply(q));
+    // R36 K1/K7: the side chat has the same live abilities as the full Samsoom Assistant (my cart, my messages, my
+    // orders or repair, what is happening now, "where is the … button" with the button lit up)
+    const Tt = (x) => (window.seI18n && window.seI18n.t ? window.seI18n.t(x) : x);
+    const go = (href) => () => { if (href === '#person') window.dispatchEvent(new CustomEvent('se:person')); else if (href === '#cart') { const c = document.querySelector('[data-tour="cart"]'); c && c.click(); } else location.href = href; };
+    liveAnswer(q, Tt).then((lv) => { if (this.dead) return; if (lv) return land({ t: lv.t, emote: lv.emote || 'happy', own: true, ...(lv.act ? { act: go(lv.act[1]), lbl: Tt(lv.act[0]) } : {}) }); this.askBrain(q, hist, lang, land, local); }).catch(() => this.askBrain(q, hist, lang, land, local));
+  }
+  askBrain(q, hist, lang, land, local) {
     // owner (17 Nov): Samsoom's own brain answers first (free, no AI service)
     { const own = think(q, { history: hist.filter((h) => h.role === 'user').map((h) => h.text), tr: (x) => (window.seI18n && window.seI18n.t ? window.seI18n.t(x) : x) });
       if (own) return land({ t: own.t, ...this.chatAct(own.act, isArabic(q)), emote: own.emote || 'happy', own: true }); }

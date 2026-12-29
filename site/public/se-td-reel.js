@@ -274,14 +274,28 @@
     // gradient (graphite, never black), with a faint circuit board and a soft vignette, so no beat sits on a flat colour
     const FILLS = { dark: ['#55575B', '#3D3E3F', '#26282B'], yel: ['#FFE08A', '#F7C032', '#E9AE1E'], light: ['#FFFFFF', '#F4F2EE', '#E2DED6'] };
     const BOARD = []; for (let i = 0; i < 9; i++) { const sx = (i % 3) * 34 + 6 + ((i * 37) % 11), sy = Math.floor(i / 3) * 40 + 8 + ((i * 53) % 13); BOARD.push([[sx, sy], [sx + 12 + (i % 4) * 3, sy], [sx + 16 + (i % 4) * 3, sy + 6], [sx + 26, sy + 6]]); }
-    const fill = (th) => { const c = FILLS[th] || FILLS.dark, [fx, fy, fw, fh] = FULL, g = x.createRadialGradient(fx + fw / 2, fy + fh * 0.36, 0, fx + fw / 2, fy + fh * 0.4, Math.max(fw, fh) * 0.75);
-      g.addColorStop(0, c[0]); g.addColorStop(0.5, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.fillRect(fx, fy, fw, fh);
-      x.save(); x.strokeStyle = th === 'dark' ? 'rgba(247,192,50,.13)' : 'rgba(38,40,43,.1)'; x.fillStyle = x.strokeStyle; x.lineWidth = 0.3 * u; x.lineJoin = 'round';
-      if (REEL !== 'rig') /* R23 #16 (owner: "weird grids appear in the rig's ad itself"): no board lines on the rig phone */ BOARD.forEach((P) => { x.beginPath(); P.forEach(([a, b], j) => { const px = fx + a / 100 * fw, py = fy + b / 125 * fh; j ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); const e = P[P.length - 1]; x.beginPath(); x.arc(fx + e[0] / 100 * fw, fy + e[1] / 125 * fh, 0.7 * u, 0, 6.283); x.fill(); });
-      const v = x.createRadialGradient(fx + fw / 2, fy + fh / 2, fh * 0.3, fx + fw / 2, fy + fh / 2, fh * 0.8); v.addColorStop(0, 'rgba(38,40,43,0)'); v.addColorStop(1, th === 'dark' ? 'rgba(26,27,29,.45)' : 'rgba(38,40,43,.12)'); x.fillStyle = v; x.fillRect(fx, fy, fw, fh); x.restore(); };
+    // R36 G4 (owner: "the ads in Teardown and in the Rig are still cheap and bland, the same issue as the iPad"): every beat
+    // stands in a lit studio, never on a flat fill with circuit lines: a warm key light drifting over a soft floor that meets
+    // the back wall at a lit horizon; yellow and white beats get a top light and a floor falloff. Film grain sits on top.
+    const fill = (th) => { const [fx, fy, fw, fh] = FULL, t2 = performance.now() / 1000, cx = fx + fw * (0.5 + 0.08 * Math.sin(t2 * 0.35)), hz = fy + fh * 0.78;
+      x.save();
+      if (th === 'dark') {
+        const g = x.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#2B2D31'); g.addColorStop(0.78, '#3A3C40'); g.addColorStop(0.781, '#2A2C2F'); g.addColorStop(1, '#1D1E21'); x.fillStyle = g; x.fillRect(fx, fy, fw, fh);
+        const k = x.createRadialGradient(cx, fy + fh * 0.34, 0, cx, fy + fh * 0.34, fh * 0.62); k.addColorStop(0, 'rgba(255,214,120,.26)'); k.addColorStop(0.35, 'rgba(247,192,50,.10)'); k.addColorStop(1, 'rgba(247,192,50,0)'); x.globalCompositeOperation = 'screen'; x.fillStyle = k; x.fillRect(fx, fy, fw, fh);
+        const pool = x.createRadialGradient(cx, hz + fh * 0.05, 0, cx, hz + fh * 0.05, fw * 0.55); pool.addColorStop(0, 'rgba(247,192,50,.16)'); pool.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = pool; x.save(); x.translate(0, hz); x.scale(1, 0.32); x.translate(0, -hz); x.fillRect(fx, hz - fh, fw, fh * 2); x.restore();
+        x.globalCompositeOperation = 'source-over'; const hl = x.createLinearGradient(fx, 0, fx + fw, 0); hl.addColorStop(0, 'rgba(255,255,255,0)'); hl.addColorStop(0.5, 'rgba(255,236,190,.28)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = hl; x.fillRect(fx, hz - 0.3 * u, fw, 0.6 * u);
+      } else {
+        const c = th === 'yel' ? ['#FFE7A0', '#F7C032', '#E2A91C'] : ['#FFFFFF', '#F3F1ED', '#DCD8D0'];
+        const g = x.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, c[0]); g.addColorStop(0.78, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.fillRect(fx, fy, fw, fh);
+        const k = x.createRadialGradient(cx, fy - fh * 0.05, 0, cx, fy - fh * 0.05, fh * 0.75); k.addColorStop(0, 'rgba(255,255,255,.55)'); k.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = k; x.fillRect(fx, fy, fw, fh);
+        const fl = x.createLinearGradient(0, hz, 0, fy + fh); fl.addColorStop(0, 'rgba(38,40,43,0)'); fl.addColorStop(1, th === 'yel' ? 'rgba(120,80,0,.16)' : 'rgba(38,40,43,.10)'); x.fillStyle = fl; x.fillRect(fx, hz, fw, fy + fh - hz);
+      }
+      const v = x.createRadialGradient(fx + fw / 2, fy + fh / 2, fh * 0.35, fx + fw / 2, fy + fh / 2, fh * 0.85); v.addColorStop(0, 'rgba(26,27,29,0)'); v.addColorStop(1, th === 'dark' ? 'rgba(20,21,23,.5)' : 'rgba(38,40,43,.10)'); x.fillStyle = v; x.fillRect(fx, fy, fw, fh); x.restore(); };
+    let grainP = null; const grain = () => { if (!grainP) { const c = document.createElement('canvas'); c.width = c.height = 160; const g2 = c.getContext('2d'), d = g2.createImageData(160, 160); for (let q = 0; q < d.data.length; q += 4) { const n = Math.random() * 255; d.data[q] = d.data[q + 1] = d.data[q + 2] = n; d.data[q + 3] = 255; } g2.putImageData(d, 0, 0); grainP = x.createPattern(c, 'repeat'); }
+      x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'overlay'; x.globalAlpha = 0.05; const o2 = (Math.random() * 160) | 0; x.translate(-o2, -o2); x.fillStyle = grainP; x.fillRect(0, 0, x.canvas.width + 160, x.canvas.height + 160); x.restore(); };
     const inkOf = (th) => (th === 'dark' ? '#FFFFFF' : G), accOf = (th) => (th === 'dark' ? Y : th === 'yel' ? '#FFFFFF' : Y);
     const flash = (l, c = '#FFFFFF') => { if (l < 0.07) { x.globalAlpha = (1 - l / 0.07) * (REEL === 'ipad' ? 0.25 : 0.8); x.fillStyle = c; x.fillRect(FULL[0], FULL[1], FULL[2], FULL[3]); x.globalAlpha = 1; } };
-    const shake = (l, amt) => { amt *= REEL === 'ipad' ? 0.3 : 1; const k = l < 0.22 ? (1 - l / 0.22) * amt * u : 0; return [(Math.random() * 2 - 1) * k, (Math.random() * 2 - 1) * k]; };
+    const shake = (l, amt) => { amt *= REEL === 'ipad' ? 0.3 : 0.35; /* R36 G4: a camera that settles, not a cheap judder */ const k = l < 0.22 ? (1 - l / 0.22) * amt * u : 0; return [(Math.random() * 2 - 1) * k, (Math.random() * 2 - 1) * k]; };
     // owner (15 Nov): the diagonal light reads as real light: soft feathered beams that blend (screen/multiply), not flat bars
     // owner (16 Nov): sharper, heavier, higher-quality light: each beam is a wide soft halo, a crisp bright core and a
     // thin white-hot line, travelling diagonally at slightly different speeds (like light through glass), blended into the
@@ -300,7 +314,7 @@
     const streaks = (l, th, ang) => { if (REEL === 'ipad') { tech(l, th); return; } x.save(); if (REEL === 'ipad') { x.globalAlpha = 0.32; x.filter = 'blur(' + (1.2 * u).toFixed(1) + 'px)'; } /* R15: softer, real light, not neon bars */ x.translate(W / 2, H / 2); x.rotate(ang); const lightBg = th === 'light'; x.globalCompositeOperation = lightBg ? 'multiply' : 'screen';
       const base = lightBg ? '232,200,120' : th === 'yel' ? '255,250,232' : '255,214,120', hot = lightBg ? '214,150,20' : '255,255,255';
       for (let k2 = 0; k2 < 3; k2++) { const sp = 0.3 + k2 * 0.05, /* R33 G21 (owner: the light rays pass like a flash): a slow sweep of light, about 3s each */ off = (((l * sp + k2 * 0.27) % 1) - 0.5) * H * 2.4, len = W * (1.1 + (k2 % 2) * 0.5), x0 = -len / 2 + Math.sin(l * 2 + k2) * W * 0.15;
-        const a = (lightBg ? 0.35 : th === 'yel' ? 0.6 : 0.7) * (k2 % 2 ? 0.75 : 1);
+        const a = (lightBg ? 0.35 : th === 'yel' ? 0.6 : 0.7) * (k2 % 2 ? 0.75 : 1) * 0.45; /* R36 G4: fewer, softer streaks */
         // owner (17 Nov): "the rays were reduced, they don't show much": a wide soft glow band behind every line again
         { const r = 9 * u; x.save(); x.translate(x0 + len / 2, off); x.scale(len / 2 / r, 1); const rg = x.createRadialGradient(0, 0, 0, 0, 0, r); rg.addColorStop(0, 'rgba(' + base + ',' + a * 0.55 + ')'); rg.addColorStop(0.35, 'rgba(' + base + ',' + a * 0.2 + ')'); rg.addColorStop(1, 'rgba(' + base + ',0)'); x.fillStyle = rg; x.fillRect(-r, -r, r * 2, r * 2); x.restore(); }
         const lg = x.createLinearGradient(x0, 0, x0 + len, 0); lg.addColorStop(0, 'rgba(' + base + ',0)'); lg.addColorStop(0.5, 'rgba(' + base + ',' + a + ')'); lg.addColorStop(1, 'rgba(' + base + ',0)');
@@ -313,8 +327,8 @@
     const big = (str, size, col, X, Yy, al = 'center', stroke = false) => { x.font = '800 ' + size + 'px ' + F.sg; x.textAlign = al; x.textBaseline = 'middle'; if (stroke) { x.lineWidth = 0.45 * u; x.strokeStyle = col; x.strokeText(str, X, Yy); } else { x.fillStyle = col; x.fillText(str, X, Yy); } x.textBaseline = 'alphabetic'; };
     function slam(word, l, th, mode) {
       fill(th); streaks(l, th, mode === 'side' ? 0 : -0.5); const w2 = T(word), ink = inkOf(th), sz = fitSz([w2], Math.min(30 * u, (W * 1.28) / Math.max(3, w2.length)), W * 0.9);
-      { x.save(); const bz = sz * 0.9, run = (w2 + '  ').repeat(6); x.font = '800 ' + bz + 'px ' + F.sg; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = accOf(th); x.globalAlpha = th === 'dark' ? 0.07 : 0.12;
-        for (let r = -4; r <= 4; r++) { if (!r) continue; x.fillText(run, (r % 2 ? 1 : -1) * l * 22 * u - W * 0.8 - ((r * 7 + 9) % 5) * 3 * u, H / 2 + r * bz * 1.02); } x.restore(); }
+      { x.save(); const bz = sz * 0.9, run = (w2 + '  ').repeat(6); x.font = '800 ' + bz + 'px ' + F.sg; x.textAlign = 'left'; x.textBaseline = 'middle'; x.strokeStyle = th === 'dark' ? 'rgba(247,192,50,1)' : 'rgba(38,40,43,1)'; x.lineWidth = Math.max(0.6, 0.22 * u);
+        for (let r = -4; r <= 4; r++) { if (!r) continue; x.globalAlpha = (th === 'dark' ? 0.2 : 0.16) * (1 - Math.abs(r) / 5.2); x.strokeText(run, (r % 2 ? 1 : -1) * l * 14 * u - W * 0.8 - ((r * 7 + 9) % 5) * 3 * u, H / 2 + r * bz * 1.02); } x.restore(); } /* R36 G4: hairline outlines, fading with distance */
       const [sx, sy] = shake(l - 0.1, 2.2); x.save(); x.translate(W / 2 + sx, H / 2 + sy);
       if (mode === 'zoom') { const s2 = lerp(5, 1, eo5(K(l, 0, 0.22))); x.scale(s2, s2); }
       if (mode === 'side') { x.translate(lerp(-W * 1.2, 0, back(K(l, 0, 0.26))), 0); }
@@ -460,6 +474,7 @@
       if ('filter' in x) { x.save(); x.filter = 'saturate(1.22) contrast(1.07) brightness(1.03)'; x.globalCompositeOperation = 'copy'; x.drawImage(cv, 0, 0); x.restore(); }
       if (REEL !== 'ipad') { const p = ((t * 0.12) % 1.6) - 0.3, gx = x.createLinearGradient(W * (p - 0.35), 0, W * (p + 0.35), H); gx.addColorStop(0, 'rgba(255,255,255,0)'); gx.addColorStop(0.47, 'rgba(255,255,255,0)'); gx.addColorStop(0.5, 'rgba(255,255,255,.07)'); gx.addColorStop(0.53, 'rgba(255,255,255,0)'); gx.addColorStop(1, 'rgba(255,255,255,0)');
         x.save(); x.globalCompositeOperation = 'screen'; x.fillStyle = gx; x.fillRect(0, 0, W, H); x.restore(); }
+      grain(); // R36 G4: a fine film grain over every frame
       status(dark);
     }
     return { draw, dur: BT + CLOSE, logoT: BT + 0.9, setLib: () => {} };

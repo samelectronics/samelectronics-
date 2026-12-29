@@ -38,7 +38,7 @@ class Component extends DCLogic {
        any more. The years play from the scroll position like a film strip; the page scrolls freely */
     /* R22 #33 (owner: "Our story: one scroll = one step"): on laptops each wheel gesture moves exactly one year again;
        the ends release the page where it is (no glide to the section's end, the R15 complaint), fast flicks pass through */
-    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ steps: PS.length, ms: 750,
+    if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ name: 'story', steps: PS.length, ms: 750,
       region: () => { const g = geo(); return g ? { top: g.top, bottom: g.top + g.range * PS[PS.length - 1] } : null; },
       yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.range * PS[i]) : window.scrollY; },
       index: () => { const g = geo(); if (!g) return 0; const p = (window.scrollY - g.top) / g.range; let bi = 0; PS.forEach((q, i) => { if (Math.abs(q - p) < Math.abs(PS[bi] - p)) bi = i; }); return bi; } });

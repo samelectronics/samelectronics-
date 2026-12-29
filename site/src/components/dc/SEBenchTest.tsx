@@ -99,18 +99,18 @@ function render(v: Vals) {
                   </span>
                 ))}
               </div>
-              <div className="bt-acts">
-                <a className="bt-how" href="/legal#warranty">
-                  How we test
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+              {/* R36 G6 (owner: "the two buttons at the very end don't follow the button rules"): the site's one button family,
+                  an icon tile, the label and the arrow; the main action yellow, the other solid graphite */}
+              <div className="bt-acts r36-acts">
+                <a className="r36-k y" href="/shop?cat=SCR">
+                  <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg></i>
+                  <span>Shop tested screens</span>
+                  <svg className="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>
-                {/* owner (27 Oct): one clear invitation instead of three quality buttons; the full "test your own screen"
-                    experience (pick your exact screen, watch it run on the rig, get its quality report) comes as its own page */}
-                <a className="bt-try" href="/shop?cat=SCR">
-                  Shop tested screens
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                <a className="r36-k g" href="/legal#warranty">
+                  <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg></i>
+                  <span>How we test</span>
+                  <svg className="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>
               </div>
             </div>

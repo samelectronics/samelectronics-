@@ -307,6 +307,25 @@ export async function mount(host, state) {
   L.forEach((g) => g.traverse((m) => { if (m.isMesh && (Array.isArray(m.material) ? m.material : [m.material]).some((mt) => mt.transparent)) m.castShadow = false; }));
   const ringGeo = (() => { const s = Sh(W + 0.045, H + 0.045, R + 0.022); s.holes.push(Hp(W + 0.012, H + 0.012, R + 0.006)); return new THREE.ShapeGeometry(s, 24); })();
   const rings = L.map((g) => { const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); g.add(m); return m; });
+
+  // R36 G3 (owner: "hovering a family brings the part out of the phone; Tools come out behind the phone, Accessories from the
+  // front: a screen protector peels off"): two pieces that are not phone layers. The protector lies on the glass and peels
+  // away from its left edge with a lit yellow rim; the tools wait hidden behind the phone and slide out from behind it.
+  const accPiv = new THREE.Group(); accPiv.position.set(-W / 2 + 0.01, 0, 0.098); phone.add(accPiv);
+  const protShape = Sh(W * 0.97, H * 0.975, R * 0.95, 0, 0);
+  const protM = new THREE.MeshPhysicalMaterial({ color: 0xf4f8fb, transparent: true, opacity: 0, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 3, side: THREE.DoubleSide, depthWrite: false });
+  const prot = new THREE.Mesh(new THREE.ShapeGeometry(protShape, 32), protM); prot.position.set(W / 2 - 0.01, 0, 0); accPiv.add(prot);
+  const protRim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(protShape.getPoints(96).map((v) => new THREE.Vector3(v.x + W / 2 - 0.01, v.y, 0.002))), new THREE.LineBasicMaterial({ color: 0xf7c032, transparent: true, opacity: 0, toneMapped: false })); accPiv.add(protRim);
+  const protTab = rb(0.2, 0.12, 0.004, 0.02, new THREE.MeshPhysicalMaterial({ color: 0x5aa0d8, roughness: 0.4, transparent: true, opacity: 0 }), W - 0.14, H / 2 - 0.2, 0.004); accPiv.add(protTab);
+  accPiv.visible = false;
+  const tolG = new THREE.Group(); tolG.position.set(0, 0, -0.16); phone.add(tolG); tolG.visible = false;
+  { const yel = new THREE.MeshPhysicalMaterial({ color: 0xf7c032, roughness: 0.35, clearcoat: 0.6 }), blk = new THREE.MeshPhysicalMaterial({ color: 0x26282b, roughness: 0.55 }), stl = new THREE.MeshPhysicalMaterial({ color: 0xd9dde1, metalness: 1, roughness: 0.18 });
+    const drv = new THREE.Group(); [[0.1, 0.72, blk, 0.36], [0.104, 0.12, yel, 0.66], [0.104, 0.06, yel, 0.08], [0.022, 0.7, stl, -0.35], [0.008, 0.07, stl, -0.73]].forEach(([r, h, m, y]) => { const o = cyl(r, h, m, 0, y, 0, 32); o.rotation.x = 0; drv.add(o); }); /* upright: cyl() faces the camera by default */
+    drv.position.set(0.34, -0.05, 0.02); drv.rotation.z = -0.12; tolG.add(drv);
+    const spd = rb(0.1, 1.25, 0.03, 0.02, yel, -0.12, -0.25, 0); spd.rotation.z = 0.16; tolG.add(spd);
+    const pick = rb(0.3, 0.36, 0.006, 0.05, stl, 0.12, -1.12, 0); pick.rotation.z = 0.5; tolG.add(pick);
+    const cup = new THREE.Group(); const disk = cyl(0.26, 0.05, new THREE.MeshPhysicalMaterial({ color: 0x9aa3ab, roughness: 0.3, transparent: true, opacity: 0.85 }), 0, 0, 0, 40); disk.rotation.x = Math.PI / 2; cup.add(disk); const ring = cyl(0.05, 0.22, yel, 0, 0, -0.12, 20); ring.rotation.x = Math.PI / 2; cup.add(ring); cup.position.set(0.02, 1.02, -0.02); tolG.add(cup); }
+  let accK = 0, tolK = 0;
   const YEL = new THREE.Color(0xffd257), WHT = new THREE.Color(0xffffff), GLOW = new THREE.Color(0xf7c032);
   // key-light sweep down the back glass (opening) + one diagonal shine across the front glass (screen lock)
   const vBand = tex(16, 512, (x, w2, h2) => { const g = x.createLinearGradient(0, h2, 0, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.2, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,250,240,.4)'); g.addColorStop(0.8, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w2, h2); });
@@ -675,6 +694,11 @@ export async function mount(host, state) {
     pose(offs);
     // hover: the ONE real phone opens (no clones): screen lifts off the front and slides right 45% W; any other layer slides right 40% W out of the separated stack
     { const HD = LY && LY.rtl ? -1 : 1; for (let s = 0; s < 8; s++) { const k = hovT[s]; if (k <= 0.001) continue; if (s === 0) { const xk = 1 - Math.pow(2, -10 * k); L[0].position.x += HD * xk * 0.45 * W; L[0].position.z += xk * 0.04 * W; } else { const xk = 1 - Math.pow(2, -10 * cl((k - 0.1) / 0.9)); L[s].position.x += HD * xk * 1.05 * W; } } } // owner (27 Oct): EVERY part slides the same way, to the right (to the left in Arabic); the phone stays put // Screen: the screen slides right; any other part: the screen (still playing) slides LEFT and the part slides out to the RIGHT, behind it in depth order
+    { const HD = LY && LY.rtl ? -1 : 1, hv = finW > 0.5 && state.hover != null ? state.hover : -1;
+      accK = hv === 8 ? Math.min(1, accK + dt / 0.7) : Math.max(0, accK - dt / 0.45); tolK = hv === 9 ? Math.min(1, tolK + dt / 0.6) : Math.max(0, tolK - dt / 0.45);
+      const ea = eio(accK), et = eio(tolK);
+      accPiv.visible = accK > 0.001; if (accPiv.visible) { accPiv.rotation.set(0, -HD * 1.05 * ea, -0.05 * ea); accPiv.position.x = -W / 2 + 0.01 + HD * ea * 0.25 * W; protM.opacity = 0.16 + 0.1 * ea; protRim.material.opacity = 0.35 + 0.6 * ea; protTab.material.opacity = Math.min(1, ea * 3); }
+      tolG.visible = tolK > 0.001; if (tolG.visible) { tolG.position.set(HD * et * 0.74 * W, et * 0.05, -0.16 - 0.05 * (1 - et)); tolG.rotation.set(0, -HD * 0.12 * et, -HD * 0.05 * et); tolG.scale.setScalar(0.9 + 0.1 * et); /* R36 G3: out from behind, but kept in view beside the phone */ } }
     // active layer lifts ~20px towards the camera and tilts to show its detail
     { const qi = phone.quaternion.clone().invert(), dirL = V.copy(cam.position).sub(phone.position).normalize().applyQuaternion(qi); L.forEach((g, s2) => { liftS[s2] += ((stepOn && s2 === act ? 1 : 0) - liftS[s2]) * 0.09; if (stK > 0 && stK < 1) liftS[s2] = 0; const k = liftS[s2]; g.position.addScaledVector(dirL, k * 20 * upp); g.rotation.set(-0.07 * k, 0.05 * k, 0); }); }
     phone.scale.setScalar(1);

@@ -53,17 +53,22 @@ export async function mountDevice3D(el, o = {}) {
     const cs = getComputedStyle(el);
     cvs.style.left = el.offsetLeft + W / 2 - cw / 2 + 'px'; cvs.style.top = el.offsetTop + H / 2 - ch / 2 + 'px';
     const [ox, oy] = cs.transformOrigin.split(' ').map(parseFloat);
-    cvs.style.translate = cs.translate; cvs.style.scale = cs.scale; cvs.style.transformOrigin = `${ox - W / 2 + cw / 2}px ${oy - H / 2 + ch / 2}px`;
+    cvs.style.translate = cs.translate; cvs.style.scale = cs.scale; el.style.rotate = cvs.style.rotate = (o.roll || 0) + 'deg'; cvs.style.transformOrigin = `${ox - W / 2 + cw / 2}px ${oy - H / 2 + ch / 2}px`;
     cam.aspect = cw / ch; cam.fov = (2 * Math.atan(ch / 2 / P) * 180) / Math.PI; cam.position.set(0, 0, P); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
     const t = (now - t0) / 1000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     intro = Math.min(1, intro + 1 / 50); const e = 1 - Math.pow(1 - intro, 3);
     const sw = reduce ? 0 : Math.sin(t * 0.45 + (o.phase || 0)) * (o.sway ?? 4);
-    const yaw = ((o.yaw ?? -12) + sw) * e, pitch = (o.pitch ?? 5) * e + (reduce ? 0 : Math.sin(t * 0.33 + (o.phase || 0)) * 1.2), roll = o.roll ?? 0;
+    const yaw = ((o.yaw ?? -12) + sw) * e, pitch = (o.pitch ?? 5) * e + (reduce ? 0 : Math.sin(t * 0.33 + (o.phase || 0)) * (o.wobble ?? 1.2));
+    // R36 D3 (owner: "a very very soft float, and a better shadow that moves as the floating happens, as if flying"):
+    // the device rises and settles on a slow breath; its contact shadow tightens and fades as it lifts
+    const lift = reduce ? 0 : (Math.sin((t * Math.PI * 2) / (o.period || 6.5) + (o.phase || 0)) * 0.5 + 0.5) * (o.float || 0) * e;
+    cvs.style.transform = lift ? `translateY(${(-lift).toFixed(2)}px)` : '';
+    if (o.shadow) { const k = o.float ? lift / o.float : 0; o.shadow.style.transform = `scale(${(1 - k * 0.14).toFixed(3)}, ${(1 - k * 0.22).toFixed(3)})`; o.shadow.style.opacity = (1 - k * 0.38).toFixed(3); }
     // turn about the element's centre whatever its transform-origin (the tablet layout scales it about its foot)
     const dx = W / 2 - ox, dy = H / 2 - oy;
-    el.style.transform = `translate(${dx}px, ${dy}px) perspective(${P}px) rotateY(${yaw.toFixed(3)}deg) rotateX(${pitch.toFixed(3)}deg) rotateZ(${roll}deg) translate(${-dx}px, ${-dy}px)`;
-    grp.rotation.set((-pitch * Math.PI) / 180, (yaw * Math.PI) / 180, (-roll * Math.PI) / 180, 'YXZ');
+    el.style.transform = `translateY(${(-lift).toFixed(2)}px) translate(${dx}px, ${dy}px) perspective(${P}px) rotateY(${yaw.toFixed(3)}deg) rotateX(${pitch.toFixed(3)}deg) translate(${-dx}px, ${-dy}px)`;
+    grp.rotation.set((-pitch * Math.PI) / 180, (yaw * Math.PI) / 180, 0, 'YXZ');
     r.render(scene, cam); };
   requestAnimationFrame(tick);
-  return () => { alive = false; io.disconnect(); delete frame.dataset.gl; if (slab) delete slab.dataset.gl; el.classList.remove('gl-on'); el.style.transform = ''; cvs.remove(); r.dispose(); };
+  return () => { alive = false; io.disconnect(); delete frame.dataset.gl; if (slab) delete slab.dataset.gl; el.classList.remove('gl-on'); el.style.transform = ''; el.style.rotate = ''; cvs.remove(); if (o.shadow) { o.shadow.style.transform = ''; o.shadow.style.opacity = ''; } r.dispose(); };
 }

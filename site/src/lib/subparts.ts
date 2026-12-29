@@ -2,18 +2,12 @@
 // the Shop tiles, search, Customize and the request sheet. Which sub-parts are in stock comes from the live catalogue;
 // the others are "On request" and have a request flow instead of an empty list.
 import { PARTS } from '@/content/catalog';
+import { FAMILIES } from '@/content/families';
 import { products, norm } from '@/lib/catalog';
 
 export type SubFamily = { id: string; name: string; parts: string[]; soon?: string };
-export const SUB_FAMILIES: SubFamily[] = [
-  { id: 'display', name: 'Display', parts: ['p01', 'p02', 'p28', 'p27'] },
-  { id: 'power', name: 'Power & charging', parts: ['p03', 'p07', 'p08', 'p09'] },
-  { id: 'housing', name: 'Housing', parts: ['p04', 'p05', 'p06', 'p29', 'p26'] },
-  { id: 'cameras', name: 'Cameras', parts: ['p10', 'p11', 'p12', 'p13', 'p14'] },
-  { id: 'audio', name: 'Audio & sensors', parts: ['p15', 'p16', 'p17', 'p18', 'p21'] },
-  { id: 'flex', name: 'Flex & small parts', parts: ['p19', 'p20', 'p22', 'p23', 'p24', 'p25'] },
-  { id: 'accessories', name: 'Accessories', parts: ['p30'], soon: 'Covers and more accessories are coming.' },
-];
+// R36 F1: built from the one family list (src/content/families.ts)
+export const SUB_FAMILIES: SubFamily[] = FAMILIES.filter((f) => f.sub).map((f) => ({ id: f.sub as string, name: f.name, parts: f.parts, ...(f.soonNote ? { soon: f.soonNote } : {}) }));
 export const partName = (id: string) => PARTS.find((x) => x.id === id)?.name || id;
 export const familyOfPart = (id: string) => SUB_FAMILIES.find((f) => f.parts.includes(id));
 /** parts in stock per sub-part id (counts the listed products) */

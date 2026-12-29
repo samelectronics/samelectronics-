@@ -86,7 +86,9 @@ class Component extends DCLogic {
   q(k) { const R = this.secRef.current; return R ? R.querySelector('[data-s="' + k + '"]') : null; }
   measure() { const R = this.secRef.current; if (!R) return; const st = R.querySelector('.tm-stage'); if (!st) return; const sr = st.getBoundingClientRect();
     this.cx = [...R.querySelectorAll('[data-g]')].map((g) => { const r = g.parentElement.getBoundingClientRect(); return r.left + r.width / 2 - sr.left; }); this.sl = sr.left; this.st = sr.top; }
-  componentDidUpdate() { this._g = null; this.measure(); }
+  // R36 speed (owner: "dragging the scroll bar fast is laggy"): measuring here forced a layout of the whole page on every
+  // redraw while scrolling. The centres only change when the layout settles, so one measure after the updates stop is enough.
+  componentDidUpdate() { this._g = null; clearTimeout(this._mT); this._mT = setTimeout(() => this.measure(), 220); }
   renderVals() {
     const F = (this.props.$facts || {}).founder || {}, yr = new Date().getFullYear(), since = F.since || 2003, name = F.name || 'Tarek Alchoumari';
     const D = window.SE_DATA, wa = 'https://wa.me/' + ((D && D.contact && D.contact.wa) || '971503420015');

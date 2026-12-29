@@ -3,6 +3,7 @@
 // Deals & arrivals (Issue 7, rebuilt 13 Oct 2026). Left: the Deal of the Day spotlight (split-flap clock, the price drop,
 // the stock bar). Right: filter tabs and the carousel (drag, arrows, auto-drift). Below: the incoming shipment (bar,
 // plane and countdown always agree) and the graphite pre-orders card. All prices and stock are the sample feed.
+import { FAMILIES } from '@/content/families';
 import React from 'react';
 import { DCLogic } from '@/dc/runtime';
 import { onReplay } from '@/components/perf/SectionFX';
@@ -10,8 +11,10 @@ import { onReplay } from '@/components/perf/SectionFX';
 const GN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.gradeNames) || {}) /* R6 Part E: Excel qualities */;
 const LK = { SCR: 0, FRM: 1, FLX: 2, BAT: 4, CAM: 5, SML: 6, BCV: 7 };
 // owner R18 #25: the tabs follow the Shop's part families (a family can hold several catalogue categories)
-const TABS = [['all', 'All'], ['display', 'Display'], ['power', 'Power & charging'], ['housing', 'Housing'], ['cameras', 'Cameras'], ['flex', 'Flex & small parts']];
-const FAM = { display: ['SCR'], power: ['BAT', 'FLX'], housing: ['BCV', 'FRM'], cameras: ['CAM'], flex: ['SML'] };
+// R36 F1: the families with stock, from the one family list (src/content/families.ts)
+const STOCKED = FAMILIES.filter((f) => f.cats.length && f.sub);
+const TABS = [['all', 'All'], ...STOCKED.map((f) => [f.sub, f.name])];
+const FAM = Object.fromEntries(STOCKED.map((f) => [f.sub, f.cats]));
 export const STAGES = ['Packed', 'Departed Shenzhen', 'In flight', 'Customs Dubai', 'Arrived Deira'];
 const TRANSIT = 7 * 86400e3; // the sample shipment's door-to-door time
 

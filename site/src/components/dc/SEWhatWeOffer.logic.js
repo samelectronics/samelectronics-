@@ -5,6 +5,7 @@
 import React from 'react';
 import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { registerScene, loseContexts } from '@/dc/gl-budget';
+import { FAMILIES } from '@/content/families';
 
 // Speed (Item 1): the 3D scenes (three.js, ~670 KB) used to start at page load, competing with the Hero for the main thread.
 // They now wait until the opening loader has handed over and the browser is idle (hard cap 9 s), so the Hero stays first.
@@ -20,8 +21,8 @@ class Component extends DCLogic {
   hv = new Array(8).fill(0); hvT = new Array(8).fill(0); hvAt = new Array(8).fill(-9); ck = {}; ov = {}; _q = {}; lastT = 0;
   // Opus pass (H.4.3a / S.13i, CC 46-47): the same part families as the Shop (six families + Accessories), no logic boards.
   // [name, catalogue categories, pose, button, sub-part ids when nothing is stocked yet]
-  FAM = [['Display', 'SCR', 'part-disp', 'Shop displays'], ['Power & charging', 'BAT,FLX', 'part-power', 'Shop power parts'], ['Housing', 'BCV,FRM', 'part-hous', 'Shop housings'], ['Cameras', 'CAM', 'part-cam', 'Shop cameras'],
-    ['Audio & sensors', '', 'part-aud', 'Ask for a part', 'p15,p16,p17,p18,p21'], ['Flex & small parts', 'SML', 'part-sml', 'Shop small parts'], ['Accessories', '', 'part-acc', 'Ask for a part', 'p30'], ['Tools', 'TLS', 'part-tools', 'Shop tools'] /* R23 #13 (owner: "Tools family missing"): the eighth family, same as the Shop */]; // R22 #25 (owner): the last "Every part" box is removed
+  // R36 F1: the one family list (src/content/families.ts): [name, categories, pose, button, sub-parts when nothing is stocked]
+  FAM = FAMILIES.map((f) => [f.name, f.cats.join(','), f.img, f.shop, f.soon === 'req' ? f.parts.join(',') : undefined]);
   componentDidMount() {
     if (!this.state.data) this.dIv = setInterval(() => { if (window.SE_DATA) { clearInterval(this.dIv); this.setState({ data: window.SE_DATA }); } }, 60);
     this.alive = true; this.initDust();
@@ -187,7 +188,7 @@ class Component extends DCLogic {
     // R6 §06 B: qualities and manufacturers as chips (each with its "i"), stock, models covered and the sample "from" price
     const stat = (c) => { const cs = c.split(','); let ps = c === '*' ? P : P.filter((x) => cs.includes(x.category)); const ks = ['OR', 'OL', 'IN', 'AQ'].filter((k) => ps.some((x) => x.grade === k)); const g = ks.map((k) => GN[k]).filter(Boolean), mk = [...new Set(ks.map((k) => MN[k]).filter(Boolean))]; const br = new Set(ps.map((x) => MB[x.model_id]).filter(Boolean)).size; return { stock: Math.max(1, ps.reduce((a, x) => a + x.stock_qty, 0)), brands: br || 1, models: new Set(ps.map((x) => x.model_id)).size || 1, min: ps.length ? Math.min(...ps.map((x) => x.retail_price)) : 35, grades: g.length ? g : ['Original'], makers: mk }; };
     const SHOP = this.FAM.map((f) => f[3]);
-    const NSUB = { Display: 4, 'Power & charging': 4, Housing: 5, Cameras: 5, 'Audio & sensors': 5, 'Flex & small parts': 6, Accessories: 1, 'Every named part': 30 };
+    const NSUB = Object.fromEntries(FAMILIES.map((f) => [f.name, f.parts.length])); NSUB['Every named part'] = 30; // R36 F1: counted from the one list
     const fam = this.FAM.map(([name, cat, , , parts], i) => { const s = stat(cat), tr = (x) => (window.seI18n ? window.seI18n.t(x) : x), req = parts ? tr('On request') + ' · ' + (NSUB[name] === 1 ? tr('Screen protectors') : NSUB[name] + ' ' + tr('named parts')) : cat === '*' ? NSUB[name] + ' ' + tr('named parts') + ' · 7 ' + tr('families') : '', chips = req && cat !== '*' ? [] : s.grades.map((n) => ({ n, k: 'quality' })).concat(cat === 'SCR' ? s.makers.map((n) => ({ n, k: 'maker' })) : []) /* maker labels are screen labels (CC 46) */; return { i, name, req, subs: req ? tr(cat === '*' ? 'Search by model' : 'We source it for you') : '', raw: s.stock, stock: s.stock.toLocaleString('en-US'), brands: s.brands, models: s.models, min: s.min, chips, shop: SHOP[i],
       go: (e) => { e.preventDefault(); if (cat === '*') { window.dispatchEvent(new CustomEvent('se:fmp', { detail: {} })); return; } if (parts) { window.dispatchEvent(new CustomEvent('se:request-part', { detail: { part: parts.split(',')[0] } })); return; } window.dispatchEvent(new CustomEvent('se:shop', { detail: { cat } })); },
       enter: () => { this.hvT[i] = 1; this.hvAt[i] = performance.now() / 1000; }, leave: () => { this.hvT[i] = 0; } }; });

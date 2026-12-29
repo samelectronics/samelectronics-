@@ -31,12 +31,18 @@ function usePhoneHeroLayout() {
     return () => { clearTimeout(t); cancelAnimationFrame(raf); removeEventListener('scroll', go); removeEventListener('resize', go); document.documentElement.style.removeProperty('--fab-lift'); };
   }, []);
   // R28 · A19 (owner: "no 2D phone anywhere"): once the page is idle, the iPad and the phone get real 3D bodies
-  // (public/se-dev-3d.js), standing straight and still (R33 G1: owner wants them flat, never tilted or swaying); until then (and without WebGL) the CSS frames stay, so the first paint is never slower
+  // (public/se-dev-3d.js), never turned or swaying (R33 G1); until then (and without WebGL) the CSS frames stay, so the first paint is never slower
   React.useEffect(() => { let dead = false; const stops: (() => void)[] = [];
     const go = () => { if (dead) return; const ip = document.querySelector<HTMLElement>('#top [data-ipad]'), ph = document.querySelector<HTMLElement>('#top .se-reel[data-hero-dev]'); if (!ip || !ph) return;
       import(/* webpackIgnore: true */ new URL('/se-dev-3d.js', location.href).href).then(async (m) => {
-        if (dead) return; stops.push(await m.mountDevice3D(ip, { yaw: 0, pitch: 0, roll: 0, sway: 0, depth: 13, color: 0xcfd2d6, phase: 0 }));
-        if (dead) return; stops.push(await m.mountDevice3D(ph, { yaw: 0, pitch: 0, roll: 0, sway: 0, depth: 20, color: 0xd6d8db, phase: 1.7, keys: [[1, 112, 56], [-1, 96, 30], [-1, 140, 46], [-1, 196, 46]] }));
+        // R36 D2 (owner: "the circuits next to the iPad and the phone/tablet positions are broken; the comments PDF has
+        // screenshots of how they looked"): the 3D bodies keep the exact 23 Nov composition: the iPad's -3deg and the phone's
+        // +4deg lean, about the same foot, so nothing jumps when they mount and the traces still meet the iPad's edge.
+        // R36 D3 ("a very very soft float, a shadow that moves with it, as if flying"): a slow rise of a few pixels, each
+        // device on its own breath, its contact shadow tightening and fading as it lifts. Still no turning or swinging.
+        const sh = (k: string) => document.querySelector<HTMLElement>(`#top [data-dev-sh="${k}"]`) || undefined;
+        if (dead) return; stops.push(await m.mountDevice3D(ip, { yaw: 0, pitch: 0, roll: -3, sway: 0, wobble: 0, float: 6, period: 7.5, shadow: sh('ipad'), depth: 13, color: 0xcfd2d6, phase: 0 }));
+        if (dead) return; stops.push(await m.mountDevice3D(ph, { yaw: 0, pitch: 0, roll: 4, sway: 0, wobble: 0, float: 8, period: 6.2, shadow: sh('phone'), depth: 20, color: 0xd6d8db, phase: 1.7, keys: [[1, 112, 56], [-1, 96, 30], [-1, 140, 46], [-1, 196, 46]] }));
         if (dead) stops.forEach((f) => f()); }).catch(() => {}); };
     const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
     const t = window.setTimeout(() => (w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 2500 }) : go()), 2200);
@@ -354,8 +360,8 @@ export default function Hero({ v }: { v: Vals }) {
               lines are gone; each device now stands on one soft contact shadow (tight and dark at the foot, wide and warm around it),
               all radial, no straight edges */}
           <div aria-hidden="true" style={{ position: 'absolute', left: '700px', top: '640px', width: '760px', height: '170px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(96,62,0,.30),rgba(96,62,0,.12) 55%,rgba(96,62,0,0))', filter: 'blur(10px)' }}></div>
-          <div aria-hidden="true" style={{ position: 'absolute', left: '812px', top: '690px', width: '440px', height: '56px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.46),rgba(26,27,29,.16) 60%,rgba(26,27,29,0))', filter: 'blur(7px)' }}></div>
-          <div aria-hidden="true" style={{ position: 'absolute', left: '1174px', top: '709px', width: '223px', height: '40px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.34),rgba(26,27,29,.12) 52%,rgba(26,27,29,0))', filter: 'blur(9px)' }}></div>
+          <div aria-hidden="true" data-dev-sh="ipad" style={{ position: 'absolute', left: '812px', top: '690px', width: '440px', height: '56px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.46),rgba(26,27,29,.16) 60%,rgba(26,27,29,0))', filter: 'blur(7px)' }}></div>
+          <div aria-hidden="true" data-dev-sh="phone" style={{ position: 'absolute', left: '1174px', top: '709px', width: '223px', height: '40px', borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(26,27,29,.34),rgba(26,27,29,.12) 52%,rgba(26,27,29,0))', filter: 'blur(9px)' }}></div>
           {'\n\n      '}
           <div
             data-ipad="1"
@@ -1413,7 +1419,7 @@ export default function Hero({ v }: { v: Vals }) {
                     style={cssToObj(
                       `display:flex;align-items:center;gap:12px;height:52px;box-sizing:border-box;padding:0 16px;border-radius:10px;background:${s(v.b?.bg)};border:1.5px solid ${s(v.b?.bd)};color:${s(v.b?.ink)};font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,border-color .2s`,
                     )}
-                    className={cx(undefined, 'scp-5861bbd1' + (v.b?.iWa ? ' se-wa-pulse' : ''))}
+                    className={cx(undefined, 'scp-5861bbd1' + (v.b?.iWa ? ' se-wa-pulse se-hb-chat se-hb-wa' : '') + (v.b?.iWc ? ' se-hb-chat se-hb-wc' : ''))}
                   >
                     {'\n            '}
                     <span

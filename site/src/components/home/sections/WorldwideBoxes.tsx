@@ -7,6 +7,7 @@
 // Plus the reviewer's country card: click a country on the network map → delivery time, last shipment, quote on WhatsApp.
 // Styles in src/styles/worldwide.css.
 'use client';
+import { FAMILIES } from '@/content/families';
 import React, { useEffect, useRef, useState } from 'react';
 import DotGlobe from '../DotGlobe';
 
@@ -193,7 +194,7 @@ export function CountryDetail() {
   if (!c) return <section ref={ref} className="cdt-anchor" aria-hidden="true" />;
   const T = (s: string) => (window.seI18n ? window.seI18n.t(s) : s);
   const N = T(c.name), eta = T(ETA[c.region] || 'Ask us'), msg = 'Hi Sam Electronics, I would like a shipping quote to ' + c.name + '. Parts and quantity: …';
-  const cats: [string, string, string][] = [['SCR', 'Screens', 'solo-scr'], ['BAT', 'Batteries', 'solo-bat'], ['FLX', 'Flex cables', 'solo-flx'], ['BCV', 'Back covers', 'solo-bcv']];
+  const cats: [string, string, string][] = FAMILIES.filter((f) => f.solo).slice(0, 4).map((f) => [f.cats.join(','), f.name, f.solo as string]); // R36 F1: the one family list
   const steps: [string, string][] = [['Quote', 'Send your list: we price it and confirm shipping the same day.'], ['Payment', 'Confirm and pay; the invoice comes with your order.'], ['Packed in Deira', 'Screens boxed flat, batteries packed to air-freight rules.'], ['Tracked', 'A tracking number for every box, door to door.'], ['Delivered', 'Invoice and packing list inside for customs.']];
   return (
     <section ref={ref} className="cdt" aria-label={N} key={c.name}>
@@ -212,7 +213,7 @@ export function CountryDetail() {
       <ol className="cdt-steps">{steps.map(([h, d], i) => <li key={h} style={{ ['--i' as string]: i } as React.CSSProperties}><i>{String(i + 1).padStart(2, '0')}</i><b>{T(h)}</b><span>{T(d)}</span></li>)}</ol>
       <div className="cdt-cats">
         <span className="cdt-k">{T('WHAT SHOPS ORDER MOST')}</span>
-        <div>{cats.map(([id, n, img]) => <a key={id} href={'/shop?cat=' + id}><img src={'/assets/pose/' + img + '-480.webp'} alt="" loading="lazy" decoding="async" /><b>{T(n)}</b></a>)}</div>
+        <div>{cats.map(([id, n, img]) => <a key={id} href={'/shop?cat=' + id.split(',')[0]}><img src={'/assets/pose/' + img + '-480.webp'} alt="" loading="lazy" decoding="async" /><b>{T(n)}</b></a>)}</div>
       </div>
       <div className="cdt-acts">
         <button type="button" className="cdt-btn y" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith', { detail: { text: msg, subject: 'Shipping quote: ' + c.name } }))}>{T('Get a quote for')} {N}</button>

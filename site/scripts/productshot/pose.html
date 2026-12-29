@@ -403,12 +403,12 @@ const temperedGlass = (blue) => { const q = new THREE.Group(), w = PW * 0.98, h 
   const rim2 = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rrS(w - 0.004, h - 0.004, R - 0.002).getPoints(96).map((v) => new THREE.Vector3(v.x, v.y, D / 2 + 0.007))), new THREE.LineBasicMaterial({ color: 0xdfe6ec, transparent: true, opacity: 0.35 })); q.add(rim2);
   const tab = new THREE.Mesh(new THREE.ExtrudeGeometry(noDup(rrS(0.24, 0.13, 0.03)), { depth: 0.004, bevelEnabled: false, curveSegments: 12 }), new THREE.MeshPhysicalMaterial({ color: blue ? 0x5aa0d8 : 0x8fd18a, roughness: 0.4, transparent: true, opacity: 0.92 })); tab.position.set(w / 2 - 0.2, h / 2 - 0.05, D / 2 + 0.002); q.add(tab);
   return q; };
-SUBB.dispKit = (g) => { // full display (screen + plate) · screen with frame · touch glass · tempered glass
-  const a = screenPart(true); a.position.set(0.55, 0.06, -0.55); a.rotation.y = -0.32; a.scale.setScalar(0.9); g.add(a);
-  const b = screenPart(false); b.position.set(-0.15, 0, 0); b.rotation.y = -0.12; g.add(b);
-  const c = new THREE.Group(); SUBB.p28(c); c.rotation.set(0, 0.2, 0); c.scale.setScalar(0.55); c.position.set(-0.95, -0.55, 0.55); g.add(c);
-  const d = temperedGlass(false); d.scale.setScalar(0.52); d.rotation.set(0, 0.35, 0.06); d.position.set(0.72, -0.62, 0.7); g.add(d);
-  g.userData.size = [2.4, 3.1]; };
+// R36 F2 (owner: "no repeated tiny screens; show front and back at the same level and size"): the Display family is ONE screen,
+// its face in front and its back (the plate and the flex) standing just behind it, both the same size on the same floor line
+SUBB.dispKit = (g) => {
+  const b = screenPart(false); b.rotation.y = PI - 0.22; b.position.set(0.78, 0, -0.5); g.add(b);
+  const a = screenPart(false); a.rotation.y = -0.1; a.position.set(-0.22, 0, 0.1); g.add(a);
+  g.userData.size = [2.0, 3.1]; };
 SUBB.housKit = (g) => { // back cover · middle frame · screw set · lens with frame · stylus pen
   const f = S.L[1].clone(true); f.position.set(0.5, 0.05, -0.5); f.rotation.y = PI - 0.35; f.scale.setScalar(0.92); g.add(f);
   if (HOUSCOVER) { const t = new THREE.CanvasTexture(HOUSCOVER); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const hh = 2.25, ww = hh * HOUSCOVER.width / HOUSCOVER.height;

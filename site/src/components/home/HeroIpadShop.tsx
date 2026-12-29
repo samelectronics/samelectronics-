@@ -7,6 +7,7 @@
 // - every few seconds a finger taps a part: it opens (picture, grades, price), "Add to cart", the badge counts up,
 //   it closes and the browsing carries on; now and then the chips switch category
 // Everything is decorative (aria-hidden) and pauses when the hero is off screen or the tab is hidden.
+import { FAMILIES } from '@/content/families';
 import React, { useEffect, useRef, useState } from 'react';
 import { data, products, shots, type Product, ptitle } from '@/lib/catalog';
 import { T } from '@/components/site/ui';
@@ -14,7 +15,9 @@ import { T } from '@/components/site/ui';
 const RH = 196; // one row of two cards, px (owner, 16 Nov: the cards look like the real shop's)
 const HH = 318; // the shop's own header (graphite hero, tabs, category tiles) before the grid
 const SPEED = 15; // px per second
-const CHIPS = ['All', 'Screens', 'Batteries', 'Flex cables', 'Back covers', 'Cameras'];
+// R36 F1: the families, from the one list (src/content/families.ts)
+const FAMS5 = FAMILIES.filter((f) => f.solo).slice(0, 5);
+const CHIPS = ['All', ...FAMS5.map((f) => f.name)];
 const CAT = ['', 'SCR', 'BAT', 'FLX', 'BCV', 'CAM'];
 const QUERIES = ['iPhone 13 screen', 'A54 battery', 'S23 back cover', 'Redmi Note 12 flex', 'Pixel 7 camera'];
 
@@ -168,8 +171,8 @@ export default function HeroIpadShop() {
       <span className="hi-addb"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 7h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" /><path d="M9 10V6a3 3 0 0 1 6 0v4" /></svg>{T('Add to cart')}</span>
     </span>
   );
-  const TILES: [string, string, string][] = [['Screens', 'SCR', 'solo-scr'], ['Batteries', 'BAT', 'solo-bat'], ['Flex cables', 'FLX', 'solo-flx'], ['Back covers', 'BCV', 'solo-bcv'], ['Cameras', 'CAM', 'solo-cam']];
-  const all = products(), cnt = (c: string) => all.filter((p) => p.category === c).length;
+  const TILES: [string, string, string][] = FAMS5.map((f) => [f.name, f.cats.join(','), f.solo as string]);
+  const all = products(), cnt = (c: string) => all.filter((p) => c.split(',').includes(p.category)).length; // a family may hold several categories
   const shopHead = (
     <div className="hi-head">
       <div className="hi-hero">

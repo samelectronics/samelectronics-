@@ -2091,3 +2091,4 @@ html[data-chat-open] .sc2-banner { display: none !important; } /* the chat input
 /* H.8.1b / U.15a: the pallet arrives with the section (0.25 s, was 1.1 s), so a quick scroll never lands on an empty yellow wall */
 .wf-seen .wf-stage3 { animation: lbFade .35s .25s both !important; }
 .wf-seen .wf-stage3[data-roll] { animation: wfRollIn .9s .55s cubic-bezier(.2, .8, .2, 1) both !important; }
+.shot-wm:not(.on) { visibility: hidden; } /* R36 speed: the hidden watermark no longer sits as a full-screen layer */

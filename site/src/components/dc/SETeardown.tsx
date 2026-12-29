@@ -515,7 +515,7 @@ function render(v: Vals) {
                       {'\n          '}
                     </div>
                     {'\n          '}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: '10px' }}>
                       {'\n            '}
                       {(Array.isArray(v.chips) ? v.chips : []).map((__it: any, __i: number) => {
                         const v2 = { ...v, c: __it, $index: __i };
