@@ -152,7 +152,7 @@
 
     // ---------- pictures the film uses ----------
     const pose = (id) => { const k = 'pose' + id; return (SETS[k] = SETS[k] || img((window.SE_SHOTS && window.SE_SHOTS.url ? window.SE_SHOTS.url(id, 480) : '/assets/pose/' + id + '-480.webp'))); };
-    const PARTS = ['apple-sp', 'part-bat', 'part-bcv', 'part-cam', 'part-flx', 'part-glass', 'part-tools', 'samsung-sp'];
+    const PARTS = ['apple-sp', 'part-bat', 'part-bcv', 'part-cam', 'part-flx', 'part-acc', 'part-tools', 'samsung-sp'];
     const MODELS = ['apple-iphone-17-pro-max', 'samsung-galaxy-s26-ultra-x', 'apple-iphone-16-pro', 'samsung-s24-ultra', 'apple-iphone-17', 'apple-iphone-15-pro', 'apple-iphone-16-plus'].map((n) => img('/assets/models2x/' + n + '.webp'));
     const minPrice = () => { const a = ((window.SE_DATA || {}).products || []).map((p) => +(p.retail_price || p.price || 0)).filter((v) => v > 0); return a.length ? Math.min.apply(null, a) : 0; };
     const shadow = (X, Yy, w, a) => { x.save(); x.translate(X, Yy); x.scale(1, 0.16); const g = x.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, 'rgba(20,21,23,' + a + ')'); g.addColorStop(1, 'rgba(20,21,23,0)'); x.fillStyle = g; x.fillRect(-w, -w, w * 2, w * 2); x.restore(); };
@@ -291,7 +291,7 @@
         else { const e = eo5(K(l, 0, 0.26)); x.save(); x.translate(cx, cy); x.scale(lerp(2.4, 1, e), lerp(2.4, 1, e)); txt(s, sz, hot(tone), 0, 0, { w: 800, a: cl(l / 0.1) }); x.restore(); } }) });
       const count = (c) => { const L = ((window.SE_DATA || {}).products || []); return L.filter((p) => c.indexOf(p.category) >= 0).length; };
       // one family per beat: the real part and its carton crash in, the family's name fills the top, the Shop's own count rolls under it
-      const FAM = [['Screens', 'samsung-sp', 'y', ['SCR']], ['Batteries', 'part-bat', 'g', ['BAT']], ['Back covers', 'part-bcv', 'w', ['BCV']], ['Cameras', 'part-cam', 'y', ['CAM']], ['Audio & sensors', 'part-aud', 'g', ['AUD']], ['Flex cables', 'part-flx', 'w', ['FLX']], ['Accessories', 'part-glass', 'y', ['ACC']], ['Tools', 'part-tools', 'g', ['TLS']]];
+      const FAM = [['Screens', 'samsung-sp', 'y', ['SCR']], ['Batteries', 'part-bat', 'g', ['BAT']], ['Back covers', 'part-bcv', 'w', ['BCV']], ['Cameras', 'part-cam', 'y', ['CAM']], ['Audio & sensors', 'part-aud', 'g', ['AUD']], ['Flex cables', 'part-flx', 'w', ['FLX']], ['Accessories', 'part-acc', 'y', ['ACC']], ['Tools', 'part-tools', 'g', ['TLS']]];
       const fam = ([n0, id, tone, cats], i) => ({ id: 'f' + i, d: 0.98, tone, f: (l) => cam(l, 0.98, () => { paint(tone); const s = UP(T(n0)), cx = CX(), wd = s.length > 11 ? s.split(/\s+/) : [s], ln = wd.length > 2 ? [wd.slice(0, 2).join(' '), wd.slice(2).join(' ')] : wd, zs = ln.map((q) => F1(q, 27, 88)), D = DR(), n = count(cats); let y = H * 0.155;
         tower(s, 42 * u, tone === 'g' ? Y : tone === 'y' ? WHT : Y, tone === 'g' ? 0.09 : 0.28, l, W * 0.2, 1, 22); tower(s, 42 * u, tone === 'g' ? Y : tone === 'y' ? WHT : Y, tone === 'g' ? 0.09 : 0.28, l, W * 0.8, -1, 22);
         const im = pose(id), k = eo5(K(l, 0.02, 0.4)), mv = i % 3, S0 = 128 * u, cy = H * 0.53; if (ok(im)) { x.save(); if (mv === 0) { x.translate(cx, cy); x.rotate((1 - k) * -1.6 * D); x.scale(lerp(0.3, 1, k), lerp(0.3, 1, k)); } else if (mv === 1) { x.translate(cx + (1 - k) * W * 1.3 * D, cy); x.rotate((1 - k) * 0.5 * D); } else { x.translate(cx, cy - (1 - k) * H * 0.8); x.rotate((1 - k) * -0.35 * D); } const z = 1 + 0.06 * cl(l); x.scale(z, z); cover(im, 0, 0, S0, S0); x.restore(); }

@@ -164,3 +164,10 @@ html body footer .scp-280e4324 { border: 0 !important; background: rgba(255,255,
 @media (min-width: 1241px) { html body:not(#r0):not(#r1) #visit .vs-send .vs-go { padding: 0 4px !important; gap: 6px !important; font-size: 13px !important; } html body:not(#r0):not(#r1) #visit .vs-send .vs-go .ct-ic { width: 16px; height: 16px; } }
 /* visit us: clean white studio, no brown veil and no dark inner shadow at the bottom */
 html body #visit.vs { box-shadow: none !important; } html body #visit.vs::after { display: none !important; } html body .mt-vig { display: none !important; }
+
+/* H58: the language button in the bar is the same button as the one in the footer: globe, the language's initials, chevron */
+@media (min-width: 1241px) {
+  html body header .se-nav-right .se-lm-btn.se-lm-btn { width: auto !important; min-width: 0 !important; padding: 0 9px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }
+  html body header .se-nav-right .se-lm-btn.se-lm-btn > b { display: inline-block !important; min-width: 0; font: 700 12.5px/1 'Space Grotesk', sans-serif; letter-spacing: .06em; color: currentColor; }
+  html body header .se-nav-right .se-lm-btn.se-lm-btn > .chev { display: inline-block !important; opacity: .7; }
+}

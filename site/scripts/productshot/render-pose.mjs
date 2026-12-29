@@ -67,6 +67,11 @@ for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board
   // drawn by the same real-cover path, shaped on the newest Galaxy and printed with no brand mark
   for (const id of Object.keys(JOBS)) { const j = JOBS[id]; if (j.item === 'bcv' && !j.brand && !j.photo && LAT.samsung && LAT.samsung.phone) j.photo = LAT.samsung.phone; }
   for (const id of Object.keys(JOBS)) { if (/^(part|solo)-aud(-|$)/.test(id)) JOBS[id].sub = 'audKit'; if (/^(part|solo)-sml(-|$)/.test(id)) JOBS[id].sub = 'smlKit'; } }
+// R42: the family pictures: pairs (face and back, one size) and service trays, all in one slot
+{ const T = (id, item, sub, title, extra) => { JOBS[id] = { item, box: 'white', lcd: 'plain', label: '', sub, title, ...(extra || {}) }; };
+  T('part-disp', 'scr', 'pair', 'Display'); T('part-aud', 'aud', 'audKit', 'Audio Parts'); T('part-acc', 'sml', 'accKit', 'Accessories'); T('part-sml', 'sml', 'smlKit', 'Small Parts'); T('part-flx', 'flx', 'flxKit', 'Flex & Small Parts'); T('part-tools', 'tools', 'toolKit', 'Repair Tools');
+  for (const id of Object.keys(JOBS)) { if (/^part-bat(-|$)/.test(id)) JOBS[id] = { ...JOBS[id], sub: 'pair', title: 'Battery' }; if (/^part-cam(-|$)/.test(id)) JOBS[id] = { ...JOBS[id], sub: 'camKit', title: 'Camera', nofront: '1' }; }
+  T('part-power', 'bat', 'pair', 'Power & Charging'); }
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
 for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-') && !k.startsWith('subsolo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
 // owner (28 Oct): the repair film, 48 frames of one continuous 3D repair (crack → open → swap → close → boot); no text, no Arabic twin

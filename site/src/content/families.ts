@@ -14,6 +14,6 @@ export const FAMILIES: Family[] = [
   { id: 'cameras', line: ['Rear camera', 'Front camera', 'Camera lens'], solo: 'solo-cam', sub: 'cameras', name: 'Cameras', cats: ['CAM'], img: 'part-cam', shop: 'Shop cameras', parts: ['p10', 'p11', 'p12', 'p13', 'p14'] },
   { id: 'audio', line: ['Earpiece speaker', 'Buzzer & speaker', 'Microphone'], sub: 'audio', name: 'Audio & sensors', cats: [], img: 'part-aud', shop: 'Ask for a part', soon: 'req', parts: ['p15', 'p16', 'p17', 'p18', 'p21'] },
   { id: 'small', line: ['SIM tray', 'Fingerprint reader', 'Volume flex'], solo: 'solo-flx', sub: 'flex', name: 'Flex & small parts', cats: ['SML'], img: 'part-flx', shop: 'Shop small parts', parts: ['p19', 'p20', 'p22', 'p23', 'p24', 'p25'] },
-  { id: 'acc', line: ['Screen protectors', 'Tempered glass'], sub: 'accessories', name: 'Accessories', cats: [], img: 'part-glass', shop: 'Ask for a part', soon: 'req', parts: ['p30'], soonNote: 'Covers and more accessories are coming.' },
+  { id: 'acc', line: ['Screen protectors', 'Tempered glass'], sub: 'accessories', name: 'Accessories', cats: [], img: 'part-acc', shop: 'Ask for a part', soon: 'req', parts: ['p30'], soonNote: 'Covers and more accessories are coming.' },
   { id: 'tools', line: ['Screwdrivers, spudgers and suction cups'], name: 'Tools', cats: ['TLS'], img: 'part-tools', shop: 'Shop tools', soon: 'soon', parts: [] },
 ];

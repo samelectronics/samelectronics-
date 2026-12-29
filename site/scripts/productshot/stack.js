@@ -84,7 +84,7 @@ export async function buildStack(THREE, RoundedBoxGeometry, renderer) {
   const labelTex = tex(640, 908, (x, w, h) => {
     x.fillStyle = '#121315'; x.fillRect(0, 0, w, h);
     x.fillStyle = '#F2F3F4'; x.font = '700 40px "Space Grotesk", sans-serif'; x.fillText('Li-ion Polymer Battery', 40, 96);
-    x.font = '500 25px Inter, sans-serif'; ['Rated capacity  4,820 mAh  ·  18.65 Wh', 'Typical capacity  5,000 mAh', 'Nominal voltage  3.87 V', 'Charge limit  4.45 V'].forEach((t, i) => x.fillText(t, 40, 160 + i * 40));
+    x.font = '500 25px Inter, sans-serif'; ['Rechargeable battery pack', 'Tested before it leaves Deira', 'Capacity and voltage:', 'as printed for your model'].forEach((t, i) => x.fillText(t, 40, 160 + i * 40));
     x.fillStyle = 'rgba(242,243,244,.25)'; x.fillRect(40, 340, w - 80, 2);
     x.fillStyle = 'rgba(242,243,244,.7)'; x.font = '400 18px Inter, sans-serif'; ['Do not disassemble, puncture, crush or heat above 60 °C.', 'Use only a compatible charger. Do not short-circuit.', 'Replace only with a battery of the same type.', 'Dispose of used batteries according to local rules.'].forEach((t, i) => x.fillText(t, 40, 384 + i * 28));
     x.strokeStyle = '#F2F3F4'; x.lineWidth = 3; x.strokeRect(46, 530, 52, 64); x.beginPath(); x.moveTo(40, 524); x.lineTo(104, 600); x.moveTo(104, 524); x.lineTo(40, 600); x.stroke();
