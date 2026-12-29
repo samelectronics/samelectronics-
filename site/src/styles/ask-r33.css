@@ -55,7 +55,7 @@ html body .ak .ak-tmenu em { color: var(--ak-mut) !important; background: rgba(v
 
 /* ── welcome: filled starter cards and a filled help chip, no outlines (G-S9) ── */
 html body .ak .ak-hello .ak-start > button { background: #F4F4F2 !important; border: 0 !important; box-shadow: none !important; }
-html body .ak .ak-hello .ak-start > button:hover { background: #ECECE9 !important; border: 0 !important; box-shadow: 0 12px 24px -20px rgba(0,0,0,.5) !important; }
+html body .ak .ak-hello .ak-start > button:hover { background: #EBECEE !important; border: 0 !important; box-shadow: 0 12px 24px -20px rgba(0,0,0,.5) !important; }
 html body .ak .ak-hello .ak-start > button em { background: #F7C032 !important; color: #26282B !important; }
 html[data-theme='dark'] body .ak .ak-hello .ak-start > button { background: rgba(255,255,255,.06) !important; }
 html[data-theme='dark'] body .ak .ak-hello .ak-start > button:hover { background: rgba(255,255,255,.1) !important; }
@@ -101,7 +101,7 @@ body > .ak-set2 .ak-set-pane .ak-pop-l { margin: 8px 0 0 !important; }
 body > .ak-set2 .ak-set-pane .ak-pop-l:first-child { margin-top: 0 !important; }
 body > .ak-set2 .ak-opts { display: flex; flex-direction: column; gap: 6px; }
 body > .ak-set2 .ak-opts button { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 14px; border: 0; border-radius: 12px; background: #F4F4F2; text-align: start; cursor: pointer; transition: background .2s; }
-body > .ak-set2 .ak-opts button:hover { background: #ECECE9; }
+body > .ak-set2 .ak-opts button:hover { background: #EBECEE; }
 body > .ak-set2 .ak-opts button > span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 body > .ak-set2 .ak-opts button b { font: 600 13.5px Inter, sans-serif; color: #26282B !important; }
 body > .ak-set2 .ak-opts button small { font: 400 12px/1.35 Inter, sans-serif; color: #6B6F75 !important; }

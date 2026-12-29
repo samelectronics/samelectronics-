@@ -135,10 +135,10 @@ html[dir='rtl'] .mt-asks button:hover { transform: translateX(-4px); } html[dir=
 .mt-facts span { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; background: #26282B; color: #fff; }
 .mt-facts b { font: 700 24px 'Space Grotesk', sans-serif; color: #F7C032; } .mt-facts small { font: 400 13px Inter, sans-serif; color: #C9CBCE; }
 /* the chat: light, like a real messaging app */
-.mt-chat { background: #F4F1EA !important; color: #26282B !important; box-shadow: 0 30px 60px -30px rgba(90, 60, 0, .55), inset 0 0 0 1px rgba(38, 40, 43, .08) !important; }
+.mt-chat { background: #F0F1F3 !important; color: #26282B !important; box-shadow: 0 30px 60px -30px rgba(90, 60, 0, .55), inset 0 0 0 1px rgba(38, 40, 43, .08) !important; }
 .mt-chat::before { content: ''; position: absolute; inset: 0; opacity: .5; background: radial-gradient(circle at 1px 1px, rgba(38, 40, 43, .07) 1px, transparent 1.5px) 0 0 / 18px 18px; pointer-events: none; }
 .mt-chat-h { background: #fff; border-bottom: 1px solid rgba(38, 40, 43, .08) !important; }
-.mt-chat-h::after { background: linear-gradient(180deg, rgba(244, 241, 234, 1), rgba(244, 241, 234, 0)) !important; }
+.mt-chat-h::after { background: linear-gradient(180deg, rgba(241, 242, 244, 1), rgba(241, 242, 244, 0)) !important; }
 .mt-chat-h .av { width: 44px !important; height: 44px !important; border-radius: 50% !important; background: #F7C032 !important; box-shadow: none !important; overflow: hidden; }
 .mt-chat-h .nm b { color: #26282B; } .mt-chat-h .nm small, .mt-chat-h .ct { color: #5E6064 !important; }
 .mt-m .bub { background: #fff !important; color: #26282B !important; box-shadow: 0 1px 1.5px rgba(0, 0, 0, .12); }

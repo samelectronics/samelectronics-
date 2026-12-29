@@ -157,7 +157,7 @@ html body :is(button, a, [role='button']) { -webkit-tap-highlight-color: transpa
 }
 
 /* Report (owner R20 #18): a chat-app style preview, your message as a bubble on a soft wallpaper with time + ticks */
-html body .shs-msg.rp-chat { padding: 14px 12px !important; border-radius: 14px !important; background-color: #EFEAE2 !important;
+html body .shs-msg.rp-chat { padding: 14px 12px !important; border-radius: 14px !important; background-color: #EAEBED !important;
   background-image: radial-gradient(rgba(38,40,43,.05) 1px, transparent 1.4px) !important; background-size: 14px 14px !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.06) !important; }
 html body .rp-bub { position: relative; margin-inline-start: auto; max-width: 92%; padding: 8px 10px 6px 12px; border-radius: 12px 4px 12px 12px; background: #D9FDD3; box-shadow: 0 1px 1px rgba(38,40,43,.12); }
 html[dir='rtl'] body .rp-bub { border-radius: 4px 12px 12px 12px; }
@@ -199,13 +199,13 @@ html body .pv-tools .pv-fav:is(:hover, :active) { transform: none !important; }
 .sm-specs b { position: absolute; top: 8px; left: 50%; width: 14px; height: 7px; margin-left: -7px; border: 3px solid #26282B; border-bottom: 0; border-radius: 9px 9px 0 0; box-sizing: border-box; }
 .sm-paper { position: absolute; left: -34px; top: -74px; width: 52px; height: 68px; transform-origin: 50% 100%; perspective: 160px; z-index: 1; pointer-events: none; }
 .sm-paper .pg { position: absolute; inset: 0; border-radius: 2px 7px 2px 2px; transform: rotateY(-26deg) rotateX(8deg) rotate(-6deg); transform-origin: 30% 80%;
-  background: linear-gradient(100deg, #FFFFFF 0%, #F6F4EE 55%, #E4E1D8 100%); box-shadow: 0 6px 10px -4px rgba(38,40,43,.5), inset -3px 0 6px -2px rgba(140,130,110,.35), inset 0 0 0 .5px rgba(38,40,43,.18);
+  background: linear-gradient(100deg, #FFFFFF 0%, #F3F4F6 55%, #E0E1E3 100%); box-shadow: 0 6px 10px -4px rgba(38,40,43,.5), inset -3px 0 6px -2px rgba(140,130,110,.35), inset 0 0 0 .5px rgba(38,40,43,.18);
   clip-path: polygon(0 0, 80% 0, 100% 14%, 100% 100%, 0 100%); padding: 7px 6px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
-.sm-paper .pg.back { background: #D8D4C9; transform: rotateY(-26deg) rotateX(8deg) rotate(-2deg) translate(3px, 2px); box-shadow: none; clip-path: none; padding: 0; }
+.sm-paper .pg.back { background: #D3D4D6; transform: rotateY(-26deg) rotateX(8deg) rotate(-2deg) translate(3px, 2px); box-shadow: none; clip-path: none; padding: 0; }
 .sm-paper .pg em { font: 800 6.5px/1 'JetBrains Mono', monospace; letter-spacing: .08em; color: #26282B; font-style: normal; border-bottom: 1.5px solid #F7C032; padding-bottom: 2px; }
 .sm-paper .pg i { display: block; height: 2px; border-radius: 1px; background: #8C9096; opacity: .7; }
 .sm-paper .pg i:nth-child(2n+1) { width: 70%; } .sm-paper .pg i:nth-child(3n) { width: 86%; }
-.sm-paper .pg b { position: absolute; right: 0; top: 0; width: 9px; height: 9px; background: linear-gradient(225deg, transparent 50%, #CFCBBF 50%); }
+.sm-paper .pg b { position: absolute; right: 0; top: 0; width: 9px; height: 9px; background: linear-gradient(225deg, transparent 50%, #CACBCD 50%); }
 @keyframes smPaperIn { 0% { transform: translate(10px, 26px) scale(.4) rotate(40deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes smPaperRead { 0% { transform: rotate(-4deg) translateY(0); } 100% { transform: rotate(3deg) translateY(-2px); } }
 /* currency pop: he turns to his side to read (a real 3D turn, not a flat flip) */
@@ -1255,8 +1255,8 @@ html body .sm-specs i.l { left: 12px !important; } html body .sm-specs i.r { rig
 html body .sm-specs i::after { height: 1.8px !important; background: #3D3E3F !important; top: 8px !important; }
 html body .sm-specs b { width: 12px !important; margin-left: -6px !important; top: 9px !important; border-width: 1.8px !important; border-color: #3D3E3F !important; }
 html body .sm-paper { perspective: 240px !important; }
-html body .sm-paper .pg { transform: rotateY(-14deg) rotateX(6deg) rotate(-5deg) !important; border-radius: 2px 9px 3px 2px !important; background: linear-gradient(100deg, #FFFFFF 0%, #F6F4EE 38%, #E9E5DA 70%, #F7F5F0 86%, #DCD7CB 100%) !important; box-shadow: -1px 0 0 #CFCABD, 0 1px 0 #C9C4B6, 2px 3px 0 -1px #E4E0D5, 6px 10px 14px -6px rgba(26,27,29,.45) !important; animation: r25Sheet 3.2s ease-in-out infinite; }
-html body .sm-paper .pg.back { transform: rotateY(-14deg) rotateX(6deg) rotate(-1deg) translate(3px, 3px) !important; background: #E2DED3 !important; animation: none; }
+html body .sm-paper .pg { transform: rotateY(-14deg) rotateX(6deg) rotate(-5deg) !important; border-radius: 2px 9px 3px 2px !important; background: linear-gradient(100deg, #FFFFFF 0%, #F3F4F6 38%, #E4E5E7 70%, #F4F5F7 86%, #D6D7D9 100%) !important; box-shadow: -1px 0 0 #C9CACC, 0 1px 0 #C3C4C6, 2px 3px 0 -1px #DFE0E2, 6px 10px 14px -6px rgba(26,27,29,.45) !important; animation: r25Sheet 3.2s ease-in-out infinite; }
+html body .sm-paper .pg.back { transform: rotateY(-14deg) rotateX(6deg) rotate(-1deg) translate(3px, 3px) !important; background: #DDDEE0 !important; animation: none; }
 @keyframes r25Sheet { 0%, 100% { transform: rotateY(-14deg) rotateX(6deg) rotate(-5deg); } 50% { transform: rotateY(-10deg) rotateX(9deg) rotate(-3deg); } }
 @keyframes r25Land { from { transform: scale(.9); opacity: .4; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { html body .sm-paper .pg { animation: none !important; } }
@@ -1549,9 +1549,9 @@ html body .sm-specs i.l::after { left: -12px !important; } html body .sm-specs i
 html body .sm-specs b { top: 7px !important; width: 11px !important; margin-left: -5.5px !important; height: 6px !important; border-width: 2.4px !important; border-color: #3D3E3F !important; }
 html body .sm-paper .pg:not(.back) { background:
     linear-gradient(180deg, rgba(255,255,255,.9) 0, rgba(255,255,255,0) 6%),
-    linear-gradient(90deg, #E6E2D8 0%, #FFFFFF 16%, #FCFBF7 52%, #EEEBE3 80%, #D6D2C7 100%) !important;
+    linear-gradient(90deg, #E1E2E4 0%, #FFFFFF 16%, #FAFBFD 52%, #EAEBED 80%, #D1D2D4 100%) !important;
   box-shadow: 0 12px 16px -8px rgba(20,21,23,.55), 0 3px 4px -2px rgba(20,21,23,.35), inset -4px 0 7px -3px rgba(120,110,90,.35), inset 0 0 0 .5px rgba(38,40,43,.16) !important; }
-html body .sm-paper .pg.back { background: linear-gradient(90deg, #CFCBBF, #E6E2D8 40%, #D2CEC2) !important; box-shadow: 1.5px 1.5px 0 #BDB8AB, 3px 3px 0 #D9D5CA, 0 10px 14px -8px rgba(20,21,23,.45) !important; }
+html body .sm-paper .pg.back { background: linear-gradient(90deg, #CACBCD, #E1E2E4 40%, #CDCED0) !important; box-shadow: 1.5px 1.5px 0 #B7B8BA, 3px 3px 0 #D4D5D7, 0 10px 14px -8px rgba(20,21,23,.45) !important; }
 html body .sm-paper .pg em { color: #1A1B1D !important; }
 /* R27e (owner: "Samsoom always goes outside the circle; look at the tutorial pop-up, he's perfectly aligned"): the currency
    pop-up no longer lets him break out of the top. Same rule as the tutorial: the circle clips him, he is sized to sit inside
@@ -1578,7 +1578,7 @@ html body #top[data-tabp] div:has(+ [data-ipad]) { scale: 1.4; translate: calc(-
 html body div.shop { background:
     radial-gradient(1200px 640px at 18% 0, rgba(255,255,255,.95), rgba(255,255,255,0) 62%),
     radial-gradient(900px 560px at 92% 22%, rgba(247,192,50,.055), rgba(247,192,50,0) 70%),
-    linear-gradient(180deg, #FAFAF8 0%, #F6F6F3 40%, #F1F1ED 100%) !important; }
+    linear-gradient(180deg, #FAFAF8 0%, #F5F6F8 40%, #F0F1F3 100%) !important; }
 /* R32 F4: the theme switches pop-ups only; the Shop page itself stays light (its text is built for light) */
 /* R27e · B24 language sweep: the "All filters" button's line under the title ("Qualität, Farbe, Garantie" in German) was cut
    by 3px; it may now take a second line instead of an ellipsis, in every language */

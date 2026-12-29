@@ -624,7 +624,7 @@ html[data-theme="dark"] .cc-w { background: rgba(255,255,255,.06); color: #fff; 
 .hi-row:first-of-type { padding-top: 8px !important; }
 .hi-card { padding: 0 0 7px !important; gap: 3px !important; border-radius: 12px !important; }
 .hi-card > b, .hi-pr, .hi-stk { margin-inline: 8px; }
-.hi-img { position: relative; height: 92px !important; margin: 0 0 3px !important; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #F2F2F0, #E8E8E5) !important; }
+.hi-img { position: relative; height: 92px !important; margin: 0 0 3px !important; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #F2F2F0, #E7E8EA) !important; }
 .hi-img img { height: 82px !important; }
 .hi-img .hi-gr { position: absolute; left: 6px; top: 6px; }
 .hi-pr { justify-content: flex-start !important; gap: 4px; margin-top: 0 !important; } .hi-pr small { font: 600 5.5px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #8C9096; }

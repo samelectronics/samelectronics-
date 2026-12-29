@@ -124,7 +124,7 @@
 .wf-ct .t { left: 0; top: 0; width: 144px; height: 18px; clip-path: polygon(0 18px, 26px 0, 144px 0, 118px 18px); background: linear-gradient(145deg, rgba(0, 0, 0, 0) 45%, rgba(255, 236, 200, .85) 45% 55%, rgba(0, 0, 0, 0) 55%), linear-gradient(90deg, #EDC58C, #E2B477); }
 .wf-ct .s { left: 0; top: 0; width: 144px; height: 104px; clip-path: polygon(118px 18px, 144px 0, 144px 86px, 118px 104px); background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 4px), linear-gradient(180deg, #A9773E, #8E6131); }
 .wf-ct .f { left: 0; top: 18px; width: 118px; height: 86px; background: linear-gradient(90deg, rgba(0, 0, 0, 0) 44%, rgba(255, 230, 190, .55) 44%, rgba(255, 248, 230, .8) 49%, rgba(255, 230, 190, .55) 54%, rgba(0, 0, 0, 0) 54%) 0 0 / 100% 34% no-repeat, repeating-linear-gradient(90deg, rgba(90, 55, 20, .06) 0 1px, transparent 1px 4px), linear-gradient(180deg, #D49A55, #C48A45 60%, #B57C3B); box-shadow: inset 0 0 0 1px rgba(90, 55, 20, .35), inset 0 -3px 0 rgba(90, 55, 20, .2); }
-.wf-ct .lbl { position: absolute; left: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 3px; padding: 4px 6px; border-radius: 2px; background: #F6F3EC; box-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
+.wf-ct .lbl { position: absolute; left: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 3px; padding: 4px 6px; border-radius: 2px; background: #F2F3F5; box-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
 .wf-ct .lbl b { font: 700 8px 'JetBrains Mono', monospace; color: #26282B; white-space: nowrap; }
 .wf-ct .lbl em { display: block; width: 46px; height: 9px; background: repeating-linear-gradient(90deg, #26282B 0 1px, transparent 1px 2.2px, #26282B 2.2px 3.6px, transparent 3.6px 5px); }
 .wf-ct.drop { animation: wfDrop .72s cubic-bezier(.55, 0, .85, .4) both; }
@@ -139,7 +139,7 @@
 @keyframes wfBand { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 0 -76px; } }
 .wf-wrap .sh { position: absolute; top: 0; bottom: 0; left: 0; width: 120px; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, 0)); transform: translateX(-140px); animation: wfShine 6s 1.6s ease-in-out infinite; }
 @keyframes wfShine { 0% { transform: translateX(-140px); } 22%, 100% { transform: translateX(440px); } }
-.wf-label { position: absolute; left: 112px; top: 150px; z-index: 301; display: flex; flex-direction: column; gap: 4px; width: 150px; padding: 9px 11px 10px; border-radius: 3px; background: #FBFAF6; box-shadow: 0 6px 12px rgba(0, 0, 0, .25); transform: rotate(-2deg); clip-path: inset(0 0 100% 0); animation: wfPrint .7s 1.4s steps(8) both, wfStick .3s 2.15s ease-out both; }
+.wf-label { position: absolute; left: 112px; top: 150px; z-index: 301; display: flex; flex-direction: column; gap: 4px; width: 150px; padding: 9px 11px 10px; border-radius: 3px; background: #F9FAFC; box-shadow: 0 6px 12px rgba(0, 0, 0, .25); transform: rotate(-2deg); clip-path: inset(0 0 100% 0); animation: wfPrint .7s 1.4s steps(8) both, wfStick .3s 2.15s ease-out both; }
 .wf-label b { font: 700 15px 'JetBrains Mono', monospace; color: #26282B; }
 .wf-label span { font: 600 11px/1.3 Inter, sans-serif; color: #26282B; }
 .wf-label em { display: block; height: 14px; margin-top: 2px; background: repeating-linear-gradient(90deg, #26282B 0 1.4px, transparent 1.4px 3px, #26282B 3px 5.4px, transparent 5.4px 6.6px); }
@@ -182,7 +182,7 @@
 .wf-sc-exp .box { position: absolute; left: 18px; bottom: 14px; width: 46px; height: 34px; z-index: 1; border-radius: 2px; background: linear-gradient(180deg, #D49A55, #B57C3B); box-shadow: inset 0 0 0 1px rgba(90, 55, 20, .4), 0 4px 6px rgba(0, 0, 0, .4); }
 .wf-sc-exp .box i { position: absolute; left: 43%; top: 0; width: 14%; height: 100%; background: rgba(255, 240, 210, .6); }
 /* bulk buyers: a list that ticks itself */
-.wf-sc-blk .clip { position: absolute; left: 50%; top: 12px; width: 108px; height: 96px; margin-left: -54px; display: flex; flex-direction: column; gap: 9px; padding: 16px 12px 10px; border-radius: 6px; background: linear-gradient(180deg, #F6F3EC, #E6E1D6); box-shadow: 0 10px 14px rgba(0, 0, 0, .4); }
+.wf-sc-blk .clip { position: absolute; left: 50%; top: 12px; width: 108px; height: 96px; margin-left: -54px; display: flex; flex-direction: column; gap: 9px; padding: 16px 12px 10px; border-radius: 6px; background: linear-gradient(180deg, #F2F3F5, #E0E1E3); box-shadow: 0 10px 14px rgba(0, 0, 0, .4); }
 .wf-sc-blk .clip::before { content: ''; position: absolute; left: 50%; top: -5px; width: 40px; height: 12px; margin-left: -20px; border-radius: 3px; background: linear-gradient(180deg, #8E9196, #5E6064); }
 .wf-sc-blk .ln { display: flex; align-items: center; gap: 7px; }
 .wf-sc-blk .ln i { flex: none; width: 10px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px #5E6064; animation: wfTick 4.8s calc(var(--i) * .5s) infinite; }

@@ -6,7 +6,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 
 ## 1 · Your angry message (what is wrong now)
 - [ ] H1 Many comments ignored, some repeated; not every button and feature tested
-- [ ] H2 Scroll bars still not the same
+- [~] H2 Scroll bars still not the same → one rule set for the whole site; page, header menu and Find My Part bars photographed: same glowing tube (sbar.cjs, pbar.cjs)
 - [~] H3 Language and currency pop-ups got worse: keep Samsoom, look like the welcome pop-up → rebuilt on the welcome card; viewed laptop/tablet/phone; X, Escape, outside, hold-to-pause and self-close clicked (29 Dec); studio stage
 - [~] H4 Notification sounds don't share the rules, collide and make weird noises → one sound desk (limiter, ranks, one event at a time); owner must listen
 - [~] H5 Achievement pop-up got bigger; elements and text collide → viewed top/stacked/X on laptop; no overlaps
@@ -33,10 +33,10 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
   - kept, faded behind the logo; looked at on laptop and phone
 - [~] H21 Scrolling gently on the hero drags you half way across the site
   - hero, 9 gentle swipes: moves at most what was pushed, no scripted scroll runs; owner to feel it on a real touchpad
-- [ ] H22 Scroll bars: never dead yellow, always the glowing brand yellow, the same everywhere
-- [ ] H23 Time box in the bar lost its rounded edges
-- [ ] H24 Hero circuits next to the iPad and the phone / tablet positions: back to the screenshots in the PDF
-- [ ] H25 Hero phone and tablet: very soft float, shadow moving with it
+- [~] H22 Scroll bars: never dead yellow, always the glowing brand yellow, the same everywhere → same evidence as H2
+- [~] H23 Time box in the bar lost its rounded edges → measured 999px round; found and fixed: it folded to a dot and moved the menu whenever the header menu was open (hdr.cjs)
+- [~] H24 Hero circuits next to the iPad and the phone / tablet positions: back to the screenshots in the PDF → laid over the PDF picture: same circuits, same iPad and phone places (HERO2.jpg)
+- [~] H25 Hero phone and tablet: very soft float, shadow moving with it → measured over 7 s on laptop and phone: rises up to its full float, shadow shrinks to .87 and fades to .65 with it (flt.cjs)
 - [ ] H26 iPad ad: keep ideas and text, rebuild like a cinema studio, 'boom pam'; no underlines; bold sliding words on every scene; no bland colours
 - [ ] H27 Mouse glow: richer yellow, sharper, glowing, not dead yellow
 - [~] H28 WhatsApp / WeChat buttons in the hero look transparent, not like buttons → solid lifted graphite keys, viewed laptop and phone

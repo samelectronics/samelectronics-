@@ -40,7 +40,7 @@
 .vs-slot { position: relative; z-index: 2; width: 240px; height: 26px; border-radius: 10px; background: linear-gradient(180deg, #4A4D52, #26282B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 14px rgba(0, 0, 0, .5); }
 .vs-slot::after { content: ''; position: absolute; left: 14px; right: 14px; top: 15px; height: 4px; border-radius: 2px; background: #0B0B0C; }
 .vs-slip-wrap { position: relative; width: 220px; margin-top: -8px; padding-bottom: 30px; }
-.vs-slip { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 22px 14px 18px; background: linear-gradient(180deg, #FBF8F1 0%, #F6F2E8 85%, #E9E3D6 100%); color: #26282B; box-shadow: 0 14px 20px -10px rgba(0, 0, 0, .55), 0 2px 0 rgba(0, 0, 0, .05); transform: translateY(calc(var(--n, 0) * 5px)); transition: transform .3s steps(3); clip-path: polygon(0 0, 100% 0, 100% 97%, 92% 100%, 84% 97%, 76% 100%, 68% 97%, 60% 100%, 52% 97%, 44% 100%, 36% 97%, 28% 100%, 20% 97%, 12% 100%, 4% 97%, 0 100%); transform-origin: 50% 0; }
+.vs-slip { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 22px 14px 18px; background: linear-gradient(180deg, #F7F8FA 0%, #F1F2F4 85%, #E2E3E5 100%); color: #26282B; box-shadow: 0 14px 20px -10px rgba(0, 0, 0, .55), 0 2px 0 rgba(0, 0, 0, .05); transform: translateY(calc(var(--n, 0) * 5px)); transition: transform .3s steps(3); clip-path: polygon(0 0, 100% 0, 100% 97%, 92% 100%, 84% 97%, 76% 100%, 68% 97%, 60% 100%, 52% 97%, 44% 100%, 36% 97%, 28% 100%, 20% 97%, 12% 100%, 4% 97%, 0 100%); transform-origin: 50% 0; }
 .vs-slip::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(120, 100, 70, .14)); pointer-events: none; }
 .vs-perf { position: absolute; left: 6px; right: 6px; top: 8px; height: 0; border-top: 2px dotted rgba(26, 27, 29, .25); }
 .vs-slip-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1.5px dashed rgba(26, 27, 29, .35); }
@@ -140,7 +140,7 @@ html[dir='rtl'] .vs-close { float: left; }
 /* owner (doc 1, request console): "the right side can be improved, it is not ready yet". The visit card gets the site's lit
    edge: a yellow LED line along its top with light running through it, and a soft warm glow behind the card so it sits in the
    same studio as the console on its left. */
-#visit .vs-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #FBFAF6 100%); box-shadow: 0 40px 80px -40px rgba(90, 55, 0, .7), 0 0 0 1px rgba(26, 27, 29, .05), 0 -1px 0 rgba(247, 192, 50, .6), 0 0 60px -10px rgba(247, 192, 50, .35); }
+#visit .vs-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #F9FAFC 100%); box-shadow: 0 40px 80px -40px rgba(90, 55, 0, .7), 0 0 0 1px rgba(26, 27, 29, .05), 0 -1px 0 rgba(247, 192, 50, .6), 0 0 60px -10px rgba(247, 192, 50, .35); }
 #visit .vs-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, rgba(247, 192, 50, .25), #F7C032 50%, rgba(247, 192, 50, .25)); }
 #visit .vs-card::after { content: ''; position: absolute; top: -5px; left: -140px; width: 140px; height: 13px; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 210, 74, .95), rgba(247, 192, 50, .5) 55%, rgba(247, 192, 50, 0)); animation: vsLedRun 5s linear infinite; }
 @keyframes vsLedRun { to { left: 100%; } }

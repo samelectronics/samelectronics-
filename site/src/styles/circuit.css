@@ -167,7 +167,7 @@
 .cx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .cx-sw { display: flex; gap: 8px; } .cx-sw button { width: 30px; height: 30px; border: none; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); transition: transform .2s; }
 .cx-sw button.on { transform: scale(1.12); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #26282B; }
-.cx-sw .f-gold { background: linear-gradient(135deg, #F9E3A1, #D9A72C 55%, #B5841A); } .cx-sw .f-graphite { background: linear-gradient(135deg, #5A5D63, #2B2D31); } .cx-sw .f-pearl { background: linear-gradient(135deg, #FFFFFF, #E7E3DA); }
+.cx-sw .f-gold { background: linear-gradient(135deg, #F9E3A1, #D9A72C 55%, #B5841A); } .cx-sw .f-graphite { background: linear-gradient(135deg, #5A5D63, #2B2D31); } .cx-sw .f-pearl { background: linear-gradient(135deg, #FFFFFF, #E2E3E5); }
 .cx-sw .f-black { background: linear-gradient(135deg, #3A3B3F, #0E0F11); } .cx-sw .f-steel { background: linear-gradient(135deg, #E6E9EC, #9DA3AA); }
 .cx-lv { display: flex; flex-wrap: wrap; gap: 6px; } .cx-lv button { height: 32px; padding: 0 12px; border: none; border-radius: 9px; background: #fff; color: #26282B; font: 600 12.5px Inter, sans-serif; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(38, 40, 43, .1); }
 .cx-lv button.on { background: #26282B; color: #F7C032; box-shadow: none; }
@@ -179,7 +179,7 @@
 @keyframes cxIn { from { opacity: 0; transform: rotateY(-35deg) translateY(16px); } }
 .cx-card.f-gold { background: linear-gradient(135deg, #FBE7AE, #E2B13D 40%, #B9861B 75%, #E5BC55); color: #2B2008; }
 .cx-card.f-graphite { background: linear-gradient(135deg, #5A5D63, #33363B 45%, #1F2124); color: #fff; }
-.cx-card.f-pearl { background: linear-gradient(135deg, #FFFFFF, #F1EEE7 50%, #DDD8CD); color: #26282B; }
+.cx-card.f-pearl { background: linear-gradient(135deg, #FFFFFF, #EDEEF0 50%, #D7D8DA); color: #26282B; }
 .cx-card.f-black { background: linear-gradient(135deg, #3A3B3F, #17181A 45%, #0B0B0C); color: #fff; }
 .cx-card.f-steel { background: linear-gradient(135deg, #F3F5F7, #C3C8CE 45%, #8E949B); color: #1E2023; }
 .cx-holo { position: absolute; inset: 0; background: radial-gradient(120% 90% at var(--lx) var(--ly), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .25) 48%, rgba(255, 255, 255, 0) 60%); mix-blend-mode: soft-light; pointer-events: none; }
@@ -213,11 +213,11 @@ html[dir='rtl'] .cx-pick button { padding: 14px 46px 14px 14px !important; }
 .cx-pick .sw { position: absolute; inset-inline-start: 14px; top: 50%; width: 22px; height: 15px; margin-top: -7.5px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15), 0 2px 4px rgba(0, 0, 0, .15); }
 .cx-pick .k-circuit .sw { background: linear-gradient(135deg, #FFE08A, #F7C032 55%, #D9A21C); }
 .cx-pick .k-grid .sw { background: linear-gradient(135deg, #5A5D63, #26282B); }
-.cx-pick .k-circle .sw { background: linear-gradient(135deg, #FFFFFF, #ECE8E0); }
+.cx-pick .k-circle .sw { background: linear-gradient(135deg, #FFFFFF, #E7E8EA); }
 /* the cards */
 .cx-card.k-circuit { background: radial-gradient(120% 120% at 0% 0%, #FFE59A 0%, #F7C032 42%, #E2A923 78%, #F2BC3A 100%); color: #26282B; }
 .cx-card.k-grid { background: radial-gradient(120% 120% at 0% 0%, #55585E 0%, #34363A 40%, #222326 78%, #2C2E32 100%); color: #FFFFFF; }
-.cx-card.k-circle { background: radial-gradient(120% 120% at 0% 0%, #FFFFFF 0%, #F6F4EF 45%, #E6E1D6 80%, #F2EEE6 100%); color: #26282B; box-shadow: 0 40px 60px -26px rgba(60, 35, 0, .55), inset 0 0 0 1px rgba(224, 168, 20, .35), inset 0 1px 0 #fff; }
+.cx-card.k-circle { background: radial-gradient(120% 120% at 0% 0%, #FFFFFF 0%, #F3F4F6 45%, #E0E1E3 80%, #EDEEF0 100%); color: #26282B; box-shadow: 0 40px 60px -26px rgba(60, 35, 0, .55), inset 0 0 0 1px rgba(224, 168, 20, .35), inset 0 1px 0 #fff; }
 .cx-card.k-circle::after { content: ''; position: absolute; inset: 9px; border-radius: 15px; box-shadow: inset 0 0 0 1px rgba(224, 168, 20, .45); pointer-events: none; }
 /* printed traces: still, crisp, part of the card */
 svg.cx-trace { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; pointer-events: none; }

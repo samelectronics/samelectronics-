@@ -17,7 +17,7 @@
   const TH = {
     yel: { bg: ['#FFE291', Y, Y], ink: G, sub: G, kick: 'rgba(38,40,43,.7)', cta: G, ctaInk: '#FFFFFF', dot: 'rgba(38,40,43,.18)', glow: 'rgba(255,250,228,.75)' },
     dark: { bg: ['#4B4B49', '#303132', '#1E1F21'], ink: '#FFFFFF', sub: '#D5D7DA', kick: Y, cta: Y, ctaInk: G, dot: 'rgba(255,255,255,.18)', glow: 'rgba(255,226,150,.38)' },
-    light: { bg: ['#FFFFFF', '#F6F4F0', '#E5E1D9'], ink: G, sub: '#3D3E3F', kick: 'rgba(38,40,43,.7)', cta: G, ctaInk: '#FFFFFF', dot: 'rgba(38,40,43,.16)', glow: 'rgba(255,206,96,.3)' },
+    light: { bg: ['#FFFFFF', '#F3F4F6', '#E0E1E3'], ink: G, sub: '#3D3E3F', kick: 'rgba(38,40,43,.7)', cta: G, ctaInk: '#FFFFFF', dot: 'rgba(38,40,43,.16)', glow: 'rgba(255,206,96,.3)' },
   };
   // the six Find My Part groups (sample stock, as in the picker)
   const SCN = [
@@ -272,7 +272,7 @@
     const BT = BEATS.reduce((a2, b2) => a2 + b2.d, 0);
     // owner R18 #18 ("the backgrounds are so bland, sometimes even black… use graphite… more filled"): every fill is a lit studio
     // gradient (graphite, never black), with a faint circuit board and a soft vignette, so no beat sits on a flat colour
-    const FILLS = { dark: ['#55575B', '#3D3E3F', '#26282B'], yel: ['#FFE08A', '#F7C032', '#E9AE1E'], light: ['#FFFFFF', '#F4F2EE', '#E2DED6'] };
+    const FILLS = { dark: ['#55575B', '#3D3E3F', '#26282B'], yel: ['#FFE08A', '#F7C032', '#E9AE1E'], light: ['#FFFFFF', '#F1F2F4', '#DDDEE0'] };
     const BOARD = []; for (let i = 0; i < 9; i++) { const sx = (i % 3) * 34 + 6 + ((i * 37) % 11), sy = Math.floor(i / 3) * 40 + 8 + ((i * 53) % 13); BOARD.push([[sx, sy], [sx + 12 + (i % 4) * 3, sy], [sx + 16 + (i % 4) * 3, sy + 6], [sx + 26, sy + 6]]); }
     // R36 G4 (owner: "the ads in Teardown and in the Rig are still cheap and bland, the same issue as the iPad"): every beat
     // stands in a lit studio, never on a flat fill with circuit lines: a warm key light drifting over a soft floor that meets
@@ -285,7 +285,7 @@
         const pool = x.createRadialGradient(cx, hz + fh * 0.05, 0, cx, hz + fh * 0.05, fw * 0.55); pool.addColorStop(0, 'rgba(247,192,50,.16)'); pool.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = pool; x.save(); x.translate(0, hz); x.scale(1, 0.32); x.translate(0, -hz); x.fillRect(fx, hz - fh, fw, fh * 2); x.restore();
         x.globalCompositeOperation = 'source-over'; const hl = x.createLinearGradient(fx, 0, fx + fw, 0); hl.addColorStop(0, 'rgba(255,255,255,0)'); hl.addColorStop(0.5, 'rgba(255,236,190,.28)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = hl; x.fillRect(fx, hz - 0.3 * u, fw, 0.6 * u);
       } else {
-        const c = th === 'yel' ? ['#FFE7A0', '#F7C032', '#E2A91C'] : ['#FFFFFF', '#F3F1ED', '#DCD8D0'];
+        const c = th === 'yel' ? ['#FFE7A0', '#F7C032', '#E2A91C'] : ['#FFFFFF', '#F0F1F3', '#D7D8DA'];
         const g = x.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, c[0]); g.addColorStop(0.78, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.fillRect(fx, fy, fw, fh);
         const k = x.createRadialGradient(cx, fy - fh * 0.05, 0, cx, fy - fh * 0.05, fh * 0.75); k.addColorStop(0, 'rgba(255,255,255,.55)'); k.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = k; x.fillRect(fx, fy, fw, fh);
         const fl = x.createLinearGradient(0, hz, 0, fy + fh); fl.addColorStop(0, 'rgba(38,40,43,0)'); fl.addColorStop(1, th === 'yel' ? 'rgba(120,80,0,.16)' : 'rgba(38,40,43,.10)'); x.fillStyle = fl; x.fillRect(fx, hz, fw, fy + fh - hz);

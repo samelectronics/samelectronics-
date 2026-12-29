@@ -877,15 +877,15 @@ html[dir="rtl"] .clip-pic { animation-name: clipWhipR, clipPush !important; }
 .ss-pal .ss-it { display: grid !important; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 6px 10px !important; border: 0; border-radius: 12px; background: transparent; text-align: start; cursor: pointer; transition: background .15s; }
 .ss-pal .ss-it.hi { background: #FFF6DC; box-shadow: inset 3px 0 0 #F7C032; }
 html[dir='rtl'] .ss-pal .ss-it.hi { box-shadow: inset -3px 0 0 #F7C032; }
-.ss-thumb { display: grid; place-items: center; width: 52px; height: 46px; border-radius: 10px; background: linear-gradient(180deg, #F6F6F4, #ECECE8); overflow: hidden; }
+.ss-thumb { display: grid; place-items: center; width: 52px; height: 46px; border-radius: 10px; background: linear-gradient(180deg, #F6F6F4, #EBECEE); overflow: hidden; }
 .ss-thumb img { width: 46px; height: 46px; object-fit: contain; }
 .ss-pal .ss-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .ss-pal .ss-txt b { font: 600 14.5px Inter, sans-serif; color: #26282B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ss-pal .ss-txt b mark { background: linear-gradient(transparent 55%, rgba(247,192,50,.55) 55%); color: inherit; padding: 0 1px; }
 .ss-pal .ss-txt small { display: inline-flex; align-items: center; gap: 8px; font: 500 12px Inter, sans-serif; color: #8C9096; }
 .ss-pr { font: 700 13.5px 'Space Grotesk', sans-serif; color: #26282B; white-space: nowrap; }
-.ss-prev { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-inline-start: 1px solid rgba(38,40,43,.07); background: linear-gradient(180deg, #FAFAF8, #F3F3F0); animation: iad2Fade .25s both; }
-.ss-prev-img { display: grid; place-items: center; height: 170px; border-radius: 14px; background: radial-gradient(70% 60% at 50% 60%, #fff, #ECECE8); overflow: hidden; }
+.ss-prev { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-inline-start: 1px solid rgba(38,40,43,.07); background: linear-gradient(180deg, #FAFAF8, #F2F3F5); animation: iad2Fade .25s both; }
+.ss-prev-img { display: grid; place-items: center; height: 170px; border-radius: 14px; background: radial-gradient(70% 60% at 50% 60%, #fff, #EBECEE); overflow: hidden; }
 .ss-prev-img img { max-height: 158px; max-width: 90%; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(0,0,0,.18)); animation: iad2Rise .4s cubic-bezier(.2,1.2,.4,1) both; }
 .ss-prev-k { display: flex; align-items: center; justify-content: space-between; } .ss-prev-k i { font-style: normal; font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #8C9096; text-transform: uppercase; }
 .ss-prev-t { font: 700 16px/1.25 'Space Grotesk', sans-serif; color: #26282B; }
@@ -2183,7 +2183,7 @@ html[dir='rtl'] .shd-mq { direction: ltr; }
 @media (max-width: 1000px) {
   .shop-scrim { display: block; position: fixed; inset: 0; z-index: 94; border: 0; padding: 0; background: rgba(26,27,29,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); cursor: pointer; animation: shopScrimIn .25s ease; }
   @keyframes shopScrimIn { from { opacity: 0; } }
-  .shop-side-x { display: grid; place-items: center; position: absolute; top: 24px; inset-inline-end: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F1F1EE; color: #26282B; cursor: pointer; z-index: 2; }
+  .shop-side-x { display: grid; place-items: center; position: absolute; top: 24px; inset-inline-end: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F0F1F3; color: #26282B; cursor: pointer; z-index: 2; }
   .shop-side-x:hover { background: #F7C032; }
 }
 /* R31 sweep: long labels under the Shop numbers (Oromo, Amharic...) wrap at word gaps instead of breaking mid-word */

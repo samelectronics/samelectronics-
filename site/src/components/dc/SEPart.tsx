@@ -312,11 +312,11 @@ function render(v: Vals) {
                         {'\n        '}
                         <rect x="79" y="51" width="8" height="10" rx=".8" fill="rgba(60,34,6,.25)"></rect>
                         <rect x="81" y="53" width="3" height="1.8" rx=".3" fill="#BF9A62"></rect>
-                        <rect x="81" y="53" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                        <rect x="83.4" y="53" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                        <rect x="81" y="53" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                        <rect x="83.4" y="53" width=".6" height="1.8" fill="#D2D3D5"></rect>
                         <rect x="81" y="57" width="3" height="1.8" rx=".3" fill="#2A2A2C"></rect>
-                        <rect x="81" y="57" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                        <rect x="83.4" y="57" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                        <rect x="81" y="57" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                        <rect x="83.4" y="57" width=".6" height="1.8" fill="#D2D3D5"></rect>
                         {'\n        '}
                         <rect x="66" y="10" width="28" height="14" rx="2" fill="url(#seFxSh)" stroke="#7D8187" strokeWidth=".5"></rect>
                         {'\n        '}
@@ -370,35 +370,35 @@ function render(v: Vals) {
                           <circle cx="115.8" cy="121" r=".9" fill="#26282B"></circle>
                           {'\n          '}
                           <rect x="50" y="117" width="3" height="1.8" rx=".3" fill="#BF9A62"></rect>
-                          <rect x="50" y="117" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="52.4" y="117" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="50" y="117" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="52.4" y="117" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="54" y="117" width="3" height="1.8" rx=".3" fill="#2A2A2C"></rect>
-                          <rect x="54" y="117" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="56.4" y="117" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="54" y="117" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="56.4" y="117" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="58" y="117" width="3" height="1.8" rx=".3" fill="#BF9A62"></rect>
-                          <rect x="58" y="117" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="60.4" y="117" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="58" y="117" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="60.4" y="117" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="98" y="113" width="3" height="1.8" rx=".3" fill="#8A6C48"></rect>
-                          <rect x="98" y="113" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="100.4" y="113" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="98" y="113" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="100.4" y="113" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="102" y="113" width="3" height="1.8" rx=".3" fill="#BF9A62"></rect>
-                          <rect x="102" y="113" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="104.4" y="113" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="102" y="113" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="104.4" y="113" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="98" y="127" width="3" height="1.8" rx=".3" fill="#2A2A2C"></rect>
-                          <rect x="98" y="127" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="100.4" y="127" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="98" y="127" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="100.4" y="127" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="102" y="127" width="3" height="1.8" rx=".3" fill="#BF9A62"></rect>
-                          <rect x="102" y="127" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="104.4" y="127" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="102" y="127" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="104.4" y="127" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="106" y="127" width="3" height="1.8" rx=".3" fill="#BF9A62"></rect>
-                          <rect x="106" y="127" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="108.4" y="127" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="106" y="127" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="108.4" y="127" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="62" y="128" width="3" height="1.8" rx=".3" fill="#2A2A2C"></rect>
-                          <rect x="62" y="128" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="64.4" y="128" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="62" y="128" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="64.4" y="128" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           <rect x="66" y="128" width="3" height="1.8" rx=".3" fill="#BF9A62"></rect>
-                          <rect x="66" y="128" width=".6" height="1.8" fill="#D8D3C4"></rect>
-                          <rect x="68.4" y="128" width=".6" height="1.8" fill="#D8D3C4"></rect>
+                          <rect x="66" y="128" width=".6" height="1.8" fill="#D2D3D5"></rect>
+                          <rect x="68.4" y="128" width=".6" height="1.8" fill="#D2D3D5"></rect>
                           {'\n          '}
                           <circle cx="40" cy="108.6" r="1.3" fill="#E2C06A"></circle>
                           <circle cx="120" cy="108.6" r="1.3" fill="#E2C06A"></circle>

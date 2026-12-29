@@ -111,7 +111,7 @@ footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0
 .nwp .pk-flap { top: -26px; height: 26px; background: linear-gradient(0deg, #C99C60, #E3BE8A 70%, #EFD0A0); box-shadow: inset 0 -2px 3px rgba(90,55,20,.35); }
 .nwp .pk-tape { height: 14px; top: -2px; background: linear-gradient(180deg, #FFD24A 0%, #F7C032 55%, #D9A21C 100%); box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
 .nwp .pk-sweep { background: linear-gradient(100deg, rgba(255,210,74,0), rgba(255,226,140,.55), rgba(255,210,74,0)); }
-.nwp .pk-lbl { background: linear-gradient(180deg, #FAF8F2, #EDE9DF); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 5px rgba(0,0,0,.4); }
+.nwp .pk-lbl { background: linear-gradient(180deg, #F7F8FA, #E8E9EB); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 5px rgba(0,0,0,.4); }
 
 /* Home end-of-doc p.16 (Sam Charge steps, "like the steps in Stock up"): each step is a grey graphite bulb that LIGHTS UP into yellow in turn (1, 2, 3),
    with the wire between them filling with light, and then all three switch off and start over. No ring. */
@@ -817,7 +817,7 @@ html body .shop-subs .ss-chip{display:inline-flex;align-items:center;gap:8px;pad
 html body .shop-subs .ss-chip em{font-style:normal;font-size:11px;font-weight:700;color:#26282B;background:#fff3c4;border-radius:999px;padding:2px 7px}
 html body .shop-subs .ss-chip.on{background:#fff3c4;border-color:#d99c00}
 html body .shop-subs .ss-chip.req{border-style:dashed;border-color:rgba(29,29,31,.45);color:#444}
-html body .shop-subs .ss-chip.req em{background:#efefec;color:#555}
+html body .shop-subs .ss-chip.req em{background:#EEEFF1;color:#555}
 html body .shop-subs .ss-soon{flex-basis:100%;color:#666;font-size:12px}
 html body .cz-fam h4{flex-basis:100%;margin:10px 0 2px;font:700 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#6b5400}
 html body .cz-opt.req small{margin-inline-start:auto;font-size:11px;color:#777}
@@ -1051,7 +1051,7 @@ html body #circuit .cx-pick .sw::before { content: ''; position: absolute; left:
 html body #circuit .cx-pick .sw::after { content: ''; position: absolute; right: 7px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; box-shadow: inset 0 1px 2px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.3); background: radial-gradient(circle, rgba(255,255,255,.35) 0 30%, transparent 32%), rgba(0,0,0,.12); }
 html body #circuit .cx-pick .k-circuit .sw { background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px), linear-gradient(135deg, #5A5D63, #2E3034 55%, #1E1F22) !important; }
 html body #circuit .cx-pick .k-grid .sw { background: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px), linear-gradient(135deg, #FFE7A0, #F7C032 50%, #E0A814) !important; }
-html body #circuit .cx-pick .k-circle .sw { background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.7) 45%, rgba(255,255,255,0) 60%), linear-gradient(135deg, #FFFFFF, #E9E6E0 60%, #CFCBC4) !important; }
+html body #circuit .cx-pick .k-circle .sw { background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.7) 45%, rgba(255,255,255,0) 60%), linear-gradient(135deg, #FFFFFF, #E5E6E8 60%, #CACBCD) !important; }
 html body #circuit .cx-pick button b { font: 700 13.5px/1.2 'Space Grotesk', sans-serif !important; letter-spacing: .08em !important; color: #fff !important; }
 html body #circuit .cx-pick button.on b { color: #F7C032 !important; }
 html body #circuit .cx-pick button small { font: 400 12px/1.35 Inter, sans-serif !important; color: rgba(255,255,255,.62) !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; -webkit-line-clamp: unset !important; }
@@ -1152,7 +1152,7 @@ html body #circuit.mx .mx-face.mx-rear { transform: rotateY(180deg) !important; 
 #circuit.mx .mx-rear.k-circuit { color: #fff; }
 #circuit.mx .mx-stripe { position: absolute; left: 0; right: 0; top: 9%; height: 17%; background: linear-gradient(180deg, #0B0B0C, #2A2B2E 45%, #0E0E10); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
 #circuit.mx .mx-sig { position: absolute; left: 6%; top: 34%; width: 60%; height: 13%; display: flex; align-items: center; justify-content: space-between; padding: 0 3%; box-sizing: border-box; border-radius: 2px;
-  background: repeating-linear-gradient(-45deg, #F5F1E8 0 5px, #E7E1D2 5px 10px); box-shadow: inset 0 1px 2px rgba(0,0,0,.25); }
+  background: repeating-linear-gradient(-45deg, #F0F1F3 0 5px, #E0E1E3 5px 10px); box-shadow: inset 0 1px 2px rgba(0,0,0,.25); }
 #circuit.mx .mx-sig i { font: italic 600 4.2cqw/1 'Space Grotesk', sans-serif; color: #26282B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #circuit.mx .mx-sig b { font: 700 3cqw/1 'JetBrains Mono', monospace; color: #26282B; padding: 2px 6px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
 #circuit.mx .mx-bk { position: absolute; left: 6%; top: 54%; right: 30%; display: flex; flex-direction: column; gap: 1.6cqw; }
@@ -1297,7 +1297,7 @@ html body #circuit.mx .cx-card.k-grid { background:
   linear-gradient(112deg, #E8AE16 0%, #F7C032 18%, #FFDB6E 31%, #F9C84A 44%, #EDB21E 62%, #F7C032 82%, #E3A812 100%) !important; color: #26282B !important; }
 html body #circuit.mx .cx-card.k-circle { background:
   repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, rgba(0,0,0,.025) 1px 2px, rgba(255,255,255,0) 2px 3px),
-  linear-gradient(112deg, #BEBFC0 0%, #DADBDA 20%, #F1F0EC 33%, #D6D6D4 48%, #B9BBBD 66%, #D2D2D0 84%, #B3B5B8 100%) !important; color: #24262A !important; }
+  linear-gradient(112deg, #BEBFC0 0%, #DADBDA 20%, #EFF0F2 33%, #D6D6D4 48%, #B9BBBD 66%, #D2D2D0 84%, #B3B5B8 100%) !important; color: #24262A !important; }
 html body #circuit.mx .cx-card.k-circuit { background:
   repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, rgba(0,0,0,.05) 1px 2px, rgba(255,255,255,0) 2px 3px),
   linear-gradient(112deg, #1C1D20 0%, #2B2D31 20%, #3B3E43 32%, #2A2C30 46%, #1D1E21 66%, #2A2C2F 86%, #1A1B1E 100%) !important; }
@@ -1362,7 +1362,7 @@ html body #circuit.mx .mx-face { box-shadow:
 #circuit.mx .mx-lv-h b { font-size: 14.5px; }
 #circuit.mx .mx-lv-h em, #circuit.mx .mx-lv > em { color: rgba(247,192,50,.85); font-size: 12.5px; }
 #circuit.mx .mx-seg .k-grid i { background: linear-gradient(135deg, #FFDB6E, #F7C032 50%, #E0A814); }
-#circuit.mx .mx-seg .k-circle i { background: linear-gradient(135deg, #F4F3EF, #C9CACC 55%, #96989C); }
+#circuit.mx .mx-seg .k-circle i { background: linear-gradient(135deg, #F2F3F5, #C9CACC 55%, #96989C); }
 #circuit.mx .mx-seg i { width: 14px; height: 14px; }
 /* round 3 finish: fine engraving instead of yellow ink, a satin chip, a calmer hologram, a back that breathes */
 #circuit.mx .k-circuit .cx-guil .f, #circuit.mx .k-circuit .cx-guil .n { stroke: rgba(212,178,104,.13) !important; }
@@ -1394,7 +1394,7 @@ html body #circuit.mx .mx-face { box-shadow:
 /* the back */
 #circuit.mx .mx-rear .mx-stripe { top: 20px; height: 40px; box-shadow: 0 1.5px 0 #F7C032, 0 3px 0 rgba(0,0,0,.25) !important; }
 #circuit.mx .mx-rear .mx-sigl { top: 74px; }
-#circuit.mx .mx-rear .mx-sig { top: 85px; height: 28px; width: 240px; background: repeating-linear-gradient(-45deg, rgba(247,192,50,.22) 0 1px, transparent 1px 5px), repeating-linear-gradient(45deg, rgba(247,192,50,.14) 0 1px, transparent 1px 5px), #FBF8EF !important; box-shadow: inset 0 0 0 .6px rgba(0,0,0,.18) !important; }
+#circuit.mx .mx-rear .mx-sig { top: 85px; height: 28px; width: 240px; background: repeating-linear-gradient(-45deg, rgba(247,192,50,.22) 0 1px, transparent 1px 5px), repeating-linear-gradient(45deg, rgba(247,192,50,.14) 0 1px, transparent 1px 5px), #F7F8FA !important; box-shadow: inset 0 0 0 .6px rgba(0,0,0,.18) !important; }
 #circuit.mx .mx-rear .mx-sig i { color: #1E2023; font-size: 15px; }
 #circuit.mx .mx-rear .mx-cvv { left: 270px; top: 85px; height: 28px; width: 42px; font-size: 12px; }
 #circuit.mx .mx-rear .mx-holo { top: 80px; right: 24px; width: 70px; height: 38px; border-radius: 6px; filter: saturate(.5) brightness(1); box-shadow: inset 0 0 0 .6px rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.3); }
@@ -1490,7 +1490,7 @@ html body #circuit.mx .cx-card.k-grid { background:
 #circuit.mx .mx-rear .mx-sig { top: 78px; height: 26px; }
 #circuit.mx .mx-rear .mx-cvv { top: 78px; height: 26px; }
 #circuit.mx .mx-rear .mx-holo { top: 66px; right: 24px; width: 72px; height: 40px; border-radius: 6px; padding: 0; display: block; filter: none; opacity: 1;
-  background: linear-gradient(115deg, rgba(255,255,255,0) 25%, rgba(255,255,255,.65) 45%, rgba(255,255,255,0) 62%) 0 0 / 260% 100%, linear-gradient(135deg, #C9D3DC, #E7DDF0 25%, #D8EEE4 50%, #F0E6D2 75%, #CCD6E2) !important;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 25%, rgba(255,255,255,.65) 45%, rgba(255,255,255,0) 62%) 0 0 / 260% 100%, linear-gradient(135deg, #C9D3DC, #E7DDF0 25%, #D8EEE4 50%, #E6E7E9 75%, #CCD6E2) !important;
   box-shadow: inset 0 0 0 .6px rgba(255,255,255,.75), inset 0 0 0 1.4px rgba(0,0,0,.08), 0 1px 1.5px rgba(0,0,0,.3); animation: mxHolo 4.5s linear infinite; }
 #circuit.mx .mx-rear .mx-holo svg { width: 100%; height: 100%; display: block; }
 #circuit.mx .mx-rear .mx-holo g { stroke: rgba(90,100,120,.38); }
