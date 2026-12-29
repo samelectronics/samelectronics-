@@ -54,7 +54,7 @@ class Component extends DCLogic {
       if ((dir > 0 && i === ADS.length - 1 && !this.scrolling) || (dir < 0 && i === 0 && !this.scrolling)) { if (!this.gUsed) { this.gRel = true; return; } }
       e.preventDefault(); if (this.gUsed) return; if (Math.sign(this.gAcc || 0) !== dir) this.gAcc = 0; this.gAcc = (this.gAcc || 0) + dy; if (Math.abs(this.gAcc) < 40) return;
       this.gUsed = true; this.gAcc = 0; this.goGrade(i + dir); };
-    window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onScroll); window.addEventListener('wheel', this.onWheel, { passive: false }); setTimeout(this.onScroll, 100);
+    window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onScroll); /* R40: never held (pinOn is off), so it does not listen to the wheel */ setTimeout(this.onScroll, 100);
     window.seShow = (i, t) => { this.ov = t; this.t = t; this.setState({ i }, () => this.frame()); };
   }
   componentWillUnmount() { this.scIO && this.scIO.disconnect(); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); window.removeEventListener('wheel', this.onWheel); cancelAnimationFrame(this.sraf); this.offRp && this.offRp(); window.removeEventListener('se:lang', this.onLang); this.alive = false; cancelAnimationFrame(this.raf); clearInterval(this.dIv); this.io && this.io.disconnect(); window.removeEventListener('se:parts-lib', this.onLib); }

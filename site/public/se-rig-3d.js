@@ -20,8 +20,8 @@ export async function mountRig3D(wrap) {
   const cvs = document.createElement('canvas'); cvs.className = 'bt-gl'; cvs.setAttribute('aria-hidden', 'true');
   Object.assign(cvs.style, { position: 'absolute', pointerEvents: 'none', zIndex: '0', display: 'block', maxWidth: 'none' });
   wrap.insertBefore(cvs, wrap.firstChild);
-  const r = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'low-power' });
-  r.debug.checkShaderErrors = false; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+  const r = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'low-power' }); r.debug.checkShaderErrors = false;
+  r.debug.checkShaderErrors = false; { let sw = false; try { const g = r.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); sw = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''); } catch (e) {} r.setPixelRatio(sw ? 0.7 : Math.min(window.devicePixelRatio || 1, 1.75)); } /* no graphics card: draw lighter so the page never stalls */ r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; pm.dispose();
   const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-600, 900, 1000); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffd88a, 1.1); rim.position.set(900, 300, -200); scene.add(rim);
@@ -62,7 +62,7 @@ export async function mountRig3D(wrap) {
   const P = 1800;
   const tick = (now) => {
     if (!alive) return; requestAnimationFrame(tick);
-    if (!vis || document.hidden) return;
+    if (!vis || document.hidden || window.__seFast) return;
     if (!rig.offsetWidth) return;
     frame++; const m = (!geo || frame % 40 === 0) ? measure() : geo, s2 = [m.W, m.H, m.bay.x, m.bay.y, m.bay.w, m.ph.x, m.ph.y, m.ph.w, m.ph.h].map(Math.round).join(',');
     if (s2 !== sig) { sig = s2; build(m); }

@@ -30,7 +30,7 @@ export default function FinaleRoom({ cx = 0.5, cy = 200, horizon = 360 }: { cx?:
         if (a < 0.03) continue; g.fillStyle = `rgba(255,238,200,${a.toFixed(3)})`; g.beginPath(); g.arc(px, py, r, 0, 6.283); g.fill();
       }
     };
-    const loop = (t: number) => { draw(t); if (vis && !still) raf = requestAnimationFrame(loop); };
+    const loop = (t: number) => { if (!(window as unknown as { __seFast?: boolean }).__seFast) draw(t); if (vis && !still) raf = requestAnimationFrame(loop); };
     size(); draw(0);
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis && !still) raf = requestAnimationFrame(loop); });
     io.observe(cv); const ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(cv.parentElement!);

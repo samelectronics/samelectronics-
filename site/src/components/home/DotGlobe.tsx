@@ -45,10 +45,10 @@ export default function DotGlobe({ size = 240, speed = 6, className, style }: { 
       const sp = x.createRadialGradient(C - R * 0.42, C - R * 0.46, 0, C - R * 0.42, C - R * 0.46, R * 0.38); sp.addColorStop(0, 'rgba(255,255,255,.22)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = sp; x.fillRect(C - R, C - R, R * 2, R * 2); x.restore();
     };
-    const loop = (n: number) => { raf = requestAnimationFrame(loop); if (!vis || n - last < 33) return; last = n; draw(n / 1000 - t0); };
+    const loop = (n: number) => { raf = requestAnimationFrame(loop); if (!vis || n - last < 33 || (window as unknown as { __seFast?: boolean }).__seFast) return; last = n; draw(n / 1000 - t0); };
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) draw(performance.now() / 1000 - t0); }); io.observe(cv);
     draw(0); raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, [size, speed]);
-  return <canvas ref={ref} className={'se-dglobe' + (className ? ' ' + className : '')} style={{ width: size, height: size, borderRadius: '50%', display: 'block', filter: 'drop-shadow(0 18px 30px rgba(0,0,0,.45))', ...style }} aria-hidden="true" />;
+  return <canvas ref={ref} className={'se-dglobe' + (className ? ' ' + className : '')} style={{ width: size, height: size, borderRadius: '50%', display: 'block', boxShadow: '0 18px 30px rgba(0,0,0,.45)', ...style }} aria-hidden="true" />;
 }

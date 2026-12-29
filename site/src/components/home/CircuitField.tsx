@@ -58,7 +58,7 @@ export default function CircuitField({ tone = 'light', seed = 7, className, styl
         for (let k = 0; k < 9; k++) { const d = q.t * L - k * 4.5; if (d < 0) break; const [a, b] = at(p, d); if (has) { x.globalAlpha = (1 - k / 9) * 0.95; x.lineWidth = 2.6 * (1 - k / 10) + 0.4; x.beginPath(); x.moveTo(pa, pb); x.lineTo(a, b); x.stroke(); } pa = a; pb = b; has = true; }
         const [a, b] = at(p, q.t * L); x.globalAlpha = 0.55; const gg = x.createRadialGradient(a, b, 0, a, b, 13); gg.addColorStop(0, C.glow); gg.addColorStop(1, C.glow.replace(/[\d.]+\)$/, '0)')); x.fillStyle = gg; x.fillRect(a - 13, b - 13, 26, 26); x.globalAlpha = 1; x.fillStyle = C.pulse; x.beginPath(); x.arc(a, b, 1.7, 0, 7); x.fill(); x.globalAlpha = 1; });
     };
-    const loop = (t: number) => { raf = requestAnimationFrame(loop); if (!vis || t - last < 32) return; const dt = Math.min(0.1, (t - last) / 1000); last = t; draw(dt); };
+    const loop = (t: number) => { raf = requestAnimationFrame(loop); if (!vis || t - last < 32 || (window as unknown as { __seFast?: boolean }).__seFast) return; const dt = Math.min(0.1, (t - last) / 1000); last = t; draw(dt); };
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }); io.observe(cv);
     const host = (cv.closest('section') || cv.parentElement) as HTMLElement;
     const mv = (e: PointerEvent) => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; };

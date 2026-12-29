@@ -24,7 +24,7 @@ function useClock(ref: React.RefObject<HTMLElement | null>, period: number, draw
   useEffect(() => {
     const el = ref.current; if (!el) return; let raf = 0, vis = false, t0 = 0;
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: [0, 0.08, 0.16, 0.25] }); io.observe(el);
-    const loop = (now: number) => { raf = requestAnimationFrame(loop); if (!vis || document.hidden) { t0 = 0; return; } if (!t0) t0 = now; draw(((now - t0) / 1000) % period); };
+    const loop = (now: number) => { raf = requestAnimationFrame(loop); if ((window as unknown as { __seFast?: boolean }).__seFast) return; if (!vis || document.hidden) { t0 = 0; return; } if (!t0) t0 = now; draw(((now - t0) / 1000) % period); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, [ref, period, draw]);
@@ -57,7 +57,7 @@ function Tracked() {
   }, []));
   return (
     <div className="nwt" ref={ref} aria-hidden="true">
-      <DotGlobe size={124} speed={8} className="nwt-globe" style={{ filter: 'drop-shadow(0 10px 18px rgba(0,0,0,.5))' }} />
+      <DotGlobe size={124} speed={8} className="nwt-globe" style={{ boxShadow: '0 10px 18px rgba(0,0,0,.5)' }} />
       <div className="nwt-side">
         <span className="nwt-num">TRACKING <b data-no-i18n="" /></span>
         <ol className="nwt-st">{STAGES.map((s) => <li key={s}><i />{s}</li>)}</ol>

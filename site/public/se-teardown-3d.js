@@ -539,6 +539,7 @@ export async function mount(host, state) {
     return i;
   };
   const renderAd = (t) => { if (adErr) return -1; try { return renderAd0(t); } catch (e) { adErr = true; renderer.setRenderTarget(null); console.warn('ad', e && e.message); return -1; } };
+  const linked = new Set(); let progsDone = false, listed = false, waitN = 0, emptyN = 0;
   // precompile the commercial's shaders asynchronously so the first frame never stalls; then render 3D chip thumbnails
   let adReady = false;
   const renderThumbs = (TS0, quiet) => { try { resetAd(); const OS = TS0 || 192, TS = Math.min(1024, Math.round(OS * 1.5)), trt = new THREE.WebGLRenderTarget(TS, TS, { samples: 4 }); trt.texture.colorSpace = THREE.SRGBColorSpace; const bg0 = adS.background, cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(); adS.background = null; glint.visible = shG.visible = shB.visible = false;
@@ -559,7 +560,7 @@ export async function mount(host, state) {
     renderer.setRenderTarget(null); vis.forEach(([o, v]) => (o.visible = v)); pr.then(done, done); };
   if (!state.shelf) setTimeout(precompile, 1200);
   // owner (27 Oct): the main stage's shaders too (they used to compile on the first visible frame = a stall on arrival)
-  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { /* R23 #20 (owner: laggy): compile EVERY object's shader, the hidden ones too (finale, reassembly, chips), so jumping to the end of the film never stalls for seconds */ const vis = []; scene.traverse((o) => { vis.push([o, o.visible]); o.visible = true; }); try { renderer.compile(scene, cam); } catch (e) {} vis.forEach(([o, v]) => { o.visible = v; }); }); }
+  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { /* R23 #20 (owner: laggy): compile EVERY object's shader, the hidden ones too (finale, reassembly, chips), so jumping to the end of the film never stalls for seconds */ const vis = []; scene.traverse((o) => { vis.push([o, o.visible]); o.visible = true; }); try { renderer.compile(scene, cam); } catch (e) {} vis.forEach(([o, v]) => { o.visible = v; }); listed = true; }, { timeout: 1500 }); } else listed = true;
   state.renderLib = (TS) => renderThumbs(TS, true);
   // final-call ad = Template B of the shared phone-ad engine (se-phone-ad.js); 3D renderAd stays as fallback
   let ad2 = null, ad2Cv = null, ad2Tex = null, ad2Wait = 0;
@@ -635,13 +636,22 @@ export async function mount(host, state) {
   window.addEventListener('pointermove', onMove, { passive: true });
   let ioV = null, ioN = null, inView = false, nearV = false, lastDraw = 0;
   const tick = () => {
-    if (!alive) return; if (document.hidden) setTimeout(tick, 60); else requestAnimationFrame(tick);
+    if (!alive) return; if (document.hidden) setTimeout(tick, 60); else requestAnimationFrame(tick); if (window.__seFast) return; /* R40: rests while the page flies past */
     // owner (28 Oct, lag): visibility comes from IntersectionObservers, never from measuring the page every frame
     { if (!ioV) { ioV = new IntersectionObserver(([e]) => { inView = e.isIntersecting && e.boundingClientRect.width > 0; }); ioV.observe(host); ioN = new IntersectionObserver(([e]) => { nearV = e.isIntersecting; }, { rootMargin: '300% 0px 300% 0px' }); ioN.observe(host); }
       visible = inView; const r = { width: nearV ? 1 : 0, top: 0, bottom: 0 }, vh = 1;
       // owner (27 Oct): warm-up. Until it has drawn once, the stage draws one frame (off-screen, invisible) as soon as it is
       // within ~3 screens, so textures upload and shaders link BEFORE the visitor arrives, not on the first scroll into it
-      if (!visible) { if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } else if (warmed && warmStep < WARM_P.length && nearV && performance.now() - warmAt > 260) { /* R23 #20 (owner: laggy): while the visitor is still above, draw the film once (invisibly) at each key moment, one per idle slot, so every shader the finale and reassembly use is linked before a jump lands there */ warmAt = performance.now(); const keep = state.p, ks = state.stKf; try { state.p = WARM_P[warmStep]; state.snap = true; frame(); } catch (e) {} state.p = keep; state.stKf = ks; state.snap = true; warmStep++; } return; } }
+      /* R40 (owner: the page freezes while scrolling): the 3D materials are prepared one by one, each on its own small slot and
+         only when the driver says it is ready; nothing is drawn (on screen or off) until all are done, so there is never one long
+         first frame. In view it hurries (a slot every 24 ms); above it, it waits for quiet moments. */
+      const calm = performance.now() - (window.__seScrollAt || 0) > 350;
+      if (!progsDone) { if (!(window.__seBooted || performance.now() > 2500) || (!visible && !calm) || performance.now() - warmAt < (visible ? 24 : 90)) return; warmAt = performance.now();
+        const list = renderer.info.programs || []; if (!listed || !list.length) { if (++emptyN > 120) progsDone = true; return; }
+        const bt = performance.now(); for (;;) { const pr = list.find((q) => !linked.has(q)); if (!pr) { progsDone = true; break; } if (pr.isReady && !pr.isReady() && ++waitN < 60) return; waitN = 0; linked.add(pr); try { pr.getUniforms(); pr.getAttributes(); } catch (e) {} if (performance.now() - bt > 6) return; } }
+      if (!visible) {
+        if (!calm) return;
+        if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } else if (warmed && warmStep < WARM_P.length && nearV && performance.now() - warmAt > 260) { /* R23 #20 (owner: laggy): while the visitor is still above, draw the film once (invisibly) at each key moment, one per idle slot, so every shader the finale and reassembly use is linked before a jump lands there */ warmAt = performance.now(); const keep = state.p, ks = state.stKf; try { state.p = WARM_P[warmStep]; state.snap = true; frame(); } catch (e) {} state.p = keep; state.stKf = ks; state.snap = true; warmStep++; } return; } }
     // R12 speed (owner: fans at full power): full 60 fps only while the scroll is moving the stack; when it is just
     // turning slowly in the studio, 30 fps looks the same and halves the work
     { const now = performance.now(), moving = Math.abs(state.p - p) > 0.0004 || state.snap; if (!moving && now - lastDraw < 31) return; lastDraw = now; }

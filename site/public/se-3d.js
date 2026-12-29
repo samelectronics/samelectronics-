@@ -72,7 +72,7 @@ function logoTexture(THREE) { return new Promise((res) => new THREE.TextureLoade
 function loop(host, r, cam, scene, onFrame) {
   let alive = true, vis = true, w = 0, h = 0, t0 = performance.now();
   const io = new IntersectionObserver(([e]) => (vis = e.isIntersecting), { threshold: 0.01 }); io.observe(host);
-  const tick = (now) => { if (!alive) return; requestAnimationFrame(tick); if (!vis || document.hidden) return; const b = host.getBoundingClientRect(); if (b.width !== w || b.height !== h) { w = b.width; h = b.height; r.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); } onFrame((now - t0) / 1000); r.render(scene, cam); };
+  const tick = (now) => { if (!alive) return; requestAnimationFrame(tick); if (!vis || document.hidden || window.__seFast) return; const b = host.getBoundingClientRect(); if (b.width !== w || b.height !== h) { w = b.width; h = b.height; r.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); } onFrame((now - t0) / 1000); r.render(scene, cam); };
   requestAnimationFrame(tick);
   return () => { alive = false; io.disconnect(); r.dispose(); };
 }

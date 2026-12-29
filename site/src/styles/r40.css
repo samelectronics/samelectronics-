@@ -42,16 +42,19 @@ html body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section.sp-sec.y, section#qual
 /* one drifting shine and one quiet warm light, identical in every section; the old per-section overlays are off */
 html body:not(#m0):not(#m1) .se-tex :is(.pl, .gr, .lt) { display: none !important; }
 html body:not(#m0):not(#m1) .se-tex { opacity: 1 !important; display: block !important; }
-html body:not(#m0):not(#m1) .se-tex .st { left: 18% !important; top: -30% !important; width: 300px !important; height: 160% !important; transform: rotate(28deg); -webkit-mask-image: none !important; mask-image: none !important; animation: m40Shine 26s ease-in-out infinite alternate !important; }
+html body:not(#m0):not(#m1) .se-tex .st { left: 18% !important; top: -30% !important; width: 420px !important; height: 1500px !important; transform: rotate(28deg); -webkit-mask-image: none !important; mask-image: none !important; animation: m40Shine 26s ease-in-out infinite alternate !important; }
 html body:not(#m0):not(#m1) .se-tex.r .st { animation-delay: -13s !important; }
 html[dir='rtl'] body:not(#m0):not(#m1) .se-tex .st { left: auto !important; right: 12% !important; animation-name: m40ShineR !important; }
 @keyframes m40Shine { from { transform: translateX(0) rotate(28deg); } to { transform: translateX(56vw) rotate(28deg); } }
 @keyframes m40ShineR { from { transform: translateX(0) rotate(-28deg); } to { transform: translateX(-56vw) rotate(-28deg); } }
-html body:not(#m0):not(#m1) .se-tex-dark .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.1), rgba(255,255,255,0)) !important; }
-html body:not(#m0):not(#m1) .se-tex-light .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0)) !important; }
-html body:not(#m0):not(#m1) .se-tex-yel .st { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.3), rgba(255,255,255,0)) !important; }
+html body:not(#m0):not(#m1) .se-tex-dark .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.12), rgba(255,255,255,0)) !important; }
+html body:not(#m0):not(#m1) .se-tex-light .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,0)) !important; }
+html body:not(#m0):not(#m1) .se-tex-yel .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.34), rgba(255,255,255,0)) !important; }
 @media (prefers-reduced-motion: reduce) { html body:not(#m0):not(#m1) .se-tex .st { animation: none !important; } }
-html body:not(#m0):not(#m1) .se-tex-dark .led { left: 34%; top: 260px; width: 760px; height: 760px; margin: -380px 0 0 -380px; background: radial-gradient(closest-side, rgba(255,205,70,.17), rgba(247,192,50,.08) 40%, rgba(247,192,50,0)); }
+html body:not(#m0):not(#m1) .se-tex-dark .led { animation: none; left: 34%; top: 260px; width: 760px; height: 760px; margin: -380px 0 0 -380px; background: radial-gradient(closest-side, rgba(255,205,70,.17), rgba(247,192,50,.08) 40%, rgba(247,192,50,0)); }
+/* the pointer light only exists while the pointer is in the section */
+html body .se-tex .sh { visibility: hidden; transition: opacity .45s ease, visibility 0s .45s !important; }
+html body .se-tex.lit .sh { visibility: visible; transition: opacity .45s ease, visibility 0s !important; }
 /* sections that painted their own stripes, blobs or sheens on top */
 html body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section#social.fw, section#reviews.rv):is(::before, ::after), html body:not(#m0):not(#m1) section.fq-sec::before { display: none !important; }
 
@@ -125,4 +128,6 @@ html body .se-boot-bg { background: none !important; }
 @keyframes lmkBloom { 0% { opacity: 1; } 30% { opacity: 2.4; stroke: #FFE9A8; } 100% { opacity: 1.2; } }
 @keyframes lmkShine { 0% { opacity: 1; background-position: 130% 0; } 100% { opacity: 1; background-position: -40% 0; } }
 @media (prefers-reduced-motion: reduce) { .lmk-glow, .lmk.in .lmk-g, .lmk.in::after { animation: none; } }
-@media (max-width: 640px) { .ps-v .lmk { transform: scale(.85); } }
+/* page switch: the logo sits at one exact spot (centre, 70px up) before and after React draws it, however long the page name is */
+html body .ps-c { position: absolute; top: calc(50% - 174px); left: 0; right: 0; }
+html.se-pswitch body::after { width: 160px; height: 160px; margin: -80px 0 0 -80px; top: calc(50% - 70px); }

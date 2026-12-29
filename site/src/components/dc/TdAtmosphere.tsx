@@ -16,7 +16,7 @@ export default function TdAtmosphere({ gated = false }: { gated?: boolean }) {
     const size = () => { const d = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; W = w; H = h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); ctx.setTransform(d, 0, 0, d, 0, 0); };
     const ro = new ResizeObserver(size); ro.observe(cv); size();
     const draw = (now: number) => {
-      raf = requestAnimationFrame(draw); if (!vis || !W) return; if (!t0) t0 = now; const t = reduce ? 0 : (now - t0) / 1000;
+      raf = requestAnimationFrame(draw); if (!vis || !W || (window as unknown as { __seFast?: boolean }).__seFast) return; if (!t0) t0 = now; const t = reduce ? 0 : (now - t0) / 1000;
       ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'screen';
       // H.2.5b (owner UC9: the yellow circles must not appear before the final call; the dust turns into them there): in the
       // Teardown the soft lights and circles follow the phone's final stand (window.__tdStand, 0 → 1, set by se-teardown-3d.js)

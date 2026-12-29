@@ -2,7 +2,7 @@
 
 Everything the owner wrote for Home and the rules shared by the whole site: the angry message, the long list, and the
 Complete Comments document. A box is ticked only after the thing was looked at AND used on the built site, with a short
-note of what was checked. Older ticks elsewhere do not count here. Sounds and how motion feels are for the owner to confirm.
+note of what was checked. Older ticks elsewhere do not count here. Sounds and how motion feels are for the owner to confirm. `[~]` = built and tested, waiting for the owner's eye.
 
 ## 1 · Your angry message (what is wrong now)
 - [ ] H1 Many comments ignored, some repeated; not every button and feature tested
@@ -10,7 +10,8 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H3 Language and currency pop-ups got worse: keep Samsoom, look like the welcome pop-up
 - [ ] H4 Notification sounds don't share the rules, collide and make weird noises
 - [ ] H5 Achievement pop-up got bigger; elements and text collide
-- [ ] H6 Backgrounds: rules not followed, sections don't share the Home hero material
+- [~] H6 Backgrounds: rules not followed, sections don't share the Home hero material
+  - R40: diagonal steel reflections like the hero on every graphite, white and yellow section; looked at 13 Home views on laptop
 - [ ] H7 Ads not redesigned or tested: iPad hero, teardown, rig
 - [ ] H8 Button rules, icons and logos still broken
 - [ ] H9 Tutorial, achievements, noises and sounds off
@@ -19,15 +20,19 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H12 Animations and speed still an issue
 - [ ] H13 Samsoom lost his touches and his jokes
 - [ ] H14 Part family pictures: horrible, cartoonish, wrong size, wrong place
-- [ ] H15 Loading screen still cheap: black outline plus a spinning thing, when there is already a glow loading circle
+- [~] H15 Loading screen still cheap: black outline plus a spinning thing, when there is already a glow loading circle
+  - R40: outline, comet, sparks and second ring deleted; one glowing circle; first visit + page switch, laptop and phone
 - [ ] H16 When something is fixed, fix it everywhere it appears
 - [ ] H17 More original, nicer design; section by section, given time
 
 ## 2 · Your long list (still applies)
 - [ ] H18 Models: best photo per model, cut well; every model in Find My Part and Add device even if not stocked; no 'All'; pick several
-- [ ] H19 Loading screen: no cheap thick ring, back to the more branded, professional one
-- [ ] H20 Loading screen: sliding bold techy words, nice and well sized?
-- [ ] H21 Scrolling gently on the hero drags you half way across the site
+- [~] H19 Loading screen: no cheap thick ring, back to the more branded, professional one
+  - same as above; the logo no longer jumps when a page switches (measured)
+- [~] H20 Loading screen: sliding bold techy words, nice and well sized?
+  - kept, faded behind the logo; looked at on laptop and phone
+- [~] H21 Scrolling gently on the hero drags you half way across the site
+  - hero, 9 gentle swipes: moves at most what was pushed, no scripted scroll runs; owner to feel it on a real touchpad
 - [ ] H22 Scroll bars: never dead yellow, always the glowing brand yellow, the same everywhere
 - [ ] H23 Time box in the bar lost its rounded edges
 - [ ] H24 Hero circuits next to the iPad and the phone / tablet positions: back to the screenshots in the PDF
@@ -37,8 +42,10 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H28 WhatsApp / WeChat buttons in the hero look transparent, not like buttons
 - [ ] H29 Pop-ups always have an X; mouse on or press stops the timer or takes you where needed
 - [ ] H30 Achievements always at the top; with more than one, the older goes slightly below the newer
-- [ ] H31 Touchpad doesn't scroll
-- [ ] H32 Dragging the scroll bar fast is very laggy; speed
+- [~] H31 Touchpad doesn't scroll
+  - cause found: the hero phone swallowed the wheel (0 px in 8 swipes). Now it scrolls; ads change by arrows or sideways swipe. 5 other pages: 240 px sent, 240 px moved
+- [~] H32 Dragging the scroll bar fast is very laggy; speed
+  - live drawings rest while flying past, 3D prepared in slices: test stretches 12.4 to 5.8 s and 13.5 to 7.1 s, longest freeze 4.5 to 2.1 s, on a computer with no graphics card; real laptop still to be felt
 - [ ] H33 Teardown: parts lost the glow outline when opened
 - [ ] H34 Teardown: better, ultra-real 3D parts, some more; Accessories get their own play
 - [ ] H35 Final call: Accessories come off the front (screen protector peels off), Tools come from behind the phone without changing it
@@ -143,3 +150,8 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] K4 "THE ACHEIEVMTNS NEED TO BE IMRPOVED ... POP UPS ARENT NCIE ... NOT HEAVY AND WOW LOOKING ... PLS finalize them and plan them out better, and the different levels"
 - [ ] K5 "Maybe idk when u collec tall of them form one level a huge pop up shows ... entropy ... sound effect of each achievement flying in ... spread in order then the level the message ... buttons and x on top ... qu
 - [ ] K6 "ill soon upload multiple files showing each model of each brand ... include them all instead of those cheap drawn ones in find my part and my device list ... each model real look ... in screens-at-tilt angle .
+
+## Found while testing (not in the owner's comments)
+- [x] Arabic, Farsi, Urdu on phone: the hero text was pushed off the right edge. Fixed, looked at in all three + Arabic tablet.
+- [x] Phone hero: the top line began with a stray dot, "SINCE 2003" was hidden. Fixed.
+- [x] Slow computers: a late scroll was taken for a scroll-bar drag and the whole teardown was skipped. Fixed, 12 steps play in order.

@@ -21,8 +21,8 @@ export async function mountDevice3D(el, o = {}) {
   const cvs = document.createElement('canvas'); cvs.setAttribute('aria-hidden', 'true'); cvs.className = 'se-dev-gl';
   Object.assign(cvs.style, { position: 'absolute', pointerEvents: 'none', display: 'block', maxWidth: 'none', zIndex: String((parseInt(getComputedStyle(el).zIndex) || 3) - 1 + 0) });
   el.parentElement.insertBefore(cvs, el);
-  const r = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'low-power' });
-  r.debug.checkShaderErrors = false; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  const r = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'low-power' }); r.debug.checkShaderErrors = false;
+  r.debug.checkShaderErrors = false; { let sw = false; try { const g = r.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); sw = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''); } catch (e) {} r.setPixelRatio(sw ? 0.7 : Math.min(window.devicePixelRatio || 1, 1.75)); } /* no graphics card: draw lighter so the page never stalls */ r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; pm.dispose();
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-500, 900, 900); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffdf9a, 1.2); rim.position.set(900, 200, -300); scene.add(rim);
@@ -44,7 +44,7 @@ export async function mountDevice3D(el, o = {}) {
   frame.dataset.gl = '1'; if (slab) slab.dataset.gl = '1'; el.classList.add('gl-on');
   const tick = (now) => {
     if (!alive) return; requestAnimationFrame(tick);
-    if (!vis || document.hidden) return;
+    if (!vis || document.hidden || window.__seFast) return;
     const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
     if (w !== W || h !== H) { W = w; H = h; build(); }
     const nw = Math.round(W * 1.6), nh = Math.round(H * 1.3);

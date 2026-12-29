@@ -19,8 +19,8 @@ export async function mountFeedPhone(fx) {
   const tiltEl = fx.querySelector('.fx-tilt'), bodyEl = fx.querySelector('.fx-body');
   if (!tiltEl || !bodyEl) return () => {};
   const cvs = document.createElement('canvas'); cvs.className = 'fx-gl'; Object.assign(cvs.style, { position: 'absolute', pointerEvents: 'none', zIndex: '0', display: 'block', maxWidth: 'none' }); cvs.setAttribute('aria-hidden', 'true'); fx.insertBefore(cvs, fx.firstChild);
-  const r = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'low-power' });
-  r.debug.checkShaderErrors = false; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  const r = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'low-power' }); r.debug.checkShaderErrors = false;
+  r.debug.checkShaderErrors = false; { let sw = false; try { const g = r.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); sw = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''); } catch (e) {} r.setPixelRatio(sw ? 0.7 : Math.min(window.devicePixelRatio || 1, 1.75)); } /* no graphics card: draw lighter so the page never stalls */ r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; pm.dispose();
   const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-400, 900, 900); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffe2a0, 1.2); rim.position.set(900, 200, -300); scene.add(rim);
@@ -63,7 +63,7 @@ export async function mountFeedPhone(fx) {
     return true; };
   const tick = (now) => {
     if (!alive) return; requestAnimationFrame(tick);
-    if (!vis || document.hidden) return; if (!size() || !built) return;
+    if (!vis || document.hidden || window.__seFast) return; if (!size() || !built) return;
     const t = (now - t0) / 1000, s = rtl() ? -1 : 1;
     intro = Math.min(1, intro + 1 / 54); const e = 1 - Math.pow(1 - intro, 3);
     const py = stageEl ? parseFloat(stageEl.style.getPropertyValue('--py')) || 0 : 0, px = stageEl ? parseFloat(stageEl.style.getPropertyValue('--px')) || 0 : 0;

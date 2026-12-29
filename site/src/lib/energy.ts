@@ -185,7 +185,7 @@ const live = new Set<Gutter>(); let raf = 0, last = 0;
 const reduce = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 let io: IntersectionObserver | null = null; const byEl = new WeakMap<Element, Gutter>();
 function loop(t: number) {
-  raf = requestAnimationFrame(loop); if (t - last < 32) return; last = t;
+  raf = requestAnimationFrame(loop); if (t - last < 32 || (window as unknown as { __seFast?: boolean }).__seFast) return; last = t;
   let any = false; live.forEach((g) => { if (g.vis) { any = true; g.frame(t / 1000, reduce()); } });
   if (!any && live.size === 0) { cancelAnimationFrame(raf); raf = 0; }
 }

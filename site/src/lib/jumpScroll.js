@@ -35,9 +35,22 @@ if (typeof window !== 'undefined' && !window.__seJumpWatch) {
   window.addEventListener('touchmove', input, { passive: true, capture: true });
   window.addEventListener('keydown', (e) => { if (/^(Home|End|PageUp|PageDown)$/.test(e.key)) markJump(1200); else input(); }, { capture: true });
   window.addEventListener('pointerdown', (e) => { if (e.clientX >= document.documentElement.clientWidth) markJump(1500); }, { capture: true }); // on the scrollbar
+  // R40 (owner: "dragging the scroll bar fast is very laggy"): while the page flies past (faster than 2.5 px per ms, or more than 80 px in one frame on a slow computer; never during the site's own guided steps) every live
+  // drawing rests (circuits, globes, 3D parts, films all check window.__seFast) and picks up 140 ms after it slows down
+  let fy = window.scrollY, ft = performance.now(), fo = 0;
+  window.addEventListener('scroll', () => { const n = performance.now(), y = window.scrollY, dt = Math.max(8, n - ft), dy = Math.abs(y - fy), v = dy / dt; fy = y; ft = n; window.__seScrollAt = n;
+    if (!window.__seOwnScroll && dt < 400 && (v > 2.5 || dy > 80)) { window.__seFast = true; clearTimeout(fo); fo = setTimeout(() => { window.__seFast = false; }, 140); } }, { passive: true });
   let lastY = 0;
-  window.addEventListener('scroll', () => { const y = window.scrollY, dy = Math.abs(y - lastY); lastY = y; if (performance.now() - lastIn > 250 && !window.__seOwnScroll && dy > 40) markJump(500); }, { passive: true });
+  window.addEventListener('scroll', () => { const y = window.scrollY, dy = Math.abs(y - lastY); lastY = y; if (performance.now() - lastIn > 900 && !window.__seOwnScroll && dy > 40) markJump(500); /* R40: was 250 ms; on a slow computer a wheel turn lands later than that, was taken for a scroll-bar drag, and the teardown was skipped */ }, { passive: true });
   window.seJumpTo = jumpTo; window.__seCancelJump = () => { cancelAnimationFrame(raf); window.__seJumpUntil = 0; window.__seJumpForced = 0; };
+}
+
+/** R40 (owner: "the touchpad doesn't scroll" / "laggy"): one listener anywhere that may stop the wheel makes the browser ask
+ *  the page before EVERY scroll, everywhere. A held section therefore only listens while it is on screen. Returns off(). */
+export function wheelWhileOnScreen(el, fn, type = 'wheel') {
+  let on = false; const set = (v) => { if (v === on) return; on = v; window[v ? 'addEventListener' : 'removeEventListener'](type, fn, { passive: false }); };
+  const io = new IntersectionObserver((es) => set(es[es.length - 1].isIntersecting)); io.observe(el);
+  return () => { io.disconnect(); set(false); };
 }
 
 /**
@@ -74,6 +87,6 @@ export function stepScroller(o) {
     if (Math.sign(acc) !== dir) acc = 0; acc += dy; if (Math.abs(acc) < 40) return;
     used = true; acc = 0; go(Math.max(0, Math.min(last, i + dir)));
   };
-  window.addEventListener('wheel', onWheel, { passive: false });
-  return () => { window.removeEventListener('wheel', onWheel); cancelAnimationFrame(sraf); };
+  const offW = wheelWhileOnScreen(o.el, onWheel);
+  return () => { offW(); cancelAnimationFrame(sraf); };
 }

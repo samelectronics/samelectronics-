@@ -51,7 +51,7 @@ html body #top[data-tabp] [data-hero-text] { zoom: var(--hd-tz, 1.42) !important
 html[dir='rtl'] body #top[data-tabp] [data-hero-text] { left: auto !important; right: var(--hd-tl, 56px) !important; }
 @media (max-width: 720px) and (orientation: portrait) {
   html[dir] body #top [data-hero-text] { left: 5.5vw !important; right: auto !important; width: 89vw !important; }
-  html[dir='rtl'] body #top [data-hero-text] { left: auto !important; right: 5.5vw !important; }
+  html[dir='rtl'] body #top [data-hero-text] { left: 5.5vw !important; right: auto !important; } /* R40: the hero's inner box is wider than the phone, so measuring from its right edge threw the Arabic, Farsi and Urdu text off the screen */
 }
 
 /* ---- the links row (upright): part of the bar itself (same graphite, no box, no track). Four equal cells across the

@@ -571,7 +571,7 @@ class Component extends DCLogic {
   pushRecent(q) { q = (q || '').trim(); if (!q) return; const r = [q, ...this.recent().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 6); try { sessionStorage.setItem('se-recent', JSON.stringify(r)); } catch (e) {} }
   // Issue 1B: the hero reel's clock. Every reel animation is a CSS animation on the same 32s loop (10 ads × 3.2s);
   // this keeps them all on one master clock (so no card ever drifts or glitches), pauses it while the mouse is
-  // over the phone, and browses with the arrows, the wheel or a swipe using the same scroll-in movement.
+  // over the phone, and browses with the arrows or a sideways swipe using the same scroll-in movement.
   reelCtl() {
     if (this._rc) return this._rc;
     // owner (28 Oct): ONE controller for the whole page. The page logic can be instantiated twice; two controllers each
@@ -608,23 +608,18 @@ class Component extends DCLogic {
       else { const a = master(), i = Math.floor(a / STEP), b = i * STEP; /* the scroll-in of the shown ad, played backwards: the previous ad slides back down */ tw = { a, b, t0: performance.now(), dur: Math.max(260, Math.min(620, (a - b) * 0.6)), then: () => { V = mOf(i - 1); if (hov) held = true; } }; } };
     const enterH = () => { clearTimeout(this._rcLeave); hov = true; };
     const leaveH = () => { hov = false; held = false; fpos = null; };
-    // wheel / trackpad: one gesture = one ad; momentum tails are ignored until quiet
-    let wAcc = 0, wArmed = true, wQuiet = 0, wDone = 0, wLast = 0;
-    const wheel = (e) => { e.preventDefault(); enterH(); const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, ad = Math.abs(dy), now = performance.now();
-      clearTimeout(wQuiet); const quiet = () => { if (performance.now() < wDone) { wQuiet = setTimeout(quiet, wDone - performance.now() + 20); return; } wAcc = 0; wArmed = true; wLast = 0; }; wQuiet = setTimeout(quiet, 260); /* re-arms only after quiet AND after the move finished */
-      if (!wArmed && now >= wDone && ad > wLast * 2 + 10) { wArmed = true; wAcc = 0; }
-      wLast = ad; if (!wArmed) return; wAcc += dy; if (Math.abs(wAcc) < 28) return;
-      wArmed = false; wDone = now + 900; go(wAcc > 0 ? 1 : -1); wAcc = 0; };
+    // R40 (owner: "the touchpad doesn't scroll"): over this phone the wheel used to change the ad and the page stood still.
+    // The wheel and an up/down finger now always scroll the page; the arrows and a sideways swipe change the ad.
     // finger: the feed follows the finger, max one ad per swipe, then springs to the nearest ad
-    let tStart = null, tY0 = 0, tT0 = 0, tH = 400;
-    const ts = (e) => { clearTimeout(this._rcLeave); hov = true; tw = null; tStart = Math.round(posOf(master())); fpos = posOf(master()); tY0 = e.touches[0].clientY; tT0 = performance.now(); tH = (el && el.getBoundingClientRect().height) || 400; };
-    const tm = (e) => { if (tStart == null) return; e.preventDefault(); const d = (tY0 - e.touches[0].clientY) / (tH * 0.8); fpos = tStart + Math.max(-1, Math.min(1, d)); V = mOf(fpos); };
-    const te = (e) => { if (tStart == null) return; const dy = tY0 - e.changedTouches[0].clientY, d = fpos - tStart, v = dy / Math.max(1, performance.now() - tT0); if (Math.abs(dy) > 8) { e.preventDefault(); this._swiped = Date.now(); }
+    let tStart = null, tX0 = 0, tY0 = 0, tT0 = 0, tH = 400, side = 0;
+    const ts = (e) => { side = 0; tStart = Math.round(posOf(master())); tX0 = e.touches[0].clientX; tY0 = e.touches[0].clientY; tT0 = performance.now(); tH = (el && el.getBoundingClientRect().width) || 200; };
+    const tm = (e) => { if (tStart == null) return; const mx = Math.abs(e.touches[0].clientX - tX0), my = Math.abs(e.touches[0].clientY - tY0); if (!side) { if (Math.max(mx, my) < 8) return; if (my >= mx) { tStart = null; return; } side = 1; clearTimeout(this._rcLeave); hov = true; tw = null; } if (e.cancelable) e.preventDefault(); const rtl = document.documentElement.dir === 'rtl' ? -1 : 1, d = (rtl * (tX0 - e.touches[0].clientX)) / (tH * 0.8); fpos = tStart + Math.max(-1, Math.min(1, d)); V = mOf(fpos); };
+    const te = (e) => { if (tStart == null || !side) { tStart = null; return; } const dy = (document.documentElement.dir === 'rtl' ? -1 : 1) * (tX0 - e.changedTouches[0].clientX), d = fpos - tStart, v = dy / Math.max(1, performance.now() - tT0); if (Math.abs(dy) > 8) { e.preventDefault(); this._swiped = Date.now(); }
       const dir = Math.abs(d) > 0.2 || Math.abs(v) > 0.5 ? Math.sign(d || dy) : 0, to = tStart + dir, a = fpos; tStart = null;
       const t0 = performance.now(), stepF = (n) => { const k = Math.min(1, (n - t0) / 320), e2 = 1 - Math.pow(1 - k, 3); fpos = a + (to - a) * e2; V = mOf(fpos); if (k < 1) requestAnimationFrame(stepF); else { fpos = null; V = mOf(to); held = true; this._rcLeave = setTimeout(leaveH, 1500); } }; requestAnimationFrame(stepF); };
     window.seReel = { pause, resume, go, master, sync: apply, at: (ms) => { V = ms; held = true; apply(); } };
     return (this._rc = window.__seRC = {
-      ref: (n) => { if (el) { el.removeEventListener('wheel', wheel); el.removeEventListener('touchstart', ts); el.removeEventListener('touchmove', tm); el.removeEventListener('touchend', te); } el = n; if (n) { vio.disconnect(); vio.observe(n); requestAnimationFrame(() => { collect(); apply(); requestAnimationFrame(() => { const r = document.querySelector('[data-se-reel]'); if (r) r.classList.add('se-reel-on'); }); }); n.addEventListener('wheel', wheel, { passive: false }); n.addEventListener('touchstart', ts, { passive: true }); n.addEventListener('touchmove', tm, { passive: false }); n.addEventListener('touchend', te, { passive: false }); } },
+      ref: (n) => { if (el) { el.removeEventListener('touchstart', ts); el.removeEventListener('touchmove', tm); el.removeEventListener('touchend', te); } el = n; if (n) { vio.disconnect(); vio.observe(n); requestAnimationFrame(() => { collect(); apply(); requestAnimationFrame(() => { const r = document.querySelector('[data-se-reel]'); if (r) r.classList.add('se-reel-on'); }); }); n.addEventListener('touchstart', ts, { passive: true }); n.addEventListener('touchmove', tm, { passive: false }); n.addEventListener('touchend', te, { passive: false }); } },
       enter: enterH, leave: leaveH,
       prev: (e) => { e && e.stopPropagation(); go(-1); },
       next: (e) => { e && e.stopPropagation(); go(1); },

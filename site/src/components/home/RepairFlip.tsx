@@ -19,7 +19,7 @@ export default function RepairFlip({ w = 480, zoom = 1.45, fit = 'cover', classN
     const load = () => { if (loaded) return; loaded = true; for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = src(i, w); imgs.push(im); } };
     const draw = (i: number) => { const im = imgs[i]; if (!im || !im.complete || !im.naturalWidth) return false; const W = cv.width, H = cv.height, s = (fit === 'contain' ? Math.min(W / im.naturalWidth, H / im.naturalHeight) : Math.max(W / im.naturalWidth, H / im.naturalHeight)) * zoom, dw = im.naturalWidth * s, dh = im.naturalHeight * s;
       x.clearRect(0, 0, W, H); x.drawImage(im, (W - dw) / 2, (H - dh) / 2 - H * 0.035, dw, dh); return true; };
-    const loop = (n: number) => { raf = requestAnimationFrame(loop); if (!vis) return; if (!t0) t0 = n;
+    const loop = (n: number) => { raf = requestAnimationFrame(loop); if (!vis || (window as unknown as { __seFast?: boolean }).__seFast) return; if (!t0) t0 = n;
       const t = ((n - t0) / 1000) % LOOP, f = t < HOLD0 ? 0 : t > HOLD0 + PLAY ? 1 : (t - HOLD0) / PLAY, i = Math.round(f * (N - 1));
       if (i !== lastI && draw(i)) lastI = i;
       const ph = phaseAt(f); if (ph !== lastP) { lastP = ph; cb.current && cb.current(ph); } };

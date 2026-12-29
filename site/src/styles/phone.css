@@ -178,7 +178,6 @@
 @media (max-width: 720px) {
   #top [data-hero-text] { zoom: 2; left: 16px !important; top: 92px !important; width: calc(100vw - 32px) !important; gap: 14px !important; }
   #top [data-hero-text] > span:first-child { white-space: normal !important; font-size: 10px !important; line-height: 1.6; letter-spacing: .1em !important; }
-  #top [data-hero-text] > span:first-child > span:first-child { display: none; }
   #top [data-hero-text] h1 { font-size: 40px !important; line-height: 1 !important; }
   #top [data-hero-text] > p { font-size: 15px !important; }
   #top [data-hero-btns] a, #top [data-hero-text] a.scp-5861bbd1 { height: 50px !important; font-size: 15px !important; }
@@ -189,7 +188,7 @@
 @media (max-width: 720px) {
   #top [data-hero-text] > * { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; min-width: 0 !important; }
   #top [data-hero-text] > span:first-child { display: block !important; }
-  #top [data-hero-text] > span:first-child > span:nth-child(2) { margin-inline-end: 6px; }
+  #top [data-hero-text] > span:first-child > span:nth-child(2) { margin-inline: 6px; }
   #top [data-hero-text] form, #top [data-hero-text] form > * { max-width: 100% !important; min-width: 0 !important; }
   #top [data-hero-text] form kbd { display: none !important; }
   #top [data-hero-btns] { display: grid !important; grid-template-columns: 1fr 1fr !important; }

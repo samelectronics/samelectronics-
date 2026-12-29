@@ -43,7 +43,7 @@ export default function TechBg({ tone = 'dark', hud, streaks = 2, className }: {
         x.fillStyle = '#E85C4A'; x.globalAlpha = Math.sin(s * 5) > 0 ? 1 : 0.25; x.beginPath(); x.arc(W - 30 - x.measureText(str).width - 9, H - 23.5, 3, 0, 7); x.fill(); x.globalAlpha = 1; }
     };
     if (reduced) { draw(3); return () => { ro.disconnect(); io.disconnect(); }; }
-    const loop = (now: number) => { raf = requestAnimationFrame(loop); if (!vis || document.hidden || now - lastT < 32) return; lastT = now; draw((now - t0) / 1000); };
+    const loop = (now: number) => { raf = requestAnimationFrame(loop); if (!vis || document.hidden || now - lastT < 32 || (window as unknown as { __seFast?: boolean }).__seFast) return; lastT = now; draw((now - t0) / 1000); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, [tone, hud, streaks]);
