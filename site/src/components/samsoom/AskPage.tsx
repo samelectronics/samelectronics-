@@ -337,7 +337,8 @@ export default function AskPage() {
       const shelf = shelfFor(hist.filter((h) => h.role === 'user').map((h) => h.text));
       const r = await fetch('/api/samsoom', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(20000), body: JSON.stringify({ messages: hist, lang: window.seI18n ? window.seI18n.lang() : 'en', shelf }) });
       const j = r.ok ? await r.json() : { fallback: true };
-      const lk = own || local(text);
+      // a phone we do not list: no part cards (the built-in brain may still hold the phone from an earlier message)
+      const lk0 = own || local(text), lk = shelf.startsWith('NOT LISTED') ? { ...lk0, parts: undefined } : lk0;
       ans = j && !j.fallback && j.text ? (lk.parts ? { ...lk, t: j.text, act: j.action || lk.act } : { t: j.text, act: j.action, emote: emoteFor(text, j.text) || 'happy' }) : lk;
     } catch { ans = own || local(text); }
     ans = styled(ans, cfg.tone);

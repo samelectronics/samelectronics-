@@ -150,7 +150,13 @@ export function think(q: string, ctx: Ctx): Answer {
   // R16 (owner: "he answers my new question about the A54 from before"): the phone from earlier messages is only reused
   // for a real follow-up ("how much with fitting?", "and the battery?"), never for a new, full question
   const followUp = refers || words <= 5;
-  if (!model && followUp && (cat || grade || refers || want(['price', 'how much', 'cost', 'stock', 'warranty', 'repair', 'fix', 'cheapest']))) model = mem.model;
+  // R35: a message that names another brand ("battery for samsung s22?") is a new question even when it is short, so the
+  // earlier phone is not reused (the S22 is not listed; it used to show the iPhone 11 from the message before)
+  const said = (n.match(/(iphone|samsung|galaxy|xiaomi|redmi|poco|huawei|honor|oppo|vivo|pixel|nokia|realme|oneplus|motorola)/) || [])[1];
+  const memBrand = mem.model ? (mem.model.brand_id + ' ' + mem.model.name).toLowerCase() : '';
+  const fam: Record<string, string> = { iphone: 'apple iphone', galaxy: 'samsung', samsung: 'samsung', redmi: 'xiaomi redmi', poco: 'xiaomi poco', xiaomi: 'xiaomi' };
+  const otherBrand = !!said && !!mem.model && !(fam[said] || said).split(' ').some((w) => memBrand.includes(w));
+  if (!model && followUp && !otherBrand && (cat || grade || refers || want(['price', 'how much', 'cost', 'stock', 'warranty', 'repair', 'fix', 'cheapest']))) model = mem.model;
   if (!cat && model && followUp && (grade || refers || want(['price', 'how much', 'cost', 'cheapest', 'warranty']))) cat = mem.cat;
   const biz = !!(model || cat) || Object.keys(CANON).some((k) => has(n0, CANON[k]));
 

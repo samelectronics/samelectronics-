@@ -244,14 +244,16 @@ export function shelfFor(userTexts: string[]): string {
   const recent = userTexts.slice(-6).reverse();
   let model: string | null = null, cat: string | null = null;
   const BRAND = /(iphone|samsung|galaxy|xiaomi|redmi|poco|huawei|honor|oppo|vivo|pixel|nokia|realme|oneplus|motorola|ايفون|آيفون|أيفون|سامسون|[جغ]الا?كسي|شاومي|ريدمي|هواوي)/i;
-  const named = BRAND.test(recent[0] || '');
+  // a NEW phone is a brand with a model number ("samsung s22", "لآيفون 11"); "my iphone" alone is a follow-up
+  const newPhone = (t: string) => BRAND.test(t) && /[0-9\u0660-\u0669]/.test(t);
+  const named = newPhone(recent[0] || '');
   // the phone from an earlier message is kept only for a follow-up ("and the battery?"), never for a new, full question
   // about another phone the shelf does not know
   for (const [i, t] of recent.entries()) {
     const lk = lookup(t);
     if (!cat && lk.cat) cat = lk.cat;
     if (lk.model) { model = lk.model; break; }
-    if (i === 0 && ((t.trim().split(/\s+/).length > 5 && !/^\s*(and|what about|how about|و|طيب|وال)/i.test(t)) || BRAND.test(t))) break;
+    if (i === 0 && ((t.trim().split(/\s+/).length > 5 && !/^\s*(and|what about|how about|و|طيب|وال)/i.test(t)) || newPhone(t))) break;
   }
   const all = products().filter((p) => p.visible !== false);
   const line = (p: Product) => {
