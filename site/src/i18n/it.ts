@@ -5200,5 +5200,6 @@ const DICT: Record<string, string> = {
   "Is airplane mode on?": "La modalità aereo è attiva?",
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Il tuo dispositivo ha perso tutte le connessioni insieme. Disattiva la modalità aereo e riprendi da dove eri.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Controlla il Wi-Fi e che la modalità aereo sia spenta. Le pagine aperte restano visibili.",
+  "Take any phone apart.": "Smonta qualsiasi telefono.",
 };
 export default DICT;

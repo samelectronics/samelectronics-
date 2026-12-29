@@ -2062,3 +2062,5 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [x] R40-4 "Dark" buttons were white with an outline: filled graphite again.
 - [ ] R40-5 Dark mode is NOT dark: white sections and the Shop stay white, only pop-ups turn (J5 above was ticked wrongly). To do.
 - [ ] R40-6 The rest of the Home list (loading screen, scroll, scrollbar, hero circuits, iPad ad, mouse glow, buttons, pop-ups, teardown, rig, families, sounds). To do next.
+
+- 29 Dec (R41): the iPad, teardown and rig ads rebuilt in one cinema style; rig section relaid for phone and tablet, end buttons fixed, ad waits for the three ticks. Waiting for the owner to look.

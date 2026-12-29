@@ -179,3 +179,38 @@ html body :is(.wf-btn.line, .wf-add, .wf-send2.more, .mt-go2, .vs-fullbtn, #visi
   box-shadow: 0 12px 20px -12px rgba(0, 0, 0, .7), 0 2px 0 #1A1B1D, inset 0 1px 0 rgba(255, 255, 255, .2) !important; }
 html body :is(.wf-btn.line, .wf-add, .wf-send2.more, .mt-go2, .vs-fullbtn, #visit .vs-btn.line, #visit .vs-send .vs-btn.line, #story .st-btn.line, #story .st-btn.dark, footer .ft-msg-b, footer .scp-c7f2fba0, footer .scp-4cbed5d4):hover {
   background: linear-gradient(180deg, #5C5F62 0%, #4C4E52 46%, #414346 100%) !important; box-shadow: 0 16px 24px -12px rgba(0, 0, 0, .75), 0 2px 0 #1A1B1D, inset 0 1px 0 rgba(255, 255, 255, .26), 0 0 20px -4px rgba(247, 192, 50, .55) !important; }
+
+/* ── R41 · the rig (H45, D6): two real buttons on yellow (graphite and white, never yellow on yellow), a tighter column so
+   they are in view while the test runs, and an upright layout that flows like every other section ── */
+html body #quality.bt .bt-pin { top: var(--pt, 0px) !important; }
+html body #quality.bt a.r36-k.y { background: linear-gradient(180deg, #45474B, #3D3E3F 50%, #303235) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 12px 22px -14px rgba(38,40,43,.7) !important; }
+html body #quality.bt a.r36-k.y > i { background: #F7C032; color: #26282B; }
+html body #quality.bt a.r36-k.y .ar { color: #F7C032; }
+html body #quality.bt a.r36-k.g { background: linear-gradient(180deg, #FFFFFF, #F1F2F4) !important; color: #26282B !important; border: 0 !important; box-shadow: inset 0 1px 0 #fff, 0 12px 22px -14px rgba(38,40,43,.6) !important; }
+html body #quality.bt a.r36-k.g > i { background: rgba(38,40,43,.09); color: #26282B; }
+html body #quality.bt a.r36-k.g .ar { color: #26282B; }
+@media (min-width: 1101px), (orientation: landscape) {
+  html body #quality.bt .bt-p { max-width: none; margin-bottom: 22px; }
+  html body #quality.bt .bt-words { gap: 14px; }
+  html body #quality.bt .bt-today { margin-top: 20px; padding-top: 14px; }
+}
+@media (max-width: 1100px) and (max-aspect-ratio: 10/11) {
+  html body #quality.bt { height: auto !important; }
+  html body #quality.bt::after { content: ''; display: block; height: 140vh; background: none; position: static; }
+  html body #quality.bt .bt-pin { height: auto !important; padding: calc(64px * var(--rs)) 0 calc(56px * var(--rs)); overflow: clip; }
+  html body #quality.bt .bt-box { --rk: calc((100vw - 2 * var(--rs-edge)) / 1px); position: relative; left: 0; top: 0; width: 100%; height: auto !important; transform: none; display: flex; flex-direction: column; padding: 0 var(--rs-edge); box-sizing: border-box; }
+  html body #quality.bt .bt-left { display: contents; }
+  html body #quality.bt .bt-eb { order: 1; } html body #quality.bt .bt-h { order: 2; } html body #quality.bt .bt-p { order: 3; margin-bottom: calc(26px * var(--rs)); }
+  html body #quality.bt .bt-words { order: 4; gap: calc(6px * var(--rs)); }
+  html body #quality.bt .bt-ring { width: calc(48px * var(--rs)); height: calc(48px * var(--rs)); margin-top: calc(10px * var(--rs)); }
+  html body #quality.bt .bt-word { gap: calc(20px * var(--rs)); }
+  html[dir] body #quality.bt .bt-rigwrap { order: 5; position: relative; left: auto !important; top: auto !important; margin: calc(24px * var(--rs)) auto 0 !important; width: 620px; height: 806px; flex: none; transform: none !important; zoom: var(--rz, .56); }
+  html body #quality.bt .bt-today { order: 6; margin-top: calc(28px * var(--rs)) !important; padding-top: calc(20px * var(--rs)); }
+  html body #quality.bt .bt-cnts { padding-inline-end: 0; }
+  html body #quality.bt .bt-acts { order: 7; flex-wrap: wrap !important; margin-top: calc(22px * var(--rs)) !important; }
+}
+@media (max-width: 720px) and (max-aspect-ratio: 10/11) { html body #quality.bt .bt-acts { flex-direction: column; align-items: stretch !important; } }
+html body #quality.bt .bt-w { font-size: max(11px, calc(72px * var(--rs))); line-height: 1; letter-spacing: -.035em; }
+html[dir='rtl'] body #quality.bt .bt-w { font-size: calc(64px * var(--rs)); line-height: 1.2; letter-spacing: 0; }
+html body:not(#r0):not(#r1):not(#r2) #quality.bt .bt-w > :is(.bt-w-o, .bt-w-f) { font-size: inherit !important; line-height: inherit !important; letter-spacing: inherit !important; }
+html[dir='rtl'] body .sh-skip { right: auto !important; left: 14px !important; transform: none !important; }

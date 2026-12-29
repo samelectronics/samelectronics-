@@ -41,6 +41,8 @@ export function holdAt(el, { onSwipe, onRelease, at } = {}) {
   const chip = document.createElement('button');
   chip.type = 'button'; chip.className = 'sh-skip'; chip.textContent = T('Skip') + ' ›';
   chip.addEventListener('click', () => release());
+  // R41: always just under the header, whatever its height (it sat on top of the menu on phones and tablets)
+  chip.style.setProperty('top', Math.round((head ? Math.max(0, head.getBoundingClientRect().bottom) : 64) + 12) + 'px', 'important');
   document.body.appendChild(chip);
   window.addEventListener('touchstart', ts, { passive: true });
   window.addEventListener('touchmove', tm, { passive: false });

@@ -11,7 +11,6 @@ export const DC_SCRIPTS: string[] = [
   "image-slot.js",
   "se-parts-lib.js",
   "se-globe-data.js",
-  "se-td-reel.js",
   "se-ipad-ad.js"
 ];
 /** Font stylesheets. */

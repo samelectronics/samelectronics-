@@ -5200,5 +5200,6 @@ const DICT: Record<string, string> = {
   "Is airplane mode on?": "Ọnọdụ ụgbọelu ọ gbanyere?",
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Ngwaọrụ gị tufuru njikọ niile otu mgbe. Gbanyụọ ọnọdụ ụgbọelu wee gaa n'ihu ebe ị kwụsịrị.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Lelee Wi-Fi gị na na ọnọdụ ụgbọelu agbanyụọla. Ibe ndị mepere emepe ka na-egosi.",
+  "Take any phone apart.": "Tọghasịa ekwentị ọ bụla.",
 };
 export default DICT;

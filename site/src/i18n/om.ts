@@ -5201,5 +5201,6 @@ const DICT: Record<string, string> = {
   "Is airplane mode on?": "Haalli xiyyaaraa banamaa dhaa?",
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "Meeshaan kee walqunnamtii hunda yeroo tokkotti dhabe. Haala xiyyaaraa cufiitii bakka dhaabdetti itti fufi.",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "Wi-Fi kee fi haalli xiyyaaraa cufamuu isaa mirkaneessi. Fuulli banaman mul'achuu itti fufu.",
+  "Take any phone apart.": "Bilbila kamiyyuu hiiki.",
 };
 export default DICT;

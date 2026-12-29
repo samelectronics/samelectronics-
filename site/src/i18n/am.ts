@@ -5203,5 +5203,6 @@ const DICT: Record<string, string> = {
   "Is airplane mode on?": "የአውሮፕላን ሁነታ በርቷል?",
   "Your device lost every connection at once. Switch airplane mode off and carry on where you stopped.": "መሣሪያዎ ሁሉንም ግንኙነቶች በአንድ ጊዜ አጥቷል። የአውሮፕላን ሁነታን ያጥፉና ካቆሙበት ይቀጥሉ።",
   "Check your Wi-Fi, and that airplane mode is off. Open pages keep showing.": "ዋይፋይዎን እና የአውሮፕላን ሁነታ መጥፋቱን ያረጋግጡ። የተከፈቱ ገጾች መታየታቸውን ይቀጥላሉ።",
+  "Take any phone apart.": "ማንኛውንም ስልክ ይፍቱ።",
 };
 export default DICT;

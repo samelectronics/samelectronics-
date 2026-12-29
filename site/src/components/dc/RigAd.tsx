@@ -1,6 +1,6 @@
 'use client';
 // R12 (owner: "the phone on the rig ends with a weird pattern; bring it to life with an ad like the teardown, dedicated
-// to the qualities and brands"): the rig's phone plays the ad engine (public/se-td-reel.js, reel 'rig') under the test effects.
+// to the qualities and brands"): the rig's phone plays the ad engine (public/se-ipad-ad.js, reel "rig") under the test effects.
 import React, { useEffect, useRef } from 'react';
 
 type Ad = { draw: (t: number) => void; dur: number };
@@ -18,16 +18,21 @@ export default function RigAd() {
     // owner (R12b): "after the test the phone turns on like a real phone (loading screen, then it starts); the opposite:
     // it glitches, then goes off". The test is done when the warranty sticker is on the phone.
     const logo = new Image(); logo.src = '/assets/se-logo-metal-128.webp';
-    let mode: 'off' | 'boot' | 'on' | 'glitch' = 'on', mt = 0, strong = false; // owner: the ad plays from the start, before the test
+    let mode: 'off' | 'boot' | 'on' | 'glitch' = 'off', mt = 0; // R41 (H45): the ad waits until Quality, Warranty and Price are ticked; before the test the phone stands by with the logo
     const x = c.getContext('2d')!;
     const done = () => { const st = el.closest('.bt-phone')?.parentElement?.querySelector('.bt-sticker') as HTMLElement | null; return !!st && parseFloat(getComputedStyle(st).opacity) > 0.5; };
     const loop = (n: number) => {
       raf = requestAnimationFrame(loop); if (!vis || document.hidden || !W || (window as unknown as { __seFast?: boolean }).__seFast) return;
-      const pp = (window as unknown as { __seRigP?: number }).__seRigP, fin = done(), want = fin || pp == null || pp < 0.115 /* H.6.1b: the rig arrives at p 0.1 with the phone clamped: the ad plays there until the visitor scrolls */, now = n / 1000; strong = fin;
+      const pp = (window as unknown as { __seRigP?: number }).__seRigP, fin = done(), want = fin, idle = !fin && (pp == null || pp < 0.115), now = n / 1000;
       if (want && (mode === 'off' || mode === 'glitch')) { mode = 'boot'; mt = now; }
       if (!want && (mode === 'on' || mode === 'boot')) { mode = 'glitch'; mt = now; }
       const k = now - mt; x.setTransform(1, 0, 0, 1, 0, 0);
-      if (mode === 'off') { x.clearRect(0, 0, W, H); return; }
+      if (mode === 'off') {
+        x.clearRect(0, 0, W, H); if (!idle) return;
+        // standing by: the logo on a dark screen, breathing slowly
+        x.fillStyle = '#131416'; x.fillRect(0, 0, W, H); const b = 0.5 + 0.5 * Math.sin(now * 1.9), sz = W * 0.4, g = x.createRadialGradient(W / 2, H * 0.47, 0, W / 2, H * 0.47, W * 0.75);
+        g.addColorStop(0, 'rgba(247,192,50,' + (0.16 + 0.14 * b).toFixed(3) + ')'); g.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); if (logo.complete) x.drawImage(logo, W / 2 - sz / 2, H * 0.47 - sz / 2, sz, sz); return;
+      }
       if (mode === 'boot') {
         x.fillStyle = '#0B0C0E'; x.fillRect(0, 0, W, H);
         const a = Math.min(1, k / 0.5), sz = W * 0.34; x.globalAlpha = a; if (logo.complete) x.drawImage(logo, W / 2 - sz / 2, H * 0.42 - sz / 2, sz, sz); x.globalAlpha = 1;
@@ -35,7 +40,7 @@ export default function RigAd() {
         if (k > 1.6) { mode = 'on'; mt = now; t0 = 0; tt = 0; } return;
       }
       if (!ad) return;
-      if (mode === 'on') { if (!t0) t0 = n - tt * 1000; tt = (n - t0) / 1000 * (strong ? 1.35 : 1); ad.draw(tt); if (strong) { const sw = ((now * 0.55) % 1.6) - 0.3; const g = x.createLinearGradient(W * (sw - 0.25), 0, W * (sw + 0.25), H * 0.4); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); } if (k < 0.25) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1 - k / 0.25; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } return; }
+      if (mode === 'on') { if (!t0) t0 = n - tt * 1000; tt = (n - t0) / 1000; ad.draw(tt); if (k < 0.25) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1 - k / 0.25; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } return; }
       // glitch off: tearing bands and flicker (0–0.45 s), then the picture collapses to a bright line and goes dark
       ad.draw(tt); x.setTransform(1, 0, 0, 1, 0, 0);
       if (k < 0.45) { for (let i = 0; i < 7; i++) { const y = Math.random() * H, h = 4 + Math.random() * H * 0.06, dx = (Math.random() - 0.5) * W * 0.18; x.drawImage(c, 0, y, W, h, dx, y, W, h); } if (Math.random() < 0.35) { x.fillStyle = 'rgba(11,12,14,.7)'; x.fillRect(0, 0, W, H); } return; }

@@ -12,7 +12,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H5 Achievement pop-up got bigger; elements and text collide → viewed top/stacked/X on laptop; no overlaps
 - [~] H6 Backgrounds: rules not followed, sections don't share the Home hero material
   - R40: diagonal steel reflections like the hero on every graphite, white and yellow section; looked at 13 Home views on laptop
-- [ ] H7 Ads not redesigned or tested: iPad hero, teardown, rig
+- [~] H7 Ads not redesigned or tested: iPad hero, teardown, rig **R41 29 Dec: all three ads rebuilt (R41), viewed frame by frame in English and Arabic.**
 - [~] H8 Button rules, icons and logos still broken → outline-only buttons found by script (outl.cjs) and turned into solid graphite keys: bulk list, add to request, talk to a person, full form, e-mail it, contact us, footer
 - [ ] H9 Tutorial, achievements, noises and sounds off
 - [~] H10 Find My Part mixes watches with phones; the tick on a selected device covers the text → phones / tablets / watches each in their own group (full window, header menu, Add a device); the tick sits beside the picture, measured clear of the text (fmps.cjs: laptop, tablet, phone, dark, Arabic, Malayalam)
@@ -37,7 +37,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H23 Time box in the bar lost its rounded edges → measured 999px round; found and fixed: it folded to a dot and moved the menu whenever the header menu was open (hdr.cjs)
 - [~] H24 Hero circuits next to the iPad and the phone / tablet positions: back to the screenshots in the PDF → laid over the PDF picture: same circuits, same iPad and phone places (HERO2.jpg)
 - [~] H25 Hero phone and tablet: very soft float, shadow moving with it → measured over 7 s on laptop and phone: rises up to its full float, shadow shrinks to .87 and fades to .65 with it (flt.cjs)
-- [ ] H26 iPad ad: keep ideas and text, rebuild like a cinema studio, 'boom pam'; no underlines; bold sliding words on every scene; no bland colours
+- [~] H26 iPad ad: keep ideas and text, rebuild like a cinema studio, 'boom pam'; no underlines; bold sliding words on every scene; no bland colours **R41 29 Dec: iPad film R41: 66 s, real Shop stills, kinetic type, no underlines; viewed on laptop, tablet, phone; en/ar/ru.**
 - [ ] H27 Mouse glow: richer yellow, sharper, glowing, not dead yellow
 - [~] H28 WhatsApp / WeChat buttons in the hero look transparent, not like buttons → solid lifted graphite keys, viewed laptop and phone
 - [~] H29 Pop-ups always have an X; mouse on or press stops the timer or takes you where needed → clicked on every stage-card pop-up; bug fixed: X while hovering froze the next one's timer
@@ -57,8 +57,8 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H41 WhatsApp and WeChat icons look cartoonish; check every button
 - [~] H42 Cookies pop-up: the best it can be → Samsoom eats the cookie (bite, the phone itself bulges, crumbs); owner loved the opening; viewed laptop, tablet, phone, Arabic
 - [ ] H43 Families: change them everywhere; every part the same width and height; screens show front and back side by side at one size; no repeating; ultra-real 3D light, shadow, colour, material
-- [ ] H44 Teardown ad and rig ad still cheap and bland
-- [ ] H45 Rig: hold the scroll until Quality, Warranty and Price are all ticked, then the ad
+- [~] H44 Teardown ad and rig ad still cheap and bland **R41 29 Dec: teardown and rig ads R41, viewed en + ar and inside their phones.**
+- [~] H45 Rig: hold the scroll until Quality, Warranty and Price are all ticked, then the ad **R41 29 Dec: ad waits for the three ticks (standby logo before); laptop scroll, phone (ar) and tablet by real swipes; both end buttons full size, graphite and white, in view at 1440x900 and 1920; at 1280x720 they sit just under the fold.**
 - [~] H46 Rig: the two buttons at the very end don't follow the button rules → same button keys
 - [ ] H47 Anything booked or sent is saved to the account, says it was sent, asks to sign in if signed out, and answers give a notification
 - [ ] H48 Sam Charge box on the left (choosing the card) is cheap and cartoonish
@@ -95,11 +95,11 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] P17 "Vpn detected thing ... really cheap the options are so long ... samsooms whistle and look is chepa ajd unreal that whistle looks so falke ... giving him ... circular hands alike a circuit not ahnad with five f
 - [ ] P18 "green cricle shine or red or yellow for closed for stock whereve ru sue them ... cheap ... same issue with the circuits ... weird srpead of light ... hours time box of bar ... not even centered"
 - [ ] P19 "screenshot sounds ... first time without having signed the terms ... DANDAN-DANDAN ... when agre to it and screenshot ... should do mroe of a elss sound not warning ... study the sludns more they must follow a
-- [ ] P20 "THE IPAD, HORRIBLE WORK... where the hell is the bold technological energy and modernsm ... light ray coming diagonally ... shine ... turtle speed... effects rabitt speed ... nothing special... entry bold text
-- [ ] P21 (SAM iPad screenshots, 'Pick a grade' mock) "DUDE???"
+- [~] P20 "THE IPAD, HORRIBLE WORK... where the hell is the bold technological energy and modernsm ... light ray coming diagonally ... shine ... turtle speed... effects rabitt speed ... nothing special... entry bold text **R41 29 Dec: see H26.**
+- [~] P21 (SAM iPad screenshots, 'Pick a grade' mock) "DUDE???" **R41 29 Dec: see H26.**
 - [ ] P22 "after that we will focus on the website of allo madrid which will basically be the same look and function as sam elecotnrics just some different features ofc, then finally the apps for both on the android stor
 - [ ] A1.1 "the SINCE 2003 AL MURAR, DEIRA · WHOLESALE & RETAIL · SHIPPED WORLDWIDE brother is not right, its posotiong there is just long and outside the like area of the actuall title it self"
-- [ ] A1.2 (iPad 'THE SHOP · 04 Cart. WhatsApp. Done.' screenshot + black/white arrow+hand cursor reference image)
+- [~] A1.2 (iPad 'THE SHOP · 04 Cart. WhatsApp. Done.' screenshot + black/white arrow+hand cursor reference image) **R41 29 Dec: normal arrow mouse, no caption space, real Shop pages.**
 - [ ] A1.3 "for the phone ads brother to side can we maybe think of imrpvoments i like how theyre more clam and dont change any ruels of them im jsut speaking about the layout basic layout the stuff ewere advertismng we t
 - [ ] A1.4 "the yellow circle showing light is yellow if u have notification and like grey if nothing ... it works sometimes not pls implement some proper rules for it and should we rely on different colors or like a way 
 - [~] B1 "background sound ... weird sound effect its like a vacuum sound sucking air then boom a drum hits but then this keeps on repeating continulsuly in teardown ... when the text appears and the phone goes up start → one entry sound, then a quiet distant bed, code checked; ear test is the owner's
@@ -111,7 +111,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] B7 "i for info button isnt constant every one is different we had the enw verison in shop being with samsoom and clean ... pls ensure we use same box sizes fonts and look and design and default whitoe dark system 
 - [~] B8 "teardown, when scrolling, the phone tickling and showing the highlight of another part makes a sound like the sliding sound and a beep sound too. The hell is that?? ... I don't want that playful sliding sound  → step = latch tick, thud, breath of air; no slide, no beep; ear test is the owner's
 - [ ] B9 "Regarding the background ... teardown is not as realistic ... give it some quality and time ... the depth, the light ... i feel you lowered some of the websites' quality everywhere after all the edits"
-- [ ] B10 "for the teardown ad, dude, I never asked u to slow it down ... The teardown ad is independent of the other ads ... improvements; love it but the presentation of the components needs improvement and ... qualiti
+- [~] B10 "for the teardown ad, dude, I never asked u to slow it down ... The teardown ad is independent of the other ads ... improvements; love it but the presentation of the components needs improvement and ... qualiti **R41 29 Dec: fast, own story: take any phone apart, every family with the real carton and live count.**
 - [ ] B11 "when phone closes up make sure the quality is top level and real ... not looking broken and no kicking me down to what we offer scroll gently"
 - [ ] B12 "the blurred moving yellow cicles arent liek the shop one in ehaders ... theyre like barely moving and barely there living"
 - [ ] C1 "scrolling form teardown to the what we offer ... smooth fade and shadowy effect ... but the yellow faded glow by mouse is cut in a ugly way ... allow any kind of mouse glow to smoothly continue or slowly fade 

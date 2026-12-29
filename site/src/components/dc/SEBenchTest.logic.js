@@ -27,13 +27,22 @@ class Component extends DCLogic {
     setTimeout(() => this.secRef.current && this.runIO.observe(this.secRef.current), 50);
     const loop = () => { if (!this.alive) return; if (this.near) this.frame(); this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
-    this.onResize = () => { const vw = document.documentElement.clientWidth, vh = window.innerHeight, sc = vw <= 700 ? vw / 720 : vw <= 1100 && vh > vw * 1.1 ? vw / 900 /* tablet portrait: a 900-wide vertical stage */ : Math.min(1, vw / 1440); /* R10 (owner): scale by width only, like every section; the buttons may sit below the fold */ /* R10: phones get a portrait 720-wide stage */ if (Math.abs(sc - this.state.sc) > 0.002) this.setState({ sc }); };
-    window.addEventListener('resize', this.onResize); this.onResize();
+    this.onResize = () => { const vw = document.documentElement.clientWidth, vh = window.innerHeight, up = vw <= 1100 && vh > vw * 1.1;
+      // R41: upright phones and tablets no longer shrink a whole laptop stage (it made the two buttons 20px tall and let the
+      // rig cover PRICE): the section flows like every other one, only the rig itself is scaled to the width
+      const sc = up ? 1 : Math.min(1, vw / 1440); if (Math.abs(sc - this.state.sc) > 0.002) this.setState({ sc }); this.placePin(); };
+    // where the section holds: a laptop whose screen is too short lifts the stage a little so both buttons are in view;
+    // an upright phone or tablet holds with the three words and the rig on screen
+    this.pinTop = 0;
+    this.placePin = () => { const pin = this.q('pin'); if (!pin) return; const vw = document.documentElement.clientWidth, vh = window.innerHeight, up = vw <= 1100 && vh > vw * 1.1, h = document.querySelector('header'), hh = h ? h.getBoundingClientRect().height : 72, P = pin.getBoundingClientRect().top; let t = 0;
+      if (up) { const lf = pin.querySelector('.bt-h'), wd = lf ? lf.getBoundingClientRect().width : vw * 0.89, z = Math.min(0.92, wd / 620).toFixed(3); if (pin.style.getPropertyValue('--rz') !== z) pin.style.setProperty('--rz', z); const w = pin.querySelector('.bt-words'); t = w ? hh + 16 - (w.getBoundingClientRect().top - P) : 0; } else { const c = pin.querySelector('.bt-acts'); if (c) t = Math.max(-46 * this.state.sc, Math.min(0, vh - 20 - (c.getBoundingClientRect().bottom - P))); }
+      t = Math.round(t); if (t !== this.pinTop || !pin.style.getPropertyValue('--pt')) { this.pinTop = t; pin.style.setProperty('--pt', t + 'px'); } };
+    window.addEventListener('resize', this.onResize); this.onResize(); this.pinT = setInterval(this.placePin, 1500);
     // R22 #27 (owner: "a scroll takes you so far it skips stuff; it finishes without filling Quality / Warranty / Price"):
     // on laptops one wheel gesture = one check (load · display · touch → QUALITY · True Tone → WARRANTY · battery → PRICE ·
     // passed), the same rule as Our story; the ends release the page and fast flicks pass straight through.
     const PS = [0.1, 0.3, 0.46, 0.66, 0.86, 1].map((p) => (p - 0.1) / 0.9);
-    const geo = () => { const R = this.secRef.current; if (!R) return null; const pin = this.q('pin'), top = R.getBoundingClientRect().top + window.scrollY, travel = Math.max(1, R.offsetHeight - (pin ? pin.offsetHeight : window.innerHeight)) * 0.85; return { top, travel }; };
+    const geo = () => { const R = this.secRef.current; if (!R) return null; const pin = this.q('pin'), top = R.getBoundingClientRect().top + window.scrollY - this.pinTop, travel = Math.max(1, R.offsetHeight - (pin ? pin.offsetHeight : window.innerHeight)) * 0.85; return { top, travel }; };
     if (window.innerWidth > 1100 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) this.offStep = stepScroller({ name: 'rig', el: document.getElementById('quality'), steps: PS.length, ms: 700, endDwell: 1100 /* R36 G5 */, noPass: true /* R23 #16 (owner: "it finishes the whole show without filling Quality / Warranty / Price") */,
       region: () => { const g = geo(); return g ? { top: g.top, bottom: g.top + g.travel } : null; },
       yFor: (i) => { const g = geo(); return g ? Math.round(g.top + g.travel * PS[i]) : window.scrollY; },
@@ -56,7 +65,7 @@ class Component extends DCLogic {
       this.offRigHold = () => { window.removeEventListener('scroll', this.onRigScroll); rel && rel(); };
     }
   }
-  componentWillUnmount() { this.offStep && this.offStep(); this.offRigHold && this.offRigHold(); window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() { clearInterval(this.pinT); this.offStep && this.offStep(); this.offRigHold && this.offRigHold(); window.__seRigHold = false; this.nearIO && this.nearIO.disconnect(); this.runIO && this.runIO.disconnect(); this.alive = false; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
   q(k) { const R = this.secRef.current; if (!R) return null; this._q = this._q || {}; const c = this._q[k]; if (c && c.isConnected) return c; return (this._q[k] = R.querySelector('[data-b="' + k + '"]')); }
   set(k, s) { const e = this.q(k); if (e) for (const n in s) { const v = s[n]; if (e.style[n] !== v) e.style[n] = v; } return e; }
   frame(force) {
@@ -66,7 +75,7 @@ class Component extends DCLogic {
     // Urgent 4: scroll drives the tests again. The section holds (sticky) for 160vh; p runs over the first 85% of that
     // hold and the passed state stays for the rest. The phone is already clamped on arrival (p starts at 0.1), so the
     // stage is never empty. 'Run the test yourself' plays one 5.8s pass on its own clock, then scroll takes over again.
-    const travel = Math.max(1, R.offsetHeight - (this.q('pin') ? this.q('pin').offsetHeight : vh)), sp = cl(-r.top / (travel * 0.85));
+    const travel = Math.max(1, R.offsetHeight - (this.q('pin') ? this.q('pin').offsetHeight : vh)), sp = cl((this.pinTop - r.top) / (travel * 0.85));
     // owner (R8): the section stops the visitor with the whole rig in view (sticky) and SCROLL plays the test, step by
     // step. The scroll position is only the target: the show follows it with a smooth ease every frame, so a fast or
     // jerky wheel never makes it jump. 'Run the test yourself' still plays one pass on its own clock.
