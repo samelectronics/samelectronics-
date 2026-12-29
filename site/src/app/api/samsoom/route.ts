@@ -55,6 +55,9 @@ WHAT YOU KNOW
 
 HELPING SOMEONE CHOOSE (budget, "which one", "best for me")
 - Use ONLY the shelf lines above: real grades, prices in AED, stock and warranty. Never say a part fits a budget unless its listed price does.
+- If the shelf starts with NOT LISTED, the phone is not in the online catalogue: give no price, grade or range for it at all; say so and offer the team on WhatsApp.
+- "Total with fitting" already includes the part: it is the whole price, never an extra on top.
+- For any difference in price, quote the "Price steps" line of the shelf; never work out a difference yourself.
 - With a budget: name the best part that fits (grade and price), say in a few plain words why it suits them, and mention one step up or down if it helps (e.g. "for AED 30 more you get the Original with 6 months warranty"). Say whether the budget covers fitting at our bench (the fitted price) or only the part.
 - If nothing fits, say so kindly, name the closest option and its price, and offer the team on WhatsApp.
 - Ask one short question only when you truly need it (which phone, or fitted or part only); otherwise answer straight away.
@@ -115,7 +118,7 @@ async function choose(id: string, listUrl: string, key: string, prefer: RegExp[]
 }
 
 /** an OpenAI-compatible chat completion (Groq, OpenRouter, Cerebras and Mistral all speak it) */
-const oai = (url: string, pick: (key: string, fresh?: boolean) => Promise<string>, extra: Record<string, string> = {}, more: (model: string) => Record<string, unknown> = () => ({})) =>
+const oai = (url: string, pick: (key: string, fresh?: boolean) => Promise<string>, extra: Record<string, string> = {}, more: (model: string) => Record<string, unknown> = () => ({}), busyAlt?: string) =>
   async (key: string, sys: string, msgs: Turn[]) => {
     const once = async (model: string) => fetch(url, {
       method: 'POST',
@@ -127,9 +130,13 @@ const oai = (url: string, pick: (key: string, fresh?: boolean) => Promise<string
     let r = await once(await pick(key));
     // the model was retired or is no longer free: look again once, then retry
     if (r.status === 404 || r.status === 400) { const t = await r.text(); if (/model|not found|unavailable|decommission|does not exist/i.test(t)) r = await once(await pick(key, true)); else throw new Error(r.status + ' ' + t.slice(0, 160)); }
+    // R35: busy (the free tier's per-minute limit): try the provider's second model once, which has its own limit
+    if (r.status === 429 && busyAlt) { console.error('samsoom: busy, trying ' + busyAlt); r = await once(busyAlt); }
     if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 160));
     const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
-    return j.choices?.[0]?.message?.content || '';
+    const out = j.choices?.[0]?.message?.content || '';
+    if (!out.trim()) throw new Error('empty answer');
+    return out;
   };
 
 const isFree = (m: { id: string; pricing?: { prompt?: string; completion?: string } }) => m.id.endsWith(':free') || (m.pricing?.prompt === '0' && m.pricing?.completion === '0');
@@ -143,7 +150,7 @@ const orPick = (key: string, fresh?: boolean) => choose('openrouter', 'https://o
 type Engine = { id: string; key: string; model: string; where: string; ask: (key: string, sys: string, msgs: Turn[], pic?: string) => Promise<string> };
 
 const ENGINES: Engine[] = [
-  { id: 'groq', key: 'GROQ_API_KEY', model: 'best available (gpt-oss-120b first)', where: 'console.groq.com/keys', ask: oai('https://api.groq.com/openai/v1/chat/completions', groqPick, {}, (m) => (/gpt-oss/.test(m) ? { reasoning_effort: 'low' } : {})) },
+  { id: 'groq', key: 'GROQ_API_KEY', model: 'best available (gpt-oss-120b first)', where: 'console.groq.com/keys', ask: oai('https://api.groq.com/openai/v1/chat/completions', groqPick, {}, (m) => (/gpt-oss/.test(m) ? { reasoning_effort: 'low' } : {}), 'openai/gpt-oss-20b') },
   {
     id: 'gemini', key: 'GEMINI_API_KEY', model: 'gemini-2.5-flash', where: 'aistudio.google.com/apikey',
     ask: async (key, sys, msgs, pic) => {
@@ -164,7 +171,7 @@ const ENGINES: Engine[] = [
       return (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
     },
   },
-  { id: 'openrouter', key: 'OPENROUTER_API_KEY', model: 'best free model', where: 'openrouter.ai/keys', ask: oai('https://openrouter.ai/api/v1/chat/completions', orPick, { 'HTTP-Referer': 'https://samelectronics.vercel.app', 'X-Title': 'Samsoom' }, () => ({ reasoning: { effort: 'low', exclude: true } })) },
+  { id: 'openrouter', key: 'OPENROUTER_API_KEY', model: 'best free model', where: 'openrouter.ai/keys', ask: oai('https://openrouter.ai/api/v1/chat/completions', orPick, { 'HTTP-Referer': 'https://samelectronics.vercel.app', 'X-Title': 'Samsoom' }, () => ({ reasoning: { effort: 'low', exclude: true } }), 'openrouter/free') },
   { id: 'cerebras', key: 'CEREBRAS_API_KEY', model: 'llama-3.3-70b', where: 'cloud.cerebras.ai', ask: oai('https://api.cerebras.ai/v1/chat/completions', async () => process.env.CEREBRAS_MODEL || 'llama-3.3-70b') },
   { id: 'mistral', key: 'MISTRAL_API_KEY', model: 'mistral-small-latest', where: 'console.mistral.ai', ask: oai('https://api.mistral.ai/v1/chat/completions', async () => process.env.MISTRAL_MODEL || 'mistral-small-latest') },
   {

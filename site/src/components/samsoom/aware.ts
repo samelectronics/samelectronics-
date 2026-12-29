@@ -243,15 +243,20 @@ export function shelfFor(userTexts: string[]): string {
   const d = data(); if (!d) return '';
   const recent = userTexts.slice(-6).reverse();
   let model: string | null = null, cat: string | null = null;
-  for (const t of recent) {
+  const BRAND = /(iphone|samsung|galaxy|xiaomi|redmi|poco|huawei|honor|oppo|vivo|pixel|nokia|realme|oneplus|motorola|ايفون|آيفون|أيفون|سامسون|[جغ]الا?كسي|شاومي|ريدمي|هواوي)/i;
+  const named = BRAND.test(recent[0] || '');
+  // the phone from an earlier message is kept only for a follow-up ("and the battery?"), never for a new, full question
+  // about another phone the shelf does not know
+  for (const [i, t] of recent.entries()) {
     const lk = lookup(t);
     if (!cat && lk.cat) cat = lk.cat;
     if (lk.model) { model = lk.model; break; }
+    if (i === 0 && ((t.trim().split(/\s+/).length > 5 && !/^\s*(and|what about|how about|و|طيب|وال)/i.test(t)) || BRAND.test(t))) break;
   }
   const all = products().filter((p) => p.visible !== false);
   const line = (p: Product) => {
     const ask = p.price_mode === 'whatsapp' || p.price_mode === 'call' || p.price_mode === 'trade' || !(p.price > 0);
-    const price = ask ? 'price on request' : 'AED ' + Math.round(p.price) + ' (fitted at our bench AED ' + Math.round(p.price + repairFee(p.price)) + ')';
+    const price = ask ? 'price on request' : 'part only AED ' + Math.round(p.price) + ' / total with fitting at our bench AED ' + Math.round(p.price + repairFee(p.price));
     return `- ${p.catName}${p.part_name && p.part_name !== p.catName ? ' (' + p.part_name + ')' : ''} · ${p.gradeName}${p.makerName ? ' by ' + p.makerName : ''} · ${price}${p.deal ? ' · on offer -' + p.deal + '%' : ''} · ${p.stock_qty > 0 ? 'in stock' : 'out of stock'} · warranty ${warrantyOf(p.grade)}`;
   };
   const grades = 'Grade guide: ' + Object.keys(GRADE_GUIDE).filter((g) => d.gradeNames[g]).map((g) => `${d.gradeNames[g]}: ${GRADE_GUIDE[g]}`).join('; ') + '.';
@@ -262,15 +267,20 @@ export function shelfFor(userTexts: string[]): string {
     focus.sort((a, b) => (b.stock_qty > 0 ? 1 : 0) - (a.stock_qty > 0 ? 1 : 0) || a.price - b.price);
     const others = forCat.length ? [...new Set(list.filter((p) => p.category !== cat).map((p) => p.catName))] : [];
     list = focus.slice(0, 30);
+    // R35: the price steps are worked out here, so the AI never has to do the sums (it once said "+30 for the Original")
+    const priced = forCat.length ? forCat.filter((p) => p.price > 0 && p.stock_qty > 0) : [];
+    const steps = priced.length > 1 ? 'Price steps (in stock, cheapest to dearest): ' + priced.slice(1).map((p, k) => `${priced[k].gradeName} to ${p.gradeName}: +AED ${Math.round(p.price - priced[k].price)} part only, +AED ${Math.round(p.price + repairFee(p.price) - priced[k].price - repairFee(priced[k].price))} with fitting`).join('; ') + '.' : '';
     if (!list.length) return `${model}: no parts listed online yet; the team can check the shelf on WhatsApp. ${grades}`;
-    return `${model}${forCat.length ? ' · ' + forCat[0].catName : ''} (cheapest first):\n${list.map(line).join('\n')}${others.length ? `\nAlso on the shelf for ${model}: ${others.join(', ')}.` : ''}\n${grades}`;
+    return `${model}${forCat.length ? ' · ' + forCat[0].catName : ''} (cheapest first):\n${list.map(line).join('\n')}${steps ? '\n' + steps : ''}${others.length ? `\nAlso on the shelf for ${model}: ${others.join(', ')}.` : ''}\n${grades}`;
   }
+  const notListed = named ? 'The visitor named a phone that is NOT in our online catalogue (we list the most-repaired models). Say plainly we do not list that exact model online yet, never claim we have its parts, and offer the team on WhatsApp to check the shelf. ' : '';
+  if (named) return 'NOT LISTED. ' + notListed + 'Give NO prices, grades or warranty for it, not even a range: there are none for this phone.';
   if (cat) {
     const c = all.filter((p) => p.category === cat && p.price > 0);
     if (c.length) {
       const lo = Math.min(...c.map((p) => p.price)), hi = Math.max(...c.map((p) => p.price));
-      return `No phone model named yet. ${c[0].catName}: ${c.length} listed, from AED ${Math.round(lo)} to AED ${Math.round(hi)} depending on the phone and grade. Ask which phone it is before recommending one. ${grades}`;
+      return `${notListed}${named ? '' : 'No phone model named yet. '}${c[0].catName}: ${c.length} listed, from AED ${Math.round(lo)} to AED ${Math.round(hi)} depending on the phone and grade. Ask which phone it is before recommending one. ${grades}`;
     }
   }
-  return `${d.models.length} models, ${all.length} parts; brands: ${d.brands.map((b) => b.name).join(', ')}. No phone model named yet: ask which phone before recommending a part. ${grades}`;
+  return `${notListed}${d.models.length} models, ${all.length} parts; brands: ${d.brands.map((b) => b.name).join(', ')}.${named ? '' : ' No phone model named yet: ask which phone before recommending a part.'} ${grades}`;
 }
