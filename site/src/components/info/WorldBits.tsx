@@ -47,7 +47,7 @@ export function RouteMap({ countries, reg, setReg }: { countries: C[]; reg: stri
   );
 }
 
-const WAYS: Record<string, { m: [string, string, string][]; c: string[] }> = {
+export const WAYS: Record<string, { m: [string, string, string][]; c: string[] }> = {
   me: { m: [['Express courier', '1–3 days', 'Urgent parts, door to door'], ['Air cargo', '2–4 days', 'Bulk orders, best price per kilo'], ['Road freight', '3–7 days', 'Saudi Arabia, Oman and the Gulf']], c: ['A commercial invoice and packing list go with every shipment.', 'Duties and taxes are paid by the receiver on arrival, unless we agree otherwise.', 'Some routes need the importer’s company registration for clearance; we tell you before we ship.'] },
   af: { m: [['Express courier', '3–5 days', 'Urgent parts, door to door'], ['Air cargo', '3–7 days', 'Bulk orders to the main airports'], ['Sea freight', '3–5 weeks', 'Large orders via East African ports']], c: ['Some countries need a pre-shipment inspection certificate; we arrange it when needed.', 'Duties and taxes are paid by the receiver on arrival.', 'Batteries travel under dangerous-goods rules; some routes take them by cargo only.'] },
   eu: { m: [['Express courier', '2–4 days', 'Urgent parts, door to door'], ['Air cargo', '4–7 days', 'Bulk orders, best price per kilo'], ['Sea freight', '3–4 weeks', 'Large orders via the Suez route']], c: ['Import VAT and duties are charged on arrival.', 'Business imports to the EU and UK need your EORI number on the paperwork.', 'Batteries travel under dangerous-goods rules (UN3480 / UN3481).'] },

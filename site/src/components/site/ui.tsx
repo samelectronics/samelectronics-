@@ -38,7 +38,7 @@ export function PageHero({ eb, title, accent, sub, crumb, children, right }: { e
         </div>
         {/* R12 (owner: "the membership page's left side is basic"): the cards themselves float on the right of its hero */}
         {/* R36 H1: the Repair Lab hero shows its repair film on the right too (its top-right was bland) */}
-        {right && (key === 'membership' || key === 'repair') ? <div className={'sp-hero-r cine-r cine-r-' + key} aria-hidden="true">{right}</div> : null}
+        {right && (key === 'membership' || key === 'repair' || key === 'wholesale') ? <div className={'sp-hero-r cine-r cine-r-' + key} aria-hidden="true">{right}</div> : null}
       </div>
     </section>
   );

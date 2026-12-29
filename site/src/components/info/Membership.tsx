@@ -7,7 +7,8 @@ import { useMe } from '@/lib/backend';
 import HowTo from '@/components/site/HowTo';
 import { PageHero, T, useRise } from '@/components/site/ui';
 import MemberCard, { type CardKind } from '@/components/account/MemberCard';
-import { waLink, waCard } from '@/lib/catalog';
+import { CardStack, CardFinder, CardCompare, askPartner } from './MembershipLab';
+import { SupplyLadder } from './WholesaleLab';
 import PointsSim from './PointsSim';
 
 const CARDS: { k: CardKind; name: string; for: string; tone: string; intro: string; how: [string, string][]; levels: [string, string, string[]][]; cta: [string, string] }[] = [
@@ -32,11 +33,16 @@ export default function Membership() {
     <>
       <PageHero eb={T('SAM CHARGE · MEMBERSHIP')} title={T('Three cards.')} accent={T('One is yours.')} crumb={[[T('Sam Charge')]]} seed={57}
         sub={T('One for customers, one for suppliers, and one we give to our most loyal customers. Each is earned its own way, and each lives in your account.')}
-        right={<div className="ms-fan">{(['circle', 'grid', 'circuit'] as CardKind[]).map((k, i) => <div key={k} className={'ms-f f' + i}><MemberCard kind={k} name={me?.name || T('Your name here')} no={k === 'circuit' ? 'SC 214 508 2731' : k === 'grid' ? 'SG 771 093 2840' : 'SO 300 112 2903'} level={k === 'grid' ? 2 : 3} tilt={false} /></div>)}</div>}>
-        <div className="sp-acts">{me ? <a className="sp-btn" href="/account#points">{me.card ? T('See my card') : T('Connect my card')}</a> : <a className="sp-btn" href="/account">{T('Register online')}</a>}<a className="sp-btn ghost" href="#cards">{T('Compare the cards')}</a></div>
+        right={<CardStack name={me?.name || T('Your name here')} />}>
+        <div className="sp-acts">{me ? <a className="sp-btn" href="/account#points">{me.card ? T('See my card') : T('Connect my card')}</a> : <a className="sp-btn" href="/account">{T('Register online')}</a>}<a className="sp-btn ghost" href="#find">{T('Which card is mine?')}</a></div>
       </PageHero>
 
-      <Showroom name={me?.name || T('Your name here')} />
+      {/* CC p84-86: the Home showroom is gone; a finder and a side-by-side comparison instead */}
+      <section id="find" className="sp-sec g"><div className="sp-wrap">
+        <div className="sp-head" data-rise><div><span className="sp-eb">{T('WHICH CARD IS YOURS?')}</span><h2 className="sp-h2" style={{ color: '#fff' }}>{T('Two questions. One card.')}</h2><p className="sp-p">{T('Which one you get depends on who you buy for. Answer two questions and see.')}</p></div></div>
+        <div data-rise><CardFinder signedIn={!!me} /></div>
+        <div data-rise style={{ marginTop: 26 }}><CardCompare /></div>
+      </div></section>
 
       {/* R11 (owner): a real walk-through of joining, instead of the home page's cards again */}
       <section className="sp-sec w"><div className="sp-wrap">
@@ -84,14 +90,14 @@ function CardSection({ c, ci, name }: { c: (typeof CARDS)[number]; ci: number; n
           <h2 className="sp-h2">{c.name}</h2>
           <p className="sp-p">{T(c.intro)}</p>
           <ol className="ms-how">{c.how.map(([t, d], i) => <li key={t}><i>{i + 1}</i><span><b>{T(t)}</b><small>{T(d)}</small></span></li>)}</ol>
-          <div className="sp-acts">{c.k === 'circle' ? <a className="sp-btn wa" href={waLink(waCard('Sam Partner', [['Request', 'Please consider me for the Sam Partner loyalty card']]))} target="_blank" rel="noopener noreferrer">{T(c.cta[0])}</a> : <a className={'sp-btn ms2-cta' + (tone === 'y' ? ' dark' : '')} href={c.cta[1]}>{T(c.cta[0])} <i>→</i></a>}</div>
+          <div className="sp-acts">{c.k === 'circle' ? <button type="button" className="sp-btn" onClick={askPartner}>{T('Ask about Sam Partner')} <i>→</i></button> : <a className={'sp-btn ms2-cta' + (tone === 'y' ? ' dark' : '')} href={c.cta[1]}>{T(c.cta[0])} <i>→</i></a>}</div>
         </div>
-        <div className="ms-r" data-rise>
+        <div className={'ms-r' + (c.k === 'grid' ? ' mx3-hide' : '')} data-rise>
           <MemberCard kind={c.k} name={name} no={c.k === 'circuit' ? 'SC 214 508 2731' : c.k === 'grid' ? 'SG 771 093 2840' : 'SO 300 112 2903'} level={n > 1 ? lv : 0} />
         </div>
       </div>
       <div className="sp-wrap" ref={ref}>
-        {n > 1 ? (
+        {c.k === 'grid' ? <div data-rise><SupplyLadder /></div> : n > 1 ? (
           <div className="ms2-rail" data-rise onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} style={{ ['--p' as string]: lv / (n - 1), ['--n' as string]: n } as React.CSSProperties}>
             <div className="ms2-track" aria-hidden="true"><i /><b /></div>
             <div className="ms2-nodes" role="tablist">
@@ -112,36 +118,6 @@ function CardSection({ c, ci, name }: { c: (typeof CARDS)[number]; ci: number; n
           </div>
         )}
         
-      </div>
-    </section>
-  );
-}
-
-/** Owner (17 Nov): "the Sam Charge page is boring and cheap". A card showroom: the three cards stand on a glowing
- *  graphite stage and tilt in 3D with the pointer; each says who it is for and how you get it. */
-function Showroom({ name }: { name: string }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const move = (e: React.PointerEvent) => { const el = ref.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(2) + 'deg'); el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 14).toFixed(2) + 'deg'); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); };
-  const leave = () => { const el = ref.current; if (!el) return; el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
-  const C: [CardKind, string, string, string, string][] = [
-    ['circuit', 'Sam Rewards', 'For customers', 'Register online, your first purchase activates it.', 'SC 214 508 2731'],
-    ['grid', 'Sam Supply', 'For shops and traders', 'Apply with your trade licence; we activate it by hand.', 'SG 771 093 2840'],
-    ['circle', 'Sam Partner', 'For our most loyal customers', 'By invitation only.', 'SO 300 112 2903'],
-  ];
-  return (
-    <section className="ms-show" onPointerMove={move} onPointerLeave={leave}>
-      <i className="ms-show-ray a" aria-hidden="true" /><i className="ms-show-ray b" aria-hidden="true" />
-      <div className="sp-wrap">
-        <div className="ms-show-h" data-rise><span className="sp-eb">{T('THE CARDS')}</span><h2 className="sp-h2">{T('Pick up your card.')}</h2></div>
-        <div className="ms-show-g" ref={ref}>
-          {C.map(([k, n, f, how, no], i) => (
-            <a key={k} href={'#' + k} className={'ms-show-c c' + i} style={{ ['--i' as string]: i } as React.CSSProperties}>
-              <span className="ms-show-card"><MemberCard kind={k} name={name} no={no} level={0} /><i className="ms-show-glare" aria-hidden="true" /></span>
-              <span className="ms-show-floor" aria-hidden="true" />
-              <b>{n}</b><small>{T(f)}</small><em>{T(how)}</em><span className="ms-show-go">{T('See the card')} →</span>
-            </a>
-          ))}
-        </div>
       </div>
     </section>
   );
