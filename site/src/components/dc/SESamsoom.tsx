@@ -5,6 +5,23 @@ import { type Vals, createDC, cssToObj, s } from '@/dc/runtime';
 import Logic from './SESamsoom.logic.js';
 import SEPart from './SEPart';
 
+/** the cookie: our yellow, graphite chips, baked edge, a real bite with teeth marks (also the mark of the cookie pop-ups) */
+export function CookieArt({ size = 48, whole }: { size?: number; whole?: boolean }) {
+  return (
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+      <defs>
+        <radialGradient id="smCkB" cx="36%" cy="28%" r="78%"><stop offset="0" stopColor="#FFF6DC" /><stop offset=".5" stopColor="#FFE19A" /><stop offset=".84" stopColor="#EDB943" /><stop offset="1" stopColor="#B9831B" /></radialGradient>
+        <mask id={whole ? 'smCkW' : 'smCkM'}><rect width="48" height="48" fill="#fff" />{whole ? null : <g fill="#000"><circle cx="9" cy="8" r="7.4" /><circle cx="17.5" cy="4.5" r="5.6" /><circle cx="4.4" cy="17" r="5.4" /><circle cx="15" cy="12.6" r="3.6" /></g>}</mask>
+      </defs>
+      <g mask={`url(#${whole ? 'smCkW' : 'smCkM'})`}>
+        <path d="M24 3.4c4 0 6 1.6 9.4 2.6 3.6 1.4 5.6 4 7.6 7.2 2.2 3.2 3.4 6.6 3.4 10.8s-1.4 7.4-3.4 10.6c-2.2 3.4-4.6 5.6-8 7.4-3 1.4-5.8 2.6-9 2.6s-6.8-1-9.8-2.8c-3.2-1.8-5.4-4.4-7.2-7.6C5 31 3.6 28 3.6 24s1.2-7.6 3-10.8C8.4 10 11 7.6 14.4 6 17.6 4.4 20.4 3.4 24 3.4z" fill="url(#smCkB)" />
+        <path d="M14 13q3-2 6-1.4M30 38q4-1 6.4-4M10 29q1 3 3.4 5" fill="none" stroke="#C98F1C" strokeWidth="1.1" strokeLinecap="round" opacity=".55" />
+        {([[24, 17, 3], [33, 13.6, 2.3], [15.6, 24.4, 2.7], [35, 25, 2.9], [25.6, 29, 2.6], [16.4, 34.6, 2.4], [30, 38.4, 2.2]] as const).map(([x, y, q], i) => <g key={i}><path d={`M${x - q} ${y + .3}q.2-${q} ${q}-${q}t${q} ${q * .9}q-.3 ${q * .95}-${q} ${q * .95}t-${q}-${q * .85}z`} fill="#3D3E3F" /><circle cx={x - q * .3} cy={y - q * .35} r={q * .28} fill="rgba(255,255,255,.5)" /></g>)}
+      </g>
+    </svg>
+  );
+}
+
 function render(v: Vals) {
   return (
     <>
@@ -152,6 +169,9 @@ function render(v: Vals) {
                   <g transform="translate(24 0) scale(-1 1)"><CuteHand point={!!v.point} /></g>
                 </svg>
                 {'\n          '}
+                {v.cookie ? (
+                  <span className="sm-ck" aria-hidden="true"><i className="b"><CookieArt size={56} /></i><i className="w"><CookieArt size={56} whole /></i></span>
+                ) : null}
                 {v.hanky ? (
                   <>
                     <svg
@@ -580,6 +600,10 @@ function render(v: Vals) {
                       </>
                     ) : null}
                     {'\n              '}
+                    {v.cookie ? (
+                      /* stuffed cheeks that take turns, and the evidence all over his face */
+                      <span className="sm-ckf" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none">{([[17, 13, 3.3], [25, 22, 2.4], [12, 26, 2], [31, 12, 1.7], [82, 14, 3.1], [74, 23, 2.5], [88, 25, 2.1], [35, 41, 2.4], [62, 43, 2.9], [49, 48, 1.9], [70, 34, 1.7]] as const).map(([x, y, q], k) => <path key={k} d={`M${x - q} ${y}l${q * .7}-${q} ${q * 1.1} ${q * .3} ${q * .3} ${q}-${q * .9} ${q * .8}z`} fill={k % 4 === 1 ? '#3D3E3F' : '#8F6113'} />)}</svg></span>
+                    ) : null}
                     <div data-sm-mouth=""
                       style={{
                         position: 'absolute',
@@ -628,6 +652,9 @@ function render(v: Vals) {
                         </>
                       ) : null}
                       {'\n                '}
+                      {v.cookie ? (
+                        <span className="sm-ckm"><i className="o" /><svg className="c" width="34" height="16" viewBox="0 0 34 16"><path d="M5 3.4q3.4 7 8 4.4t8 0 8-4.4" fill="none" stroke="#26282B" strokeWidth="3.1" strokeLinecap="round" /><path d="M13 13.4q4 1.8 8 0" fill="none" stroke="#26282B" strokeWidth="1.7" strokeLinecap="round" opacity=".45" /></svg></span>
+                      ) : null}
                       {v.flat ? <span style={{ width: '16px', height: '3.5px', borderRadius: '2px', background: '#26282B', marginTop: '6px' }} /> : null}
                       {v.whistle ? (
                         <svg aria-hidden="true" width="34" height="20" viewBox="0 0 34 20" style={{ marginTop: '-1px', overflow: 'visible' }}>
@@ -721,6 +748,8 @@ function render(v: Vals) {
                 {'\n        '}
               </div>
               {'\n        '}
+              {v.cookie ? <span className="sm-ckp" aria-hidden="true"><i className="l" /><i className="r" /></span> : null}
+              {v.cookie ? <span className="sm-ckc" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span> : null}
               {v.chin ? (
                 <svg width="200" height="250" viewBox="0 0 200 250" style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', transformOrigin: '52px 140px', animation: v.chinAnim }} fill="none" strokeLinecap="round" aria-hidden="true">
                   <path d="M52 140 C 44 176, 78 178, 88 156" stroke="#2B2D31" strokeWidth="6.5" />

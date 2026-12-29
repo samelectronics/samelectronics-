@@ -46,24 +46,6 @@ export function CatIcon({ k }: { k: Cat['k'] }) {
   const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   return <svg viewBox="0 0 24 24" width="22" height="22">{k === 'core' ? <><rect x="3" y="7" width="16" height="10" rx="2" {...p} /><path d="M21 10.5v3M11.5 9 9.5 12h3l-2 3" {...p} /></> : k === 'memory' ? <><rect x="6" y="6" width="12" height="12" rx="2" {...p} /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" {...p} /></> : k === 'signal' ? <><path d="M3 12h4l2-5 4 10 2-5h6" {...p} /></> : <><path d="M12 13v8M8 21h8M12 13a2 2 0 1 0 0-.01M7.5 8.5a6.4 6.4 0 0 1 9 0M4.6 5.6a10.5 10.5 0 0 1 14.8 0" {...p} /></>}</svg>;
 }
-/** a real-looking cookie with a bite out of it and crumbs that fall once */
-// R10 (owner, 3 Nov): one calm mark, not two characters: a yellow line cookie with a bite, in a graphite circle
-// R11 (owner: "the cookie icon looks orange and doesn't match"): our own colours: a yellow cookie with a bite, graphite
-// chips laid out like solder points, a soft top light, sitting in a graphite disc with the logo's yellow LED ring
-function CookieBite() {
-  return (
-    <svg className="sc2-ck" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
-      <defs>
-        <radialGradient id="ckBody" cx="38%" cy="30%" r="75%"><stop offset="0" stopColor="#FFE08A" /><stop offset=".55" stopColor="#F7C032" /><stop offset="1" stopColor="#E9B12A" /></radialGradient>
-      </defs>
-      <path d="M24 5a19 19 0 1 0 19 19 5.4 5.4 0 0 1-6.2-5.4 5.4 5.4 0 0 1-6.3-6A5.4 5.4 0 0 1 24 5z" fill="url(#ckBody)" />
-      <path d="M24 5a19 19 0 1 0 19 19" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="1" strokeDasharray="3 60" strokeLinecap="round" />
-      {([[17, 20, 2.3], [26, 31, 2.1], [17, 31, 1.7], [31, 24, 1.5], [23, 15, 1.4]] as const).map(([x, y, r], k) => <g key={k}><circle cx={x} cy={y} r={r} fill="#3D3E3F" /><circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.35} fill="rgba(255,255,255,.35)" /></g>)}
-      <circle className="crumb" cx="40" cy="9" r="1.6" fill="#F7C032" />
-    </svg>
-  );
-}
-
 export default function SiteControls() {
   const [p, setP] = useState<Prefs | null>(null), [banner, setBanner] = useState(false), [panel, setPanel] = useState<false | 'all' | 'privacy'>(false), [, force] = useState(0);
   const [inst, setInst] = useState<null | { prompt: () => void }>(null);
@@ -157,12 +139,12 @@ export default function SiteControls() {
       <LinkPreview />
       <HeaderFit />
       <CmpFull />
-      {/* R40 H42 (owner: "check the cookies pop-up, is it really the best you can do?"): the cookie stays the mark (owner, 29 Dec:
-          not Samsoom), one line says it plainly, three clear answers; "Customize" opens the
+      {/* R40 H42 (owner: "check the cookies pop-up, is it really the best you can do?"): Samsoom caught eating one (owner, 29 Dec: "with a cookie,
+          crumbs on his cheeks, chewing, silly and funny"), one line says it plainly, three clear answers; "Customize" opens the
           same stage card as every other pop-up with the four kinds side by side */}
       {banner && !panel ? (
         <div className="sgb" role="dialog" aria-label={T('Your privacy, your choice')}>
-          <span className="sgb-ck" aria-hidden="true"><CookieBite /></span>
+          <span className="sgb-ck" aria-hidden="true"><LiveSam size={88} mood="cookie" /></span>
           <div className="sgb-t"><b>{T('Your privacy, your choice')}</b><span>{T('We use a few small files to make the site work. Pick what you allow.')}</span></div>
           <div className="sgb-a">
             <button type="button" className="sgb-b" onClick={() => save({ memory: false, signal: false, booster: false })}>{T('Deny all')}</button>
@@ -172,7 +154,7 @@ export default function SiteControls() {
         </div>
       ) : null}
       {panel ? (
-        <StageCard wide label={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')} closeLabel={T('Close')} onClose={() => { setPanel(false); play('close'); }} sam={panel === 'all' ? <LiveSam size={150} mood="idle" /> : <span className="sgk-ck"><CookieBite /></span>}
+        <StageCard wide label={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')} closeLabel={T('Close')} onClose={() => { setPanel(false); play('close'); }} sam={panel === 'all' ? <LiveSam size={150} mood="idle" /> : <LiveSam size={208} mood="cookie" />}
           eyebrow={T(panel === 'all' ? 'Settings' : 'Cookies')} title={T(panel === 'all' ? 'Settings' : 'Your privacy, your choice')}>
           {panel === 'all' ? <div className="sgk-s">
             <h4>{T('Sound effects')}</h4>
