@@ -20,8 +20,9 @@ import LiveSam from './LiveSam';
 import Typed from './Typed';
 import ToolPanel, { TOOLS, ToolIcon, cardLine, type ToolKey, type ToolOut } from './SamTools';
 import { checkWatches, watchBase } from '@/lib/watch';
+import { liveAnswer } from './live';
 
-type Msg = { cmp?: string[]; mode?: string; t: string; me: boolean; emote?: string | null; own?: boolean; parts?: string[]; img?: string; act?: string; at?: number; sug?: [string, string][]; rate?: 1 | -1; steps?: string[]; ms?: number };
+type Msg = { cmp?: string[]; mode?: string; t: string; me: boolean; emote?: string | null; own?: boolean; parts?: string[]; img?: string; act?: string; link?: [string, string]; at?: number; sug?: [string, string][]; rate?: 1 | -1; steps?: string[]; ms?: number };
 type Chat = { id: string; title: string; named: boolean; msgs: Msg[]; at: number; quote?: { id: string; qty: number }[]; ref?: string; binAt?: number };
 // owner (18 Nov): "add more useful tools: modes, tones (friendly by default, direct, …), search mode, comparison; settings"
 type Tone = 'friendly' | 'direct' | 'detailed';
@@ -280,6 +281,29 @@ export default function AskPage() {
     return () => window.clearInterval(t);
   }, [lines, msgs.length]);
   useEffect(() => { const b = box.current; if (!b) return; if (!msgs.length && !typing) b.scrollTo({ top: 0 }); else b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' }); }, [msgs.length, typing]); // R34: the welcome always shows from the top
+  // R36 K6 (owner: scroll along at his typing pace; if I scroll or hold, give me control): while the visitor stays at the
+  // bottom the chat follows every new line he types. Scrolling up, holding the list or using the keys hands control over;
+  // a small "Latest" button brings it back, and reaching the bottom again resumes following.
+  const follow = useRef(true); const [away, setAway] = useState(false);
+  useEffect(() => {
+    const b = box.current; if (!b) return;
+    const nearEnd = () => b.scrollHeight - b.scrollTop - b.clientHeight < 48;
+    const take = () => { if (b.scrollHeight > b.clientHeight + 8 && !nearEnd()) { follow.current = false; setAway(true); } };
+    const onWheel = (e: WheelEvent) => { if (e.deltaY < 0 && b.scrollHeight > b.clientHeight + 8 && b.scrollTop > 0) { follow.current = false; setAway(true); } else window.setTimeout(() => { if (nearEnd()) { follow.current = true; setAway(false); } }, 120); };
+    const onScroll = () => { if (nearEnd()) { follow.current = true; setAway(false); } };
+    const onHold = () => { follow.current = false; };
+    const onRelease = () => window.setTimeout(take, 60);
+    const onKey = (e: KeyboardEvent) => { if (/^(ArrowUp|PageUp|Home)$/.test(e.key)) { follow.current = false; setAway(true); } };
+    b.addEventListener('wheel', onWheel, { passive: true }); b.addEventListener('scroll', onScroll, { passive: true });
+    b.addEventListener('touchstart', onHold, { passive: true }); b.addEventListener('touchend', onRelease, { passive: true });
+    b.addEventListener('pointerdown', onHold); b.addEventListener('pointerup', onRelease); b.addEventListener('keydown', onKey);
+    let raf = 0;
+    const ro = new ResizeObserver(() => { if (!follow.current) { if (!nearEnd()) setAway(true); return; } cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { b.scrollTop = b.scrollHeight; }); });
+    const watch = () => { ro.disconnect(); ro.observe(b); Array.from(b.children).forEach((c) => ro.observe(c)); };
+    watch(); const mo = new MutationObserver(watch); mo.observe(b, { childList: true });
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); b.removeEventListener('wheel', onWheel); b.removeEventListener('scroll', onScroll); b.removeEventListener('touchstart', onHold); b.removeEventListener('touchend', onRelease); b.removeEventListener('pointerdown', onHold); b.removeEventListener('pointerup', onRelease); b.removeEventListener('keydown', onKey); };
+  }, []);
+  const toLatest = () => { const b = box.current; follow.current = true; setAway(false); b?.scrollTo({ top: b.scrollHeight, behavior: 'smooth' }); };
   const save = (fn: (l: Chat[]) => Chat[]) => { const next = fn(read()); write(next); setChats(next); };
   const local = (text: string): { t: string; act?: string; emote?: string; parts?: string[] } => {
     const found = search(text).filter((p) => p.stock_qty > 0).slice(0, 4);
@@ -289,6 +313,10 @@ export default function AskPage() {
   const askRef = useRef<((t: string) => void) | null>(null);
   const ask = async (text: string) => {
     text = text.trim(); const pic = img; if (!text && !pic) return; if (!text) text = T('Here is a photo of my phone. What does it need?'); setQ(''); setImg(null);
+    // R36 K5 (owner: a new message while he is still talking must stop the old babble and typing): silence him, finish the
+    // last answer at once, and follow the new message
+    import('@/lib/voice').then((m) => { m.hush(); m.stopSpeak(); }).catch(() => { /* */ }); setPlaying(null); follow.current = true; setAway(false);
+    save((l) => l.map((c) => (c.id === id ? { ...c, msgs: c.msgs.map((m) => (m.own ? { ...m, own: false } : m)) } : c)));
     let cid = id;
     if (!cid) { cid = 'c' + Date.now().toString(36); const c: Chat = { id: cid, title: autoTitle(text), named: false, msgs: [], at: Date.now(), ref: chatId() }; save((l) => [c, ...l]); setId(cid); history.replaceState(null, '', '/samsoom?c=' + cid); }
     const t0 = Date.now();
@@ -311,6 +339,16 @@ export default function AskPage() {
       : /\b(price (drop|watch|alert)|cheaper|watch the price)\b/i.test(text) ? 'price'
       : /\b(does it fit|will it fit|fit check|fits my|compatible)\b|يناسب/i.test(text) ? 'fit'
       : /\b(trade list|bulk (list|order)|parts list)\b/i.test(text) ? 'trade' : null;
+    // R36 K7: live questions (my messages, my cart, my orders or repair, what is happening now, where is a button) are
+    // answered from the visitor's real data, and he lights up the button he is talking about
+    const lv = pic ? null : await liveAnswer(text, T).catch(() => null);
+    if (lv) {
+      await new Promise((r) => setTimeout(r, Math.max(380, plan.length * per)));
+      setTyping(false); setThinking(null); setMood((lv.emote as string) || 'happy'); if (cfg.voice) import('@/lib/voice').then((m) => m.babble(sayPart(lv.t))).catch(() => {});
+      const bot: Msg = { t: lv.t, me: false, emote: lv.emote || 'happy', own: true, at: Date.now(), steps: plan, ms: Date.now() - t0, mode: cfg.mode, ...(lv.act ? { link: lv.act } : {}) };
+      save((l) => l.map((c) => (c.id === cid ? { ...c, msgs: [...c.msgs, bot], at: Date.now() } : c)));
+      return;
+    }
     if (intent) {
       await new Promise((r) => setTimeout(r, Math.max(380, plan.length * per)));
       const L: Record<string, string> = { track: 'Sure, let us find your order. I opened the order tracker below.', book: 'Happy to book you in. Pick the problem, a day and a time below.', stock: 'I can watch that for you. Find the part below and I will ring the bell when it is back.', price: 'I can watch the price for you. Find the part below.', fit: 'Let us check what fits. Tell me your phone below.', trade: 'Paste your parts list below, one part per line.' };
@@ -375,11 +413,13 @@ export default function AskPage() {
   const talk = () => {
     if (listening) { rec.current?.stop(); return; }
     const w = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR };
-    type SR = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; onerror: () => void; start: () => void; stop: () => void };
+    type SR = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; onerror: (e: { error?: string }) => void; start: () => void; stop: () => void };
     const C = w.SpeechRecognition || w.webkitSpeechRecognition; if (!C) return;
     const r = new C(); r.lang = window.seI18n ? window.seI18n.lang() : 'en'; r.interimResults = true;
     r.onresult = (e) => { let s = ''; for (let k = 0; k < e.results.length; k++) s += e.results[k][0].transcript; setQ(s); };
-    r.onend = () => setListening(false); r.onerror = () => setListening(false);
+    r.onend = () => { setListening(false); inp.current?.focus(); };
+    // R36 K7: the recorder says why it stopped instead of failing silently
+    r.onerror = (e) => { setListening(false); const k = e && e.error; if (k === 'no-speech' || k === 'aborted') return; window.dispatchEvent(new CustomEvent('se:toast', { detail: { kind: 'info', text: T(k === 'not-allowed' || k === 'service-not-allowed' ? 'Allow the microphone to talk to Samsoom' : k === 'network' ? 'Voice needs the internet. Type your question instead.' : 'The microphone did not catch that. Try again, or type it.') } })); };
     rec.current = r; setListening(true); try { r.start(); } catch { setListening(false); }
   };
   const person = () => window.dispatchEvent(new CustomEvent('se:person'));
@@ -438,7 +478,7 @@ export default function AskPage() {
       <section className="ak-main">
         <header className="ak-top">
           <button type="button" className="ak-menu" onClick={() => setSide(!side)} aria-label={T('Chats')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg></button>
-          <span className={'ak-who' + (cur ? ' has-t' : '')}><span className="ak-av" data-sam-talk=""><LiveSam fit size={42} mood="idle" /></span><span><b>Samsoom</b><small><i />{typing ? (typing === 'photo' ? T('Reading your photo…') : T('Typing…')) : T('Online · replies instantly')}</small></span></span>
+          <span className={'ak-who' + (cur ? ' has-t' : '')}><span className="ak-av" data-sam-talk=""><LiveSam fit size={42} mood="idle" /></span><span><b>{T('Samsoom Assistant')}</b><small><i />{typing ? (typing === 'photo' ? T('Reading your photo…') : T('Typing…')) : T('Online · replies instantly')}</small></span></span>
           {cur ? <span className="ak-title"><b title={cur.title}>{cur.title}</b><button type="button" className={'ak-ref' + (refCopied ? ' on' : '')} onClick={() => { navigator.clipboard?.writeText(chatRef).catch(() => {}); setRefCopied(true); window.setTimeout(() => setRefCopied(false), 1500); }} title={T('Chat reference: give it to the team if you need help with this chat')} aria-label={T('Copy the chat reference')}><span>{refCopied ? T('Copied') : chatRef}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg></button></span> : <span className="ak-title" />}
           <span className="ak-acts">
             {/* R16: ONE way to reach a person. The person button is the only one in the bar; settings lives in the sidebar */}
@@ -525,7 +565,7 @@ export default function AskPage() {
           {!msgs.length ? (
             <div className="ak-hello3">
               <span className="ak3-frame" aria-hidden="true"><LiveSam fit size={112} mood="idle" play={mood} /></span>
-              <span className="ak3-kick"><i />{T('Samsoom · Sam Electronics assistant')}</span>
+              <span className="ak3-kick"><i />{T('Samsoom Assistant · Sam Electronics')}</span>
               <h1 className="ak3-hi">
                 {lines.map((l, k) => <span key={l} className={'ak3-line' + (k === li ? ' on' : k === (li + lines.length - 1) % lines.length ? ' was' : '')} aria-hidden={k !== li}>{who ? T('Hi') + ', ' + who.name.split(' ')[0] + '! ' : ''}{T(l)}</span>)}
               </h1>
@@ -553,6 +593,9 @@ export default function AskPage() {
                   {m.me ? <p>{m.t}</p> : /\n•/.test(m.t) ? <Rich text={m.t} /> : <p>{i === msgs.length - 1 && m.own ? <Typed text={m.t} /> : m.t}</p>}
                   {m.cmp ? <div className="ak-cmp" role="table">{[['Grade', 'Maker', 'Warranty', 'Stock', 'Price']].map((h) => <div key="h" className="ak-cmp-r h" role="row">{h.map((x) => <span key={x} role="columnheader">{T(x)}</span>)}<span /></div>)}{m.cmp.map((pid) => { const p = byId(pid); return p ? <div key={pid} className="ak-cmp-r" role="row"><span><b>{p.gradeName}</b></span><span>{p.makerName}</span><span>{T(p.warranty || '')}</span><span className={p.stock_qty > 0 ? 'in' : 'out'}>{p.stock_qty > 0 ? T('in stock') : T('ask us')}</span><span><b>{priceText(p.price)}</b></span><button type="button" onClick={(e) => flyToCart(null, p.id, e)} aria-label={T('Add to cart')}>+</button></div> : null; })}</div> : null}
                   {m.parts ? <div className="ak-parts">{m.parts.map((pid) => { const p = byId(pid); return p ? <PartCard key={pid} p={p} line={cardLine(p.price, who)} /> : null; })}</div> : null}
+                  {m.link ? (m.link[1] === '#person' ? <button type="button" className="ak-go" onClick={person}><span>{T(m.link[0])}</span><svg className="ak-go-a" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                    : m.link[1] === '#cart' ? <button type="button" className="ak-go" onClick={() => document.querySelector<HTMLElement>('[data-tour="cart"]')?.click()}><span>{T(m.link[0])}</span><svg className="ak-go-a" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                    : <a className="ak-go" href={m.link[1]}><span>{T(m.link[0])}</span><svg className="ak-go-a" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>) : null}
                   {m.act && ACT[m.act] ? <ActBtn k={m.act} onPerson={person} onTeam={() => setMenu('contact')} chatRef={chatRef} /> : null}
                 </div>
                 {!m.me ? (
@@ -572,7 +615,7 @@ export default function AskPage() {
                     <label className="ak-rep-share"><input type="checkbox" checked={repShare} onChange={(e) => setRepShare(e.target.checked)} /><i aria-hidden="true" /><span>{T('Let the team read this chat')} <em>{chatRef}</em></span></label>
                     <span className="ak-rep-a"><button type="button" onClick={() => setRep(null)}>{T('Cancel')}</button><button type="submit" className="y" disabled={!why}>{T('Send report')}</button></span>
                   </form>
-                ) : repDone.includes(i) ? <small className="ak-rep-ok">{T('Thanks. The team has your report and will look at it.')}</small> : null}
+                ) : repDone.includes(i) ? <small className="ak-rep-ok">{T('Thanks. The team has your report and will look at it.')} <a href="/account#messages">{T('Open in My Bench')}</a></small> : null}
                 {cfg.sugs && i === lastBot && m.sug && m.sug.length && !typing ? <div className="ak-rel ak-rel2" role="group" aria-label={T('Ask next')}><span className="ak-rel-h">{T('Ask next')}</span><span className="ak-rel-l">{m.sug.map(([l, qq]) => <button key={l} type="button" onClick={() => ask(T(qq))}><span>{T(qq)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M9 7h8v8" /></svg></button>)}</span></div> : null}
               </div>
             </div>
@@ -580,6 +623,7 @@ export default function AskPage() {
           {typing ? <div className="ak-m"><span className="ak-mav"><LiveSam fit size={34} mood="think" /></span><div className="ak-col"><span className="ak-meta">Samsoom</span>{thinking ? <ThinkLive steps={thinking.steps} t0={thinking.t0} per={thinking.per} photo={typing === 'photo'} /> : <div className="ak-bub ak-typing"><i /><i /><i /></div>}</div></div> : null}
         </div>
         <div className="ak-dock">
+          {away && msgs.length ? <button type="button" className="ak-latest" onClick={toLatest}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>{T('Latest')}</button> : null}
           {cfg.mode === 'quote' && qItems.length ? (
             <div className="ak-quote">
               <span className="ak-quote-h"><b>{T('Your quote')}</b><small>{qItems.length} {T('items')} · {T('Total')} <strong>{priceText(qTotal)}</strong></small></span>

@@ -22,22 +22,40 @@ const HELP: [string, [string, string][]][] = [
 
 export function LiveChat({ initial = '' }: { initial?: string } = {}) {
   const [me] = useMe(), [tid, setTid] = useState<string | null>(null), [msgs, setMsgs] = useState<Message[]>([]), [text, setText] = useState(initial), [name, setName] = useState(''), box = useRef<HTMLDivElement>(null);
-  useEffect(() => { try { const t = JSON.parse(localStorage.getItem('se-my-threads') || '[]')[0]; if (t) setTid(t); } catch { /* */ } }, []);
+  // R36 K8 (owner: "the temporary pop-up never sends or shows what was sent"): the live chat keeps its OWN thread (not the
+  // newest report thread), a returning guest no longer gets stuck without a name field, what you send shows at once, a
+  // failed send says so, and the whole conversation is one tap away in My Bench › Messages.
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [mine, setMine] = useState<Message[]>([]);
+  useEffect(() => { try { const t = localStorage.getItem('se-live-thread'); if (t) setTid(t); } catch { /* */ } }, []);
   useEffect(() => { if (me) setName(me.name); }, [me]);
-  useEffect(() => { if (!tid) return; const load = () => backend.messages(tid).then(setMsgs); load(); const iv = window.setInterval(load, 5000); window.addEventListener('se:db', load); return () => { window.clearInterval(iv); window.removeEventListener('se:db', load); }; }, [tid]);
-  useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' }); }, [msgs.length]);
-  const send = async (e: React.FormEvent) => { e.preventDefault(); if (!text.trim() || !name.trim()) return; const r = await backend.send({ thread: tid || undefined, name, email: me?.email, topic: 'Website chat', text }); if (r.ok) { setTid(r.data.thread); setText(''); backend.messages(r.data.thread).then(setMsgs); } };
+  useEffect(() => { if (!tid) return; const load = () => backend.messages(tid).then((l) => { setMsgs(l); if (l.length) setMine((x) => x.filter((m) => !l.some((n) => n.text === m.text && n.from === 'visitor'))); }).catch(() => { /* */ }); load(); const iv = window.setInterval(load, 5000); window.addEventListener('se:db', load); return () => { window.clearInterval(iv); window.removeEventListener('se:db', load); }; }, [tid]);
+  const all = [...msgs, ...mine];
+  useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' }); }, [all.length]);
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault(); const body = text.trim(); if (!body || busy) return;
+    const who = (name || me?.name || '').trim() || T('Website visitor');
+    setBusy(true); setErr('');
+    const r = await backend.send({ thread: tid || undefined, name: who, email: me?.email, topic: 'Website chat', text: body }).catch(() => ({ ok: false } as { ok: false }));
+    setBusy(false);
+    if (!r.ok) { setErr(T('We could not send it. Check your connection and try again, or use WhatsApp.')); return; }
+    const th = r.data.thread; setTid(th); setText('');
+    try { localStorage.setItem('se-live-thread', th); const l = JSON.parse(localStorage.getItem('se-my-threads') || '[]'); if (!l.includes(th)) localStorage.setItem('se-my-threads', JSON.stringify([th, ...l])); } catch { /* */ }
+    setMine((x) => [...x, { id: 'p' + Date.now(), thread: th, from: 'visitor', name: who, text: body, at: Date.now() }]);
+    backend.messages(th).then((l) => { if (l.length) { setMsgs(l); setMine((x) => x.filter((m) => !l.some((n) => n.text === m.text && n.from === 'visitor'))); } }).catch(() => { /* */ });
+  };
   return (
     <div className="lc">
       <div className="lc-top"><span className="lc-av"><LiveSam fit size={42} mood="idle" /></span><span><b>{T('Chat with the team')}</b><small><i />{T('We reply here during opening hours, and by e-mail after.')}</small></span></div>
       <div className="lc-msgs" ref={box}>
         <div className="lc-m staff"><p>{T('Hi! Ask us anything: stock, prices, orders, repairs. A real person from the shop answers.')}</p><small>Sam Electronics</small></div>
-        {msgs.map((m) => <div key={m.id} className={'lc-m ' + m.from}><p>{m.text}</p><small>{m.from === 'staff' ? m.name : T('You')} · {new Date(m.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small></div>)}
+        {all.map((m) => <div key={m.id} className={'lc-m ' + m.from}><p>{m.text}</p><small>{m.from === 'staff' ? m.name : T('You')} · {new Date(m.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small></div>)}
       </div>
+      {all.length ? <div className="lc-sent" role="status"><i aria-hidden="true" /><span>{me ? T('Saved in My Bench › Messages. We reply here, and on e-mail.') : T('Sent. Sign in to keep this chat in My Bench and get the reply there too.')}</span><a href={me ? '/account#messages' : '/account'}>{me ? T('Open in My Bench') : T('Sign in')}</a></div> : null}
+      {err ? <p className="lc-err" role="alert">{err}</p> : null}
       <form className="lc-in" onSubmit={send}>
-        {!me && !tid ? <input className="sp-in" value={name} onChange={(e) => setName(e.target.value)} placeholder={T('Your name')} required /> : null}
+        {!me ? <input className="sp-in" value={name} onChange={(e) => setName(e.target.value)} placeholder={T('Your name')} /> : null}
         <input className="sp-in" value={text} onChange={(e) => setText(e.target.value)} placeholder={T('Write a message…')} />
-        <button type="submit" className="sp-btn sm">{T('Send')}</button>
+        <button type="submit" className="sp-btn sm" disabled={busy || !text.trim()}>{busy ? T('Sending…') : T('Send')}</button>
       </form>
     </div>
   );

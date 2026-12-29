@@ -1,5 +1,5 @@
 'use client';
-import { play, playStep } from './sound';
+import { play, playRise } from './sound';
 // R11 · Samsoom's voice and the page-tour sounds, generated live with Web Audio (no audio files, no licensed sounds).
 //  - babble(text): while his bubble types, every syllable is a short soft blip with a little random pitch; questions rise at
 //    the end, excited lines (!) are faster and higher, spaces and punctuation are short pauses. The mouth (data-sm-mouth in
@@ -289,7 +289,24 @@ export function preview(v: Voice) { if (!gest) gest = true; const p = prefs().so
 const chime = (f: number, at: number, d: number, g = 0.08) => { const c = ac(), t = c.currentTime + at, o = c.createOscillator(), a = c.createGain(); o.type = 'sine'; o.frequency.value = f; a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(g, t + 0.015); a.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(a); a.connect(out()); o.start(t); o.stop(t + d + 0.05); };
 export function tourStart() { if (!can()) return; chime(392, 0, 0.5, 0.06); chime(523, 0.12, 0.6, 0.06); }
 // owner (17 Nov): each step levels up (one bell note higher and fuller) with the soft swoosh; the last one is the "ta TA!"
-export function tourStep(i: number, n: number) { if (!can()) return; playStep(i, n + 1); whoosh(); }
+// R36 E10 (owner: "the tutorials used to have a build-up suspense: every press closer to the end adds more suspense to the next,
+// then at the end Samsoom bursts out with the sound; retrieve it!"). Two things had silenced it: the step note went through the
+// one-tap-one-tone filter, so the Next button's own click swallowed it, and it only played while Samsoom's VOICE was on. The
+// build-up is a sound effect, not his voice: it follows the Sounds switch, and each step adds a rising swell under the note
+// that grows toward the end.
+const canFx = () => { if (typeof window === 'undefined' || location.pathname.startsWith('/staff')) return false; const p = prefs().sound; return p.on && p.vol > 0; };
+function riser(k: number) {
+  try { const c = ac(), t = c.currentTime + 0.01, len = 0.42 + k * 0.5, buf = c.createBuffer(1, Math.round(c.sampleRate * len), c.sampleRate), d = buf.getChannelData(0);
+    for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(j / d.length, 1.6) * (1 - Math.pow(j / d.length, 12));
+    const s2 = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), og = c.createGain(); s2.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 2.2 + k * 3;
+    bp.frequency.setValueAtTime(260 + k * 200, t); bp.frequency.exponentialRampToValueAtTime(900 + k * 2600, t + len); g.gain.value = 0.035 + 0.08 * k;
+    s2.connect(bp); bp.connect(g); g.connect(out()); s2.start(t);
+    // a low pulse under it that tightens as the tour nears its end
+    o.type = 'sine'; o.frequency.setValueAtTime(70 + k * 50, t); o.frequency.exponentialRampToValueAtTime(110 + k * 90, t + len); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.05 + 0.07 * k, t + len * 0.85); og.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(og); og.connect(out()); o.start(t); o.stop(t + len + 0.02);
+  } catch { /* no audio */ }
+}
+export function tourStep(i: number, n: number) { if (!canFx()) return; gest = true; playRise(i, n + 1); riser(n > 1 ? i / (n - 1) : 1); }
 export function whoosh() {
   if (!can()) return; const c = ac(), t = c.currentTime, len = 0.32, buf = c.createBuffer(1, Math.round(c.sampleRate * len), c.sampleRate), d = buf.getChannelData(0);
   for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.sin((Math.PI * j) / d.length);
@@ -297,7 +314,7 @@ export function whoosh() {
   bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2400, t + len); g.gain.value = 0.06;
   s2.connect(bp); bp.connect(g); g.connect(out()); s2.start(t);
 }
-export function tourEnd() { if (!can()) return; play('tada', true); }
+export function tourEnd() { if (!canFx()) return; riser(1); window.setTimeout(() => play('tada', true), 380); }
 export function tourStop() { /* nothing keeps playing between sounds any more */ }
 
 // ── R16 (owner): "the voice reader is awful, can Samsoom read it with HIS cute voice, with feelings, in every language?" ──
@@ -309,29 +326,52 @@ export type SpeakOpts = { rate?: number; pitch?: number; onEnd?: () => void; onW
 let speakStop: (() => void) | null = null;
 export const isSpeaking = () => !!speakStop;
 export function stopSpeak() { speakStop && speakStop(); speakStop = null; }
+// R36 K4 (owner: "read aloud only babbles: it needs a real voice reading the text"): Read aloud now uses a real voice
+// (the device's speech voice for the page's language, soft and a little higher, the friendliest one found), sentence by
+// sentence so his mouth and the highlight follow along. Only a device with no voice at all falls back to his babble.
 export function samSpeak(text: string, o: SpeakOpts = {}) {
   stopSpeak();
-  const t = (text || '').replace(/[•*_#`]+/g, ' ').replace(/\n+/g, '. ').trim();
+  const t = (text || '').replace(/[•*_#`]+/g, ' ').replace(/\n+/g, '. ').replace(/\s{2,}/g, ' ').trim();
   if (!t) return;
   const rate = Math.min(1.4, Math.max(0.6, o.rate ?? 1)), pitch = Math.min(1.4, Math.max(0.8, o.pitch ?? 1.15));
-  // split into clauses so each one gets its own feeling and the visitor sees where he is
   const parts = t.match(/[^.!?…؟。]+[.!?…؟。]*/g) || [t];
+  const lang = (typeof document !== 'undefined' && document.documentElement.lang) || 'en';
+  const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
+  const voice = synth ? pickVoice(lang) : null;
   let i = 0, alive = true;
+  if (synth && voice) {
+    try { synth.cancel(); } catch { /* */ }
+    const next = () => {
+      if (!alive) return;
+      if (i >= parts.length) { alive = false; speakStop = null; speaking(false); mouth(false); o.onEnd && o.onEnd(); return; }
+      const raw = parts[i].trim(); i++;
+      if (!raw) { next(); return; }
+      o.onWord && o.onWord(i - 1);
+      const u = new SpeechSynthesisUtterance(raw);
+      u.voice = voice; u.lang = voice.lang || lang;
+      u.rate = 0.98 * rate * (/!\s*$/.test(raw) ? 1.04 : 1); u.pitch = Math.min(2, pitch * 1.12 * (/[?؟]\s*$/.test(raw) ? 1.05 : 1)); u.volume = 1;
+      let open = false; const flap = window.setInterval(() => { if (!alive) return; open = !open; mouth(open); }, 120);
+      const end = () => { window.clearInterval(flap); mouth(false); if (alive) window.setTimeout(next, 90); };
+      u.onend = end; u.onerror = end;
+      synth.speak(u);
+    };
+    speakStop = () => { alive = false; try { synth.cancel(); } catch { /* */ } speaking(false); mouth(false); };
+    speaking(true); next();
+    return;
+  }
+  // no speech voice on this device: his own soft babble on the same clock, so the button still does something
   const next = () => {
     if (!alive) return;
     if (i >= parts.length) { alive = false; speakStop = null; speaking(false); mouth(false); o.onEnd && o.onEnd(); return; }
     const raw = parts[i].trim(); i++;
     if (!raw) { next(); return; }
     o.onWord && o.onWord(i - 1);
-    const ask = /[?؟]\s*$/.test(raw), bang = /!\s*$/.test(raw), slow = rate * (ask ? 1.04 : bang ? 0.92 : 1);
-    const saved = prefs().sound.voice; const p = prefs(); const prevVoice = p.sound.voice;
-    p.sound.voice = 'cute'; // his voice, whatever the site's chosen voice is
-    // his own cute synth reads it; it resolves when the line is finished (the same clock as his typing)
+    const p = prefs(); const prevVoice = p.sound.voice; p.sound.voice = 'cute';
     const line = raw + (/[.!?…؟。]$/.test(raw) ? '' : '.');
     let done = false;
     const finish = () => { if (done) return; done = true; if (!alive) return; window.setTimeout(() => next(), 120 / rate); };
-    try { babbleAt(line, slow, pitch, finish); } catch { finish(); }
-    p.sound.voice = prevVoice || saved;
+    try { babbleAt(line, rate, pitch, finish); } catch { finish(); }
+    p.sound.voice = prevVoice;
   };
   speakStop = () => { alive = false; speaking(false); mouth(false); };
   speaking(true); next();
