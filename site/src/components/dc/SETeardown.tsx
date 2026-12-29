@@ -30,7 +30,7 @@ function render(v: Vals) {
               {'\n    '}
               <div className="td-stage" style={cssToObj(`position:sticky;top:0;height:${s(v.stageH)};overflow:hidden;background:#1F2124`)}>
                 {'\n      '}
-                <div style={{ position: 'absolute', inset: '0', pointerEvents: 'none' }}>
+                <div className="td-mat" style={{ position: 'absolute', inset: '0', pointerEvents: 'none' }}>
                   {'\n        '}
                   <div
                     style={cssToObj(

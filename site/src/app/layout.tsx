@@ -64,6 +64,7 @@ import '@/styles/r33.css'; // R33: owner's 28 Dec round, last
 import '@/styles/r36.css'; // R36: owner's 29 Dec round
 import '@/styles/r37.css'; // R37: Complete Comments pp 65-111, last of all
 import '@/styles/r38.css'; // R38: My Bench, sign-up, contact (Complete Comments pp 87-111)
+import '@/styles/r40.css'; // R40: the one shared material + one Q&A look, last of all
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),

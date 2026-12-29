@@ -191,7 +191,7 @@ function render(v: Vals) {
               {'\n        '}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {'\n          '}
-                <span
+                <span className="eb-w"
                   data-w="eb"
                   style={{
                     height: '14px',

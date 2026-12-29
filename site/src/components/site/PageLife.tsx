@@ -11,7 +11,7 @@ export default function PageLife() {
     const run = () => {
       document.querySelectorAll<HTMLElement>('#dc-root .sp-sec, #dc-root main > section').forEach((sec, k) => {
         if (done.has(sec) || sec.classList.contains('sp-cine') || sec.closest('.sp-cine')) return; done.add(sec);
-        const t = sec.classList.contains('d') || sec.dataset.tone === 'dark' ? 'dark' : sec.classList.contains('y') ? 'yel' : 'light';
+        const t = sec.matches('.d, .g, .fq-sec, .ms-show') || sec.dataset.tone === 'dark' ? 'dark' : sec.classList.contains('y') ? 'yel' : 'light';
         if (!sec.querySelector(':scope > .se-tex')) {
           const d = document.createElement('div'); d.className = 'se-tex se-tex-' + t + (k % 2 ? ' r' : ''); d.setAttribute('aria-hidden', 'true');
           d.innerHTML = t === 'dark' ? '<i class="pl"></i><i class="st"></i><i class="led"></i><i class="gr"></i><i class="sh"></i>' : '<i class="gr"></i><i class="lt"></i><i class="sh"></i>';

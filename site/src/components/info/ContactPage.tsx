@@ -3,11 +3,12 @@ import PrintedForm from '@/components/site/PrintedForm';
 import { MapDubai } from '@/components/dc/SEStory';
 // P4 · CONTACT & HELP (/contact): every way to reach us on one page — call, WhatsApp, e-mail, socials, visit (live hours,
 // map, directions), a live chat with the team (answered from the Control Room inbox; when nobody is in, it waits and we
-// e-mail the reply), a contact form by topic, the help centre (#help), privacy requests (#privacy) and the legal texts.
+// e-mail the reply), a contact form by topic, privacy requests (#privacy) and the help centre inside the Q&A (#help).
 import React, { useEffect, useRef, useState } from 'react';
 import { data, waCard } from '@/lib/catalog';
 import { backend, useMe, type Message } from '@/lib/backend';
 import { PageHero, T, useRise } from '@/components/site/ui';
+import Faq from '@/components/site/Faq';
 import LiveSam from '@/components/samsoom/LiveSam';
 import { ContactDesk, VisitWeek, ShopFrame, Marketplaces, PrivacyDoors } from './ContactDesk';
 
@@ -18,6 +19,9 @@ const HELP: [string, [string, string][]][] = [
   ['Shipping', [['Do you ship to my country?', 'We ship to 28+ countries every week, door to door, and we can hand your order to your own shipper.'], ['How long does it take?', 'Express: usually 2–5 working days. Air cargo for bulk: about a week. We confirm the time with the quote.']]],
   ['Account & trade', [['How do I get trade prices?', 'Create an account, add your company and apply on the Wholesale page. Once approved, the shop shows your price on every part.'], ['I forgot my password.', 'Use “Forgot your password?” on the sign-in page and we e-mail you a reset link.']]],
 ];
+
+// R40 (owner: one Q&A look everywhere): the help centre lives inside the shared Q&A as tabs, not as a second set of cards
+export function ContactFaq() { return <Faq topic="visit" groups={HELP} />; }
 
 export function LiveChat({ initial = '' }: { initial?: string } = {}) {
   const [me] = useMe(), [tid, setTid] = useState<string | null>(null), [msgs, setMsgs] = useState<Message[]>([]), [text, setText] = useState(initial), [name, setName] = useState(''), box = useRef<HTMLDivElement>(null);
@@ -61,7 +65,7 @@ export function LiveChat({ initial = '' }: { initial?: string } = {}) {
 }
 
 export default function ContactPage() {
-  const [ready, setReady] = useState(false), [open, setOpen] = useState<string | null>(null), [f, setF] = useState({ name: '', email: '', phone: '', topic: 'General', text: '' }), [sent, setSent] = useState(false), [pv, setPv] = useState({ email: '', kind: 'copy' }), [pvSent, setPvSent] = useState(false);
+  const [ready, setReady] = useState(false), [f, setF] = useState({ name: '', email: '', phone: '', topic: 'General', text: '' }), [sent, setSent] = useState(false), [pv, setPv] = useState({ email: '', kind: 'copy' }), [pvSent, setPvSent] = useState(false);
   useEffect(() => { const iv = window.setInterval(() => { if (data()) { window.clearInterval(iv); setReady(true); } }, 60); return () => window.clearInterval(iv); }, []);
   useRise(ready);
   const C = (data()?.contact || {}) as { phone?: string; tel?: string; mobile?: string; wa?: string; email?: string; address?: string; plus?: string; social?: string };
@@ -109,15 +113,6 @@ export default function ContactPage() {
             done={() => <div className="sp-card"><b className="sp-h3">{T('Message sent.')}</b><p className="sp-p">{T('Thank you. We reply by e-mail, usually the same day.')}</p></div>}
           /></div>
         </div>
-      </div></section>
-
-      <section id="help" className="sp-sec w"><div className="sp-wrap">
-        <div className="sp-head" data-rise><div><span className="sp-eb">{T('HELP CENTRE')}</span><h2 className="sp-h2">{T('Answers to common questions')}</h2></div><button type="button" className="sp-btn sm dark" onClick={() => window.dispatchEvent(new CustomEvent('se:help'))}>{T('Ask Samsoom to show you around')}</button></div>
-        <div className="ct-help" data-rise>{HELP.map(([g, qs]) => (
-          <div key={g} className="sp-card"><b className="sp-h3">{T(g)}</b>
-            {qs.map(([q, a]) => <div key={q} className={'ms-q' + (open === q ? ' open' : '')}><button type="button" onClick={() => setOpen(open === q ? null : q)} aria-expanded={open === q}><b>{T(q)}</b><i /></button><div><p className="sp-p">{T(a)}</p></div></div>)}
-          </div>
-        ))}</div>
       </div></section>
 
       <section id="privacy" className="sp-sec d ct-priv2"><div className="sp-wrap">

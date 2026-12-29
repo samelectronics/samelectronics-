@@ -29,7 +29,7 @@ export default function Worldwide({ v }: { v: Vals }) {
           {'\n      '}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '620px' }}>
             {'\n        '}
-            <span
+            <span className="eb-w"
               style={{
                 display: 'flex',
                 alignItems: 'center',
