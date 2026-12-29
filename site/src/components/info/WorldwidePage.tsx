@@ -13,6 +13,8 @@ import PrintedForm from '@/components/site/PrintedForm';
 const ISO: Record<string, string> = { UAE: 'AE', UK: 'GB', Spain: 'ES', Romania: 'RO', 'Türkiye': 'TR', Azerbaijan: 'AZ', Syria: 'SY', Lebanon: 'LB', Iraq: 'IQ', Iran: 'IR', Tunisia: 'TN', Algeria: 'DZ', Morocco: 'MA', Libya: 'LY', Egypt: 'EG', 'Saudi Arabia': 'SA', Oman: 'OM', Yemen: 'YE', Sudan: 'SD', Eritrea: 'ER', Somalia: 'SO', Ethiopia: 'ET', Nigeria: 'NG', Uganda: 'UG', Russia: 'RU', Ukraine: 'UA', India: 'IN', Pakistan: 'PK', 'Burkina Faso': 'BF', Senegal: 'SN', Ghana: 'GH', Comoros: 'KM' };
 const flag = (n: string) => (ISO[n] ? String.fromCodePoint(...[...ISO[n]].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '🌍');
 const REG: [string, string][] = [['all', 'All'], ['me', 'Middle East'], ['af', 'Africa'], ['eu', 'Europe'], ['as', 'Asia']];
+// CC p78: the partners' real logos, as supplied by the owner (cut from his document)
+const LOGO: Record<string, string> = { 'Sky Dragon': 'skydragon', 'Emirates SkyCargo': 'emirates-skycargo', UPS: 'ups', DHL: 'dhl', Aramex: 'aramex', FedEx: 'fedex' };
 const PARTNERS: [string, string, string][] = [['Sky Dragon', 'Air cargo · China, Middle East', '#C8102E'], ['Emirates SkyCargo', 'Air freight from Dubai', '#D71921'], ['UPS', 'Express door to door', '#5A3A1A'], ['DHL', 'Express worldwide', '#FFCC00'], ['Aramex', 'Middle East & Africa', '#E2231A'], ['FedEx', 'Express worldwide', '#4D148C']];
 
 export default function WorldwidePage() {
@@ -26,7 +28,7 @@ export default function WorldwidePage() {
     window.open(waLink(text), '_blank', 'noopener'); return backend.send({ name: v.name, topic: 'Shipping quote', text }).then(() => undefined); };
   return (
     <>
-      <PageHero eb={T('WORLDWIDE SHIPPING')} title={T('From Deira')} accent={T('to your door.')} crumb={[[T('Worldwide')]]} seed={83}
+      <PageHero eb={T('WORLDWIDE SHIPPING')} title={T('From Deira')} accent={T('to your door.')} crumb={[[T('Worldwide network')]]} seed={83}
         sub={T('We ship parts every week to repair shops and traders across the Middle East, Africa, Europe and Asia: door to door with our partners, or with your own shipper.')}
         >
         <div className="sp-acts"><a className="sp-btn" href="#quote">{T('Get a shipping quote')}</a><a className="sp-btn ghost" href="#countries">{T('Where we ship')}</a></div>
@@ -59,8 +61,7 @@ export default function WorldwidePage() {
 
       <section id="partners" className="sp-sec g"><div className="sp-wrap">
         <div className="sp-head" data-rise><div><span className="sp-eb">{T('OUR SHIPPING PARTNERS')}</span><h2 className="sp-h2" style={{ color: '#fff' }}>{T('Air cargo and express, from Dubai.')}</h2><p className="sp-p">{T('We book the best route for your parcel: express for urgent parts, air cargo for bulk.')}</p></div></div>
-        <div className="ww2-pt" data-rise><div className="ww2-pt-in">{[...PARTNERS, ...PARTNERS].map(([n, d], i) => <div key={n + i} className="ww2-p" aria-hidden={i >= PARTNERS.length}><b>{n}</b><small>{T(d)}</small></div>)}</div></div>
-        <span className="sp-sample" style={{ color: '#9DA1A6' }}>{T('Partner names as given by the owner; logos added once permission is confirmed.')}</span>
+        <div className="ww2-pt" data-rise><div className="ww2-pt-in">{[...PARTNERS, ...PARTNERS].map(([n, d], i) => <div key={n + i} className="ww2-p has-logo" aria-hidden={i >= PARTNERS.length}><span className={'ww2-pl ' + (['dhl', 'aramex', 'fedex'].includes(LOGO[n]) ? 'wide' : 'tall')}><img src={'/assets/partners/' + LOGO[n] + '.webp'} alt={n} loading="lazy" /></span><b>{n}</b><small>{T(d)}</small></div>)}</div></div>
       </div></section>
 
       <section className="sp-sec y"><div className="sp-wrap ww-two">

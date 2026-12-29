@@ -5,9 +5,7 @@
 import React, { useEffect, useState } from 'react';
 import { data, products } from '@/lib/catalog';
 import { PageHero, T, useRise } from '@/components/site/ui';
-import SEBrandLogo from '@/components/dc/SEBrandLogo';
-import { brandInk } from '@/lib/brandInk';
-import { MakerBoard, GradeCompare } from './BrandsBits';
+import { BrandExplorer, MakerExplorer, GradeLab } from './BrandsExplorer';
 
 const MAKER: Record<string, [string, string, string]> = {
   'service-pack': ['The brand’s own part', 'Original parts in the brand’s service packaging, the same ones authorised service centres fit. Exact colors, brightness, touch and battery life.', 'Original · 6 months'],
@@ -35,29 +33,23 @@ export default function BrandsPage() {
         <div className="sp-acts"><a className="sp-btn" href="#brands">{T('Phone brands')}</a><a className="sp-btn ghost" href="#makers">{T('Part manufacturers')}</a></div>
       </PageHero>
 
-      <section id="brands" className="sp-sec w"><div className="sp-wrap">
-        <div className="sp-head" data-rise><div><span className="sp-eb">{T('PHONE BRANDS')}</span><h2 className="sp-h2">{D.brands.length} {T('brands,')} {D.models.length} {T('models')}</h2></div></div>
-        <div className="br-grid">{D.brands.map((b, i) => {
-          const ms = D.models.filter((m) => m.brand_id === b.id), ps = P.filter((p) => p.brand === b.id), series = [...new Set(ms.map((m) => m.series).filter(Boolean))].slice(0, 6);
-          return (
-            <article key={b.id} id={b.id} className="br-c" data-rise style={{ ['--i' as string]: i % 4, ['--bc' as string]: brandInk(b.id) } as React.CSSProperties}>
-              <span className="br-logo"><SEBrandLogo brand={b.id} h={26} fit="140x30" color={brandInk(b.id)} /></span>
-              <span className="br-n"><b>{ms.length}</b> {T('models')} · <b>{ps.length}</b> {T('parts in the shop')}</span>
-              <span className="br-ser">{series.map((s) => <span key={s} className="sp-tag" data-no-i18n="">{/ series$/i.test(s) ? T('{x} series').replace('{x}', s.replace(/ series$/i, '')) : s}</span>)}</span>
-              <span className="sp-acts"><a className="sp-btn sm" href={'/shop?brand=' + b.id}>{T('Shop')} {b.name}</a><a className="sp-btn sm ghost" href={'/repair?model=' + (ms[0]?.id || '')}>{T('Repairs')}</a></span>
-            </article>
-          );
-        })}</div>
+      {/* CC p65 (owner: "the moving techy stuff in the background from two opposite directions"): two rows of outline
+          brand names drift in opposite directions behind the explorer */}
+      <section id="brands" className="sp-sec w bx-sec"><div className="bx-drift" aria-hidden="true" data-no-i18n="">
+        {[0, 1].map((r) => <span key={r} className={'bx-row r' + r}>{[0, 1].map((k) => <span key={k}>{D.brands.map((b) => <b key={b.id}>{b.name}</b>)}</span>)}</span>)}
+      </div><div className="sp-wrap">
+        <div className="sp-head" data-rise><div><span className="sp-eb">{T('PHONE BRANDS')}</span><h2 className="sp-h2">{D.brands.length} {T('brands,')} {D.models.length} {T('models')}</h2><p className="sp-p">{T('Pick a brand to meet it: where it comes from, what it is known for, and every model we know, by series. Tap a model for its facts and the parts we carry.')}</p></div></div>
+        <BrandExplorer brands={D.brands} models={D.models} parts={P} cats={D.categories} />
       </div></section>
 
       <section id="makers" className="sp-sec d"><div className="sp-wrap">
         <div className="sp-head" data-rise><div><span className="sp-eb">{T('PART MANUFACTURERS')}</span><h2 className="sp-h2" style={{ color: '#fff' }}>{T('Who makes your part.')}</h2><p className="sp-p">{T('Every part in the shop is labelled with two things: its quality, and who made it. Here is what each manufacturer means.')}</p></div></div>
-        <MakerBoard gradeNames={D.gradeNames} makers={D.manufacturers.map((m) => { const [t, d, w] = MAKER[m.id] || ['', '', '']; const ps = P.filter((p) => p.manufacturer === m.id); return { id: m.id, name: m.name, t, d, w, n: ps.length, grades: [...new Set(ps.map((p) => p.grade))] }; })} />
+        <MakerExplorer gradeNames={D.gradeNames} parts={P} brands={D.brands} cats={D.categories} makers={D.manufacturers.map((m) => { const [t, d, w] = MAKER[m.id] || ['', '', '']; const ps = P.filter((p) => p.manufacturer === m.id); return { id: m.id, name: m.name, t, d, w, n: ps.length, grades: [...new Set(ps.map((p) => p.grade))] }; })} />
       </div></section>
 
       <section id="grades" className="sp-sec y"><div className="sp-wrap">
-        <div className="sp-head" data-rise><div><span className="sp-eb">{T('GRADES')}</span><h2 className="sp-h2">{T('Four grades, one honest label.')}</h2></div></div>
-        <GradeCompare gradeNames={D.gradeNames} />
+        <div className="sp-head" data-rise><div><span className="sp-eb">{T('GRADES')}</span><h2 className="sp-h2">{T('{n} grades, one honest label.').replace('{n}', String(Object.keys(D.gradeNames).length))}</h2><p className="sp-p">{T('Every grade we sell, side by side. Pick one for its quick view, then compare it with another.')}</p></div></div>
+        <GradeLab gradeNames={D.gradeNames} parts={P} brands={D.brands} />
       </div></section>
     </>
   );

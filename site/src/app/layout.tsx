@@ -60,7 +60,8 @@ import '@/styles/compact-r32.css'; // R32 F1: compact phone + tablet
 import '@/styles/resize.css'; // R32: the resize rules (laptop size x S), last so it wins
 import '@/styles/resize-gen.css'; // R32: generated per text style by the resize audit (laptop x S)
 import '@/styles/r33.css'; // R33: owner's 28 Dec round, last
-import '@/styles/r36.css'; // R36: owner's 29 Dec round, last of all
+import '@/styles/r36.css'; // R36: owner's 29 Dec round
+import '@/styles/r37.css'; // R37: Complete Comments pp 65-111, last of all
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),
