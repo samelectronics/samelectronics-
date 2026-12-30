@@ -640,3 +640,4 @@ html body:not(#r0):not(#r1) #samsoom .mt-left .mt-facts span { justify-content: 
 }
 @media (max-width: 720px) { html body:not(#r0) #network .ww-grid > div:first-child > span { bottom: 12px !important; font-size: 10.5px !important; max-width: 108px; line-height: 1.35; }
   html body:not(#r0):not(#r1):not(#r2) #deals .dl-below { margin-top: -4px !important; } html body:not(#r0):not(#r1):not(#r2) .wf-who-g { margin-top: -8px !important; } }
+html[dir='rtl'] body .vs-next::before { left: auto; right: 11px; }

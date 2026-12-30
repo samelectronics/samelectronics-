@@ -42,8 +42,8 @@ function render(v: Vals) {
         </svg>
         <span className="fnl-obj">
           <i className="cast" /><i className="touch" />
-          <span className="refl"><img src="/assets/se-logo-metal-1024.webp" alt="" loading="lazy" decoding="async" /></span>
-          <span className="coin"><img src="/assets/se-logo-metal-1024.webp" alt="" loading="lazy" decoding="async" /><i className="sweep" /><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" pathLength="100" /></svg></span>
+          <span className="refl"><img src="/assets/se-logo-metal-1024.webp" alt="" fetchPriority="low" decoding="async" /></span>
+          <span className="coin"><img src="/assets/se-logo-metal-1024.webp" alt="" fetchPriority="low" decoding="async" /><i className="sweep" /><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" pathLength="100" /></svg></span>
         </span>
       </div>
       <div className="fnl-in">
