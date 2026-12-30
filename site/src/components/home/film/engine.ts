@@ -34,9 +34,22 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   const A = '/assets/film/' + (/^ar/.test(lang) ? 'ar' : 'en') + '/p-', S: Scene[] = [];
 
   // thin circuit lines run along the clear margin of every wall; one pulse of energy travels them as the scene lands
-  // one quiet wall: a soft light, a breath of the hero's woven steel, a hairline circuit in the margin. Nothing else (owner, 30 Dec)
-  const wires = (el: HTMLElement) => { const w = add('fl-wires', el); w.innerHTML = '<svg viewBox="0 0 100 142" preserveAspectRatio="none">' + ['M4 142V101L2.6 98.500V62', 'M20 142V139L23 136H62L65 139V142', 'M100 30H97.600L96 33V74L97.600 77V112'].map((d) => `<path d="${d}"/><path class="e" pathLength="100" d="${d}"/>`).join('') + '</svg>'; const e = [...w.querySelectorAll('.e')] as SVGPathElement[];
-    return (l: number) => e.forEach((p, i) => { const k = ((l * 0.55 + i * 0.31) % 1.5) / 1.5; p.style.strokeDashoffset = (24 - k * 150).toFixed(1); }); };
+  // the Home hero's own circuits in the margin of a clean wall: thin routes, round pads with a glow, and a smooth current that
+  // lights each pad as it passes. The first run is quick, so every scene starts with energy
+  type Route = [string, [number, number, number][]];
+  const EDGE: Route[] = [['M97.6 -4V46L95.2 49V66', [[95.2, 66, 1]]], ['M-4 52H2L4.800 55V80', [[4.8, 80, 1]]], ['M104 84H98L95.2 87V112L97.600 115V146', [[95.2, 89, .3], [97.4, 117, .66]]], ['M2.400 146V112L4.800 109V94', [[4.8, 94, 1]]]];
+  const INTO: Route[] = [['M-4 26H12L22 36V52', [[22, 54, 1]]], ['M104 18H86L74 30V52', [[74, 54, 1]]], ['M48 -4V34L52 38V52', [[52, 54, 1]]], ['M-4 120H16L28 108V90', [[28, 88, 1]]], ['M104 126H90L78 114V90', [[78, 88, 1]]], ['M54 146V112L50 108V90', [[50, 88, 1]]]];
+  const wires = (el: HTMLElement, set: Route[] = EDGE) => { const w = add('fl-wires', el), T1 = ['c3', 'c2', 'c1'], all = set === INTO;
+    w.innerHTML = '<svg viewBox="0 0 100 142" preserveAspectRatio="none">' + set.map(([d, ps]) => `<g><path d="${d}"/>${T1.map((c) => `<path class="e ${c}" pathLength="100" d="${d}"/>`).join('')}${ps.map(([x, y]) => `<circle class="h" cx="${x}" cy="${y}" r="${all ? 3.4 : 2.5}"/><circle class="r" cx="${x}" cy="${y}" r="${all ? 1.7 : 1.35}"/><circle class="p" cx="${x}" cy="${y}" r="${all ? 1 : .8}"/>`).join('')}</g>`).join('') + '</svg>';
+    const gs = [...w.querySelectorAll('g')].map((g, i) => ({ e: [...g.querySelectorAll('.e')] as SVGPathElement[], h: [...g.querySelectorAll('.h')] as SVGElement[], ps: set[i][1] }));
+    return (l: number) => gs.forEach(({ e, h, ps }, i) => { const f = all ? 0.02 + (i % 3) * 0.05 : i * 0.16, u = l - f, first = 0.55, q = u < first ? K(u, 0, first) : (((u - first) * 0.5 + i * 0.29) % 1.3), x = q * 124 - 24;
+      e.forEach((p) => { p.style.strokeDashoffset = (-x).toFixed(1); p.style.opacity = u > 0 && q < 1 ? '' : '0'; });
+      h.forEach((c, j) => { const at = (ps[j][2] * 100 + 14) / 124, d = u < 0 ? 0 : Math.max(q >= at ? Math.exp(-(q - at) * 7) : 0, u > first ? 0.28 : 0); c.style.opacity = (0.16 + d * 0.6).toFixed(2); c.style.transform = `scale(${(0.8 + d * 0.55).toFixed(3)})`; }); }); };
+  // a word alone, as big as the screen: its outline lands, the currents run into it, and it lights up from the reading side
+  const power = (el: HTMLElement, word: string) => { const b = add('fl-pw', el), sh = [0, 1].map(() => add('fl-pe', b, 'span')), o = add('fl-po', b, 'span'), f = add('fl-pf', b, 'span'), g = add('fl-pg', b, 'i'); [...sh, o, f].forEach((x) => { x.textContent = T(word); }); b.style.fontSize = '20cqw'; let done = -1;
+    return (l: number) => { if (done !== ver) { const w = b.clientWidth; if (w) { done = ver; b.style.fontSize = '20cqw'; b.style.fontSize = (20 * Math.min(1.25, w / o.offsetWidth)).toFixed(2) + 'cqw'; } }
+      const k = 1 - Math.pow(1 - K(l, 0.04, 0.34), 3), q = io(K(l, 0.5, 0.36)), u = l - 0.78, hit = u > 0 ? Math.exp(-u * 7) * Math.sin(Math.min(Math.PI, u * 16)) : 0; css(o, `scale(${mix(1.7, 1, k) + hit * 0.07})`, Math.min(1, k * 1.4)); css(f, `scale(${1 + hit * 0.07})`); f.style.clipPath = q >= 1 ? 'none' : rtl ? `inset(-20% -4% -20% ${(1 - q) * 100}%)` : `inset(-20% ${(1 - q) * 100}% -20% -4%)`; css(g, '', q * (0.55 + Math.exp(-Math.max(0, u) * 4) * 0.45));
+      sh.forEach((x, i) => { const e = out(K(u, 0, 0.75)); css(x, `translateY(${(i ? 1 : -1) * e * 175}%) scale(${1 + e * 0.12})`, u > 0 && e < 1 ? (1 - e) * 0.9 : 0); }); }; };
   // the ring that runs over the floor when something heavy lands
   const wave = (to: HTMLElement) => { const w = add('fl-wave', to); return (l: number) => { const k = K(l, 0, 0.7); css(w, `translate(-50%,-50%) scale(${0.25 + out(k) * 0.95})`, k > 0 && k < 1 ? (1 - k) * 0.9 : 0); }; };
   // a sentence that lives in the dictionary as one piece is laid on two lines, split where the two halves are closest in length
@@ -72,12 +85,11 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   scene('logo', 2.8, 'g', (el) => { const e = emblem(el), n = add('fl-name', el), m = add('fl-w', add('fl-m', n, 'span'), 'span'), s = add('fl-sub', el); m.textContent = 'Sam Electronics'; m.dir = 'ltr'; s.textContent = T('Quality · Warranty · Price');
     return (l) => { e(l); m.style.transform = `translateY(${(1 - out(K(l, 0.55, 0.8))) * 112}%)`; css(s, '', K(l, 1, 0.5)); }; });
 
-  /* 1b · three words, three hits: quality, warranty, price */
-  scene('punch', 3.6, 'y', (el) => { const list: [string, string, Tone, string][] = [['Quality', '/assets/film/parts/solo-scr-apple', 'y', ''], ['Warranty', '/assets/adcut/apple-temp', 'w', ' box'], ['Price', A + 'card0', 'g', ' card']];
-    const ps = list.map(([w, src, tone, c], i) => { const p = add('fl-hit t-' + tone, el); p.style.zIndex = String(i + 1); add('fl-floor', p); add('fl-mat', p); const h = head(p, w, '', 19, 'slam'), z = add('fl-zone', p); add('fl-ps', z); const wv = wave(z), g = add('fl-obj' + c, z); pic(c === ' box' ? src + '.webp' : sm(src, c ? 564 : 690, c ? .6 : 1.1), '', g); return { p, h, wv, g }; });
-    return (l) => ps.forEach(({ p, h, wv, g }, i) => { const u = l - i * 1.15, on = u > 0 || !i, c = i ? io(K(u, 0, 0.4)) : 1; p.style.visibility = on ? '' : 'hidden'; if (!on) return; const e = mix(-45, 100, c);
-      p.style.clipPath = c >= 1 ? 'none' : rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`;
-      h(u); const k = out(K(u, 0.1, 0.65)); css(g, `translateZ(${(1 - k) * 70}cqw) rotateX(${(1 - k) * -50}deg) rotateY(${((1 - k) * 120 - 14 + u * 9) * D}deg)`, K(u, 0.08, 0.12)); wv(u - 0.32); }); });
+  /* 1b · three words, three hits, nothing else on the screen: quality, warranty, price */
+  scene('punch', 4.8, 'y', (el) => { const list: [string, Tone][] = [['Quality', 'y'], ['Warranty', 'w'], ['Price', 'g']], step = 1.55;
+    const ps = list.map(([w, tone], i) => { const p = add('fl-hit t-' + tone, el); p.style.zIndex = String(i + 1); add('fl-mat', p); return { p, c: wires(p, INTO), h: power(p, w) }; });
+    return (l) => ps.forEach(({ p, c, h }, i) => { const u = l - i * step, on = u > 0 || !i, k = i ? io(K(u, 0, 0.36)) : 1; p.style.visibility = on ? '' : 'hidden'; if (!on) return; const e = mix(-45, 100, k);
+      p.style.clipPath = k >= 1 ? 'none' : rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`; c(u - 0.1); h(u); }); });
 
   /* 2 · find it: the real search field and its real results */
   scene('find', 4.8, 'w', (el) => { const h = head(el, 'Find it', 'in seconds.', 12.4, 'rise'), z = add('fl-zone', el), g = add('fl-3d fl-find', z), f = add('fl-field', g); pic(sm(A + 'field', 1152, .84), '', f);
@@ -92,11 +104,11 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
     return (l) => { h(l); const k = out(K(l, 0.25, 1.1)), pos = io(K(l, 2, 0.7)) + io(K(l, 3.5, 0.7)); css(g, `translateY(${(1 - k) * 90}cqw) rotateX(${mix(30, 4, k)}deg) rotateY(${Math.sin(l * 0.8) * 3}deg)`, K(l, 0.2, 0.3));
       cs.forEach((c, i) => { let o = i - pos; if (o > 1.5) o -= 3; if (o < -1.5) o += 3; const a = Math.min(1, Math.abs(o)); css(c, `translateX(${o * 52 * D}%) translateZ(${-a * 42}cqw) rotateY(${-o * 34 * D}deg)`); c.style.zIndex = String(10 - Math.round(a * 9)); (c.lastChild as HTMLElement).style.opacity = String(a * 0.5); }); }; });
 
-  /* 3b · every grade, with the same labels as in the Shop */
-  scene('grades', 4.8, 'g', (el) => { const h = head(el, 'Every grade.', 'Clearly marked.', 12.4, 'slam'), z = add('fl-zone', el), wv = [0, 1, 2].map(() => wave(z)); add('fl-ps', z);
-    const ps = ([['sp', 'Original', 'OR', 'Service Pack'], ['zy', 'Incell', 'IN', 'ZY'], ['gx', 'AAA', 'AQ', 'GX']]).map(([id, n, q, mk]) => { const p = add('fl-part gr', z), im = pic('/assets/adcut/apple-' + id + '.webp', '', p), t = add('fl-tags', p), a = add('fl-tag q-' + q, t, 'span'), b = add('fl-tag mk', t, 'span'); a.textContent = T(n); b.textContent = mk; b.dir = 'ltr'; return { p, im, a, b }; });
-    return (l) => { h(l); ps.forEach(({ p, im, a, b }, i) => { const at = 0.3 + i * 1.4, u = l - at, k = out(K(u, 0, 0.6)), q = i < 2 ? io(K(u, 1.25, 0.4)) : 0; css(p, '', u > 0 && q < 1 ? 1 : 0);
-      css(im, `translate3d(${-q * 110 * D}%, 0, ${(1 - k) * 80}cqw) rotateX(${(1 - k) * -35}deg) rotateY(${((1 - k) * 70 + q * -50 - 6 + u * 6) * D}deg)`); const s = spring(K(u, 0.28, 0.45)), s2 = spring(K(u, 0.4, 0.45)); css(a, `scale(${0.4 + s * 0.6})`, Math.min(K(u, 0.28, 0.1), 1 - q)); css(b, `scale(${0.4 + s2 * 0.6})`, Math.min(K(u, 0.4, 0.1), 1 - q)); wv[i](u - 0.25); }); }; });
+  /* 3b · every grade, with the same labels as in the Shop: the screen turns, and its label turns with it */
+  scene('grades', 4.8, 'w', (el) => { const h = head(el, 'Every grade.', 'Clearly marked.', 12.4, 'slam'), z = add('fl-zone', el), gl = add('fl-glow', z); add('fl-ps', z); const p = add('fl-part gr', z), im = pic(sm('/assets/film/parts/solo-scr-apple', 690, 1), '', p);
+    const ts = ([['Original', 'OR', 'Service Pack'], ['Incell', 'IN', 'ZY'], ['AAA', 'AQ', 'GX']]).map(([n, q, mk]) => { const t = add('fl-tags', p), a = add('fl-tag q-' + q, t, 'span'), b = add('fl-tag mk', t, 'span'); a.textContent = T(n); b.textContent = mk; b.dir = 'ltr'; return { a, b }; });
+    return (l) => { h(l); const k = out(K(l, 0.25, 0.8)), at = [0.55, 1.95, 3.35], tn = io(K(l, 1.65, 0.6)) + io(K(l, 3.05, 0.6)); css(im, `translate3d(0,${(1 - k) * 60 + Math.sin(l * 1.6) * 1.2}%,${Math.sin((tn % 1) * Math.PI) * -26}cqw) rotateY(${((1 - k) * -140 + tn * 360 - 12 + ((l * 5) % 60)) * D}deg)`, K(l, 0.2, 0.12)); css(gl, '', K(l, 0.3, 0.6) * (0.75 + at.reduce((m, t) => m + (l > t ? Math.exp(-(l - t) * 5) : 0), 0) * 0.5));
+      ts.forEach(({ a, b }, i) => { const u = l - at[i], q = i < 2 ? K(u, 1.1, 0.2) : 0; [a, b].forEach((x, j) => { const n = spring(K(u, j * 0.1, 0.4)); css(x, `scale(${0.5 + n * 0.5}) translateY(${(1 - n) * 60 - q * 60}%)`, u - j * 0.1 > 0 ? Math.min(K(u, j * 0.1, 0.1), 1 - q) : 0); }); }); }; });
 
   /* 4 · compare */
   scene('compare', 4.2, 'y', (el) => { const h = head(el, 'Side by side.', 'Then decide.', 12.4, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-cmp', z), w = add('fl-crop', g); pic(sm(A + 'cmp', 1170, 1.05), '', w);
@@ -122,12 +134,14 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
     return (l) => { h(l); ps.forEach(({ p, im, b, wv }, i) => { wv(l - 0.3 - i * 1.32 - 0.35); const a = 0.3 + i * 1.32, k = out(K(l, a, 0.8)), q = i < 3 ? io(K(l, a + 1.17, 0.42)) : 0, u = l - a; css(p, '', l > a && q < 1 ? 1 : 0);
       css(im, `translate3d(${((1 - k) * 80 - q * 95) * D}%, ${Math.sin(u * 1.6) * 1.4}%, ${(1 - k) * -73}cqw) rotateY(${((1 - k) * -80 + q * 60 + u * 5) * D}deg)`); css(p.firstChild as HTMLElement, `translateX(${((1 - k) * 80 - q * 95) * D}%)`, Math.min(k, 1 - q)); css(b, `translateY(${(1 - k) * 60}%)`, Math.min(K(u, 0.25, 0.3), 1 - q)); }); }; });
 
-  /* 6 · wholesale */
-  scene('pallet', 4.2, 'g', (el) => { const h = head(el, 'One part,', 'or a pallet.', 12.4, 'slam'), z = add('fl-zone', el), g = add('fl-pal', z); add('fl-ps', g); const wv = wave(g), lb = add('fl-pn', z); lb.textContent = T('Retail & wholesale'); const im = pic('/assets/pallet/full-' + (px * .84 > 640 ? 1200 : 600) + '.webp', '', g);
-    return (l) => { h(l); const k = out(K(l, 0.3, 0.7)); wv(l - 0.62); css(lb, `translateY(${(1 - out(K(l, 1, 0.6))) * 60}%)`, K(l, 1, 0.3)); css(g, `scale(${mix(0.94, 1.03, K(l, 0.3, 4))})`, K(l, 0.3, 0.2)); css(im, `translateY(${(1 - k) * -70}cqw)`); }; });
+  /* 6 · one part, or a wall of them: a long row of the same screen shoots back into the distance */
+  scene('bulk', 4.4, 'y', (el) => { const h = head(el, 'One part,', 'or a pallet.', 12.4, 'slam'), z = add('fl-zone', el), gl = add('fl-glow', z), g = add('fl-bulk', z), lb = add('fl-pn', z); lb.textContent = T('Retail & wholesale');
+    const src = sm('/assets/film/parts/solo-scr-apple', 690, 1), N = [8, 7, 6, 5, 4, 3, 2, 1, 0].map((n) => { const c = add('', g); pic(src, '', c); return { c, n }; });
+    return (l) => { h(l); const k = out(K(l, 0.25, 0.8)), b = io(K(l, 1.3, 0.8)); css(gl, '', K(l, 0.3, 0.6) * (0.7 + b * 0.3)); css(lb, `translateY(${(1 - out(K(l, 2, 0.6))) * 60}%)`, K(l, 2, 0.3)); css(g, `translateX(${(-b * 20 - Math.max(0, l - 1.3) * 0.8) * D}cqw) translateY(${(1 - k) * 80}cqw)`, K(l, 0.2, 0.12));
+      N.forEach(({ c, n }) => { const q = n ? out(K(l, 1.35 + n * 0.085, 0.5)) : 1; css(c, `translateX(${n * 12.5 * q * D}cqw) translateZ(${-n * 30 * q}cqw) rotateY(${((n ? 0 : (1 - k) * 100) - 8 - b * 26) * D}deg)`, q > 0.02 ? 1 : 0); }); }; });
 
   /* 7 · order */
-  scene('order', 4.6, 'y', (el) => { const h = head(el, 'Order on', 'WhatsApp.', 12.4, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-cart', z), a = add('fl-ci', g), b = add('fl-cf', g); pic(sm(A + 'item', 1146, .84), '', a); pic(sm(A + 'foot', 1290, .84), '', b); const m = arrow(g);
+  scene('order', 4.6, 'g', (el) => { const h = head(el, 'Order on', 'WhatsApp.', 12.4, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-cart', z), a = add('fl-ci', g), b = add('fl-cf', g); pic(sm(A + 'item', 1146, .84), '', a); pic(sm(A + 'foot', 1290, .84), '', b); const m = arrow(g);
     return (l) => { h(l); const k = out(K(l, 0.25, 1)), k2 = spring(K(l, 0.75, 0.7)), pr = Math.exp(-Math.pow((l - 3.1) * 9, 2)); css(g, `rotateX(${mix(34, 6, k)}deg) rotateY(${(9 - l * 2.6) * D}deg)`); css(a, `translateY(${(1 - k) * 80}cqw)`, K(l, 0.2, 0.3)); css(b, `translateY(${(1 - k2) * 90}cqw) scale(${1 - pr * 0.02})`, K(l, 0.75, 0.2)); m(l, [96, 118], [rtl ? 34 : 60, 68], 2.1, 3.1); }; });
 
   /* 7b · Samsoom answers in the visitor's own language: he looks at each message as it lands */

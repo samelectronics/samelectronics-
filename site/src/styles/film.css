@@ -105,13 +105,6 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl-yb { height: 1.6cqw; margin-top: 5cqw; border-radius: 1cqw; background: rgba(38,40,43,.18); overflow: hidden; }
 .fl-yb i { display: block; height: 100%; border-radius: inherit; background: #26282B; transform-origin: 0 50%; }
 .fl[dir='rtl'] .fl-yb i { transform-origin: 100% 50%; }
-.fl-wires { position: absolute; inset: 0; }
-.fl-wires svg { width: 100%; height: 100%; }
-.fl-wires path { fill: none; stroke: var(--wr); stroke-width: .34; vector-effect: none; }
-.fl-wires .e { stroke: var(--we); stroke-width: .8; stroke-linecap: round; stroke-dasharray: 24 300; }
-.fl-sc.t-g { --wr: rgba(247,192,50,.26); --we: #F7C032; }
-.fl-sc.t-w { --wr: rgba(38,40,43,.14); --we: #F7C032; }
-.fl-sc.t-y { --wr: rgba(38,40,43,.2); --we: #3D3E3F; }
 /* 30 Dec, owner: first "more techy", then "now it feels very messy, heavy". The clean wall stays; only the hero's woven
    steel is added, barely visible, fading from the top corner. No words, slabs, thick traces or floating lights behind a message. */
 .fl-mat { position: absolute; inset: 0; background-image: linear-gradient(45deg, var(--wv) 25%, transparent 25% 75%, var(--wv) 75%), linear-gradient(45deg, var(--wv) 25%, transparent 25% 75%, var(--wv) 75%); background-size: 1.5cqw 1.5cqw; background-position: 0 0, .75cqw .75cqw; -webkit-mask-image: linear-gradient(150deg, #000, transparent 62%); mask-image: linear-gradient(150deg, #000, transparent 62%); }
@@ -120,3 +113,24 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl-wave { display: none; }
 /* deep letters (Malayalam, Hindi, Arabic) keep their feet inside the mask */
 .fl-h .fl-m { padding: .08em .04em .38em 0; margin: -.08em 0 -.38em; }
+/* the hero's circuits (30 Dec, owner: "the circuits aren't like the home hero ones, they're broken, dead") */
+.fl-wires { position: absolute; inset: 0; } .fl-wires svg { width: 100%; height: 100%; overflow: visible; }
+.fl[dir='rtl'] .fl-wires svg { transform: scaleX(-1); }
+.fl-wires path { fill: none; stroke: var(--wr); stroke-width: .5; stroke-linejoin: round; }
+.fl-wires .e { stroke: var(--we); stroke-linecap: round; stroke-dasharray: 24 300; }
+.fl-wires .c1 { stroke-width: .95; } .fl-wires .c2 { stroke-width: 2.1; stroke-opacity: .34; } .fl-wires .c3 { stroke-width: 4; stroke-opacity: .13; }
+.fl-wires circle { transform-box: fill-box; transform-origin: 50% 50%; } .fl-wires .h { fill: var(--pd); } .fl-wires .r { fill: var(--pr); } .fl-wires .p { fill: var(--pd); }
+.t-g { --wr: rgba(247,192,50,.55); --we: #FFD04A; --pd: #F7C032; --pr: #6B5A2C; } .t-w { --wr: rgba(61,62,63,.34); --we: #F7C032; --pd: #F7C032; --pr: #3D3E3F; } .t-y { --wr: rgba(38,40,43,.5); --we: #26282B; --pd: #26282B; --pr: #7A6328; }
+/* one soft studio light behind the object, brighter when it lands */
+.fl-glow { position: absolute; left: 50%; top: 45%; width: 96cqw; height: 96cqw; margin: -48cqw 0 0 -48cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.34), rgba(247,192,50,.1) 55%, transparent); }
+/* a word alone */
+.fl-pw { position: absolute; top: 50%; inset-inline-start: calc(var(--m) * .8); width: calc(var(--v) * 100cqw - 1.6 * var(--m)); height: 1.3em; margin-top: -.65em; display: grid; place-items: center; font-weight: 700; line-height: 1.3; letter-spacing: -.045em; white-space: nowrap; }
+.fl-pw > span { grid-area: 1 / 1; } .fl-pf { color: var(--pwc); } .fl-po, .fl-pe { color: transparent; -webkit-text-stroke: .5cqw var(--pwc); }
+.fl-pg { position: absolute; z-index: -1; left: 50%; top: 50%; width: 120cqw; height: 74cqw; margin: -37cqw 0 0 -60cqw; border-radius: 50%; background: radial-gradient(closest-side, var(--pgl), transparent); }
+.t-g { --pwc: #F7C032; --pgl: rgba(247,192,50,.3); } .t-w { --pwc: #26282B; --pgl: rgba(247,192,50,.42); } .t-y { --pwc: #26282B; --pgl: rgba(255,240,190,.85); }
+.fl-bulk { position: absolute; left: 50%; top: 44%; width: 39cqw; height: 78cqw; margin: -39cqw 0 0 -19.5cqw; transform-style: preserve-3d; }
+.fl-bulk > div { position: absolute; inset: 0; } .fl-bulk img { width: 100%; height: 100%; object-fit: contain; }
+.fl-glow { transform: translateZ(-300cqw) scale(2.6); }
+.fl .fl-part.gr img { height: 68cqw; width: auto; max-width: 74%; }
+.fl .fl-part.gr { padding-bottom: 17cqw; }
+.t-y .fl-glow { background: radial-gradient(closest-side, rgba(255,240,190,.75), rgba(255,240,190,.2) 55%, transparent); }
