@@ -567,3 +567,24 @@ html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 .cx2-x { background
   html body:not(#r0):not(#r1) .cx2 .cx2-acts :is(.cx2-b, .cx2-b *) { white-space: normal !important; line-height: 1.15 !important; } html body:not(#r0):not(#r1) .cx2 .cx2-acts .cx2-b { text-align: center; padding-inline: 10px !important; overflow-wrap: anywhere; hyphens: auto; } }
 html body .lvs-x { right: auto; left: auto; inset-inline-end: 16px; }
 html:not([data-theme="dark"]) body:not(#r0):not(#r1) .lvs-b:not(.y) { background: #E6E8EC !important; }
+html body:not(#r0):not(#r1):not(#r2) .se-itp .se-itp-m, html body:not(#r0):not(#r1):not(#r2) .se-itp .se-itp-m * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-itp dt { color: #C9CCD0 !important; }
+html body .se-itp .se-itp-x { position: absolute; top: 12px; inset-inline-end: 12px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 9px; background: #E6E8EC; color: #26282B; display: grid; place-items: center; cursor: pointer; }
+html[data-theme="dark"] body .se-itp .se-itp-x { background: #4A4C50; color: #fff; }
+@media (hover: hover) { html body:not(#r0) .se-itp .se-itp-x:hover { background: #F7C032; color: #26282B; } }
+html body .se-itp .se-itp-h { padding-inline-end: 36px; }
+html body #families:not(#r0) .se-i.on, html body #families:not(#r0) .se-i:hover { color: #F7C032 !important; opacity: 1 !important; }
+/* right-to-left: these buttons already flip their whole icon, so the arrow inside must not be flipped a second time */
+html[dir='rtl'] body:not(#r0) :is(.ak-go, .ak-send, .cx-btn, .lp2-mt, .pv-ab2-go, .fmq-selgo, .se-itp-m, .sgc) svg path { transform: none; }
+html[dir='rtl'] body:not(#r0) .sgp-row:not([dir='ltr']) .sgp-ar svg path { transform: none; }
+/* hours card: its own X; an achievement never lies on top of an open header card, it waits (its clock too) */
+html body header .se-nav-right:not(#r0):not(#r1):not(#r2) .se-status-pop .se-status-x { position: absolute; top: 12px; inset-inline-end: 14px; width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 9px !important; background: #4A4C50 !important; color: #fff !important; display: grid; place-items: center; cursor: pointer; box-shadow: none !important; }
+html:not([data-theme="dark"]) body header .se-nav-right:not(#r0):not(#r1):not(#r2) .se-status-pop .se-status-x { background: #E6E8EC !important; color: #26282B !important; }
+@media (hover: hover) { html body header .se-nav-right:not(#r0):not(#r1):not(#r2) .se-status-pop .se-status-x:hover { background: #F7C032 !important; color: #26282B !important; } }
+html body header .se-status.shut .se-status-pop { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+html body:has(.se-status:not(.shut):hover, .se-status:not(.shut):focus-within, .nb-list, .lgm, .cdr-x, [role="dialog"][aria-modal="true"]:not(.lvs-veil)) .mdt-dock { opacity: 0; pointer-events: none; transition: opacity .16s; }
+html body:has(.se-status:not(.shut):hover, .se-status:not(.shut):focus-within, .nb-list, .lgm, .cdr-x, [role="dialog"][aria-modal="true"]:not(.lvs-veil)) .mdt-dock * { animation-play-state: paused !important; }
+html body:not(#r0):not(#r1) .cdr-x { width: 34px !important; height: 34px !important; border: 0 !important; background: #E6E8EC !important; color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .cdr-x { background: #4A4C50 !important; color: #fff !important; }
+@media (hover: hover) { html body:not(#r0):not(#r1):not(#r2) .cdr-x:hover { background: #F7C032 !important; color: #26282B !important; } }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2):not(#r3) .nb-list .nb-head button:not(.nb-x) { background: transparent !important; box-shadow: none !important; color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; }

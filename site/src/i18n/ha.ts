@@ -5212,5 +5212,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "Don Allah ku sanar da ni idan wannan ɓangaren ya dawo",
   "Please tell me when this shipment lands": "Don Allah ku sanar da ni idan wannan kayan ya iso",
   "SEC": "SAKAN",
+  "Every brand and every parts maker": "Kowace alama da kowane mai ƙera kayan gyara",
+  "Orders, saved parts, your card": "Oda, kayan da ka ajiye, katinka",
+  "Contact & help": "Tuntuɓa da taimako",
+  "Call, chat, visit, help centre": "Kira, hira, ziyara, cibiyar taimako",
 };
 export default DICT;

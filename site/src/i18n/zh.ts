@@ -5214,5 +5214,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "这个配件到货时请通知我",
   "Please tell me when this shipment lands": "这批货到达时请通知我",
   "SEC": "秒",
+  "Every brand and every parts maker": "所有品牌和所有配件厂家",
+  "Orders, saved parts, your card": "订单、收藏的配件、您的会员卡",
+  "Contact & help": "联系与帮助",
+  "Call, chat, visit, help centre": "电话、聊天、到店、帮助中心",
 };
 export default DICT;

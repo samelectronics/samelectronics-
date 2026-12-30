@@ -30,18 +30,21 @@ type At = { left: number; top: number; up: boolean; arrow: number; w: number; ma
 export default function InfoTip({ k, title, text, rows, more, side }: Props) {
   const it = k ? INFO[k] : undefined, body = text ?? it?.t, href = more ?? it?.more;
   const heading = title ?? ({ grade: 'Grade', maker: 'Manufacturer', quality: 'Quality', warranty: 'Warranty', system: 'System details' } as Record<string, string>)[k ?? ''];
-  const btn = useRef<HTMLButtonElement>(null), hov = useRef(0), viaHover = useRef(false), pinned = useRef(false);
+  const btn = useRef<HTMLButtonElement>(null), card = useRef<HTMLDivElement>(null), y0 = useRef(0), hov = useRef(0), viaHover = useRef(false), pinned = useRef(false);
   const [at, setAt] = useState<At | null>(null);
   useEffect(() => {
     if (!at) return;
-    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if ((e.type === 'pointerdown' || e.type === 'scroll') && (e.target as Element).closest?.('.se-itp, .se-i')) return; pinned.current = false; viaHover.current = false; setAt(null); };
+    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if ((e.type === 'pointerdown' || e.type === 'scroll') && (e.target as Element).closest?.('.se-itp, .se-i')) return;
+      // a tiny movement of the page (a touchpad brush) keeps the note open and lets it follow its button; a real scroll closes it
+      if (e.type === 'scroll' && btn.current) { const y = btn.current.getBoundingClientRect().top, d = y - y0.current; if (Math.abs(d) < 48) { const c = card.current; if (c) c.style.top = at.top + d + 'px'; return; } }
+      pinned.current = false; viaHover.current = false; setAt(null); };
     window.addEventListener('pointerdown', close, true); window.addEventListener('keydown', close); window.addEventListener('scroll', close, { capture: true, passive: true }); window.addEventListener('resize', close);
     return () => { window.removeEventListener('pointerdown', close, true); window.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
   }, [at]);
   if (!body) return null;
   const show = () => {
     const b = btn.current; if (!b) return; const r = b.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
-    const w = Math.min(320, vw - 24), cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w / 2));
+    y0.current = r.top; const w = Math.min(320, vw - 24), cx = r.left + r.width / 2, left = Math.max(12, Math.min(vw - w - 12, cx - w / 2));
     const header = 76, below = vh - r.bottom, above = r.top - header;
     // prefer below; go above only when below is too short AND above has more room; the header is never covered
     const up = below < 230 && above > below || side === 'top' && above > 230;
@@ -57,9 +60,10 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
       </button>
       {at && typeof document !== 'undefined' ? createPortal(
-        <div className={'se-itp' + (at.up ? ' up' : '')} role="dialog" aria-label={T(heading || 'What does this mean?')} style={{ left: at.left, top: at.top, width: at.w, maxHeight: at.maxHeight, overflowY: 'auto', boxSizing: 'border-box', ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
+        <div ref={card} className={'se-itp' + (at.up ? ' up' : '')} role="dialog" aria-label={T(heading || 'What does this mean?')} style={{ left: at.left, top: at.top, width: at.w, maxHeight: at.maxHeight, overflowY: 'auto', boxSizing: 'border-box', ['--arrow' as string]: at.arrow + 'px' }} onMouseEnter={() => window.clearTimeout(hov.current)} onMouseLeave={leave}>
           <span className="se-itp-sam" aria-hidden="true"><LiveSam fit size={52} mood="paper" rest={1600} />{/* R22 #13: he is busy reading the details, not standing waving */}</span>
           {heading ? <b className="se-itp-h">{T(heading)}</b> : null}
+          <button type="button" className="se-itp-x" aria-label={T('Close') as string} onClick={() => { pinned.current = false; viaHover.current = false; setAt(null); play('close'); }}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
           <span className="se-itp-b">{T(body)}</span>
           {rows && rows.length ? <dl className="se-itp-r">{rows.map(([a, v]) => <React.Fragment key={a}><dt>{T(a)}</dt><dd>{T(v)}</dd></React.Fragment>)}</dl> : null}
           {href ? <a className="se-itp-m" href={href} onClick={() => setAt(null)}>{T('Read more')}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a> : null}

@@ -5212,5 +5212,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "Maaloo yeroo kutaan kun deebi’ee argamu natti himaa",
   "Please tell me when this shipment lands": "Maaloo yeroo fe’umsi kun ga’u natti himaa",
   "SEC": "SEK",
+  "Every brand and every parts maker": "Maqaa hundaa fi oomishtoota qaamolee hunda",
+  "Orders, saved parts, your card": "Ajajoota, qaamolee olkaa'aman, kaardii kee",
+  "Contact & help": "Quunnamtii fi gargaarsa",
+  "Call, chat, visit, help centre": "Bilbila, haasaa, daawwannaa, wiirtuu gargaarsaa",
 };
 export default DICT;

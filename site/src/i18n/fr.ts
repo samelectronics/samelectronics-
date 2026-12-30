@@ -5539,5 +5539,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "Prévenez-moi, s’il vous plaît, quand cette pièce sera de nouveau en stock",
   "Please tell me when this shipment lands": "Prévenez-moi, s’il vous plaît, à l’arrivée de cette livraison",
   "SEC": "S",
+  "Every brand and every parts maker": "Toutes les marques et tous les fabricants de pièces",
+  "Orders, saved parts, your card": "Commandes, pièces enregistrées, votre carte",
+  "Contact & help": "Contact et aide",
+  "Call, chat, visit, help centre": "Appel, chat, visite, centre d’aide",
 };
 export default DICT;

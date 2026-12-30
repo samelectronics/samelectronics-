@@ -4,13 +4,14 @@
 //   (WhatsApp us / WeChat us) and a close; it puts itself away after 12 s; closed = not again until the next visit
 // - later (at most once more, after a few minutes): a small sign with one logo, "WhatsApp us?" or "WeChat us?", for 7 s
 // Every button opens the contact sheet (open on this device, QR, the number to copy). Never over another card.
+import { panelOpen } from '@/lib/panel-open';
 import React, { useEffect, useState } from 'react';
 import { T as t } from '@/components/site/ui';
 import { openContact } from '@/components/site/WeChatSheet';
 import BrandLogo from '@/components/site/BrandLogo';
 
 type K = '' | 'note' | 'wa' | 'wc';
-const busy = () => !!document.querySelector('.st-veil, .st-walk, .st-menu, .wc-veil, [aria-modal="true"], .ckn, .sgp-veil, .sc2-veil, .st-offer2') || document.hidden;
+const busy = () => panelOpen() || document.hidden;
 const ss = (k: string, v?: string) => { try { if (v != null) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
 
 // owner (16 Nov, again): no white note or sign next to Samsoom at all. WhatsApp / WeChat live in the contact sheet

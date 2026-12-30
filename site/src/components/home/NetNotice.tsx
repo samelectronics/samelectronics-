@@ -3,6 +3,7 @@
 // nothing new can load or send. Slow: some animations and pictures may take longer. Hides itself when the line is back.
 import React, { useEffect, useRef, useState } from 'react';
 import SysNote from '@/components/site/SysNote';
+import { panelOpen } from '@/lib/panel-open';
 
 type Net = { type?: string; effectiveType?: string; saveData?: boolean; addEventListener?: (t: string, f: () => void) => void; removeEventListener?: (t: string, f: () => void) => void };
 const T = (s: string) => { const w = window as unknown as { seI18n?: { t: (x: string) => string } }; return w.seI18n ? w.seI18n.t(s) : s; };
@@ -36,14 +37,15 @@ export default function NetNotice() {
     let strikes = (nav && nav.domContentLoadedEventEnd > 7000) || performance.now() > 9000 ? 1 : 0;
     const probe = async () => {
       if (slowSeen.current || document.hidden || !navigator.onLine) return;
-      if (document.querySelector('[aria-modal="true"], .st-walk, .ckn, .sgp-veil')) { window.setTimeout(probe, 6000); return; } // R40: a slow line can wait, it never lands on top of an open pop-up
+      if (panelOpen()) { window.setTimeout(probe, 6000); return; } // R40: a slow line can wait, it never lands on top of an open pop-up
       const t0 = performance.now();
       try {
         const r = await fetch('/assets/se-logo-metal-1024.webp?probe=' + Date.now(), { cache: 'no-store' }); const b = await r.blob(); const ms = performance.now() - t0;
         const kbps = (b.size * 8) / Math.max(1, ms), cl = c as unknown as { downlink?: number; rtt?: number; effectiveType?: string } | undefined;
         const slow = (b.size > 20000 && kbps < 1500) || ms > 2500 || (!!cl && (/(^|-)2g$/.test(cl.effectiveType || '') || ((cl.downlink ?? 10) > 0 && (cl.downlink ?? 10) < 1)));
         strikes = slow ? strikes + 1 : 0;
-        if (strikes >= 2) { slowSeen.current = true; setShut(false); setSt('slow'); setK((n) => n + 1); window.clearTimeout(backT.current); backT.current = window.setTimeout(() => setSt((x) => (x === 'slow' ? '' : x)), 10000); /* final sweep: the measured notice hid only on ×; it now leaves by itself like the others */ import('@/lib/warnings').then((m) => m.logWarning('slow', Math.round(kbps) + ' kbit/s · ' + Math.round(ms) + ' ms for ' + Math.round(b.size / 1024) + ' KB')).catch(() => {}); }
+        if (strikes >= 2 && panelOpen()) { window.setTimeout(probe, 6000); } // a panel was opened while we measured
+        else if (strikes >= 2) { slowSeen.current = true; setShut(false); setSt('slow'); setK((n) => n + 1); window.clearTimeout(backT.current); backT.current = window.setTimeout(() => setSt((x) => (x === 'slow' ? '' : x)), 10000); /* final sweep: the measured notice hid only on ×; it now leaves by itself like the others */ import('@/lib/warnings').then((m) => m.logWarning('slow', Math.round(kbps) + ' kbit/s · ' + Math.round(ms) + ' ms for ' + Math.round(b.size / 1024) + ' KB')).catch(() => {}); }
         else if (slow) window.setTimeout(probe, 4000); // end of home p.23: slow wifi gave no warning; the line now counts as slow under ~1.5 Mbit/s (it was 0.3) and the second reading comes sooner
       } catch { /* offline is handled by the events */ }
     };

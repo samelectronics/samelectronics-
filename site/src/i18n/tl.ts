@@ -5190,5 +5190,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "Pakisabi kapag may stock na ulit ang piyesang ito",
   "Please tell me when this shipment lands": "Pakisabi kapag dumating na ang shipment na ito",
   "SEC": "SEG",
+  "Every brand and every parts maker": "Bawat brand at bawat gumagawa ng piyesa",
+  "Orders, saved parts, your card": "Mga order, naka-save na piyesa, card mo",
+  "Contact & help": "Contact at tulong",
+  "Call, chat, visit, help centre": "Tawag, chat, bisita, help centre",
 };
 export default DICT;

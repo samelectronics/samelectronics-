@@ -5214,5 +5214,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "እባክዎ ይህ ክፍል እንደገና ሲገኝ ይንገሩኝ",
   "Please tell me when this shipment lands": "እባክዎ ይህ ጭነት ሲደርስ ይንገሩኝ",
   "SEC": "ሰከንድ",
+  "Every brand and every parts maker": "ሁሉም ብራንዶች እና ሁሉም የመለዋወጫ አምራቾች",
+  "Orders, saved parts, your card": "ትዕዛዞች፣ የተቀመጡ ክፍሎች፣ ካርድዎ",
+  "Contact & help": "ግንኙነት እና እገዛ",
+  "Call, chat, visit, help centre": "ጥሪ፣ ውይይት፣ ጉብኝት፣ የእገዛ ማዕከል",
 };
 export default DICT;

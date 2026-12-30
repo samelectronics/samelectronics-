@@ -5212,5 +5212,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "Ẹ jọ̀wọ́ ẹ sọ fún mi nígbà tí ẹ̀yà yìí bá padà dé",
   "Please tell me when this shipment lands": "Ẹ jọ̀wọ́ ẹ sọ fún mi nígbà tí ẹrù yìí bá dé",
   "SEC": "ÌṢẸ́JÚ ÀÁYÁ",
+  "Every brand and every parts maker": "Gbogbo brand àti gbogbo olùṣe ẹ̀yà ara",
+  "Orders, saved parts, your card": "Àwọn àṣẹ, ẹ̀yà tí o fi pamọ́, káàdì rẹ",
+  "Contact & help": "Ìkànsí àti ìrànlọ́wọ́",
+  "Call, chat, visit, help centre": "Pè, ìjíròrò, ìbẹ̀wò, ibùdó ìrànlọ́wọ́",
 };
 export default DICT;

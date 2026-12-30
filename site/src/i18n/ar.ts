@@ -6130,4 +6130,8 @@ export const R8: Record<string, string> = {
   "Please tell me when this part is back in stock": "أخبروني من فضلكم عندما تتوفر هذه القطعة مجدداً",
   "Please tell me when this shipment lands": "أخبروني من فضلكم عند وصول هذه الشحنة",
   "SEC": "ثانية",
+  "Every brand and every parts maker": "كل ماركة وكل مصنّع قطع",
+  "Orders, saved parts, your card": "الطلبات والقطع المحفوظة وبطاقتك",
+  "Contact & help": "التواصل والمساعدة",
+  "Call, chat, visit, help centre": "اتصال ودردشة وزيارة ومركز مساعدة",
 };

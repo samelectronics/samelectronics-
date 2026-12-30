@@ -11,6 +11,7 @@ import LiveSam from '@/components/samsoom/LiveSam';
 const LEVELS_AT = (i: number) => LEVELS[i].at;
 import { T } from '@/components/site/ui';
 import { boom, playRise } from '@/lib/sound';
+import { panelOpen } from '@/lib/panel-open';
 
 // R24 #10 (owner: "the token-unlocked pop-up timer is too fast"): 3.6 s left no time to read the token, the points and the
 // level line; now 7 s (still a slim pill that never blocks anything, and it pauses while the pointer is on it)
@@ -31,7 +32,7 @@ export default function MedalWatch() {
     const seen = () => { try { const v = localStorage.getItem('se-lvl'); return v === null ? 0 : +v || 0; } catch { return 99; } }, mark = (i: number) => { try { localStorage.setItem('se-lvl', String(i)); } catch { /* private mode */ } };
     if (typeof localStorage !== 'undefined' && localStorage.getItem('se-lvl') === null) mark(level().i);
     // R40: any open pop-up is a working screen: the medal waits until it is closed so the list stays usable
-    const busy = () => !!document.querySelector('.fp-scrim, .dp-veil, .sgp-veil, .sn2, [role="dialog"][aria-modal="true"]');
+    const busy = panelOpen;
     // R36 E2 (owner: "achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits
     // slightly below the newer one"): a small stack at the top, newest in front, at most three
     // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da

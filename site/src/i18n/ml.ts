@@ -5214,5 +5214,9 @@ const DICT: Record<string, string> = {
   "Please tell me when this part is back in stock": "ഈ പാർട്ട് വീണ്ടും സ്റ്റോക്കിൽ വരുമ്പോൾ അറിയിക്കുക",
   "Please tell me when this shipment lands": "ഈ ഷിപ്മെന്റ് എത്തുമ്പോൾ അറിയിക്കുക",
   "SEC": "സെക്കൻഡ്",
+  "Every brand and every parts maker": "എല്ലാ ബ്രാൻഡും എല്ലാ പാർട്സ് നിർമ്മാതാക്കളും",
+  "Orders, saved parts, your card": "ഓർഡറുകൾ, സേവ് ചെയ്ത പാർട്സ്, നിങ്ങളുടെ കാർഡ്",
+  "Contact & help": "ബന്ധപ്പെടലും സഹായവും",
+  "Call, chat, visit, help centre": "കോൾ, ചാറ്റ്, സന്ദർശനം, സഹായ കേന്ദ്രം",
 };
 export default DICT;
