@@ -61,8 +61,11 @@ export async function mountFeedPhone(fx) {
     if (nw !== cw || nh !== ch) { cw = nw; ch = nh; cvs.style.width = cw + 'px'; cvs.style.height = ch + 'px'; cvs.style.left = (W - cw) / 2 + 'px'; cvs.style.top = (H - ch) / 2 + 'px'; r.setSize(cw, ch, false); }
     cam.aspect = cw / ch; cam.fov = (2 * Math.atan(ch / 2 / P) * 180) / Math.PI; cam.position.set(0, 0, P); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
     return true; };
+  /* the float is slow: 30 pictures a second look the same as 60 and cost half; a machine that struggles draws it 15 times a second and keeps the page free */
+  let last = 0, prev = 0, gap = 16;
   const tick = (now) => {
     if (!alive) return; requestAnimationFrame(tick);
+    if (prev) gap += (Math.min(200, now - prev) - gap) * 0.05; prev = now; if (now - last < (gap > 34 ? 64 : 30)) return; last = now;
     if (!vis || document.hidden || window.__seFast) return; if (!size() || !built) return;
     const t = (now - t0) / 1000, s = rtl() ? -1 : 1;
     intro = Math.min(1, intro + 1 / 54); const e = 1 - Math.pow(1 - intro, 3);

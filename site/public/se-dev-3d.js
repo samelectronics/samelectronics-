@@ -42,8 +42,11 @@ export async function mountDevice3D(el, o = {}) {
   let alive = true, vis = true, t0 = performance.now(), intro = 0;
   const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { rootMargin: '100px' }); io.observe(el);
   frame.dataset.gl = '1'; if (slab) slab.dataset.gl = '1'; el.classList.add('gl-on');
+  /* the float is slow: 30 pictures a second look the same as 60 and cost half; a machine that struggles draws it 15 times a second and keeps the page free */
+  let last = 0, prev = 0, gap = 16;
   const tick = (now) => {
     if (!alive) return; requestAnimationFrame(tick);
+    if (prev) gap += (Math.min(200, now - prev) - gap) * 0.05; prev = now; if (now - last < (gap > 34 ? 64 : 30)) return; last = now;
     if (!vis || document.hidden || window.__seFast) return;
     const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
     if (w !== W || h !== H) { W = w; H = h; build(); }
@@ -56,7 +59,7 @@ export async function mountDevice3D(el, o = {}) {
     cvs.style.translate = cs.translate; cvs.style.scale = cs.scale; el.style.rotate = cvs.style.rotate = (o.roll || 0) + 'deg'; cvs.style.transformOrigin = `${ox - W / 2 + cw / 2}px ${oy - H / 2 + ch / 2}px`;
     cam.aspect = cw / ch; cam.fov = (2 * Math.atan(ch / 2 / P) * 180) / Math.PI; cam.position.set(0, 0, P); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
     const t = (now - t0) / 1000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    intro = Math.min(1, intro + 1 / 50); const e = 1 - Math.pow(1 - intro, 3);
+    intro = Math.min(1, intro + 1 / 26); const e = 1 - Math.pow(1 - intro, 3);
     const sw = reduce ? 0 : Math.sin(t * 0.45 + (o.phase || 0)) * (o.sway ?? 4);
     const yaw = ((o.yaw ?? -12) + sw) * e, pitch = (o.pitch ?? 5) * e + (reduce ? 0 : Math.sin(t * 0.33 + (o.phase || 0)) * (o.wobble ?? 1.2));
     // R36 D3 (owner: "a very very soft float, and a better shadow that moves as the floating happens, as if flying"):
