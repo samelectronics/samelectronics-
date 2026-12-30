@@ -123,13 +123,20 @@ function render(v: Vals) {
             <svg className="bt-cable" viewBox="0 0 120 640" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="btCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0E0F11" /><stop offset=".45" stopColor="#3A3D42" /><stop offset=".6" stopColor="#24262A" /><stop offset="1" stopColor="#0E0F11" /></linearGradient>
+                <linearGradient id="btPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5C5E61" /><stop offset=".5" stopColor="#3D3E3F" /><stop offset="1" stopColor="#2A2C2F" /></linearGradient>
+                <linearGradient id="btPlug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1B1C1F" /><stop offset=".45" stopColor="#4A4C50" /><stop offset="1" stopColor="#1B1C1F" /></linearGradient>
                 <pattern id="btBraid" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="none" /><path d="M0 3h6" stroke="rgba(255,255,255,.08)" strokeWidth="1.2" /></pattern>
               </defs>
-              {/* R9 (owner): the braided cable runs from the rig down and out of the section, as if it comes from the bench below */}
-              <path d="M30 0 C 30 70, 90 80, 90 150 V640" stroke="rgba(0,0,0,.25)" strokeWidth="12" strokeLinecap="round" transform="translate(3 4)" />
-              <path d="M30 0 C 30 70, 90 80, 90 150 V640" stroke="url(#btCab)" strokeWidth="10" strokeLinecap="round" />
-              <path d="M30 0 C 30 70, 90 80, 90 150 V640" stroke="url(#btBraid)" strokeWidth="10" strokeLinecap="round" />
-              <path d="M28 0 C 28 70, 88 80, 88 150 V640" stroke="rgba(255,255,255,.22)" strokeWidth="1.6" strokeLinecap="round" />
+              {/* the braided cable ends in a plug in a graphite wall socket (it used to run on and look cut at the section's edge) */}
+              <rect x="59" y="186" width="66" height="66" rx="15" fill="rgba(120,80,0,.28)" />
+              <rect x="57" y="180" width="66" height="66" rx="15" fill="url(#btPlate)" /><rect x="57.7" y="180.700" width="64.600" height="64.600" rx="14.400" stroke="rgba(255,255,255,.22)" strokeWidth="1.2" />
+              <circle cx="90" cy="213" r="21" fill="#1D1F22" /><circle cx="90" cy="213" r="21" stroke="rgba(255,255,255,.1)" strokeWidth="1" />
+              <path d="M30 0 C 30 70, 90 80, 90 150 V196" stroke="rgba(0,0,0,.25)" strokeWidth="12" strokeLinecap="round" transform="translate(3 4)" />
+              <path d="M30 0 C 30 70, 90 80, 90 150 V196" stroke="url(#btCab)" strokeWidth="10" strokeLinecap="round" />
+              <path d="M30 0 C 30 70, 90 80, 90 150 V196" stroke="url(#btBraid)" strokeWidth="10" strokeLinecap="round" />
+              <path d="M28 0 C 28 70, 88 80, 88 150 V196" stroke="rgba(255,255,255,.22)" strokeWidth="1.6" strokeLinecap="round" />
+              <rect x="77" y="190" width="26" height="36" rx="8" fill="url(#btPlug)" /><path d="M82 197h16M82 202h16M82 207h16" stroke="rgba(255,255,255,.16)" strokeWidth="1.6" strokeLinecap="round" />
+              <circle cx="114" cy="237" r="2.600" fill="#F7C032" />
             </svg>
             <div className="bt-rig">
               <div className="bt-top">
