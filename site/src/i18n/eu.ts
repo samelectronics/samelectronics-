@@ -5216,5 +5216,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "Eskaerak, gordetako piezak, zure txartela",
   "Contact & help": "Kontaktua eta laguntza",
   "Call, chat, visit, help centre": "Deitu, txateatu, bisitatu, laguntza-zentroa",
+  "Find it": "Aurkitu",
+  "in seconds.": "segundotan.",
+  "Three prices.": "Hiru prezio.",
+  "Then decide.": "Gero erabaki.",
+  "tested first.": "lehenik probatua.",
+  "One part,": "Pieza bat",
+  "or a pallet.": "edo palet bat.",
+  "Order on": "Eskatu hemen:",
+  "One shop.": "Denda bakarra.",
 };
 export default DICT;

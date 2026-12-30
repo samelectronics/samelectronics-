@@ -1,0 +1,67 @@
+/* R43 · the Home films (components/home/film/engine.ts). Every size is a share of the screen it plays on (cqw), so the same
+   film sits right on the hero iPad on a laptop, a tablet and a phone. --m is the clear margin nothing may cross. */
+.fl { position: absolute; inset: 0; container-type: size; overflow: hidden; border-radius: inherit; --v: 1; --m: 8cqw; font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', 'Noto Sans', sans-serif; user-select: none; }
+.fl img { display: block; width: 100%; height: auto; max-width: none; pointer-events: none; }
+.fl-sc { position: absolute; inset: 0; visibility: hidden; overflow: hidden; perspective: 190cqw; perspective-origin: calc(var(--v) * 50%) 55%; }
+.fl-sc.on { visibility: visible; }
+.fl-sc.t-g { color: #fff; --l2: #F7C032; --l0: rgba(247,192,50,.22); background: radial-gradient(90% 55% at 22% 0, rgba(255,255,255,.17), rgba(255,255,255,0) 70%), linear-gradient(180deg, #48494B 0, #3D3E3F 34%, #2B2D30 70%, #232528 100%); }
+.fl-sc.t-w { color: #26282B; --l2: #26282B; --l0: rgba(38,40,43,.16); background: radial-gradient(100% 60% at 25% 0, #fff, rgba(255,255,255,0) 72%), linear-gradient(180deg, #F7F8F9 0, #EDEFF1 58%, #DFE2E5 78%, #EBEDEF 100%); }
+.fl-sc.t-y { color: #26282B; --l2: #fff; --l0: rgba(38,40,43,.18); background: radial-gradient(95% 58% at 22% 0, #FFD562, rgba(255,213,98,0) 72%), linear-gradient(180deg, #F7C032 0, #F7C032 55%, #EDB427 80%, #F3BB2D 100%); }
+.fl-sc.t-y .two { --l2: #26282B; }
+.fl-floor { position: absolute; left: -20%; right: -20%; bottom: 0; height: 34%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.09), rgba(255,255,255,0)); }
+.fl-h { position: absolute; z-index: 5; top: 13cqw; inset-inline-start: var(--m); width: calc(var(--v) * 100cqw - 2 * var(--m)); font-weight: 700; font-size: 11.6cqw; line-height: 1.06; letter-spacing: -.035em; text-align: start; }
+.fl-ln { display: block; width: 100%; }
+.fl-m { display: inline-block; overflow: hidden; vertical-align: top; padding: .02em .04em .12em 0; margin-bottom: -.12em; }
+.fl-w { display: inline-block; transform-origin: 0 100%; will-change: transform; }
+.fl .two .fl-w { color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(100deg, var(--l2) 0 48%, var(--l0) 52% 100%) var(--f, 100%) 0 / 220% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+.fl[dir='rtl'] .two .fl-w { background-image: linear-gradient(260deg, var(--l2) 0 48%, var(--l0) 52% 100%); background-position: calc(100% - var(--f, 100%)) 0; }
+.fl-zone { position: absolute; left: var(--m); width: calc(var(--v) * 100cqw - 2 * var(--m)); top: 44cqw; bottom: 9cqw; display: grid; place-items: center; transform-style: preserve-3d; }
+.fl[dir='rtl'] .fl-zone { left: auto; right: var(--m); }
+.fl-3d { position: relative; width: 100%; transform-style: preserve-3d; will-change: transform; }
+.fl-find { align-self: start; margin-top: 3cqw; }
+.fl-field { position: relative; border-radius: 3.6cqw; overflow: hidden; background: #fff; box-shadow: 0 0 0 .55cqw #F7C032, 0 7cqw 12cqw -6cqw rgba(38,40,43,.5), 0 1cqw 3cqw rgba(38,40,43,.12); }
+.fl-field img { clip-path: inset(6% 1.2% round 3cqw); }
+.fl-type { position: absolute; left: 12.5%; top: 50%; transform: translateY(-50%); font: 500 4.1cqw/1 Inter, sans-serif; color: #26282B; white-space: pre; }
+.fl[dir='rtl'] .fl-type { left: auto; right: 12.5%; }
+.fl-type.on::after { content: ''; display: inline-block; width: .45cqw; height: 4.6cqw; margin-left: .5cqw; background: #F7C032; vertical-align: -.7cqw; }
+.fl-list { margin-top: 2.4cqw; padding: 1.6cqw; border-radius: 4.6cqw; background: #fff; transform-origin: 50% 0; box-shadow: 0 10cqw 16cqw -8cqw rgba(38,40,43,.55), 0 1cqw 3cqw rgba(38,40,43,.1); }
+.fl-row { border-radius: 3cqw; overflow: hidden; }
+.fl-row img { mix-blend-mode: multiply; }
+.fl-row { transition: none; }
+.fl-row.on { background: #ECEDEF; box-shadow: inset 1.2cqw 0 0 #F7C032; }
+.fl[dir='rtl'] .fl-row.on { box-shadow: inset -1.2cqw 0 0 #F7C032; }
+.fl-ring { width: 62%; justify-self: center; }
+.fl-card { position: absolute; left: 0; top: 0; width: 100%; border-radius: 5.4cqw; overflow: hidden; background: #fff; box-shadow: 0 10cqw 16cqw -8cqw rgba(0,0,0,.75); }
+.fl-ring { aspect-ratio: 564 / 1047; max-height: 100%; }
+.fl-dim { position: absolute; inset: 0; background: #26282B; opacity: 0; }
+.fl-crop { border-radius: 5cqw; overflow: hidden; background: #F7F8F9; padding: 2.4cqw; aspect-ratio: 1 / 1.16; box-shadow: 0 12cqw 18cqw -9cqw rgba(80,55,0,.7), 0 1cqw 3cqw rgba(80,55,0,.2); }
+/* the two parts fill the panel: the narrow column of row names stays outside it */
+.fl-crop img { width: 131%; margin-inline-start: -31%; }
+.fl-part { position: absolute; inset: 0; display: grid; place-items: center; perspective: 160cqw; }
+.fl-part { padding-bottom: 11cqw; }
+.fl-part img { width: auto; height: 66cqw; max-width: 100%; object-fit: contain; filter: drop-shadow(0 2cqw 2.4cqw rgba(38,40,43,.28)); }
+.fl-ps { position: absolute; left: 20%; right: 20%; bottom: 8.5cqw; height: 7cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(38,40,43,.38), rgba(38,40,43,0)); }
+.fl-pn { position: absolute; bottom: 0; inset-inline-start: 0; font-weight: 700; font-size: 6.4cqw; letter-spacing: -.02em; }
+.fl-pal { position: relative; width: 100%; will-change: transform; }
+.fl-pal .fl-ps { left: 4%; right: 4%; bottom: -2%; height: 14cqw; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+.fl-pal img { position: relative; }
+.fl-cart { display: grid; gap: 3cqw; }
+.fl-ci, .fl-cf { border-radius: 4.2cqw; overflow: hidden; background: #fff; box-shadow: 0 9cqw 14cqw -7cqw rgba(80,55,0,.65), 0 1cqw 3cqw rgba(80,55,0,.18); }
+.fl-mouse { position: absolute; z-index: 9; width: 7.4cqw; height: 7.4cqw; }
+.fl-mouse svg { position: relative; display: block; width: 100%; height: 100%; filter: drop-shadow(0 .8cqw 1cqw rgba(38,40,43,.4)); }
+.fl-mouse i { position: absolute; left: 14%; top: 8%; width: 13cqw; height: 13cqw; border-radius: 50%; background: rgba(38,40,43,.28); }
+.fl-em { position: absolute; left: calc(var(--v) * 50cqw - 21cqw); top: 38cqw; width: 42cqw; height: 42cqw; transform-style: preserve-3d; }
+.fl[dir='rtl'] .fl-em { left: auto; right: calc(var(--v) * 50cqw - 21cqw); }
+.fl-halo { position: absolute; inset: -38%; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.34), rgba(247,192,50,0)); }
+.fl-coin { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 9cqw 14cqw -6cqw rgba(0,0,0,.7); }
+.fl-sweep { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.65), rgba(255,255,255,0)); transform: translateX(-160%); }
+.fl-name, .fl-sub { position: absolute; inset-inline-start: 0; width: calc(var(--v) * 100cqw); text-align: center; }
+.fl-name { top: 88cqw; font-weight: 700; font-size: 9cqw; line-height: 1.1; letter-spacing: -.03em; }
+.fl-sub { top: 101cqw; font: 500 3.5cqw/1.3 Inter, 'IBM Plex Sans Arabic', sans-serif; color: #D5D7DA; }
+.fl-end .fl-em { top: 22cqw; }
+.fl-end .fl-h { top: 80cqw; text-align: center; }
+/* the iPad's own camera, in the middle of its top edge (owner, 29 Dec: "u removed the ipad island"); the black edge is two
+   pixels wider so the lens sits whole inside it */
+html body #top [data-ipad] [data-hero-screen] > .hia3 { inset: 11px !important; border-radius: 19px !important; }
+html body #top [data-ipad] [data-hero-screen]::before { top: 4.4px; width: 5.4px; height: 5.4px; margin-left: -2.7px; background: radial-gradient(circle at 34% 30%, #E4ECFF 0, #7F9BDB 16%, #2F4270 44%, #0D1322 78%); box-shadow: 0 0 0 .9px #3E434A, 0 0 2.5px rgba(130,165,255,.6); }
+html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }

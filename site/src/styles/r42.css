@@ -582,3 +582,4 @@ html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2.lit :is(.cx2-note, 
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2.lit > .cx2-val, html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2.lit .cx2-val:not(.cx2-destination *) { background: #4A4B4D !important; }
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2.lit :is(.cx2-copy, .cx2-b:not(.go)) { background: #5C5E61 !important; }
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) :is(.cx2, .fp, .cz-veil, .shs, .dp-modal, .stp, .st-l2) :is(textarea, input[type="text"], input[type="search"], input:not([type])) { background-color: #323334 !important; color: #fff !important; }
+html body:not(#r0):not(#r1) .shop-main .shop-meta { background: #fff !important; border-color: rgba(38,40,43,.1) !important; }

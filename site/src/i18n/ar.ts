@@ -6134,4 +6134,13 @@ export const R8: Record<string, string> = {
   "Orders, saved parts, your card": "الطلبات والقطع المحفوظة وبطاقتك",
   "Contact & help": "التواصل والمساعدة",
   "Call, chat, visit, help centre": "اتصال ودردشة وزيارة ومركز مساعدة",
+  "Find it": "اعثر عليها",
+  "in seconds.": "في ثوانٍ.",
+  "Three prices.": "ثلاثة أسعار.",
+  "Then decide.": "ثم قرّر.",
+  "tested first.": "نفحصها أولاً.",
+  "One part,": "قطعة واحدة،",
+  "or a pallet.": "أو طبلية كاملة.",
+  "Order on": "اطلب عبر",
+  "One shop.": "متجر واحد.",
 };

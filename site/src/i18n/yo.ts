@@ -5216,5 +5216,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "Àwọn àṣẹ, ẹ̀yà tí o fi pamọ́, káàdì rẹ",
   "Contact & help": "Ìkànsí àti ìrànlọ́wọ́",
   "Call, chat, visit, help centre": "Pè, ìjíròrò, ìbẹ̀wò, ibùdó ìrànlọ́wọ́",
+  "Find it": "Wá a",
+  "in seconds.": "ní ìṣẹ́jú àáyá.",
+  "Three prices.": "Iye owó mẹ́ta.",
+  "Then decide.": "Lẹ́yìn náà pinnu.",
+  "tested first.": "la máa ń dán wò kọ́kọ́.",
+  "One part,": "Ẹ̀yà kan",
+  "or a pallet.": "tàbí páàlẹ̀tì kan.",
+  "Order on": "Ṣe àṣẹ lórí",
+  "One shop.": "Ilé ìtajà kan.",
 };
 export default DICT;

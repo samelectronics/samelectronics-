@@ -5194,5 +5194,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "Mga order, naka-save na piyesa, card mo",
   "Contact & help": "Contact at tulong",
   "Call, chat, visit, help centre": "Tawag, chat, bisita, help centre",
+  "Find it": "Hanapin",
+  "in seconds.": "sa ilang segundo.",
+  "Three prices.": "Tatlong presyo.",
+  "Then decide.": "Saka magpasya.",
+  "tested first.": "sinusubok muna.",
+  "One part,": "Isang piyesa,",
+  "or a pallet.": "o isang pallet.",
+  "Order on": "Umorder sa",
+  "One shop.": "Iisang tindahan.",
 };
 export default DICT;

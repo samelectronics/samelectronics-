@@ -5216,5 +5216,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "Oda, vipuri ulivyohifadhi, kadi yako",
   "Contact & help": "Mawasiliano na msaada",
   "Call, chat, visit, help centre": "Piga simu, chati, tembelea, kituo cha msaada",
+  "Find it": "Tafuta",
+  "in seconds.": "kwa sekunde.",
+  "Three prices.": "Bei tatu.",
+  "Then decide.": "Kisha amua.",
+  "tested first.": "hupimwa kwanza.",
+  "One part,": "Kipuri kimoja",
+  "or a pallet.": "au godoro zima.",
+  "Order on": "Agiza kupitia",
+  "One shop.": "Duka moja.",
 };
 export default DICT;

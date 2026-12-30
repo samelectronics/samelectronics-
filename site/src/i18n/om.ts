@@ -5216,5 +5216,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "Ajajoota, qaamolee olkaa'aman, kaardii kee",
   "Contact & help": "Quunnamtii fi gargaarsa",
   "Call, chat, visit, help centre": "Bilbila, haasaa, daawwannaa, wiirtuu gargaarsaa",
+  "Find it": "Barbaadi",
+  "in seconds.": "sekondii keessatti.",
+  "Three prices.": "Gatii sadii.",
+  "Then decide.": "Achii murteessi.",
+  "tested first.": "dura qoratama.",
+  "One part,": "Kutaa tokko",
+  "or a pallet.": "yookaan paaleetii guutuu.",
+  "Order on": "Ajaji karaa",
+  "One shop.": "Suuqii tokko.",
 };
 export default DICT;

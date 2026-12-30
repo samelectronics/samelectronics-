@@ -5216,5 +5216,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "Pedidos, pezas gardadas, a túa tarxeta",
   "Contact & help": "Contacto e axuda",
   "Call, chat, visit, help centre": "Chamar, conversar, visitar, centro de axuda",
+  "Find it": "Atópao",
+  "in seconds.": "en segundos.",
+  "Three prices.": "Tres prezos.",
+  "Then decide.": "Despois decide.",
+  "tested first.": "probada antes.",
+  "One part,": "Unha peza",
+  "or a pallet.": "ou un palé.",
+  "Order on": "Pide por",
+  "One shop.": "Unha soa tenda.",
 };
 export default DICT;

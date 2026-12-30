@@ -5218,5 +5218,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "ഓർഡറുകൾ, സേവ് ചെയ്ത പാർട്സ്, നിങ്ങളുടെ കാർഡ്",
   "Contact & help": "ബന്ധപ്പെടലും സഹായവും",
   "Call, chat, visit, help centre": "കോൾ, ചാറ്റ്, സന്ദർശനം, സഹായ കേന്ദ്രം",
+  "Find it": "കണ്ടെത്തൂ",
+  "in seconds.": "നിമിഷങ്ങൾക്കുള്ളിൽ.",
+  "Three prices.": "മൂന്ന് വിലകൾ.",
+  "Then decide.": "എന്നിട്ട് തീരുമാനിക്കൂ.",
+  "tested first.": "ആദ്യം പരിശോധിക്കുന്നു.",
+  "One part,": "ഒരു പാർട്ട്,",
+  "or a pallet.": "അല്ലെങ്കിൽ ഒരു പാലറ്റ്.",
+  "Order on": "ഓർഡർ ചെയ്യൂ",
+  "One shop.": "ഒറ്റ ഷോപ്പ്.",
 };
 export default DICT;

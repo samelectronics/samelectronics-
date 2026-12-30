@@ -5216,5 +5216,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "Oda, kayan da ka ajiye, katinka",
   "Contact & help": "Tuntuɓa da taimako",
   "Call, chat, visit, help centre": "Kira, hira, ziyara, cibiyar taimako",
+  "Find it": "Nemo shi",
+  "in seconds.": "cikin daƙiƙu.",
+  "Three prices.": "Farashi uku.",
+  "Then decide.": "Sannan ka yanke shawara.",
+  "tested first.": "ana gwadawa tukuna.",
+  "One part,": "Ɓangare ɗaya",
+  "or a pallet.": "ko cikakken fale.",
+  "Order on": "Yi oda ta",
+  "One shop.": "Shago ɗaya.",
 };
 export default DICT;

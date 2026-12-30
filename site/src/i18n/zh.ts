@@ -5218,5 +5218,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "订单、收藏的配件、您的会员卡",
   "Contact & help": "联系与帮助",
   "Call, chat, visit, help centre": "电话、聊天、到店、帮助中心",
+  "Find it": "找配件",
+  "in seconds.": "只需几秒。",
+  "Three prices.": "三种价格。",
+  "Then decide.": "再做决定。",
+  "tested first.": "先经测试。",
+  "One part,": "一件配件，",
+  "or a pallet.": "或一整托盘。",
+  "Order on": "下单就用",
+  "One shop.": "一家店全有。",
 };
 export default DICT;

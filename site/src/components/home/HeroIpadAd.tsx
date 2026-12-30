@@ -1,35 +1,36 @@
 'use client';
 // Runs the Hero reel only while its screen is visible.
 import React, { useEffect, useRef, useState } from 'react';
+import { createFilm } from './film/engine';
 
 type Ad = { draw: (t: number) => void; hold?: (b: boolean) => void; dur: number; closeStart?: number; closeLen?: number };
 const L = (s: string) => (typeof window !== 'undefined' && window.seI18n ? window.seI18n.t(s) : s);
 export default function HeroIpadAd() {
-  const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), adRef = useRef<Ad | null>(null), hold = useRef(false), rewind = useRef(false), [paused, setPaused] = useState(false), [show, setShow] = useState(false), showT = useRef(0);
+  const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLDivElement>(null), adRef = useRef<Ad | null>(null), hold = useRef(false), rewind = useRef(false), [paused, setPaused] = useState(false), [show, setShow] = useState(false), showT = useRef(0);
   const flip = (on: boolean) => { hold.current = on; setPaused(on); adRef.current?.hold?.(on); };
   const poke = () => { setShow(true); window.clearTimeout(showT.current); showT.current = window.setTimeout(() => setShow(false), 3500); };
   useEffect(() => {
     const el = root.current, c = cv.current; if (!el || !c) return;
-    let seen = false, chk = 0, lastIdle = 0, wait = false, ad: Ad | null = null, raf = 0, vis = false, t0 = 0, iv = 0, W = 0, H = 0, tt = 0;
-    const G = window as unknown as { SEIpadAd?: { create: (cv: HTMLCanvasElement, o: object) => Ad }; SETdAd?: { create: (cv: HTMLCanvasElement, o: object) => Ad }; SE_SHOTS?: unknown };
-    const size = () => { const d = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), w = Math.round(el.offsetWidth * d), h = Math.round(el.offsetHeight * d); if (w && h && (w !== W || h !== H)) { W = w; H = h; c.width = w; c.height = h; ad = null; } };
+    let seen = false, chk = 0, lastIdle = 0, wait = false, ad: Ad | null = null, raf = 0, vis = false, t0 = 0, tt = 0;
     // R33 G15 (owner: the "SAM ELECTRONICS" intro is cut by the phone): how much of the screen, from the left, is not under
     // the phone that overlaps it, so the film centres its words in what you can really see
     const visible = () => { const r = el.getBoundingClientRect(); if (!r.width) return 1; /* Arabic, Farsi, Urdu: the phone covers the LEFT edge, reported as a negative share */ if (document.documentElement.dir === 'rtl') { const h2 = document.elementsFromPoint(Math.max(0, r.left + 4), Math.max(0, Math.min(innerHeight - 1, r.top + r.height * 0.6))).find((e) => e !== el && !el.contains(e) && !e.contains(el)); const E = h2 ? h2.getBoundingClientRect().right : 0; if (h2) return E > r.left && E < r.left + r.width * 0.4 ? -(r.right - E) / r.width : 1; } const hit = document.elementsFromPoint(Math.min(innerWidth - 1, r.right - 4), Math.max(0, Math.min(innerHeight - 1, r.top + r.height * 0.6))).find((e) => e !== el && !el.contains(e) && !e.contains(el)); if (!hit) return 1; const L = hit.getBoundingClientRect().left; return L > r.left + r.width * 0.6 && L < r.right ? (L - r.left) / r.width : 1; };
-    const start = () => { size(); if (ad) return true; if (!W || !G.SEIpadAd || !G.SE_SHOTS) return false; ad = G.SEIpadAd.create(c, { visible }); adRef.current = ad; ad.hold?.(hold.current); return true; };
-    // the film fetches its own Shop pictures a few seconds in (they are first needed at ~16 s), so they never compete with the page
-    if (!start()) iv = window.setInterval(() => { if (start()) window.clearInterval(iv); }, 300);
-    const ro = new ResizeObserver(() => { size(); start(); }); ro.observe(el);
+    // the film is real page elements (words, pictures), so it is built again only when the language or the side it reads from changes
+    let film: ReturnType<typeof createFilm> | null = null, bl = 0;
+    const build = () => { film?.destroy(); film = createFilm(c, { visible }); ad = film; adRef.current = film; (el as unknown as { __film?: unknown }).__film = film; film.draw(tt); };
+    build();
+    const again = () => { window.clearTimeout(bl); bl = window.setTimeout(build, 250); };
+    const mo = new MutationObserver(again); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] }); window.addEventListener('se:lang', again);
     // owner (R12b): "it must always start with the same SAM ELECTRONICS entrance": every time the iPad comes back into view
     // (and on first load) the film starts from 0
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !vis && !seen) { tt = 0; t0 = 0; } if (e.isIntersecting && tt > 0) seen = true; /* R22 #51: the show starts from the top on the first view only; coming back to the hero carries on from the same frame (a restart opened on a black intro frame) */ vis = e.isIntersecting; }, { threshold: 0.05 }); io.observe(el);
     const loop = (n: number) => { raf = requestAnimationFrame(loop); if ((window as unknown as { __seFast?: boolean }).__seFast) return; if (!vis || document.hidden) { t0 = 0; return; } if (!ad) return; /* R15 (owner: "when a customer enters it must play from the start, right now it plays randomly"): the clock only starts once the entrance intro has finished and the iPad is really in view */ if (!document.documentElement.classList.contains('se-intro-done')) { t0 = 0; tt = 0; if (n - lastIdle > 250) { lastIdle = n; ad.draw(0); } return; } /* R16 (owner: "keep it playing something until the language is picked; a first visit starts with the logo, then the show"): while no language has been chosen yet the iPad loops only the logo close; the moment one is chosen the film starts from SAM */ if (n - chk > 400) { chk = n; try { wait = !localStorage.getItem('se-lang'); } catch { wait = false; } } if (wait) { const bt = ad.closeStart ?? ad.dur - 2.6, ln = ad.closeLen ?? 2.6; t0 = 0; tt = 0; if (n - lastIdle < 33) return; lastIdle = n; ad.draw(bt + (((n / 1000) % (ln + 0.8)) / (ln + 0.8)) * ln); return; } if (rewind.current) { rewind.current = false; tt = 0; t0 = 0; } if (hold.current) { t0 = n - tt * 1000; ad.draw(tt); return; } if (!t0) t0 = n - tt * 1000; tt = (n - t0) / 1000; ad.draw(tt); };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); window.clearInterval(iv); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); mo.disconnect(); window.removeEventListener('se:lang', again); window.clearTimeout(bl); film?.destroy(); };
   }, []);
   return (
     <div className={'hia3 hia5' + (show ? ' ctl-on' : '')} ref={root} onPointerDown={(e) => { if (e.pointerType !== 'mouse') poke(); }}>
-      <canvas ref={cv} aria-hidden="true" />
+      <div ref={cv} className="fl-host" aria-hidden="true" />
       <div className="h5-ctl" role="group" aria-label={L("Video")}>
         <button type="button" data-sound="tap" aria-label={L(paused ? 'Play' : 'Pause')} onClick={() => flip(!hold.current)} onFocus={poke}>
           {paused ? <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg> : <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.4z" fill="currentColor" /></svg>}

@@ -5532,5 +5532,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "سفارش‌ها، قطعات ذخیره‌شده، کارت شما",
   "Contact & help": "تماس و راهنما",
   "Call, chat, visit, help centre": "تماس، گفتگو، مراجعه، مرکز راهنما",
+  "Find it": "پیدایش کنید",
+  "in seconds.": "در چند ثانیه.",
+  "Three prices.": "سه قیمت.",
+  "Then decide.": "بعد انتخاب کنید.",
+  "tested first.": "اول تست می‌شود.",
+  "One part,": "یک قطعه،",
+  "or a pallet.": "یا یک پالت.",
+  "Order on": "سفارش در",
+  "One shop.": "یک فروشگاه.",
 };
 export default DICT;

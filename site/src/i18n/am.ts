@@ -5218,5 +5218,14 @@ const DICT: Record<string, string> = {
   "Orders, saved parts, your card": "ትዕዛዞች፣ የተቀመጡ ክፍሎች፣ ካርድዎ",
   "Contact & help": "ግንኙነት እና እገዛ",
   "Call, chat, visit, help centre": "ጥሪ፣ ውይይት፣ ጉብኝት፣ የእገዛ ማዕከል",
+  "Find it": "ያግኙ",
+  "in seconds.": "በሰከንዶች ውስጥ።",
+  "Three prices.": "ሦስት ዋጋዎች።",
+  "Then decide.": "ከዚያ ይወስኑ።",
+  "tested first.": "በመጀመሪያ ይፈተሻል።",
+  "One part,": "አንድ ዕቃ",
+  "or a pallet.": "ወይም ሙሉ ፓሌት።",
+  "Order on": "ይዘዙ በ",
+  "One shop.": "አንድ ሱቅ።",
 };
 export default DICT;

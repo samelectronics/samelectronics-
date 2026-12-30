@@ -69,6 +69,7 @@ import '@/styles/stage.css'; // R40: the stage pop-up family (language, currency
 import '@/styles/badge-icons.css';
 import '@/styles/fmp-r40.css'; // R40: the badge icons that act
 import '@/styles/finale-room.css'; // R40: the closing studio
+import '@/styles/film.css';
 import '@/styles/r42.css'; // R42: Home, section by section
 
 export const metadata: Metadata = {
