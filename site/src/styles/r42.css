@@ -528,3 +528,24 @@ html[data-theme="dark"] body:not(#r0):not(#r1) .wwo-boxes [data-w="Geb"] { color
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) #team .tm-slot.f .tm-face.front .tm-band :is(b, span) { color: #F7C032 !important; }
 /* badges: two-line roles keep clear air above the holo strip */
 @media (min-width: 1101px) { html body #team .tm-slot:not(.f) .tm-photo { width: 102px; height: 102px; margin-top: 12px; } }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-toasts .se-toast { background: linear-gradient(180deg, #45474B, #2E3033) !important; color: #fff !important; box-shadow: 0 18px 40px -14px rgba(0,0,0,.6) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-toasts .se-toast :is(b, span) { color: #fff !important; } html[data-theme="dark"] body:not(#r0):not(#r1) .se-toasts .se-toast small { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-toasts .se-toast-x { background: #26282B !important; color: #fff !important; }
+/* the first-visit language card and welcome card: solid button, boxed X, soft field, like every other pop-up */
+html body:not(#r0):not(#r1):not(#r2) .st-btn.st-grey { background: #ECEEF1 !important; color: #26282B !important; border: 0 !important; box-shadow: none !important; }
+html body:not(#r0):not(#r1):not(#r2) .st-btn.st-grey::before, html body:not(#r0):not(#r1):not(#r2) .st-btn.st-grey::after { content: none !important; }
+html body:not(#r0):not(#r1):not(#r2) .st-btn.st-grey:hover { background: #DFE2E6 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-btn.st-grey { background: #4A4C50 !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-btn.st-grey:hover { background: #55585C !important; }
+html body:not(#r0):not(#r1) .st-l2-x { background: #ECEEF1 !important; color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .st-l2-x { background: #45474B !important; color: #fff !important; }
+html body:not(#r0):not(#r1) .st-l2-q { border: 0 !important; background: #F2F3F5 !important; box-shadow: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .st-l2-q { background: #1F2123 !important; }
+html body:not(#r0):not(#r1) .st-l2-q:focus-within { box-shadow: 0 0 0 2px #F7C032 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-scroll .st-l2-i { background: #35373B !important; color: #fff !important; box-shadow: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-scroll .st-l2-i:hover { background: #45474B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-scroll .st-l2-i.det { background: #F7C032 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-scroll .st-l2-i.det * { color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-more { color: #F7C032 !important; background: linear-gradient(180deg, rgba(43,45,49,0), rgba(43,45,49,.94) 45%, #2B2D31 70%) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-more * { color: #F7C032 !important; text-shadow: none !important; }
+html body:not(#r0):not(#r1) .st-l2-x { top: 14px !important; inset-inline-end: 14px !important; width: 34px; height: 34px; border-radius: 11px; }
