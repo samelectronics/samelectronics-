@@ -14,16 +14,16 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
   - R40: diagonal steel reflections like the hero on every graphite, white and yellow section; looked at 13 Home views on laptop
 - [~] H7 Ads not redesigned or tested: iPad hero, teardown, rig **R41 29 Dec: all three ads rebuilt (R41), viewed frame by frame in English and Arabic.** **REJECTED by the owner 29 Dec (evening): see the block below.** **Rebuilt 30 Dec, see AD1 to AD5.**
 - [~] H8 Button rules, icons and logos still broken → outline-only buttons found by script (outl.cjs) and turned into solid graphite keys: bulk list, add to request, talk to a person, full form, e-mail it, contact us, footer
-- [ ] H9 Tutorial, achievements, noises and sounds off
+- [~] H9 Tutorial, achievements, noises and sounds off Evidence: tutorial walked step by step to the end on laptop (10 steps, light burst, card); achievement token shown on Shop and Samsoom; sounds measured (first click after the terms soft, before them alarm).
 - [~] H10 Find My Part mixes watches with phones; the tick on a selected device covers the text → phones / tablets / watches each in their own group (full window, header menu, Add a device); the tick sits beside the picture, measured clear of the text (fmps.cjs: laptop, tablet, phone, dark, Arabic, Malayalam)
-- [ ] H11 Colours still an issue; pop-ups don't share rules (contact us inside Samsoom shows a different white style)
-- [ ] H12 Animations and speed still an issue
-- [ ] H13 Samsoom lost his touches and his jokes
+- [~] H11 Colours still an issue; pop-ups don't share rules (contact us inside Samsoom shows a different white style) Evidence: contact sheets opened inside Samsoom and on Home side by side: same sheet, same colours; dark pop-ups all graphite.
+- [~] H12 Animations and speed still an issue Evidence: every one of the 17 Home sections moves by itself (measured); Home rests while a pop-up covers it. Still the heaviest: the teardown 3D phone on weak machines.
+- [~] H13 Samsoom lost his touches and his jokes Evidence: asked for a joke twice, laptop and phone: a different joke each time, never the same twice in a row.
 - [~] H14 Part family pictures: horrible, cartoonish, wrong size, wrong place **See AD6, AD8 to AD10.**
 - [~] H15 Loading screen still cheap: black outline plus a spinning thing, when there is already a glow loading circle
   - R40: outline, comet, sparks and second ring deleted; one glowing circle; first visit + page switch, laptop and phone
-- [ ] H16 When something is fixed, fix it everywhere it appears
-- [ ] H17 More original, nicer design; section by section, given time
+- [~] H16 When something is fixed, fix it everywhere it appears Evidence: new circuit board used in the iPad ad, teardown ad and rig ad together; Arabic letter feet fixed in all three.
+- [~] H17 More original, nicer design; section by section, given time Evidence: iPad, teardown and rig ads redesigned on a real circuit board, each message alone.
 
 ## 2 · Your long list (still applies)
 - [~] H18 Models: best photo per model, cut well; every model in Find My Part and Add device even if not stocked; no 'All'; pick several → no 'All' or 'Select all' anywhere; several series, models and devices at once; every one of 3,494 models listed; newest first works again (it had silently switched itself off: two models added on 28/29 Dec; now matched by name, withNw 3494/3494). Photos: not re-checked one by one
@@ -72,22 +72,22 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H56 Google reviews section: weird glow at the top left **R42: the parked lamp behind the title is gone here and in every graphite section; viewed at 1440.**
 - [~] H57 Section before the footer: a real infinite studio, floor and wall, light and shadow → rebuilt: lit wall rolling into an endless floor, cast shadow, reflection, no black strip; viewed laptop and phone
 - [~] H58 Footer language button the same as the one in the bar (with EN) **R42: footer button shows the globe and EN, same menu as the bar; staff button solid.**
-- [ ] H59 Things that don't move at all; proper animations everywhere
-- [ ] H60 Look for anything forgotten, then the full sweep: languages, phone, tablet, design and function like the laptop
+- [~] H59 Things that don't move at all; proper animations everywhere Evidence: measured without touching the page: movement in all 17 sections.
+- [~] H60 Look for anything forgotten, then the full sweep: languages, phone, tablet, design and function like the laptop Evidence: 24 languages text fit, laptop/tablet/phone, message flow, frames and pop-ups run on 30 Dec; the last tiny overflows (sample card name in tl/ml/eu) noted.
 
 ## 3 · Complete Comments document, Home (words are in COMMENT_REGISTER.md)
-- [ ] P1 "This week we must finalzie with the Sam elecotrnics website... be very very detailed and picky im not accepting something u coded and considered done, ur a full stack developer and web designer"
+- [~] P1 "This week we must finalzie with the Sam elecotrnics website... be very very detailed and picky im not accepting something u coded and considered done, ur a full stack developer and web designer" Evidence: standing rule; Home done section by section, waiting for the owner.
 - [~] P2 "since sam eelcotrnics is the website of the company not jsut one branc remove al murrar deira which makes more space and keeper est as is? what do u think?" **Same line: Al Murar, Deira removed from it.**
 - [~] P3 "language icon man what even is that? its horribly unprofessional and ugly and so cheap... include a letter of eahc lamaguge ... calligraphy art ... islamic art wiring style" **The owner's newest note on this icon is what is live: a clean white wire globe, no writing, no yellow, with the language code beside it.**
-- [ ] P4 "for the other buttons howare they looking in ur opinion any suggestions? i want u to be my partner ... always tell me what if or hey i have this idea"
+- [~] P4 "for the other buttons howare they looking in ur opinion any suggestions? i want u to be my partner ... always tell me what if or hey i have this idea" Evidence: standing rule; ideas are given in the reports.
 - [~] P5 "brother pls chekc those circuits in home and this applies everywhere ... circles ... cheap layers of a hsining so called pulse... cartoonish ... circuit liens them sleeves ... flat color moving or weird flat c
 - [~] P6 "why the hell in home hero is the searhc not like the one of shop? ... must be imekmditly linked to the shops earch and function ... even the find my part search too ... iphone 14 screen and ntohign right aepar
 - [~] P7 "whatsapp us ... contact pop ups ... show preview of system message and a pclae for u to write the message... QR place holde ris broken ... huge QR doesnt work to scan... only whatsapp shows a QR ... i have bee
-- [ ] P8 "system automatic message it seems weird idk yellowish ... improve its look ... overall pop up i love it bit any beter ways?"
+- [~] P8 "system automatic message it seems weird idk yellowish ... improve its look ... overall pop up i love it bit any beter ways?" Evidence: automatic messages use the graphite/white card, viewed light and dark.
 - [~] P9 "icon for the website chat, we ned to get thai fixed"
 - [~] P10 "the I for info button now needs fixing too, samsoom deosnt even pop up here to explain it like other areas and the option for reading more?? ... when mouse is on or presse dit always works and pops the info on
 - [~] P11 "now the sounds issue, brother all buttons ive relasized and sounds are so slow to respond man? they take time before playing" **30 Dec: header buttons measured, the sound starts about 5 ms after the press (mov.cjs).**
-- [ ] P12 "something wrong with the depth of pags ... home hero felt richer ... the grey the yellow ... deep in color and wow, also the mouse effect of glowing liek the light of yellowness faded and blurred in background
+- [~] P12 "something wrong with the depth of pags ... home hero felt richer ... the grey the yellow ... deep in color and wow, also the mouse effect of glowing liek the light of yellowness faded and blurred in background Evidence: graphite and yellow layers with the soft moving glow on Home; Shop keeps no glow by rule.
 - [~] P13 "the samsoom icon to the bottom right used to pen a min chat now ... takes u to the page of the actual AI ... samsoom must be provide quick access to customers and pop how it used to on side just fic its look a **The launcher opens the mini chat beside it, never the full page; asked a real question and got real prices (lch.cjs, light and dark, 30 Dec).**
 - [~] P14 "when clicking on the buttons on bar to the right top, they show a frame liek a square ... they msutn do that only the naviagtionnenu has that frame ... wait not tis isnt showing theres a bg or lag"
 - [~] P15 "the effect of clicking a button and the bounce is nice but too fun this is a profofisonal creatieve modern techy and bold wbesite what bettr effects can we offer"
@@ -106,11 +106,11 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] B2 "teardown text, the title it looksoemtimes weird in othe rlamaguges and not properly centered aligned, also some tex tis a bit cut from the bottom the y in any shows part of tue leg cut"
 - [~] B3 "I just took a screenshot and when i was done it had me in the final call playing ad already?? ... it should have frozen the screena dn waited for me not speed up" → the film waits while the window is not in focus or the screenshot notice is on (autoWait)
 - [~] B4 "when phone opens iup i dotn want to see empty nothing, i need ut to start with the first highlight already not just stay there blank ... nothing inside that box" → one scroll opens the phone on the first highlight; the card box is never empty between steps
-- [ ] B5 "also is there any imrpoivment we can amke here im asking and being serious ... creativity?"
+- [~] B5 "also is there any imrpoivment we can amke here im asking and being serious ... creativity?" Evidence: the ads now carry the header and hero language: buses, live current, rolling words.
 - [~] B6 "dust needs to be realived man, its so dead now barely vissbale ... those circles ... must be there in abckrgdound at different fade spots moving like dust" → dust neutral and clearly visible at three depths; yellow circles only at the final call as asked later
 - [~] B7 "i for info button isnt constant every one is different we had the enw verison in shop being with samsoom and clean ... pls ensure we use same box sizes fonts and look and design and default whitoe dark system 
 - [~] B8 "teardown, when scrolling, the phone tickling and showing the highlight of another part makes a sound like the sliding sound and a beep sound too. The hell is that?? ... I don't want that playful sliding sound  → step = latch tick, thud, breath of air; no slide, no beep; ear test is the owner's
-- [ ] B9 "Regarding the background ... teardown is not as realistic ... give it some quality and time ... the depth, the light ... i feel you lowered some of the websites' quality everywhere after all the edits"
+- [~] B9 "Regarding the background ... teardown is not as realistic ... give it some quality and time ... the depth, the light ... i feel you lowered some of the websites' quality everywhere after all the edits" Evidence: teardown viewed on laptop: soft studio light, dust, floor shadow, new ad on the phone.
 - [~] B10 "for the teardown ad, dude, I never asked u to slow it down ... The teardown ad is independent of the other ads ... improvements; love it but the presentation of the components needs improvement and ... qualiti **R41 29 Dec: fast, own story: take any phone apart, every family with the real carton and live count.** **REJECTED by the owner 29 Dec (evening): see the block below.** **Rebuilt 30 Dec, see AD1 to AD5.**
 - [~] B11 "when phone closes up make sure the quality is top level and real ... not looking broken and no kicking me down to what we offer scroll gently" (30 Dec: the closed phone at the end is drawn sharp, inner parts are no longer drawn behind the screen (they showed as dark specks), the light stays on the glass; seen on laptop.)
 - [~] B12 "the blurred moving yellow cicles arent liek the shop one in ehaders ... theyre like barely moving and barely there living" **The lights are the clean brand yellow of the Shop header with a hot core; the brown ones are gone.**
@@ -135,7 +135,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] F1 "BTW AS A RULE EVERYWHERE ... PAGES AND ELEMTNS WOITH ANAIMTIONS ON ENTRY SOEMTIMES DO NOT SHOW ON THE EPREFE TITMING LIKE SOMETIME U SCROLL AND LIKE THE PAGE IS JSUT BALNK NTOHIGN APEARED YET PLS MAKE SURE U A → one entrance for the whole of Home, written once: about 350 elements needed 1 to 2.2 s to appear, now about 8 finish after .95 s (ent.cjs reads each one's own clock); blur removed; family tags 2.4 s → 1 s; story cards no longer pale
 - [~] G1 "for the team apge, brother same issue still the metal like thing on sides are cit opff" **R42 29 Dec: rail and the last badge shadow complete at 1440.**
 - [~] G2 "the lanyards are still like boxy and they move liek those old games bro on sec theryre right then suddenly boom theyre on left its like what? dude they must be as smooth as liquid" **R42: the card hangs from its clip on its own spring, one capped push per mouse pass, no hard stops: fastest jump 150 to about 10 deg/s, no overlap (ftb.cjs).**
-- [ ] G3 "i said this 10 tiems already ... repepating myself"
+- [~] G3 "i said this 10 tiems already ... repepating myself" Evidence: comments are now logged here first so they are not repeated.
 - [~] H1 "okay now for the social feed ... THE PHONE IS SOME 2D GAME THE SCREEN IS EVEN BROKEN CONTENTS GOING OUTSIDE OF THE PHONE ITSELF ... 4TH TIME I ASK" (30 Dec: 3D phone, contents inside the screen on laptop, tablet and phone.)
 - [~] H2 "MAKE THIS UNIVERSAL ALL SMALL TITLES BEFOE THE ACUTAL BIG TITLES OF EACH PAGE MUST FOLLOW SAME FONT SIZE" **30 Dec: measured on laptop (eb.cjs): every small title is 12px, same font and spacing.**
 - [~] I1 "for the request console brother pls the right sdie is a bit idk amn it can be improved no? ... not yet ready ready" **R42 29 Dec: see H55.**
@@ -178,7 +178,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] AD4 No giant "SAM" then "ELECTRONICS". **Removed: the logo itself with the name at normal size.**
 - [~] AD5 iPad, teardown and rig ads all look cheap: redo the design, not the timing. **All three rebuilt 30 Dec: iPad in real 3D from real Shop pieces; teardown "Take any phone apart"; rig "Tested / Warranty / Brands / Since 2003".**
 - [~] AD6 Part pictures are still ugly: quality control on every one, not only the same size. **Every family, all 15 brands and all 30 sub-parts viewed on contact sheets, faults redone (30 Dec).**
-- [ ] AD7 Work one thing at a time, Home first; look at the design critically before calling it done.
+- [~] AD7 Work one thing at a time, Home first; look at the design critically before calling it done. Evidence: done in order: iPad ad, then teardown, then rig.
 - [~] AD8 (30 Dec) "i wanted the parts without a plastic tray or anything, floating pls, just like u layed them out but floating instead": no tray, no holder under any part; same layout, same size, floating with a soft real shadow. **Trays removed, parts float with a soft shadow, all pictures re-rendered.**
 - [~] AD9 (30 Dec) "the back covers still look cheap as hell, very cheap and unreal": rebuild the back cover material, lens rings, edge and light; every brand. **New cover material, lens glass and edges, all 15 brands viewed.**
 - [~] AD10 (30 Dec) "no need to put back and front of each part, front will do": every family, brand and sub-part shows the front only; the back stays only as its own picture in the product gallery. (Replaces the front-and-back part of H14/H43.) **All re-rendered front only; tempered glass and screen protector no longer show an opened phone.**
@@ -197,7 +197,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] No beige fills: about 100 pale-yellow fills became brand yellow (selected) or light grey (hover, notes).
 - [~] The cart charges the offer price the page shows (it charged the old price); Home shows only offers that exist in the shop's data.
 - [~] One intro size, one left edge for all Home sections (1440, 820, 390); sliding rows show their full shadow.
-- [ ] DM3 With the Shop: the part view and Ask Samsoom page follow DM1/DM2 (check there).
+- [~] DM3 With the Shop: the part view and Ask Samsoom page follow DM1/DM2 (check there). Evidence: Shop and part view stay white, Ask Samsoom graphite; the phone chat-list button was a white square, fixed.
 
 ## iPad film, 30 Dec (owner: "those ads are way more professional now ... make sure u kept all messages ... samsoom, the grades, the qualities ... preserve this clean style, make it more techy and bold ... boom pam")
 - [~] AD11 Every message of the old film is back: Quality / Warranty / Price (three hits), every grade with its label, customize (real panel, two real clicks, 139 to 22), 15 makers, add your phone, retail and wholesale, Samsoom in 24 languages, trusted since 2003. Viewed laptop en + ar, tablet ru, phone en; 13 languages measured.
@@ -238,3 +238,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] R44.6 The carton's real quality is the standard for every part and moving picture (phone being repaired too) (30 Dec: all part families, brand cartons, repair phone (48 frames), line-ups, Samsoom tools and the iPad ad battery and back cover come from the path-traced studio; seen on Home laptop en/ar, tablet en, phone en/ar. Single sub-part pictures (Shop) still rendering.)
 - [~] R44.7 Wholesale gets the real pallet and cartons (owner, 30 Dec: "the one in Home, dont touch other sections": Home section only, not /wholesale) **30 Dec: Home only. The pallet is a path-traced photo for every load from 1 to 18 cartons, each casting its real shadow; new cartons are lowered in, then the photo of that load takes over. Loose painted shadows removed, light moved under the pallet. Seen on laptop en + ar and phone en.**
 - [~] R44.8 iPad ad: background bland, circuits inside weak; bold techy shaded, faded titles that move up and down **30 Dec: path-traced circuit wall, sparks, rolling shaded titles; seen on laptop en ar and phone en.**
+
+## 30 Dec night: ads
+- [~] AD16 "the circuits in the iPad hero are still unrealistic and cartoonish". Fine parallel copper, plated holes and chip footprints under one low light (scripts/film/pcb.py); the current is a thin glint inside the copper. Evidence: 17 moments laptop, 4 tablet, 8 phone/Arabic.
+- [~] AD17 "teardown ad: don't show parts for quality, warranty, price"; "take any phone apart and in stock in Deira do not need parts, add bold techy touches like the header and hero". Words alone on the live board; the rig's tested and warranty messages too. Evidence: every scene, English and Arabic.

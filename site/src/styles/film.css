@@ -168,3 +168,5 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 /* 30 Dec night (owner: "the circuits in the iPad are still unrealistic and cartoonish"): fine copper; the light is thin and stays inside it */
 .fl-wires .p, .fl-long .p { fill: none; stroke: var(--pd); stroke-width: .34; }
 .t-g { --we: #FFD65A; --pd: #FFD65A; --sk: #FFE59A; } .t-w { --we: #FFC21A; --pd: #FFC21A; --sk: #FFD65A; } .t-y { --we: #FFE07A; --pd: #FFE07A; --sk: #FFE9A8; }
+/* the shading is painted inside the word's own box: room below for deep letters (the dots of the Arabic yeh, Hindi, Malayalam) */
+.fl .fl-w { padding-bottom: .36em; margin-bottom: -.36em; background-size: 100% 100%; }
