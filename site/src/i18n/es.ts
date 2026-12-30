@@ -135,7 +135,7 @@ const DICT: Record<string, string> = {
   "on every grade*": "en todas las calidades*",
   "searches": "búsquedas",
   "testing": "probando",
-  "What’s moving on our": "Lo que se mueve en nuestro",
+  "What’s moving on our": "Lo que se mueve en nuestros",
   "shelves, right now.": "estantes, ahora mismo.",
   "Landed": "Llegado",
   "Low": "Poco",
