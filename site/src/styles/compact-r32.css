@@ -175,14 +175,14 @@ html body .ers { background:
 html body .ers-card { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 40px 90px -30px rgba(0,0,0,.75) !important; }
 html body .ers-card::after { content: ''; position: absolute; left: 24px; right: 24px; bottom: 0; height: 3px; border-radius: 3px; background: #F7C032; box-shadow: 0 0 12px rgba(247,192,50,.7); }
 html body .ers-card { position: relative; }
-html[data-theme="dark"] body .ers-card { background: #2B2D31 !important; color: #F2F3F5 !important; }
-html[data-theme="dark"] body .ers-k { color: #9EA2A8 !important; }
-html[data-theme="dark"] body .ers-why { background: #34373C !important; color: #E8EAEC !important; }
-html[data-theme="dark"] body .ers-p, html[data-theme="dark"] body .ers-more { color: #B4B8BE !important; }
-html[data-theme="dark"] body .ers-b:not(.y) { background: #3A3D42 !important; color: #F2F3F5 !important; }
-html[data-theme="dark"] body .ers-b.ghost { background: none !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22) !important; }
-html[data-theme="dark"] body .ers-tech { background: #1A1B1D !important; }
-html[data-theme="dark"] body :is(.ers-rep, .ers-r) { background: #34373C !important; color: #F2F3F5 !important; }
+
+
+
+
+
+
+
+
 /* R32 F4: the add-to-cart pill and the cookie banner follow the pop-up theme too (white in light, graphite in dark) */
 html:not([data-theme="dark"]) body .se-cart-toast { background: #FFFFFF !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), inset 0 -2px 0 #F7C032, 0 18px 36px -14px rgba(38,40,43,.35) !important; }
 /* R32 F4: the page stays light in dark mode, so the maker tag on a (light) product card keeps its light look */

@@ -995,8 +995,8 @@ html[dir='rtl'] .pc-brand, html[dir='rtl'] .pv-brand { left: auto; right: 10px; 
 .cv-say p { margin: 0; font: 400 13.5px/1.5 Inter, sans-serif; color: #D7DADE; } .cv-say b { color: #F7C032; font-weight: 600; }
 .cv-sam { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(247,192,50,.12); }
 @media (max-width: 760px) { .cv-grid { grid-template-columns: 74px repeat(var(--n), minmax(112px, 1fr)); overflow-x: auto; padding: 14px; } .cv-hd { padding: 14px; } .cv-h { font-size: 18px; } .cv-cell { flex-wrap: wrap; } .cv-cell b { white-space: nowrap; } }
-html[data-theme="dark"] .cv { background: #2A2C2F; } html[data-theme="dark"] .cv-hd { background: rgba(42,44,47,.94); border-color: rgba(255,255,255,.06); }
-html[data-theme="dark"] .cv-col { background: #323539; } html[data-theme="dark"] .cv-t, html[data-theme="dark"] .cv-h, html[data-theme="dark"] .cv-v { color: #fff; }
+ 
+ 
 
 /* ── owner (18 Nov): shop header with the ads' energy: a flipping second line, outlined category names drifting
    behind; graphite (not black) tabs; a docked search in a running LED frame with only the shop's own tools ── */
@@ -1227,8 +1227,8 @@ html[dir='rtl'] .shd-row { direction: ltr; } html[dir='rtl'] .shd-row b { direct
 .shs-none { margin: 0; padding: 14px; border-radius: 14px; background: #F5F6F7; font: 400 14px/1.5 Inter, sans-serif; color: #5A5E64; }
 .shs-new { display: flex; gap: 8px; margin-top: 12px; } .shs-new .shs-in { flex: 1; height: 48px; } .shs-new .shs-b { flex: none; }
 .shs-all { display: inline-block; margin-top: 14px; font: 600 14px Inter, sans-serif; color: #26282B; text-decoration: none; }
-html[data-theme="dark"] .shs { background: #2B2D31; color: #F2F3F5; } html[data-theme="dark"] .shs-card, html[data-theme="dark"] .shs-none { background: #34373C; } html[data-theme="dark"] .shs-card b, html[data-theme="dark"] .shs-card small, html[data-theme="dark"] .shs-row b { color: #F2F3F5; }
-html[data-theme="dark"] .shs-in, html[data-theme="dark"] .shs-row, html[data-theme="dark"] .shs-link input { background: #232427; border-color: #3E4146; color: #F2F3F5; } html[data-theme="dark"] .shs-x, html[data-theme="dark"] .shs-more a, html[data-theme="dark"] .shs-more button { background: #3A3D42; color: #F2F3F5; }
+html[data-theme="dark"] .shs { background: #3D3E3F; color: #F2F3F5; } html[data-theme="dark"] .shs-card, html[data-theme="dark"] .shs-none { background: #4A4B4D; } html[data-theme="dark"] .shs-card b, html[data-theme="dark"] .shs-card small, html[data-theme="dark"] .shs-row b { color: #F2F3F5; }
+html[data-theme="dark"] .shs-in, html[data-theme="dark"] .shs-row, html[data-theme="dark"] .shs-link input { background: #323334; border-color: #3E4146; color: #F2F3F5; } html[data-theme="dark"] .shs-x, html[data-theme="dark"] .shs-more a, html[data-theme="dark"] .shs-more button { background: #4A4B4D; color: #F2F3F5; }
 /* owner (18 Nov, round 2): "stronger entries, like pam! boom!" — each ad hits the screen with an impact, three styles
    that rotate so no two neighbours enter the same way: slam (punch + shockwave + shake), whip (snaps in from the side),
    split (opens like a shutter) */
@@ -1266,7 +1266,7 @@ html[data-theme="dark"] .shs-in, html[data-theme="dark"] .shs-row, html[data-the
 .rcv-it small { font: 700 12.5px Inter, sans-serif; color: #26282B; }
 .rcv-it .tg { transform: scale(.88); transform-origin: left center; }
 html[dir="rtl"] .rcv-it .tg { transform-origin: right center; }
-html[data-theme="dark"] .rcv-row { background: #2B2D31; } html[data-theme="dark"] .rcv-h b, html[data-theme="dark"] .rcv-it b, html[data-theme="dark"] .rcv-it small { color: #F2F3F5; } html[data-theme="dark"] .rcv-it { background: #232427; border-color: #3A3D42; }
+html[data-theme="dark"] .rcv-row { background: #3D3E3F; } html[data-theme="dark"] .rcv-h b, html[data-theme="dark"] .rcv-it b, html[data-theme="dark"] .rcv-it small { color: #F2F3F5; } html[data-theme="dark"] .rcv-it { background: #323334; border-color: #3A3D42; }
 /* trade bulk buttons beside Add to cart */
 .pc-acts { display: flex; gap: 6px; align-items: stretch; }
 .pc-acts .pc-add { flex: 1 1 auto; min-width: 0; }
@@ -2189,3 +2189,6 @@ html[dir='rtl'] .shd-mq { direction: ltr; }
 /* R31 sweep: long labels under the Shop numbers (Oromo, Amharic...) wrap at word gaps instead of breaking mid-word */
 .shop-stats small { overflow-wrap: normal; word-break: normal; hyphens: manual; }
 @media (max-width: 520px) { .shop-stats small { letter-spacing: .04em !important; font-size: 11px !important; } }
+
+html[data-theme="dark"] .cv { background: #3D3E3F; } html[data-theme="dark"] .cv-hd { background: rgba(61,62,63,.94); border-color: rgba(255,255,255,.06); }
+html[data-theme="dark"] .cv-col { background: #4A4B4D; } html[data-theme="dark"] .cv-t, html[data-theme="dark"] .cv-h, html[data-theme="dark"] .cv-v { color: #fff; }

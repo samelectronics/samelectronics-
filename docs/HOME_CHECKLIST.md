@@ -190,3 +190,11 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] Phone "Our story": was a 720 px page shrunk until its text was 6 px; now five rows at readable size, fits the screen in all 24 languages (stfit.cjs).
 - [~] Tablet Deals: two readable cards, tabs and arrows apart, shipment title over its clock. Phone titles of Deals, Live board and Wholesale start on the same line as their text.
 - [~] H47/K4 "Notify me" (shipment, Madrid) opens the contact sheet instead of a demo message (ntf.cjs, both opened).
+
+## Added 30 Dec, second message
+- [~] DM1 Dark mode turns only pop-ups and system panels; pages with a white design or background stay white (this replaces "R40-5 fully dark"). Evidence: families, deals, repair, network, team, Samsoom, visit, reviews viewed in dark on laptop: same as light; Shop page the same.
+- [~] DM2 What turns dark uses the site graphite (#3D3E3F, cards #4A4B4D, fields #323334), never black. Evidence: Find My Part, hours, language, bell, "You called me", cart, menu, contact and share sheets viewed (laptop), contact sheet (phone).
+- [~] No beige fills: about 100 pale-yellow fills became brand yellow (selected) or light grey (hover, notes).
+- [~] The cart charges the offer price the page shows (it charged the old price); Home shows only offers that exist in the shop's data.
+- [~] One intro size, one left edge for all Home sections (1440, 820, 390); sliding rows show their full shadow.
+- [ ] DM3 With the Shop: the part view and Ask Samsoom page follow DM1/DM2 (check there).

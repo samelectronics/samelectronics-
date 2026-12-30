@@ -15,8 +15,8 @@
 .q-OT { --qt: #5A5E64; --qb: #F5F6F7; --ql: #E3E5E8; }
 .tmk { color: #5A5E64; background: transparent; border-color: #DDE0E4; font-weight: 500; }
 /* on graphite surfaces */
-html[data-theme="dark"] .tmk, .shop-cine .tmk, .ia3[data-tone="d"] .tmk, .shop-dock .tmk { color: #C9CCD0; border-color: rgba(255,255,255,.18); }
-html[data-theme="dark"] .tq { background: color-mix(in srgb, var(--qt) 22%, #232427); color: color-mix(in srgb, var(--qb) 85%, #fff); border-color: color-mix(in srgb, var(--qt) 45%, transparent); }
+html[data-theme="dark"] .tmk:not(section[id] *, .shop *, .pv *), .shop-cine .tmk, .ia3[data-tone="d"] .tmk, .shop-dock .tmk { color: #C9CCD0; border-color: rgba(255,255,255,.18); }
+html[data-theme="dark"] .tq:not(section[id] *, .shop *, .pv *) { background: color-mix(in srgb, var(--qt) 22%, #323334); color: color-mix(in srgb, var(--qb) 85%, #fff); border-color: color-mix(in srgb, var(--qt) 45%, transparent); }
 /* the older label classes used in a few places (hero iPad, find my part) wear the same look */
 .pc-gr, .hi-gr { all: unset; display: inline-flex !important; align-items: center; height: 19px !important; padding: 0 6px !important; border-radius: 5px !important; font: 600 10.5px/1 Inter, sans-serif !important; letter-spacing: 0 !important; border: 1px solid var(--ql) !important; color: var(--qt) !important; background: var(--qb) !important; clip-path: none !important; box-shadow: none !important; text-shadow: none !important; }
 .pc-gr::before, .pc-gr::after, .hi-gr::before, .hi-gr::after { display: none !important; }
@@ -43,7 +43,7 @@ html[data-theme="dark"] .tq { background: color-mix(in srgb, var(--qt) 22%, #232
 .pc-gr.g-OR, .hi-gr.g-OR { --qc: #F7C032; --qd: #FFDB6E; --qi: #26282B; } .pc-gr.g-OL, .hi-gr.g-OL { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .pc-gr.g-OB, .hi-gr.g-OB { --qc: #0F7A3D; --qd: #34B36B; --qi: #fff; }
 .pc-gr.g-OS, .hi-gr.g-OS { --qc: #4D9A12; --qd: #8BD13A; --qi: #fff; } .pc-gr.g-IN, .hi-gr.g-IN { --qc: #2563EB; --qd: #60A5FA; --qi: #fff; } .pc-gr.g-AQ, .hi-gr.g-AQ { --qc: #4F46E5; --qd: #8B85F5; --qi: #fff; }
 .pc-gr.g-AA, .hi-gr.g-AA { --qc: #0284C7; --qd: #38BDF8; --qi: #fff; } .pc-gr.g-CO, .hi-gr.g-CO { --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; } .pc-gr.g-ST, .hi-gr.g-ST { --qc: #B84A0A; --qd: #E0742B; --qi: #fff; } .pc-gr.g-OT, .hi-gr.g-OT { --qc: #475569; --qd: #64748B; --qi: #fff; }
-html[data-theme="dark"] .tq { background: color-mix(in srgb, var(--qt) 22%, #232427); color: color-mix(in srgb, var(--qb) 85%, #fff); border-color: color-mix(in srgb, var(--qt) 45%, transparent); }
+html[data-theme="dark"] .tq:not(section[id] *, .shop *, .pv *) { background: color-mix(in srgb, var(--qt) 22%, #323334); color: color-mix(in srgb, var(--qb) 85%, #fff); border-color: color-mix(in srgb, var(--qt) 45%, transparent); }
 /* the older label classes used in a few places (hero iPad, find my part) wear the same look */
 .pc-gr, .hi-gr { all: unset; display: inline-flex !important; align-items: center; height: 19px !important; padding: 0 6px !important; border-radius: 5px !important; font: 600 10.5px/1 Inter, sans-serif !important; letter-spacing: 0 !important; border: 1px solid var(--ql) !important; color: var(--qt) !important; background: var(--qb) !important; clip-path: none !important; box-shadow: none !important; text-shadow: none !important; }
 .pc-gr::before, .pc-gr::after, .hi-gr::before, .hi-gr::after { display: none !important; }
@@ -70,11 +70,11 @@ html[data-theme="dark"] .tq { background: color-mix(in srgb, var(--qt) 22%, #232
 .pc-gr.g-OR, .hi-gr.g-OR { --qc: #F7C032; --qd: #FFDB6E; --qi: #26282B; } .pc-gr.g-OL, .hi-gr.g-OL { --qc: #D6336C; --qd: #F06595; --qi: #fff; } .pc-gr.g-OB, .hi-gr.g-OB { --qc: #7C3AED; --qd: #A78BFA; --qi: #fff; }
 .pc-gr.g-OS, .hi-gr.g-OS { --qc: #EA6A0C; --qd: #FB923C; --qi: #fff; } .pc-gr.g-IN, .hi-gr.g-IN { --qc: #2563EB; --qd: #60A5FA; --qi: #fff; } .pc-gr.g-AQ, .hi-gr.g-AQ { --qc: #0D9488; --qd: #2DD4BF; --qi: #fff; }
 .pc-gr.g-AA, .hi-gr.g-AA { --qc: #16A34A; --qd: #4ADE80; --qi: #fff; } .pc-gr.g-CO, .hi-gr.g-CO { --qc: #E11D48; --qd: #FB7185; --qi: #fff; } .pc-gr.g-ST, .hi-gr.g-ST { --qc: #B84A0A; --qd: #E0742B; --qi: #fff; } .pc-gr.g-OT, .hi-gr.g-OT { --qc: #475569; --qd: #64748B; --qi: #fff; }
-html[data-theme="dark"] .tq { background: linear-gradient(135deg, var(--qd), var(--qc) 60%) !important; color: var(--qi) !important; }
+html[data-theme="dark"] .tq:not(section[id] *, .shop *, .pv *) { background: linear-gradient(135deg, var(--qd), var(--qc) 60%) !important; color: var(--qi) !important; }
 /* makers live in their own cool-berry family (teal, cyan, purple, magenta, plum, rose, wine): no hue is shared with a quality, and red stays for discounts */
 /* A64: every maker gets its own hue family (teal, blue, orange, purple, olive, crimson, brown, slate) so no two read alike */
 .k-sp { --kc: #0F766E; } .k-oem { --kc: #0369A1; } .k-ro { --kc: #C2410C; } .k-gx { --kc: #7E22CE; } .k-zy { --kc: #4D7C0F; } .k-yk { --kc: #BE123C; } .k-tw { --kc: #26282B; } .k-ot { --kc: #64748B; }
 .tmk { gap: 6px; color: var(--kc, #64748B) !important; background: #FFFFFF !important; border: 1.5px solid color-mix(in srgb, var(--kc, #64748B) 45%, transparent) !important; border-radius: 99px !important; font-weight: 700 !important; padding: 0 9px 0 7px !important; }
 .tmk::before { content: ''; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--kc, #64748B); box-shadow: 0 0 0 2px color-mix(in srgb, var(--kc, #64748B) 22%, transparent), 0 0 6px var(--kc, #64748B); }
-html[data-theme="dark"] .tmk, .shop-cine .tmk, .ia3[data-tone="d"] .tmk, .shop-dock .tmk { background: rgba(255,255,255,.06) !important; color: color-mix(in srgb, var(--kc, #94A3B8) 65%, #fff) !important; border-color: color-mix(in srgb, var(--kc, #94A3B8) 55%, transparent) !important; }
+html[data-theme="dark"] .tmk:not(section[id] *, .shop *, .pv *), .shop-cine .tmk, .ia3[data-tone="d"] .tmk, .shop-dock .tmk { background: rgba(255,255,255,.06) !important; color: color-mix(in srgb, var(--kc, #94A3B8) 65%, #fff) !important; border-color: color-mix(in srgb, var(--kc, #94A3B8) 55%, transparent) !important; }
 .tmk::before { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--kc, #64748B) 16%, transparent), 0 0 3px color-mix(in srgb, var(--kc, #64748B) 55%, transparent) !important; } /* R15 (owner: "the manufacturer tags glow a bit too much, lower it slightly; love them") */

@@ -108,7 +108,7 @@ html body :is(.ln-b, .cx2-b.go, .st-btn, .vs-btn).wc .blg, html body :is(.ln-b, 
 
 /* E4 · the currency and language cards: wide, horizontal. Samsoom in his circle on the left, the words on the right; the
    currency change is one slim ticket line (flag, code, amount → flag, code, amount), not two big boxes */
-html[data-theme='dark'] body .mdt3.r36-md { background: linear-gradient(180deg, #34363A, #232528) !important; }
+html[data-theme='dark'] body .mdt3.r36-md { background: linear-gradient(180deg, #4A4B4D, #3D3E3F) !important; }
 html:not([data-theme='dark']) body .r36-md-x { background: #EEF0F2; color: #6B6F75; }
 
 /* F3 · the phone back behind the carton: its hidden edge melts away instead of ending in a hard line */
@@ -311,17 +311,17 @@ html body .cz-veil .cz .cz-foot { background: #FFFFFF !important; border: 0 !imp
 html body .cz-veil .cz .cz-foot .sp-btn.ghost { text-decoration: none !important; }
 html body .cz-veil .cz :is(input[type="number"], input[type="text"], input[type="search"]) { border: 0 !important; background: #F4F5F7 !important; box-shadow: inset 0 1px 3px rgba(38,40,43,.14) !important; }
 /* dark */
-html[data-theme='dark'] body .cz-veil .cz, html[data-theme='dark'] body .cz-veil .cz :is(.cz-top, .cz-nav, .cz-body, .cz-foot) { background: #26282B !important; color: #fff; }
+html[data-theme='dark'] body .cz-veil .cz, html[data-theme='dark'] body .cz-veil .cz :is(.cz-top, .cz-nav, .cz-body, .cz-foot) { background: #3D3E3F !important; color: #fff; }
 html[data-theme='dark'] body .cz-veil .cz { box-shadow: 0 40px 90px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06) !important; }
 html[data-theme='dark'] body .cz-veil .cz .cz-nav > button { color: rgba(255,255,255,.66) !important; }
 html[data-theme='dark'] body .cz-veil .cz .cz-nav > button:hover { background: rgba(255,255,255,.06) !important; color: #fff !important; }
 html[data-theme='dark'] body .cz-veil .cz .cz-nav > button.on { color: #26282B !important; }
-html[data-theme='dark'] body .cz-veil .cz .cz-sec { background: #2E3034 !important; box-shadow: 0 10px 26px -18px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.05) !important; }
+html[data-theme='dark'] body .cz-veil .cz .cz-sec { background: #3D3E3F !important; box-shadow: 0 10px 26px -18px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.05) !important; }
 html[data-theme='dark'] body .cz-veil .cz .cz-sec > h3, html[data-theme='dark'] body .cz-veil .cz .cz-tt b { color: #fff !important; }
-html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand) { background: #35373B !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05) !important; }
-html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand):hover { background: #3B3D42 !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand) { background: #4A4B4D !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05) !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand):hover { background: #4A4B4D !important; }
 html[data-theme='dark'] body .cz-veil .cz :is(.cz-opt, .cz-brand).on { background: rgba(247,192,50,.14) !important; }
-html[data-theme='dark'] body .cz-veil .cz :is(input[type="number"], input[type="text"], input[type="search"]) { background: #1F2023 !important; color: #fff !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.5) !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(input[type="number"], input[type="text"], input[type="search"]) { background: #323334 !important; color: #fff !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.5) !important; }
 
 /* J2: bigger part pictures in the search dropdown */
 html body .ss-drop .ss-fams > button img { width: 64px !important; height: 64px !important; filter: drop-shadow(0 8px 8px rgba(38,40,43,.2)); }
@@ -336,16 +336,16 @@ html body .shop-bar :is(button, .sm-btn):focus { outline: none !important; }
 html body .shop-bar :is(button, .sm-btn):focus-visible { outline: none !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(247,192,50,.85) !important; }
 html body .shop-bar :is(.shop-sidebtn, .sm-btn, .shop-fbtn) { border: 0 !important; background: linear-gradient(180deg, #FFFFFF, #F1F2F4) !important; box-shadow: 0 1px 2px rgba(38,40,43,.1), 0 6px 14px -10px rgba(38,40,43,.4), inset 0 1px 0 #fff !important; transition: transform .2s, box-shadow .2s !important; }
 html body .shop-bar :is(.shop-sidebtn, .sm-btn, .shop-fbtn):hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 10px 22px -10px rgba(247,192,50,.8), inset 0 1px 0 #fff !important; }
-html[data-theme='dark'] body .shop-bar :is(.shop-sidebtn, .sm-btn, .shop-fbtn) { background: linear-gradient(180deg, #3A3C40, #2C2E32) !important; color: #fff !important; box-shadow: 0 6px 14px -10px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08) !important; }
-html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .shop-scope .ssc-l > small { color: rgba(255,255,255,.55) !important; }
+
+
 /* J10 (owner: "How to get trade prices" is bold text, not a separate button) */
 html body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a, html body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a:hover { display: inline !important; padding: 0 !important; margin: 0 0 0 4px !important; border: 0 !important; border-radius: 0 !important;
   background: none !important; box-shadow: none !important; transform: none !important; font-weight: 800 !important; color: #26282B !important; text-decoration: none !important; }
 html body .shop-meta .sm-trade a::after { content: ' →'; display: inline !important; position: static !important; background: none !important; transition: margin .2s; }
 html body .shop-meta .sm-trade a:hover::after { margin-inline-start: 3px; transform: none !important; }
 html body .shop-meta .sm-trade a:hover { color: #B98A12 !important; }
-html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a { color: #fff !important; }
-html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .shop-meta .sm-trade a:hover { color: #F7C032 !important; }
+
+
 /* R36 J12: the QR's centre is the chosen app (WhatsApp / WeChat), else our own logo */
 html body .shr-qr .se-qr-logo img.shr-qr-se { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #fff; }
 
@@ -357,8 +357,8 @@ html body .cmp-hint { background: linear-gradient(180deg, #FFFFFF, #F6F7F9) !imp
 html body .cmp-hint::before { background: #FFFFFF !important; border-left: 1px solid rgba(247,192,50,.55) !important; border-top: 1px solid rgba(247,192,50,.55) !important; }
 html body .cmp-hint b { color: #26282B !important; }
 html body .cmp-hint small { color: rgba(38,40,43,.72) !important; }
-html[data-theme='dark'] body .cmp-hint { background: linear-gradient(180deg, #303236, #26282B) !important; color: #fff !important; box-shadow: 0 0 0 1px rgba(247,192,50,.35), 0 18px 40px -14px rgba(0,0,0,.6) !important; }
-html[data-theme='dark'] body .cmp-hint::before { background: #303236 !important; border-color: rgba(247,192,50,.35) !important; }
+html[data-theme='dark'] body .cmp-hint { background: linear-gradient(180deg, #3D3E3F, #3D3E3F) !important; color: #fff !important; box-shadow: 0 0 0 1px rgba(247,192,50,.35), 0 18px 40px -14px rgba(0,0,0,.6) !important; }
+html[data-theme='dark'] body .cmp-hint::before { background: #3D3E3F !important; border-color: rgba(247,192,50,.35) !important; }
 html[data-theme='dark'] body .cmp-hint b { color: #F7C032 !important; }
 html[data-theme='dark'] body .cmp-hint small { color: rgba(255,255,255,.8) !important; }
 /* R36 J12: the share sheet keeps its part picture in every tab (the e-mail tab left an empty gap) and "The part" card
@@ -371,7 +371,7 @@ html body .cx2.lit.shr .shr-part { position: relative; padding-inline-end: 112px
 html body .cx2.lit.shr .shr-part .shr-pimg { position: absolute; inset-inline-end: 10px; top: 50%; width: 96px; height: 96px; transform: translateY(-50%); border-radius: 14px; display: grid; place-items: center;
   background: radial-gradient(circle at 50% 40%, #FFFFFF, #EEF0F2); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
 html body .cx2.lit.shr .shr-part .shr-pimg img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(38,40,43,.25)); }
-html[data-theme='dark'] body .cx2.lit.shr .shr-part .shr-pimg { background: radial-gradient(circle at 50% 40%, #3A3C40, #2A2C30); }
+html[data-theme='dark'] body .cx2.lit.shr .shr-part .shr-pimg { background: radial-gradient(circle at 50% 40%, #4A4B4D, #3D3E3F); }
 
 /* R36 J14 · Save to a list: the part on top, "Your lists" as its own area (search once there are a few), an empty state
    with Samsoom, "Create a new list" as a separate step, and Open in My Bench at the foot */
@@ -407,11 +407,11 @@ html body a.shs-all.shs-bench { display: flex !important; align-items: center; j
   font: 700 14px Inter, sans-serif; color: #fff !important; background: linear-gradient(180deg, #3A3C40, #26282B); box-shadow: 0 10px 22px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); transition: transform .2s, box-shadow .2s; }
 html body a.shs-all.shs-bench:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.5), 0 14px 26px -12px rgba(247,192,50,.6); }
 html body a.shs-all.shs-bench svg { color: #F7C032; }
-html[data-theme='dark'] body :is(.shs-part, .shs-mk, .shs-find, .shs-mk-open) { background: #2E3034; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
-html[data-theme='dark'] body .shs-area { background: #232528; box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+html[data-theme='dark'] body :is(.shs-part, .shs-mk, .shs-find, .shs-mk-open) { background: #3D3E3F; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+html[data-theme='dark'] body .shs-area { background: #3D3E3F; box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
 html[data-theme='dark'] body :is(.shs-part b, .shs-area-h b, .shs-empty b, .shs-mk-open, .shs-find input) { color: #fff; }
 html[data-theme='dark'] body .shs-empty small { color: rgba(255,255,255,.65); }
-html[data-theme='dark'] body .shs-part-img { background: radial-gradient(circle at 50% 40%, #3A3C40, #2A2C30); }
+html[data-theme='dark'] body .shs-part-img { background: radial-gradient(circle at 50% 40%, #4A4B4D, #3D3E3F); }
 @media (prefers-reduced-motion: reduce) { html body .shs-empty img { animation: none; } }
 
 /* R36 J15 (owner: no dead-yellow hover and no graphite outline; every button = a soft yellow glow, a lift and a shine).
@@ -440,7 +440,7 @@ html[dir='rtl'] body section.fq-sec { background:
   linear-gradient(242deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 38%, rgba(255,255,255,0) 46%),
   repeating-linear-gradient(90deg, rgba(38,40,43,.018) 0 1px, rgba(255,255,255,0) 1px 3px),
   linear-gradient(190deg, #DADDE1 0%, #E8EAED 18%, #F2F3F4 40%, #F7F7F5 70%) !important; }
-html[data-theme='dark'] body section.fq-sec { background: var(--r36-steel) !important; }
+
 html body .fq-foot .fq-more-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 html body .fq-foot button.fq-more.fq-full { border: 0; cursor: pointer; padding: 10px 16px; border-radius: 999px; font: 700 13.5px Inter, sans-serif; color: #26282B;
   background: linear-gradient(180deg, #FFD866, #F7C032); box-shadow: 0 8px 18px -10px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.55); transition: transform .2s, box-shadow .2s; }
@@ -473,7 +473,7 @@ html body .ia3[data-tone='y'] .ia3-chips i::before { background: #26282B; box-sh
 html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button) { border: 0 !important; background: #F1F2F4 !important; color: #26282B !important; box-shadow: none !important; }
 html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button):hover { background: #E6E8EA !important; box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 8px 18px -10px rgba(247,192,50,.85) !important; }
 html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button):is(.on, [aria-pressed="true"]) { background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 6px 14px -8px rgba(247,192,50,.95) !important; }
-html[data-theme='dark'] body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button) { background: #35373B !important; color: #fff !important; }
+html[data-theme='dark'] body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button) { background: #4A4B4D !important; color: #fff !important; }
 /* J16: on the shop the Q&A is a graphite section: it gets the Home steel (diagonal sheen at the top fading lower, brushed
    lines, a shine band) on top of its graphite */
 html.se-f-shopgrid body #faq.fq-sec.fq-sec, html.se-f-shopgrid main #faq.fq-sec.fq-sec { background: var(--r36-steel) !important; }
@@ -508,9 +508,9 @@ html body .ak .ak-send:not(:disabled) { background: linear-gradient(180deg, #FFD
 html body .ak .ak-send:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 12px 24px -8px rgba(247,192,50,1), inset 0 1px 0 rgba(255,255,255,.55) !important; }
 html body .ak .ak-new { border-radius: 12px !important; background: linear-gradient(180deg, #FFD866, #F7C032) !important; color: #26282B !important; font-weight: 700 !important; box-shadow: 0 8px 18px -10px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.5) !important; transition: transform .2s, box-shadow .2s; }
 html body .ak .ak-new:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 12px 22px -10px rgba(247,192,50,1) !important; }
-html[data-theme='dark'] body .ak .ak3-card { background: radial-gradient(120% 140% at 0% 0%, rgba(247,192,50,.12), rgba(247,192,50,0) 45%), linear-gradient(180deg, #303236, #2A2C30) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06) !important; }
+html[data-theme='dark'] body .ak .ak3-card { background: radial-gradient(120% 140% at 0% 0%, rgba(247,192,50,.12), rgba(247,192,50,0) 45%), linear-gradient(180deg, #3D3E3F, #3D3E3F) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06) !important; }
 html[data-theme='dark'] body .ak .ak3-card::after { background: linear-gradient(110deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.12) 50%, rgba(255,255,255,0) 65%); }
-html[data-theme='dark'] body .ak .ak-seg2 { background: #1F2023 !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.6) !important; }
+html[data-theme='dark'] body .ak .ak-seg2 { background: #323334 !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.6) !important; }
 html[data-theme='dark'] body .ak .ak-pick-b { background: rgba(247,192,50,.12) !important; color: #fff !important; }
 @media (prefers-reduced-motion: reduce) { html body .ak .ak3-card::after { display: none; } }
 /* K6: "Latest" brings the chat back to the newest line once the visitor has scrolled up */
@@ -543,16 +543,16 @@ html body .cx2.rpt .shs-rs button.on { background: linear-gradient(180deg, #FFD8
 html body .cx2.rpt .rp-about.has-img { position: relative; padding-inline-end: 112px; }
 html body .cx2.rpt .rp-pimg { position: absolute; inset-inline-end: 14px; top: 50%; translate: 0 -50%; width: 88px; height: 88px; display: grid; place-items: center; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #FFFFFF, #EEF0F2); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
 html body .cx2.rpt .rp-pimg img { max-width: 80%; max-height: 80%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
-html[data-theme='dark'] body .cx2.rpt .shs-rs button { background: #35373B !important; color: #fff !important; }
+html[data-theme='dark'] body .cx2.rpt .shs-rs button { background: #4A4B4D !important; color: #fff !important; }
 html[data-theme='dark'] body .cx2.rpt .shs-rs button.on { color: #26282B !important; }
-html[data-theme='dark'] body .cx2.rpt .rp-pimg { background: radial-gradient(circle at 50% 40%, #3A3C40, #2A2C30); }
+html[data-theme='dark'] body .cx2.rpt .rp-pimg { background: radial-gradient(circle at 50% 40%, #4A4B4D, #3D3E3F); }
 /* J14: the create form reads top to bottom: icon, name, description, then Create; the icon picks are filled tiles */
 html body .shs .shs-new.shs-mk { display: flex !important; flex-direction: column; gap: 10px; }
 html body .shs .shs-new.shs-mk > * { width: 100%; margin: 0 !important; grid-column: auto !important; }
 html body .shs .shs-new.shs-mk > .shs-b { order: 9; }
 html body .shs .shs-mk [role="radiogroup"] button, html body .shs .shs-mk .shs-ics button { border: 0 !important; background: #F1F2F4 !important; box-shadow: none !important; }
 html body .shs .shs-mk [role="radiogroup"] button:is(.on, [aria-checked="true"]), html body .shs .shs-mk .shs-ics button:is(.on, [aria-checked="true"]) { background: linear-gradient(180deg, #3A3C40, #26282B) !important; color: #F7C032 !important; }
-html[data-theme='dark'] body .shs .shs-mk [role="radiogroup"] button, html[data-theme='dark'] body .shs .shs-mk .shs-ics button { background: #35373B !important; color: #fff !important; }
+html[data-theme='dark'] body .shs .shs-mk [role="radiogroup"] button, html[data-theme='dark'] body .shs .shs-mk .shs-ics button { background: #4A4B4D !important; color: #fff !important; }
 /* J1 fix: hero styles that paint text yellow (gradient text) must never reach the breadcrumb: its text uses its own colour */
 html body:not(#r0):not(#r1):not(#r2) .sp-crumb > :is(a, span) { -webkit-text-fill-color: currentColor !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; }
 /* H2 fix: the card picks grow to fit the mini card AND its label, so Rewards / Supply / Partner are never cut */

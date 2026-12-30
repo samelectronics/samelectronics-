@@ -13,8 +13,8 @@ html body .tmk.k-sp { --kc: #6D28D9; } html body .tmk.k-oem { --kc: #0E7490; } h
 html body .tmk.k-zy { --kc: #0F766E; } html body .tmk.k-yk { --kc: #9F1239; } html body .tmk.k-tw { --kc: #3D3E3F; } html body .tmk.k-ot { --kc: #64748B; }
 html body .tmk { gap: 6px !important; color: var(--kc) !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kc) 42%, transparent) !important; font-weight: 700 !important; }
 html body .tmk::before { content: '' !important; display: block !important; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--kc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--kc) 18%, transparent), 0 0 5px color-mix(in srgb, var(--kc) 60%, transparent) !important; }
-html[data-theme="dark"] body .tmk, html body .shop-cine .tmk, html body .ia3[data-tone="d"] .tmk, html body .shop-dock .tmk, html body .sxp-tile.d .tmk { background: rgba(255,255,255,.06) !important; color: color-mix(in srgb, var(--kc) 45%, #fff) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kc) 55%, rgba(255,255,255,.2)) !important; }
-html[data-theme="dark"] body .tmk::before, html body .shop-cine .tmk::before, html body .shop-dock .tmk::before { background: color-mix(in srgb, var(--kc) 55%, #fff); }
+html[data-theme="dark"] body .tmk:not(section[id] *, .shop *, .pv *), html body .shop-cine .tmk, html body .ia3[data-tone="d"] .tmk, html body .shop-dock .tmk, html body .sxp-tile.d .tmk { background: rgba(255,255,255,.06) !important; color: color-mix(in srgb, var(--kc) 45%, #fff) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kc) 55%, rgba(255,255,255,.2)) !important; }
+html[data-theme="dark"] body .tmk:not(section[id] *, .shop *, .pv *)::before, html body .shop-cine .tmk::before, html body .shop-dock .tmk::before { background: color-mix(in srgb, var(--kc) 55%, #fff); }
 html[data-theme="dark"] body .pc:not(.shop-cine *):not(.shop-dock *):not(.ia3 *) .tmk { color: var(--kc) !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kc) 42%, transparent) !important; }
 
 /* G39 · "Quick view" sits in the centre of the part photo again and fades up on hover (a later tap-area rule had made it
@@ -226,7 +226,7 @@ html body .shop-bar .shop-sidebtn:hover, html body .shop-bar .shop-sort.sm-wrap:
 html body .shop-bar .shop-sidebtn[aria-pressed="true"], html body .shop-bar .shop-sort.sm-wrap.open { background: #3D3E3F !important; color: #fff !important; box-shadow: none !important; }
 html body .shop-bar .shop-sort.sm-wrap.open .sm-k, html body .shop-bar .shop-sort.sm-wrap.open .sm-btn { color: #fff !important; }
 html body .shop-bar .shop-vw { border: 0 !important; background: #F1F2F3 !important; box-shadow: none !important; }
-html[data-theme="dark"] body .shop-bar .shop-sidebtn, html[data-theme="dark"] body .shop-bar .shop-sort.sm-wrap, html[data-theme="dark"] body .shop-bar .shop-vw { background: #2B2D31 !important; color: #F2F3F5 !important; }
+
 /* G40 follow-up: the dock Search button keeps its arrow and sits 6px inside the bar's rim; Compare in the dock is a solid
    graphite button (it was a see-through ghost), soft yellow rim on hover, dimmed but still solid while empty */
 @media (min-width: 1100px) {
@@ -269,7 +269,7 @@ html body :is(#quality .bt-how, #story .st-more) { background: linear-gradient(1
 html body :is(#quality .bt-how, #story .st-more) svg { stroke: #F7C032 !important; color: #F7C032 !important; }
 html body #wholesale .wf-real { border: 0 !important; background: linear-gradient(180deg, rgba(247,192,50,.2), rgba(247,192,50,.12)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; }
 html body :is(#repair .rp-more, .scp-8a3ebd05) { background: #F1F2F3 !important; border: 0 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: none !important; }
-html[data-theme="dark"] body :is(#repair .rp-more, .scp-8a3ebd05) { background: #2B2D31 !important; color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+
 /* the finale's own rule (#finale.fz5 …) out-ranks the list above: same fill on its dark photo stage, frosted */
 /* self-review · branch cards: "Open in Maps" was a faint outline pill on the dark map: a filled frosted chip */
 html body #story .st-open { border: 0 !important; background: rgba(38,40,43,.78) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: rgba(255,255,255,.88) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1) !important; }
@@ -341,7 +341,7 @@ html body section#reviews.rv.rv > .se-tex { display: none !important; }
 /* G28 everywhere (self-audit, inner pages): the last outline-only buttons. Ghost buttons on light pages = soft grey fill;
    inside dark cards/panels = lighter graphite fill. Same lift + yellow rim on hover as every other button. */
 html body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn) { background: #EEF0F2 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border: 0 !important; box-shadow: inset 0 1px 0 #fff, 0 6px 14px -10px rgba(38,40,43,.5) !important; }
-html body :is([data-tone="dark"], .dark, .vs-card, .ct-card, #visit) .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn), html[data-theme="dark"] body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn) { background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 18px -12px rgba(0,0,0,.7) !important; }
+html body :is([data-tone="dark"], .dark, .vs-card, .ct-card, #visit) .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn){ background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 18px -12px rgba(0,0,0,.7) !important; }
 html body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn) { transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease !important; }
 html body .sp-btn.ghost:not(.sp-hero-l .sp-btn, .sp-cine .sp-btn):hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 1.5px rgba(247,192,50,.75), 0 10px 20px -12px rgba(38,40,43,.55) !important; }
 html body .sb-cmp { border: 0 !important; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
@@ -426,8 +426,8 @@ html body .pv-ab2-t dd { margin: 0; font: 600 12.5px/1.3 Inter, sans-serif; colo
 html body .pv-ab2-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 10px; background: #26282B; color: #FFFFFF; font: 600 12.5px Inter, sans-serif; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
 html body .pv-ab2-go:hover { background: #3D3E3F; transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032; }
 html[dir='rtl'] body .pv-ab2-go svg { transform: scaleX(-1); }
-html[data-theme='dark'] body .pv-ab2 { background: linear-gradient(160deg, #2E3034, #232528); color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
-html[data-theme='dark'] body .pv-ab2-ph { background: radial-gradient(70% 60% at 50% 38%, #3A3C40, #26282B); }
+html[data-theme='dark'] body .pv-ab2 { background: linear-gradient(160deg, #3D3E3F, #3D3E3F); color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
+html[data-theme='dark'] body .pv-ab2-ph { background: radial-gradient(70% 60% at 50% 38%, #4A4B4D, #3D3E3F); }
 html[data-theme='dark'] body .pv-ab2-h b, html[data-theme='dark'] body .pv-ab2-t dd { color: #FFFFFF; }
 html[data-theme='dark'] body .pv-ab2-t { background: rgba(255, 255, 255, .06); }
 html[data-theme='dark'] body .pv-ab2-go { background: #F7C032; color: #26282B; }
@@ -549,7 +549,7 @@ html body .ms-show-c:hover .ms-show-go, html body .ms-show-c:focus-visible .ms-s
    they were white with a thin ring (outline look). Same soft filled family as the laptop bar's Sort and Filters. */
 html body .shop-bar .shop-fbtn, html body .shop-bar .shop-cz2 { border: 0 !important; background: #F1F2F3 !important; box-shadow: none !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; border-radius: 11px !important; }
 html body .shop-bar .shop-fbtn:active, html body .shop-bar .shop-cz2:active { background: #E6E7E9 !important; }
-html[data-theme="dark"] body .shop-bar .shop-fbtn, html[data-theme="dark"] body .shop-bar .shop-cz2 { background: #2B2D31 !important; color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+
 /* the filter sheet's "Show N results" was a white box with a graphite ring: filled graphite like every main action in a sheet */
 html body .sp-btn.shop-side-done { background: #26282B !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: 0 8px 18px -10px rgba(26,27,29,.55) !important; border: 0 !important; }
 /* R33 phone sweep (narrow phones, 375px): the live board tile labels (JUST LANDED, SHIPPED TODAY) were cut; they now wrap

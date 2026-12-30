@@ -253,6 +253,6 @@ html[dir='rtl'] .au-tabs i { left: auto; right: 4px; } html[dir='rtl'] .au-tabs 
 .au-sb:disabled { opacity: .6; cursor: default; }
 .au-sb-apple { background: #26282B; color: #FFFFFF; }
 .au-sb-apple:hover:not(:disabled) { background: #1A1B1D; }
-html[data-theme='dark'] .au-sb { background: #2E3034; color: #FFFFFF; }
+html[data-theme='dark'] .au-sb { background: #3D3E3F; color: #FFFFFF; }
 html[data-theme='dark'] .au-sb-apple { background: #FFFFFF; color: #26282B; }
 html[data-theme='dark'] .au-or i { background: rgba(255,255,255,.12); }

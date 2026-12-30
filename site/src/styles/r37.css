@@ -168,14 +168,14 @@ html body .gl-req { margin: 0; font: 600 15px Inter, sans-serif; color: #3D3E3F;
 @media (max-width: 1000px) { html body .gl-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } html body .gl-body { grid-template-columns: 1fr; } }
 
 /* dark theme */
-html[data-theme='dark'] body :is(.bx-find, .bx-hits, .bx-m, .bx-card, .gl-cmp) { background: #26282B; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 18px 36px -22px #000; }
-html[data-theme='dark'] body :is(.bx-find input, .bx-hits button, .bx-m b, .bx-cn, .bx-spec dd, .gl-bar, .gl-bar em, .gl-req) { color: #fff; }
-html[data-theme='dark'] body .bx-rail { background: #1A1B1D; box-shadow: inset 0 2px 6px rgba(0,0,0,.6); }
-html[data-theme='dark'] body .bx-rail button.on { background: #fff; }
-html[data-theme='dark'] body :is(.bx-mp, .bx-cp) { background: radial-gradient(70% 80% at 50% 30%, #3D3E3F, #26282B); }
-html[data-theme='dark'] body :is(.bx-spec > div, .bx-fam a, .bx-ser button, .gl-vs-b button, .gl-tr i) { background: #3D3E3F; color: #fff; }
-html[data-theme='dark'] body .bx-card.idle { background: #1A1B1D; }
-html[data-theme='dark'] body .bx-row b { -webkit-text-stroke-color: rgba(255,255,255,.05); }
+
+
+
+
+
+
+
+
 
 /* ── RL2/RL3 · Repair step 2: the chosen phone on a studio stage, its facts one tap away ── */
 html body .rp2-film.rp2-model { position: relative; display: grid; place-items: center; min-height: 320px; overflow: hidden; border-radius: 22px;
@@ -332,8 +332,8 @@ html body .wd-w b { font-size: 14px; } html body .wd-w small { grid-row: 2; colo
 html body .wd-notes { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 12.5px; color: #3D3E3F; }
 html body .wd-pass .sp-btn { justify-content: center; }
 html body .wd-fine { font-size: 11px; color: #7E8287; }
-html[data-theme='dark'] body .wd-pass { color: #fff; background: radial-gradient(120% 70% at 100% 0%, rgba(247,192,50,.14), transparent 60%), linear-gradient(180deg, #2E3033, #222326); }
-html[data-theme='dark'] body .wd-end b, html[data-theme='dark'] body .wd-name { color: #fff; } html[data-theme='dark'] body .wd-plane path { fill: #F7C032; } html[data-theme='dark'] body .wd-notes { color: #C9CDD2; } html[data-theme='dark'] body .wd-facts span { background: rgba(255,255,255,.05); }
+
+   
 @media (max-width: 900px) { html body .wd { grid-template-columns: 1fr; } html body .wd-pass { position: relative; top: 0; } html body .wd-grid { max-height: 380px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
 @media (max-width: 480px) { html body .wd-facts { grid-template-columns: 1fr 1fr; } html body .wd-end b { font-size: 26px; } html body .wd-name { font-size: 24px; } }
 

@@ -186,7 +186,7 @@ html[dir='rtl'] .ak-go svg, html[dir='rtl'] .ak-send svg { transform: scaleX(-1)
 .ak-quote-a button { height: 34px; padding: 0 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; background: transparent; color: #fff; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
 .ak-quote-a button.y { background: #F7C032; border-color: #F7C032; color: #26282B; }
 @media (max-width: 620px) { .ak-pop.ak-set { inset-inline: auto !important; left: 50% !important; right: auto !important; width: calc(100vw - 20px) !important; max-width: calc(100vw - 20px) !important; } .ak-cmp-r { grid-template-columns: 1fr 1fr .9fr 30px; } .ak-cmp-r > :nth-child(2), .ak-cmp-r > :nth-child(3) { display: none; } .ak-tone { width: 100%; margin: 2px 0 0; } .ak-pop { inset-inline: 14px; width: auto; } }
-html[data-theme="dark"] .ak-pop { background: #2B2D31; border-color: rgba(255,255,255,.08); }
+html[data-theme="dark"] .ak-pop { background: #3D3E3F; border-color: rgba(255,255,255,.08); }
 html[data-theme="dark"] .ak-pop-h, html[data-theme="dark"] .ak-pop-i, html[data-theme="dark"] .ak-seg button, html[data-theme="dark"] .ak-tg { color: #fff; }
 html[data-theme="dark"] .ak-pop-i:hover { background: rgba(255,255,255,.06); }
 html[data-theme="dark"] .ak-seg button { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
@@ -203,12 +203,12 @@ html[data-theme="dark"] .ak-pop-del { background: transparent; }
 .ak-rep-a button { height: 32px; padding: 0 14px; border: 1px solid #E1E3E6; border-radius: 10px; background: #fff; font: 600 12.5px Inter, sans-serif; cursor: pointer; }
 .ak-rep-a button.y { background: #26282B; border-color: #26282B; color: #fff; } .ak-rep-a button:disabled { opacity: .45; cursor: default; }
 .ak-rep-ok { display: block; margin-top: 6px; font: 500 12px Inter, sans-serif; color: #1E8E57; }
-html[data-theme="dark"] .ak-rep { background: #2B2D31; border-color: rgba(255,255,255,.1); } html[data-theme="dark"] .ak-rep b { color: #fff; }
+html[data-theme="dark"] .ak-rep { background: #3D3E3F; border-color: rgba(255,255,255,.1); } html[data-theme="dark"] .ak-rep b { color: #fff; }
 
 /* owner (18 Nov): "Samsoom's chat must stay white in light mode and only turn dark when dark mode is on". Every colour
    of the chat below is a token: white and graphite ink by default, the graphite set under html[data-theme="dark"]. */
 .ak { --ak-bg: #FFFFFF; --ak-side: #F7F7F5; --ak-in: #FFFFFF; --ak-card: #FFFFFF; --ak-raise: #FFFFFF; --ak-raise2: #F4F4F2; --ak-field: #F7F7F5; --ak-ink: #26282B; --ak-ink2: #4A4D52; --ak-mut: #6B6F75; --ak-err: #C2353A; --ak-l: 38,40,43; --ak-k: 1.7; --ak-sk: .28; }
-html[data-theme="dark"] .ak { --ak-bg: #2A2C2F; --ak-side: #222426; --ak-in: #34373B; --ak-card: #323539; --ak-raise: #3E4146; --ak-raise2: #36393D; --ak-field: #26282B; --ak-ink: #ECECEC; --ak-ink2: #C9CCD0; --ak-mut: #9A9EA4; --ak-err: #FFB4B6; --ak-l: 255,255,255; --ak-k: 1; --ak-sk: 1; }
+html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A4B4D; --ak-card: #4A4B4D; --ak-raise: #56585A; --ak-raise2: #36393D; --ak-field: #3D3E3F; --ak-ink: #ECECEC; --ak-ink2: #C9CCD0; --ak-mut: #9A9EA4; --ak-err: #FFB4B6; --ak-l: 255,255,255; --ak-k: 1; --ak-sk: 1; }
 /* ── owner (18 Nov): "look how Claude is structured, it looks professional; make Samsoom's chat like this" ──
    A calm dark page in our graphite: a quiet sidebar (new chat, search, recents), answers as plain text in one centred
    column (no bubbles, no repeated avatars), your messages as soft rounded bubbles on the right, and one rounded composer
@@ -504,7 +504,7 @@ html[data-theme="dark"] .ak-set .ak-seg button.on { border-color: #F7C032 !impor
 .ak-sw i { position: relative; flex: none; width: 40px; height: 24px; border-radius: 999px; background: rgba(var(--ak-l),calc(.16 * var(--ak-k))); transition: background .2s; }
 .ak-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s cubic-bezier(.3,1.4,.5,1); }
 .ak-sw input:checked + i { background: #26282B; } .ak-sw input:checked + i::after { transform: translateX(16px); background: #F7C032; }
-html[data-theme="dark"] .ak-sw input:checked + i { background: #F7C032; } html[data-theme="dark"] .ak-sw input:checked + i::after { background: #26282B; }
+html[data-theme="dark"] .ak-sw input:checked + i { background: #F7C032; } html[data-theme="dark"] .ak-sw input:checked + i::after { background: #3D3E3F; }
 .ak-sw input:focus-visible + i { box-shadow: 0 0 0 3px rgba(247,192,50,.4); }
 html[dir='rtl'] .ak-sw input:checked + i::after { transform: translateX(-16px); } html[dir='rtl'] .ak-sw i::after { left: auto; right: 3px; }
 .ak-set-a { display: flex; flex-wrap: wrap; gap: 8px; }

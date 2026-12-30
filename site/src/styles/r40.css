@@ -41,7 +41,7 @@ html[dir='rtl'] {
 html body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section.sp-sec.d, section.sp-sec.g, section.fq-sec, section.ms-show, section#board, section#wholesale.wf, section#circuit, section#samsoom.mt, section#reviews.rv, footer[data-screen-label]) { background: var(--m-dark) !important; }
 html body:not(#m0):not(#m1):not(#m2):not(#m3) :is(.sp-cine .cine-wall, .shop-cine .cine-wall) { background: var(--m-shine), var(--m-dark) !important; }
 /* white */
-html:not([data-theme='dark']) body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section.sp-sec.w:not(.fq-sec), section#families, section#deals.dl, section#network, section#team.tm, section#visit.vs, .shop-main) { background: var(--m-white) !important; }
+html:not(.x-dk) body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section.sp-sec.w:not(.fq-sec), section#families, section#deals.dl, section#network, section#team.tm, section#visit.vs, .shop-main) { background: var(--m-white) !important; }
 /* yellow */
 html body:not(#m0):not(#m1):not(#m2):not(#m3) :is(section.sp-sec.y, section#quality.bt, section#repair.rp, section#story.st, section#social.fw) { background: var(--m-yel) !important; }
 
@@ -91,15 +91,15 @@ html body:not(#m0):not(#m1) section.fq-sec .fq-foot a.fq-more:hover { transform:
 
 /* labels: on white, graphite letters with a lit yellow dash (yellow is a light and a fill, never thin text on white);
    Home's four white sections used thin yellow letters while every other page used graphite */
-html:not([data-theme='dark']) body:not(#m0):not(#m1) :is(#families .eb-w, #network .eb-w, #deals .dl-eb, #team .tm-eb) { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F; display: inline-flex !important; align-items: center; gap: 10px; }
-html:not([data-theme='dark']) body:not(#m0):not(#m1) :is(#families .eb-w, #network .eb-w, #deals .dl-eb, #team .tm-eb)::before { content: ''; flex: none; width: 18px; height: 3px; border-radius: 3px; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.85); }
+html:not(.x-dk) body:not(#m0):not(#m1) :is(#families .eb-w, #network .eb-w, #deals .dl-eb, #team .tm-eb) { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F; display: inline-flex !important; align-items: center; gap: 10px; }
+html:not(.x-dk) body:not(#m0):not(#m1) :is(#families .eb-w, #network .eb-w, #deals .dl-eb, #team .tm-eb)::before { content: ''; flex: none; width: 18px; height: 3px; border-radius: 3px; background: #F7C032; box-shadow: 0 0 8px rgba(247,192,50,.85); }
 /* the other way round: a dark card inside a white section, a white card inside a graphite one */
 html body:not(#m0):not(#m1) section.sp-sec.w .cl .sp-eb, html body:not(#m0):not(#m1) section.sp-sec.w :is(.dark, [data-tone='dark']) .sp-eb { color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; }
-html:not([data-theme='dark']) body:not(#m0):not(#m1) section.sp-sec.g .ct-hours .sp-eb.sp-eb { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F !important; }
+html:not(.x-dk) body:not(#m0):not(#m1) section.sp-sec.g .ct-hours .sp-eb.sp-eb { color: #3D3E3F !important; -webkit-text-fill-color: #3D3E3F !important; }
 
 /* the Shop page behind the products: the same white, not a cream of its own */
-html:not([data-theme='dark']) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop { background: var(--m-white) !important; }
-html:not([data-theme='dark']) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop .shop-main { background: none !important; }
+html:not(.x-dk) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop { background: var(--m-white) !important; }
+html:not(.x-dk) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop .shop-main { background: none !important; }
 
 /* the teardown studio wears the hero's steel too: sheet at the top corner, weave and shine over the studio light */
 .td-mat::after { content: ''; position: absolute; inset: 0; background: var(--m-shine), linear-gradient(118deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.035) 8%, rgba(255,255,255,.095) 15%, rgba(255,255,255,.02) 24%, rgba(255,255,255,.07) 31%, rgba(255,255,255,0) 58%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }

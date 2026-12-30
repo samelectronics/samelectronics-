@@ -12,7 +12,7 @@ html body .ak .ak-ref.on { background: #F7C032; color: #26282B; }
 /* ── messages: the visitor's words in a soft bubble, Samsoom's answer on the page (H1) ── */
 html body .ak .ak-m.me .ak-bub { background: #F0F1F2 !important; color: #26282B !important; border-radius: 20px !important; border-end-end-radius: 6px !important; box-shadow: none !important; }
 html body .ak .ak-m.me .ak-bub p { color: #26282B !important; }
-html[data-theme='dark'] body .ak .ak-m.me .ak-bub { background: #3A3D41 !important; color: #ECECEC !important; }
+html[data-theme='dark'] body .ak .ak-m.me .ak-bub { background: #4A4B4D !important; color: #ECECEC !important; }
 html[data-theme='dark'] body .ak .ak-m.me .ak-bub p { color: #ECECEC !important; }
 
 /* ── action buttons: real pills with their own icon, set apart from the text (H18) ── */
@@ -25,7 +25,7 @@ html body .ak .ak-go:hover .ak-go-a { transform: translateX(2px); color: #F7C032
 html[dir='rtl'] body .ak .ak-go { padding: 0 6px 0 14px !important; }
 html[dir='rtl'] body .ak .ak-go .ak-go-a { transform: scaleX(-1); }
 html[data-theme='dark'] body .ak .ak-go { background: #F7C032 !important; color: #26282B !important; }
-html[data-theme='dark'] body .ak .ak-go .ak-go-i { background: #26282B; }
+html[data-theme='dark'] body .ak .ak-go .ak-go-i { background: #3D3E3F; }
 html[data-theme='dark'] body .ak .ak-go .ak-go-i svg { color: #F7C032 !important; }
 html[data-theme='dark'] body .ak .ak-go .ak-go-a { color: rgba(38,40,43,.6) !important; }
 
@@ -171,15 +171,15 @@ html body .ak .ak-me small { white-space: normal; overflow: hidden; text-overflo
 /* sweep (owner rule: no outline-only buttons): the part-card bell and +, and the composer's + are filled, not rings */
 html body .ak .ak-bell, html body .ak .ak-add, html body .ak .ak-plus { background: #F0F1F2; border-color: transparent; }
 html body .ak .ak-bell:hover, html body .ak .ak-add:hover, html body .ak .ak-plus:hover { background: #F7C032; color: #26282B; }
-html[data-theme='dark'] body .ak .ak-bell, html[data-theme='dark'] body .ak .ak-add, html[data-theme='dark'] body .ak .ak-plus { background: #3A3D41; color: #fff; }
+html[data-theme='dark'] body .ak .ak-bell, html[data-theme='dark'] body .ak .ak-add, html[data-theme='dark'] body .ak .ak-plus { background: #4A4B4D; color: #fff; }
 html body .ak .ak-add { background: #F0F1F2 !important; border-color: transparent !important; }
 html body .ak .ak-add:hover { background: #F7C032 !important; color: #26282B !important; }
-html[data-theme='dark'] body .ak .ak-add { background: #3A3D41 !important; color: #fff !important; }
+html[data-theme='dark'] body .ak .ak-add { background: #4A4B4D !important; color: #fff !important; }
 /* sweep: the tone picker was a white pill with a thin ring (outline-only on the white box, and glaring in dark mode) */
 html body .ak .ak-pick-b { background: #F0F1F2; border-color: transparent; }
 html body .ak .ak-pick-b:hover, html body .ak .ak-pick-b.on { background: #F7C032; border-color: transparent; }
-html[data-theme='dark'] body .ak .ak-pick-b { background: #3A3D41; color: #fff; }
-html[data-theme='dark'] body .ak .ak-pick-b:hover, html[data-theme='dark'] body .ak .ak-pick-b.on { background: #4A4D52; }
+html[data-theme='dark'] body .ak .ak-pick-b { background: #4A4B4D; color: #fff; }
+html[data-theme='dark'] body .ak .ak-pick-b:hover, html[data-theme='dark'] body .ak .ak-pick-b.on { background: #56585A; }
 html[data-theme='dark'] body .ak .ak-pick-b svg { color: #B8BCC2; }
 /* R34: the chat is exactly as tall as the room under the header (measured), so the page never scrolls */
 html body .ak { height: calc(100dvh - var(--ak-top, 74px)) !important; min-height: 0 !important; }
@@ -194,8 +194,8 @@ html body .ak .ak-chips { display: flex; flex-wrap: wrap; justify-content: cente
 html body .ak .ak-chips button { height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #F0F1F2; color: #26282B; font: 500 14px/1 Inter, system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
 html body .ak .ak-chips button:hover { background: #F7C032; transform: translateY(-1px); }
 html body .ak .ak-hello2 .ak-codebtn { margin-top: 4px; }
-html[data-theme='dark'] body .ak .ak-hello2 .ak-frame { background: radial-gradient(120% 120% at 30% 20%, #4A4D52 0%, #3A3D41 60%, #2E3034 100%); box-shadow: 0 18px 40px -18px rgba(0,0,0,.6), 0 0 0 6px rgba(247,192,50,.10); }
-html[data-theme='dark'] body .ak .ak-chips button { background: #3A3D41; color: #fff; }
+html[data-theme='dark'] body .ak .ak-hello2 .ak-frame { background: radial-gradient(120% 120% at 30% 20%, #56585A 0%, #4A4B4D 60%, #3D3E3F 100%); box-shadow: 0 18px 40px -18px rgba(0,0,0,.6), 0 0 0 6px rgba(247,192,50,.10); }
+html[data-theme='dark'] body .ak .ak-chips button { background: #4A4B4D; color: #fff; }
 html[data-theme='dark'] body .ak .ak-chips button:hover { background: #F7C032; color: #26282B; }
 html[data-theme='dark'] body .ak .ak-hello2 .ak-hi { color: #fff; }
 html[data-theme='dark'] body .ak .ak-hello2 .ak-hi-s { color: #B8BCC2; }
@@ -251,11 +251,11 @@ html body .ak .ak-hello3 .ak-codes { margin-top: 12px; width: 100%; }
 html body .ak .ak-hello3 .ak-news { width: 100%; margin: -16px 0 24px; }
 @keyframes ak3In { from { opacity: 0; transform: scale(.82); } }
 @keyframes ak3Up { from { opacity: 0; transform: translateY(10px); } }
-html[data-theme='dark'] body .ak .ak3-frame { box-shadow: 0 0 0 6px #2B2D31, 0 18px 36px -14px rgba(0,0,0,.6); }
+html[data-theme='dark'] body .ak .ak3-frame { box-shadow: 0 0 0 6px #3D3E3F, 0 18px 36px -14px rgba(0,0,0,.6); }
 html[data-theme='dark'] body .ak .ak3-hi { color: #FFFFFF; }
 html[data-theme='dark'] body .ak .ak3-sub { color: #B8BCC2; }
-html[data-theme='dark'] body .ak .ak3-card { background: #2E3034; color: #FFFFFF; }
-html[data-theme='dark'] body .ak .ak3-card:hover, html[data-theme='dark'] body .ak .ak3-card.on { background: #3A3D41; }
+html[data-theme='dark'] body .ak .ak3-card { background: #3D3E3F; color: #FFFFFF; }
+html[data-theme='dark'] body .ak .ak3-card:hover, html[data-theme='dark'] body .ak .ak3-card.on { background: #4A4B4D; }
 html[data-theme='dark'] body .ak .ak3-tx small { color: #A4A8AE; }
 /* phones: the same order, a smaller scale (laptop × .75), cards show their title only */
 @media (max-width: 640px) {

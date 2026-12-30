@@ -37,7 +37,7 @@ html body .dp-modal .dp-ck { display: grid; place-items: center; flex: none; wid
   .fp-ser button { gap: 7px; }
   .fp-sg { flex-direction: row; align-items: center; flex: none; } .fp-sg + .fp-sg { margin: 0; } .fp-sgh { padding: 0 6px 0 2px; gap: 6px; white-space: nowrap; }
 }
-html[data-theme='dark'] body .dp-veil .dp-panel.dp-modal { background: #26282B !important; color: #fff; }
+html[data-theme='dark'] body .dp-veil .dp-panel.dp-modal { background: #3D3E3F !important; color: #fff; }
 html[data-theme='dark'] body .dp-modal :is(.dp-head b, .dp-foot b, .dp-it b, .dp-gh, .dp-x) { color: #fff; }
 html[data-theme='dark'] body .dp-modal :is(.dp-search, .dp-brands button:not(.on), .dp-kinds button, .dp-it, .dp-x) { background: #323437; color: #fff; }
 html[data-theme='dark'] body .dp-modal .dp-search input { color: #fff; }
@@ -57,10 +57,10 @@ html:is(:has([role='dialog'][aria-modal='true']), :has(.fp-scrim)) body .mdt3-do
   html body .fp-mbar { flex-wrap: nowrap; } html body .fp-mbar .fp-search { min-width: 0; flex: 1 1 0; } html body .fp-mbar .fp-search input { min-width: 0; width: 100%; text-overflow: ellipsis; } html body .fp-all { padding: 0 12px; flex: none; }
 }
 /* dark mode: the header, the notes and the tag chips are dark too */
-html[data-theme='dark'] body .fp .fp-head { background: #26282B !important; color: #fff !important; }
+html[data-theme='dark'] body .fp .fp-head { background: #3D3E3F !important; color: #fff !important; }
 html[data-theme='dark'] body .fp .fp-head .fp-title :is(b, small, span) { color: #fff !important; }
 html[data-theme='dark'] body .fp .fp-mt small.soon { color: #B9BCC0 !important; }
-html[data-theme='dark'] body .fp .fp-specs .fp-chip:has(.tq, .tmk) { background: #323437 !important; box-shadow: none !important; }
+html[data-theme='dark'] body .fp .fp-specs .fp-chip:has(.tq, .tmk) { background: #4A4B4D !important; box-shadow: none !important; }
 html[data-theme='dark'] body .fp .fp-specs .fp-chip:has(.tq, .tmk).on { background: rgba(247,192,50,.2) !important; box-shadow: 0 0 0 2px #F7C032 !important; color: #fff !important; }
 @media (max-width: 1000px) {
   html body .fp-ser { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; columns: auto; grid-auto-flow: column; }

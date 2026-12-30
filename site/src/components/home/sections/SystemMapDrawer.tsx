@@ -31,6 +31,7 @@ export default function SystemMapDrawer({ v }: { v: Vals }) {
               aria-modal="true"
               aria-label="System Map"
               data-drawer=""
+              className="se-map-nav"
               style={{
                 position: 'relative',
                 width: 'min(460px,100%)',

@@ -72,7 +72,7 @@ html body .cx2.lit .cx2-copy { display: inline-flex !important; align-items: cen
   text-decoration: none !important; box-shadow: 0 1px 2px rgba(38,40,43,.08); cursor: pointer; transition: border-color .15s, background .15s; }
 html body .cx2.lit .cx2-copy:hover { border-color: #F7C032 !important; background: #E6E8EA !important; }
 html body .cx2.lit .cx2-copy.ok { border-color: #22B45A !important; color: #178A43 !important; }
-html[data-theme="dark"] body .cx2.lit .cx2-copy { background: #26282B !important; color: #F2F3F5 !important; border-color: rgba(255,255,255,.16) !important; }
+html[data-theme="dark"] body .cx2.lit .cx2-copy { background: #3D3E3F !important; color: #F2F3F5 !important; border-color: rgba(255,255,255,.16) !important; }
 
 /* ---------- the automatic details: a calm label and a tidy two-column list ---------- */
 html body .cx2.lit .cx2-sys .cx2-sys-h { letter-spacing: .02em !important; text-transform: none !important; font: 600 12.5px/1.3 var(--font-sans, inherit) !important; color: #6B6E73 !important; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -121,7 +121,7 @@ html body .shop-scope .ssc-st > div + div::before { content: '·'; color: #B4B7B
 html body .shop-scope .ssc-st dt { order: 2; margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: #8B8E92 !important; }
 html body .shop-scope .ssc-st dd { order: 1; font-size: 14px !important; font-weight: 700 !important; box-shadow: none !important; }
 html body .shop-scope .ssc-st > div:last-child dt { order: 0; }
-html[data-theme="dark"] body .shop-scope .ssc-l h2, html[data-theme="dark"] body .shop-scope .ssc-st dd { color: #F2F3F5 !important; }
+
 html[lang^="en"] body .shop-scope .ssc-st > div:nth-child(2) dt { text-transform: lowercase !important; }
 /* product currency: the tick box under the switch */
 html body .cn-all2 { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; padding: 6px 12px 6px 8px; border-radius: 12px; background: #F6F7F8; cursor: pointer; user-select: none; flex-basis: 100%; max-width: max-content; }
@@ -133,7 +133,7 @@ html body .cn-all2 input:focus-visible + i { outline: 2px solid #F7C032; outline
 html body .cn-all2 span { display: flex; flex-direction: column; line-height: 1.2; }
 html body .cn-all2 b { font-size: 13px; font-weight: 600; color: #26282B; }
 html body .cn-all2 small { font-size: 11.5px; color: #8A8D92; }
-html[data-theme="dark"] body .cn-all2 { background: rgba(255,255,255,.06); } html[data-theme="dark"] body .cn-all2 b { color: #F2F3F5; }
+ 
 html body .ss-drop .ss-it:is(:hover, .hi), html body .ss-pal .ss-it:is(:hover, .hi) { filter: none !important; }
 html body .ss-drop .ss-it, html body .ss-pal .ss-it { translate: none !important; }
 /* ---- product view ---- */
@@ -164,7 +164,7 @@ html body .pv-about-b .pv-spc.w { grid-column: 1 / -1; }
 html body .pv-about-b .pv-spc dt { font: 500 11px/1.2 var(--font-sans, Inter, sans-serif) !important; color: #8A8D92 !important; margin: 0 0 2px; }
 html body .pv-about-b .pv-spc dd { margin: 0; font: 600 12.5px/1.3 var(--font-sans, Inter, sans-serif) !important; color: #26282B !important; }
 html body .pv-about-b a { color: #26282B !important; font-weight: 600; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-html[data-theme="dark"] body .pv-about { background: linear-gradient(160deg, #2E3034, #232528) !important; color: #F2F3F5 !important; }
+html[data-theme="dark"] body .pv-about { background: linear-gradient(160deg, #3D3E3F, #3D3E3F) !important; color: #F2F3F5 !important; }
 html[data-theme="dark"] body .pv-about-b > b, html[data-theme="dark"] body .pv-about-b dl dd, html[data-theme="dark"] body .pv-about-b a { color: #F2F3F5 !important; }
 html[data-theme="dark"] body .pv-about-b .pv-spc { background: rgba(255,255,255,.05); }
 @media (max-width: 600px) { html body .pv-about { grid-template-columns: 96px minmax(0, 1fr); gap: 14px !important; padding: 14px !important; } html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 124px !important; } }

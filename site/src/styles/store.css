@@ -427,7 +427,7 @@ html[dir='rtl'] .ln-paper { transform-origin: 30% 100%; }
 html[data-theme="dark"] .cx2 {
   --contact-ink: #f2f3f5;
   --contact-muted: #c4c7cc;
-  --contact-paper: #26282b;
+  --contact-paper: #3D3E3F;
   --contact-soft: #323438;
   --contact-line: #494c50;
 }

@@ -149,7 +149,7 @@ html body .rs-stage canvas { filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .55))
    material backgrounds"): the flat sections get a lit material. Light sections: a white key light from the top, a warm
    yellow glow pooled behind the content, a cool fill at the foot and a fine paper grain. Yellow sections: a lighter
    centre, deeper amber edges and the same grain, so the yellow reads as a printed, lit surface instead of a flat fill. */
-html:not([data-theme="dark"]) body :is(section#deals, section#network, section#team, section#visit) {
+html:not(.x-dk) body :is(section#deals, section#network, section#team, section#visit) {
   background:
     radial-gradient(55% 42% at 50% 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
     radial-gradient(38% 34% at 50% 56%, rgba(247,192,50,.20), rgba(247,192,50,0) 72%),

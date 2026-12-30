@@ -579,11 +579,11 @@ html:not([data-theme="dark"]) .lp { background: rgba(38, 40, 43, .14); }
 html:not([data-theme="dark"]) .se-netp { background: #FFFFFF !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 14px 30px -12px rgba(0,0,0,.3) !important; }
 html:not([data-theme="dark"]) .se-netp small { color: #6B6F75; }
 html:not([data-theme="dark"]) .se-netp button { background: #F2F3F4; color: #26282B; }
-html[data-theme="dark"] .st-bub { background: linear-gradient(180deg, #2E3034, #26282B) !important; color: #fff !important; }
+html[data-theme="dark"] .st-bub { background: linear-gradient(180deg, #3D3E3F, #3D3E3F) !important; color: #fff !important; }
 html[data-theme="dark"] .st-bub .st-btx, html[data-theme="dark"] .st-bub p { color: #E4E5E7 !important; }
 html[data-theme="dark"] .st-bub .st-tools .st-x, html[data-theme="dark"] .st-bub .st-x, html[data-theme="dark"] .st-bub .st-tools .st-mute { background: rgba(255,255,255,.08) !important; color: #fff !important; box-shadow: none !important; }
-html[data-theme="dark"] .md-toast { background: linear-gradient(180deg, #2E3034, #26282B) !important; color: #fff !important; }
-html[data-theme="dark"] .cc-card { background: linear-gradient(180deg, #2E3034, #26282B) !important; color: #fff !important; }
+html[data-theme="dark"] .md-toast { background: linear-gradient(180deg, #3D3E3F, #3D3E3F) !important; color: #fff !important; }
+html[data-theme="dark"] .cc-card { background: linear-gradient(180deg, #3D3E3F, #3D3E3F) !important; color: #fff !important; }
 html[data-theme="dark"] .cc-card .cc-p { color: #C9CBCE !important; }
 /* Talk to a person: one sheet, every way to reach the shop, same size tiles, centred. */
 .cc-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -699,7 +699,7 @@ html[data-theme="dark"] .cc-more a { color: #fff; } html[data-theme="dark"] .cc-
 .gd-acts { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
 .gd-b { height: 46px; border: 0; border-radius: 12px; background: #F2F3F4; color: #26282B; font: 600 14px Inter, sans-serif; cursor: pointer; }
 .gd-b.y { background: #F7C032; }
-html[data-theme="dark"] .gd-card { background: #2E3034; color: #fff; } html[data-theme="dark"] .gd-p { color: #C9CBCE; } html[data-theme="dark"] .gd-b:not(.y) { background: rgba(255,255,255,.08); color: #fff; }
+html[data-theme="dark"] .gd-card { background: #3D3E3F; color: #fff; } html[data-theme="dark"] .gd-p { color: #C9CBCE; } html[data-theme="dark"] .gd-b:not(.y) { background: rgba(255,255,255,.08); color: #fff; }
 
 /* Owner (17 Nov): "animations and transitions everywhere". Moving between pages cross-fades and slides (browsers
    that support view transitions); every page also eases in on arrival, and every pop-up has its own entrance. */
@@ -768,20 +768,20 @@ html[data-theme="dark"] .sn-h { color: #fff; } html[data-theme="dark"] .sn-p { c
 html[data-theme="dark"] .sn-b { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); color: #fff; }
 html[data-theme="dark"] .sn-b.y { background: #F7C032; border-color: #F7C032; color: #26282B; }
 html[data-theme="dark"] .sn-x { background: rgba(255,255,255,.08); color: #C4C7CB; }
-html[data-theme="dark"] .sn-tile.sam { background: linear-gradient(180deg, #3A3C40, #2E3034); }
+html[data-theme="dark"] .sn-tile.sam { background: linear-gradient(180deg, #4A4B4D, #3D3E3F); }
 @media (max-width: 760px) { .sn { top: 74px; padding: 12px 42px 12px 12px; gap: 12px; border-radius: 20px; } .sn-tile { width: 46px; height: 46px; } .sn-tile.sam { width: 56px; } .sn-h { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .sn, .sn.out { animation: none !important; } .sn-t { display: none; } }
 html.se-embed .sn { display: none !important; }
 
 /* inline-styled pop-ups (cart drawer, Samsoom chat): marked data-pop, recoloured here */
-html[data-theme="dark"] [data-pop] { background: #2B2D31 !important; color: #FFFFFF !important; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.5) !important; }
-html[data-theme="dark"] [data-pop] [style*="background: rgb(255, 255, 255)"] { background: #2B2D31 !important; }
-html[data-theme="dark"] [data-pop] [style*="background: rgb(242, 243, 244)"], html[data-theme="dark"] [data-pop] [style*="background: rgb(255, 244, 209)"] { background: #36393E !important; }
+html[data-theme="dark"] [data-pop] { background: #3D3E3F !important; color: #FFFFFF !important; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.5) !important; }
+html[data-theme="dark"] [data-pop] [style*="background: rgb(255, 255, 255)"] { background: #3D3E3F !important; }
+html[data-theme="dark"] [data-pop] [style*="background: rgb(242, 243, 244)"], html[data-theme="dark"] [data-pop] [style*="background: rgb(255, 244, 209)"] { background: #4A4B4D !important; }
 html[data-theme="dark"] [data-pop] [style*="color: rgb(38, 40, 43)"]:not([style*="background: rgb(247, 192, 50)"]) { color: #FFFFFF !important; }
 html[data-theme="dark"] [data-pop] [style*="color: rgb(94, 96, 100)"] { color: #B4B8BD !important; }
 html[data-theme="dark"] [data-pop] [style*="rgba(26, 27, 29, 0.14)"], html[data-theme="dark"] [data-pop] [style*="rgba(26, 27, 29, 0.08)"], html[data-theme="dark"] [data-pop] [style*="rgba(26, 27, 29, 0.06)"] { border-color: rgba(255,255,255,.1) !important; }
-html[data-theme="dark"] [data-pop] input, html[data-theme="dark"] [data-pop] textarea { background: #36393E !important; color: #fff !important; border-color: rgba(255,255,255,.12) !important; }
-html[data-theme="dark"] [data-pop] input::placeholder, html[data-theme="dark"] [data-pop] textarea::placeholder { color: #8C9096 !important; }
+html[data-theme="dark"] [data-pop] input, html[data-theme="dark"] [data-pop] textarea { background: #4A4B4D !important; color: #fff !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-theme="dark"] [data-pop] input::placeholder, html[data-theme="dark"] [data-pop] textarea::placeholder { color: #C9CCD0 !important; }
 
 /* owner (18 Nov): "the messages should look like the Samsoom tutorial: its colours and look". The notices take the
    tutorial's language: white card, a soft yellow tile for Samsoom, the main action in yellow, the other one light grey;
@@ -790,7 +790,7 @@ html[data-theme="dark"] [data-pop] input::placeholder, html[data-theme="dark"] [
 .sn-b.y:hover { background: #FFD15A; border-color: #FFD15A; }
 .sn-b:not(.y) { background: #F1F2F3; border-color: #F1F2F3; }
 .sn-tile:not(.sam) { background: linear-gradient(180deg, #3A3D42, #26282B); }
-html[data-theme="dark"] .sn { background: linear-gradient(180deg, #2E3034, #26282B); border-color: rgba(247,192,50,.28); box-shadow: 0 0 0 1px rgba(247,192,50,.08), 0 28px 60px -24px rgba(0,0,0,.8); }
+html[data-theme="dark"] .sn { background: linear-gradient(180deg, #3D3E3F, #3D3E3F); border-color: rgba(247,192,50,.28); box-shadow: 0 0 0 1px rgba(247,192,50,.08), 0 28px 60px -24px rgba(0,0,0,.8); }
 html[data-theme="dark"] .sn-b.y { background: #F7C032; border-color: #F7C032; color: #26282B; }
 html[data-theme="dark"] .sn-b:not(.y) { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.08); color: #fff; }
 html[data-theme="dark"] .sn-tile.sam { background: radial-gradient(circle at 50% 35%, rgba(247,192,50,.28), rgba(247,192,50,.06) 70%); }
@@ -844,7 +844,7 @@ html.sh-on { overscroll-behavior: none; }
 .sn-b:not(.y) { background: #F2F3F4 !important; border: 1px solid #E6E7E9 !important; color: #26282B !important; }
 .sn-x { top: 14px !important; }
 .sn-t { left: 16px !important; right: 16px !important; bottom: 7px !important; }
-html[data-theme="dark"] .sn { background: linear-gradient(180deg, #303236, #26282B) !important; border-color: rgba(255,255,255,.08) !important; }
+html[data-theme="dark"] .sn { background: linear-gradient(180deg, #3D3E3F, #3D3E3F) !important; border-color: rgba(255,255,255,.08) !important; }
 html[data-theme="dark"] .sn-h { color: #fff !important; } html[data-theme="dark"] .sn-p { color: #B9BCC1 !important; } html[data-theme="dark"] .sn.serious .sn-k { color: #F7C032 !important; }
 html[data-theme="dark"] .sn-b:not(.y) { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.1) !important; color: #fff !important; }
 @media (max-width: 760px) { .sn { top: 74px !important; padding: 14px 42px 14px 12px !important; gap: 12px !important; } .sn-tile.sam { width: 78px !important; min-height: 96px !important; } .sn-h { font-size: 16px !important; } .sn-acts .sn-b { flex: 1 1 auto; justify-content: center; } }
@@ -907,9 +907,9 @@ a:hover > .lm .lm-led .on, .lm:hover .lm-led .on { filter: drop-shadow(0 0 3px #
 @keyframes sn2Fade { from { opacity: 0; } }
 @keyframes sn2FadeOut { to { opacity: 0; } }
 @keyframes sn2Time { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-html[data-theme="dark"] .sn2 { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 70px -24px rgba(0,0,0,.8); }
-html[data-theme="dark"] .sn2-sam { box-shadow: 0 0 0 6px #2B2D31, 0 14px 30px -10px rgba(0,0,0,.6); }
-html[data-theme="dark"] .sn2-p { color: #B5B9BF; } html[data-theme="dark"] .sn2-b:not(.y), html[data-theme="dark"] .sn2-x { background: #3A3D42; color: #F2F3F5; }
+html[data-theme="dark"] .sn2 { background: #3D3E3F; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 70px -24px rgba(0,0,0,.8); }
+html[data-theme="dark"] .sn2-sam { box-shadow: 0 0 0 6px #3D3E3F, 0 14px 30px -10px rgba(0,0,0,.6); }
+html[data-theme="dark"] .sn2-p { color: #B5B9BF; } html[data-theme="dark"] .sn2-b:not(.y), html[data-theme="dark"] .sn2-x { background: #4A4B4D; color: #F2F3F5; }
 @media (max-width: 520px) { .sn2 { padding: 64px 18px 20px; } .sn2-h { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { .sn2, .sn2-veil { animation: none !important; } }
 /* owner (18 Nov, reference image): thin glowing outer ring, a gap, a smooth gunmetal bezel, a bright LED ring hugging
@@ -949,7 +949,7 @@ a:hover > .lm2 .lm2-ring circle { filter: drop-shadow(0 0 calc(var(--s) * .08) #
 .tq-offer:hover .tq-t { animation-play-state: paused; }
 @keyframes tqIn { from { opacity: 0; transform: translate(-50%, 16px) scale(.95); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes tqTime { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-html[data-theme="dark"] .tq-offer { background: #2B2D31; color: #F2F3F5; } html[data-theme="dark"] .tq-x { background: #3A3D42; color: #F2F3F5; }
+html[data-theme="dark"] .tq-offer { background: #3D3E3F; color: #F2F3F5; } html[data-theme="dark"] .tq-x { background: #4A4B4D; color: #F2F3F5; }
 @media (max-width: 520px) { .tq-offer b { font-size: 13px; } }
 /* owner (18 Nov night): connection notices sit in the middle like the copyright notice (no dark veil, the page stays usable) */
 .sn2-dock:not(.low) { left: 0; right: 0; top: 0; bottom: 0; width: auto; transform: none; display: grid; place-items: center; padding: 70px 14px 14px; }
@@ -967,7 +967,7 @@ html[data-theme="dark"] .tq-offer { background: #2B2D31; color: #F2F3F5; } html[
 .shot-wm { position: fixed; inset: 0; z-index: 9400; pointer-events: none; }
 .shot-wm .tile { position: absolute; inset: 0; opacity: .06; background-repeat: repeat; }
 .shot-wm .side { position: absolute; right: -2px; top: 50%; transform-origin: right center; transform: translate(0, -50%) rotate(-90deg) translateX(50%); padding: 5px 12px; border-radius: 8px 8px 0 0; background: rgba(38,40,43,.72); color: #F7C032; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .06em; white-space: nowrap; }
-html[data-theme="dark"] .shot-terms .st-list li { color: #C9CCD0; } html[data-theme="dark"] .shot-terms .st-agree { background: #34373C; color: #F2F3F5; }
+html[data-theme="dark"] .shot-terms .st-list li { color: #C9CCD0; } html[data-theme="dark"] .shot-terms .st-agree { background: #4A4B4D; color: #F2F3F5; }
 .shot-wm .side { right: 0 !important; top: 50% !important; transform: translateY(-50%) !important; writing-mode: vertical-rl; padding: 12px 5px !important; border-radius: 8px 0 0 8px !important; }
 /* teardown: before the film starts, only the lit studio (no frozen title, no phone) */
 #teardown .td-stage canvas, #teardown .td-stage h2, #teardown .td-stage h2 + * { transition: opacity .35s ease; }
@@ -1058,7 +1058,7 @@ html[dir="rtl"] .cc-card.cc2 .cc-row .cc-la { right: auto; left: 12px; }
 .tq-offer .tq-t { animation-duration: 12s !important; }
 .tq-no { flex: none; height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: #F2F3F5; color: #5A5E64; font: 600 13px Inter, sans-serif; cursor: pointer; }
 .tq-no:hover { background: #E6E7E9; color: #26282B; }
-html[data-theme="dark"] .tq-no { background: #3A3D42; color: #F2F3F5; }
+html[data-theme="dark"] .tq-no { background: #4A4B4D; color: #F2F3F5; }
 @media (max-width: 700px) { .tq-offer { top: 70px !important; } }
 /* the achievement notice: smaller, a compact strip */
 .mdt-dock { width: min(400px, calc(100vw - 24px)) !important; }
@@ -1463,8 +1463,8 @@ html body .ct-card .ct-note { min-height: 64px; }
 html body .ct-card .ct-prev.ct-sysord, html body .ct-card .ct-lock { background: #26282B !important; box-shadow: inset 3px 0 0 #F7C032 !important; user-select: none; } /* R16 rule 10: a graphite card with a yellow edge, not a yellowish fill */
 html body .ct-card .ct-prev.ct-sysord small, html body .ct-card .ct-lock small { display: flex; align-items: center; gap: 5px; color: #F7C032 !important; text-transform: uppercase; }
 @media (max-width: 760px) { html body .wc-card.ct-card { max-height: calc(100dvh - 24px) !important; padding: 18px 16px 14px !important; } html body .ct-card .ct-qrw { display: none !important; } }
-html[data-theme="dark"] body .ct-card .ct-prev.ct-sysord, html[data-theme="dark"] body .ct-card .ct-lock { background: #1A1B1D !important; }
-html[data-theme="dark"] body .ct-card .ct-r .ct-acts { box-shadow: 0 -14px 14px -8px #2B2D31; }
+html[data-theme="dark"] body .ct-card .ct-prev.ct-sysord, html[data-theme="dark"] body .ct-card .ct-lock { background: #323334 !important; }
+html[data-theme="dark"] body .ct-card .ct-r .ct-acts { box-shadow: 0 -14px 14px -8px #3D3E3F; }
 /* R12 · press feedback for every button: a yellow LED ring leaves the edge and fades */
 .se-press { animation: sePress .42s cubic-bezier(.2,.8,.2,1); }
 /* R16 rule 12 (owner: "the bounce is too fun for a professional, techy website"): a firm press and a thin LED edge that
@@ -1478,7 +1478,7 @@ html[data-theme="dark"] body .ct-card .ct-r .ct-acts { box-shadow: 0 -14px 14px 
 html body .ct-card .ct-switch { display: flex !important; width: 100%; gap: 2px !important; padding: 3px !important; overflow: hidden; }
 html body .ct-card .ct-swb { flex: 1 1 0; min-width: 0; justify-content: center; padding: 8px 6px !important; font-size: 12.5px !important; white-space: nowrap; }
 html body .ct-card .ct-r .ct-acts { background: #fff !important; }
-html[data-theme="dark"] body .ct-card .ct-r .ct-acts { background: #2B2D31 !important; }
+html[data-theme="dark"] body .ct-card .ct-r .ct-acts { background: #3D3E3F !important; }
 html body .ct-card .ct-pv i { font-style: normal; color: #7A7E84; font-size: 12px; }
 html[data-contact-open] .mdt3-dock, html[data-contact-open] .tq-offer { display: none !important; }
 /* R12 · new language icon: the two tiles swap places a little on hover */
@@ -1587,9 +1587,9 @@ html body .cc-card.cc3 .cc-lt small { font: 400 12px/1.3 Inter, sans-serif !impo
 html body .cc-card.cc3 .cc-la { display: block !important; font-style: normal; font-size: 20px; color: #9A9EA4; }
 html[dir="rtl"] body .cc-card.cc3 .cc-la { transform: scaleX(-1); }
 html body .cc-card.cc3 .wc-x { z-index: 2; }
-html[data-theme="dark"] body .cc-card.cc3 { background: #2B2D31 !important; color: #F2F3F5; }
-html[data-theme="dark"] .cc3 .cc-sam { box-shadow: 0 0 0 6px #2B2D31, 0 14px 30px -10px rgba(0,0,0,.6); }
-html[data-theme="dark"] body .cc-card.cc3 .cc-list .cc-row:not(.k-sam) { background: #35373B !important; color: #F2F3F5 !important; }
+html[data-theme="dark"] body .cc-card.cc3 { background: #3D3E3F !important; color: #F2F3F5; }
+html[data-theme="dark"] .cc3 .cc-sam { box-shadow: 0 0 0 6px #3D3E3F, 0 14px 30px -10px rgba(0,0,0,.6); }
+html[data-theme="dark"] body .cc-card.cc3 .cc-list .cc-row:not(.k-sam) { background: #4A4B4D !important; color: #F2F3F5 !important; }
 html[data-theme="dark"] body .cc-card.cc3 .cc-row:not(.k-sam) .cc-lt b { color: #F2F3F5 !important; }
 @media (max-width: 520px) { html body .cc-card.cc3 .cc-list { grid-template-columns: 1fr !important; } html body .cc-card.cc3 { padding-top: 66px !important; } }
 /* the social / place preview: no Samsoom, no kicker; the plain title like the WhatsApp sheet */
@@ -1611,12 +1611,12 @@ html body :is(.ct-card .ct-switch, .lpv-switch) { display: grid !important; grid
 html body :is(.ct-card, .lpv-card) .ct-swb { flex-direction: column !important; gap: 4px !important; height: auto !important; min-height: 56px; padding: 8px 4px 7px !important; border-radius: 12px !important; font: 600 11.5px/1.1 Inter, sans-serif !important; color: #5A5D62 !important; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 html body :is(.ct-card, .lpv-card) .ct-swb.on { background: #FFFFFF !important; color: #26282B !important; box-shadow: 0 1px 2px rgba(38,40,43,.1), 0 6px 14px -8px rgba(38,40,43,.35) !important; }
 html body :is(.ct-card, .lpv-card) .ct-swb > :is(i, img) { width: 20px !important; height: 20px !important; margin: 0 !important; flex: none; }
-html[data-theme="dark"] body :is(.ct-card .ct-switch, .lpv-switch) { background: #35373B !important; }
-html[data-theme="dark"] body :is(.ct-card, .lpv-card) .ct-swb.on { background: #2B2D31 !important; color: #F2F3F5 !important; }
+html[data-theme="dark"] body :is(.ct-card .ct-switch, .lpv-switch) { background: #4A4B4D !important; }
+html[data-theme="dark"] body :is(.ct-card, .lpv-card) .ct-swb.on { background: #3D3E3F !important; color: #F2F3F5 !important; }
 .lpv-ti2 { width: 20px; height: 20px; flex: none; display: grid; place-items: center; border-radius: 6px; object-fit: contain; }
 .lpv-ti2.tel { background: #26282B; color: #F7C032; border-radius: 50%; }
 .lpv-url { display: block; margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: #F4F5F6; box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); font: 500 12.5px 'JetBrains Mono', monospace; color: #45484D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html[data-theme="dark"] .lpv-url { background: #35373B; color: #C9CCD1; }
+html[data-theme="dark"] .lpv-url { background: #4A4B4D; color: #C9CCD1; }
 /* R15 · the shop button ticker: fixed size, one smooth logo strip */
 html body a.scp-5861bbd1 .hb-tk { width: 230px !important; min-width: 230px !important; flex: none !important; }
 .hb-tk .tk-logos2 { position: relative; display: inline-block; width: 96px; height: 14px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
@@ -1662,7 +1662,7 @@ html body section#reviews.rv::before { content: '' !important; position: absolut
 .se-it-sam { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 30%, #FFD566, #F7C032 65%); overflow: hidden; }
 .se-it-tx a { color: #26282B; font-weight: 700; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; } .se-it-tx a:hover { color: #26282B; }
 @keyframes seItIn { from { opacity: 0; translate: -50% 6px; scale: .96; } }
-html[data-theme="dark"] .se-it-pop { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 22px 44px -18px rgba(0,0,0,.8); }
+html[data-theme="dark"] .se-it-pop { background: #3D3E3F; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 22px 44px -18px rgba(0,0,0,.8); }
 html[data-theme="dark"] .se-it-b { background: rgba(255,255,255,.08); color: #C9CCD1; } html[data-theme="dark"] .se-it-tx a { color: #F7C032; }
 .ct-lock small .se-it, .pv-grades small .se-it { margin-inline-start: 4px; }
 
@@ -1756,8 +1756,8 @@ html body .ct-card .ct-qrw svg { width: 148px !important; height: 148px !importa
 .se-itp-tx dd { margin: 0; }
 .se-itp-tx a { justify-self: start; color: #26282B; font-weight: 700; text-decoration: none; border-bottom: 2px solid #F7C032; padding-bottom: 1px; } .se-itp-tx a:hover { color: #26282B; }
 @keyframes seItpIn { from { opacity: 0; scale: .97; } }
-html[data-theme="dark"] .se-itp { background: #2B2D31; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 48px -16px rgba(0,0,0,.85); }
-html[data-theme="dark"] .se-itp-tx b { color: #F7C032; } html[data-theme="dark"] .se-itp-tx a { color: #F7C032; } html[data-theme="dark"] .se-itp-tx dt { color: #9DA1A6; }
+html[data-theme="dark"] .se-itp { background: #3D3E3F; color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 48px -16px rgba(0,0,0,.85); }
+html[data-theme="dark"] .se-itp-tx b { color: #F7C032; } html[data-theme="dark"] .se-itp-tx a { color: #F7C032; } html[data-theme="dark"] .se-itp-tx dt { color: #C9CCD0; }
 @media (prefers-reduced-motion: reduce) { .se-itp { animation: none; } }
 
 /* R16 · the shop button's ticker is ONE graphite capsule on every screen (phone included): a rule that wins over the chip styles */
