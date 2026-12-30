@@ -148,7 +148,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] K2 "UNIVERSAL, WHENEVER SAMSOOM APEARS IN CHIS CIRCLUALR FRAME MAKE SURE HES ALWAYS MOVING NOT EVERY JUST STANDIGN STILL"
 - [ ] K3 "FOR THE TIME LENGTH OF EAHC EMSSAGE ... I ASKED FOR A SMOOTH CIR UIT YELLOWISH AND SAME COLOR AS SAM ELECOTRNICS YELLOW LIKE RUNNIGN RIGHT UDNER BOX BUT STIKED TO IT AS IF ITS PART OF IT ... THE POP UPS LOOK A
 - [ ] K4 "THE ACHEIEVMTNS NEED TO BE IMRPOVED ... POP UPS ARENT NCIE ... NOT HEAVY AND WOW LOOKING ... PLS finalize them and plan them out better, and the different levels"
-- [ ] K5 "Maybe idk when u collec tall of them form one level a huge pop up shows ... entropy ... sound effect of each achievement flying in ... spread in order then the level the message ... buttons and x on top ... qu
+- [~] K5 "Maybe idk when u collec tall of them form one level a huge pop up shows ... entropy ... sound effect of each achievement flying in ... spread in order then the level the message ... buttons and x on top ... qu
 - [ ] K6 "ill soon upload multiple files showing each model of each brand ... include them all instead of those cheap drawn ones in find my part and my device list ... each model real look ... in screens-at-tilt angle .
 
 ## Found while testing (not in the owner's comments)
@@ -210,3 +210,5 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] P7 QR codes: all five contact codes read with a decoder on 30 Dec (WhatsApp chat, WeChat number, call, e-mail, website form).
 - [~] P6 Hero search: "iphone 14 screen", "a54 battery", "samsung" give real parts and prices; "back glass" suggests; Enter opens the Shop with the search (30 Dec).
 - [~] P10/B7 evidence 30 Dec: one shared info button; wider touch area and faster hover; 9 of 10 presses opened Samsoom's note (4 of 5 laptop, the fifth was covered by the slow-connection notice; 5 of 5 phone), inside the screen, with Read more (ii.cjs).
+- [~] First visit: the iPad holds the logo while "Choose your language" is open (watched 35 s live, live.cjs); a return visit starts with the logo, then the whole film. The logo is there from the very first frame (it was an empty screen for a moment).
+- [~] K5 Level up: tokens fly in one by one, the card bursts open, level, ladder, tokens, buttons, X; nothing overlaps (lvl.cjs, measured, laptop).

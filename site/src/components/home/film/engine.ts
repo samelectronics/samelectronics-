@@ -79,7 +79,7 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
     return (l: number, from: [number, number], to: [number, number], t0: number, click: number) => { const k = io(K(l, t0, 0.8)), p = Math.exp(-Math.pow((l - click) * 11, 2)), r = K(l, click, 0.5);
       css(m, `translate3d(${mix(from[0], to[0], k) * 0.84}cqw,${mix(from[1], to[1], k) * 0.72}cqw,22cqw) scale(${1 - p * 0.18})`, K(l, t0, 0.2)); css(ring, `translate(-50%,-50%) scale(${0.2 + r * 1.3})`, r > 0 && r < 1 ? (1 - r) * 0.7 : 0); }; };
   const emblem = (el: HTMLElement) => { const w = add('fl-em', el); add('fl-halo', w); const c = add('fl-coin', w); pic('/assets/se-logo-' + (px * .42 > 330 ? 512 : px * .42 > 150 ? 320 : 128) + '.webp', '', c); const s = add('fl-sweep', c);
-    return (l: number) => { const k = out(K(l, 0.05, 1.1)); css(w, `translateZ(${(1 - k) * -140}cqw) rotateY(${(1 - k) * -95 * D + Math.sin(l * 0.9) * 5}deg) rotateX(${Math.cos(l * 0.8) * 3}deg)`, K(l, 0, 0.25)); s.style.transform = `translateX(${mix(-160, 160, io(K(l, 0.9, 1.1)))}%) skewX(-18deg)`; }; };
+    return (l: number) => { const k = out(K(l, 0.05, 1.1)); css(w, `translateZ(${(1 - k) * -90}cqw) rotateY(${(1 - k) * -56 * D + Math.sin(l * 0.9) * 5}deg) rotateX(${Math.cos(l * 0.8) * 3}deg)`); s.style.transform = `translateX(${mix(-160, 160, io(K(l, 0.9, 1.1)))}%) skewX(-18deg)`; }; };
 
   /* 1 · the logo */
   scene('logo', 2.8, 'g', (el) => { const e = emblem(el), n = add('fl-name', el), m = add('fl-w', add('fl-m', n, 'span'), 'span'), s = add('fl-sub', el); m.textContent = 'Sam Electronics'; m.dir = 'ltr'; s.textContent = T('Quality · Warranty · Price');
