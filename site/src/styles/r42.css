@@ -534,7 +534,7 @@ html body:not(#r0) #board .lb-tile .lb-v { width: max-content; }
 }
 html[dir='rtl'] body:not(#r0):not(#r1):not(#r2) #board .lb-tile .lb-spark { right: auto !important; left: 14px !important; }
 @media (min-width: 721px) { html[dir='rtl'] body:not(#r0):not(#r1):not(#r2) #board .lb-tile .lb-spark { left: auto !important; } }
-@media (max-width: 720px) { html body:not(#r0) #board .lb-deco { width: 126px; height: 55px; top: 6px; } html body:not(#r0) #board .lb-in { padding-top: 76px; } }
+@media (max-width: 720px) { html body:not(#r0) #board .lb-deco { transform: scale(.42); transform-origin: 100% 0; top: 6px; } html body:not(#r0) #board .lb-in { padding-top: 76px; } }
 /* ONE section intro and ONE left edge for the whole Home (laptop 84px at 1440, tablet and phone 24px) */
 html body:not(#r0):not(#r1):not(#r2) :is(#families [data-w="intro"], #board .lb-p, #quality .bt-p, #wholesale .wf-tr > p, #repair .rl-sub, #network .sec-p, #circuit .cx-p, #team .tm-sub, #samsoom .mt-p, #social .fw-p, #finale .fnl-p) { font-size: var(--sec-p, 17px) !important; line-height: 1.55 !important; font-weight: 400 !important; }
 @media (max-width: 1100px) { html { --sec-p: 15px; } }
@@ -592,3 +592,9 @@ html body .bt-order .bt-stamp:not(#r0) { bottom: 11px; right: 16px; background: 
 /* P10: the info button keeps its size but answers a wider touch, so a card that lifts under the mouse does not slide it away */
 .se-i { position: relative; }
 .se-i::after { content: ''; position: absolute; inset: -7px -8px -9px; border-radius: 12px; }
+/* H53/D3: the wholesale step wire is as fine as every other circuit */
+html body .wf .wf-steps svg.wire .base { stroke-width: 1.2; } html body .wf .wf-steps svg.wire .lit { stroke-width: 1.6; filter: drop-shadow(0 0 3px rgba(247,192,50,.6)); }
+/* B2: tall scripts (Malayalam, Hindi, Amharic, Urdu…) and Cyrillic get room between the title's lines, and the title never sits on the numbers */
+html:is(:lang(ml), :lang(hi), :lang(am)) body #teardown h2 { line-height: 1.26 !important; letter-spacing: -.02em !important; }
+html:lang(ru) body #teardown h2 { line-height: 1.12 !important; }
+html body #teardown h2:has(.td-msg-ln) { padding-bottom: .16em; }

@@ -7,7 +7,7 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
-import { suggest, fix, byId, aed } from '@/lib/catalog';
+import { suggest, fix, prettyQuery, byId, aed } from '@/lib/catalog';
 import { store } from '@/lib/store';
 import { GradeTag } from '@/components/shop/Tags';
 import { brandInk } from '@/lib/brandInk';
@@ -102,7 +102,8 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
   const fx = useMemo(() => (q.trim().length > 2 ? fix(q) : null), [q]);
   const toShop = (text: string) => { const t = text.trim(); if (!t) return inp.current?.focus(); store.searched(t); setFocus(false); inp.current?.blur(); location.href = '/shop?q=' + encodeURIComponent(t); };
   const pick = (h?: { q: string }) => toShop(h ? h.q : q);
-  const open = focus && (hits.length > 0 || !!(fx && fx.changed));
+  const say = !!(fx && fx.changed && fx.fixed.trim()), none = !hits.length && !say && q.trim().length > 2;
+  const open = focus && (hits.length > 0 || say || none);
   const moveSelection = (step: number) => {
     const next = Math.max(-1, Math.min(hits.length - 1, sel + step));
     setSel(next);
@@ -174,10 +175,13 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
       </button>
       {open ? (
         <ul ref={list} id="se-hs-list" className="se-hs-list" role="listbox">
-          {fx && fx.changed ? (
+          {fx && say ? (
             <li className="se-hs-fix" role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); toShop(fx.fixed); }}>
-              {T('Did you mean')} <b data-no-i18n="">{fx.fixed}</b>?
+              {T('Did you mean')} <b data-no-i18n="">{prettyQuery(fx.fixed)}</b>?
             </li>
+          ) : null}
+          {none ? (
+            <li className="se-hs-fix" role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); setFocus(false); window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa', text: q.trim() } })); }}>{T('No match. Ask us on WhatsApp.')}</li>
           ) : null}
           {hits.map((h, i) => {
             const part = h.kind === 'part' && h.id ? byId(h.id) : null;

@@ -156,17 +156,21 @@ function words(): string[] {
 }
 /** each typed word → the closest real word (typos up to 1–2 letters), so "iphon 13 scren" finds "iphone 13 screen" */
 export function fix(q: string): { terms: string[]; fixed: string; changed: boolean } {
-  const W = words(), raw = norm(q).split(' ').filter(Boolean);
+  // "back glass", "rear panel", "battery door" are the back cover, not the screen
+  const W = words(), raw = norm(q).replace(/\b(back|rear|battery) (glass|panel|door|lid|housing)\b/g, 'back cover').split(' ').filter(Boolean);
+  let typo = false; // only a corrected or dropped word is worth a "did you mean"; another word for the same thing ("lcd") is not
   // filler words ("do you have", "price of", "pls") are dropped; unknown words with no close match are dropped too
-  const terms = raw.filter((w) => !STOP.has(w)).map((w) => {
-    if (ALIAS[w]) return ALIAS[w];
-    if (/^\d+$/.test(w) || W.includes(w) || W.some((x) => x.startsWith(w))) return w;
-    if (w.length < 3) return '';
+  const terms = raw.filter((w) => !STOP.has(w)).map((w, i, all) => {
+    if (ALIAS[w]) { if (ALIAS[w] !== w && lev(w, ALIAS[w], 2) <= 2) typo = true; return ALIAS[w]; }
+    if (/^\d+$/.test(w) || W.includes(w)) return w;
+    const more = W.filter((x) => x.startsWith(w)); // still being typed (last word), or cut short ("iphon 13"): then the shortest full word
+    if (more.length) { if (i === all.length - 1 || w.length < 4) return w; typo = true; return more.reduce((a, b) => (b.length < a.length ? b : a)); }
+    typo = true; if (w.length < 3) return '';
     const max = w.length <= 4 ? 1 : 2; let best = '', bd = max + 1;
     for (const x of W) { const dd = lev(w, x, max); if (dd < bd) { bd = dd; best = x; if (dd === 1 && max === 1) break; } }
     return best;
   }).filter(Boolean);
-  return { terms, fixed: terms.join(' '), changed: terms.join(' ') !== raw.filter((w) => !STOP.has(w)).join(' ') };
+  return { terms, fixed: terms.join(' '), changed: typo };
 }
 /** "huawei p30" → "Huawei p30": a corrected search shows brand names the way the brand writes them (S-4e) */
 export function prettyQuery(q: string): string {

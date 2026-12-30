@@ -242,9 +242,8 @@ function render(v: Vals) {
                   <polyline points={trail.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ')} fill="none" stroke="url(#dlTrail)" strokeWidth="2.5" strokeLinecap="round" />
                   <circle cx={A[0]} cy={A[1]} r="4" fill="#1F2023" stroke="#F7C032" strokeWidth="1.5" />
                   <circle cx={B[0]} cy={B[1]} r="5" fill="#F7C032" className="dl-dxb" />
-                  <text x={A[0]} y={A[1] - 12} textAnchor="middle" className="dl-city">
-                    SHENZHEN · HONG KONG
-                  </text>
+                  {/* two short lines beside the dot: the route comes in from above and may never run through the name */}
+                  {T('SHENZHEN · HONG KONG').split('·').map((q, i, l) => <text key={i} x={A[0] + 10} y={A[1] + (l.length > 1 ? (i ? 9 : -2) : 4)} textAnchor="start" direction="ltr" className="dl-city">{q.trim()}</text>)}
                   <text x={B[0]} y={B[1] + 20} textAnchor="middle" className="dl-city">
                     DUBAI · DEIRA
                   </text>

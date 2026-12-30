@@ -3,6 +3,7 @@
 // lights, the three promises light one after the other, then the line, the actions and the numbers. It flows straight
 // into the footer (same graphite), so the page ends as one piece. Replays on every re-entry. Styles: src/styles/finale.css.
 'use client';
+import EnergyBoard from '@/components/site/EnergyBoard';
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEFinale.logic.js';
@@ -12,6 +13,7 @@ import Logic from './SEFinale.logic.js';
 const LEFT = ['M96 158 H250 L282 136 H468 L522 170 H578', 'M18 214 H190 L214 200 H586', 'M164 266 H240 L272 290 H468 L522 230 H578']; /* R15 (owner: "the circuits must not lead to the inner yellow frame but to the first outer ring, stop there and shine slightly") */
 const mirror = (d: string) => d.replace(/([MHL]) ?(\d+)/g, (m, c, x) => c + (1440 - Number(x)));
 const RIGHT = LEFT.map(mirror);
+const TRACES = [...LEFT, ...RIGHT];
 const WORDS = ['QUALITY', 'WARRANTY', 'PRICE'];
 const HEAD = ['A', 'phone', 'on', 'your', 'bench?', 'We', 'have', 'the', 'part.'];
 const start = (d: string) => { const m = d.match(/^M(\d+) (\d+)/)!; return [Number(m[1]), Number(m[2])]; };
@@ -37,9 +39,7 @@ function render(v: Vals) {
           stands there: its contact shadow, its long cast shadow away from the light and its reflection in the floor. */}
       <span className="fnl-room" aria-hidden="true"><i className="wall" /><i className="cove" /><i className="pool" /><i className="key" /><i className="dark" /></span>
       <div className="fnl-hero" aria-hidden="true">
-        <svg className="fnl-tr" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid meet">
-          {[...LEFT, ...RIGHT].map((d, k) => { const [x, y] = start(d); return (<g key={k} style={{ ['--k' as string]: k % 3 } as React.CSSProperties}><path className="bg" d={d} transform="translate(0 30)" /><path className="run" d={d} pathLength={100} transform="translate(0 30)" /><circle cx={x} cy={y + 30} r="5" />{(() => { const m = d.match(/([\d.]+)$/); const ex = m ? Number(m[1]) : 0, ey = Number((d.match(/(\d+) H[\d.]+$/) || [])[1] || y); return <circle className="end" cx={ex} cy={ey + 30} r="3" />; })()}</g>); })}
-        </svg>
+        <EnergyBoard className="fnl-tr" w={1440} h={400} seed={3} paths={TRACES} pads={TRACES.map((d) => { const n = d.match(/[\d.]+/g)!.map(Number); return [n[n.length - 1], n[n.length - 2], 4] as [number, number, number]; })} joints={TRACES.map((d) => start(d) as [number, number])} />
         <span className="fnl-obj">
           <i className="cast" /><i className="touch" />
           <span className="refl"><img src="/assets/se-logo-metal-1024.webp" alt="" fetchPriority="low" decoding="async" /></span>
