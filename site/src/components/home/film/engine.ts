@@ -33,23 +33,23 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   document.fonts?.ready.then(() => { ver++; });
   const A = '/assets/film/' + (/^ar/.test(lang) ? 'ar' : 'en') + '/p-', S: Scene[] = [];
 
-  // thin circuit lines run along the clear margin of every wall; one pulse of energy travels them as the scene lands
-  // the Home hero's own circuits in the margin of a clean wall: thin routes, round pads with a glow, and a smooth current that
-  // lights each pad as it passes. The first run is quick, so every scene starts with energy
-  type Route = [string, [number, number, number][]];
-  const EDGE: Route[] = [['M97.6 -4V46L95.2 49V66', [[95.2, 66, 1]]], ['M-4 52H2L4.800 55V80', [[4.8, 80, 1]]], ['M104 84H98L95.2 87V112L97.600 115V146', [[95.2, 89, .3], [97.4, 117, .66]]], ['M2.400 146V112L4.800 109V94', [[4.8, 94, 1]]]];
-  const INTO: Route[] = [['M-4 26H12L22 36V52', [[22, 54, 1]]], ['M104 18H86L74 30V52', [[74, 54, 1]]], ['M48 -4V34L52 38V52', [[52, 54, 1]]], ['M-4 120H16L28 108V90', [[28, 88, 1]]], ['M104 126H90L78 114V90', [[78, 88, 1]]], ['M54 146V112L50 108V90', [[50, 88, 1]]]];
-  const wires = (el: HTMLElement, set: Route[] = EDGE) => { const w = add('fl-wires', el), T1 = ['c3', 'c2', 'c1'], all = set === INTO;
-    w.innerHTML = '<svg viewBox="0 0 100 142" preserveAspectRatio="none">' + set.map(([d, ps]) => `<g><path d="${d}"/>${T1.map((c) => `<path class="e ${c}" pathLength="100" d="${d}"/>`).join('')}${ps.map(([x, y]) => `<circle class="h" cx="${x}" cy="${y}" r="${all ? 3.4 : 2.5}"/><circle class="r" cx="${x}" cy="${y}" r="${all ? 1.7 : 1.35}"/><circle class="p" cx="${x}" cy="${y}" r="${all ? 1 : .8}"/>`).join('')}</g>`).join('') + '</svg>';
-    const gs = [...w.querySelectorAll('g')].map((g, i) => ({ e: [...g.querySelectorAll('.e')] as SVGPathElement[], h: [...g.querySelectorAll('.h')] as SVGElement[], ps: set[i][1] }));
-    return (l: number) => gs.forEach(({ e, h, ps }, i) => { const f = all ? 0.02 + (i % 3) * 0.05 : i * 0.16, u = l - f, first = 0.55, q = u < first ? K(u, 0, first) : (((u - first) * 0.5 + i * 0.29) % 1.3), x = q * 124 - 24;
-      e.forEach((p) => { p.style.strokeDashoffset = (-x).toFixed(1); p.style.opacity = u > 0 && q < 1 ? '' : '0'; });
-      h.forEach((c, j) => { const at = (ps[j][2] * 100 + 14) / 124, d = u < 0 ? 0 : Math.max(q >= at ? Math.exp(-(q - at) * 7) : 0, u > first ? 0.28 : 0); c.style.opacity = (0.16 + d * 0.6).toFixed(2); c.style.transform = `scale(${(0.8 + d * 0.55).toFixed(3)})`; }); }); };
-  // a word alone, as big as the screen: its outline lands, the currents run into it, and it lights up from the reading side
-  const power = (el: HTMLElement, word: string) => { const b = add('fl-pw', el), sh = [0, 1].map(() => add('fl-pe', b, 'span')), o = add('fl-po', b, 'span'), f = add('fl-pf', b, 'span'), g = add('fl-pg', b, 'i'); [...sh, o, f].forEach((x) => { x.textContent = T(word); }); b.style.fontSize = '20cqw'; let done = -1;
-    return (l: number) => { if (done !== ver) { const w = b.clientWidth; if (w) { done = ver; b.style.fontSize = '20cqw'; b.style.fontSize = (20 * Math.min(1.25, w / o.offsetWidth)).toFixed(2) + 'cqw'; } }
-      const k = 1 - Math.pow(1 - K(l, 0.04, 0.34), 3), q = io(K(l, 0.5, 0.36)), u = l - 0.78, hit = u > 0 ? Math.exp(-u * 7) * Math.sin(Math.min(Math.PI, u * 16)) : 0; css(o, `scale(${mix(1.7, 1, k) + hit * 0.07})`, Math.min(1, k * 1.4)); css(f, `scale(${1 + hit * 0.07})`); f.style.clipPath = q >= 1 ? 'none' : rtl ? `inset(-20% -4% -20% ${(1 - q) * 100}%)` : `inset(-20% ${(1 - q) * 100}% -20% -4%)`; css(g, '', q * (0.55 + Math.exp(-Math.max(0, u) * 4) * 0.45));
-      sh.forEach((x, i) => { const e = out(K(u, 0, 0.75)); css(x, `translateY(${(i ? 1 : -1) * e * 175}%) scale(${1 + e * 0.12})`, u > 0 && e < 1 ? (1 - e) * 0.9 : 0); }); }; };
+  // the Home hero's own circuits: hairline routes, small round pads with a ring, and a fine spark with a fading tail that
+  // lights each pad as it passes (owner, 30 Dec: thick glowing sticks on a small screen looked cartoonish)
+  type Route = [string, number, [number, number, number][]]; // path, line width, pads [x, y, where on the path 0..1]
+  const EDGE: Route[] = [['M97.4 -4V40L94.8 43V62', .34, [[94.8, 62, 1]]], ['M106 122H98L95.2 125V146', .34, [[95.2, 126, .4]]], ['M-4 104H2.2L5 107V128', .34, [[5, 128, 1]]]];
+  const TAIL: [number, number][] = [[20, .16], [14, .22], [9, .3], [5, .45], [2, .8]];
+  const tone = (e: Element) => (e.closest('.t-w') ? 'w' : e.closest('.t-y') ? 'y' : 'g');
+  const board = (svg: SVGElement, set: Route[]) => { const NS = 'http://www.w3.org/2000/svg', mk = (n: string, at: Record<string, string | number>, to: Element) => { const e = document.createElementNS(NS, n) as SVGElement; for (const k in at) e.setAttribute(k, String(at[k])); to.appendChild(e); return e; };
+    const gs = set.map(([d, w, ps]) => { const g = mk('g', {}, svg), base = mk('path', { d, class: 'b', 'stroke-width': w }, g) as SVGPathElement, len = base.getTotalLength(), pts: DOMPoint[] = []; for (let i = 0; i <= 80; i++) pts.push(base.getPointAtLength(len * i / 80));
+      const tail = TAIL.map(([n, o]) => ({ n, e: mk('path', { d, class: 'e', 'stroke-width': w * 1.25, 'stroke-opacity': o, 'stroke-dasharray': `${n} ${len * 2 + 60}` }, g) })), pads = ps.map(([x, y, at]) => ({ at, h: mk('circle', { cx: x, cy: y, r: 4, class: 'h', fill: 'url(#flg-' + tone(svg) + ')' }, g), r: mk('circle', { cx: x, cy: y, r: 1.35, class: 'r' }, g), p: mk('circle', { cx: x, cy: y, r: .72, class: 'p' }, g) }));
+      return { len, pts, tail, pads, hd: mk('circle', { r: 2.1, class: 'h', fill: 'url(#flg-' + tone(svg) + ')', cx: 0, cy: 0 }, g), hc: mk('circle', { r: .5, class: 'k', cx: 0, cy: 0 }, g) }; });
+    // q[i] = how far along its route each spark is, 0..1 (a little more, so the tail leaves too); outside that it is dark
+    return (q: number[], glow: number[][]) => gs.forEach((g, i) => { const x = q[i] * g.len, on = q[i] > 0 && x < g.len + 22; g.tail.forEach(({ n, e }) => { e.style.visibility = on ? '' : 'hidden'; if (on) e.setAttribute('stroke-dashoffset', (n - x).toFixed(2)); });
+      const h = on && q[i] <= 1, P = g.pts[Math.min(80, Math.max(0, Math.round(q[i] * 80)))]; [g.hd, g.hc].forEach((c) => { c.style.visibility = h ? '' : 'hidden'; if (h) c.setAttribute('transform', `translate(${P.x.toFixed(2)} ${P.y.toFixed(2)})`); });
+      g.pads.forEach((p, j) => { const v = glow[i][j]; p.h.style.opacity = (v * .9).toFixed(2); p.p.style.opacity = (.75 + v * .25).toFixed(2); }); }); };
+  const svgIn = (to: HTMLElement, w = 100) => { to.innerHTML = `<svg viewBox="0 0 ${w} 142" preserveAspectRatio="xMidYMid slice"><defs>${['g', 'w', 'y'].map((t) => `<radialGradient id="flg-${t}"><stop offset="0" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="${t === 'y' ? .4 : .75}"/><stop offset="1" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="0"/></radialGradient>`).join('')}</defs></svg>`; return to.firstChild as SVGElement; };
+  const wires = (el: HTMLElement) => { const w = add('fl-wires', el), draw = board(svgIn(w), EDGE);
+    return (l: number) => { const q = EDGE.map((_, i) => ((l * .42 + i * .47) % 1.9) - .1); draw(q, EDGE.map(([, , ps], i) => ps.map(([, , at]) => (q[i] >= at ? Math.exp(-(q[i] - at) * 5) : 0)))); }; };
   // the ring that runs over the floor when something heavy lands
   const wave = (to: HTMLElement) => { const w = add('fl-wave', to); return (l: number) => { const k = K(l, 0, 0.7); css(w, `translate(-50%,-50%) scale(${0.25 + out(k) * 0.95})`, k > 0 && k < 1 ? (1 - k) * 0.9 : 0); }; };
   // a sentence that lives in the dictionary as one piece is laid on two lines, split where the two halves are closest in length
@@ -61,16 +61,16 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   };
   // the headline, three clean ways in: words climb out of a mask (rise), land from the camera (slam), or the two lines pass
   // each other out of a mask (slide); the second line fills with its colour from the reading side
-  const head = (el: HTMLElement, a: string, b = '', base = 12.4, kind: 'rise' | 'slam' | 'slide' = 'rise') => {
+  const head = (el: HTMLElement, a: string, b = '', base = 11.6, kind: 'rise' | 'slam' | 'slide' = 'rise') => {
     const h = add('fl-h k-' + kind, el), ws: HTMLElement[] = []; let l2: HTMLElement[] = [];
     h.style.fontSize = base + 'cqw'; [a, b].filter(Boolean).forEach((s, i) => { const ln = add('fl-ln' + (i ? ' two' : ''), h); T(s).split(/\s+/).forEach((w) => { const m = add('fl-m', ln, 'span'), x = add('fl-w', m, 'span'); x.textContent = w; ws.push(x); if (i) l2.push(x); ln.append(' '); }); });
     const lns = [...h.children] as HTMLElement[];
     // each line stays on one line in every language: a longer sentence is set a little smaller, never past the margin
     let done = -1; const fit = () => { if (done === ver) return; done = ver; const w = h.clientWidth; if (!w) { done = -1; return; } h.style.fontSize = base + 'cqw'; h.style.whiteSpace = 'nowrap'; const need = Math.max(...[...h.children].map((q) => (q as HTMLElement).scrollWidth)), k = Math.min(1, w / need); if (k < 1) h.style.fontSize = (base * Math.max(0.62, k * 0.99)).toFixed(2) + 'cqw'; if (k < 0.62) h.style.whiteSpace = ''; };
     return (l: number) => { fit();
-      if (kind === 'slam') ws.forEach((x, i) => { const k = K(l, 0.1 + i * 0.13, 0.3), e = 1 - Math.pow(1 - k, 3); css(x, `scale(${mix(2.1, 1, e)})`, Math.min(1, k * 1.6)); });
+      if (kind === 'slam') ws.forEach((x, i) => { const k = K(l, 0.1 + i * 0.13, 0.3), e = 1 - Math.pow(1 - k, 3); css(x, `scale(${mix(1.22, 1, e)})`, Math.min(1, k * 1.6)); });
       else if (kind === 'slide') lns.forEach((n, j) => [...n.querySelectorAll<HTMLElement>('.fl-w')].forEach((x, i, a) => { const k = out(K(l, 0.1 + j * 0.12 + (j ? i : a.length - 1 - i) * 0.05, 0.75)); x.style.transform = `translateX(${(1 - k) * (j ? 1 : -1) * 104 * D}%)`; }));
-      else ws.forEach((x, i) => { const k = out(K(l, 0.1 + i * 0.1, 0.6)); x.style.transform = `translateY(${(1 - k) * 150}%) scale(${1 + (1 - k) * 0.5}) rotate(${(1 - k) * 6 * D}deg)`; });
+      else ws.forEach((x, i) => { const k = out(K(l, 0.1 + i * 0.1, 0.6)); x.style.transform = `translateY(${(1 - k) * 150}%) `; });
       l2.forEach((x, i) => { x.style.setProperty('--f', (100 - io(K(l, 0.55 + i * 0.16, 0.6)) * 100).toFixed(1) + '%'); });
     };
   };
@@ -85,14 +85,19 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   scene('logo', 2.8, 'g', (el) => { const e = emblem(el), n = add('fl-name', el), m = add('fl-w', add('fl-m', n, 'span'), 'span'), s = add('fl-sub', el); m.textContent = 'Sam Electronics'; m.dir = 'ltr'; s.textContent = T('Quality · Warranty · Price');
     return (l) => { e(l); m.style.transform = `translateY(${(1 - out(K(l, 0.55, 0.8))) * 112}%)`; css(s, '', K(l, 1, 0.5)); }; });
 
-  /* 1b · three words, three hits, nothing else on the screen: quality, warranty, price */
-  scene('punch', 4.8, 'y', (el) => { const list: [string, Tone][] = [['Quality', 'y'], ['Warranty', 'w'], ['Price', 'g']], step = 1.55;
-    const ps = list.map(([w, tone], i) => { const p = add('fl-hit t-' + tone, el); p.style.zIndex = String(i + 1); add('fl-mat', p); return { p, c: wires(p, INTO), h: power(p, w) }; });
-    return (l) => ps.forEach(({ p, c, h }, i) => { const u = l - i * step, on = u > 0 || !i, k = i ? io(K(u, 0, 0.36)) : 1; p.style.visibility = on ? '' : 'hidden'; if (!on) return; const e = mix(-45, 100, k);
-      p.style.clipPath = k >= 1 ? 'none' : rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`; c(u - 0.1); h(u); }); });
+  /* 1b · quality, warranty, price, each alone: the camera glides along one wall and one circuit; the spark reaches a word's
+     pad and the word lights up */
+  scene('punch', 5.6, 'g', (el) => { el.classList.add('fl-run'); const wall = add('fl-wall', el), sv = add('fl-long', wall), M = 'M-20 96H26L32 90H68L74 96H126L132 90H168L174 96H226L232 90H268L274 96H330', N = 'M-20 99.500H27.500L33.500 93.500H44M116 99.500H127.500L133.500 93.500H144M216 99.500H227.500L233.500 93.500H244', at = [0, 1, 2].map((i) => (75 + i * 104.97 - (i ? 0 : 0)) / 364.9);
+    const draw = board(svgIn(sv, 300), [[M, .5, [0, 1, 2].map((i) => [50 + i * 100, 90, at[i]] as [number, number, number])], [N, .26, [[44, 93.5, 0], [144, 93.5, 0], [244, 93.5, 0]]]]);
+    const ws = ['Quality', 'Warranty', 'Price'].map((w, i) => { const b = add('fl-pw', wall), d = add('fl-pd', b, 'span'), f = add('fl-pf', b, 'span'), g = add('fl-pg', b, 'i'); d.textContent = f.textContent = T(w); b.style.setProperty('--i', String(i)); return { b, d, f, g }; }); let done = -1;
+    const hit = [0.75, 2.3, 3.85], pos = (l: number) => (l < hit[0] ? at[0] * io(K(l, 0, hit[0])) : l < hit[1] ? mix(at[0], at[1], io(K(l, hit[0] + .55, 1))) : l < hit[2] ? mix(at[1], at[2], io(K(l, hit[1] + .55, 1))) : mix(at[2], 1.06, io(K(l, hit[2] + .8, 1.1))));
+    return (l) => { if (done !== ver && ws[0].b.clientWidth) { done = ver; const w = ws[0].b.clientWidth, k = Math.min(1, ...ws.map(({ b, d }) => { b.style.fontSize = '15.5cqw'; return w / d.offsetWidth; })); ws.forEach(({ b }) => { b.style.fontSize = (15.5 * k).toFixed(2) + 'cqw'; }); }
+      const cam = io(K(l, hit[0] + .5, 1.02)) + io(K(l, hit[1] + .5, 1.02)); wall.style.transform = `translate3d(${(-cam * 100 - l * .5) * D}cqw,0,0)`;
+      const lit = hit.map((h) => (l > h ? .35 + Math.exp(-(l - h) * 3) * .65 : 0)); draw([pos(l), -1], [lit, lit.map((v) => v * .35)]);
+      ws.forEach(({ b, f, g }, i) => { const u = l - hit[i], q = io(K(u, -.02, .7)), up = out(K(l, i ? hit[i] - 1 : .1, .9)); css(b, `translate3d(0,${(1 - up) * 5}cqw,0)`, up); f.style.setProperty('--q', (q * 130 - 15).toFixed(1) + '%'); css(g, '', q * (.5 + Math.exp(-Math.max(0, u) * 2.4) * .5)); }); }; });
 
   /* 2 · find it: the real search field and its real results */
-  scene('find', 4.8, 'w', (el) => { const h = head(el, 'Find it', 'in seconds.', 12.4, 'rise'), z = add('fl-zone', el), g = add('fl-3d fl-find', z), f = add('fl-field', g); pic(sm(A + 'field', 1152, .84), '', f);
+  scene('find', 4.8, 'w', (el) => { const h = head(el, 'Find it', 'in seconds.', 11.6, 'rise'), z = add('fl-zone', el), g = add('fl-3d fl-find', z), f = add('fl-field', g); pic(sm(A + 'field', 1152, .84), '', f);
     const ty = add('fl-type', f, 'span'), word = 'iPhone 14'; ty.dir = 'ltr'; const list = add('fl-list', g), rows = [0, 1, 2, 3].map((i) => { const r = add('fl-row', list); pic(sm(A + 'row' + i, 1044, .8), '', r); return r; }), m = arrow(g);
     return (l) => { h(l); const k = out(K(l, 0.25, 1)); css(g, `translateY(${(1 - k) * 60}cqw) rotateX(${mix(38, 7, k)}deg) rotateY(${(-9 + l * 2.2) * D}deg)`, K(l, 0.2, 0.3));
       const tx = word.slice(0, Math.floor(K(l, 0.9, 0.75) * word.length)); if (ty.textContent !== tx) ty.textContent = tx; ty.classList.toggle('on', l < 1.9);
@@ -100,18 +105,18 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
       rows[0].classList.toggle('on', l > 3.45); m(l, [92, 112], [rtl ? 34 : 62, 33], 2.6, 3.55); }; });
 
   /* 3 · the same screen in three real qualities, turning in front of the camera */
-  scene('choose', 5, 'y', (el) => { const h = head(el, 'One screen.', 'Three prices.', 12.4, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-ring', z), cs = [0, 1, 2].map((i) => { const c = add('fl-card', g); pic(sm(A + 'card' + i, 564, .52), '', c); add('fl-dim', c); return c; });
+  scene('choose', 5, 'y', (el) => { const h = head(el, 'One screen.', 'Three prices.', 11.6, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-ring', z), cs = [0, 1, 2].map((i) => { const c = add('fl-card', g); pic(sm(A + 'card' + i, 564, .52), '', c); add('fl-dim', c); return c; });
     return (l) => { h(l); const k = out(K(l, 0.25, 1.1)), pos = io(K(l, 2, 0.7)) + io(K(l, 3.5, 0.7)); css(g, `translateY(${(1 - k) * 90}cqw) rotateX(${mix(30, 4, k)}deg) rotateY(${Math.sin(l * 0.8) * 3}deg)`, K(l, 0.2, 0.3));
       cs.forEach((c, i) => { let o = i - pos; if (o > 1.5) o -= 3; if (o < -1.5) o += 3; const a = Math.min(1, Math.abs(o)); css(c, `translateX(${o * 52 * D}%) translateZ(${-a * 42}cqw) rotateY(${-o * 34 * D}deg)`); c.style.zIndex = String(10 - Math.round(a * 9)); (c.lastChild as HTMLElement).style.opacity = String(a * 0.5); }); }; });
 
   /* 3b · every grade, with the same labels as in the Shop: the screen turns, and its label turns with it */
-  scene('grades', 4.8, 'w', (el) => { const h = head(el, 'Every grade.', 'Clearly marked.', 12.4, 'slam'), z = add('fl-zone', el), gl = add('fl-glow', z); add('fl-ps', z); const p = add('fl-part gr', z), im = pic(sm('/assets/film/parts/solo-scr-apple', 690, 1), '', p);
+  scene('grades', 4.8, 'w', (el) => { const h = head(el, 'Every grade.', 'Clearly marked.', 11.6, 'slam'), z = add('fl-zone', el), gl = add('fl-glow', z); add('fl-ps', z); const p = add('fl-part gr', z), im = pic(sm('/assets/film/parts/solo-scr-apple', 690, 1), '', p);
     const ts = ([['Original', 'OR', 'Service Pack'], ['Incell', 'IN', 'ZY'], ['AAA', 'AQ', 'GX']]).map(([n, q, mk]) => { const t = add('fl-tags', p), a = add('fl-tag q-' + q, t, 'span'), b = add('fl-tag mk', t, 'span'); a.textContent = T(n); b.textContent = mk; b.dir = 'ltr'; return { a, b }; });
     return (l) => { h(l); const k = out(K(l, 0.25, 0.8)), at = [0.55, 1.95, 3.35], tn = io(K(l, 1.65, 0.6)) + io(K(l, 3.05, 0.6)); css(im, `translate3d(0,${(1 - k) * 60 + Math.sin(l * 1.6) * 1.2}%,${Math.sin((tn % 1) * Math.PI) * -26}cqw) rotateY(${((1 - k) * -140 + tn * 360 - 12 + ((l * 5) % 60)) * D}deg)`, K(l, 0.2, 0.12)); css(gl, '', K(l, 0.3, 0.6) * (0.75 + at.reduce((m, t) => m + (l > t ? Math.exp(-(l - t) * 5) : 0), 0) * 0.5));
       ts.forEach(({ a, b }, i) => { const u = l - at[i], q = i < 2 ? K(u, 1.1, 0.2) : 0; [a, b].forEach((x, j) => { const n = spring(K(u, j * 0.1, 0.4)); css(x, `scale(${0.5 + n * 0.5}) translateY(${(1 - n) * 60 - q * 60}%)`, u - j * 0.1 > 0 ? Math.min(K(u, j * 0.1, 0.1), 1 - q) : 0); }); }); }; });
 
   /* 4 · compare */
-  scene('compare', 4.2, 'y', (el) => { const h = head(el, 'Side by side.', 'Then decide.', 12.4, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-cmp', z), w = add('fl-crop', g); pic(sm(A + 'cmp', 1170, 1.05), '', w);
+  scene('compare', 4.2, 'y', (el) => { const h = head(el, 'Side by side.', 'Then decide.', 11.6, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-cmp', z), w = add('fl-crop', g); pic(sm(A + 'cmp', 1170, 1.05), '', w);
     return (l) => { h(l); const k = out(K(l, 0.25, 1.1)); css(g, `translateY(${(1 - k) * 90}cqw) rotateX(${mix(46, 9, k)}deg) rotateY(${mix(14, -8, K(l, 0.2, 4.6)) * D}deg)`, K(l, 0.2, 0.3)); }; });
 
   /* 4b · customize: the real panel, two real clicks, and the count that drops with them */
@@ -121,11 +126,11 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
       const s = l < 2.4; m(s ? l : 0, [104, 120], [rtl ? 54 : 47, 45], 1.1, 1.95); m2(s ? 0 : l, [rtl ? 54 : 47, 45], [rtl ? 73 : 27, 78], 2.4, 3.3); }; });
 
   /* 4c · every maker */
-  scene('makers', 4, 'w', (el) => { const h = head(el, 'Every maker.', 'Every model.', 12.4, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-mk', z), cs = 'apple samsung xiaomi huawei google oppo honor vivo redmi poco oneplus realme infinix tecno nokia'.split(' ').map((b) => { const c = add('fl-lg', g); pic('/assets/brands/' + b + '.svg', 'b-' + b, c); return c; });
+  scene('makers', 4, 'w', (el) => { const h = head(el, 'Every maker.', 'Every model.', 11.6, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-mk', z), cs = 'apple samsung xiaomi huawei google oppo honor vivo redmi poco oneplus realme infinix tecno nokia'.split(' ').map((b) => { const c = add('fl-lg', g); pic('/assets/brands/' + b + '.svg', 'b-' + b, c); return c; });
     return (l) => { h(l); css(g, `rotateX(${mix(24, 6, out(K(l, 0.2, 1.4)))}deg) rotateY(${(-12 + l * 4) * D}deg)`); cs.forEach((c, i) => { const k = out(K(l, 0.3 + ((i % 3) + Math.floor(i / 3)) * 0.12, 0.6)); css(c, `translateZ(${(1 - k) * 90}cqw) rotateY(${(1 - k) * 80 * D}deg)`, Math.min(1, k * 1.6)); }); }; });
 
   /* 4d · add your phone */
-  scene('device', 4.4, 'y', (el) => { const h = head(el, 'Add your phone.', 'See what fits.', 12.4, 'rise'), z = add('fl-zone', el), g = add('fl-3d fl-dev', z), rs = ['dev0', 'dev1o', 'dev2', 'dev3'].map((n) => { const r = add('fl-row', g); pic(sm(A + n, 579, .8), '', r); return r; }), on = pic(sm(A + 'dev1', 579, .8), 'fl-on', rs[1]), m = arrow(g);
+  scene('device', 4.4, 'y', (el) => { const h = head(el, 'Add your phone.', 'See what fits.', 11.6, 'rise'), z = add('fl-zone', el), g = add('fl-3d fl-dev', z), rs = ['dev0', 'dev1o', 'dev2', 'dev3'].map((n) => { const r = add('fl-row', g); pic(sm(A + n, 579, .8), '', r); return r; }), on = pic(sm(A + 'dev1', 579, .8), 'fl-on', rs[1]), m = arrow(g);
     return (l) => { h(l); const k = out(K(l, 0.25, 1)), c = spring(K(l, 2.55, 0.4)); css(g, `rotateX(${mix(36, 7, k)}deg) rotateY(${(-9 + l * 2.4) * D}deg)`, K(l, 0.2, 0.2)); rs.forEach((r, i) => { const q = out(K(l, 0.3 + i * 0.12, 0.7)), hit = i === 1 ? K(l, 2.5, 0.05) * c : 0; css(r, `translate3d(${(1 - q) * 110 * D}%,0,${hit * 7}cqw)`); }); css(on, '', K(l, 2.5, 0.12)); m(l, [96, 112], [rtl ? 6 : 86, 36], 1.6, 2.45); }; });
 
   /* 5 · the parts themselves */
@@ -134,14 +139,12 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
     return (l) => { h(l); ps.forEach(({ p, im, b, wv }, i) => { wv(l - 0.3 - i * 1.32 - 0.35); const a = 0.3 + i * 1.32, k = out(K(l, a, 0.8)), q = i < 3 ? io(K(l, a + 1.17, 0.42)) : 0, u = l - a; css(p, '', l > a && q < 1 ? 1 : 0);
       css(im, `translate3d(${((1 - k) * 80 - q * 95) * D}%, ${Math.sin(u * 1.6) * 1.4}%, ${(1 - k) * -73}cqw) rotateY(${((1 - k) * -80 + q * 60 + u * 5) * D}deg)`); css(p.firstChild as HTMLElement, `translateX(${((1 - k) * 80 - q * 95) * D}%)`, Math.min(k, 1 - q)); css(b, `translateY(${(1 - k) * 60}%)`, Math.min(K(u, 0.25, 0.3), 1 - q)); }); }; });
 
-  /* 6 · one part, or a wall of them: a long row of the same screen shoots back into the distance */
-  scene('bulk', 4.4, 'y', (el) => { const h = head(el, 'One part,', 'or a pallet.', 12.4, 'slam'), z = add('fl-zone', el), gl = add('fl-glow', z), g = add('fl-bulk', z), lb = add('fl-pn', z); lb.textContent = T('Retail & wholesale');
-    const src = sm('/assets/film/parts/solo-scr-apple', 690, 1), N = [8, 7, 6, 5, 4, 3, 2, 1, 0].map((n) => { const c = add('', g); pic(src, '', c); return { c, n }; });
-    return (l) => { h(l); const k = out(K(l, 0.25, 0.8)), b = io(K(l, 1.3, 0.8)); css(gl, '', K(l, 0.3, 0.6) * (0.7 + b * 0.3)); css(lb, `translateY(${(1 - out(K(l, 2, 0.6))) * 60}%)`, K(l, 2, 0.3)); css(g, `translateX(${(-b * 20 - Math.max(0, l - 1.3) * 0.8) * D}cqw) translateY(${(1 - k) * 80}cqw)`, K(l, 0.2, 0.12));
-      N.forEach(({ c, n }) => { const q = n ? out(K(l, 1.35 + n * 0.085, 0.5)) : 1; css(c, `translateX(${n * 12.5 * q * D}cqw) translateZ(${-n * 30 * q}cqw) rotateY(${((n ? 0 : (1 - k) * 100) - 8 - b * 26) * D}deg)`, q > 0.02 ? 1 : 0); }); }; });
+  /* 6 · one part, or a pallet: one screen, then the real loaded pallet rolls in */
+  scene('bulk', 5, 'y', (el) => { const h = head(el, 'One part,', 'or a pallet.', 11.6, 'slide'), z = add('fl-zone', el), p = add('fl-part one', z), im = pic(sm('/assets/film/parts/solo-scr-apple', 690, 1), '', p), pl = pic('/assets/pallet/photo-' + (px > 620 ? 1200 : 700) + '.webp', 'fl-pallet', z), lb = add('fl-pn', z); lb.textContent = T('Retail & wholesale');
+    return (l) => { h(l); const k = out(K(l, 0.25, 0.9)), q = io(K(l, 1.35, 0.7)), b = out(K(l, 1.6, 1.3)); css(p, `translateX(${-q * 110 * D}cqw)`, q < 1 ? 1 : 0); css(im, `translateY(${(1 - k) * 60}cqw) rotateY(${((1 - k) * -60 - 10 + l * 7) * D}deg)`, K(l, 0.2, 0.15)); css(pl, `translate3d(${(1 - b) * 105 * D}cqw,0,0) scale(${1 + Math.max(0, l - 1.6) * 0.012})`, l > 1.6 ? 1 : 0); css(lb, `translateY(${(1 - out(K(l, 2.5, 0.6))) * 60}%)`, K(l, 2.5, 0.3)); }; });
 
   /* 7 · order */
-  scene('order', 4.6, 'g', (el) => { const h = head(el, 'Order on', 'WhatsApp.', 12.4, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-cart', z), a = add('fl-ci', g), b = add('fl-cf', g); pic(sm(A + 'item', 1146, .84), '', a); pic(sm(A + 'foot', 1290, .84), '', b); const m = arrow(g);
+  scene('order', 4.6, 'g', (el) => { const h = head(el, 'Order on', 'WhatsApp.', 11.6, 'slide'), z = add('fl-zone', el), g = add('fl-3d fl-cart', z), a = add('fl-ci', g), b = add('fl-cf', g); pic(sm(A + 'item', 1146, .84), '', a); pic(sm(A + 'foot', 1290, .84), '', b); const m = arrow(g);
     return (l) => { h(l); const k = out(K(l, 0.25, 1)), k2 = spring(K(l, 0.75, 0.7)), pr = Math.exp(-Math.pow((l - 3.1) * 9, 2)); css(g, `rotateX(${mix(34, 6, k)}deg) rotateY(${(9 - l * 2.6) * D}deg)`); css(a, `translateY(${(1 - k) * 80}cqw)`, K(l, 0.2, 0.3)); css(b, `translateY(${(1 - k2) * 90}cqw) scale(${1 - pr * 0.02})`, K(l, 0.75, 0.2)); m(l, [96, 118], [rtl ? 34 : 60, 68], 2.1, 3.1); }; });
 
   /* 7b · Samsoom answers in the visitor's own language: he looks at each message as it lands */
@@ -156,7 +159,7 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
     return (l) => { h(l); const k = out(K(l, 0.2, 0.7)), q = io(K(l, 0.6, 1.5)), v = String(Math.round(mix(2003, now, q))); if (n.textContent !== v) n.textContent = v; css(g, `translateZ(${(1 - k) * 80 + Math.exp(-Math.pow((l - 2.15) * 8, 2)) * 9}cqw) rotateY(${(10 - l * 5) * D}deg)`, K(l, 0.15, 0.15)); b.style.transform = `scaleX(${q})`; }; });
 
   /* 8 · the close */
-  scene('close', 3.8, 'g', (el) => { const e = emblem(el), h = head(el, 'Every part.', 'One shop.', 12.4, 'slam'); el.classList.add('fl-end'); return (l) => { e(l); h(l - 0.35); }; });
+  scene('close', 3.8, 'g', (el) => { const e = emblem(el), h = head(el, 'Every part.', 'One shop.', 11.6, 'slam'); el.classList.add('fl-end'); return (l) => { e(l); h(l - 0.35); }; });
 
   const blade = add('fl-blade', root);
   let t0 = 0; const scenes = S.map((s) => { const r = { id: s.id, t0, d: s.d }; t0 += s.d; return r; }), dur = t0;
@@ -166,6 +169,6 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
     S.forEach((s, j) => { const on = j === i || j === prev; if (s.el.classList.contains('on') !== on) s.el.classList.toggle('on', on); if (!on) return; s.el.style.zIndex = j === i ? '2' : '1';
       if (j === prev) { s.at(s.d + l); s.el.style.clipPath = 'none'; s.el.style.transform = `scale(${1 + io(l / CUT) * 0.14})`; return; }
       const push = out(K(l, 0, 0.9)); s.el.style.transform = push >= 1 ? '' : `scale(${1 + (1 - push) * 0.1})`;
-      s.at(l); const k = prev >= 0 ? io(l / CUT) : 1; if (k >= 1) s.el.style.clipPath = 'none'; else { const e = mix(-45, 100, k); s.el.style.clipPath = rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`; blade.style.visibility = 'visible'; blade.style.background = s.tone === 'y' ? '#26282B' : '#F7C032'; const w = 9 * Math.sin(k * Math.PI) + 1.5, a = e + 45; blade.style.clipPath = rtl ? `polygon(${100 - a - w}% 0, ${100 - a}% 0, ${100 - e}% 100%, ${100 - e - w}% 100%)` : `polygon(${a}% 0, ${a + w}% 0, ${e + w}% 100%, ${e}% 100%)`; } }); };
+      s.at(l); const k = prev >= 0 ? io(l / CUT) : 1; if (k >= 1) s.el.style.clipPath = 'none'; else { const e = mix(-45, 100, k); s.el.style.clipPath = rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`; blade.style.visibility = 'visible'; blade.style.background = s.tone === 'y' ? '#26282B' : '#F7C032'; const w = 2.6 * Math.sin(k * Math.PI) + .4, a = e + 45; blade.style.clipPath = rtl ? `polygon(${100 - a - w}% 0, ${100 - a}% 0, ${100 - e}% 100%, ${100 - e - w}% 100%)` : `polygon(${a}% 0, ${a + w}% 0, ${e + w}% 100%, ${e}% 100%)`; } }); };
   return { draw, dur, closeStart: 0, closeLen: S[0].d, hold: () => {}, destroy: () => root.remove(), scenes };
 }

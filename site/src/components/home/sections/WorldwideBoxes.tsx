@@ -74,7 +74,7 @@ function Packed() {
     <div className="nwk" aria-hidden="true">
       <span className="nwk-belt">
         {[0, 1].map((i) => (
-          <span key={i} className={'c c' + i}><img src="/assets/pallet/single-600.webp" alt="" loading="lazy" decoding="async" />
+          <span key={i} className={'c c' + i}><img src="/assets/pallet/bare-600.webp" alt="" loading="lazy" decoding="async" />
             <span className="lbl"><b data-no-i18n="">SE-4544</b><small data-no-i18n="">DXB → LOS · 2.4 kg</small></span></span>
         ))}
       </span>

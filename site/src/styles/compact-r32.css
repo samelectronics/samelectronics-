@@ -90,8 +90,8 @@
   html body section.st .st-stats > div > :first-child { font-size: 26px !important; line-height: 1 !important; }
   html body section.st .st-stats > div small, html body section.st .st-stats > div span, html body section.st .st-stats > div p { font-size: 10.5px !important; line-height: 1.25 !important; }
   /* Wholesale: shorter pallet stage, smaller key numbers */
-  html body .wf-stage3 img, html body .wf-stage3 { max-height: 180px !important; }
-  html body .wf-stage3 img { width: auto !important; margin-inline: auto; display: block; }
+
+
   html body .wf-nums b, html body .wf-nums strong { font-size: 30px !important; }
   html body #families .wo-grid > * { flex: 0 0 58% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: start; }
   html body #families .wwo-boxes > *, html body #deals .dl-below > *, html body #story .st-br-g > * { flex: 0 0 84% !important; width: auto !important; min-width: 0 !important; scroll-snap-align: start; margin: 0 !important; }

@@ -80,7 +80,7 @@ html body .wf .wf-floor { background: radial-gradient(58% 40% at 50% 84%, rgba(2
 .nwk-belt { position: absolute; inset: 0; animation: nwkGo 5.4s cubic-bezier(.65,0,.2,1) infinite; }
 .nwk .c { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; } .nwk .c1 { left: 100%; }
 .nwk .c > img { position: absolute; left: 50%; bottom: 8%; width: 186px; max-width: 74%; transform: translateX(-52%); }
-.nwk .lbl { position: absolute; left: 50%; bottom: 25%; margin-left: -50px; display: grid; gap: 3px; padding: 6px 7px; border-radius: 3px; background: #fff; color: #26282B; box-shadow: 0 3px 6px rgba(0,0,0,.35); transform: skewY(19deg) scale(.86); opacity: 0; }
+.nwk .lbl { position: absolute; left: 50%; bottom: 38%; margin-left: -50px; display: grid; gap: 3px; padding: 6px 7px; border-radius: 3px; background: #fff; color: #26282B; box-shadow: 0 3px 6px rgba(0,0,0,.35); transform: skewY(19deg) scale(.86); opacity: 0; }
 .nwk .lbl b { font: 700 10px/1 'JetBrains Mono', monospace; } .nwk .lbl small { font: 600 6.5px/1 'JetBrains Mono', monospace; white-space: nowrap; }
 .nwk .c0 .lbl { animation: nwkLb 5.4s infinite; }
 .nwk-ok { position: absolute; right: 12px; top: 12px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; color: #26282B; background: #F7C032; box-shadow: 0 0 16px rgba(247,192,50,.6); animation: nwkOk 5.4s infinite; }

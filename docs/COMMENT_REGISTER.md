@@ -2068,3 +2068,13 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 
 - R42 (29 Dec, evening): owner asked to finish everything on Home, then pop-ups and universal rules, then the ads. First part: hours bar, request console channels, card picker, story circuits and maps, repair and closing studios, pallet light, packing bench, phone layout of Our story, Samsoom keeps off text and late buttons.
 - R42 part 2 (pop-ups and universal rules): an X on every Samsoom card, one backdrop and one X for every pop-up, newest message on top, message waits under an achievement, "Coming soon" in the shared card, phone tabs and QR inside their boxes, review buttons fixed. Losing the connection while loading no longer blanks the page (stay.ts). Removed invented numbers in Deals (random stock countdown, "shops waiting", random extra discounts); "Notify me" and "Reserve" now open the contact card. Brown shadows and the brown veil removed from every section. Still sample data, needs the owner: the deals list itself, their end times, the shipment and the pre-order list.
+
+## 30 Dec · iPad ad, owner's rounds
+| Owner's words | What was done |
+|---|---|
+| "weird grid lines on ground or cheap animations" | grid, scan bars, brackets, code letters removed |
+| "feels very messy, heavy" | giant words, slab, floating lights removed; one clean wall |
+| "quality warranty price should be a message alone" | three words alone on one wall |
+| "circuits so ugly and cheap, cartoonish, childish and huge" | thick glowing sticks, outlines and echoes removed. Hairline routes, small pads and a fine spark with a fading tail, drawn like the hero's; words smaller; the camera glides along one circuit and each word lights when the spark reaches it |
+| "I didn't say include 100 phones instead of a pallet, return it, just make it look more real" | pallet is back, path-traced (Blender, `site/scripts/palletfilm/blender`): kraft paper, printed ink, yellow Sam Electronics tape, pine boards with nails, packing straps. The same new pallet and cartons replace the old drawing everywhere on the site |
+- Rule: the pallet and carton pictures come only from `site/scripts/palletfilm/blender` (scene.html is the old look).
