@@ -611,3 +611,32 @@ html body:not(#r0) #board .lb-tile .lb-v { width: max-content; }
 html[dir='rtl'] body:not(#r0):not(#r1):not(#r2) #board .lb-tile .lb-spark { right: auto !important; left: 14px !important; }
 @media (min-width: 721px) { html[dir='rtl'] body:not(#r0):not(#r1):not(#r2) #board .lb-tile .lb-spark { left: auto !important; } }
 @media (max-width: 720px) { html body:not(#r0) #board .lb-deco { width: 126px; height: 55px; top: 6px; } html body:not(#r0) #board .lb-in { padding-top: 76px; } }
+/* ONE section intro and ONE left edge for the whole Home (laptop 84px at 1440, tablet and phone 24px) */
+html body:not(#r0):not(#r1):not(#r2) :is(#families [data-w="intro"], #board .lb-p, #quality .bt-p, #wholesale .wf-tr > p, #repair .rl-sub, #network .sec-p, #circuit .cx-p, #team .tm-sub, #samsoom .mt-p, #social .fw-p, #finale .fnl-p) { font-size: var(--sec-p, 17px) !important; line-height: 1.55 !important; font-weight: 400 !important; }
+@media (max-width: 1100px) { html { --sec-p: 15px; } }
+@media (max-width: 720px) { html { --sec-p: 14.5px; } }
+@media (min-width: 1101px) {
+  html body:not(#r0):not(#r1) :is(#repair, #network, #circuit) { padding-inline: max(24px, calc((100% - 1272px) / 2)) !important; }
+  html body:not(#r0):not(#r1) #circuit.mx .mx-grid { padding-inline-start: 0 !important; }
+}
+@media (max-width: 1100px) { html body:not(#r0):not(#r1) :is(#repair, #network, #circuit) { padding-inline: 24px !important; } }
+@media (min-width: 721px) and (max-width: 1100px) {
+  html body:not(#r0):not(#r1) #network .ww-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  html body:not(#r0):not(#r1) #network .ww-grid > div:last-child > div:last-child { flex: none !important; height: 210px; min-height: 0 !important; }
+  html body:not(#r0):not(#r1) #wholesale .wf-pb { grid-template-columns: 410px minmax(0, 1fr) !important; align-items: stretch !important; }
+  html body:not(#r0):not(#r1) #wholesale .wf-pb > * { height: auto !important; align-self: stretch !important; }
+  html body:not(#r0):not(#r1) #wholesale .wf-tiers li { padding: 8px 6px !important; } html body:not(#r0):not(#r1) #wholesale .wf-tiers li span { font-size: 11.5px !important; white-space: nowrap; letter-spacing: -.02em; }
+  html body:not(#r0):not(#r1) #samsoom .mt-left .mt-facts span { padding: 0 12px !important; } html body:not(#r0):not(#r1) #samsoom .mt-left .mt-facts b { font-size: 21px !important; white-space: nowrap; } html body:not(#r0):not(#r1) #samsoom .mt-left .mt-facts small { font-size: 11.5px !important; }
+}
+html body:not(#r0):not(#r1):not(#r2) :is(#families [data-w="intro"], #board .lb-p, #quality .bt-p, #wholesale .wf-tr > p, #repair .rl-sub, #network .sec-p, #circuit .cx-p, #team .tm-sub, #samsoom .mt-p, #social .fw-p, #finale .fnl-p) { text-wrap: balance; }
+html body:not(#r0):not(#r1) #samsoom .mt-left .mt-facts span { justify-content: flex-start !important; }
+@media (min-width: 721px) and (max-width: 1100px) { html body:not(#r0):not(#r1) #wholesale .wf-pb { gap: 0 !important; } }
+/* sliding rows: the cards' soft shadow has room to fade (it was cut in a straight line), and nothing spills out of its rounded box */
+@media (max-width: 600px) {
+  html body:not(#r0):not(#r1) :is(#families .wo-grid, #families .wwo-boxes, #deals .dl-below, #story .st-br-g, #team .tm-row, .wf-who-g, .nwb-g, .st-cards) { padding-top: 24px !important; margin-top: -20px !important; padding-bottom: 64px !important; margin-bottom: -50px !important; }
+  html body:not(#r0):not(#r1) #deals .dl-carwrap { overflow: hidden !important; }
+  html body:not(#r0):not(#r1) #deals .dl-carwrap .dl-track { margin-inline: -14px !important; padding-inline: 14px !important; }
+  html body:not(#r0):not(#r1) #wholesale .wf-sd { white-space: nowrap; font-size: 26px !important; }
+}
+@media (max-width: 720px) { html body:not(#r0) #network .ww-grid > div:first-child > span { bottom: 12px !important; font-size: 10.5px !important; max-width: 108px; line-height: 1.35; }
+  html body:not(#r0):not(#r1):not(#r2) #deals .dl-below { margin-top: -4px !important; } html body:not(#r0):not(#r1):not(#r2) .wf-who-g { margin-top: -8px !important; } }

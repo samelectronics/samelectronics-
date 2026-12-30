@@ -57,7 +57,7 @@ export default function Worldwide({ v }: { v: Vals }) {
               <span>From Deira</span> <span>to the world.</span>
             </h2>
             {'\n        '}
-            <p style={{ margin: '0', fontSize: '17px', lineHeight: '1.55', color: '#D5D7DA', maxWidth: '540px' }}>
+            <p className="sec-p" style={{ margin: '0', fontSize: '17px', lineHeight: '1.55', color: '#D5D7DA', maxWidth: '540px' }}>
               Parts leave our counter every day for the Middle East, Africa, Europe and Asia. Tracked, securely packed, and quoted before
               they ship.
             </p>
