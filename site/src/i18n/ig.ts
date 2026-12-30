@@ -5228,5 +5228,7 @@ const DICT: Record<string, string> = {
   "Add your phone.": "Tinye ekwentị gị.",
   "See what fits.": "Hụ ihe dabara.",
   "In 24 languages.": "N'asụsụ 24.",
+  "Branch Manager": "Onye Njikwa Alaka",
+  "Operations & Sales Manager": "Onye Njikwa Ọrụ na Ahịa",
 };
 export default DICT;

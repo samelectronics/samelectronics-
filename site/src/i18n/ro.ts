@@ -5228,5 +5228,7 @@ const DICT: Record<string, string> = {
   "Add your phone.": "Adaugă telefonul.",
   "See what fits.": "Vezi ce se potrivește.",
   "In 24 languages.": "În 24 de limbi.",
+  "Branch Manager": "Manager de filială",
+  "Operations & Sales Manager": "Manager operațiuni și vânzări",
 };
 export default DICT;

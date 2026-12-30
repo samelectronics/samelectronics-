@@ -665,3 +665,34 @@ html[dir="rtl"] body #board .lb-plus { direction: ltr; unicode-bidi: isolate; ri
   html body:not(#r0):not(#r1):not(#r2) #visit :is(.st-btn, .vs-btn) { white-space: normal !important; line-height: 1.15 !important; text-align: center; }
   html body:not(#r0):not(#r1):not(#r2) #samsoom button { white-space: normal; }
 }
+
+/* R44.4 (owner, 30 Dec: "make it open different, it opens so hugely and it is just languages and settings"): a small list that
+   unrolls out of the globe itself. Same panel on laptop, tablet, phone, menu and footer. */
+.se-lm .lgm.lgm.lgm { position: absolute; inset: auto; top: calc(100% + 10px); inset-inline-end: -8px; z-index: 10050; display: block; grid-template-columns: none; width: 262px; max-width: calc(100vw - 24px); max-height: none; min-height: 0; overflow: hidden; border-radius: 18px; transform-origin: 82% 0; box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .6), 0 0 0 1px rgba(38, 40, 43, .06); animation: lgmRoll .34s cubic-bezier(.22, 1, .3, 1) both; }
+.se-lm.up .lgm.lgm.lgm { top: auto; bottom: calc(100% + 10px); inset-inline-end: 0; animation-name: lgmRollUp; }
+@keyframes lgmRoll { 0% { clip-path: inset(0 8px 100% calc(100% - 74px) round 18px); } 45% { clip-path: inset(0 0 62% 0 round 18px); } 100% { clip-path: inset(0 0 0 0 round 18px); } }
+@keyframes lgmRollUp { 0% { clip-path: inset(100% 8px 0 calc(100% - 74px) round 18px); } 45% { clip-path: inset(62% 0 0 0 round 18px); } 100% { clip-path: inset(0 0 0 0 round 18px); } }
+.lgm.lgm .lgm-b { padding: 8px; } .lgm.lgm .lgm-top { gap: 6px; min-height: 0; margin: 0 0 6px; }
+.lgm.lgm .lgm-top .sgp-x { position: static; flex: none; width: 32px; height: 32px; margin-inline-start: auto; }
+.lgm.lgm :is(.lgm-tabs, .lgm-seg) { gap: 2px; padding: 3px; border-radius: 11px; } .lgm.lgm .lgm-tabs { flex: 1; min-width: 0; }
+.lgm.lgm :is(.lgm-tabs, .lgm-seg) button { height: 28px; padding: 0 8px; border-radius: 8px; font-size: 12.5px; white-space: nowrap; } .lgm.lgm .lgm-tabs button { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lgm.lgm .lgm-g { position: relative; display: block; max-height: 252px; overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 4px; }
+.lgm.lgm .lgm-g button { width: 100%; height: 36px; padding: 0 10px; border-radius: 10px; animation: lgmRow .3s cubic-bezier(.2, .9, .3, 1) both; animation-delay: .1s; }
+@keyframes lgmRow { from { opacity: 0; translate: 0 -8px; } }
+.lgm.lgm .lgm-g b { font-size: 13.5px; } .lgm.lgm .lgm-g small { font-size: 11.5px; }
+.lgm.lgm .lgm-row { gap: 8px; padding: 9px 4px; } .lgm.lgm .lgm-row > b { font-size: 13px; }
+.lgm.lgm .lgm-row:first-child { padding-top: 4px; gap: 7px; } .lgm.lgm .lgm-cur { gap: 6px; }
+.lgm.lgm .lgm-cur button { flex-direction: row; justify-content: center; gap: 6px; height: 36px; padding: 0 4px; border-radius: 10px; } .lgm.lgm .lgm-cur img { width: 18px; height: 18px; box-shadow: none; } .lgm.lgm .lgm-cur small { display: none; } .lgm.lgm .lgm-cur b { font-size: 13px; }
+.lgm.lgm .lgm-row:has(.lgm-seg) { flex-wrap: wrap; } .lgm.lgm .lgm-seg button { padding: 0 9px; }
+.lgm.lgm .lgm-sw { width: 42px; height: 24px; } .lgm.lgm .lgm-sw i { width: 18px; height: 18px; } .lgm.lgm .lgm-sw.on i { inset-inline-start: 21px; }
+.lgm.lgm .lgm-more { width: 100%; height: 38px; margin-top: 8px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .se-lm .lgm.lgm.lgm, .lgm.lgm .lgm-g button { animation-duration: .01s; } }
+.se-lm.dark .lgm.lgm.lgm, .smd-quick .se-lm .lgm.lgm.lgm { inset-inline-end: auto; inset-inline-start: 0; animation-name: lgmRollS; }
+@keyframes lgmRollS { 0% { clip-path: inset(0 calc(100% - 80px) 100% 0 round 18px); } 45% { clip-path: inset(0 0 62% 0 round 18px); } 100% { clip-path: inset(0 0 0 0 round 18px); } }
+/* the header's square icon-button rule must not shape the list inside the header */
+html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm :is(.lgm-g button, .lgm-more) { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; min-width: 0 !important; height: 36px !important; padding: 0 10px !important; border-radius: 10px !important; }
+html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm :is(.lgm-tabs, .lgm-seg) button { width: auto !important; min-width: 0 !important; height: 28px !important; padding: 0 9px !important; border-radius: 8px !important; }
+html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm .lgm-cur button { width: auto !important; min-width: 0 !important; height: 36px !important; border-radius: 10px !important; }
+html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm .lgm-sw { width: 42px !important; min-width: 42px !important; height: 24px !important; border-radius: 99px !important; }
+html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm .sgp-x { width: 32px !important; min-width: 32px !important; height: 32px !important; }
+html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm button::after { display: none; }

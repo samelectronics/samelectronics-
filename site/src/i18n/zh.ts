@@ -5231,5 +5231,7 @@ const DICT: Record<string, string> = {
   "Add your phone.": "添加你的手机。",
   "See what fits.": "查看适配零件。",
   "In 24 languages.": "支持24种语言。",
+  "Branch Manager": "门店经理",
+  "Operations & Sales Manager": "运营与销售经理",
 };
 export default DICT;

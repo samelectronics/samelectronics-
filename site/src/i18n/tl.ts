@@ -5207,5 +5207,7 @@ const DICT: Record<string, string> = {
   "Add your phone.": "Idagdag ang phone mo.",
   "See what fits.": "Tingnan ang babagay.",
   "In 24 languages.": "Sa 24 na wika.",
+  "Branch Manager": "Tagapamahala ng Sangay",
+  "Operations & Sales Manager": "Tagapamahala ng Operasyon at Benta",
 };
 export default DICT;

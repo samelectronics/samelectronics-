@@ -9,10 +9,10 @@ import { DCLogic } from '@/dc/runtime';
 import { onReplay } from '@/components/perf/SectionFX';
 
 export const ROLES = [
-  { code: 'T01', role: 'Sales Manager', mono: 'SM', bio: 'Helps you find the exact part and grade, in person.', help: ['Finding the right part for your model', 'Choosing between grades', 'Checking stock on the spot'] },
-  { code: 'T02', role: 'Operations & Logistics Manager', mono: 'OL', bio: 'Receives, sorts and prepares every part before it reaches you.', help: ['Order status and preparation', 'Bulk orders and packing', 'Incoming stock and arrivals'] },
-  { code: 'T03', role: 'Technical Manager', mono: 'TM', bio: 'Repairs, tests and certifies every device on our bench.', help: ['Repair questions and timing', 'Testing and quality checks', 'Warranty on repaired parts'] },
-  { code: 'T04', role: 'Finance Manager', mono: 'FM', bio: 'Handles invoices, payments and trade accounts.', help: ['Invoices and receipts', 'Payment options', 'Trade account questions'] },
+  { code: 'T01', role: 'Branch Manager', name: 'Abdalrazak', mono: 'AB', bio: 'Helps you find the exact part and grade, in person.', help: ['Finding the right part for your model', 'Choosing between grades', 'Checking stock on the spot'] },
+  { code: 'T02', role: 'Operations & Sales Manager', name: 'Mansour', mono: 'MA', bio: 'Receives, sorts and prepares every part before it reaches you.', help: ['Order status and preparation', 'Bulk orders and packing', 'Incoming stock and arrivals'] },
+  { code: 'T03', role: 'Technical Manager', name: 'Sarwar', mono: 'SA', bio: 'Repairs, tests and certifies every device on our bench.', help: ['Repair questions and timing', 'Testing and quality checks', 'Warranty on repaired parts'] },
+  { code: 'T04', role: 'Finance Manager', name: 'Ameer Deen', mono: 'AD', bio: 'Handles invoices, payments and trade accounts.', help: ['Invoices and receipts', 'Payment options', 'Trade account questions'] },
   { code: 'T05', role: 'Founder & Managing Director', mono: 'TA', founder: true, bio: '', help: ['Partnerships and distribution', 'Large trade agreements', 'Feedback on our service'] },
 ];
 const K = 9, C = .85, /* R15 (owner: "they keep swinging like robots instead of settling down on their own, like a real card on a lanyard"): a real pendulum rhythm (~2 s) that loses its swing in a few seconds */ /* R10 (owner: "weightless, like wind, never freezing"): lighter, floatier swing */ /* owner (15 Nov): they keep swinging and settle slowly, like real lanyards */ G = 2600, KY = 900, CY = 26; // pendulum (1/s²), damping, gravity and lanyard stretch (px)
@@ -103,7 +103,7 @@ class Component extends DCLogic {
     const F = (this.props.$facts || {}).founder || {}, yr = new Date().getFullYear(), since = F.since || 2003, name = F.name || 'Tarek Alchoumari';
     const D = window.SE_DATA, wa = 'https://wa.me/' + ((D && D.contact && D.contact.wa) || '971503420015');
     return { secRef: this.secRef, seen: this.state.seen,
-      badges: ROLES.map((r, i) => ({ ...r, i, name: r.founder ? name : '', years: r.founder ? yr - since + ' years with us' : '', bio: r.founder ? name + ', leading the business since ' + since + '.' : r.bio,
+      badges: ROLES.map((r, i) => ({ ...r, i, name: r.founder ? name : r.name || '', years: r.founder ? yr - since + ' years with us' : '', bio: r.founder ? name + ', leading the business since ' + since + '.' : r.bio,
         ask: r.founder ? 'Ask ' + name.split(' ')[0] : 'Ask on WhatsApp', /* R8: one short label so it always fits */ flipped: this.state.flip === i,
         href: wa + '?text=' + encodeURIComponent('Hi Sam Electronics, I have a question for the ' + (r.founder ? 'founder' : r.role) + '.'),
         flip: (e) => { if (e.target.closest('a')) return; this.b[i].push = 16; const c = e.currentTarget; c.classList.add('anim'); clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('anim'), 1100); const was = this.state.flip; if (was >= 0 && was !== i) { const o = this._c && this._c[was]; if (o) { o.classList.add('anim'); clearTimeout(o._t); o._t = setTimeout(() => o.classList.remove('anim'), 1100); } } this.setState({ flip: was === i ? -1 : i }); } })),

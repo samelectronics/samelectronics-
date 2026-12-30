@@ -135,3 +135,33 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl .fl-part.gr img { height: 68cqw; width: auto; max-width: 74%; }
 .fl .fl-part.gr { padding-bottom: 17cqw; }
 .t-y .fl-glow { background: radial-gradient(closest-side, rgba(255,240,190,.75), rgba(255,240,190,.2) 55%, transparent); }
+
+/* R44.8 (owner, 30 Dec: "the background is still bland, the circuits inside are weak; effect quality, boom; bold techy shaded, faded
+   titles that go up and down"): the wall is a real circuit board in relief, path traced like the cartons; light runs on it */
+.fl-bg { position: absolute; inset: 0; will-change: transform; } .fl[dir='rtl'] .fl-bg > .fl-wp, .fl[dir='rtl'] .fl-long > .fl-wp { transform: scaleX(-1); }
+.fl .fl-wp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fl-ls { position: absolute; inset: 0; }
+.fl-wires .b, .fl-long .b { stroke: none; }
+.t-g { --we: #FFE9A8; --pd: #FFE08A; --sk: #FFF6DC; } .t-w { --we: #FFD23F; --pd: #FFCF45; --sk: #FFE58C; } .t-y { --we: #FFF1C2; --pd: #FFE9A8; --sk: #FFFFFF; }
+.fl-h { width: calc(var(--v) * 100cqw - 2 * var(--m) - 3cqw); }
+/* shaded letters: light at the top, deeper at the foot */
+.fl .fl-w { position: relative; color: transparent; -webkit-text-fill-color: transparent; background: var(--sh) 0 0 / 100% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+.t-g { --sh: linear-gradient(180deg, #FFFFFF 22%, #C4C8CD 88%); --s2: linear-gradient(180deg, #FFD767 18%, #F0AE1B 90%); --gh: 255,255,255; }
+.t-w { --sh: linear-gradient(180deg, #55585D 14%, #1F2123 86%); --s2: linear-gradient(180deg, #55585D 14%, #1F2123 86%); --gh: 38,40,43; }
+.t-y { --sh: linear-gradient(180deg, #4C4E51 14%, #1F2123 86%); --s2: linear-gradient(180deg, #4C4E51 14%, #1F2123 86%); --gh: 38,40,43; }
+.fl .two .fl-w { background: var(--s2) 0 0 / 100% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-mask-image: linear-gradient(100deg, #000 0 48%, rgba(0,0,0,.2) 52% 100%); mask-image: linear-gradient(100deg, #000 0 48%, rgba(0,0,0,.2) 52% 100%); -webkit-mask-size: 220% 100%; mask-size: 220% 100%; -webkit-mask-position: var(--f, 100%) 0; mask-position: var(--f, 100%) 0; }
+.fl[dir='rtl'] .two .fl-w { background-image: var(--s2); background-position: 0 0; -webkit-mask-image: linear-gradient(260deg, #000 0 48%, rgba(0,0,0,.2) 52% 100%); mask-image: linear-gradient(260deg, #000 0 48%, rgba(0,0,0,.2) 52% 100%); -webkit-mask-position: calc(100% - var(--f, 100%)) 0; mask-position: calc(100% - var(--f, 100%)) 0; }
+.fl .two .fl-w[data-g='1'], .fl .two .fl-w[data-g='-1'] { -webkit-mask-image: none; mask-image: none; opacity: .5; }
+/* the copies running ahead of the word while it rolls */
+.fl-w[data-g='1']::before, .fl-w[data-g='1']::after, .fl-w[data-g='-1']::before, .fl-w[data-g='-1']::after { content: attr(data-w); position: absolute; inset-inline-start: 0; top: 0; white-space: nowrap; -webkit-text-fill-color: rgba(var(--gh), .34); }
+.fl-w[data-g='1']::before { transform: translateY(-1.1em); } .fl-w[data-g='1']::after { transform: translateY(-2.2em); -webkit-text-fill-color: rgba(var(--gh), .14); }
+.fl-w[data-g='-1']::before { transform: translateY(1.1em); } .fl-w[data-g='-1']::after { transform: translateY(2.2em); -webkit-text-fill-color: rgba(var(--gh), .14); }
+.fl-h:not(.k-slam) .fl-m { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16% 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16% 84%, transparent 100%); }
+/* three words, each in its own reel */
+.fl-pw { top: 33cqw; height: 50cqw; line-height: 1; } .fl-pc { position: relative; display: grid; place-items: center; }
+.fl-pw .fl-pd, .fl-pw .fl-pf { grid-area: 1 / 1; padding: .06em .08em .2em; color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text; transform: translateY(calc(var(--n, 0) * 1.02em)); }
+.fl-pd { background-image: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.12)); } .fl-pd.n1 { background-image: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.07)); } .fl-pd.n2 { background-image: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); }
+.fl-pf { background-image: linear-gradient(180deg, #FFFFFF 24%, #C2C6CB 84%); }
+.fl-pw { overflow: hidden; } .fl-pw { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26% 74%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 26% 74%, transparent 100%); }
+.fl-pg { background: radial-gradient(closest-side, rgba(247,192,50,.34), transparent); }
+.fl-sc[data-s='logo'] .fl-em { top: 31cqw; } .fl-sc[data-s='logo'] .fl-name { top: 82.500cqw; } .fl-sc[data-s='logo'] .fl-sub { top: 94cqw; }

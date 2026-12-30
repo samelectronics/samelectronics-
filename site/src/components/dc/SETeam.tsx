@@ -69,7 +69,7 @@ function render(v: Vals) {
                         </span>
                         <h3>{b.role}</h3>
                         {b.name ? (
-                          <span className="tm-name">
+                          <span className="tm-name" data-no-i18n="" dir="ltr">
                             {b.name}
                           </span>
                         ) : (

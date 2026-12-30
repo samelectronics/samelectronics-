@@ -5545,5 +5545,7 @@ const DICT: Record<string, string> = {
   "Add your phone.": "گوشی‌ات را اضافه کن.",
   "See what fits.": "ببین چه می‌خورد.",
   "In 24 languages.": "به ۲۴ زبان.",
+  "Branch Manager": "مدیر شعبه",
+  "Operations & Sales Manager": "مدیر عملیات و فروش",
 };
 export default DICT;

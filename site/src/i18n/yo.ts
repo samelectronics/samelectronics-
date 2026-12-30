@@ -5229,5 +5229,7 @@ const DICT: Record<string, string> = {
   "Add your phone.": "Fi fóònù rẹ kún un.",
   "See what fits.": "Wo ohun tó bá a mu.",
   "In 24 languages.": "Ní èdè 24.",
+  "Branch Manager": "Alákòóso Ẹ̀ka",
+  "Operations & Sales Manager": "Alákòóso Ìṣiṣẹ́ àti Títà",
 };
 export default DICT;

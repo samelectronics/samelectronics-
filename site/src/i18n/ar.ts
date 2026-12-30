@@ -6148,4 +6148,6 @@ export const R8: Record<string, string> = {
   "See what fits.": "شاهد ما يناسبه.",
   "In 24 languages.": "بـ 24 لغة.",
   "DESTINATIONS": "وجهات",
+  "Branch Manager": "مدير الفرع",
+  "Operations & Sales Manager": "مدير العمليات والمبيعات",
 };

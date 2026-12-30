@@ -52,7 +52,7 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
       </button>
       {open ? (
         <span className="lgm" role="dialog" aria-label={tr('Quick settings')}>
-          {/* R40 H39: the same family as the welcome pop-up: Samsoom's stage beside a wide sheet; all 24 languages in view, nothing to scroll */}
+          {/* owner (30 Dec): "it opens so hugely and it is just languages and settings": a small list that unrolls from the globe */}
           <span className="lgm-b">
             <span className="lgm-top">
               <span className="lgm-tabs" role="tablist">
@@ -64,8 +64,8 @@ export default function LangMenu({ up = false, dark = false }: { up?: boolean; d
             {tab === 'lang' ? (
               <span className="lgm-g" role="listbox" aria-label={tr('Language')} onPointerLeave={() => setHov(null)}>
                 {ranked.map((l) => (
-                  <button key={l.id} type="button" role="option" aria-selected={l.id === cur} className={l.id === cur ? 'on' : ''} lang={l.id} onPointerEnter={() => setHov(l.id)} onFocus={() => setHov(l.id)} onClick={() => pick(l.id)}>
-                    <b dir="auto">{l.name}</b><small lang={cur}>{langLabel(l.id, cur)}</small>
+                  <button key={l.id} ref={l.id === cur ? (el) => { const g = el?.parentElement; if (el && g && !g.dataset.at) { g.dataset.at = '1'; g.scrollTop = el.offsetTop - g.clientHeight / 2 + el.clientHeight / 2; } } : undefined} type="button" role="option" aria-selected={l.id === cur} className={l.id === cur ? 'on' : ''} lang={l.id} onPointerEnter={() => setHov(l.id)} onFocus={() => setHov(l.id)} onClick={() => pick(l.id)}>
+                    <b dir="auto">{l.name}</b>{langLabel(l.id, cur) !== l.name ? <small lang={cur}>{langLabel(l.id, cur)}</small> : null}
                   </button>
                 ))}
               </span>

@@ -5231,5 +5231,7 @@ const DICT: Record<string, string> = {
   "Add your phone.": "ስልክዎን ያክሉ።",
   "See what fits.": "የሚገጥመውን ይመልከቱ።",
   "In 24 languages.": "በ24 ቋንቋዎች።",
+  "Branch Manager": "የቅርንጫፍ ሥራ አስኪያጅ",
+  "Operations & Sales Manager": "የሥራ ክንውን እና የሽያጭ ሥራ አስኪያጅ",
 };
 export default DICT;

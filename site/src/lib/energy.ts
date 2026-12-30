@@ -96,9 +96,8 @@ class Gutter {
     this.s.pads.forEach(([px, py, r]) => { // a pad appears when the trace that ends on it has arrived; solid and lit with a halo ring, as on the Live Board
       let ok = true; if (reveal) { ok = this.trs.some((tr, i) => full(i) && Math.hypot(tr.pts[tr.pts.length - 1][0] - px, tr.pts[tr.pts.length - 1][1] - py) < 3); }
       if (!ok) return; const rr = Math.max(2.6, r * 0.72);
-      if (this.s.tone === 'light') { /* R36 H7 (owner: "circuit glows on Deals look cartoonish"): on light sections a pad is a crisp
-        graphite ring with a small yellow core, no blurred halo, like the hero board */ ctx.save(); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(38,40,43,.45)'; ctx.fillStyle = '#F2F3F5'; ctx.beginPath(); ctx.arc(px, py, rr + 0.8, 0, 7); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#F7C032'; ctx.beginPath(); ctx.arc(px, py, Math.max(1.4, rr * 0.5), 0, 7); ctx.fill(); ctx.restore(); return; }
+      if (this.s.tone === 'light') { /* owner (30 Dec: "now they have this cheap circular end"): no hollow ring; the same solid lit
+        pad as on graphite, with only a faint warm halo so it stays clean on white (H7) */ ctx.save(); ctx.fillStyle = 'rgba(247,192,50,.22)'; ctx.beginPath(); ctx.arc(px, py, rr + 2.4, 0, 7); ctx.fill(); ctx.fillStyle = '#F0B323'; ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.fill(); ctx.restore(); return; }
       ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.stroke();
       ctx.save(); ctx.shadowColor = `rgba(${L.halo},.75)`; ctx.shadowBlur = 7; ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.fill(); ctx.restore(); });
     if (this.s.tone === 'light') { ctx.fillStyle = 'rgba(38,40,43,.5)'; this.s.joints.forEach(([jx, jy]) => { ctx.beginPath(); ctx.arc(jx, jy, 1.8, 0, 7); ctx.fill(); }); return; }
