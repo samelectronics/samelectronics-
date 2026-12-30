@@ -170,3 +170,10 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .t-g { --we: #FFD65A; --pd: #FFD65A; --sk: #FFE59A; } .t-w { --we: #FFC21A; --pd: #FFC21A; --sk: #FFD65A; } .t-y { --we: #FFE07A; --pd: #FFE07A; --sk: #FFE9A8; }
 /* the shading is painted inside the word's own box: room below for deep letters (the dots of the Arabic yeh, Hindi, Malayalam) */
 .fl .fl-w { padding-bottom: .36em; margin-bottom: -.36em; background-size: 100% 100%; }
+
+/* 30 Dec: the sliding type wall */
+.fl-bg { overflow: hidden; will-change: auto; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.3) 26%, #000 46%); mask-image: linear-gradient(180deg, rgba(0,0,0,.3) 26%, #000 46%); }
+.fl-tl { position: absolute; inset: -14cqw -20cqw; display: flex; flex-direction: column; justify-content: center; transform: rotate(-9deg); direction: ltr; }
+.fl-rw { flex: none; white-space: pre; font: 800 27cqw/.9 'Space Grotesk', Inter, sans-serif; letter-spacing: -.045em; color: var(--ra); will-change: transform; }
+.fl-sc.t-g { --ra: rgba(255,255,255,.055); --rb: rgba(247,192,50,.85); } .fl-sc.t-w { --ra: rgba(38,40,43,.06); --rb: rgba(247,192,50,.9); } .fl-sc.t-y { --ra: rgba(38,40,43,.085); --rb: rgba(38,40,43,.2); }
+.fl-rw.hot { color: var(--rb); }

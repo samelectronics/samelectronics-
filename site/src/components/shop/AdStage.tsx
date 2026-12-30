@@ -1,9 +1,9 @@
 'use client';
 // Every advert in the Shop is this one stage, in three sizes (big · side · row), so they all follow the same rules:
-//  · one circuit-board wall in yellow, then graphite, then white, always in that order
+//  · one clean wall in yellow, then graphite, then white, always in that order; its topic slides across it in giant letters (owner, 30 Dec: no circuits)
 //  · one message, one object: a small line, a two-line title, one sentence and a button on one side, the part on the other,
 //    always in the same place and always filling the same space
-//  · the power runs along the board to the part; the next advert wipes over the last one
+//  · the letters rush in and settle into a glide behind the part; the next advert wipes over the last one
 //  · one shared clock: adverts side by side change one after the other and never wear the same colour at the same moment
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { T } from '@/components/site/ui';
@@ -11,13 +11,17 @@ import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import LiveSam from '@/components/samsoom/LiveSam';
 import Medal from '@/components/account/Medal';
 import { GradeTag } from './Tags';
-import ROUTES from './adRoutes.json';
 
 export type AdFx = 'grades' | 'fix' | 'parts' | 'card' | 'medals' | 'sam';
-export type AdItem = { id: string; k: string; brand?: string; a: string; b?: string; d?: React.ReactNode; cta: string; href?: string; go?: () => void; pic?: string; loose?: boolean; fx?: AdFx };
+export type AdItem = { id: string; k: string; /** the giant sliding word, when the small line is not the best one */ w?: string; brand?: string; a: string; b?: string; d?: React.ReactNode; cta: string; href?: string; go?: () => void; pic?: string; loose?: boolean; fx?: AdFx };
 export const BEAT = 6000;
 const O = '/assets/shopads/', TONES = ['y', 'd', 'w'] as const;
-const PATHS = (ROUTES as number[][][]).map((r) => 'M' + r.map((p) => p.join(' ')).join('L'));
+
+/** the giant sliding letters: the advert's own topic, leaning lines, neighbours running against each other */
+function Run({ w }: { w: string }) {
+  const n = Math.max(2, Math.ceil(26 / (w.length + 2))), set = Array.from({ length: n }, (_, i) => <i key={i}>{w}</i>);
+  return <span className="adz-wall" aria-hidden="true" data-no-i18n=""><span className="adz-fade"><span className="adz-tilt">{[0, 1, 2, 3, 4].map((r) => <span key={r} className="adz-rw"><span className="adz-ru"><b>{set}</b><b>{set}</b></span></span>)}</span></span></span>;
+}
 
 /** a title of one sentence becomes two balanced lines; two sentences stay two lines */
 export function twoLines(t: string): [string, string?] {
@@ -45,7 +49,7 @@ function Layer({ a, tone, n, size, out }: { a: AdItem; tone: 'y' | 'd' | 'w'; n:
   useLayoutEffect(() => { const el = ti.current; if (!el) return; const w = Math.max(...[...el.querySelectorAll('i')].map((x) => x.offsetWidth)); if (w) setFit((f) => Math.max(.45, Math.min(1, (el.parentElement!.clientWidth - parseFloat(getComputedStyle(el.parentElement!).paddingInlineStart) - parseFloat(getComputedStyle(el.parentElement!).paddingInlineEnd)) / (w / f)))); }, [l1, l2]);
   return (
     <span className={'adz-l ' + (out ? 'out' : 'in')} data-t={tone} data-e={n % 4} aria-hidden={out || undefined}>
-      <span className="adz-wall" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="xMaxYMid slice">{PATHS.map((d, i) => <path key={i} d={d} pathLength={100} style={{ ['--p' as string]: (i * 7) % 17 } as React.CSSProperties} />)}</svg></span>
+      <Run w={(a.brand ? a.k.split('·')[0].trim() : (T(a.w || a.k) as string)).toLocaleUpperCase()} />
       <span className="adz-obj" aria-hidden="true"><span className="adz-in" key={a.id}><Obj a={a} size={size} /></span></span>
       <span className="adz-tx">
         <span className="adz-k">{a.brand ? <SEBrandLogo brand={a.brand} h={16} fit="90x18" color={tone === 'd' ? '#FFFFFF' : '#26282B'} /> : T(a.k)}</span>

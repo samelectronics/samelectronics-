@@ -1,7 +1,7 @@
 /* The two phone films (R43): the teardown's phone (a picture inside a 3D scene) and the test rig's phone, plus the Shop banner.
  * Same look as the hero iPad's film (src/components/home/film): a studio wall, one message per scene, one real object, a clear margin
  * all round, one kind of cut. A message about us (take any phone apart, tested, warranty, in stock) is words alone, no parts.
- * The wall is a real circuit board drawn by scripts/film/pcb.py; RT holds its live lines, so the current runs inside the copper. The teardown tells "take any phone apart", the rig tells "tested, with a warranty".
+ * The wall is one clean colour with the scene's topic sliding across it in giant leaning letters (no circuits). The teardown tells "take any phone apart", the rig tells "tested, with a warranty".
  * API: window.SETdAd.create(canvas, { reel: 'td' | 'rig' }) -> { draw(t), dur, logoT, closeStart, closeLen, hold, setLib, scenes } */
 (function () {
   const Y = '#F7C032', G = '#26282B';
@@ -13,7 +13,6 @@
   const FAM = [['Display', 'samsung-sp', ['SCR']], ['Power & charging', 'part-bat-samsung', ['BAT', 'FLX']], ['Housing', 'part-bcv-samsung', ['BCV', 'FRM']], ['Cameras', 'part-cam-samsung', ['CAM']], ['Audio & sensors', 'part-aud', []], ['Flex & small parts', 'part-flx', ['SML']], ['Accessories', 'part-acc', []], ['Tools', 'part-tools', ['TLS'], 'Coming soon']];
   const BR = ['apple', 'samsung', 'xiaomi', 'huawei', 'google', 'oppo', 'honor', 'vivo', 'redmi', 'poco', 'oneplus', 'realme', 'infinix', 'tecno', 'nokia'];
 
-  const RT = {p:[[108,27.47,99.61,27.47,94.97,32.11,94.97,62],[108,26.49,99.2,26.49,93.99,31.7,93.99,59.4],[108,25.51,98.8,25.51,93.01,31.3,93.01,56.8],[108,24.53,98.39,24.53,92.03,30.89,92.03,54.2],[-8,156.53,3.61,156.53,12.61,165.53,27,165.53],[-8,157.51,3.2,157.51,12.2,166.51,24.4,166.51],[-8,158.49,2.8,158.49,11.8,167.49,21.8,167.49],[-8,159.47,2.39,159.47,11.39,168.47,19.2,168.47],[108,150.98,98.41,150.98,92.98,156.41,92.98,167.2],[108,150,98,150,92,156,92,169.6],[108,149.02,97.59,149.02,91.02,155.59,91.02,172]],pm:[[-8,131.55,18.98,131.55,27.98,122.55,68.98,122.55,77.98,113.55,108,113.55],[-8,132.53,19.39,132.53,28.39,123.53,69.39,123.53,78.39,114.53,108,114.53],[-8,133.51,19.8,133.51,28.8,124.51,69.8,124.51,78.8,115.51,108,115.51],[-8,134.49,20.2,134.49,29.2,125.49,70.2,125.49,79.2,116.49,108,116.49],[-8,135.47,20.61,135.47,29.61,126.47,70.61,126.47,79.61,117.47,108,117.47],[-8,136.45,21.02,136.45,30.02,127.45,71.02,127.45,80.02,118.45,108,118.45],[-8,142.02,17.59,142.02,25.59,134.02,40.8,134.02],[-8,143,18,143,26,135,43.4,135],[-8,143.98,18.41,143.98,26.41,135.98,46,135.98],[108,126.98,84.41,126.98,75.41,135.98,56,135.98],[108,126,84,126,75,135,58.6,135],[108,125.02,83.59,125.02,74.59,134.02,61.2,134.02],[108,27.47,99.61,27.47,94.97,32.11,94.97,62],[108,26.49,99.2,26.49,93.99,31.7,93.99,59.6],[108,25.51,98.8,25.51,93.01,31.3,93.01,57.2],[108,24.53,98.39,24.53,92.03,30.89,92.03,54.8],[14.53,220,14.53,196.61,6.53,188.61,6.53,168],[15.51,220,15.51,196.2,7.51,188.2,7.51,170.4],[16.49,220,16.49,195.8,8.49,187.8,8.49,172.8],[17.47,220,17.47,195.39,9.47,187.39,9.47,175.2]]};
   function create(cv, opts) {
     const x = cv.getContext('2d'), W = cv.width, H = cv.height, u = W / 100, M = 11 * u, REEL = (opts && opts.reel) || 'td', TOP = (REEL === 'td' ? 27 : 19) * u;
     const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
@@ -26,18 +25,15 @@
       let c = walls[t]; if (!c) { c = walls[t] = mk(W, H); const q = c.getContext('2d'), g = q.createLinearGradient(0, 0, 0, H);
         (t === 'g' ? [[0, '#4C4D50'], [.34, '#3D3E41'], [.7, '#2B2D30'], [1, '#232528']] : t === 'y' ? [[0, '#F9C63E'], [.5, Y], [.82, '#EDB427'], [1, '#F2BA2C']] : [[0, '#FBFCFC'], [.58, '#EEF0F2'], [.8, '#E2E5E8'], [1, '#EBEDEF']]).forEach(([o, k]) => g.addColorStop(o, k)); q.fillStyle = g; q.fillRect(0, 0, W, H); }
       x.drawImage(c, 0, 0); };
-    // the live lines as paths in the wall's own units
-    const line = (q) => { const p = new Path2D(); let L = 0; for (let i = 0; i < q.length; i += 2) { if (i) { p.lineTo(q[i], q[i + 1]); L += Math.hypot(q[i] - q[i - 2], q[i + 1] - q[i - 1]); } else p.moveTo(q[0], q[1]); } return { p, L, ex: q[q.length - 2], ey: q[q.length - 1] }; };
-    const LINES = { p: RT.p.map(line), pm: RT.pm.map(line) }, LAG = { p: [0, 0, 0, 0, .7, .7, .7, .7, 1.2, 1.2, 1.2], pm: [0, 0, 0, 0, 0, 0, .45, .45, .45, .45, .45, .45, .9, .9, .9, .9, .9, .9, .9, .9] };
-    const pics = {};
+    // the topic in giant leaning letters: they rush in, then glide, neighbours running against each other. Quiet behind the words.
+    const WORD = { tested: ['Tested'], grades: ['Warranty'], brands: ['Brands'], since: ['2003'], apart: ['Screens', 'Batteries', 'Cameras'], shelf: ['In stock'], final: ['Quality', 'Warranty', 'Price'] }, rows = {}; let now = null, veil = null;
+    const row = (id, t, hot) => { const k = id + t + hot + (document.documentElement.lang || ''); if (rows[k]) return rows[k]; const ws = WORD[id] || (id.slice(0, 3) === 'fam' ? [FAM[+id.slice(3)][0]] : ['Parts']), z = 26 * u, s = ws.map((w) => T(w).toLocaleUpperCase()).join('   ') + '   ', f = '800 ' + z + 'px ' + SG;
+      x.save(); x.font = f; try { x.letterSpacing = -.045 * z + 'px'; } catch (e) { /* older browsers */ } const w = Math.max(1, x.measureText(s).width); x.restore(); const c = mk(w, z * 1.25), q = c.getContext('2d'); q.font = f; try { q.letterSpacing = -.045 * z + 'px'; } catch (e) { /* older browsers */ } q.textBaseline = 'alphabetic'; q.fillStyle = hot ? (t === 'y' ? 'rgba(38,40,43,.2)' : 'rgba(247,192,50,.85)') : t === 'g' ? 'rgba(255,255,255,.055)' : t === 'w' ? 'rgba(38,40,43,.06)' : 'rgba(38,40,43,.085)'; q.fillText(s, 0, z * .95); return (rows[k] = c); };
     // wall(tone, seconds into the scene, words alone?)
-    const wall = (t, l, msg) => { const set = msg ? 'pm' : 'p', im = pics[set + t] || (pics[set + t] = img('/assets/film/walls/' + set + t + '.webp')), rt = RTL(); if (!ok(im)) { plain(t); return; }
-      x.save(); if (rt) { x.translate(W, 0); x.scale(-1, 1); } const ih = W * im.naturalHeight / im.naturalWidth; x.drawImage(im, 0, 0, W, Math.max(H, ih)); x.scale(u, u); x.lineJoin = 'round'; x.lineCap = 'butt';
-      const c = t === 'y' ? '255,224,122' : t === 'w' ? '255,194,26' : '255,214,90';
-      LINES[set].forEach((r, i) => { const first = LINES[set].findIndex((_, k) => LAG[set][k] === LAG[set][i]), a = (l || 0) - .05 - LAG[set][i] - (i - first) * .07; if (a < 0) return; const through = set === 'pm' && i < 6, run = through ? 1.15 : .8, d = (a % (through ? 1.7 : 2.1)) / run * (r.L + 26), warm = a > run ? 1 : 0;
-        if (d < r.L + 26) [[7, .1, 2.3], [9, .2, 1], [26, .3, .42], [14, .5, .42], [5, .95, .42]].forEach(([n, o, w]) => { const s = Math.max(0, d - n), e = Math.min(r.L, d); if (e <= s) return; x.setLineDash([e - s, 999]); x.lineDashOffset = -s; x.lineWidth = w; x.strokeStyle = 'rgba(' + c + ',' + o + ')'; x.stroke(r.p); }); x.setLineDash([]);
-        if (!through) { const hit = Math.max(warm * .5, d > r.L ? 1 - (d - r.L) / 40 : 0); if (hit > 0) { const g = x.createRadialGradient(r.ex, r.ey, 0, r.ex, r.ey, 2.8); g.addColorStop(0, 'rgba(' + c + ',' + .5 * hit + ')'); g.addColorStop(1, 'rgba(' + c + ',0)'); x.fillStyle = g; x.fillRect(r.ex - 3, r.ey - 3, 6, 6); x.lineWidth = .36; x.strokeStyle = 'rgba(' + c + ',' + hit + ')'; x.beginPath(); x.arc(r.ex, r.ey, .52, 0, 6.283); x.stroke(); } } });
-      x.restore(); };
+    const wall = (t, l, msg) => { plain(t); const id = now ? now.id : 'final', z = 26 * u, lh = z * .9, n = Math.ceil(H / lh) + 3, loud = !msg && id !== 'final' && id !== 'since' && id !== 'brands' ? 4 : -1; l = l || 0;
+      if (!veil) veil = mk(W, H); const q = veil.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); q.save(); q.translate(W / 2, H / 2); q.rotate(-.157); q.translate(-W / 2, -H / 2);
+      for (let i = 0; i < n; i++) { const c = row(id, t, i === loud), d = i % 2 ? -1 : 1, p = d * (l * (i === loud ? 5.5 : 3.6) - (1 - out(K(l, i * .04, 1.5))) * 70) * u - i * 23 * u; let X = ((p % c.width) + c.width) % c.width - c.width - W * .3; for (; X < W * 1.3; X += c.width) q.drawImage(c, X, (i - 1.2) * lh); } q.restore();
+      q.globalCompositeOperation = 'destination-in'; const g = q.createLinearGradient(0, 0, 0, H); (msg ? [[0, 1], [.4, 1], [.62, .4], [1, .4]] : [[0, .35], [.24, .35], [.44, 1], [1, 1]]).forEach(([o, a]) => g.addColorStop(o, 'rgba(0,0,0,' + a + ')')); q.fillStyle = g; q.fillRect(0, 0, W, H); x.drawImage(veil, 0, 0); };
     const shade = (t, y, z, h) => { const g = x.createLinearGradient(0, y + z * .1, 0, y + z * .95); (h && t === 'g' ? ['#FFD767', '#F0AE1B'] : t === 'g' ? ['#FFFFFF', '#C4C8CD'] : ['#55585D', '#1F2123']).forEach((c, i) => g.addColorStop(i, c)); return g; }; // letters lit from the top, deeper at the foot
     const ink = (t) => (t === 'g' ? '#fff' : G), hot = (t) => (t === 'g' ? Y : G);
     const contact = (cx, cy, r, t, a) => { x.save(); x.translate(cx, cy); x.scale(1, .16); const g = x.createRadialGradient(0, 0, 0, 0, 0, r), k = (t === 'g' ? .55 : .34) * a; g.addColorStop(0, 'rgba(26,27,29,' + k + ')'); g.addColorStop(1, 'rgba(26,27,29,0)'); x.fillStyle = g; x.fillRect(-r, -r, r * 2, r * 2); x.restore(); };
@@ -96,11 +92,11 @@
     // the teardown phone's own status bar, in the ink of the scene
     const status = (t) => { if (REEL !== 'td') return; const d = new Date(), c = ink(t), m = 13 * u, y = 8.4 * u; small(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), m, y, c, 3.9 * u, { al: 'left' }); x.fillStyle = c; for (let j = 0; j < 4; j++) x.fillRect(W - m - 12 * u + j * 1.4 * u, y + 1.2 * u - (j + 1) * .6 * u, .9 * u, (j + 1) * .6 * u); x.fillRect(W - m - 5 * u, y - 1.2 * u, 5 * u, 2.4 * u); };
     let TOT = 0; S.forEach((s) => { s.t0 = TOT; TOT += s.d; }); const CUT = .45;
-    const run = (s, l) => { x.save(); try { s.f(l); } finally { x.restore(); } };
+    const run = (s, l) => { now = s; x.save(); try { s.f(l); } finally { x.restore(); } };
     function draw(t) { t = ((t % TOT) + TOT) % TOT; let i = S.length - 1; while (i > 0 && t < S[i].t0) i--; const s = S[i], l = t - s.t0; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
       if (i > 0 && l < CUT) { const p = S[i - 1], k = io(l / CUT), e = mix(-.45 * W, W, k), R = RTL(); run(p, p.d + l); x.save(); x.beginPath(); if (R) { x.moveTo(W - e - .45 * W, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(W - e, H); } else { x.moveTo(0, 0); x.lineTo(e + .45 * W, 0); x.lineTo(e, H); x.lineTo(0, H); } x.closePath(); x.clip(); run(s, l); x.restore(); status(l < CUT / 2 ? p.t : s.t); } else { run(s, l); status(s.t); } }
     // everything the film shows is asked for once, right away: each picture is small and shared with the Shop
-    if (REEL === 'rig') BR.forEach((b) => (brands[b] = img('/assets/brands/' + b + '.svg'))); else FAM.forEach((q) => pose(q[1], 960)); ['pg', 'pw', 'py', 'pmg', 'pmy'].forEach((q) => (pics[q] = img('/assets/film/walls/' + q + '.webp')));
+    if (REEL === 'rig') BR.forEach((b) => (brands[b] = img('/assets/brands/' + b + '.svg'))); else FAM.forEach((q) => pose(q[1], 960));
     return { draw, dur: TOT, logoT: S[S.length - 1].t0 + .1, closeStart: S[S.length - 1].t0, closeLen: S[S.length - 1].d, hold: () => {}, setLib: () => {}, scenes: S.map((s) => ({ id: s.id, t0: s.t0, d: s.d })) };
   }
   window.SETdAd = { create };

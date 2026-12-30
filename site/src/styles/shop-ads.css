@@ -6,16 +6,21 @@
 .adz[data-t='w'] { box-shadow: inset 0 0 0 1px rgba(38,40,43,.09), 0 22px 40px -30px rgba(38,40,43,.5); }
 .adz-l { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
 .adz-l.in { z-index: 1; } .adz-l.out { z-index: 0; }
-/* the board */
-.adz-wall { position: absolute; inset: 0; background: right center / cover no-repeat; }
-[dir='rtl'] .adz-wall { transform: scaleX(-1); }
-.adz-l[data-t='y'] .adz-wall { background-image: url(/assets/shopads/sy.webp); } .adz-l[data-t='d'] .adz-wall { background-image: url(/assets/shopads/sg.webp); } .adz-l[data-t='w'] .adz-wall { background-image: url(/assets/shopads/sw.webp); }
-.adz.side .adz-l[data-t='y'] .adz-wall { background-image: url(/assets/shopads/sy-s.webp); } .adz.side .adz-l[data-t='d'] .adz-wall { background-image: url(/assets/shopads/sg-s.webp); } .adz.side .adz-l[data-t='w'] .adz-wall { background-image: url(/assets/shopads/sw-s.webp); }
-.adz-wall svg { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
-.adz.live .adz-l.in .adz-wall svg { display: block; }
-.adz-wall path { fill: none; stroke: #FFE28A; stroke-width: .5; stroke-linecap: round; stroke-dasharray: 16 120; stroke-dashoffset: 17; animation: adzRun 2.9s calc(var(--p) * .16s) cubic-bezier(.45,.1,.5,1) infinite; }
-.adz-l[data-t='w'] .adz-wall path { stroke: #3D3E3F; } .adz-l[data-t='y'] .adz-wall path { stroke: #FFE9A6; }
-@keyframes adzRun { to { stroke-dashoffset: -100; } }
+/* the wall: one clean colour, and the topic in giant leaning letters gliding across it. Calm behind the words, strong around the part */
+.adz-wall { position: absolute; inset: 0; direction: ltr; overflow: hidden; --a: rgba(38,40,43,.085); --b: rgba(38,40,43,.17); background: linear-gradient(115deg, #F9C842, #F5BB28); }
+.adz-l[data-t='d'] .adz-wall { --a: rgba(255,255,255,.055); --b: rgba(247,192,50,.8); background: linear-gradient(115deg, #45474A, #2C2E31); }
+.adz-l[data-t='w'] .adz-wall { --a: rgba(38,40,43,.06); --b: rgba(247,192,50,.85); background: linear-gradient(115deg, #FFFFFF, #EFF1F3); }
+.adz-tilt { position: absolute; inset: -30% -8%; display: flex; flex-direction: column; justify-content: center; transform: rotate(-9deg); }
+.adz-wall { --m: 90deg; } [dir='rtl'] .adz-wall { --m: 270deg; }
+.adz-fade { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(var(--m), rgba(0,0,0,.28) 30%, #000 66%); mask-image: linear-gradient(var(--m), rgba(0,0,0,.28) 30%, #000 66%); }
+.adz-rw { display: block; flex: none; color: var(--a); font: 800 var(--rs, 150px)/.88 'Space Grotesk', Inter, sans-serif; letter-spacing: -.045em; white-space: nowrap; }
+.adz.big .adz-rw { --rs: 150px; } .adz.side .adz-rw { --rs: 74px; } .adz.row .adz-rw { --rs: 108px; }
+.adz-ru { display: inline-flex; will-change: transform; animation: adzRun 38s linear infinite; } .adz-rw:nth-child(even) .adz-ru { animation-direction: reverse; animation-duration: 30s; }
+.adz-ru b { display: inline-flex; font: inherit; } .adz-ru i { font-style: normal; padding-inline-end: .32em; }
+.adz-rw:nth-child(3) { color: var(--b); -webkit-mask-image: linear-gradient(var(--m), transparent 50%, #000 74%); mask-image: linear-gradient(var(--m), transparent 50%, #000 74%); }
+@keyframes adzRun { to { transform: translateX(-50%); } }
+.adz-l.in .adz-rw { animation: adzRush 1.5s cubic-bezier(.1, .9, .2, 1) both; } .adz-l.in .adz-rw:nth-child(even) { animation-name: adzRush2; }
+@keyframes adzRush { from { transform: translateX(46%); } } @keyframes adzRush2 { from { transform: translateX(-46%); } }
 /* words: always the same side, the same height, the same sizes */
 .adz-tx { position: absolute; z-index: 2; inset-block: 0; inset-inline-start: 0; width: 58%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-inline: clamp(20px, 4.6cqw, 52px) 10px; color: #26282B; text-align: start; }
 .adz-l[data-t='d'] .adz-tx { color: #fff; }
@@ -73,12 +78,12 @@ html.se-o-hold body:not(#r0):not(#r1):not(#r2):not(#r3) .adz.live :is(.adz-l, .a
 .adz:focus-visible { outline: 3px solid #F7C032; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .adz *, .adz *::after { animation: none !important; } .adz-gr:first-child { opacity: 1; } .adz-pic.now { clip-path: none; } .adz-pic.was { opacity: 0; } }
 /* upright tablet and phone: the same stages, smaller; on the phone the big one stands alone (the small ones play between the parts) */
-@media (max-width: 1100px) { .adz-top { gap: 12px; margin-bottom: 18px; } .adz.big { height: 316px; } .adz.side { height: 152px; border-radius: 18px; } .adz.row { height: 232px; border-radius: 20px; } .adz.side .adz-d { display: none; } .adz.side .adz-tx { padding-inline: 16px 6px; } .adz.side .adz-k { font-size: 10.5px; } .adz.side .adz-go { padding: 0 10px; font-size: 11.5px; gap: 5px; } }
+@media (max-width: 1100px) { .adz.big .adz-rw { --rs: 118px; } .adz.side .adz-rw { --rs: 60px; } .adz.row .adz-rw { --rs: 90px; } .adz-top { gap: 12px; margin-bottom: 18px; } .adz.big { height: 316px; } .adz.side { height: 152px; border-radius: 18px; } .adz.row { height: 232px; border-radius: 20px; } .adz.side .adz-d { display: none; } .adz.side .adz-tx { padding-inline: 16px 6px; } .adz.side .adz-k { font-size: 10.5px; } .adz.side .adz-go { padding: 0 10px; font-size: 11.5px; gap: 5px; } .adz .adz-go { white-space: nowrap !important; } .adz.side .adz-disc { transform: scale(.82); } }
 @media (max-width: 700px) {
   .adz-top { grid-template: auto / minmax(0, 1fr); margin-bottom: 14px; } .adz-top > .adz.big { grid-row: auto; } .adz-top > .adz.side { display: none; }
-  .adz.big, .adz.row { height: 196px; border-radius: 18px; }
+  .adz.big, .adz.row { height: 196px; border-radius: 18px; } .adz.big .adz-rw, .adz.row .adz-rw { --rs: 72px; }
   .adz.big .adz-tx, .adz.row .adz-tx { width: 62%; padding-inline: 18px 8px; } .adz.big .adz-t, .adz.row .adz-t { --ts: 25px; }
-  .adz .adz-k { font-size: 11px; margin-bottom: 6px !important; } .adz .adz-d { font-size: 12px; line-height: 1.35; margin-top: 6px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .adz .adz-k { font-size: 11px; margin-bottom: 6px !important; } .adz .adz-d { font-size: 12px; line-height: 1.35; margin-top: 6px !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .adz.big .adz-go, .adz.row .adz-go { margin-top: 11px; min-height: 34px; padding: 0 13px; font-size: 12.5px; border-radius: 10px; }
   .adz .adz-obj, .adz.row .adz-obj { width: 36%; inset-block: 14% 10%; inset-inline-end: 3%; } .adz .adz-bar { top: 13px; inset-inline-end: 14px; gap: 4px; } .adz .adz-bar i { width: 4px; height: 3px; } .adz .adz-bar i.on { width: 16px; }
 }

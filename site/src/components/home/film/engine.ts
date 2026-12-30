@@ -1,7 +1,6 @@
 // R43 · the Home films. Real pieces of the Shop (photographed by scripts/film/shoot.mjs) and the real part pictures stand
 // as separate objects in real 3D (CSS perspective) in front of a studio wall. One message per scene, a clear margin on
 // every side, one kind of cut. `draw(t)` places everything for one moment, so the film can be paused, rewound and tested.
-import ROUTES from './routes.json';
 
 // the languages whose Shop pieces are photographed (scripts/film/shoot-lang.mjs)
 const FILM = new Set('en ar es fr fa ru hi ur tl ml ca de it pt ro zh gl eu sw am ha yo om ig'.split(' '));
@@ -37,34 +36,21 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   document.fonts?.ready.then(() => { ver++; });
   const A = '/assets/film/' + (FILM.has(lang.slice(0, 2)) ? lang.slice(0, 2) : 'en') + '/p-', S: Scene[] = [];
 
-  // the wall is a real circuit board (scripts/film/pcb.py: fine parallel copper, 45 degree bends, plated holes, one low light from
-  // the corner). Its live lines come from the same script, so the current runs exactly inside the copper: a thin glint with a long
-  // fading tail, a little light on the board around it, and each hole lights when it arrives
-  type Route = [string, number, number[]]; // path, line width, where on the path (0..1) its hole sits
-  const WIDE = .36, EDGE: Route[] = ROUTES.edge.map((d) => [d, WIDE, [1]]), BUS = [[0, 4], [4, 4], [8, 4], [12, 4]];
-  const wallPic = (n: string, share: number, to: HTMLElement) => pic('/assets/film/walls/' + n + (px * share > 700 ? '' : '-s') + '.webp', 'fl-wp', to);
-  const TAIL: [number, number, number][] = [[7, .1, 6.5], [9, .2, 2.8], [24, .3, 1.15], [13, .5, 1.15], [5, .95, 1.15]]; // length, strength, width
-  const tone = (e: Element) => (e.closest('.t-w') ? 'w' : e.closest('.t-y') ? 'y' : 'g');
-  const board = (svg: SVGElement, set: Route[]) => { const NS = 'http://www.w3.org/2000/svg', mk = (n: string, at: Record<string, string | number>, to: Element) => { const e = document.createElementNS(NS, n) as SVGElement; for (const k in at) e.setAttribute(k, String(at[k])); to.appendChild(e); return e; };
-    const gs = set.map(([d, w, ps]) => { const g = mk('g', {}, svg), base = mk('path', { d, class: 'b', 'stroke-width': w }, g) as SVGPathElement, len = base.getTotalLength(), pts: DOMPoint[] = []; for (let i = 0; i <= 80; i++) pts.push(base.getPointAtLength(len * i / 80));
-      const tail = TAIL.map(([n, o, wd]) => ({ n, e: mk('path', { d, class: 'e', 'stroke-width': w * wd, 'stroke-opacity': o, 'stroke-dasharray': `${n} ${len * 2 + 60}` }, g) })), pads = ps.map((at) => { const c = base.getPointAtLength(len * at), cx = c.x, cy = c.y; return { at, h: mk('circle', { cx, cy, r: 2, class: 'h', fill: 'url(#flg-' + tone(svg) + ')' }, g), p: mk('circle', { cx, cy, r: .52, class: 'p' }, g) }; });
-      return { len, pts, tail, pads, hd: mk('circle', { r: 1.25, class: 'h', fill: 'url(#flg-' + tone(svg) + ')', cx: 0, cy: 0 }, g), hc: mk('circle', { r: .26, class: 'k', cx: 0, cy: 0 }, g) }; });
-    // q[i] = how far along its route each spark is, 0..1 (a little more, so the tail leaves too); outside that it is dark
-    return (q: number[], glow: number[][]) => gs.forEach((g, i) => { const x = q[i] * g.len, on = q[i] > 0 && x < g.len + 26; g.tail.forEach(({ n, e }) => { e.style.visibility = on ? '' : 'hidden'; if (on) e.setAttribute('stroke-dashoffset', (n - x).toFixed(2)); });
-      const h = on && q[i] <= 1, P = g.pts[Math.min(80, Math.max(0, Math.round(q[i] * 80)))]; [g.hd, g.hc].forEach((c) => { c.style.visibility = h ? '' : 'hidden'; if (h) c.setAttribute('transform', `translate(${P.x.toFixed(2)} ${P.y.toFixed(2)})`); });
-      g.pads.forEach((p, j) => { const v = glow[i][j]; p.h.style.opacity = Math.min(1, v).toFixed(2); p.p.style.opacity = Math.min(1, v * 1.4).toFixed(2); }); }); };
-  const svgIn = (to: HTMLElement, w = 100) => { to.innerHTML = `<svg viewBox="0 0 ${w} 142" preserveAspectRatio="xMidYMid slice"><defs>${['g', 'w', 'y'].map((t) => `<radialGradient id="flg-${t}"><stop offset="0" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="${t === 'y' ? .3 : .42}"/><stop offset="1" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="0"/></radialGradient>`).join('')}</defs></svg>`; return to.firstChild as SVGElement; };
-  const wires = (el: HTMLElement, tn: Tone, n: number) => { const bg = add('fl-bg', el); wallPic(tn, 1, bg); const w = add('fl-wires', bg), draw = board(svgIn(w), EDGE), lag = BUS.flatMap(([, c], b) => Array.from({ length: c }, (_, k) => ((b * 3 + n * 2) % 5) * .3 + k * .085));
-    // the current comes in along one bus after another, line behind line, and each hole stays warm after
-    return (l: number) => { const q = lag.map((w0) => { const a = l - .1 - w0; return a < 0 ? -1 : (a % 1.9) / .8; }); draw(q, q.map((x) => [x >= 1 ? .3 + Math.exp(-(x - 1) * 1.7) * .7 : x > 0 ? .22 : 0]));
-      bg.style.transform = `scale(${(1.09 - out(K(l, 0, 1.6)) * .05 - l * .004).toFixed(4)}) translate3d(${((n % 2 ? 1 : -1) * (.9 - l * .3)).toFixed(3)}%,${(-.8 + l * .16).toFixed(3)}%,0)`; }; };
+  // the wall (owner, 30 Dec: no circuits, bold sliding words): one clean colour, and the scene's own topic in giant leaning letters
+  // that rush in and settle into a glide, neighbours running against each other. It stays quiet behind the headline; one loud line
+  // passes behind the object
+  const WORDS: Record<string, string[]> = { logo: ['Quality', 'Warranty', 'Price'], punch: ['Quality', 'Warranty', 'Price'], find: ['Search'], choose: ['Original', 'Incell', 'AAA'], grades: ['Quality'], compare: ['Compare'], custom: ['Filters'], makers: ['Brands'],
+    device: ['My devices'], parts: ['Screens', 'Batteries', 'Cameras'], bulk: ['Wholesale'], order: ['WhatsApp'], samsoom: ['Samsoom'], since: ['2003', 'Dubai'], close: ['Screens', 'Batteries', 'Back covers', 'Cameras'] };
+  const slide = (el: HTMLElement, id: string, n: number) => { const bg = add('fl-bg', el), tl = add('fl-tl', bg), ws = (WORDS[id] || ['Parts']).map((w) => T(w).toLocaleUpperCase()), one = ws.join('   ') + '   ', line = one.repeat(Math.max(3, Math.ceil(44 / one.length))), quiet = /logo|punch|close|since|makers|custom|device/.test(id);
+    const rs = [0, 1, 2, 3, 4, 5, 6].map((i) => { const r = add('fl-rw' + (i === 4 && !quiet ? ' hot' : ''), tl); r.textContent = line; r.dir = 'ltr'; return r; });
+    return (l: number, push = 0) => rs.forEach((r, i) => { const d = (i + n) % 2 ? -1 : 1; r.style.transform = `translate3d(${(-60 - i * 9 % 23 + d * (l * (i === 4 ? 5.5 : 3.6) - (1 - out(K(l, i * .04, 1.5))) * 70 + push)).toFixed(3)}cqw,0,0)`; }); };
   // the ring that runs over the floor when something heavy lands
   const wave = (to: HTMLElement) => { const w = add('fl-wave', to); return (l: number) => { const k = K(l, 0, 0.7); css(w, `translate(-50%,-50%) scale(${0.25 + out(k) * 0.95})`, k > 0 && k < 1 ? (1 - k) * 0.9 : 0); }; };
   // a sentence that lives in the dictionary as one piece is laid on two lines, split where the two halves are closest in length
   const two = (s: string): [string, string] => { const w = T(s).split(/\s+/); if (w.length < 2) return [T(s), '']; let b = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; b = i; } } return [w.slice(0, b).join(' '), w.slice(b).join(' ')]; };
 
   const scene = (id: string, d: number, tone: Tone, build: (el: HTMLElement) => (l: number) => void) => {
-    const el = add('fl-sc t-' + tone, root); el.dataset.s = id; const w = id === 'punch' ? () => {} : wires(el, tone, S.length), at = build(el);
+    const el = add('fl-sc t-' + tone, root); el.dataset.s = id; const w = id === 'punch' ? () => {} : slide(el, id, S.length), at = build(el);
     S.push({ id, d, tone, el, at: (l) => { w(l); at(l); } });
   };
   // the headline: bold shaded letters that roll in like the reels of a counter, faded copies of the word running ahead of it.
@@ -95,17 +81,13 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   scene('logo', 2.8, 'g', (el) => { const e = emblem(el), n = add('fl-name', el), m = add('fl-w', add('fl-m', n, 'span'), 'span'), s = add('fl-sub', el); m.textContent = 'Sam Electronics'; m.dir = 'ltr'; s.textContent = T('Quality · Warranty · Price');
     return (l) => { e(l); m.style.transform = `translateY(${(1 - out(K(l, 0.55, 0.8))) * 112}%)`; css(s, '', K(l, 1, 0.5)); }; });
 
-  /* 1b · quality, warranty, price, each alone: the camera glides along one wall and one circuit; the word stands in a reel of
-     its own faded copies that runs up, then down; the spark reaches its pad and the word lights up */
-  scene('punch', 5.6, 'g', (el) => { el.classList.add('fl-run'); const wall = add('fl-wall', el), sv = add('fl-long', wall); const I = [0, 1, 2], MAIN = ROUTES.long.slice(0, 5), at = I.map((i) => .5 + (i - 1) * .2958);
-    wallPic('long', 3, sv); const sp = add('fl-ls', sv);
-    const draw = board(svgIn(sp, 324), ROUTES.long.map((d, i) => [d, WIDE, i < 5 ? [] : [(i - 5) % 6 < 3 ? 1 : 0]] as Route));
+  /* 1b · quality, warranty, price, each alone: the camera glides from one word to the next while the giant letters behind it
+     rush along; the word stands in a reel of its own faded copies that runs up, then down, and lights up */
+  scene('punch', 5.6, 'g', (el) => { el.classList.add('fl-run'); const run = slide(el, 'punch', 1), wall = add('fl-wall', el);
     const ws = ['Quality', 'Warranty', 'Price'].map((w, i) => { const b = add('fl-pw', wall), g = add('fl-pg', b, 'i'), c = add('fl-pc', b), t = T(w); [-2, -1, 0, 1, 2].forEach((n) => { const x = add('fl-pd n' + Math.abs(n), c, 'span'); x.textContent = t; x.style.setProperty('--n', String(n)); }); const f = add('fl-pf', c, 'span'); f.textContent = t; b.style.setProperty('--i', String(i)); return { b, c, d: c.children[2] as HTMLElement, f, g }; }); let done = -1;
-    const hit = [0.75, 2.3, 3.85], pos = (l: number) => (l < hit[0] ? at[0] * io(K(l, 0, hit[0])) : l < hit[1] ? mix(at[0], at[1], io(K(l, hit[0] + .55, 1))) : l < hit[2] ? mix(at[1], at[2], io(K(l, hit[1] + .55, 1))) : mix(at[2], 1.06, io(K(l, hit[2] + .8, 1.1))));
+    const hit = [0.75, 2.3, 3.85];
     return (l) => { if (done !== ver && ws[0].b.clientWidth) { done = ver; const w = ws[0].b.clientWidth, k = Math.min(1, ...ws.map(({ b, d }) => { b.style.fontSize = '19cqw'; return w / d.offsetWidth; })); ws.forEach(({ b }) => { b.style.fontSize = (19 * k).toFixed(2) + 'cqw'; }); }
-      const cam = io(K(l, hit[0] + .5, 1.02)) + io(K(l, hit[1] + .5, 1.02)); wall.style.transform = `translate3d(${(-cam * 100 - l * .5 * (1 - cam / 2)) * D}cqw,0,0)`;
-      const lit = hit.map((h) => (l > h ? .4 + Math.exp(-(l - h) * 3) * .6 : 0)); const side = ROUTES.long.slice(5).map((_, n) => { const w = (n / 6) | 0, k = n % 6, h = hit[w]; return k < 3 ? (l > h - .6 + k * .07 ? (l - h + .6 - k * .07) / .55 : -1) : (l > h + (k - 3) * .07 ? (l - h - (k - 3) * .07) / .75 : -1); });
-      draw([...MAIN.map((_, n) => pos(l - n * .035) + (l > .02 ? .004 : 0)), ...side], [...MAIN.map(() => []), ...side.map((_, n) => [lit[(n / 6) | 0]])]);
+      const cam = io(K(l, hit[0] + .5, 1.02)) + io(K(l, hit[1] + .5, 1.02)); wall.style.transform = `translate3d(${(-cam * 100 - l * .5 * (1 - cam / 2)) * D}cqw,0,0)`; run(l, cam * 34);
       ws.forEach(({ b, c, f, g }, i) => { const u = l - hit[i], dir = i % 2 ? -1 : 1, k = out(K(l, i ? hit[i] - .95 : 0, 1.15)), q = io(K(u, -.06, .5)); css(b, '', K(l, i ? hit[i] - .95 : 0, .25)); c.style.transform = `translateY(${((1 - k) * dir * 2.6 - Math.max(0, u) * dir * .035).toFixed(4)}em)`; f.style.setProperty('--q', (q * 130 - 15).toFixed(1) + '%'); css(g, '', q * (.55 + Math.exp(-Math.max(0, u) * 2.4) * .45)); }); }; });
 
   /* 2 · find it: the real search field and its real results */
