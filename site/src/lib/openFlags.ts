@@ -10,13 +10,27 @@ const Q: [string, string][] = [
   ['se-o-shop', '.shop-hd'],
   ['se-o-busy', '.se-status:not(.shut):hover, .se-status:not(.shut):focus-within, .nb-list, .lgm, .cdr-x, [role="dialog"][aria-modal="true"]:not(.lvs-veil)'],
 ]
+/* While a pop-up covers the whole page behind a blur, everything behind it holds still (circuits, 3D, films): nobody can see it move, and the
+   pop-up gets the whole machine. It is the same switch the page uses while it flies past (window.__seFast). A pop-up that draws with that
+   engine itself (a circuit or a 3D part inside) never holds. */
+const HOLD = '.fp-scrim, .fm-scrim, .st-veil, .sc2-veil, .sn2-veil, .se-net-veil, .sgp-veil, .stp-veil, .shot-veil, .shs-veil, .dp-veil, .ck-veil, .cv-veil, .cz-veil, .wc-veil, .sp-veil'
+const covers = () => {
+  for (const e of document.querySelectorAll<HTMLElement>(HOLD)) {
+    if (e.querySelector('canvas.se-gut, canvas.se-dev-gl, [data-model3d]')) continue
+    const c = getComputedStyle(e)
+    if (c.position !== 'fixed' || c.visibility === 'hidden' || +c.opacity < 0.05 || e.offsetWidth < innerWidth - 4 || e.offsetHeight < innerHeight - 4) continue
+    if (/blur/.test(c.backdropFilter || (c as unknown as { webkitBackdropFilter?: string }).webkitBackdropFilter || '')) return true
+  }
+  return false
+}
 let on = false
 export function startOpenFlags() {
   if (on || typeof document === 'undefined') return
   on = true
   const h = document.documentElement
-  let t = 0
-  const run = () => { t = 0; for (const [c, q] of Q) { const v = !!document.querySelector(q); if (h.classList.contains(c) !== v) h.classList.toggle(c, v) } }
+  let t = 0, held = false
+  { const w = window as unknown as { __seFast?: boolean }; let fast = !!w.__seFast; try { Object.defineProperty(w, '__seFast', { configurable: true, get: () => fast || held, set: (v: boolean) => { fast = v } }) } catch { /* the page simply keeps moving */ } }
+  const run = () => { t = 0; for (const [c, q] of Q) { const v = !!document.querySelector(q); if (h.classList.contains(c) !== v) h.classList.toggle(c, v) } const v = covers(); if (v !== held) { held = v; h.classList.toggle('se-o-hold', v) } }
   const ask = () => { if (!t) t = window.setTimeout(run, 60) }
   /* only elements coming or going matter, never a changed text */
   new MutationObserver((l) => { for (const m of l) { for (const n of m.addedNodes) if (n.nodeType === 1) return ask(); for (const n of m.removedNodes) if (n.nodeType === 1) return ask() } }).observe(document.body, { childList: true, subtree: true })

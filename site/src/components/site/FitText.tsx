@@ -23,6 +23,7 @@ function fit() {
   document.querySelectorAll<HTMLElement>(SEL + ', ' + SEL2).forEach((el) => {
     const r = el.getBoundingClientRect();
     if (r.bottom < -50 || r.top > vh + 50 || r.width < 8) return;
+    if (el.closest('.wo-tagw')) return; // grade tags size themselves; fitting them made each one taller and pushed the card's button out
     if (el.dataset.fitL === l && el.style.getPropertyValue('font-size')) return; // already fitted for this language: never shrink twice
     el.dataset.fitL = l;
     const over = el.scrollWidth - el.clientWidth;
