@@ -68,13 +68,6 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 /* 30 Dec: every message of the old film is back in the same clean look, with a harder hit: a blade in front of each cut, a
    push as the scene lands, rings on the floor, circuit lines along the clear margin */
 .fl-blade { position: absolute; inset: 0; z-index: 3; visibility: hidden; }
-.fl-wires { position: absolute; inset: 0; }
-.fl-wires svg { width: 100%; height: 100%; }
-.fl-wires path { fill: none; stroke: var(--wr); stroke-width: .34; vector-effect: none; }
-.fl-wires .e { stroke: var(--we); stroke-width: .8; stroke-linecap: round; stroke-dasharray: 24 300; }
-.fl-sc.t-g { --wr: rgba(247,192,50,.26); --we: #F7C032; }
-.fl-sc.t-w { --wr: rgba(38,40,43,.14); --we: #F7C032; }
-.fl-sc.t-y { --wr: rgba(38,40,43,.2); --we: #3D3E3F; }
 .fl-wave { position: absolute; left: 50%; bottom: 0; width: 66cqw; height: 19cqw; border-radius: 50%; border: .7cqw solid #F7C032; opacity: 0; }
 .t-y .fl-wave { border-color: #3D3E3F; }
 .fl-hit { position: absolute; inset: 0; perspective: 190cqw; perspective-origin: calc(var(--v) * 50%) 55%; overflow: hidden; }
@@ -112,3 +105,18 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl-yb { height: 1.6cqw; margin-top: 5cqw; border-radius: 1cqw; background: rgba(38,40,43,.18); overflow: hidden; }
 .fl-yb i { display: block; height: 100%; border-radius: inherit; background: #26282B; transform-origin: 0 50%; }
 .fl[dir='rtl'] .fl-yb i { transform-origin: 100% 50%; }
+.fl-wires { position: absolute; inset: 0; }
+.fl-wires svg { width: 100%; height: 100%; }
+.fl-wires path { fill: none; stroke: var(--wr); stroke-width: .34; vector-effect: none; }
+.fl-wires .e { stroke: var(--we); stroke-width: .8; stroke-linecap: round; stroke-dasharray: 24 300; }
+.fl-sc.t-g { --wr: rgba(247,192,50,.26); --we: #F7C032; }
+.fl-sc.t-w { --wr: rgba(38,40,43,.14); --we: #F7C032; }
+.fl-sc.t-y { --wr: rgba(38,40,43,.2); --we: #3D3E3F; }
+/* 30 Dec, owner: first "more techy", then "now it feels very messy, heavy". The clean wall stays; only the hero's woven
+   steel is added, barely visible, fading from the top corner. No words, slabs, thick traces or floating lights behind a message. */
+.fl-mat { position: absolute; inset: 0; background-image: linear-gradient(45deg, var(--wv) 25%, transparent 25% 75%, var(--wv) 75%), linear-gradient(45deg, var(--wv) 25%, transparent 25% 75%, var(--wv) 75%); background-size: 1.5cqw 1.5cqw; background-position: 0 0, .75cqw .75cqw; -webkit-mask-image: linear-gradient(150deg, #000, transparent 62%); mask-image: linear-gradient(150deg, #000, transparent 62%); }
+.t-g > .fl-mat { --wv: rgba(255,255,255,.035); } .t-w > .fl-mat { --wv: rgba(38,40,43,.018); } .t-y > .fl-mat { --wv: rgba(255,255,255,.07); }
+.fl-h.k-slam .fl-m { overflow: visible; } .fl-h.k-slam .fl-w { transform-origin: 30% 60%; }
+.fl-wave { display: none; }
+/* deep letters (Malayalam, Hindi, Arabic) keep their feet inside the mask */
+.fl-h .fl-m { padding: .08em .04em .38em 0; margin: -.08em 0 -.38em; }
