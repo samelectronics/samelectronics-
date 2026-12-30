@@ -5235,5 +5235,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Todas as fichas são suas",
   "You found every token on the site. Samsoom is proud of you.": "Você encontrou todas as fichas do site. O Samsoom tem orgulho de você.",
   "Parts for this model": "Peças para este modelo",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatível, OLED, Incell, AAA e mais: você escolhe a qualidade e o preço.",
+  "Repair shops pay trade prices.": "Oficinas pagam preços de atacado.",
+  "Apply once with your trade licence and every part shows your price.": "Solicite uma vez com sua licença comercial e cada peça mostrará o seu preço.",
+  "PICK UP TODAY": "RETIRE HOJE",
+  "Order now, collect in Deira.": "Peça agora, retire em Deira.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "As peças ficam prontas no balcão em cerca de 20 minutos no horário de funcionamento.",
+  "Not sure which part fits?": "Não sabe qual peça serve?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Diga o modelo ao Samsoom. Ele encontra a peça, a qualidade e o preço.",
+  "Points on every part you buy.": "Pontos em cada peça que você compra.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "A primeira compra ativa o cartão. Suba de Connected a Lightning.",
+  "MEDALS & LEVELS": "MEDALHAS E NÍVEIS",
+  "Explore the site, earn chips.": "Explore o site, ganhe chips.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Cada medalha soma pontos. Os pontos abrem níveis, e cada nível traz uma recompensa.",
 };
 export default DICT;

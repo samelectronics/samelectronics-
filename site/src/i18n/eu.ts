@@ -5235,5 +5235,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Fitxa guztiak zureak dira",
   "You found every token on the site. Samsoom is proud of you.": "Webguneko fitxa guztiak aurkitu dituzu. Samsoom harro dago zutaz.",
   "Parts for this model": "Modelo honetarako piezak",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Originala, Bateragarria, OLED, Incell, AAA eta gehiago: zuk aukeratzen dituzu kalitatea eta prezioa.",
+  "Repair shops pay trade prices.": "Konponketa-dendek handizkako prezioak ordaintzen dituzte.",
+  "Apply once with your trade licence and every part shows your price.": "Eskatu behin zure merkataritza-lizentziarekin eta pieza bakoitzak zure prezioa erakutsiko du.",
+  "PICK UP TODAY": "JASO GAUR",
+  "Order now, collect in Deira.": "Eskatu orain, jaso Deiran.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Piezak 20 minutu ingurutan prest daude mostradorean, irekiera-orduetan.",
+  "Not sure which part fits?": "Ez dakizu zein pieza dagokion?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Esan modeloa Samsoomi. Pieza, maila eta prezioa aurkituko ditu.",
+  "Points on every part you buy.": "Puntuak erosten duzun pieza bakoitzeko.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Lehen erosketak txartela aktibatzen du. Igo Connected-etik Lightning-era.",
+  "MEDALS & LEVELS": "DOMINAK ETA MAILAK",
+  "Explore the site, earn chips.": "Arakatu webgunea, irabazi txipak.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Domina bakoitzak puntuak gehitzen ditu. Puntuek mailak irekitzen dituzte, eta maila bakoitzak saria dakar.",
 };
 export default DICT;

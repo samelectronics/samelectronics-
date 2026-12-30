@@ -19,7 +19,7 @@ export default function ModelPhoto({ id: id0, h = 56 }: { id: string; h?: number
   const id = pid(id0); const d = P[id]; if (!d) return null;
   // R22 #45 (owner: "sharper, less glitchy when big"): large views also offer a 2x copy (upscaled, sharpened, smooth cut-out
   // edge); small thumbnails keep the light file
-  return <img className="mdl-photo" src={'/assets/models/' + id + '.webp'} srcSet={h >= 90 ? '/assets/models/' + id + '.webp 1x, /assets/models2x/' + id + '.webp 2x' : undefined} alt="" aria-hidden="true" height={h} width={Math.round((d[0] / d[1]) * h)} loading="lazy" decoding="async" />;
+  return <img className="mdl-photo" src={'/assets/' + (h >= 150 ? 'models2x/' : 'models/') + id + '.webp'} srcSet={h >= 90 && h < 150 ? '/assets/models/' + id + '.webp 1x, /assets/models2x/' + id + '.webp 2x' : undefined} alt="" aria-hidden="true" height={h} width={Math.round((d[0] / d[1]) * h)} style={h >= 150 ? { height: h, width: 'auto', maxHeight: 'none' } : undefined} loading="lazy" decoding="async" />;
 }
 
 /* the three device-type choices (Find My Part, Add a device) show one real, recognisable model each, same photo set everywhere */

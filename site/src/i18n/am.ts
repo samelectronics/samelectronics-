@@ -5237,5 +5237,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "ሁሉም ቶከኖች የእርስዎ ናቸው",
   "You found every token on the site. Samsoom is proud of you.": "በድረ-ገጹ ላይ ያሉትን ሁሉንም ቶከኖች አግኝተዋል። ሳምሱም በእርስዎ ይኮራል።",
   "Parts for this model": "የዚህ ሞዴል ክፍሎች",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "ኦሪጅናል፣ ተስማሚ፣ OLED፣ Incell፣ AAA እና ሌሎችም፦ ጥራቱንና ዋጋውን እርስዎ ይመርጣሉ።",
+  "Repair shops pay trade prices.": "የጥገና ሱቆች በጅምላ ዋጋ ይከፍላሉ።",
+  "Apply once with your trade licence and every part shows your price.": "በንግድ ፈቃድዎ አንድ ጊዜ ያመልክቱ፤ እያንዳንዱ ዕቃ የእርስዎን ዋጋ ያሳያል።",
+  "PICK UP TODAY": "ዛሬ ይውሰዱ",
+  "Order now, collect in Deira.": "አሁን ይዘዙ፣ ዴራ ይውሰዱ።",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "ዕቃዎቹ በሥራ ሰዓት በ20 ደቂቃ ገደማ ውስጥ በመደርደሪያው ዝግጁ ይሆናሉ።",
+  "Not sure which part fits?": "የትኛው ዕቃ እንደሚስማማ እርግጠኛ አይደሉም?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "ለሳምሱም ሞዴሉን ይንገሩት። ዕቃውን፣ ደረጃውንና ዋጋውን ያገኛል።",
+  "Points on every part you buy.": "በሚገዙት እያንዳንዱ ዕቃ ነጥብ።",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "የመጀመሪያ ግዢዎ ካርዱን ያነቃል። ከConnected እስከ Lightning ይደጉ።",
+  "MEDALS & LEVELS": "ሜዳሊያዎች እና ደረጃዎች",
+  "Explore the site, earn chips.": "ድረ-ገጹን ያስሱ፣ ቺፖችን ያግኙ።",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "እያንዳንዱ ሜዳሊያ ነጥብ ይጨምራል። ነጥቦች ደረጃዎችን ይከፍታሉ፤ እያንዳንዱ ደረጃም ሽልማት አለው።",
 };
 export default DICT;

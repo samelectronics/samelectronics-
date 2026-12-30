@@ -5237,5 +5237,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "所有代币都归你了",
   "You found every token on the site. Samsoom is proud of you.": "你集齐了网站上的所有代币。Samsoom 为你骄傲。",
   "Parts for this model": "此机型的配件",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "原装、兼容、OLED、Incell、AAA 等：品质和价格由你选择。",
+  "Repair shops pay trade prices.": "维修店享受批发价。",
+  "Apply once with your trade licence and every part shows your price.": "凭营业执照申请一次，每个配件都会显示你的价格。",
+  "PICK UP TODAY": "今日自提",
+  "Order now, collect in Deira.": "现在下单，德伊勒自提。",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "营业时间内，配件约 20 分钟即可在柜台取货。",
+  "Not sure which part fits?": "不确定哪个配件合适？",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "把型号告诉 Samsoom，它会找到配件、等级和价格。",
+  "Points on every part you buy.": "每买一个配件都有积分。",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "首次购买即激活会员卡，从 Connected 升级到 Lightning。",
+  "MEDALS & LEVELS": "奖章与等级",
+  "Explore the site, earn chips.": "探索网站，赢取芯片。",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "每枚奖章都有积分，积分解锁等级，每个等级都有奖励。",
 };
 export default DICT;

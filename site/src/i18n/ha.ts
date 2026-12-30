@@ -5235,5 +5235,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Duk alamomin naku ne",
   "You found every token on the site. Samsoom is proud of you.": "Kun samo duk alamomin da ke shafin. Samsoom yana alfahari da ku.",
   "Parts for this model": "Sassan wannan samfurin",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatible, OLED, Incell, AAA da ƙari: kai kake zaɓar inganci da farashi.",
+  "Repair shops pay trade prices.": "Shagunan gyara suna biyan farashin sari.",
+  "Apply once with your trade licence and every part shows your price.": "Nemi sau ɗaya da lasisin kasuwancinka, kowane ɓangare zai nuna farashinka.",
+  "PICK UP TODAY": "KARƁA YAU",
+  "Order now, collect in Deira.": "Yi oda yanzu, karɓa a Deira.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Sassan suna shirye a kanta cikin kusan minti 20 a lokacin buɗewa.",
+  "Not sure which part fits?": "Ba ka tabbatar wane ɓangare ya dace ba?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Gaya wa Samsoom samfurin. Zai nemo ɓangaren, matakin da farashin.",
+  "Points on every part you buy.": "Maki a kan kowane ɓangare da ka saya.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Sayayyarka ta farko tana kunna katin. Hau daga Connected zuwa Lightning.",
+  "MEDALS & LEVELS": "LAMBOBIN YABO DA MATAKAI",
+  "Explore the site, earn chips.": "Bincika shafin, sami chips.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Kowace lambar yabo tana ƙara maki. Maki suna buɗe matakai, kowane mataki yana da kyauta.",
 };
 export default DICT;

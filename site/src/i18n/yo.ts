@@ -5235,5 +5235,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Gbogbo àmì jẹ́ tìrẹ",
   "You found every token on the site. Samsoom is proud of you.": "O ti rí gbogbo àmì tó wà lórí ojúlé náà. Samsoom ń fi ọ́ yangàn.",
   "Parts for this model": "Àwọn ẹ̀yà fún àwòṣe yìí",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatible, OLED, Incell, AAA àti jù bẹ́ẹ̀ lọ: ìwọ lo máa yan dídára àti iye owó.",
+  "Repair shops pay trade prices.": "Àwọn ilé àtúnṣe ń san iye owó oníṣòwò.",
+  "Apply once with your trade licence and every part shows your price.": "Forúkọ sílẹ̀ lẹ́ẹ̀kan pẹ̀lú ìwé àṣẹ òwò rẹ, gbogbo ẹ̀yà yóò fi iye owó rẹ hàn.",
+  "PICK UP TODAY": "GBÀ Á LÓNÌÍ",
+  "Order now, collect in Deira.": "Pàṣẹ báyìí, gbà á ní Deira.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Àwọn ẹ̀yà máa ń ṣetán ní káńtà láàárín ìṣẹ́jú 20 ní àkókò iṣẹ́.",
+  "Not sure which part fits?": "Kò dá ọ lójú ẹ̀yà wo ló bá a mu?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Sọ irú fóònù náà fún Samsoom. Yóò wá ẹ̀yà, ìpele àti iye owó.",
+  "Points on every part you buy.": "Àmì ẹ̀yẹ lórí gbogbo ẹ̀yà tí o bá rà.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Rírà rẹ àkọ́kọ́ máa mú káàdì ṣiṣẹ́. Gòkè láti Connected dé Lightning.",
+  "MEDALS & LEVELS": "ÀMÌ Ẹ̀YẸ ÀTI ÌPELE",
+  "Explore the site, earn chips.": "Ṣàwárí ìkànnì, gba chip.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Àmì ẹ̀yẹ kọ̀ọ̀kan ń fi máàkì kún un. Máàkì ń ṣí ìpele, ìpele kọ̀ọ̀kan sì ní ẹ̀bùn.",
 };
 export default DICT;

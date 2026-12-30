@@ -10,7 +10,7 @@ import DeviceArt from '@/components/shop/DeviceArt';
 import { SUB_FAMILIES, partName, requestPart } from '@/lib/subparts';
 import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL, latestId } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
-import { products as shelf } from '@/lib/catalog';
+import { products as shelf, priceText, ptitle, type Product as ShopPart } from '@/lib/catalog';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import SEBrandLogo from '../dc/SEBrandLogo';
 import { GradeTag, MakerTag } from '@/components/shop/Tags';
@@ -297,12 +297,24 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                   {(D ? D.manufacturers : []).filter((x) => !inScope.length || mf.includes(x.id) || specCount('manufacturer', x.id)).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}><MakerTag m={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
-              <section>
+              {(D ? D.colours : []).some((x) => co.includes(x.id) || inScope.some((p) => (p as unknown as { colour?: string }).colour === x.id)) ? <section>
                 <h4>{T('Color')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.colours : []).map((x) => { const on = co.includes(x.id); return <button key={x.id} type="button" className={'fp-chip fp-col' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setCo(toggle(co, x.id))}><i style={{ background: SWATCH[x.id] || '#888' }} />{T(x.name)}</button>; })}
+                  {(D ? D.colours : []).filter((x) => co.includes(x.id) || inScope.some((p) => (p as unknown as { colour?: string }).colour === x.id)).map((x) => { const on = co.includes(x.id); return <button key={x.id} type="button" className={'fp-chip fp-col' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setCo(toggle(co, x.id))}><i style={{ background: SWATCH[x.id] || '#888' }} />{T(x.name)}</button>; })}
                 </div>
-              </section>
+              </section> : null}
+              {/* R47: the last step shows the parts themselves, so the answer is there before leaving the window */}
+              {result.length ? <section>
+                <h4>{T('Parts for this model')} <em>{result.length}</em></h4>
+                <div className="fpr">
+                  {(result as unknown as ShopPart[]).slice(0, 8).map((p) => (
+                    <a key={p.id} className="fpr-c" href={'/shop?p=' + encodeURIComponent(p.id)}>
+                      <img src={p.img} alt="" loading="lazy" decoding="async" />
+                      <span className="fpr-t"><span className="fpr-g"><GradeTag g={p.grade} name={T(p.gradeName)} size="sm" /><MakerTag m={p.manufacturer} name={p.makerName} size="sm" /></span><b>{ptitle(p)}</b><strong>{priceText(p.price)}</strong></span>
+                    </a>
+                  ))}
+                </div>
+              </section> : null}
             </div>
           )}
         </div>

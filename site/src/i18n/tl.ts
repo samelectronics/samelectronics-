@@ -5213,5 +5213,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Sa iyo na ang lahat ng token",
   "You found every token on the site. Samsoom is proud of you.": "Nahanap mo ang lahat ng token sa site. Ipinagmamalaki ka ni Samsoom.",
   "Parts for this model": "Mga piyesa para sa modelong ito",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatible, OLED, Incell, AAA at iba pa: ikaw ang pipili ng kalidad at presyo.",
+  "Repair shops pay trade prices.": "Trade price ang bayad ng mga repair shop.",
+  "Apply once with your trade licence and every part shows your price.": "Mag-apply nang isang beses gamit ang trade licence mo at makikita ang presyo mo sa bawat piyesa.",
+  "PICK UP TODAY": "KUNIN NGAYON",
+  "Order now, collect in Deira.": "Umorder ngayon, kunin sa Deira.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Handa ang mga piyesa sa counter sa loob ng mga 20 minuto sa oras ng bukas.",
+  "Not sure which part fits?": "Hindi sigurado kung aling piyesa ang kasya?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Sabihin kay Samsoom ang model. Hahanapin niya ang piyesa, grade at presyo.",
+  "Points on every part you buy.": "Puntos sa bawat piyesang bibilhin mo.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Ina-activate ng unang bili mo ang card. Umangat mula Connected hanggang Lightning.",
+  "MEDALS & LEVELS": "MGA MEDALYA AT LEVEL",
+  "Explore the site, earn chips.": "Libutin ang site, kumita ng chips.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "May puntos ang bawat medalya. Binubuksan ng puntos ang mga level, at may gantimpala ang bawat level.",
 };
 export default DICT;

@@ -5551,5 +5551,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "همه توکن‌ها مال شماست",
   "You found every token on the site. Samsoom is proud of you.": "شما همه توکن‌های سایت را پیدا کردید. سمسوم به شما افتخار می‌کند.",
   "Parts for this model": "قطعات این مدل",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "اصلی، سازگار، OLED، Incell، AAA و بیشتر: کیفیت و قیمت را شما انتخاب می‌کنید.",
+  "Repair shops pay trade prices.": "تعمیرگاه‌ها قیمت همکار می‌پردازند.",
+  "Apply once with your trade licence and every part shows your price.": "یک بار با جواز کسب درخواست دهید تا هر قطعه قیمت شما را نشان دهد.",
+  "PICK UP TODAY": "تحویل همین امروز",
+  "Order now, collect in Deira.": "همین حالا سفارش دهید، در دیره تحویل بگیرید.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "قطعات در ساعات کاری حدود ۲۰ دقیقه‌ای پای پیشخوان آماده‌اند.",
+  "Not sure which part fits?": "نمی‌دانید کدام قطعه مناسب است؟",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "مدل را به سمسوم بگویید. قطعه، درجه و قیمت را پیدا می‌کند.",
+  "Points on every part you buy.": "امتیاز برای هر قطعه‌ای که می‌خرید.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "اولین خرید کارت را فعال می‌کند. از Connected تا Lightning بالا بروید.",
+  "MEDALS & LEVELS": "مدال‌ها و سطح‌ها",
+  "Explore the site, earn chips.": "سایت را بگردید، تراشه بگیرید.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "هر مدال امتیاز دارد. امتیازها سطح‌ها را باز می‌کنند و هر سطح جایزه‌ای دارد.",
 };
 export default DICT;

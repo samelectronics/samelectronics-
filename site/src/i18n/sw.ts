@@ -5235,5 +5235,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Tokeni zote ni zako",
   "You found every token on the site. Samsoom is proud of you.": "Umepata tokeni zote kwenye tovuti. Samsoom anajivunia wewe.",
   "Parts for this model": "Vipuri vya modeli hii",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatible, OLED, Incell, AAA na zaidi: wewe unachagua ubora na bei.",
+  "Repair shops pay trade prices.": "Maduka ya ukarabati hulipa bei za jumla.",
+  "Apply once with your trade licence and every part shows your price.": "Omba mara moja kwa leseni yako ya biashara na kila kipuri kitaonyesha bei yako.",
+  "PICK UP TODAY": "CHUKUA LEO",
+  "Order now, collect in Deira.": "Agiza sasa, chukua Deira.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Vipuri huwa tayari kaunta ndani ya dakika 20 hivi saa za kazi.",
+  "Not sure which part fits?": "Huna uhakika kipuri kipi kinafaa?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Mwambie Samsoom modeli. Atapata kipuri, daraja na bei.",
+  "Points on every part you buy.": "Pointi kwa kila kipuri unachonunua.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Ununuzi wa kwanza huwasha kadi. Panda kutoka Connected hadi Lightning.",
+  "MEDALS & LEVELS": "MEDALI NA VIWANGO",
+  "Explore the site, earn chips.": "Chunguza tovuti, pata chipu.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Kila medali huongeza pointi. Pointi hufungua viwango, na kila kiwango kina zawadi.",
 };
 export default DICT;

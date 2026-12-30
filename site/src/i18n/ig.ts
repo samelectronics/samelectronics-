@@ -5234,5 +5234,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Tookiniin hundi kan keessan",
   "You found every token on the site. Samsoom is proud of you.": "Tookinii marsariitii irra jiru hunda argattaniittu. Samsoom isiniin boona.",
   "Parts for this model": "Akụkụ maka ụdị a",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatible, OLED, Incell, AAA na ndị ọzọ: gị na-ahọrọ ogo na ọnụahịa.",
+  "Repair shops pay trade prices.": "Ụlọ mmezi na-akwụ ọnụahịa ndị ahịa.",
+  "Apply once with your trade licence and every part shows your price.": "Tinye akwụkwọ otu ugboro na ikike azụmahịa gị, akụkụ ọ bụla ga-egosi ọnụahịa gị.",
+  "PICK UP TODAY": "WERE YA TAA",
+  "Order now, collect in Deira.": "Nye iwu ugbu a, were na Deira.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Akụkụ na-adị njikere na kanta n’ihe dị ka nkeji 20 n’oge ọrụ.",
+  "Not sure which part fits?": "Amaghị akụkụ nke dabara?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Gwa Samsoom ụdị ekwentị. Ọ ga-achọta akụkụ, ogo na ọnụahịa.",
+  "Points on every part you buy.": "Akara n’akụkụ ọ bụla ị zụtara.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Ihe mbụ ị zụrụ na-eme ka kaadị rụọ ọrụ. Si na Connected rigoro na Lightning.",
+  "MEDALS & LEVELS": "IHE NRITE NA ỌKWA",
+  "Explore the site, earn chips.": "Nyochaa saịtị, nweta chip.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Ihe nrite ọ bụla na-agbakwunye akara. Akara na-emeghe ọkwa, ọkwa ọ bụla nwere ụgwọ ọrụ.",
 };
 export default DICT;

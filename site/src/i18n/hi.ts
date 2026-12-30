@@ -5551,5 +5551,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "सारे टोकन आपके हैं",
   "You found every token on the site. Samsoom is proud of you.": "आपने साइट के सारे टोकन पा लिए। सैमसूम को आप पर गर्व है।",
   "Parts for this model": "इस मॉडल के पार्ट्स",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "ओरिजिनल, कम्पैटिबल, OLED, Incell, AAA और भी: क्वालिटी और कीमत आप चुनें।",
+  "Repair shops pay trade prices.": "रिपेयर शॉप्स को ट्रेड कीमतें मिलती हैं।",
+  "Apply once with your trade licence and every part shows your price.": "ट्रेड लाइसेंस के साथ एक बार आवेदन करें और हर पार्ट पर आपकी कीमत दिखेगी।",
+  "PICK UP TODAY": "आज ही पिकअप",
+  "Order now, collect in Deira.": "अभी ऑर्डर करें, देरा से लें।",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "खुलने के समय में पार्ट्स करीब 20 मिनट में काउंटर पर तैयार।",
+  "Not sure which part fits?": "पक्का नहीं कि कौन-सा पार्ट फिट होगा?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Samsoom को मॉडल बताएं। वह पार्ट, ग्रेड और कीमत ढूंढ देगा।",
+  "Points on every part you buy.": "हर खरीदे पार्ट पर पॉइंट्स।",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "पहली खरीद से कार्ड चालू होता है। Connected से Lightning तक बढ़ें।",
+  "MEDALS & LEVELS": "मेडल और लेवल",
+  "Explore the site, earn chips.": "साइट देखें, चिप्स कमाएं।",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "हर मेडल से पॉइंट्स मिलते हैं। पॉइंट्स से लेवल खुलते हैं और हर लेवल पर इनाम है।",
 };
 export default DICT;

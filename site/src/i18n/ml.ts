@@ -5237,5 +5237,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "എല്ലാ ടോക്കണുകളും നിങ്ങളുടേതാണ്",
   "You found every token on the site. Samsoom is proud of you.": "സൈറ്റിലെ എല്ലാ ടോക്കണുകളും നിങ്ങൾ കണ്ടെത്തി. സാംസൂം നിങ്ങളിൽ അഭിമാനിക്കുന്നു.",
   "Parts for this model": "ഈ മോഡലിനുള്ള ഭാഗങ്ങൾ",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "ഒറിജിനൽ, കമ്പാറ്റിബിൾ, OLED, Incell, AAA തുടങ്ങിയവ: നിലവാരവും വിലയും നിങ്ങൾ തിരഞ്ഞെടുക്കൂ.",
+  "Repair shops pay trade prices.": "റിപ്പയർ ഷോപ്പുകൾക്ക് ട്രേഡ് വില.",
+  "Apply once with your trade licence and every part shows your price.": "ട്രേഡ് ലൈസൻസ് ഉപയോഗിച്ച് ഒരിക്കൽ അപേക്ഷിക്കൂ, ഓരോ പാർട്ടിലും നിങ്ങളുടെ വില കാണാം.",
+  "PICK UP TODAY": "ഇന്ന് തന്നെ എടുക്കാം",
+  "Order now, collect in Deira.": "ഇപ്പോൾ ഓർഡർ ചെയ്യൂ, ദേരയിൽ നിന്ന് എടുക്കൂ.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "പ്രവർത്തന സമയത്ത് ഏകദേശം 20 മിനിറ്റിൽ പാർട്സ് കൗണ്ടറിൽ തയ്യാർ.",
+  "Not sure which part fits?": "ഏത് പാർട്ട് ചേരുമെന്ന് ഉറപ്പില്ലേ?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Samsoom-നോട് മോഡൽ പറയൂ. പാർട്ടും ഗ്രേഡും വിലയും കണ്ടെത്തിത്തരും.",
+  "Points on every part you buy.": "വാങ്ങുന്ന ഓരോ പാർട്ടിനും പോയിന്റ്.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "ആദ്യ വാങ്ങലോടെ കാർഡ് സജീവമാകും. Connected മുതൽ Lightning വരെ ഉയരൂ.",
+  "MEDALS & LEVELS": "മെഡലുകളും ലെവലുകളും",
+  "Explore the site, earn chips.": "സൈറ്റ് കാണൂ, ചിപ്പുകൾ നേടൂ.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "ഓരോ മെഡലും പോയിന്റ് നൽകും. പോയിന്റുകൾ ലെവലുകൾ തുറക്കും, ഓരോ ലെവലിനും സമ്മാനമുണ്ട്.",
 };
 export default DICT;

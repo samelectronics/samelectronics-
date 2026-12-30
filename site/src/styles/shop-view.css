@@ -61,3 +61,34 @@ html body .fp :is(.fp-brand, .fp-dev, .fp-model, .fp-part) { transition: transfo
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .fp .fp-search input { background: transparent !important; box-shadow: none !important; }
 /* no dark hairline at an advert's corners */
 html body .adz { background: transparent; }
+/* an advert never leaves a hole in the row above it: later parts move up into it */
+html body .shop-grid:not(.list) { grid-auto-flow: row dense; }
+/* small cards: the trade note may take a second line instead of being cut */
+html body:not(#r0):not(#r1) .pv .pv-row .pc-trade { white-space: normal; overflow: visible; line-height: 1.3; display: flex; align-items: flex-start; min-height: 2.6em; -webkit-line-clamp: none; } html body:not(#r0) .pv .pv-row .pc-trade svg { flex: none; margin-top: 1px; }
+/* sort on a phone: the choice itself has the whole button */
+@media (max-width: 760px) { html body .lbr .srt-b span { display: none; } html body .lbr .srt-b { justify-content: space-between; } html body .lbr .srt-b b { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; line-height: 1.3; } html body .lbr .srt-b svg { flex: none; } }
+/* an advert's button stays in the text's own column and takes two lines when a language is long */
+html body .adz .adz-go { max-width: 100%; white-space: normal; line-height: 1.15; text-align: start; box-sizing: border-box; padding-block: 6px; } html body .adz .adz-go svg { flex: none; }
+html body .adz.big .adz-tx, html body .adz.row .adz-tx { width: 57%; } html body .adz.side .adz-tx { width: 60%; }
+@media (max-width: 760px) { html body .lbr .lbr-b.srt-b { font-size: 12.5px; padding: 0 10px; gap: 5px; letter-spacing: -.01em; } }
+@media (max-width: 760px) {
+  html body .lbr .srt-b b { white-space: normal; line-height: 1.12; }
+  html body .lbr-m .lbr-tr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; } html body .lbr-m .lbr-tr > svg { margin-top: 3px; } html body .lbr-m .lbr-tr > :is(a, button) { grid-column: 2; justify-self: start; }
+}
+html body .adz .adz-k { max-width: 100%; white-space: normal; line-height: 1.2; } html body .adz.side .adz-k { max-width: 94%; }
+/* the bar's search mirrors with the bar in right-to-left languages, so it never sits on the language button */
+@media (min-width: 1025px) {
+  html[dir='rtl'] body:not(#r0) .shop-dock .dk-led { left: 492px !important; right: 322px !important; }
+  html[dir='rtl'] body:not(#r0) .shop-dock .dk-tools { right: auto !important; left: 360px !important; }
+}
+@media (min-width: 1025px) and (max-width: 1320px) { html[dir='rtl'] body:not(#r0) .shop-dock .dk-led { right: 116px !important; } }
+@media (min-width: 1025px) { html[dir='rtl'] body:not(#r0):not(#r1) .shop-dock .dk-led .ss-bar { padding-right: 16px !important; padding-left: 6px !important; } }
+.fpr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fpr-c { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #fff; color: #26282B; text-decoration: none; box-shadow: 0 12px 24px -18px rgba(38,40,43,.6), 0 0 0 1px rgba(38,40,43,.05); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.fpr-c:hover { transform: translateY(-3px); box-shadow: 0 0 22px -3px rgba(247,192,50,.6), 0 16px 26px -18px rgba(38,40,43,.6); }
+.fpr-c > img { width: 100%; aspect-ratio: 1.7; object-fit: contain; background: linear-gradient(180deg, #F4F5F6, #E4E6E9); }
+.fpr-t { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; box-sizing: border-box; } .fpr-g { display: flex; flex-wrap: wrap; gap: 5px; } .fpr-t b { font: 650 14px/1.3 Inter, sans-serif; } .fpr-t strong { font: 700 17px/1 'Space Grotesk', sans-serif; }
+html[data-theme='dark'] .fpr-c { background: #4A4B4D; color: #fff; } html[data-theme='dark'] .fpr-c > img { background: linear-gradient(180deg, #5A5C5F, #3D3E3F); }
+html body .fp-specs h4 em { font-style: normal; opacity: .6; }
+@media (max-width: 1000px) { .fpr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+html[data-theme='dark'] body:not(#r0):not(#r1) .fp .fp-cats button.on { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; box-shadow: 0 8px 18px -10px rgba(247,192,50,.7) !important; border-color: transparent !important; }

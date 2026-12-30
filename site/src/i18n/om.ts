@@ -5235,5 +5235,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Token niile bụ nke gị",
   "You found every token on the site. Samsoom is proud of you.": "Ị chọtala token niile dị na saịtị a. Samsoom ji gị eme ọnụ.",
   "Parts for this model": "Kutaawwan moodeela kanaa",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatible, OLED, Incell, AAA fi kanneen biroo: qulqullina fi gatii ati filatta.",
+  "Repair shops pay trade prices.": "Suuqonni suphaa gatii jumlaa kaffalu.",
+  "Apply once with your trade licence and every part shows your price.": "Hayyama daldalaa keetiin yeroo tokko iyyadhu, kutaan hundi gatii kee agarsiisa.",
+  "PICK UP TODAY": "HARʼA FUDHADHU",
+  "Order now, collect in Deira.": "Amma ajaji, Deira irraa fudhadhu.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Kutaaleen saʼaatii hojii keessa gara daqiiqaa 20 keessatti kaawontara irratti qophaaʼu.",
+  "Not sure which part fits?": "Kutaa kamtu akka taʼu hin beektuu?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Moodela Samsoomitti himi. Kutaa, sadarkaa fi gatii siif argata.",
+  "Points on every part you buy.": "Kutaa bittu hundaaf qabxii.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Bittaan kee jalqabaa kaardii hojjechiisa. Connected irraa gara Lightning ol guddadhu.",
+  "MEDALS & LEVELS": "MEEDAALIYAA FI SADARKAA",
+  "Explore the site, earn chips.": "Marsariitii qoradhu, chiippii argadhu.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Meedaaliyaan hundi qabxii dabala. Qabxiin sadarkaa bana, sadarkaan hundis badhaasa qaba.",
 };
 export default DICT;

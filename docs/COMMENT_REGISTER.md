@@ -2100,3 +2100,15 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] R46-2 Finishing a whole track (its badge) and owning every token had no pop-up at all: both now have the same show, once each.
 - [~] R46-3 "the achievements were already nice, just refine them a bit": the coins are unchanged; on the stage they are lit brighter so their emblems read.
 
+
+## R47 (30 Dec) The Shop, from the pasted chat message and the Complete Comments document
+- [~] R47-1 Top of the Shop: breadcrumb, one search with every family, my devices, full filter pop-up, sort, Showing line, trade-price button, compare demo.
+- [~] R47-2 Adverts: one stage, one place for the title, graphite / white / yellow in turn, circuits on the wall; 13 sentences that were still English now in 23 languages; the button and small title never reach the picture (measured, 24 languages x laptop and phone, 16 on tablet).
+- [~] R47-3 Product cards: a clean phone back behind the carton; soft yellow glow and lift on hover, no hard outline (82 hover rules, whole site).
+- [~] R47-4 Grade tags: one component in the filter, cards, Cart, Brands and Repair, so a colour can never differ again.
+- [~] R47-5 Open product: opens at the top, one branded scrollbar, touchpad and wheel work everywhere, discount code with QR scan, Share / Report / Save in one shape.
+- [~] R47-6 Find My Part: light by default, brand and device steps fill the window, only grades and makers that exist are offered; iPhone screens: Original, AAA (GX), Incell. It now reads the Shop's own list.
+- [~] R47-7 Q&A: steel background, all 14 open in place. Dark mode: search, results and pop-ups graphite.
+- [~] R47-8 Found on the way: tablet hole before an advert; search over the language button in right-to-left languages; two arrows mirrored twice; lock icon alone on a line on phone; sort label cut on phone.
+- [ ] R47-9 Studio pictures for the remaining part types: still the earlier renders.
+- [ ] R47-10 iPad film: device, filter and search rows keep the earlier Shop look (their new shape needs a new film layout).

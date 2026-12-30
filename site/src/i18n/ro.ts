@@ -5234,5 +5234,18 @@ const DICT: Record<string, string> = {
   "Every token is yours": "Toate jetoanele sunt ale tale",
   "You found every token on the site. Samsoom is proud of you.": "Ai găsit toate jetoanele de pe site. Samsoom este mândru de tine.",
   "Parts for this model": "Piese pentru acest model",
+  "Original, Compatible, OLED, Incell, AAA and more: you choose the quality and the price.": "Original, Compatibil, OLED, Incell, AAA și altele: tu alegi calitatea și prețul.",
+  "Repair shops pay trade prices.": "Service-urile plătesc prețuri de comerciant.",
+  "Apply once with your trade licence and every part shows your price.": "Aplică o singură dată cu licența comercială și fiecare piesă îți arată prețul tău.",
+  "PICK UP TODAY": "RIDICĂ AZI",
+  "Order now, collect in Deira.": "Comandă acum, ridică din Deira.",
+  "Parts are ready at the counter in about 20 minutes during opening hours.": "Piesele sunt gata la tejghea în aproximativ 20 de minute în timpul programului.",
+  "Not sure which part fits?": "Nu știi ce piesă se potrivește?",
+  "Tell Samsoom the model. He finds the part, the grade and the price.": "Spune-i lui Samsoom modelul. Găsește piesa, calitatea și prețul.",
+  "Points on every part you buy.": "Puncte la fiecare piesă cumpărată.",
+  "Your first purchase activates the card. Level up from Connected to Lightning.": "Prima cumpărătură activează cardul. Urcă de la Connected la Lightning.",
+  "MEDALS & LEVELS": "MEDALII ȘI NIVELURI",
+  "Explore the site, earn chips.": "Explorează site-ul, câștigă cipuri.",
+  "Every medal adds points. Points unlock levels, and every level brings a reward.": "Fiecare medalie aduce puncte. Punctele deblochează niveluri, iar fiecare nivel aduce o recompensă.",
 };
 export default DICT;
