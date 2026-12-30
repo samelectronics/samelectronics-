@@ -56,7 +56,7 @@ html.ak-page .se-launch, html.ak-page [aria-label="Ask Samsoom"] { display: none
 .ak-sub { margin-top: 6px; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #8C9096; }
 .ak-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .ak-start button { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 0; border-radius: 14px; background: #fff; text-align: start; cursor: pointer; box-shadow: inset 0 0 0 1px #E6E8EA; transition: transform .2s, box-shadow .2s; color: #26282B; }
-.ak-start button:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px #F7C032, 0 14px 26px -20px rgba(0,0,0,.35); }
+.ak-start button:hover { transform: translateY(-2px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 14px 26px -20px rgba(0,0,0,.35); }
 .ak-start em { font: 600 12px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; background: #F7C032; border-radius: 6px; padding: 2px 6px; flex: none; }
 .ak-start span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .ak-start b { font: 600 14px Inter, sans-serif; } .ak-start small { font: 400 12.5px/1.4 Inter, sans-serif; color: #6B6F75; }
@@ -94,7 +94,7 @@ html.ak-page .se-launch, html.ak-page [aria-label="Ask Samsoom"] { display: none
 .ak-tools2 button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: none; color: #8C9096; cursor: pointer; } .ak-tools2 button:hover { background: #ECEDEF; color: #26282B; } .ak-tools2 button.on { color: #26282B; background: #F7C032; }
 .ak-sug { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .ak-sug button { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; color: #26282B; font: 500 13px Inter, sans-serif; cursor: pointer; box-shadow: inset 0 0 0 1px #E0E2E5; transition: box-shadow .2s, transform .2s; animation: akIn .4s ease-out both; }
-.ak-sug button:hover { box-shadow: inset 0 0 0 1.5px #F7C032; transform: translateY(-1px); } .ak-sug button.p { background: #26282B; color: #fff; box-shadow: none; }
+.ak-sug button:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); transform: translateY(-1px); } .ak-sug button.p { background: #26282B; color: #fff; box-shadow: none; }
 
 /* dock */
 .ak-dock { padding: 0 max(22px, calc((100% - var(--akw)) / 2)) 10px; }

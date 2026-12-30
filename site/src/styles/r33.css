@@ -401,7 +401,7 @@ html body .mc .cx-card .bot > span:first-child { flex: none; }
    1.5px outline on nothing. Filled like the site's other secondary buttons: soft grey on the white panel, graphite tint
    on the dark one; hover lifts with the yellow rim. */
 html body .fp-ghost.fp-ghost { box-shadow: none !important; background: #EEF0F2 !important; color: #26282B !important; transition: background .2s, transform .2s, box-shadow .2s; }
-html body .fp-ghost.fp-ghost:hover { background: #E4E6E9 !important; transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(38, 40, 43, .45) !important; }
+html body .fp-ghost.fp-ghost:hover { background: #E4E6E9 !important; transform: translateY(-1px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 8px 18px -10px rgba(38, 40, 43, .45) !important; }
 html[data-theme='dark'] body .fp-ghost.fp-ghost { background: rgba(255, 255, 255, .1) !important; color: #FFFFFF !important; }
 
 /* R33 G44 · About this model, rebuilt (owner: "rework, the title and product display are messy"). One card: the model photo
@@ -424,7 +424,7 @@ html body .pv-ab2-t.w { grid-column: 1 / -1; }
 html body .pv-ab2-t dt { font: 600 9.5px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #8A8E94; }
 html body .pv-ab2-t dd { margin: 0; font: 600 12.5px/1.3 Inter, sans-serif; color: #26282B; overflow-wrap: anywhere; }
 html body .pv-ab2-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 10px; background: #26282B; color: #FFFFFF; font: 600 12.5px Inter, sans-serif; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
-html body .pv-ab2-go:hover { background: #3D3E3F; transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032; }
+html body .pv-ab2-go:hover { background: #3D3E3F; transform: translateY(-1px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); }
 html[dir='rtl'] body .pv-ab2-go svg { transform: scaleX(-1); }
 html[data-theme='dark'] body .pv-ab2 { background: linear-gradient(160deg, #3D3E3F, #3D3E3F); color: #F2F3F5; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
 html[data-theme='dark'] body .pv-ab2-ph { background: radial-gradient(70% 60% at 50% 38%, #4A4B4D, #3D3E3F); }

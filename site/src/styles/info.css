@@ -56,7 +56,7 @@ html.se-page.se-f-ak [data-tour='samsoom'] { display: none; }
 .rp-ml { display: flex; flex-wrap: wrap; gap: 6px; max-height: 260px; overflow: auto; }
 .rp-m { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--g1); font: 500 14px Inter, sans-serif; color: var(--g8); cursor: pointer; transition: background .2s, box-shadow .2s; }
 .rp-m i { width: 6px; height: 6px; border-radius: 50%; background: #2BB673; } .rp-m.dim { opacity: .55; }
-.rp-m:hover { box-shadow: inset 0 0 0 1.5px var(--y); } .rp-m.on { background: var(--y); opacity: 1; }
+.rp-m:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); } .rp-m.on { background: var(--y); opacity: 1; }
 .rp-g { margin-bottom: 30px; } .rp-gh { margin: 0 0 12px; font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--yd); }
 .rp-rows { display: flex; flex-direction: column; gap: 10px; }
 .rp-r { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; background: var(--g0); transition: box-shadow .2s; }
@@ -145,7 +145,7 @@ html.se-page.se-f-ak [data-tour='samsoom'] { display: none; }
 /* contact */
 .ct-ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .ct-w { display: flex; flex-direction: column; gap: 4px; padding: 22px; border-radius: 20px; background: var(--g0); color: var(--g8); text-decoration: none; transition: transform .2s, box-shadow .2s; }
-.ct-w:hover { transform: translateY(-3px); box-shadow: 0 0 0 1.5px var(--y), 0 18px 30px -22px rgba(0,0,0,.4); }
+.ct-w:hover { transform: translateY(-3px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 18px 30px -22px rgba(0,0,0,.4); }
 .ct-w b { font: 700 18px 'Space Grotesk', sans-serif; } .ct-w span { font: 600 15px 'JetBrains Mono', monospace; } .ct-w small { color: var(--g4); }
 .ct-w.wa { background: #25D366; color: #fff; } .ct-w.wa small { color: rgba(255,255,255,.8); } .ct-w.d { background: var(--g8); color: #fff; } .ct-w.d small { color: var(--g3); }
 .ct-visit { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; }
@@ -419,7 +419,7 @@ html[dir='rtl'] .bc-rail i { transform-origin: right; }
 .sb-main.on i, .sb-l.on .sb-led i { background: #3BD16F; box-shadow: 0 0 10px #3BD16F; animation: seBlinkDot 2s infinite; }
 .sb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .sb-l { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto; gap: 10px 14px; padding: 16px; border-radius: 16px; background: #26282B; text-decoration: none; color: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); transition: transform .2s, box-shadow .2s; }
-.sb-l:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1.5px #F7C032, 0 18px 30px -20px rgba(0,0,0,.6); }
+.sb-l:hover { transform: translateY(-3px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 18px 30px -20px rgba(0,0,0,.6); }
 .sb-jack { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #4A4D52, #1F2023); box-shadow: inset 0 0 0 3px #3A3C40, inset 0 0 0 5px #26282B; }
 .sb-jack svg { fill: none; stroke: #F7C032; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .sb-l.k-wa .sb-jack svg { stroke: #3BD16F; }
@@ -499,7 +499,7 @@ html[dir=rtl] .ck-sw[aria-checked=true] i { transform: translateX(-22px); }
 .ms-show-c small { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #F7C032; text-transform: uppercase; }
 .ms-show-c em { font: 400 14px/1.5 Inter, sans-serif; font-style: normal; color: #B9BCC0; max-width: 300px; }
 .ms-show-go { margin-top: 8px; font: 600 13.5px Inter, sans-serif; color: #fff; padding: 9px 16px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); transition: box-shadow .2s, color .2s; }
-.ms-show-c:hover .ms-show-go { box-shadow: inset 0 0 0 1.5px #F7C032; color: #F7C032; }
+.ms-show-c:hover .ms-show-go { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); color: #F7C032; }
 .ms-show-ray { position: absolute; left: -20%; width: 140%; height: 2px; background: linear-gradient(90deg, transparent, #FFE08A 50%, transparent); box-shadow: 0 0 22px 7px rgba(247,192,50,.25); transform: rotate(-12deg); opacity: 0; animation: fz3Ray 8s linear infinite; pointer-events: none; }
 .ms-show-ray.a { top: 30%; } .ms-show-ray.b { top: 70%; animation-delay: -4s; }
 @keyframes fz3Ray { 0% { transform: translateX(-40%) rotate(-12deg); opacity: 0; } 20%, 80% { opacity: .8; } 100% { transform: translateX(40%) rotate(-12deg); opacity: 0; } }

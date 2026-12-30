@@ -518,7 +518,7 @@ html body .ak .ak-dock { position: relative; }
 html body .ak .ak-latest { position: absolute; z-index: 6; inset-inline-start: 50%; bottom: calc(100% + 12px); translate: -50% 0; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #3A3C40, #26282B); color: #fff; font: 600 13px/1 Inter, sans-serif; cursor: pointer; box-shadow: 0 0 0 1px rgba(247,192,50,.45), 0 10px 22px -10px rgba(0,0,0,.6); animation: ak3Up .3s cubic-bezier(.2,.8,.2,1) both; }
 html[dir='rtl'] body .ak .ak-latest { translate: 50% 0; }
 html body .ak .ak-latest svg { color: #F7C032; }
-html body .ak .ak-latest:hover { box-shadow: 0 0 0 1.5px #F7C032, 0 0 22px -6px rgba(247,192,50,.8), 0 10px 22px -10px rgba(0,0,0,.6); }
+html body .ak .ak-latest:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 0 22px -6px rgba(247,192,50,.8), 0 10px 22px -10px rgba(0,0,0,.6); }
 /* K8: the live chat says where the conversation is kept, and a failed send says so */
 html body .lc .lc-sent { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #ECEDEF; color: #26282B; font: 500 12.5px/1.4 Inter, sans-serif; }
 html body .lc .lc-sent i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2EBD6B; box-shadow: 0 0 0 3px rgba(46,189,107,.18); }

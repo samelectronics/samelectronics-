@@ -12,7 +12,7 @@ html body:not(#r0):not(#r1):not(#r2) .ss.open .ss-bar { z-index: 2; transition: 
 .sfr .ss-h { padding: 12px 4px 8px; } .sfr .ss-pop { padding: 0 4px 6px; }
 .sfr-fams { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; padding: 0 4px 14px; }
 .sfr-fams button { display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; padding: 10px 6px 12px; border: 0; border-radius: 14px; background: #F4F5F6; color: #26282B; cursor: pointer; transition: transform .22s cubic-bezier(.2,.8,.2,1), background .2s, box-shadow .2s; } .sfr-fams button:disabled { cursor: default; }
-.sfr-fams button:not(:disabled):hover { background: #fff; transform: translateY(-3px); box-shadow: 0 0 0 1.5px #F7C032, 0 14px 22px -14px rgba(38,40,43,.45); }
+.sfr-fams button:not(:disabled):hover { background: #fff; transform: translateY(-3px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 14px 22px -14px rgba(38,40,43,.45); }
 .sfr-fams img { width: min(100%, 92px); height: auto; aspect-ratio: 1; object-fit: contain; } .sfr-fams b { font: 700 13px/1.2 'Space Grotesk', sans-serif; text-align: center; text-wrap: balance; } .sfr-fams small { font: 500 11.5px/1.3 Inter, sans-serif; color: #6B6F75; }
 .sfr .ss-tools { padding: 0 4px; }
 /* the Home hero: the frame lies behind the form's own content */
@@ -29,7 +29,7 @@ html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(.sfr-fams butto
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(b, strong, em, .ss-it, .ss-it button, .ss-pr, .ss-prev-t, .ss-prev-go):not(.ss-tools .y b):not(.sp-chip.y):not(.ss-prev-go) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(small, .ss-h, .ss-gh, .ss-hint, .ss-prev-k, .ss-prev-n, .ss-h button):not(.ss-tools .y small) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(.ss-thumb, .ss-prev-img) { background: linear-gradient(170deg, #5B5D60, #45464A) !important; box-shadow: none !important; }
-html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr .sfr-fams button:not(:disabled):hover { box-shadow: 0 0 0 1.5px #F7C032 !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr .sfr-fams button:not(:disabled):hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6) !important; }
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) :is(.sfr :is(.ss-gh i, .ss-prev-g > span), .ss-clr) { background: #5B5D60 !important; color: #fff !important; box-shadow: none !important; }
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(.lg, .ss-txt small, .ss-prev-k, .ss-thumb:not(.mdl)) [role='img'] { filter: brightness(0) invert(1); }
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .se-search-glow :is(.se-tw, .se-tw *) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; } html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .se-search-glow > svg { stroke: #F7C032 !important; }

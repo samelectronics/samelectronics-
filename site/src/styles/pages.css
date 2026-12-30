@@ -40,12 +40,12 @@ html.se-page body { background: var(--g0); }
 .sp-btn:active { transform: translateY(0) scale(.98); }
 .sp-btn.dark { background: var(--g8); color: #fff; box-shadow: 0 12px 28px -14px rgba(0,0,0,.6); }
 .sp-btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px rgba(127,127,127,.35); }
-.sp-btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--y); }
+.sp-btn.ghost:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); }
 .sp-btn.wa { background: #25D366; color: #fff; box-shadow: 0 12px 28px -14px rgba(37,211,102,.8); }
 .sp-btn.sm { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 11px; }
 .sp-btn[disabled] { opacity: .5; pointer-events: none; }
 .sp-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 99px; border: 0; background: var(--g1); color: var(--g8); font: 500 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; transition: background .2s, box-shadow .2s; }
-.sp-chip:hover { box-shadow: inset 0 0 0 1.5px var(--y); }
+.sp-chip:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); }
 .sp-chip.on { background: var(--g8); color: #fff; }
 .sp-chip.y { background: var(--y); color: var(--g8); }
 .sp-chip .x { opacity: .6; font-size: 15px; line-height: 1; }
@@ -96,7 +96,7 @@ html.se-page body { background: var(--g0); }
 /* R11 (owner): WhatsApp buttons use the site's colours: graphite with the WhatsApp mark in brand yellow, never green */
 .sp-btn.wa, .pt-ask.wa, .cr-btn.wa { background: #26282B !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(247, 192, 50, .55), 0 12px 28px -16px rgba(0, 0, 0, .55) !important; }
 .sp-btn.wa svg, .pt-ask.wa svg, .cr-btn.wa svg { color: #F7C032; fill: currentColor; }
-.sp-btn.wa:hover, .pt-ask.wa:hover { box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 22px -4px rgba(247, 192, 50, .5) !important; }
+.sp-btn.wa:hover, .pt-ask.wa:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 0 22px -4px rgba(247, 192, 50, .5) !important; }
 .sp-sec.d .sp-btn.wa, [data-tone='dark'] .sp-btn.wa { background: #F7C032 !important; color: #26282B !important; box-shadow: 0 12px 28px -14px rgba(247, 192, 50, .7) !important; }
 .sp-sec.d .sp-btn.wa svg, [data-tone='dark'] .sp-btn.wa svg { color: #26282B; }
 .ct-w.wa { background: #26282B !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(247, 192, 50, .5); } .ct-w.wa small { color: #C5C7CA !important; } .ct-w.wa svg { color: #F7C032; }

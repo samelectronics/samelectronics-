@@ -47,3 +47,17 @@ html body .cx2.lit:not(#r0):not(#r1) .cx2-mark.rp-mark { width: 52px !important;
 html body:not(#r0):not(#r1):not(#r2) .shs .shs-find input { background: transparent !important; box-shadow: none !important; }
 html:not([data-theme='dark']) body:not(#r0):not(#r1) .shop-dock .ss-pop .sp-chip:not(.y) { background: #F0F1F3 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: none !important; }
 html body:not(#r0):not(#r1) .fq-foot button.fq-more.fq-full { border-radius: 12px !important; min-height: 44px; } html body:not(#r0):not(#r1) .fq-foot .fq-tip .sp-btn { min-height: 44px; border-radius: 12px !important; }
+/* Find My Part: the brand and device steps use the whole window */
+@media (min-width: 1001px) {
+  html body .fp-body:has(> :is(.fp-brands, .fp-devs)) { display: flex; }
+  html body .fp-body > .fp-brands { flex: 1; grid-auto-rows: minmax(118px, 1fr); } html body .fp-body .fp-brand { height: auto; justify-content: center; padding: 18px 22px; }
+  html body .fp-body > .fp-devs { flex: 1; max-width: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+  html body .fp-body .fp-dev { align-items: center; text-align: center; justify-content: center; }
+  html body .fp-body .fp-dev .fp-dev-ic { width: 100%; height: 210px; margin-bottom: 18px; background: none; align-items: center; } html body:not(#r0) .fp-body .fp-dev .fp-dev-ic img { max-height: none !important; }
+}
+html body .fp :is(.fp-brand, .fp-dev, .fp-model, .fp-part) { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .2s; } html:not([data-theme='dark']) body .fp :is(.fp-brand, .fp-dev, .fp-model, .fp-part):not(.on):not(:hover) { background: linear-gradient(180deg, #F7F8F9, #EFF1F3); box-shadow: 0 8px 18px -16px rgba(38,40,43,.6); }
+@media (max-width: 1000px) { html body .fp-body .fp-dev .fp-dev-ic { width: 100%; height: 92px; background: none; } html body .fp-body .fp-dev .fp-dev-ic > * { zoom: .46; } html body:not(#r0) .fp-body .fp-dev .fp-dev-ic img { max-height: none !important; } }
+@media (min-width: 1001px) { html body:not(#r0):not(#r1) .fp .fp-body .fp-dev .fp-dev-ic { flex: none !important; height: 230px !important; min-height: 230px; display: flex !important; align-items: flex-end !important; justify-content: center; overflow: visible; } html body:not(#r0):not(#r1) .fp .fp-body .fp-dev > :is(b, span, small):not(.fp-dev-ic):not(.fp-dev-tick) { flex: none; } }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .fp .fp-search input { background: transparent !important; box-shadow: none !important; }
+/* no dark hairline at an advert's corners */
+html body .adz { background: transparent; }

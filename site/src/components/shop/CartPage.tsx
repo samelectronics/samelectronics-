@@ -2,6 +2,7 @@
 // P2 · The cart and checkout. Lines with quantity, save for later, 5% UAE VAT, delivery (pick-up · UAE · worldwide), the
 // customer's details (filled from the account, or a company profile), then the order is placed (backend.placeOrder —
 // on Supabase the server recomputes prices and VAT) and confirmed on WhatsApp. Saved-for-later and stars sit underneath.
+import { GradeTag } from '@/components/shop/Tags';
 import { PAY_DEFAULT } from '@/lib/payments';
 import { siteRaw , priceText, ptitle } from '@/lib/catalog';
 import { notify } from '@/lib/notes';
@@ -127,7 +128,7 @@ export default function CartPage() {
                   <a href={'/shop?p=' + p.id} className="cart-img"><img loading="lazy" decoding="async" src={p.img} alt="" /></a>
                   <div className="cart-info">
                     <a href={'/shop?p=' + p.id}><b>{ptitle(p)}</b></a>
-                    <span className="pc-meta"><span className={'pc-gr g-' + p.grade}>{p.gradeName}</span>{p.makerName ? <span>{p.makerName}</span> : null}<span>{p.warranty} {T('warranty')}</span></span>
+                    <span className="pc-meta"><GradeTag g={p.grade} name={p.gradeName} />{p.makerName ? <span>{p.makerName}</span> : null}<span>{p.warranty} {T('warranty')}</span></span>
                     <span className="cart-acts"><button type="button" onClick={() => store.later(p.id)}>{T('Save for later')}</button><button type="button" onClick={() => store.fav(p.id)}>{st.favs.includes(p.id) ? '★ ' + T('Starred') : '☆ ' + T('Star it')}</button><button type="button" onClick={() => store.remove(p.id)}>{T('Remove')}</button></span>
                   </div>
                   <span className="pv-qty sm"><button type="button" onClick={() => store.qty(p.id, l.qty - 1)}>−</button><input value={l.qty} onChange={(e) => store.qty(p.id, Math.max(1, +e.target.value || 1))} aria-label={T('Quantity')} /><button type="button" onClick={() => store.qty(p.id, l.qty + 1)}>+</button></span>

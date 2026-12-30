@@ -5,6 +5,7 @@
 // Three explorers built from the real catalogue: brands (profile + series + models + model facts), makers (profile + what
 // they make + brands covered) and all ten grades (quick view + compare two). Model facts come only from modelSpecs.ts
 // (each one checked, with its source); anything not confirmed is left out, never guessed.
+import { GradeTag } from '@/components/shop/Tags';
 import React, { useEffect, useMemo, useState } from 'react';
 import { T } from '@/components/site/ui';
 import SEBrandLogo from '@/components/dc/SEBrandLogo';
@@ -164,7 +165,7 @@ export function MakerExplorer({ makers, gradeNames, parts, brands, cats }: { mak
         <p>{T(m.d)}</p>
         <div className="mx2-row">
           <div><span className="mx2-k">{T('Warranty')}</span><span className="mx2-v">{T(m.w)}</span></div>
-          <div><span className="mx2-k">{T('Grades it makes')}</span><span className="mx2-g">{m.grades.length ? m.grades.map((g) => <span key={g} className={'pc-gr g-' + g}>{gradeNames[g]}</span>) : <small>{T('On request')}</small>}</span></div>
+          <div><span className="mx2-k">{T('Grades it makes')}</span><span className="mx2-g">{m.grades.length ? m.grades.map((g) => <GradeTag key={g} g={g} name={gradeNames[g]} />) : <small>{T('On request')}</small>}</span></div>
           <div><span className="mx2-k">{T('In the shop')}</span><span className="mx2-v"><b>{ps.length}</b> {T('parts')}</span></div>
         </div>
         <span className="mx2-k">{T('Brands covered')}</span>
@@ -204,12 +205,12 @@ export function GradeLab({ gradeNames, parts, brands }: { gradeNames: Record<str
     <div className="gl">
       <div className="gl-rail" role="tablist" aria-label={T('All grades')}>{G.map((x, k) => (
         <button key={x} type="button" role="tab" aria-selected={x === g} className={x === g ? 'on' : ''} onClick={() => { setG(x); if (vs === x) setVs(''); }} style={{ ['--i' as string]: k } as React.CSSProperties}>
-          <span className={'pc-gr g-' + x}>{gradeNames[x]}</span><small>{T((LINE[x] || [''])[0])}</small><em>{parts.filter((p) => p.grade === x).length}</em>
+          <GradeTag g={x} name={gradeNames[x]} /><small>{T((LINE[x] || [''])[0])}</small><em>{parts.filter((p) => p.grade === x).length}</em>
         </button>
       ))}</div>
       <div className="gl-body" key={g + vs}>
         <div className="gl-pro">
-          <span className={'pc-gr g-' + g}>{gradeNames[g]}</span>
+          <GradeTag g={g} name={gradeNames[g]} />
           <b className="gl-t">{T((LINE[g] || [gradeNames[g]])[0])}</b>
           <p>{T((LINE[g] || ['', ''])[1])}</p>
           <span className="mx2-k">{T('Brands covered')}</span>

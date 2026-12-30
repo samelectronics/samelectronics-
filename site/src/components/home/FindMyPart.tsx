@@ -10,6 +10,7 @@ import DeviceArt from '@/components/shop/DeviceArt';
 import { SUB_FAMILIES, partName, requestPart } from '@/lib/subparts';
 import ModelPhoto, { hasModelPhoto, KindPhoto, KIND_MODEL, latestId } from '@/components/shop/ModelPhoto';
 import React, { useEffect, useMemo, useState } from 'react';
+import { products as shelf } from '@/lib/catalog';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import SEBrandLogo from '../dc/SEBrandLogo';
 import { GradeTag, MakerTag } from '@/components/shop/Tags';
@@ -102,7 +103,8 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
   const idx = useMemo(() => {
     if (!D) return null;
     const byModel: Record<string, Product[]> = {};
-    D.products.forEach((p) => { (byModel[p.model_id] = byModel[p.model_id] || []).push(p); });
+    // R47: the shop's own list, so its rules hold here too (Apple screens: Original, GX or Incell only)
+    ((shelf() as unknown as Data['products']).length ? (shelf() as unknown as Data['products']) : D.products).forEach((p) => { (byModel[p.model_id] = byModel[p.model_id] || []).push(p); });
     const units = (l: Product[]) => l.reduce((t, p) => t + (p.stock_qty || 0), 0);
     const brandStock: Record<string, number> = {}, brandModels: Record<string, number> = {};
     D.models.forEach((m) => { brandModels[m.brand_id] = (brandModels[m.brand_id] || 0) + 1; brandStock[m.brand_id] = (brandStock[m.brand_id] || 0) + units(byModel[m.id] || []); });
@@ -210,7 +212,7 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
                 return (
                   <button key={d.id} type="button" aria-pressed={devOn(d.id)} className={'fp-dev' + (devOn(d.id) ? ' on' : '')} disabled={!n} onClick={() => { const next = toggle(dev ? dev.split(',') : [], d.id); setSer([]); setDev(next.length ? DEV.map((x) => x.id).filter((x) => next.includes(x)).join(',') : null); }}>
                     <span className="fp-dev-tick" aria-hidden="true"><Icon d={CHECK} s={14} /></span>
-                    <span className="fp-dev-ic">{KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={84} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={84} />}</span>
+                    <span className="fp-dev-ic">{KIND_MODEL[d.id] && (!b || latestId(b, d.id, bModels.filter((m) => m.device === d.id).map((m) => m.id))) ? <KindPhoto kind={d.id} h={190} brand={b} ids={bModels.filter((m) => m.device === d.id).map((m) => m.id)} /> : <DeviceArt kind={d.id} brand={b || undefined} h={190} />}</span>
                     <b>{T(d.name)}</b>
                     <span>{n ? n + ' ' + T('models') : T('None listed')}</span>
                     {sers.length ? <small>{sers.join(' · ')}</small> : null}
@@ -286,13 +288,13 @@ export default function FindMyPart({ open, init, onClose, onShop }: { open: bool
               <section>
                 <h4>{T('Quality')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.qualities : []).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}><GradeTag g={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.qualities : []).filter((x) => !inScope.length || qu.includes(x.id) || specCount('quality', x.id)).map((x) => { const n = specCount('quality', x.id), on = qu.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQu(toggle(qu, x.id))}><GradeTag g={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>
                 <h4>{T('Manufacturer')}</h4>
                 <div className="fp-chips">
-                  {(D ? D.manufacturers : []).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}><MakerTag m={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
+                  {(D ? D.manufacturers : []).filter((x) => !inScope.length || mf.includes(x.id) || specCount('manufacturer', x.id)).map((x) => { const n = specCount('manufacturer', x.id), on = mf.includes(x.id); return <button key={x.id} type="button" className={'fp-chip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setMf(toggle(mf, x.id))}><MakerTag m={x.id} name={T(x.name)} />{n ? <em>{n}</em> : null}</button>; })}
                 </div>
               </section>
               <section>

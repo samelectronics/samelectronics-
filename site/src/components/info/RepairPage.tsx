@@ -3,6 +3,7 @@
 // fitting fee and the total. Owner's fee rule: AED 25 when the part is under AED 100, AED 35 from 100 to 500, AED 45 above
 // 500; the bench may adjust it up or down for the part and the work (the final price is confirmed before we start).
 // Repairs without a stocked part (water damage, buttons, software…) are "diagnosis first". Then how it works and booking.
+import { GradeTag } from '@/components/shop/Tags';
 import React, { useEffect, useMemo, useState } from 'react';
 import { JobTicket } from './RepairBits';
 import { saveJob } from '@/components/account/BenchTools';
@@ -79,7 +80,7 @@ export default function RepairPage() {
               {pick ? (
                 <div className="rp2-sel" key={pick.rep.id + (pick.p?.id || '')}>
                   <small className="mono">{M?.name}</small><b>{T(pick.rep.name)}</b>
-                  {pick.p ? <><span className={'pc-gr g-' + pick.p.grade}>{pick.p.gradeName}</span><div className="rp2-sum"><span>{T('Part')} <em>{priceText(pick.p.price)}</em></span><span>+ {T('fitting')} <em>{aed(repairFee(pick.p.price), false)}</em></span><strong>{aed(pick.p.price + repairFee(pick.p.price), false)}</strong></div></> : <span className="rp2-free">{T('Free check first')}</span>}
+                  {pick.p ? <><GradeTag g={pick.p.grade} name={pick.p.gradeName} /><div className="rp2-sum"><span>{T('Part')} <em>{priceText(pick.p.price)}</em></span><span>+ {T('fitting')} <em>{aed(repairFee(pick.p.price), false)}</em></span><strong>{aed(pick.p.price + repairFee(pick.p.price), false)}</strong></div></> : <span className="rp2-free">{T('Free check first')}</span>}
                   <a className="sp-btn rp2-go" href="#book">{T('Book this repair')} <i>→</i></a>
                 </div>
               ) : <div className="rp2-sel idle"><b>{M ? T('Pick a repair on the right') : T('Pick your phone first')}</b><small>{T('Your total appears here.')}</small></div>}
@@ -92,7 +93,7 @@ export default function RepairPage() {
                   return (
                     <div key={r.id} id={'rp-' + r.id} className={'rp2-r' + (pick?.rep.id === r.id ? ' on' : '')}>
                       <div className="rp2-rh"><b>{T(r.name)}</b>{r.time ? <small className="mono">{T(r.time)}</small> : null}</div>
-                      {ps.length ? <div className="rp2-opts">{ps.map((p) => <button key={p.id} type="button" className={'rp2-o' + (pick?.p?.id === p.id ? ' on' : '')} onClick={() => setPick({ rep: r, p })}><span className={'pc-gr g-' + p.grade}>{p.gradeName}</span><small>{p.warranty}</small><b>{p.price > 0 ? aed(p.price + repairFee(p.price), false) : priceText(0)}</b></button>)}</div>
+                      {ps.length ? <div className="rp2-opts">{ps.map((p) => <button key={p.id} type="button" className={'rp2-o' + (pick?.p?.id === p.id ? ' on' : '')} onClick={() => setPick({ rep: r, p })}><GradeTag g={p.grade} name={p.gradeName} /><small>{p.warranty}</small><b>{p.price > 0 ? aed(p.price + repairFee(p.price), false) : priceText(0)}</b></button>)}</div>
                         : <div className="rp2-diag"><span>{r.cat ? T('No part in stock for this model right now: we can order it.') : T('Diagnosis first: we check it, then quote. Diagnosis is free when you repair with us.')}</span><button type="button" className="rp2-o" onClick={() => setPick({ rep: r })}><b>{T('Book a check')}</b></button></div>}
                     </div>
                   );

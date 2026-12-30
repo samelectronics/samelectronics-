@@ -362,7 +362,7 @@ html body .rp-pair > .rs { min-height: 0 !important; box-sizing: border-box; }
 html body .ss .ss-flt { width: auto !important; height: 36px; padding: 0 12px 0 10px; gap: 6px; display: inline-flex !important; align-items: center; border-radius: 10px;
   background: #26282B !important; color: #fff !important; font: 600 13.5px Inter, sans-serif; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 html body .ss .ss-flt svg { color: #F7C032; }
-html body .ss .ss-flt:hover { background: #3D3E3F !important; box-shadow: 0 0 0 1.5px #F7C032, 0 0 12px rgba(247,192,50,.35) !important; }
+html body .ss .ss-flt:hover { background: #3D3E3F !important; box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 0 12px rgba(247,192,50,.35) !important; }
 html body .ss .ss-flt em { position: static !important; min-width: 18px; height: 18px; line-height: 18px; border-radius: 9px; margin-inline-start: 2px; }
 html body .shop-dock .ss .ss-flt { height: 32px; padding: 0 10px 0 8px; font-size: 12.5px; }
 @media (max-width: 1100px) { html body .shop-dock .ss .ss-flt .ss-flt-t { display: none; } html body .shop-dock .ss .ss-flt { padding: 0 8px; } }
@@ -452,7 +452,7 @@ html body .nb-x:hover { background: #26282B; color: #F7C032; }
 html body .nb-it { position: relative; }
 html body .nb-dx { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; color: #8C9096; box-shadow: 0 0 0 1px #E3E5E8; cursor: pointer; opacity: 0; transition: opacity .15s; }
 html body .nb-it:hover .nb-dx, html body .nb-dx:focus-visible { opacity: 1; }
-html body .nb-dx:hover { color: #26282B; box-shadow: 0 0 0 1.5px #F7C032; }
+html body .nb-dx:hover { color: #26282B; box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); }
 @media (hover: none) { html body .nb-dx { opacity: 1; } }
 
 /* R22 #10 — one family, one size: every system notice (language, connection, VPN, screenshot) is the same card,
@@ -883,9 +883,9 @@ html body .se-rail-pop.r24.back { opacity: 0 !important; }
 html body .fp-soon-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 460px; margin-top: 4px; }
 html body .fp-soon-acts .fp-btn { margin: 0 !important; justify-content: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 12px; min-width: 0; }
 html body .fp-soon-acts .fp-btn.wcb { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); transition: box-shadow .2s ease, background .2s ease; }
-html body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: inset 0 0 0 1.5px #F7C032; background: rgba(247, 192, 50, .06); }
+html body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); background: rgba(247, 192, 50, .06); }
 html:not([data-theme="dark"]) body .fp-soon-acts .fp-btn.wcb { box-shadow: inset 0 0 0 1.5px #D5D7DA; color: #26282B; }
-html:not([data-theme="dark"]) body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: inset 0 0 0 1.5px #F7C032; }
+html:not([data-theme="dark"]) body .fp-soon-acts .fp-btn.wcb:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); }
 @media (max-width: 520px) { html body .fp-soon-acts { grid-template-columns: 1fr; } }
 html body .se-rail-pop.r24 .se-rail-logo { transition: filter .35s ease !important; }
 html body .se-rail-pop.r24.g1 .se-rail-logo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bc) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--bc) 50%, transparent)); }
@@ -1017,7 +1017,7 @@ html body .ers-rep-k { display: block; margin: 0 0 10px 2px; font: 600 10.5px 'J
 html body .ers-rep-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 html body .ers-r { display: flex; align-items: center; gap: 11px; min-height: 58px; padding: 9px 12px; border: 0; border-radius: 12px; background: #fff; color: #26282B; text-decoration: none; text-align: start; font: inherit; cursor: pointer;
   box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 14px -10px rgba(38,40,43,.35); transition: transform .2s cubic-bezier(.2,.9,.3,1), box-shadow .2s; }
-html body .ers-r:hover { transform: translateY(-1px); box-shadow: 0 0 0 1.5px #F7C032, 0 10px 20px -12px rgba(224,168,20,.6); }
+html body .ers-r:hover { transform: translateY(-1px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 10px 20px -12px rgba(224,168,20,.6); }
 html body .ers-r i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #26282B; color: #F7C032; }
 html body .ers-r.wa i { background: #25D366; color: #fff; }
 html body .ers-r > span { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
@@ -1627,7 +1627,7 @@ html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn:not(.dark):not(.sm))::af
 html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn:not(.dark):not(.sm)):hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 26px rgba(247,192,50,.6), 0 8px 18px rgba(120,80,0,.22) !important; }
 html body .shop :is(.reel-cta, .ss-go, .pc-add, .sp-btn:not(.dark):not(.sm)):hover::after { transform: translateX(120%); }
 html body .shop :is(.ss-flt, .sp-btn.dark, .sp-btn.sm, .dk-b, .sm-btn, .dp-btn) { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s !important; }
-html body .shop :is(.ss-flt, .sp-btn.dark, .sp-btn.sm, .dk-b, .sm-btn, .dp-btn):hover { transform: translateY(-2px); border-color: #F7C032 !important; box-shadow: 0 0 0 1px #F7C032, 0 0 24px rgba(247,192,50,.35) !important; }
+html body .shop :is(.ss-flt, .sp-btn.dark, .sp-btn.sm, .dk-b, .sm-btn, .dp-btn):hover { transform: translateY(-2px); border-color: #F7C032 !important; box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 0 24px rgba(247,192,50,.35) !important; }
 html body .shop :is(.sp-chip, .dt, .shop-cat:not(.soon), .sf-all) { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s, background-color .25s !important; }
 html body .shop :is(.sp-chip, .dt, .shop-cat:not(.soon), .sf-all):hover { transform: translateY(-1px); border-color: #F7C032 !important; box-shadow: 0 0 0 1px rgba(247,192,50,.9), 0 6px 18px rgba(247,192,50,.22) !important; }
 html body .shop :is(.sp-chip, .dt).on, html body .shop .sp-chip[aria-pressed="true"] { background: #26282B !important; color: #F7C032 !important; border-color: #26282B !important; }
