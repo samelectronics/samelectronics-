@@ -71,6 +71,7 @@ import '@/styles/fmp-r40.css'; // R40: the badge icons that act
 import '@/styles/finale-room.css'; // R40: the closing studio
 import '@/styles/film.css';
 import '@/styles/r42.css'; // R42: Home, section by section
+import '@/styles/dark-pages.css'; // the plain white pages in dark mode, last
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),

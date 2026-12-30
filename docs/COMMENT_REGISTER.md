@@ -2013,7 +2013,7 @@ Uploads: Allo_Model_Photos_1.zip, Allo_Windows_Photos.zip, Allo_Photo_Gallery.ht
 - [x] J2 The search dropdown's part families are outdated or missing: match ours, and update everywhere.
 - [x] J3 Search open = one outline: the closed bar's outline extends down around the dropdown, with no sharp cut (both bar search and header search).
 - [x] J4 The full filter pop-up is awful: divider lines everywhere and a weird grey background.
-- [ ] J5 (reopened in R40: dark mode does not turn the pages dark) Light mode = everything light, dark mode = everything dark (no white unless designed); pop-ups especially.
+- [~] J5 (30 Dec: full white pages now graphite, designed white stays; waiting for the owner's eye) Light mode = everything light, dark mode = everything dark (no white unless designed); pop-ups especially.
 - [x] J6 Empty-compare message: light by default, dark with the system; maybe a new Samsoom pop-up with a website demo video.
 - [x] J7 When the bar turns into search + compare on scroll, the top-right buttons stop working.
 - [x] J8 Ads: the tags above are huge and ugly; odd box inside the ad, different colours; the big ads don't share rules. Colour sequence like Home (yellow → graphite → white); shared speed and sizing for sliding titles; the ad position bar is huge and hits the border edges; rules for title, text and animation placement.
@@ -2078,3 +2078,8 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 | "circuits so ugly and cheap, cartoonish, childish and huge" | thick glowing sticks, outlines and echoes removed. Hairline routes, small pads and a fine spark with a fading tail, drawn like the hero's; words smaller; the camera glides along one circuit and each word lights when the spark reaches it |
 | "I didn't say include 100 phones instead of a pallet, return it, just make it look more real" | pallet is back, path-traced (Blender, `site/scripts/palletfilm/blender`): kraft paper, printed ink, yellow Sam Electronics tape, pine boards with nails, packing straps. The same new pallet and cartons replace the old drawing everywhere on the site |
 - Rule: the pallet and carton pictures come only from `site/scripts/palletfilm/blender` (scene.html is the old look).
+
+## 30 Dec 2026: "no full white pages like Shop"
+- [~] R41-1 Full white pages become graphite in dark mode; designs may keep their white. See DM1 in HOME_CHECKLIST.md.
+- [~] R41-2 Found while checking: the legal documents were invisible on /legal in both modes (the page never started its reveal). Fixed; 17 pages scanned for hidden blocks, none left.
+- [~] R41-3 Found while checking: brand logos on /brands were white on white in both modes. Fixed.

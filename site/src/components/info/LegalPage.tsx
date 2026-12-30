@@ -2,7 +2,7 @@
 // P4 · LEGAL (/legal): the shop's own texts, written for Sam Electronics (not copied). Draft for the owner's legal adviser
 // to review before launch. Sections: terms of sale, warranty, returns & refunds, shipping, privacy, cookies, accounts & reviews.
 import React, { useEffect, useState } from 'react';
-import { PageHero, T } from '@/components/site/ui';
+import { PageHero, T, useRise } from '@/components/site/ui';
 
 const CO = 'Sam Electronics L.L.C, Al Murar, Deira, Dubai, United Arab Emirates';
 const S: [string, string, [string, string[]][]][] = [
@@ -83,6 +83,7 @@ const Ico = ({ k, s = 22 }: { k: string; s?: number }) => <svg width={s} height=
 const mins = (parts: [string, string[]][]) => Math.max(1, Math.round(parts.reduce((n, [, ps]) => n + ps.join(' ').split(/\s+/).length, 0) / 200));
 
 export default function LegalPage() {
+  useRise(); // without this the documents stay invisible
   const [cur, setCur] = useState('terms'), [prog, setProg] = useState<Record<string, number>>({});
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setCur(e.target.id)), { rootMargin: '-30% 0px -60% 0px' });

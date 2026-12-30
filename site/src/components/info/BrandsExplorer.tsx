@@ -72,7 +72,7 @@ export function BrandExplorer({ brands, models, parts, cats }: { brands: Brand[]
 
       <div className="bx-rail" role="tablist" aria-label={T('Phone brands')}>{brands.map((x) => (
         <button key={x.id} type="button" role="tab" aria-selected={x.id === b.id} className={x.id === b.id ? 'on' : ''} onClick={() => pick(x.id)} style={{ ['--bc' as string]: brandInk(x.id) } as React.CSSProperties}>
-          <SEBrandLogo brand={x.id} h={20} fit="110x24" color={x.id === b.id ? brandInk(x.id) : undefined} />
+          <SEBrandLogo brand={x.id} h={20} fit="110x24" color={brandInk(x.id)} />
         </button>
       ))}</div>
 

@@ -1,0 +1,80 @@
+/* 30 Dec (owner): "full white pages like shop have to become graphite; only a design may keep its white". Dark mode turns the plain white
+   pages graphite: Shop, Deals, part view, models, checkout, legal, cookies, complaints, notices, payments (main[data-plain], set in
+   SiteFrame). Pages built from white / yellow / graphite sections (Home, Story, Wholesale ...) keep their design. Page #3D3E3F, cards
+   #4A4B4D, fields #323334, never black. */
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2):not(#r3):not(#r4) {
+  & main[data-plain] { background: #3D3E3F; }
+  & :is(.shop, main[data-plain] .ck:not(.sp-wrap), main[data-plain] .sp-sec.w:not(.fq-sec), main[data-plain] .ck-body, .pv) { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 460px), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px, #3D3E3F !important; }
+  & :is(.shop-main, main[data-plain] .sp-wrap.ck) { background: none !important; }
+
+  /* cards */
+  & :is(.dt:not(.on), .shop-cat, .pc, .shop-top, .shop-info.shop-meta, .shop-sidebtn, .pv-price, .pv-g, .pv-qty, .pv-fav, .pv-tools button, .pv-rep, .pv-promise li, .pv-ki, .pv-thumbs button, .rcv-it img, .cart-trust li, .ck-c, .sx-models a, .lg-sec.lg2-paper, .nt-c, .cp-form, .pm-g) { background: #4A4B4D !important; border-color: rgba(255,255,255,.07) !important; box-shadow: 0 14px 28px -18px rgba(0,0,0,.55) !important; }
+  & main[data-plain] .sp-card:not(.d) { background: #4A4B4D !important; border-color: rgba(255,255,255,.07) !important; box-shadow: 0 14px 28px -18px rgba(0,0,0,.55) !important; }
+  & :is(.pv-g.on, .pv-thumbs button.on) { box-shadow: inset 0 0 0 2px #F7C032 !important; }
+  /* a surface on a card, and the wells controls sit in */
+  & :is(.pm-card, .cp-types button, .lg2-glance span, .lg2-draft, .pv-fits, .shop-sort.sm-wrap, .sf-pr ~ .sp-chip, .sf .sp-chip, .ck-bar, .rcv-it) { background: #56585A !important; border-color: transparent !important; }
+  & :is(.cp-types button:hover, .cp-types button.on, .sx-models a:hover) { background: #636567 !important; }
+  & :is(.dt:not(.on) span, .shop-vw, .cn-seg, .sf-pr input, .cn-all2, .pv-trade, .lg2-glance, .sp-crumb.dark, .tq-no.tq-ic, .shop-more i, .lg2-clauses i, .cn-all2 i) { background: #323334 !important; border-color: transparent !important; }
+  & :is(.pc-ic, .sp-x, .rcv-clr) { background: #56585A !important; color: #fff !important; }
+  & .sp-crumb.dark a { background: #4A4B4D !important; }
+  & main[data-plain] .sp-btn.ghost { background: #56585A !important; color: #fff !important; } & main[data-plain] .sp-btn.ghost:hover { background: #636567 !important; }
+  & .sf-tg i { background: #636567; } & .sf-tg input:checked + i { background: #F7C032; }
+  /* the picture stage: the same lit graphite studio as the Home part families */
+  & :is(.pc-stage, .pv-stage) { background: radial-gradient(90% 70% at 42% 22%, #85888C 0%, #66696C 45%, #4F5153 100%) !important; }
+  & .pv-zoomhint { color: #D5D8DC !important; }
+
+  /* letters */
+  & :is(.dt:not(.on) b, .dt:not(.on) span, .shop-cat b, .sf-qk, .sf b, .sf-tg span, .sf-o span:not(.pc-gr):not(.tmk):not(.tg), .sf-pr input, .sf-pr i, .sf .sp-chip, .ssc-l h2, .ssc-st dd, .shop-sidebtn, .sm-btn b, .sm-cur b, .sm-trade a, .pc-t, .pc .pt b, .rcv-it b, .sp-crumb a, .sp-crumb span, .pv-t, .pv-fits, .cn-all2 b, .pv-trade a, .pv-g > span:last-child, .pv-stock b, .pv-qty button, .pv-qty input, .pv-code-open, .pv-fav, .pv-tools button, .pv-rep, .pv-promise b, .pv-kitsum span, .pv-kitsum b, .pv-ki b, .pv .sp-h2, .pv .pt b, .ck-title, .cart-trust b, .sx-h2, .sx-h2 small, .sx-models b, .ck-h b, .lg2-draft, .lg2-glance b, .lg2-clauses i, .lg2-clauses h3, .sp-p.nt-hl, .cp-step b, .cp-types b, .pm-card b) { color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+  & main[data-plain] :is(.sp-h3, .sp-h2, .sp-card > b) { color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+  & main[data-plain] .sp-btn.ghost, & main[data-plain] .sp-btn.ghost * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  & main[data-plain] .sp-btn:not(.ghost):not(.d) :is(span, b), & main[data-plain] .sp-btn:not(.ghost):not(.d) { -webkit-text-fill-color: currentColor; }
+  & :is(.dt:not(.on) small, .shop-cat small, .sf-o small, .sp-sample, .ssc-l small, .ssc-st dt, .sm-k, .sm-cur, .sm-trade, .pc-sub, .pc-trade, .pc-stock, .pc .pt s, .shop-more span, .rcv-it small, .rcv-clr, .pv-photo, .pv-ref, .pv-rate-none, .pv-price small, .cn-t, .cn-all2 small, .pv-trade span, .pv-grades small, .pv-g small, .pv-stock small, .pv-promise span, .pv-desc p, .pv-ki small, .pv-foot, .ck-back, .cart-trust span, .sx-models small, .ck-bar > span, .ck-h small, .lg2-glance em, .lg2-clauses p, .lg-nav span, .cp-types small, .pm-card small, .pm-card em) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
+  & main[data-plain] :is(.sp-p, .sp-muted, .sp-muted a, .sp-card > span, .sx-note) { color: #C9CCD0 !important; }
+  & .cn-seg button:not(.on) { color: #C9CCD0 !important; }
+  & :is(.lg2-glance small, .cp-step em) { color: #F7C032 !important; }
+  & .pv-ref { background: #4A4B4D !important; }
+  & .pv-tabs button { color: #C9CCD0 !important; } & .pv-tabs button.on { color: #fff !important; }
+
+  /* what keeps its own colour on yellow or white: tags, the current crumb, yellow buttons */
+  & :is(.pv, .shop-hd, main[data-plain]) :is(.sp-crumb > span:last-child, .sp-crumb [aria-current]):not(#r5) { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+  & main[data-plain] .ck-more, & main[data-plain] .ck-more * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+  & .pm-card { box-shadow: none !important; outline: 0 !important; border: 0 !important; }
+  & :is(.rcv-h b, .pv-ab2-h span) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
+  & :is(.sf hr, .sf > *, .sf-g) { border-color: rgba(255,255,255,.12) !important; }
+  & :is(.pv-tools button, .pv-fav, .pc-ic) svg { color: #F2F3F5 !important; stroke: currentColor; }
+  & .sp-crumb.dark { box-shadow: none !important; }
+  & main[data-plain] .sp-btn.ghost { box-shadow: 0 8px 18px -12px rgba(0,0,0,.5) !important; }
+  /* hairlines: soft, never white lines */
+  & .lg2-glance span { box-shadow: none !important; border: 0 !important; outline: 0 !important; }
+  & :is(.lg2-clauses, .lg2-clauses *, .lg2-glance, .pv-tabs, .pv-tabs *:not(.on), .cart-lines *, .cart-form *, .cart-total, .ck-body *) { border-color: rgba(255,255,255,.12); }
+  & .sf-g, & .lg2-clauses > *, & .pv-tabs { border-color: rgba(255,255,255,.12) !important; }
+
+  /* checkout with parts in it */
+  & .cart-form .cart-opt { background: #56585A !important; border-color: transparent !important; box-shadow: none !important; } & .cart-form .cart-opt:hover { background: #636567 !important; }
+  & .cart-form .cart-opt.on { background: #4A4B4D !important; box-shadow: inset 0 0 0 2px #F7C032 !important; }
+  & .ck-steps > * { background: #4A4B4D !important; } & .ck-steps > .on { box-shadow: inset 0 0 0 2px #F7C032 !important; }
+  & .ck-steps li:not(.ok):not(.on) i { background: #56585A; } & .ck-steps li i { -webkit-text-fill-color: #fff !important; } & .ck-steps li.on i { -webkit-text-fill-color: #26282B !important; } & .ck-steps li.ok i { -webkit-text-fill-color: #F7C032 !important; }
+  & :is(.cart-img, .ck-via2-d) { background: #56585A !important; border-color: transparent !important; }
+  & main[data-plain] :is(.sp-field input, .sp-field textarea, .sp-field select, .cp-form input:not([type=checkbox]):not([type=radio]), .cp-form textarea, .cp-form select, .cp-photo) { background: #323334 !important; border-color: transparent !important; color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+  & main[data-plain] :is(.sp-field input, .sp-field textarea, .cp-form input, .cp-form textarea)::placeholder { color: #A9ADB3 !important; -webkit-text-fill-color: #A9ADB3 !important; }
+  & main[data-plain] .sp-note { background: rgba(247,192,50,.14) !important; border-color: transparent !important; } & main[data-plain] .sp-note, & main[data-plain] .sp-note * { color: #F2F3F5 !important; } & main[data-plain] .sp-note :is(a, button) { color: #F7C032 !important; }
+  & main[data-plain] :is(.cart-ln b, .cart-ln .cart-info a, .cart-pr b, .cart-pr, .cart-opt b, .cart-paylink, .shop-clear, .ck-a, .ck-a span:not(.ic), .ck-a b, .ck-via2-d, .ck-steps > *, .cp-chips button, .cp-done, .cp-done b, .cp-mine b) { color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
+  & main[data-plain] :is(.cart-pr small, .cart-ln small, .cart-ln .pc-meta, .cart-acts button, .cart-opt small, .cart-saved small, .sp-field > span, .sp-field > small, label.sp-field, .cp-form label, .cp-k, .cp-mine small, .ck-k) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
+  & main[data-plain] :is(.cart-ln .pc-gr.g-OR, .cart-ln .pc-gr.g-OR *) { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+  & main[data-plain] :is(.cp-chips button, .cp-id, .cp-mine) { background: #56585A !important; border-color: transparent !important; } & main[data-plain] .cp-chips button.on { box-shadow: inset 0 0 0 2px #F7C032 !important; }
+  /* the open step of the "how to join" screens sits on graphite in dark */
+  & .ht-steps button.on b { color: #fff !important; }
+
+  & .sf-o i { border-color: #A9ADB3 !important; } & .sf-o input:checked + i { border-color: #F7C032 !important; }
+  & :is(.shop-side, .sf, .sf > *) { border-color: rgba(255,255,255,.12) !important; }
+  & .sm-sheet { background: #4A4B4D !important; border-color: transparent !important; box-shadow: 0 22px 44px -18px rgba(0,0,0,.7) !important; }
+  & .sm-sheet .sm-opt { background: transparent !important; color: #F2F3F5 !important; } & .sm-sheet .sm-opt:is(.hi, .on, :hover) { background: #5C5E60 !important; }
+  & .cp-send { border-color: rgba(255,255,255,.12) !important; } & .cp-send small { color: #C9CCD0 !important; }
+  & .cp-photo { border-radius: 12px; }
+  & .ht-steps button:not(.on) small { color: #6A6D72 !important; }
+  /* model and part pages (/m/…, /p/…) */
+  & main[data-plain] .sx-card { background: #4A4B4D !important; box-shadow: 0 14px 28px -18px rgba(0,0,0,.55) !important; }
+  & main[data-plain] .sx-img { background: radial-gradient(90% 70% at 42% 22%, #85888C 0%, #66696C 45%, #4F5153 100%) !important; }
+  & main[data-plain] :is(.sx-card b, .sx-row em) { color: #F2F3F5 !important; } & main[data-plain] :is(.sx-card small, .sx-row i:not(.in)) { color: #C9CCD0 !important; } & main[data-plain] .sx-row i.in { color: #5FD08F !important; }
+  & :is(.tmk, .pc-gr, .tg):not(#r5) { -webkit-text-fill-color: currentColor !important; }
+}

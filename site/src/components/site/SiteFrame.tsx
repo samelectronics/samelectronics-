@@ -55,11 +55,13 @@ class SiteLogic extends (HomeLogic as any) {
   }
 }
 
+// plain white pages: dark mode turns them graphite (dark-pages.css); the others keep their white, yellow and graphite sections
+const PLAIN = /^\/(shop|deals|p|m|cart|legal|cookies|complaints|notices|payments|faq)(\/|$)/;
 function render(v: Vals) {
   return (
     <div ref={v.rootRef} className="sp-root" style={{ position: 'relative', minHeight: '100vh' }}>
       <Nav v={v} />
-      <main id="main" className="sp-main">{v.__page}</main>
+      <main id="main" className="sp-main" data-plain={PLAIN.test(location.pathname) ? '' : undefined}>{v.__page}</main>
       <Footer v={v} />
       <FindMyPart open={!!v.fmp?.open} init={v.fmp?.init || {}} onClose={v.fmp?.close} onShop={v.fmp?.shop} />
       <SystemMapDrawer v={v} />
