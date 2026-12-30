@@ -628,3 +628,8 @@ html[dir="rtl"] body #board .lb-t { text-align: right; }
 html[dir="rtl"] body :is(.dl-pct, .lb-note, .tg.deal b, .lb-type) { unicode-bidi: plaintext; }
 html body #wholesale .wf-tot b { white-space: nowrap; }
 @media (max-width: 720px) { html[dir="rtl"] body #wholesale .wf-tot b { font-size: 15px !important; } }
+/* P16: as big as possible, but the light on his antenna always clears the ring */
+html body:not(#r0) .sgp-c .sgp-sam { zoom: calc(var(--c) / 148px * .665); margin-bottom: 20px; }
+/* the ad's Pause and Replay: finger size on tablet and phone (the iPad is drawn small there, so they are laid out larger) */
+@media (max-width: 1100px) { html body .hia5 .h5-ctl button { width: 44px; height: 44px; } html body .hia5 .h5-ctl button svg { width: 20px; height: 20px; } }
+@media (max-width: 720px) { html body .hia5 .h5-ctl { gap: 10px; padding: 8px; } html body .hia5 .h5-ctl button { width: 70px; height: 70px; } html body .hia5 .h5-ctl button svg { width: 32px; height: 32px; } }

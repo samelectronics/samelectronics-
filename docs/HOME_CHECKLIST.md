@@ -5,7 +5,7 @@ Complete Comments document. A box is ticked only after the thing was looked at A
 note of what was checked. Older ticks elsewhere do not count here. Sounds and how motion feels are for the owner to confirm. `[~]` = built and tested, waiting for the owner's eye.
 
 ## 1 · Your angry message (what is wrong now)
-- [ ] H1 Many comments ignored, some repeated; not every button and feature tested
+- [~] H1 Many comments ignored, some repeated; not every button and feature tested
 - [~] H2 Scroll bars still not the same → one rule set for the whole site; page, header menu and Find My Part bars photographed: same glowing tube (sbar.cjs, pbar.cjs)
 - [~] H3 Language and currency pop-ups got worse: keep Samsoom, look like the welcome pop-up → rebuilt on the welcome card; viewed laptop/tablet/phone; X, Escape, outside, hold-to-pause and self-close clicked (29 Dec); studio stage
 - [~] H4 Notification sounds don't share the rules, collide and make weird noises → one sound desk (limiter, ranks, one event at a time); owner must listen
@@ -80,19 +80,19 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] P2 "since sam eelcotrnics is the website of the company not jsut one branc remove al murrar deira which makes more space and keeper est as is? what do u think?" **Same line: Al Murar, Deira removed from it.**
 - [~] P3 "language icon man what even is that? its horribly unprofessional and ugly and so cheap... include a letter of eahc lamaguge ... calligraphy art ... islamic art wiring style" **The owner's newest note on this icon is what is live: a clean white wire globe, no writing, no yellow, with the language code beside it.**
 - [ ] P4 "for the other buttons howare they looking in ur opinion any suggestions? i want u to be my partner ... always tell me what if or hey i have this idea"
-- [ ] P5 "brother pls chekc those circuits in home and this applies everywhere ... circles ... cheap layers of a hsining so called pulse... cartoonish ... circuit liens them sleeves ... flat color moving or weird flat c
+- [~] P5 "brother pls chekc those circuits in home and this applies everywhere ... circles ... cheap layers of a hsining so called pulse... cartoonish ... circuit liens them sleeves ... flat color moving or weird flat c
 - [~] P6 "why the hell in home hero is the searhc not like the one of shop? ... must be imekmditly linked to the shops earch and function ... even the find my part search too ... iphone 14 screen and ntohign right aepar
 - [~] P7 "whatsapp us ... contact pop ups ... show preview of system message and a pclae for u to write the message... QR place holde ris broken ... huge QR doesnt work to scan... only whatsapp shows a QR ... i have bee
 - [ ] P8 "system automatic message it seems weird idk yellowish ... improve its look ... overall pop up i love it bit any beter ways?"
-- [ ] P9 "icon for the website chat, we ned to get thai fixed"
+- [~] P9 "icon for the website chat, we ned to get thai fixed"
 - [~] P10 "the I for info button now needs fixing too, samsoom deosnt even pop up here to explain it like other areas and the option for reading more?? ... when mouse is on or presse dit always works and pops the info on
 - [~] P11 "now the sounds issue, brother all buttons ive relasized and sounds are so slow to respond man? they take time before playing" **30 Dec: header buttons measured, the sound starts about 5 ms after the press (mov.cjs).**
 - [ ] P12 "something wrong with the depth of pags ... home hero felt richer ... the grey the yellow ... deep in color and wow, also the mouse effect of glowing liek the light of yellowness faded and blurred in background
 - [~] P13 "the samsoom icon to the bottom right used to pen a min chat now ... takes u to the page of the actual AI ... samsoom must be provide quick access to customers and pop how it used to on side just fic its look a **The launcher opens the mini chat beside it, never the full page; asked a real question and got real prices (lch.cjs, light and dark, 30 Dec).**
 - [~] P14 "when clicking on the buttons on bar to the right top, they show a frame liek a square ... they msutn do that only the naviagtionnenu has that frame ... wait not tis isnt showing theres a bg or lag"
-- [ ] P15 "the effect of clicking a button and the bounce is nice but too fun this is a profofisonal creatieve modern techy and bold wbesite what bettr effects can we offer"
-- [ ] P16 "Samsoom is great but in the part where hes yo called me or just big looking in a big circle, makes rue ntohig tis edge i love to have him as big as possible as long as he never colldies with edges ofhsi frame"
-- [ ] P17 "Vpn detected thing ... really cheap the options are so long ... samsooms whistle and look is chepa ajd unreal that whistle looks so falke ... giving him ... circular hands alike a circuit not ahnad with five f
+- [~] P15 "the effect of clicking a button and the bounce is nice but too fun this is a profofisonal creatieve modern techy and bold wbesite what bettr effects can we offer"
+- [~] P16 "Samsoom is great but in the part where hes yo called me or just big looking in a big circle, makes rue ntohig tis edge i love to have him as big as possible as long as he never colldies with edges ofhsi frame"
+- [~] P17 "Vpn detected thing ... really cheap the options are so long ... samsooms whistle and look is chepa ajd unreal that whistle looks so falke ... giving him ... circular hands alike a circuit not ahnad with five f
 - [ ] P18 "green cricle shine or red or yellow for closed for stock whereve ru sue them ... cheap ... same issue with the circuits ... weird srpead of light ... hours time box of bar ... not even centered"
 - [ ] P19 "screenshot sounds ... first time without having signed the terms ... DANDAN-DANDAN ... when agre to it and screenshot ... should do mroe of a elss sound not warning ... study the sludns more they must follow a
 - [~] P20 "THE IPAD, HORRIBLE WORK... where the hell is the bold technological energy and modernsm ... light ray coming diagonally ... shine ... turtle speed... effects rabitt speed ... nothing special... entry bold text **R41 29 Dec: see H26.** **REJECTED by the owner 29 Dec (evening): see the block below.** **Rebuilt 30 Dec, see AD1 to AD5.**
@@ -116,7 +116,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] B12 "the blurred moving yellow cicles arent liek the shop one in ehaders ... theyre like barely moving and barely there living" **The lights are the clean brand yellow of the Shop header with a hot core; the brown ones are gone.**
 - [~] C1 "scrolling form teardown to the what we offer ... smooth fade and shadowy effect ... but the yellow faded glow by mouse is cut in a ugly way ... allow any kind of mouse glow to smoothly continue or slowly fade  **R43 30 Dec: The light crosses the borders of all 14 sections as one light; Team had none and has it now.**
 - [~] D1 "make this a universal rule: circuits that are yellow cant have a white light; it must be a smooth yellow, like an energy light with shine, not weird highlights or 2d bland color"
-- [ ] D2 "this page man, do iu have any suggestions? it looks a bit bland and boring ... cover mroe details ... the colors i felet ehyre black not graphite?? i dotn see detials in the rpesention of products or shadows o
+- [~] D2 "this page man, do iu have any suggestions? it looks a bit bland and boring ... cover mroe details ... the colors i felet ehyre black not graphite?? i dotn see detials in the rpesention of products or shadows o
 - [~] D3 "all energy light must have this shine and real look, not a cheap 2d look ... applies to the bar progress bar it shows as a bland color ... its electicoricy"
 - [ ] D4 "for the boxes now bellow ... the frame fiven to each playing ... phone repair the pallet getting filled with boxes ... none of them may go outside of that frame or touch anythign outside the boxes ... drop for
 - [ ] D5 "i already told ye for the title of each page the samll title no mroe green coircle this is a title placer not acitivty"
@@ -124,7 +124,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] D7 "for the deals and arrivals the shine that plays across the ads moving on the right side, like left to right its not balanced, ... some boxes do it some dont ... no sequence ... background where the products ar **R43 30 Dec: One light crosses the deal of the day then every card, one clock; checked frame by frame in English and Arabic.**
 - [~] D8 "stock up page love it but for the steps of obrainign a trading account ... each light up ... i didnt mean ring it i meant make the grey rgaphtie it self become lie yellow like light up as a bulb then the spend **R43 30 Dec: The disc itself warms up into a lit bulb, then the trace, then the next; no ring first.**
 - [~] D9 "the yellow in the pallet builder looks so dead and cheap whats going on here?" **R42 29 Dec: pallet stage relit in brand yellow, no mustard.**
-- [ ] D10 "love how ehre ins tock up the liek boxes and elements have a flow behind them like yellow led making them appear more rich and premium not 2d cna we have that everywhere man?"
+- [~] D10 "love how ehre ins tock up the liek boxes and elements have a flow behind them like yellow led making them appear more rich and premium not 2d cna we have that everywhere man?"
 - [~] D11 "any improvements ot make here? oin the repair lab page? idk the playing thing ... improve tools placement, also rgapnhite no black ... background of the phone a ssid earlier ... not studio like ... shaddows li **R42 29 Dec: grid removed, graphite studio with a lit floor; top-right box not redone yet.**
 - [~] D12 "the WORLDWIDE NETWORK for the 4 boxes shown, the one showing a carton being apcked is cartoonish not rleaisitc or the quality standards ... also check all of those boxes any imrpoiments" **R42 29 Dec: packing box replaced by real cartons on a moving bench, never empty.**
 - [~] D13 "for the page about the sam circuit, we ended a better name pls here, its kinda idk not so attractive" **R43 30 Dec: Already renamed Sam Charge.**
@@ -145,9 +145,9 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] J3 "also the QUALITY WARRNATY PRICE I TOLD U ABOUT THIS BEOFRE MAN THEY DOT MATCH A LOT AND THAT WIERD LINE UNDEER EAHC ONE OF THEM SINT NICE IDK DUDE THE ICONS ARE CHEAP TOO MAYBE ADD SOEM DUST LIEK TERDWODNW TO  **R42 29 Dec: icons and lines are gone (plain words); dust not added.**
 - [~] J4 "THEN FINALLY FOR FOOTER MAN, THAT SHINE EFFECT LIGHT ISNT RIGHT ... ON THE LETETRS OF SAM EELCTORNJCS ... CHEAP WIERD BLURRED LIGHT NOT A SMOOTH LED REAL SHINE MAKE IT MORE CINAMAITC" **R42: two clashing lights replaced by one sweep with a white core, warm falloff and a floor glow; viewed at four moments.**
 - [~] K1 "I forgot count) Shop — brother i just received slow wifi i think and i didnt get any warning or notifying from samsoom liek the style of the copyright notice" **The slow-connection notice shows on Home with Samsoom in his studio (net.cjs, viewed 30 Dec, phone, Arabic, dark).**
-- [ ] K2 "UNIVERSAL, WHENEVER SAMSOOM APEARS IN CHIS CIRCLUALR FRAME MAKE SURE HES ALWAYS MOVING NOT EVERY JUST STANDIGN STILL"
+- [~] K2 "UNIVERSAL, WHENEVER SAMSOOM APEARS IN CHIS CIRCLUALR FRAME MAKE SURE HES ALWAYS MOVING NOT EVERY JUST STANDIGN STILL"
 - [ ] K3 "FOR THE TIME LENGTH OF EAHC EMSSAGE ... I ASKED FOR A SMOOTH CIR UIT YELLOWISH AND SAME COLOR AS SAM ELECOTRNICS YELLOW LIKE RUNNIGN RIGHT UDNER BOX BUT STIKED TO IT AS IF ITS PART OF IT ... THE POP UPS LOOK A
-- [ ] K4 "THE ACHEIEVMTNS NEED TO BE IMRPOVED ... POP UPS ARENT NCIE ... NOT HEAVY AND WOW LOOKING ... PLS finalize them and plan them out better, and the different levels"
+- [~] K4 "THE ACHEIEVMTNS NEED TO BE IMRPOVED ... POP UPS ARENT NCIE ... NOT HEAVY AND WOW LOOKING ... PLS finalize them and plan them out better, and the different levels"
 - [~] K5 "Maybe idk when u collec tall of them form one level a huge pop up shows ... entropy ... sound effect of each achievement flying in ... spread in order then the level the message ... buttons and x on top ... qu
 - [ ] K6 "ill soon upload multiple files showing each model of each brand ... include them all instead of those cheap drawn ones in find my part and my device list ... each model real look ... in screens-at-tilt angle .
 
@@ -216,3 +216,14 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H53/D1/D3 evidence 30 Dec: every animated line on Home listed (who.cjs). The live board's top-right pair and the finale still ran flat dashes with a hard pale end; both now run on the shared engine (EnergyBoard). Wholesale wire made fine. Shipment map: city names no longer crossed by the route.
 - [~] B2 evidence 30 Dec: teardown closing title measured in all 24 languages (tdn.cjs): lines no longer touch in Malayalam, Hindi, Amharic, Russian; title to numbers 22 px or more; lowest button 813 to 863 of 900.
 - [~] P6 30 Dec: "back glass" and "rear glass" find back covers; "lcd" no longer asks "Did you mean"; "iphon 13 scren" suggests "iphone 13 screen"; nothing found offers WhatsApp (s2.cjs).
+
+### Evidence, 30 Dec (second part)
+- H1: allb.cjs pressed every button on Home on the laptop (header, hero, teardown, families, board, rig, deals, wholesale, repair, network, card, story, team, Samsoom, feed, visit, reviews, finale, footer): all answer, no script errors. Phone: header, hero, Samsoom, visit, wholesale. Faults found by the round and fixed: the founder's badge never came down (my new side circuits shared a label with the badges); Pause/Replay on the ad were 15 px on phone, now 36.
+- P5: every circuit on Home runs on the shared energy engine (who.cjs, circ.cjs).
+- P15: no bounce; one pixel up, one pixel down, and a fine yellow spark that runs round the button's edge from the point pressed (lib/press.ts, press.cjs).
+- P16 / K2: Samsoom in 5 pop-ups, 7 moments each (frm.cjs): moving in all, antenna light clears the ring.
+- P17: VPN notice seen on laptop, tablet, phone, light and dark, en/ar/de (vpn.cjs): two short buttons.
+- D2 / D10: one graphite box material with the soft yellow LED under it on all Home boxes (boxes.cjs found them at 32 to 40 brightness; the page graphite is 62).
+- K4: level card and token pill seen on laptop, tablet, phone, light and dark; the dark card was black at the foot, now graphite.
+- Arabic faults found and fixed: unit price drawn backwards (301 for 103), board clock scrambled, opening hours backwards, discount minus on the wrong side, a circuit across the board title, grades untranslated on the board. digr.cjs hunts this on every page: 8 pages clean.
+- Dubai branch dot was always red; it now follows the opening hours.
