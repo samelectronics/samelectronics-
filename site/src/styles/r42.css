@@ -620,3 +620,11 @@ html body:not(#r0):not(#r1) section.st :is(.st-bc, .st-st1, .st-st2, .st-st3) { 
 html body:not(#r0):not(#r1) section.st .st-bc .st-map { background: #323335 !important; }
 .ww-hint .hn { display: none; }
 @media (max-width: 860px) { .ww-hint .hw { display: none; } .ww-hint .hn { display: inline; } html body .ww-hint { bottom: auto !important; top: 12px; white-space: nowrap; } }
+html[dir="rtl"] body:not(#r0) #board .lb-deco { right: auto; left: 0; transform: scaleX(-1); }
+@media (max-width: 720px) { html[dir="rtl"] body:not(#r0) #board .lb-deco { transform: scale(-.42, .42); transform-origin: 50% 0; left: -93px; } }
+html[dir="rtl"] body #board .lb-t { text-align: right; }
+@media (max-width: 860px) { html body .ww-hint { top: auto !important; bottom: 10px !important; left: auto !important; right: 14px; } }
+/* a price cut reads −15% in every language (the minus never jumps to the other side); prices stay on one line */
+html[dir="rtl"] body :is(.dl-pct, .lb-note, .tg.deal b, .lb-type) { unicode-bidi: plaintext; }
+html body #wholesale .wf-tot b { white-space: nowrap; }
+@media (max-width: 720px) { html[dir="rtl"] body #wholesale .wf-tot b { font-size: 15px !important; } }

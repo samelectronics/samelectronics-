@@ -162,7 +162,7 @@ function render(v: Vals) {
             <div className="lb-rows" key={v.filt}>
               {rows.map((r, i) => (
                 <button key={r.key} type="button" className={'lb-row' + (r.isNew ? ' new' : '')} style={{ animationDelay: r.d }} onClick={r.go}>
-                  <span className="lb-t">{r.t}<span className="lb-s">{r.ts}</span></span>
+                  <span className="lb-t" dir="ltr">{r.t}<span className="lb-s">{r.ts}</span></span>
                   <span className="lb-tag" style={{ background: r.tagBg, color: r.tagInk }}>
                     {r.tag}
                   </span>

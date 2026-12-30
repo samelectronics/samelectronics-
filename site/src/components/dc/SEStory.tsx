@@ -203,7 +203,7 @@ function render(v: Vals) {
                 <span data-no-i18n="">Plus Code {String(F.contact?.plusCode ?? '')}</span>
               </p>
               <span className="st-today">
-                <span>Today</span> <span data-no-i18n="">{v.todayHours}</span>
+                <span>Today</span> <bdo dir="ltr" data-no-i18n="">{v.todayHours}</bdo>
               </span>
               {/* owner (R10): Directions and Contact us first (Contact us opens every way to reach us), WhatsApp and WeChat on
                   their own row below. Every one opens a preview before anything leaves the website. */}

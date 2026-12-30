@@ -6,6 +6,8 @@ export const PART_WORDS = ['Back cover with chassis', 'Full Display Screen', 'Ch
   'Batteries', 'Battery', 'Screens', 'Screen', 'Display', 'Camera', 'Frame', 'Flex', 'Tool'];
 const PART_RX = new RegExp('(^|\\s)(' + PART_WORDS.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=\\s|$|[),.])', 'i');
 export function swapPart(title: string, tr: (s: string) => string): string {
+  // "iPhone 13 Battery · Original": the grade after the dot is translated too, like the grade tags
+  const cut = title.lastIndexOf(' · '); if (cut > 0) { const g = title.slice(cut + 3).trim(), tg = tr(g); return swapPart(title.slice(0, cut), tr) + ' · ' + (tg || g); }
   const m = title.match(PART_RX); if (!m) return title;
   const key = PART_WORDS.find((w) => w.toLowerCase() === m[2].toLowerCase()) || m[2];
   const out = tr(key); if (!out || out === key) return title;

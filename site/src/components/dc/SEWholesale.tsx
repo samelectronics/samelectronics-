@@ -286,11 +286,11 @@ function render(v: Vals) {
               <span>Your unit price</span>
               <b>
                 <em>AED</em>
-                {(v.unitDigits || []).map((d: any, i: number) => (
+                <bdo dir="ltr" className="wf-num">{(v.unitDigits || []).map((d: any, i: number) => (
                   <span key={d.k} className="wf-dg" style={{ animationDelay: i * 0.05 + 's' }}>
                     {d.d}
                   </span>
-                ))}
+                ))}</bdo>
               </b>
             </div>
             <div className="wf-tot">
