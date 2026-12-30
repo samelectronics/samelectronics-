@@ -33,7 +33,7 @@ for ID in IDS:
             t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = 95; t.inputs['Detail'].default_value = 4; u = n.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .16; u.inputs['Distance'].default_value = .006; c = n.new('ShaderNodeTexCoord'); l.new(c.outputs['Object'], t.inputs['Vector']); l.new(t.outputs['Fac'], u.inputs['Height']); l.new(u.outputs['Normal'], b.inputs['Normal'])
         if not bc.is_linked: bc.default_value = tuple(max(.008, v) for v in bc.default_value[:3]) + (1,)
     cam = bpy.data.cameras.new('c'); cam.sensor_fit = 'VERTICAL'; cam.angle = math.radians(C['fov']); o = bpy.data.objects.new('c', cam); m = C['cam'] if 'cam' in C else C['m']; M = Matrix([m[i::4] for i in range(4)]); o.matrix_world = Y2Z @ M; sc.collection.objects.link(o); sc.camera = o
-    bpy.ops.mesh.primitive_plane_add(size=60); f = bpy.context.object; f.is_shadow_catcher = True; f.visible_glossy = False; f.visible_diffuse = True
+    if not os.environ.get('NOFLOOR'): bpy.ops.mesh.primitive_plane_add(size=60); f = bpy.context.object; f.is_shadow_catcher = True; f.visible_glossy = False; f.visible_diffuse = True
     s = -1 if ar else 1; at = (0, 0, 1.6)
     area(sc, (-5 * s, -6, 11), at, (8, 6), 900)                         # key: one big softbox over the left shoulder
     area(sc, (7.5 * s, -4, 3.2), at, (1.5, 8), 60, (1, .985, .96))             # a tall strip: the bright edge on every rounded side
