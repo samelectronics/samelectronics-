@@ -19,6 +19,7 @@ import ScreenGrades from './ScreenGrades';
 import ProductCard from './ProductCard';
 import ProductView from './ProductView';
 import Customize, { type View } from './Customize';
+import CompareDemo from './CompareDemo';
 import SortMenu from './SortMenu';
 import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 import DeviceArt from './DeviceArt';
@@ -225,7 +226,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               <span><b>{D.brands.length}</b><small>{T('brands')}</small></span>
             </div>
           </div>
-          <div className="shop-scan" ref={scanRef}><i className="shop-beam" aria-hidden="true" /><ShopSearch q={f.q} onQ={(q) => set({ q })} onFmp={openFmp} onFilters={() => (window.innerWidth > 1100 ? setCz(true) : setSide(true))} nFilters={chips.length} /></div>
+          <div className="shop-scan" ref={scanRef}><i className="shop-beam" aria-hidden="true" /><ShopSearch q={f.q} onQ={(q) => set({ q })} onFmp={openFmp} onFilters={() => setCz(true)} nFilters={chips.length} /></div>
           {/* owner (latest): a smaller, professional search that follows smoothly (see .shop-dock) */}
           <div className={'mdv' + (st.devices.length ? '' : ' none')} data-tour-step="2" data-tour-title="My devices" data-tour-text="Add the phones you fix most. I will mark every part that fits them.">
             {/* R47 (owner: "My devices and Add a device do not look professional; the edges, frames and cuts are not smooth; redesign, also how an added
@@ -321,25 +322,23 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
           <div className="shop-main">
             {/* R25 #7 (owner: "the area between the ads and the products looks empty, not laid out well"): what you see and
                 how to sort/view it now sit in ONE toolbar card; currency, VAT and trade prices in ONE slim strip under it */}
-            <div className="shop-top">
-            <div className="shop-scope" aria-live="polite">
-              <div className="ssc-l">
-                <small>{T('Showing')}</small>
-                <h2>{(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const fam = FAMILIES.filter((x) => x.cats.length && x.cats.every((c) => f.cats.includes(c))); const famCats = new Set(fam.flatMap((x) => x.cats)); const catNames = f.cats.filter((c) => !famCats.has(c)).map((c) => String(name('cats', c) || c)); const partNames = [...fam.map((x) => T(x.name)), ...catNames]; const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : partNames; const sub = (pick('models').length || pick('brands').length) && partNames.length ? ' · ' + partNames.slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
+            <div className="lbr">
+            <div className="lbr-l" aria-live="polite">
+              <div className="lbr-t">
+                <h2><span>{T('Showing')}</span> {(() => { const pick = (k: (typeof LIST_KEYS)[number]) => f[k].map((v) => String(name(k, v) || v)); const q = (f.q || '').trim(); const fam = FAMILIES.filter((x) => x.cats.length && x.cats.every((c) => f.cats.includes(c))); const famCats = new Set(fam.flatMap((x) => x.cats)); const catNames = f.cats.filter((c) => !famCats.has(c)).map((c) => String(name('cats', c) || c)); const partNames = [...fam.map((x) => T(x.name)), ...catNames]; const names = pick('models').length ? pick('models') : pick('brands').length ? pick('brands') : partNames; const sub = (pick('models').length || pick('brands').length) && partNames.length ? ' · ' + partNames.slice(0, 2).join(', ') : ''; return q ? '“' + q + '”' : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + sub : T('All parts'); })()}</h2>
                 {(() => { const fx = f.q && f.q.trim().length > 2 && res.length < 3 ? fix(f.q) : null; /* R19: only offer a correction when the search finds (almost) nothing */ return fx && fx.changed && fx.fixed.trim() ? <button type="button" className="shop-dym" onClick={() => set({ q: fx.fixed })}>{T('Did you mean')} <b>{prettyQuery(fx.fixed)}</b>?</button> : null; })()}
               </div>
-              <dl className="ssc-st">
+              <dl className="lbr-n">
                 <div><dt>{T('results')}</dt><dd>{fmt(res.length)}</dd></div>
                 <div><dt>{T('In stock')}</dt><dd>{fmt(res.filter((p) => p.stock_qty > 0).length)}</dd></div>
                 <div><dt>{T('From')}{trade ? ' · ' + T('Trade') : ''}</dt><dd>{res.length ? aed(Math.min(...res.map((p) => (trade ? p.wholesale_price : p.price)))) : '—'}</dd></div>
               </dl>
             </div>
-            <div className="shop-bar" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
-              <button type="button" className="sp-chip shop-fbtn" onClick={() => setSide(true)}>☰ {T('Filters')}{chips.length ? ' · ' + chips.length : ''}</button>
-              <button type="button" className="sp-chip shop-sidebtn" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
-              <button type="button" className="sp-chip y shop-cz2" onClick={() => setCz(true)} data-tour-step="6" data-tour-title="Customize everything" data-tour-text="Price, quality, manufacturer, color, warranty… set it all exactly how you like, and save it.">{T('Customize')}</button>
+            <div className="lbr-r" data-tour-step="9" data-tour-title="Sort and view" data-tour-text="Sort by price, newest or best match, and switch between the grid and the list.">
+              <button type="button" className="lbr-b f" onClick={() => setCz(true)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>{T('Filters')}{chips.length ? <em>{chips.length}</em> : null}</button>
+              <button type="button" className="lbr-b s" onClick={toggleSide} aria-pressed={sideOff}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>{sideOff ? T('Show filters') : T('Hide filters')}</button>
               <SortMenu value={f.sort} options={SORTS} onChange={(k) => set({ sort: k })} />
-              <span className="shop-vw">
+              <span className="lbr-v">
                 <button type="button" className={!view.list ? 'on' : ''} onClick={() => setView({ ...view, list: false })} aria-label={T('Grid')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" /></svg></button>
                 <button type="button" className={view.list ? 'on' : ''} onClick={() => setView({ ...view, list: true })} aria-label={T('List')}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5" /><rect x="3" y="10" width="18" height="4" rx="1.5" /><rect x="3" y="16" width="18" height="4" rx="1.5" /></svg></button>
               </span>
@@ -347,9 +346,9 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             </div>
             {chips.length ? <div className="shop-chips">{chips.map(([l, x], i) => <button key={l + i} type="button" className="sp-chip on" onClick={x}>{l}<span className="x">×</span></button>)}<button type="button" className="shop-clear" onClick={() => setF({ ...EMPTY, sort: f.sort })}>{T('Clear all')}</button></div> : null}
             {/* S-6d (UC19): a thin, honest info row above the products: the currency in use, VAT, and a one-tap switch */}
-            <div className="shop-info shop-meta" data-cur={cur}>
-              <span className="sm-cur">{T('Prices in')} <b>{cur}</b> · {T('excl. 5% VAT')}</span>
-              {!trade ? <span className="sm-trade" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Approved trade accounts see their trade price on every part.')} <a href="/wholesale">{T('How to get trade prices')}</a></span> : null}
+            <div className="lbr-m" data-cur={cur}>
+              <span>{T('Prices in')} <b>{cur}</b> · {T('excl. 5% VAT')}</span>
+              {!trade ? <span className="lbr-tr" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Approved trade accounts see their trade price on every part.')} <a className="lbr-b" href="/wholesale">{T('How to get trade prices')}</a></span> : null}
               <span className="cn-seg" role="group" aria-label={T('Currency')}>{(['AED', 'EUR', 'USD'] as Currency[]).map((x) => <button key={x} type="button" className={x === cur ? 'on' : ''} aria-pressed={x === cur} onClick={() => setPrefs({ currency: x })}>{x}</button>)}</span>
             </div>
 
@@ -399,6 +398,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
         </div>
       </div>
 
+      {cmpHint ? <CompareDemo onClose={() => { setCmpHint(0); play('close'); }} /> : null}
       <div className={'shop-dock' + (dock ? ' on' : '')} aria-hidden={!dock}>
         <div className="sp-wrap shop-dock-in">
           {/* owner (16 Nov): once you scroll, the shop has its OWN bar (no double bar): logo, search, results and
@@ -406,9 +406,9 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
           <a className="shop-dock-logo" href="/" aria-label="Sam Electronics"><LogoMark size={40} animate={false} /><span><b>SAM ELECTRONICS</b><small>QUALITY · WARRANTY · PRICE</small></span></a>
           {/* owner (18 Nov): "a premium search that follows you, with an LED running round its outline, and only the shop's
               essential tools": search in a running-light frame, then Find My Part, Filters, Compare and the cart */}
-          <span className="dk-led"><ShopSearch compact count={res.length} q={f.q} onQ={(q) => { set({ q }); }} onFmp={openFmp} onFilters={() => (window.innerWidth > 1100 ? setCz(true) : setSide(true))} nFilters={chips.length} /></span>
+          <span className="dk-led"><ShopSearch compact count={res.length} q={f.q} onQ={(q) => { set({ q }); }} onFmp={openFmp} onFilters={() => setCz(true)} nFilters={chips.length} /></span>
           <span className="dk-tools">
-            <button type="button" className={'dk-b' + (cmp.length < 1 ? ' off' : '')} onClick={() => { if (cmp.length) { setCmpOpen(true); return; } /* R22 #41: nothing to compare yet: Samsoom explains, with the "wrong" sound */ play('oops'); const k = Date.now(); setCmpHint(k); window.setTimeout(() => setCmpHint((x) => (x === k ? 0 : x)), 4200); }} aria-label={T('Compare')}><CompareIcon size={16} /><span className="t">{T('Compare')}</span>{cmp.length ? <em>{cmp.length}</em> : null}</button>{cmpHint ? <span className="cmp-hint" role="status" key={cmpHint}><span className="cmp-hint-sam" aria-hidden="true"><LiveSam fit size={44} mood="think" /></span><span><b>{T('Nothing to compare yet')}</b><small>{T('Tap the compare icon on two parts and I will line them up side by side.')}</small></span></span> : null}
+            <button type="button" className={'dk-b' + (cmp.length < 1 ? ' off' : '')} onClick={() => { if (cmp.length) { setCmpOpen(true); return; } /* R22 #41: nothing to compare yet: Samsoom explains, with the "wrong" sound */ play('oops'); setCmpHint(1); }} aria-label={T('Compare')}><CompareIcon size={16} /><span className="t">{T('Compare')}</span>{cmp.length ? <em>{cmp.length}</em> : null}</button>
             <span className="shop-dock-ic" ref={dockIc}>
               <button type="button" data-mirror='header [data-tour="cart"]' aria-label={T('Cart')} onClick={() => (document.querySelector('header [data-tour="cart"]') as HTMLElement | null)?.click()} />
             </span>

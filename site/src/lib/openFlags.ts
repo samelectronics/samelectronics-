@@ -6,14 +6,14 @@ const Q: [string, string][] = [
   ['se-o-pv', '.pv-veil'],
   ['se-o-fps', '.fp-scrim'],
   ['se-o-medal', '.mdt3-dock'],
-  ['se-o-draw', 'aside[data-drawer], .cz-veil, .wc-veil, .ct-veil, [role="dialog"][aria-modal="true"]'],
+  ['se-o-draw', 'aside[data-drawer], .fwn-veil, .wc-veil, .ct-veil, [role="dialog"][aria-modal="true"]'],
   ['se-o-shop', '.shop-hd'],
   ['se-o-busy', '.se-status:not(.shut):hover, .se-status:not(.shut):focus-within, .nb-list, .lgm, .cdr-x, [role="dialog"][aria-modal="true"]:not(.lvs-veil)'],
 ]
 /* While a pop-up covers the whole page behind a blur, everything behind it holds still (circuits, 3D, films): nobody can see it move, and the
    pop-up gets the whole machine. It is the same switch the page uses while it flies past (window.__seFast). A pop-up that draws with that
    engine itself (a circuit or a 3D part inside) never holds. */
-const HOLD = '.fp-scrim, .fm-scrim, .st-veil, .sc2-veil, .sn2-veil, .se-net-veil, .sgp-veil, .stp-veil, .shot-veil, .shs-veil, .dp-veil, .ck-veil, .cv-veil, .cz-veil, .wc-veil, .sp-veil'
+const HOLD = '.fp-scrim, .fm-scrim, .st-veil, .sc2-veil, .sn2-veil, .se-net-veil, .sgp-veil, .stp-veil, .shot-veil, .shs-veil, .dp-veil, .dvx-veil, .ck-veil, .cv-veil, .fwn-veil, .wc-veil, .sp-veil'
 const covers = () => {
   for (const e of document.querySelectorAll<HTMLElement>(HOLD)) {
     if (e.querySelector('canvas.se-gut, canvas.se-dev-gl, [data-model3d]')) continue

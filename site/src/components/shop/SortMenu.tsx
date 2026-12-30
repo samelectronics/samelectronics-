@@ -24,16 +24,15 @@ export default function SortMenu<K extends string>({ value, options, onChange }:
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(options[hi][0]); }
   };
   return (
-    <span ref={box} className={'shop-sort sm-wrap' + (open ? ' open' : '')}>
-      <span className="sm-k">{T('Sort')}</span>
-      <button type="button" className="sm-btn" aria-haspopup="listbox" aria-expanded={open} onClick={() => { setHi(Math.max(0, options.findIndex(([k]) => k === value))); setOpen((o) => !o); }} onKeyDown={key}>
-        <b>{T(cur[1])}</b>
+    <span ref={box} className={'srt' + (open ? ' open' : '')}>
+            <button type="button" className="lbr-b srt-b" aria-haspopup="listbox" aria-expanded={open} onClick={() => { setHi(Math.max(0, options.findIndex(([k]) => k === value))); setOpen((o) => !o); }} onKeyDown={key}>
+        <span>{T('Sort')}</span><b>{T(cur[1])}</b>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       {open ? (
-        <div className="sm-sheet" role="listbox" aria-label={T('Sort')}>
+        <div className="srt-s" role="listbox" aria-label={T('Sort')}>
           {options.map(([k, l], i) => (
-            <button key={k} type="button" role="option" aria-selected={k === value} className={'sm-opt' + (k === value ? ' on' : '') + (i === hi ? ' hi' : '')} onMouseEnter={() => setHi(i)} onClick={() => pick(k)}>
+            <button key={k} type="button" role="option" aria-selected={k === value} className={'srt-o' + (k === value ? ' on' : '') + (i === hi ? ' hi' : '')} onMouseEnter={() => setHi(i)} onClick={() => pick(k)}>
               <em>{T(l)}</em>
               {k === value ? <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> : null}
             </button>
