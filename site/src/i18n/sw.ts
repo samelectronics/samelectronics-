@@ -5234,5 +5234,6 @@ const DICT: Record<string, string> = {
   "Badge earned": "Beji imepatikana",
   "Every token is yours": "Tokeni zote ni zako",
   "You found every token on the site. Samsoom is proud of you.": "Umepata tokeni zote kwenye tovuti. Samsoom anajivunia wewe.",
+  "Parts for this model": "Vipuri vya modeli hii",
 };
 export default DICT;

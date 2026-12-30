@@ -19,10 +19,36 @@ html body:not(#r0):not(#r1):not(#r2) .ss.open .ss-bar { z-index: 2; transition: 
 html body:not(#r0) .se-search-glow.open { box-shadow: none !important; background: transparent !important; isolation: isolate; } html body:not(#r0) .se-search-glow.open::before, html body:not(#r0) .se-search-glow.open::after { display: none !important; }
 html body .se-search-glow .sfr.hero { z-index: -1; }
 html body:not(#r0) .sfr.hero .se-hs-list { position: static; margin: 0 8px 8px; padding: 6px 0 0; border: 0; border-top: 1px solid #E9EBEE; border-radius: 0; box-shadow: none; clip-path: none; animation: ssxIn .28s .06s both; }
-/* dark: the search stays white like its bar, unless the bar itself is dark */
+/* dark: the search is graphite like everything else, closed and open, in the shop, in the bar that follows you and in the Home hero */
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) :is(.ss:not(.open) .ss-bar, .se-search-glow:not(.open)) { background: #323334 !important; }
+html[data-theme='dark'] body .sfr.sfr { background: #3D3E3F; color: #fff; } html[data-theme='dark'] body:not(#r0) :is(.sfr-in, .sfr.hero .se-hs-list) { border-top-color: rgba(255,255,255,.12); background: transparent !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) :is(.ss-bar, .se-search-glow) input { color: #fff !important; -webkit-text-fill-color: #fff !important; } html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) :is(.ss-bar, .se-search-glow) input::placeholder { color: #B9BDC2 !important; -webkit-text-fill-color: #B9BDC2 !important; opacity: 1; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) :is(.ss-n, .ss-n b, .ss-clr, .ss-kbd) { color: #E4E6E8 !important; } html[data-theme='dark'] body:not(#r0):not(#r1) .ss-kbd { background: #4A4B4D !important; border-color: transparent !important; } html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .ss-bar > svg { color: #F7C032 !important; stroke: #F7C032 !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .ss-bar .ss-flt { background: #4A4B4D !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(.sfr-fams button, .ss-tools > :not(.y), .ss-pop .sp-chip:not(.y), .ss-prev, .ss-it.hi, .ss-it:hover, .se-hs-list .hi) { background: #4A4B4D !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: transparent !important; box-shadow: none !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(b, strong, em, .ss-it, .ss-it button, .ss-pr, .ss-prev-t, .ss-prev-go):not(.ss-tools .y b):not(.sp-chip.y):not(.ss-prev-go) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(small, .ss-h, .ss-gh, .ss-hint, .ss-prev-k, .ss-prev-n, .ss-h button):not(.ss-tools .y small) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(.ss-thumb, .ss-prev-img) { background: linear-gradient(170deg, #5B5D60, #45464A) !important; box-shadow: none !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr .sfr-fams button:not(:disabled):hover { box-shadow: 0 0 0 1.5px #F7C032 !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) :is(.sfr :is(.ss-gh i, .ss-prev-g > span), .ss-clr) { background: #5B5D60 !important; color: #fff !important; box-shadow: none !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .sfr :is(.lg, .ss-txt small, .ss-prev-k, .ss-thumb:not(.mdl)) [role='img'] { filter: brightness(0) invert(1); }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .se-search-glow :is(.se-tw, .se-tw *) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; } html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .se-search-glow > svg { stroke: #F7C032 !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .se-hs-list li > span[data-no-i18n] { color: #fff !important; } html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .se-hs-list li[aria-selected='true'] { background: #4A4B4D !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .se-search-glow .se-hs-kbd { color: #C9CCD0 !important; background: #4A4B4D; }
+html body:not(#r0) .sfr.hero .se-hs-list li { padding: 0 6px; }
 /* the bar that follows you is narrower: four to a row */
 html body .shop-dock .sfr-fams { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sfr .ss-pal { width: 100%; }
 @media (max-width: 1000px) { .sfr-fams { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
 @media (max-width: 760px) { .sfr-in { margin: 0 8px; } .sfr-fams b { font-size: 11.5px; } .sfr-fams small { font-size: 10.5px; } .sfr-fams img { width: min(100%, 72px); } }
 @media (prefers-reduced-motion: reduce) { html body .sfr.sfr, .sfr-in, html body .bye .sfr.sfr { animation: none; } }
+html body:not(#r0):not(#r1) .sfr.hero .se-hs-list { width: auto !important; box-sizing: border-box !important; } html body:not(#r0):not(#r1) .sfr.hero .se-hs-list li { width: auto; min-width: 0; }
+/* phone: the name gets its own full line, the maker, grade and price stand under it; the Search button stays inside its bar */
+@media (max-width: 760px) {
+  html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it { display: grid !important; grid-template-columns: 52px auto minmax(0, 1fr) 14px; grid-template-areas: 't n n c' 't g p c'; align-items: center; gap: 4px 10px; height: auto !important; min-height: 68px; padding: 8px 10px !important; }
+  html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > .ss-thumb { grid-area: t; } html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > .ss-txt { grid-area: n; display: flex !important; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; } html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > .ss-txt b { white-space: normal !important; overflow: visible !important; unicode-bidi: plaintext; } html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > .ss-txt small { flex: none; white-space: nowrap; }
+  html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > .ss-chev { grid-area: c; } html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > :is(.ss-pr, .ss-cnt) { grid-area: p; justify-self: start; margin: 0 !important; text-align: start; } html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > .ss-cnt { grid-column: 2 / 4; display: flex; gap: 8px; align-items: baseline; }
+  html body:not(#r0):not(#r1):not(#r2):not(#r3) .shop-hd .ss-bar .ss-go, html body:not(#r0):not(#r1):not(#r2):not(#r3) .shop .ss .ss-bar .ss-go { height: calc(100% - 12px) !important; min-height: 0 !important; align-self: center; border-radius: 11px !important; }
+  html body:not(#r0) .sfr.hero .se-hs-list li small { display: none; }
+}
+@media (max-width: 760px) { html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > .gt, html body:not(#r0):not(#r1):not(#r2) .sfr .ss-pal .ss-it > :not(.ss-thumb):not(.ss-txt):not(.ss-pr):not(.ss-cnt):not(.ss-chev) { grid-area: g; justify-self: start; } html body:not(#r0):not(#r1) .sfr.hero .se-hs-list li .lg { width: 54px; } html body:not(#r0):not(#r1) .sfr.hero .se-hs-list li { gap: 8px; } }

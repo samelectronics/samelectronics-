@@ -30,6 +30,11 @@ function Sheet({ title, sub, onClose, children }: { title: string; sub?: string;
 
 const Ic = ({ d }: { d: string }) => <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 
+/** the part this message is about: its picture, then its name, grade and price (the same box in Share, Report and Save) */
+export function PartBox({ img, title, price, grade }: { img?: string; title: string; price?: string; grade?: React.ReactNode }) {
+  return <span className="ptb">{img ? <span className="ptb-i" aria-hidden="true"><img src={img} alt="" /></span> : null}<span className="ptb-t"><b>{title}</b>{grade || price ? <span>{grade}{price ? <em>{price}</em> : null}</span> : null}</span></span>;
+}
+
 export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onClose: () => void }) {
   // owner R22 #40: "Share must be professional, like the WhatsApp pop-up": the same contact-sheet shell: channel tabs on top,
   // the part as the heading, your own note, a QR of the link, the friendly message preview, then Copy + the big send button
@@ -55,15 +60,15 @@ export function ShareSheet({ p, link, onClose }: { p: Product; link: string; onC
         </div>
         <div className="cx2-main">
           <div className="cx2-heading">
-            <span className="cx2-mark shr-mark" aria-hidden="true"><img src={p.img} alt="" /></span>
+            <span className="cx2-mark rp-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" /></svg></span>
             <span className="cx2-ht"><h2 className="cx2-h">{T('Share this part')}</h2><small className="rp-sub">{T('Send it to a friend, a colleague or your shop.')}</small></span>
           </div>
           <div className="cx2-destination">
-            <div className="cx2-val shr-part"><span className="shr-pimg" aria-hidden="true"><img src={p.img} alt="" /></span><small>{T('The part')}</small><span className="shr-g"><GradeTag g={p.grade} name={p.gradeName} /></span><b>{ptitle(p)}</b><span className="rp-price" dir="ltr">{aed(p.price, false)}</span></div>
+            <div className="cx2-val ptb-w"><small>{T('The part')}</small><PartBox img={p.img} title={ptitle(p)} price={aed(p.price, false)} grade={<GradeTag g={p.grade} name={p.gradeName} size="sm" />} /></div>
           </div>
           <label className="cx2-note shr-own"><small>{T('Add your own message (optional)')}</small><textarea rows={3} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. This is the screen we need for the shop')} /></label>
           <div className="cx2-qr shr-qr">
-            <span className="cx2-qrw"><QrCode text={link} logo={ch === 'wa' || ch === 'wc' ? <BrandLogo k={ch} /> : <img className="shr-qr-se" src="/assets/se-logo-128.webp" alt="" />} /></span>
+            <span className="cx2-qrw"><QrCode text={link} logo={ch === 'wa' || ch === 'wc' ? <BrandLogo k={ch} /> : ch === 'mail' ? <span className="qr-mail"><Ic d="M3 6h18v12H3zM3 7l9 6 9-6" /></span> : <img className="shr-qr-se" src="/assets/se-logo-128.webp" alt="" />} /></span>
             <span className="cx2-qrt"><b>{T('Scan with your phone')}</b><small>{T('Opens this part')}</small>
               <button type="button" className={'shr-cl' + (cp === 'link' ? ' ok' : '')} onClick={() => copy(link, 'link')}>{cp === 'link' ? '✓ ' + T('Copied') : T('Copy link')}</button></span>
           </div>
@@ -106,8 +111,8 @@ export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: stri
   const flip = (name: string) => { const had = kits.find((k) => k.name === name)?.ids.includes(p.id); store.toList(name, p.id); toast((had ? T('Removed from') : T('Added to')) + ' ' + name, had ? 'off' : 'ok'); };
   const shown = q.trim() ? kits.filter((k) => (k.name + ' ' + (k.note || '')).toLowerCase().includes(q.trim().toLowerCase())) : kits;
   return (
-    <Sheet title={T('Save to a list')} sub={ptitle(p)} onClose={onClose}>
-      <div className="shs-part"><span className="shs-part-img"><img src={p.img} alt="" /></span><span><GradeTag g={p.grade} name={p.gradeName} /><b>{ptitle(p)}</b><small dir="ltr">{aed(p.price, false)}</small></span></div>
+    <Sheet title={T('Save to a list')} onClose={onClose}>
+      <PartBox img={p.img} title={ptitle(p)} price={aed(p.price, false)} grade={<GradeTag g={p.grade} name={p.gradeName} size="sm" />} />
       <div className="shs-area">
         <div className="shs-area-h"><b>{T('Your lists')}</b>{kits.length ? <em>{kits.length}</em> : null}</div>
         {kits.length > 2 ? <label className="shs-find"><Ic d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={T('Search my lists')} aria-label={T('Search my lists')} /></label> : null}
@@ -209,7 +214,7 @@ export function ReportHost() {
             <span className="cx2-ht"><h2 className="cx2-h">{T('Report a problem')}</h2><small className="rp-sub">{T('Tell us what looks wrong and we will check it.')}</small></span>
           </div>
           <div className="cx2-destination">
-            <div className={'cx2-val rp-about' + (d.img ? ' has-img' : '')}>{d.img ? <span className="rp-pimg" aria-hidden="true"><img src={d.img} alt="" /></span> : null}<small>{T('About')}</small><b>{d.title}</b>{d.price ? <span className="rp-price" dir="ltr">{d.price}</span> : null}</div>
+            <div className="cx2-val ptb-w"><small>{T('About')}</small><PartBox img={d.img} title={d.title} price={d.price} /></div>
           </div>
           <div className="cx2-note rp-why"><small>{T('What is wrong?')}</small>
             <div className="shs-rs">{REASONS.map((r) => <button key={r} type="button" aria-pressed={why.includes(r)} className={why.includes(r) ? 'on' : ''} onClick={() => setWhy((w) => (w.includes(r) ? w.filter((x) => x !== r) : [...w, r]))}>{T(r)}</button>)}</div>

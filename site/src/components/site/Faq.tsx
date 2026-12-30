@@ -41,8 +41,8 @@ export default function Faq({ topic, all = false, limit, groups }: { topic?: Top
           {groups ? <div className="fq-tabs" role="tablist">{[[tp.name, D[topic]] as Group, ...groups].map(([g, qs], i) => <button key={g} role="tab" type="button" aria-selected={grp === i} className={'fq-tab' + (grp === i ? ' on' : '')} onClick={() => { setGrp(i); setFull(false); }}>{T(g)}<small>{qs.length}</small></button>)}</div> : null}
           <List key={grp} topic={topic} items={shown} />
           <div className="fq-foot">
-            {/* R36 J16 (owner: an option to view the full list): the whole list opens right here; the FAQ page stays one tap away */}
-            {items.length > n ? <span className="fq-more-row"><button type="button" className="fq-more fq-full" aria-expanded={full} onClick={() => setFull((v) => !v)}>{full ? T('Show fewer') : T('See all questions') + ' (' + items.length + ')'}</button><a className="fq-more" href="/faq">{T('More questions')} <span aria-hidden="true">→</span></a></span> : null}
+            {/* R36 J16 (owner: an option to view the full list): the whole list opens right here; every topic is the "All questions" link beside the title */}
+            {items.length > n ? <span className="fq-more-row"><button type="button" className="fq-more fq-full" aria-expanded={full} onClick={() => setFull((v) => !v)}>{full ? T('Show fewer') : T('See all questions') + ' (' + items.length + ')'}</button></span> : null}
             <p className="fq-tip"><span>{T('Still stuck? Samsoom answers in seconds, any time.')}</span><button type="button" className="sp-btn sm" onClick={() => window.dispatchEvent(new CustomEvent('se:chat', { detail: {} }))}>{T('Ask Samsoom')}</button></p>
           </div>
         </div>

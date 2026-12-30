@@ -5234,5 +5234,6 @@ const DICT: Record<string, string> = {
   "Badge earned": "An sami lamba",
   "Every token is yours": "Duk alamomin naku ne",
   "You found every token on the site. Samsoom is proud of you.": "Kun samo duk alamomin da ke shafin. Samsoom yana alfahari da ku.",
+  "Parts for this model": "Sassan wannan samfurin",
 };
 export default DICT;

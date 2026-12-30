@@ -17,7 +17,7 @@ import { photoId } from './ModelPhoto';
 import cartonBox from '@/content/cartonBox.json';
 import backStrip from '@/content/backStrip.json';
 
-export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock · request it', 'out'] : q < 4 ? ['Only ' + q + ' left (estimate)', 'low'] : q < 15 ? ['In stock (estimate)', 'ok'] : ['Plenty in stock (estimate)', 'ok']);
+export const stockLabel = (q: number) => (q <= 0 ? ['Out of stock', 'out'] : q < 4 ? ['Only ' + q + ' left (estimate)', 'low'] : q < 15 ? ['In stock (estimate)', 'ok'] : ['Plenty in stock (estimate)', 'ok']);
 
 // the phone behind the carton: one clean back per model (scripts/cardhint/make_backs.py), always the same height against the
 // carton, always the same slice showing beside it, the rest really behind the carton. A model without a clean back shows none.

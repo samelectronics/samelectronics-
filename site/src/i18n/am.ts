@@ -5236,5 +5236,6 @@ const DICT: Record<string, string> = {
   "Badge earned": "ባጅ አግኝተዋል",
   "Every token is yours": "ሁሉም ቶከኖች የእርስዎ ናቸው",
   "You found every token on the site. Samsoom is proud of you.": "በድረ-ገጹ ላይ ያሉትን ሁሉንም ቶከኖች አግኝተዋል። ሳምሱም በእርስዎ ይኮራል።",
+  "Parts for this model": "የዚህ ሞዴል ክፍሎች",
 };
 export default DICT;

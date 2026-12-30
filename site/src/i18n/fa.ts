@@ -5550,5 +5550,6 @@ const DICT: Record<string, string> = {
   "Badge earned": "نشان به دست آمد",
   "Every token is yours": "همه توکن‌ها مال شماست",
   "You found every token on the site. Samsoom is proud of you.": "شما همه توکن‌های سایت را پیدا کردید. سمسوم به شما افتخار می‌کند.",
+  "Parts for this model": "قطعات این مدل",
 };
 export default DICT;

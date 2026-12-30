@@ -97,21 +97,6 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
     const el = sheet.current?.closest('.pv-veil') as HTMLElement | null; if (el) el.style.right = '0px';
     return () => { h.style.overflow = prev[0]; b.style.paddingRight = prev[1]; if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }); };
   }, [isOpen]);
-  // S-7g (CC40): the side-scrolling rows ("You may also need", similar, recently viewed) follow a normal mouse wheel or
-  // two-finger scroll too, and hand the scroll back to the page at either end.
-  useEffect(() => {
-    if (!isOpen) return;
-    const onWheel = (e: WheelEvent) => {
-      const row = (e.target as HTMLElement | null)?.closest?.('.pv-row') as HTMLElement | null;
-      if (!row || Math.abs(e.deltaX) > Math.abs(e.deltaY) || row.scrollWidth <= row.clientWidth + 2) return;
-      const max = row.scrollWidth - row.clientWidth, rtl = getComputedStyle(row).direction === 'rtl', d = rtl ? -e.deltaY : e.deltaY;
-      const at = Math.abs(row.scrollLeft);
-      if ((d > 0 && at >= max - 1) || (d < 0 && at <= 0)) return;
-      e.preventDefault(); row.scrollLeft += d;
-    };
-    window.addEventListener('wheel', onWheel, { passive: false });
-    return () => window.removeEventListener('wheel', onWheel);
-  }, [isOpen]);
   useEffect(() => { if (!p) return; store.view(p.id); setQty(1); setShot(0); setTab('Description'); setMsg(''); setKit([]); (sheet.current?.closest('.pv-veil') as HTMLElement | null)?.scrollTo({ top: 0, behavior: 'smooth' }); /* R16 (owner: opening a related product must take you up to it) */ backend.reviews(p.id).then(setRv); backend.myOrders().then((os) => setCanRate(os.some((o) => ['Confirmed', 'Ready', 'Collected / Shipped', 'Closed'].includes(o.status) && o.lines.some((l) => l.id === p.id)))).catch(() => setCanRate(false)); }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!p) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [p, onClose]);
   const D = data();
@@ -134,7 +119,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const solo1 = p.part === 'p03' ? '/assets/pose/solo-bat' : soloK;
   const shots = p.imgBig ? (scrBr ? [p.imgBig, scrBr + '-960.webp', scrBr + '-back-960.webp' /* R27: that brand's own panel back */, scrBr + '-tilt-960.webp'] : subSolo ? [p.imgBig, subSolo + '-960.webp'] : [p.imgBig, solo1 + '-960.webp', ...(realBcv ? [] : [solo1 + '-back-960.webp', solo1 + '-tilt-960.webp'])]).concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + photoId(p.model_id) + '.webp'] : []) : [];
   // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
-  const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 6) as Product[];
+  const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 5) as Product[];
   // R17: real reviews only (no generated stars or counts); before the first review the product says so plainly
   const avg = rv.length ? rv.reduce((a, r) => a + r.stars, 0) / rv.length : 0, nRev = rv.length;
   const hist = [5, 4, 3, 2, 1].map((s) => (rv.length ? rv.filter((r) => r.stars === s).length / rv.length : 0));
@@ -163,7 +148,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               {/* S-7l (CC42, UC21): one heart only, in the tools row beside Save; the duplicate on the photo is gone */}
               <span className="pv-zoomhint">{T('Hover to zoom')}</span>
             </div>
-            <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}<span className="pv-photo">{T('Real photos of this exact part arrive with the owner’s pictures.')}</span></div>
+            <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}</div>
             {model ? (() => { const sp = specOf(model.id), n = D.products.filter((x) => x.model_id === model.id).length, rows = ([['Released', sp?.year ? String(sp.year) : ''], ['Display', sp?.display || ''], ['Chip', sp?.chip || ''], ['Battery', sp?.battery || ''], ['Storage', sp?.storage?.join(' · ') || '']] as [string, string][]).filter((r) => r[1]);
               return (
                 <aside className="pv-ab2" aria-label={T('About this model')}>
@@ -173,12 +158,12 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
                   {hasModelPhoto(model.id) ? <span className="pv-ab2-ph"><ModelPhoto id={model.id} h={150} /></span> : null}
                   <div className="pv-ab2-b">
                     <div className="pv-ab2-h">
-                      <small>{T('ABOUT THIS MODEL')}</small>
+                      <small>{T('About this model')}</small>
                       <b>{model.name}</b>
                       <span>{p.brandName}{model.series ? ' · ' + model.series : ''} · {T(model.device === 'tablet' ? 'Tablet' : model.device === 'watch' ? 'Watch' : 'Phone')}</span>
                     </div>
-                    {rows.length ? <dl>{rows.map(([k, v]) => <div key={k} className={'pv-ab2-t' + (k === 'Storage' ? ' w' : '')}><dt>{T(k)}</dt><dd>{v}</dd></div>)}</dl> : null}
-                    <a className="pv-ab2-go" href={'/brands#' + model.id}>{n} {T(n === 1 ? 'part for this model' : 'parts for this model')}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+                    {rows.length ? <dl>{rows.map(([k, v]) => <div key={k} className={'pv-ab2-t' + (k === 'Storage' ? ' w' : '')}><dt>{T(k)}</dt><dd><span dir="ltr">{v}</span></dd></div>)}</dl> : null}
+                    <a className="pv-ab2-go" href={'/brands#' + model.id}>{T('Parts for this model')}<em>{n}</em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
                   </div>
                 </aside>
               ); })() : null}
@@ -315,7 +300,6 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
         {sim.length ? <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{p.part_name}</span><h3 className="sp-h2" style={{ fontSize: 28 }}>{T('Similar parts')}</h3></div></div>
           <div className="pv-row">{sim.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section> : null}
         {viewed.length ? <section className="pv-more"><div className="sp-head"><div><span className="sp-eb">{T('Recently viewed')}</span></div></div><div className="pv-row">{viewed.map((s) => <ProductCard key={s.id} p={s} st={st} trade={trade} open={onOpen} />)}</div></section> : null}
-        <p className="pv-foot sp-sample">{fmt(p.stock_qty)} {T('units (estimate)')}</p>
       </div>
     </div>), document.body
   );
@@ -349,7 +333,7 @@ function PvCode({ id, cat }: { id: string; cat: string }) {
     return () => { alive = false; cancelAnimationFrame(raf); stream?.getTracks().forEach((t) => t.stop()); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scan]);
-  if (!open && msg !== 'ok') return <button type="button" className="pv-code-open" onClick={() => setOpen(true)}>{T('Have a discount code?')}</button>;
+  if (!open && msg !== 'ok') return <button type="button" className="pv-code-open" onClick={() => setOpen(true)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.500 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.500 1.5 0 0 1-1.5 1.5h-15A1.500 1.5 0 0 1 3 17.500V15a3 3 0 0 0 0-6zM14 9.500l-4 5M10 10h.01M14 14h.01" /></svg>{T('Have a discount code?')}</button>;
   return (
     <form className={'pv-code' + (msg ? ' ' + msg : '')} onSubmit={apply}>
       <input value={v} onChange={(e) => { setV(e.target.value); setMsg(''); }} placeholder={T('Discount code')} aria-label={T('Discount code')} autoCapitalize="characters" />

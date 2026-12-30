@@ -5236,5 +5236,6 @@ const DICT: Record<string, string> = {
   "Badge earned": "获得徽章",
   "Every token is yours": "所有代币都归你了",
   "You found every token on the site. Samsoom is proud of you.": "你集齐了网站上的所有代币。Samsoom 为你骄傲。",
+  "Parts for this model": "此机型的配件",
 };
 export default DICT;

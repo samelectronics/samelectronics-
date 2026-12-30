@@ -5233,5 +5233,6 @@ const DICT: Record<string, string> = {
   "Badge earned": "Baajii argattan",
   "Every token is yours": "Tookiniin hundi kan keessan",
   "You found every token on the site. Samsoom is proud of you.": "Tookinii marsariitii irra jiru hunda argattaniittu. Samsoom isiniin boona.",
+  "Parts for this model": "Akụkụ maka ụdị a",
 };
 export default DICT;

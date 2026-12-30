@@ -6153,4 +6153,5 @@ export const R8: Record<string, string> = {
   "Badge earned": "حصلت على شارة",
   "Every token is yours": "كل القطع أصبحت لك",
   "You found every token on the site. Samsoom is proud of you.": "لقد جمعت كل القطع في الموقع. سمسوم فخور بك.",
+  "Parts for this model": "قطع هذا الموديل",
 };
