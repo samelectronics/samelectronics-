@@ -1,6 +1,8 @@
 // R43 · the Home films. Real pieces of the Shop (photographed by scripts/film/shoot.mjs) and the real part pictures stand
 // as separate objects in real 3D (CSS perspective) in front of a studio wall. One message per scene, a clear margin on
 // every side, one kind of cut. `draw(t)` places everything for one moment, so the film can be paused, rewound and tested.
+import ROUTES from './routes.json';
+
 export type Film = { draw: (t: number) => void; dur: number; closeStart: number; closeLen: number; hold: () => void; destroy: () => void; scenes: { id: string; t0: number; d: number }[] };
 type Tone = 'g' | 'w' | 'y';
 type Scene = { id: string; d: number; tone: Tone; at: (l: number) => void; el: HTMLElement };
@@ -33,27 +35,26 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   document.fonts?.ready.then(() => { ver++; });
   const A = '/assets/film/' + (/^ar/.test(lang) ? 'ar' : 'en') + '/p-', S: Scene[] = [];
 
-  // the circuits are really there: raised on the studio wall and path traced (scripts/palletfilm/blender/wall.py, the same
-  // numbers); here only the light runs on them, a spark with a fading tail that lights each pad when it arrives
-  type Route = [string, number, [number, number, number][]]; // path, line width, pads [x, y, where on the path 0..1]
-  const R = (d: string, x: number, y: number): Route => [d, .82, [[x, y, 1]]];
-  const EDGE: Route[] = [R('M-4 70H10L16 76H30', 30, 76), R('M104 58H92L82 68H72', 72, 68), R('M88 -4V4L95 11V40', 95, 40), R('M-4 104H6L14 112H28', 28, 112), R('M78 146V134L72 128V118', 72, 118),
-    R('M-4 74H8L14 80H26', 26, 80), R('M104 62H94L84 72H75', 75, 72), R('M84 -4V6L91.5 13.500V30', 91.5, 30), R('M104 96H90L84 102H72', 72, 102), R('M74 146V136L68 130V121', 68, 121), R('M-4 122H1L5 126V137', 5, 137)];
+  // the wall is a real circuit board (scripts/film/pcb.py: fine parallel copper, 45 degree bends, plated holes, one low light from
+  // the corner). Its live lines come from the same script, so the current runs exactly inside the copper: a thin glint with a long
+  // fading tail, a little light on the board around it, and each hole lights when it arrives
+  type Route = [string, number, number[]]; // path, line width, where on the path (0..1) its hole sits
+  const WIDE = .36, EDGE: Route[] = ROUTES.edge.map((d) => [d, WIDE, [1]]), BUS = [[0, 4], [4, 4], [8, 4], [12, 4]];
   const wallPic = (n: string, share: number, to: HTMLElement) => pic('/assets/film/walls/' + n + (px * share > 700 ? '' : '-s') + '.webp', 'fl-wp', to);
-  const TAIL: [number, number][] = [[20, .16], [14, .22], [9, .3], [5, .45], [2, .8]];
+  const TAIL: [number, number, number][] = [[7, .1, 6.5], [9, .2, 2.8], [24, .3, 1.15], [13, .5, 1.15], [5, .95, 1.15]]; // length, strength, width
   const tone = (e: Element) => (e.closest('.t-w') ? 'w' : e.closest('.t-y') ? 'y' : 'g');
   const board = (svg: SVGElement, set: Route[]) => { const NS = 'http://www.w3.org/2000/svg', mk = (n: string, at: Record<string, string | number>, to: Element) => { const e = document.createElementNS(NS, n) as SVGElement; for (const k in at) e.setAttribute(k, String(at[k])); to.appendChild(e); return e; };
     const gs = set.map(([d, w, ps]) => { const g = mk('g', {}, svg), base = mk('path', { d, class: 'b', 'stroke-width': w }, g) as SVGPathElement, len = base.getTotalLength(), pts: DOMPoint[] = []; for (let i = 0; i <= 80; i++) pts.push(base.getPointAtLength(len * i / 80));
-      const tail = TAIL.map(([n, o]) => ({ n, e: mk('path', { d, class: 'e', 'stroke-width': w * 1.25, 'stroke-opacity': o, 'stroke-dasharray': `${n} ${len * 2 + 60}` }, g) })), pads = ps.map(([x, y, at]) => ({ at, h: mk('circle', { cx: x, cy: y, r: 8, class: 'h', fill: 'url(#flg-' + tone(svg) + ')' }, g), p: mk('circle', { cx: x, cy: y, r: 1.15, class: 'p' }, g) }));
-      return { len, pts, tail, pads, hd: mk('circle', { r: 4.6, class: 'h', fill: 'url(#flg-' + tone(svg) + ')', cx: 0, cy: 0 }, g), hc: mk('circle', { r: .62, class: 'k', cx: 0, cy: 0 }, g) }; });
+      const tail = TAIL.map(([n, o, wd]) => ({ n, e: mk('path', { d, class: 'e', 'stroke-width': w * wd, 'stroke-opacity': o, 'stroke-dasharray': `${n} ${len * 2 + 60}` }, g) })), pads = ps.map((at) => { const c = base.getPointAtLength(len * at), cx = c.x, cy = c.y; return { at, h: mk('circle', { cx, cy, r: 2, class: 'h', fill: 'url(#flg-' + tone(svg) + ')' }, g), p: mk('circle', { cx, cy, r: .52, class: 'p' }, g) }; });
+      return { len, pts, tail, pads, hd: mk('circle', { r: 1.25, class: 'h', fill: 'url(#flg-' + tone(svg) + ')', cx: 0, cy: 0 }, g), hc: mk('circle', { r: .26, class: 'k', cx: 0, cy: 0 }, g) }; });
     // q[i] = how far along its route each spark is, 0..1 (a little more, so the tail leaves too); outside that it is dark
-    return (q: number[], glow: number[][]) => gs.forEach((g, i) => { const x = q[i] * g.len, on = q[i] > 0 && x < g.len + 22; g.tail.forEach(({ n, e }) => { e.style.visibility = on ? '' : 'hidden'; if (on) e.setAttribute('stroke-dashoffset', (n - x).toFixed(2)); });
+    return (q: number[], glow: number[][]) => gs.forEach((g, i) => { const x = q[i] * g.len, on = q[i] > 0 && x < g.len + 26; g.tail.forEach(({ n, e }) => { e.style.visibility = on ? '' : 'hidden'; if (on) e.setAttribute('stroke-dashoffset', (n - x).toFixed(2)); });
       const h = on && q[i] <= 1, P = g.pts[Math.min(80, Math.max(0, Math.round(q[i] * 80)))]; [g.hd, g.hc].forEach((c) => { c.style.visibility = h ? '' : 'hidden'; if (h) c.setAttribute('transform', `translate(${P.x.toFixed(2)} ${P.y.toFixed(2)})`); });
       g.pads.forEach((p, j) => { const v = glow[i][j]; p.h.style.opacity = Math.min(1, v).toFixed(2); p.p.style.opacity = Math.min(1, v * 1.4).toFixed(2); }); }); };
-  const svgIn = (to: HTMLElement, w = 100) => { to.innerHTML = `<svg viewBox="0 0 ${w} 142" preserveAspectRatio="xMidYMid slice"><defs>${['g', 'w', 'y'].map((t) => `<radialGradient id="flg-${t}"><stop offset="0" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="${t === 'y' ? .4 : .75}"/><stop offset="1" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="0"/></radialGradient>`).join('')}</defs></svg>`; return to.firstChild as SVGElement; };
-  const wires = (el: HTMLElement, tn: Tone, n: number) => { const bg = add('fl-bg', el); wallPic(tn, 1, bg); const w = add('fl-wires', bg), draw = board(svgIn(w), EDGE), order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    // the sparks come in from every edge towards the thing in the middle, two or three at a time, and each pad stays warm after
-    return (l: number) => { const q = order.map((i) => { const a = l - .15 - ((i * 3 + n * 2) % 11) * .17; return a < 0 ? -1 : (a % 2.1) / .72; }); draw(q, q.map((x) => [x >= 1 ? .3 + Math.exp(-(x - 1) * 1.7) * .7 : x > 0 ? .22 : 0]));
+  const svgIn = (to: HTMLElement, w = 100) => { to.innerHTML = `<svg viewBox="0 0 ${w} 142" preserveAspectRatio="xMidYMid slice"><defs>${['g', 'w', 'y'].map((t) => `<radialGradient id="flg-${t}"><stop offset="0" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="${t === 'y' ? .3 : .42}"/><stop offset="1" stop-color="${t === 'y' ? '#26282B' : '#F7C032'}" stop-opacity="0"/></radialGradient>`).join('')}</defs></svg>`; return to.firstChild as SVGElement; };
+  const wires = (el: HTMLElement, tn: Tone, n: number) => { const bg = add('fl-bg', el); wallPic(tn, 1, bg); const w = add('fl-wires', bg), draw = board(svgIn(w), EDGE), lag = BUS.flatMap(([, c], b) => Array.from({ length: c }, (_, k) => ((b * 3 + n * 2) % 5) * .3 + k * .085));
+    // the current comes in along one bus after another, line behind line, and each hole stays warm after
+    return (l: number) => { const q = lag.map((w0) => { const a = l - .1 - w0; return a < 0 ? -1 : (a % 1.9) / .8; }); draw(q, q.map((x) => [x >= 1 ? .3 + Math.exp(-(x - 1) * 1.7) * .7 : x > 0 ? .22 : 0]));
       bg.style.transform = `scale(${(1.09 - out(K(l, 0, 1.6)) * .05 - l * .004).toFixed(4)}) translate3d(${((n % 2 ? 1 : -1) * (.9 - l * .3)).toFixed(3)}%,${(-.8 + l * .16).toFixed(3)}%,0)`; }; };
   // the ring that runs over the floor when something heavy lands
   const wave = (to: HTMLElement) => { const w = add('fl-wave', to); return (l: number) => { const k = K(l, 0, 0.7); css(w, `translate(-50%,-50%) scale(${0.25 + out(k) * 0.95})`, k > 0 && k < 1 ? (1 - k) * 0.9 : 0); }; };
@@ -94,14 +95,15 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
 
   /* 1b · quality, warranty, price, each alone: the camera glides along one wall and one circuit; the word stands in a reel of
      its own faded copies that runs up, then down; the spark reaches its pad and the word lights up */
-  scene('punch', 5.6, 'g', (el) => { el.classList.add('fl-run'); const wall = add('fl-wall', el), sv = add('fl-long', wall); const I = [0, 1, 2], at = I.map((i) => (58.485 + i * 104.97) / 326.91);
-    wallPic('long', 3, sv); const sp = add('fl-ls', sv), M = 'M-6 100' + I.map((i) => `H${26 + i * 100}L${32 + i * 100} 94H${68 + i * 100}L${74 + i * 100} 100`).join('') + 'H306';
-    const draw = board(svgIn(sp, 300), [[M, .82, I.map((i) => [50 + i * 100, 94, at[i]] as [number, number, number])], ...I.map((i) => [`M${-6 + i * 100} 104.5H${28 + i * 100}L${34 + i * 100} 98.5H${44 + i * 100}`, .82, [[44 + i * 100, 98.5, 1]]] as Route), ...I.map((i) => [`M${56 + i * 100} 98.5H${66 + i * 100}L${72 + i * 100} 104.5H${92 + i * 100}`, .82, [[56 + i * 100, 98.5, 0], [92 + i * 100, 104.5, 1]]] as Route)]);
+  scene('punch', 5.6, 'g', (el) => { el.classList.add('fl-run'); const wall = add('fl-wall', el), sv = add('fl-long', wall); const I = [0, 1, 2], MAIN = ROUTES.long.slice(0, 5), at = I.map((i) => .5 + (i - 1) * .2958);
+    wallPic('long', 3, sv); const sp = add('fl-ls', sv);
+    const draw = board(svgIn(sp, 324), ROUTES.long.map((d, i) => [d, WIDE, i < 5 ? [] : [(i - 5) % 6 < 3 ? 1 : 0]] as Route));
     const ws = ['Quality', 'Warranty', 'Price'].map((w, i) => { const b = add('fl-pw', wall), g = add('fl-pg', b, 'i'), c = add('fl-pc', b), t = T(w); [-2, -1, 0, 1, 2].forEach((n) => { const x = add('fl-pd n' + Math.abs(n), c, 'span'); x.textContent = t; x.style.setProperty('--n', String(n)); }); const f = add('fl-pf', c, 'span'); f.textContent = t; b.style.setProperty('--i', String(i)); return { b, c, d: c.children[2] as HTMLElement, f, g }; }); let done = -1;
     const hit = [0.75, 2.3, 3.85], pos = (l: number) => (l < hit[0] ? at[0] * io(K(l, 0, hit[0])) : l < hit[1] ? mix(at[0], at[1], io(K(l, hit[0] + .55, 1))) : l < hit[2] ? mix(at[1], at[2], io(K(l, hit[1] + .55, 1))) : mix(at[2], 1.06, io(K(l, hit[2] + .8, 1.1))));
     return (l) => { if (done !== ver && ws[0].b.clientWidth) { done = ver; const w = ws[0].b.clientWidth, k = Math.min(1, ...ws.map(({ b, d }) => { b.style.fontSize = '19cqw'; return w / d.offsetWidth; })); ws.forEach(({ b }) => { b.style.fontSize = (19 * k).toFixed(2) + 'cqw'; }); }
-      const cam = io(K(l, hit[0] + .5, 1.02)) + io(K(l, hit[1] + .5, 1.02)); wall.style.transform = `translate3d(${(-cam * 100 - l * .5) * D}cqw,0,0)`;
-      const lit = hit.map((h) => (l > h ? .4 + Math.exp(-(l - h) * 3) * .6 : 0)); draw([pos(l), ...hit.map((h) => (l > h - .5 ? (l - h + .5) / .5 : -1)), ...hit.map((h) => (l > h ? (l - h) / .8 : -1))], [lit, ...lit.map((v) => [v * .8]), ...hit.map((h, i) => [lit[i] * .8, l > h + .8 ? .7 : 0])]);
+      const cam = io(K(l, hit[0] + .5, 1.02)) + io(K(l, hit[1] + .5, 1.02)); wall.style.transform = `translate3d(${(-cam * 100 - l * .5 * (1 - cam / 2)) * D}cqw,0,0)`;
+      const lit = hit.map((h) => (l > h ? .4 + Math.exp(-(l - h) * 3) * .6 : 0)); const side = ROUTES.long.slice(5).map((_, n) => { const w = (n / 6) | 0, k = n % 6, h = hit[w]; return k < 3 ? (l > h - .6 + k * .07 ? (l - h + .6 - k * .07) / .55 : -1) : (l > h + (k - 3) * .07 ? (l - h - (k - 3) * .07) / .75 : -1); });
+      draw([...MAIN.map((_, n) => pos(l - n * .035) + (l > .02 ? .004 : 0)), ...side], [...MAIN.map(() => []), ...side.map((_, n) => [lit[(n / 6) | 0]])]);
       ws.forEach(({ b, c, f, g }, i) => { const u = l - hit[i], dir = i % 2 ? -1 : 1, k = out(K(l, i ? hit[i] - .95 : 0, 1.15)), q = io(K(u, -.06, .5)); css(b, '', K(l, i ? hit[i] - .95 : 0, .25)); c.style.transform = `translateY(${((1 - k) * dir * 2.6 - Math.max(0, u) * dir * .035).toFixed(4)}em)`; f.style.setProperty('--q', (q * 130 - 15).toFixed(1) + '%'); css(g, '', q * (.55 + Math.exp(-Math.max(0, u) * 2.4) * .45)); }); }; });
 
   /* 2 · find it: the real search field and its real results */

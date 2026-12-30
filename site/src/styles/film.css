@@ -124,7 +124,7 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl-glow { position: absolute; left: 50%; top: 45%; width: 96cqw; height: 96cqw; margin: -48cqw 0 0 -48cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.34), rgba(247,192,50,.1) 55%, transparent); }
 /* three words alone on one long wall */
 .fl-run > .fl-wires { display: none; }
-.fl-wall { position: absolute; inset: 0; will-change: transform; } .fl-long { position: absolute; top: 0; height: 142cqw; width: 300cqw; inset-inline-start: calc(var(--v) * 50cqw - 50cqw); } .fl-long svg { display: block; width: 100%; height: 100%; overflow: visible; } .fl[dir='rtl'] .fl-long svg { transform: scaleX(-1); }
+.fl-wall { position: absolute; inset: 0; will-change: transform; } .fl-long { position: absolute; top: 0; height: 142cqw; width: 324cqw; inset-inline-start: calc(var(--v) * 50cqw - 62cqw); } .fl-long svg { display: block; width: 100%; height: 100%; overflow: visible; } .fl[dir='rtl'] .fl-long svg { transform: scaleX(-1); }
 .fl-pw { position: absolute; top: 60cqw; inset-inline-start: calc(var(--i) * 100cqw + var(--m)); width: calc(var(--v) * 100cqw - 2 * var(--m)); height: 1.4em; display: grid; place-items: center; font-weight: 700; line-height: 1.4; letter-spacing: -.035em; white-space: nowrap; }
 .fl-pw > span { grid-area: 1 / 1; padding: 0 .06em; } .fl-pd { color: rgba(255,255,255,.1); }
 .fl-pf { color: #fff; --q: -15%; -webkit-mask-image: linear-gradient(90deg, #000 var(--q), transparent calc(var(--q) + 15%)); mask-image: linear-gradient(90deg, #000 var(--q), transparent calc(var(--q) + 15%)); } .fl[dir='rtl'] .fl-pf { -webkit-mask-image: linear-gradient(270deg, #000 var(--q), transparent calc(var(--q) + 15%)); mask-image: linear-gradient(270deg, #000 var(--q), transparent calc(var(--q) + 15%)); }
@@ -165,3 +165,6 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl-pw { overflow: hidden; } .fl-pw { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26% 74%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 26% 74%, transparent 100%); }
 .fl-pg { background: radial-gradient(closest-side, rgba(247,192,50,.34), transparent); }
 .fl-sc[data-s='logo'] .fl-em { top: 31cqw; } .fl-sc[data-s='logo'] .fl-name { top: 82.500cqw; } .fl-sc[data-s='logo'] .fl-sub { top: 94cqw; }
+/* 30 Dec night (owner: "the circuits in the iPad are still unrealistic and cartoonish"): fine copper; the light is thin and stays inside it */
+.fl-wires .p, .fl-long .p { fill: none; stroke: var(--pd); stroke-width: .34; }
+.t-g { --we: #FFD65A; --pd: #FFD65A; --sk: #FFE59A; } .t-w { --we: #FFC21A; --pd: #FFC21A; --sk: #FFD65A; } .t-y { --we: #FFE07A; --pd: #FFE07A; --sk: #FFE9A8; }
