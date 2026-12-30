@@ -433,3 +433,98 @@ html body:not(#r0) .se-status-pop .se-status-acts > :is(a, button), html body:no
 html body:not(#r0) .se-status-pop .se-status-acts .nv-wc { background: linear-gradient(180deg, #4A4C50, #2E3033) !important; color: #fff !important; }
 html[data-theme="dark"] body:not(#r0) .se-status-pop { background: linear-gradient(180deg, #35373B, #26282B) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html[data-theme="dark"] body:not(#r0) .se-status-pop .se-status-acts .nv-wc { background: linear-gradient(180deg, #55585C, #3D3E3F) !important; }
+
+/* R43 · dark mode fully dark on Home (R40-5): the white sections become a lighter graphite, their cards deep graphite, all words white.
+   Paper (work order, ticket), phone screens and QR codes stay as in real life. */
+html[data-theme="dark"] body:not(#m0):not(#m1):not(#m2):not(#m3):not(#m4) :is(section#families, section#deals.dl, section#network, section#team.tm, section#visit.vs) {
+  background: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.05) 35%, rgba(255,255,255,0) 54%), linear-gradient(135deg, rgba(52,54,58,0) 0%, rgba(50,52,56,.6) 28%, #34363A 56%, #2A2C2F 100%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px, #4A4C50 !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#m0):not(#m1) :is(#families, #deals, #network, #team, #visit) .se-tex .st { background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.06), rgba(255,255,255,0)) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) :is(#families h2 > span:first-child span, #families h2 > span:first-child, #deals .dl-h > span:first-child, #deals .dl-h > span:first-child span, #network h2 > span:first-child, #team .tm-h > span:first-child, #team .tm-h > span:first-child span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) :is(#families .wo-head > p, #network h2 + p, #network h2 ~ p, #team .tm-sub) { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #deals .dl-tabs > button:not(.on):not([aria-pressed="true"]):not([aria-selected="true"]) { background: #26282B !important; color: #E4E6E9 !important; box-shadow: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #deals .dl-tabs > button:is(.on, [aria-pressed="true"], [aria-selected="true"]) { background: #F7C032 !important; color: #26282B !important; }
+/* repair estimator */
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est { background: linear-gradient(160deg, #3D3E3F, #26282B 60%) !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est > span:first-child { color: #9DA1A6 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-lb { color: #E4E6E9 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-chip.lt:not(.on) { background: #1F2123 !important; color: #E4E6E9 !important; box-shadow: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-chip.lt.on { background: #F7C032 !important; color: #26282B !important; box-shadow: none !important; }
+/* story cards */
+html[data-theme="dark"] body:not(#r0):not(#r1) #story .st-card { background: linear-gradient(165deg, #3D3E3F, #26282B 55%) !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #story .st-card :is(h3, h4, b, strong) { color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #story .st-card :is(p, small, em) { color: #C9CCD0 !important; }
+/* badges */
+html[data-theme="dark"] body:not(#r0):not(#r1) #team .tm-face.front { background: linear-gradient(165deg, #3D3E3F, #26282B 55%) !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #team .tm-face.front :is(h3, .tm-name) { color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #team .tm-face.front :is(.tm-yrs, .tm-name.dim) { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #team .tm-holo { opacity: .35; }
+/* Samsoom's chat */
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-chat { background: linear-gradient(180deg, #2E3033, #1F2123) !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-chat-h { background: #35373B !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-chat-h :is(b, .nm b) { color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-m:not(.me) .bub, html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-card { background: #3D3E3F !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-card b { color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-card small { color: #C9CCD0 !important; }
+/* reviews */
+html[data-theme="dark"] body:not(#r0):not(#r1) #reviews :is(.rv-card, .rv-g) { background: linear-gradient(165deg, #45474B, #2E3033 60%) !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #reviews :is(.rv-card blockquote:not(.rv-only), .rv-card figcaption b, .rv-g-n > b, .rv-g-t small b) { color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #reviews :is(.rv-card figcaption, .rv-card blockquote.rv-only, .rv-g-t small) { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #reviews .rv-g :is(a, button) { background: #F7C032 !important; color: #26282B !important; }
+/* map address strip */
+html[data-theme="dark"] body:not(#r0):not(#r1) #visit .vs-addr2 { background: #35373B !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #visit .vs-addr2 b { color: #fff !important; } html[data-theme="dark"] body:not(#r0):not(#r1) #visit .vs-addr2 small, html[data-theme="dark"] body:not(#r0):not(#r1) #visit .vs-addr2 small span { color: #C9CCD0 !important; }
+/* the yellow section's one white button */
+html[data-theme="dark"] body:not(#r0):not(#r1) #quality a.r36-k.g { background: linear-gradient(180deg, #55585C, #3D3E3F) !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #social .fw-net-b { background: linear-gradient(180deg, #3D3E3F, #26282B) !important; color: #fff !important; } html[data-theme="dark"] body:not(#r0):not(#r1) #social .fw-net-b :is(b, span) { color: #fff !important; } html[data-theme="dark"] body:not(#r0):not(#r1) #social .fw-net-b small { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-brand { background: #1F2123 !important; box-shadow: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-brand:not(.on) > * { filter: brightness(0) invert(1); }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-brand.on { background: #F7C032 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-brand.on > * { filter: brightness(0); }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-mbtn { background: #1F2123 !important; color: #fff !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-mbtn svg { stroke: #fff; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-mdd { background: #26282B !important; box-shadow: 0 20px 40px rgba(0,0,0,.5) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-mdd > button { background: transparent !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-mdd > button:hover { background: #3D3E3F !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #repair .rp-est .rp-search { background: #1F2123 !important; color: #fff !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #story .st-card :is(h3, h4) { -webkit-text-fill-color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #reviews .rv-who > b { color: #fff !important; } html[data-theme="dark"] body:not(#r0):not(#r1) #reviews .rv-who > small { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom :is(.mt-msgs, .mt-msgs::before, .mt-msgs::after, .mt-chat::after) { background: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-chat-h :is(small, .ct) { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #samsoom .mt-chat-h::after { background: linear-gradient(#2C2E31, rgba(44,46,49,0)) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #story .st-years { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
+/* dark: the search box and the bell's card like every other dark surface */
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow { background: #1F2123 !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow :is(input, input::placeholder, label, form > span) { color: #fff !important; background: transparent !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow > svg { color: #F7C032 !important; stroke: #F7C032 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow > span { color: #E4E6E9 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow kbd { background: #3D3E3F !important; color: #C9CCD0 !important; border-color: transparent !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow button[type="submit"] { background: #F7C032 !important; color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow button[type="submit"] * { color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .nb-list { background: linear-gradient(180deg, #35373B, #26282B) !important; border: 0 !important; outline: 0 !important; box-shadow: 0 24px 48px -12px rgba(0,0,0,.6) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .nb-list .nb-head { background: #35373B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .nb-list .nb-head button { background: #26282B !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow > span:not(.se-hs-kbd) *:not(input) { color: #E4E6E9 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow .se-hs-kbd { background: transparent !important; color: #9DA1A6 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #top form.se-search-glow button[type="submit"] svg { stroke: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-hs-list { background: #1F2123 !important; border-top-color: rgba(255,255,255,.1) !important; color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-hs-list li { color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-hs-list li[aria-selected="true"] { background: #3D3E3F !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-hs-list li small { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-hs-list li .lg > * { filter: brightness(0) invert(1); }
+html[data-theme="dark"] body:not(#r0):not(#r1) .se-hs-list li > :is(span, b, em):not([class*="tq"]):not([class*="tmk"]) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) #team .tm-face.front .tm-band :is(b, span), html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) #deals .dl-eta, html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) #deals .dl-eta * { color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #deals .dl-colon { color: #C9CCD0 !important; }
+html body:not(#r0):not(#r1) #board .lb-s { color: #9DA1A6 !important; }
+/* R43 · D2-D4: the three big boxes had two frames 8px apart (the scene's own floor shade beside the painted studio): one frame, subject dead centre */
+html body:not(#r0):not(#r1) .wwo-boxes :is([data-w="Rscene"], [data-w="Wscene"], [data-w="Gscene"]) { align-self: center !important; margin-inline: 0 !important; }
+html body:not(#r0):not(#r1) .wwo-boxes :is([data-w="Rscene"], [data-w="Wscene"], [data-w="Gscene"])::after { content: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .wwo-boxes > [data-w="G"] { background: linear-gradient(165deg, #3D3E3F, #26282B 55%) !important; color: #fff !important; box-shadow: 0 30px 50px -22px rgba(0,0,0,.75) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .wwo-boxes > [data-w="G"]::before { background: var(--st-dark) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .wwo-boxes > [data-w="G"] :is(h3, h3 *, [data-w="Gs"] span) { color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .wwo-boxes > [data-w="G"] :is([data-w="Gp"], [data-w="Gs"] > * > span:last-child) { color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) #deals .dl-pre-img { background: #35373B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .wwo-boxes [data-w="Gwipe"] { background: linear-gradient(165deg, #3D3E3F, #26282B 55%) !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1) .wwo-boxes [data-w="Geb"] { color: #F7C032 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) #team .tm-slot.f .tm-face.front .tm-band :is(b, span) { color: #F7C032 !important; }
+/* badges: two-line roles keep clear air above the holo strip */
+@media (min-width: 1101px) { html body #team .tm-slot:not(.f) .tm-photo { width: 102px; height: 102px; margin-top: 12px; } }

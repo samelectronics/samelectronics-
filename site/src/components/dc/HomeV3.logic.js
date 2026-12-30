@@ -347,7 +347,7 @@ class Component extends DCLogic {
     const film = (sel.find((r) => r.film) || {}).film || 'scr';
     const re = { val, pos: val + '%', clipR: 100 - val + '%', slide: (e) => this.setState({ baVal: Number(e.target.value) }),
       steps: ['Diagnose', 'Quote', 'Repair', 'Test'].map((t, i) => ({ n: pad(i + 1), t })),
-      brands: D ? D.brands.map((b) => { const on = b.id === reBrand; return { id: b.id, name: b.name, bg: on ? '#26282B' : '#F2F3F4', ink: on ? '#FFFFFF' : '#26282B', sh: on ? '0 0 0 2px #F7C032' : 'none', pick: () => this.setState({ reBrand: b.id, reModel: null, reGrade: null }) }; }) : [],
+      brands: D ? D.brands.map((b) => { const on = b.id === reBrand; return { on, id: b.id, name: b.name, bg: on ? '#26282B' : '#F2F3F4', ink: on ? '#FFFFFF' : '#26282B', sh: on ? '0 0 0 2px #F7C032' : 'none', pick: () => this.setState({ reBrand: b.id, reModel: null, reGrade: null }) }; }) : [],
       models: models.map((m) => ({ id: m.id, name: m.name })), model: reModel, pickModel: (e) => this.setState({ reModel: e.target.value, reGrade: null }),
       devs: [['phone', 'Phone'], ['tablet', 'Tablet'], ['watch', 'Watch']].map(([id, n]) => ({ id, n, on: id === reDev, pick: () => this.setState({ reDev: id, reModel: null, reGrade: null }) })),
       q: s.reQ || '', setQ: (e) => this.setState({ reQ: e.target.value, reDD: 'm' }),

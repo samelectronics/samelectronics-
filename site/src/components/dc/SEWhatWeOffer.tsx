@@ -872,7 +872,7 @@ function render(v: Vals) {
           {'\n    '}
           <div
             data-w="Gwipe"
-            style={{ position: 'absolute', inset: '0', background: 'radial-gradient(60% 60% at 85% 10%,#FFF8EC 0%,#FFFFFF 60%)' }}
+            style={{ position: 'absolute', inset: '0', background: 'radial-gradient(60% 60% at 85% 10%,#FFFFFF 0%,#F4F5F7 100%)' }}
           >
             {'\n      '}
             <div
@@ -934,7 +934,7 @@ function render(v: Vals) {
                     fontSize: '13px',
                     fontWeight: '600',
                     letterSpacing: '.14em',
-                    color: '#F7C032',
+                    color: '#3D3E3F',
                   }}
                 >
                   WORLDWIDE
