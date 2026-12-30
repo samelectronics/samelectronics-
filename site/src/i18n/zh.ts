@@ -5227,5 +5227,9 @@ const DICT: Record<string, string> = {
   "or a pallet.": "或一整托盘。",
   "Order on": "下单就用",
   "One shop.": "一家店全有。",
+  "Clearly marked.": "标注清楚。",
+  "Add your phone.": "添加你的手机。",
+  "See what fits.": "查看适配零件。",
+  "In 24 languages.": "支持24种语言。",
 };
 export default DICT;

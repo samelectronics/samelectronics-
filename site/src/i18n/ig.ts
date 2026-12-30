@@ -5224,5 +5224,9 @@ const DICT: Record<string, string> = {
   "or a pallet.": "ma ọ bụ otu palet.",
   "Order on": "Nye iwu na",
   "One shop.": "Otu ụlọ ahịa.",
+  "Clearly marked.": "Akara ya doro anya.",
+  "Add your phone.": "Tinye ekwentị gị.",
+  "See what fits.": "Hụ ihe dabara.",
+  "In 24 languages.": "N'asụsụ 24.",
 };
 export default DICT;

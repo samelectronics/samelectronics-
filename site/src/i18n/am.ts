@@ -5227,5 +5227,9 @@ const DICT: Record<string, string> = {
   "or a pallet.": "ወይም ሙሉ ፓሌት።",
   "Order on": "ይዘዙ በ",
   "One shop.": "አንድ ሱቅ።",
+  "Clearly marked.": "በግልጽ ምልክት ተደርጎ።",
+  "Add your phone.": "ስልክዎን ያክሉ።",
+  "See what fits.": "የሚገጥመውን ይመልከቱ።",
+  "In 24 languages.": "በ24 ቋንቋዎች።",
 };
 export default DICT;

@@ -6143,4 +6143,8 @@ export const R8: Record<string, string> = {
   "or a pallet.": "أو طبلية كاملة.",
   "Order on": "اطلب عبر",
   "One shop.": "متجر واحد.",
+  "Clearly marked.": "بعلامة واضحة.",
+  "Add your phone.": "أضف هاتفك.",
+  "See what fits.": "شاهد ما يناسبه.",
+  "In 24 languages.": "بـ 24 لغة.",
 };

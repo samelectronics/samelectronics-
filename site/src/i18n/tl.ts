@@ -5203,5 +5203,9 @@ const DICT: Record<string, string> = {
   "or a pallet.": "o isang pallet.",
   "Order on": "Umorder sa",
   "One shop.": "Iisang tindahan.",
+  "Clearly marked.": "Malinaw ang marka.",
+  "Add your phone.": "Idagdag ang phone mo.",
+  "See what fits.": "Tingnan ang babagay.",
+  "In 24 languages.": "Sa 24 na wika.",
 };
 export default DICT;

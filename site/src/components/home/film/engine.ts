@@ -33,18 +33,26 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   document.fonts?.ready.then(() => { ver++; });
   const A = '/assets/film/' + (/^ar/.test(lang) ? 'ar' : 'en') + '/p-', S: Scene[] = [];
 
+  // thin circuit lines run along the clear margin of every wall; one pulse of energy travels them as the scene lands
+  const wires = (el: HTMLElement) => { const w = add('fl-wires', el); w.innerHTML = '<svg viewBox="0 0 100 142" preserveAspectRatio="none">' + ['M4 142V101L2.6 98.500V62', 'M20 142V139L23 136H62L65 139V142', 'M100 30H97.600L96 33V74L97.600 77V112'].map((d) => `<path d="${d}"/><path class="e" pathLength="100" d="${d}"/>`).join('') + '</svg>'; const e = [...w.querySelectorAll('.e')] as SVGPathElement[];
+    return (l: number) => e.forEach((p, i) => { const k = ((l * 0.55 + i * 0.31) % 1.5) / 1.5; p.style.strokeDashoffset = (24 - k * 150).toFixed(1); }); };
+  // the ring that runs over the floor when something heavy lands
+  const wave = (to: HTMLElement) => { const w = add('fl-wave', to); return (l: number) => { const k = K(l, 0, 0.7); css(w, `translate(-50%,-50%) scale(${0.25 + out(k) * 0.95})`, k > 0 && k < 1 ? (1 - k) * 0.9 : 0); }; };
+  // a sentence that lives in the dictionary as one piece is laid on two lines, split where the two halves are closest in length
+  const two = (s: string): [string, string] => { const w = T(s).split(/\s+/); if (w.length < 2) return [T(s), '']; let b = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; b = i; } } return [w.slice(0, b).join(' '), w.slice(b).join(' ')]; };
+
   const scene = (id: string, d: number, tone: Tone, build: (el: HTMLElement) => (l: number) => void) => {
-    const el = add('fl-sc t-' + tone, root); el.dataset.s = id; add('fl-floor', el);
-    S.push({ id, d, tone, el, at: build(el) });
+    const el = add('fl-sc t-' + tone, root); el.dataset.s = id; add('fl-floor', el); const w = wires(el), at = build(el);
+    S.push({ id, d, tone, el, at: (l) => { w(l); at(l); } });
   };
   // the headline: words climb out of a mask one after another; the second line fills with its colour from the reading side
-  const head = (el: HTMLElement, a: string, b: string) => {
+  const head = (el: HTMLElement, a: string, b = '', base = 12.4) => {
     const h = add('fl-h', el), ws: HTMLElement[] = []; let l2: HTMLElement[] = [];
-    [a, b].forEach((s, i) => { const ln = add('fl-ln' + (i ? ' two' : ''), h); T(s).split(/\s+/).forEach((w) => { const m = add('fl-m', ln, 'span'), x = add('fl-w', m, 'span'); x.textContent = w; ws.push(x); if (i) l2.push(x); ln.append(' '); }); });
+    h.style.fontSize = base + 'cqw'; [a, b].filter(Boolean).forEach((s, i) => { const ln = add('fl-ln' + (i ? ' two' : ''), h); T(s).split(/\s+/).forEach((w) => { const m = add('fl-m', ln, 'span'), x = add('fl-w', m, 'span'); x.textContent = w; ws.push(x); if (i) l2.push(x); ln.append(' '); }); });
     // each line stays on one line in every language: a longer sentence is set a little smaller, never past the margin
-    let done = -1; const fit = () => { if (done === ver) return; done = ver; const w = h.clientWidth; if (!w) { done = -1; return; } h.style.fontSize = ''; h.style.whiteSpace = 'nowrap'; const need = Math.max(...[...h.children].map((q) => (q as HTMLElement).scrollWidth)), k = Math.min(1, w / need); if (k < 1) h.style.fontSize = (11.6 * Math.max(0.62, k * 0.99)).toFixed(2) + 'cqw'; if (k < 0.62) h.style.whiteSpace = ''; };
+    let done = -1; const fit = () => { if (done === ver) return; done = ver; const w = h.clientWidth; if (!w) { done = -1; return; } h.style.fontSize = base + 'cqw'; h.style.whiteSpace = 'nowrap'; const need = Math.max(...[...h.children].map((q) => (q as HTMLElement).scrollWidth)), k = Math.min(1, w / need); if (k < 1) h.style.fontSize = (base * Math.max(0.62, k * 0.99)).toFixed(2) + 'cqw'; if (k < 0.62) h.style.whiteSpace = ''; };
     return (l: number) => { fit();
-      ws.forEach((x, i) => { const k = out(K(l, 0.12 + i * 0.075, 0.75)); x.style.transform = `translateY(${(1 - k) * 112}%) rotate(${(1 - k) * 5 * D}deg)`; });
+      ws.forEach((x, i) => { const k = out(K(l, 0.1 + i * 0.1, 0.6)); x.style.transform = `translateY(${(1 - k) * 112}%) scale(${1 + (1 - k) * 0.5}) rotate(${(1 - k) * 6 * D}deg)`; });
       l2.forEach((x, i) => { x.style.setProperty('--f', (100 - io(K(l, 0.55 + i * 0.16, 0.6)) * 100).toFixed(1) + '%'); });
     };
   };
@@ -56,11 +64,18 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
     return (l: number) => { const k = out(K(l, 0.05, 1.1)); css(w, `translateZ(${(1 - k) * -140}cqw) rotateY(${(1 - k) * -95 * D + Math.sin(l * 0.9) * 5}deg) rotateX(${Math.cos(l * 0.8) * 3}deg)`, K(l, 0, 0.25)); s.style.transform = `translateX(${mix(-160, 160, io(K(l, 0.9, 1.1)))}%) skewX(-18deg)`; }; };
 
   /* 1 · the logo */
-  scene('logo', 3.1, 'g', (el) => { const e = emblem(el), n = add('fl-name', el), m = add('fl-w', add('fl-m', n, 'span'), 'span'), s = add('fl-sub', el); m.textContent = 'Sam Electronics'; m.dir = 'ltr'; s.textContent = T('Quality · Warranty · Price');
+  scene('logo', 2.8, 'g', (el) => { const e = emblem(el), n = add('fl-name', el), m = add('fl-w', add('fl-m', n, 'span'), 'span'), s = add('fl-sub', el); m.textContent = 'Sam Electronics'; m.dir = 'ltr'; s.textContent = T('Quality · Warranty · Price');
     return (l) => { e(l); m.style.transform = `translateY(${(1 - out(K(l, 0.55, 0.8))) * 112}%)`; css(s, '', K(l, 1, 0.5)); }; });
 
+  /* 1b · three words, three hits: quality, warranty, price */
+  scene('punch', 3.6, 'y', (el) => { const list: [string, string, Tone, string][] = [['Quality', '/assets/film/parts/solo-scr-apple', 'y', ''], ['Warranty', '/assets/adcut/apple-temp', 'w', ' box'], ['Price', A + 'card0', 'g', ' card']];
+    const ps = list.map(([w, src, tone, c], i) => { const p = add('fl-hit t-' + tone, el); p.style.zIndex = String(i + 1); add('fl-floor', p); const h = head(p, w, '', 19), z = add('fl-zone', p); add('fl-ps', z); const wv = wave(z), g = add('fl-obj' + c, z); pic(c === ' box' ? src + '.webp' : sm(src, c ? 564 : 690, c ? .6 : 1.1), '', g); return { p, h, wv, g }; });
+    return (l) => ps.forEach(({ p, h, wv, g }, i) => { const u = l - i * 1.15, on = u > 0 || !i, c = i ? io(K(u, 0, 0.4)) : 1; p.style.visibility = on ? '' : 'hidden'; if (!on) return; const e = mix(-45, 100, c);
+      p.style.clipPath = c >= 1 ? 'none' : rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`;
+      h(u); const k = out(K(u, 0.1, 0.65)); css(g, `translateZ(${(1 - k) * 70}cqw) rotateX(${(1 - k) * -50}deg) rotateY(${((1 - k) * 120 - 14 + u * 9) * D}deg)`, K(u, 0.08, 0.12)); wv(u - 0.32); }); });
+
   /* 2 · find it: the real search field and its real results */
-  scene('find', 5.2, 'w', (el) => { const h = head(el, 'Find it', 'in seconds.'), z = add('fl-zone', el), g = add('fl-3d fl-find', z), f = add('fl-field', g); pic(sm(A + 'field', 1152, .84), '', f);
+  scene('find', 4.8, 'w', (el) => { const h = head(el, 'Find it', 'in seconds.'), z = add('fl-zone', el), g = add('fl-3d fl-find', z), f = add('fl-field', g); pic(sm(A + 'field', 1152, .84), '', f);
     const ty = add('fl-type', f, 'span'), word = 'iPhone 14'; ty.dir = 'ltr'; const list = add('fl-list', g), rows = [0, 1, 2, 3].map((i) => { const r = add('fl-row', list); pic(sm(A + 'row' + i, 1044, .8), '', r); return r; }), m = arrow(g);
     return (l) => { h(l); const k = out(K(l, 0.25, 1)); css(g, `translateY(${(1 - k) * 60}cqw) rotateX(${mix(38, 7, k)}deg) rotateY(${(-9 + l * 2.2) * D}deg)`, K(l, 0.2, 0.3));
       const tx = word.slice(0, Math.floor(K(l, 0.9, 0.75) * word.length)); if (ty.textContent !== tx) ty.textContent = tx; ty.classList.toggle('on', l < 1.9);
@@ -68,36 +83,70 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
       rows[0].classList.toggle('on', l > 3.45); m(l, [92, 112], [rtl ? 34 : 62, 33], 2.6, 3.55); }; });
 
   /* 3 · the same screen in three real qualities, turning in front of the camera */
-  scene('choose', 5.4, 'g', (el) => { const h = head(el, 'One screen.', 'Three prices.'), z = add('fl-zone', el), g = add('fl-3d fl-ring', z), cs = [0, 1, 2].map((i) => { const c = add('fl-card', g); pic(sm(A + 'card' + i, 564, .52), '', c); add('fl-dim', c); return c; });
+  scene('choose', 5, 'y', (el) => { const h = head(el, 'One screen.', 'Three prices.'), z = add('fl-zone', el), g = add('fl-3d fl-ring', z), cs = [0, 1, 2].map((i) => { const c = add('fl-card', g); pic(sm(A + 'card' + i, 564, .52), '', c); add('fl-dim', c); return c; });
     return (l) => { h(l); const k = out(K(l, 0.25, 1.1)), pos = io(K(l, 2, 0.7)) + io(K(l, 3.5, 0.7)); css(g, `translateY(${(1 - k) * 90}cqw) rotateX(${mix(30, 4, k)}deg) rotateY(${Math.sin(l * 0.8) * 3}deg)`, K(l, 0.2, 0.3));
       cs.forEach((c, i) => { let o = i - pos; if (o > 1.5) o -= 3; if (o < -1.5) o += 3; const a = Math.min(1, Math.abs(o)); css(c, `translateX(${o * 52 * D}%) translateZ(${-a * 42}cqw) rotateY(${-o * 34 * D}deg)`); c.style.zIndex = String(10 - Math.round(a * 9)); (c.lastChild as HTMLElement).style.opacity = String(a * 0.5); }); }; });
 
+  /* 3b · every grade, with the same labels as in the Shop */
+  scene('grades', 4.8, 'g', (el) => { const h = head(el, 'Every grade.', 'Clearly marked.'), z = add('fl-zone', el), wv = [0, 1, 2].map(() => wave(z)); add('fl-ps', z);
+    const ps = ([['sp', 'Original', 'OR', 'Service Pack'], ['zy', 'Incell', 'IN', 'ZY'], ['gx', 'AAA', 'AQ', 'GX']]).map(([id, n, q, mk]) => { const p = add('fl-part gr', z), im = pic('/assets/adcut/apple-' + id + '.webp', '', p), t = add('fl-tags', p), a = add('fl-tag q-' + q, t, 'span'), b = add('fl-tag mk', t, 'span'); a.textContent = T(n); b.textContent = mk; b.dir = 'ltr'; return { p, im, a, b }; });
+    return (l) => { h(l); ps.forEach(({ p, im, a, b }, i) => { const at = 0.3 + i * 1.4, u = l - at, k = out(K(u, 0, 0.6)), q = i < 2 ? io(K(u, 1.25, 0.4)) : 0; css(p, '', u > 0 && q < 1 ? 1 : 0);
+      css(im, `translate3d(${-q * 110 * D}%, 0, ${(1 - k) * 80}cqw) rotateX(${(1 - k) * -35}deg) rotateY(${((1 - k) * 70 + q * -50 - 6 + u * 6) * D}deg)`); const s = spring(K(u, 0.28, 0.45)), s2 = spring(K(u, 0.4, 0.45)); css(a, `scale(${0.4 + s * 0.6})`, Math.min(K(u, 0.28, 0.1), 1 - q)); css(b, `scale(${0.4 + s2 * 0.6})`, Math.min(K(u, 0.4, 0.1), 1 - q)); wv[i](u - 0.25); }); }; });
+
   /* 4 · compare */
-  scene('compare', 4.8, 'y', (el) => { const h = head(el, 'Side by side.', 'Then decide.'), z = add('fl-zone', el), g = add('fl-3d fl-cmp', z), w = add('fl-crop', g); pic(sm(A + 'cmp', 1170, 1.05), '', w);
+  scene('compare', 4.2, 'y', (el) => { const h = head(el, 'Side by side.', 'Then decide.'), z = add('fl-zone', el), g = add('fl-3d fl-cmp', z), w = add('fl-crop', g); pic(sm(A + 'cmp', 1170, 1.05), '', w);
     return (l) => { h(l); const k = out(K(l, 0.25, 1.1)); css(g, `translateY(${(1 - k) * 90}cqw) rotateX(${mix(46, 9, k)}deg) rotateY(${mix(14, -8, K(l, 0.2, 4.6)) * D}deg)`, K(l, 0.2, 0.3)); }; });
 
+  /* 4b · customize: the real panel, two real clicks, and the count that drops with them */
+  scene('custom', 5.2, 'g', (el) => { const [x1, x2] = two('Customize everything'), h = head(el, x1, x2), z = add('fl-zone', el), g = add('fl-3d fl-cz', z), im = [0, 1, 2].map((i) => pic(sm(A + 'cz' + i, 800, .84), '', g)), m = arrow(g), m2 = arrow(g), n = add('fl-n', z), nb = add('', n, 'b'), ns = add('', n, 'span'); ns.textContent = T('parts');
+    return (l) => { h(l); const k = out(K(l, 0.25, 1)); css(g, `translateY(${(1 - k) * 90}cqw) rotateX(${mix(38, 7, k)}deg) rotateY(${(9 - l * 2.4) * D}deg)`, K(l, 0.2, 0.3)); css(im[1], '', K(l, 2, 0.2)); css(im[2], '', K(l, 3.35, 0.2));
+      const v = String(Math.round(139 - 57 * io(K(l, 2, 0.6)) - 60 * io(K(l, 3.35, 0.6)))); if (nb.textContent !== v) nb.textContent = v; css(n, `translateY(${(1 - out(K(l, 0.7, 0.6))) * 60}%)`, K(l, 0.7, 0.2));
+      const s = l < 2.4; m(s ? l : 0, [104, 120], [rtl ? 54 : 47, 45], 1.1, 1.95); m2(s ? 0 : l, [rtl ? 54 : 47, 45], [rtl ? 73 : 27, 78], 2.4, 3.3); }; });
+
+  /* 4c · every maker */
+  scene('makers', 4, 'w', (el) => { const h = head(el, 'Every maker.', 'Every model.'), z = add('fl-zone', el), g = add('fl-3d fl-mk', z), cs = 'apple samsung xiaomi huawei google oppo honor vivo redmi poco oneplus realme infinix tecno nokia'.split(' ').map((b) => { const c = add('fl-lg', g); pic('/assets/brands/' + b + '.svg', 'b-' + b, c); return c; });
+    return (l) => { h(l); css(g, `rotateX(${mix(24, 6, out(K(l, 0.2, 1.4)))}deg) rotateY(${(-12 + l * 4) * D}deg)`); cs.forEach((c, i) => { const k = out(K(l, 0.3 + ((i % 3) + Math.floor(i / 3)) * 0.12, 0.6)); css(c, `translateZ(${(1 - k) * 90}cqw) rotateY(${(1 - k) * 80 * D}deg)`, Math.min(1, k * 1.6)); }); }; });
+
+  /* 4d · add your phone */
+  scene('device', 4.4, 'y', (el) => { const h = head(el, 'Add your phone.', 'See what fits.'), z = add('fl-zone', el), g = add('fl-3d fl-dev', z), rs = ['dev0', 'dev1o', 'dev2', 'dev3'].map((n) => { const r = add('fl-row', g); pic(sm(A + n, 579, .8), '', r); return r; }), on = pic(sm(A + 'dev1', 579, .8), 'fl-on', rs[1]), m = arrow(g);
+    return (l) => { h(l); const k = out(K(l, 0.25, 1)), c = spring(K(l, 2.55, 0.4)); css(g, `rotateX(${mix(36, 7, k)}deg) rotateY(${(-9 + l * 2.4) * D}deg)`, K(l, 0.2, 0.2)); rs.forEach((r, i) => { const q = out(K(l, 0.3 + i * 0.12, 0.7)), hit = i === 1 ? K(l, 2.5, 0.05) * c : 0; css(r, `translate3d(${(1 - q) * 110 * D}%,0,${hit * 7}cqw)`); }); css(on, '', K(l, 2.5, 0.12)); m(l, [96, 112], [rtl ? 6 : 86, 36], 1.6, 2.45); }; });
+
   /* 5 · the parts themselves */
-  scene('parts', 6.4, 'w', (el) => { const h = head(el, 'Every part', 'tested first.'), z = add('fl-zone', el), list: [string, string][] = [['solo-scr-apple', 'Screens'], ['solo-bat-samsung', 'Batteries'], ['solo-bcv-samsung', 'Back covers'], ['solo-cam-apple', 'Cameras']];
-    const ps = list.map(([id, n]) => { const p = add('fl-part', z); add('fl-ps', p); const im = pic(sm('/assets/film/parts/' + id, 690, .66), '', p), b = add('fl-pn', p); b.textContent = T(n); return { p, im, b }; });
-    return (l) => { h(l); ps.forEach(({ p, im, b }, i) => { const a = 0.35 + i * 1.45, k = out(K(l, a, 0.8)), q = i < 3 ? io(K(l, a + 1.3, 0.45)) : 0, u = l - a; css(p, '', l > a && q < 1 ? 1 : 0);
+  scene('parts', 5.8, 'w', (el) => { const h = head(el, 'Every part', 'tested first.'), z = add('fl-zone', el), list: [string, string][] = [['solo-scr-apple', 'Screens'], ['solo-bat-samsung', 'Batteries'], ['solo-bcv-samsung', 'Back covers'], ['solo-cam-apple', 'Cameras']];
+    const ps = list.map(([id, n]) => { const p = add('fl-part', z); add('fl-ps', p); const im = pic(sm('/assets/film/parts/' + id, 690, 1), '', p), b = add('fl-pn', p); b.textContent = T(n); return { p, im, b, wv: wave(p) }; });
+    return (l) => { h(l); ps.forEach(({ p, im, b, wv }, i) => { wv(l - 0.3 - i * 1.32 - 0.35); const a = 0.3 + i * 1.32, k = out(K(l, a, 0.8)), q = i < 3 ? io(K(l, a + 1.17, 0.42)) : 0, u = l - a; css(p, '', l > a && q < 1 ? 1 : 0);
       css(im, `translate3d(${((1 - k) * 80 - q * 95) * D}%, ${Math.sin(u * 1.6) * 1.4}%, ${(1 - k) * -73}cqw) rotateY(${((1 - k) * -80 + q * 60 + u * 5) * D}deg)`); css(p.firstChild as HTMLElement, `translateX(${((1 - k) * 80 - q * 95) * D}%)`, Math.min(k, 1 - q)); css(b, `translateY(${(1 - k) * 60}%)`, Math.min(K(u, 0.25, 0.3), 1 - q)); }); }; });
 
   /* 6 · wholesale */
-  scene('pallet', 4.2, 'g', (el) => { const h = head(el, 'One part,', 'or a pallet.'), z = add('fl-zone', el), g = add('fl-pal', z); add('fl-ps', g); const im = pic('/assets/pallet/full-' + (px * .84 > 640 ? 1200 : 600) + '.webp', '', g);
-    return (l) => { h(l); const k = out(K(l, 0.3, 0.9)); css(g, `scale(${mix(0.94, 1.03, K(l, 0.3, 4))})`, K(l, 0.3, 0.2)); css(im, `translateY(${(1 - k) * -70}cqw)`); }; });
+  scene('pallet', 4.2, 'g', (el) => { const h = head(el, 'One part,', 'or a pallet.'), z = add('fl-zone', el), g = add('fl-pal', z); add('fl-ps', g); const wv = wave(g), lb = add('fl-pn', z); lb.textContent = T('Retail & wholesale'); const im = pic('/assets/pallet/full-' + (px * .84 > 640 ? 1200 : 600) + '.webp', '', g);
+    return (l) => { h(l); const k = out(K(l, 0.3, 0.7)); wv(l - 0.62); css(lb, `translateY(${(1 - out(K(l, 1, 0.6))) * 60}%)`, K(l, 1, 0.3)); css(g, `scale(${mix(0.94, 1.03, K(l, 0.3, 4))})`, K(l, 0.3, 0.2)); css(im, `translateY(${(1 - k) * -70}cqw)`); }; });
 
   /* 7 · order */
-  scene('order', 5, 'y', (el) => { const h = head(el, 'Order on', 'WhatsApp.'), z = add('fl-zone', el), g = add('fl-3d fl-cart', z), a = add('fl-ci', g), b = add('fl-cf', g); pic(sm(A + 'item', 1146, .84), '', a); pic(sm(A + 'foot', 1290, .84), '', b); const m = arrow(g);
+  scene('order', 4.6, 'y', (el) => { const h = head(el, 'Order on', 'WhatsApp.'), z = add('fl-zone', el), g = add('fl-3d fl-cart', z), a = add('fl-ci', g), b = add('fl-cf', g); pic(sm(A + 'item', 1146, .84), '', a); pic(sm(A + 'foot', 1290, .84), '', b); const m = arrow(g);
     return (l) => { h(l); const k = out(K(l, 0.25, 1)), k2 = spring(K(l, 0.75, 0.7)), pr = Math.exp(-Math.pow((l - 3.1) * 9, 2)); css(g, `rotateX(${mix(34, 6, k)}deg) rotateY(${(9 - l * 2.6) * D}deg)`); css(a, `translateY(${(1 - k) * 80}cqw)`, K(l, 0.2, 0.3)); css(b, `translateY(${(1 - k2) * 90}cqw) scale(${1 - pr * 0.02})`, K(l, 0.75, 0.2)); m(l, [96, 118], [rtl ? 34 : 60, 68], 2.1, 3.1); }; });
+
+  /* 7b · Samsoom answers in the visitor's own language: he looks at each message as it lands */
+  scene('samsoom', 6, 'w', (el) => { const h = head(el, 'Ask Samsoom', 'In 24 languages.'), z = add('fl-zone', el); add('fl-ps', z); const wv = wave(z), sa = add('fl-sam', z), im = ['10', '07', '08'].map((n) => pic('/assets/samsoom/sam-' + n + '.webp', '', sa));
+    const bs = ([['أهلاً! أنا سمسوم', 0], ['¡Hola! Soy Samsoom', 1], ['你好！我是 Samsoom', 0], ['नमस्ते! मैं Samsoom हूँ', 1], ['Привет! Я Samsoom', 0], ['Bonjour ! Moi, c’est Samsoom', 1]] as [string, number][]).map(([s, side]) => { const b = add('fl-bub ' + (side ? 'r' : 'l'), z); b.textContent = s; b.dir = 'auto'; return { b, side }; });
+    return (l) => { h(l); const k = out(K(l, 0.2, 0.7)), i = Math.max(-1, Math.min(bs.length - 1, Math.floor((l - 0.9) / 0.8))), look = i < 0 || l > 5.7 ? 0 : bs[i].side ? 2 : 1; wv(l - 0.5);
+      css(sa, `translateY(${(1 - k) * 90 + Math.sin(l * 2.4) * 1.2}%) rotate(${Math.sin(l * 1.7) * 2}deg)`, K(l, 0.15, 0.15)); im.forEach((x, j) => css(x, '', j === look ? 1 : 0));
+      bs.forEach(({ b, side }, j) => { const u = l - 0.9 - j * 0.8, s = spring(K(u, 0, 0.35)), o = j === bs.length - 1 ? 0 : K(u, 0.72, 0.16); css(b, `translateY(${o * -40}%) scale(${0.3 + s * 0.7})`, u > 0 ? Math.min(K(u, 0, 0.08), 1 - o) : 0); b.style.transformOrigin = side ? '20% 130%' : '80% 130%'; }); }; });
+
+  /* 7c · trusted since 2003: the years run up to today */
+  scene('since', 3.4, 'y', (el) => { const [x1, x2] = two('Trusted since 2003'), h = head(el, x1, x2), z = add('fl-zone', el), g = add('fl-3d fl-yr', z), n = add('fl-yn', g), b = add('', add('fl-yb', g), 'i'), now = new Date().getFullYear(); n.dir = 'ltr';
+    return (l) => { h(l); const k = out(K(l, 0.2, 0.7)), q = io(K(l, 0.6, 1.5)), v = String(Math.round(mix(2003, now, q))); if (n.textContent !== v) n.textContent = v; css(g, `translateZ(${(1 - k) * 80 + Math.exp(-Math.pow((l - 2.15) * 8, 2)) * 9}cqw) rotateY(${(10 - l * 5) * D}deg)`, K(l, 0.15, 0.15)); b.style.transform = `scaleX(${q})`; }; });
 
   /* 8 · the close */
   scene('close', 3.8, 'g', (el) => { const e = emblem(el), h = head(el, 'Every part.', 'One shop.'); el.classList.add('fl-end'); return (l) => { e(l); h(l - 0.35); }; });
 
+  const blade = add('fl-blade', root);
   let t0 = 0; const scenes = S.map((s) => { const r = { id: s.id, t0, d: s.d }; t0 += s.d; return r; }), dur = t0;
   let vT = 0, v = 0; const seen = () => { const n = performance.now(); if (vT && n - vT < 1000) return; vT = n; measure(); const q = opts.visible ? Math.abs(opts.visible()) : 1, f = q > 0.6 && q < 1 ? q : 1; if (f !== v) { v = f; ver++; root.style.setProperty('--v', String(f)); } };
   const draw = (t: number) => { seen(); t = ((t % dur) + dur) % dur; let i = S.length - 1; while (i > 0 && t < scenes[i].t0) i--; const l = t - scenes[i].t0, prev = l < CUT && t > CUT ? i - 1 : -1;
+    if (prev < 0 && blade.style.visibility !== 'hidden') blade.style.visibility = 'hidden';
     S.forEach((s, j) => { const on = j === i || j === prev; if (s.el.classList.contains('on') !== on) s.el.classList.toggle('on', on); if (!on) return; s.el.style.zIndex = j === i ? '2' : '1';
-      if (j === prev) { s.at(s.d + l); s.el.style.clipPath = 'none'; return; }
-      s.at(l); const k = prev >= 0 ? io(l / CUT) : 1; if (k >= 1) s.el.style.clipPath = 'none'; else { const e = mix(-45, 100, k); s.el.style.clipPath = rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`; } }); };
+      if (j === prev) { s.at(s.d + l); s.el.style.clipPath = 'none'; s.el.style.transform = `scale(${1 + io(l / CUT) * 0.14})`; return; }
+      const push = out(K(l, 0, 0.9)); s.el.style.transform = push >= 1 ? '' : `scale(${1 + (1 - push) * 0.1})`;
+      s.at(l); const k = prev >= 0 ? io(l / CUT) : 1; if (k >= 1) s.el.style.clipPath = 'none'; else { const e = mix(-45, 100, k); s.el.style.clipPath = rtl ? `polygon(${100 - e - 45}% 0, 100% 0, 100% 100%, ${100 - e}% 100%)` : `polygon(0 0, ${e + 45}% 0, ${e}% 100%, 0 100%)`; blade.style.visibility = 'visible'; blade.style.background = s.tone === 'y' ? '#26282B' : '#F7C032'; const w = 9 * Math.sin(k * Math.PI) + 1.5, a = e + 45; blade.style.clipPath = rtl ? `polygon(${100 - a - w}% 0, ${100 - a}% 0, ${100 - e}% 100%, ${100 - e - w}% 100%)` : `polygon(${a}% 0, ${a + w}% 0, ${e + w}% 100%, ${e}% 100%)`; } }); };
   return { draw, dur, closeStart: 0, closeLen: S[0].d, hold: () => {}, destroy: () => root.remove(), scenes };
 }

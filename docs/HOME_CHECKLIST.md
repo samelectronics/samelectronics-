@@ -198,3 +198,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] The cart charges the offer price the page shows (it charged the old price); Home shows only offers that exist in the shop's data.
 - [~] One intro size, one left edge for all Home sections (1440, 820, 390); sliding rows show their full shadow.
 - [ ] DM3 With the Shop: the part view and Ask Samsoom page follow DM1/DM2 (check there).
+
+## iPad film, 30 Dec (owner: "those ads are way more professional now ... make sure u kept all messages ... samsoom, the grades, the qualities ... preserve this clean style, make it more techy and bold ... boom pam")
+- [~] AD11 Every message of the old film is back: Quality / Warranty / Price (three hits), every grade with its label, customize (real panel, two real clicks, 139 to 22), 15 makers, add your phone, retail and wholesale, Samsoom in 24 languages, trusted since 2003. Viewed laptop en + ar, tablet ru, phone en; 13 languages measured.
+- [~] AD12 Same clean look, harder hit: words land from bigger, a blade before each cut, a push as each scene lands, floor rings, circuit lines along the margin.

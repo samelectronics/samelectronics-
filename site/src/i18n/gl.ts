@@ -5225,5 +5225,9 @@ const DICT: Record<string, string> = {
   "or a pallet.": "ou un palé.",
   "Order on": "Pide por",
   "One shop.": "Unha soa tenda.",
+  "Clearly marked.": "Ben marcado.",
+  "Add your phone.": "Engade o teu móbil.",
+  "See what fits.": "Mira o que encaixa.",
+  "In 24 languages.": "En 24 idiomas.",
 };
 export default DICT;
