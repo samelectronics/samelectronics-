@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <SitePage>
         <section className="sx-hero">
           <div className="sp-wrap">
-            <nav className="sx-crumb" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><a href="/m">Models</a><i>/</i><a href={'/m#' + m.brand}>{m.brandName}</a><i>/</i><span>{m.name}</span></nav>
+            <nav className="trl flat" aria-label="Breadcrumb"><a href="/">Home</a><s>/</s><a href="/m">Models</a><s>/</s><a href={'/m#' + m.brand}>{m.brandName}</a><s>/</s><span>{m.name}</span></nav>
             <span className="sp-eb">{m.brandName.toUpperCase()} · {m.series.toUpperCase()}</span>
             <h1 className="sx-h1">{m.full} <em>parts &amp; repair</em></h1>
             <p className="sx-sub">Every part we carry for the {m.full}, in every grade we stock. Tested before it ships, with warranty, fitted in Deira or sent worldwide.</p>

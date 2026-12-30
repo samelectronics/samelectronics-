@@ -14,7 +14,7 @@ type W = Window & { __seOwnScroll?: boolean; __seRigHold?: boolean; __seCalmUnti
 function innerScroller(t: EventTarget | null) {
   let el = t as HTMLElement | null, n = 0;
   while (el && el !== document.body && n++ < 14) {
-    if (el.matches?.('[role="dialog"], [aria-modal="true"], [role="listbox"], textarea, select, input, .ss-drop, .nb-list, .shs, .sn2, [data-own-wheel]')) return true;
+    if (el.matches?.('[role="dialog"], [aria-modal="true"], [role="listbox"], textarea, select, input, .sfr, .nb-list, .shs, .sn2, [data-own-wheel]')) return true;
     const st = getComputedStyle(el);
     if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 2) return true;
     if ((st.overflowX === 'auto' || st.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true;

@@ -73,6 +73,8 @@ import '@/styles/film.css';
 import '@/styles/r42.css'; // R42: Home, section by section
 import '@/styles/home-r44.css'; // Home, read again against the owner's document
 import '@/styles/achieve.css'; // the achievement pop-up and its coins
+import '@/styles/shop-top.css'; // R47: the way back, My devices, the shop's entry
+import '@/styles/search-one.css'; // R47: the open search is one frame
 import '@/styles/dark-pages.css'; // the plain white pages in dark mode, last
 
 export const metadata: Metadata = {

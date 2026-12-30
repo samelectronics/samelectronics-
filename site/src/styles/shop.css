@@ -69,7 +69,7 @@
 .shop-cat b { font: 600 14px Inter, sans-serif; text-align: center; } .shop-cat small { font: 500 11px 'JetBrains Mono', monospace; color: var(--g4); }
 .shop-cat.on { background: var(--g8); color: #fff; box-shadow: 0 0 0 2px var(--y), 0 0 30px -6px rgba(247,192,50,.6); }
 .shop-cat.on small { color: var(--y); }
-.shop-cat.soon { opacity: .5; cursor: default; }
+.shop-cat.soon { cursor: default; }
 @media (max-width: 1100px) { .shop-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .shop-cats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .shop-cat { flex: 0 0 120px; scroll-snap-align: start; } .shop-cat img { width: 72px; height: 72px; } }
 

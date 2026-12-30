@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="sp-wrap sx-pgrid">
             <div className="sx-pimg"><span className="sx-sweep" aria-hidden="true" />{p.imgBig ? <img src={p.imgBig} alt={p.title + ' ' + p.gradeName} width={960} height={960} /> : null}</div>
             <div className="sx-pinfo">
-              <nav className="sx-crumb" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><a href={'/m/' + p.modelSlug}>{p.modelName}</a><i>/</i><span>{p.catName}</span></nav>
+              <nav className="trl flat" aria-label="Breadcrumb"><a href="/">Home</a><s>/</s><a href={'/m/' + p.modelSlug}>{p.modelName}</a><s>/</s><span>{p.catName}</span></nav>
               <span className={'pc-gr g-' + p.grade}>{p.gradeName}</span>
               <h1 className="sx-h1 sm">{p.title}</h1>
               <p className="sx-sub">{p.name} for the {p.modelName}. {p.gradeName} grade by {p.maker}, tested on our bench before it ships, with a {p.warranty} warranty.</p>

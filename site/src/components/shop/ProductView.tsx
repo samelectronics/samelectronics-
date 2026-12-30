@@ -9,6 +9,7 @@ import { toast } from '@/components/site/Toaster';
 import PriceTag from './PriceTag';
 import { buyable, ptitle } from '@/lib/catalog';
 import { siteRaw as _sr } from '@/lib/catalog';
+import Trail from '@/components/site/Trail';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { openContact } from '@/components/site/WeChatSheet';
@@ -149,7 +150,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
     <div className="pv-veil" role="dialog" aria-modal="true" aria-label={p.title} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="pv" ref={sheet}>
         <div className="pv-bar">
-          <nav className="sp-crumb dark" aria-label={T('You are here')}><a href="/">{T('Home')}</a><i /><a href="/shop" onClick={(e) => { e.preventDefault(); onClose(); }}>{T('Shop')}</a><i /><a href={'/brands#' + p.brand}>{p.brandName}</a><i /><span>{p.modelName}</span><i /><span>{p.catName}</span></nav>
+          <Trail light label={T('You are here')} steps={[[T('Home'), '/'], [T('Shop'), onClose], [p.brandName, '/brands#' + p.brand], [p.modelName], [p.catName]]} />
           <button type="button" className="sp-x" style={{ position: 'static' }} onClick={onClose} aria-label={T('Close')}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
         </div>
 

@@ -122,7 +122,7 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
         pick(sel >= 0 ? hits[sel] : undefined);
       }}
       onClick={() => inp.current?.focus()}
-      className="se-search-glow"
+      className={'se-search-glow' + (open ? ' open' : '')}
       role="search"
       style={{
         position: 'relative', zIndex: open ? 60 : 'auto' /* owner: the suggestions open OVER the buttons below, never mixed with them */, width: '620px', display: 'flex', alignItems: 'center', gap: '12px', height: '64px', boxSizing: 'border-box',
@@ -174,7 +174,7 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
         </svg>
       </button>
       {open ? (
-        <ul ref={list} id="se-hs-list" className="se-hs-list" role="listbox">
+        <div className="sfr hero" style={{ ['--bh' as string]: (inp.current?.form?.offsetHeight || 64) + 'px', ['--br' as string]: inp.current?.form ? getComputedStyle(inp.current.form).borderTopLeftRadius : '10px' } as React.CSSProperties}><ul ref={list} id="se-hs-list" className="se-hs-list" role="listbox">
           {fx && say ? (
             <li className="se-hs-fix" role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); toShop(fx.fixed); }}>
               {T('Did you mean')} <b data-no-i18n="">{prettyQuery(fx.fixed)}</b>?
@@ -195,7 +195,7 @@ export default function HeroSearch({ examples, openFmp }: { examples: string[]; 
               </li>
             );
           })}
-        </ul>
+        </ul></div>
       ) : null}
     </form>
   );

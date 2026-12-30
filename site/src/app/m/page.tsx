@@ -12,7 +12,7 @@ export default function Page() {
       <TabTitle page="Models" ar="الموديلات" />
       <SitePage>
         <section className="sx-hero"><div className="sp-wrap">
-          <nav className="sx-crumb" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><span>Models</span></nav>
+          <nav className="trl flat" aria-label="Breadcrumb"><a href="/">Home</a><s>/</s><span>Models</span></nav>
           <span className="sp-eb">FIND YOUR PHONE</span><h1 className="sx-h1">Every model. <em>Every part.</em></h1>
           <p className="sx-sub">Pick your phone to see every part we carry for it, in every grade.</p>
           <div className="sx-brandjump">{b.map((x) => <a key={x.id} href={'#' + x.id}>{x.name}</a>)}</div>

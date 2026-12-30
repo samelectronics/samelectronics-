@@ -2,6 +2,7 @@
 import { HeroTitle, HeroBack, HeroReadout } from './HeroType';
 // P1 · Small building blocks shared by every page: the page hero (a compact home hero), stars, the "rise in" effect,
 // translation of attribute text, and the add-to-cart flight.
+import Trail from '@/components/site/Trail';
 import React, { useEffect, useRef } from 'react';
 
 /** text that is not a DOM text node (placeholders, aria-labels, titles) goes through the dictionary here */
@@ -25,10 +26,7 @@ export function PageHero({ eb, title, accent, sub, crumb, children, right }: { e
       <div className="sp-wrap sp-hero-in">
         <div className="sp-hero-l">
           {crumb ? (
-            <nav className="sp-crumb" aria-label="Breadcrumb">
-              <a href="/">Home</a>
-              {crumb.map(([l, h]) => (<React.Fragment key={l}><i />{h ? <a href={h}>{l}</a> : <span>{l}</span>}</React.Fragment>))}
-            </nav>
+            <Trail steps={[[T('Home'), '/'], ...crumb]} />
           ) : null}
           <span className="sp-eb">{eb}</span>
           <HeroTitle a={title} b={accent} />

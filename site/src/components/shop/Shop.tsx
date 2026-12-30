@@ -32,6 +32,8 @@ import CompareView from './CompareView';
 import LogoMark from '@/components/site/LogoMark';
 import { GradeTag, MakerTag } from './Tags';
 import { CompareIcon } from './Icons';
+import Trail from '@/components/site/Trail';
+import ShopIntro from './ShopIntro';
 import DevicePicker, { DevIcon, kindOf } from './DevicePicker';
 
 const LIST_KEYS = ['brands', 'models', 'cats', 'parts', 'grades', 'makers', 'qualities', 'warranty', 'device', 'colours'] as const;
@@ -205,12 +207,13 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
 
   return (
     <div className={'shop' + (mode === 'deals' ? ' is-deals' : '')}>
+      <ShopIntro />
       {/* header: the hero's language — graphite, live circuits, the search, Samsoom ready to help */}
       <section className="shop-hd shop-cine" data-tone="dark">
         <div className="cine-bg" aria-hidden="true"><i className="cine-wall" /><i className="shd-glow" /><i className="cine-beam" /><span className="cine-bokeh">{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} />)}</span><i className="cine-floor" /><i className="cine-grain" /><HeroBack word={mode === 'deals' ? 'DEALS' : 'PARTS'} /></div>
         <span className="shd-mq" aria-hidden="true" data-no-i18n="">{[0, 1].map((r) => <span key={r} className={'shd-row r' + r}>{[0, 1].map((x) => <span key={x}>{(r ? [...MQ].reverse() : MQ).map((w) => <b key={w}>{T(w)}<i /></b>)}</span>)}</span>)}</span>
         <div className="sp-wrap">
-          <nav className="sp-crumb" aria-label={T('You are here')}><a href="/"><span className="crb-full">{T('Home')}</span><span className="crb-back">{T('Back')}</span></a><i /><span aria-current="page">{mode === 'deals' ? T('Deals & arrivals') : T('Shop')}</span></nav>
+          <Trail label={T('You are here')} steps={[[T('Home'), '/'], [mode === 'deals' ? T('Deals & arrivals') : T('Shop')]]} />
           <div className="shop-hd-row">
             <div className="shop-hd-l">
               <span className="sp-eb">{mode === 'deals' ? T('DEALS · ARRIVALS · LIMITED OFFERS') : T('THE PARTS SHOP')}</span>
@@ -224,16 +227,26 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
           </div>
           <div className="shop-scan" ref={scanRef}><i className="shop-beam" aria-hidden="true" /><ShopSearch q={f.q} onQ={(q) => set({ q })} onFmp={openFmp} onFilters={() => (window.innerWidth > 1100 ? setCz(true) : setSide(true))} nFilters={chips.length} /></div>
           {/* owner (latest): a smaller, professional search that follows smoothly (see .shop-dock) */}
-          <div className="shop-devs" data-tour-step="2" data-tour-title="My devices" data-tour-text="Add the phones you fix most. I will mark every part that fits them.">
-            {/* owner (19 Nov): one tidy panel: the label, your phones as small device tiles and Add, then the fit switch in its own zone */}
-            <span className="sd-lab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg>{T('My devices')}</span>
-            {/* owner (18 Nov): one switch shows only the parts that fit the phones you saved */}
-            {st.devices.length ? (() => { const ids = st.devices.map((d) => d.model_id), on = ids.every((m) => f.models.includes(m)) && f.models.length === ids.length; return (
-              <button type="button" role="switch" aria-checked={on} className={'fit-sw' + (on ? ' on' : '')} onClick={() => set({ models: on ? [] : ids })}><i aria-hidden="true" />{T(st.devices.length > 1 ? 'Only parts that fit my devices' : 'Only parts that fit my device')}</button>
-            ); })() : null}
-            <span className="sd-list">
-            {st.devices.map((d) => { const k = kindOf(d.model_id), br = D.brands.find((b) => b.id === D.models.find((m) => m.id === d.model_id)?.brand_id)?.name; return <button key={d.model_id} type="button" className={'sd-dev' + (f.models.includes(d.model_id) ? ' y' : '')} aria-pressed={f.models.includes(d.model_id)} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}>{hasModelPhoto(d.model_id) ? <span className="sd-ph"><ModelPhoto id={d.model_id} h={34} /></span> : <span className="sd-ph sd-art"><DeviceArt kind={k} brand={D.models.find((m) => m.id === d.model_id)?.brand_id} h={34} /></span>}<span className="sd-n"><b>{d.nick || d.name}</b><small>{br}{br ? ' · ' : ''}{T(k === 'watch' ? 'Watch' : k === 'tablet' ? 'Tablet' : 'Phone')}</small></span><span className="x" role="button" aria-label={T('Remove')} onClick={(e) => { e.stopPropagation(); store.device(d); }}>×</span></button>; })}
-            <DevicePicker have={st.devices.map((d) => d.model_id)} onPick={(m) => store.device({ model_id: m.id, name: m.name })} />
+          <div className={'mdv' + (st.devices.length ? '' : ' none')} data-tour-step="2" data-tour-title="My devices" data-tour-text="Add the phones you fix most. I will mark every part that fits them.">
+            {/* R47 (owner: "My devices and Add a device do not look professional; the edges, frames and cuts are not smooth; redesign, also how an added
+                device shows"): one steel tray. The title, then each device as its own card with its real photo and how many parts we hold for it (a
+                click shows only those), then the switch and one Add button. */}
+            <span className="mdv-t"><b>{T('My devices')}</b>{st.devices.length ? null : <small>{T('Save the devices you fix most. I will mark every part that fits them.')}</small>}</span>
+            {st.devices.length ? <span className="mdv-l">
+              {st.devices.map((d) => { const n = products().filter((p) => p.model_id === d.model_id).length, on = f.models.includes(d.model_id); return (
+                <span key={d.model_id} className={'mdv-d' + (on ? ' on' : '')}>
+                  <button type="button" className="mdv-go" aria-pressed={on} title={d.nick || d.name} onClick={() => tog('models', d.model_id)}>
+                    <span className="mdv-ph">{hasModelPhoto(d.model_id) ? <ModelPhoto id={d.model_id} h={44} /> : <DeviceArt kind={kindOf(d.model_id)} brand={D.models.find((m) => m.id === d.model_id)?.brand_id} h={42} />}</span>
+                    <span className="mdv-n"><b data-no-i18n="">{d.nick || d.name}</b><small className={n ? 'in' : ''}>{n ? n + ' ' + T('parts') : T('On request')}</small></span>
+                  </button>
+                  <button type="button" className="mdv-x" aria-label={T('Remove')} onClick={() => store.device(d)}><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                </span>); })}
+            </span> : null}
+            <span className="mdv-e">
+              {st.devices.length ? (() => { const ids = st.devices.map((d) => d.model_id), on = ids.every((m) => f.models.includes(m)) && f.models.length === ids.length; return (
+                <button type="button" role="switch" aria-checked={on} className={'mdv-sw' + (on ? ' on' : '')} onClick={() => set({ models: on ? [] : ids })}><i aria-hidden="true" />{T(st.devices.length > 1 ? 'Only parts that fit my devices' : 'Only parts that fit my device')}</button>
+              ); })() : null}
+              <DevicePicker cls="mdv-add" have={st.devices.map((d) => d.model_id)} onPick={(m) => store.device({ model_id: m.id, name: m.name })} />
             </span>
           </div>
         </div>

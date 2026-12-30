@@ -34,7 +34,8 @@ export default function MedalWatch() {
     const seen = () => { try { const v = localStorage.getItem('se-lvl'); return v === null ? 0 : +v || 0; } catch { return 99; } }, mark = (i: number) => { try { localStorage.setItem('se-lvl', String(i)); } catch { /* private mode */ } };
     if (typeof localStorage !== 'undefined' && localStorage.getItem('se-lvl') === null) mark(level().i);
     // R40: any open pop-up is a working screen: the medal waits until it is closed so the list stays usable
-    const busy = panelOpen;
+    // R47: it also waits for the loading screen and the shop's shutter, so the entry is never covered
+    const busy = () => panelOpen() || !!document.querySelector('.se-bootv, .shut');
     // R36 E2 (owner: "achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits
     // slightly below the newer one"): a small stack at the top, newest in front, at most three
     // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da

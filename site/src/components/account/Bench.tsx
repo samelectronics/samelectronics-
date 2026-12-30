@@ -2,6 +2,7 @@
 // P3 · MY BENCH, the customer's account. R38 rebuild (owner, MB13-MB34: "so premium, creative and useful; no cheap
 // layouts, boxes or icons; sizes consistent"): a hero band with the shop header's energy, a grouped menu with real
 // counts, and every tab planned around what the customer came to do. Sections are in the link (#orders, #companies…).
+import Trail from '@/components/site/Trail';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ListShareSheet } from '@/components/shop/ShareSheets';
 import { backend, type Company, type Order, type Thread, type Message, type User } from '@/lib/backend';
@@ -56,7 +57,7 @@ export default function Bench({ me, refresh }: { me: User; refresh: () => void }
       <header className="b3-hero">
         <div className="b3-hero-bg" aria-hidden="true"><i /><i /></div>
         <div className="sp-wrap b3-hero-in">
-          <nav className="b3-crumb" aria-label={T('Breadcrumb')}><a href="/">{T('Home')}</a><i>›</i><button type="button" onClick={() => go('overview')}>{T('My Bench')}</button>{sec !== 'overview' ? <><i>›</i><b>{T(label)}</b></> : null}</nav>
+          <Trail label={T('Breadcrumb')} steps={[[T('Home'), '/'], [T('My Bench'), () => go('overview')], ...(sec !== 'overview' ? [[T(label)] as [string]] : [])]} />
           <div className="b3-hero-row">
             <label className="b3-av" title={T('Change your photo')}>
               {me.avatar ? <img src={me.avatar} alt="" /> : <span>{(me.name || me.email).slice(0, 1).toUpperCase()}</span>}
