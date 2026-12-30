@@ -549,3 +549,21 @@ html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-scroll .st-l2-i.d
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-more { color: #F7C032 !important; background: linear-gradient(180deg, rgba(43,45,49,0), rgba(43,45,49,.94) 45%, #2B2D31 70%) !important; }
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .st-l2-more * { color: #F7C032 !important; text-shadow: none !important; }
 html body:not(#r0):not(#r1) .st-l2-x { top: 14px !important; inset-inline-end: 14px !important; width: 34px; height: 34px; border-radius: 11px; }
+/* dark contact / share / report sheets: letters visible, solid buttons, no white rims */
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 :is(.cx2-copy, .cx2-b:not(.go)) { background: #4A4C50 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: transparent !important; box-shadow: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 :is(.cx2-copy, .cx2-b:not(.go)):hover { background: #55585C !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 :is(.cx2-copy, .cx2-b:not(.go)) * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 .cx2-b.go.mail { background: #F7C032 !important; border-color: transparent !important; box-shadow: none !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 .cx2-b.go.mail, html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 .cx2-b.go.mail > span { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 :is(small, .cx2-kv > span, .cx2-qr small, .ct-swb:not(.on):not([aria-selected="true"])) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 textarea::placeholder { color: #9DA1A6 !important; -webkit-text-fill-color: #9DA1A6 !important; opacity: 1 !important; }
+html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 .cx2-x { background: #4A4C50 !important; color: #fff !important; }
+/* phone: the e-mail tab keeps one icon, so the five tabs never reach the X; the X sits on the reading-end side in every language */
+@media (max-width: 720px) { html body:not(#r0):not(#r1) .cx2 .ct-swb .blg-stack > * + * { display: none !important; }
+  html body:not(#r0):not(#r1) .cx2 .ct-switch { min-width: 0; max-width: calc(100% - 44px); } 
+  html body:not(#r0):not(#r1) .cx2 .ct-switch { flex: 1; display: flex; }
+  html body:not(#r0):not(#r1) .cx2 .ct-swb { flex: 1 1 0; min-width: 0; padding-inline: 0 !important; justify-content: center; font-size: 0 !important; gap: 0 !important; }
+  html body:not(#r0):not(#r1) .cx2 .ct-swb > span:not([class*="blg"]) { display: none !important; }
+  html body:not(#r0):not(#r1) .cx2 .cx2-acts :is(.cx2-b, .cx2-b *) { white-space: normal !important; line-height: 1.15 !important; } html body:not(#r0):not(#r1) .cx2 .cx2-acts .cx2-b { text-align: center; padding-inline: 10px !important; overflow-wrap: anywhere; hyphens: auto; } }
+html body .lvs-x { right: auto; left: auto; inset-inline-end: 16px; }
+html:not([data-theme="dark"]) body:not(#r0):not(#r1) .lvs-b:not(.y) { background: #E6E8EC !important; }
