@@ -633,3 +633,25 @@ html body:not(#r0) .sgp-c .sgp-sam { zoom: calc(var(--c) / 148px * .665); margin
 /* the ad's Pause and Replay: finger size on tablet and phone (the iPad is drawn small there, so they are laid out larger) */
 @media (max-width: 1100px) { html body .hia5 .h5-ctl button { width: 44px; height: 44px; } html body .hia5 .h5-ctl button svg { width: 20px; height: 20px; } }
 @media (max-width: 720px) { html body .hia5 .h5-ctl { gap: 10px; padding: 8px; } html body .hia5 .h5-ctl button { width: 70px; height: 70px; } html body .hia5 .h5-ctl button svg { width: 32px; height: 32px; } }
+/* phone, long languages: the pallet planner keeps to its card; the map hint keeps to its map */
+@media (max-width: 860px) {
+  html body .wf-pb { grid-template-columns: minmax(0, 1fr) !important; } html body .wf-pb > *, html body .wf-ctl > * { min-width: 0; max-width: 100%; }
+  html body .wf-li-acts { grid-template-columns: minmax(0, 1fr) !important; } html body .wf-li-acts > *, html body .wf-sends > * { min-width: 0 !important; max-width: 100%; }
+  html body:not(#r0):not(#r1):not(#r2) #wholesale .wf-send2 { white-space: normal; line-height: 1.2; text-align: center; padding: 4px 8px !important; }
+  html body .wf-steps > li { max-width: 100%; } html body .wf-steps b { white-space: normal; }
+  html body .ww-hint { left: 14px !important; right: 14px !important; text-align: end; overflow-wrap: anywhere; white-space: normal !important; letter-spacing: 0 !important; }
+}
+@media (max-width: 700px) {
+  html body:not(#r0):not(#r1):not(#r2) #families .wo-tagw { padding: 1px 4px 1px 1px !important; min-height: 0 !important; height: 26px !important; gap: 3px !important; }
+  html body:not(#r0):not(#r1):not(#r2) #families .wo-tagw > :first-child { height: 22px !important; min-height: 0 !important; font-size: 11px !important; padding-block: 0 !important; }
+  html body:not(#r0):not(#r1):not(#r2) #families .wo-chips { gap: 6px 4px !important; }
+  html body:not(#f0):not(#r0) #families .wo-grid { grid-template-rows: 520px 388px 372px 372px !important; }
+  html body #families .wo-line { flex: none; }
+}
+/* part family cards: the card always holds its button, a long label takes two lines */
+html body #families .wo-cf { min-height: 100%; }
+@media (max-width: 860px) { html body #families .wo-shop .sc-interp { white-space: normal; line-height: 1.15 !important; text-align: center; } }
+@media (max-width: 379px) { html body:not(#f0):not(#r0):not(#r1) #families .wo-grid { grid-template-rows: 560px 396px 384px 384px !important; } }
+@media (min-width: 701px) and (max-width: 1100px) { html:not([lang="en"]) body:not(#f0):not(#r0) #families .wo-grid { grid-template-rows: 586px 440px !important; } }
+@media (min-width: 1101px) { html:not([lang="en"]) body:not(#r0):not(#r1):not(#r2) #families .wo-chips { row-gap: 1px !important; } }
+@media (min-width: 1101px) { html body #families .wo-from { white-space: nowrap; flex: none; } html body #families .wo-shop { min-width: 0; flex: 0 1 auto; } html body #families .wo-shop .sc-interp { white-space: normal; line-height: 1.15 !important; text-align: center; } }

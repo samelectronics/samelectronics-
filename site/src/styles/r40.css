@@ -239,7 +239,7 @@ html body #families .wo-line { font: 400 calc(14px * var(--rs, 1))/1.45 Inter, s
 /* R41 · the family cards on upright screens. Phone: two real columns (an older "swipe row" rule squeezed all eight cards
    into a thin strip); tablet: four columns whose pictures stay inside their frame. Photo grid and text grid share the rows. */
 @media (max-width: 700px) {
-  html body #families.sp-sec .wo-grid, html body:not(#f0) #families .wo-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: 478px 352px 346px 346px !important; gap: 12px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  html body #families.sp-sec .wo-grid, html body:not(#f0) #families .wo-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: minmax(478px, auto) minmax(352px, auto) minmax(346px, auto) minmax(346px, auto) !important; gap: 12px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
   html body:not(#f0) #families .wo-stage { left: 8px; right: 8px; top: 8px; height: 132px; }
   html body:not(#f0) #families .wo-pose { width: 178px !important; height: 178px !important; top: -18px !important; margin-left: -77px !important; }
   html[dir='rtl'] body:not(#f0) #families .wo-pose { margin-left: -101px !important; }
@@ -249,7 +249,7 @@ html body #families .wo-line { font: 400 calc(14px * var(--rs, 1))/1.45 Inter, s
   html body:not(#f0) #families .wo-foot { margin-top: auto; }
 }
 @media (min-width: 701px) and (max-width: 1100px) {
-  html body:not(#f0) #families .wo-grid { grid-template-rows: 526px 440px !important; }
+  html body:not(#f0) #families .wo-grid { grid-template-rows: minmax(526px, auto) minmax(440px, auto) !important; }
   html body:not(#f0) #families .wo-stage { height: 160px; }
   html body:not(#f0) #families .wo-pose { width: 208px !important; height: 208px !important; top: -18px !important; margin-left: -89px !important; }
   html[dir='rtl'] body:not(#f0) #families .wo-pose { margin-left: -119px !important; }

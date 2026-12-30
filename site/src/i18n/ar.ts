@@ -6147,4 +6147,5 @@ export const R8: Record<string, string> = {
   "Add your phone.": "أضف هاتفك.",
   "See what fits.": "شاهد ما يناسبه.",
   "In 24 languages.": "بـ 24 لغة.",
+  "DESTINATIONS": "وجهات",
 };

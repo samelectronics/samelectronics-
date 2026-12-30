@@ -113,7 +113,6 @@ export default function Worldwide({ v }: { v: Vals }) {
               data-src="SE World Map.html"
               title="Countries we ship to"
               style={{ position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0', background: 'transparent' }}
-              loading="lazy"
             ></iframe>
             <CountryCard />
             {'\n        '}
@@ -159,7 +158,7 @@ export default function Worldwide({ v }: { v: Vals }) {
               }}
             >
               <span>SHIPMENTS · DXB</span>
-              <span style={{ color: '#9DA1A6' }}>{t(v.net?.count)}</span>
+              <span style={{ color: '#9DA1A6' }}>{String(v.net?.count || '').split(' ')[0]} <span>{t(String(v.net?.count || '').split(' ').slice(1).join(' '))}</span></span>
             </div>
             {'\n        '}
             <div style={{ position: 'relative', flex: '1', minHeight: '336px', overflow: 'hidden' }}>
