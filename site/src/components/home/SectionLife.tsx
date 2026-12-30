@@ -27,7 +27,7 @@ function tone(sec: HTMLElement): 'dark' | 'light' | 'yel' {
 /** the content's left/right edge inside the section (the gutters are what is left) */
 function contentEdges(sec: HTMLElement) {
   const sr = sec.getBoundingClientRect(); let l = sr.width, r = 0;
-  sec.querySelectorAll('h1,h2,h3,p,button,a,img,canvas,input,[class*="card"],[data-reveal]').forEach((e) => { const b = (e as HTMLElement).getBoundingClientRect(); if (b.width < 4 || b.height < 4 || b.width > sr.width * 0.97) return; l = Math.min(l, b.left - sr.left); r = Math.max(r, b.right - sr.left); });
+  sec.querySelectorAll('h1,h2,h3,p,button,a,img,canvas,input,[class*="card"],[data-reveal]').forEach((e) => { if (e.classList.contains('se-gut')) return; /* a circuit drawing is not content: the live board lost its side circuits to its own corner circuit */ const b = (e as HTMLElement).getBoundingClientRect(); if (b.width < 4 || b.height < 4 || b.width > sr.width * 0.97) return; l = Math.min(l, b.left - sr.left); r = Math.max(r, b.right - sr.left); });
   return { l, r: sr.width - r, w: sr.width, h: sr.height };
 }
 

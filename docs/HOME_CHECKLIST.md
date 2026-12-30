@@ -228,3 +228,13 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - Arabic faults found and fixed: unit price drawn backwards (301 for 103), board clock scrambled, opening hours backwards, discount minus on the wrong side, a circuit across the board title, grades untranslated on the board. digr.cjs hunts this on every page: 8 pages clean.
 - Dubai branch dot was always red; it now follows the opening hours.
 - Languages (famb.cjs, cut.cjs): the Display card's button fell outside its card on phone and tablet in most languages; now inside in all 24 on phone (390), and on 360, tablet and laptop in the languages measured. German phone: pallet planner cut the price and savings; fits. "DESTINATIONS" beside the shipments list translated. World map box was empty for up to 10 s when jumped to; about 6 s here now (it no longer waits for an outside font and starts loading earlier).
+
+## Owner, 30 Dec evening (after the release) - R44
+- [ ] R44.1 Home is slow, "impossible to use": measure, fix, then sweep
+- [ ] R44.2 Circuits: the old ones were better quality; the complaint was only the PLACEMENT of those near the iPad. Now a cheap circular end. Bring the old quality back everywhere
+- [ ] R44.3 Background steel too strong: a gradient, visible at the top, going down diagonally it gets less
+- [ ] R44.4 Globe/language button opens hugely; it only holds languages and settings: a different, small opening
+- [ ] R44.5 Team names: Tarek Alchoumari (top boss), Sarwar (technician), Ameer Deen (accounting), Abdalrazak (manager on site), Mansour (operations and selling); full names later
+- [ ] R44.6 The carton's real quality is the standard for every part and moving picture (phone being repaired too)
+- [ ] R44.7 Wholesale page gets the real pallet and cartons
+- [ ] R44.8 iPad ad: background bland, circuits inside weak; bold techy shaded, faded titles that move up and down

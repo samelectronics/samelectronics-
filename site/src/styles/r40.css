@@ -5,34 +5,34 @@
    clear in the top corner and dissolves diagonally; ONE broad, quiet light; no stripes, ever.
    Read bottom to top: solid colour · grain · the diagonal that deepens the colour and covers the grain · the light. */
 :root {
-  --m-w: 45deg, rgba(255,255,255,.05) 25%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,.05) 75%;
-  --m-wd: 45deg, rgba(38,40,43,.03) 25%, rgba(38,40,43,0) 25%, rgba(38,40,43,0) 75%, rgba(38,40,43,.03) 75%;
+  --m-w: 45deg, rgba(255,255,255,.032) 25%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,.032) 75%;
+  --m-wd: 45deg, rgba(38,40,43,.02) 25%, rgba(38,40,43,0) 25%, rgba(38,40,43,0) 75%, rgba(38,40,43,.02) 75%;
   --m-shine: linear-gradient(112deg, rgba(255,255,255,0) 54%, rgba(255,255,255,.035) 66%, rgba(255,255,255,0) 80%);
   --m-dark: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.055) 35%, rgba(255,255,255,0) 54%),
-    linear-gradient(135deg, rgba(36,38,41,0) 0%, rgba(36,38,41,.55) 28%, #26282B 56%, #1A1B1D 100%),
+    linear-gradient(135deg, rgba(48,50,53,0) 0%, rgba(47,49,52,.5) 16%, rgba(43,45,48,.86) 30%, #292B2E 44%, #26282B 60%, #1A1B1D 100%),
     linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px,
     #404144;
   --m-white: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.9) 36%, rgba(255,255,255,0) 56%),
-    linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(248,249,250,.7) 30%, #F6F7F8 58%, #ECEEF1 100%),
+    linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(251,252,252,.6) 18%, #F9FAFB 40%, #F6F7F8 58%, #ECEEF1 100%),
     linear-gradient(var(--m-wd)) 0 0 / 6px 6px, linear-gradient(var(--m-wd)) 3px 3px / 6px 6px,
     #FFFFFF;
   --m-yel: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.06) 36%, rgba(255,255,255,0) 56%),
-    linear-gradient(135deg, rgba(247,192,50,0) 40%, rgba(240,172,14,.36) 100%),
+    linear-gradient(135deg, rgba(247,192,50,0) 0%, rgba(247,192,50,.55) 18%, #F7C032 42%, #F6BD2B 62%, #F2B21C 100%),
     repeating-linear-gradient(0deg, rgba(255,255,255,.075) 0 1px, rgba(255,255,255,0) 1px 4px),
     #F7C032;
 }
 html[dir='rtl'] {
   --m-shine: linear-gradient(248deg, rgba(255,255,255,0) 54%, rgba(255,255,255,.035) 66%, rgba(255,255,255,0) 80%);
   --m-dark: linear-gradient(248deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.055) 35%, rgba(255,255,255,0) 54%),
-    linear-gradient(225deg, rgba(36,38,41,0) 0%, rgba(36,38,41,.55) 28%, #26282B 56%, #1A1B1D 100%),
+    linear-gradient(225deg, rgba(48,50,53,0) 0%, rgba(47,49,52,.5) 16%, rgba(43,45,48,.86) 30%, #292B2E 44%, #26282B 60%, #1A1B1D 100%),
     linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px,
     #404144;
   --m-white: linear-gradient(248deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.9) 36%, rgba(255,255,255,0) 56%),
-    linear-gradient(225deg, rgba(255,255,255,0) 0%, rgba(248,249,250,.7) 30%, #F6F7F8 58%, #ECEEF1 100%),
+    linear-gradient(225deg, rgba(255,255,255,0) 0%, rgba(251,252,252,.6) 18%, #F9FAFB 40%, #F6F7F8 58%, #ECEEF1 100%),
     linear-gradient(var(--m-wd)) 0 0 / 6px 6px, linear-gradient(var(--m-wd)) 3px 3px / 6px 6px,
     #FFFFFF;
   --m-yel: linear-gradient(248deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.06) 36%, rgba(255,255,255,0) 56%),
-    linear-gradient(225deg, rgba(247,192,50,0) 40%, rgba(240,172,14,.36) 100%),
+    linear-gradient(225deg, rgba(247,192,50,0) 0%, rgba(247,192,50,.55) 18%, #F7C032 42%, #F6BD2B 62%, #F2B21C 100%),
     repeating-linear-gradient(0deg, rgba(255,255,255,.075) 0 1px, rgba(255,255,255,0) 1px 4px),
     #F7C032;
 }
@@ -102,8 +102,8 @@ html:not(.x-dk) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop { background: var
 html:not(.x-dk) body:not(#m0):not(#m1):not(#m2):not(#m3) .shop .shop-main { background: none !important; }
 
 /* the teardown studio wears the hero's steel too: sheet at the top corner, weave and shine over the studio light */
-.td-mat::after { content: ''; position: absolute; inset: 0; background: var(--m-shine), linear-gradient(118deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.035) 8%, rgba(255,255,255,.095) 15%, rgba(255,255,255,.02) 24%, rgba(255,255,255,.07) 31%, rgba(255,255,255,0) 58%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
-html[dir='rtl'] .td-mat::after { background: var(--m-shine), linear-gradient(242deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.035) 8%, rgba(255,255,255,.095) 15%, rgba(255,255,255,.02) 24%, rgba(255,255,255,.07) 31%, rgba(255,255,255,0) 58%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
+.td-mat::after { content: ''; position: absolute; inset: 0; -webkit-mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,.5) 18%, transparent 46%); mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,.5) 18%, transparent 46%); background: var(--m-shine), linear-gradient(118deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.045) 14%, rgba(255,255,255,.015) 32%, rgba(255,255,255,0) 50%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
+html[dir='rtl'] .td-mat::after { -webkit-mask-image: linear-gradient(225deg, #000 0%, rgba(0,0,0,.5) 18%, transparent 46%); mask-image: linear-gradient(225deg, #000 0%, rgba(0,0,0,.5) 18%, transparent 46%); background: var(--m-shine), linear-gradient(242deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.045) 14%, rgba(255,255,255,.015) 32%, rgba(255,255,255,0) 50%), linear-gradient(var(--m-w)) 0 0 / 6px 6px, linear-gradient(var(--m-w)) 3px 3px / 6px 6px; }
 
 /* no outline-only buttons: the "dark" button is a filled graphite one again, everywhere */
 html body:not(#m0):not(#m1) :is(.sp-btn.dark, .pv-ordnow, .shs-b.wb) { background: linear-gradient(180deg, #4A4C50, #3D3E3F 55%, #34363A) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 20px -14px rgba(0,0,0,.8) !important; }
@@ -142,8 +142,6 @@ html.se-pswitch body::after { width: 160px; height: 160px; margin: -80px 0 0 -80
 html body header .se-status { border-radius: 999px !important; }
 
 /* ---- H24 · hero circuits as in the owner's PDF: every pad wears its soft ring again ---- */
-#top .hero-board-pads circle { stroke: rgba(247, 192, 50, .34); stroke-width: 6px; paint-order: stroke; }
-#top .hero-board-pads:not([fill="#f7c032"]) circle { stroke: rgba(38, 40, 43, .2); }
 
 /* ---- H27 · the mouse glow: light is ADDED to the steel in a pure, saturated yellow (screen blending turned it khaki),
         with a small hot core and a quick falloff, so it reads as a lamp and not as a stain ---- */
