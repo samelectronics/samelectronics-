@@ -6124,4 +6124,10 @@ export const R8: Record<string, string> = {
   "Add a personal note (optional)": "أضف ملاحظة شخصية (اختياري)",
   "Write your message": "اكتب رسالتك",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "عبر واتساب أو وي تشات أو البريد الإلكتروني أو هنا على الموقع.",
+  "The team replied": "ردّ الفريق",
+  "Please tell me the day Allo Madrid opens.": "أخبروني من فضلكم بيوم افتتاح Allo Madrid.",
+  "Please tell me when these parts are back in stock": "أخبروني من فضلكم عندما تتوفر هذه القطع مجدداً",
+  "Please tell me when this part is back in stock": "أخبروني من فضلكم عندما تتوفر هذه القطعة مجدداً",
+  "Please tell me when this shipment lands": "أخبروني من فضلكم عند وصول هذه الشحنة",
+  "SEC": "ثانية",
 };

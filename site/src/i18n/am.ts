@@ -5208,5 +5208,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "የግል ማስታወሻ ያክሉ (አማራጭ)",
   "Write your message": "መልዕክትዎን ይጻፉ",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "በWhatsApp፣ በWeChat፣ በኢሜይል ወይም እዚሁ በድረ-ገጹ ላይ።",
+  "The team replied": "ቡድኑ መልስ ሰጥቷል",
+  "Please tell me the day Allo Madrid opens.": "እባክዎ Allo Madrid የሚከፈትበትን ቀን ይንገሩኝ።",
+  "Please tell me when these parts are back in stock": "እባክዎ እነዚህ ክፍሎች እንደገና ሲገኙ ይንገሩኝ",
+  "Please tell me when this part is back in stock": "እባክዎ ይህ ክፍል እንደገና ሲገኝ ይንገሩኝ",
+  "Please tell me when this shipment lands": "እባክዎ ይህ ጭነት ሲደርስ ይንገሩኝ",
+  "SEC": "ሰከንድ",
 };
 export default DICT;

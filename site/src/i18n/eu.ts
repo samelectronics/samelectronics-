@@ -5206,5 +5206,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "Gehitu ohar pertsonal bat (aukerakoa)",
   "Write your message": "Idatzi zure mezua",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "WhatsApp, WeChat, posta elektronikoz edo hemen webgunean.",
+  "The team replied": "Taldeak erantzun du",
+  "Please tell me the day Allo Madrid opens.": "Esan mesedez zein egunetan irekiko den Allo Madrid.",
+  "Please tell me when these parts are back in stock": "Esan mesedez pieza hauek berriro stockean daudenean",
+  "Please tell me when this part is back in stock": "Esan mesedez pieza hau berriro stockean dagoenean",
+  "Please tell me when this shipment lands": "Esan mesedez bidalketa hau iristen denean",
+  "SEC": "SEG",
 };
 export default DICT;

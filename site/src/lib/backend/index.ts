@@ -30,6 +30,8 @@ function sentNote(i: Parameters<Backend['send']>[0], thread?: string) {
   if (typeof window === 'undefined' || i.thread || i.from === 'staff' || i.from === 'samsoom' || /^System/i.test(i.topic || '')) return;
   const topic = (i.topic || 'Message').split(' · ')[0];
   base.me().then((u) => {
+    // R43: a guest's message is remembered on this device, so signing in brings it (and its answer) into the account
+    if (!u && thread) try { const l = JSON.parse(localStorage.getItem('se-guest-threads') || '[]') as string[]; localStorage.setItem('se-guest-threads', JSON.stringify([...l.filter((x) => x !== thread), thread].slice(-20))); } catch { /* private mode */ }
     import('../notes').then(({ notify }) => notify({ id: 'sent-' + (thread || Date.now().toString(36)), kind: /repair/i.test(topic) ? 'repair' : 'info', t: 'Message sent',
       d: u ? 'Saved in My Bench › Messages. We reply there and on WhatsApp or e-mail, usually within the hour while we are open.' : 'Sign in to follow it in My Bench and get the reply here.',
       href: u ? '/account#messages' : '/account' }));

@@ -19,6 +19,7 @@ import { refreshRates } from '@/lib/prefs';
 import LinkPreview from './LinkPreview';
 import HeaderFit from './HeaderFit';
 import WaLog from './WaLog';
+import ReplyWatch from './ReplyWatch';
 import CmpFull from '@/components/shop/CmpFull';
 import WeChatSheet from './WeChatSheet';
 import React, { useEffect, useState } from 'react';
@@ -130,7 +131,7 @@ export default function SiteControls() {
       <ChatChoice />
       <OffscreenPause />
       <Toaster />
-      <WaLog />
+      <WaLog /><ReplyWatch />
       <MedalWatch />
       <RequestPartHost />
       <MouseGlow />

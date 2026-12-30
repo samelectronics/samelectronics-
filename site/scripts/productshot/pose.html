@@ -130,15 +130,7 @@ const connector = (w = 0.26) => { const c = new THREE.Group();
 // R27b (owner: "the representatives look fake"): a camera lens as it really looks: a polished, chamfered stainless bezel,
 // a black barrel, the coated glass elements as darker/bluer rings inside, and a slightly domed sapphire cover that catches
 // the studio lights (a flat black disc reads as a hole). Faces +z; r = the glass radius.
-function realLens(r, deep = 0.03) { const L = new THREE.Group();
-  const bez = new THREE.Mesh(new THREE.LatheGeometry([[r * 0.98, 0], [r * 1.2, 0], [r * 1.22, deep * 0.6], [r * 1.16, deep], [r * 1.02, deep * 1.02], [r * 0.98, deep * 0.9]].map(([a, b]) => new THREE.Vector2(a, b)), 72), new THREE.MeshPhysicalMaterial({ color: 0xdfe2e6, metalness: 1, roughness: 0.12, clearcoat: 0.6, envMapIntensity: 2.2 }));
-  bez.rotation.x = PI / 2; L.add(bez);
-  const bar = new THREE.Mesh(new THREE.CircleGeometry(r * 0.99, 64), new THREE.MeshPhysicalMaterial({ color: 0x050506, roughness: 0.5 })); bar.position.z = deep * 0.3; L.add(bar);
-  [[0.86, 0x0e1020, 0.3], [0.64, 0x1b1d3a, 0.18], [0.44, 0x07080d, 0.1], [0.22, 0x2a2350, 0.05]].forEach(([k, c, ro], i) => { const ring = new THREE.Mesh(new THREE.RingGeometry(r * k * 0.82, r * k, 64), new THREE.MeshPhysicalMaterial({ color: c, roughness: ro, metalness: 0.5, iridescence: 0.7, iridescenceIOR: 1.6, iridescenceThicknessRange: [380, 520], envMapIntensity: 1.6 })); ring.position.z = deep * (0.34 + i * 0.05); L.add(ring); });
-  const pupil = new THREE.Mesh(new THREE.CircleGeometry(r * 0.17, 40), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.2 })); pupil.position.z = deep * 0.56; L.add(pupil);
-  const th = 0.55, R = r / Math.sin(th), dome = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 24, 0, PI * 2, 0, th), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.01, iridescence: 0.8, iridescenceIOR: 1.6, iridescenceThicknessRange: [300, 600], envMapIntensity: 3.2, depthWrite: false }));
-  dome.rotation.x = PI / 2; dome.position.z = deep * 0.95 - R * Math.cos(th); L.add(dome);
-  return L; }
+function realLens(r, deep = 0.03) { const L = coverLens(r * 1.2, deep, 0x8f949b), q = new THREE.Mesh(new THREE.RingGeometry(r * 0.99, r * 1.13, 96), new THREE.MeshPhysicalMaterial({ color: 0x1a1b1e, metalness: 0.9, roughness: 0.32, clearcoat: 0.4 })); q.position.z = deep * 0.935; L.add(q); return L; } // R43: every loose lens is the same coated glass as the back covers', in a black barrel
 // R43 (owner: "the back covers look cheap and unreal"): a phone camera as it is photographed: a slim dark-steel ring with one bright
 // chamfer, a flat black cover glass, the small barrel deep in its middle, and the coating's violet-blue crescents with two studio
 // catch-lights, drawn as one smooth picture (concentric 3D rings read as a vinyl record)
@@ -469,14 +461,13 @@ const bitRow = () => { const q = new THREE.Group(); for (let i = 0; i < 5; i++) 
 const sachet = (t1, t2, bg, fg) => { const m = cv(420, 300, (x, w, h) => { paper(x, w, h, bg, 5); x.fillStyle = fg; x.textAlign = 'center'; x.font = `700 62px ${SG}`; x.fillText(t1, w / 2, h * 0.5); x.font = `500 28px ${IN}`; x.fillText(t2, w / 2, h * 0.68); x.fillStyle = 'rgba(0,0,0,.10)'; for (let i = 0; i < w; i += 8) { x.fillRect(i, 0, 3, 16); x.fillRect(i, h - 16, 3, 16); } }); const g3 = new THREE.PlaneGeometry(0.7, 0.5, 40, 30), p = g3.attributes.position; for (let i = 0; i < p.count; i++) { const u = 1 - Math.pow(Math.abs(p.getX(i)) / 0.35, 3), v = 1 - Math.pow(Math.abs(p.getY(i)) / 0.25, 3); p.setZ(i, 0.05 * u * v); } g3.computeVertexNormals(); return new THREE.Mesh(g3, new THREE.MeshPhysicalMaterial({ map: m, roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 1.1, side: THREE.DoubleSide })); };
 SUBB.audKit = (g) => g.add(floatSet([[mkSub('p16'), 0, 0.98, 2.3, 1.04], [mkSub('p15'), 0, 0.12, 2.3, 0.56], [mkSub('p17'), -0.78, -0.84, 0.8, 1.2], [mkSub('p21'), 0.42, -0.5, 1.5, 0.6], [mkSub('p18'), 0.42, -1.16, 1.5, 0.6]]));
 SUBB.smlKit = (g) => g.add(floatSet([[mkSub('p24'), -0.9, 0, 0.56, 3.0], [mkSub('p22'), -0.2, 0.62, 0.72, 1.76], [mkSub('p20'), 0.72, 0.62, 0.92, 1.76], [mkSub('p19'), 0.3, -0.92, 1.66, 0.9]]));
-SUBB.accKit = (g) => g.add(floatSet([[temperedGlass(true), -0.6, 0.38, 1.14, 2.24], [temperedGlass(false), 0.6, 0.38, 1.14, 2.24], [sachet('1 · Wet', 'Clean the glass', '#F4F4F1', '#26282B'), -0.8, -1.2, 0.74, 0.54], [sachet('2 · Dry', 'Wipe it dry', '#5A5E63', '#FFFFFF'), 0, -1.2, 0.74, 0.54], [sachet('3 · Dust', 'Lift the last dust', YP, '#26282B'), 0.8, -1.2, 0.74, 0.54]]));
+SUBB.accKit = (g) => g.add(floatSet([[temperedGlass(true), -0.42, 0, 1.5, 3.0], [sachet('1 · Wet', 'Clean the glass', '#F4F4F1', '#26282B'), 0.84, 1.05, 0.78, 0.7], [sachet('2 · Dry', 'Wipe it dry', '#5A5E63', '#FFFFFF'), 0.84, 0, 0.78, 0.7], [sachet('3 · Dust', 'Lift the last dust', YP, '#26282B'), 0.84, -1.05, 0.78, 0.7]]));
 function setKit(g) { // R42: families built from the item's own model
   const cl = () => { const c = g.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); return c; };
-  if (SUB === 'pair') return facePair(cl, ITEM === 'bat' ? 0.3 : 0.56);
-  if (SUB === 'camKit') { const bk = () => { const q = new THREE.Group(), c = cl(); c.rotation.y = PI; q.add(c); return q; }, z = norm(cl()).userData.sz;
-    // a camera bar (wide module) is stacked, front over back, with the small parts beside it; a tall module stands front beside back
-    if (z.x / z.y > 0.75) return floatSet([[cl(), -0.4, 0.78, 1.5, 1.44], [bk(), -0.4, -0.78, 1.5, 1.44], [mkSub('p11'), 0.86, 0.78, 0.66, 1.4], [mkSub('p13'), 0.86, -0.78, 0.66, 1.4, 0.05, { rot: PI / 2 }]]);
-    return floatSet([[cl(), -0.6, 0.45, 1.14, 2.1], [bk(), 0.6, 0.45, 1.14, 2.1], [mkSub('p11'), -0.6, -1.08, 1.14, 0.72, 0.05, { rot: PI / 2 }], [mkSub('p13'), 0.6, -1.08, 1.14, 0.72]]); }
+  if (SUB === 'pair') { const t = new THREE.Group(), n = norm(cl()); t.add(n); t.userData.set = true; return t; } // R43 (owner, 30 Dec: "no need to put back and front of each part, front will do"): one part, its face, at the full height of the slot
+  if (SUB === 'camKit') { const z = norm(cl()).userData.sz; // the rear module, face only, as the main part; the front camera and the lens set beside or under it
+    if (z.x / z.y > 0.75) return floatSet([[cl(), 0, 0.5, 2.36, 2.0], [mkSub('p11'), -0.62, -1.06, 1.1, 0.8, 0.05, { rot: PI / 2 }], [mkSub('p13'), 0.6, -1.06, 1.12, 0.8]]);
+    return floatSet([[cl(), -0.42, 0, 1.5, 3.0], [mkSub('p11'), 0.8, 0.86, 0.7, 1.28], [mkSub('p13'), 0.8, -0.82, 0.7, 1.24, 0.05, { rot: PI / 2 }]]); }
   if (SUB === 'flxKit') return floatSet([[cl(), -0.42, 0, 1.56, 3.0], [mkSub('p22'), -0.62, -0.1, 0.62, 1.3], [mkSub('p23'), 0.72, 0.82, 0.5, 1.36], [mkSub('p20'), 0.76, -0.3, 0.84, 0.62, 0.05, { rot: PI / 2 }], [mkSub('p19'), 0.76, -1.16, 0.84, 0.6]]);
   if (SUB === 'toolKit') { const k = g.children.slice(0, 2).map((c) => { const q = new THREE.Group(); q.add(c.clone(true)); return q; }); k[0].children[0].rotation.set(0, 0, PI); k[1].children[0].rotation.set(0, 0, 0); return floatSet([[k[0], -0.94, 0, 0.5, 3.0], [k[1], -0.44, 0, 0.34, 3.0], [tweezers(), 0.04, 0, 0.42, 3.0], [suctionCup(), 0.76, 0.9, 0.88, 1.2], [bitRow(), 0.76, -0.6, 0.88, 1.8]]); }
   return g; }
@@ -718,7 +709,7 @@ function productBase() {
     const VW = Q.get('view');
     if (VW === 'back') { while (g.children.length) g.remove(g.children[0]); back.rotation.set(0, 0, 0); back.position.set(0, 0, 0); back.scale.setScalar(1); g.add(back); g.userData.size = [w, h]; g.userData.noFlip = true; }
     else if (VW === 'tilt') g.userData.size = [w, h];
-    else { g.add(back); g.userData.size = [w * 1.55, h]; }
+    else g.userData.size = [w, h]; // front only (owner, 30 Dec); the inside is its own picture in the product gallery
   } else if (ITEM === 'bcv') { const b = take(S.L[7]); b.rotation.y = PI; g.add(b); g.userData.size = [PW, PH];
     // owner (26 Oct): the back cover read as one flat colour. Now real frosted glass: a titanium-blue tone that shifts
     // across the panel, a fine etched grain in the roughness (the frost), a clear coat that catches the softbox, and sheen.

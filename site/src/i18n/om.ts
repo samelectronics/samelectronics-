@@ -5206,5 +5206,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "Dabareessa dhuunfaa dabali (filannoodha)",
   "Write your message": "Ergaa kee barreessi",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "WhatsApp, WeChat, imeelii ykn asuma marsariitii irratti.",
+  "The team replied": "Gareen deebii kenneera",
+  "Please tell me the day Allo Madrid opens.": "Maaloo guyyaa Allo Madrid itti banamu natti himaa.",
+  "Please tell me when these parts are back in stock": "Maaloo yeroo kutaaleen kun deebi’anii argaman natti himaa",
+  "Please tell me when this part is back in stock": "Maaloo yeroo kutaan kun deebi’ee argamu natti himaa",
+  "Please tell me when this shipment lands": "Maaloo yeroo fe’umsi kun ga’u natti himaa",
+  "SEC": "SEK",
 };
 export default DICT;

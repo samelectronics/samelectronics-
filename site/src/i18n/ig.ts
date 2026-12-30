@@ -5205,5 +5205,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "Tinye ndetu nke gị (nhọrọ)",
   "Write your message": "Dee ozi gị",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "Na WhatsApp, WeChat, site na email ma ọ bụ ebe a na weebụsaịtị.",
+  "The team replied": "Ndị otu azaala",
+  "Please tell me the day Allo Madrid opens.": "Biko gwa m ụbọchị Allo Madrid ga-emeghe.",
+  "Please tell me when these parts are back in stock": "Biko gwa m mgbe akụkụ ndị a ga-adị ọzọ",
+  "Please tell me when this part is back in stock": "Biko gwa m mgbe akụkụ a ga-adị ọzọ",
+  "Please tell me when this shipment lands": "Biko gwa m mgbe ibu a ga-abata",
+  "SEC": "SEKỌND",
 };
 export default DICT;

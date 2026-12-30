@@ -5206,5 +5206,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "Ongeza ujumbe wako binafsi (si lazima)",
   "Write your message": "Andika ujumbe wako",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "Kwa WhatsApp, WeChat, barua pepe au hapa kwenye tovuti.",
+  "The team replied": "Timu imejibu",
+  "Please tell me the day Allo Madrid opens.": "Tafadhali niambieni siku ambayo Allo Madrid itafunguliwa.",
+  "Please tell me when these parts are back in stock": "Tafadhali niambieni vipuri hivi vitakaporudi stoo",
+  "Please tell me when this part is back in stock": "Tafadhali niambieni kipuri hiki kitakaporudi stoo",
+  "Please tell me when this shipment lands": "Tafadhali niambieni shehena hii itakapofika",
+  "SEC": "SEK",
 };
 export default DICT;

@@ -5206,5 +5206,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "Ƙara saƙon kanka (na zaɓi)",
   "Write your message": "Rubuta saƙonka",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "Ta WhatsApp, WeChat, imel ko a nan shafin yanar gizo.",
+  "The team replied": "Ƙungiyar ta amsa",
+  "Please tell me the day Allo Madrid opens.": "Don Allah ku sanar da ni ranar da Allo Madrid zai buɗe.",
+  "Please tell me when these parts are back in stock": "Don Allah ku sanar da ni idan waɗannan sassan sun dawo",
+  "Please tell me when this part is back in stock": "Don Allah ku sanar da ni idan wannan ɓangaren ya dawo",
+  "Please tell me when this shipment lands": "Don Allah ku sanar da ni idan wannan kayan ya iso",
+  "SEC": "SAKAN",
 };
 export default DICT;

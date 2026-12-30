@@ -5522,5 +5522,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "ذاتی نوٹ شامل کریں (اختیاری)",
   "Write your message": "اپنا پیغام لکھیں",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "واٹس ایپ، وی چیٹ، ای میل سے یا یہیں ویب سائٹ پر۔",
+  "The team replied": "ٹیم نے جواب دیا",
+  "Please tell me the day Allo Madrid opens.": "براہ کرم مجھے بتائیں کہ Allo Madrid کس دن کھلے گا۔",
+  "Please tell me when these parts are back in stock": "براہ کرم بتائیں جب یہ پرزے دوبارہ اسٹاک میں ہوں",
+  "Please tell me when this part is back in stock": "براہ کرم بتائیں جب یہ پرزہ دوبارہ اسٹاک میں ہو",
+  "Please tell me when this shipment lands": "براہ کرم بتائیں جب یہ شپمنٹ پہنچے",
+  "SEC": "سیکنڈ",
 };
 export default DICT;

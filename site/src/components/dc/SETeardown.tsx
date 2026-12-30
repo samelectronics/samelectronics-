@@ -571,6 +571,7 @@ function render(v: Vals) {
                                     <img
                                       src={v.c?.img}
                                       alt=""
+                                      className="td-fam"
                                       style={cssToObj(
                                         `position:relative;width:${s(v.chipI)}px;height:${s(v.chipI)}px;display:block;object-fit:contain;margin-top:-8px;transform:${s(v.c?.rt)};transition:transform .45s cubic-bezier(.16,1,.3,1)`,
                                       )}

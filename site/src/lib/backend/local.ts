@@ -94,6 +94,7 @@ export const local: Backend = {
     if (!bought) return no('Reviews open once we have confirmed your order of this part.');
     const rv: Review = { id: id('r'), user: u.id, name: u.name, verified: true, at: Date.now(), ...r }; d.reviews.unshift(rv); write(d); return ok(rv);
   },
+  async claimGuest() { return 0; },
   async threads() { await ready(); const d = read(); if (d.staffSession) return d.threads; const u = d.users.find((x) => x.id === d.session); const mine = JSON.parse(localStorage.getItem('se-my-threads') || '[]'); return d.threads.filter((t) => mine.includes(t.id) || (u && t.user === u.id)); },
   async messages(thread) { return read().messages.filter((m) => m.thread === thread).sort((a, b) => a.at - b.at); },
   async send(i) {

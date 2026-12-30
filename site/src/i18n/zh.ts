@@ -5208,5 +5208,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "添加个人备注（可选）",
   "Write your message": "写下您的留言",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "通过 WhatsApp、微信、电子邮件或直接在本网站发送。",
+  "The team replied": "团队已回复",
+  "Please tell me the day Allo Madrid opens.": "请告诉我 Allo Madrid 开业的日期。",
+  "Please tell me when these parts are back in stock": "这些配件到货时请通知我",
+  "Please tell me when this part is back in stock": "这个配件到货时请通知我",
+  "Please tell me when this shipment lands": "这批货到达时请通知我",
+  "SEC": "秒",
 };
 export default DICT;

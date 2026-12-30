@@ -181,3 +181,12 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] AD7 Work one thing at a time, Home first; look at the design critically before calling it done.
 - [ ] AD8 (30 Dec) "i wanted the parts without a plastic tray or anything, floating pls, just like u layed them out but floating instead": no tray, no holder under any part; same layout, same size, floating with a soft real shadow.
 - [ ] AD9 (30 Dec) "the back covers still look cheap as hell, very cheap and unreal": rebuild the back cover material, lens rings, edge and light; every brand.
+- [ ] AD10 (30 Dec) "no need to put back and front of each part, front will do": every family, brand and sub-part shows the front only; the back stays only as its own picture in the product gallery. (Replaces the front-and-back part of H14/H43.)
+
+## Added 30 Dec (owner, live)
+- [~] BAR1 "the bar of the tablet can be much better and look like the normal laptop one": logo, Find My Part, opening hours in full, language, bell, help, account, cart, menu in one row (hb.cjs 820 en/ar/es/ru, 768 de/fr viewed; hfit.cjs: no overlap or cut word in the languages measured).
+- [~] BAR2 "keep the shortcuts below alone and improve their design": still below; recessed lane, a lit icon key for each, fading dividers, yellow light under the pressed or current one. Phone: "Wholesale" is no longer cut.
+- [~] BAR3 "the time bar was a soft round close to a rectangle, now it's like an oval": 10 px corners again, every size.
+- [~] Phone "Our story": was a 720 px page shrunk until its text was 6 px; now five rows at readable size, fits the screen in all 24 languages (stfit.cjs).
+- [~] Tablet Deals: two readable cards, tabs and arrows apart, shipment title over its clock. Phone titles of Deals, Live board and Wholesale start on the same line as their text.
+- [~] H47/K4 "Notify me" (shipment, Madrid) opens the contact sheet instead of a demo message (ntf.cjs, both opened).

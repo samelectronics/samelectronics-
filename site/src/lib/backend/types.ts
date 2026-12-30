@@ -63,6 +63,8 @@ export interface Backend {
   addReview(r: { product: string; stars: number; title: string; text: string }): Promise<Result<Review>>;
   // live chat with the team + contact forms
   threads(): Promise<Thread[]>;
+  /** joins the messages this device sent as a guest to the account that just signed in; returns how many */
+  claimGuest(): Promise<number>;
   messages(thread: string): Promise<Message[]>;
   send(i: { thread?: string; name: string; email?: string; topic?: string; text: string; from?: Message['from'] }): Promise<Result<{ thread: string }>>;
   apply(a: Omit<Application, 'id' | 'status' | 'at'>): Promise<Result<Application>>;

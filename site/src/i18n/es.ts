@@ -5534,5 +5534,11 @@ const DICT: Record<string, string> = {
   "Add a personal note (optional)": "Añade una nota personal (opcional)",
   "Write your message": "Escribe tu mensaje",
   "On WhatsApp, WeChat, by e-mail or here on the website.": "Por WhatsApp, WeChat, correo o aquí en la web.",
+  "The team replied": "El equipo ha respondido",
+  "Please tell me the day Allo Madrid opens.": "Avisadme, por favor, el día que abra Allo Madrid.",
+  "Please tell me when these parts are back in stock": "Avisadme, por favor, cuando vuelva a haber stock de estas piezas",
+  "Please tell me when this part is back in stock": "Avisadme, por favor, cuando vuelva a haber stock de esta pieza",
+  "Please tell me when this shipment lands": "Avisadme, por favor, cuando llegue este envío",
+  "SEC": "SEG",
 };
 export default DICT;
