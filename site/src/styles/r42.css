@@ -588,3 +588,26 @@ html body:not(#r0):not(#r1) .cdr-x { width: 34px !important; height: 34px !impor
 html[data-theme="dark"] body:not(#r0):not(#r1) .cdr-x { background: #4A4C50 !important; color: #fff !important; }
 @media (hover: hover) { html body:not(#r0):not(#r1):not(#r2) .cdr-x:hover { background: #F7C032 !important; color: #26282B !important; } }
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2):not(#r3) .nb-list .nb-head button:not(.nb-x) { background: transparent !important; box-shadow: none !important; color: #F7C032 !important; -webkit-text-fill-color: #F7C032 !important; }
+/* What we offer: tablet shows the laptop's three boxes side by side; phone carousel starts on the page margin */
+@media (min-width: 721px) and (max-width: 1100px) {
+  html body:not(#r0):not(#r1) #families .wwo-boxes { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; max-width: calc(100% - 48px) !important; width: auto !important; overflow: visible !important; }
+  html body:not(#r0):not(#r1) #families .wwo-boxes > [data-w] { height: auto !important; }
+  html body:not(#r0):not(#r1) #families .wwo-boxes > [data-w] > div[style*='grid-template-columns'] { padding-inline: 20px !important; }
+  html body:not(#r0):not(#r1) #families .wwo-boxes h3 { font-size: 26px !important; }
+  html body:not(#r0):not(#r1) #families .wwo-boxes :is([data-w='Rscene'], [data-w='Wscene'], [data-w='Gscene']) { zoom: .42 !important; margin-top: 56px !important; margin-bottom: 76px !important; }
+}
+@media (max-width: 720px) { html body:not(#r0):not(#r1) #families .wwo-boxes { margin-inline: 0 !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box; } }
+/* live board boxes on phone: icon, words, number and graph each in their own place */
+html body:not(#r0) #board .lb-tile .lb-v { width: max-content; }
+@media (max-width: 720px) {
+  html body:not(#r0):not(#r1) #board .lb-tile { grid-template-columns: 34px minmax(0, 1fr) !important; gap: 12px !important; height: 104px !important; padding: 14px 12px !important; align-items: start !important; }
+  html body:not(#r0):not(#r1) #board .lb-tile .lb-ic { width: 34px !important; height: 34px !important; border-radius: 10px !important; transform: none !important; overflow: hidden; }
+  html body:not(#r0):not(#r1) #board .lb-tile .lb-ic > * { zoom: .78; }
+  html body:not(#r0):not(#r1) #board .lb-tile .lb-k { min-height: 26px; align-items: flex-start !important; }
+  html body:not(#r0):not(#r1) #board .lb-tile .lb-v { font-size: 28px !important; margin-top: 8px; }
+  html body:not(#r0):not(#r1) #board .lb-tile .lb-spark { position: absolute; left: auto !important; right: 14px !important; bottom: 20px !important; width: 54px !important; height: 20px !important; opacity: .9 !important; }
+  html body:not(#r0):not(#r1) #board .lb-tile .lb-plus { margin-left: 4px; font-size: 11px; }
+}
+html[dir='rtl'] body:not(#r0):not(#r1):not(#r2) #board .lb-tile .lb-spark { right: auto !important; left: 14px !important; }
+@media (min-width: 721px) { html[dir='rtl'] body:not(#r0):not(#r1):not(#r2) #board .lb-tile .lb-spark { left: auto !important; } }
+@media (max-width: 720px) { html body:not(#r0) #board .lb-deco { width: 126px; height: 55px; top: 6px; } html body:not(#r0) #board .lb-in { padding-top: 76px; } }
