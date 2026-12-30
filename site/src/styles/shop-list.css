@@ -63,3 +63,9 @@ html body .fwn .fwn-go, html body .cdm-ok { all: unset; box-sizing: border-box; 
 html body:not(#r0):not(#r1) .shop-side .sf { border: 0 !important; background: none !important; box-shadow: none !important; } html body:not(#r0):not(#r1) .shop-side .sf::before, html body:not(#r0):not(#r1) .shop-side .sf::after { display: none !important; }
 html body:not(#r0):not(#r1) .shop-side .sf > b { font: 700 15.5px/1.3 'Space Grotesk', sans-serif !important; } html body .shop-dock .dk-tools { margin-inline-end: 14px; }
 html body .shop-dock .dk-b { position: relative; } @media (max-width: 1700px) { html body .shop-dock .dk-b .t { display: none; } }
+/* the phone behind the carton */
+html body .pc-img .pc-bk { position: absolute; z-index: 0; display: block; transform: perspective(700px) rotateY(-13deg); transform-origin: 100% 100%; }
+html body .pc-img .pc-bk[data-side='r'] { transform: perspective(700px) rotateY(13deg); transform-origin: 0 100%; }
+html body .pc-img .pc-bk img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: fill; display: block; }
+html body .pc-img .pc-bk[data-side='r'] img { scale: -1 1; }
+html body .pc-img .pc-bk::after { content: ''; position: absolute; z-index: -1; left: -14%; right: 0; bottom: -2.6%; height: 7%; background: radial-gradient(closest-side, rgba(38,40,43,.42), transparent); }
