@@ -1,0 +1,68 @@
+/* R44 (30 Dec): Home read again line by line against Complete Comments and the owner's list. */
+
+/* D2 / D6 / D11 "black, not graphite ... a studio, the ground disappears into the shade": one lit graphite studio behind every part
+   and phone. A key light from the upper left opens the wall, the wall rolls into the floor, the edges sink into graphite, never black. */
+:root { --st-room:
+  radial-gradient(75% 26% at 47% 84%, rgba(255,255,255,.13), rgba(255,255,255,0) 100%),
+  linear-gradient(180deg, rgba(38,40,43,0) 58%, rgba(38,40,43,.30) 72%, rgba(38,40,43,.10) 82%, rgba(38,40,43,.34) 100%),
+  radial-gradient(95% 92% at 38% 14%, #8B8E93 0%, #707377 30%, #57595C 60%, #434547 100%); }
+html body:not(#r0):not(#r1):not(#r2) :is(.wo-stage, #deals .dl-spot-art, #deals .dl-card-art, .rs-stage, .wf-sc, .nwb-art) { background: var(--st-room) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.10) !important; }
+html body:not(#r0):not(#r1):not(#r2) #deals .dl-pre-img { background: var(--st-room) !important; width: 84px !important; height: 72px !important; border-radius: 12px; }
+html body:not(#r0) #deals .dl-pre li { grid-template-columns: 84px 1fr auto !important; }
+
+/* G: the badge stripe in brand colours only */
+.tm-holo i { background: repeating-linear-gradient(115deg, #F7C032 0 10px, #3D3E3F 10px 20px, #F7C032 20px 30px, #FFFFFF 30px 40px) !important; opacity: 1 !important; }
+
+/* E2: the numbers under the maps are one clean strip, like the wholesale numbers */
+@media (min-width: 700px) {
+  html body:not(#r0):not(#r1):not(#r2) section.st .st-stats { gap: 0 !important; border-radius: 22px; background: linear-gradient(160deg, #4A4B4D, #3D3E3F 45%, #303235) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 26px 50px -26px rgba(38,40,43,.6); overflow: hidden; }
+  html body:not(#r0):not(#r1):not(#r2) section.st .st-stats > div { background: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 30px 34px !important; }
+  html body:not(#r0):not(#r1):not(#r2) section.st .st-stats > div + div { box-shadow: inset 1px 0 0 rgba(255,255,255,.12) !important; }
+  html[dir="rtl"] body:not(#r0):not(#r1):not(#r2) section.st .st-stats > div + div { box-shadow: inset -1px 0 0 rgba(255,255,255,.12) !important; }
+  html body:not(#r0):not(#r1):not(#r2) section.st .st-stats b, html body:not(#r0):not(#r1):not(#r2) section.st .st-stats b * { font-size: 52px !important; }
+}
+
+/* J3: dust in the closing studio */
+.fnl-dust { position: absolute; inset: 0; } .fnl-dust canvas { opacity: .62 !important; }
+
+/* H60 "repair lab, top right: kind of bland still" (and before: "the three dark boxes look horrible"): no box at all. Three large discs
+   joined by one circuit; each lights up like a bulb in turn, the same move as the trade steps. */
+html body:not(#r0) .rp-proof { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; }
+html body:not(#r0) .rp-proof li { box-shadow: none !important; background: none !important; overflow: visible !important; }
+html body:not(#r0) .rp-proof i { position: relative; z-index: 1; background: linear-gradient(160deg, #4A4B4D, #303235) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 12px 22px -10px rgba(38,40,43,.7) !important; animation: rpBulb 6s linear infinite; }
+html body:not(#r0) .rp-proof svg { animation: rpBulbIc 6s linear infinite; }
+html body:not(#r0) .rp-proof li:nth-child(2) :is(i, svg) { animation-delay: 1.4s; } html body:not(#r0) .rp-proof li:nth-child(3) :is(i, svg) { animation-delay: 2.8s; }
+@keyframes rpBulb { 0%, 3% { background: linear-gradient(160deg, #4A4B4D, #303235); filter: none; } 10%, 70% { filter: brightness(1) drop-shadow(0 0 14px rgba(255,255,255,.95)); } 80%, 100% { filter: none; } }
+@keyframes rpBulbIc { 0%, 3% { stroke: #F7C032; } 10%, 70% { stroke: #FFFFFF; } 80%, 100% { stroke: #F7C032; } }
+@media (min-width: 700px) {
+  html body:not(#r0) .rp-proof { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: min(100%, 624px); }
+  html body:not(#r0) .rp-proof li { grid-template-columns: 1fr !important; grid-template-rows: auto auto auto !important; row-gap: 4px !important; padding: 0 18px 0 0 !important; align-content: start; }
+  html body:not(#r0) .rp-proof i { grid-row: auto; width: 64px !important; height: 64px !important; margin-bottom: 12px !important; }
+  html body:not(#r0) .rp-proof svg { width: 28px !important; height: 28px !important; }
+  html body:not(#r0) .rp-proof b { font-size: 19px !important; white-space: normal; } html body:not(#r0) .rp-proof small { font-size: 14px !important; color: #3D3E3F !important; white-space: normal; }
+  html body:not(#r0) .rp-proof li:not(:last-child)::before { content: ''; position: absolute; top: 31px; inset-inline-start: 72px; inset-inline-end: 8px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, #26282B, #26282B) 0 0 / 0 100% no-repeat, rgba(38,40,43,.24); animation: rpRun 6s linear infinite; }
+  html body:not(#r0) .rp-proof li:nth-child(2)::before { animation-delay: 1.4s; }
+  html[dir="rtl"] body:not(#r0) .rp-proof li:not(:last-child)::before { background-position: 100% 0, 0 0; }
+}
+@keyframes rpRun { 0%, 8% { background-size: 0 100%, 100% 100%; } 26%, 70% { background-size: 100% 100%, 100% 100%; } 80%, 100% { background-size: 0 100%, 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .rp-proof * , .rp-proof li::before { animation: none !important; } }
+html body:not(#r0) .wwo-boxes > [data-w='R']::before { background: var(--st-room) !important; }
+html body:not(#r0) .wwo-boxes > [data-w='W']::before { background: radial-gradient(75% 26% at 47% 82%, rgba(255,255,255,.42), rgba(255,255,255,0) 100%), radial-gradient(90% 80% at 38% 10%, rgba(255,255,255,.62), rgba(255,255,255,0) 72%), linear-gradient(180deg, #F9CC55, #F7C032) !important; }
+
+/* E2: one drawing per era, and both branch maps share the same structure */
+html body:not(#r0) #story .st-ph-map.era svg { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; }
+.st-era-ring { fill: none; stroke: #F7C032; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: stEra 3.2s ease-out infinite; } .st-era-ring.b { animation-delay: 1.6s; }
+@keyframes stEra { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+.st-era-go { animation: stEraGo 2.4s linear infinite; } @keyframes stEraGo { to { stroke-dashoffset: -36; } }
+@media (prefers-reduced-motion: reduce) { .st-era-ring, .st-era-go { animation: none; } }
+html body:not(#r0) section.st .st-bc .st-map { -webkit-mask-image: linear-gradient(180deg, #000 74%, rgba(0,0,0,.55) 88%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 74%, rgba(0,0,0,.55) 88%, transparent 100%) !important; }
+/* no seam where the timeline ends: one yellow surface runs through the whole section */
+html body:not(#r0):not(#r1):not(#r2):not(#r3) section.st :is(.st-pin-wrap, .st-pin) { background: none !important; }
+html body:not(#r0):not(#r1):not(#r2):not(#r3) section.st .st-pin::after { display: none !important; }
+/* the travelling order passes behind the lanyards, never over a name strap */
+html body .tm-ticket { z-index: 0 !important; } html body .tm-slot { position: relative; z-index: 2; }
+.st-ph-warm { background: linear-gradient(160deg, rgba(255,255,255,.34), rgba(61,62,63,.3)) !important; } /* was beige: not a brand colour */
+@media (min-width: 1101px) { html body:not(#r0) #repair div:has(> .rp-proof) { flex-wrap: nowrap !important; } html body:not(#r0) #repair div:has(> .rp-proof) > :first-child { flex: 1 1 0 !important; min-width: 0; } html body:not(#r0) .rp-proof { flex: 0 0 clamp(520px, 44vw, 624px); } }
+/* Arabic, Persian, Urdu: "Open in Maps" stays on the free side, never over the branch label */
+html[dir='rtl'] body:not(#r0):not(#r1):not(#r2) section.st .st-map .st-open { right: auto !important; left: 18px !important; }

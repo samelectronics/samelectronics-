@@ -17,18 +17,18 @@ const ARROW = (
 export function MapDubai() {
   return (
     <svg viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="600" height="280" fill="#2A2C2F" />
-      <path d="M0 0 H150 C120 40 70 70 0 84 Z" fill="#1E2023" />
-      <g fill="#313337">
+      <rect width="600" height="280" fill="#3D3E3F" />
+      <path d="M0 0 H150 C120 40 70 70 0 84 Z" fill="#303235" />
+      <g fill="#4C4E51">
         <path d="M180 10 L330 0 L320 70 L200 92 Z" /><path d="M350 0 H600 V96 L340 112 Z" /><path d="M196 112 L318 92 L306 168 L210 196 Z" />
         <path d="M338 130 L600 116 V200 L330 214 Z" /><path d="M60 120 L176 100 L196 210 L110 240 Z" /><path d="M326 236 L600 220 V280 H320 Z" />
       </g>
-      <path d="M-20 168 C 70 170, 150 210, 250 300" stroke="#1E2023" strokeWidth="58" fill="none" />
+      <path d="M-20 168 C 70 170, 150 210, 250 300" stroke="#303235" strokeWidth="58" fill="none" />
       <path d="M-20 168 C 70 170, 150 210, 250 300" stroke="rgba(255,255,255,.05)" strokeWidth="60" fill="none" strokeDasharray="1 0" opacity=".4" />
-      <g stroke="#3F4246" strokeWidth="2" fill="none">
+      <g stroke="#5B5D61" strokeWidth="2" fill="none">
         <path d="M200 0 L180 300" /><path d="M260 0 L240 300" /><path d="M420 0 L400 280" /><path d="M500 0 L486 280" /><path d="M120 110 L600 70" /><path d="M150 200 L600 168" /><path d="M200 250 L600 250" />
       </g>
-      <g stroke="#6B6E73" strokeWidth="6" strokeLinecap="round" fill="none">
+      <g stroke="#85888D" strokeWidth="6" strokeLinecap="round" fill="none">
         <path d="M120 0 C 170 70, 300 104, 610 98" />
         <path d="M334 -10 L 316 290" />
         <path d="M150 300 C 260 214, 430 210, 610 222" />
@@ -53,18 +53,18 @@ export function MapDubai() {
 function MapMadrid() {
   return (
     <svg viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="600" height="280" fill="#2A2C2F" />
-      <g fill="#313337">
+      <rect width="600" height="280" fill="#3D3E3F" />
+      <g fill="#4C4E51">
         <path d="M0 30 H230 L224 78 H0 Z" /><path d="M250 28 H600 V70 L250 80 Z" /><path d="M0 104 H230 V200 L0 230 Z" />
         <path d="M400 96 L600 90 V200 L410 160 Z" /><path d="M0 250 L210 220 L190 280 H0 Z" /><path d="M300 222 L420 186 L600 230 V280 H280 Z" />
       </g>
-      <rect x="250" y="104" width="128" height="92" rx="2" fill="#3A3C40" />
+      <rect x="250" y="104" width="128" height="92" rx="2" fill="#4C4E51" />
       <rect x="258" y="112" width="112" height="76" rx="1" fill="none" stroke="#5E6064" strokeWidth="1.5" strokeDasharray="2 3" />
       <circle cx="314" cy="150" r="3" fill="#8C9096" />
-      <g stroke="#3F4246" strokeWidth="2" fill="none">
+      <g stroke="#5B5D61" strokeWidth="2" fill="none">
         <path d="M240 0 L236 300" /><path d="M392 0 L388 300" /><path d="M0 92 L250 96" /><path d="M378 98 L600 84" /><path d="M120 0 L100 300" /><path d="M520 0 L540 300" />
       </g>
-      <g stroke="#6B6E73" strokeWidth="6" strokeLinecap="round" fill="none">
+      <g stroke="#85888D" strokeWidth="6" strokeLinecap="round" fill="none">
         <path d="M-10 20 L 610 8" />
         <path d="M-10 92 C 150 96, 300 98, 610 84" />
         <path d="M300 196 L 228 300" />
@@ -73,7 +73,7 @@ function MapMadrid() {
       <g stroke="#8C9096" strokeWidth="1.2" fill="none" opacity=".55">
         <path d="M-10 92 C 150 96, 300 98, 610 84" /><path d="M300 196 L 228 300" /><path d="M378 170 L 610 244" />
       </g>
-      <circle cx="520" cy="66" r="7" fill="#3A3C40" stroke="#8C9096" strokeWidth="1.5" />
+      <circle cx="520" cy="66" r="7" fill="#4C4E51" stroke="#8C9096" strokeWidth="1.5" />
       <text x="534" y="58" className="st-map-l">SOL</text>
       <text x="40" y="86" className="st-map-l">CALLE MAYOR</text>
       <text x="314" y="216" textAnchor="middle" className="st-map-l y">PLAZA MAYOR</text>
@@ -85,6 +85,47 @@ function MapMadrid() {
         <path d="M0 0 C -4 -10 -14 -16 -14 -27 a14 14 0 0 1 28 0 C 14 -16 4 -10 0 0 Z" fill="#F7C032" stroke="#26282B" strokeWidth="1.5" />
         <circle cy="-27" r="5" fill="#26282B" />
       </g>
+    </svg>
+  );
+}
+
+/** One drawing per era, so every card tells its own move: across the road, the move to our side, the market branch, the shop today, Madrid. */
+function EraMap({ e }: { e: number }) {
+  const pin = (x: number, y: number, s = 1, w = false) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse rx="9" ry="3" cy="1" fill="rgba(0,0,0,.35)" />
+      <path d="M0 0 C -4 -10 -14 -16 -14 -27 a14 14 0 0 1 28 0 C 14 -16 4 -10 0 0 Z" fill={w ? '#FFFFFF' : '#F7C032'} />
+      <circle cy="-27" r="5" fill="#26282B" />
+    </g>
+  );
+  const box = (x: number, y: number, w: number, h: number, on = false) => (
+    <g key={x + '-' + y}>
+      <rect x={x + 3} y={y + 5} width={w} height={h} rx="3" fill="rgba(0,0,0,.28)" />
+      <rect x={x} y={y} width={w} height={h} rx="3" fill={on ? '#F7C032' : '#5B5D61'} />
+      <rect x={x} y={y} width={w} height="3" rx="1.5" fill={on ? '#FFE08A' : '#7A7D82'} />
+    </g>
+  );
+  const road = <><path d="M-20 122 L220 78" stroke="#8C9096" strokeWidth="26" /><path d="M-20 122 L220 78" stroke="#FFFFFF" strokeWidth="1.6" strokeDasharray="9 9" opacity=".7" /></>;
+  const up = [[14, 44, 40, 40], [62, 34, 34, 40], [156, 18, 40, 36], [14, 4, 60, 28], [84, -52, 50, 60], [14, -66, 56, 60], [150, -58, 50, 64]], down = [[8, 146, 36, 40], [108, 128, 40, 34], [156, 118, 40, 40], [108, 170, 84, 30], [52, 186, 46, 24]];
+  return (
+    <svg viewBox={e === 3 ? '0 -52 200 200' : e === 1 ? '0 -38 200 200' : '0 0 200 200'} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect x="-60" y="-70" width="320" height="330" fill="#3D3E3F" />
+      {e < 2 || e === 3 ? <>{road}{up.map((b) => box(b[0], b[1], b[2], b[3]))}{down.map((b) => box(b[0], b[1], b[2], b[3]))}</> : null}
+      {e === 0 ? <>{box(104, 26, 44, 38)}{box(52, 136, 48, 42, true)}{pin(76, 152, 1.25)}</> : null}
+      {e === 1 ? <>{box(52, 136, 48, 42)}{box(104, 26, 44, 38, true)}<circle cx="76" cy="156" r="5" fill="#fff" /><path className="st-era-go" d="M76 150 C 78 120, 104 110, 122 72" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 8" fill="none" />{pin(126, 48, 1.25)}</> : null}
+      {e === 2 ? <>
+        <path d="M150 -20 L128 220" stroke="#8C9096" strokeWidth="20" /><path d="M150 -20 L128 220" stroke="#fff" strokeWidth="1.6" strokeDasharray="9 9" opacity=".7" />
+        {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => box(16 + c * 34, 42 + r * 34, 26, 24, r === 1 && c === 1)))}
+        {[24, 66, 108, 150].map((y) => box(164, y, 40, 32))}
+        {pin(63, 88, 1.25)}
+      </> : null}
+      {e === 3 ? <>{box(52, 136, 48, 42)}<circle cx="126" cy="46" r="30" className="st-era-ring" /><circle cx="126" cy="46" r="30" className="st-era-ring b" />{box(98, 20, 56, 46, true)}{pin(126, 46, 1.5)}</> : null}
+      {e === 4 ? <>
+        <path d="M-10 26 L210 14 M-10 182 L210 190 M22 -10 L16 210 M184 -10 L180 210" stroke="#8C9096" strokeWidth="11" />
+        {[[38, 40, 122, 20], [38, 144, 122, 20], [38, 60, 20, 84], [140, 60, 20, 84]].map((b) => box(b[0], b[1], b[2], b[3]))}
+        <rect x="62" y="64" width="74" height="76" fill="#6B6E73" /><circle cx="99" cy="102" r="26" className="st-era-ring" />
+        {pin(99, 112, 1.4)}
+      </> : null}
     </svg>
   );
 }
@@ -138,7 +179,7 @@ function render(v: Vals) {
                         <span className="st-ph-base" />
                         {/* owner (R12): "the maps look dry and boring": each era is a real brand-styled street map (Deira for the
                             four Dubai eras, each framed on its own spot; Madrid for the coming branch), softly faded at the bottom */}
-                        <span className={'st-ph-map m' + h.i}>{h.soon ? <MapMadrid /> : <MapDubai />}</span>
+                        <span className="st-ph-map era"><EraMap e={h.i} /></span>
                         <span className="st-ph-warm" />
                         <span className="st-ph-gloss" />
                       </div>
@@ -229,7 +270,6 @@ function render(v: Vals) {
             <div className="st-map">
               <MapMadrid />
               <iframe className="st-gmap" title="Plaza Mayor, Madrid" src={'https://www.google.com/maps?q=' + encodeURIComponent('Plaza Mayor, Madrid') + '&z=16&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              <span className="st-soon-tag">OPENING SOON · AREA</span>
               <a className="st-open" href={v.mapsMad} target="_blank" rel="noopener noreferrer">Open in Maps {ARROW}</a>
             </div>
             <div className="st-bc-in">

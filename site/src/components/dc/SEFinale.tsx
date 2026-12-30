@@ -5,6 +5,7 @@
 'use client';
 import EnergyBoard from '@/components/site/EnergyBoard';
 import React from 'react';
+import TdAtmosphere from './TdAtmosphere';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEFinale.logic.js';
 
@@ -37,7 +38,7 @@ function render(v: Vals) {
           almost like an infinite studio, lighting, shadows"): one seamless cyclorama. A big soft key light from the upper left
           opens the wall, the wall rolls into the floor without a line, both sink into the dark at the edges; the emblem really
           stands there: its contact shadow, its long cast shadow away from the light and its reflection in the floor. */}
-      <span className="fnl-room" aria-hidden="true"><i className="wall" /><i className="cove" /><i className="pool" /><i className="key" /><i className="dark" /></span>
+      <span className="fnl-room" aria-hidden="true"><i className="wall" /><i className="cove" /><i className="pool" /><i className="key" /><i className="dark" /><span className="fnl-dust"><TdAtmosphere dustOnly /></span></span>{/* J3: the teardown's dust, floating in the light */}
       <div className="fnl-hero" aria-hidden="true">
         <EnergyBoard className="fnl-tr" w={1440} h={400} seed={3} paths={TRACES} pads={TRACES.map((d) => { const n = d.match(/[\d.]+/g)!.map(Number); return [n[n.length - 1], n[n.length - 2], 4] as [number, number, number]; })} joints={TRACES.map((d) => start(d) as [number, number])} />
         <span className="fnl-obj">

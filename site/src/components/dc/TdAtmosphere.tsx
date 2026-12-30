@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
 
 const hash = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
-export default function TdAtmosphere({ gated = false }: { gated?: boolean }) {
+export default function TdAtmosphere({ gated = false, dustOnly = false }: { gated?: boolean; dustOnly?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current; if (!cv) return; const ctx = cv.getContext('2d'); if (!ctx) return;
@@ -20,7 +20,7 @@ export default function TdAtmosphere({ gated = false }: { gated?: boolean }) {
       ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'screen';
       // H.2.5b (owner UC9: the yellow circles must not appear before the final call; the dust turns into them there): in the
       // Teardown the soft lights and circles follow the phone's final stand (window.__tdStand, 0 → 1, set by se-teardown-3d.js)
-      const gk = gated ? Math.min(1, Math.max(0, ((window as unknown as { __tdStand?: number }).__tdStand) || 0)) : 1;
+      const gk = dustOnly ? 0 : gated ? Math.min(1, Math.max(0, ((window as unknown as { __tdStand?: number }).__tdStand) || 0)) : 1;
       // soft lights: big, slow, clearly moving
       for (let i = 0; i < 9; i++) { const r = 60 + hash(i + 1) * 120, sp = 0.05 + hash(i + 20) * 0.07, px = (hash(i + 3) + 0.12 * Math.sin(t * sp * 2 + i) + 0.07 * Math.cos(t * sp * 1.3 + i * 2)) * W, py = (hash(i + 8) + 0.1 * Math.cos(t * sp * 1.7 + i) + 0.06 * Math.sin(t * sp + i * 3)) * H, br = 0.8 + 0.2 * Math.sin(t * 0.6 + i), a = (0.2 + hash(i + 40) * 0.24) * 2 * br * (1 - 0.55 * Math.max(0, 1 - Math.abs((rtl ? W - px : px) / W - 0.25) / 0.25)); // R43: a hot core and a clean brand yellow like the Shop header's (they had turned flat and brown); calmer behind the words
         const g = ctx.createRadialGradient(px, py, 0, px, py, r * br); g.addColorStop(0, 'rgba(255,218,92,' + a * gk + ')'); g.addColorStop(0.16, 'rgba(250,200,52,' + a * 0.72 * gk + ')'); g.addColorStop(0.5, 'rgba(247,196,46,' + a * 0.24 * gk + ')'); g.addColorStop(1, 'rgba(247,192,50,0)'); ctx.fillStyle = g; ctx.fillRect(px - r * 1.1, py - r * 1.1, r * 2.2, r * 2.2); }

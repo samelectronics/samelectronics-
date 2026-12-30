@@ -2083,3 +2083,6 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] R41-1 Full white pages become graphite in dark mode; designs may keep their white. See DM1 in HOME_CHECKLIST.md.
 - [~] R41-2 Found while checking: the legal documents were invisible on /legal in both modes (the page never started its reveal). Fixed; 17 pages scanned for hidden blocks, none left.
 - [~] R41-3 Found while checking: brand logos on /brands were white on white in both modes. Fixed.
+
+## 30 Dec 2026: Home read again against the Complete Comments document
+- [~] R44-1 Owner: "review my written one in chat ... and open my complete comments doc just for home". Six points had been ticked too easily: D2/D4/D7/D11 dark picture boxes, repair top right, E2 story maps, badge stripes, J2/J3 closing studio, pre-orders. Rebuilt; evidence beside each line in HOME_CHECKLIST.md. Waiting for the owner's eye.
