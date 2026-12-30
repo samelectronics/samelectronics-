@@ -61,7 +61,7 @@ export default function HomeRest({ v }: { v: Vals }) {
       <SECircuit />
       </React.Fragment>,
       <React.Fragment key="9">
-      <SEStory todayHours={v.todayHours} dirLink={v.dirLink} wa={v.visit?.wa} notify={v.story?.notify} />
+      <SEStory todayHours={v.todayHours} dirLink={v.dirLink} wa={v.visit?.wa} dot={v.visit?.dot} notify={v.story?.notify} />
       </React.Fragment>,
       <React.Fragment key="10">
       <SETeam />

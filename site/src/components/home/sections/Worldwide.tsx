@@ -118,6 +118,7 @@ export default function Worldwide({ v }: { v: Vals }) {
             <CountryCard />
             {'\n        '}
             <span
+              className="ww-hint"
               style={{
                 position: 'absolute',
                 left: '16px',
@@ -128,7 +129,7 @@ export default function Worldwide({ v }: { v: Vals }) {
                 pointerEvents: 'none',
               }}
             >
-              Click a country for delivery times
+              <span className="hw">Click a country for delivery times</span><span className="hn">Tap a country for times</span>
             </span>
             {'\n      '}
           </div>

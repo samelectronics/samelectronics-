@@ -5,6 +5,7 @@
 // times while scrolling. Those rules now read a class on <html> instead, set here: the few selectors are checked at most
 // once per frame, and only when elements were added or removed (or a dialog's aria-modal changed).
 import { useEffect } from 'react';
+import { pressSparks } from '@/lib/press';
 
 const FLAGS: [string, string][] = [
   ['se-f-ak', '.ak'],
@@ -26,5 +27,6 @@ export default function RootFlags() {
     mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-modal'] });
     return () => { mo.disconnect(); cancelAnimationFrame(raf); };
   }, []);
+  useEffect(() => pressSparks(), []);
   return null;
 }

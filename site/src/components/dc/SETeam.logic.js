@@ -71,8 +71,9 @@ class Component extends DCLogic {
   }
   paint() {
     const R = this.secRef.current; if (!R) return;
-    if (!this._g) { this._g = [...R.querySelectorAll('[data-g]')]; this._h = [...R.querySelectorAll('[data-holo]')]; this._c = [...R.querySelectorAll('.tm-card')]; this._bg = this._g.map((g) => g.querySelector('.tm-badge')); this._ln = this._g.map((g) => g.querySelector('.tm-lan')); }
-    if (!this._g[0] || !this._g[0].isConnected) { this._g = null; return; }
+    if (!this._g) { this._g = [...R.querySelectorAll('.tm-swing')]; this._h = [...R.querySelectorAll('[data-holo]')]; this._c = [...R.querySelectorAll('.tm-card')]; this._bg = this._g.map((g) => g.querySelector('.tm-badge')); this._ln = this._g.map((g) => g.querySelector('.tm-lan')); }
+    // badges only (.tm-swing): the side circuits carry data-g too, and when one loaded first the founder's badge was left hanging out of sight
+    if (this._g.length !== this.b.length || this._g.some((g) => !g.isConnected)) { this._g = null; this.b.forEach((b) => { b.pth = null; }); return; }
     this.b.forEach((b, i) => { const g = this._g[i], h = this._h[i]; if (!g) return; const y = this.t < b.dropAt ? -720 : b.y;
       const rel = 4 * Math.tanh(((b.q || 0) - b.th) / 4);
       if (b.pth != null && Math.abs(b.th - b.pth) < 0.004 && Math.abs(y - b.py) < 0.05 && Math.abs(rel - (b.pr || 0)) < 0.004) return; b.pr = rel; /* owner (17 Nov): repaint every real change, so the swing never looks frozen at its slow ends */ b.pth = b.th; b.py = y; // sub-pixel changes are skipped (fewer repaints at idle)
@@ -94,7 +95,7 @@ class Component extends DCLogic {
   }
   q(k) { const R = this.secRef.current; return R ? R.querySelector('[data-s="' + k + '"]') : null; }
   measure() { const R = this.secRef.current; if (!R) return; const st = R.querySelector('.tm-stage'); if (!st) return; const sr = st.getBoundingClientRect();
-    this.cx = [...R.querySelectorAll('[data-g]')].map((g) => { const r = g.parentElement.getBoundingClientRect(); return r.left + r.width / 2 - sr.left; }); this.sl = sr.left; this.st = sr.top; }
+    this.cx = [...R.querySelectorAll('.tm-swing')].map((g) => { const r = g.parentElement.getBoundingClientRect(); return r.left + r.width / 2 - sr.left; }); this.sl = sr.left; this.st = sr.top; }
   // R36 speed (owner: "dragging the scroll bar fast is laggy"): measuring here forced a layout of the whole page on every
   // redraw while scrolling. The centres only change when the layout settles, so one measure after the updates stop is enough.
   componentDidUpdate() { this._g = null; clearTimeout(this._mT); this._mT = setTimeout(() => this.measure(), 220); }

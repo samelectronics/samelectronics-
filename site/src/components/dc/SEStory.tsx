@@ -193,7 +193,7 @@ function render(v: Vals) {
             </div>
             <div className="st-bc-in">
               <span className="st-k">
-                <i className="live" />
+                <i className="live" style={v.dot ? { background: v.dot, boxShadow: `0 0 0 3px ${v.dot}33` } : undefined} />
                 BRANCH 01 · LIVE
               </span>
               <h3>Dubai · Deira</h3>

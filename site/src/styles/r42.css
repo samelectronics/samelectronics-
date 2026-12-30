@@ -598,3 +598,25 @@ html body .wf .wf-steps svg.wire .base { stroke-width: 1.2; } html body .wf .wf-
 html:is(:lang(ml), :lang(hi), :lang(am)) body #teardown h2 { line-height: 1.26 !important; letter-spacing: -.02em !important; }
 html:lang(ru) body #teardown h2 { line-height: 1.12 !important; }
 html body #teardown h2:has(.td-msg-ln) { padding-bottom: .16em; }
+/* DM: the level card is graphite to its foot, never black; level names never break inside a word */
+html[data-theme="dark"] body:not(#r0):not(#r1) .lvs { background: linear-gradient(180deg, #48494B, #3D3E3F 45%, #343536) !important; }
+html body:not(#r0) .lvs-nd small { hyphens: none !important; -webkit-hyphens: none !important; word-break: keep-all; overflow-wrap: normal; }
+/* P15: a button rises one pixel and sinks one pixel. No spring, no shrinking; the press itself is the spark in lib/press.ts */
+@media (hover: hover) {
+  html body :is(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt, a.cx2-b):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not([role="option"]):not([role="slider"]):not(.no-fx):is(:hover, :focus-visible) { translate: 0 -1px; filter: brightness(1.04) drop-shadow(0 5px 10px rgba(247,192,50,.26)); }
+  html body .pv-tools button:not(#a):not(#b):not(#c):is(:hover, :focus-visible) { translate: 0 -1px !important; }
+}
+html body :is(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt, a.cx2-b):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not([role="option"]):not([role="slider"]):not(.no-fx):active { translate: 0 1px; scale: 1; filter: brightness(.97); transition-duration: .06s; }
+/* D2 + D10: ONE material for every box on Home. Real graphite (never near-black), steel light falling from the top, and the soft
+   yellow LED that flows out from under the box, as on the trade box the owner liked. On yellow sections the box keeps a plain shadow. */
+html body:not(#r0):not(#r1) { --gbox: radial-gradient(64% 30% at 50% 103%, rgba(247,192,50,.2), rgba(247,192,50,0) 100%), radial-gradient(110% 62% at 16% -6%, rgba(255,255,255,.12), rgba(255,255,255,0) 62%), linear-gradient(170deg, #4A4B4E 0%, #3D3E40 36%, #323335 100%); --gled: 0 1px 0 rgba(255,255,255,.12) inset, 0 -1px 0 rgba(247,192,50,.42) inset, 0 26px 40px -24px rgba(247,192,50,.75), 0 20px 34px -20px rgba(38,40,43,.5); }
+html body:not(#r0):not(#r1) :is(#families .wo-card, #board .lb-board, #deals .dl-spot, #deals .dl-carwrap, #deals .dl-ship, #deals .dl-pre, #network .nwb, #wholesale .wf-partner, #wholesale .wf-card, #social .fw-qr, #visit .vs-con, #visit .vs-card, #circuit .mx-panel) { background: var(--gbox) !important; box-shadow: var(--gled) !important; }
+html body:not(#r0):not(#r1) #deals .dl-card { background: linear-gradient(170deg, #505154 0%, #434447 40%, #37383A 100%) !important; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 14px 22px -14px rgba(26,27,29,.6) !important; }
+html body:not(#r0):not(#r1) :is(#families .wo-stage, #network .nwb-art, #deals .dl-card-art, #deals .dl-spot-art) { box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -22px 30px -22px rgba(247,192,50,.32) !important; }
+html body:not(#r0):not(#r1) #network .ww-grid > div { background: linear-gradient(170deg, #424346 0%, #37393B 45%, #2F3133 100%) !important; box-shadow: var(--gled) !important; }
+html body:not(#r0):not(#r1) #network .ww-grid > div:first-child { background: radial-gradient(70% 60% at 58% 44%, #4A4B4E 0%, #3A3B3D 55%, #313234 100%) !important; }
+html body:not(#r0):not(#r1) #wholesale .wf-pb .wf-ctl { background: linear-gradient(170deg, #4A4B4E 0%, #3D3E40 40%, #343537 100%) !important; }
+html body:not(#r0):not(#r1) section.st :is(.st-bc, .st-st1, .st-st2, .st-st3) { background: var(--gbox) !important; box-shadow: var(--gled) !important; }
+html body:not(#r0):not(#r1) section.st .st-bc .st-map { background: #323335 !important; }
+.ww-hint .hn { display: none; }
+@media (max-width: 860px) { .ww-hint .hw { display: none; } .ww-hint .hn { display: inline; } html body .ww-hint { bottom: auto !important; top: 12px; white-space: nowrap; } }
