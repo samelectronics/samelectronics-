@@ -74,6 +74,7 @@ import '@/styles/r42.css'; // R42: Home, section by section
 import '@/styles/home-r44.css'; // Home, read again against the owner's document
 import '@/styles/achieve.css'; // the achievement pop-up and its coins
 import '@/styles/shop-list.css'; // R47: the list bar, Sort, the filters window, how to compare
+import '@/styles/shop-ads.css'; // R47: every advert in the Shop, one stage
 import '@/styles/shop-top.css'; // R47: the way back, My devices, the shop's entry
 import '@/styles/search-one.css'; // R47: the open search is one frame
 import '@/styles/dark-pages.css'; // the plain white pages in dark mode, last

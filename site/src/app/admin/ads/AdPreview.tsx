@@ -3,8 +3,8 @@
 // shop can show, on one page, exactly as it renders in the shop: the big reel, the top banners and side tiles, every ad that
 // can appear between products (the shop shows at most 3 of them at a time) and the context ads that follow a filter.
 import React, { useEffect, useState } from 'react';
-import ShopReel from '@/components/shop/ShopReel';
-import Banners from '@/components/shop/Banners';
+import Banners, { bigAds } from '@/components/shop/Banners';
+import AdStage from '@/components/shop/AdStage';
 import InlineAd, { shopAds } from '@/components/shop/InlineAd';
 import ContextAd, { type Ctx } from '@/components/shop/ContextAd';
 import { products } from '@/lib/catalog';
@@ -16,7 +16,7 @@ const css = `
 .adp>div>p{max-width:760px;color:#4A4E54;margin:0 0 28px}
 .adp h2{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5A5E64;margin:40px 0 14px;display:flex;gap:10px;align-items:center}
 .adp h2 b{background:#26282B;color:#F7C032;border-radius:99px;padding:3px 10px;font-weight:700;letter-spacing:.06em}
-.adp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.adp-grid{display:grid;grid-template-columns:1fr;gap:18px}
 .adp-cell{display:flex;flex-direction:column;gap:8px}
 .adp-cell>small{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5A5E64}
 .adp-cell>small i{font-style:normal;color:#26282B}
@@ -46,16 +46,16 @@ export default function AdPreview() {
       <div className="adp-in">
         <h1>Every shop ad</h1>
         <p>Every ad the shop can show, exactly as visitors see it. Between products the shop shows at most 3 at a time, picked from the list below. Change the list in the Control Room (site key <code>shop-ads</code>).</p>
-        <h2>The big reel <b>6 scenes · loops</b></h2>
-        <ShopReel onCat={noop} onDeals={noop} onShop={noop} />
+        <h2>The big advert <b>every one, in its turn</b></h2>
+        <div className="adp-ctx">{bigAds(noop, noop).map((a, i) => <AdStage key={a.id} list={[a]} size="big" start={i} />)}</div>
         <h2>Top banners and side tiles</h2>
         <Banners onDeals={noop} onCat={noop} />
         <h2>Between products <b>{ads.length} in rotation · max 3 shown</b></h2>
         <div className="adp-grid">
           {ads.map((a, i) => (
             <div className="adp-cell" key={a.id}>
-              <small><i>{a.id}</i> · {a.fx || 'photo'} · tone {a.tone}</small>
-              <InlineAd slot={i} only={a} />
+              <small><i>{a.id}</i> · {a.fx || 'photo'} </small>
+              <InlineAd slot={i} only={a} start={i} />
             </div>
           ))}
         </div>

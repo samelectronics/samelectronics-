@@ -23,6 +23,8 @@ def bus(pts, n, stag=1.9, flip=1):
     return [cut(offset(pts, (i - (n - 1) / 2) * PITCH), (i if flip > 0 else n - 1 - i) * stag) for i in range(n)]
 
 def live(kind):
+    if kind[0] == 's':  # the shop's ads, 200 x 100: the words stand on the quiet left; on the right the power runs in to the part from three sides
+        return bus([(208, 20), (184, 20), (174, 30), (161, 30)], 5, 2.4, -1) + bus([(208, 78), (190, 78), (181, 69), (169, 69)], 4, 2.4, 1) + bus([(120, -8), (120, 8), (128, 16), (138, 16)], 4, 2.2, 1) + bus([(112, 108), (112, 93), (121, 84), (133, 84)], 4, 2.2, -1)
     if kind == 'long':
         c = [(-20, 99)]
         for i in range(3): c += [(22 + i * 100, 99), (28 + i * 100, 93), (72 + i * 100, 93), (78 + i * 100, 99)]
@@ -40,8 +42,8 @@ def live(kind):
         + bus([(87, 150), (87, 138), (93, 132), (93, 112)], 4, 2.2, 1)
 
 def paint(kind):
-    tone = {'g': 'g', 'w': 'w', 'y': 'y', 'l': 'g', 'p': {'g': 'g', 'w': 'w', 'y': 'y'}[kind[-1]] if kind[0] == 'p' else 'g'}[kind[0]]
-    VW, VH = (324 if kind == 'long' else 100), (211 if kind[0] == 'p' else 142); S = 16 if kind == 'long' else 24
+    tone = {'g': 'g', 'w': 'w', 'y': 'y', 'l': 'g', 's': kind[-1], 'p': {'g': 'g', 'w': 'w', 'y': 'y'}[kind[-1]] if kind[0] == 'p' else 'g'}[kind[0]]
+    VW, VH = (324 if kind == 'long' else 200 if kind[0] == 's' else 100), (211 if kind[0] == 'p' else 100 if kind[0] == 's' else 142); S = 16 if kind == 'long' else 18 if kind[0] == 's' else 24
     w, h = VW * S, VH * S; D = np.full((h, w), 9, np.float32); DL = D.copy(); hole = D.copy(); holeL = D.copy(); rng = random.Random({'g': 5, 'w': 5, 'y': 5, 'long': 8}.get(kind, 12)); LV = live(kind)
     def seg(A, x0, y0, x1, y1, r=2.):
         a, b, c, d = [int(v * S) for v in (min(x0, x1) - r, min(y0, y1) - r, max(x0, x1) + r, max(y0, y1) + r)]; a, b, c, d = max(a, 0), max(b, 0), min(c, w), min(d, h)
@@ -78,8 +80,8 @@ def paint(kind):
             for X, Y, a, b in ((cx + o, cy - half, .1, 1.1), (cx + o, cy + half, .1, 1.1), (cx - half, cy + o, 1.1, .1), (cx + half, cy + o, 1.1, .1)): smd(X, Y, a, b)
         for i in range(int((box[0][0]) / C), int(box[1][0] / C) + 1):
             for j in range(int(box[0][1] / C), int(box[1][1] / C) + 1): used.add((i, j))
-    for _ in range(9 if VW == 324 else 4): chip(rng.uniform(8, VW - 8), rng.uniform(8, VH - 8), rng.choice((7, 9)), rng.choice((4.6, 5.6)))
-    for _ in range(9000 if VW == 324 else 2600):  # buses that never touch each other
+    for _ in range(9 if VW == 324 else 7 if VW == 200 else 4): chip(rng.uniform(8, VW - 8), rng.uniform(8, VH - 8), rng.choice((7, 9)), rng.choice((4.6, 5.6)))
+    for _ in range(9000 if VW == 324 else 4600 if VW == 200 else 2600):  # buses that never touch each other
         n = rng.choice((1, 2, 3, 3, 4, 5, 6)); x, y, d = rng.uniform(-4, VW + 4), rng.uniform(-4, VH + 4), rng.choice((0, 2, 4, 6)); p = [(x, y)]
         for s in range(rng.randrange(2, 6)):
             L = rng.uniform(8, 26) if d % 2 == 0 else rng.uniform(4, 11); p.append((p[-1][0] + DIR[d][0] * L, p[-1][1] + DIR[d][1] * L)); d = (d + rng.choice((1, -1))) % 8
@@ -111,7 +113,7 @@ def paint(kind):
     col = {'g': '#F7C032', 'w': '#F7BC24', 'y': '#303235'}[tone]; cu = hexc(col) * ((.86 + .2 * diag)[..., None] if tone != 'y' else 1.); cu = cu + (np.clip(rel, -1, 1) * (.34 if tone != 'y' else .22) * (.4 + .6 * diag))[..., None]
     img = img * (1 - ML[..., None]) + cu * ML[..., None]; img = img * (1 - HL[..., None]) + hexc({'g': '#1E1F21', 'w': '#4A4B4D', 'y': '#F7C032'}[tone]) * HL[..., None]
     img += (nz * K[4])[..., None]
-    im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)); big = {'long': 3240}.get(kind, 1200); sizes = [('', big), ('-s', round(big * .56))]
+    im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)); big = {'long': 3240}.get(kind, 1800 if VW == 200 else 1200); sizes = [('', big), ('-s', round(big * .56))]
     if kind[0] == 'p': sizes = [('', 720)]
     for s, px in sizes: im.resize((px, round(px * VH / VW)), Image.LANCZOS).save(f'{OUT}/{kind}{s}.webp', quality=84, method=6)
     return LV

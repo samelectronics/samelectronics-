@@ -12,7 +12,7 @@ export default function OffscreenPause() {
       document.querySelectorAll('main section, body > div section, footer, .iad2, .ad').forEach((el) => { if (!seen.has(el) && !el.parentElement?.closest('section')) { seen.add(el); io.observe(el); } });
       // owner (15 Dec, "full sweep, optimised and sped up the shop"): the shop is one long section, so its product cards,
       // in-grid ads and header lights are paused one by one; 58 tag shines kept running off screen before this
-      document.querySelectorAll('.pc, .shop-cine, .ia3, .sxp-tile').forEach((el) => { if (!seen.has(el)) { seen.add(el); io.observe(el); } });
+      document.querySelectorAll('.pc, .shop-cine').forEach((el) => { if (!seen.has(el)) { seen.add(el); io.observe(el); } });
     };
     scan(); let tm = 0; const mo = new MutationObserver(() => { if (!tm) tm = window.setTimeout(() => { tm = 0; scan(); }, 800); }); mo.observe(document.body, { childList: true, subtree: true });
     return () => { io.disconnect(); mo.disconnect(); window.clearTimeout(tm); };
