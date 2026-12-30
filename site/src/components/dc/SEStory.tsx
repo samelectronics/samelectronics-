@@ -38,7 +38,7 @@ export function MapDubai() {
       </g>
       <text x="70" y="214" className="st-map-l w" transform="rotate(24 70 214)">DUBAI CREEK</text>
       <text x="470" y="60" className="st-map-l">DEIRA</text>
-      <text x="350" y="186" className="st-map-l y">AL MURAR</text>
+      <text x="332" y="184" textAnchor="middle" className="st-map-l y">AL MURAR</text>
       <g transform="translate(332 150)">
         <circle r="10" className="st-pulse" />
         <circle r="10" className="st-pulse b" />

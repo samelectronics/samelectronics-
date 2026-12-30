@@ -104,6 +104,10 @@ function stage(rank: number, len: number, out: GainNode, c: AudioContext): boole
 const busyFor = (rank: number) => (running && performance.now() < running.until && rank < running.rank ? running.until - performance.now() : 0);
 
 let lastTone: Snd | '' = '', lastToneAt = 0, lastUi = 0;
+// P11 ("sounds are so slow to respond"): each real press earns its own tone at once. Only a second tone from the SAME press (the
+// button and then the sheet it opens) is held back; before, any press within half a second of the last one was silent
+let press = 0, tonePress = -1;
+if (typeof window !== 'undefined') ['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, (e) => { if (!(e as KeyboardEvent).repeat) press++; }, { capture: true, passive: true }));
 const UI_TONES = new Set<string>(['open', 'close', 'click', 'tab', 'menu', 'bell', 'cart', 'link', 'send']);
 // R19 (owner: "every button now has a different sound and comes from a different family"): every PRESS on the site is
 // the same single click; only closing is that same note one step lower. Phrases are kept for events (a message, a
@@ -120,9 +124,9 @@ export function play(s: Snd, force = false, again = false) {
   const now = performance.now(); if (now - last < 35) return; last = now; // never a burst of clicks
   // Home Hero PDF p.5: the WhatsApp pop-up played its open/close tone twice (once on press, once from the sheet itself).
   // The same open/close/click tone twice inside half a second is one action, so the second one stays silent.
-  if (s === 'close' || s === 'click') { if (s === lastTone && now - lastToneAt < 450) return; lastTone = s; lastToneAt = now; }
+  if (s === 'close' || s === 'click') { if (s === lastTone && now - lastToneAt < 450 && press === tonePress) return; lastTone = s; lastToneAt = now; }
   // one tap = one tone: a different UI tone (press handler + the sheet's own) inside 140 ms is the same action
-  if (UI_TONES.has(s)) { if (now - lastUi < 520) return; lastUi = now; }
+  if (UI_TONES.has(s)) { if (now - lastUi < 520 && press === tonePress) return; lastUi = now; tonePress = press; }
   const rank = RANK[s] || 0;
   if (!rank && busyFor(5)) return; // a press during the big moment stays silent
   if (rank) { const wait = busyFor(rank);

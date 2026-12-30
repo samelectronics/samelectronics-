@@ -118,10 +118,12 @@ export default function Hero({ v }: { v: Vals }) {
       data-tone="dark"
       data-screen-label="01 Hero"
       data-in={v.bootOn ? undefined : ''} /* R6 §03: the power-on entrance starts when the loading screen hands over */
-      onMouseMove={(e) => { // R6 §03 (reviewer's idea): a very soft light follows the cursor over the hero background
+      onMouseMove={(e) => { if (matchMedia('(hover: none)').matches) return; // a tap would leave the light parked
+        // R6 §03 (reviewer's idea): a very soft light follows the cursor over the hero background
         const g = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-hero-glow]'), r = e.currentTarget.getBoundingClientRect(), z = Number(v.z) || 1;
         const x = (e.clientX - r.left) / z; if (g) { g.style.opacity = String(Math.max(0, Math.min(1, (r.bottom - e.clientY) / 170))); /* R16 rule 5: fades out before the hero's bottom edge, never cut */ const gx = document.documentElement.dir === 'rtl' ? 1440 - x : x, gy = (e.clientY - r.top) / z; /* R12 (owner: slow to follow): moved on the GPU with a short ease, so it keeps up */ g.style.transform = `translate3d(${(gx - Number(v.glowX || 0)).toFixed(0)}px, ${(gy - Number(v.glowY || 0)).toFixed(0)}px, 0)`; }
       }}
+      onMouseLeave={(e) => { const g = e.currentTarget.querySelector<HTMLElement>('[data-hero-glow]'); if (g) g.style.opacity = '0'; /* the light belongs to the mouse: it is never left parked */ }}
       style={cssToObj(`position:relative;width:100%;height:${s(v.heroH)}px;overflow:hidden;background:#1A1B1D`)}
     >
       {'\n  '}
@@ -138,7 +140,7 @@ export default function Hero({ v }: { v: Vals }) {
           <div
             data-hero-glow=""
             style={cssToObj(
-              `position:absolute;left:${s(v.glowX)}px;top:${s(v.glowY)}px;width:680px;height:680px;margin:-340px 0 0 -340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,219,110,.26),rgba(247,192,50,.13) 42%,rgba(247,192,50,.05) 70%,rgba(247,192,50,0));pointer-events:none;will-change:transform,opacity;transition:transform .12s ease-out,opacity .25s linear`,
+              `position:absolute;left:${s(v.glowX)}px;top:${s(v.glowY)}px;width:680px;height:680px;margin:-340px 0 0 -340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,219,110,.26),rgba(247,192,50,.13) 42%,rgba(247,192,50,.05) 70%,rgba(247,192,50,0));pointer-events:none;will-change:transform,opacity;opacity:0;transition:transform .12s ease-out,opacity .45s ease`,
             )}
           ></div>
           {'\n      '}
