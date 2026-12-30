@@ -356,3 +356,58 @@ html body:not(#r0):not(#r1) header .se-status > button::before, html body:not(#r
   html[dir] body:not(#r0):not(#r1) header .se-r2:is(.t2, .t3) a { font-size: 11.5px !important; }
   html[dir] body:not(#r0):not(#r1) header .se-r2.t3 .se-r2-i { display: none !important; }
 }
+
+/* R43 · H2 of the comments: "all small titles before the big titles follow the same font size", on phones too; and on a
+   phone the big titles share one size as well (they went from 32 to 39 px) */
+html body:not(#r0):not(#r1) #finale .fnl-eb { font-weight: 700 !important; letter-spacing: .18em !important; }
+@media (max-width: 700px) {
+  html body:not(#r0):not(#r1):not(#r2) :is(.eb-w, .lb-eb, .bt-eb, .bt-eb > span, .dl-eb, .wf-eb, .cx-eb, .tm-eb, .mt-eb, .mt-eb > span, .fw-eb, .fw-eb bdi, .vs-eb, .rv-eb, .fnl-eb), html body:not(#r0):not(#r1):not(#r2) #repair span:has(+ h2) { font-size: 11.5px !important; letter-spacing: .14em !important; font-weight: 700 !important; }
+  html body:not(#r0):not(#r1):not(#r2) #story .st-eb { font-size: 12.7px !important; letter-spacing: .14em !important; } /* drawn at .907 */
+  html body:not(#r0):not(#r1):not(#r2) :is(#families, #board, #quality, #deals, #repair, #network, #circuit, #team, #samsoom, #social, #visit, #reviews, #finale) h2, html body:not(#r0):not(#r1):not(#r2) :is(#board, #quality, #deals, #repair, #network, #circuit, #team, #samsoom, #social, #visit, #reviews, #finale) h2 > span { font-size: 34px !important; line-height: 1.1 !important; }
+}
+@media (max-width: 700px) {
+  html body:not(#r0):not(#r1):not(#r2) #samsoom h2.mt-h, html body:not(#r0):not(#r1):not(#r2) #samsoom h2.mt-h span { text-wrap: wrap !important; }
+  /* the test rig is drawn at .56 on a phone: its words are set larger inside so they can be read */
+  html body:not(#r0):not(#r1):not(#r2) #quality .bt-tile { padding: 0 14px !important; gap: 10px !important; }
+  html body:not(#r0):not(#r1):not(#r2) #quality .bt-tile-n { font-size: 20.5px !important; }
+  html body:not(#r0):not(#r1):not(#r2) #quality .bt-st, html body:not(#r0):not(#r1):not(#r2) #quality .bt-st > span { font: 600 17px Inter, sans-serif !important; letter-spacing: 0 !important; }
+  html body:not(#r0):not(#r1):not(#r2) #quality .bt-sub, html body:not(#r0):not(#r1):not(#r2) #quality .bt-sub b { font: 500 18.5px/1.2 Inter, sans-serif !important; letter-spacing: -.01em !important; white-space: nowrap; }
+  html body:not(#r0):not(#r1):not(#r2) #quality .bt-eng { font-size: 17px !important; letter-spacing: .06em !important; }
+  html body:not(#r0):not(#r1):not(#r2) #quality .bt-ctr small { font-size: 14px !important; } html body:not(#r0):not(#r1):not(#r2) #quality .bt-ctr > b { font-size: 19px !important; }
+  html body:not(#r0):not(#r1):not(#r2) #quality .bt-mini { height: 22px; } html body:not(#r0):not(#r1):not(#r2) #quality .bt-gauge { zoom: .82; }
+}
+html[dir='rtl'] body #quality .bt-sub { unicode-bidi: plaintext; text-align: left; } html[dir='rtl'] body #quality .bt-sub b { unicode-bidi: isolate; }
+/* R43 · D6: the test rig stands off the yellow on every side, the top edge too; the shadow follows its outline */
+html body:not(#r0):not(#r1) #quality .bt-shadow { top: 6px !important; left: 4px !important; right: 4px !important; height: 604px !important; border-radius: 22px !important; background: rgba(70,44,0,.34) !important; filter: none !important; opacity: 1 !important; mix-blend-mode: multiply;
+  box-shadow: 0 -5px 16px rgba(70,44,0,.34), 0 -14px 44px rgba(90,56,0,.26), 0 10px 26px rgba(70,44,0,.42), 0 34px 64px -8px rgba(70,44,0,.5) !important; }
+/* the pass stamp is a small filled tag, not a hollow box, and it keeps the title on its line */
+html body:not(#r0):not(#r1) #quality .bt-tile .bt-ok { border: 0 !important; outline: 0 !important; background: rgba(95,212,154,.16) !important; color: #6FE0A8 !important; box-shadow: none !important; padding: 4px 9px !important; min-height: 0 !important; height: auto !important; border-radius: 6px !important; line-height: 1.1 !important; }
+/* R43 · H27, C1, E1: the mouse light. On graphite a hot core and a clean brand yellow (a weak flat yellow turns brown there) */
+html body:not(#r0) .se-mglow[data-g="dark"]:not([data-y]) i { mix-blend-mode: screen !important; background: radial-gradient(closest-side, rgba(255,208,70,.50) 0, rgba(255,200,52,.34) 14%, rgba(250,194,44,.20) 32%, rgba(247,192,50,.085) 56%, rgba(247,192,50,.02) 80%, rgba(247,192,50,0)) !important; }
+html body:not(#r0) .se-mglow[data-g="white"]:not([data-y]) i { mix-blend-mode: multiply !important; background: radial-gradient(closest-side, rgba(255,200,48,.52) 0, rgba(252,198,54,.34) 18%, rgba(250,198,62,.17) 42%, rgba(250,200,70,.05) 72%, rgba(250,200,70,0)) !important; }
+
+/* R43 · D8: the grey disc itself warms up into a lit bulb (the light used to show as a ring round a grey disc first) */
+html body .wf.wf-seen .wf-steps li:nth-child(n) .node { isolation: isolate; background: #34363A !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.09), inset 0 3px 7px rgba(0,0,0,.5) !important; color: #8C9096; animation: wfNum1 6s .3s infinite both !important; }
+html body .wf.wf-seen .wf-steps li:nth-child(2) .node { animation-name: wfNum2 !important; } html body .wf.wf-seen .wf-steps li:nth-child(3) .node { animation-name: wfNum3 !important; }
+html body .wf.wf-seen .wf-steps li .node::before { content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1; opacity: 0; background: radial-gradient(circle at 40% 32%, #FFE487, #FBCB45 42%, #F7C032 72%, #EDB321); box-shadow: 0 0 10px 1px rgba(250,200,52,.75), 0 0 34px 8px rgba(247,192,50,.34); animation: wfBulb1 6s .3s infinite both; }
+html body .wf.wf-seen .wf-steps li:nth-child(2) .node::before { animation-name: wfBulb2; } html body .wf.wf-seen .wf-steps li:nth-child(3) .node::before { animation-name: wfBulb3; }
+@keyframes wfBulb1 { 0%, 2% { opacity: 0; } 9%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes wfBulb2 { 0%, 23% { opacity: 0; } 30%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes wfBulb3 { 0%, 41% { opacity: 0; } 48%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes wfNum1 { 0%, 2% { color: #8C9096; } 7%, 84% { color: #26282B; } 90%, 100% { color: #8C9096; } }
+@keyframes wfNum2 { 0%, 23% { color: #8C9096; } 28%, 84% { color: #26282B; } 90%, 100% { color: #8C9096; } }
+@keyframes wfNum3 { 0%, 41% { color: #8C9096; } 46%, 84% { color: #26282B; } 90%, 100% { color: #8C9096; } }
+/* D1: a yellow circuit never carries a white light */
+html body .wf .wf-steps svg.wire .spark { stroke: #FFD24A; filter: drop-shadow(0 0 5px rgba(255,204,60,.95)); }
+@media (prefers-reduced-motion: reduce) { html body .wf.wf-seen .wf-steps li .node::before { animation: none; opacity: 1; } html body .wf.wf-seen .wf-steps li:nth-child(n) .node { animation: none !important; color: #26282B; } }
+
+/* R43 · D7: one light for the whole deals row. It crosses the deal of the day, then every card, at one speed and on one
+   clock, so no card shines on its own or misses its turn */
+html body #deals :is(.dl-spot, .dl-carwrap)::after { content: '' !important; display: block !important; position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; transform: none !important; border-radius: inherit; z-index: 4; pointer-events: none; opacity: 1 !important; filter: none !important;
+  background-color: transparent !important; background-image: linear-gradient(104deg, rgba(255,255,255,0) 34%, rgba(255,255,255,.035) 42%, rgba(255,250,236,.125) 50%, rgba(255,255,255,.035) 58%, rgba(255,255,255,0) 66%) !important; background-size: 520px 100% !important; background-repeat: no-repeat !important; background-position: -520px 0; /* never !important: it would stop the move */ mix-blend-mode: plus-lighter; animation: dlRowA 8s linear infinite !important; }
+html body #deals .dl-carwrap::after { animation-name: dlRowB !important; }
+@keyframes dlRowA { 0% { background-position: -520px 0; } 20%, 100% { background-position: calc(100% + 520px) 0; } }
+@keyframes dlRowB { 0%, 10.4% { background-position: -520px 0; } 34.8%, 100% { background-position: calc(100% + 520px) 0; } }
+html[dir='rtl'] body #deals :is(.dl-spot, .dl-carwrap)::after { scale: -1 1; }
+html body #deals :is(.dl-card, .dl-card-sheen)::after { content: none !important; }
+@media (prefers-reduced-motion: reduce) { html body #deals :is(.dl-spot, .dl-carwrap)::after { display: none !important; } }

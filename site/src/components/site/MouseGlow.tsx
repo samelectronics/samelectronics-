@@ -24,6 +24,8 @@ export default function MouseGlow() {
       sec.style.isolation = 'isolate';
       g = document.createElement('div'); g.className = 'se-mglow'; g.setAttribute('aria-hidden', 'true'); g.appendChild(document.createElement('i'));
       if (isYellow(cs.backgroundColor) || sec.dataset.tone === 'yellow') g.dataset.y = '1';
+      // white or graphite is read from the title's own colour, not from data-tone: Team is white and Samsoom graphite, whatever the tag says
+      let h: Element | null = sec.querySelector('h2, h1, h3'); while (h && h.firstElementChild && !(h.firstChild?.nodeType === 3 && h.firstChild.textContent?.trim())) h = h.firstElementChild; const hc = h && getComputedStyle(h).color.match(/\d+(\.\d+)?/g); if (hc) g.dataset.g = +hc[0] + +hc[1] + +hc[2] > 420 ? 'dark' : 'white';
       sec.prepend(g); return g;
     };
     // R41 (C1, E1: "the glow is cut in an ugly way between sections… let it continue smoothly or slowly fade"): one light in
