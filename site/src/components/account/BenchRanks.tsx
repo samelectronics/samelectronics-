@@ -7,17 +7,11 @@ import React, { useEffect, useState } from 'react';
 import { T } from '@/components/site/ui';
 import Medal, { Rank, Badge } from './Medal';
 import MemberCard from './MemberCard';
-import { MEDALS, LESSONS, LEVELS, XP, got, startLesson, level } from '@/lib/achievements';
+import { MEDALS, LESSONS, LEVELS, XP, got, startLesson, level, TRACKS } from '@/lib/achievements';
 import { Head, Ico, I } from './BenchKit';
 
 export function useMedals() { const [g, setG] = useState<Record<string, number>>({}); useEffect(() => { setG(got()); const f = () => setG(got()); window.addEventListener('se:medal', f); return () => window.removeEventListener('se:medal', f); }, []); return g; }
 const TIER = (t: string) => (t === 'platinum' ? 'Platinum' : t === 'gold' ? 'Gold' : t === 'silver' ? 'Steel' : 'Bronze');
-const TRACKS: [string, string, string, string][] = [
-  ['train', 'Training', 'Samsoom Certified', 'Every lesson finished: you know the site better than most of the team.'],
-  ['explore', 'Exploring', 'Pathfinder', 'Every corner of Sam Electronics visited, from the teardown to the shipping desk.'],
-  ['shop', 'Shopping', 'Prime Buyer', 'Found, starred, ordered and booked: a customer the counter knows by name.'],
-  ['bench', 'Your bench', 'Bench Master', 'Photo, card, company and devices: a bench set up like a pro’s.'],
-];
 // MB17: each lesson shows the page it teaches
 const preview = (id: string): React.ReactNode => ({
   shop: <span className="b3-pv-shop"><i>{T('Search “Redmi Note 12 charging flex”')}</i><span><b /><b /><b /><b /></span></span>,

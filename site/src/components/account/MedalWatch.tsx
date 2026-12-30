@@ -5,8 +5,8 @@
 import React, { useEffect, useState } from 'react';
 import EdgeTimer from '@/components/site/EdgeTimer';
 import { usePathname } from 'next/navigation';
-import Medal from './Medal';
-import { MEDALS, unlock, visitMedal, level, XP, LEVELS, got } from '@/lib/achievements';
+import Medal, { Badge } from './Medal';
+import { MEDALS, unlock, visitMedal, level, XP, LEVELS, TRACKS, got } from '@/lib/achievements';
 import LiveSam from '@/components/samsoom/LiveSam';
 const LEVELS_AT = (i: number) => LEVELS[i].at;
 import { T } from '@/components/site/ui';
@@ -18,7 +18,7 @@ import { startOpenFlags } from '@/lib/openFlags';
 // level line; now 7 s (still a slim pill that never blocks anything, and it pauses while the pointer is on it)
 const MS = 7000;
 export default function MedalWatch() {
-  const path = usePathname(), [shows, setShows] = useState<string[]>([]), [lv, setLv] = useState<number | null>(null);
+  const path = usePathname(), [shows, setShows] = useState<string[]>([]), [big, setBig] = useState<Win[]>([]);
   const drop = (id: string) => setShows((a) => a.filter((x) => x !== id));
   useEffect(() => { startOpenFlags(); }, []);
   useEffect(() => { if (path && !path.startsWith('/staff')) { visitMedal(path); if (path === '/account') { /* the bench itself */ } } }, [path]);
@@ -40,14 +40,22 @@ export default function MedalWatch() {
     // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da
     const run = (id: string) => { setShows((a) => [id, ...a.filter((x) => x !== id)].slice(0, 3)); window.setTimeout(() => boom(false), 240); /* its hit (120 ms in) falls on the token's landing */
       // owner (doc 1): when a level is completed, a big, quick, fun pop-up: the tokens fly in and spread, the level, the reward, buttons and a cross
-      const L0 = level(); if (L0.i > seen()) { mark(L0.i); window.setTimeout(() => setLv(L0.i), 1500); } };
+      const L0 = level(); const won: Win[] = L0.i > seen() ? [{ k: 'level', i: L0.i }] : [];
+      if (won.length) mark(L0.i);
+      // R46: every token of a track collected (its badge), or every token there is, has its show as well; once each
+      const g = got(), full = (k: string) => MEDALS.every((m) => (k !== 'all' && m.group !== k) || g[m.id]);
+      let had: string[] = []; try { had = JSON.parse(localStorage.getItem('se-won') || '[]'); } catch { /* private mode */ }
+      const mine = [MEDALS.find((m) => m.id === id)?.group || '', 'all'].filter((k) => k && !had.includes(k) && full(k));
+      mine.forEach((k) => won.push({ k: k as Win['k'], i: L0.i }));
+      if (mine.length) { try { localStorage.setItem('se-won', JSON.stringify([...had, ...mine])); } catch { /* private mode */ } }
+      if (won.length) window.setTimeout(() => setBig((a) => [...a, ...won]), 1500); };
     const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t);
       // the panel mounts a moment after its event, so look again before deciding
       window.setTimeout(() => { if (!busy()) { run(id); return; } const iv = window.setInterval(() => { if (!busy()) { window.clearInterval(iv); run(id); } }, 500); window.setTimeout(() => window.clearInterval(iv), 180000); }, 700); };
     window.addEventListener('se:medal', got2);
     return () => { on.forEach(([k, f]) => window.removeEventListener(k, f)); window.removeEventListener('se:medal', got2); window.clearTimeout(t); };
   }, []);
-  const showLv = lv !== null && !path?.startsWith('/staff') ? <LevelShow i={lv} onClose={() => setLv(null)} /> : null;
+  const showLv = big.length && !path?.startsWith('/staff') ? <WinShow key={big[0].k + big[0].i} w={big[0]} onClose={() => setBig((a) => a.slice(1))} /> : null;
   if (!shows.length || path?.startsWith('/staff')) return showLv;
   // R45 (owner, 30 Dec: "looks a bit weak and cheap"): a real card. The struck coin stands in its own lit studio on the left, big enough to
   // see; beside it what was achieved, what for, the points, and how far the next rank is. It still never blocks the page: it opens My Bench,
@@ -78,39 +86,58 @@ export default function MedalWatch() {
   );
 }
 
-// the level-up show: a veil, one card, Samsoom celebrating, the earned tokens flying in one after another, the level and its reward
-function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
-  const g = got(), L = LEVELS[i], earned = MEDALS.filter((x) => g[x.id]).sort((a, b) => XP[b.tier] - XP[a.tier]).slice(0, 14);
+type Win = { k: 'level' | 'explore' | 'train' | 'shop' | 'bench' | 'all'; i: number };
+// where the tokens stand: one to three arcs round Samsoom, in hundredths of the stage's width: [how many, radius, token size]
+const ARCS = (n: number): [number, number, number][] => n <= 8 ? [[n, 36, 14.5]] : n <= 18 ? [[Math.round(n * .4), 28.5, n < 13 ? 12 : 11], [n - Math.round(n * .4), 40.5, n < 13 ? 12 : 11]] : [[Math.round(n * .23), 23.5, 8.4], [Math.round(n * .33), 32.5, 8.4], [n - Math.round(n * .23) - Math.round(n * .33), 41.5, 8.4]];
+
+// R46 (owner, 30 Dec: "the pop-up when you collect them all and Samsoom congratulates you"; before: "a huge pop-up … each achievement flying
+// in with its sound, then they make a show and spread in an order, then the level, the message, buttons and X … quick, fun, cool, not empty or
+// cheap"): in the dark the tokens fly into a ring, each a note higher; the ring is pulled into the middle; on the boom the card lands, Samsoom
+// stands in his studio circle in the middle of a graphite stage and the tokens burst out of him to their places in arcs round him, the highest in
+// front. Under the stage: what was won, what it brings, the road of levels, two buttons. The same show for a level, a finished track (its badge)
+// and the whole collection.
+function WinShow({ w, onClose }: { w: Win; onClose: () => void }) {
+  const g = got(), L = LEVELS[w.i], tr = TRACKS.find(([k]) => k === w.k), lvl = w.k === 'level';
+  const all = MEDALS.filter((x) => g[x.id] && (!tr || x.group === w.k)).sort((a, b) => XP[b.tier] - XP[a.tier]);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
-  // owner (end of home p.25): "a sound effect of each achievement flying in, then they make a show and spread in order": a soft tick as each token lands
-  // R33 G36 (owner: "bring back the suspense sound while the tokens come in, then the ta-da"): each landing token is one
-  // note higher (the same rising scale as the tour steps), and once the last one lands the ta-da plays
-  // R43 (owner: "it must be cinematic … like a cinema, boom pam"): in the dark the tokens fly in one by one, each a note higher,
-  // and gather in a ring; the ring is pulled into the middle; on the impact of the boom the card slams in with a shock wave.
   // boom() has its own 340 ms swell before the hit, so the picture and the hit are timed on the same number
   const calm = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ring = earned.slice(0, 10), n = ring.length, land = (k: number) => 260 + k * 130, swell = calm ? 0 : land(n) + 260, hit = calm ? 0 : swell + 340;
+  const ring = all.slice(0, 10), n = ring.length, land = (k: number) => 220 + k * 115, swell = calm ? 0 : land(n) + 240, hit = calm ? 0 : swell + 340;
   useEffect(() => { const ts = calm ? [] : ring.map((_, k) => window.setTimeout(() => playRise(k, n + 1), land(k) + 330)); ts.push(window.setTimeout(() => boom(true), swell)); return () => ts.forEach((t) => window.clearTimeout(t)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const arcs = ARCS(all.length); let at = 0;
+  const seats = arcs.flatMap(([c, r, s], row) => { const own = all.slice(at, at + c); at += c; const lo = c === 1 ? 90 : c < 4 ? 42 : 7, step = c === 1 ? 0 : (180 - 2 * lo) / (c - 1);
+    return own.map((x, k) => { const a = ((180 - lo - k * step) * Math.PI) / 180; return { x, s, o: row * 4 + k, px: Math.cos(a) * r, py: -Math.sin(a) * r }; }); });
+  const top = arcs[arcs.length - 1], hgt = Math.min(top[1] + top[2] / 2 + 2.5, 49);
+  // the same width the stylesheet gives the stage, so he is drawn at the size of his circle on every screen
+  const vw = window.innerWidth - 32, W = Math.max(Math.min(330, vw), Math.min(700, vw, (window.innerHeight - 400) * 1.9)), sd = arcs.length === 1 ? 33 : arcs.length === 2 ? 27 : 23;
+  const kick = lvl ? T('LEVEL UP') : tr ? T('Badge earned') : T('Top rank reached'), head = lvl ? T(L.n) : tr ? T(tr[2]) : T('Every token is yours');
   return (
-    <div className="lvs-veil lvs-cine" style={{ ['--hit' as string]: hit + 'ms', ['--in' as string]: swell + 'ms' } as React.CSSProperties} role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <i className="lvs-rays" aria-hidden="true" />
-      {calm ? null : <span className="lvs-ring" aria-hidden="true">{ring.map((x, k) => <span key={x.id} style={{ ['--a' as string]: (k * 360) / n + 'deg', ['--t' as string]: land(k) + 'ms' } as React.CSSProperties}><Medal tier={x.tier} size={76} id={x.id} /></span>)}</span>}
+    <div className="lvs-veil lvs-cine lv5-veil" style={{ ['--hit' as string]: hit + 'ms', ['--in' as string]: swell + 'ms' } as React.CSSProperties} role="dialog" aria-modal="true" aria-label={head} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      {calm ? null : <span className="lvs-ring" aria-hidden="true">{ring.map((x, k) => <span key={x.id} style={{ ['--a' as string]: (k * 360) / n + 'deg', ['--t' as string]: land(k) + 'ms' } as React.CSSProperties}><Medal tier={x.tier} size={96} id={x.id} /></span>)}</span>}
       <i className="lvs-wave" aria-hidden="true" /><i className="lvs-wave b" aria-hidden="true" />
-      <div className="lvs">
-        <span className="lvs-sparks" aria-hidden="true">{Array.from({ length: 28 }, (_, k) => <i key={k} style={{ ['--a' as string]: (k * 360) / 28 + 'deg', ['--d' as string]: 120 + (k % 5) * 38 + 'px', ['--t' as string]: (k % 7) * 0.05 + 's' } as React.CSSProperties} />)}</span>
-        <button type="button" className="lvs-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-        <span className="lvs-sam" aria-hidden="true"><LiveSam fit size={118} pose="celebrate" /></span>
-        <small className="lvs-k">{T('LEVEL UP')} · {i + 1}</small>
-        <b className="lvs-h">{T(L.n)}</b>
-        <p className="lvs-p">{T('You unlocked')}: <b>{T(L.reward)}</b></p>
-        {/* H.20.1a (CC25: "plan the levels"): the six levels as nodes on one circuit; the line runs up to the new level and it lights */}
-        <span className="lvs-rail" aria-hidden="true" style={{ ['--n' as string]: LEVELS.length, ['--i' as string]: i } as React.CSSProperties}>
-          <span className="lvs-trk"><em /></span>
-          {LEVELS.map((l, k) => <span key={l.n} className={'lvs-nd' + (k < i ? ' done' : k === i ? ' now' : '')}><b>{k + 1}</b><small>{T(l.n)}</small></span>)}
+      {calm ? null : <span className="lv5-conf" aria-hidden="true">{Array.from({ length: 44 }, (_, k) => { const a = (k * 137.5 * Math.PI) / 180, d = 24 + ((k * 53) % 30); return <i key={k} className={'c' + (k % 4)} style={{ ['--x' as string]: (Math.cos(a) * d).toFixed(1) + 'vmax', ['--y' as string]: (Math.sin(a) * d * .55 - 12).toFixed(1) + 'vmax', ['--r' as string]: 220 + ((k * 97) % 500) + 'deg', ['--d' as string]: ((k * 29) % 9) * 22 + 'ms' } as React.CSSProperties} />; })}</span>}
+      <div className="lv5">
+        <span className="lv5-st" aria-hidden="true" style={{ ['--h' as string]: hgt } as React.CSSProperties}>
+          <i className="lv5-light" />
+          {arcs.map(([, r], k) => <i key={r} className="lv5-orb" style={{ ['--r' as string]: r, ['--k' as string]: k } as React.CSSProperties} />)}
+          {seats.map(({ x, s, o, px, py }) => <span key={x.id} className={'lv5-tk t-' + x.tier} style={{ ['--x' as string]: px.toFixed(2), ['--y' as string]: py.toFixed(2), ['--s' as string]: s, ['--k' as string]: o } as React.CSSProperties}><Medal tier={x.tier} size={92} id={x.id} /></span>)}
+          <span className="lv5-sam" style={{ ['--d' as string]: sd } as React.CSSProperties}><LiveSam fit size={Math.round((sd * W) / 100)} pose="celebrate" /></span>
+          {lvl ? <b className="lv5-no">{w.i + 1}</b> : tr ? <span className="lv5-bdg"><Badge group={w.k} have={1} of={1} size={96} /></span> : null}
         </span>
-        {earned.length ? <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={64} id={x.id} /></span>)}</span> : null}
-        <span className="lvs-acts"><a className="lvs-b y" href="/account#medals" onClick={onClose}>{T('See my bench')}</a><button type="button" className="lvs-b" onClick={onClose}>{T('Keep going')}</button></span>
-        <EdgeTimer ms={11000 + hit} r={28} onEnd={onClose} />
+        <button type="button" className="lv5-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        <span className={'lv5-tx' + (tr ? ' bd' : '')}>
+          <small className="lv5-k">{kick}</small>
+          <b className="lv5-h">{head}</b>
+          {lvl ? <span className="lv5-rw"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM2.5 7h19v4h-19zM12 7v13M12 7S10.5 2.5 8 3.5 9 7 12 7zM12 7s1.5-4.5 4-3.5S15 7 12 7z" /></svg><span><small>{T('You unlocked')}</small><b>{T(L.reward)}</b></span></span>
+            : <span className="lv5-d">{T(tr ? tr[3] : 'You found every token on the site. Samsoom is proud of you.')}</span>}
+          {/* the road of levels: one line, the new level lights as the line reaches it */}
+          <span className="lv5-rail" aria-hidden="true" style={{ ['--n' as string]: LEVELS.length, ['--i' as string]: w.i } as React.CSSProperties}>
+            <span className="lv5-trk"><em /></span>
+            {LEVELS.map((l, k) => <span key={l.n} className={'lv5-nd' + (k < w.i ? ' done' : k === w.i ? ' now' : '')}><b>{k < w.i ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13l5 5L20 6" /></svg> : k + 1}</b><small>{T(l.n)}</small></span>)}
+          </span>
+          <span className="lv5-acts"><a className="lv5-b y" href="/account#medals" onClick={onClose}>{T('See my bench')}</a><button type="button" className="lv5-b" onClick={onClose}>{T('Keep going')}</button></span>
+        </span>
+        <EdgeTimer ms={12000 + hit} r={30} onEnd={onClose} />
       </div>
     </div>
   );

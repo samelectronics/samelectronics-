@@ -5209,5 +5209,8 @@ const DICT: Record<string, string> = {
   "In 24 languages.": "Sa 24 na wika.",
   "Branch Manager": "Tagapamahala ng Sangay",
   "Operations & Sales Manager": "Tagapamahala ng Operasyon at Benta",
+  "Badge earned": "Nakuha ang badge",
+  "Every token is yours": "Sa iyo na ang lahat ng token",
+  "You found every token on the site. Samsoom is proud of you.": "Nahanap mo ang lahat ng token sa site. Ipinagmamalaki ka ni Samsoom.",
 };
 export default DICT;

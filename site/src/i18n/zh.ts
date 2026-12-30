@@ -5233,5 +5233,8 @@ const DICT: Record<string, string> = {
   "In 24 languages.": "支持24种语言。",
   "Branch Manager": "门店经理",
   "Operations & Sales Manager": "运营与销售经理",
+  "Badge earned": "获得徽章",
+  "Every token is yours": "所有代币都归你了",
+  "You found every token on the site. Samsoom is proud of you.": "你集齐了网站上的所有代币。Samsoom 为你骄傲。",
 };
 export default DICT;

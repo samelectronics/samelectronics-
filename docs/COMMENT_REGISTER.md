@@ -2094,3 +2094,9 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] R45-4 iPad film: the Shop pieces photographed in all 24 languages (scripts/film/shoot-lang.mjs); before, only English and Arabic.
 - [~] R45-5 Teardown on weak devices: starts lighter on small machines, drops quicker below 32 frames a second, and redraws its soft shadow every third frame there. Good machines keep the full picture. Same scene, old against new, on a machine with no graphics card: 3.4 and 3.6 frames a second before, 4.4 after. Not tried on a real weak phone.
 - [~] R45-6 Shop, found on the way: compare fits a phone and tablet (row name on its own line, no 0.0 stars, ribbon clear of the X); price slider fill sits on its handles in Arabic, Persian, Urdu; AED chips read correctly there; trade line on cards no longer cut.
+
+## R46 (30 Dec) The congratulations pop-up
+- [~] R46-1 "the pop-up when you collect them all and Samsoom congratulates you" (with CC p.25 "a huge pop-up … each achievement flying in … spread in an order then the level, the message … buttons and X"): rebuilt as a show. Tokens fly into a ring, each a note higher, the boom, then Samsoom in his studio circle on a graphite stage with the coins bursting to their places in arcs round him; below it the level, what it unlocks, the road of levels, two buttons, X. Seen on laptop light and dark, phone ar, tablet de; text checked in 24 languages at 393.
+- [~] R46-2 Finishing a whole track (its badge) and owning every token had no pop-up at all: both now have the same show, once each.
+- [~] R46-3 "the achievements were already nice, just refine them a bit": the coins are unchanged; on the stage they are lit brighter so their emblems read.
+

@@ -5233,5 +5233,8 @@ const DICT: Record<string, string> = {
   "In 24 languages.": "በ24 ቋንቋዎች።",
   "Branch Manager": "የቅርንጫፍ ሥራ አስኪያጅ",
   "Operations & Sales Manager": "የሥራ ክንውን እና የሽያጭ ሥራ አስኪያጅ",
+  "Badge earned": "ባጅ አግኝተዋል",
+  "Every token is yours": "ሁሉም ቶከኖች የእርስዎ ናቸው",
+  "You found every token on the site. Samsoom is proud of you.": "በድረ-ገጹ ላይ ያሉትን ሁሉንም ቶከኖች አግኝተዋል። ሳምሱም በእርስዎ ይኮራል።",
 };
 export default DICT;

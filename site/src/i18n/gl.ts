@@ -5231,5 +5231,8 @@ const DICT: Record<string, string> = {
   "In 24 languages.": "En 24 idiomas.",
   "Branch Manager": "Xerente da sucursal",
   "Operations & Sales Manager": "Xerente de operacións e vendas",
+  "Badge earned": "Insignia conseguida",
+  "Every token is yours": "Todas as fichas son túas",
+  "You found every token on the site. Samsoom is proud of you.": "Atopaches todas as fichas do sitio. Samsoom está orgulloso de ti.",
 };
 export default DICT;

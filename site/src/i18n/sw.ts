@@ -5231,5 +5231,8 @@ const DICT: Record<string, string> = {
   "In 24 languages.": "Kwa lugha 24.",
   "Branch Manager": "Meneja wa Tawi",
   "Operations & Sales Manager": "Meneja wa Uendeshaji na Mauzo",
+  "Badge earned": "Beji imepatikana",
+  "Every token is yours": "Tokeni zote ni zako",
+  "You found every token on the site. Samsoom is proud of you.": "Umepata tokeni zote kwenye tovuti. Samsoom anajivunia wewe.",
 };
 export default DICT;

@@ -5231,5 +5231,8 @@ const DICT: Record<string, string> = {
   "In 24 languages.": "Cikin harsuna 24.",
   "Branch Manager": "Manajan Reshe",
   "Operations & Sales Manager": "Manajan Ayyuka da Tallace-tallace",
+  "Badge earned": "An sami lamba",
+  "Every token is yours": "Duk alamomin naku ne",
+  "You found every token on the site. Samsoom is proud of you.": "Kun samo duk alamomin da ke shafin. Samsoom yana alfahari da ku.",
 };
 export default DICT;

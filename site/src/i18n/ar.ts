@@ -6150,4 +6150,7 @@ export const R8: Record<string, string> = {
   "DESTINATIONS": "وجهات",
   "Branch Manager": "مدير الفرع",
   "Operations & Sales Manager": "مدير العمليات والمبيعات",
+  "Badge earned": "حصلت على شارة",
+  "Every token is yours": "كل القطع أصبحت لك",
+  "You found every token on the site. Samsoom is proud of you.": "لقد جمعت كل القطع في الموقع. سمسوم فخور بك.",
 };

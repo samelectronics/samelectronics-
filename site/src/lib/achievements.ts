@@ -88,3 +88,11 @@ export function level(g: Record<string, number> = got()) {
   const tokens = MEDALS.filter((m) => g[m.id]).length;
   return { i, xp, tokens, toNext: nx ? nx.at - xp : 0, name: cur.n, reward: cur.reward, next: nx, pct: nx ? Math.round(((xp - cur.at) / (nx.at - cur.at)) * 100) : 100 };
 }
+
+// the four tracks and the badge each one ends in: [track, its name, the badge, what it says about you]
+export const TRACKS: [string, string, string, string][] = [
+  ['train', 'Training', 'Samsoom Certified', 'Every lesson finished: you know the site better than most of the team.'],
+  ['explore', 'Exploring', 'Pathfinder', 'Every corner of Sam Electronics visited, from the teardown to the shipping desk.'],
+  ['shop', 'Shopping', 'Prime Buyer', 'Found, starred, ordered and booked: a customer the counter knows by name.'],
+  ['bench', 'Your bench', 'Bench Master', 'Photo, card, company and devices: a bench set up like a pro’s.'],
+];
