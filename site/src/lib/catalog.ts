@@ -274,3 +274,6 @@ export const ptitle = (p: { title: string }): string => {
   const t = typeof window !== 'undefined' ? (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n : undefined;
   return t ? swapPart(p.title, t.t) : p.title;
 };
+
+// the phone films (public/se-ipad-ad.js) show the Shop's own count of a family, never a number of their own
+if (typeof window !== 'undefined') (window as unknown as { __seFamN?: (cats: string[]) => number }).__seFamN = (cats) => products().filter((p) => p.visible !== false && cats.includes(p.category)).length;

@@ -47,7 +47,7 @@
 .fl-pal img { position: relative; }
 .fl-cart { display: grid; gap: 3cqw; }
 .fl-ci, .fl-cf { border-radius: 4.2cqw; overflow: hidden; background: #fff; box-shadow: 0 9cqw 14cqw -7cqw rgba(80,55,0,.65), 0 1cqw 3cqw rgba(80,55,0,.18); }
-.fl-mouse { position: absolute; z-index: 9; width: 7.4cqw; height: 7.4cqw; }
+.fl-mouse { position: absolute; left: 0; top: 0; z-index: 9; width: 7.4cqw; height: 7.4cqw; }
 .fl-mouse svg { position: relative; display: block; width: 100%; height: 100%; filter: drop-shadow(0 .8cqw 1cqw rgba(38,40,43,.4)); }
 .fl-mouse i { position: absolute; left: 14%; top: 8%; width: 13cqw; height: 13cqw; border-radius: 50%; background: rgba(38,40,43,.28); }
 .fl-em { position: absolute; left: calc(var(--v) * 50cqw - 21cqw); top: 38cqw; width: 42cqw; height: 42cqw; transform-style: preserve-3d; }
