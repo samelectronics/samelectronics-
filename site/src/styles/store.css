@@ -287,7 +287,7 @@ html[dir='rtl'] .ln-paper { transform-origin: 30% 100%; }
   cursor: pointer;
 }
 .cx2 .ct-swb .ct-ic, .cx2-b .ct-ic { flex: 0 0 16px; height: 16px; opacity: .8; }
-.cx2 .ct-swb.on { background: #fff1bd; color: #242629; }
+.cx2 .ct-swb.on { background: #F7C032; color: #242629; }
 .cx2-x {
   flex: 0 0 38px;
   display: grid;

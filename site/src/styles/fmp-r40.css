@@ -19,7 +19,7 @@ html body .dp-modal .dp-brands { max-height: none; padding: 12px 0 10px; }
 html body .dp-modal .dp-brands button { min-height: 34px; border-radius: 10px; }
 html body .dp-modal .dp-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; background: none; }
 html body .dp-modal .dp-kinds button { display: flex; align-items: center; justify-content: center; gap: 4px; height: 46px; padding: 0 8px; border: 0; border-radius: 12px; background: #F2F3F4; color: #26282B; font: 600 13.5px Inter, sans-serif; cursor: pointer; transition: background .2s, box-shadow .2s; }
-html body .dp-modal .dp-kinds button.on { background: #FFF3CC; box-shadow: inset 0 0 0 1.5px #F7C032; } html body .dp-modal .dp-kinds button:disabled { opacity: .4; cursor: default; }
+html body .dp-modal .dp-kinds button.on { background: #F7C032; box-shadow: inset 0 0 0 1.5px #F7C032; } html body .dp-modal .dp-kinds button:disabled { opacity: .4; cursor: default; }
 html body .dp-modal .dp-kinds em { font: 500 12px Inter, sans-serif; color: #6A6D72; }
 html body .dp-modal .dp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 8px; }
 .dp-gh { grid-column: 1 / -1; padding: 8px 2px 0; font: 700 15px 'Space Grotesk', sans-serif; } .dp-gh:first-child { padding-top: 0; }

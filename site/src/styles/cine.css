@@ -242,7 +242,7 @@ html body .pv-buy .pv-add { height: 50px !important; width: 100% !important; jus
 html body .pv-tools { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; margin-top: 14px !important; }
 html body .pv-tools > button, html body .pv-tools > span > button { width: 100% !important; height: 58px !important; flex-direction: column !important; justify-content: center !important; gap: 5px !important; padding: 0 4px !important; border: 0 !important; border-radius: 12px !important; background: #fff !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.1) !important; font: 600 11.5px Inter, sans-serif !important; color: #26282B !important; }
 html body .pv-tools > span { display: block; position: relative; }
-html body .pv-tools > button.on, html body .pv-tools > span > button.on { box-shadow: inset 0 0 0 1.5px #F7C032 !important; background: #FFF8E1 !important; }
+html body .pv-tools > button.on, html body .pv-tools > span > button.on { box-shadow: inset 0 0 0 1.5px #F7C032 !important; background: #F7C032 !important; }
 @media (max-width: 640px) { html body .pv-tools { grid-template-columns: repeat(3, 1fr) !important; } .pv-order { grid-template-columns: 1fr; } }
 .pv-code-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 0; border: 0; background: none; font: 600 13px Inter, sans-serif; color: #26282B; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
 .pv-share { margin-top: 12px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 20px 40px -24px rgba(0,0,0,.35); animation: iad2Fade .3s both; }

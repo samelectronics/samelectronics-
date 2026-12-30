@@ -155,7 +155,7 @@
 .st-acts4 .st-btn { justify-content: center; gap: 7px; height: 44px; padding: 0 8px; font-size: 13.5px; white-space: nowrap; min-width: 0; background-color: #fff; }
 .st-acts4 .st-btn.yel { background: #F7C032; box-shadow: none; }
 .st-acts4 .st-btn.line { box-shadow: inset 0 0 0 1.5px rgba(26,27,29,.16); }
-.st-acts4 .st-btn.line:hover { box-shadow: inset 0 0 0 1.5px #F7C032; background: #FFF8E1; }
+.st-acts4 .st-btn.line:hover { box-shadow: inset 0 0 0 1.5px #F7C032; background: #E6E8EA; }
 .st-acts4 .ct-ic { width: 16px; height: 16px; }
 @media (max-width: 700px) { .st-acts4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* R10 · Story (owner): one background for the whole section, timeline and branches together (the pinned layers each

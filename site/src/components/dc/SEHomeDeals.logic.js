@@ -41,9 +41,8 @@ class Component extends DCLogic {
   componentWillUnmount() { this.offRp && this.offRp(); clearInterval(this.dIv); clearInterval(this.iv); this.alive = false; cancelAnimationFrame(this.braf); this.mapIO && this.mapIO.disconnect(); this.io && this.io.disconnect(); window.removeEventListener('se:parts-lib', this.onLib); }
   pool() {
     const D = this.state.data; if (!D) return []; if (this._pD === D) return this._pool; this._pD = D;
-    const extra = D.products.filter((p) => p.model_id && p.stock_qty > 0 && LK[p.category] != null && !D.deals.some((d) => d.product_id === p.id) && (p.badges.includes('Best seller') || p.badges.includes('New arrival'))).slice(0, Math.max(0, 14 - D.deals.length))
-      .map((p, i) => ({ id: 'x' + i, product_id: p.id, discount: [8, 14, 22, 10, 16, 12, 18, 9][i % 8], ends: Date.now() + (6 + i * 7.3) * 36e5 }));
-    this._pool = [...D.deals, ...extra].map((d) => ({ ...d, p: D.products.find((x) => x.id === d.product_id) })).filter((d) => d.p && LK[d.p.category] != null);
+    // only the offers that really run (data / Control Room): the Shop, the cart and the order charge exactly these prices
+    this._pool = D.deals.filter((d) => d.ends > Date.now() && (!d.starts || d.starts <= Date.now())).map((d) => ({ ...d, p: D.products.find((x) => x.id === d.product_id) })).filter((d) => d.p && LK[d.p.category] != null);
     return this._pool; }
   /** The belt: x grows (drift 24px/s or an arrow glide) and wraps at one set's width; the sign follows the reading direction. */
   belt(dt, now) {
@@ -94,7 +93,7 @@ class Component extends DCLogic {
         add: (ev) => this.fly(ev, ev.currentTarget.closest('[data-deal]')?.querySelector('img'), p.id) }; });
     const loop = cards.length > 3; this._n = cards.length; this._loop = loop;
     const belt = loop ? cards.concat(cards.map((c) => ({ ...c, key: c.key + '~', clone: true, dl: '0s' }))) : cards;
-    const tabs = TABS.map(([id, t]) => ({ id, t, on: s.tab === id, pick: () => { this.bx = 0; this.glide = null; this.setState({ tab: id }); } }));
+    const tabs = TABS.filter(([id]) => id === 'all' || pool.some((d) => d !== sp && (FAM[id] || []).includes(d.p.category))).map(([id, t]) => ({ id, t, on: s.tab === id, pick: () => { this.bx = 0; this.glide = null; this.setState({ tab: id }); } }));
     // ---- the incoming shipment: one progress value drives the bar, the plane and the stage; the countdown is the time left
     const sh = D && D.shipments[0], rem = sh ? Math.max(0, sh.lands - s.now) : 0, prog = sh ? Math.min(1, Math.max(0, 1 - rem / TRANSIT)) : 0;
     const stage = prog >= 1 ? 4 : prog >= 0.85 ? 3 : prog >= 0.2 ? 2 : prog >= 0.08 ? 1 : 0, [dh, dm, ds] = hms(rem);

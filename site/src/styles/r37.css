@@ -53,7 +53,7 @@ html body .bx-pro .sp-acts { margin: 0; }
 html body .bx-models { display: grid; gap: 14px; min-width: 0; }
 html body .bx-ser { display: flex; flex-wrap: wrap; gap: 6px; }
 html body :is(.bx-ser, .gl-vs-b) button { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer; font: 600 13px Inter, sans-serif; color: #3D3E3F; background: #ECEDEF; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(38,40,43,.08); transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
-html body :is(.bx-ser, .gl-vs-b) button:hover { background: #FFF3CF; box-shadow: 0 0 14px -4px rgba(247,192,50,.8); transform: translateY(-1px); }
+html body :is(.bx-ser, .gl-vs-b) button:hover { background: #E6E8EA; box-shadow: 0 0 14px -4px rgba(247,192,50,.8); transform: translateY(-1px); }
 html body :is(.bx-ser, .gl-vs-b) button.on { color: #F7C032; background: linear-gradient(180deg, #3D3E3F, #26282B); box-shadow: 0 6px 14px -8px rgba(26,27,29,.7); }
 html body .bx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
 html body .bx-m { display: grid; justify-items: center; gap: 6px; padding: 12px 8px 12px; border: 0; border-radius: 16px; cursor: pointer; text-align: center; background: #fff;
@@ -87,7 +87,7 @@ html body .bx-note { margin: 0; font: 500 13px/1.5 Inter, sans-serif; color: #55
 html body .bx-fam-h { font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #3D3E3F; }
 html body .bx-fam { display: flex; flex-wrap: wrap; gap: 6px; }
 html body .bx-fam a { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 6px 0 12px; border-radius: 999px; text-decoration: none; font: 600 12.5px Inter, sans-serif; color: #26282B; background: #F1F2F4; transition: background .2s, transform .2s, box-shadow .2s; }
-html body .bx-fam a:hover { background: #FFF3CF; transform: translateY(-1px); box-shadow: 0 0 14px -4px rgba(247,192,50,.8); }
+html body .bx-fam a:hover { background: #E6E8EA; transform: translateY(-1px); box-shadow: 0 0 14px -4px rgba(247,192,50,.8); }
 html body .bx-fam a em { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; font: 700 11px 'JetBrains Mono', monospace; font-style: normal; color: #F7C032; background: #26282B; }
 html body .bx-card .sp-acts { margin: 4px 0 0; }
 html body .bx-src { font: 500 11px Inter, sans-serif; color: #8A8D92; }

@@ -312,7 +312,7 @@ export default function SamsoomChat({ v }: { v: Vals }) {
                             padding: '0 11px',
                             borderRadius: '10px',
                             border: 'none',
-                            background: '#FFF4D1',
+                            background: '#F7C032',
                             color: '#26282B',
                             fontSize: '13px',
                             fontWeight: '600',

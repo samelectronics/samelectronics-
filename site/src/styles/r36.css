@@ -306,7 +306,7 @@ html body .cz-veil .cz .cz-sec > h3::before { background: #F7C032 !important; bo
 html body .cz-veil .cz :is(.cz-opts, .cz-brands, .cz-grades, .cz-models, .cz-presets) > * { border-color: transparent !important; }
 html body .cz-veil .cz :is(.cz-opt, .cz-brand) { border: 0 !important; background: #F6F7F9 !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.05) !important; transition: background .2s, box-shadow .2s, transform .2s; }
 html body .cz-veil .cz :is(.cz-opt, .cz-brand):hover { background: #FFFFFF !important; transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(38,40,43,.35), 0 0 0 1px rgba(247,192,50,.45) !important; }
-html body .cz-veil .cz :is(.cz-opt, .cz-brand).on { background: #FFF8E2 !important; box-shadow: 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(247,192,50,.8) !important; }
+html body .cz-veil .cz :is(.cz-opt, .cz-brand).on { background: #ECEDEF !important; box-shadow: 0 0 0 1.5px #F7C032, 0 8px 18px -10px rgba(247,192,50,.8) !important; }
 html body .cz-veil .cz .cz-foot { background: #FFFFFF !important; border: 0 !important; box-shadow: 0 -10px 24px -20px rgba(38,40,43,.35) !important; }
 html body .cz-veil .cz .cz-foot .sp-btn.ghost { text-decoration: none !important; }
 html body .cz-veil .cz :is(input[type="number"], input[type="text"], input[type="search"]) { border: 0 !important; background: #F4F5F7 !important; box-shadow: inset 0 1px 3px rgba(38,40,43,.14) !important; }
@@ -380,7 +380,7 @@ html body .shs-part-img { flex: none; width: 64px; height: 64px; border-radius: 
 html body .shs-part-img img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(38,40,43,.25)); }
 html body .shs-part > span:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 html body .shs-part b { font: 700 15px/1.25 Inter, sans-serif; color: #26282B; }
-html body .shs-part small { font: 700 13px/1 Inter, sans-serif; color: #26282B; padding: 4px 8px; border-radius: 8px; background: #FFF4D2; }
+html body .shs-part small { font: 700 13px/1 Inter, sans-serif; color: #26282B; padding: 4px 8px; border-radius: 8px; background: #ECEDEF; }
 html body .shs-area { padding: 12px; border-radius: 16px; background: #F6F7F9; box-shadow: inset 0 1px 3px rgba(38,40,43,.08); }
 html body .shs-area-h { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; }
 html body .shs-area-h b { font: 700 13px/1 Inter, sans-serif; color: #26282B; }
@@ -471,7 +471,7 @@ html body .ia3 .ia3-chips i::before { content: ''; display: inline-block; width:
 html body .ia3[data-tone='y'] .ia3-chips i::before { background: #26282B; box-shadow: none; }
 /* J4: price shortcuts and other chips inside the filter sheet are filled, never outline-only */
 html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button) { border: 0 !important; background: #F1F2F4 !important; color: #26282B !important; box-shadow: none !important; }
-html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button):hover { background: #FFF4D2 !important; box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 8px 18px -10px rgba(247,192,50,.85) !important; }
+html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button):hover { background: #E6E8EA !important; box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 8px 18px -10px rgba(247,192,50,.85) !important; }
 html body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button):is(.on, [aria-pressed="true"]) { background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 6px 14px -8px rgba(247,192,50,.95) !important; }
 html[data-theme='dark'] body .cz-veil .cz :is(.cz-quick button, .cz-quick .sp-chip, .cz-seg button, .cz-presets button) { background: #35373B !important; color: #fff !important; }
 /* J16: on the shop the Q&A is a graphite section: it gets the Home steel (diagonal sheen at the top fading lower, brushed
@@ -502,7 +502,7 @@ html body .ak .ak-in:focus-within { box-shadow: 0 0 0 1.5px rgba(247,192,50,.85)
 html body .ak .ak-seg2 { background: #EEF0F2 !important; box-shadow: inset 0 1px 3px rgba(38,40,43,.14) !important; border: 0 !important; }
 html body .ak .ak-seg2 > button[aria-selected="true"] { background: linear-gradient(180deg, #3A3C40, #26282B) !important; color: #fff !important; box-shadow: 0 4px 10px -4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1) !important; }
 html body .ak .ak-seg2 > button[aria-selected="true"] svg { color: #F7C032; stroke: #F7C032; }
-html body .ak .ak-pick-b { background: #FFF6DA !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.45) !important; transition: box-shadow .2s, transform .2s; }
+html body .ak .ak-pick-b { background: #ECEDEF !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(247,192,50,.45) !important; transition: box-shadow .2s, transform .2s; }
 html body .ak .ak-pick-b:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(247,192,50,.8), 0 8px 18px -10px rgba(247,192,50,.9) !important; }
 html body .ak .ak-send:not(:disabled) { background: linear-gradient(180deg, #FFD866, #F7C032) !important; color: #26282B !important; box-shadow: 0 8px 18px -8px rgba(247,192,50,.95), inset 0 1px 0 rgba(255,255,255,.55) !important; transition: transform .2s, box-shadow .2s; }
 html body .ak .ak-send:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(247,192,50,.6), 0 12px 24px -8px rgba(247,192,50,1), inset 0 1px 0 rgba(255,255,255,.55) !important; }
@@ -520,7 +520,7 @@ html[dir='rtl'] body .ak .ak-latest { translate: 50% 0; }
 html body .ak .ak-latest svg { color: #F7C032; }
 html body .ak .ak-latest:hover { box-shadow: 0 0 0 1.5px #F7C032, 0 0 22px -6px rgba(247,192,50,.8), 0 10px 22px -10px rgba(0,0,0,.6); }
 /* K8: the live chat says where the conversation is kept, and a failed send says so */
-html body .lc .lc-sent { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #FFF6DA; color: #26282B; font: 500 12.5px/1.4 Inter, sans-serif; }
+html body .lc .lc-sent { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #ECEDEF; color: #26282B; font: 500 12.5px/1.4 Inter, sans-serif; }
 html body .lc .lc-sent i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2EBD6B; box-shadow: 0 0 0 3px rgba(46,189,107,.18); }
 html body .lc .lc-sent span { flex: 1; min-width: 0; }
 html body .lc .lc-sent a { flex: none; padding: 6px 12px; border-radius: 999px; background: linear-gradient(180deg, #3A3C40, #26282B); color: #fff; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
@@ -538,7 +538,7 @@ html body .se-pin { position: relative; z-index: 5; outline: 0 !important; anima
 @media (prefers-reduced-motion: reduce) { html body .se-pin { animation: none; } }
 /* J13: the report sheet follows the pop-up rules: reason chips are filled (never outline-only), the part shows its picture */
 html body .cx2.rpt .shs-rs button { border: 0 !important; background: #F1F2F4 !important; color: #26282B !important; box-shadow: none !important; transition: background .2s, box-shadow .2s, transform .2s; }
-html body .cx2.rpt .shs-rs button:hover { background: #FFF4D2 !important; transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 8px 18px -10px rgba(247,192,50,.85) !important; }
+html body .cx2.rpt .shs-rs button:hover { background: #E6E8EA !important; transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 8px 18px -10px rgba(247,192,50,.85) !important; }
 html body .cx2.rpt .shs-rs button.on { background: linear-gradient(180deg, #FFD866, #F7C032) !important; box-shadow: 0 6px 14px -8px rgba(247,192,50,.95) !important; }
 html body .cx2.rpt .rp-about.has-img { position: relative; padding-inline-end: 112px; }
 html body .cx2.rpt .rp-pimg { position: absolute; inset-inline-end: 14px; top: 50%; translate: 0 -50%; width: 88px; height: 88px; display: grid; place-items: center; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #FFFFFF, #EEF0F2); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }

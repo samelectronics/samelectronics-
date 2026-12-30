@@ -177,7 +177,7 @@ html body .ak .ak-add:hover { background: #F7C032 !important; color: #26282B !im
 html[data-theme='dark'] body .ak .ak-add { background: #3A3D41 !important; color: #fff !important; }
 /* sweep: the tone picker was a white pill with a thin ring (outline-only on the white box, and glaring in dark mode) */
 html body .ak .ak-pick-b { background: #F0F1F2; border-color: transparent; }
-html body .ak .ak-pick-b:hover, html body .ak .ak-pick-b.on { background: #FFF4D6; border-color: transparent; }
+html body .ak .ak-pick-b:hover, html body .ak .ak-pick-b.on { background: #F7C032; border-color: transparent; }
 html[data-theme='dark'] body .ak .ak-pick-b { background: #3A3D41; color: #fff; }
 html[data-theme='dark'] body .ak .ak-pick-b:hover, html[data-theme='dark'] body .ak .ak-pick-b.on { background: #4A4D52; }
 html[data-theme='dark'] body .ak .ak-pick-b svg { color: #B8BCC2; }

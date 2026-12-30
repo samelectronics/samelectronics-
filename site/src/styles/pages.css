@@ -471,7 +471,7 @@ html[dir="rtl"] .ms2-track b { left: auto; right: calc(var(--p) * 100%); margin-
 .rp2-m { position: relative; height: 42px; padding: 0 14px; border: 0; border-radius: 11px; background: #fff; color: #5D6166; font: 500 14px Inter, sans-serif; text-align: start; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(38,40,43,.07); transition: background .2s, color .2s, transform .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rp2-m.has { color: #26282B; font-weight: 600; }
 .rp2-m i { position: absolute; top: 8px; inset-inline-end: 8px; width: 6px; height: 6px; border-radius: 50%; background: #2BB673; }
-.rp2-m:hover { transform: translateY(-1px); background: #FFF8E3; }
+.rp2-m:hover { transform: translateY(-1px); background: #E6E8EA; }
 .rp2-m.on { background: #26282B; color: #F7C032; }
 .rp2-more { margin-top: 12px; border: 0; background: none; color: #26282B; font: 600 14px Inter, sans-serif; cursor: pointer; } .rp2-more i { font-style: normal; display: inline-block; animation: wwNudge 1.6s ease-in-out infinite; }
 #pick .cl { margin-top: 34px; }

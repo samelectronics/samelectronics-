@@ -138,7 +138,7 @@ html[dir='rtl'] .au-tabs i { left: auto; right: 4px; } html[dir='rtl'] .au-tabs 
 .bt-in:focus { outline: none; border-color: var(--y); }
 .bt-vid { width: 100%; max-width: 360px; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; background: #2A2C2F; }
 .bt-ok, .bt-no { display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; margin-top: 8px; font-size: 14px; }
-.bt-ok { background: #F1F8EE; border: 1px solid #CFE6C4; } .bt-no { background: #FFF7E0; border: 1px solid #F2DE9A; }
+.bt-ok { background: #F1F8EE; border: 1px solid #CFE6C4; } .bt-no { background: #F1F2F4; border: 1px solid #F7C032; }
 .bt-war, .bt-trade { margin-bottom: 18px; display: grid; gap: 6px; }
 .bt-trade textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #DADCDF; font: 500 13px 'JetBrains Mono', monospace; resize: vertical; }
 @media (max-width: 560px) { .bt-tl { grid-template-columns: 1fr; } .bt-tl li { padding: 0 0 0 18px; } .bt-tl li i { width: 6px; height: 100%; right: auto; } }
