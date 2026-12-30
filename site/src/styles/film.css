@@ -2,8 +2,8 @@
    film sits right on the hero iPad on a laptop, a tablet and a phone. --m is the clear margin nothing may cross. */
 .fl { position: absolute; inset: 0; container-type: size; overflow: hidden; border-radius: inherit; --v: 1; --m: 8cqw; font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', 'Noto Sans', sans-serif; user-select: none; }
 .fl img { display: block; width: 100%; height: auto; max-width: none; pointer-events: none; }
-.fl-sc { position: absolute; inset: 0; visibility: hidden; overflow: hidden; perspective: 190cqw; perspective-origin: calc(var(--v) * 50%) 55%; }
-.fl-sc.on { visibility: visible; }
+.fl-sc { position: absolute; inset: 0; visibility: hidden; content-visibility: hidden; overflow: hidden; perspective: 190cqw; perspective-origin: calc(var(--v) * 50%) 55%; }
+.fl-sc.on { visibility: visible; content-visibility: visible; }
 .fl-sc.t-g { color: #fff; --l2: #F7C032; --l0: rgba(247,192,50,.22); background: radial-gradient(90% 55% at 22% 0, rgba(255,255,255,.17), rgba(255,255,255,0) 70%), linear-gradient(180deg, #48494B 0, #3D3E3F 34%, #2B2D30 70%, #232528 100%); }
 .fl-sc.t-w { color: #26282B; --l2: #26282B; --l0: rgba(38,40,43,.16); background: radial-gradient(100% 60% at 25% 0, #fff, rgba(255,255,255,0) 72%), linear-gradient(180deg, #F7F8F9 0, #EDEFF1 58%, #DFE2E5 78%, #EBEDEF 100%); }
 .fl-sc.t-y { color: #26282B; --l2: #fff; --l0: rgba(38,40,43,.18); background: radial-gradient(95% 58% at 22% 0, #FFD562, rgba(255,213,98,0) 72%), linear-gradient(180deg, #F7C032 0, #F7C032 55%, #EDB427 80%, #F3BB2D 100%); }

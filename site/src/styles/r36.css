@@ -66,7 +66,7 @@ html body .se-boot-bg { -webkit-mask-image: radial-gradient(ellipse 30% 34% at 5
 
 /* E2 · achievements: always at the top (even over an open sheet), stacked: the newest in front, the older ones tucked just
    below it, smaller and dimmer */
-html body .mdt3-dock.r36-stack, html:is(:has(.pv-veil), :has([role='dialog'][aria-modal='true']), .se-f-tqoffer, [data-tq-wait]) body .mdt3-dock.r36-stack { top: 84px !important; bottom: auto !important; z-index: 10050; display: grid; justify-items: center; }
+html body .mdt3-dock.r36-stack, html:is(.se-o-pv, .se-o-dlg.se-o-dlg, .se-f-tqoffer, [data-tq-wait]) body .mdt3-dock.r36-stack { top: 84px !important; bottom: auto !important; z-index: 10050; display: grid; justify-items: center; }
 html[data-shop-dock] body .mdt3-dock.r36-stack { top: 84px !important; }
 @media (max-width: 560px) { html body .mdt3-dock.r36-stack { top: 70px !important; } }
 html body .r36-stack > .r36-md { grid-area: 1 / 1; z-index: calc(10 - var(--k)); transform: translateY(calc(var(--k) * 13px)) scale(calc(1 - var(--k) * .06)); opacity: calc(1 - var(--k) * .28); transition: transform .45s cubic-bezier(.2, .9, .3, 1.15), opacity .45s; }
@@ -351,7 +351,7 @@ html body .shr-qr .se-qr-logo img.shr-qr-se { width: 100%; height: 100%; object-
 
 /* R36 J7: when a drawer or a pop-up opens (cart, menu, any dialog) the sticky search bar steps under it, so its Compare
    and search never cover the drawer's own header or block its buttons */
-html:has(aside[data-drawer], .cz-veil, .wc-veil, .ct-veil, [role="dialog"][aria-modal="true"]) body .shop-dock.shop-dock.shop-dock:not(:has(.ss.open)) { z-index: 1 !important; pointer-events: none !important; filter: blur(4px); opacity: .5; transition: opacity .2s, filter .2s; }
+html.se-o-draw.se-o-draw body .shop-dock.shop-dock.shop-dock:not(:has(.ss.open)) { z-index: 1 !important; pointer-events: none !important; filter: blur(4px); opacity: .5; transition: opacity .2s, filter .2s; }
 /* R36 J6: the "nothing to compare yet" note is light by default and graphite only in dark mode */
 html body .cmp-hint { background: linear-gradient(180deg, #FFFFFF, #F6F7F9) !important; color: #26282B !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 18px 40px -14px rgba(38,40,43,.45), 0 0 24px -8px rgba(247,192,50,.55) !important; }
 html body .cmp-hint::before { background: #FFFFFF !important; border-left: 1px solid rgba(247,192,50,.55) !important; border-top: 1px solid rgba(247,192,50,.55) !important; }

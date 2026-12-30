@@ -124,7 +124,7 @@ html body :is(.sn2-p, .sgp-c p, .st-hello p) { hyphens: manual !important; -webk
 /* messages: the older ones are a touch smaller under the newest */
 html body .se-toasts .se-toast:nth-child(n + 2) { scale: .96; opacity: .94; } html body .se-toasts .se-toast { transition: scale .3s, opacity .3s; }
 /* an achievement and a message at the same moment: the message waits right under it, they never cover each other */
-html body:has(.mdt3-dock) .se-toasts { translate: 0 calc(78px + 13px); } html body .se-toasts { transition: translate .35s cubic-bezier(.2,.8,.2,1); }
+html.se-o-medal body .se-toasts { translate: 0 calc(78px + 13px); } html body .se-toasts { transition: translate .35s cubic-bezier(.2,.8,.2,1); }
 /* one close button for every pop-up: soft grey rounded square, yellow with a quarter turn when touched */
 html body :is(.cx2 .cx2-x, .cx2.lit .cx2-x, .sn2 .sn2-x, .se-soon-x, .wc-x, .stp-x, .shs-x, .mc-x, .lvs-x, .dp-x, .cv-x, .b3-x, .fp-x, .fm-x, .cdt-x) { border-radius: 11px !important; border: 0 !important; background: #F0F1F3 !important; color: #26282B !important; -webkit-text-fill-color: #26282B; box-shadow: none !important; transition: background .2s, transform .2s !important; }
 @media (hover: hover) { html body :is(.cx2 .cx2-x, .cx2.lit .cx2-x, .sn2 .sn2-x, .se-soon-x, .wc-x, .stp-x, .shs-x, .mc-x, .lvs-x, .dp-x, .cv-x, .b3-x, .fp-x, .fm-x, .cdt-x):hover { background: #F7C032 !important; color: #26282B !important; transform: rotate(90deg) !important; } }
@@ -506,8 +506,8 @@ html body header .se-nav-right:not(#r0):not(#r1):not(#r2) .se-status-pop .se-sta
 html:not([data-theme="dark"]) body header .se-nav-right:not(#r0):not(#r1):not(#r2) .se-status-pop .se-status-x { background: #E6E8EC !important; color: #26282B !important; }
 @media (hover: hover) { html body header .se-nav-right:not(#r0):not(#r1):not(#r2) .se-status-pop .se-status-x:hover { background: #F7C032 !important; color: #26282B !important; } }
 html body header .se-status.shut .se-status-pop { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-html body:has(.se-status:not(.shut):hover, .se-status:not(.shut):focus-within, .nb-list, .lgm, .cdr-x, [role="dialog"][aria-modal="true"]:not(.lvs-veil)) .mdt-dock { opacity: 0; pointer-events: none; transition: opacity .16s; }
-html body:has(.se-status:not(.shut):hover, .se-status:not(.shut):focus-within, .nb-list, .lgm, .cdr-x, [role="dialog"][aria-modal="true"]:not(.lvs-veil)) .mdt-dock * { animation-play-state: paused !important; }
+html.se-o-busy.se-o-busy.se-o-busy body .mdt-dock { opacity: 0; pointer-events: none; transition: opacity .16s; }
+html.se-o-busy.se-o-busy.se-o-busy body .mdt-dock * { animation-play-state: paused !important; }
 html body:not(#r0):not(#r1) .cdr-x { width: 34px !important; height: 34px !important; border: 0 !important; background: #E6E8EC !important; color: #26282B !important; }
 html[data-theme="dark"] body:not(#r0):not(#r1) .cdr-x { background: #56585A !important; color: #fff !important; }
 @media (hover: hover) { html body:not(#r0):not(#r1):not(#r2) .cdr-x:hover { background: #F7C032 !important; color: #26282B !important; } }
@@ -704,3 +704,5 @@ html body .wf .wf-stage3 > .wf-ct3.drop { animation: wfLower44 .6s cubic-bezier(
 @media (prefers-reduced-motion: reduce) { html body .wf .wf-stage3 > .wf-ct3.drop { animation: none !important; } }
 /* the pallet picture is not mirrored in right-to-left, so the free corner for finished pallets is the right one there too */
 html[dir='rtl'] body .wf .wf-row img { left: auto !important; right: calc(4% + var(--i) * 11%) !important; }
+/* "We source it for you" takes two lines when it must, so the button beside it stays on one */
+@media (min-width: 1101px) { html body:not(#r0) #families .wo-from:has(> b:only-child) { white-space: normal; flex: 1 1 0; min-width: 72px; text-wrap: balance; } html body:not(#r0) #families .wo-from:has(> b:only-child) + .wo-shop { flex: 0 1 auto; max-width: 70%; } }

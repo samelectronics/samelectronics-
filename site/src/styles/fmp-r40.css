@@ -50,7 +50,7 @@ html body .fmq-devs { gap: 6px; overflow: visible; } html body .fmq-devs button 
 html body .fmq-devs button .fmq-dph { width: 20px; height: 28px; } html body .fmq-devs button .fmq-dph img { max-width: 20px; max-height: 26px; }
 html body .fmq-b small { white-space: nowrap; } html body .fmq-b:has(.fmq-np) small { display: none; }
 /* a medal that is on screen when a pop-up opens goes behind it */
-html:is(:has([role='dialog'][aria-modal='true']), :has(.fp-scrim)) body .mdt3-dock.mdt3-dock.r36-stack.r36-stack { z-index: 150 !important; }
+html:is(.se-o-dlg.se-o-dlg, .se-o-fps) body .mdt3-dock.mdt3-dock.r36-stack.r36-stack { z-index: 150 !important; }
 @media (max-width: 760px) {
   html body .fp-part { flex-wrap: wrap; } html body .fp-part em { flex-basis: 100%; padding-inline-start: 30px; margin-top: -4px; text-align: start; white-space: nowrap; }
   html body .fp-part .fp-pn { flex: 1 1 0; min-width: 0; }
