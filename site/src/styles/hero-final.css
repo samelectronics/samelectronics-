@@ -1110,8 +1110,8 @@ html body section#circuit.mx { display: block !important; padding-top: clamp(64p
 #circuit.mx .mx-stage { --rx: 0deg; --ry: 0deg; --gx: 30%; --gy: 20%; position: relative; height: 600px; min-width: 0; user-select: none; -webkit-user-select: none; }
 #circuit.mx .mx-glow { position: absolute; left: 50%; top: 46%; width: 92%; aspect-ratio: 1.5; translate: -50% -50%; border-radius: 50%; pointer-events: none; filter: blur(30px); transition: background .8s; animation: mxBreath 6s ease-in-out infinite;
   background: radial-gradient(closest-side, rgba(247,192,50,.22), rgba(247,192,50,.06) 60%, transparent); }
-#circuit.mx .mx-stage.k-grid .mx-glow { background: radial-gradient(closest-side, rgba(255,200,60,.34), rgba(247,192,50,.08) 60%, transparent); }
-#circuit.mx .mx-stage.k-circle .mx-glow { background: radial-gradient(closest-side, rgba(225,232,245,.22), rgba(200,210,230,.06) 60%, transparent); }
+#circuit.mx .mx-stage.sk-grid .mx-glow { background: radial-gradient(closest-side, rgba(255,200,60,.34), rgba(247,192,50,.08) 60%, transparent); }
+#circuit.mx .mx-stage.sk-circle .mx-glow { background: radial-gradient(closest-side, rgba(225,232,245,.22), rgba(200,210,230,.06) 60%, transparent); }
 @keyframes mxBreath { 50% { opacity: .7; scale: .96; } }
 #circuit.mx .mx-stack { position: absolute; left: 50%; top: 47%; width: min(470px, 78%); aspect-ratio: 1.586; translate: -58% -50%; perspective: 1600px; }
 #circuit.mx .mx-slot { position: absolute; inset: 0; cursor: pointer; outline: none; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.85,.2,1), filter .7s, opacity .7s; }

@@ -80,15 +80,13 @@ function bus(pts: [number, number][], offs: number[]): string[] {
     return (i ? 'L' : 'M') + (p[0] + mx * k).toFixed(1) + ' ' + (p[1] + my * k).toFixed(1);
   }).join(''));
 }
-/** the routing (card is 440 x 277): hologram into the medallion, the medallion out to the right edge and up to the top edge,
- *  and a short pair along the bottom between the level and the number; pads mark where a track lands on a part */
+/** the routing (card is 440 x 277): hologram into the medallion, the medallion out to the right edge and up to the top edge; pads mark where a track lands on a part */
 const TRACES: string[] = [
   ...bus([[180, 100], [214, 100], [232, 118], [251, 118]], [-5, 0, 5]),
   ...bus([[352, 129], [378, 129], [398, 109], [440, 109]], [-5, 0, 5]),
   ...bus([[301, 78], [301, 54], [323, 32], [440, 32]], [-5, 0, 5]),
-  ...bus([[120, 243], [148, 243], [160, 231], [268, 231]], [-3.5, 3.5]),
 ];
-const PADS: [number, number][] = [[180, 95], [180, 100], [180, 105], [268, 227.5], [268, 234.5], [120, 239.5], [120, 246.5]];
+const PADS: [number, number][] = [[180, 95], [180, 100], [180, 105]];
 function Traces({ lit }: { lit: number }) {
   return (
     <svg className="mx-trace" viewBox="0 0 440 277" aria-hidden="true">
@@ -230,7 +228,7 @@ export default function SECircuit() {
         </div>
 
         <div className="mx-r">
-        <div className={'mx-stage k-' + MAT[kind]} ref={stage} onPointerMove={tilt} onPointerLeave={untilt}>
+        <div className={'mx-stage sk-' + MAT[kind]} ref={stage} onPointerMove={tilt} onPointerLeave={untilt}>
           <span className="mx-glow" aria-hidden="true" />
           <div className="mx-stack" ref={stack}>
             {order.slice().reverse().map((k) => {
