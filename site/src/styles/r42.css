@@ -42,7 +42,7 @@ html[dir='rtl'] body #circuit.mx .mx-panel .mx-track button:first-child small { 
 #story .st-circ2.on .stc2 .f { opacity: 1; animation: stc2Run 4.2s calc(var(--k) * -.83s) linear infinite; } @keyframes stc2Run { to { stroke-dashoffset: -100; } }
 #story .stc2 .n { fill: #26282B; stroke: rgba(38,40,43,.22); stroke-width: 5; }
 @media (max-width: 1360px) { #story .stc2 { width: 60px; } #story .stc2 svg { margin-left: -24px; } }
-@media (max-width: 1100px) { #story .stc2 { width: 22px; opacity: .8; } #story .stc2 svg { margin-left: -44px; } }
+@media (max-width: 1100px) { html body #story .stc2 { display: none; } } /* upright: the margin is too narrow for a circuit; only cut-off pieces of it showed beside the cards */
 @media (prefers-reduced-motion: reduce) { #story .stc2 .f { animation: none !important; opacity: 0 !important; } }
 /* white cards, not cream; every map centred on its own pin */
 html body #story .st-ph-map svg { width: 215% !important; height: 215% !important; left: calc(-81% + var(--mx0, 0%)) !important; top: calc(-60% + var(--my0, 0%)) !important; } #story .m0 { --mx0: -12%; } #story .m1 { --mx0: 10%; --my0: 8%; } #story .m2 { --mx0: 14%; --my0: -8%; } #story .m4 { --mx0: 13%; }
@@ -706,3 +706,8 @@ html body .wf .wf-stage3 > .wf-ct3.drop { animation: wfLower44 .6s cubic-bezier(
 html[dir='rtl'] body .wf .wf-row img { left: auto !important; right: calc(4% + var(--i) * 11%) !important; }
 /* "We source it for you" takes two lines when it must, so the button beside it stays on one */
 @media (min-width: 1101px) { html body:not(#r0) #families .wo-from:has(> b:only-child) { white-space: normal; flex: 1 1 0; min-width: 72px; text-wrap: balance; } html body:not(#r0) #families .wo-from:has(> b:only-child) + .wo-shop { flex: 0 1 auto; max-width: 70%; } }
+
+/* a hint too long for its field ends in dots, never cut through a letter */
+html body :is(input, textarea)::placeholder { text-overflow: ellipsis; } html body input:placeholder-shown { text-overflow: ellipsis; }
+/* three long labels on a narrow phone */
+@media (max-width: 480px) { html[lang='om'] body:not(#r0):not(#r1):not(#r2) #repair .rp-val > span { font-size: 17px !important; } html:is([lang='ru'], [lang='tl']) body:not(#r0):not(#r1):not(#r2) a .hb-tk .tk-s, html:is([lang='ru'], [lang='tl']) body:not(#r0):not(#r1):not(#r2) a .hb-tk .tk-s * { letter-spacing: -.03em !important; } html body:not(#r0):not(#r1):not(#r2) #wholesale .wf-tiers li small { font-size: 9px !important; letter-spacing: -.02em !important; } }
