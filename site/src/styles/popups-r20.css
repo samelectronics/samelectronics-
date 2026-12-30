@@ -1480,7 +1480,7 @@ html body .fq-foot a.fq-more { display: inline-flex !important; align-items: cen
     background:
       radial-gradient(28% 70% at 50% -6%, rgba(255,246,228,.14), rgba(255,246,228,.06) 40%, rgba(255,246,228,0) 72%),
       radial-gradient(40% 9% at 50% 96%, rgba(80,81,85,.9), rgba(44,45,48,.5) 50%, rgba(36,37,40,0) 100%),
-      radial-gradient(34% 60% at 104% 40%, rgba(255,196,110,.16), rgba(255,196,110,0) 75%),
+      radial-gradient(34% 60% at 104% 40%, rgba(250,200,52,.16), rgba(250,200,52,0) 75%),
       radial-gradient(30% 50% at -4% 62%, rgba(247,192,50,.08), rgba(247,192,50,0) 75%); }
   html body #teardown > div:first-child > div:first-child::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:

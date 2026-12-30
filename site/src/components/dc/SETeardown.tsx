@@ -92,7 +92,7 @@ function render(v: Vals) {
                       position: 'absolute',
                       inset: '0',
                       background:
-                        'radial-gradient(44% 72% at 104% 36%,rgba(255,196,110,.2) 0%,rgba(255,196,110,.07) 48%,rgba(255,196,110,0) 80%)',
+                        'radial-gradient(44% 72% at 104% 36%,rgba(250,200,52,.2) 0%,rgba(250,200,52,.07) 48%,rgba(250,200,52,0) 80%)',
                     }}
                   ></div>
                 </div>

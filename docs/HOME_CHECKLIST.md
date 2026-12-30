@@ -19,7 +19,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] H11 Colours still an issue; pop-ups don't share rules (contact us inside Samsoom shows a different white style)
 - [ ] H12 Animations and speed still an issue
 - [ ] H13 Samsoom lost his touches and his jokes
-- [ ] H14 Part family pictures: horrible, cartoonish, wrong size, wrong place
+- [~] H14 Part family pictures: horrible, cartoonish, wrong size, wrong place **See AD6, AD8 to AD10.**
 - [~] H15 Loading screen still cheap: black outline plus a spinning thing, when there is already a glow loading circle
   - R40: outline, comet, sparks and second ring deleted; one glowing circle; first visit + page switch, laptop and phone
 - [ ] H16 When something is fixed, fix it everywhere it appears
@@ -56,7 +56,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H40 Samsoom in round frames always framed the same, not zoomed out (language, contact us) → no round crops: full body on the same studio stage everywhere
 - [ ] H41 WhatsApp and WeChat icons look cartoonish; check every button
 - [~] H42 Cookies pop-up: the best it can be → Samsoom eats the cookie (bite, the phone itself bulges, crumbs); owner loved the opening; viewed laptop, tablet, phone, Arabic
-- [ ] H43 Families: change them everywhere; every part the same width and height; screens show front and back side by side at one size; no repeating; ultra-real 3D light, shadow, colour, material
+- [~] H43 Families: change them everywhere; every part the same width and height; screens show front and back side by side at one size; no repeating; ultra-real 3D light, shadow, colour, material **One slot height for every family, front only (AD10).**
 - [ ] H44 Teardown ad and rig ad still cheap and bland **R41 29 Dec: teardown and rig ads R41, viewed en + ar and inside their phones.** **REJECTED by the owner 29 Dec (evening): see the block below.**
 - [~] H45 Rig: hold the scroll until Quality, Warranty and Price are all ticked, then the ad **R41 29 Dec: ad waits for the three ticks (standby logo before); laptop scroll, phone (ar) and tablet by real swipes; both end buttons full size, graphite and white, in view at 1440x900 and 1920; at 1280x720 they sit just under the fold.**
 - [~] H46 Rig: the two buttons at the very end don't follow the button rules → same button keys
@@ -113,7 +113,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] B9 "Regarding the background ... teardown is not as realistic ... give it some quality and time ... the depth, the light ... i feel you lowered some of the websites' quality everywhere after all the edits"
 - [ ] B10 "for the teardown ad, dude, I never asked u to slow it down ... The teardown ad is independent of the other ads ... improvements; love it but the presentation of the components needs improvement and ... qualiti **R41 29 Dec: fast, own story: take any phone apart, every family with the real carton and live count.** **REJECTED by the owner 29 Dec (evening): see the block below.**
 - [ ] B11 "when phone closes up make sure the quality is top level and real ... not looking broken and no kicking me down to what we offer scroll gently"
-- [ ] B12 "the blurred moving yellow cicles arent liek the shop one in ehaders ... theyre like barely moving and barely there living"
+- [~] B12 "the blurred moving yellow cicles arent liek the shop one in ehaders ... theyre like barely moving and barely there living" **The lights are the clean brand yellow of the Shop header with a hot core; the brown ones are gone.**
 - [ ] C1 "scrolling form teardown to the what we offer ... smooth fade and shadowy effect ... but the yellow faded glow by mouse is cut in a ugly way ... allow any kind of mouse glow to smoothly continue or slowly fade 
 - [ ] D1 "make this a universal rule: circuits that are yellow cant have a white light; it must be a smooth yellow, like an energy light with shine, not weird highlights or 2d bland color"
 - [ ] D2 "this page man, do iu have any suggestions? it looks a bit bland and boring ... cover mroe details ... the colors i felet ehyre black not graphite?? i dotn see detials in the rpesention of products or shadows o
@@ -177,11 +177,11 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [ ] AD3 No wall of grades / qualities / makers over the whole screen ("spam").
 - [ ] AD4 No giant "SAM" then "ELECTRONICS".
 - [ ] AD5 iPad, teardown and rig ads all look cheap: redo the design, not the timing.
-- [ ] AD6 Part pictures are still ugly: quality control on every one, not only the same size.
+- [~] AD6 Part pictures are still ugly: quality control on every one, not only the same size. **Every family, all 15 brands and all 30 sub-parts viewed on contact sheets, faults redone (30 Dec).**
 - [ ] AD7 Work one thing at a time, Home first; look at the design critically before calling it done.
-- [ ] AD8 (30 Dec) "i wanted the parts without a plastic tray or anything, floating pls, just like u layed them out but floating instead": no tray, no holder under any part; same layout, same size, floating with a soft real shadow.
-- [ ] AD9 (30 Dec) "the back covers still look cheap as hell, very cheap and unreal": rebuild the back cover material, lens rings, edge and light; every brand.
-- [ ] AD10 (30 Dec) "no need to put back and front of each part, front will do": every family, brand and sub-part shows the front only; the back stays only as its own picture in the product gallery. (Replaces the front-and-back part of H14/H43.)
+- [~] AD8 (30 Dec) "i wanted the parts without a plastic tray or anything, floating pls, just like u layed them out but floating instead": no tray, no holder under any part; same layout, same size, floating with a soft real shadow. **Trays removed, parts float with a soft shadow, all pictures re-rendered.**
+- [~] AD9 (30 Dec) "the back covers still look cheap as hell, very cheap and unreal": rebuild the back cover material, lens rings, edge and light; every brand. **New cover material, lens glass and edges, all 15 brands viewed.**
+- [~] AD10 (30 Dec) "no need to put back and front of each part, front will do": every family, brand and sub-part shows the front only; the back stays only as its own picture in the product gallery. (Replaces the front-and-back part of H14/H43.) **All re-rendered front only; tempered glass and screen protector no longer show an opened phone.**
 
 ## Added 30 Dec (owner, live)
 - [~] BAR1 "the bar of the tablet can be much better and look like the normal laptop one": logo, Find My Part, opening hours in full, language, bell, help, account, cart, menu in one row (hb.cjs 820 en/ar/es/ru, 768 de/fr viewed; hfit.cjs: no overlap or cut word in the languages measured).
