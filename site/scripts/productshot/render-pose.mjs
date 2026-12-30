@@ -93,8 +93,16 @@ await p.route('http://shot.local/**', (r) => {
 p.on('pageerror', (e) => console.error('page error', e.message));
 for (const id of only) {
   const j = JOBS[id]; if (!j) { console.error('no job', id); continue; }
-  await p.goto('http://shot.local/pose.html?' + new URLSearchParams({ ...j, ...(args.extra ? Object.fromEntries(args.extra.split(',').map((kv) => kv.split('='))) : {}), w: args.w || '2400' }));
+  await p.goto('http://shot.local/pose.html?' + new URLSearchParams({ ...j, ...(args.glb ? { ink: '1' } : {}), ...(args.extra ? Object.fromEntries(args.extra.split(',').map((kv) => kv.split('='))) : {}), w: args.w || '2400' }));
   await p.waitForFunction(() => window.__done, null, { timeout: 300000 });
+  // --glb <dir>: the same 3D models leave as files for the path tracer (studio.py, the renderer of the cartons)
+  if (args.glb) { fs.mkdirSync(args.glb, { recursive: true });
+    const r = await p.evaluate(async () => { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'); const s = window.__scene, c = window.__cam; s.updateMatrixWorld(true); c.updateMatrixWorld(true);
+      const drop = []; s.traverse((o) => { const m = o.material && (Array.isArray(o.material) ? o.material[0] : o.material); if (o.isLight || (m && m.isShadowMaterial) || (o.isSprite) || (m && m.name === 'SHEEN')) drop.push(o); }); s.traverse((o) => { [].concat(o.material || []).forEach((m) => { if (m.blending === 2) m.name = 'ADDGLASS'; }); if (o.isMesh && o.position.y === 0.002) drop.push(o); }); // painted contact shadows go: the studio casts real ones; added light = a clear pane
+      drop.forEach((o) => o.parent && o.parent.remove(o));
+      const buf = await new GLTFExporter().parseAsync(s, { binary: true, onlyVisible: true, maxTextureSize: 2048 }); let t = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+      return { b: btoa(t), cam: { m: c.matrixWorld.toArray(), fov: c.fov, aspect: c.aspect, view: c.view, zoom: c.zoom } }; });
+    fs.writeFileSync(path.join(args.glb, id + '.glb'), Buffer.from(r.b, 'base64')); fs.writeFileSync(path.join(args.glb, id + '.json'), JSON.stringify(r.cam)); console.log('model', id); continue; }
   const png = path.join(PNG, id + '.png');
   await p.locator('canvas').screenshot({ path: png, omitBackground: true });
   if (args.shot) { console.log('preview', png); continue; }

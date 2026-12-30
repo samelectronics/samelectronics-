@@ -105,18 +105,27 @@ function Scene({ k }: { k: string }) {
   );
 }
 
-/** R6 §12: one real carton render, placed on its cell of the isometric pallet (scripts/palletfilm) */
-function Carton({ c }: { c: any }) {
-  const cell = PALLET_CELLS[c.i] || PALLET_CELLS[0];
+const srcs = (l: string) => ({ src: PL(l), srcSet: PL(l) + ' 600w, ' + PL2(l) + ' 1200w', sizes: '(max-width: 700px) 92vw, 760px' });
+const at = (i: number, k: 'dx' | 'dy') => (((PALLET_CELLS[i] || PALLET_CELLS[0])[k] / (k === 'dx' ? PALLET_FRAME.w : PALLET_FRAME.h)) * 100).toFixed(3) + '%';
+
+/** R44.7: the pallet is a true photo for every load (n1..n17, scripts/palletfilm/blender): each carton shades the wood and
+ *  its neighbours. New cartons are lowered in one by one, then the picture becomes the photo of exactly that load. */
+function PalletLoad({ n, full, wait }: { n: number; full: boolean; wait: number }) {
+  const [on, setOn] = React.useState(0), base = full ? 'full' : on ? 'n' + Math.min(on, 17) : 'pallet', first = on === 0 ? wait : 0;
+  React.useEffect(() => {
+    if (n <= on) { if (n < on) setOn(n); return; }
+    let live = true; const im = new Image(), a = srcs(n >= 18 ? 'full' : 'n' + n); im.sizes = a.sizes; im.srcset = a.srcSet; im.src = a.src;
+    const ready = im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+    const t = window.setTimeout(() => { ready.then(() => { if (live) setOn(n); }); }, (first + (n - on - 1) * 0.08 + 0.62) * 1000);
+    return () => { live = false; window.clearTimeout(t); };
+  }, [n, on, first]);
   return (
-    <img
-      className={'wf-ct3' + (c.drop ? ' drop' : '')}
-      src={PL('carton')}
-      srcSet={PL('carton') + ' 1x, ' + PL2('carton') + ' 2x'}
-      alt=""
-      draggable={false}
-      style={{ ['--x' as string]: ((cell.dx / PALLET_FRAME.w) * 100).toFixed(3) + '%', ['--y' as string]: ((cell.dy / PALLET_FRAME.h) * 100).toFixed(3) + '%', zIndex: 10 + cell.z, animationDelay: c.dl } as React.CSSProperties}
-    />
+    <>
+      <img key={base} loading="lazy" decoding="sync" className="wf-pal3" {...srcs(base)} alt="" draggable={false} />
+      {full ? null : Array.from({ length: Math.max(0, n - on) }, (_, k) => on + k).map((i, k) => (
+        <img key={'c' + i} className="wf-ct3 drop" {...srcs('carton')} alt="" draggable={false} style={{ ['--x' as string]: at(i, 'dx'), ['--y' as string]: at(i, 'dy'), zIndex: 10 + i, animationDelay: (first + k * 0.08).toFixed(2) + 's' } as React.CSSProperties} />
+      ))}
+    </>
   );
 }
 
@@ -355,14 +364,8 @@ function render(v: Vals) {
               ))}
             </div>
             <div className="wf-stage3" key={'p' + v.rowN} data-roll={v.roll ? '1' : undefined} aria-label={v.n + ' cartons on the pallet'}>
-              <img loading="lazy" decoding="async" className="wf-pal3" src={PL('pallet')} srcSet={PL('pallet') + ' 1x, ' + PL2('pallet') + ' 2x'} alt="" draggable={false} />
-              {v.seen && !v.full ? (v.cartons || []).map((c: any) => <Carton key={c.key} c={c} />) : null}
-              {v.full ? (
-                <>
-                  <img loading="lazy" decoding="async" className="wf-full3" src={PL('full')} srcSet={PL('full') + ' 1x, ' + PL2('full') + ' 2x'} alt="" draggable={false} />
-                  <span className="wf-filmshine" aria-hidden="true" />
-                </>
-              ) : null}
+              <PalletLoad n={v.seen ? v.n : 0} full={v.seen && v.full} wait={v.roll ? 0.9 : 0.35} />
+              {v.full ? <span className="wf-filmshine" aria-hidden="true" /> : null}
             </div>
             {v.roll ? <span className="wf-fork" key={'f' + v.roll} aria-hidden="true" /> : null}
             {v.roll ? <img loading="lazy" decoding="async" className="wf-going" key={'g' + v.roll} src={PL('full')} alt="" aria-hidden="true" /> : null}

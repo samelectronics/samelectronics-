@@ -1,6 +1,7 @@
 """The shipping pallet as a path-traced product photo (Blender as a Python module: pip install bpy).
-python scene.py <textures dir> <out.png> <layer: full|pallet|carton|single|hero> <width> <samples>
-Same sizes and same isometric camera as ../scene.html, so src/content/palletCells.ts still fits; `hero` is a camera shot."""
+python scene.py <textures dir> <out.png> <layer: full|pallet|carton|single|bare|hero|n1..n17> <width> <samples>
+Same sizes and same isometric camera as ../scene.html, so src/content/palletCells.ts still fits; `hero` is a camera shot, n<k> is
+the pallet with the first k cartons on it, each casting its real shadow."""
 import bpy, sys, math, random
 from mathutils import Vector
 T, OUT, LAYER, W, SPP = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
@@ -58,13 +59,16 @@ def strap(x):          # black packing straps round the load
     m = bpy.data.materials.get('strap') or mat('strap', col=(.022, .023, .025, 1), rough=.38, spec=.5); h = 3 * (CH + .004)
     box((x, PH + h + .0012, 0), (.017, .0016, .83), [m], .0004); box((x, PH + h / 2 - .02, .4155), (.017, h + .045, .0016), [m], .0004); box((x, PH + h / 2 - .02, -.4155), (.017, h + .045, .0016), [m], .0004)
     box((x, PH + h * .62, .418), (.024, .03, .004), [iron], .001)
-if LAYER in ('pallet', 'full', 'hero'): pallet()
-if LAYER in ('full', 'hero'):
+LOAD = int(LAYER[1:]) if LAYER[1:].isdigit() else 18; STACK = LAYER in ('full', 'hero') or LOAD < 18
+if LAYER == 'pallet' or STACK: pallet()
+if STACK:
+    k = 0
     for l in range(3):
         for r in range(2):
             for c in range(3):
-                p = cell(c, r, l); carton(p[0] + R.uniform(-.002, .002), p[1], p[2] + R.uniform(-.003, .002), R.uniform(-.006, .006))
-    for x in (-.295, .295): strap(x)
+                k += 1; p = cell(c, r, l)
+                if k <= LOAD: carton(p[0] + R.uniform(-.002, .002), p[1], p[2] + R.uniform(-.003, .002), R.uniform(-.006, .006))
+    for x in (-.295, .295) if LOAD == 18 else (): strap(x)
 if LAYER == 'carton': carton(*cell(0, 0, 0))
 if LAYER in ('single', 'bare'): carton(0, CH / 2, 0, .2)
 def area(p, to, size, power, col=(1, 1, 1)):

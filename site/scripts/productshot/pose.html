@@ -96,7 +96,7 @@ const rshape = (w, h, r) => { const s = new THREE.Shape(), x0 = -w / 2, y0 = -h 
 // small builders for the kit parts (owner, 27 Oct)
 const RB = (w, h, d, r, m) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 6, Math.min(r, d / 2 - 0.0005, w / 2 - 0.0005, h / 2 - 0.0005)), m);
 const roundPlate = (w, h, d, r, m) => { const g = new THREE.ExtrudeGeometry(noDup(rshape(w, h, r)), { depth: d - 0.006, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelOffset: -0.003, bevelSegments: 2, curveSegments: 32 }); g.translate(0, 0, -(d - 0.006) / 2); return new THREE.Mesh(g, m); }; // R42: RB clamps its corner to half the depth, so thin plates came out square
-const YP = '#F9A300'; // R42: brand yellow as printed ink: the film tone curve dulls #F7C032, this lands on it in the final picture
+const YP = Q.get('ink') ? '#F7C032' /* the path tracer keeps the ink as it is */ : '#F9A300'; // R42: brand yellow as printed ink: the film tone curve dulls #F7C032, this lands on it in the final picture
 const CY = (r, d, m, seg = 40) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d, seg), m); c.rotation.x = PI / 2; return c; };
 // R22 #25 (owner: "the small parts are so cheap and 3D cartoon… the shades, the colours, the materials, the textures"): real metal is
 // brushed, so its roughness carries fine lines along the grain and anisotropic highlights stretch along them; real black plastic and
@@ -539,14 +539,14 @@ function productBase() {
       const on = new THREE.MeshPhysicalMaterial({ map: boot, emissive: 0xffffff, emissiveMap: boot, emissiveIntensity: 0.9, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
       sc.traverse((m) => { if (!m.isMesh) return; if (m.material === black) m.material = on; else if (Array.isArray(m.material) && m.material[0] === black) m.material = [on, m.material[1]]; }); g.userData.noBox = true; }
     if (ITEM === 'crack') { const b = take(S.L[7]); b.position.z = -0.14; g.add(b);
-      const ct = cv(768, 1588, (x, w, h) => { x.fillStyle = '#060607'; x.fillRect(0, 0, w, h); drawCrack(x, w, h, false); }), cb = cv(768, 1588, (x, w, h) => drawCrack(x, w, h, true)); cb.colorSpace = THREE.NoColorSpace;
+      const ct = cv(768, 1588, (x, w, h) => { x.fillStyle = '#060607'; x.fillRect(0, 0, w, h); drawCrack(x, w, h, false); if (Q.get('ink')) for (let q = 0; q < 5; q++) drawCrack(x, w, h, false); }), cb = cv(768, 1588, (x, w, h) => drawCrack(x, w, h, true)); cb.colorSpace = THREE.NoColorSpace;
       const glass = new THREE.MeshPhysicalMaterial({ map: ct, bumpMap: cb, bumpScale: 3, roughness: 0.1, clearcoat: 0.35, clearcoatRoughness: 0.04, envMapIntensity: 1.7 });
       const pg = new THREE.ShapeGeometry(rshape(PW - 0.03, PH - 0.03, S.R - 0.015), 32); { const p = pg.attributes.position, uv = pg.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / PW + 0.5, p.getY(i) / PH + 0.5); }
       const pane = new THREE.Mesh(pg, glass); pane.position.z = 0.0215; g.add(pane); }
     if (ITEM === 'film') { // owner (28 Oct): the repair as a FILM (frames rendered one by one, ?f=0..1): the cracked phone opens
       // like a book, the cracked screen slides out, the new screen slides in, it closes and boots. Real parts, no cartoon tools.
       const b = take(S.L[7]); b.position.z = -0.14; g.add(b); [3, 4, 2].forEach((k) => { const l = take(S.L[k]); l.position.z = -0.1; g.add(l); });
-      const ct = cv(768, 1588, (x, w, h) => { x.fillStyle = '#060607'; x.fillRect(0, 0, w, h); drawCrack(x, w, h, false); }), cb = cv(768, 1588, (x, w, h) => drawCrack(x, w, h, true)); cb.colorSpace = THREE.NoColorSpace;
+      const ct = cv(768, 1588, (x, w, h) => { x.fillStyle = '#060607'; x.fillRect(0, 0, w, h); drawCrack(x, w, h, false); if (Q.get('ink')) for (let q = 0; q < 5; q++) drawCrack(x, w, h, false); }), cb = cv(768, 1588, (x, w, h) => drawCrack(x, w, h, true)); cb.colorSpace = THREE.NoColorSpace;
       const glass = new THREE.MeshPhysicalMaterial({ map: ct, bumpMap: cb, bumpScale: 3, roughness: 0.1, clearcoat: 0.35, clearcoatRoughness: 0.04, envMapIntensity: 1.7 });
       const pg = new THREE.ShapeGeometry(rshape(PW - 0.03, PH - 0.03, S.R - 0.015), 32); { const pp = pg.attributes.position, uv = pg.attributes.uv; for (let i = 0; i < pp.count; i++) uv.setXY(i, pp.getX(i) / PW + 0.5, pp.getY(i) / PH + 0.5); }
       const pane = new THREE.Mesh(pg, glass); pane.position.z = 0.0215;
@@ -566,7 +566,7 @@ function productBase() {
         sheenTex.colorSpace = THREE.SRGBColorSpace;
         [sc, scNew].forEach((grp) => { grp.updateMatrixWorld(true); const bb = new THREE.Box3(); grp.traverse((m) => { if (m.isMesh && m.geometry) { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrix); bb.union(b); } });
           const c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
-          const pane = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.985, sz.y * 0.99), new THREE.MeshBasicMaterial({ map: sheenTex, transparent: true, depthWrite: false, toneMapped: false }));
+          const pane = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.985, sz.y * 0.99), new THREE.MeshBasicMaterial({ name: 'SHEEN', map: sheenTex, transparent: true, depthWrite: false, toneMapped: false }));
           pane.position.set(c.x, c.y, bb.max.z + 0.002); pane.renderOrder = 5; grp.add(pane); }); }
       g.userData.noBox = true;
       const cl = (v) => Math.max(0, Math.min(1, v)), seg = (f, a, d) => cl((f - a) / d), eio = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
@@ -1132,7 +1132,7 @@ if (TS && TOOL) { floor.visible = false; prod.visible = false; stand.visible = f
   const bb = new THREE.Box3().setFromObject(TOOL), c = bb.getCenter(new THREE.Vector3()), hh = Math.max(bb.max.y - bb.min.y, (bb.max.x - bb.min.x) / ASP) * 1.12;
   const d = hh / (2 * Math.tan((cam.fov * PI / 180) / 2)); cam.position.set(c.x + d * 0.18, c.y + d * 0.12, c.z + d); cam.lookAt(c); key.position.set(-4, 6, 9); }
 renderer.render(scene, cam);
-window.__done = true;
+window.__scene = scene; window.__cam = cam; window.__done = true; // __scene: read by render-pose.mjs --glb, for the path-traced studio (studio.py)
 </script>
 </body>
 </html>

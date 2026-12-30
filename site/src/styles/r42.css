@@ -72,7 +72,7 @@ html[dir='rtl'] #circuit .cx-card .cx-med { left: 16% !important; right: auto !i
 #circuit .cx-card .cr-holo { display: none !important; }
 
 /* ---- D9 · the pallet's studio: our bright yellow from wall to floor, lit from the upper left, never mustard ---- */
-html body .wf .wf-floor { background: radial-gradient(58% 40% at 50% 84%, rgba(255,247,214,.75), rgba(255,232,150,.28) 52%, rgba(247,192,50,0) 78%), radial-gradient(70% 62% at 34% 14%, #FFEDB4 0%, #FFD964 34%, rgba(247,192,50,0) 78%), linear-gradient(180deg, #FACB46 0%, #F7C032 52%, #F2B826 66%, #F7C032 100%) !important; }
+html body .wf .wf-floor { background: radial-gradient(74% 34% at 50% 68%, rgba(255,247,214,.72), rgba(255,232,150,.3) 55%, rgba(247,192,50,0) 84%), radial-gradient(70% 62% at 34% 14%, #FFEDB4 0%, #FFD964 34%, rgba(247,192,50,0) 78%), linear-gradient(180deg, #FACB46 0%, #F7C032 52%, #F2B826 66%, #F7C032 100%) !important; }
 
 /* ---- D12 · the packing bench ---- */
 .nwk { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
@@ -696,3 +696,11 @@ html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm .lgm-cur button {
 html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm .lgm-sw { width: 42px !important; min-width: 42px !important; height: 24px !important; border-radius: 99px !important; }
 html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm .sgp-x { width: 32px !important; min-width: 32px !important; height: 32px !important; }
 html body:not(#r0):not(#r1):not(#r2) header .se-nav-right .lgm button::after { display: none; }
+
+/* ---- R44.7 · Home, Wholesale: the pallet's own photographed shadow is the only one; the two painted ones hung below it ---- */
+html body .wf .wf-stage3::before, html body .wf .wf-stage3::after { display: none; }
+html body .wf .wf-stage3 > .wf-ct3.drop { animation: wfLower44 .6s cubic-bezier(.3, .7, .25, 1) both !important; }
+@keyframes wfLower44 { 0% { opacity: 0; transform: translate(var(--x), calc(var(--y) - 11%)); } 28% { opacity: 1; } 86% { transform: translate(var(--x), calc(var(--y) + .2%)); } 100% { opacity: 1; transform: translate(var(--x), var(--y)); } }
+@media (prefers-reduced-motion: reduce) { html body .wf .wf-stage3 > .wf-ct3.drop { animation: none !important; } }
+/* the pallet picture is not mirrored in right-to-left, so the free corner for finished pallets is the right one there too */
+html[dir='rtl'] body .wf .wf-row img { left: auto !important; right: calc(4% + var(--i) * 11%) !important; }

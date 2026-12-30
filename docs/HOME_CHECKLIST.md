@@ -119,7 +119,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] D2 "this page man, do iu have any suggestions? it looks a bit bland and boring ... cover mroe details ... the colors i felet ehyre black not graphite?? i dotn see detials in the rpesention of products or shadows o
 - [~] D3 "all energy light must have this shine and real look, not a cheap 2d look ... applies to the bar progress bar it shows as a bland color ... its electicoricy"
 - [ ] D4 "for the boxes now bellow ... the frame fiven to each playing ... phone repair the pallet getting filled with boxes ... none of them may go outside of that frame or touch anythign outside the boxes ... drop for
-- [ ] D5 "i already told ye for the title of each page the samll title no mroe green coircle this is a title placer not acitivty"
+- [~] D5 "i already told ye for the title of each page the samll title no mroe green coircle this is a title placer not acitivty" **30 Dec: measured on laptop (eb.cjs): no dot before any small title on Home.**
 - [~] D6 "same comments the citucit not following same color code, also the rig must feel like its rel form bottom it does but form the top oit dfoesnt at all theres no proerpper shadow ... where the hell is the ad play **R43 30 Dec: Shadow on all sides of the rig, top edge too; stamps are small filled tags; labels readable on phones; ads still to come with the ads part.**
 - [~] D7 "for the deals and arrivals the shine that plays across the ads moving on the right side, like left to right its not balanced, ... some boxes do it some dont ... no sequence ... background where the products ar **R43 30 Dec: One light crosses the deal of the day then every card, one clock; checked frame by frame in English and Arabic.**
 - [~] D8 "stock up page love it but for the steps of obrainign a trading account ... each light up ... i didnt mean ring it i meant make the grey rgaphtie it self become lie yellow like light up as a bulb then the spend **R43 30 Dec: The disc itself warms up into a lit bulb, then the trace, then the next; no ring first.**
@@ -137,7 +137,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] G2 "the lanyards are still like boxy and they move liek those old games bro on sec theryre right then suddenly boom theyre on left its like what? dude they must be as smooth as liquid" **R42: the card hangs from its clip on its own spring, one capped push per mouse pass, no hard stops: fastest jump 150 to about 10 deg/s, no overlap (ftb.cjs).**
 - [ ] G3 "i said this 10 tiems already ... repepating myself"
 - [ ] H1 "okay now for the social feed ... THE PHONE IS SOME 2D GAME THE SCREEN IS EVEN BROKEN CONTENTS GOING OUTSIDE OF THE PHONE ITSELF ... 4TH TIME I ASK"
-- [ ] H2 "MAKE THIS UNIVERSAL ALL SMALL TITLES BEFOE THE ACUTAL BIG TITLES OF EACH PAGE MUST FOLLOW SAME FONT SIZE"
+- [~] H2 "MAKE THIS UNIVERSAL ALL SMALL TITLES BEFOE THE ACUTAL BIG TITLES OF EACH PAGE MUST FOLLOW SAME FONT SIZE" **30 Dec: measured on laptop (eb.cjs): every small title is 12px, same font and spacing.**
 - [~] I1 "for the request console brother pls the right sdie is a bit idk amn it can be improved no? ... not yet ready ready" **R42 29 Dec: see H55.**
 - [~] I2 "FOR THE DIRECITONS POP UP AND GOGOLE REVEOIW ITS NTO RIGHT PLS UPDATE IT BASE DON THE UAPDTES ONES FOR COTNACT US ... WHY PHONE IN HERE? ITS MROE RELATED TO COTNACT ONE NOT THIS POP UP, also the icons and logo **R42: Directions, reviews and social cards share the contact-card frame, X, tabs, one Copy link, no phone tab; viewed on three devices.**
 - [~] J1 "in what cusomers say page the material used for grey is nto right ay all look at it and compare it to the home hero man" **R42: same hero steel as the other graphite sections, lamp removed.**
@@ -231,10 +231,10 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 
 ## Owner, 30 Dec evening (after the release) - R44
 - [ ] R44.1 Home is slow, "impossible to use": measure, fix, then sweep
-- [ ] R44.2 Circuits: the old ones were better quality; the complaint was only the PLACEMENT of those near the iPad. Now a cheap circular end. Bring the old quality back everywhere
-- [ ] R44.3 Background steel too strong: a gradient, visible at the top, going down diagonally it gets less
-- [ ] R44.4 Globe/language button opens hugely; it only holds languages and settings: a different, small opening
-- [ ] R44.5 Team names: Tarek Alchoumari (top boss), Sarwar (technician), Ameer Deen (accounting), Abdalrazak (manager on site), Mansour (operations and selling); full names later
+- [~] R44.2 Circuits: the old ones were better quality; the complaint was only the PLACEMENT of those near the iPad. Now a cheap circular end. Bring the old quality back everywhere **30 Dec: hollow end ring removed, side circuits back on the live board; hero, board, quality, deals, finale compared side by side with the old version.**
+- [~] R44.3 Background steel too strong: a gradient, visible at the top, going down diagonally it gets less **30 Dec: grain visible in the top corner, gone by about 42% on the diagonal, mirrored for Arabic.**
+- [~] R44.4 Globe/language button opens hugely; it only holds languages and settings: a different, small opening **30 Dec: a 262 px menu that unrolls from the globe; seen on laptop en ar de, tablet, phone menu, footer; nothing outside the screen.**
+- [~] R44.5 Team names: Tarek Alchoumari (top boss), Sarwar (technician), Ameer Deen (accounting), Abdalrazak (manager on site), Mansour (operations and selling); full names later **30 Dec: five names and roles on the badges; roles in 24 languages; seen on laptop en and ar.**
 - [ ] R44.6 The carton's real quality is the standard for every part and moving picture (phone being repaired too)
-- [ ] R44.7 Wholesale page gets the real pallet and cartons
-- [ ] R44.8 iPad ad: background bland, circuits inside weak; bold techy shaded, faded titles that move up and down
+- [~] R44.7 Wholesale gets the real pallet and cartons (owner, 30 Dec: "the one in Home, dont touch other sections": Home section only, not /wholesale) **30 Dec: Home only. The pallet is a path-traced photo for every load from 1 to 18 cartons, each casting its real shadow; new cartons are lowered in, then the photo of that load takes over. Loose painted shadows removed, light moved under the pallet. Seen on laptop en + ar and phone en.**
+- [~] R44.8 iPad ad: background bland, circuits inside weak; bold techy shaded, faded titles that move up and down **30 Dec: path-traced circuit wall, sparks, rolling shaded titles; seen on laptop en ar and phone en.**
