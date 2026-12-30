@@ -65,7 +65,7 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
           <section id="cz-price" className="cz-sec">
             <h3>{T('Price')} <small>AED</small></h3>
             <div className="cz-range">
-              <span className="cz-track"><i style={{ left: pct(min) + '%', right: 100 - pct(max) + '%' }} /></span>
+              <span className="cz-track"><i style={{ insetInlineStart: pct(min) + '%', insetInlineEnd: 100 - pct(max) + '%' }} /></span>
               <input type="range" min={lo} max={hi} value={min} aria-label={T('Minimum price')} onChange={(e) => setX({ ...x, min: Math.min(+e.target.value, max - 1) })} />
               <input type="range" min={lo} max={hi} value={max} aria-label={T('Maximum price')} onChange={(e) => setX({ ...x, max: Math.max(+e.target.value, min + 1) })} />
             </div>
@@ -74,7 +74,7 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
               <i />
               <label><span>{T('Max price')}</span><input type="number" inputMode="numeric" value={x.max ?? ''} placeholder={String(hi)} onChange={(e) => setX({ ...x, max: e.target.value === '' ? null : +e.target.value })} /></label>
             </div>
-            <div className="cz-quick">{[[0, 50], [50, 150], [150, 400], [400, null]].map(([a, b]) => <button key={String(a)} type="button" className="sp-chip" onClick={() => setX({ ...x, min: a, max: b })}>{b ? 'AED ' + a + '–' + b : 'AED ' + a + '+'}</button>)}</div>
+            <div className="cz-quick">{[[0, 50], [50, 150], [150, 400], [400, null]].map(([a, b]) => <button key={String(a)} type="button" className="sp-chip" onClick={() => setX({ ...x, min: a, max: b })}><bdo dir="ltr">{b ? 'AED ' + a + '–' + b : 'AED ' + a + '+'}</bdo></button>)}</div>
           </section>
           <section id="cz-brand" className="cz-sec">
             <h3>{T('Brand')}</h3>

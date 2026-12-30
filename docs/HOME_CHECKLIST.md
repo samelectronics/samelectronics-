@@ -9,7 +9,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H2 Scroll bars still not the same → one rule set for the whole site; page, header menu and Find My Part bars photographed: same glowing tube (sbar.cjs, pbar.cjs)
 - [~] H3 Language and currency pop-ups got worse: keep Samsoom, look like the welcome pop-up → rebuilt on the welcome card; viewed laptop/tablet/phone; X, Escape, outside, hold-to-pause and self-close clicked (29 Dec); studio stage
 - [~] H4 Notification sounds don't share the rules, collide and make weird noises → one sound desk (limiter, ranks, one event at a time); owner must listen
-- [~] H5 Achievement pop-up got bigger; elements and text collide → viewed top/stacked/X on laptop; no overlaps
+- [~] H5 Achievement pop-up got bigger; elements and text collide → viewed top/stacked/X on laptop; no overlaps **R45 30 Dec: rebuilt with struck metal coins and a new card; seen on laptop, tablet, phone, Arabic, level show.**
 - [~] H6 Backgrounds: rules not followed, sections don't share the Home hero material
   - R40: diagonal steel reflections like the hero on every graphite, white and yellow section; looked at 13 Home views on laptop
 - [~] H7 Ads not redesigned or tested: iPad hero, teardown, rig **R41 29 Dec: all three ads rebuilt (R41), viewed frame by frame in English and Arabic.** **REJECTED by the owner 29 Dec (evening): see the block below.** **Rebuilt 30 Dec, see AD1 to AD5.**
@@ -50,7 +50,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] H34 Teardown: better, ultra-real 3D parts, some more; Accessories get their own play → real audio parts instead of a whole board (earpiece, sensors, microphone, motor, loudspeaker); pointer, labels and caption sit on the part
 - [~] H35 Final call: Accessories come off the front (screen protector peels off), Tools come from behind the phone without changing it → protector is bending glass that curls off the front and stands beside the phone; screwdriver, tweezers, spudger, pick and suction cup slide out from behind; the phone makes room
 - [~] H36 Tutorial: the press sound builds suspense step by step, then Samsoom bursts out → rising notes + boom built; owner must listen
-- [~] H37 Achievement earned: a real show with a cinema sound → built; owner must watch and listen
+- [~] H37 Achievement earned: a real show with a cinema sound → built; owner must watch and listen **R45 30 Dec: rebuilt with struck metal coins and a new card; seen on laptop, tablet, phone, Arabic, level show.**
 - [~] H38 Currency pop-up: wide, no huge boxes, nicer flags and signs → viewed laptop and phone
 - [~] H39 Language pop-up: wide and nice → viewed laptop, phone menu, tablet menu
 - [~] H40 Samsoom in round frames always framed the same, not zoomed out (language, contact us) → no round crops: full body on the same studio stage everywhere
@@ -148,7 +148,7 @@ note of what was checked. Older ticks elsewhere do not count here. Sounds and ho
 - [~] K2 "UNIVERSAL, WHENEVER SAMSOOM APEARS IN CHIS CIRCLUALR FRAME MAKE SURE HES ALWAYS MOVING NOT EVERY JUST STANDIGN STILL"
 - [~] K3 "FOR THE TIME LENGTH OF EAHC EMSSAGE ... I ASKED FOR A SMOOTH CIR UIT YELLOWISH AND SAME COLOR AS SAM ELECOTRNICS YELLOW LIKE RUNNIGN RIGHT UDNER BOX BUT STIKED TO IT AS IF ITS PART OF IT ... THE POP UPS LOOK A (30 Dec: the timer runs as a yellow line inside the bottom edge of the message; seen on laptop.)
 - [~] K4 "THE ACHEIEVMTNS NEED TO BE IMRPOVED ... POP UPS ARENT NCIE ... NOT HEAVY AND WOW LOOKING ... PLS finalize them and plan them out better, and the different levels"
-- [~] K5 "Maybe idk when u collec tall of them form one level a huge pop up shows ... entropy ... sound effect of each achievement flying in ... spread in order then the level the message ... buttons and x on top ... qu
+- [~] K5 "Maybe idk when u collec tall of them form one level a huge pop up shows ... entropy ... sound effect of each achievement flying in ... spread in order then the level the message ... buttons and x on top ... qu **R45 30 Dec: rebuilt with struck metal coins and a new card; seen on laptop, tablet, phone, Arabic, level show.**
 - [~] K6 "ill soon upload multiple files showing each model of each brand ... include them all instead of those cheap drawn ones in find my part and my device list ... each model real look ... in screens-at-tilt angle . (30 Dec: Find My Part, Samsung phones: 444 models with real photos, 0 broken.)
 
 ## Found while testing (not in the owner's comments)

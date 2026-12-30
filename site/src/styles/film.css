@@ -30,13 +30,13 @@
 .fl-row { transition: none; }
 .fl-row.on { background: #ECEDEF; box-shadow: inset 1.2cqw 0 0 #F7C032; }
 .fl[dir='rtl'] .fl-row.on { box-shadow: inset -1.2cqw 0 0 #F7C032; }
-.fl-ring { width: 62%; justify-self: center; }
+.fl-ring { width: 58%; justify-self: center; }
 .fl-card { position: absolute; left: 0; top: 0; width: 100%; border-radius: 5.4cqw; overflow: hidden; background: #fff; box-shadow: 0 10cqw 16cqw -8cqw rgba(0,0,0,.75); }
 .fl-ring { aspect-ratio: 564 / 1047; max-height: 100%; }
 .fl-dim { position: absolute; inset: 0; background: #26282B; opacity: 0; }
 .fl-crop { border-radius: 5cqw; overflow: hidden; background: #F7F8F9; padding: 2.4cqw; aspect-ratio: 1 / 1.16; box-shadow: 0 12cqw 18cqw -9cqw rgba(80,55,0,.7), 0 1cqw 3cqw rgba(80,55,0,.2); }
 /* the two parts fill the panel: the narrow column of row names stays outside it */
-.fl-crop img { width: 131%; margin-inline-start: -31%; }
+.fl-crop img { width: 100%; }
 .fl-part { position: absolute; inset: 0; display: grid; place-items: center; perspective: 160cqw; }
 .fl-part { padding-bottom: 11cqw; }
 .fl-part img { width: auto; height: 66cqw; max-width: 100%; object-fit: contain; filter: drop-shadow(0 2cqw 2.4cqw rgba(38,40,43,.28)); }

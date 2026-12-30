@@ -72,6 +72,7 @@ import '@/styles/finale-room.css'; // R40: the closing studio
 import '@/styles/film.css';
 import '@/styles/r42.css'; // R42: Home, section by section
 import '@/styles/home-r44.css'; // Home, read again against the owner's document
+import '@/styles/achieve.css'; // the achievement pop-up and its coins
 import '@/styles/dark-pages.css'; // the plain white pages in dark mode, last
 
 export const metadata: Metadata = {

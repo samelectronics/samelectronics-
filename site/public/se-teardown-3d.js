@@ -682,7 +682,7 @@ export async function mount(host, state) {
   const tmp = document.createElement('canvas'), tx2 = tmp.getContext('2d'), lo = document.createElement('canvas'), lx = lo.getContext('2d');
   const onMove = (e) => { tmx = (e.clientX / (window.innerWidth || 1)) * 2 - 1; tmy = (e.clientY / (window.innerHeight || 1)) * 2 - 1; };
   window.addEventListener('pointermove', onMove, { passive: true });
-  let ioV = null, ioN = null, inView = false, nearV = false, lastDraw = 0;
+  let shN = 0, ioV = null, ioN = null, inView = false, nearV = false, lastDraw = 0;
   const tick = () => {
     if (!alive) return; if (document.hidden) setTimeout(tick, 60); else requestAnimationFrame(tick); if (window.__seFast) return; /* R40: rests while the page flies past */
     // owner (28 Oct, lag): visibility comes from IntersectionObservers, never from measuring the page every frame
@@ -703,6 +703,8 @@ export async function mount(host, state) {
     // R12 speed (owner: fans at full power): full 60 fps only while the scroll is moving the stack; when it is just
     // turning slowly in the studio, 30 fps looks the same and halves the work
     { const now = performance.now(), moving = Math.abs(state.p - p) > 0.0004 || state.snap; if (!moving && now - lastDraw < 31) return; lastDraw = now; }
+    /* R45: a struggling device redraws the soft shadow every third frame (it is the dearest part of the picture and moves slowly) */
+    { const q = window.seQuality, light = SWGL || (q && q.level < 0.8); renderer.shadowMap.autoUpdate = !light; if (light && (shN = (shN + 1) % 3) === 0) renderer.shadowMap.needsUpdate = true; }
     const f0 = performance.now(); try { frame(); window.__tdFt = performance.now() - f0; } catch (e) { if (!window.__tdErr) { window.__tdErr = e.message; console.error('teardown', e); } }
   };
   // speed (owner: freezes while scrolling): every page measurement the frame needs is taken HERE, once, before the frame

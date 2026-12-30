@@ -48,7 +48,7 @@ export default function CompareView({ items, onClose, onOpen }: { items: Product
               <small className="cv-s">{p.brandName} · {p.modelName}</small>
             </div>
           ))}
-          {rows.filter((r) => !diff || !same(r)).map((r) => {
+          {/* no reviews yet: no empty stars and no 0.0 */}{rows.filter((r) => r.k !== 'Rating' || items.some((p) => p.rating > 0)).filter((r) => !diff || !same(r)).map((r) => {
             const vals = items.map((p) => r.val(p)), mx = Math.max(...vals, 0.0001), mn = Math.min(...vals), top = r.low ? mn : Math.max(...vals), tie = new Set(vals).size === 1;
             return (
               <React.Fragment key={r.k}>

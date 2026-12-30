@@ -64,7 +64,7 @@ export default function BenchRanks() {
           <div key={l.id} className={'b3-les' + (ok ? ' done' : '')}>
             <span className="b3-pv"><span className="b3-pv-bar"><i /><i /><i /><small>{l.path}</small></span><span className="b3-pv-in">{preview(l.id)}</span><em><Ico d={I.play} s={14} />{l.min}</em></span>
             <span className="b3-les-t"><b>{T(l.t)}</b><p>{T(l.d)}</p></span>
-            <span className="b3-les-f"><span className={'b3-les-tok' + (ok ? ' on' : '')}><Medal tier="silver" size={22} on={ok} group="train" />{ok ? T('Token earned') : '+' + XP.silver + ' ' + T('points')}</span>
+            <span className="b3-les-f"><span className={'b3-les-tok' + (ok ? ' on' : '')}><Medal tier="silver" size={22} on={ok} id={'lesson-' + l.id} />{ok ? T('Token earned') : '+' + XP.silver + ' ' + T('points')}</span>
               <button type="button" className={'sp-btn sm' + (ok ? ' ghost' : '')} onClick={() => startLesson(l.id)}>{ok ? T('Try it again') : T('Try it')} →</button></span>
           </div>
         ); })}
@@ -74,7 +74,7 @@ export default function BenchRanks() {
       <div className="b3-badges">
         {TRACKS.map(([k, tn, bn, story]) => { const h = have(k), a = all(k), on = h === a; return (
           <div key={k} className={'b3-bdg' + (on ? ' on' : '')}>
-            <Badge group={k} have={h} of={a} size={92} label={T(bn)} />
+            <Badge group={k} have={h} of={a} size={116} label={T(bn)} />
             <span><small>{T(tn)}</small><b>{T(bn)}</b><em>{on ? T('Awarded') : h + ' / ' + a + ' ' + T('tokens')}</em><p>{T(story)}</p></span>
             <i className="b3-bdg-bar"><i style={{ width: Math.round((h / Math.max(1, a)) * 100) + '%' }} /></i>
           </div>
@@ -85,7 +85,7 @@ export default function BenchRanks() {
       <div className="b3-toks">
         {sorted.map((x) => { const on = !!g[x.id]; return (
           <button key={x.id} type="button" className={'b3-tok' + (on ? ' on' : '')} onClick={() => setOpen(x.id)}>
-            <Medal tier={x.tier} on={on} size={58} group={x.id === 'teardown' ? 'teardown' : x.group} />
+            <Medal tier={x.tier} on={on} size={58} id={x.id} />
             <b>{T(x.t)}</b><small>{on ? when(g[x.id]) : T(TIER(x.tier))}</small><i className={'t-' + x.tier}>+{XP[x.tier]}</i>
           </button>
         ); })}
@@ -96,7 +96,7 @@ export default function BenchRanks() {
         <div className="b3-modal" role="dialog" aria-modal="true" aria-label={T(m.t)} onClick={() => setOpen(null)}>
           <div className={'b3-mcard' + (g[m.id] ? ' on' : '')} onClick={(e) => e.stopPropagation()}>
             <button type="button" className="b3-x" onClick={() => setOpen(null)} aria-label={T('Close')}>×</button>
-            <span className="b3-mmed"><Medal tier={m.tier} on={!!g[m.id]} size={128} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
+            <span className="b3-mmed"><Medal tier={m.tier} on={!!g[m.id]} size={128} id={m.id} /></span>
             <small className="b3-k">{T(TIER(m.tier))} {T('token')} · +{XP[m.tier]} {T('points')}</small>
             <h3>{T(m.t)}</h3>
             <p>{T(m.d)}</p>

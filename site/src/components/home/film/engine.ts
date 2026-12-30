@@ -3,6 +3,8 @@
 // every side, one kind of cut. `draw(t)` places everything for one moment, so the film can be paused, rewound and tested.
 import ROUTES from './routes.json';
 
+// the languages whose Shop pieces are photographed (scripts/film/shoot-lang.mjs)
+const FILM = new Set('en ar es fr fa ru hi ur tl ml ca de it pt ro zh gl eu sw am ha yo om ig'.split(' '));
 export type Film = { draw: (t: number) => void; dur: number; closeStart: number; closeLen: number; hold: () => void; destroy: () => void; scenes: { id: string; t0: number; d: number }[] };
 type Tone = 'g' | 'w' | 'y';
 type Scene = { id: string; d: number; tone: Tone; at: (l: number) => void; el: HTMLElement };
@@ -33,7 +35,7 @@ export function createFilm(host: HTMLElement, opts: { visible?: () => number }):
   root.dir = rtl ? 'rtl' : 'ltr';
   let ver = 0; // goes up when the size, the visible share or the fonts change: only then is anything measured again (never per frame)
   document.fonts?.ready.then(() => { ver++; });
-  const A = '/assets/film/' + (/^ar/.test(lang) ? 'ar' : 'en') + '/p-', S: Scene[] = [];
+  const A = '/assets/film/' + (FILM.has(lang.slice(0, 2)) ? lang.slice(0, 2) : 'en') + '/p-', S: Scene[] = [];
 
   // the wall is a real circuit board (scripts/film/pcb.py: fine parallel copper, 45 degree bends, plated holes, one low light from
   // the corner). Its live lines come from the same script, so the current runs exactly inside the copper: a thin glint with a long

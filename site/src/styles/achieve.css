@@ -1,0 +1,37 @@
+/* R45 (owner, 30 Dec): the achievement pop-up and its struck coins. Class names of their own, so no older pop-up rule reaches them. */
+.md4 { position: relative; display: inline-block; flex: none; } .md4 img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.md4.off img { filter: grayscale(1) brightness(.5) contrast(.85); opacity: .82; }   /* a locked one: the same coin in the dark, its emblem still readable */
+html body .b3-tok:not(.on) > :first-child { filter: none; opacity: 1; } html body .b3-toks .md4 { width: 76px !important; height: 76px !important; } html body .b3-toks { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+html body .b3-bdg { grid-template-columns: 116px minmax(0, 1fr); }
+html body .mdt3-dock.acu-dock { width: min(560px, calc(100vw - 24px)) !important; zoom: 1; justify-items: stretch; }
+.acu { grid-area: 1 / 1; position: relative; z-index: calc(10 - var(--k)); display: grid; grid-template-columns: 176px minmax(0, 1fr); min-height: 172px; border-radius: 26px; overflow: hidden; pointer-events: auto; isolation: isolate;
+  background: linear-gradient(180deg, #FFFFFF, #F4F5F6); color: #3D3E3F; box-shadow: 0 0 0 1px rgba(247,192,50,.55), 0 0 34px -8px rgba(247,192,50,.6), 0 34px 60px -24px rgba(26,27,29,.6);
+  transform: translateY(calc(var(--k) * 14px)) scale(calc(1 - var(--k) * .05)); opacity: calc(1 - var(--k) * .3); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; animation: acuIn .55s cubic-bezier(.2,.9,.25,1) both; }
+@keyframes acuIn { from { opacity: 0; transform: translateY(-46px) scale(.92); } }
+.acu-go { position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+.acu-st { position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(75% 26% at 50% 88%, rgba(255,255,255,.16), rgba(255,255,255,0) 100%), linear-gradient(180deg, rgba(38,40,43,0) 60%, rgba(38,40,43,.42) 78%, rgba(38,40,43,.12) 88%, rgba(38,40,43,.4) 100%), radial-gradient(100% 92% at 38% 10%, #85888D 0%, #6A6D71 30%, #515356 62%, #3D3E3F 100%); }
+.acu-beam { position: absolute; left: 50%; top: -40%; width: 170%; height: 170%; transform: translateX(-50%); background: conic-gradient(from 160deg at 50% 0, rgba(255,255,255,0) 0deg, rgba(255,236,170,.34) 20deg, rgba(255,255,255,0) 40deg); animation: acuBeam .7s .35s ease-out both; }
+@keyframes acuBeam { from { opacity: 0; } }
+.acu-coin { position: relative; z-index: 1; width: 128px; height: 128px; margin-top: -10px; animation: acuCoin 1s .12s cubic-bezier(.16,.9,.25,1) both, acuFloat 4.4s 1.2s ease-in-out infinite; }
+@keyframes acuCoin { 0% { opacity: 0; transform: perspective(700px) translateY(-150px) rotateY(-900deg) scale(1.5); } 25% { opacity: 1; } 72% { transform: perspective(700px) translateY(4px) rotateY(-24deg) scale(1.03); } 100% { transform: none; } }
+@keyframes acuFloat { 50% { transform: perspective(700px) translateY(-5px) rotateY(16deg); } }
+.acu-glint { position: absolute; inset: 5%; border-radius: 50%; overflow: hidden; } .acu-glint::before { content: ''; position: absolute; inset: -20% auto -20% -60%; width: 38%; transform: rotate(22deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); animation: acuGlint 3.4s .95s ease-in-out infinite; }
+@keyframes acuGlint { 0% { left: -60%; } 34%, 100% { left: 130%; } }
+.acu-shade { position: absolute; left: 50%; bottom: 14px; width: 108px; height: 14px; margin-left: -54px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,21,23,.6), rgba(20,21,23,0)); animation: acuShade .9s .12s ease-out both; } @keyframes acuShade { from { opacity: 0; transform: scale(.4); } }
+.acu-ring { position: absolute; left: 50%; top: 46%; width: 120px; height: 120px; margin: -60px; border-radius: 50%; border: 2px solid #F7C032; opacity: 0; animation: acuRing .8s .62s cubic-bezier(.1,.6,.3,1) both; } .acu-ring.b { border-width: 1px; animation-delay: .74s; animation-duration: 1s; }
+@keyframes acuRing { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.9); } }
+.acu-tx { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 18px 52px 20px 24px; } html[dir='rtl'] .acu-tx { padding: 18px 24px 20px 52px; }
+.acu-tx > * { animation: acuTx .5s calc(.5s + var(--d, 0s)) cubic-bezier(.2,.8,.2,1) both; } .acu-tx > :nth-child(2) { --d: .08s; } .acu-tx > :nth-child(3) { --d: .16s; } .acu-tx > :nth-child(4) { --d: .24s; } .acu-tx > :nth-child(5) { --d: .3s; }
+@keyframes acuTx { from { opacity: 0; transform: translateY(12px); } }
+.acu-k { font: 700 11.5px/1.2 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #6B6F75; } html:is([lang^='ar'], [lang^='fa'], [lang^='ur'], [lang^='hi'], [lang^='ml'], [lang^='am']) .acu-k { letter-spacing: 0; }
+.acu-t { margin-top: 5px; font: 700 25px/1.15 'Space Grotesk', sans-serif; letter-spacing: -.02em; color: #3D3E3F; }
+.acu-d { margin-top: 4px; font: 500 14px/1.35 Inter, sans-serif; color: #5A5E64; }
+.acu-p { display: flex; align-items: center; gap: 12px; margin-top: 13px; } .acu-p em { flex: none; padding: 5px 10px; border-radius: 9px; background: #F7C032; color: #26282B; font: 700 13px/1.1 'Space Grotesk', sans-serif; }
+.acu-bar { flex: 1; min-width: 40px; height: 7px; border-radius: 4px; background: rgba(61,62,63,.14); overflow: hidden; } .acu-bar i { display: block; height: 100%; width: var(--w1); border-radius: 4px; background: #F7C032; box-shadow: 0 0 10px rgba(247,192,50,.8); animation: acuBar 1s .95s cubic-bezier(.2,.8,.2,1) both; } @keyframes acuBar { from { width: var(--w0); } }
+.acu-n { margin-top: 7px; font: 500 12.5px/1.3 Inter, sans-serif; color: #6B6F75; }
+.acu-x { position: absolute; z-index: 4; top: 12px; inset-inline-end: 12px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(61,62,63,.09); color: #3D3E3F; cursor: pointer; } .acu-x:hover { background: #F7C032; color: #26282B; }
+.acu:is(:hover, :focus-within) .se-et2 i { animation-play-state: paused !important; }
+html[data-theme='dark'] .acu { background: linear-gradient(180deg, #4F5052, #434446); color: #fff; } html[data-theme='dark'] .acu :is(.acu-t) { color: #fff; } html[data-theme='dark'] .acu :is(.acu-k, .acu-d, .acu-n) { color: #D5D7DA; } html[data-theme='dark'] .acu-bar { background: rgba(255,255,255,.16); } html[data-theme='dark'] .acu-x { background: rgba(255,255,255,.12); color: #fff; }
+@media (max-width: 560px) { .acu { grid-template-columns: 118px minmax(0, 1fr); min-height: 150px; border-radius: 22px; } .acu-coin { width: 100px; height: 100px; } .acu-coin .md4 { width: 100px !important; height: 100px !important; } .acu-shade { width: 84px; margin-left: -42px; }
+  .acu-tx, html[dir='rtl'] .acu-tx { padding: 15px 16px 17px; } .acu-k { font-size: 10.5px; letter-spacing: .06em; padding-inline-end: 34px; } .acu-t { font-size: 20px; } .acu-d { font-size: 13px; } .acu-p { margin-top: 10px; gap: 9px; } .acu-n { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .acu, .acu * { animation-duration: .01s !important; animation-delay: 0s !important; } .acu .acu-coin { animation-iteration-count: 1 !important; } }

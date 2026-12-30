@@ -2086,3 +2086,11 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 
 ## 30 Dec 2026: Home read again against the Complete Comments document
 - [~] R44-1 Owner: "review my written one in chat ... and open my complete comments doc just for home". Six points had been ticked too easily: D2/D4/D7/D11 dark picture boxes, repair top right, E2 story maps, badge stripes, J2/J3 closing studio, pre-orders. Rebuilt; evidence beside each line in HOME_CHECKLIST.md. Waiting for the owner's eye.
+
+## 30 Dec 2026, evening: "Finalize those weak points ... the achievements unlocked pop up looks a bit weak and cheap" (R45)
+- [~] R45-1 Achievement pop-up: 35 struck metal coins (path-traced, scripts/medals/struck.py), one emblem each: bronze, steel, brand yellow, graphite with a light ring. New card: the coin in its own lit studio, name, what it was for, points, the way to the next rank. Seen on laptop, tablet (de), phone (ar), two at once, and the level show with nine coins.
+- [~] R45-2 My Bench: the same coins, larger; locked ones are the coin in the dark, still readable; the four flat hexagon badges are now struck six-sided plates.
+- [x] R45-3 Repair circles: measured and looked at in all 24 languages on laptop, eight of the longest on phone: no word cut, no overlap.
+- [~] R45-4 iPad film: the Shop pieces photographed in all 24 languages (scripts/film/shoot-lang.mjs); before, only English and Arabic.
+- [~] R45-5 Teardown on weak devices: starts lighter on small machines, drops quicker below 32 frames a second, and redraws its soft shadow every third frame there. Good machines keep the full picture. Same scene, old against new, on a machine with no graphics card: 3.4 and 3.6 frames a second before, 4.4 after. Not tried on a real weak phone.
+- [~] R45-6 Shop, found on the way: compare fits a phone and tablet (row name on its own line, no 0.0 stars, ribbon clear of the X); price slider fill sits on its handles in Arabic, Persian, Urdu; AED chips read correctly there; trade line on cards no longer cut.

@@ -49,27 +49,28 @@ export default function MedalWatch() {
   }, []);
   const showLv = lv !== null && !path?.startsWith('/staff') ? <LevelShow i={lv} onClose={() => setLv(null)} /> : null;
   if (!shows.length || path?.startsWith('/staff')) return showLv;
-  // owner (R11): "something small, not huge, a quicker timer; it must never interrupt": a slim pill at the top, the token
-  // flips in, its name, the points, and the level line. The pill opens My Bench; it never blocks clicks elsewhere.
-  // R36 E1: every timed pop-up has an X, and the timer holds while the pointer is on it
-  // R36 E3 (owner: "it used to look better, now it's bland"): a light sweeps across the pill as it lands, sparks burst from
-  // the token and a halo in the token's own colour breathes behind it
+  // R45 (owner, 30 Dec: "looks a bit weak and cheap"): a real card. The struck coin stands in its own lit studio on the left, big enough to
+  // see; beside it what was achieved, what for, the points, and how far the next rank is. It still never blocks the page: it opens My Bench,
+  // has its X, and the timer holds while the pointer is on it.
   const L = level();
-  const TN: Record<string, string> = { bronze: 'Bronze token', silver: 'Steel token', gold: 'Gold token', platinum: 'Platinum token' };
   return (
     <>
     {showLv}
-    <div className="mdt-dock mdt3-dock r36-stack" style={{ ['--n' as string]: shows.length } as React.CSSProperties}>
-      {shows.filter((id) => MEDALS.some((x) => x.id === id)).map((id, k) => { const m = MEDALS.find((x) => x.id === id)!; const up = L.i > 0 && L.xp - XP[m.tier] < LEVELS_AT(L.i);
+    <div className="mdt-dock mdt3-dock r36-stack acu-dock" style={{ ['--n' as string]: shows.length } as React.CSSProperties}>
+      {shows.filter((id) => MEDALS.some((x) => x.id === id)).map((id, k) => { const m = MEDALS.find((x) => x.id === id)!, was = Math.max(0, L.next ? L.pct - Math.round((XP[m.tier] / (L.next.at - LEVELS_AT(L.i))) * 100) : 100);
         return (
-          <div key={id} className={'mdt3 r36-md t-' + m.tier} role="status" aria-live="polite" style={{ ['--k' as string]: k } as React.CSSProperties}>
-            <a className="r36-md-go" href="/account#medals" onClick={() => drop(id)} aria-label={T(m.t)} />
-            <span className="mdt3-tok"><i className="r36-halo" aria-hidden="true" /><i className="r36-sparks" aria-hidden="true">{Array.from({ length: 10 }, (_, j) => <u key={j} style={{ ['--a' as string]: j * 36 + 'deg' } as React.CSSProperties} />)}</i><Medal tier={m.tier} size={58} group={m.id === 'teardown' ? 'teardown' : m.group} /></span>
-            <span className="mdt3-tx"><small>{T(TN[m.tier])} · <em>+{XP[m.tier]} {T('points')}</em></small><b>{T(m.t)}</b></span>
-            <span className="mdt3-lv"><small>{up ? T('Level up') : T('Lv') + ' ' + (L.i + 1)}</small><b>{T(L.name)}</b><span className="bar"><i style={{ width: L.pct + '%' }} /></span></span>
-            <button type="button" className="r36-md-x" aria-label={T('Close')} onClick={() => drop(id)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-            <i className="r36-shine" aria-hidden="true" /><i className="r43-hit" aria-hidden="true" />
-            <EdgeTimer ms={MS} r={999} onEnd={() => drop(id)} />
+          <div key={id} className={'acu t-' + m.tier} role="status" aria-live="polite" style={{ ['--k' as string]: k } as React.CSSProperties}>
+            <a className="acu-go" href="/account#medals" onClick={() => drop(id)} aria-label={T(m.t)} />
+            <span className="acu-st"><i className="acu-beam" aria-hidden="true" /><i className="acu-ring" aria-hidden="true" /><i className="acu-ring b" aria-hidden="true" /><span className="acu-coin"><Medal tier={m.tier} size={128} id={m.id} /><i className="acu-glint" aria-hidden="true" /></span><i className="acu-shade" aria-hidden="true" /></span>
+            <span className="acu-tx">
+              <small className="acu-k">{T('Achievement unlocked')}</small>
+              <b className="acu-t">{T(m.t)}</b>
+              <span className="acu-d">{T(m.d)}</span>
+              <span className="acu-p"><em>+{XP[m.tier]} {T('points')}</em><span className="acu-bar"><i style={{ ['--w0' as string]: was + '%', ['--w1' as string]: L.pct + '%' } as React.CSSProperties} /></span></span>
+              <small className="acu-n">{L.next ? T('{n} points to {x}').replace('{n}', String(L.next.at - L.xp)).replace('{x}', T(L.next.n)) : T('Top rank reached')}</small>
+            </span>
+            <button type="button" className="acu-x" aria-label={T('Close')} onClick={() => drop(id)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+            <EdgeTimer ms={MS} r={26} onEnd={() => drop(id)} />
           </div>
         ); })}
     </div>
@@ -93,7 +94,7 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
   return (
     <div className="lvs-veil lvs-cine" style={{ ['--hit' as string]: hit + 'ms', ['--in' as string]: swell + 'ms' } as React.CSSProperties} role="dialog" aria-modal="true" aria-label={T('Level up')} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <i className="lvs-rays" aria-hidden="true" />
-      {calm ? null : <span className="lvs-ring" aria-hidden="true">{ring.map((x, k) => <span key={x.id} style={{ ['--a' as string]: (k * 360) / n + 'deg', ['--t' as string]: land(k) + 'ms' } as React.CSSProperties}><Medal tier={x.tier} size={76} group={x.group} /></span>)}</span>}
+      {calm ? null : <span className="lvs-ring" aria-hidden="true">{ring.map((x, k) => <span key={x.id} style={{ ['--a' as string]: (k * 360) / n + 'deg', ['--t' as string]: land(k) + 'ms' } as React.CSSProperties}><Medal tier={x.tier} size={76} id={x.id} /></span>)}</span>}
       <i className="lvs-wave" aria-hidden="true" /><i className="lvs-wave b" aria-hidden="true" />
       <div className="lvs">
         <span className="lvs-sparks" aria-hidden="true">{Array.from({ length: 28 }, (_, k) => <i key={k} style={{ ['--a' as string]: (k * 360) / 28 + 'deg', ['--d' as string]: 120 + (k % 5) * 38 + 'px', ['--t' as string]: (k % 7) * 0.05 + 's' } as React.CSSProperties} />)}</span>
@@ -107,7 +108,7 @@ function LevelShow({ i, onClose }: { i: number; onClose: () => void }) {
           <span className="lvs-trk"><em /></span>
           {LEVELS.map((l, k) => <span key={l.n} className={'lvs-nd' + (k < i ? ' done' : k === i ? ' now' : '')}><b>{k + 1}</b><small>{T(l.n)}</small></span>)}
         </span>
-        <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={60} group={x.group} /></span>)}</span>
+        {earned.length ? <span className="lvs-tokens" aria-hidden="true">{earned.map((x, k) => <span key={x.id} style={{ ['--k' as string]: k } as React.CSSProperties}><Medal tier={x.tier} size={64} id={x.id} /></span>)}</span> : null}
         <span className="lvs-acts"><a className="lvs-b y" href="/account#medals" onClick={onClose}>{T('See my bench')}</a><button type="button" className="lvs-b" onClick={onClose}>{T('Keep going')}</button></span>
         <EdgeTimer ms={11000 + hit} r={28} onEnd={onClose} />
       </div>

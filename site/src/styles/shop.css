@@ -2192,3 +2192,13 @@ html[dir='rtl'] .shd-mq { direction: ltr; }
 
 html[data-theme="dark"] .cv { background: #3D3E3F; } html[data-theme="dark"] .cv-hd { background: rgba(61,62,63,.94); border-color: rgba(255,255,255,.06); }
 html[data-theme="dark"] .cv-col { background: #4A4B4D; } html[data-theme="dark"] .cv-t, html[data-theme="dark"] .cv-h, html[data-theme="dark"] .cv-v { color: #fff; }
+
+/* R45: compare fits every screen and language: the ribbon grows upwards (never over the X), the winner marks wrap under the value, and on
+   tablet and phone every column fits, with the row's name on its own line on a phone */
+html body .cv-rib { top: auto; bottom: calc(100% - 9px); left: 10px; right: 10px; padding: 4px 8px; border-radius: 10px; background: #F7C032; letter-spacing: .02em; line-height: 1.2; text-align: center; } html body .cv-grid { padding-top: 34px; }
+html body .cv-v { flex-wrap: wrap; row-gap: 4px; } html body .cv-v em { white-space: nowrap; letter-spacing: .02em; }
+html body .cv-rk { letter-spacing: .04em; overflow-wrap: anywhere; padding-inline-end: 8px; }
+@media (max-width: 1000px) { html body .cv-grid { grid-template-columns: 104px repeat(var(--n), minmax(0, 1fr)); gap: 0 10px; } }
+@media (max-width: 640px) { html body .cv-grid { grid-template-columns: repeat(var(--n), minmax(104px, 1fr)); gap: 0 8px; } html body .cv-corner, html body .cv-rk:empty { display: none; } html body .cv-rk { grid-column: 1 / -1; padding: 12px 2px 0; border-bottom: 0; } html body .cv-cell { padding: 6px 2px 11px; } html body .cv-col { padding: 12px 10px 14px; } html body .cv-add { padding: 0 6px; font-size: 13px; line-height: 1.15; } }
+/* R45: the trade line on a card: the lock stands clear of the words and a long language gets a second line instead of being cut */
+@media (max-width: 1100px) { html body .pc .pc-trade.pc-trade { -webkit-line-clamp: 2; line-height: 1.3; } html body .pc .pc-trade svg { display: inline-block; vertical-align: -1px; margin-inline-end: 4px; } }
