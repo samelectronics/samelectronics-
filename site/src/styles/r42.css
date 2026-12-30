@@ -589,3 +589,6 @@ html body .bt-cable:not(#r0) { height: 640px !important; overflow: visible; }
 /* the printed work order shows whole: its last line and the PASSED stamp were cut at the paper's edge */
 html body .bt-orderwrap:not(#r0) { height: 244px; }
 html body .bt-order .bt-stamp:not(#r0) { bottom: 11px; right: 16px; background: #fff !important; color: #1D8A55 !important; mix-blend-mode: normal; box-shadow: inset 0 0 0 2px #1D8A55 !important; }
+/* P10: the info button keeps its size but answers a wider touch, so a card that lifts under the mouse does not slide it away */
+.se-i { position: relative; }
+.se-i::after { content: ''; position: absolute; inset: -7px -8px -9px; border-radius: 12px; }

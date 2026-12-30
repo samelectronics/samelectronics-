@@ -52,7 +52,7 @@ export default function InfoTip({ k, title, text, rows, more, side }: Props) {
   };
   // a press while the hover card is already open keeps it open (pinned) instead of closing it; a second press closes it
   const toggle = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); window.clearTimeout(hov.current); if (at && viaHover.current && !pinned.current) { pinned.current = true; return; } if (at) { setAt(null); pinned.current = false; viaHover.current = false; play('close'); } else { viaHover.current = false; pinned.current = true; show(); play('open'); } };
-  const enter = () => { window.clearTimeout(hov.current); if (!at && window.matchMedia('(hover: hover)').matches) hov.current = window.setTimeout(() => { viaHover.current = true; pinned.current = false; show(); }, 160); };
+  const enter = () => { window.clearTimeout(hov.current); if (!at && window.matchMedia('(hover: hover)').matches) hov.current = window.setTimeout(() => { viaHover.current = true; pinned.current = false; show(); }, 90); };
   const leave = () => { window.clearTimeout(hov.current); if (pinned.current) return; hov.current = window.setTimeout(() => setAt(null), 240); };
   return (
     <>
