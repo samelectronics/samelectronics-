@@ -279,7 +279,9 @@ class Component extends DCLogic {
   addToCart(id, ev) {
     const D = this.state.data, p = D && D.products.find((x) => x.id === id); if (!p) return;
     if (ev && ev.clientX != null) this.spark(ev.clientX, ev.clientY);
-    store.add(id); this.setState({ cartPop: true, toast: 'Added · ' + p.title + ' · ' + p.grade });
+    const T = (x) => (window.seI18n && window.seI18n.t ? window.seI18n.t(x) : x), g = (D.gradeNames || {})[p.grade] || '';
+    if (!ev || !ev.added) store.add(id); /* 'added': the caller already put its quantities in the cart; this only shows it */
+    this.setState({ cartPop: true, toast: T('Added to cart') + ' · ' + T(p.title) + (g ? ' · ' + T(g) : '') });
     setTimeout(() => this.setState({ cartPop: false }), 320); clearTimeout(this.toastT2); this.toastT2 = setTimeout(() => this.setState({ toast: '' }), 2600);
   }
   spark(x, y) { const id = Date.now() + Math.random(); this.setState((s) => ({ sparks: [...(s.sparks || []), { id, x, y }] })); setTimeout(() => this.setState((s) => ({ sparks: (s.sparks || []).filter((k) => k.id !== id) })), 700); }

@@ -5564,5 +5564,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "مدال‌ها و سطح‌ها",
   "Explore the site, earn chips.": "سایت را بگردید، تراشه بگیرید.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "هر مدال امتیاز دارد. امتیازها سطح‌ها را باز می‌کنند و هر سطح جایزه‌ای دارد.",
+  "One other part is already in your cart.": "یک قطعه دیگر از قبل در سبد شماست.",
 };
 export default DICT;

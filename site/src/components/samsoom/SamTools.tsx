@@ -190,7 +190,7 @@ export default function ToolPanel({ k, who, close, out, setMood }: { k: ToolKey;
                 <span className="tot"><b>{T('Total at retail')}</b><i>{priceText(total)}</i></span>
               </div>
             ) : null}
-            <div className="stl-a"><button type="button" className="stl-ghost" disabled={!found.length} onClick={() => { found.forEach((r) => store.add(r.p.id, r.qty)); window.dispatchEvent(new CustomEvent('se:cart', { detail: { id: found[0].p.id } })); }}>{T('Add all to cart')}</button><button type="button" className="stl-go" disabled={!found.length} onClick={tradeSend}>{T('Send to the team')}</button></div>
+            <div className="stl-a"><button type="button" className="stl-ghost" disabled={!found.length} onClick={() => { found.forEach((r) => store.add(r.p.id, r.qty)); window.dispatchEvent(new CustomEvent('se:cart', { detail: { id: found[0].p.id, added: true } })); }}>{T('Add all to cart')}</button><button type="button" className="stl-go" disabled={!found.length} onClick={tradeSend}>{T('Send to the team')}</button></div>
           </div>
         ) : (
           <div className="stl-b stl-lock">

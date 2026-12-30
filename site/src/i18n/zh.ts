@@ -5250,5 +5250,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "奖章与等级",
   "Explore the site, earn chips.": "探索网站，赢取芯片。",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "每枚奖章都有积分，积分解锁等级，每个等级都有奖励。",
+  "One other part is already in your cart.": "购物车中已有另外一件配件。",
 };
 export default DICT;

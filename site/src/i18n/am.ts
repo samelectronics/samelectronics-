@@ -5250,5 +5250,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "ሜዳሊያዎች እና ደረጃዎች",
   "Explore the site, earn chips.": "ድረ-ገጹን ያስሱ፣ ቺፖችን ያግኙ።",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "እያንዳንዱ ሜዳሊያ ነጥብ ይጨምራል። ነጥቦች ደረጃዎችን ይከፍታሉ፤ እያንዳንዱ ደረጃም ሽልማት አለው።",
+  "One other part is already in your cart.": "ሌላ አንድ መለዋወጫ አስቀድሞ በጋሪዎ ውስጥ አለ።",
 };
 export default DICT;

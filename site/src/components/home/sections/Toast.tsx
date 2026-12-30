@@ -13,10 +13,13 @@ export default function Toast({ v }: { v: Vals }) {
             className="se-cart-toast"
             style={{
               position: 'fixed',
-              left: '50%',
+              left: '0',
+              right: '0',
+              width: 'max-content',
+              margin: '0 auto',
+              boxSizing: 'border-box',
               bottom: '28px',
               zIndex: '99',
-              transform: 'translateX(-50%)',
               display: 'flex',
               alignItems: 'center',
               gap: '10px',

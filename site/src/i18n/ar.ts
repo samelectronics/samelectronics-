@@ -6167,4 +6167,5 @@ export const R8: Record<string, string> = {
   "MEDALS & LEVELS": "الميداليات والمستويات",
   "Explore the site, earn chips.": "استكشف الموقع واكسب الشرائح.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "كل ميدالية تضيف نقاطًا، والنقاط تفتح المستويات، ولكل مستوى مكافأة.",
+  "One other part is already in your cart.": "هناك قطعة أخرى في سلتك بالفعل.",
 };

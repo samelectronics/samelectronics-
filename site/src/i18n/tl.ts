@@ -5226,5 +5226,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "MGA MEDALYA AT LEVEL",
   "Explore the site, earn chips.": "Libutin ang site, kumita ng chips.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "May puntos ang bawat medalya. Binubuksan ng puntos ang mga level, at may gantimpala ang bawat level.",
+  "One other part is already in your cart.": "May isa pang piyesa sa iyong cart.",
 };
 export default DICT;

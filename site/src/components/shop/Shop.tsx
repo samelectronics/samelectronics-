@@ -145,8 +145,10 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
   // Only the first two extra pages load by themselves (and only when the visitor scrolls DOWN onto the bar); after that the button does it.
   useEffect(() => { const el = moreRef.current; if (!el || page >= 3) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && e.boundingClientRect.top > 0) setPage((n) => Math.min(n + 1, 3)); }, { rootMargin: '0px 0px 400px 0px' }); io.observe(el); return () => io.disconnect(); }, [page]);
   useEffect(() => { try { localStorage.setItem('se-shop-view', JSON.stringify(view)); } catch { /* */ } }, [view]);
-  const open = useCallback((p: Product) => setPid(p.id), []);
-  const close = useCallback(() => setPid(null), []);
+  // the phone's (or browser's) Back closes the open product and stays in the Shop: opening one adds a step to the history, closing takes it back
+  const open = useCallback((p: Product) => { if (!new URLSearchParams(location.search).get('p')) history.pushState({ ...history.state, sePv: 1 }, '', location.href); setPid(p.id); }, []);
+  const close = useCallback(() => { if (history.state?.sePv && new URLSearchParams(location.search).get('p')) history.back(); else setPid(null); }, []);
+  useEffect(() => { const b = () => setPid(new URLSearchParams(location.search).get('p')); window.addEventListener('popstate', b); return () => window.removeEventListener('popstate', b); }, []);
   useEffect(() => { const o = () => { setPid(null); setCmpOpen(true); }; window.addEventListener('se:cmp-open', o); return () => window.removeEventListener('se:cmp-open', o); }, []);
 
   const base = useMemo(() => { if (!ready) return []; const all = products(); return scope === 'deals' ? all.filter((p) => p.deal > 0) : scope === 'new' ? all.filter((p) => p.isNew) : scope === 'limited' ? all.filter((p) => p.stock_qty > 0 && p.stock_qty < 6) : all; }, [ready, scope, cv]);
@@ -309,7 +311,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
               {/* R17 · S-6c (owner CC p.52: "is rating the most useful? what kind of parts he wants"): Part type replaces Rating */}
               <div className="sf"><b>{T('Part type')}</b>{D.categories.filter((c) => fc.cats[c.id] || f.cats.includes(c.id)).map((c) => <label key={c.id} className="sf-o"><input type="checkbox" checked={f.cats.includes(c.id)} onChange={() => tog('cats', c.id)} /><i /><span>{T(c.name)}</span><small>{fc.cats[c.id] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Brand')}</b>{D.brands.filter((b) => fc.brands[b.id] || f.brands.includes(b.id)).map((b) => <label key={b.id} className="sf-o"><input type="checkbox" checked={f.brands.includes(b.id)} onChange={() => tog('brands', b.id)} /><i /><span>{b.name}</span><small>{fc.brands[b.id] || 0}</small></label>)}</div>
-              <div className="sf"><b>{T('Grade')}</b>{Object.entries(D.gradeNames).map(([g, n]) => <label key={g} className="sf-o"><input type="checkbox" checked={f.grades.includes(g)} onChange={() => tog('grades', g)} /><i /><span><GradeTag g={g} name={n} /></span><small>{fc.grades[g] || 0}</small></label>)}</div>
+              <div className="sf"><b>{T('Grade')}</b>{Object.entries(D.gradeNames).filter(([g]) => fc.grades[g] || f.grades.includes(g)).map(([g, n]) => <label key={g} className="sf-o"><input type="checkbox" checked={f.grades.includes(g)} onChange={() => tog('grades', g)} /><i /><span><GradeTag g={g} name={n} /></span><small>{fc.grades[g] || 0}</small></label>)}</div>
               <div className="sf"><b>{T('Price')} <span className="sp-sample">AED</span></b>
                 <div className="sf-pr"><input type="number" placeholder={T('Min')} value={f.min ?? ''} onChange={(e) => set({ min: e.target.value === '' ? null : +e.target.value })} /><i>–</i><input type="number" placeholder={T('Max')} value={f.max ?? ''} onChange={(e) => set({ max: e.target.value === '' ? null : +e.target.value })} /></div>
                 <div className="sf-q">{[[0, 50], [50, 150], [150, 400], [400, null]].map(([a, b]) => <button key={String(a)} type="button" className={'sp-chip' + (f.min === a && f.max === b ? ' on' : '')} onClick={() => set({ min: a, max: b })}>{b ? a + '–' + b : a + '+'}</button>)}</div>

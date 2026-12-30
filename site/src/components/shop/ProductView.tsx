@@ -125,6 +125,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   const hist = [5, 4, 3, 2, 1].map((s) => (rv.length ? rv.filter((r) => r.stars === s).length / rv.length : 0));
   const link = typeof location !== 'undefined' ? location.origin + '/shop?p=' + encodeURIComponent(p.id) : '';
   const wa = waLink(waCard('Order request', [['Part', p.title], ['Grade', p.gradeName + (p.makerName ? ' (' + p.makerName + ')' : '')], ['Quantity', qty], ['Ref', p.id], ['Link', link], ['Please', 'confirm stock and price']]));
+  const others = st.cart.filter((l) => l.id !== p.id).length;
   const kitIds = [p.id, ...kit], kitSum = kitIds.reduce((a, k) => a + (byId(k)?.price || 0), 0);
   const share = async () => { try { if (navigator.share) await navigator.share({ title: p.title, url: link }); else { await navigator.clipboard.writeText(link); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } } catch { /* cancelled */ } };
   const submit = async (e: React.FormEvent) => { e.preventDefault(); const r = await backend.addReview({ product: p.id, ...form }); if (r.ok) { setRv([r.data, ...rv]); setForm({ stars: 5, title: '', text: '' }); setMsg(T('Thank you! Your review is live.')); } else setMsg(T(r.error)); };
@@ -203,13 +204,13 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
                 sends everything in one go (or just this part) by WhatsApp, WeChat, e-mail or the website */}
             <button type="button" className="sp-btn pv-ordnow" onClick={() => setAsk(true)}>{T('Order now')}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
             {ask ? (
-              <div className="pv-ask" role="dialog" aria-label={T('Done shopping?')}>
+              <div className="pv-ask" ref={askIn} role="dialog" aria-label={T('Done shopping?')}>
                 <span className="pv-ask-sam" aria-hidden="true"><LiveSam fit size={52} mood="idle" play="think" /></span>
                 <b>{T('Done shopping?')}</b>
-                <p>{(st.cart.length ? T('{n} other parts are already in your cart.').replace('{n}', String(st.cart.length)) + ' ' : '') + T('Add everything you need first, then send it all in one go. It is faster for both of us.')}</p>
+                <p>{(others === 1 ? T('One other part is already in your cart.') + ' ' : others ? T('{n} other parts are already in your cart.').replace('{n}', String(others)) + ' ' : '') + T('Add everything you need first, then send it all in one go. It is faster for both of us.')}</p>
                 <span className="pv-ask-r">
                   <button type="button" className="sp-btn ghost" onClick={(e) => { flyToCart(img.current, p.id, e); if (qty > 1) store.add(p.id, qty - 1); setAsk(false); onClose(); }}>{T('Add it, keep shopping')}</button>
-                  <button type="button" className="sp-btn" onClick={() => { if (!st.cart.some((l) => l.id === p.id)) store.add(p.id, qty); location.href = '/cart'; }}>{T('Go to checkout')} →</button>
+                  <button type="button" className="sp-btn" onClick={() => { const had = st.cart.find((l) => l.id === p.id); if (!had) store.add(p.id, qty); else if (had.qty < qty) store.qty(p.id, qty); location.href = '/cart'; }}>{T('Go to checkout')} →</button>
                 </span>
                 <small className="pv-ask-k">{T('Or send just this part')}</small>
                 <span className="pv-ask-via">
@@ -344,3 +345,6 @@ function PvCode({ id, cat }: { id: string; cat: string }) {
     </form>
   );
 }
+
+/** a panel that opens lower on the page than the button that opened it is brought into view, so the press is always answered on screen */
+function askIn(el: HTMLElement | null) { if (el) requestAnimationFrame(() => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 24 || r.top < 80) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); }

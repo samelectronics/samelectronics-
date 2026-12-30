@@ -2112,3 +2112,10 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] R47-8 Found on the way: tablet hole before an advert; search over the language button in right-to-left languages; two arrows mirrored twice; lock icon alone on a line on phone; sort label cut on phone.
 - [ ] R47-9 Studio pictures for the remaining part types: still the earlier renders.
 - [ ] R47-10 iPad film: device, filter and search rows keep the earlier Shop look (their new shape needs a new film layout).
+
+### R48 · "are you sure you didn't miss anything? did you test every button and function and judge the design?"
+- [~] R48-1 Shop functions pressed on laptop (and the main ones on phone), each result checked. Not covered: a real order or message, trade accounts, camera QR scan.
+- [~] R48-2 Back button closes the open product instead of leaving the Shop.
+- [~] R48-3 Adding a whole quote from Samsoom no longer counts the first part twice; Order now keeps the chosen quantity.
+- [~] R48-4 "Added" message: grade name instead of the inside code, translated, centred.
+- [~] R48-5 Order now brings its choices into view; empty filter groups hidden; parts-on-request strip redone, readable in dark; chosen family marked in dark.

@@ -5248,5 +5248,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "LAMBOBIN YABO DA MATAKAI",
   "Explore the site, earn chips.": "Bincika shafin, sami chips.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Kowace lambar yabo tana ƙara maki. Maki suna buɗe matakai, kowane mataki yana da kyauta.",
+  "One other part is already in your cart.": "Akwai wani ɓangare ɗaya a cikin kwandonka.",
 };
 export default DICT;

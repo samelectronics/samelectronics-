@@ -92,3 +92,24 @@ html[data-theme='dark'] .fpr-c { background: #4A4B4D; color: #fff; } html[data-t
 html body .fp-specs h4 em { font-style: normal; opacity: .6; }
 @media (max-width: 1000px) { .fpr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 html[data-theme='dark'] body:not(#r0):not(#r1) .fp .fp-cats button.on { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; box-shadow: 0 8px 18px -10px rgba(247,192,50,.7) !important; border-color: transparent !important; }
+
+/* R48 · found while pressing every button of the Shop */
+/* parts on request: a soft graphite-tinted chip like its neighbours, no dashed frame */
+html body:not(#r0):not(#r1) .shop-subs .ss-chip.req { border: 0; background: rgba(38,40,43,.055); color: #3D3E3F; }
+html body:not(#r0):not(#r1) .shop-subs .ss-chip.req:hover { background: #fff; box-shadow: 0 0 22px rgba(247,192,50,.35), 0 8px 18px -10px rgba(38,40,43,.35); }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip.req { background: rgba(255,255,255,.08); color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip.req:hover { background: rgba(255,255,255,.14); }
+/* a filter group with nothing left to choose is not shown */
+.shop-side .sf:has(> b:only-child) { display: none; }
+/* dark mode: the strip of sub-parts is graphite like every card, its text readable, and the chosen family keeps its yellow ring */
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs { background: #4A4B4D; border-color: transparent; box-shadow: none; color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-lab { color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-soon { color: #C9CBCE; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip:not(.on) { background: #5A5B5E; border-color: transparent; color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip em { background: rgba(255,255,255,.14); color: #F2F3F4; }
+html[data-theme='dark'] body .shop-cat.on { background: #26282B; color: #fff; }
+/* parts in stock: filled like the rest, white and a touch raised; the chosen one stays yellow */
+html body:not(#r0):not(#r1) .shop-subs { border: 0; box-shadow: 0 10px 26px -18px rgba(38,40,43,.4); }
+html:not([data-theme='dark']) body:not(#r0):not(#r1) .shop-subs .ss-chip:not(.on):not(.req) { border-color: transparent; background: #3D3E3F; color: #fff; }
+html body:not(#r0):not(#r1) .shop-subs .ss-chip.on { border-color: transparent; color: #26282B; }
+html body:not(#r0):not(#r1) .shop-subs { margin-bottom: 16px; }

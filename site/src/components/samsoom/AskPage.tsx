@@ -628,7 +628,7 @@ export default function AskPage() {
             <div className="ak-quote">
               <span className="ak-quote-h"><b>{T('Your quote')}</b><small>{qItems.length} {T('items')} · {T('Total')} <strong>{priceText(qTotal)}</strong></small></span>
               <div className="ak-quote-l">{qItems.map((x) => <span key={x.id}><em>{x.p.modelName} · {T(x.p.catName)} · {x.p.gradeName}</em><i><button type="button" onClick={() => setQty(x.id, -1)} aria-label="-">−</button>{x.qty}<button type="button" onClick={() => setQty(x.id, 1)} aria-label="+">+</button></i><b>{priceText(x.p.price * x.qty)}</b></span>)}</div>
-              <span className="ak-quote-a"><button type="button" onClick={() => { qItems.forEach((x) => store.add(x.id, x.qty)); window.dispatchEvent(new CustomEvent('se:cart', { detail: { id: qItems[0].id } })); }}>{T('Add all to cart')}</button><button type="button" className="y" onClick={sendQuote}>{T('Send the quote on WhatsApp')}</button></span>
+              <span className="ak-quote-a"><button type="button" onClick={() => { qItems.forEach((x) => store.add(x.id, x.qty)); window.dispatchEvent(new CustomEvent('se:cart', { detail: { id: qItems[0].id, added: true } })); }}>{T('Add all to cart')}</button><button type="button" className="y" onClick={sendQuote}>{T('Send the quote on WhatsApp')}</button></span>
             </div>
           ) : null}
 

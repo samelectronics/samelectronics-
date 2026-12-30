@@ -5248,5 +5248,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "MEEDAALIYAA FI SADARKAA",
   "Explore the site, earn chips.": "Marsariitii qoradhu, chiippii argadhu.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Meedaaliyaan hundi qabxii dabala. Qabxiin sadarkaa bana, sadarkaan hundis badhaasa qaba.",
+  "One other part is already in your cart.": "Meeshaan biraa tokko duraan gaarii kee keessa jira.",
 };
 export default DICT;

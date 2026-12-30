@@ -5248,5 +5248,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "MEDALI NA VIWANGO",
   "Explore the site, earn chips.": "Chunguza tovuti, pata chipu.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Kila medali huongeza pointi. Pointi hufungua viwango, na kila kiwango kina zawadi.",
+  "One other part is already in your cart.": "Sehemu nyingine moja tayari iko kwenye kikapu chako.",
 };
 export default DICT;

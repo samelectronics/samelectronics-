@@ -5248,5 +5248,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "DOMINAK ETA MAILAK",
   "Explore the site, earn chips.": "Arakatu webgunea, irabazi txipak.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Domina bakoitzak puntuak gehitzen ditu. Puntuek mailak irekitzen dituzte, eta maila bakoitzak saria dakar.",
+  "One other part is already in your cart.": "Beste pieza bat badago jada zure saskian.",
 };
 export default DICT;

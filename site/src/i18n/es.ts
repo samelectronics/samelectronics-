@@ -5576,5 +5576,6 @@ const DICT: Record<string, string> = {
   "MEDALS & LEVELS": "MEDALLAS Y NIVELES",
   "Explore the site, earn chips.": "Explora la web, gana chips.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Cada medalla suma puntos. Los puntos abren niveles y cada nivel trae una recompensa.",
+  "One other part is already in your cart.": "Ya hay otra pieza en tu carrito.",
 };
 export default DICT;
