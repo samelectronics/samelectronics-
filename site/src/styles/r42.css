@@ -659,3 +659,9 @@ html body #families .wo-cf { min-height: 100%; }
 @media (max-width: 720px) { html body #board .lb-row :is(.lb-item, .lb-type, .lb-note) { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; } html body #board .lb-row .lb-note { text-align: end; } }
 html[dir="rtl"] body #board .lb-row .lb-item { text-align: right !important; justify-content: flex-start; justify-self: stretch; } html[dir="rtl"] body #board .lb-row .lb-type { text-align: right !important; } html[dir="rtl"] body #board .lb-row .lb-note { text-align: left !important; }
 html[dir="rtl"] body #board .lb-plus { direction: ltr; unicode-bidi: isolate; right: auto !important; left: -26px !important; }
+/* phone, long languages: small labels wrap inside their box */
+@media (max-width: 720px) {
+  html body:not(#r0):not(#r1):not(#r2) #wholesale .wf-tiers li span { white-space: normal !important; line-height: 1.15 !important; overflow-wrap: anywhere; font-size: 10.5px !important; }
+  html body:not(#r0):not(#r1):not(#r2) #visit :is(.st-btn, .vs-btn) { white-space: normal !important; line-height: 1.15 !important; text-align: center; }
+  html body:not(#r0):not(#r1):not(#r2) #samsoom button { white-space: normal; }
+}
