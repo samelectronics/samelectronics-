@@ -184,7 +184,7 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
           </div>
           <label className="cx2-note shr-own"><small>{T('Add your own message (optional)')}</small><textarea rows={3} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. Please confirm stock and price')} /></label>
           <div className="cx2-note shl-keep"><small>{T('Keep a copy')}</small>
-            <PaperActs paper={() => ({ doc: T('Parts list'), no: name, facts: [[T('Parts'), String(ps.length)]], table: { head: ['#', T('Part'), T('Warranty'), T('Price')], w: [0.06, 0.54, 0.2, 0.2], rows: ps.map((p, i) => partRow(p.id, [String(i + 1), ptitle(p), T(p.warranty || ''), p.price > 0 ? aed(p.price, false) : T('To confirm')])) }, sums: [[T('Total'), aed(total, false), 'tot']], notes: [T('Prices and stock can change until your order is confirmed.')] })} />
+            <PaperActs paper={() => ({ doc: T('Parts list'), no: name, facts: [[T('Parts'), String(ps.length)]], table: { head: ['#', T('Part'), T('Warranty'), T('Price')], w: [0.06, 0.54, 0.2, 0.2], rows: ps.map((p, i) => partRow(p.id, [String(i + 1), ptitle(p), T(p.warranty || ''), p.price > 0 ? aed(p.price, false) : T('To confirm')])) }, sums: [[T('Total'), aed(total, false), 'tot']], ...cartQr(ps.map((p) => ({ id: p.id, qty: 1 }))), notes: [T('Prices and stock can change until your order is confirmed.')] })} />
             <button type="button" className="shl-cart" onClick={() => { ps.forEach((p) => store.add(p.id)); toast(T('Added to cart') + ' · ' + ps.length); onClose(); }}><Ic d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />{T('Add all to cart')}</button>
             <span className="shl-fine">{T('Prices and stock can change until your order is confirmed.')}</span>
           </div>
@@ -277,7 +277,7 @@ import BrandLogo from '@/components/site/BrandLogo';
 import { PARTS } from '@/content/catalog';
 import { partArt } from '@/lib/subparts';
 import PaperActs from '@/components/site/PaperActs';
-import { partRow } from '@/lib/orderPaper';
+import { cartQr, partRow } from '@/lib/orderPaper';
 const partIdOf = (name: string) => PARTS.find((x) => x.name === name.split(', ')[0])?.id || '';
 export function RequestPartHost() {
   const [d, setD] = useState<{ part: string; model?: string; q?: string } | null>(null), [dev, setDev] = useState(''), [qty, setQty] = useState(1), [own, setOwn] = useState('');

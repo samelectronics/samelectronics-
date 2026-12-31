@@ -5368,5 +5368,12 @@ const DICT: Record<string, string> = {
   "Your order number": "Nọ́ńbà ìbéèrè rẹ",
   "We confirm stock and price with you first, then you pay.": "A máa kọ́kọ́ jẹ́rìísí ọjà àti iye owó pẹ̀lú rẹ, lẹ́yìn náà o máa sanwó.",
   "Follow it": "Tẹ̀lé e",
+  "Customer": "Oníbàárà",
+  "Supplier": "Olùpèsè",
+  "Member": "Ọmọ ẹgbẹ́",
+  "Closed right now": "Ó ti pa báyìí",
+  "Open for walk-ins": "Ó ṣí láìsí ìpàdé",
+  "Scan to open these parts in your cart.": "Ṣàyẹ̀wò láti ṣí àwọn ẹ̀yà yìí nínú apẹ̀rẹ̀ rẹ.",
+  "The parts are in your cart.": "Àwọn ẹ̀yà náà wà nínú apẹ̀rẹ̀ rẹ.",
 };
 export default DICT;

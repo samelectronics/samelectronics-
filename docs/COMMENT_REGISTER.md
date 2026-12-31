@@ -2167,7 +2167,7 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 ## R54 · 31 Dec · owner's message (open)
 
 - [ ] "same quality everywhere in store like the new cartons and parts, they're so real, include them everywhere, update them": every old part or carton picture replaced: Shop tiles, open product, adverts, Cart, search, Home, Samsoom, documents.
-- [ ] "invoices and those and order and requests: ultra professional, full details, extract the product info, title, quantity, very high tech."
-- [ ] "Check cart and checkout, it must be ultra professional."
-- [ ] "use the icons and logos we used in the website" in the e-mails and notifications.
-- [ ] "once ordered or anything sent, alert the user fully; the e-mails customized and branded and friendly" and professional.
+- [~] (orders, invoices, quotations, lists, comparison, repair booking: product picture, title, grade, warranty, code, quantity, price; a QR on a quotation or list opens the same parts in the cart; checked in 8 languages) "invoices and those and order and requests: ultra professional, full details, extract the product info, title, quantity, very high tech."
+- [~] (tested on laptop, tablet and phone, light and dark, English and Arabic) "Check cart and checkout, it must be ultra professional."
+- [~] "use the icons and logos we used in the website" in the e-mails and notifications.
+- [~] (bell and message on the website work; 20 e-mail designs are ready; sending needs the shop's own e-mail domain, see site/supabase/README.md §5) "once ordered or anything sent, alert the user fully; the e-mails customized and branded and friendly" and professional.

@@ -5368,5 +5368,12 @@ const DICT: Record<string, string> = {
   "Your order number": "Ihre Bestellnummer",
   "We confirm stock and price with you first, then you pay.": "Erst bestätigen wir Bestand und Preis, dann zahlen Sie.",
   "Follow it": "Verfolgen",
+  "Customer": "Kunde",
+  "Supplier": "Lieferant",
+  "Member": "Mitglied",
+  "Closed right now": "Gerade geschlossen",
+  "Open for walk-ins": "Geöffnet, ohne Termin",
+  "Scan to open these parts in your cart.": "Scannen, um diese Teile im Warenkorb zu öffnen.",
+  "The parts are in your cart.": "Die Teile sind in Ihrem Warenkorb.",
 };
 export default DICT;

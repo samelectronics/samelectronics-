@@ -8,7 +8,7 @@ import { siteRaw , priceText, ptitle } from '@/lib/catalog';
 import { notify } from '@/lib/notes';
 import React, { useEffect, useState } from 'react';
 import { type Product, aed, byId, data, VAT, waLink, waCard, fmt, siteSetting, fixedPrice } from '@/lib/catalog';
-import { store, useStore } from '@/lib/store';
+import { store, useStore, get as getStore } from '@/lib/store';
 import { backend, useMe, type Company, type Order } from '@/lib/backend';
 import { T } from '@/components/site/ui';
 import { orderPaper } from '@/lib/orderPaper';
@@ -44,6 +44,14 @@ export default function CartPage() {
   // owner (19 Nov): send it any way (WhatsApp, WeChat, e-mail, the website), always after a preview laid out like an invoice
   const [via, setVia] = useState<Via>('wa'), [pv, setPv] = useState(false), [sentVia, setSentVia] = useState<Via>('wa'), [qid, setQid] = useState(''), [lastMsg, setLastMsg] = useState(''), [showMsg, setShowMsg] = useState(false);
   useEffect(() => { const iv = window.setInterval(() => { if (data()) { window.clearInterval(iv); setReady(true); } }, 60); return () => window.clearInterval(iv); }, []);
+  // the QR of a quotation, a list or a comparison opens /cart?add=CODE:2,CODE:1. Scanning it twice never doubles a quantity
+  useEffect(() => {
+    const add = ready && new URLSearchParams(location.search).get('add'); if (!add) return;
+    history.replaceState(history.state, '', location.pathname);
+    const got = add.split(',').slice(0, 40).map((x) => { const [id, q] = x.split(':'); return { id, qty: Math.min(999, Math.max(1, parseInt(q, 10) || 1)) }; }).filter((x) => byId(x.id));
+    for (const { id, qty } of got) { const has = getStore().cart.find((c) => c.id === id); if (!has) store.add(id, qty); else if (has.qty < qty) store.qty(id, qty); }
+    if (got.length) window.dispatchEvent(new CustomEvent('se:toast', { detail: { text: T('The parts are in your cart.'), img: byId(got[0].id)?.img } }));
+  }, [ready]);
   useEffect(() => { if (me) { setForm((f) => ({ ...f, name: f.name || me.name, email: f.email || me.email, phone: f.phone || me.phone || '' })); backend.companies().then(setCos); } }, [me]);
   useEffect(() => { if (!pv) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setPv(false); }, o = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; window.addEventListener('keydown', k); return () => { document.documentElement.style.overflow = o; window.removeEventListener('keydown', k); }; }, [pv]);
   if (!ready) return <div className="shop-wait"><span /><span /><span /></div>;

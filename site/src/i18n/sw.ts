@@ -5368,5 +5368,12 @@ const DICT: Record<string, string> = {
   "Your order number": "Namba yako ya oda",
   "We confirm stock and price with you first, then you pay.": "Kwanza tunathibitisha stoku na bei nawe, kisha unalipa.",
   "Follow it": "Fuatilia",
+  "Customer": "Mteja",
+  "Supplier": "Msambazaji",
+  "Member": "Mwanachama",
+  "Closed right now": "Imefungwa sasa",
+  "Open for walk-ins": "Wazi bila miadi",
+  "Scan to open these parts in your cart.": "Changanua ufungue vipuri hivi kikapuni.",
+  "The parts are in your cart.": "Vipuri viko kikapuni.",
 };
 export default DICT;

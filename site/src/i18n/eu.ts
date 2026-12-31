@@ -5368,5 +5368,12 @@ const DICT: Record<string, string> = {
   "Your order number": "Zure eskaera-zenbakia",
   "We confirm stock and price with you first, then you pay.": "Lehenik stocka eta prezioa berresten ditugu, gero ordaintzen duzu.",
   "Follow it": "Jarraitu",
+  "Customer": "Bezeroa",
+  "Supplier": "Hornitzailea",
+  "Member": "Kidea",
+  "Closed right now": "Itxita orain",
+  "Open for walk-ins": "Irekita, hitzordurik gabe",
+  "Scan to open these parts in your cart.": "Eskaneatu pieza hauek zure saskian irekitzeko.",
+  "The parts are in your cart.": "Piezak zure saskian daude.",
 };
 export default DICT;

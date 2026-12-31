@@ -5370,5 +5370,12 @@ const DICT: Record<string, string> = {
   "Your order number": "您的订单号",
   "We confirm stock and price with you first, then you pay.": "我们先与您确认库存和价格，然后您再付款。",
   "Follow it": "跟踪",
+  "Customer": "客户",
+  "Supplier": "供应商",
+  "Member": "会员",
+  "Closed right now": "现在已打烊",
+  "Open for walk-ins": "营业中，无需预约",
+  "Scan to open these parts in your cart.": "扫码即可在购物车中打开这些配件。",
+  "The parts are in your cart.": "配件已在您的购物车中。",
 };
 export default DICT;

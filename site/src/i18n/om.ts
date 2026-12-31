@@ -5368,5 +5368,12 @@ const DICT: Record<string, string> = {
   "Your order number": "Lakkoofsa ajaja keessanii",
   "We confirm stock and price with you first, then you pay.": "Dura kuusaa fi gatii isin waliin mirkaneessina, sana booda kaffaltu.",
   "Follow it": "Hordofaa",
+  "Customer": "Maamila",
+  "Supplier": "Dhiyeessaa",
+  "Member": "Miseensa",
+  "Closed right now": "Amma cufaadha",
+  "Open for walk-ins": "Banaadha, beellama malee",
+  "Scan to open these parts in your cart.": "Kutaalee kana gaarii keessan keessatti banuuf iskaan godhaa.",
+  "The parts are in your cart.": "Kutaaleen gaarii keessan keessa jiru.",
 };
 export default DICT;

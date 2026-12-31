@@ -19,6 +19,9 @@ export function partRow(id: string, cells: string[], grade = ''): Row {
   return { cells, pic: p?.img || '', grade: g ? [code(p, g), T(g)] : undefined, info: info || undefined, sub: [id, nums].filter(Boolean).join(' · ') };
 }
 
+/** the QR of a quotation or a list: scanning it opens the cart with these parts and quantities (read in CartPage) */
+export const cartQr = (l: { id: string; qty: number }[]): { qr: string; qrText: string } => { const a = l.filter((x) => byId(x.id)).slice(0, 40).map((x) => x.id + ':' + x.qty).join(','); return a ? { qr: '/cart?add=' + a, qrText: T('Scan to open these parts in your cart.') } : { qr: '/shop', qrText: T('Open our shop to order.') }; };
+
 const HOW: Record<Order['delivery'], [Icon, string]> = { pickup: ['shop', 'Pick up in Deira'], uae: ['van', 'Delivery in the UAE'], world: ['globe', 'Worldwide'] };
 const PAY: Record<Order['pay'], string> = { whatsapp: 'Confirm first, pay after', cash: 'Cash or card in the shop', transfer: 'Bank transfer', card: 'Card online' };
 const at = (s: Order['status']) => (s === 'Confirmed' ? 1 : s === 'Ready' ? 2 : s === 'Collected / Shipped' || s === 'Closed' ? 3 : 0);
@@ -30,15 +33,15 @@ export function orderPaper(o: Order, quote = false, trn?: string): Paper {
   const sums: Sum[] = [[T('Pieces'), String(pcs)], [T('Subtotal'), money(o.sub + off)], ...(off > 0 ? [[T('Coupon'), money(-off), 'off'] as Sum] : []), [T('Delivery'), free], ...(inv ? [[T('Total before VAT'), money(o.sub + o.ship)] as Sum] : []), [T('VAT 5%'), money(o.vat)], [T('Total'), money(o.total), 'tot'], ...(tbc ? [['+ ' + tbc + ' ' + T(tbc === 1 ? 'item to confirm' : 'items to confirm'), ''] as Sum] : [])];
   const pick = o.delivery === 'pickup';
   return {
-    doc: T(inv ? 'Tax invoice' : quote ? 'Quotation' : 'Order request'), no: o.no, at: o.createdAt,
+    doc: T(inv ? (trn ? 'Tax invoice' : 'Invoice') : quote ? 'Quotation' : 'Order request'), no: o.no, at: o.createdAt,
     parties: [
       { icon: 'user', h: T(inv ? 'Billed to' : 'Customer'), lines: [o.company && o.company !== o.name ? o.name + ' · ' + o.company : o.name || '—', o.phone, o.email] },
       { icon: hi, h: T('Delivery'), lines: [T(how), ...(pick ? [T('Al Murar, Deira, Dubai, UAE')] : [o.address || '', o.country || ''])] },
-      inv ? { icon: 'doc', h: T('Supplier'), lines: ['Sam Electronics L.L.C', T('Al Murar, Deira, Dubai, UAE'), 'TRN ' + (trn || '—')] } : { icon: 'cash', h: T('Payment'), lines: [T(PAY[o.pay] || PAY.whatsapp), T('Nothing is charged now.')] },
+      inv ? { icon: 'doc', h: T('Supplier'), lines: ['Sam Electronics L.L.C', T('Al Murar, Deira, Dubai, UAE'), ...(trn ? ['TRN ' + trn] : [])] } : { icon: 'cash', h: T('Payment'), lines: [T(PAY[o.pay] || PAY.whatsapp), T('Nothing is charged now.')] },
     ],
     stage: inv || quote || o.status === 'Cancelled' ? undefined : { on: at(o.status), steps: [['doc', T('Order received')], ['shield', T('Stock & price confirmed')], ['box', T('Paid & packed')], pick ? ['shop', T('Ready to collect in Deira')] : [hi, T('Shipped to you')]] },
     table: { head: ['#', T('Part'), T('Qty'), T('Unit'), T('Total')], w: [0.05, 0.54, 0.07, 0.17, 0.17], rows: o.lines.map((l, i) => { const p = byId(l.id); return partRow(l.id, [String(i + 1), p ? ptitle(p) : l.title, String(l.qty), l.confirm ? T('To confirm') : money(l.unit), l.confirm ? '—' : money(l.unit * l.qty)], l.grade); }) },
-    sums, blocks: o.note && !/^\[/.test(o.note) ? [{ h: T('Note'), b: o.note }] : undefined, qr: quote ? '/cart' : '/account#orders', qrText: quote ? T('Open our shop to order.') : undefined,
+    sums, blocks: o.note && !/^\[/.test(o.note) ? [{ h: T('Note'), b: o.note }] : undefined, ...(quote ? cartQr(o.lines) : { qr: '/account?o=' + encodeURIComponent(o.no) + '#orders' }),
     next: inv ? undefined : { h: T('What happens next'), steps: quote
       ? [['check', T('Send us your order'), T('From your cart, or show us this page on WhatsApp.')], ['shield', T('We confirm stock and price'), T('Usually within minutes while we are open.')], [hi, T(pick ? 'Collect it in Deira' : 'We ship it to you'), T('Every part is tested before it leaves.')]]
       : [['shield', T('We confirm stock and price'), T('Usually within minutes while we are open.')], ['cash', T('You pay after we confirm'), T('By payment link, bank transfer, or in the shop.')], [hi, T(pick ? 'Collect it in Deira' : 'We ship it to you'), T('Every part is tested before it leaves.')]] },

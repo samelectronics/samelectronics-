@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import PaperActs from '@/components/site/PaperActs';
 import { orderPaper } from '@/lib/orderPaper';
 import { backend, type Application, type Message, type Order, type Staff, type Thread, type User } from '@/lib/backend';
-import { data, products, repairFee } from '@/lib/catalog';
+import { byId, data, products, repairFee } from '@/lib/catalog';
 import { Panel, Kpi, Table, Drawer, Badge, csv, can, money, when, useSetting } from './kit';
 import { JobExtras, statusText, type JobX } from './jobcard';
 import SendToDaftra, { DaftraBadge } from './SendToDaftra';
@@ -14,6 +14,7 @@ const FLOW: Order['status'][] = ['New', 'Quoted', 'Confirmed', 'Ready', 'Collect
 
 // ── Orders ───────────────────────────────────────────────────────────────────────────────────────────────────
 /** the tax invoice on the same branded paper the customer gets: product pictures, codes, TRN, VAT and a scannable number */
+const DELIV: Record<string, string> = { pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide delivery' }, PAYS: Record<string, string> = { whatsapp: 'Confirm first, pay after', cash: 'Cash or card in the shop', transfer: 'Bank transfer', card: 'Card online' };
 export const invoice = (o: Order, trn: string) => orderPaper(o, false, trn);
 export function Orders({ me }: P) {
   const [orders, setOrders] = useState<Order[]>([]), [tab, setTab] = useState('open'), [sel, setSel] = useState<Order | null>(null), [trn] = useSetting('business', { trn: '' } as { trn: string });
@@ -32,7 +33,7 @@ export function Orders({ me }: P) {
         <Table rows={rows} onRow={setSel} search={(o) => o.no + ' ' + o.name + ' ' + o.email + ' ' + o.phone} empty="No orders here." cols={[
           { k: 'no', l: 'Order', get: (o) => <b className="mono">{o.no}</b>, sort: (o) => o.createdAt }, { k: 'd', l: 'Placed', get: (o) => when(o.createdAt), sort: (o) => o.createdAt },
           { k: 'c', l: 'Customer', get: (o) => <span className="cr-two"><b>{o.name}</b><small>{o.phone}</small></span>, sort: (o) => o.name },
-          { k: 'i', l: 'Items', get: (o) => o.lines.reduce((a, l) => a + l.qty, 0), cls: 'num' }, { k: 'dl', l: 'Delivery', get: (o) => o.delivery },
+          { k: 'i', l: 'Items', get: (o) => o.lines.reduce((a, l) => a + l.qty, 0), cls: 'num' }, { k: 'dl', l: 'Delivery', get: (o) => DELIV[o.delivery] || o.delivery },
           { k: 's', l: 'Status', get: (o) => <span className="cr-acts"><Badge t={o.status} tone={o.status === 'New' ? 'y' : o.status === 'Cancelled' ? 'r' : 'g'} />{o.pending || (o.note || '').startsWith('[Prices to confirm') ? <Badge t="PRICES TO CONFIRM" tone="r" /> : null}<DaftraBadge id={o.id} /></span>, sort: (o) => FLOW.indexOf(o.status) },
           { k: 't', l: 'Total', get: (o) => money(o.total), sort: (o) => o.total, cls: 'num' }]} />
       </Panel>
@@ -42,13 +43,13 @@ export function Orders({ me }: P) {
             <div className="cr-flow">{FLOW.map((s, i) => <button key={s} type="button" className={(FLOW.indexOf(sel.status) >= i ? 'done' : '') + (sel.status === s ? ' cur' : '')} disabled={!can(me, 'orders')} onClick={() => setStatus(sel, s)}><i>{i + 1}</i>{s}</button>)}</div>
             <div className="cr-row2">
               <div className="cr-box"><small>CUSTOMER</small><b>{sel.name}</b><span>{sel.email}</span><span>{sel.phone}</span>{sel.address ? <span>{sel.address}, {sel.country}</span> : null}{sel.note ? <em>“{sel.note}”</em> : null}</div>
-              <div className="cr-box"><small>DELIVERY & PAYMENT</small><b>{sel.delivery}</b><span>Payment: {sel.pay}</span><span>Placed {when(sel.createdAt)}</span></div>
+              <div className="cr-box"><small>DELIVERY & PAYMENT</small><b>{DELIV[sel.delivery] || sel.delivery}</b><span>{PAYS[sel.pay || 'whatsapp'] || sel.pay}</span><span>Placed {when(sel.createdAt)}</span></div>
             </div>
-            <table className="cr-lines"><tbody>{sel.lines.map((l) => <tr key={l.id}><td>{l.qty} ×</td><td><b>{l.title}</b> · {l.grade}<br /><small className="mono">{l.id}</small></td><td className="num">{l.confirm ? <Badge t="PRICE TO CONFIRM" tone="r" /> : money(l.unit * l.qty)}</td></tr>)}
+            <table className="cr-lines"><tbody>{sel.lines.map((l) => { const p = byId(l.id); return <tr key={l.id}><td className="cr-pic"><i>{p?.img ? <img src={p.img} alt="" loading="lazy" /> : null}</i></td><td><b>{l.qty} × {l.title}</b><br /><span className="cr-inf">{[p?.gradeName || l.grade, p?.warranty ? p.warranty + ' warranty' : ''].filter(Boolean).join(' · ')}</span><br /><small className="mono">{l.id}</small></td><td className="num">{l.confirm ? <Badge t="PRICE TO CONFIRM" tone="r" /> : money(l.unit * l.qty)}{l.confirm || l.qty < 2 ? null : <><br /><small className="cr-inf">{money(l.unit)} each</small></>}</td></tr>; })}
               <tr><td /><td>Subtotal</td><td className="num">{money(sel.sub)}</td></tr><tr><td /><td>Delivery</td><td className="num">{money(sel.ship)}</td></tr><tr><td /><td>VAT 5%</td><td className="num">{money(sel.vat)}</td></tr><tr className="tot"><td /><td>Total</td><td className="num">{money(sel.total)}</td></tr></tbody></table>
             <div className="cr-acts">
               <a className="cr-btn wa" href={'https://wa.me/' + sel.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + sel.name.split(' ')[0] + ', this is Sam Electronics about your order ' + sel.no + '.')} target="_blank" rel="noopener noreferrer">WhatsApp customer</a>
-              <PaperActs label="Tax invoice" paper={() => invoice(sel, trn.trn)} />
+              <PaperActs label={trn.trn ? 'Tax invoice' : 'Invoice'} paper={() => invoice(sel, trn.trn)} />
               <SendToDaftra o={sel} me={me} />
               {can(me, 'orders') && sel.status !== 'Cancelled' ? <button type="button" className="cr-btn danger" onClick={() => setStatus(sel, 'Cancelled')}>Cancel order</button> : null}
             </div>

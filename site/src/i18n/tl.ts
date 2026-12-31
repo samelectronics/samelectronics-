@@ -5346,5 +5346,12 @@ const DICT: Record<string, string> = {
   "Your order number": "Ang order number mo",
   "We confirm stock and price with you first, then you pay.": "Kukumpirmahin muna namin ang stock at presyo, saka ka magbabayad.",
   "Follow it": "Sundan",
+  "Customer": "Customer",
+  "Supplier": "Supplier",
+  "Member": "Miyembro",
+  "Closed right now": "Sarado ngayon",
+  "Open for walk-ins": "Bukas para sa walk-in",
+  "Scan to open these parts in your cart.": "I-scan para buksan ang mga piyesang ito sa cart mo.",
+  "The parts are in your cart.": "Nasa cart mo na ang mga piyesa.",
 };
 export default DICT;

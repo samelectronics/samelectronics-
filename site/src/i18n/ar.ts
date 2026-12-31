@@ -6286,4 +6286,9 @@ export const R8: Record<string, string> = {
   "Your order number": "رقم طلبك",
   "We confirm stock and price with you first, then you pay.": "نؤكد معك التوفر والسعر أولًا، ثم تدفع.",
   "Follow it": "تابعه",
+  "Member": "عضو",
+  "Closed right now": "مغلق الآن",
+  "Open for walk-ins": "مفتوح للزيارة دون موعد",
+  "Scan to open these parts in your cart.": "امسح لفتح هذه القطع في سلتك.",
+  "The parts are in your cart.": "القطع في سلتك الآن.",
 };

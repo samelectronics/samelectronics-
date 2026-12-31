@@ -9,7 +9,7 @@ import MemberCard, { LEVELS } from '@/components/account/MemberCard';
 import { openChatChoice } from '@/components/site/ChatChoice';
 import { T } from '@/components/site/ui';
 import PaperActs from '@/components/site/PaperActs';
-import { partRow } from '@/lib/orderPaper';
+import { cartQr, partRow } from '@/lib/orderPaper';
 
 const useProducts = () => { const [l, setL] = useState<Product[]>([]); useEffect(() => { const iv = window.setInterval(() => { const x = products(); if (x.length) { window.clearInterval(iv); setL(x); } }, 90); return () => window.clearInterval(iv); }, []); return l; };
 
@@ -113,7 +113,7 @@ export function ListQuote() {
           <label className="wl-q-per"><small>{T('Orders like this per month')}</small><input type="range" min={1} max={12} value={per} onChange={(e) => setPer(+e.target.value)} /><b className="mono">{per}×</b></label>
           <p>{T('You save')} <b>{aed(r - w, false)}</b> {T('per order')} · <b>{aed((r - w) * per * 12, false)}</b> {T('a year')}</p>
           <button type="button" className="sp-btn" disabled={!ok.length} onClick={send}>{T('Send this list for a quote')} <i>→</i></button>
-          {ok.length ? <PaperActs one paper={() => ({ doc: T('Parts list'), no: 'TL-' + Date.now().toString(36).toUpperCase().slice(-6), table: { head: ['#', T('Part'), T('Qty'), T('Unit'), T('Total')], w: [0.06, 0.5, 0.08, 0.18, 0.18], rows: rows.map((x, i) => ({ ...(x.p ? partRow(x.p.id, []) : {}), cells: [String(i + 1), x.p ? x.p.modelName + ' · ' + T(x.p.catName) : x.line, String(x.qty), x.p ? aed(x.p.retail_price, false) : T('To confirm'), x.p ? aed(x.p.retail_price * x.qty, false) : ''], ...(x.p ? {} : { sub: T('Not matched: the team will check it') }) })) }, sums: [[T('Total'), aed(r, false), 'tot']], qr: '/shop', qrText: T('Open our shop to order.'), notes: [T('Estimates from today\'s prices. The team confirms stock and the final price.')] })} /> : null}
+          {ok.length ? <PaperActs one paper={() => ({ doc: T('Parts list'), no: 'TL-' + Date.now().toString(36).toUpperCase().slice(-6), table: { head: ['#', T('Part'), T('Qty'), T('Unit'), T('Total')], w: [0.06, 0.5, 0.08, 0.18, 0.18], rows: rows.map((x, i) => ({ ...(x.p ? partRow(x.p.id, []) : {}), cells: [String(i + 1), x.p ? x.p.modelName + ' · ' + T(x.p.catName) : x.line, String(x.qty), x.p ? aed(x.p.retail_price, false) : T('To confirm'), x.p ? aed(x.p.retail_price * x.qty, false) : ''], ...(x.p ? {} : { sub: T('Not matched: the team will check it') }) })) }, sums: [[T('Total'), aed(r, false), 'tot']], ...cartQr(rows.filter((x) => x.p).map((x) => ({ id: x.p!.id, qty: x.qty }))), notes: [T('Estimates from today\'s prices. The team confirms stock and the final price.')] })} /> : null}
           <small className="wl-q-note">{T('Estimates from today\'s prices. The team confirms stock and the final price.')}</small>
         </div>
       </div>

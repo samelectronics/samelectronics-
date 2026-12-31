@@ -207,11 +207,13 @@ async function draw(p: Paper, words: Words[] = []): Promise<HTMLCanvasElement[]>
     }
     y = y0 + foot + 18;
   }
+  // the next steps are a help, never a reason for one more page
   if (p.next) {
-    const n = p.next.steps.length, gap = 12, cw = (W - M * 2 - gap * (n - 1)) / n, st = p.next.steps.map(([ic, t, d]) => ({ ic, t: wrap(t, `700 12.5px ${HEAD}`, cw - 28), d: wrap(d, `400 11px ${BODY}`, cw - 28) })), h = 52 + Math.max(...st.map((x) => x.t.length * 16 + x.d.length * 15)) + 10; need(h + 26 + (nh ? nh + 14 : 0));
+    const n = p.next.steps.length, gap = 12, cw = (W - M * 2 - gap * (n - 1)) / n, st = p.next.steps.map(([ic, t, d]) => ({ ic, t: wrap(t, `700 12.5px ${HEAD}`, cw - 28), d: wrap(d, `400 11px ${BODY}`, cw - 28) })), h = 52 + Math.max(...st.map((x) => x.t.length * 16 + x.d.length * 15)) + 10;
+    if (y + h + 26 + (nh ? nh + 14 : 0) <= BOT) {
     put(p.next.h, M, y + 12, `700 14px ${HEAD}`, G9); y += 26;
     st.forEach((x, i) => { const x0 = M + i * (cw + gap); box(x0, y, cw, h, SOFT, 12); box(x0 + 14, y + 13, 26, 26, G9, 8); icon(x.ic, x0 + 19, y + 18, 16, Y, 2); put('0' + (i + 1), x0 + cw - 14, y + 30, `600 11px ${MONO}`, MUT, true); let yy = y + 60; x.t.forEach((s) => { put(s, x0 + 14, yy, `700 12.5px ${HEAD}`, G9); yy += 16; }); x.d.forEach((s) => { put(s, x0 + 14, yy, `400 11px ${BODY}`, G7); yy += 15; }); });
-    y += h + 14;
+    y += h + 14; }
   }
   if (nt.length) { const h = nh; need(h); box(M, y, W - M * 2, h, SOFT, 10); box(M, y + 9, 3, h - 18, Y, 2); nt.forEach((s, i) => put(s, M + 16, y + 21 + i * 16, `400 11px ${BODY}`, MUT)); y += h; }
 

@@ -5368,5 +5368,12 @@ const DICT: Record<string, string> = {
   "Your order number": "Lambar odarka",
   "We confirm stock and price with you first, then you pay.": "Da farko mu tabbatar da kaya da farashi, sannan ka biya.",
   "Follow it": "Bi shi",
+  "Customer": "Abokin ciniki",
+  "Supplier": "Mai kaya",
+  "Member": "Memba",
+  "Closed right now": "A rufe yanzu",
+  "Open for walk-ins": "A buɗe ba tare da alƙawari ba",
+  "Scan to open these parts in your cart.": "Duba don buɗe waɗannan sassan a kwandonka.",
+  "The parts are in your cart.": "Sassan suna cikin kwandonka.",
 };
 export default DICT;
