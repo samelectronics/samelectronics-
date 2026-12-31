@@ -11,7 +11,7 @@ import { type Product, aed, byId, data, VAT, waLink, waCard, fmt, siteSetting, f
 import { store, useStore, get as getStore } from '@/lib/store';
 import { backend, useMe, type Company, type Order } from '@/lib/backend';
 import { T } from '@/components/site/ui';
-import { orderPaper } from '@/lib/orderPaper';
+import { dot, orderPaper } from '@/lib/orderPaper';
 import PaperActs from '@/components/site/PaperActs';
 import LiveSam from '@/components/samsoom/LiveSam';
 import { messageId, withSys, type Channel } from '@/lib/ids';
@@ -149,7 +149,7 @@ export default function CartPage() {
       <div className="kt-print"><span className="kt-slot" aria-hidden="true" /><div className="kt-roll"><div className="kt-slip">
         <span className="kt-slip-h"><img src="/assets/se-logo-128.webp" alt="" width={52} height={52} /><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span>
         <span className="kt-slip-n"><b dir="ltr">{done.no}</b><small dir="ltr">{new Date(done.createdAt || Date.now()).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dubai' })}</small></span>
-        <ul>{done.lines.map((l, i) => <li key={i}>{byId(l.id) ? <span className="kt-pic"><img src={byId(l.id)!.img} alt="" /></span> : null}<span><b>{l.qty} × {l.title}</b><small>{[T(byId(l.id)?.gradeName || l.grade), byId(l.id)?.makerName, byId(l.id) ? T(byId(l.id)!.warranty) + ' ' + T('warranty') : ''].filter(Boolean).join(' · ')}</small></span><em>{l.confirm ? T('To confirm') : aed(l.unit * l.qty, false)}</em></li>)}</ul>
+        <ul>{done.lines.map((l, i) => <li key={i}>{byId(l.id) ? <span className="kt-pic"><img src={byId(l.id)!.img} alt="" /></span> : null}<span><b>{l.qty} × {l.title}</b><small>{[T(byId(l.id)?.gradeName || l.grade), byId(l.id)?.makerName, byId(l.id) ? T(byId(l.id)!.warranty) + ' ' + T('warranty') : ''].filter(Boolean).join(dot())}</small></span><em>{l.confirm ? T('To confirm') : aed(l.unit * l.qty, false)}</em></li>)}</ul>
         <span className="kt-slip-r"><small>{T('Delivery')}</small><em>{done.delivery === 'world' ? T('Quoted') : done.ship ? aed(done.ship, false) : T('Free')}</em></span>
         <span className="kt-slip-r"><small>{T('VAT 5%')}</small><em>{aed(done.vat, false)}</em></span>
         <span className="kt-slip-t"><b>{T('Total')}</b><strong>{aed(done.total, false)}</strong></span>

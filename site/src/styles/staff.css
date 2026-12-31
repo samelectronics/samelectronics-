@@ -274,3 +274,4 @@ html[dir=rtl] .cr { background: linear-gradient(270deg, #1F2023 250px, transpare
 
 /* the PDF and print buttons match the other buttons of a staff panel */
 html body .cr-acts .pa-b { height: 38px; padding: 0 14px; border-radius: 10px; font-size: 13px; }
+.cr-btn.wa::before { filter: brightness(0) invert(1); } /* the logo is white on the green button */

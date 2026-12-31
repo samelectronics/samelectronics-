@@ -15,9 +15,12 @@ const same = (a: string, b: string) => a.toLowerCase().includes(b.toLowerCase())
 /** everything the catalogue knows about a part, ready for a line of a document */
 export function partRow(id: string, cells: string[], grade = ''): Row {
   const p = byId(id), g = p?.gradeName || grade, m = p ? data()?.models.find((x) => x.id === p.model_id) : undefined, nums = (m?.model_numbers || []).slice(0, 3).join(' / ');
-  const info = p ? [p.makerName && !same(g, p.makerName) ? p.makerName : '', p.colour || '', p.warranty ? T(p.warranty) + ' ' + T('warranty') : ''].filter(Boolean).join(' · ') : '';
+  const info = p ? [p.makerName && !same(g, p.makerName) ? p.makerName : '', p.colour || '', p.warranty ? T(p.warranty) + ' ' + T('warranty') : ''].filter(Boolean).join(dot()) : '';
   return { cells, pic: p?.img || '', grade: g ? [code(p, g), T(g)] : undefined, info: info || undefined, sub: [id, nums].filter(Boolean).join(' · ') };
 }
+
+/** the dot between facts. In Arabic, Persian and Urdu it holds the direction, so "GX · 1 month" keeps its 1 beside month */
+export const dot = () => (document.documentElement.dir === 'rtl' ? ' \u200F·\u200F ' : ' · ');
 
 /** the QR of a quotation or a list: scanning it opens the cart with these parts and quantities (read in CartPage) */
 export const cartQr = (l: { id: string; qty: number }[]): { qr: string; qrText: string } => { const a = l.filter((x) => byId(x.id)).slice(0, 40).map((x) => x.id + ':' + x.qty).join(','); return a ? { qr: '/cart?add=' + a, qrText: T('Scan to open these parts in your cart.') } : { qr: '/shop', qrText: T('Open our shop to order.') }; };
@@ -35,7 +38,8 @@ export function orderPaper(o: Order, quote = false, trn?: string): Paper {
   return {
     doc: T(inv ? (trn ? 'Tax invoice' : 'Invoice') : quote ? 'Quotation' : 'Order request'), no: o.no, at: o.createdAt,
     parties: [
-      { icon: 'user', h: T(inv ? 'Billed to' : 'Customer'), lines: [o.company && o.company !== o.name ? o.name + ' · ' + o.company : o.name || '—', o.phone, o.email] },
+      // a quotation made before the details are typed has nobody to name yet
+      ...(quote && !o.name && !o.phone && !o.email ? [] : [{ icon: 'user' as const, h: T(inv ? 'Billed to' : 'Customer'), lines: [o.company && o.company !== o.name ? o.name + ' · ' + o.company : o.name || '—', o.phone, o.email] }]),
       { icon: hi, h: T('Delivery'), lines: [T(how), ...(pick ? [T('Al Murar, Deira, Dubai, UAE')] : [o.address || '', o.country || ''])] },
       inv ? { icon: 'doc', h: T('Supplier'), lines: ['Sam Electronics L.L.C', T('Al Murar, Deira, Dubai, UAE'), ...(trn ? ['TRN ' + trn] : [])] } : { icon: 'cash', h: T('Payment'), lines: [T(PAY[o.pay] || PAY.whatsapp), T('Nothing is charged now.')] },
     ],
