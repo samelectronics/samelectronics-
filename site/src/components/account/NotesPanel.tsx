@@ -26,7 +26,7 @@ export default function NotesPanel() {
         <ul className="nt-list">
           {shown.map((n) => (
             <li key={n.id} className={'nt-it k-' + n.kind + (n.read ? '' : ' new')}>
-              <i aria-hidden="true" />
+              {n.img ? <span className="kt-pic b3-pic"><img src={n.img} alt="" /></span> : <i aria-hidden="true" />}
               <div><b>{T(n.t)}</b>{n.d ? <p>{T(n.d)}</p> : null}<small>{when(n.at)}</small></div>
               <div className="nt-go">
                 {!n.read ? <button type="button" className="shop-clear" onClick={() => markRead(n.id)}>{T('Mark read')}</button> : null}

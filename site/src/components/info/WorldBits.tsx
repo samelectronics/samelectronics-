@@ -16,7 +16,7 @@ const SEA: [string, number[][]][] = [
   ['as', [[55.0, 25.1], [56.4, 26.4], [60, 24.4], [64, 24.2], [67, 24.8]]],
 ];
 // main trade city per country (lon, lat); pins are found by name, so the list order never matters
-const POS: Record<string, [number, number]> = { UK: [-0.13, 51.5], Spain: [-3.7, 40.42], Romania: [26.1, 44.43], 'Türkiye': [28.98, 41.01], Azerbaijan: [49.87, 40.41], Syria: [36.29, 33.51], Lebanon: [35.5, 33.89], Iraq: [44.37, 33.31], Iran: [51.39, 35.69], Tunisia: [10.18, 36.81], Algeria: [3.06, 36.75], Morocco: [-7.59, 33.57], Libya: [13.19, 32.89], Egypt: [31.24, 30.04], 'Saudi Arabia': [46.68, 24.71], Oman: [58.41, 23.59], Yemen: [44.21, 15.37], Sudan: [32.53, 15.5], Eritrea: [38.93, 15.32], Ethiopia: [38.75, 9.03], Nigeria: [3.38, 6.52], Uganda: [32.58, 0.35], Russia: [37.62, 55.76], Ukraine: [30.52, 50.45], India: [72.88, 19.08], Pakistan: [67.01, 24.86], 'Burkina Faso': [-1.52, 12.37], Senegal: [-17.47, 14.72] };
+const POS: Record<string, [number, number]> = { UK: [-0.13, 51.5], Spain: [-3.7, 40.42], Romania: [26.1, 44.43], 'Türkiye': [28.98, 41.01], Azerbaijan: [49.87, 40.41], Syria: [36.29, 33.51], Lebanon: [35.5, 33.89], Iraq: [44.37, 33.31], Iran: [51.39, 35.69], Tunisia: [10.18, 36.81], Algeria: [3.06, 36.75], Morocco: [-7.59, 33.57], Libya: [13.19, 32.89], Egypt: [31.24, 30.04], 'Saudi Arabia': [46.68, 24.71], Oman: [58.41, 23.59], Yemen: [44.21, 15.37], Sudan: [32.53, 15.5], Eritrea: [38.93, 15.32], Somalia: [45.34, 2.05], Ethiopia: [38.75, 9.03], Nigeria: [3.38, 6.52], Uganda: [32.58, 0.35], Russia: [37.62, 55.76], Ukraine: [30.52, 50.45], India: [72.88, 19.08], Pakistan: [67.01, 24.86], 'Burkina Faso': [-1.52, 12.37], Senegal: [-17.47, 14.72], Ghana: [-0.19, 5.6], Comoros: [43.26, -11.7] };
 const REG = [['all', 'All'], ['me', 'Middle East'], ['af', 'Africa'], ['eu', 'Europe'], ['as', 'Asia']] as const;
 
 export function RouteMap({ countries, reg, setReg }: { countries: C[]; reg: string; setReg: (r: string) => void }) {
@@ -47,7 +47,7 @@ export function RouteMap({ countries, reg, setReg }: { countries: C[]; reg: stri
   );
 }
 
-const WAYS: Record<string, { m: [string, string, string][]; c: string[] }> = {
+export const WAYS: Record<string, { m: [string, string, string][]; c: string[] }> = {
   me: { m: [['Express courier', '1–3 days', 'Urgent parts, door to door'], ['Air cargo', '2–4 days', 'Bulk orders, best price per kilo'], ['Road freight', '3–7 days', 'Saudi Arabia, Oman and the Gulf']], c: ['A commercial invoice and packing list go with every shipment.', 'Duties and taxes are paid by the receiver on arrival, unless we agree otherwise.', 'Some routes need the importer’s company registration for clearance; we tell you before we ship.'] },
   af: { m: [['Express courier', '3–5 days', 'Urgent parts, door to door'], ['Air cargo', '3–7 days', 'Bulk orders to the main airports'], ['Sea freight', '3–5 weeks', 'Large orders via East African ports']], c: ['Some countries need a pre-shipment inspection certificate; we arrange it when needed.', 'Duties and taxes are paid by the receiver on arrival.', 'Batteries travel under dangerous-goods rules; some routes take them by cargo only.'] },
   eu: { m: [['Express courier', '2–4 days', 'Urgent parts, door to door'], ['Air cargo', '4–7 days', 'Bulk orders, best price per kilo'], ['Sea freight', '3–4 weeks', 'Large orders via the Suez route']], c: ['Import VAT and duties are charged on arrival.', 'Business imports to the EU and UK need your EORI number on the paperwork.', 'Batteries travel under dangerous-goods rules (UN3480 / UN3481).'] },

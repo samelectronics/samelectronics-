@@ -25,15 +25,26 @@ function List({ topic, items }: { topic: Topic; items: [string, string][] }) {
   );
 }
 
-export default function Faq({ topic, all = false }: { topic?: Topic; all?: boolean }) {
-  const D = useMemo(data, []); const [tab, setTab] = useState<Topic>(topic || 'shop'), [q, setQ] = useState('');
+type Group = [string, [string, string][]];
+export default function Faq({ topic, all = false, limit, groups }: { topic?: Topic; all?: boolean; limit?: number; groups?: Group[] }) {
+  const [grp, setGrp] = useState(0); // R40: Contact shows its help centre as tabs inside the one shared Q&A
+  const D = useMemo(data, []); const [tab, setTab] = useState<Topic>(topic || 'shop'), [q, setQ] = useState(''), [full, setFull] = useState(false);
   if (!all && topic) {
-    const tp = TOPICS.find((x) => x.id === topic)!;
+    const tp = TOPICS.find((x) => x.id === topic)!, n = Math.min(8, Math.max(4, limit ?? 6));
+    const items = grp && groups ? groups[grp - 1][1] : D[topic], shown = full ? items : items.slice(0, n);
     return (
       <section className="sp-sec w fq-sec" id="faq" data-tour-step="11" data-tour-title="Good to know" data-tour-text="The questions people ask most, answered in one place. Still stuck? Ask Samsoom.">
         <div className="sp-wrap fq-wrap">
           <div className="fq-head"><span className={'fq-ico fq-' + tp.theme}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={tp.icon} /></svg></span><div><span className="sp-eb">{T('QUESTIONS')} · {T(tp.name)}</span><h2 className="sp-h2">{T('Good to know')}</h2></div><a className="fq-all" href={'/faq#' + topic}>{T('All questions')} →</a></div>
-          <List topic={topic} items={D[topic]} />
+          {/* S-11b (CC49): 6 questions per section by default (never fewer than 4 or more than 8), the most asked first,
+              then "More questions" and a Samsoom tip */}
+          {groups ? <div className="fq-tabs" role="tablist">{[[tp.name, D[topic]] as Group, ...groups].map(([g, qs], i) => <button key={g} role="tab" type="button" aria-selected={grp === i} className={'fq-tab' + (grp === i ? ' on' : '')} onClick={() => { setGrp(i); setFull(false); }}>{T(g)}<small>{qs.length}</small></button>)}</div> : null}
+          <List key={grp} topic={topic} items={shown} />
+          <div className="fq-foot">
+            {/* R36 J16 (owner: an option to view the full list): the whole list opens right here; every topic is the "All questions" link beside the title */}
+            {items.length > n ? <span className="fq-more-row"><button type="button" className="fq-more fq-full" aria-expanded={full} onClick={() => setFull((v) => !v)}>{full ? T('Show fewer') : T('See all questions') + ' (' + items.length + ')'}</button></span> : null}
+            <p className="fq-tip"><span>{T('Still stuck? Samsoom answers in seconds, any time.')}</span><button type="button" className="sp-btn sm" onClick={() => window.dispatchEvent(new CustomEvent('se:chat', { detail: {} }))}>{T('Ask Samsoom')}</button></p>
+          </div>
         </div>
       </section>
     );

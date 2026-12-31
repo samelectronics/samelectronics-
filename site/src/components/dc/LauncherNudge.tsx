@@ -4,12 +4,14 @@
 //   (WhatsApp us / WeChat us) and a close; it puts itself away after 12 s; closed = not again until the next visit
 // - later (at most once more, after a few minutes): a small sign with one logo, "WhatsApp us?" or "WeChat us?", for 7 s
 // Every button opens the contact sheet (open on this device, QR, the number to copy). Never over another card.
+import { panelOpen } from '@/lib/panel-open';
 import React, { useEffect, useState } from 'react';
 import { T as t } from '@/components/site/ui';
 import { openContact } from '@/components/site/WeChatSheet';
+import BrandLogo from '@/components/site/BrandLogo';
 
 type K = '' | 'note' | 'wa' | 'wc';
-const busy = () => !!document.querySelector('.st-veil, .st-walk, .st-menu, .wc-veil, [aria-modal="true"], .sc2-banner, .sc2-veil, .st-offer2') || document.hidden;
+const busy = () => panelOpen() || document.hidden;
 const ss = (k: string, v?: string) => { try { if (v != null) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
 
 // owner (16 Nov, again): no white note or sign next to Samsoom at all. WhatsApp / WeChat live in the contact sheet
@@ -39,8 +41,8 @@ export function LauncherNudgeOld() {
       <small>{t('Need a person?')}</small>
       <b>{t('Talk to our team')}</b>
       <span className="ln-acts">
-        <button type="button" className="ln-b wa" onClick={go('wa')}><i className="ct-ic wa" />{t('WhatsApp us')}</button>
-        <button type="button" className="ln-b wc" onClick={go('wc')}><i className="ct-ic wc" />{t('WeChat us')}</button>
+        <button type="button" className="ln-b wa" onClick={go('wa')}><BrandLogo k="wa" />{t('WhatsApp us')}</button>
+        <button type="button" className="ln-b wc" onClick={go('wc')}><BrandLogo k="wc" />{t('WeChat us')}</button>
       </span>
       <i className="ln-hands" aria-hidden="true"><u /><u /></i>
     </div>

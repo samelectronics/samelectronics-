@@ -134,9 +134,13 @@ export function createDC(name: string, Logic: LogicClass | null, render: (v: Val
       const prev = this.logic.state;
       const patch = typeof update === 'function' ? update(prev) : update;
       this.logic.state = { ...prev, ...patch };
+      // an answer that arrives before the page is on screen is kept and shown on mount; after it has gone, nothing to update
+      if (this.__on !== true) { this.__late = true; return; }
       this.setState((st) => ({ __v: st.__v + 1 }), cb);
     }
+    __on: boolean | null = null; __late = false;
     componentDidMount() {
+      this.__on = true; if (this.__late) { this.__late = false; this.setState((st) => ({ __v: st.__v + 1 })); }
       try {
         this.logic.componentDidMount();
       } catch (e) {
@@ -152,6 +156,7 @@ export function createDC(name: string, Logic: LogicClass | null, render: (v: Val
       }
     }
     componentWillUnmount() {
+      this.__on = null;
       try {
         this.logic.componentWillUnmount();
       } catch (e) {

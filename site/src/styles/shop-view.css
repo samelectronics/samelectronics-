@@ -1,0 +1,125 @@
+/* The open product: calm filled boxes instead of outlines, rows that fit, one scrollbar you can always grab. */
+html body .pv-veil { scrollbar-gutter: stable; scrollbar-width: auto; }
+html:not([data-theme='dark']) body .pv { background: #FAFBFB !important; }
+/* the part in a message box */
+.ptb { display: flex; align-items: center; gap: 14px; min-width: 0; text-align: start; }
+.ptb-i { flex: none; width: 84px; height: 84px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(170deg, #FFFFFF, #E6E8EB); box-shadow: inset 0 0 0 1px rgba(38,40,43,.06); }
+.ptb-i img { width: 104%; height: 104%; object-fit: contain; translate: 0 -5%; }
+.ptb-t { min-width: 0; display: flex; flex-direction: column; gap: 9px; } .ptb-t > b { font: 700 16px/1.25 'Space Grotesk', Inter, sans-serif; color: #26282B; overflow-wrap: anywhere; } .ptb-t > span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .ptb-t em { font: 700 15px/1.2 Inter, sans-serif; color: #26282B; }
+html[data-theme='dark'] .ptb-i { background: linear-gradient(170deg, #5B5D60, #3D3E3F); } html[data-theme='dark'] .ptb-t :is(b, em) { color: #fff; }
+html body .cx2 .cx2-val.ptb-w { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; min-height: 0; }
+html body .shs > .shs-body > .ptb { padding: 12px 14px; border-radius: 16px; background: #F3F4F6; } html[data-theme='dark'] body .shs > .shs-body > .ptb { background: #3D3E3F; } .shs .ptb-i { width: 68px; height: 68px; }
+.qr-mail { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 22%; background: #3D3E3F; color: #F7C032; } .qr-mail svg { width: 66%; height: 66%; }
+/* price and currency */
+html body .pv .cn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } html body .pv .cn-t { flex: 1 1 100%; }
+html body .pv .cn-all2 { margin: 0 !important; padding: 6px 12px 6px 8px !important; min-height: 34px; background: #F0F1F3 !important; border: 0 !important; box-shadow: none !important; border-radius: 10px !important; } html[data-theme='dark'] body .pv .cn-all2 { background: #323334 !important; }
+html body .pv .cn-all2 small { display: none; }
+/* grade, kit and tool boxes: filled, with a soft lift; the chosen one is yellow at the edge */
+html body .pv :is(.pv-g, .pv-ki, .pv-thumbs > button, .pv-tools > *, .pv-qty) { border: 0 !important; box-shadow: 0 0 0 1px rgba(38,40,43,.06), 0 8px 18px -14px rgba(38,40,43,.5) !important; background: #fff !important; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s !important; }
+html[data-theme='dark'] body .pv :is(.pv-g, .pv-ki, .pv-tools > *, .pv-qty) { background: #4A4B4D !important; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 8px 18px -14px #000 !important; }
+@media (hover: hover) { html body .pv :is(.pv-g, .pv-ki, .pv-thumbs > button, .pv-tools > *):hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px rgba(247,192,50,.75), 0 12px 24px -12px rgba(247,192,50,.65) !important; } }
+html body .pv :is(.pv-g.on, .pv-ki.on, .pv-ki:has(input:checked), .pv-thumbs > button.on, .pv-tools > .on) { box-shadow: 0 0 0 2px #F7C032, 0 12px 24px -12px rgba(247,192,50,.6) !important; }
+html body .pv .pv-grades > div { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px; } html body .pv .pv-g { width: auto !important; }
+html body .pv .pv-kitrow { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+html body .pv .pv-ki { display: flex !important; align-items: center; gap: 12px; min-height: 84px; padding: 10px 14px !important; border-radius: 16px !important; } html body .pv .pv-ki > img { width: 66px !important; height: 66px !important; object-fit: contain; flex: none; } html body .pv .pv-ki b { font-size: 14.5px !important; } html body .pv .pv-ki input { width: 20px; height: 20px; accent-color: #F7C032; flex: none; }
+/* rows of parts: on a laptop they all fit, so the page scrolls freely over them; on a touch screen they swipe */
+@media (min-width: 1000px) { html body .pv .pv-row { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; overflow: visible !important; padding: 0 !important; margin: 0 !important; } html body .pv .pv-row > .pc { width: auto !important; min-width: 0 !important; max-width: none !important; } html body .pv .pv-row:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+html body .pv .pv-row .pc-trade { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { html body .pv .pv-kitrow { grid-template-columns: minmax(0, 1fr); } .ptb-i { width: 70px; height: 70px; } }
+html body .cx2.lit:not(#r0):not(#r1) .cx2-mark.rp-mark { background: linear-gradient(160deg, #4A4B4D, #26282B) !important; color: #F7C032 !important; box-shadow: 0 10px 20px -12px rgba(38,40,43,.8) !important; } html body .cx2.lit:not(#r0):not(#r1) .cx2-mark.rp-mark svg { stroke: #F7C032 !important; }
+html body:not(#r0):not(#r1):not(#r2) .cx2 .ct-swb > span.shr-more-ic { display: grid !important; }
+html body .shs > .shs-body > .ptb { margin-bottom: 10px; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .cx2.rpt .shs-rs button:not(.on) { background: #5B5D60 !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shs .shs-find { color: #C9CCD0 !important; } html[data-theme='dark'] body:not(#r0):not(#r1) .shs .shs-find input { background: transparent !important; } html[data-theme='dark'] body:not(#r0):not(#r1) .shs .shs-rsh { background: #5B5D60 !important; color: #fff !important; }
+html[data-theme='dark'] body .pv .trl.light { --was: rgba(255,255,255,.72); --now: #fff; } html[data-theme='dark'] body .pv .trl.light :is(a, button):hover { color: #F7C032; } html[data-theme='dark'] body .pv .pv-trade svg { stroke: #F7C032 !important; }
+html body .pv .pv-ab2-h small { text-transform: uppercase; } .pv-ab2-go em { min-width: 22px; padding: 2px 7px; border-radius: 99px; background: rgba(247,192,50,.95); color: #26282B; font: 700 12px/1.4 'JetBrains Mono', monospace; text-align: center; box-sizing: border-box; } html[data-theme='dark'] .pv-ab2-go em { background: #3D3E3F; color: #fff; }
+/* discount code: a ticket you open, never an underlined line */
+html body:not(#r0) .pv .pv-code-open { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-top: 12px; padding: 0 14px; border: 0; border-radius: 12px; background: #F0F1F3; color: #26282B; text-decoration: none; transition: transform .25s, box-shadow .25s; } html[data-theme='dark'] body:not(#r0) .pv .pv-code-open { background: #4A4B4D; color: #fff; } .pv-code-open svg { color: #3D3E3F; } html[data-theme='dark'] .pv-code-open svg { color: #F7C032; }
+@media (hover: hover) { html body:not(#r0) .pv .pv-code-open:hover { opacity: 1; transform: translateY(-1px); box-shadow: 0 0 0 1.5px rgba(247,192,50,.75), 0 12px 24px -12px rgba(247,192,50,.65); } }
+html body .pv .pv-code { padding: 10px; border-radius: 14px; background: #F0F1F3; } html[data-theme='dark'] body .pv .pv-code { background: #4A4B4D; } html body .pv .pv-code input { background: #fff; box-shadow: none; } html[data-theme='dark'] body .pv .pv-code input { background: #323334; color: #fff; }
+@media (min-width: 1000px) { html body .pv .pv-kitrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } html body .pv .pv-row .pc-trade { gap: 4px; font-size: 11px; letter-spacing: -.01em; } }
+@media (max-width: 700px) { html body .pv-veil { scrollbar-gutter: auto; } html body .pv .pv-grades > div { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; } }
+@media (max-width: 1000px) { html body .pv :is(.pv-info, .pv-gal, .pv-ab2) { box-sizing: border-box; width: 100% !important; max-width: none !important; } }
+@media (min-width: 701px) and (max-width: 1000px) { html body .pv .pv-promise { grid-template-columns: 1fr 1fr; } }
+html body .pv .pv-ki input { appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; border-radius: 7px; background: #ECEEF0; cursor: pointer; transition: background .2s; } html[data-theme='dark'] body .pv .pv-ki input { background: #323334; } html body .pv .pv-ki input:checked { background: #F7C032; } html body .pv .pv-ki input:checked::after { content: ''; width: 6px; height: 10px; margin-top: -3px; border: solid #26282B; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+html body .cx2.lit:not(#r0):not(#r1) .cx2-mark.rp-mark { width: 52px !important; min-width: 52px; height: 52px !important; flex: none; display: grid !important; place-items: center; border-radius: 15px !important; }
+@media (max-width: 700px) { html body .shs .shs-icons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; } html body .shs .shs-icons button { width: 100% !important; min-width: 0; aspect-ratio: 1; height: auto !important; padding: 0 !important; } html[data-theme='dark'] body .shs-find input { background: transparent !important; } }
+html body:not(#r0):not(#r1):not(#r2) .shs .shs-find input { background: transparent !important; box-shadow: none !important; }
+html:not([data-theme='dark']) body:not(#r0):not(#r1) .shop-dock .ss-pop .sp-chip:not(.y) { background: #F0F1F3 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; box-shadow: none !important; }
+html body:not(#r0):not(#r1) .fq-foot button.fq-more.fq-full { border-radius: 12px !important; min-height: 44px; } html body:not(#r0):not(#r1) .fq-foot .fq-tip .sp-btn { min-height: 44px; border-radius: 12px !important; }
+/* Find My Part: the brand and device steps use the whole window */
+@media (min-width: 1001px) {
+  html body .fp-body:has(> :is(.fp-brands, .fp-devs)) { display: flex; }
+  html body .fp-body > .fp-brands { flex: 1; grid-auto-rows: minmax(118px, 1fr); } html body .fp-body .fp-brand { height: auto; justify-content: center; padding: 18px 22px; }
+  html body .fp-body > .fp-devs { flex: 1; max-width: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+  html body .fp-body .fp-dev { align-items: center; text-align: center; justify-content: center; }
+  html body .fp-body .fp-dev .fp-dev-ic { width: 100%; height: 210px; margin-bottom: 18px; background: none; align-items: center; } html body:not(#r0) .fp-body .fp-dev .fp-dev-ic img { max-height: none !important; }
+}
+html body .fp :is(.fp-brand, .fp-dev, .fp-model, .fp-part) { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .2s; } html:not([data-theme='dark']) body .fp :is(.fp-brand, .fp-dev, .fp-model, .fp-part):not(.on):not(:hover) { background: linear-gradient(180deg, #F7F8F9, #EFF1F3); box-shadow: 0 8px 18px -16px rgba(38,40,43,.6); }
+@media (max-width: 1000px) { html body .fp-body .fp-dev .fp-dev-ic { width: 100%; height: 92px; background: none; } html body .fp-body .fp-dev .fp-dev-ic > * { zoom: .46; } html body:not(#r0) .fp-body .fp-dev .fp-dev-ic img { max-height: none !important; } }
+@media (min-width: 1001px) { html body:not(#r0):not(#r1) .fp .fp-body .fp-dev .fp-dev-ic { flex: none !important; height: 230px !important; min-height: 230px; display: flex !important; align-items: flex-end !important; justify-content: center; overflow: visible; } html body:not(#r0):not(#r1) .fp .fp-body .fp-dev > :is(b, span, small):not(.fp-dev-ic):not(.fp-dev-tick) { flex: none; } }
+html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .fp .fp-search input { background: transparent !important; box-shadow: none !important; }
+/* no dark hairline at an advert's corners */
+html body .adz { background: transparent; }
+/* an advert never leaves a hole in the row above it: later parts move up into it */
+html body .shop-grid:not(.list) { grid-auto-flow: row dense; }
+/* small cards: the trade note may take a second line instead of being cut */
+html body:not(#r0):not(#r1) .pv .pv-row .pc-trade { white-space: normal; overflow: visible; line-height: 1.3; display: flex; align-items: flex-start; min-height: 2.6em; -webkit-line-clamp: none; } html body:not(#r0) .pv .pv-row .pc-trade svg { flex: none; margin-top: 1px; }
+/* sort on a phone: the choice itself has the whole button */
+@media (max-width: 760px) { html body .lbr .srt-b span { display: none; } html body .lbr .srt-b { justify-content: space-between; } html body .lbr .srt-b b { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; line-height: 1.3; } html body .lbr .srt-b svg { flex: none; } }
+/* an advert's button stays in the text's own column and takes two lines when a language is long */
+html body .adz .adz-go { max-width: 100%; white-space: normal; line-height: 1.15; text-align: start; box-sizing: border-box; padding-block: 6px; } html body .adz .adz-go svg { flex: none; }
+html body .adz.big .adz-tx, html body .adz.row .adz-tx { width: 57%; } html body .adz.side .adz-tx { width: 60%; }
+@media (max-width: 760px) { html body .lbr .lbr-b.srt-b { font-size: 12.5px; padding: 0 10px; gap: 5px; letter-spacing: -.01em; } }
+@media (max-width: 760px) {
+  html body .lbr .srt-b b { white-space: normal; line-height: 1.12; }
+  html body .lbr-m .lbr-tr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; } html body .lbr-m .lbr-tr > svg { margin-top: 3px; } html body .lbr-m .lbr-tr > :is(a, button) { grid-column: 2; justify-self: start; }
+}
+html body .adz .adz-k { max-width: 100%; white-space: normal; line-height: 1.2; } html body .adz.side .adz-k { max-width: 94%; }
+/* the bar's search mirrors with the bar in right-to-left languages, so it never sits on the language button */
+@media (min-width: 1025px) {
+  html[dir='rtl'] body:not(#r0) .shop-dock .dk-led { left: 492px !important; right: 322px !important; }
+  html[dir='rtl'] body:not(#r0) .shop-dock .dk-tools { right: auto !important; left: 360px !important; }
+}
+@media (min-width: 1025px) and (max-width: 1320px) { html[dir='rtl'] body:not(#r0) .shop-dock .dk-led { right: 116px !important; } }
+@media (min-width: 1025px) { html[dir='rtl'] body:not(#r0):not(#r1) .shop-dock .dk-led .ss-bar { padding-right: 16px !important; padding-left: 6px !important; } }
+.fpr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fpr-c { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #fff; color: #26282B; text-decoration: none; box-shadow: 0 12px 24px -18px rgba(38,40,43,.6), 0 0 0 1px rgba(38,40,43,.05); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.fpr-c:hover { transform: translateY(-3px); box-shadow: 0 0 22px -3px rgba(247,192,50,.6), 0 16px 26px -18px rgba(38,40,43,.6); }
+.fpr-c > img { width: 100%; aspect-ratio: 1.7; object-fit: contain; background: linear-gradient(180deg, #F4F5F6, #E4E6E9); }
+.fpr-t { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; box-sizing: border-box; } .fpr-g { display: flex; flex-wrap: wrap; gap: 5px; } .fpr-t b { font: 650 14px/1.3 Inter, sans-serif; } .fpr-t strong { font: 700 17px/1 'Space Grotesk', sans-serif; }
+html[data-theme='dark'] .fpr-c { background: #4A4B4D; color: #fff; } html[data-theme='dark'] .fpr-c > img { background: linear-gradient(180deg, #5A5C5F, #3D3E3F); }
+html body .fp-specs h4 em { font-style: normal; opacity: .6; }
+@media (max-width: 1000px) { .fpr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+html[data-theme='dark'] body:not(#r0):not(#r1) .fp .fp-cats button.on { background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; box-shadow: 0 8px 18px -10px rgba(247,192,50,.7) !important; border-color: transparent !important; }
+
+/* R48 · found while pressing every button of the Shop */
+/* parts on request: a soft graphite-tinted chip like its neighbours, no dashed frame */
+html body:not(#r0):not(#r1) .shop-subs .ss-chip.req { border: 0; background: rgba(38,40,43,.055); color: #3D3E3F; }
+html body:not(#r0):not(#r1) .shop-subs .ss-chip.req:hover { background: #fff; box-shadow: 0 0 22px rgba(247,192,50,.35), 0 8px 18px -10px rgba(38,40,43,.35); }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip.req { background: rgba(255,255,255,.08); color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip.req:hover { background: rgba(255,255,255,.14); }
+/* a filter group with nothing left to choose is not shown */
+.shop-side .sf:has(> b:only-child) { display: none; }
+/* dark mode: the strip of sub-parts is graphite like every card, its text readable, and the chosen family keeps its yellow ring */
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs { background: #4A4B4D; border-color: transparent; box-shadow: none; color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-lab { color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-soon { color: #C9CBCE; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip:not(.on) { background: #5A5B5E; border-color: transparent; color: #F2F3F4; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .shop-subs .ss-chip em { background: rgba(255,255,255,.14); color: #F2F3F4; }
+html[data-theme='dark'] body .shop-cat.on { background: #26282B; color: #fff; }
+/* parts in stock: filled like the rest, white and a touch raised; the chosen one stays yellow */
+html body:not(#r0):not(#r1) .shop-subs { border: 0; box-shadow: 0 10px 26px -18px rgba(38,40,43,.4); }
+html:not([data-theme='dark']) body:not(#r0):not(#r1) .shop-subs .ss-chip:not(.on):not(.req) { border-color: transparent; background: #3D3E3F; color: #fff; }
+html body:not(#r0):not(#r1) .shop-subs .ss-chip.on { border-color: transparent; color: #26282B; }
+html body:not(#r0):not(#r1) .shop-subs { margin-bottom: 16px; }
+/* phone: the tabs are one row that slides (the last one fades, so you see there is more); the kit is two tidy columns instead of a very long list */
+@media (max-width: 700px) {
+  html body .pv .pv-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-inline-end: 34px; -webkit-mask: linear-gradient(90deg, #000 86%, transparent); mask: linear-gradient(90deg, #000 86%, transparent); }
+  [dir='rtl'] body .pv .pv-tabs { -webkit-mask: linear-gradient(270deg, #000 86%, transparent); mask: linear-gradient(270deg, #000 86%, transparent); }
+  html body .pv .pv-kitrow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  html body .pv .pv-ki { position: relative; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 0; padding: 12px !important; }
+  html body .pv .pv-ki > input { position: absolute; top: 12px; inset-inline-end: 12px; }
+  html body .pv .pv-ki > img { width: 76px !important; height: 76px !important; }
+  html body:not(#r0) .pv .pv-kit .sp-head .pv-kitsum { width: 100% !important; align-self: stretch; flex-direction: row; justify-content: space-between !important; }
+}

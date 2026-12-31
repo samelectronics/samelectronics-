@@ -28,11 +28,13 @@ import { siteRaw } from '@/lib/catalog';
 const cfg = () => siteRaw<{ tour?: boolean; greeting?: string; welcome?: string }>('samsoom', {});
 
 const T = (s: string) => (typeof window !== 'undefined' && window.seI18n ? window.seI18n.t(s) : s);
-type Step = { sel?: string; el?: HTMLElement; mood: string; t: string; d: string; open?: string };
+type Step = { sel?: string; el?: HTMLElement; mood: string; t: string; d: string; open?: string; tab?: number };
 const NAV: Step[] = [
   { sel: '[data-tour="fmp"]', mood: 'pt-smile', t: 'Find My Part', d: 'Brand, model, part: every grade in seconds.' },
   { sel: '[data-tour="nav"]', mood: 'pt-happy', t: 'Jump anywhere', d: 'Shop, repairs, trade prices and contact.' },
-  { sel: '.se-lm', mood: 'pt-blush', t: 'Language and settings', d: 'Change the language, sounds and currency here.', open: '.se-lm-btn' },
+  // owner R18 #10: Samsoom opens the menu on the language list, then on its Settings tab
+  { sel: '.se-lm', mood: 'pt-blush', t: 'Your language', d: 'Pick any of 24 languages here, any time.', open: '.se-lm-btn', tab: 0 },
+  { sel: '.se-lm', mood: 'pt-wink', t: 'Your settings', d: 'Sounds, currency and display, all in one place.', open: '.se-lm-btn', tab: 1 },
   { sel: '.nb', mood: 'pt-wink', t: 'Your notifications', d: 'Orders, repairs and offers land here.' },
   { sel: '[data-tour="hours"]', mood: 'pt-wink', t: 'Open right now?', d: 'Live hours, in Dubai time.' },
   { sel: '[data-tour="cart"]', mood: 'pt-smile', t: 'Your cart', d: 'Add your parts, then send the list your way: WhatsApp, WeChat, e-mail or right here on the website.' },
@@ -85,9 +87,9 @@ export default function SamsoomTour() {
   // owner (R10): each finished tour ends with a different goodbye (kiss, thumbs up, wink, celebrate, blush), never the same twice in a row
   const byeEmote = React.useMemo(() => { const L = ['kiss', 'happy', 'wink', 'celebrate', 'blush']; let n = 0; try { n = Number(localStorage.getItem('se-tour-ends') || 0) || 0; } catch { /* */ } return L[n % L.length]; }, [phase === 'bye']); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (phase !== 'bye') return; try { localStorage.setItem('se-tour-ends', String((Number(localStorage.getItem('se-tour-ends') || 0) || 0) + 1)); } catch { /* */ } }, [phase]);
-  const [offer, setOffer] = useState(false), [jump, setJump] = useState(false), [mute, setMute] = useState(false);
+  const [offer, setOffer] = useState(false), [jump, setJump] = useState(false), [fin, setFin] = useState(false), [mute, setMute] = useState(false);
   useEffect(() => { setMute(isMuted()); const f = () => setMute(isMuted()); window.addEventListener('se:sam-mute', f); return () => window.removeEventListener('se:sam-mute', f); }, []);
-  useEffect(() => { if (phase !== 'walk') setJump(false); }, [phase]);
+  useEffect(() => { if (phase !== 'walk') setJump(false); if (phase !== 'walk' && phase !== 'bye') setFin(false); }, [phase]);
   const [steps, setSteps] = useState<Step[]>([]), [ci, setCi] = useState(0), [, force] = useReducer((n: number) => n + 1, 0);
   const done = () => { try { localStorage.setItem('se-tour2', '1'); } catch { /* private mode */ } };
   const closeLang = () => { const m = document.querySelector('.se-lm.open .se-lm-btn') as HTMLElement | null; if (m) m.click(); };
@@ -131,23 +133,46 @@ export default function SamsoomTour() {
     }
     // on a page someone opens for the first time (after the first welcome), he offers a tour of that page once
     let ot = 0;
-    if (seen && location.pathname !== '/' && !location.pathname.startsWith('/staff')) {
+    // never at the till: nobody wants a tour offer over their checkout or their thank-you
+    if (seen && location.pathname !== '/' && location.pathname !== '/cart' && !location.pathname.startsWith('/staff')) {
       // owner (18 Nov): "I never got the 'want a tour of this page?' message". It now waits until nothing else is on
       // screen (cookie banner, pop-ups, notices) and only counts as seen once it has really been shown.
       const k = 'se-pt:' + location.pathname; let had = true; try { had = !!localStorage.getItem(k); } catch { /* */ }
-      if (!had) { const t0 = Date.now(); ot = window.setInterval(() => {
+      // R34 sweep: while the offer is on its way, the medal toast already sits where it will go (bottom), so it never jumps
+      if (!had) { const t0 = Date.now(); document.documentElement.setAttribute('data-tq-wait', ''); ot = window.setInterval(() => {
         if (Date.now() - t0 < 2500) return;
-        if (document.querySelector('.sc2-banner, .sc2-veil, .st-veil, .sn2, .lp, .se-net-veil, .pv-veil, [role="dialog"][aria-modal="true"]')) return;
+        if (document.querySelector('.ckn, .sgp-veil, .sc2-veil, .st-veil, .sn2, .lp, .se-net-veil, .pv-veil, [role="dialog"][aria-modal="true"]')) return;
         window.clearInterval(ot); try { localStorage.setItem(k, '1'); } catch { /* */ } setOffer(true); import('@/lib/sound').then((m) => m.play('notify')).catch(() => {});
       }, 600); }
     }
     (window as unknown as { seWalk?: () => void }).seWalk = () => { setOffer(false); walk(); };
-    return () => { window.clearInterval(iv); window.clearInterval(ot); window.removeEventListener('se:help', help); };
+    return () => { window.clearInterval(iv); window.clearInterval(ot); document.documentElement.removeAttribute('data-tq-wait'); window.removeEventListener('se:help', help); };
   }, []);
+  // the medal toast's 'offer on its way' mark stays while the offer is showing and goes once it is closed
+  const offerWas = React.useRef(false);
+  useEffect(() => { if (offer) offerWas.current = true; else if (offerWas.current) document.documentElement.removeAttribute('data-tq-wait'); }, [offer]);
   const wasOn = React.useRef(false);
   useEffect(() => { if (phase !== 'off') wasOn.current = true; else if (wasOn.current) (window as unknown as { __seTourIdle?: boolean }).__seTourIdle = true; }, [phase]);
-  // the language prompt cycles through every language
-  useEffect(() => { if (phase !== 'lang') return; const iv = window.setInterval(() => setCi((n) => (n + 1) % CHOOSE.length), 1900); return () => window.clearInterval(iv); }, [phase]);
+  // Give each prompt a full reading interval, even after a stalled or hidden tab.
+  useEffect(() => {
+    if (phase !== 'lang') return;
+    let timer: number;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      timer = window.setTimeout(() => {
+        if (document.hidden) return;
+        setCi((index) => index + 1);
+        schedule();
+      }, 2200);
+    };
+    schedule();
+    document.addEventListener('visibilitychange', schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', schedule);
+    };
+  }, [phase]);
 
   // follow the highlighted element (it may move as the page lays out); page steps are scrolled into view first
   useEffect(() => {
@@ -155,19 +180,21 @@ export default function SamsoomTour() {
     const s = steps[i]; let raf = 0;
     const el = () => (s.el && s.el.isConnected ? s.el : s.sel ? (document.querySelector(s.sel) as HTMLElement | null) : null);
     const e0 = el();
-    if (s.el && e0) { const r = e0.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 40) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
+    if (s.el && e0) { const r = e0.getBoundingClientRect(); const ph = innerWidth < 700, clear = ph ? innerHeight * 0.58 : innerHeight - 40; if (r.top < (ph ? 110 : 90) || r.bottom > clear) { (window as unknown as { __seJumpForced?: number }).__seJumpForced = performance.now() + 1500; window.scrollTo({ top: ph ? r.top + scrollY - 120 : r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'smooth' }); } }
     if (s.open) { const b = document.querySelector(s.open) as HTMLElement | null; if (b && !document.querySelector('.se-lm.open')) b.click(); } else closeLang();
+    // the step's tab (Language / Settings) is chosen once the menu has opened
+    let tabT = 0; if (s.open && s.tab !== undefined) { const pick = (n: number) => { const tb = document.querySelectorAll<HTMLElement>('.se-lm.open .lgm-tabs [role="tab"]')[s.tab!]; if (tb) { if (tb.getAttribute('aria-selected') !== 'true') tb.click(); } else if (n < 20) tabT = window.setTimeout(() => pick(n + 1), 60); }; tabT = window.setTimeout(() => pick(0), s.tab ? 500 : 60); }
     const tick = () => {
       const e = el(); let r: DOMRect | null = e ? e.getBoundingClientRect() : null;
-      if (e && s.open) { const l = e.querySelector('.se-lm-list') as HTMLElement | null; if (l) { const a = r!, b = l.getBoundingClientRect(); r = new DOMRect(Math.min(a.left, b.left), Math.min(a.top, b.top), Math.max(a.right, b.right) - Math.min(a.left, b.left), Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top)); } }
+      if (e && s.open) { const l = e.querySelector('.lgm') as HTMLElement | null; if (l) { const a = r!, b = l.getBoundingClientRect(); r = new DOMRect(Math.min(a.left, b.left), Math.min(a.top, b.top), Math.max(a.right, b.right) - Math.min(a.left, b.left), Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top)); } }
       setBox((b) => (r && (!b || Math.abs(b.x - r.x) > 0.5 || Math.abs(b.y - r.y) > 0.5 || Math.abs(b.width - r.width) > 0.5 || Math.abs(b.height - r.height) > 0.5) ? r : b));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(tabT); };
   }, [phase, i, steps]);
 
-  const next = () => { if (i >= steps.length - 1) { if (lesson.current) { const id = lesson.current; lesson.current = null; import('@/lib/achievements').then((a) => a.unlock('lesson-' + id)).catch(() => {}); } tourEnd(); setJump(true); window.setTimeout(() => bye(3200), 650); } else setI(i + 1); };
+  const next = () => { if (jump) return; if (i >= steps.length - 1) { if (lesson.current) { const id = lesson.current; lesson.current = null; import('@/lib/achievements').then((a) => a.unlock('lesson-' + id)).catch(() => {}); } tourEnd(); setJump(true); setFin(true); /* R43: he bursts out on the boom's hit (340 ms in) */ window.setTimeout(() => bye(3800), 330); } else setI(i + 1); };
   // he talks on every step (and the tour builds a little); the bubble types along
   useEffect(() => { if (phase !== 'walk' || !steps[i]) return; tourStep(i, steps.length); const st = steps[i]; const stop = babble(T(st.t) + '. ' + T(st.d)); return () => stop(); }, [phase, i]);
   useEffect(() => { if (phase === 'hello') { const stop = babble(T('Welcome to Sam Electronics!') + ' ' + (cfg().greeting ? T(cfg().greeting!) : T('I’m Samsoom, your parts assistant. Want a quick walk around? It takes 20 seconds.'))); return () => stop(); } if (phase === 'recall') { const stop = babble(T('You called me?')); return () => stop(); } if (phase === 'store') { const stop = babble(T('Where are you shopping from today?') + ' ' + T('Our Deira store in Dubai is open now. Allo Madrid opens soon, and I can let you know the day it does.')); return () => stop(); } }, [phase]);
@@ -190,18 +217,24 @@ export default function SamsoomTour() {
   ) : null;
   if (phase === 'lang') {
     const cr = CHOOSE_R(), [cl, ct] = cr[ci % cr.length], d = detect(), all = ranked(), list = d ? [all.find((x) => x.id === d)!, ...all.filter((x) => x.id !== d)] : all;
-    const pick = (id: Lang) => { window.seI18n && window.seI18n.now(id); try { localStorage.setItem('se-lang', id); } catch { /* */ } setPhase(nextAfterLang()); };
+    const pick = (id: Lang) => {
+      window.seI18n?.now(id);
+      try { localStorage.setItem('se-lang', id); } catch { /* storage is optional */ }
+      window.dispatchEvent(new Event('se:language-selected'));
+      setPhase(nextAfterLang());
+    };
     const hint = d || cl;
     return (
       <div className="st-veil st-veil-lang" role="dialog" aria-modal="true" aria-label="Choose your language" data-no-i18n="">
         <span className="st-cine" aria-hidden="true"><i /><i /><i /></span>
         <div className="st-lang2">
-          <div className="st-l2-sam">
-            <span className="st-l2-bubble" key={ci} lang={cl} dir={LANG_SET.has(cl) ? 'rtl' : 'ltr'}>{ct}</span>
-            <span className="st-l2-spot" aria-hidden="true" />
-            <span className="st-l2-av"><LiveSam size={150} mood="idle" play="wave" /><span className="st-l2-floor" aria-hidden="true" /></span>
+          {/* R40: the same studio stage as every other pop-up */}
+          <div className="lgm-st st-l2-st"><i className="sgp-spot" aria-hidden="true" /><i className="sgp-fl" aria-hidden="true" />
+            <span className="lgm-bub" key={ci} lang={cl} dir={LANG_SET.has(cl) ? 'rtl' : 'ltr'}>{ct}</span>
+            <span className="sgp-sam"><LiveSam size={176} mood="idle" play="wave" /></span>
           </div>
           <div className="st-l2-list">
+            <button type="button" className="st-l2-x" onClick={() => setPhase(nextAfterLang())} aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
             <LangPanel list={list} d={d} cl={cl} pick={pick} />
             <span className="st-l2-more" lang={hint} aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"><path d="M6 9l6 6 6-6" /></svg>{SCROLL[hint] || SCROLL.en}</span>
           </div>
@@ -212,7 +245,7 @@ export default function SamsoomTour() {
   if (phase === 'store') return (
     <div className="st-veil" role="dialog" aria-modal="true" aria-label={T('Choose your store')}>
       <div className="st-hello st-store">
-        <span className="st-sam" data-sam-talk=""><LiveSam size={96} mood="idle" play="happy" /></span>
+        <span className="st-sam" data-sam-talk=""><LiveSam fit size={156} mood="idle" play="happy" /></span>
         <b><Typed text={T('Where are you shopping from today?')} /></b>
         <p><Typed delay={Math.round(typeMs(T('Where are you shopping from today?') + ' '))} text={T('Our Deira store in Dubai is open now. Allo Madrid opens soon, and I can let you know the day it does.')} /></p>
         <StoreCards onPick={() => window.setTimeout(() => setPhase('hello'), 500)} />
@@ -221,9 +254,12 @@ export default function SamsoomTour() {
   );
   if (phase === 'hello' || phase === 'bye' || phase === 'recall') {
     return (
-      <div className="st-veil" role="dialog" aria-modal="true" aria-label={T('Welcome')} onClick={(e) => { if (e.target === e.currentTarget && phase !== 'bye') bye(1); }}>
+      <div className={'st-veil' + (fin && phase === 'bye' ? ' lvs-cine st-fin' : '')} role="dialog" aria-modal="true" aria-label={T('Welcome')} onClick={(e) => { if (e.target === e.currentTarget && phase !== 'bye') bye(1); }}>
+        {fin && phase === 'bye' ? <><i className="lvs-rays" aria-hidden="true" /><i className="lvs-wave" aria-hidden="true" /><i className="lvs-wave b" aria-hidden="true" /><span className="st-burst" aria-hidden="true">{Array.from({ length: 26 }, (_, k) => <i key={k} style={{ ['--a' as string]: (k * 360) / 26 + 'deg', ['--d' as string]: 170 + (k % 5) * 46 + 'px', ['--t' as string]: (k % 6) * 0.03 + 's' } as React.CSSProperties} />)}</span></> : null}
         <div className={'st-hello' + (phase === 'bye' ? ' bye' : '')}>
-          <span className="st-sam" data-sam-talk=""><LiveSam size={120} mood="idle" play={phase === 'bye' ? byeEmote : phase === 'recall' ? 'happy' : cfg().welcome || 'kiss' /* owner (17 Nov): the welcome blows kisses with both hands */} /></span>
+          {/* R42 (owner's rule: every pop-up has an X) */}
+          {phase !== 'bye' ? <button type="button" className="sgp-x" aria-label={T('Close')} onClick={() => bye()}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button> : null}
+          <span className="st-sam" data-sam-talk=""><LiveSam fit size={156} mood="idle" play={phase === 'bye' ? byeEmote : phase === 'recall' ? 'happy' : cfg().welcome || 'kiss' /* owner (17 Nov): the welcome blows kisses with both hands */} /></span>
           {phase === 'hello' ? (
             <>
               <b><Typed text={T('Welcome to Sam Electronics!')} /></b>
@@ -240,10 +276,9 @@ export default function SamsoomTour() {
               {/* R12 (owner): one premium menu: a single yellow action, the rest as matching rows (no four colours) */}
               <span className="st-menu">
                 <button type="button" className="st-btn st-go st-menu-main" onClick={walk}>{T('Show me this page')}</button>
-                <button type="button" className="st-opt" onClick={() => { setPhase('off'); window.dispatchEvent(new CustomEvent('se:chat', { detail: {} })); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg><span>{T('Chat with me')}</span><i aria-hidden="true">›</i></button>
+                <button type="button" className="st-opt" onClick={() => { setPhase('off'); window.dispatchEvent(new CustomEvent('se:chat', { detail: {} })); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /></svg><span>{T('Chat with me')}</span><i aria-hidden="true">›</i></button>
                 <button type="button" className="st-opt st-opt-person" onClick={() => { setPhase('off'); window.dispatchEvent(new CustomEvent('se:person')); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg><span>{T('Talk to a person')}</span><i aria-hidden="true">›</i></button>
                 <button type="button" className="st-opt" onClick={() => setPhase('lang')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18" /></svg><span>{T('Change language')}</span><i aria-hidden="true">›</i></button>
-                <button type="button" className="st-menu-close" onClick={() => bye()}>{T('Close')}</button>
               </span>
             </>
           ) : (
@@ -291,7 +326,7 @@ export default function SamsoomTour() {
         </span>
         <span className="st-bacts">
           <button type="button" className="st-btn st-grey" data-sound="back" disabled={i === 0} onClick={() => setI(Math.max(0, i - 1))}>{T('Back')}</button>
-          <button type="button" className="st-btn st-dark" data-no-sound="" onClick={next}>{i === steps.length - 1 ? T('Done') : T('Next')}</button>
+          <button type="button" className="st-btn st-dark st-beat" style={{ ['--k' as string]: steps.length > 1 ? i / (steps.length - 1) : 1 } as React.CSSProperties} data-no-sound="" onClick={next}>{i === steps.length - 1 ? T('Done') : T('Next')}</button>
         </span>
       </div>
     </div>

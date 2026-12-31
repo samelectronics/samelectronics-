@@ -5,6 +5,7 @@
 import React, { useEffect, useState } from 'react';
 import { PageHero, T } from '@/components/site/ui';
 import { backend } from '@/lib/backend';
+import PaperActs from '@/components/site/PaperActs';
 
 type Case = { id: string; type: string; subject: string; at: number; status: string };
 const KEY = 'se-complaints';
@@ -59,6 +60,7 @@ export default function ComplaintsPage() {
             <b className="cp-id" data-no-i18n="">{done.id}</b>
             <p>{T('Thank you. The management team has your complaint and will contact you within one working day.')}</p>
             <ol className="cp-steps"><li className="on">{T('Received')}</li><li>{T('Being looked at')}</li><li>{T('Answered')}</li><li>{T('Closed')}</li></ol>
+            <PaperActs paper={() => ({ doc: T('Complaint'), no: done.id, at: done.at, facts: [[T('What is it about?'), T(label(done.type))], [T('Subject'), subject], [T('Order or invoice number'), order], [T('Part or product'), item], [T('Staff member (if you know)'), staff], [T('Name'), name], [T('Contact'), [phone, email].filter(Boolean).join(' · ')]], blocks: [{ h: T('What happened?'), b: what }, { h: T('What would make it right?'), b: want }], qr: '/complaints', notes: [T('We answer within one working day. Quote the case number when you write to us.')] })} />
             <span className="cp-acts"><button type="button" className="sp-btn" onClick={reset}>{T('File another complaint')}</button><a className="sp-btn ghost" href="/contact">{T('Back to contact')}</a></span>
           </div>
         ) : (

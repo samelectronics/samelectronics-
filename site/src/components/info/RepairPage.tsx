@@ -3,6 +3,7 @@
 // fitting fee and the total. Owner's fee rule: AED 25 when the part is under AED 100, AED 35 from 100 to 500, AED 45 above
 // 500; the bench may adjust it up or down for the part and the work (the final price is confirmed before we start).
 // Repairs without a stocked part (water damage, buttons, software…) are "diagnosis first". Then how it works and booking.
+import { GradeTag } from '@/components/shop/Tags';
 import React, { useEffect, useMemo, useState } from 'react';
 import { JobTicket } from './RepairBits';
 import { saveJob } from '@/components/account/BenchTools';
@@ -14,13 +15,15 @@ import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { brandInk } from '@/lib/brandInk';
 import RepairFlip from '@/components/home/RepairFlip';
 import CodeLookup from './CodeLookup';
+import ModelPhoto, { hasModelPhoto } from '@/components/shop/ModelPhoto';
+import { openChatChoice } from '@/components/site/ChatChoice';
 
 type Rep = { id: string; g: string; name: string; cat: string | null; labour?: number; time?: string };
 
 export default function RepairPage() {
   const [ready, setReady] = useState(false), [brand, setBrand] = useState('apple'), [model, setModel] = useState<string | null>(null), [q, setQ] = useState(''), [pick, setPick] = useState<{ rep: Rep; p?: Product } | null>(null);
   const [me] = useMe(), [f, setF] = useState({ name: '', phone: '', when: '', mode: 'walk-in', note: '' }), [sent, setSent] = useState(false), [job, setJob] = useState(''), [tab, setTab] = useState(0), [all, setAll] = useState(false);
-  useEffect(() => { const iv = window.setInterval(() => { if (data() && products().length) { window.clearInterval(iv); setReady(true); const u = new URLSearchParams(location.search); if (u.get('model')) { const m = data()!.models.find((x) => x.id === u.get('model')); if (m) { setBrand(m.brand_id); setModel(m.id); } } } }, 60); return () => window.clearInterval(iv); }, []);
+  useEffect(() => { const iv = window.setInterval(() => { if (data() && products().length) { window.clearInterval(iv); setReady(true); const u = new URLSearchParams(location.search); if (u.get('model')) { const m = data()!.models.find((x) => x.id === u.get('model')); if (m) { setBrand(m.brand_id); setModel(m.id); } } else if (u.get('brand') && data()!.brands.some((b) => b.id === u.get('brand'))) setBrand(u.get('brand')!); } }, 60); return () => window.clearInterval(iv); }, []);
   useEffect(() => { if (me) setF((x) => ({ ...x, name: x.name || me.name, phone: x.phone || me.phone || '' })); }, [me]);
   useRise(ready);
   const D = data();
@@ -35,7 +38,9 @@ export default function RepairPage() {
     const what = pick ? pick.rep.name + (pick.p ? ' · ' + pick.p.gradeName + ' (' + aed(pick.p.price + repairFee(pick.p.price), false) + ' est.)' : '') : 'Repair';
     const jb = 'SE-R' + Date.now().toString(36).toUpperCase().slice(-6);
     const text = waCard('Repair booking', [['Job', jb], ['Model', M?.name || '—'], ['Repair', what], ['When', (v.when ? new Date(v.when).toLocaleString('en-GB') : 'As soon as possible') + ' · ' + v.mode], ['Note', v.note]], { name: v.name, phone: v.phone });
-    window.open(waLink(text), '_blank', 'noopener');
+    // CC p70 (owner: "send it in a bill-request way through the platform you choose, like Contact"): WhatsApp opens at once;
+    // any other way opens the contact choice (WeChat, e-mail, website chat) with the same booking card ready to send
+    if (v.via === 'other') openChatChoice(text, 'Repair booking'); else window.open(waLink(text), '_blank', 'noopener');
     await backend.send({ name: v.name, topic: 'Repair booking', text });
     setJob(jb); saveJob({ job: jb, model: M?.name || '', repair: pick ? pick.rep.name + (pick.p ? ' · ' + pick.p.gradeName : '') : 'Check first', total: pick?.p ? aed(pick.p.price + repairFee(pick.p.price)) : 'After the free check', when: v.when, at: Date.now() }); setSent(true);
     return jb;
@@ -44,9 +49,8 @@ export default function RepairPage() {
 
   return (
     <>
-      <PageHero eb={T('REPAIR LAB · AL MURAR, DEIRA')} title={T('Fixed, tested,')} accent={T('guaranteed.')} crumb={[[T('Repair Lab')]]} seed={63}
-        sub={T('Pick your phone and see every repair we do for it: the part in each grade, the fitting fee and the total, before you come in.')}
-        right={<div className="rp-film"><RepairFlip w={480} fit="contain" zoom={1.25} /></div>}>
+      <PageHero eb={T('REPAIR LAB')} title={T('Fixed, tested,')} accent={T('guaranteed.')} crumb={[[T('Repair Lab')]]} seed={63}
+        sub={T('Pick your phone and see every repair we do for it: the part in each grade, the fitting fee and the total, before you come in.')}>
         <div className="sp-acts"><a className="sp-btn" href="#pick">{T('Find my repair')}</a><a className="sp-btn ghost" href="#fees">{T('How fees work')}</a></div>
       </PageHero>
 
@@ -65,14 +69,17 @@ export default function RepairPage() {
 
       <section id="list" className="sp-sec g">
         <div className="sp-wrap">
-          <div className="sp-head" data-rise><div><span className="sp-eb">{T('STEP 2 · THE REPAIR')}</span><h2 className="sp-h2">{M ? <>{T('Every repair for the')} {M.name}</> : T('Choose your model above')}</h2><p className="sp-p">{M ? T('Part price + fitting fee = your total. Prices are samples; the bench confirms the final price before starting.') : T('Every repair, part and price for it will appear here.')}</p></div></div>
+          <div className="sp-head" data-rise><div><span className="sp-eb">{T('STEP 2 · THE REPAIR')}</span><h2 className="sp-h2">{M ? <>{T('Every repair for the')} {M.name}</> : T('Choose your model above')}</h2><p className="sp-p">{M ? T('Part price + fitting fee = your total. The bench confirms the final price before starting.') : T('Every repair, part and price for it will appear here.')}</p></div></div>
           <div className="rp2">
             <aside className="rp2-bench" data-rise>
-              <div className="rp2-film"><RepairFlip w={480} fit="contain" zoom={1.12} /></div>
+              {/* CC p69-70: once a phone is chosen the stage shows that phone (its real photo), with its facts one tap away */}
+              {M && hasModelPhoto(M.id) ? (
+                <div className="rp2-film rp2-model" key={M.id}><span className="rp2-mp"><ModelPhoto id={M.id} h={260} /></span><span className="rp2-mtag"><b>{M.name}</b><a href={'/brands?model=' + M.id + '#brands'}>{T('About this model')} →</a></span></div>
+              ) : <div className="rp2-film"><RepairFlip w={480} fit="contain" zoom={1.12} /></div>}
               {pick ? (
                 <div className="rp2-sel" key={pick.rep.id + (pick.p?.id || '')}>
                   <small className="mono">{M?.name}</small><b>{T(pick.rep.name)}</b>
-                  {pick.p ? <><span className={'pc-gr g-' + pick.p.grade}>{pick.p.gradeName}</span><div className="rp2-sum"><span>{T('Part')} <em>{priceText(pick.p.price)}</em></span><span>+ {T('fitting')} <em>{aed(repairFee(pick.p.price), false)}</em></span><strong>{aed(pick.p.price + repairFee(pick.p.price), false)}</strong></div></> : <span className="rp2-free">{T('Free check first')}</span>}
+                  {pick.p ? <><GradeTag g={pick.p.grade} name={pick.p.gradeName} /><div className="rp2-sum"><span>{T('Part')} <em>{priceText(pick.p.price)}</em></span><span>+ {T('fitting')} <em>{aed(repairFee(pick.p.price), false)}</em></span><strong>{aed(pick.p.price + repairFee(pick.p.price), false)}</strong></div></> : <span className="rp2-free">{T('Free check first')}</span>}
                   <a className="sp-btn rp2-go" href="#book">{T('Book this repair')} <i>→</i></a>
                 </div>
               ) : <div className="rp2-sel idle"><b>{M ? T('Pick a repair on the right') : T('Pick your phone first')}</b><small>{T('Your total appears here.')}</small></div>}
@@ -85,12 +92,12 @@ export default function RepairPage() {
                   return (
                     <div key={r.id} id={'rp-' + r.id} className={'rp2-r' + (pick?.rep.id === r.id ? ' on' : '')}>
                       <div className="rp2-rh"><b>{T(r.name)}</b>{r.time ? <small className="mono">{T(r.time)}</small> : null}</div>
-                      {ps.length ? <div className="rp2-opts">{ps.map((p) => <button key={p.id} type="button" className={'rp2-o' + (pick?.p?.id === p.id ? ' on' : '')} onClick={() => setPick({ rep: r, p })}><span className={'pc-gr g-' + p.grade}>{p.gradeName}</span><small>{p.warranty}</small><b>{p.price > 0 ? aed(p.price + repairFee(p.price), false) : priceText(0)}</b></button>)}</div>
+                      {ps.length ? <div className="rp2-opts">{ps.map((p) => <button key={p.id} type="button" className={'rp2-o' + (pick?.p?.id === p.id ? ' on' : '')} onClick={() => setPick({ rep: r, p })}><GradeTag g={p.grade} name={p.gradeName} /><small>{p.warranty}</small><b>{p.price > 0 ? aed(p.price + repairFee(p.price), false) : priceText(0)}</b></button>)}</div>
                         : <div className="rp2-diag"><span>{r.cat ? T('No part in stock for this model right now: we can order it.') : T('Diagnosis first: we check it, then quote. Diagnosis is free when you repair with us.')}</span><button type="button" className="rp2-o" onClick={() => setPick({ rep: r })}><b>{T('Book a check')}</b></button></div>}
                     </div>
                   );
                 })}
-                <span className="sp-sample">{T('Sample prices while the shop is set up')}</span>
+                <span className="sp-sample">{T('Price confirmed before we start')}</span>
               </>) : <div className="rp2-empty"><span className="rp2-arrow" aria-hidden="true">↑</span><b>{T('Choose your model above')}</b><small>{T('Then tap what is broken: screen, battery, charging port, cameras…')}</small></div>}
             </div>
           </div>
@@ -114,9 +121,9 @@ export default function RepairPage() {
 
       <section id="book" className="sp-sec w">
         <div className="sp-wrap rp2-book">
-          <div className="sp-head" data-rise><div><span className="sp-eb">{T('STEP 3 · BOOK IT')}</span><h2 className="sp-h2">{T('Book your repair')}</h2><p className="sp-p">{T('Walk in any time we are open, or book a time and skip the queue. We confirm on WhatsApp.')}</p></div></div>
+          <div className="sp-head" data-rise><div><span className="sp-eb">{T('STEP 3 · BOOK IT')}</span><h2 className="sp-h2">{T('Book your repair')}</h2><p className="sp-p">{T('Walk in any time we are open, or book a time and skip the queue. We confirm on the app you choose.')}</p></div></div>
           <div data-rise>
-            <PrintedForm eb="REPAIR BOOKING" title="Tell us when, we print your job card." doc="JOB CARD"
+            <PrintedForm eb="REPAIR BOOKING" title="Tell us when, we print your job card." doc="JOB CARD" ownPaper
               init={{ name: f.name, phone: f.phone }}
               lines={[[T('MODEL'), M?.name || T('Not chosen yet')], [T('REPAIR'), pick ? T(pick.rep.name) + (pick.p ? ' · ' + pick.p.gradeName : '') : T('Check first')], [T('TOTAL'), pick?.p ? aed(pick.p.price + repairFee(pick.p.price), false) : T('After the free check')]]}
               fields={[
@@ -125,10 +132,11 @@ export default function RepairPage() {
                 { k: 'mode', label: 'How', kind: 'chips', opts: [['walk-in', 'I will bring it to the shop'], ['courier', 'Courier pick-up (UAE)'], ['ship', 'I will ship it from abroad']], slip: 'How' },
                 { k: 'when', label: 'When', kind: 'datetime', slip: 'When' },
                 { k: 'note', label: 'What happened?', kind: 'area', ph: 'Dropped it, no picture, battery drains fast…', slip: 'Note' },
+                { k: 'via', label: 'Send it by', kind: 'chips', opts: [['whatsapp', 'WhatsApp'], ['other', 'WeChat, e-mail or website chat']], slip: 'Via' },
               ]}
-              cta="Book on WhatsApp"
+              cta="Book this repair"
               send={(v) => book(v)}
-              done={(no, v) => <JobTicket job={no} name={v.name} model={M?.name || T('Not chosen yet')} repair={pick ? T(pick.rep.name) + (pick.p ? ' · ' + pick.p.gradeName : '') : T('Check first')} total={pick?.p ? aed(pick.p.price + repairFee(pick.p.price)) : T('After the free check')} when={v.when ? new Date(v.when).toLocaleString() : ''} mode={v.mode === 'walk-in' ? 'Walk-in' : v.mode === 'courier' ? 'Courier pick-up' : 'Shipping'} />}
+              done={(no, v) => <JobTicket job={no} name={v.name} model={M?.name || T('Not chosen yet')} repair={pick ? T(pick.rep.name) + (pick.p ? ' · ' + pick.p.gradeName : '') : T('Check first')} total={pick?.p ? aed(pick.p.price + repairFee(pick.p.price)) : T('After the free check')} when={v.when ? new Date(v.when).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''} phone={v.phone} note={v.note} mode={v.mode === 'walk-in' ? 'Walk-in' : v.mode === 'courier' ? 'Courier pick-up' : 'Shipping'} />}
             />
           </div>
         </div>

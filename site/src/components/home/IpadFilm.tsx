@@ -3,13 +3,14 @@
 //   0–6s the inventory grid · 6–12s brand feature (Samsung · Service Pack: the box + LCD turning slowly) · 12–16s a message
 // screen with a WhatsApp bubble. Every ~10s a notification banner drops in for 3s (sample texts). CSS keyframes only,
 // paused with the hero when it is off screen; the banner text changes with a small interval.
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useTick } from '@/lib/useTick';
 
 const NOTES = ['New: Galaxy S24 Ultra screens just dropped', 'Restocked: iPhone 16 batteries', 'Price drop: Redmi Note 13 screens', 'Just landed: Pixel 8 Pro cameras'];
 
 export default function IpadFilm({ from }: { from: string }) {
   const [n, setN] = useState(0);
-  useEffect(() => { const iv = window.setInterval(() => setN((x) => x + 1), 10000); return () => window.clearInterval(iv); }, []);
+  useTick(() => setN((x) => x + 1), 10000);
   const T = (s: string) => (typeof window !== 'undefined' && window.seI18n ? window.seI18n.t(s) : s);
   const shot = typeof window !== 'undefined' && window.SE_SHOTS ? window.SE_SHOTS.url('samsung-sp', 480) : '';
   return (

@@ -1,6 +1,7 @@
 // Find My Part (Issue 18, redesigned 13 Oct 2026): the quick finder, premium like the hero. Styles in src/styles/fmp.css.
 // Renders against HomeV3's finder values (v.fmp): brand → model → part → grade, with an LED-circuit step indicator.
 'use client';
+import { T } from '@/components/site/ui';
 import React from 'react';
 import { useScrollLock, stopWheel } from '@/lib/scrollLock';
 import { type Vals } from '@/dc/runtime';
@@ -59,7 +60,7 @@ export default function FindMyPartPanel({ v }: { v: Vals }) {
   const step = f.s1 ? 1 : f.s2 ? 2 : f.s3 ? 3 : 4;
   const B = f.brands || [];
   return (
-    <div className="fm" {...stopWheel} role="dialog" aria-modal="true" aria-label="Find My Part">
+    <div className="fm" {...stopWheel} role="dialog" aria-modal="true" aria-label={T('Find My Part')}>
       <div className="fm-scrim" onClick={f.close} />
       <div className="fm-panel">
         <header className="fm-head">

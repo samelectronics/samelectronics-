@@ -5,6 +5,9 @@ import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEVisit.logic.js';
 import SESamsoom from './SESamsoom';
 import { MapDubai } from './SEStory';
+import BrandLogo from '@/components/site/BrandLogo';
+import PaperActs from '@/components/site/PaperActs';
+import { T } from '@/components/site/ui';
 
 const WA = <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z" fill="currentColor" />;
 const PHONE = <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" strokeWidth="2" />;
@@ -70,30 +73,29 @@ function render(v: Vals) {
               </div>
               {v.need ? <p className="vs-need" role="alert">Fill in every field to send: the full form is open and your answers are kept.</p> : null}
               <div className={'vs-send' + (v.complete ? ' ready' : '')}>
-                <button type="button" className={'vs-btn yel' + (v.sent === 'wa' ? ' hit' : '')} onClick={v.sendWa}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                    {WA}
-                  </svg>
-                  Send on WhatsApp
-                </button>
-                <button type="button" className={'vs-btn line' + (v.sent === 'mail' ? ' hit' : '')} onClick={v.sendMail}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                    {MAIL}
-                  </svg>
-                  Email it
-                </button>
+                {/* R42 (owner: "when u book, WhatsApp us is yellow and bigger; also we have more than WhatsApp"): every way to
+                    reach us, all the same size, each in its own colour; the sheet opens with the work order written in it */}
+                {([['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail'], ['web', 'Website']] as const).map(([m, l]) => (
+                  <button key={m} type="button" className={'vs-btn vs-go ' + m + (v.sent === m ? ' hit' : '')} onClick={() => v.sendTo(m)}><i className={'ct-ic ' + m} aria-hidden="true" /><span>{l}</span></button>
+                ))}
                 {sending ? (
                   <span key={'ok' + v.sentN} className="vs-thumb" aria-hidden="true">
                     <SESamsoom mood="thanks" size={44} still={true} />
                   </span>
                 ) : null}
               </div>
+              {/* R53 (owner: "I want everything to have a downloadable feature, any booking"): the finished request as our own paper */}
+              {v.complete ? <PaperActs paper={() => ({ doc: T(v.rt), no: v.no, facts: v.facts.map(([k, x]: [string, string]) => [T(k === 'Date' ? 'When' : k), x] as [string, string]), blocks: v.note.trim() ? [{ h: T('Comment'), b: v.note.trim() }] : [] })} /> : null}
             </div>
             <div className="vs-printer">
               <span className="vs-slot" aria-hidden="true" />
               <div className="vs-slip-wrap">
                 <div key={'s' + v.sentN} className={'vs-slip' + (sending ? ' tear ' + v.sent : '')} style={{ ['--n' as string]: v.lines.length } as React.CSSProperties}>
                   <span className="vs-perf" aria-hidden="true" />
+                  <div className="vs-slip-brand" data-no-i18n="">
+                    <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                    <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+                  </div>
                   <div className="vs-slip-h">
                     <b>WORK ORDER</b>
                     <span data-no-i18n="">{v.no}</span>
@@ -117,6 +119,11 @@ function render(v: Vals) {
                   {sending ? <span className="vs-sent">SENT</span> : null}
                 </div>
               </div>
+              <ol className="vs-next">
+                <li><i>1</i><span><b>Send it</b><small>On WhatsApp, WeChat, by e-mail or here on the website.</small></span></li>
+                <li><i>2</i><span><b>We confirm</b><small>A reply with price and stock.</small></span></li>
+                <li><i>3</i><span><b>Collect or ship</b><small>From Deira, or worldwide.</small></span></li>
+              </ol>
             </div>
           </div>
         </div>
@@ -136,26 +143,24 @@ function render(v: Vals) {
             </span>
             {v.count ? <em>{v.count}</em> : null}
           </div>
-          <div className="vs-tl se-ltr" /* R6 Part D: the day runs 00 → 24 left to right in both languages, like the times */>
-            <span className="vs-tl-bar">
-              {(v.shifts || []).map((s: any) => (
-                <i key={s.t} style={{ left: s.l, width: s.w }} />
+          {/* R42 H55 (owner: "one clean glowing yellow bar that shows where we are at and covers the hours covered"): the bar is
+              the opening day, 09:00 to 23:00; each open shift is a lit yellow tube that fills as the day passes; the times
+              written under it are the real opening and closing times */}
+          <div className="vs-day se-ltr" role="img" aria-label={(v.shifts || []).map((s: any) => s.t).join(', ')}>
+            <span className="vs-day-b">
+              {(v.day || []).map((s: any) => (
+                <i key={s.a} style={{ left: s.l + '%', width: s.w + '%' }} className={s.k >= 100 ? 'done' : s.k > 0 ? 'cur' : ''}><u style={{ width: s.k + '%' }} /></i>
               ))}
-              <em className="fill" style={{ width: v.nowAt }} />
-              <b className="now" style={{ left: v.nowAt }} />
+              {v.dayAt !== null ? <b style={{ left: v.dayAt + '%' }} /> : null}
             </span>
-            <span className="vs-tl-l" aria-hidden="true" data-no-i18n="">
-              <span>00</span>
-              <span>06</span>
-              <span>12</span>
-              <span>18</span>
-              <span>24</span>
+            <span className="vs-day-l" aria-hidden="true" data-no-i18n="">
+              {(v.day || []).map((s: any) => <React.Fragment key={s.a}><em style={{ left: s.l + '%' }}>{s.a}</em><em className="e" style={{ left: s.l + s.w + '%' }}>{s.b}</em></React.Fragment>)}
             </span>
           </div>
-          <ul className="vs-week">
-            {(v.week || []).map((w: any) => (
-              <li key={w.day} className={w.on ? 'on' : ''}>
-                <span>{w.day}</span>
+          <ul className="vs-week vs-week2">
+            {(v.weekG || []).map((w: any) => (
+              <li key={w.from} className={w.on ? 'on' : ''}>
+                <span className="d"><span>{w.from}</span>{w.to ? <><span className="to" aria-hidden="true"> – </span><span>{w.to}</span></> : null}</span>
                 <b className="se-ltr" data-no-i18n={w.h === 'Closed' ? undefined : ''}>{w.h}</b>
               </li>
             ))}
@@ -164,10 +169,8 @@ function render(v: Vals) {
           <div className="vs-map vs-map-live">
             <MapDubai />
             <iframe title="Sam Electronics · Al Murar, Deira" src={'https://www.google.com/maps?q=' + encodeURIComponent('78G4+3H2 Dubai') + '&z=17&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <span className="vs-addr2"><img src="/icons/google-maps.svg" alt="" aria-hidden="true" /><span><b>Sam Electronics</b><small>{v.address} · <span data-no-i18n="">{v.plus}</span></small></span></span>
           </div>
-          <p className="vs-addr">
-            {v.address} · <span data-no-i18n="">{v.plus}</span>
-          </p>
           {/* owner (R10, the rule for every contact block): Directions and Contact us first (Contact us opens every way to
               reach us), WhatsApp and WeChat on their own row below; each opens a preview before leaving the website */}
           <div className="vs-acts">
@@ -176,16 +179,16 @@ function render(v: Vals) {
               Directions
             </a>
             <button type="button" className="vs-btn line dk" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith'))}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="se-chat-ic"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth="2.8" /></svg>
               Contact us
             </button>
-            <button type="button" className="vs-btn wa" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
-              <i className="ct-ic wa" aria-hidden="true" />
-              WhatsApp
+            <button type="button" className="vs-btn wa sq" aria-label="WhatsApp" title="WhatsApp" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wa' } }))}>
+              <BrandLogo k="wa" />
+              <span data-no-i18n="">WhatsApp</span>
             </button>
-            <button type="button" className="vs-btn wc" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
-              <i className="ct-ic wc" aria-hidden="true" />
-              WeChat
+            <button type="button" className="vs-btn wc sq" aria-label="WeChat" title="WeChat" onClick={() => window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc' } }))}>
+              <BrandLogo k="wc" />
+              <span data-no-i18n="">WeChat</span>
             </button>
           </div>
         </div>

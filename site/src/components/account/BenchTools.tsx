@@ -1,6 +1,9 @@
 'use client';
 // R10 P6 · My Bench tools: repair tickets with their timeline + warranty check (by order or job number, typed or scanned
 // from the ticket's QR), and the trade tools (reorder the last order, quick order by pasting codes, printable price list).
+import { scanCode } from '@/lib/qrscan';
+import PaperActs from '@/components/site/PaperActs';
+import { jobPaper } from '@/lib/orderPaper';
 import React, { useEffect, useRef, useState } from 'react';
 import type { Order, User } from '@/lib/backend';
 import { aed, byId, products, priceText } from '@/lib/catalog';
@@ -23,6 +26,7 @@ export function Repairs() {
           <div className="bt-jh"><b className="mono">{j.job}</b><span>{j.model} · {j.repair}</span><b>{j.total}</b></div>
           <ol className="bt-tl">{JSTEPS.map((s, i) => <li key={s} className={i === 0 ? 'on' : ''}><i />{T(s)}</li>)}</ol>
           <small className="sp-muted">{T('Booked')} {new Date(j.at).toLocaleDateString()} · {T('The team updates you on WhatsApp at each step.')}</small>
+          <PaperActs paper={() => jobPaper(j.job, [[T('Device'), j.model], [T('Repair'), j.repair], [T('When'), j.when || ''], [T('Estimate'), T(j.total)]], j.at)} />
         </div>
       )) : <div className="sp-card"><span className="sp-muted">{T('Repairs you book on this device appear here with their job ticket.')}</span></div>}
     </div>
@@ -38,16 +42,10 @@ export function WarrantyCheck({ orders }: { orders: Order[] }) {
     else if (j) setRes(<div className="bt-ok"><b>{T('Repair')} {j.job}</b><span>{j.model} · {j.repair}</span><span>{T('Repairs are covered from the day you collect the phone. Bring this ticket.')}</span></div>);
     else setRes(<div className="bt-no">{T('We can’t find that number on this account. Check it, or send it to us on WhatsApp and we look it up.')}</div>);
   };
-  // scan the job ticket's QR with the camera, where the browser can (BarcodeDetector)
+  // scan the job ticket's QR with the camera (lib/qrscan: works in every browser)
   useEffect(() => {
-    if (!scan) return; let stream: MediaStream | null = null, raf = 0, dead = false;
-    const BD = (window as unknown as { BarcodeDetector?: new (o: { formats: string[] }) => { detect: (v: HTMLVideoElement) => Promise<{ rawValue: string }[]> } }).BarcodeDetector;
-    if (!BD) { setRes(<div className="bt-no">{T('This browser cannot scan codes. Type the number instead.')}</div>); setScan(false); return; }
-    const det = new BD({ formats: ['qr_code'] });
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then((s) => { stream = s; if (vid.current) { vid.current.srcObject = s; vid.current.play(); }
-      const tick = async () => { if (dead || !vid.current) return; try { const r = await det.detect(vid.current); if (r[0]) { setQ(r[0].rawValue); check(r[0].rawValue); setScan(false); return; } } catch { /* */ } raf = requestAnimationFrame(tick); }; tick(); })
-      .catch(() => { setRes(<div className="bt-no">{T('The camera is not available. Type the number instead.')}</div>); setScan(false); });
-    return () => { dead = true; cancelAnimationFrame(raf); stream?.getTracks().forEach((t) => t.stop()); };
+    if (!scan || !vid.current) return;
+    return scanCode(vid.current, (t) => { setQ(t); check(t); setScan(false); }, () => { setRes(<div className="bt-no">{T('The camera is not available. Type the number instead.')}</div>); setScan(false); });
   }, [scan]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="sp-card bt-war">

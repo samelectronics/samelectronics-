@@ -27,7 +27,11 @@ export default function SystemMapDrawer({ v }: { v: Vals }) {
             ></div>
             {'\n  '}
             <nav
+              role="dialog"
+              aria-modal="true"
+              aria-label="System Map"
               data-drawer=""
+              className="se-map-nav"
               style={{
                 position: 'relative',
                 width: 'min(460px,100%)',

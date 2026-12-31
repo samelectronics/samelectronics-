@@ -7,6 +7,7 @@
 // Plus the reviewer's country card: click a country on the network map → delivery time, last shipment, quote on WhatsApp.
 // Styles in src/styles/worldwide.css.
 'use client';
+import { FAMILIES } from '@/content/families';
 import React, { useEffect, useRef, useState } from 'react';
 import DotGlobe from '../DotGlobe';
 
@@ -23,7 +24,7 @@ function useClock(ref: React.RefObject<HTMLElement | null>, period: number, draw
   useEffect(() => {
     const el = ref.current; if (!el) return; let raf = 0, vis = false, t0 = 0;
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: [0, 0.08, 0.16, 0.25] }); io.observe(el);
-    const loop = (now: number) => { raf = requestAnimationFrame(loop); if (!vis || document.hidden) { t0 = 0; return; } if (!t0) t0 = now; draw(((now - t0) / 1000) % period); };
+    const loop = (now: number) => { raf = requestAnimationFrame(loop); if ((window as unknown as { __seFast?: boolean }).__seFast) return; if (!vis || document.hidden) { t0 = 0; return; } if (!t0) t0 = now; draw(((now - t0) / 1000) % period); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, [ref, period, draw]);
@@ -56,7 +57,7 @@ function Tracked() {
   }, []));
   return (
     <div className="nwt" ref={ref} aria-hidden="true">
-      <DotGlobe size={124} speed={8} className="nwt-globe" style={{ filter: 'drop-shadow(0 10px 18px rgba(0,0,0,.5))' }} />
+      <DotGlobe size={124} speed={8} className="nwt-globe" style={{ boxShadow: '0 10px 18px rgba(0,0,0,.5)' }} />
       <div className="nwt-side">
         <span className="nwt-num">TRACKING <b data-no-i18n="" /></span>
         <ol className="nwt-st">{STAGES.map((s) => <li key={s}><i />{s}</li>)}</ol>
@@ -66,30 +67,18 @@ function Tracked() {
 }
 
 /* ---------- Packed ---------- */
+/** R42 D12: no drawn box any more and never an empty bench. Our real cartons travel through the packing station one after the
+ *  other: a carton stops under the light, its shipping label is stuck on, it leaves and the next one is already coming. */
 function Packed() {
-  const ref = useRef<HTMLDivElement>(null);
-  useClock(ref, 7, React.useCallback((t: number) => {
-    const R = ref.current; if (!R) return;
-    const set = (q: string, s: Partial<CSSStyleDeclaration>) => { const e = R.querySelector<HTMLElement>(q); if (e) Object.assign(e.style, s); };
-    const inn = eio(seg(t, 0.3, 1.1)), pad = seg(t, 1.5, 0.8), tape = eio(seg(t, 2.4, 0.7)), lab = eio(seg(t, 3.3, 0.6)), stick = seg(t, 3.9, 0.25), out = seg(t, 6.4, 0.5);
-    set('.pk-item', { transform: `translateY(${(-70 + inn * 70).toFixed(1)}%)`, opacity: String(1 - seg(t, 1.3, 0.3)) });
-    set('.pk-pad', { opacity: String(pad), transform: `scaleY(${(0.3 + 0.7 * pad).toFixed(3)})` });
-    set('.pk-flap', { transform: `scaleY(${(1 - tape * 0.92).toFixed(3)})` });
-    set('.pk-tape', { transform: `scaleX(${tape.toFixed(3)})` }); set('.pk-sweep', { transform: `translateX(${(-120 + seg(t, 2.6, 0.8) * 340).toFixed(0)}%)` });
-    set('.pk-lbl', { transform: `translateY(${(-60 + lab * 60).toFixed(1)}px) rotate(${(-6 + stick * 6).toFixed(1)}deg) scale(${(1.08 - stick * 0.08).toFixed(3)})`, opacity: String(lab) });
-    set('.pk-all', { opacity: String(1 - out) });
-  }, []));
   return (
-    <div className="nwp" ref={ref} aria-hidden="true">
-      <div className="pk-all">
-        <img loading="lazy" decoding="async" className="pk-item" src="/assets/shots/sc-or-box-480.webp" alt="" />
-        <span className="pk-ctn">
-          <span className="pk-pad" />
-          <span className="pk-flap" />
-          <span className="pk-tape"><i className="pk-sweep" /></span>
-        </span>
-        <span className="pk-lbl"><b data-no-i18n="">SE-4544</b><em /><small>DXB → LOS · 2.4 kg</small></span>
-      </div>
+    <div className="nwk" aria-hidden="true">
+      <span className="nwk-belt">
+        {[0, 1].map((i) => (
+          <span key={i} className={'c c' + i}><img src="/assets/pallet/bare-600.webp" alt="" loading="lazy" decoding="async" />
+            <span className="lbl"><b data-no-i18n="">SE-4544</b><small data-no-i18n="">DXB → LOS · 2.4 kg</small></span></span>
+        ))}
+      </span>
+      <span className="nwk-ok"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
     </div>
   );
 }
@@ -173,7 +162,7 @@ export function CountryDetail() {
   if (!c) return <section ref={ref} className="cdt-anchor" aria-hidden="true" />;
   const T = (s: string) => (window.seI18n ? window.seI18n.t(s) : s);
   const N = T(c.name), eta = T(ETA[c.region] || 'Ask us'), msg = 'Hi Sam Electronics, I would like a shipping quote to ' + c.name + '. Parts and quantity: …';
-  const cats: [string, string, string][] = [['SCR', 'Screens', 'solo-scr'], ['BAT', 'Batteries', 'solo-bat'], ['FLX', 'Flex cables', 'solo-flx'], ['BCV', 'Back covers', 'solo-bcv']];
+  const cats: [string, string, string][] = FAMILIES.filter((f) => f.solo).slice(0, 4).map((f) => [f.cats.join(','), f.name, f.solo as string]); // R36 F1: the one family list
   const steps: [string, string][] = [['Quote', 'Send your list: we price it and confirm shipping the same day.'], ['Payment', 'Confirm and pay; the invoice comes with your order.'], ['Packed in Deira', 'Screens boxed flat, batteries packed to air-freight rules.'], ['Tracked', 'A tracking number for every box, door to door.'], ['Delivered', 'Invoice and packing list inside for customs.']];
   return (
     <section ref={ref} className="cdt" aria-label={N} key={c.name}>
@@ -192,7 +181,7 @@ export function CountryDetail() {
       <ol className="cdt-steps">{steps.map(([h, d], i) => <li key={h} style={{ ['--i' as string]: i } as React.CSSProperties}><i>{String(i + 1).padStart(2, '0')}</i><b>{T(h)}</b><span>{T(d)}</span></li>)}</ol>
       <div className="cdt-cats">
         <span className="cdt-k">{T('WHAT SHOPS ORDER MOST')}</span>
-        <div>{cats.map(([id, n, img]) => <a key={id} href={'/shop?cat=' + id}><img src={'/assets/pose/' + img + '-480.webp'} alt="" loading="lazy" decoding="async" /><b>{T(n)}</b></a>)}</div>
+        <div>{cats.map(([id, n, img]) => <a key={id} href={'/shop?cat=' + id.split(',')[0]}><img src={'/assets/pose/' + img + '-480.webp'} alt="" loading="lazy" decoding="async" /><b>{T(n)}</b></a>)}</div>
       </div>
       <div className="cdt-acts">
         <button type="button" className="cdt-btn y" onClick={() => window.dispatchEvent(new CustomEvent('se:chatwith', { detail: { text: msg, subject: 'Shipping quote: ' + c.name } }))}>{T('Get a quote for')} {N}</button>

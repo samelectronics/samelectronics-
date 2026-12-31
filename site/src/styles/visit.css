@@ -5,7 +5,7 @@
 .vs-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 28px; width: 1272px; max-width: calc(100% - 48px); margin: 0 auto; padding: 96px 0; align-items: start; }
 .vs-eb { font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #F7C032; }
 .vs-eb.dk { color: #F7C032; }
-.vs-con { padding: 28px; border-radius: 26px; background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; box-shadow: 0 40px 80px -36px rgba(90, 55, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.vs-con { padding: 28px; border-radius: 26px; background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; box-shadow: 0 40px 80px -36px rgba(38, 40, 43, .8), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); }
 .vs-h { margin: 12px 0 0; font: 700 36px/1.08 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
 .vs-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
 .vs-tabs button { height: 36px; padding: 0 14px; border: none; border-radius: 10px; background: rgba(255, 255, 255, .06); color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: background .25s, color .25s; }
@@ -40,7 +40,7 @@
 .vs-slot { position: relative; z-index: 2; width: 240px; height: 26px; border-radius: 10px; background: linear-gradient(180deg, #4A4D52, #26282B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 14px rgba(0, 0, 0, .5); }
 .vs-slot::after { content: ''; position: absolute; left: 14px; right: 14px; top: 15px; height: 4px; border-radius: 2px; background: #0B0B0C; }
 .vs-slip-wrap { position: relative; width: 220px; margin-top: -8px; padding-bottom: 30px; }
-.vs-slip { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 22px 14px 18px; background: linear-gradient(180deg, #FBF8F1 0%, #F6F2E8 85%, #E9E3D6 100%); color: #26282B; box-shadow: 0 14px 20px -10px rgba(0, 0, 0, .55), 0 2px 0 rgba(0, 0, 0, .05); transform: translateY(calc(var(--n, 0) * 5px)); transition: transform .3s steps(3); clip-path: polygon(0 0, 100% 0, 100% 97%, 92% 100%, 84% 97%, 76% 100%, 68% 97%, 60% 100%, 52% 97%, 44% 100%, 36% 97%, 28% 100%, 20% 97%, 12% 100%, 4% 97%, 0 100%); transform-origin: 50% 0; }
+.vs-slip { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 22px 14px 18px; background: linear-gradient(180deg, #F7F8FA 0%, #F1F2F4 85%, #E2E3E5 100%); color: #26282B; box-shadow: 0 14px 20px -10px rgba(0, 0, 0, .55), 0 2px 0 rgba(0, 0, 0, .05); transform: translateY(calc(var(--n, 0) * 5px)); transition: transform .3s steps(3); clip-path: polygon(0 0, 100% 0, 100% 97%, 92% 100%, 84% 97%, 76% 100%, 68% 97%, 60% 100%, 52% 97%, 44% 100%, 36% 97%, 28% 100%, 20% 97%, 12% 100%, 4% 97%, 0 100%); transform-origin: 50% 0; }
 .vs-slip::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(120, 100, 70, .14)); pointer-events: none; }
 .vs-perf { position: absolute; left: 6px; right: 6px; top: 8px; height: 0; border-top: 2px dotted rgba(26, 27, 29, .25); }
 .vs-slip-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1.5px dashed rgba(26, 27, 29, .35); }
@@ -63,7 +63,7 @@
 @keyframes vsTearM { 0% { transform: none; } 8% { transform: translate(3px, 6px) rotate(1.5deg); } 14% { transform: translate(-2px, 14px) rotate(-1deg); } 50% { transform: translate(0, 24px) rotate(-2deg); } 66% { transform: translate(-30px, 60px) rotate(-6deg) scaleY(.35); opacity: 1; } 100% { transform: translate(-230px, 330px) rotate(-20deg) scale(.08, .03); opacity: 0; } }
 
 /* visit us */
-.vs-card { display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 26px; background: #fff; box-shadow: 0 40px 80px -40px rgba(90, 55, 0, .7), inset 0 0 0 1px rgba(26, 27, 29, .05); }
+.vs-card { display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 26px; background: #fff; box-shadow: 0 40px 80px -40px rgba(38, 40, 43, .7), inset 0 0 0 1px rgba(26, 27, 29, .05); }
 .vs-card-top { display: flex; justify-content: space-between; align-items: baseline; }
 .vs-clock { font: 700 34px 'JetBrains Mono', monospace; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .vs-status { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font: 500 15px Inter, sans-serif; }
@@ -73,18 +73,12 @@
 .vs-dot.on::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--c); animation: vsPing 2.2s ease-out infinite; }
 @keyframes vsPing { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
 .vs-tl { display: flex; flex-direction: column; gap: 4px; }
-.vs-tl-bar { position: relative; height: 14px; border-radius: 7px; background: #F2F3F4; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08); }
-.vs-tl-bar i { position: absolute; top: 2px; bottom: 2px; border-radius: 5px; background: linear-gradient(90deg, #F7C032, #F7C032); }
-.vs-tl-bar .now { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: #26282B; transition: left 1s linear; }
-.vs-tl-bar .now::before { content: ''; position: absolute; left: -4px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: #26282B; box-shadow: 0 0 0 3px #fff; }
-.vs-tl-l { display: flex; justify-content: space-between; font: 500 10px 'JetBrains Mono', monospace; color: #8C9096; }
 .vs-week { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; }
 .vs-week li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 10px; border-radius: 8px; font: 500 12.5px Inter, sans-serif; color: #4A4D52; }
 .vs-week li b { font: 500 11.5px 'JetBrains Mono', monospace; color: #26282B; white-space: nowrap; }
 .vs-week li.on { background: rgba(247, 192, 50, .22); color: #26282B; font-weight: 700; }
 .vs-map { position: relative; display: block; height: 150px; border-radius: 16px; overflow: hidden; }
 .vs-map > svg { display: block; width: 100%; height: 100%; }
-.vs-map-a { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 9px; background: #F7C032; color: #26282B; font: 600 13px Inter, sans-serif; white-space: nowrap; }
 .vs-addr { margin: 0; font: 500 13px Inter, sans-serif; color: #4A4D52; }
 .vs-acts { display: flex; gap: 10px; }
 .vs-acts .vs-btn { flex: 1; }
@@ -109,15 +103,8 @@
 .vs-close { position: sticky; top: 0; float: right; z-index: 3; height: 36px; padding: 0 14px; border: none; border-radius: 10px; background: #F7C032; color: #26282B; font: 600 13px Inter, sans-serif; cursor: pointer; }
 html[dir='rtl'] .vs-close { float: left; }
 /* the day bar fills up to now; the opening hours are outlined, not solid yellow blocks */
-.vs-tl-bar i { background: none !important; box-shadow: inset 0 0 0 1.5px rgba(201, 138, 18, .7); }
-.vs-tl-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: linear-gradient(90deg, rgba(38, 40, 43, .15), rgba(38, 40, 43, .45)); transition: width 1s linear; }
 /* R8 · the day line is one LED: no marks for the working shifts; everything from midnight up to NOW glows yellow, the rest
    of the day stays unlit, and the glow ends in a bright point at the current time */
-.vs-tl-bar { height: 8px !important; border-radius: 4px !important; background: #E6E7E9 !important; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1) !important; }
-.vs-tl-bar i { display: none !important; }
-.vs-tl-bar .fill { border-radius: 4px !important; background: linear-gradient(90deg, rgba(247, 192, 50, .55), #F7C032) !important; box-shadow: 0 0 10px rgba(247, 192, 50, .7), 0 0 2px rgba(247, 192, 50, .9) !important; }
-.vs-tl-bar .now { top: -4px !important; bottom: -4px !important; width: 4px !important; margin-left: -2px !important; border-radius: 2px; background: #FFF1C2 !important; box-shadow: 0 0 10px 3px rgba(247, 192, 50, .85) !important; }
-.vs-tl-bar .now::before { display: none !important; }
 
 /* R9: a complete request only; the empty fields light up */
 .vs-need { margin: 0 0 10px; padding: 10px 14px; border-radius: 10px; background: rgba(247, 192, 50, .14); color: #F7C032; font: 500 13px/1.45 Inter, sans-serif; box-shadow: inset 0 0 0 1px rgba(247, 192, 50, .4); animation: seRise .3s both; }
@@ -136,3 +123,12 @@ html[dir='rtl'] .vs-close { float: left; }
 #visit .vs-btn.wc { background: #25D366 !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
 #visit .vs-btn.wa .ct-ic, #visit .vs-btn.wc .ct-ic { width: 18px; height: 18px; color: #fff; }
 #visit .vs-btn { gap: 8px; cursor: pointer; }
+
+/* owner (doc 1, request console): "the right side can be improved, it is not ready yet". The visit card gets the site's lit
+   edge: a yellow LED line along its top with light running through it, and a soft warm glow behind the card so it sits in the
+   same studio as the console on its left. */
+#visit .vs-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #F9FAFC 100%); box-shadow: 0 40px 80px -40px rgba(38, 40, 43, .7), 0 0 0 1px rgba(26, 27, 29, .05), 0 -1px 0 rgba(247, 192, 50, .6), 0 0 60px -10px rgba(247, 192, 50, .35); }
+#visit .vs-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, rgba(247, 192, 50, .25), #F7C032 50%, rgba(247, 192, 50, .25)); }
+#visit .vs-card::after { content: ''; position: absolute; top: -5px; left: -140px; width: 140px; height: 13px; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 210, 74, .95), rgba(247, 192, 50, .5) 55%, rgba(247, 192, 50, 0)); animation: vsLedRun 5s linear infinite; }
+@keyframes vsLedRun { to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { #visit .vs-card::after { animation: none; left: 45%; } }

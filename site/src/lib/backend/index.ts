@@ -20,7 +20,25 @@ const base: Backend = live ? lazy : local;
 // post the same WhatsApp text twice (a form sends its card, then opens WhatsApp with that same card).
 const sentRecently = new Map<string, number>();
 export const wasSent = (text: string) => { const t = sentRecently.get(text.trim()); return !!t && Date.now() - t < 10 * 60e3; };
-export const backend: Backend = new Proxy(base, { get: (t, k) => k === 'send' ? (i: Parameters<Backend['send']>[0]) => { sentRecently.set(i.text.trim(), Date.now()); const text = i.from === 'staff' ? i.text : stampText(i.text); sentRecently.set(text.trim(), Date.now()); return t.send({ ...i, text }); } : (t as unknown as Record<string | symbol, unknown>)[k] });
+export const backend: Backend = new Proxy(base, { get: (t, k) => k === 'send' ? (i: Parameters<Backend['send']>[0]) => { /* nothing blank ever leaves the site, whichever form it comes from */ if (!i.text?.trim()) return Promise.resolve({ ok: false as const, error: 'Write your message first.' }); sentRecently.set(i.text.trim(), Date.now()); const text = i.from === 'staff' ? i.text : stampText(i.text); sentRecently.set(text.trim(), Date.now()); return t.send({ ...i, text }).then((r) => { try { if (r.ok) sentNote(i, r.data?.thread); } catch { /* never block a send */ } return r; }); } : (t as unknown as Record<string | symbol, unknown>)[k] });
+/* R36 I1 (owner: "when booking or sending anything, save it to the account and send a 'your message was sent' notification;
+   not signed in → ask them to sign in to follow it; signed in → tell them where to follow it and when they get answers"):
+   the first message of every new conversation (bookings, quotes, complaints, reports, contact forms) lands in the
+   notification centre and confirms itself with a toast that says where the replies will come. Chat lines inside an open
+   thread, staff replies, Samsoom and system warnings stay quiet. */
+function sentNote(i: Parameters<Backend['send']>[0], thread?: string) {
+  if (typeof window === 'undefined' || i.thread || i.from === 'staff' || i.from === 'samsoom' || /^System/i.test(i.topic || '')) return;
+  const tr = (x: string) => (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n?.t(x) || x;
+  const topic = (i.topic || 'Message').split(' · ')[0], sent = topic === 'Message' ? 'Message sent' : tr('Message sent') + ' · ' + tr(topic);
+  base.me().then((u) => {
+    // R43: a guest's message is remembered on this device, so signing in brings it (and its answer) into the account
+    if (!u && thread) try { const l = JSON.parse(localStorage.getItem('se-guest-threads') || '[]') as string[]; localStorage.setItem('se-guest-threads', JSON.stringify([...l.filter((x) => x !== thread), thread].slice(-20))); } catch { /* private mode */ }
+    import('../notes').then(({ notify }) => notify({ id: 'sent-' + (thread || Date.now().toString(36)), kind: /repair/i.test(topic) ? 'repair' : 'info', t: sent,
+      d: u ? 'Saved in My Bench › Messages. We reply there and on WhatsApp or e-mail, usually within the hour while we are open.' : 'Sign in to follow it in My Bench and get the reply here.',
+      href: u ? '/account#messages' : '/account' }));
+    window.dispatchEvent(new CustomEvent('se:toast', { detail: { text: sent, sub: u ? 'Follow it in My Bench › Messages' : 'Sign in to follow it and get the reply here', act: u ? { label: 'Open', href: '/account#messages' } : { label: 'Sign in', href: '/account' } } }));
+  }).catch(() => {});
+}
 export const staffToken = async (): Promise<string | null> => (live ? (await import('./supabase')).accessToken() : null);
 
 /** the signed-in customer (null = guest, undefined = still checking); refreshes when anyone signs in or out */

@@ -29,14 +29,15 @@ export default function Worldwide({ v }: { v: Vals }) {
           {'\n      '}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '620px' }}>
             {'\n        '}
-            <span
+            <span className="eb-w"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
-                letterSpacing: '.14em',
+                letterSpacing: '.18em',
+                fontWeight: 700,
                 color: '#F7C032',
               }}
             >
@@ -56,7 +57,7 @@ export default function Worldwide({ v }: { v: Vals }) {
               <span>From Deira</span> <span>to the world.</span>
             </h2>
             {'\n        '}
-            <p style={{ margin: '0', fontSize: '17px', lineHeight: '1.55', color: '#D5D7DA', maxWidth: '540px' }}>
+            <p className="sec-p" style={{ margin: '0', fontSize: '17px', lineHeight: '1.55', color: '#D5D7DA', maxWidth: '540px' }}>
               Parts leave our counter every day for the Middle East, Africa, Europe and Asia. Tracked, securely packed, and quoted before
               they ship.
             </p>
@@ -112,11 +113,11 @@ export default function Worldwide({ v }: { v: Vals }) {
               data-src="SE World Map.html"
               title="Countries we ship to"
               style={{ position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0', background: 'transparent' }}
-              loading="lazy"
             ></iframe>
             <CountryCard />
             {'\n        '}
             <span
+              className="ww-hint"
               style={{
                 position: 'absolute',
                 left: '16px',
@@ -127,7 +128,7 @@ export default function Worldwide({ v }: { v: Vals }) {
                 pointerEvents: 'none',
               }}
             >
-              Click a country for delivery times
+              <span className="hw">Click a country for delivery times</span><span className="hn">Tap a country for times</span>
             </span>
             {'\n      '}
           </div>
@@ -137,7 +138,7 @@ export default function Worldwide({ v }: { v: Vals }) {
               display: 'flex',
               flexDirection: 'column',
               borderRadius: '24px',
-              background: '#0B0C0D',
+              background: '#1E2023',
               boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.08)',
               overflow: 'hidden',
             }}
@@ -157,7 +158,7 @@ export default function Worldwide({ v }: { v: Vals }) {
               }}
             >
               <span>SHIPMENTS · DXB</span>
-              <span style={{ color: '#9DA1A6' }}>{t(v.net?.count)}</span>
+              <span style={{ color: '#9DA1A6' }}>{String(v.net?.count || '').split(' ')[0]} <span>{t(String(v.net?.count || '').split(' ').slice(1).join(' '))}</span></span>
             </div>
             {'\n        '}
             <div style={{ position: 'relative', flex: '1', minHeight: '336px', overflow: 'hidden' }}>

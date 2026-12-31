@@ -13,12 +13,13 @@ import { UNIVERSAL } from './brain';
 
 export const EMOTE_MS = 3000;
 export const REST_MS = 5000;
-const BREATH_MS = 700; // gap before a requested emote, so two emotes never touch
+// R33 G10 (owner: "always a pause between two emotes"): after every emote he holds his plain neutral face this long
+const BREATH_MS = 1400; // gap before a requested emote, so two emotes never touch
 /** If a context emote would repeat, show its sibling instead. */
 const ALT = { clock: 'check', check: 'clock', parcel: 'globe', globe: 'parcel', tag: 'part', part: 'tag', wave: 'wink', happy: 'wink', thanks: 'blush', blush: 'kiss', tool: 'part' };
 
 export function createScheduler({ onMood, auto = false, emotes = UNIVERSAL, rest = REST_MS }) {
-  let cur = null, last = null, baseM = 'idle', queued = null, endAt = 0, t1 = 0, t2 = 0, bag = [], dead = false;
+  let cur = null, last = null, baseM = 'idle', queued = null, endAt = 0, t1 = 0, t2 = 0, t3 = 0, bag = [], dead = false, calmTill = 0;
   const out = () => onMood(cur || baseM);
   const nextFromBag = () => {
     if (!bag.length) bag = emotes.slice().sort(() => Math.random() - 0.5);
@@ -38,7 +39,11 @@ export function createScheduler({ onMood, auto = false, emotes = UNIVERSAL, rest
   };
   const finish = () => {
     cur = null;
-    out();
+    // the neutral beat: plain idle face first, then whatever he rests on (think, type…)
+    calmTill = Date.now() + BREATH_MS;
+    onMood('idle');
+    clearTimeout(t3);
+    t3 = setTimeout(() => { if (!cur && !dead) out(); }, BREATH_MS);
     if (queued) {
       const q = queued;
       queued = null;
@@ -57,12 +62,14 @@ export function createScheduler({ onMood, auto = false, emotes = UNIVERSAL, rest
       if (cur) queued = m; // never cut the current emote off
       else {
         clearTimeout(t2);
-        start(m);
+        const wait = calmTill - Date.now();
+        if (wait > 0) { queued = m; t2 = setTimeout(() => { const q = queued; queued = null; if (q) start(q); }, wait); }
+        else start(m);
       }
     },
     base(m) {
       baseM = m || 'idle';
-      if (!cur) out();
+      if (!cur && Date.now() >= calmTill) out();
     },
     /** The next emote from the shuffled bag (for callers that time emotes themselves). */
     next: nextFromBag,
@@ -76,6 +83,7 @@ export function createScheduler({ onMood, auto = false, emotes = UNIVERSAL, rest
       dead = true;
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(t3);
     },
   };
 }

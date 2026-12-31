@@ -5,6 +5,7 @@
 // links point at the real pages instead of scrolling the home page.
 import React from 'react';
 import dynamic from 'next/dynamic';
+import { stay } from '@/lib/stay';
 import { type Vals, createDC, t } from '@/dc/runtime';
 import HomeLogic from '../dc/HomeV3.logic.js';
 import SELauncher from '../dc/SELauncher';
@@ -17,7 +18,7 @@ import Toast from '../home/sections/Toast';
 import ComingSoon from '../g17/ComingSoon';
 import { jumpTo } from '@/lib/jumpScroll';
 
-const FindMyPart = dynamic(() => import('../home/FindMyPart'), { ssr: false });
+const FindMyPart = dynamic(stay(() => import('../home/FindMyPart')), { ssr: false });
 
 /** where each home-page section lives as a page */
 export const ROUTES: Record<string, string> = {
@@ -54,11 +55,13 @@ class SiteLogic extends (HomeLogic as any) {
   }
 }
 
+// plain white pages: dark mode turns them graphite (dark-pages.css); the others keep their white, yellow and graphite sections
+const PLAIN = /^\/(shop|deals|p|m|cart|legal|cookies|complaints|notices|payments|faq)(\/|$)/;
 function render(v: Vals) {
   return (
     <div ref={v.rootRef} className="sp-root" style={{ position: 'relative', minHeight: '100vh' }}>
       <Nav v={v} />
-      <main id="main" className="sp-main">{v.__page}</main>
+      <main id="main" className="sp-main" data-plain={PLAIN.test(location.pathname) ? '' : undefined}>{v.__page}</main>
       <Footer v={v} />
       <FindMyPart open={!!v.fmp?.open} init={v.fmp?.init || {}} onClose={v.fmp?.close} onShop={v.fmp?.shop} />
       <SystemMapDrawer v={v} />

@@ -40,7 +40,7 @@ class Component extends DCLogic {
     this.onLang = () => this.forceUpdate(); window.addEventListener('se:lang', this.onLang);
     window.seVisit = (o) => { if (o.now) this.ovNow = o.now; this.setState({ ...(o.now ? { now: o.now } : {}), ...(o.type ? { type: o.type } : {}), ...(o.vals ? { vals: { ...this.state.vals, ...o.vals } } : {}), ...(o.send ? { sent: o.send, sentN: this.state.sentN + 1 } : {}) }); };
   }
-  componentWillUnmount() { this.offRp && this.offRp(); clearInterval(this.iv); clearInterval(this.dIv); clearTimeout(this.sT); this.io && this.io.disconnect(); window.removeEventListener('se:lang', this.onLang); }
+  componentWillUnmount() { this.offRp && this.offRp(); clearInterval(this.iv); clearInterval(this.dIv); clearTimeout(this.sT); if (this.onSent) window.removeEventListener('se:sent', this.onSent); this.io && this.io.disconnect(); window.removeEventListener('se:lang', this.onLang); }
   needAll() { this.setState({ full: true, need: Date.now() }); setTimeout(() => { const R = this.secRef.current, el = R && [...R.querySelectorAll('.vs-con input, .vs-con select, .vs-con textarea')].find((x) => !x.value || !String(x.value).trim()); if (el) { el.focus({ preventScroll: true }); el.closest('.vs-f')?.classList.add('need'); } }, 120); }
   send(via, url) { window.open(url, '_blank', 'noopener'); this.setState({ sent: via, sentN: this.state.sentN + 1 }); clearTimeout(this.sT); this.sT = setTimeout(() => this.setState({ sent: null }), 3600); }
   renderVals() {
@@ -58,7 +58,9 @@ class Component extends DCLogic {
     });
     const note = s.vals[rt + ':note'] || '', setNote = (e) => putLater(rt + ':note', e.target.value);
     const filled = fields.filter((f) => f.val.trim()).length;
-    const no = 'SE-REQ-' + (2600 + ((s.now / 864e5) | 0) % 900);
+    // R53: the number was the same for everyone on the same day; now each visitor's request has its own
+    if (!this.rn && typeof window !== 'undefined' && s.seen) this.rn = Math.random().toString(36).replace(/[^a-z1-9]/g, '').slice(0, 4).toUpperCase().padEnd(4, 'S');
+    const no = 'SE-REQ-' + (2600 + ((s.now / 864e5) | 0) % 900) + (this.rn ? '-' + this.rn : '');
     const body = '*' + rt.toUpperCase() + ' · SAM ELECTRONICS*\nWork order ' + no + '\n\n' + fields.filter((f) => f.val.trim()).map((f) => '• ' + f.label + ': ' + f.val).join('\n') + (note.trim() ? '\n\nComment: ' + note.trim() : '') + '\n\nSent from the Sam Electronics website';
     // Dubai time, G7 status and today's shifts
     const d = new Date(s.now), g = new Date(d.getTime() + d.getTimezoneOffset() * 6e4 + 4 * 36e5), day = g.getDay(), m = g.getHours() * 60 + g.getMinutes(), sec = g.getSeconds();
@@ -67,15 +69,21 @@ class Component extends DCLogic {
     const status = { open: 'Open now', closing: 'Closing soon', opening: 'Opening soon', closed: 'Closed now' }[SS.state], sub = cur ? 'Closes at ' + hm(cur[1]) : nxt ? 'Opens at ' + hm(nxt[0]) : 'Opens ' + (day === 6 ? 'Monday' : 'tomorrow') + ' at 10:30';
     const count = cur ? 'Closes in ' + dur(left) : nxt ? 'Opens in ' + dur(left) : '';
     const week = [1, 2, 3, 4, 5, 6, 0].map((x) => ({ day: DAYS[x], on: x === day, h: (H[x] || []).length ? H[x].map(([a, b]) => hm(a) + '–' + hm(b)).join(' · ') : 'Closed' }));
+    // H.16.1a (owner CC19: "the right side can be improved"): neighbouring days with the same hours share one row
+    // (Mon – Thu, Fri, Sat, Sun) so the week reads at a glance; today's row is lit
+    const weekG = week.reduce((g, w) => { const L = g[g.length - 1]; if (L && L.h === w.h) { L.to = w.day; L.on = L.on || w.on; } else g.push({ from: w.day, to: null, h: w.h, on: w.on }); return g; }, []);
     return { secRef: this.secRef, seen: s.seen,
       types: RT.map((t) => ({ name: t, on: t === rt, pick: () => this.setState({ type: t }) })), rt, fields: s.full ? fields : fields.slice(0, 3), filled, total: fields.length, no, note, setNote, full: !!s.full, more: fields.length > 3, openFull: () => this.setState({ full: true }), closeFull: () => this.setState({ full: false }), // owner (28 Oct): the home shows the first questions; the full form opens on its own
+      facts: fields.filter((f) => f.val.trim()).map((f) => [f.label, f.val]),
       lines: fields.filter((f) => f.val.trim()).map((f) => ({ k: f.label.toUpperCase(), v: f.val })).concat(note.trim() ? [{ k: 'COMMENT', v: note.trim() }] : []), sent: s.sent, sentN: s.sentN, need: s.need && Date.now() - s.need < 8000, complete: filled >= fields.length,
       // R9 (owner): never send a half request. Until every field is filled, Send opens the full form (what was typed stays)
       // and points at the first empty field; only a complete request goes to WhatsApp or email
+      sendTo: (m) => { if (filled < fields.length) return this.needAll(); window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: m, text: body } })); const on = (e) => { window.removeEventListener('se:sent', on); this.setState({ sent: e.detail === 'mail' ? 'mail' : 'wa', sentN: this.state.sentN + 1 }); clearTimeout(this.sT); this.sT = setTimeout(() => this.setState({ sent: null }), 3600); }; if (this.onSent) window.removeEventListener('se:sent', this.onSent); this.onSent = on; window.addEventListener('se:sent', on); }, /* the slip tears off only when the customer really sent it */
       sendWa: (e) => { e.preventDefault(); if (filled < fields.length) return this.needAll(); this.send('wa', wa + '?text=' + encodeURIComponent(body)); },
       sendMail: (e) => { e.preventDefault(); if (filled < fields.length) return this.needAll(); this.send('mail', 'mailto:' + email + '?subject=' + encodeURIComponent(no + ' · ' + rt) + '&body=' + encodeURIComponent(body)); },
       clock: hm(m) + ':' + pad(sec), open: !!cur, soon, dot: SS.dot, state: SS.state, status, sub, count, today: DAYS[day],
-      shifts: sh.map(([a, b]) => ({ l: ((a / 1440) * 100).toFixed(2) + '%', w: (((b - a) / 1440) * 100).toFixed(2) + '%', t: hm(a) + '–' + hm(b) })), nowAt: (((m + sec / 60) / 1440) * 100).toFixed(3) + '%', week,
+      shifts: sh.map(([a, b]) => ({ l: ((a / 1440) * 100).toFixed(2) + '%', w: (((b - a) / 1440) * 100).toFixed(2) + '%', t: hm(a) + '–' + hm(b) })), nowAt: (((m + sec / 60) / 1440) * 100).toFixed(3) + '%', week, weekG,
+      day: sh.map(([a, b]) => ({ a: hm(a), b: hm(b), l: +(((a - 540) / 840) * 100).toFixed(2), w: +(((b - a) / 840) * 100).toFixed(2), k: +(Math.max(0, Math.min(1, (m + sec / 60 - a) / (b - a))) * 100).toFixed(2) })), dayAt: sh.length && m >= 540 && m <= 1380 ? +(((m + sec / 60 - 540) / 840) * 100).toFixed(2) : null,
       address: C.address || 'Al Murar, Deira, Dubai, UAE', plus: C.plus || '78G4+3H2', phone: C.phone || '+971 4 273 3031', tel: 'tel:' + (C.tel || '+97142733031'),
       wa: wa + '?text=' + encodeURIComponent('Hi Sam Electronics, I found you on your website.'),
       dir: 'https://maps.app.goo.gl/EsZiUQy8HmzfJg6QA' /* R10 G2 */ };

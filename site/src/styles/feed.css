@@ -10,11 +10,7 @@
 .fd-links a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; color: #fff; font: 600 14px Inter, sans-serif; text-decoration: none; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
 .fd-links a:hover { background: rgba(247, 192, 50, .16); }
 .fd-qr { display: flex; gap: 18px; align-items: center; padding: 16px 20px 16px 16px; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
-.fd-qr-code { position: relative; display: block; width: 112px; height: 112px; border-radius: 12px; overflow: hidden; background: #fff; }
-.fd-qr-code img { display: block; width: 112px; height: 112px; }
-.fd-qr-code .scan { position: absolute; left: 0; right: 0; top: 0; height: 26px; background: linear-gradient(180deg, rgba(247, 192, 50, 0), rgba(247, 192, 50, .45) 80%, rgba(247, 192, 50, .9) 82%, rgba(247, 192, 50, 0) 86%); animation: fdScan 2.6s ease-in-out infinite; }
 @keyframes fdScan { 0% { transform: translateY(-30px); } 55%, 100% { transform: translateY(116px); } }
-.fd-qr-t { display: flex; flex-direction: column; gap: 6px; }
 .fd-cnt { display: flex; align-items: center; gap: 8px; color: #C9CBCE; }
 .fd-cnt b { min-width: 46px; font: 700 18px 'Space Grotesk', sans-serif; color: #fff; }
 .fd-cnt small { font: 400 12px Inter, sans-serif; }
@@ -104,7 +100,7 @@
 .rv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .rv-eb { font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #F7C032; }
 .rv-h { max-width: 560px; margin: 14px 0 0; font: 700 46px/1.06 'Space Grotesk', sans-serif; letter-spacing: -.035em; }
-.rv-g { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: 0 20px 44px -20px rgba(90, 60, 10, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); }
+.rv-g { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: 0 20px 44px -20px rgba(38, 40, 43, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); }
 .rv-g-logo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: #F2F3F4; }
 .rv-g-t { display: flex; flex-direction: column; gap: 4px; }
 .rv-g-n { display: flex; align-items: center; gap: 10px; }
@@ -124,7 +120,7 @@
 .rv-row.rtl .rv-track { animation-direction: reverse; animation-duration: 54s; }
 .rv-row:hover .rv-track { animation-play-state: paused; }
 @keyframes rvMove { to { transform: translateX(-50%); } }
-.rv-card { position: relative; display: flex; flex-direction: column; gap: 12px; width: 360px; margin: 0; padding: 22px 22px 18px; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px -14px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); box-sizing: border-box; }
+.rv-card { position: relative; display: flex; flex-direction: column; gap: 12px; width: 360px; margin: 0; padding: 22px 22px 18px; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px -14px rgba(38, 40, 43, .35), inset 0 0 0 1px rgba(26, 27, 29, .06); box-sizing: border-box; }
 .rv-q { position: absolute; right: 18px; top: 2px; font: 700 64px/1 'Space Grotesk', sans-serif; color: #F7C032; }
 .rv-card blockquote { margin: 0; padding-inline-end: 30px; font: 500 15px/1.5 Inter, sans-serif; color: #26282B; }
 .rv-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 400 12px Inter, sans-serif; color: #5E6064; }
@@ -153,7 +149,6 @@
 .rv-q { display: none; }
 /* ===== owner (27 Oct): The Feed rebuilt: info + follow + all QR codes | one phone | this week's drops ===== */
 .fd { background: radial-gradient(60% 70% at 50% 60%, #34363A, #232427 70%) !important; }
-.fd-aura { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(247, 192, 50, .0), rgba(247, 192, 50, .10), rgba(225, 48, 108, .07), rgba(37, 244, 238, .06), rgba(24, 119, 242, .07), rgba(247, 192, 50, .0)); filter: blur(60px); animation: fdAura 18s linear infinite; pointer-events: none; }
 @keyframes fdAura { to { transform: rotate(360deg); } }
 .fd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px minmax(0, .9fr); gap: 40px; align-items: center; }
 .fd-p { margin: 14px 0 0; max-width: 440px; font: 400 16px/1.55 Inter, sans-serif; color: #C9CBCE; }
@@ -197,7 +192,6 @@
 /* ===== owner (28 Oct): a calmer feed: one graphite with a soft spotlight on the phone, no colour washes, no switcher on top
    of the phone (the follow cards choose the channel), the three scan lines move together ===== */
 .fd { background: radial-gradient(42% 60% at 50% 55%, #3E4045, #2A2C2F 70%) !important; }
-.fd-aura { display: none !important; }
 .fd-fl .qr .scan, .fd-fl:nth-child(2) .qr .scan, .fd-fl:nth-child(3) .qr .scan { animation: fdScan 2.6s ease-in-out infinite !important; animation-delay: 0s !important; }
 .fd-chan { position: relative; z-index: 3; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: #E4E5E7; font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; animation: seRise .4s both; }
 .fd-grid { align-items: start; }
@@ -225,7 +219,7 @@
 .fd-h > span { display: block; }
 .fd-stage { height: auto !important; padding-bottom: 8px; }
 .fd-user { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; padding: 8px 16px 8px 8px; border-radius: 999px; background: rgba(255, 255, 255, .06); color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); transition: box-shadow .25s, transform .25s; }
-.fd-user:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px #F7C032, 0 12px 26px -12px rgba(0, 0, 0, .6); }
+.fd-user:hover { transform: translateY(-2px); box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6), 0 12px 26px -12px rgba(0, 0, 0, .6); }
 .fd-user img { width: 34px; height: 34px; border-radius: 50%; }
 .fd-user span { display: flex; flex-direction: column; gap: 2px; }
 .fd-user b { font: 700 17px 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #F7C032; }

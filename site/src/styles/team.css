@@ -10,7 +10,7 @@
 .tm-seen .tm-h > span > span { animation: lbRise .8s cubic-bezier(.16, 1, .3, 1) both; }
 .tm-seen .tm-h > span:nth-child(2) > span { animation-delay: .1s; }
 .tm-sub { margin: 14px 0 0; font: 400 16px Inter, sans-serif; color: #C9CBCE; opacity: 0; }
-.tm-seen .tm-sub { animation: lbFade .6s .5s both; }
+.tm-seen .tm-sub { animation: lbFade .4s .15s both; }
 
 .tm-stage { position: relative; height: 600px; margin-top: 36px; overflow: hidden; padding-top: 0; }
 .tm-rail { position: absolute; left: 0; right: 0; top: 10px; height: 12px; z-index: 3; }
@@ -19,7 +19,7 @@
 .tm-rail::before { left: -2px; } .tm-rail::after { right: -2px; }
 .tm-ticket { position: absolute; left: 0; top: 4px; z-index: 4; width: 0; opacity: 0; }
 .tm-ticket .hook { position: absolute; left: -7px; top: 0; width: 14px; height: 24px; border-radius: 7px 7px 2px 2px; background: linear-gradient(90deg, #8E9196, #F2F3F4, #8E9196); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
-.tm-ticket .paper { position: absolute; left: -38px; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 76px; padding: 6px 0 8px; background: #FBFAF6; color: #26282B; border-radius: 2px; box-shadow: 0 6px 12px rgba(0, 0, 0, .45); transform: rotate(-3deg); clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 84% 88%, 76% 100%, 68% 88%, 60% 100%, 52% 88%, 44% 100%, 36% 88%, 28% 100%, 20% 88%, 12% 100%, 4% 88%, 0 100%); }
+.tm-ticket .paper { position: absolute; left: -38px; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 76px; padding: 6px 0 8px; background: #F9FAFC; color: #26282B; border-radius: 2px; box-shadow: 0 6px 12px rgba(0, 0, 0, .45); transform: rotate(-3deg); clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 84% 88%, 76% 100%, 68% 88%, 60% 100%, 52% 88%, 44% 100%, 36% 88%, 28% 100%, 20% 88%, 12% 100%, 4% 88%, 0 100%); }
 .tm-ticket .paper b { font: 700 9px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #F7C032; }
 .tm-ticket .paper span { font: 700 14px 'JetBrains Mono', monospace; }
 .tm-row { position: absolute; left: 0; right: 0; top: 16px; display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -40,7 +40,7 @@
 .tm-card:not(.flip):not(.anim) { transform-style: flat; }
 .tm-card:not(.flip):not(.anim) .tm-face.back { display: none; }
 .tm-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 26px 16px 0; border-radius: 15px; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-sizing: border-box; }
-.tm-face.front { background: linear-gradient(170deg, #FFFFFF, #F1F1EE); color: #26282B; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06), inset 0 -2px 0 rgba(0, 0, 0, .05); }
+.tm-face.front { background: linear-gradient(170deg, #FFFFFF, #F0F1F3); color: #26282B; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06), inset 0 -2px 0 rgba(0, 0, 0, .05); }
 .tm-face.back { transform: rotateY(180deg); align-items: flex-start; gap: 8px; padding: 30px 18px 18px; background: linear-gradient(170deg, #34363A, #222326); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
 .tm-slot-cut { position: absolute; left: 50%; top: 9px; width: 34px; height: 7px; margin-left: -17px; border-radius: 4px; background: #2A2C2F; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6); }
 .tm-card.lit .tm-face { box-shadow: inset 0 0 0 2px #F7C032; }
@@ -59,7 +59,7 @@
 .tm-holo i { position: absolute; top: 0; bottom: 0; left: -60%; width: 220%; background: repeating-linear-gradient(115deg, rgba(247, 192, 50, .9) 0 8px, rgba(190, 230, 255, .8) 8px 16px, rgba(255, 190, 230, .75) 16px 24px, rgba(200, 255, 220, .8) 24px 32px, rgba(255, 255, 255, .95) 32px 40px); opacity: .8; }
 .tm-gloss { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .18) 100%); mix-blend-mode: normal; opacity: .6; }
 .tm-face.back .tm-gloss { opacity: .12; }
-.tm-slot.f .tm-face.front { background: linear-gradient(170deg, #FFFFFF, #F4F0E4); box-shadow: inset 0 0 0 3px #F7C032, inset 0 0 0 4px rgba(255, 240, 200, .9); }
+.tm-slot.f .tm-face.front { background: linear-gradient(170deg, #FFFFFF, #EFF0F2); box-shadow: inset 0 0 0 3px #F7C032, inset 0 0 0 4px rgba(255, 240, 200, .9); }
 .tm-slot.f .tm-band { background: linear-gradient(90deg, #26282B, #3D3E3F); color: #F7C032; }
 .tm-slot.f .tm-photo { width: 120px; height: 120px; box-shadow: inset 0 0 0 2px #F7C032, 0 6px 12px -4px rgba(0, 0, 0, .35); }
 .tm-slot.f .tm-photo span { color: #F7C032; }
@@ -100,10 +100,10 @@
   .tm-stage { padding-bottom: 24px; }
 }
 /* owner (16 Nov): a real order slip riding the rail, a different order each pass */
-.tm-ticket .paper { left: -66px !important; width: 132px !important; align-items: stretch !important; gap: 3px !important; padding: 8px 9px 10px !important; background: linear-gradient(#FFFFFF, #F6F4EE) !important; border-radius: 2px 2px 0 0 !important;
+.tm-ticket .paper { left: -66px !important; width: 132px !important; align-items: stretch !important; gap: 3px !important; padding: 8px 9px 10px !important; background: linear-gradient(#FFFFFF, #F3F4F6) !important; border-radius: 2px 2px 0 0 !important;
   -webkit-mask: linear-gradient(#000 calc(100% - 5px), transparent 0), radial-gradient(4px at 4px 100%, transparent 98%, #000) 0 100% / 8px 5px repeat-x; }
 .tm-ticket .paper b { display: flex; justify-content: space-between; font: 700 9px 'JetBrains Mono', monospace !important; letter-spacing: .12em; color: #26282B !important; }
-.tm-ticket .paper b span { font: 700 9px 'JetBrains Mono', monospace !important; color: #C48A00; }
+.tm-ticket .paper b span { font: 700 9px 'JetBrains Mono', monospace !important; color: #26282B; }
 .tm-ticket .paper em { font: 600 8px 'JetBrains Mono', monospace; font-style: normal; letter-spacing: .14em; color: #8C9096; border-bottom: 1px dashed #D5D7DA; padding-bottom: 3px; }
 .tm-ticket .paper .ln { display: flex; justify-content: space-between; gap: 6px; font: 600 8.5px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; }
 .tm-ticket .paper .ln span { font: inherit !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -128,3 +128,6 @@
   background: radial-gradient(circle at 50% 50%, #5E6268 0 2.2px, #C9CCD1 2.6px 3.4px, transparent 3.6px), radial-gradient(circle at 38% 32%, #FFFFFF, #D5D8DC 35%, #8E9298 75%, #6A6E73) !important;
   box-shadow: 0 0 0 1px rgba(38,40,43,.25), 0 4px 8px rgba(38,40,43,.3) !important; }
 .tm-rail::before { left: -13px !important; right: auto !important; } .tm-rail::after { right: -13px !important; left: auto !important; }
+/* owner R18 #32: the whole lanyard (strap, clip, badge) is one button that flips the badge */
+.tm-swing .tm-lan, .tm-swing .tm-clip, .tm-swing .tm-ring { pointer-events: auto; cursor: pointer; }
+.tm-card { cursor: pointer; }

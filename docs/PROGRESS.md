@@ -2910,3 +2910,15 @@ circuits closer. Offer cards: ghost reflection removed. Showcase arrows fixed. T
 
 **Accounts.** Sign-up e-mails link back to the live site (not localhost); 60s resend timer. Owner invite added for the
 owner's son. Remaining in Supabase settings (owner): Site URL, the code in the e-mail template, own sender (SMTP).
+
+## R16 · batch 1 (29 Nov 2026) · blockers
+
+Plan: the "Sam Electronics · Home & Shop plan (R16)" doc (16 site-wide rules, Home and Shop section by section, 9 batches).
+
+- **Sign-in code:** Supabase e-mails an 8-digit code on this project; the site only accepted 6. Any 6 to 8 digits are accepted now, digits only.
+- **"It let me in without confirming":** it never did. Signing in to an unconfirmed account moves to the code step, but the reason was wiped on the way. The code step now says "This account is not confirmed yet. We sent a new code to …".
+- **Sign-up errors:** every problem is listed at once and each field is outlined in red (was: only the first problem). Fixed an old dark-card rule that made error text light pink on pink.
+- **Samsoom (offline brain):** "a person / human / agent / موظف…" opens the contact window by itself; the week's hours are written from the real schedule (Sunday closed); the phone from earlier messages is only reused for short follow-ups; Arabic-Indic digits are read; a question typed in Arabic is answered in Arabic; Samsung codes (SM-A546E) find the model; first aid for a black screen.
+- **No "sample" on the public site:** the price formatter no longer appends "· sample"; sample notes removed from cards, product view, cart, repair, wholesale, model and part pages, FAQ, legal, banners, the hero iPad and the points simulator.
+- **One source for numbers:** "parts" always means units in stock (teardown and Samsoom used a fixed 9,000+); listings are "products"; "countries shipped to" never counts the UAE itself (28 everywhere).
+- **Translations:** `scripts/i18n-add.mjs strings.json` adds new texts to all 23 dictionaries at once and refuses to finish if one is missing. Every new text in this batch is in all 24 languages.

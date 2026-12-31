@@ -3,6 +3,7 @@
 import RepairFlip from '../home/RepairFlip';
 import React from 'react';
 import InfoTip from '@/components/home/InfoTip';
+import { GradeTag, MakerTag } from '@/components/shop/Tags';
 import PalletDrop from '@/components/home/PalletDrop';
 import DotGlobe from '@/components/home/DotGlobe';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
@@ -20,7 +21,7 @@ function render(v: Vals) {
           position: 'relative',
           isolation: 'isolate',
           zIndex: '0',
-          background: '#F2F3F4',
+          background: 'linear-gradient(180deg, #F2F3F4 0, rgba(242,243,244,0) 260px), radial-gradient(120% 70% at 50% 0%, #FFFFFF 0%, #F2F3F4 38%, #DDE0E3 100%)',
           color: '#26282B',
           fontFamily: 'Inter,sans-serif',
         }}
@@ -30,7 +31,7 @@ function render(v: Vals) {
           <div ref={v.host} style={{ position: 'absolute', left: '0', top: '0', width: '100%', height: '100vh', overflow: 'hidden' }}></div>
         </div>
         {'\n\n  '}
-        <div data-w="A" style={{ position: 'relative', padding: '120px 0 0' }}>
+        <div data-w="A" style={{ position: 'relative', padding: '28px 0 0' }}>
           {'\n    '}
           {/* R9: no solid panel here: it hid the section's material on the top half only */}
           {'\n    '}
@@ -97,7 +98,7 @@ function render(v: Vals) {
             {'\n      '}
             <path
               d="M22 0 V300 L38 340 V700 L22 740 V1000"
-              stroke="#FFF4D1"
+              stroke="#FFD24A"
               strokeWidth="1.5"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -190,14 +191,14 @@ function render(v: Vals) {
               {'\n        '}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {'\n          '}
-                <span
+                <span className="eb-w"
                   data-w="eb"
                   style={{
                     height: '14px',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: '13px',
-                    fontWeight: '600',
-                    letterSpacing: '.14em',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    letterSpacing: '.18em',
                     color: '#F7C032',
                     whiteSpace: 'nowrap',
                   }}
@@ -238,7 +239,7 @@ function render(v: Vals) {
                 data-w="intro"
                 style={{ margin: '0 0 6px', maxWidth: '360px', fontSize: '16px', lineHeight: '1.5', color: '#3D3E3F', textWrap: 'pretty' }}
               >
-                Eight part families in every grade, plus repairs, trade prices and shipping worldwide.
+                Six part families, accessories and tools in every grade, plus repairs, trade prices and shipping worldwide.
               </p>
               {'\n      '}
             </div>
@@ -252,7 +253,7 @@ function render(v: Vals) {
                   inset: '0',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4,minmax(0,300px))',
-                  gridTemplateRows: '410px 410px',
+                  gridTemplateRows: '436px 392px', /* H.4: room for three full tag rows; the second row has one, so it is shorter */
                   gap: '24px',
                   justifyContent: 'space-between',
                 }}
@@ -288,7 +289,7 @@ function render(v: Vals) {
                   zIndex: '2',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(4,minmax(0,300px))',
-                  gridTemplateRows: '410px 410px',
+                  gridTemplateRows: '436px 392px', /* H.4: room for three full tag rows; the second row has one, so it is shorter */
                   gap: '24px',
                   justifyContent: 'space-between',
                 }}
@@ -309,27 +310,39 @@ function render(v: Vals) {
                         <div data-w={`slot${s(v.f?.i)}`} style={{ position: 'absolute', left: '40px', right: '40px', top: '4px', height: '162px' }}></div>
                         <div className="wo-body">
                           <span className="wo-name">{t(v.f?.name)}</span>
-                          <span className="wo-meta">
-                            <span data-w={`n${s(v.f?.i)}`}>{t(v.f?.stock)}</span>
-                            {' in stock · '}
-                            {t(v.f?.models)}
-                            {' models'}
-                          </span>
+                          {v.f?.req ? (
+                            <span className="wo-meta">{t(v.f?.req)}</span>
+                          ) : (
+                            <span className="wo-meta">
+                              <span data-w={`n${s(v.f?.i)}`}>{t(v.f?.stock)}</span>
+                              {' in stock · '}
+                              {t(v.f?.models)}
+                              {' models'}
+                            </span>
+                          )}
+                          {v.f?.line ? <span className="wo-line">{String(v.f.line)}</span> : null}
                           <span data-w={`ch${s(v.f?.i)}`} className="wo-chips">
                             {(Array.isArray(v.f?.chips) ? v.f?.chips : []).map((c: any, j: number) => (
-                              <span key={j} className={'wo-chip' + (c.k === 'maker' ? ' m' : '')}>
-                                {String(c.n)}
+                              <span key={j} className="wo-tagw">
+                                {/* H.4 / U: the Shop's own grade and maker tags (one tag look on Home and Shop) */}
+                                {c.k === 'maker' ? <MakerTag m="" name={String(c.n)} size="sm" /> : <GradeTag g={String(c.n)} name={String(c.n)} size="sm" />}
                                 <InfoTip name={c.n} kind={c.k} />
                               </span>
                             ))}
                           </span>
                           <span className="wo-foot">
                             <span className="wo-from">
-                              {'from '}
-                              <b>
-                                {'AED '}
-                                {t(v.f?.min)}
-                              </b>
+                              {v.f?.req ? (
+                                <b>{t(v.f?.subs)}</b>
+                              ) : (
+                                <>
+                                  {'from '}
+                                  <b>
+                                    {'AED '}
+                                    {t(v.f?.min)}
+                                  </b>
+                                </>
+                              )}
                             </span>
                             <a href="#shop" className="wo-shop" onClick={v.f?.go}>
                               {t(v.f?.shop)}
@@ -441,6 +454,7 @@ function render(v: Vals) {
           </div>
           {'\n    '}
           <div
+            className="wwo-g"
             style={{
               position: 'relative',
               zIndex: '2',
@@ -669,6 +683,7 @@ function render(v: Vals) {
           </div>
           {'\n    '}
           <div
+            className="wwo-g"
             style={{
               position: 'relative',
               zIndex: '2',
@@ -859,7 +874,7 @@ function render(v: Vals) {
           {'\n    '}
           <div
             data-w="Gwipe"
-            style={{ position: 'absolute', inset: '0', background: 'radial-gradient(60% 60% at 85% 10%,#FFF8EC 0%,#FFFFFF 60%)' }}
+            style={{ position: 'absolute', inset: '0', background: 'radial-gradient(60% 60% at 85% 10%,#FFFFFF 0%,#F4F5F7 100%)' }}
           >
             {'\n      '}
             <div
@@ -896,6 +911,7 @@ function render(v: Vals) {
           </div>
           {'\n    '}
           <div
+            className="wwo-g"
             style={{
               position: 'relative',
               zIndex: '2',
@@ -921,7 +937,7 @@ function render(v: Vals) {
                     fontSize: '13px',
                     fontWeight: '600',
                     letterSpacing: '.14em',
-                    color: '#F7C032',
+                    color: '#3D3E3F',
                   }}
                 >
                   WORLDWIDE

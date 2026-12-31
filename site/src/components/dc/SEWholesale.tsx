@@ -105,25 +105,34 @@ function Scene({ k }: { k: string }) {
   );
 }
 
-/** R6 §12: one real carton render, placed on its cell of the isometric pallet (scripts/palletfilm) */
-function Carton({ c }: { c: any }) {
-  const cell = PALLET_CELLS[c.i] || PALLET_CELLS[0];
+const srcs = (l: string) => ({ src: PL(l), srcSet: PL(l) + ' 600w, ' + PL2(l) + ' 1200w', sizes: '(max-width: 700px) 92vw, 760px' });
+const at = (i: number, k: 'dx' | 'dy') => (((PALLET_CELLS[i] || PALLET_CELLS[0])[k] / (k === 'dx' ? PALLET_FRAME.w : PALLET_FRAME.h)) * 100).toFixed(3) + '%';
+
+/** R44.7: the pallet is a true photo for every load (n1..n17, scripts/palletfilm/blender): each carton shades the wood and
+ *  its neighbours. New cartons are lowered in one by one, then the picture becomes the photo of exactly that load. */
+function PalletLoad({ n, full, wait }: { n: number; full: boolean; wait: number }) {
+  const [on, setOn] = React.useState(0), base = full ? 'full' : on ? 'n' + Math.min(on, 17) : 'pallet', first = on === 0 ? wait : 0;
+  React.useEffect(() => {
+    if (n <= on) { if (n < on) setOn(n); return; }
+    let live = true; const im = new Image(), a = srcs(n >= 18 ? 'full' : 'n' + n); im.sizes = a.sizes; im.srcset = a.srcSet; im.src = a.src;
+    const ready = im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+    const t = window.setTimeout(() => { ready.then(() => { if (live) setOn(n); }); }, (first + (n - on - 1) * 0.08 + 0.62) * 1000);
+    return () => { live = false; window.clearTimeout(t); };
+  }, [n, on, first]);
   return (
-    <img
-      className={'wf-ct3' + (c.drop ? ' drop' : '')}
-      src={PL('carton')}
-      srcSet={PL('carton') + ' 1x, ' + PL2('carton') + ' 2x'}
-      alt=""
-      draggable={false}
-      style={{ ['--x' as string]: ((cell.dx / PALLET_FRAME.w) * 100).toFixed(3) + '%', ['--y' as string]: ((cell.dy / PALLET_FRAME.h) * 100).toFixed(3) + '%', zIndex: 10 + cell.z, animationDelay: c.dl } as React.CSSProperties}
-    />
+    <>
+      <img key={base} loading="lazy" decoding="sync" className="wf-pal3" {...srcs(base)} alt="" draggable={false} />
+      {full ? null : Array.from({ length: Math.max(0, n - on) }, (_, k) => on + k).map((i, k) => (
+        <img key={'c' + i} className="wf-ct3 drop" {...srcs('carton')} alt="" draggable={false} style={{ ['--x' as string]: at(i, 'dx'), ['--y' as string]: at(i, 'dy'), zIndex: 10 + i, animationDelay: (first + k * 0.08).toFixed(2) + 's' } as React.CSSProperties} />
+      ))}
+    </>
   );
 }
 
 function render(v: Vals) {
   const tape = (
     <span className="wf-tape-t">
-      {Array.from({ length: 12 }, (_, i) => (
+      {Array.from({ length: 20 }, (_, i) => ( /* R18: 20 copies so half the strip always covers the tape, even with short translations */
         <React.Fragment key={i}>
           <b>{v.tape || TAPE}</b>
           <i>◆</i>
@@ -178,7 +187,7 @@ function render(v: Vals) {
               {/* owner (17 Nov): WhatsApp and WeChat are both offered: the sheet opens with the bulk-list message ready */}
               <button type="button" className="wf-btn line" onClick={() => { let x = ''; try { x = new URL(v.wa).searchParams.get('text') || ''; } catch { /* */ } window.dispatchEvent(new CustomEvent('se:chatwith', { detail: { text: x, subject: 'Bulk list' } })); }}>
                 {/* owner (19 Nov): the top button reaches us every way (Samsoom's contact list), not only WhatsApp/WeChat */}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.5 11h7M8.5 14h4" /></svg>Send a bulk list
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><path d="M8.5 11h7M8.5 14h4" /></svg>Send a bulk list
               </button>
             </div>
           </div>
@@ -286,11 +295,11 @@ function render(v: Vals) {
               <span>Your unit price</span>
               <b>
                 <em>AED</em>
-                {(v.unitDigits || []).map((d: any, i: number) => (
+                <bdo dir="ltr" className="wf-num">{(v.unitDigits || []).map((d: any, i: number) => (
                   <span key={d.k} className="wf-dg" style={{ animationDelay: i * 0.05 + 's' }}>
                     {d.d}
                   </span>
-                ))}
+                ))}</bdo>
               </b>
             </div>
             <div className="wf-tot">
@@ -347,7 +356,7 @@ function render(v: Vals) {
           </div>
 
           <div className="wf-floor">
-            <span className="wf-pool" aria-hidden="true" />
+            <span className="wf-pool" aria-hidden="true" /><span className="wf-led" aria-hidden="true" />
             {/* the warehouse row: every full pallet glides back here */}
             <div className="wf-row" aria-hidden="true">
               {(v.row || []).map((i: number) => (
@@ -355,14 +364,8 @@ function render(v: Vals) {
               ))}
             </div>
             <div className="wf-stage3" key={'p' + v.rowN} data-roll={v.roll ? '1' : undefined} aria-label={v.n + ' cartons on the pallet'}>
-              <img loading="lazy" decoding="async" className="wf-pal3" src={PL('pallet')} srcSet={PL('pallet') + ' 1x, ' + PL2('pallet') + ' 2x'} alt="" draggable={false} />
-              {v.seen && !v.full ? (v.cartons || []).map((c: any) => <Carton key={c.key} c={c} />) : null}
-              {v.full ? (
-                <>
-                  <img loading="lazy" decoding="async" className="wf-full3" src={PL('full')} srcSet={PL('full') + ' 1x, ' + PL2('full') + ' 2x'} alt="" draggable={false} />
-                  <span className="wf-filmshine" aria-hidden="true" />
-                </>
-              ) : null}
+              <PalletLoad n={v.seen ? v.n : 0} full={v.seen && v.full} wait={v.roll ? 0.9 : 0.35} />
+              {v.full ? <span className="wf-filmshine" aria-hidden="true" /> : null}
             </div>
             {v.roll ? <span className="wf-fork" key={'f' + v.roll} aria-hidden="true" /> : null}
             {v.roll ? <img loading="lazy" decoding="async" className="wf-going" key={'g' + v.roll} src={PL('full')} alt="" aria-hidden="true" /> : null}
@@ -400,7 +403,13 @@ function render(v: Vals) {
                   <span className="ring" aria-hidden="true" />
                 </i>
                 <b>{t}</b>
-                {i < 2 ? <span className="wire" /> : null}
+                {i < 2 ? (
+                  <svg className={'wire w' + (i + 1)} viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                    <path className="base" pathLength="1" vectorEffect="non-scaling-stroke" d="M0 14H30L42 5H66L78 23H92L100 14H120" />
+                    <path className="lit" pathLength="1" vectorEffect="non-scaling-stroke" d="M0 14H30L42 5H66L78 23H92L100 14H120" />
+                    <path className="spark" pathLength="1" vectorEffect="non-scaling-stroke" d="M0 14H30L42 5H66L78 23H92L100 14H120" />
+                  </svg>
+                ) : null}
               </li>
             ))}
             <li className="end" style={{ ['--i' as string]: 3 } as React.CSSProperties}>

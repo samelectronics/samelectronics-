@@ -1,5 +1,6 @@
 // Live Parts Board (Issue 3): rebuilt layout, 13 Oct 2026. Styles in src/styles/live-board.css.
 'use client';
+import EnergyBoard from '@/components/site/EnergyBoard';
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SELiveBoard.logic.js';
@@ -67,7 +68,6 @@ function render(v: Vals) {
         <header className="lb-top">
           <div>
             <span className="lb-eb">
-              <i />
               LIVE PARTS BOARD · LIVE FEED
             </span>
             <h2 className="lb-h">
@@ -134,8 +134,8 @@ function render(v: Vals) {
               const y = 52 + k * 120;
               return (
                 <g key={x.id}>
-                  <path d={`M0 ${y} H96`} className="lb-lane" style={{ animationDelay: 0.8 + k * 0.1 + 's' }} pathLength={1} />
-                  <circle cx="92" cy={y} r="3.5" className="lb-node" style={{ animationDelay: 1.1 + k * 0.1 + 's' }} />
+                  <path d={`M0 ${y} H96`} className="lb-lane" style={{ animationDelay: 0.2 + k * 0.08 + 's' }} pathLength={1} />
+                  <circle cx="92" cy={y} r="3.5" className="lb-node" style={{ animationDelay: 0.35 + k * 0.08 + 's' }} />
                   {pulse && pulse.k === x.id ? <path key={pulse.id} d={`M96 ${y} H0`} className="lb-pulse" pathLength={1} /> : null}
                 </g>
               );
@@ -162,11 +162,11 @@ function render(v: Vals) {
             <div className="lb-rows" key={v.filt}>
               {rows.map((r, i) => (
                 <button key={r.key} type="button" className={'lb-row' + (r.isNew ? ' new' : '')} style={{ animationDelay: r.d }} onClick={r.go}>
-                  <span className="lb-t">{r.t}</span>
+                  <span className="lb-t" dir="ltr">{r.t}<span className="lb-s">{r.ts}</span></span>
                   <span className="lb-tag" style={{ background: r.tagBg, color: r.tagInk }}>
                     {r.tag}
                   </span>
-                  <span className="lb-th">{r.hasTh ? <img loading="lazy" decoding="async" src={r.th} alt="" /> : r.hasCc ? <span className="lb-cc" data-no-i18n="">{r.cc}</span> : null}</span>
+                  <span className={'lb-th' + (r.hasTh ? ' ph' : '')}>{r.hasTh ? <img loading="lazy" decoding="async" src={r.th} alt="" /> : r.hasCc ? <span className="lb-cc" data-no-i18n=""><img className="lb-flag" loading="lazy" decoding="async" src={'/flags/' + String(r.cc).toLowerCase() + '.svg'} alt="" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} /></span> : null}</span>
                   <span className="lb-item" data-i18n-part={r.hasCc ? undefined : ''}>
                     <span className="lb-type">{r.text}</span>
                   </span>
@@ -214,16 +214,7 @@ function render(v: Vals) {
         </a>
       </div>
       {/* faint decorative circuit in the empty top-right corner (Issue 4: empty areas only, 8–12%) */}
-      <svg className="lb-deco" viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        {/* R12 (owner: "a dead circuit"): it carries light now, like the hero's traces */}
-        <path d="M320 20 H210 L180 50 H120 L100 70 H0" stroke="rgba(247,192,50,.45)" strokeWidth="1.6" />
-        <path d="M320 20 H210 L180 50 H120 L100 70 H0" stroke="#FFDB6E" strokeWidth="2.2" strokeLinecap="round" pathLength={1000} className="lb-deco-pulse" />
-        <path d="M320 92 H250 L226 116 H150" stroke="rgba(247,192,50,.35)" strokeWidth="1.4" />
-        <path d="M320 92 H250 L226 116 H150" stroke="#FFDB6E" strokeWidth="2" strokeLinecap="round" pathLength={1000} className="lb-deco-pulse b" />
-        <circle cx="180" cy="50" r="3.6" fill="#F7C032" stroke="rgba(247,192,50,.3)" strokeWidth="5" className="lb-deco-pad" />
-        <circle cx="100" cy="70" r="3.6" fill="#F7C032" stroke="rgba(247,192,50,.3)" strokeWidth="5" className="lb-deco-pad b" />
-        <circle cx="150" cy="116" r="3.2" fill="#F7C032" stroke="rgba(247,192,50,.3)" strokeWidth="5" className="lb-deco-pad c" />
-      </svg>
+      <EnergyBoard className="lb-deco" w={320} h={140} seed={5} paths={['M320 20 H210 L180 50 H120 L100 70 H0', 'M320 92 H250 L226 116 H150']} pads={[[4, 70, 4], [150, 116, 4]]} joints={[[180, 50], [100, 70]]} />
     </section>
   );
 }

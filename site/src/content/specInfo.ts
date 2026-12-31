@@ -19,6 +19,8 @@ export const QUALITY_INFO: Record<string, SpecInfo> = {
 export const MAKER_INFO: Record<string, SpecInfo> = {
   'Service Pack': { what: 'The brand’s own spare part, sealed in its service box.', quality: 'Original quality, straight from the maker.', warranty: 'Covered by our warranty. Ask us for the period.' },
   OEM: { what: 'Made by the factory that supplies the brand.', quality: 'Original-level parts without the brand box.', warranty: 'Covered by our warranty. Ask us for the period.' },
+  // owner (18 Nov): the maker is called Repaired OLED (se-data.js); Refurbished stays for older listings
+  'Repaired OLED': { what: 'An original part that was restored and tested.', quality: 'Original panel, renewed.', warranty: 'Covered by our warranty. Ask us for the period.' },
   Refurbished: { what: 'An original part that was restored and tested.', quality: 'Original panel, renewed.', warranty: 'Covered by our warranty. Ask us for the period.' },
   OLED: { what: 'A maker that produces OLED replacement screens.', quality: 'Deep blacks and true color.', warranty: 'Covered by our warranty. Ask us for the period.' },
   GX: { what: 'GX, a well-known maker of replacement screens.', quality: 'Reliable quality for repair shops.', warranty: 'Covered by our warranty. Ask us for the period.' },

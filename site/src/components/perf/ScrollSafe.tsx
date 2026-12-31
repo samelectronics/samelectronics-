@@ -1,44 +1,31 @@
 'use client';
-// Owner (19 Nov): "a safe mode: if something lags or doesn't move and the customer keeps scrolling, he must not jump three
-// sections down; control the scroll so when it moves he goes down slowly, not a huge push".
-//  · burst clamp: wheel/trackpad input that piles up (e.g. while the page was busy, then arrives all at once) is capped at
-//    about one screen per short window; anything beyond is dropped, so the page moves by a calm amount;
-//  · calm window: right after a programmatic jump (e.g. Skip), leftover momentum is ignored (window.__seCalmUntil);
-//  · never interferes inside menus, lists, dialogs or anything that scrolls on its own, or while a section owns the scroll.
+// Owner (19 Nov): "if something lags and the customer keeps scrolling, he must not jump three sections down".
+// R40: the old burst clamp listened to every wheel turn on every page, which itself made scrolling wait for the page and
+// threw touchpad movement away. The page now scrolls on its own; this only steps in for two short moments:
+//  · the calm window right after a jump (window.__seCalmUntil): leftover momentum is ignored;
+//  · while the rig's test is catching up (window.__seRigHold).
+// It listens only while one of them is on, and never inside a box that scrolls by itself.
 import { useEffect } from 'react';
+import { innerCanScroll } from '@/lib/innerScroll';
 
-type W = Window & { __seCalmUntil?: number; __seOwnScroll?: boolean; __seRigHold?: boolean };
-
-function innerScroller(t: EventTarget | null) {
-  let el = t as HTMLElement | null, n = 0;
-  while (el && el !== document.body && n++ < 12) {
-    if (el.matches?.('[role="dialog"], [role="listbox"], textarea, select, .ss-drop, .nb-list, .shs, .sn2')) return true;
-    const st = getComputedStyle(el);
-    if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 2) return true;
-    el = el.parentElement;
-  }
-  return false;
-}
+type W = Window & { __seCalmUntil?: number; __seRigHold?: boolean };
 
 export default function ScrollSafe() {
   useEffect(() => {
-    const w = window as W;
-    let winStart = 0, winSum = 0;
-    const onWheel = (e: WheelEvent) => {
-      const now = performance.now();
-      if (!e.ctrlKey && (w.__seCalmUntil || 0) > now) { e.preventDefault(); return; } // leftover momentum after a jump: ignored
-      if (e.ctrlKey || e.defaultPrevented || w.__seOwnScroll) return;
-      if (innerScroller(e.target)) return;
-      if (w.__seRigHold && e.deltaY > 0) { e.preventDefault(); return; } // the rig's test is still catching up: hold here
-      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-      if (now - winStart > 160) { winStart = now; winSum = 0; }
-      winSum += Math.abs(dy);
-      if (winSum > innerHeight * 1.1) e.preventDefault(); // a pile-up beyond ~one screen in 160ms is dropped
+    const w = window as W; let calm = w.__seCalmUntil || 0, rig = !!w.__seRigHold, on = false, t = 0;
+    const block = (e: Event) => {
+      if (!e.cancelable || (e as WheelEvent).ctrlKey || innerCanScroll(e)) return;
+      if (calm > performance.now() || (rig && e.type === 'wheel' && (e as WheelEvent).deltaY > 0)) e.preventDefault();
     };
-    const onTouch = (e: TouchEvent) => { if ((w.__seCalmUntil || 0) > performance.now() && e.cancelable && !innerScroller(e.target)) e.preventDefault(); };
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('touchmove', onTouch, { passive: false });
-    return () => { window.removeEventListener('wheel', onWheel); window.removeEventListener('touchmove', onTouch); };
+    const sync = () => {
+      window.clearTimeout(t); const left = calm - performance.now(), want = rig || left > 0; if (left > 0) t = window.setTimeout(sync, left + 20);
+      if (want === on) return; on = want;
+      (['wheel', 'touchmove'] as const).forEach((k) => (want ? window.addEventListener(k, block, { passive: false }) : window.removeEventListener(k, block)));
+    };
+    Object.defineProperty(w, '__seCalmUntil', { configurable: true, get: () => calm, set: (v: number) => { calm = v || 0; sync(); } });
+    Object.defineProperty(w, '__seRigHold', { configurable: true, get: () => rig, set: (v: boolean) => { rig = !!v; sync(); } });
+    sync();
+    return () => { calm = 0; rig = false; sync(); delete w.__seCalmUntil; delete w.__seRigHold; };
   }, []);
   return null;
 }

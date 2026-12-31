@@ -28,10 +28,17 @@ export default function OffscreenPause() {
       });
     };
     scan();
-    const iv = window.setInterval(scan, 2000);
+    // speed (owner, 15 Dec: "think of Google… I don't want my laptop overheating"): the hero pauses too once it has
+    // scrolled away (everything except the phone reel, whose CSS keeps step with its JS clock)
+    let hero: HTMLElement | null = null;
+    const hio = new IntersectionObserver(([e]) => { if (e.isIntersecting) e.target.removeAttribute('data-se-hoff'); else e.target.setAttribute('data-se-hoff', ''); }, { rootMargin: '10% 0px 10% 0px' });
+    const hook = () => { const h = document.getElementById('top'); if (h && h !== hero) { if (hero) hio.unobserve(hero); hero = h; hio.observe(h); } };
+    hook();
+    const iv = window.setInterval(() => { scan(); hook(); }, 2000);
     return () => {
       window.clearInterval(iv);
       io.disconnect();
+      hio.disconnect();
     };
   }, []);
   return null;

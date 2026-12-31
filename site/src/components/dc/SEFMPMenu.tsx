@@ -1,10 +1,11 @@
 // Converted from design/project/SE FMP Menu.dc.html (12 Oct 2026); maintained by hand since.
 'use client';
 import React from 'react';
+import { GradeTag } from '@/components/shop/Tags';
 import { type Vals, createDC, cssToObj, cx, s, t } from '@/dc/runtime';
 import Logic from './SEFMPMenu.logic.js';
-import DeviceIcon from '@/components/home/DeviceIcon';
-const DevIcon = ({ d }: { d: string }) => <DeviceIcon kind={d} size={18} />;
+import DeviceArt from '@/components/shop/DeviceArt';
+import ModelPhoto, { hasModelPhoto, KindPhoto, latestId } from '@/components/shop/ModelPhoto';
 import SEBrandLogo from './SEBrandLogo';
 
 function render(v: Vals) {
@@ -65,6 +66,7 @@ function render(v: Vals) {
                 <button key={b.id} type="button" className={'fmq-b' + (b.on ? ' on' : '')} onMouseEnter={b.hover} onFocus={b.hover} onClick={b.pick}>
                   <span className="fmq-logo"><SEBrandLogo brand={b.id} color={b.on ? '#26282B' : '#3A3D42'} h="18" fit="92x18" /></span>
                   <small>{b.q}</small>
+                  {b.np ? <em className="fmq-np" data-no-i18n="">{b.np}</em> : null}
                 </button>
               ))}
             </div>
@@ -96,7 +98,7 @@ function render(v: Vals) {
                       <span className="fmq-gr">
                         {pt.grades.map((g: any) => (
                           <button key={g.id} type="button" className={'fmq-g' + (g.out ? ' out' : '')} onClick={g.open}>
-                            <em className={'pc-gr g-' + g.code}>{g.g}</em>
+                            <GradeTag g={g.code} name={g.g} size="sm" />
                             <b>{g.price}</b>
                           </button>
                         ))}
@@ -107,10 +109,12 @@ function render(v: Vals) {
               ) : (
                 <>
                   {(v.devs || []).length ? (
-                    <div className="fmq-devs" role="tablist">
+                    <div className="fmq-devs" role="group">
                       {(v.devs || []).map((d: any) => (
-                        <button key={d.id} type="button" role="tab" aria-selected={d.on} className={d.on ? 'on' : ''} onMouseEnter={d.pick} onClick={d.pick}>
-                          <DevIcon d={d.id} />
+                        <button key={d.id} type="button" aria-pressed={d.on} className={d.on ? 'on' : ''} onClick={d.pick}>
+                          <span className="fmq-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+                          {/* owner R18 #13: the real device photo (this brand's own model when we have one), as in the full Find My Part */}
+                          <span className="fmq-dph">{(() => { const id = latestId(v.brand, d.id, (d.mids || []) as string[]); /* R22 #1: the brand's latest model */ return id ? <ModelPhoto id={id} h={d.id === 'watch' ? 22 : d.id === 'tablet' ? 26 : 28} /> : <DeviceArt kind={d.id} brand={v.brand} h={28} />; /* never another brand's photo */ })()}</span>
                           {d.name}
                           <em>{d.n}</em>
                         </button>
@@ -119,19 +123,29 @@ function render(v: Vals) {
                   ) : null}
                   {v.none ? <p className="fmq-none">{v.none}</p> : null}
                   <div className="fmq-grid">
-                    {(v.models || []).map((m: any) => (
-                      <button key={m.id} type="button" className="fmq-m" onClick={m.pick}>
-                        <span className="fmq-mi"><DevIcon d={m.dev} /></span>
+                    {(v.groups || []).map((g: any) => <React.Fragment key={g.id}>
+                    {g.name ? <span className="fmq-gh">{g.name} <em>{g.n}</em></span> : null}
+                    {g.models.map((m: any) => (
+                      <button key={m.id} type="button" className={'fmq-m' + (m.on ? ' on' : '')} onClick={m.pick}>
+                        <span className={'fmq-tick' + (m.on ? ' on' : '')} role="checkbox" aria-checked={m.on} aria-label={m.name} tabIndex={0} onClick={m.tick} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') m.tick(e); }}>{m.on ? <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</span>
+                        <span className={'fmq-mi' + (hasModelPhoto(m.id) ? ' ph' : '')}>{hasModelPhoto(m.id) ? <ModelPhoto id={m.id} h={38} /> : <DeviceArt kind={m.dev} brand={m.id.split('-')[0]} h={34} /> /* R23 #10: a drawn outline, never an empty black tile */}</span>
                         <span>
                           <b data-no-i18n="">{m.name}</b>
                           {m.code ? <i data-no-i18n="">{m.code}</i> : null}
                           <small className={m.in ? 'in' : ''}>{m.q}</small>
                         </span>
                       </button>
-                    ))}
+                    ))}</React.Fragment>)}
                   </div>
                 </>
               )}
+              {v.sel ? (
+                <div className="fmq-selbar">
+                  <span><b>{v.sel.t}</b><small data-no-i18n="">{v.sel.brands}</small></span>
+                  <button type="button" className="fmq-selx" onClick={v.sel.clear}>{v.sel.clearT}</button>
+                  <button type="button" className="fmq-selgo" onClick={v.sel.send}>{v.sel.go}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                </div>
+              ) : null}
               <button type="button" className="fmq-all" onClick={v.cur?.all}>
                 <span>{v.cur?.see}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">

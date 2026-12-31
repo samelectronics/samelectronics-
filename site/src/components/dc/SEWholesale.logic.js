@@ -34,7 +34,7 @@ class Component extends DCLogic {
     if (!this.state.data) this.dIv = setInterval(() => { if (window.SE_DATA) { clearInterval(this.dIv); this.setState({ data: window.SE_DATA }); } }, 80);
     const sp = window.seParts, pk = sp && sp.peek && sp.peek(); if (pk) this.setState({ lib: pk });
     this.onLib = (e) => this.setState({ lib: e.detail }); window.addEventListener('se:parts-lib', this.onLib);
-    this.io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.state.seen) { this.setState({ seen: true }); this.countUp(); } }, { threshold: 0.18 });
+    this.io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.state.seen) { this.setState({ seen: true }); this.countUp(); } }, { threshold: 0.04 });
     setTimeout(() => this.secRef.current && this.io.observe(this.secRef.current), 50);
     this.onLang = () => this.forceUpdate(); window.addEventListener('se:lang', this.onLang);
     this.shown = this.keep();
@@ -63,7 +63,7 @@ class Component extends DCLogic {
     const unit = p ? Math.round(p.retail_price * TIERS[ti].f) : 0, n = cartonsFor(q);
     const ss = (D && D.serviceStats) || { countries: 24, tradeMin: 10 };
     const cartons = Array.from({ length: n }, (_, i) => { const layer = Math.floor(i / 6), r = i % 6, back = r >= 3, col = r % 3; // each layer: the front row first, then the row behind
-      const fresh = i >= s.from; return { key: rowN + '-' + i, i, layer, back, col, z: (back ? 0 : 100) + layer * 10 + col, drop: fresh, dl: (s.from === 0 ? (s.roll ? 1.3 + i * 0.06 : 1.7 + i * 0.28) : (i - s.from) * 0.09).toFixed(2) + 's', code: 'SE-' + (2611 + i * 7) }; });
+      const fresh = i >= s.from; return { key: rowN + '-' + i, i, layer, back, col, z: (back ? 0 : 100) + layer * 10 + col, drop: fresh, dl: (s.from === 0 ? (s.roll ? 0.3 + i * 0.05 : 0.35 + i * 0.12) : (i - s.from) * 0.09).toFixed(2) + 's', code: 'SE-' + (2611 + i * 7) }; });
     const wa = D ? 'https://wa.me/' + D.contact.wa + '?text=' + encodeURIComponent('Hi Sam Electronics, I have a bulk list for a trade quote.') : '#';
     const soon = (title, text) => (ev) => { ev && ev.preventDefault && ev.preventDefault(); window.dispatchEvent(new CustomEvent('se:soon', { detail: { title, text } })); };
     return { tape,

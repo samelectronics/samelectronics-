@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import dynamic from 'next/dynamic';
+import { stay } from '@/lib/stay';
 // R10 A3: the Control Room lives in its own bundle (the public site never downloads it) and has its own loading screen
 const Boot = () => (
   <div className="cr-boot" role="status" aria-live="polite">
@@ -13,7 +14,7 @@ const Boot = () => (
   </div>
 );
 // the Control Room reads the browser's data while rendering, so it renders in the browser
-const StaffApp = dynamic(() => import('@/components/staff/StaffApp'), { ssr: false, loading: Boot });
+const StaffApp = dynamic(stay(() => import('@/components/staff/StaffApp')), { ssr: false, loading: Boot });
 // R11b: if anything in the Control Room breaks, show what broke (instead of a blank error page) with a way back
 class Guard extends React.Component<{ children: React.ReactNode }, { err: Error | null }> {
   state = { err: null as Error | null };

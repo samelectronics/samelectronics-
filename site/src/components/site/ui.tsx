@@ -2,6 +2,7 @@
 import { HeroTitle, HeroBack, HeroReadout } from './HeroType';
 // P1 · Small building blocks shared by every page: the page hero (a compact home hero), stars, the "rise in" effect,
 // translation of attribute text, and the add-to-cart flight.
+import Trail from '@/components/site/Trail';
 import React, { useEffect, useRef } from 'react';
 
 /** text that is not a DOM text node (placeholders, aria-labels, titles) goes through the dictionary here */
@@ -10,7 +11,7 @@ export const T = (s: string) => (typeof window !== 'undefined' && window.seI18n 
 // R11 (owner): every page title is a cinematic stage, like the teardown: a graphite studio, a soft light falling from above,
 // blurred yellow lights drifting slowly in the distance, a reflective floor, fine grain, and one huge outlined word that
 // belongs to that page only (a light sweeps across it). No circuits and no side pictures: the title area is only the title.
-const WORD: Record<string, [string, number]> = { shop: ['PARTS', 0], deals: ['DEALS', 0], repair: ['REPAIR', 1], wholesale: ['TRADE', 2], worldwide: ['WORLD', 3], story: ['2003', 1], membership: ['CIRCUIT', 3], brands: ['BRANDS', 2], contact: ['HELLO', 0], account: ['BENCH', 1], faq: ['ANSWERS', 2], legal: ['TERMS', 3], cookies: ['COOKIES', 0], payments: ['PAY', 1], cart: ['CART', 2], samsoom: ['SAMSOOM', 3] };
+const WORD: Record<string, [string, number]> = { shop: ['PARTS', 0], deals: ['DEALS', 0], repair: ['REPAIR', 1], wholesale: ['TRADE', 2], worldwide: ['WORLD', 3], story: ['2003', 1], membership: ['CHARGE', 3], brands: ['BRANDS', 2], contact: ['HELLO', 0], account: ['BENCH', 1], faq: ['ANSWERS', 2], legal: ['TERMS', 3], cookies: ['COOKIES', 0], payments: ['PAY', 1], cart: ['CART', 2], samsoom: ['SAMSOOM', 3] };
 export function PageHero({ eb, title, accent, sub, crumb, children, right }: { eb: string; title: string; accent?: string; sub?: string; crumb?: [string, string?][]; children?: React.ReactNode; right?: React.ReactNode; seed?: number }) {
   const key = typeof location !== 'undefined' ? location.pathname.split('/')[1] || 'home' : 'home', [word, v] = WORD[key] || [(eb.split(/[·&]/)[0] || '').trim().split(' ')[0], 0];
   return (
@@ -21,14 +22,11 @@ export function PageHero({ eb, title, accent, sub, crumb, children, right }: { e
         <i className="cine-floor" /><i className="cine-grain" />
         <HeroBack word={String(word)} />
       </div>
-      <span className="cine-word" style={{ ['--n' as string]: String(word).length }} aria-hidden="true" data-no-i18n="">{word}</span>
+      {/* R39 (owner): no big background word on any page header, like Shop */}
       <div className="sp-wrap sp-hero-in">
         <div className="sp-hero-l">
           {crumb ? (
-            <nav className="sp-crumb" aria-label="Breadcrumb">
-              <a href="/">Home</a>
-              {crumb.map(([l, h]) => (<React.Fragment key={l}><i />{h ? <a href={h}>{l}</a> : <span>{l}</span>}</React.Fragment>))}
-            </nav>
+            <Trail steps={[[T('Home'), '/'], ...crumb]} />
           ) : null}
           <span className="sp-eb">{eb}</span>
           <HeroTitle a={title} b={accent} />
@@ -37,7 +35,8 @@ export function PageHero({ eb, title, accent, sub, crumb, children, right }: { e
           <HeroReadout />
         </div>
         {/* R12 (owner: "the membership page's left side is basic"): the cards themselves float on the right of its hero */}
-        {right && key === 'membership' ? <div className="sp-hero-r cine-r" aria-hidden="true">{right}</div> : null}
+        {/* owner rule: never any parts, cartons or loose screens in a page or section header (cards and chat only) */}
+        {right && (key === 'membership' || key === 'wholesale' || key === 'contact') ? <div className={'sp-hero-r cine-r cine-r-' + key} aria-hidden="true">{right}</div> : null}
       </div>
     </section>
   );
@@ -63,7 +62,7 @@ export function useRise(dep?: unknown) {
     // R11: anything that appears later (a model's repairs, a filtered list) fades in too, never stays invisible
     let q = 0; const mo = new MutationObserver(() => { if (!q) q = window.setTimeout(() => { q = 0; scan(); }, 60); });
     mo.observe(document.body, { childList: true, subtree: true });
-    const safety = window.setInterval(() => document.querySelectorAll('[data-rise]:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1500);
+    const safety = window.setInterval(() => document.querySelectorAll('[data-rise]:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.98) el.classList.add('in'); }), 350); /* owner (Nov): never a blank page: anything at or above the fold is shown within a third of a second, whatever the observer did */
     return () => { io.disconnect(); mo.disconnect(); window.clearTimeout(t); window.clearTimeout(q); window.clearInterval(safety); };
   }, [dep]);
 }

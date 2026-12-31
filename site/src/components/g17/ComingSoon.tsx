@@ -6,7 +6,12 @@
  *   comingSoon({ text: 'The full iPhone 13 page is coming soon. Use Find My Part in the meantime.',
  *                cta: 'Open Find My Part', act: () => … })
  */
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import StageCard from '@/components/site/StageCard';
+import LiveSam from '@/components/samsoom/LiveSam';
+import { BADGE } from '@/components/site/BadgeIcons';
+import { T } from '@/components/site/ui';
+import { play } from '@/lib/sound';
 
 export type Soon = { title?: string; text?: string; cta?: string; act?: () => void };
 
@@ -17,52 +22,23 @@ export function comingSoon(d: Soon = {}) {
 export default function ComingSoon() {
   const [d, setD] = useState<Soon | null>(null);
   useEffect(() => {
-    const on = (e: Event) => setD((e as CustomEvent<Soon>).detail || {});
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setD(null);
+    const on = (e: Event) => { setD((e as CustomEvent<Soon>).detail || {}); play('open'); };
     window.addEventListener('se:soon', on);
-    window.addEventListener('keydown', key);
     (window as unknown as { seSoon: typeof comingSoon }).seSoon = comingSoon;
     return () => {
       window.removeEventListener('se:soon', on);
-      window.removeEventListener('keydown', key);
-    };
+      };
   }, []);
   if (!d) return null;
   const close = () => setD(null);
+  // R42: it wears the same card as every other pop-up (Samsoom in his studio on top, an X, one solid yellow button)
   return (
-    <div className="se-soon-scrim" onClick={close} role="presentation">
-      <div className="se-soon" role="dialog" aria-modal="true" aria-labelledby="se-soon-t" onClick={(e) => e.stopPropagation()}>
-        <button className="se-soon-x" onClick={close} aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
-        <span className="se-soon-k">
-          <span className="se-soon-dot" />
-          COMING SOON
-        </span>
-        <h3 id="se-soon-t">{d.title || 'This page is on its way.'}</h3>
-        <p>{d.text || 'This part of the site is still being built. Everything you need is on the home page in the meantime.'}</p>
-        <div className="se-soon-row">
-          {d.cta ? (
-            <button
-              className="se-soon-cta"
-              onClick={() => {
-                close();
-                d.act?.();
-              }}
-            >
-              {d.cta}
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </button>
-          ) : null}
-          <button className="se-soon-ghost" onClick={close}>
-            Got it
-          </button>
-        </div>
-      </div>
-    </div>
+    <StageCard label={T('Coming soon')} closeLabel={T('Close')} onClose={() => { close(); play('close'); }} sam={<LiveSam size={150} mood="idle" />} badge={BADGE.info} title={T(d.title || 'This page is on its way.')}>
+      <span className="sgp-p">{T(d.text || 'This part of the site is still being built. Everything you need is on the home page in the meantime.')}</span>
+      <span className="sn2-acts">
+        {d.cta ? <button type="button" className="sn2-b y" onClick={() => { close(); d.act?.(); }}>{T(d.cta)}</button> : null}
+        <button type="button" className={'sn2-b' + (d.cta ? '' : ' y')} onClick={close}>{T('Got it')}</button>
+      </span>
+    </StageCard>
   );
 }

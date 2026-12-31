@@ -22,7 +22,7 @@ const LOAD: Record<Other, () => Promise<{ default: Record<string, string> }>> = 
 export async function loadDict(l: Other) {
   if (dicts[l]) return;
   const m = await LOAD[l]();
-  dicts[l] = m.default;
+  dicts[l] = { ...m.default, ...((await import('./extra')).EXTRA[l] || {}) };
   caches[l] = new Map();
 }
 export const hasDict = (l: Other) => !!dicts[l];
@@ -78,7 +78,8 @@ function core(l: Other, s: string): string | null {
   if ((m = s.match(/^Closed now · opens (\d\d:\d\d) today$/))) return `${w.closedNowOpensToday} ${m[1]}`;
   if ((m = s.match(/^Closed(?: now)? · opens (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d\d:\d\d)$/))) return `${w.closedOpens} ${day(m[1])} ${m[2]}`;
   if ((m = s.match(/^Closed(?: now)? · opens (\d\d:\d\d)$/))) return `${w.closedOpens} ${m[1]}`;
-  if ((m = s.match(/^Opens tomorrow (\d\d:\d\d)$/))) return `${w.opensTomorrow} ${m[1]}`;
+  if ((m = s.match(/^Opens tomorrow (?:at )?(\d\d:\d\d)$/))) return `${w.opensTomorrow} ${m[1]}`;
+  if ((m = s.match(/^Opens Monday at (\d\d:\d\d)$/))) return `${w.opens} ${day('Monday')} ${m[1]}`;
   if ((m = s.match(/^(\d+)d (\d+)h (\d+)m$/))) return `${m[1]}${w.d} ${m[2]}${w.h} ${m[3]}${w.m}`.replace(/(\d)([^\d\s])/g, l === 'fa' || l === 'ur' || l === 'hi' ? '$1 $2' : '$1$2');
   if ((m = s.match(/^(\d+)h (\d+)m$/))) return l === 'fa' ? `${m[1]} ساعت ${m[2]} دقیقه` : `${m[1]} ${w.h} ${m[2]} ${w.m}`;
   if ((m = s.match(/^(\d+)m$/))) return `${m[1]} ${w.m}`;

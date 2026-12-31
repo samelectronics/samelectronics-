@@ -12,7 +12,7 @@
 .mt-seen .mt-h > span > span { animation: lbRise .8s cubic-bezier(.16, 1, .3, 1) both; }
 .mt-seen .mt-h > span:nth-child(2) > span { animation-delay: .1s; }
 .mt-p { max-width: 520px; margin: 14px 0 0; font: 400 17px/1.55 Inter, sans-serif; color: #26282B; opacity: 0; }
-.mt-seen .mt-p { animation: lbFade .6s .4s both; }
+.mt-seen .mt-p { animation: lbFade .4s .1s both; }
 .mt-stage { position: relative; height: 400px; margin-top: 4px; }
 .mt-pool { position: absolute; left: 50%; bottom: 0; width: 520px; height: 120px; margin-left: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 209, .75), rgba(255, 244, 209, 0)); }
 .mt-fly { position: absolute; left: 50%; top: 0; margin-left: -180px; opacity: 0; transform: translateX(760px) rotate(16deg); }
@@ -31,7 +31,7 @@
 .sl-body { position: absolute; inset: 0; }
 .sl-dabke .sl-body { animation: slDabke .52s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 @keyframes slDabke { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-10px); } }
-.sl-phone { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; filter: drop-shadow(0 26px 22px rgba(90, 55, 0, .35)); }
+.sl-phone { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; filter: drop-shadow(0 26px 22px rgba(38, 40, 43, .35)); }
 .sl-phone.ph { left: 27%; right: 27%; top: 4%; bottom: 4%; width: auto; height: auto; border-radius: 28px; background: #26282B; }
 .sl-screen { position: absolute; z-index: 2; overflow: hidden; border-radius: 13% / 6.5%; }
 .sl-oled { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #0B0B0D, #030304); }
@@ -59,8 +59,8 @@
 @keyframes slHeart { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 20% { opacity: 1; transform: translate(10px, -10px) scale(1.1); } 100% { opacity: 0; transform: translate(60px, -90px) scale(.9); } }
 
 /* the chat: graphite glass, hero-card style */
-.mt-chat { position: relative; display: flex; flex-direction: column; height: 640px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; box-shadow: 0 40px 80px -30px rgba(90, 55, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); opacity: 0; transform: translateX(60px); }
-.mt-seen .mt-chat { animation: lbSlide .8s 1.2s cubic-bezier(.16, 1, .3, 1) both; }
+.mt-chat { position: relative; display: flex; flex-direction: column; height: 640px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, rgba(46, 48, 51, .97), rgba(30, 31, 34, .97)); color: #fff; box-shadow: 0 40px 80px -30px rgba(38, 40, 43, .75), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .06); opacity: 0; transform: translateX(60px); }
+.mt-seen .mt-chat { animation: lbSlide .65s .15s cubic-bezier(.16, 1, .3, 1) both; }
 .mt-chat-h { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
 .mt-chat-h .av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #050506; box-shadow: inset 0 0 0 2px #4A4D52; }
 .mt-chat-h .av span { width: 18px; height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, #FFD24A 0 6px, transparent 6px 12px); filter: drop-shadow(0 0 3px #F7C032); }
@@ -121,13 +121,12 @@
 /* ===== owner (27 Oct): Meet Samsoom rebuilt: the launcher's Samsoom, no drifting chats, a light real-looking chat ===== */
 .mt-drift { display: none !important; }
 .mt-in { align-items: stretch; }
-.mt-stage2 { position: relative; display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; margin-top: 28px; }
 .mt-glow { position: absolute; left: -20px; top: 50%; width: 280px; height: 280px; margin-top: -140px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none; }
-.mt-bot { position: relative; display: grid; place-items: center; animation: mtBob 4s ease-in-out infinite; filter: drop-shadow(0 24px 30px rgba(90, 60, 0, .35)); }
+.mt-bot { position: relative; display: grid; place-items: center; animation: mtBob 4s ease-in-out infinite; filter: drop-shadow(0 24px 30px rgba(38, 40, 43, .35)); }
 @keyframes mtBob { 50% { transform: translateY(-10px); } }
 .mt-asks { display: flex; flex-direction: column; gap: 8px; }
 .mt-k { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .14em; color: rgba(38, 40, 43, .7); }
-.mt-asks button { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border: none; border-radius: 14px; background: rgba(255, 255, 255, .72); color: #26282B; font: 500 14px Inter, sans-serif; text-align: start; cursor: pointer; box-shadow: 0 6px 16px -10px rgba(90, 60, 0, .5); transition: background .2s, transform .2s; }
+.mt-asks button { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border: none; border-radius: 14px; background: rgba(255, 255, 255, .72); color: #26282B; font: 500 14px Inter, sans-serif; text-align: start; cursor: pointer; box-shadow: 0 6px 16px -10px rgba(38, 40, 43, .5); transition: background .2s, transform .2s; }
 .mt-asks button:hover { background: #fff; transform: translateX(4px); }
 html[dir='rtl'] .mt-asks button:hover { transform: translateX(-4px); } html[dir='rtl'] .mt-asks svg { transform: scaleX(-1); }
 .mt-seen .mt-asks button { animation: seRise .5s both; } .mt-seen .mt-asks button:nth-of-type(2) { animation-delay: .1s; } .mt-seen .mt-asks button:nth-of-type(3) { animation-delay: .2s; } .mt-seen .mt-asks button:nth-of-type(4) { animation-delay: .3s; } .mt-seen .mt-asks button:nth-of-type(5) { animation-delay: .4s; }
@@ -135,10 +134,10 @@ html[dir='rtl'] .mt-asks button:hover { transform: translateX(-4px); } html[dir=
 .mt-facts span { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; background: #26282B; color: #fff; }
 .mt-facts b { font: 700 24px 'Space Grotesk', sans-serif; color: #F7C032; } .mt-facts small { font: 400 13px Inter, sans-serif; color: #C9CBCE; }
 /* the chat: light, like a real messaging app */
-.mt-chat { background: #F4F1EA !important; color: #26282B !important; box-shadow: 0 30px 60px -30px rgba(90, 60, 0, .55), inset 0 0 0 1px rgba(38, 40, 43, .08) !important; }
+.mt-chat { background: #F0F1F3 !important; color: #26282B !important; box-shadow: 0 30px 60px -30px rgba(38, 40, 43, .55), inset 0 0 0 1px rgba(38, 40, 43, .08) !important; }
 .mt-chat::before { content: ''; position: absolute; inset: 0; opacity: .5; background: radial-gradient(circle at 1px 1px, rgba(38, 40, 43, .07) 1px, transparent 1.5px) 0 0 / 18px 18px; pointer-events: none; }
 .mt-chat-h { background: #fff; border-bottom: 1px solid rgba(38, 40, 43, .08) !important; }
-.mt-chat-h::after { background: linear-gradient(180deg, rgba(244, 241, 234, 1), rgba(244, 241, 234, 0)) !important; }
+.mt-chat-h::after { background: linear-gradient(180deg, rgba(241, 242, 244, 1), rgba(241, 242, 244, 0)) !important; }
 .mt-chat-h .av { width: 44px !important; height: 44px !important; border-radius: 50% !important; background: #F7C032 !important; box-shadow: none !important; overflow: hidden; }
 .mt-chat-h .nm b { color: #26282B; } .mt-chat-h .nm small, .mt-chat-h .ct { color: #5E6064 !important; }
 .mt-m .bub { background: #fff !important; color: #26282B !important; box-shadow: 0 1px 1.5px rgba(0, 0, 0, .12); }
@@ -147,8 +146,8 @@ html[dir='rtl'] .mt-asks button:hover { transform: translateX(-4px); } html[dir=
 .mt-card { background: #fff !important; color: #26282B !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(38, 40, 43, .06) !important; }
 .mt-card small, .mt-card em { color: #5E6064 !important; }
 .mt-ask { position: relative; z-index: 2; }
-@media (max-width: 700px) { .mt-stage2 { grid-template-columns: 1fr; justify-items: center; } .mt-facts { grid-template-columns: 1fr 1fr 1fr; } .mt-facts b { font-size: 18px; } }
-.mt-card .tx strong { color: #26282B !important; } .mt-card .tx small em { color: #9A6F00 !important; }
+@media (max-width: 700px) { .mt-facts { grid-template-columns: 1fr 1fr 1fr; } .mt-facts b { font-size: 18px; } }
+.mt-card .tx strong { color: #26282B !important; } .mt-card .tx small em { color: #26282B !important; }
 /* owner (28 Oct): avatars in the chat, and the tried question is highlighted */
 .mt-row { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; animation: mtIn .35s cubic-bezier(.2, 1, .3, 1) both; }
 .mt-row.me { align-self: flex-end; flex-direction: row-reverse; }
@@ -182,8 +181,7 @@ html[dir='rtl'] .mt-flyq { right: auto; left: 20px !important; }
 @keyframes mtSend { 40% { transform: scale(.86); } 100% { transform: scale(1); } }
 .mt-flyq { display: none !important; }
 /* Home phone + tablet pass: the single column never grows past the screen (a long question no longer widens it) */
-@media (max-width: 1100px) { .mt-in { grid-template-columns: minmax(0, 1fr) !important; } .mt-left, .mt-stage2, .mt-asks { min-width: 0; max-width: 100%; } .mt-asks button { max-width: 100%; white-space: normal; text-align: start; } }
-@media (max-width: 700px) { .mt-stage2 { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 1100px) { .mt-in { grid-template-columns: minmax(0, 1fr) !important; } .mt-left, .mt-asks { min-width: 0; max-width: 100%; } .mt-asks button { max-width: 100%; white-space: normal; text-align: start; } }
 @media (max-width: 700px) { .mt-facts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } .mt-facts span { padding: 12px 10px !important; min-height: 84px; } .mt-facts b { font-size: 24px !important; white-space: nowrap; } .mt-facts small { font-size: 11.5px !important; line-height: 1.3; } }
 /* owner (16 Nov): Meet Samsoom, cleaner and more professional: text and questions on the left (pills, one clear button,
    facts in one line), on the right ONE piece: the chat window with Samsoom sitting on its top edge */
@@ -193,12 +191,12 @@ html[dir='rtl'] .mt-flyq { right: auto; left: 20px !important; }
 .mt-left .mt-asks button { width: auto !important; padding: 9px 14px !important; border-radius: 999px !important; font-size: 13.5px !important; background: rgba(255,255,255,.06) !important; color: #E4E5E7 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) !important; white-space: nowrap !important; }
 .mt-left .mt-asks button.on { background: #F7C032 !important; color: #26282B !important; box-shadow: none !important; }
 .mt-left .mt-asks button svg { display: none; }
-.mt-left .mt-asks button:hover { transform: translateY(-1px) !important; box-shadow: inset 0 0 0 1px #F7C032 !important; }
+.mt-left .mt-asks button:hover { transform: translateY(-1px) !important; box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6) !important; }
 .mt-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .mt-go, .mt-go2 { display: inline-flex; align-items: center; gap: 9px; height: 50px; padding: 0 22px; border: 0; border-radius: 13px; font: 600 15px Inter, sans-serif; cursor: pointer; transition: transform .2s, box-shadow .2s; }
 .mt-go { background: #F7C032; color: #26282B; box-shadow: 0 12px 26px -12px rgba(247,192,50,.7); }
 .mt-go2 { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); } .mt-go2 .ct-ic { color: #25D366; width: 18px; height: 18px; }
-.mt-go:hover, .mt-go2:hover { transform: translateY(-2px); } .mt-go2:hover { box-shadow: inset 0 0 0 1.5px #F7C032; }
+.mt-go:hover, .mt-go2:hover { transform: translateY(-2px); } .mt-go2:hover { box-shadow: 0 0 22px -3px rgba(247, 192, 50, .6); }
 .mt-left .mt-facts { display: flex !important; gap: 0 !important; margin-top: 34px !important; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); }
 .mt-left .mt-facts span { flex: 1; min-height: 0 !important; padding: 0 22px !important; background: none !important; border-radius: 0 !important; box-shadow: none !important; }
 .mt-left .mt-facts span:first-child { padding-inline-start: 0 !important; } .mt-left .mt-facts span + span { border-inline-start: 1px solid rgba(255,255,255,.1); }

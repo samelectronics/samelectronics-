@@ -4,12 +4,16 @@
 // Opened by the 'se:chatwith' event from every "Chat with us" button.
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { stay } from '@/lib/stay';
 import { T } from '@/components/site/ui';
 import { play } from '@/lib/sound';
 import LiveSam from '@/components/samsoom/LiveSam';
 import { site } from '@/content/facts';
+import StageCard from '@/components/site/StageCard';
+import { BADGE } from '@/components/site/BadgeIcons';
+import BrandLogo from '@/components/site/BrandLogo';
 
-const LiveChat = dynamic(() => import('@/components/info/ContactPage').then((m) => m.LiveChat), { ssr: false }) as React.ComponentType<{ initial?: string }>;
+const LiveChat = dynamic(stay(() => import('@/components/info/ContactPage').then((m) => m.LiveChat)), { ssr: false }) as React.ComponentType<{ initial?: string }>;
 /** text (optional): a ready message (e.g. a bulk list) carried into whichever way the visitor picks */
 export const openChatChoice = (text?: string, subject?: string) => window.dispatchEvent(new CustomEvent('se:chatwith', { detail: { text, subject } }));
 /** Owner (16 Nov): ONE button to reach a real person; it opens every way to reach us. */
@@ -24,16 +28,17 @@ const context = () => {
   return '*' + T('Website enquiry') + '*\n' + T('Page') + ': ' + (document.title.split('·')[0].trim() || location.pathname) + ' (' + location.pathname + ')\n' + T('Language') + ': ' + (w.seI18n ? w.seI18n.lang() : 'en');
 };
 
-const IC = (d: string) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 type Row = { k: string; b: string; s: string; ic: React.ReactNode; href?: string; ltr?: boolean };
+// R36 E9 (owner: "the Contact us option icons were never updated"): every way in shows its real app icon (the website chat
+// tile, the mail apps, the phone, Google Maps), the same icons as the share and contact sheets
 const ROWS: Row[] = [
-  { k: 'sam', b: 'Samsoom', s: 'Instant answers, any time of day', ic: <LiveSam size={40} pose="idle" /> },
-  { k: 'wa', b: 'WhatsApp', s: 'A person replies', ic: <i className="ct-ic wa" /> },
-  { k: 'wc', b: 'WeChat', s: 'A person replies', ic: <i className="ct-ic wc" /> },
-  { k: 'here', b: 'A person, here', s: 'Live chat on the website', ic: IC('M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z') },
-  { k: 'mail', b: 'E-mail', s: 'Usually the same day', ic: IC('M3 6h18v12H3zM3 7l9 6 9-6') },
-  { k: 'tel', b: 'Call the shop', s: '+971 4 273 3031', ltr: true, href: 'tel:' + site.contact.storeTel, ic: IC('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2') },
-  { k: 'map', b: 'Visit us', s: 'Al Murar, Deira, Dubai', href: site.contact.mapsLink, ic: IC('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z') },
+  { k: 'sam', b: 'Samsoom', s: 'Instant answers, any time of day', ic: <LiveSam size={34} pose="idle" /> },
+  { k: 'wa', b: 'WhatsApp', s: 'A person replies', ic: <BrandLogo k="wa" /> },
+  { k: 'wc', b: 'WeChat', s: 'A person replies', ic: <BrandLogo k="wc" /> },
+  { k: 'here', b: 'A person, here', s: 'Live chat on the website', ic: <BrandLogo k="web" /> },
+  { k: 'mail', b: 'E-mail', s: 'Usually the same day', ic: <BrandLogo k="mail" /> },
+  { k: 'tel', b: 'Call the shop', s: '+971 4 273 3031', ltr: true, href: 'tel:' + site.contact.storeTel, ic: <BrandLogo k="call" /> },
+  { k: 'map', b: 'Visit us', s: 'Al Murar, Deira, Dubai', href: site.contact.mapsLink, ic: <img src="/icons/google-maps.svg" alt="" /> },
 ];
 
 export default function ChatChoice() {
@@ -54,34 +59,27 @@ export default function ChatChoice() {
     if (k === 'wa' || k === 'wc' || k === 'mail') { setOpen(false); window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: k, text: pre.text || context() } })); }
   };
   if (!open) return null;
+  const rows = ROWS.map((r, k) => {
+    const inner = (<><span className={'sgc-i ' + r.k}>{r.ic}</span><span className="sgc-t"><b>{r.k === 'wa' ? 'WhatsApp' : r.k === 'wc' ? 'WeChat' : T(r.b)}</b><small dir={r.ltr ? 'ltr' : undefined}>{r.ltr ? r.s : T(r.s)}</small></span><svg className="sgc-a" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></>);
+    const st = { ['--k' as string]: k } as React.CSSProperties;
+    return r.href
+      ? <a key={r.k} className={'sgc k-' + r.k} style={st} href={r.href} target={r.k === 'map' ? '_blank' : undefined} rel="noopener noreferrer" onClick={() => setOpen(false)}>{inner}</a>
+      : <button key={r.k} type="button" className={'sgc k-' + r.k} style={st} onClick={() => go(r.k)}>{inner}</button>;
+  });
+  // R40 H40 / H54 (owner: "in 'how would you like to contact us' Samsoom is too zoomed in, his full body isn't showing";
+  // "pop-ups must share rules"): the same stage card as welcome, language and currency; he stands full-body on his stage
+  if (mode !== 'person') return (
+    <StageCard wide label={T('Chat with us')} closeLabel={T('Close')} onClose={() => { setOpen(false); play('close'); }} sam={<LiveSam size={150} mood="idle" play="wave" />} badge={BADGE.chat} title={T('How would you like to reach us?')}>
+      <p className="sgp-p sgc-p">{T('Pick any way. A person from the shop replies, Samsoom answers straight away.')}</p>
+      <span className="sgc-g">{rows}</span>
+    </StageCard>
+  );
   return (
     <div className="wc-veil ct-veil cc-veil" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
-      <div className={'cc-card' + (mode === 'person' ? ' wide' : ' cc3')} role="dialog" aria-modal="true" aria-label={T('Chat with us')}>
+      <div className="cc-card wide" role="dialog" aria-modal="true" aria-label={T('Chat with us')}>
         <button type="button" className="wc-x" aria-label={T('Close')} onClick={() => setOpen(false)}>✕</button>
-        {mode === 'person' ? (<>
-          <button type="button" className="cc-back" onClick={() => setMode('')}>← {T('Back')}</button>
-          <LiveChat initial={pre.text ? pre.text.replace(/\*/g, '') : ''} />
-        </>) : (<>
-          {/* owner (19 Nov): "contact us / chat with us is Samsoom talking with a list of all contacts one after the
-              other, not the squared table": the same card as the system notices, Samsoom on top, every way in a list */}
-          {/* owner (19 Nov, round 2): "too long down; make it like the language chooser, horizontal": Samsoom on a graphite
-              panel on the left, every way in a two-column grid on the right */}
-          {/* R14 (owner: "like the way Samsoom appears when he asks: did you call them?"): the system-notice card. Samsoom
-              in his circle sitting on top, one title, one line, then every way to reach us */}
-          <span className="cc-sam" aria-hidden="true"><LiveSam fit size={112} pose="happy" /></span>
-          <b className="cc-h">{T('How would you like to reach us?')}</b>
-          <p className="cc-p2">{T('Pick any way. A person from the shop replies, Samsoom answers straight away.')}</p>
-          <div className="cc-list">
-            {ROWS.map((r, k) => {
-              const inner = (<><span className={'cc-li ' + r.k}>{r.ic}</span><span className="cc-lt"><b>{r.k === 'wa' ? 'WhatsApp' : r.k === 'wc' ? 'WeChat' : T(r.b)}</b><small dir={r.ltr ? 'ltr' : undefined}>{r.ltr ? r.s : T(r.s)}</small></span><i className="cc-la" aria-hidden="true">›</i></>);
-              const st = { ['--k' as string]: k } as React.CSSProperties;
-              const href = r.k === 'mail' && pre.text ? r.href + '?subject=' + encodeURIComponent(pre.subject || T('Website enquiry')) + '&body=' + encodeURIComponent(pre.text.replace(/\*/g, '')) : r.href;
-              return href
-                ? <a key={r.k} className={'cc-row k-' + r.k} style={st} href={href} target={r.k === 'map' ? '_blank' : undefined} rel="noopener noreferrer" onClick={() => setOpen(false)}>{inner}</a>
-                : <button key={r.k} type="button" className={'cc-row k-' + r.k} style={st} onClick={() => go(r.k)}>{inner}</button>;
-            })}
-          </div>
-        </>)}
+        <button type="button" className="cc-back" onClick={() => setMode('')}>← {T('Back')}</button>
+        <LiveChat initial={pre.text ? pre.text.replace(/\*/g, '') : ''} />
       </div>
     </div>
   );

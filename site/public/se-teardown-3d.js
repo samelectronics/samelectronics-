@@ -17,6 +17,11 @@ export async function mount(host, state) {
   const PI = Math.PI;
   const canvas = host.querySelector('canvas'); if (canvas) canvas.style.pointerEvents = 'none'; /* R10: the scene never takes clicks (the Skip button and links stay clickable) */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false, logarithmicDepthBuffer: true }); renderer.debug.checkShaderErrors = false; /* owner (28 Oct, lag): no buffer copy each frame, no shader-log stalls */ // R6 §05 A: no depth fighting on the back-cover edge at any distance
+  /* Three's own compileAsync polls with setTimeout and throws, uncaught, if a material's program is gone (scene disposed or a fast scroll away mid-compile): "Cannot read properties of undefined (reading 'isReady')". Same behaviour, but the poll is guarded and gives up when the program is gone or after ~3 s. */
+  renderer.compileAsync = function (sc, cm) {
+    let set; try { set = renderer.compile(sc, cm); } catch (e) { return Promise.resolve(); }
+    return new Promise((res) => { let n = 0; const tick = () => { try { set.forEach((m) => { const pr = renderer.properties.get(m).currentProgram; if (!pr || pr.isReady()) set.delete(m); }); } catch (e) { return res(); } if (set.size && ++n < 300) setTimeout(tick, 10); else res(); }; tick(); });
+  };
   // R10 perf: a browser drawing 3D without a graphics card (software WebGL) renders at a lower density so the page never stalls
   const SWGL = (() => { try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software/i.test(e ? String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''); } catch (x) { return false; } })();
   renderer.setPixelRatio(SWGL ? 0.6 : Math.min(window.devicePixelRatio || 1, 1.25) /* R12 speed: 1.25× max */);
@@ -123,7 +128,7 @@ export async function mount(host, state) {
   const labelTex = tex(640, 908, (x, w, h) => {
     x.fillStyle = '#121315'; x.fillRect(0, 0, w, h);
     x.fillStyle = '#F2F3F4'; x.font = '700 40px "Space Grotesk", sans-serif'; x.fillText('Li-ion Polymer Battery', 40, 96);
-    x.font = '500 25px Inter, sans-serif'; ['Rated capacity  4,820 mAh  ·  18.65 Wh', 'Typical capacity  5,000 mAh', 'Nominal voltage  3.87 V', 'Charge limit  4.45 V'].forEach((t, i) => x.fillText(t, 40, 160 + i * 40));
+    x.font = '500 25px Inter, sans-serif'; ['Rechargeable battery pack', 'Tested before it leaves Deira', 'Capacity and voltage:', 'as printed for your model'].forEach((t, i) => x.fillText(t, 40, 160 + i * 40));
     x.fillStyle = 'rgba(242,243,244,.25)'; x.fillRect(40, 340, w - 80, 2);
     x.fillStyle = 'rgba(242,243,244,.7)'; x.font = '400 18px Inter, sans-serif'; ['Do not disassemble, puncture, crush or heat above 60 °C.', 'Use only a compatible charger. Do not short-circuit.', 'Replace only with a battery of the same type.', 'Dispose of used batteries according to local rules.'].forEach((t, i) => x.fillText(t, 40, 384 + i * 28));
     x.strokeStyle = '#F2F3F4'; x.lineWidth = 3; x.strokeRect(46, 530, 52, 64); x.beginPath(); x.moveTo(40, 524); x.lineTo(104, 600); x.moveTo(104, 524); x.lineTo(40, 600); x.stroke();
@@ -145,7 +150,7 @@ export async function mount(host, state) {
   const backGrad = tex(256, 512, (x, w2, h2) => { const g = x.createLinearGradient(0, 0, w2 * 0.35, h2); g.addColorStop(0, '#45474C'); g.addColorStop(0.45, '#33353A'); g.addColorStop(1, '#232428'); x.fillStyle = g; x.fillRect(0, 0, w2, h2); for (let i = 0; i < 2600; i++) { x.fillStyle = 'rgba(255,255,255,' + (rand() * 0.025).toFixed(3) + ')'; x.fillRect(rand() * w2, rand() * h2, 1, 1); } });
   const brushC = tex(256, 256, (x, w2, h2) => { x.fillStyle = '#b9bdc2'; x.fillRect(0, 0, w2, h2); for (let r = 2; r < 128; r += 0.7) { const v = 150 + Math.round(rand() * 105); x.strokeStyle = 'rgba(' + v + ',' + v + ',' + (v + 4) + ',.5)'; x.lineWidth = 0.6; x.beginPath(); x.arc(w2 / 2, h2 / 2, r, 0, PI * 2); x.stroke(); } });
   const emT = (() => { const S = 512, c = cvs(S, S), x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, S, S); if (logoImg) { const t2 = cvs(S, S), y2 = t2.getContext('2d'); y2.drawImage(logoImg, 0, 0, S, S); try { const d = y2.getImageData(0, 0, S, S), a = d.data, o = x.createImageData(S, S); for (let i = 0; i < a.length; i += 4) { const lum = (a[i] + a[i + 1] + a[i + 2]) / 765, v = a[i + 3] > 10 ? Math.round(Math.max(0, Math.min(1, (0.78 - lum) / 0.5)) * 255) : 0; o.data[i] = o.data[i + 1] = o.data[i + 2] = v; o.data[i + 3] = 255; } x.putImageData(o, 0, 0); } catch (e) {} } x.strokeStyle = '#fff'; x.lineWidth = 9; x.beginPath(); x.arc(S / 2, S / 2, S / 2 - 8, 0, PI * 2); x.stroke(); const t = new THREE.CanvasTexture(c); t.anisotropy = ANI; return t; })();
-  const islShT = tex(256, 512, (x, w2, h2) => { x.shadowColor = 'rgba(0,0,0,.9)'; x.shadowBlur = 26; x.fillStyle = 'rgba(0,0,0,.9)'; x.beginPath(); x.roundRect(30, 30, w2 - 60, h2 - 60, 60); x.fill(); });
+  const islShT = tex(256, 512, (x, w2, h2) => { x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 24; x.fillStyle = 'rgba(0,0,0,.8)'; x.beginPath(); x.roundRect(48, 48, w2 - 96, h2 - 96, (w2 - 96) / 2); x.fill(); });
   const std = (o) => new THREE.MeshStandardMaterial(o), phy = (o) => new THREE.MeshPhysicalMaterial(o);
   const M = {
     alu: phy({ color: 0x8f949a, metalness: 1, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 2.8 }), /* R12 (owner: edges looked fake): brushed natural titanium that catches the studio light */
@@ -187,12 +192,12 @@ export async function mount(host, state) {
   };
 
   const phone = new THREE.Group(); scene.add(phone);
-  const NAMES = ['Screen', 'Frame', 'Flex cables', 'Logic board', 'Battery', 'Cameras', 'Small parts', 'Back glass'];
+  const NAMES = ['Screen', 'Frame', 'Flex cables', 'Audio & sensors', 'Battery', 'Cameras', 'Small parts', 'Back glass'];
   const baseZ = [0.059, 0, -0.015, -0.053, -0.016, -0.035, -0.05, -0.066];
   const APER = [], SCREWS = [];
   const L = NAMES.map((n, s) => { const g = new THREE.Group(); g.name = n; g.position.z = baseZ[s]; phone.add(g); return g; });
   const SG = [0.013, -0.013].map((z) => { const g = new THREE.Group(); g.position.z = z; L[0].add(g); return g; });
-  const ISL = { x: 0.45, y: 0.95, w: 0.42, h: 1.06, r: 0.2 }, LENS = [[0.45, 1.25, 0.135], [0.45, 0.95, 0.12], [0.45, 0.65, 0.12]];
+  const ISL = { x: 0.41, y: 0.91, w: 0.4, h: 1.04, r: 0.2 }, LENS = [[0.41, 1.21, 0.135], [0.41, 0.91, 0.12], [0.41, 0.61, 0.12]]; // R55: clear of the edge and of the rounded corner
   const ribbon = (g, pts, wd, z) => { for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], v = Math.abs(x1 - x2) < 1e-6; g.add(rb(v ? wd : Math.abs(x2 - x1) + wd, v ? Math.abs(y2 - y1) + wd : wd, 0.007, 0.003, v ? M.amber : M.amberH, (x1 + x2) / 2, (y1 + y2) / 2, z)); } };
   const b2b = (g, x, y, z, rot = 0) => { const sf = rb(0.24, 0.1, 0.004, 0.0015, M.steel, x, y, z - 0.015); sf.rotation.z = rot; g.add(sf); const a = rb(0.2, 0.075, 0.026, 0.008, M.black, x, y, z); a.rotation.z = rot; g.add(a); const b = rb(0.17, 0.02, 0.006, 0.002, M.gold, x, y, z + 0.015); b.rotation.z = rot; g.add(b); };
   const caps = (g, n, region, z, avoid = []) => { let k = 0, guard = 0; while (k < n && guard++ < n * 30) { const x = region[0] + rand() * (region[1] - region[0]), y = region[2] + rand() * (region[3] - region[2]); if (avoid.some(([a, b, c, d]) => x > a && x < b && y > c && y < d)) continue; const big = rand() < 0.2, w = big ? 0.05 : 0.028, h = big ? 0.028 : 0.016; const m = [M.capA, M.capB, M.capC, M.steel][Math.floor(rand() * 4)]; const c = rb(w, h, 0.016, 0.003, m, x, y, z); if (rand() < 0.5) c.rotation.z = PI / 2; g.add(c); k++; } };
@@ -238,7 +243,7 @@ export async function mount(host, state) {
     const coax = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.69, -1.18, z), new THREE.Vector3(-0.69, -0.4, z), new THREE.Vector3(-0.69, 0.6, z), new THREE.Vector3(-0.685, 1.24, z), new THREE.Vector3(-0.6, 1.38, z)]);
     g.add(mesh(new THREE.TubeGeometry(coax, 60, 0.011, 10), std({ color: 0x5a5d62, roughness: 0.5 })));
     [[-0.69, -1.18], [-0.6, 1.38]].forEach(([x, y]) => g.add(cyl(0.022, 0.02, M.gold, x, y, z))); }
-  // 4 · Logic board
+  // 4 · Audio & sensors (H.2.8a): the carrier with the earpiece, proximity/light sensors and microphone we sell; no board sale
   { const g = L[3], t = 0.022, zt = t / 2;
     const bs = new THREE.Shape(); bs.moveTo(-0.66, 0.2); bs.lineTo(0.2, 0.2); bs.lineTo(0.2, 1.42); bs.lineTo(-0.66, 1.42); bs.lineTo(-0.66, 0.2);
     holesF.slice(0, 3).forEach(([x, y]) => bs.holes.push(Ci(0.016, x, y)));
@@ -248,7 +253,21 @@ export async function mount(host, state) {
     b2b(g, 0.02, 0.28, zt + 0.013); b2b(g, -0.5, 0.24, zt + 0.013); b2b(g, 0.08, 1.3, zt + 0.013, PI / 2);
     g.add(rb(0.16, 0.08, 0.03, 0.006, M.steel, -0.6, 0.86, zt + 0.015));
     caps(g, 40, [-0.64, 0.18, 0.22, 1.4], zt + 0.008, [[-0.6, 0.06, 0.78, 1.34], [-0.64, -0.24, 0.45, 0.76], [-0.05, 0.14, 0.55, 0.77], [-0.35, -0.09, 0.24, 0.42], [-0.62, -0.38, 0.19, 0.3], [-0.1, 0.14, 0.22, 0.34], [0, 0.16, 1.18, 1.42], [-0.7, -0.5, 0.78, 0.95], [0, 0.14, 0.87, 1.03]]);
+    { const ep = rb(0.24, 0.052, 0.03, 0.02, M.black, -0.33, 1.37, zt + 0.016); g.add(ep); for (let i = 0; i < 9; i++) g.add(rb(0.012, 0.03, 0.004, 0.003, M.steel, -0.43 + i * 0.025, 1.37, zt + 0.033)); // earpiece + grille
+      g.add(rb(0.05, 0.05, 0.018, 0.012, M.black, -0.08, 1.37, zt + 0.01)); g.add(cyl(0.012, 0.006, M.soc, -0.03, 1.37, zt + 0.02)); // proximity + light sensors
+      g.add(cyl(0.034, 0.026, M.steel, 0.13, 0.45, zt + 0.014)); g.add(cyl(0.016, 0.006, M.black, 0.13, 0.45, zt + 0.03)); } // microphone
     [[-0.6, 1.36], [0.14, 1.36], [-0.6, 0.27]].forEach(([x, y]) => { g.add(cyl(0.032, 0.012, M.steel, x, y, zt + 0.006)); const c = rb(0.04, 0.008, 0.004, 0.001, M.aluDark, x, y, zt + 0.013); g.add(c); const c2 = c.clone(); c2.rotation.z = PI / 2; g.add(c2); }); }
+  // R40 H34 (owner: "update the teardown parts, better, some more, ultra real"; CC47: "we sell parts, not whole boards"): the audio
+  // parts themselves: earpiece module on its sensor flex, microphone board, vibration motor and the loudspeaker box
+  const AUD = new THREE.Group(); L[3].add(AUD); AUD.position.z = 0.026; // R55 (owner: "the back has a weird part sticking out"): the loudspeaker box is deeper than the gap behind the back glass, so it sits forward while the phone is closed (see pose)
+  { const g = AUD, z = 0.012, blk = std({ color: 0x1b1c1e, roughness: 0.55, metalness: 0.15 }), msh = std({ map: tex(128, 64, (x, w, h) => { x.fillStyle = '#8f9499'; x.fillRect(0, 0, w, h); for (let j = 0; j < 16; j++) for (let i = 0; i < 32; i++) { x.fillStyle = (i + j) % 2 ? '#2a2c2f' : '#c9cdd1'; x.fillRect(i * 4 + 0.6, j * 4 + 0.6, 2.8, 2.8); } }), metalness: 0.9, roughness: 0.35 });
+    g.add(rb(0.54, 0.15, 0.05, 0.03, blk, 0.0, 1.39, z)); g.add(rb(0.5, 0.115, 0.05, 0.024, M.steel, 0.0, 1.39, z + 0.006)); { const q = mesh(new THREE.PlaneGeometry(0.4, 0.07), msh, 0, 1.39, z + 0.0315); g.add(q); }
+    ribbon(g, [[0.3, 1.39], [0.44, 1.39], [0.44, 1.1]], 0.07, z - 0.012); b2b(g, 0.44, 1.08, z + 0.004);
+    ribbon(g, [[-0.3, 1.39], [-0.56, 1.39]], 0.09, z - 0.012); g.add(rb(0.09, 0.07, 0.03, 0.012, blk, -0.42, 1.39, z + 0.006)); g.add(cyl(0.02, 0.012, M.lens, -0.44, 1.39, z + 0.022)); g.add(cyl(0.013, 0.012, M.lens, -0.4, 1.39, z + 0.022)); g.add(rb(0.05, 0.05, 0.022, 0.008, M.steel, -0.55, 1.39, z + 0.004));
+    ribbon(g, [[-0.5, -0.86], [0.12, -0.86], [0.12, -1.08]], 0.09, z - 0.012); g.add(rb(0.17, 0.13, 0.012, 0.012, M.pcb, -0.52, -0.86, z)); g.add(rb(0.11, 0.08, 0.036, 0.008, M.steel, -0.52, -0.86, z + 0.018)); g.add(cyl(0.012, 0.004, M.hole, -0.52, -0.86, z + 0.037, 20)); b2b(g, -0.22, -0.86, z + 0.004);
+    g.add(rb(0.34, 0.17, 0.075, 0.026, M.steel, 0.46, -0.86, z + 0.012)); g.add(rb(0.2, 0.1, 0.004, 0.002, blk, 0.44, -0.86, z + 0.05)); [[0.32, -0.8], [0.6, -0.8], [0.32, -0.92], [0.6, -0.92]].forEach(([x, y]) => g.add(cyl(0.011, 0.004, M.aluDark, x, y, z + 0.05, 16)));
+    { const sp = new THREE.Shape(); sp.moveTo(-0.66, -1.5); sp.lineTo(0.42, -1.5); sp.quadraticCurveTo(0.5, -1.5, 0.5, -1.42); sp.lineTo(0.5, -1.2); sp.quadraticCurveTo(0.5, -1.12, 0.42, -1.12); sp.lineTo(-0.3, -1.12); sp.lineTo(-0.38, -1.04); sp.lineTo(-0.58, -1.04); sp.quadraticCurveTo(-0.66, -1.04, -0.66, -1.12); sp.closePath(); g.add(mesh(extr(sp, 0.07, 0.008), blk, 0, 0, z)); }
+    g.add(rb(0.62, 0.26, 0.02, 0.04, M.steel, 0.1, -1.31, z + 0.044)); { const q = mesh(new THREE.PlaneGeometry(0.54, 0.19), msh, 0.1, -1.31, z + 0.0552); g.add(q); } for (let i = 0; i < 3; i++) g.add(rb(0.05, 0.026, 0.02, 0.006, M.gold, -0.56, -1.2 - i * 0.07, z + 0.044)); g.add(cyl(0.034, 0.012, M.aluDark, -0.48, -1.11, z + 0.045)); g.add(cyl(0.017, 0.014, M.hole, -0.48, -1.11, z + 0.046)); }
   // 4 · Battery — foil seam, black pouch, label, connector, pull tabs
   { const g = L[4];
     g.add(rb(1.03, 1.41, 0.05, 0.04, M.foil, 0, -0.51, -0.008));
@@ -279,7 +298,7 @@ export async function mount(host, state) {
       [[0.1, 0.122, M.black, -0.0449], [0.055, 0.082, M.lensIn, -0.0452], [0.03, 0.036, M.ring, -0.0455]].forEach(([r0, r1, mt, z]) => { const rg = mesh(new THREE.RingGeometry(r0, r1, 48), mt, x, y, z); rg.rotation.y = PI; rg.castShadow = false; g.add(rg); });
       const Rd = 0.224, dome = mesh(new THREE.SphereGeometry(Rd, 48, 12, 0, PI * 2, 0, 0.62), M.lensCoat, x, y, -0.0447 + 0.55 * Rd * Math.cos(0.62)); dome.rotation.x = -PI / 2; dome.scale.set(1, 0.55, 1); dome.castShadow = false; dome.renderOrder = 3; g.add(dome); });
     { const sh = mesh(new THREE.PlaneGeometry(ISL.w + 0.2, ISL.h + 0.2), M.islSh, ISL.x, ISL.y - 0.02, -0.0113); sh.rotation.y = PI; sh.castShadow = false; sh.renderOrder = 1; g.add(sh); }
-    g.add(cyl(0.046, 0.006, M.ringB, 0.1, 1.22, -0.0125)); { const fl = mesh(new THREE.CircleGeometry(0.036, 40), M.flash, 0.1, 1.22, -0.0157); fl.rotation.y = PI; fl.castShadow = false; g.add(fl); const mc = mesh(new THREE.CircleGeometry(0.011, 24), M.hole, 0.1, 1.07, -0.0113); mc.rotation.y = PI; mc.castShadow = false; g.add(mc); }
+    g.add(cyl(0.046, 0.006, M.ringB, 0.06, 1.21, -0.0125)); { const fl = mesh(new THREE.CircleGeometry(0.036, 40), M.flash, 0.06, 1.21, -0.0157); fl.rotation.y = PI; fl.castShadow = false; g.add(fl); const mc = mesh(new THREE.CircleGeometry(0.011, 24), M.hole, 0.06, 1.06, -0.0113); mc.rotation.y = PI; mc.castShadow = false; g.add(mc); }
     { const em = mesh(new THREE.CircleGeometry(0.2, 72), M.emblem, 0, -0.12, -0.0122); em.rotation.y = PI; em.castShadow = false; em.receiveShadow = false; M.emblem.polygonOffset = true; M.emblem.polygonOffsetFactor = -2; M.emblem.polygonOffsetUnits = -2; em.renderOrder = 2; g.add(em); }
     { const ad = Sh(W - 0.03, H - 0.03, R - 0.015); ad.holes.push(Hp(W - 0.07, H - 0.07, R - 0.035)); const am = mesh(flat(ad), std({ color: 0x0c0c0d, roughness: 0.9 }), 0, 0, 0.0081); am.castShadow = false; g.add(am); }
     const coil = mesh(new THREE.PlaneGeometry(0.88, 0.88), M.coil, 0, -0.32, 0.0115); coil.castShadow = false; g.add(coil); }
@@ -299,13 +318,68 @@ export async function mount(host, state) {
   L.forEach((g) => g.traverse((m) => { if (m.isMesh && (Array.isArray(m.material) ? m.material : [m.material]).some((mt) => mt.transparent)) m.castShadow = false; }));
   const ringGeo = (() => { const s = Sh(W + 0.045, H + 0.045, R + 0.022); s.holes.push(Hp(W + 0.012, H + 0.012, R + 0.006)); return new THREE.ShapeGeometry(s, 24); })();
   const rings = L.map((g) => { const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); g.add(m); return m; });
+
+  // R36 G3 (owner: "hovering a family brings the part out of the phone; Tools come out behind the phone, Accessories from the
+  // front: a screen protector peels off"): two pieces that are not phone layers. The protector lies on the glass and peels
+  // away from its left edge with a lit yellow rim; the tools wait hidden behind the phone and slide out from behind it.
+  const accPiv = new THREE.Group(); accPiv.position.set(0, 0, 0.1); phone.add(accPiv); accPiv.visible = false;
+  // R40 H35: a real sheet of tempered glass (printed black border, camera hole, a streak of light). It is a fine grid that BENDS:
+  // the top corner lifts, the curl runs down the whole phone, the sheet springs straight and stands beside the phone.
+  const PW = W * 0.965, PH = H * 0.975, PR = R * 0.93, pNx = 26, pNy = 56;
+  const protT = tex(512, Math.round(512 * PH / PW), (x, w, h) => { const u = w / PW, rad = PR * u; x.clearRect(0, 0, w, h); const g = x.createLinearGradient(0, 0, w, h * 0.7); g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(0.3, 'rgba(255,255,255,.1)'); g.addColorStop(0.31, 'rgba(255,255,255,.26)'); g.addColorStop(0.46, 'rgba(255,255,255,.12)'); g.addColorStop(0.47, 'rgba(255,255,255,.05)'); g.addColorStop(1, 'rgba(255,255,255,.12)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.strokeStyle = '#0B0C0D'; x.lineWidth = 0.075 * u; x.beginPath(); x.roundRect(0, 0, w, h, rad); x.stroke(); x.fillStyle = '#0B0C0D'; [[0, 0, 1, 1], [w, 0, -1, 1], [0, h, 1, -1], [w, h, -1, -1]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(a + c * rad, b); x.quadraticCurveTo(a, b, a, b + d * rad); x.fill(); });
+    x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(w / 2, 0.115 * u, 0.045 * u, 0, PI * 2); x.fill(); });
+  const protM = new THREE.MeshPhysicalMaterial({ map: protT, transparent: true, opacity: 1, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false });
+  const protG = new THREE.PlaneGeometry(PW, PH, pNx, pNy), prot = new THREE.Mesh(protG, protM); prot.frustumCulled = false; prot.renderOrder = 6; accPiv.add(prot);
+  { const a = protG.attributes.position, uv = protG.attributes.uv; for (let i = 0; i < a.count; i++) { const y = a.getY(i), ov = Math.max(0, Math.abs(y) - (PH / 2 - PR)), hw = PW / 2 - (PR - Math.sqrt(Math.max(0, PR * PR - ov * ov))), x = (a.getX(i) / (PW / 2)) * hw; a.setX(i, x); uv.setX(i, x / PW + 0.5); } protG.userData.b = a.array.slice(); }
+  const bendProt = (k, HD) => { // k 0 lying on the glass · 0..0.62 the curl travels · 0.5..1 the sheet springs flat beside the phone
+    const a = protG.attributes.position, b = protG.userData.b, c = Math.cos(0.95), n = Math.sin(0.95), dm = (PW / 2) * c + (PH / 2) * n - PR * 0.4, k1 = Math.min(1, k / 0.62), k2 = eio(cl((k - 0.5) / 0.5)), s0 = dm * (1 - 2.05 * k1 * k1 * (3 - 2 * k1)), rad = 0.42 + 0.5 * k1, mx2 = 1.9 * (1 - k2);
+    for (let i = 0; i < a.count; i++) { const x = b[i * 3], y = b[i * 3 + 1], d = x * -HD * c + y * n, q = d - s0; if (q <= 0 || mx2 < 0.002) { a.setXYZ(i, x, y, 0); continue; }
+      const th = Math.min(q / rad, mx2), ex = q - th * rad, dn = rad * Math.sin(th) + ex * Math.cos(th) - q, z = rad * (1 - Math.cos(th)) + ex * Math.sin(th); a.setXYZ(i, x + dn * -HD * c, y + dn * n, z); }
+    a.needsUpdate = true; protG.computeVertexNormals(); accPiv.position.set(HD * k2 * 1.13 * W, 0.0, 0.1 + 0.3 * Math.sin(PI * k2)); accPiv.rotation.set(0, -HD * 0.34 * k2, 0); };
+  // the bench tools, turned and milled like the real ones: precision screwdriver, ESD tweezers, nylon spudger, pry pick, suction cup
+  const tolG = new THREE.Group(); tolG.position.set(0, 0, -0.16); phone.add(tolG); tolG.visible = false;
+  { const yel = phy({ color: 0xf7c032, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.15, emissive: 0xf7b010, emissiveIntensity: 0.35 }), blk = phy({ color: 0x5a5d62, roughness: 0.46, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 1.6 }), stl = std({ color: 0xd9dde1, metalness: 1, roughness: 0.2 }), esd = phy({ color: 0x8b9096, roughness: 0.3, metalness: 0.95, clearcoat: 0.4, envMapIntensity: 1.8 });
+    const lathe = (pts, m, seg = 48) => mesh(new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), seg), m);
+    const drv = new THREE.Group(); drv.add(lathe([[0, 0.98], [0.07, 0.98], [0.086, 0.965], [0.086, 0.925], [0.07, 0.91], [0, 0.91]], stl)); drv.add(lathe([[0, 0.905], [0.06, 0.905], [0.078, 0.88], [0.082, 0.72], [0.07, 0.62], [0.07, 0.36], [0.082, 0.26], [0.078, 0.17], [0.05, 0.13], [0, 0.13]], blk)); for (let i = 0; i < 18; i++) { const a = (i / 18) * PI * 2, o = rb(0.012, 0.22, 0.012, 0.004, blk, Math.cos(a) * 0.071, 0.49, Math.sin(a) * 0.071); drv.add(o); }
+    drv.add(lathe([[0.0795, 0.80], [0.0835, 0.80], [0.0835, 0.75], [0.0795, 0.75]], yel)); drv.add(lathe([[0, 0.135], [0.036, 0.135], [0.036, 0.06], [0.022, 0.04], [0.022, -0.5], [0.013, -0.56], [0.013, -0.66], [0.004, -0.7], [0, -0.7]], stl)); drv.position.set(0.36, 0.42, 0.03); drv.rotation.z = -0.1; tolG.add(drv);
+    const tw = new THREE.Group(); [-1, 1].forEach((sd) => { const sp = new THREE.Shape(); sp.moveTo(0, 0.78); sp.bezierCurveTo(sd * 0.1, 0.6, sd * 0.12, 0.1, sd * 0.085, -0.25); sp.bezierCurveTo(sd * 0.06, -0.5, sd * 0.025, -0.7, sd * 0.012, -0.78); sp.lineTo(sd * 0.026, -0.78); sp.bezierCurveTo(sd * 0.05, -0.68, sd * 0.1, -0.46, sd * 0.125, -0.22); sp.bezierCurveTo(sd * 0.17, 0.15, sd * 0.14, 0.62, sd * 0.045, 0.86); sp.lineTo(0, 0.86); sp.closePath(); tw.add(mesh(extr(sp, 0.05, 0.006), esd)); for (let i = 0; i < 7; i++) { const o = rb(0.036, 0.008, 0.054, 0.002, stl, sd * 0.137, 0.12 - i * 0.03, 0.002); o.rotation.z = sd * 0.1; tw.add(o); } }); tw.add(rb(0.1, 0.14, 0.066, 0.016, esd, 0, 0.82, 0)); tw.position.set(-0.02, 0.36, 0.0); tw.rotation.z = 0.1; tolG.add(tw);
+    { const sp = new THREE.Shape(); sp.moveTo(-0.055, 0.66); sp.quadraticCurveTo(0, 0.72, 0.055, 0.66); sp.lineTo(0.045, 0.3); sp.lineTo(0.045, -0.42); sp.lineTo(0.012, -0.74); sp.lineTo(-0.012, -0.74); sp.lineTo(-0.045, -0.42); sp.lineTo(-0.045, 0.3); sp.closePath(); const o = mesh(extr(sp, 0.034, 0.008), blk); o.position.set(-0.32, 0.34, 0); o.rotation.z = 0.2; tolG.add(o); }
+    { const cup = new THREE.Group(); cup.add(lathe([[0, 0.075], [0.05, 0.075], [0.06, 0.05], [0.1, 0.045], [0.2, 0.012], [0.25, -0.02], [0.245, -0.026], [0.18, 0], [0, 0.012]], phy({ color: 0x4a4d52, roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.2, side: THREE.DoubleSide }), 64)); const rg = mesh(new THREE.TorusGeometry(0.085, 0.014, 16, 48), stl, 0, 0.15, 0); cup.add(rg); cup.rotation.x = 1.05; cup.position.set(0.3, -0.84, 0.02); tolG.add(cup); }
+    { const sp = new THREE.Shape(); sp.moveTo(0, -0.21); sp.bezierCurveTo(0.05, -0.2, 0.2, 0.06, 0.18, 0.13); sp.bezierCurveTo(0.15, 0.2, -0.15, 0.2, -0.18, 0.13); sp.bezierCurveTo(-0.2, 0.06, -0.05, -0.2, 0, -0.21); const o = mesh(extr(sp, 0.014, 0.006), yel); o.position.set(-0.22, -0.84, 0.02); o.rotation.z = 0.35; tolG.add(o); } }
+  let accK = 0, tolK = 0;
+  // R40 H33 (owner: "in teardown each part when opened would get a glow outline… it lost that"): the glow follows the REAL edge of the
+  // part that is open. The part alone is drawn as a flat mask, the mask is softened (two cheap passes at a quarter of the size),
+  // and only what lies outside it is painted: a crisp lit edge, then light falling off into the room.
+  const GT0 = (s2) => (s2 === 3 ? AUD : s2 === 8 ? accPiv : s2 === 9 ? tolG : L[s2]);
+  // the real corners of every layer's own part (not the phone's outline): the pointer, the label lines and the caption sit on the part
+  const PB = [...L, accPiv, tolG].map((g, s2) => { const G = GT0(s2), bb = new THREE.Box3(); phone.updateMatrixWorld(true); const inv = G.matrixWorld.clone().invert(); G.traverse((m) => { if (!m.isMesh || rings.includes(m)) return; m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(inv))); }); const { min: a, max: b } = bb, e = []; for (let i = 0; i <= 4; i++) { const u = i / 4; e.push(new THREE.Vector3(a.x, a.y + (b.y - a.y) * u, b.z), new THREE.Vector3(b.x, a.y + (b.y - a.y) * u, b.z)); } return e; });
+  [...L, accPiv, tolG].forEach((g) => g.traverse((m) => { if (m.isMesh && !rings.includes(m)) m.layers.enable(1); }));
+  const OG = (() => {
+    const opt = { depthBuffer: true, type: THREE.UnsignedByteType }, A = new THREE.WebGLRenderTarget(4, 4, opt), B = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), Cc = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false });
+    const flatM = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false }), sc = new THREE.Scene(), oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const vs = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+    const mk = (fs, un, o) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, uniforms: un, depthTest: false, depthWrite: false, toneMapped: false, ...o });
+    const blurM = mk('varying vec2 u; uniform sampler2D t; uniform vec2 d; void main(){ float a = 0., n = 0.; for (int i = -8; i <= 8; i++) { float f = float(i), w = exp(-f * f / 26.); a += texture2D(t, u + d * f).r * w; n += w; } gl_FragColor = vec4(vec3(a / n), 1.); }', { t: { value: null }, d: { value: new THREE.Vector2() } });
+    const outM = mk('varying vec2 u; uniform sampler2D m, g; uniform vec2 px; uniform float k; void main(){ float c = texture2D(m, u).r, e = 0.; for (int i = 0; i < 12; i++) { float a = float(i) * .5236; e = max(e, texture2D(m, u + vec2(cos(a), sin(a)) * px).r); } float o = 1. - c, s = texture2D(g, u).r; float a = clamp(e * o * .95 + pow(s, .8) * o * .85, 0., 1.) * k; vec3 col = mix(vec3(.969, .753, .196), vec3(1., .9, .56), e * o * .55); gl_FragColor = vec4(col * a, a); }',
+      { m: { value: A.texture }, g: { value: Cc.texture }, px: { value: new THREE.Vector2() }, k: { value: 0 } }, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor });
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), outM); q.frustumCulled = false; sc.add(q); const sz = new THREE.Vector2(), cc = new THREE.Color();
+    return (g, k, W1, H1) => { if (!g || k < 0.01) return; renderer.getDrawingBufferSize(sz); const aw = Math.max(2, Math.round(sz.x * 0.6)), ah = Math.max(2, Math.round(sz.y * 0.6)), bw = Math.max(2, Math.round(W1 / 4)), bh = Math.max(2, Math.round(H1 / 4));
+      if (A.width !== aw || A.height !== ah) A.setSize(aw, ah); if (B.width !== bw || B.height !== bh) { B.setSize(bw, bh); Cc.setSize(bw, bh); }
+      const own = g === AUD ? L[3] : g, hid = [phone, ...L, ...L[3].children, accPiv, tolG].map((o) => [o, o.visible]); [...L, accPiv, tolG].forEach((o) => { if (o !== own) o.visible = false; }); if (g === AUD) L[3].children.forEach((o) => { if (o !== AUD) o.visible = false; });
+      const au = renderer.shadowMap.autoUpdate, ac = renderer.autoClear, al = renderer.getClearAlpha(), mask = cam.layers.mask, bg = scene.background; renderer.getClearColor(cc);
+      try { renderer.shadowMap.autoUpdate = false; renderer.autoClear = true; renderer.setClearColor(0x000000, 1); scene.background = null; cam.layers.set(1); scene.overrideMaterial = flatM; renderer.setRenderTarget(A); renderer.render(scene, cam); scene.overrideMaterial = null;
+        q.material = blurM; blurM.uniforms.t.value = A.texture; blurM.uniforms.d.value.set(1 / bw, 0); renderer.setRenderTarget(B); renderer.render(sc, oc); blurM.uniforms.t.value = B.texture; blurM.uniforms.d.value.set(0, 1 / bh); renderer.setRenderTarget(Cc); renderer.render(sc, oc);
+        q.material = outM; outM.uniforms.px.value.set(1.8 / W1, 1.8 / H1); outM.uniforms.k.value = k; renderer.setRenderTarget(null); renderer.autoClear = false; renderer.render(sc, oc);
+      } finally { scene.overrideMaterial = null; scene.background = bg; cam.layers.mask = mask; renderer.setRenderTarget(null); renderer.setClearColor(cc, al); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = au; hid.forEach(([o, v]) => { o.visible = v; }); } };
+  })();
   const YEL = new THREE.Color(0xffd257), WHT = new THREE.Color(0xffffff), GLOW = new THREE.Color(0xf7c032);
   // key-light sweep down the back glass (opening) + one diagonal shine across the front glass (screen lock)
   const vBand = tex(16, 512, (x, w2, h2) => { const g = x.createLinearGradient(0, h2, 0, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.2, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,250,240,.4)'); g.addColorStop(0.8, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w2, h2); });
   const bSweep = new THREE.Mesh(flat(Sh(W - 0.03, H - 0.03, R - 0.015)), new THREE.MeshBasicMaterial({ map: vBand, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: 0 })); bSweep.rotation.y = PI; bSweep.position.z = -0.0125; bSweep.renderOrder = 4; bSweep.visible = false; L[7].add(bSweep);
   const emG = new THREE.Mesh(new THREE.CircleGeometry(0.2, 72), new THREE.MeshBasicMaterial({ color: 0xfff2d8, alphaMap: emT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: 0 })); emG.rotation.y = PI; emG.position.set(0, -0.12, -0.0118); emG.renderOrder = 6; emG.visible = false; L[7].add(emG);
   const dBand = tex(512, 512, (x, w2, h2) => { const g = x.createLinearGradient(0, h2, w2, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.45, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.55)'); g.addColorStop(0.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w2, h2); });
-  const fShine = new THREE.Mesh(flat(Sh(W - 0.03, H - 0.03, R - 0.015)), new THREE.MeshBasicMaterial({ map: dBand, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); fShine.position.z = 0.0115; fShine.renderOrder = 5; fShine.visible = false; SG[0].add(fShine);
+  const fShine = new THREE.Mesh(flat(Sh(W - 0.11, H - 0.11, R - 0.055) /* the light stays on the glass, never over the frame */), new THREE.MeshBasicMaterial({ map: dBand, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); fShine.position.z = 0.0115; fShine.renderOrder = 5; fShine.visible = false; SG[0].add(fShine);
   // Issue 1 · C: the screen is crystal glass, never dead: every ~6s a soft vertical band of light sweeps across it, edge to edge
   // owner (27 Oct): the glass shine runs DIAGONALLY (top-left to bottom-right), a bright thin core inside a wide soft glow
   const hBand = tex(512, 512, (x, w2, h2) => { const g = x.createLinearGradient(0, 0, w2, h2); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.36, 'rgba(255,255,255,0)'); g.addColorStop(0.45, 'rgba(255,250,238,.22)'); g.addColorStop(0.5, 'rgba(255,255,255,.62)'); g.addColorStop(0.55, 'rgba(255,250,238,.22)'); g.addColorStop(0.64, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w2, h2); x.clearRect(0, 0, w2, 3); x.clearRect(0, h2 - 3, w2, 3); x.clearRect(0, 0, 3, h2); x.clearRect(w2 - 3, 0, 3, h2); }); // a clear 3px border: the clamped edge texels stay transparent (no streak at the screen edge)
@@ -512,6 +586,7 @@ export async function mount(host, state) {
     return i;
   };
   const renderAd = (t) => { if (adErr) return -1; try { return renderAd0(t); } catch (e) { adErr = true; renderer.setRenderTarget(null); console.warn('ad', e && e.message); return -1; } };
+  const linked = new Set(); let progsDone = false, listed = false, waitN = 0, emptyN = 0;
   // precompile the commercial's shaders asynchronously so the first frame never stalls; then render 3D chip thumbnails
   let adReady = false;
   const renderThumbs = (TS0, quiet) => { try { resetAd(); const OS = TS0 || 192, TS = Math.min(1024, Math.round(OS * 1.5)), trt = new THREE.WebGLRenderTarget(TS, TS, { samples: 4 }); trt.texture.colorSpace = THREE.SRGBColorSpace; const bg0 = adS.background, cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(); adS.background = null; glint.visible = shG.visible = shB.visible = false;
@@ -532,12 +607,12 @@ export async function mount(host, state) {
     renderer.setRenderTarget(null); vis.forEach(([o, v]) => (o.visible = v)); pr.then(done, done); };
   if (!state.shelf) setTimeout(precompile, 1200);
   // owner (27 Oct): the main stage's shaders too (they used to compile on the first visible frame = a stall on arrival)
-  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { try { renderer.compileAsync(scene, cam).catch(() => {}); } catch (e) {} }); }
+  if (!state.shelf && renderer.compileAsync) { const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { /* R23 #20 (owner: laggy): compile EVERY object's shader, the hidden ones too (finale, reassembly, chips), so jumping to the end of the film never stalls for seconds */ const vis = []; scene.traverse((o) => { vis.push([o, o.visible]); o.visible = true; }); try { renderer.compile(scene, cam); } catch (e) {} vis.forEach(([o, v]) => { o.visible = v; }); listed = true; }, { timeout: 1500 }); } else listed = true;
   state.renderLib = (TS) => renderThumbs(TS, true);
   // final-call ad = Template B of the shared phone-ad engine (se-phone-ad.js); 3D renderAd stays as fallback
   let ad2 = null, ad2Cv = null, ad2Tex = null, ad2Wait = 0;
   const ad2Init = () => { if (ad2 || !window.SETdAd) return ad2; const sp = window.seParts, lib = sp && sp.peek && sp.peek(); /* Urgent 3: the new ad draws the pose shots itself; it no longer waits for the parts library */
-    const w = state.mob ? 720 : 1160; /* R10 C4: rendered sharper */ ad2Cv = cvs(w, Math.round((w * AH) / AW)); ad2 = window.SETdAd.create(ad2Cv, { lib, data: state.adData }); ad2Tex = new THREE.CanvasTexture(ad2Cv); ad2Tex.colorSpace = THREE.SRGBColorSpace; ad2Tex.anisotropy = ANI; state.adTOT = ad2.dur; state.adLogoT = ad2.logoT; return ad2; };
+    const w = state.mob ? 520 : 640; /* R22 #5 speed: the phone screen shows ~300 css px; 640 stays sharp at 2x and paints/uploads 3x less than 1160 */ ad2Cv = cvs(w, Math.round((w * AH) / AW)); ad2 = window.SETdAd.create(ad2Cv, { lib, data: state.adData }); ad2Tex = new THREE.CanvasTexture(ad2Cv); ad2Tex.colorSpace = THREE.SRGBColorSpace; ad2Tex.anisotropy = ANI; state.adTOT = ad2.dur; state.adLogoT = ad2.logoT; return ad2; };
   state.ad2Init = ad2Init;
   state.adShot2 = (t) => { if (!ad2Init()) return null; ad2.draw(t); return ad2Cv.toDataURL('image/jpeg', 0.9); };
   state.adShot = (t) => { if (ad2Init()) return state.adShot2(t); renderAd(t); const px = new Uint8Array(AW * AH * 4); renderer.readRenderTargetPixels(rt, 0, 0, AW, AH, px); const c = cvs(AW, AH), x = c.getContext('2d'), id = x.createImageData(AW, AH); for (let y = 0; y < AH; y++) id.data.set(px.subarray((AH - 1 - y) * AW * 4, (AH - y) * AW * 4), y * AW * 4); x.putImageData(id, 0, 0); const o = cvs(Math.round(AW / 2), Math.round(AH / 2)); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); return o.toDataURL('image/jpeg', 0.9); };
@@ -556,9 +631,9 @@ export async function mount(host, state) {
 
   let act0 = -2, tAct = 0, liftS = new Array(8).fill(0), zMul = 1, orbS = 0, drawT = 0;
   const clO = Array.from({ length: 3 }, () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.9);white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity'; host.appendChild(d); const ln = document.createElementNS('http://www.w3.org/2000/svg', 'path'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', 'rgba(255,255,255,.55)'); ln.setAttribute('stroke-width', '1'); const dt = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dt.setAttribute('r', '2.5'); dt.setAttribute('fill', '#F7C032'); return { d, ln, dt }; });
-  const CLP = [[[-0.5, 1.2], [-0.75, 0], [0, -1.3]], [[-0.75, 0.62], [0.75, 0.98], [0, -1.55]], [[0, -1.42], [0.02, 0.28], [-0.69, 0.6]], [[0.06, 0.95], [0.04, 0.66], [-0.22, 0.33]], [[0, -0.2], [0, -1.0], [0.36, 0.3]], [[0.45, 1.25], [0.45, 0.95], [0.45, 0.65]], [[0, 1.02], [0, -0.42], [-0.5, 1.3]], [[0, 0.6], [0, -0.32], [0.45, 0.95]]];
-  const SPEC0 = [['OLED · INCELL', 'COVER GLASS', 'TOUCH LAYER'], ['ALUMINIUM', 'SIDE KEYS', 'ANTENNA BANDS'], ['CHARGING PORT', 'BOARD-TO-BOARD', 'COAX LINE'], ['PROCESSOR', 'POWER IC', 'STORAGE'], ['LI-ION', 'CHARGE LEVEL', 'CONNECTOR'], ['WIDE', 'ULTRA WIDE', 'MACRO'], ['SIM TRAY', 'SPEAKER', 'SCREWS'], ['BACK GLASS', 'WIRELESS COIL', 'CAMERA RING']];
-  let warmed = false, warmAt = 0; // see tick()
+  const CLP = [[[-0.5, 1.2], [-0.75, 0], [0, -1.3]], [[-0.75, 0.62], [0.75, 0.98], [0, -1.55]], [[0, -1.42], [0.02, 0.28], [-0.69, 0.6]], [[-0.2, 1.39], [-0.52, -0.86], [-0.55, 1.39]], [[0, -0.2], [0, -1.0], [0.36, 0.3]], [[0.41, 1.21], [0.41, 0.91], [0.41, 0.61]], [[0, 1.02], [0, -0.42], [-0.5, 1.3]], [[0, 0.6], [0, -0.32], [0.41, 0.91]]];
+  const SPEC0 = [['OLED · INCELL', 'COVER GLASS', 'TOUCH LAYER'], ['ALUMINIUM', 'SIDE KEYS', 'ANTENNA BANDS'], ['CHARGING PORT', 'BOARD-TO-BOARD', 'COAX LINE'], ['EARPIECE', 'MICROPHONE', 'SENSORS'], ['LI-ION', 'CHARGE LEVEL', 'CONNECTOR'], ['WIDE', 'ULTRA WIDE', 'MACRO'], ['SIM TRAY', 'SPEAKER', 'SCREWS'], ['BACK GLASS', 'WIRELESS COIL', 'CAMERA RING']];
+  let warmed = false, warmAt = 0, warmStep = 0; const WARM_P = [0.18, 0.35, 0.55, 0.75, 0.9, 1]; // see tick()
   let p = 0, alive = true, visible = true, w = 0, hgt = 0, LY = null, camD = 10, dpr = 1, zMin = 1, zS = 0, upp = 0.01, mx = 0, my = 0, tmx = 0, tmy = 0, adClock = 0, lastT = 0;
   const ray = new THREE.Raycaster(), plane0 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), V = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
   const worldAt = (sx, sy, out) => { ray.setFromCamera({ x: (sx / w) * 2 - 1, y: -(sy / hgt) * 2 + 1 }, cam); ray.ray.intersectPlane(plane0, out); return out; };
@@ -584,9 +659,10 @@ export async function mount(host, state) {
   const setGhost = (g, k) => { const key = k.toFixed(2); if (g.userData.gk === key) return; g.userData.gk = key; const want = k < 0.995; g.traverse((m) => { if (!m.isMesh || rings.includes(m)) return; (Array.isArray(m.material) ? m.material : [m.material]).forEach((mt) => { const b = mt.userData.g || (mt.userData.g = { t: mt.transparent, o: mt.opacity, d: mt.depthWrite }); const tr = want || b.t; if (mt.transparent !== tr) { mt.transparent = tr; mt.needsUpdate = true; } mt.opacity = b.o * k; mt.depthWrite = want ? false : b.d; }); }); };
   const tag = document.createElement('div'); tag.style.cssText = 'position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:10px;background:rgba(26,27,29,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(247,192,50,.45),0 12px 28px rgba(0,0,0,.35);color:#FFFFFF;font:500 13px Inter,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity'; host.appendChild(tag);
   const setCam = (z) => { cam.position.set(0, camD * z * 0.1, camD * z); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(); /* 14 Oct §07 D: depth range hugs the phone (was 0.1–400) for clean, stable edges */ const dd = camD * z, nn = Math.max(0.1, dd - 12), ff = dd + 40; if (Math.abs(cam.near - nn) > 0.05 || Math.abs(cam.far - ff) > 0.5) { cam.near = nn; cam.far = ff; cam.updateProjectionMatrix(); } };
-  const bbox = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; L.forEach((g) => { if (!g.visible) return; OUT.forEach((c) => { cv.copy(c).applyMatrix4(g.matrixWorld); const [qx, qy] = proj(cv); x0 = Math.min(x0, qx); x1 = Math.max(x1, qx); y0 = Math.min(y0, qy); y1 = Math.max(y1, qy); }); }); return [x0, x1, y0, y1]; };
+  let extX = 0; /* R40: how far a part stands out to the side: the phone makes room for it, so nothing runs off the edge */
+  const bbox = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; L.forEach((g) => { if (!g.visible) return; OUT.forEach((c) => { cv.copy(c).applyMatrix4(g.matrixWorld); const [qx, qy] = proj(cv); x0 = Math.min(x0, qx); x1 = Math.max(x1, qx); y0 = Math.min(y0, qy); y1 = Math.max(y1, qy); }); }); if (extX) OUT.forEach((c) => { cv.copy(c); cv.x += extX; const [qx] = proj(cv.applyMatrix4(phone.matrixWorld)); x0 = Math.min(x0, qx); x1 = Math.max(x1, qx); }); return [x0, x1, y0, y1]; };
   const anchor = (x) => { phone.position.set(0, 0, 0); phone.updateMatrixWorld(true); worldAt(x, LY.floorY, A); phone.position.set(A.x, A.y, 0); for (let k = 0; k < 2; k++) { phone.updateMatrixWorld(true); phone.position.y += (bbox()[3] - LY.floorY) * upp; } phone.updateMatrixWorld(true); };
-  const pose = (offs, hx) => L.forEach((g, s) => g.position.set(hx ? hx[s] : 0, 0, baseZ[s] + offs[s]));
+  const pose = (offs, hx) => { L.forEach((g, s) => g.position.set(hx ? hx[s] : 0, 0, baseZ[s] + offs[s])); AUD.position.z = 0.026 * (1 - cl((offs[3] - offs[7]) / 0.12)); };
   const upd = () => { worldAt(w / 2, 0, A); worldAt(w / 2, hgt, B); upp = (A.y - B.y) / hgt; };
   // scale: standing phone = LY.Hs (≈75% vh); the camera only pulls back when the exploded stack needs more room
   const measure = () => { L.forEach((g) => (g.visible = true)); phone.quaternion.copy(qI); pose(L.map(() => 0)); zMin = 1; for (let i = 0; i < 3; i++) { setCam(zMin); upd(); anchor(LY.cx); const b = bbox(); const r = (b[3] - b[2]) / LY.Hs; if (isFinite(r) && r > 0.05 && r < 20) zMin *= r; } zS = 0; };
@@ -598,7 +674,7 @@ export async function mount(host, state) {
   let BKD = null; const mkBK = () => { const arr = []; let guard = 0; while (arr.length < 15 && guard++ < 6000) { const r = 20 + Math.pow(Math.random(), 1.2) * 60, x = r + Math.random() * Math.max(1, w - 2 * r), y = hgt * 0.06 + r + Math.random() * Math.max(1, hgt * 0.9 - 2 * r); if (arr.every((o) => Math.hypot(o.x - x, o.y - y) > o.r + r + 40)) arr.push({ x, y, r, th: Math.random() * 6.28, om: 0.05 + Math.random() * 0.12, ph: Math.random() * 6.28, v: 16 + (22 * (r - 20)) / 60, a: 0.17 + Math.random() * 0.13, bp: 4 + Math.random() * 2, rim: Math.random() < 0.45, c: [Math.round(lerp(228, 247, Math.random())), Math.round(lerp(150, 192, Math.random())), Math.round(lerp(36, 50, Math.random()))] }); } arr.w = w; arr.h = hgt; return arr; };
   // G16: render density follows the frame rate (window.seQuality from se-perf.js): 2× when smooth, down to 1.25× while it struggles.
   let prWant = SWGL ? 0.6 : Math.min(window.devicePixelRatio || 1, 1.25); // R12 speed: WebGL at 1.25× max
-  const prNow = () => { const q = window.seQuality; if (SWGL) return prWant; return q && q.level < 1 ? Math.max(Math.min(1.25, prWant), +(prWant * (0.55 + 0.45 * q.level)).toFixed(2)) : prWant; };
+  const prNow = () => { const q = window.seQuality; /* the closed phone at the end is one still object: it gets the sharp picture (owner: "not looking broken") */ if (state.p > 0.93 && (!q || q.level >= 1 || SWGL)) return SWGL ? 1 : Math.min(window.devicePixelRatio || 1, 2); if (SWGL) return prWant; return q && q.level < 1 ? Math.max(Math.min(1.25, prWant), +(prWant * (0.55 + 0.45 * q.level)).toFixed(2)) : prWant; };
   const resize = () => { const rw = host.clientWidth, rh = host.clientHeight, pr = prNow(); if (!rw || (rw === w && rh === hgt && LY && LY.mob === !!state.mob && LY.rtl === (document.documentElement.dir === 'rtl') && pr === renderer.getPixelRatio())) return; w = rw; hgt = rh; renderer.setPixelRatio(pr); renderer.setSize(w, hgt, false); dpr = renderer.getPixelRatio(); refl.width = shd.width = dust.width = canvas.width; refl.height = shd.height = dust.height = canvas.height; cam.aspect = w / Math.max(1, hgt); LY = layout(w, hgt, !!state.mob); camD = hgt / (2 * Math.tan((cam.fov * PI) / 360) * LY.ppu); cam.updateProjectionMatrix(); measure(); };
   const hull = (P) => { P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const q of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); } for (let i = P.length - 1; i >= 0; i--) { const q = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); } up.pop(); lo.pop(); return lo.concat(up); };
   const OFF = 30000;
@@ -606,22 +682,40 @@ export async function mount(host, state) {
   const tmp = document.createElement('canvas'), tx2 = tmp.getContext('2d'), lo = document.createElement('canvas'), lx = lo.getContext('2d');
   const onMove = (e) => { tmx = (e.clientX / (window.innerWidth || 1)) * 2 - 1; tmy = (e.clientY / (window.innerHeight || 1)) * 2 - 1; };
   window.addEventListener('pointermove', onMove, { passive: true });
-  let ioV = null, ioN = null, inView = false, nearV = false, lastDraw = 0;
+  let shN = 0, ioV = null, ioN = null, inView = false, nearV = false, lastDraw = 0;
   const tick = () => {
-    if (!alive) return; if (document.hidden) setTimeout(tick, 60); else requestAnimationFrame(tick);
+    if (!alive) return; if (document.hidden) setTimeout(tick, 60); else requestAnimationFrame(tick); if (window.__seFast) return; /* R40: rests while the page flies past */
     // owner (28 Oct, lag): visibility comes from IntersectionObservers, never from measuring the page every frame
     { if (!ioV) { ioV = new IntersectionObserver(([e]) => { inView = e.isIntersecting && e.boundingClientRect.width > 0; }); ioV.observe(host); ioN = new IntersectionObserver(([e]) => { nearV = e.isIntersecting; }, { rootMargin: '300% 0px 300% 0px' }); ioN.observe(host); }
       visible = inView; const r = { width: nearV ? 1 : 0, top: 0, bottom: 0 }, vh = 1;
       // owner (27 Oct): warm-up. Until it has drawn once, the stage draws one frame (off-screen, invisible) as soon as it is
       // within ~3 screens, so textures upload and shaders link BEFORE the visitor arrives, not on the first scroll into it
-      if (!visible) { if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } return; } }
+      /* R40 (owner: the page freezes while scrolling): the 3D materials are prepared one by one, each on its own small slot and
+         only when the driver says it is ready; nothing is drawn (on screen or off) until all are done, so there is never one long
+         first frame. In view it hurries (a slot every 24 ms); above it, it waits for quiet moments. */
+      const calm = performance.now() - (window.__seScrollAt || 0) > 350;
+      if (!progsDone) { if (!(window.__seBooted || performance.now() > 2500) || (!visible && !calm) || performance.now() - warmAt < (visible ? 24 : 90)) return; warmAt = performance.now();
+        const list = renderer.info.programs || []; if (!listed || !list.length) { if (++emptyN > 120) progsDone = true; return; }
+        const bt = performance.now(); for (;;) { const pr = list.find((q) => !linked.has(q)); if (!pr) { progsDone = true; break; } if (pr.isReady && !pr.isReady() && ++waitN < 60) return; waitN = 0; linked.add(pr); try { pr.getUniforms(); pr.getAttributes(); } catch (e) {} if (performance.now() - bt > 6) return; } }
+      if (!visible) {
+        if (!calm) return;
+        if (!warmed && nearV && (window.__seBooted || performance.now() > 2500) /* owner (17 Nov): warm the 3D up early so the first scroll into it never stutters */ && performance.now() - warmAt > 700) { warmAt = performance.now(); try { frame(); warmed = true; } catch (e) {} } else if (warmed && warmStep < WARM_P.length && nearV && performance.now() - warmAt > 260) { /* R23 #20 (owner: laggy): while the visitor is still above, draw the film once (invisibly) at each key moment, one per idle slot, so every shader the finale and reassembly use is linked before a jump lands there */ warmAt = performance.now(); const keep = state.p, ks = state.stKf; try { state.p = WARM_P[warmStep]; state.snap = true; frame(); } catch (e) {} state.p = keep; state.stKf = ks; state.snap = true; warmStep++; } return; } }
     // R12 speed (owner: fans at full power): full 60 fps only while the scroll is moving the stack; when it is just
     // turning slowly in the studio, 30 fps looks the same and halves the work
     { const now = performance.now(), moving = Math.abs(state.p - p) > 0.0004 || state.snap; if (!moving && now - lastDraw < 31) return; lastDraw = now; }
+    /* R45: a struggling device redraws the soft shadow every third frame (it is the dearest part of the picture and moves slowly) */
+    { const q = window.seQuality, light = SWGL || (q && q.level < 0.8); renderer.shadowMap.autoUpdate = !light; if (light && (shN = (shN + 1) % 3) === 0) renderer.shadowMap.needsUpdate = true; }
     const f0 = performance.now(); try { frame(); window.__tdFt = performance.now() - f0; } catch (e) { if (!window.__tdErr) { window.__tdErr = e.message; console.error('teardown', e); } }
   };
+  // speed (owner: freezes while scrolling): every page measurement the frame needs is taken HERE, once, before the frame
+  // writes anything; measuring after a write (knockout title, spec labels, link line) forced a full page layout 3-4 times a frame
+  let FR = null;
+  const measureFrame = () => { if (!tag.w0 && tag.isConnected && tag.textContent) tag.w0 = tag.offsetWidth || 220;
+    if (LY && LY.mob) { FR = null; return; } const root2 = host.parentElement; if (!root2) { FR = null; return; }
+    const kS = root2.querySelector('[data-ko="s"]'), dots = {}; root2.querySelectorAll('[data-td-dot]').forEach((d) => { dots[d.getAttribute('data-td-dot')] = d.getBoundingClientRect(); });
+    FR = { hr: host.getBoundingClientRect(), kS: kS ? kS.getBoundingClientRect() : null, kW: kS ? kS.offsetWidth : 1, dots }; };
   const frame = () => {
-    resize(); if (!LY) return;
+    resize(); if (!LY) return; measureFrame();
     let snapped = false; if (state.snap) { p = state.p; state.snap = false; snapped = true; } else p += (state.p - p) * (1 - Math.pow(0.84, Math.max(1, Math.min(4, (performance.now() / 1000 - lastT) * 60))));
     const t = performance.now() / 1000, dt = Math.min(0.05, Math.max(0, t - lastT)), mob = LY.mob; lastT = t;
     const rise = sm((p - T.rise0) / (T.rise1 - T.rise0)), pwr = sm((p - T.pwr0) / (T.pwr1 - T.pwr0));
@@ -656,10 +750,15 @@ export async function mount(host, state) {
     const oT2 = state.oT == null ? 9 : state.oT, oVis = cl((oT2 - 1.48) / 0.04), oLit = sm((oT2 - 0.3) / 1.4), oRim = 0, oTr = 1, oo = oVis >= 1 && oLit >= 1 ? 1 : 0, roK = oT2 < 3.4 ? 1 - Math.pow(1 - cl((oT2 - 1.5) / 1.2), 3) : 1, ovK = 0, opR = oLit; oLitG = oLit; oRimG = oRim * (1 - oLit); oTrG = oTr;
     const tA = state.tossAt, tossOn = tA != null, backK = tossOn ? 1 - eio(tA / 1.0) : (state.faceBack || p < 0.178 ? 1 : 0), tossH = !tossOn ? 0 : tA < 0.45 ? 1 - Math.pow(1 - tA / 0.45, 3) : tA < 1.15 ? 1 : tA < 1.95 ? 1 - eio((tA - 1.15) / 0.8) : tA < 2.15 ? -(4 / Math.max(1, (LY.floorY - LY.top) * 0.12)) * Math.sin(PI * cl((tA - 1.95) / 0.2)) : 0, turn = PI * backK + (1 - roK) * 0.35 + PI * 2 * stand;
     const yaw = turn + showW * 0.26 * Math.sin(t * 0.55) + layK * 0.34 * Math.sin(t * 0.35) + yawH; /* R12 (owner): while the layers are apart the stack keeps turning slowly back and forth, never stopping at a side */
-    qS.setFromAxisAngle(Yax, yaw + mx * 0.052 + finW * 0.16 * Math.sin(t * 0.45)); qP.setFromAxisAngle(Xax, my * 0.052 + finW * 0.05 * Math.sin(t * 0.8 + 1)); /* R12 (owner): in the final call the phone floats and turns gently, like it is flying */ phone.quaternion.copy(qP).multiply(qS).multiply(qA);
+    qS.setFromAxisAngle(Yax, yaw); qP.setFromAxisAngle(Xax, 0); /* R33 G17 (owner: "stop tilting the phones"): no mouse lean and no tilted final pose; the phone stands straight, only the layer show turns it */ /* R25 #14 (owner: "no 2D phone in the Teardown"): in the final call the phone holds a three-quarter turn (~21 deg) and a slight forward tilt, so its frame edge, depth and highlights always show; the reel stays readable */ /* R12 (owner): in the final call the phone floats and turns gently, like it is flying */ phone.quaternion.copy(qP).multiply(qS).multiply(qA);
     pose(offs);
     // hover: the ONE real phone opens (no clones): screen lifts off the front and slides right 45% W; any other layer slides right 40% W out of the separated stack
-    { const HD = LY && LY.rtl ? -1 : 1; for (let s = 0; s < 8; s++) { const k = hovT[s]; if (k <= 0.001) continue; if (s === 0) { const xk = 1 - Math.pow(2, -10 * k); L[0].position.x += HD * xk * 0.45 * W; L[0].position.z += xk * 0.04 * W; } else { const xk = 1 - Math.pow(2, -10 * cl((k - 0.1) / 0.9)); L[s].position.x += HD * xk * 1.05 * W; } } } // owner (27 Oct): EVERY part slides the same way, to the right (to the left in Arabic); the phone stays put // Screen: the screen slides right; any other part: the screen (still playing) slides LEFT and the part slides out to the RIGHT, behind it in depth order
+    { const HD = LY && LY.rtl ? -1 : 1; AUD.position.x = 0; for (let s = 0; s < 8; s++) { const k = hovT[s]; if (k <= 0.001) continue; if (s === 0) { const xk = 1 - Math.pow(2, -10 * k); L[0].position.x += HD * xk * 0.45 * W; L[0].position.z += xk * 0.04 * W; } else { const xk = 1 - Math.pow(2, -10 * cl((k - 0.1) / 0.9)); (s === 3 ? AUD : L[s]).position.x += HD * xk * 1.05 * W; } } } // owner (27 Oct): EVERY part slides the same way, to the right (to the left in Arabic); the phone stays put // Screen: the screen slides right; any other part: the screen (still playing) slides LEFT and the part slides out to the RIGHT, behind it in depth order
+    { const HD = LY && LY.rtl ? -1 : 1, hv = finW > 0.5 && state.hover != null ? state.hover : -1;
+      accK = hv === 8 ? Math.min(1, accK + dt / 1.25) : Math.max(0, accK - dt / 0.7); tolK = hv === 9 ? Math.min(1, tolK + dt / 0.6) : Math.max(0, tolK - dt / 0.45);
+      const et = eio(tolK);
+      accPiv.visible = accK > 0.001; if (accPiv.visible) { bendProt(accK, HD); protM.opacity = Math.min(1, accK * 8); }
+      tolG.visible = tolK > 0.001; extX = HD * W * 1.05 * Math.max(eio(cl((accK - 0.35) / 0.65)), et, hovT[3] > 0.001 ? 1 - Math.pow(2, -10 * cl((hovT[3] - 0.1) / 0.9)) : 0); hovK[8] = accK; hovK[9] = tolK; if (tolG.visible) { tolG.position.set(HD * et * 1.0 * W, 0, -0.16 - 0.05 * (1 - et)); tolG.rotation.set(0, -HD * 0.12 * et, -HD * 0.05 * et); tolG.scale.setScalar(0.9 + 0.1 * et); /* R36 G3: out from behind, but kept in view beside the phone */ } }
     // active layer lifts ~20px towards the camera and tilts to show its detail
     { const qi = phone.quaternion.clone().invert(), dirL = V.copy(cam.position).sub(phone.position).normalize().applyQuaternion(qi); L.forEach((g, s2) => { liftS[s2] += ((stepOn && s2 === act ? 1 : 0) - liftS[s2]) * 0.09; if (stK > 0 && stK < 1) liftS[s2] = 0; const k = liftS[s2]; g.position.addScaledVector(dirL, k * 20 * upp); g.rotation.set(-0.07 * k, 0.05 * k, 0); }); }
     phone.scale.setScalar(1);
@@ -673,10 +772,10 @@ export async function mount(host, state) {
       const on = s === act, hk = s === hvI ? hvM : 0, done = lifting && !on && (s < act || (act === -1 && p >= T.sh0));
       const dim = (stepOn ? (on ? 1 : 0.7) : p >= T.sh0 && p < T.re0 ? 0.92 : 1) * (hvI >= 1 && s !== hvI ? 1 - 0.3 * hvM : 1);
       const pulse = 0.5 + 0.5 * Math.sin(t * 4);
-      setLook(g, dim * (0.03 + 0.97 * oLitG), on ? 0.55 + 0.35 * pulse : hk * 0.3); setGhost(g, ghK[s]);
+      setLook(g, dim * (0.03 + 0.97 * oLitG), on ? 0.12 : 0); setGhost(g, ghK[s]);
       const d0 = T.re0 + (6 - s) * T.rs + T.rs * 0.92, spark = s < 7 && p > T.re0 ? Math.max(0, 1 - Math.abs(p - d0) / 0.006) : 0;
-      const ghost = (lifting || (p >= T.re0 && sepUp[s] > 0.02)) && !on ? 0.16 * (1 - sm((p - T.re0) / 0.06)) : 0;
-      const rm = rings[s].material, ro = on ? 0.75 + pulse * 0.2 : Math.max(spark * 0.9, ghost, hk * 0.85);
+      const ghost = 0; /* R23 #12 (owner: "why does the teardown have a weird outline on the left side edge"): the faint white ring around every waiting layer sat on a flat plane and showed beside the part (its left edge); gone */
+      const rm = rings[s].material, ro = Math.max(spark * 0.9, ghost) /* R40 H33: the open part's own edge glows now (OG), not one phone-shaped ring for every part */;
       const sil = oRimG * 0.5; rm.color.copy((on || hk > 0.05 || spark > ghost) && sil < 0.05 ? YEL : WHT); rm.opacity = Math.max(ro, sil); rings[s].visible = rm.opacity > 0.005; if (!rm.clippingPlanes || rm.clippingPlanes[0] !== rimClip) { rm.clippingPlanes = [rimClip]; rm.needsUpdate = true; }
     });
     if (p >= 0.18 && pFr < 0.18) tFr = t; pFr = p; const fk = cl((tt - 0.3) / 1.5), flick = stepOn && act === 0 && fk > 0 && fk < 1 ? Math.sin(PI * fk) * (Math.sin(fk * 47) > -0.2 ? 0.75 : 0.25) : 0;
@@ -686,7 +785,7 @@ export async function mount(host, state) {
       if (state.adT != null) { adClock = state.adT; state.adT = null; }
       const A2 = ad2Init(), TT = A2 ? A2.dur : TOT, LT = A2 ? A2.logoT : LOGO_T;
       const prev = adClock % TT; adClock += dt; const at = adClock % TT; if (prev < LT && at >= LT) window.dispatchEvent(new CustomEvent('se:td-logo'));
-      if (A2) { try { A2.draw(at); ad2Tex.needsUpdate = true; } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad2', e); } } if (M.screen.map !== ad2Tex) { M.screen.map = ad2Tex; M.screen.needsUpdate = true; } }
+      if (A2) { try { const nowA = performance.now(); if (!(nowA - (window.__adDrawAt || 0) < 32)) { window.__adDrawAt = nowA; A2.draw(at); ad2Tex.needsUpdate = true; } /* R22 #5: the reel repaints at 30 fps max */ } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad2', e); } } if (M.screen.map !== ad2Tex) { M.screen.map = ad2Tex; M.screen.needsUpdate = true; } }
       else { try { renderAd(at); } catch (e) { if (!window.__adErr) { window.__adErr = e.message; console.warn('ad', e); } }
       if (M.screen.map !== rt.texture) { M.screen.map = rt.texture; M.screen.needsUpdate = true; } }
     } else { adClock = 0; if (M.screen.map !== scrTex) { M.screen.map = scrTex; M.screen.needsUpdate = true; } try { drawScreen(finW > 0 ? 0 : scr, finW > 0 ? -1 : sw, finW); } catch (e) {} }
@@ -711,14 +810,18 @@ export async function mount(host, state) {
         { const g1 = sk > 0 && sk < 1 ? Math.exp(-Math.pow((sk - 0.64) / 0.08, 2)) * 0.5 : 0, g2 = tk > 0.01 && tk < 0.99 ? Math.exp(-Math.pow((tk - 0.45) / 0.1, 2)) * 0.35 : 0, gg = Math.max(g1, g2); emG.visible = gg > 0.005; emG.material.opacity = gg; }
         if (oT2 < 3.4) for (let i = 0; i < 3; i++) { const gk = cl((oT2 - 2.23 - i * 0.18) / 0.3); if (gk > 0 && gk < 1) { mGlint.visible = true; mGlint.position.copy(phone.localToWorld(V.set(LENS[i][0], LENS[i][1], -0.13))); mGlint.scale.setScalar(0.38 * zS * Math.sin(PI * gk)); mGlint.material.rotation = gk * 0.8; } }
         { const gk2 = ((t % 6) - 4.6) / 1.4; gSweep.visible = backK < 0.5 && gk2 > 0 && gk2 < 1; if (gSweep.visible) { { const o3 = lerp(0.7, -0.7, eio(gk2)); hBand.offset.set(o3, -o3); } gSweep.material.opacity = Math.sin(PI * gk2); } }
-        const shk = state.shineK != null ? state.shineK : (t - tShine) / 0.35; fShine.visible = shk >= 0 && shk < 1; if (fShine.visible) { const o2 = lerp(0.65, -0.65, shk); dBand.offset.set(o2, o2); fShine.material.opacity = Math.sin(PI * shk); } }
+        const shk = state.shineK != null ? state.shineK : (t - tShine) / 0.35; fShine.visible = shk >= 0 && shk < 1; if (fShine.visible) { const o2 = lerp(0.65, -0.65, shk); dBand.offset.set(o2, o2); fShine.material.opacity = Math.sin(PI * shk) * 0.42; } }
       const pk = cl(tt / 0.7); pulseL.intensity = stepOn && pk < 1 ? 5 * Math.sin(PI * pk) : 0; if (pulseL.intensity > 0) { pulseL.position.copy(W2(0, 0, lerp(baseZ[7] + offs[7], baseZ[0] + offs[0], pk) + 0.2, phone)); pulseL.distance = 2.2 * zS; } } rimY.position.set(C.x + 6, C.y + 3, -4); rimY.target.position.copy(C); rimY2.position.set(C.x + 5, C.y - 4, 3); rimY2.target.position.copy(C);
-    renderer.render(scene, cam);
+    /* closed and facing the visitor: what sits behind the screen is not drawn. Lighter, and no edge of an inner part can show through as a dark speck */
+    const shut = !hovT.some((k) => k > 0.001) && accK < 0.001 && tolK < 0.001 && !sepUp.some((k) => k > 0.004), off = []; /* R55: in the opening too: the edges of the hidden inner parts showed as thin lines on the back cover */
+    if (shut) { const hide = (m) => { if (m.visible) { m.visible = false; off.push(m); } }; for (let s = 2; s < 7; s++) hide(L[s]); L[1].children.forEach((m, i) => { if (i && Math.abs(m.position.x) < W / 2 - 0.06 && Math.abs(m.position.y) < H / 2 - 0.06) hide(m); }); SG[1].children.forEach((m, i) => { if (i === 1 || i > 3) hide(m); }); }
+    renderer.render(scene, cam); off.forEach((m) => { m.visible = true; });
+    { const gs = stepOn ? [GT0(act), sm(liftS[act] * 1.15) * (0.86 + 0.14 * Math.sin(t * 2.4))] : accK > 0.01 ? [accPiv, sm(accK * 1.4)] : tolK > 0.01 ? [tolG, sm(tolK * 1.4)] : hvI >= 0 && hvM > 0.01 ? [GT0(hvI), sm(hvM * 1.4)] : null; if (gs) { try { OG(gs[0], gs[1], w, hgt); } catch (e) { if (!state.__og) { state.__og = 1; console.warn('[teardown] glow', e && e.message); } } } }
     // text knockout: title letters over the phone become outline-only (solid layer clipped around the phone, outline layer clipped to it)
     if (!mob) { const root2 = host.parentElement, kS = root2 && root2.querySelector('[data-ko="s"]'), kO = root2 && root2.querySelector('[data-ko="o"]');
       if (kS && kO) { let cs = 'none', co = 'polygon(0 0,0 0,0 0)';
         if ((state.koOn != null ? state.koOn : oT2 < 3.4) && rise * oVis > 0.01) { const P = []; L.forEach((g) => { if (g.visible) OUT.forEach((c) => P.push(proj(cv.copy(c).applyMatrix4(g.matrixWorld)))); }); const hp = hull(P);
-          if (hp.length > 2) { const hr = host.getBoundingClientRect(), r = kS.getBoundingClientRect(), kk = hr.width / w || 1, sc = r.width / (kS.offsetWidth || 1) || 1;
+          if (hp.length > 2 && FR && FR.kS) { const hr = FR.hr, r = FR.kS, kk = hr.width / w || 1, sc = r.width / (FR.kW || 1) || 1;
             const pts2 = hp.concat([hp[0]]).map((q) => ((hr.left + q[0] * kk - r.left) / sc).toFixed(1) + 'px ' + ((hr.top + q[1] * kk - r.top) / sc).toFixed(1) + 'px').join(',');
             co = 'polygon(' + pts2 + ')'; cs = 'polygon(evenodd,-4000px -4000px,9000px -4000px,9000px 9000px,-4000px 9000px,-4000px -4000px,' + pts2 + ')'; } }
         if (kS.dataset.c !== cs) { kS.dataset.c = cs; kS.style.clipPath = cs; kS.style.webkitClipPath = cs; } if (kO.dataset.c !== co) { kO.dataset.c = co; kO.style.clipPath = co; kO.style.webkitClipPath = co; } } }
@@ -748,10 +851,11 @@ export async function mount(host, state) {
         rx.imageSmoothingQuality = 'high'; rx.drawImage(lo, 0, 0, bw, bh, ax0, yf, aw, sh); fade(rx, 0.75, oh); rx.drawImage(tmp, 0, 0); rx.clearRect(0, 0, refl.width, yf); } } }
     // dust: tiny soft white specks hanging in the light, each drifting its own way (slight overall fall), twinkling in the key light; in the climax they grow, warm and defocus into the golden bokeh
     dx.setTransform(1, 0, 0, 1, 0, 0); dx.clearRect(0, 0, dust.width, dust.height);
+    window.__tdStand = stand; // read by TdAtmosphere (H.2.5b)
     { const lw = (LY.floorY - LY.top) * 0.42, topY = 0, botY = LY.floorY + 10, gk = stand, lt = (state.lt == null ? 1 : state.lt) * Math.max(rise, oVis * 0.6);
       const x0d = CX - lw * 1.9, x1d = CX + lw * 1.9;
       const dpLim = window.seQuality ? window.seQuality.count(DP.length) : DP.length; // G16: density follows the frame rate
-      DP.forEach((d, di) => { if (di >= dpLim) return; if (d.px == null) { d.px = lerp(x0d, x1d, d.x); d.py = lerp(topY, botY, d.y); }
+      DP.forEach((d, di) => { if (di >= dpLim || d.bk) return; /* H.2.5b (owner UC9: "yellowish circles appearing before the transition… dust turn into them at final call"): no ringed bokeh specks before the final call; the big soft circles (BKD) grow out of the dust only at the stand */ if (d.px == null) { d.px = lerp(x0d, x1d, d.x); d.py = lerp(topY, botY, d.y); }
         const zs = 0.5 + d.z; d.vx += (Math.sin(t * d.wb + d.ph) * 2.2 * zs + d.sx - d.vx) * Math.min(1, dt * 0.6); d.px += (d.vx + Math.sin(t * d.wb * 0.53 + d.ph2) * 1.2) * dt; d.py += (d.vy + d.fv * zs + Math.cos(t * d.wb * 0.8 + d.ph2) * 1.6) * dt;
         if (d.py > botY) { d.py = topY - Math.random() * 140; d.px = lerp(x0d, x1d, Math.random()); } if (d.py < topY - 160) d.py = botY - Math.random() * 80; if (d.px < x0d) { d.px = x1d - Math.random() * 30; d.py = lerp(topY, botY, Math.random()); } if (d.px > x1d) { d.px = x0d + Math.random() * 30; d.py = lerp(topY, botY, Math.random()); }
         const X = d.px, Y = d.py, yn = cl((Y - topY) / (botY - topY)), bw = lw * (0.7 + 0.75 * yn) * (1 + gk * 0.9), dxn = (X - CX) / bw, inL = Math.exp(-dxn * dxn) * (1.15 - 0.55 * yn) * Math.min(1, 0.3 + yn * 5) * (1 - Math.max(0, yn - 0.92) * 8);
@@ -776,24 +880,24 @@ export async function mount(host, state) {
       const hulls = ok ? L.map((g, s2) => (s2 === act || !g.visible ? null : hull(OUT.map((c) => proj(cv.copy(c).applyMatrix4(g.matrixWorld)))))).filter(Boolean) : [];
       const inH = (P2, x, y) => { let sg = 0; for (let k = 0; k < P2.length; k++) { const a2 = P2[k], b2 = P2[(k + 1) % P2.length], c2 = (b2[0] - a2[0]) * (y - a2[1]) - (b2[1] - a2[1]) * (x - a2[0]); if (c2 === 0) continue; if (!sg) sg = Math.sign(c2); else if (Math.sign(c2) !== sg) return false; } return true; };
       const free = (xa, xb, y) => { for (let k = 0; k <= 24; k++) { const x = lerp(xa, xb, k / 24); if (hulls.some((P2) => inH(P2, x, y))) return false; } return true; };
-      const RT = LY.rtl, bx = RT ? x1 + 14 : x0 - 14, own = ok ? OUT.map((c) => proj(cv.copy(c).applyMatrix4(L[act].matrixWorld))) : [];
+      const RT = LY.rtl, bx = RT ? x1 + 14 : x0 - 14, own = ok ? PB[act].map((c) => proj(cv.copy(c).applyMatrix4(GT0(act).matrixWorld))) : [];
       let tg = ok ? CLP[act].map(([x, y], i) => { let q = proj(L[act].localToWorld(V.set(x, y, 0.04))); if (!free(bx, q[0], q[1])) { let best = null, bd = 1e9; own.forEach((o2) => { if ((RT ? x1 - o2[0] : o2[0] - x0) > (x1 - x0) * 0.45) return; const dd = Math.abs(o2[1] - q[1]); if (dd < bd && free(bx, o2[0] + (RT ? 1 : -1), o2[1])) { bd = dd; best = o2; } }); q = best; } return q ? { q, i } : null; }).filter((g2) => g2 && g2.q[0] > 4 && g2.q[0] < w - 4 && g2.q[1] > LY.top - 8 && g2.q[1] < LY.floorY + 8).sort((a2, b2) => a2.q[1] - b2.q[1]) : [];
       if (tg.length) { const n = tg.length, mid = tg.reduce((a2, b2) => a2 + b2.q[1], 0) / n, gap = 40, y0s = Math.max(LY.top + 10, Math.min(LY.floorY - 20 - gap * (n - 1), mid - (gap * (n - 1)) / 2)); tg.forEach((g2, k) => (g2.ly = y0s + k * gap)); }
       clO.forEach((c, i) => { if (!c.ln.parentNode) { svg.appendChild(c.ln); svg.appendChild(c.dt); } const it = tg[i]; const o = it ? cl((tt - 0.35 - i * 0.12) / 0.3) : 0;
         if (!it || o <= 0) { c.d.style.opacity = 0; c.ln.style.opacity = 0; c.dt.style.opacity = 0; return; }
-        const q = it.q, ly = it.ly; c.d.textContent = specs[it.i] || ''; const lwid = c.d.offsetWidth || 90, rx2 = RT ? Math.min(LY.cx + LY.aW / 2 - lwid, bx + 44) + lwid : Math.max(LY.cx - LY.aW / 2 + lwid, bx - 44);
+        const q = it.q, ly = it.ly; const stx = specs[it.i] || ''; if (c.d.textContent !== stx || !c.w0) { c.d.textContent = stx; c.w0 = c.d.offsetWidth || 90; } const lwid = c.w0, rx2 = RT ? Math.min(LY.cx + LY.aW / 2 - lwid, bx + 44) + lwid : Math.max(LY.cx - LY.aW / 2 + lwid, bx - 44);
         c.d.style.transform = 'translate(' + (rx2 - lwid).toFixed(1) + 'px,' + (ly - 7).toFixed(1) + 'px)'; c.d.style.opacity = o.toFixed(3);
-        c.ln.setAttribute('d', 'M' + (RT ? rx2 - lwid - 8 : rx2 + 8).toFixed(1) + ' ' + ly.toFixed(1) + ' L' + bx.toFixed(1) + ' ' + q[1].toFixed(1) + ' H' + q[0].toFixed(1)); c.ln.style.opacity = (o * 0.9).toFixed(3);
+        c.ln.setAttribute('d', 'M' + (RT ? rx2 - lwid - 8 : rx2 + 8).toFixed(1) + ' ' + ly.toFixed(1) + ' L' + (RT ? Math.min(bx, rx2 - lwid - 20) : Math.max(bx, rx2 + 20)).toFixed(1) + ' ' + q[1].toFixed(1) + ' H' + q[0].toFixed(1)); c.ln.style.opacity = (o * 0.9).toFixed(3);
         c.dt.setAttribute('cx', q[0].toFixed(1)); c.dt.setAttribute('cy', q[1].toFixed(1)); c.dt.style.opacity = o.toFixed(3); }); }
     // drawer tag beside the slid-out part
     { let hi = -1, hm = 0.04; hovK.forEach((k, s2) => { if (k > hm) { hm = k; hi = s2; } });
-      if (hi >= 0) { let xr = -1e9, xl = 1e9, yM = -1e9, ya = 0, yb = 0, n = 0; OUT.forEach((c) => { const q = proj(cv.copy(c).applyMatrix4(L[hi].matrixWorld)); xr = Math.max(xr, q[0]); xl = Math.min(xl, q[0]); ya += q[1]; yM = Math.max(yM, q[1]); n++; }); yb = ya / n;
-        const txt = (state.tags && state.tags[hi]) || ''; const tw = tag.offsetWidth || 220, RT2 = LY.rtl, side = RT2 ? xl - 16 - tw >= 24 : xr + 16 + tw <= w - 24; if (tag.dataset.t !== txt + side + RT2) { tag.dataset.t = txt + side + RT2; tag.innerHTML = (side ? '<span style="position:absolute;' + (RT2 ? 'right' : 'left') + ':-16px;top:50%;width:16px;height:1px;background:rgba(247,192,50,.85)"></span>' : '<span style="position:absolute;left:50%;top:-12px;width:1px;height:12px;background:rgba(247,192,50,.85)"></span>') + txt; } tag.style.transform = side ? 'translate(' + (RT2 ? xl - 16 - tw : xr + 16).toFixed(1) + 'px,' + (yb - 20).toFixed(1) + 'px)' : 'translate(' + Math.max(24, Math.min(w - tw - 24, (xl + xr) / 2 - tw / 2)).toFixed(1) + 'px,' + (yM + 12).toFixed(1) + 'px)'; tag.style.opacity = cl((hm - 0.4) / 0.5).toFixed(3); }
+      if (hi >= 0) { let xr = -1e9, xl = 1e9, yM = -1e9, ya = 0, yb = 0, n = 0; PB[hi].forEach((c) => { const q = proj(cv.copy(c).applyMatrix4(GT0(hi).matrixWorld)); xr = Math.max(xr, q[0]); xl = Math.min(xl, q[0]); ya += q[1]; yM = Math.max(yM, q[1]); n++; }); yb = ya / n;
+        const txt = (state.tags && state.tags[hi]) || ''; const tw = tag.w0 || 220, RT2 = LY.rtl, side = RT2 ? xl - 16 - tw >= 24 : xr + 16 + tw <= w - 24; if (tag.dataset.t !== txt + side + RT2) { tag.dataset.t = txt + side + RT2; tag.innerHTML = (side ? '<span style="position:absolute;' + (RT2 ? 'right' : 'left') + ':-16px;top:50%;width:16px;height:1px;background:rgba(247,192,50,.85)"></span>' : '<span style="position:absolute;left:50%;top:-12px;width:1px;height:12px;background:rgba(247,192,50,.85)"></span>') + txt; tag.w0 = 0; } tag.style.transform = side ? 'translate(' + (RT2 ? xl - 16 - tw : xr + 16).toFixed(1) + 'px,' + (yb - 20).toFixed(1) + 'px)' : 'translate(' + Math.max(24, Math.min(w - tw - 24, (xl + xr) / 2 - tw / 2)).toFixed(1) + 'px,' + (hi === 3 ? yb - 60 : Math.min(yM + 12, hgt - 142)).toFixed(1) + 'px)' /* R40: never down where Samsoom's button sits */; tag.style.opacity = cl((hm - (hi === 8 ? 0.78 : 0.4)) / (hi === 8 ? 0.2 : 0.5)).toFixed(3); }
       else tag.style.opacity = 0; }
     const root = host.parentElement, oc = !mob && stepOn && oo >= 0.999 && rise > 0.98 && root ? root.querySelector('[data-td-dot="' + act + '"]') : null;
     let show = false;
-    if (oc) { const hr = host.getBoundingClientRect(), r = oc.getBoundingClientRect(), kk = hr.width / w || 1;
-      const sg = LY.rtl ? -1 : 1; let ax = -1e9, ay = 0; CORN.forEach((c) => { cv.copy(c).applyMatrix4(L[act].matrixWorld); const q = proj(cv); if (q[0] * sg > ax) { ax = q[0] * sg; ay = q[1]; } }); ax *= sg;
+    if (oc && FR && FR.dots[String(act)]) { const hr = FR.hr, r = FR.dots[String(act)], kk = hr.width / w || 1;
+      const sg = LY.rtl ? -1 : 1; let ax = -1e9, ay = 0; PB[act].forEach((c) => { cv.copy(c).applyMatrix4(GT0(act).matrixWorld); const q = proj(cv); if (q[0] * sg > ax) { ax = q[0] * sg; ay = q[1]; } }); ax *= sg;
       const dx2 = (r.left + r.width / 2 - hr.left) / kk, dy2 = (r.top + r.height / 2 - hr.top) / kk, sx2 = ax + 8 * sg, kx = dx2 - 26 * sg;
       cPath.setAttribute('d', 'M' + sx2.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + kx.toFixed(1) + ' ' + dy2.toFixed(1) + ' H' + (dx2 - 6 * sg).toFixed(1));
       cPath.setAttribute('stroke-dashoffset', (1 - (1 - Math.pow(1 - cl((t - drawT - 0.1) / 0.3), 3))).toFixed(3));

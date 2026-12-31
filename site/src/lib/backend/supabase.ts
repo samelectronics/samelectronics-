@@ -16,7 +16,10 @@ const ts = (s?: string | null) => (s ? new Date(s).getTime() : 0);
 // rows → app shapes
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const toUser = (p: Row): User => ({ id: p.id, email: p.email, name: p.name || '', phone: p.phone || undefined, verified: !!p.verified, createdAt: ts(p.created_at), kind: p.kind || 'customer', tradeApproved: !!p.trade_approved, points: p.points || 0, card: p.card_kind ? { kind: p.card_kind, no: p.card_no, level: p.card_level || 0 } : null, avatar: p.avatar || undefined, country: p.country || undefined, city: p.city || undefined, lang: p.lang || undefined, contactEmail: p.contact_email || undefined });
-const toOrder = (o: Row): Order => ({ pending: !!o.pending, id: o.id, no: o.no || '', user: o.user_id || undefined, email: o.email || '', name: o.name || '', phone: o.phone || '', lines: Array.isArray(o.lines) ? o.lines : [], sub: +o.sub, vat: +o.vat, ship: +o.ship, total: +o.total, delivery: o.delivery, address: o.address || undefined, country: o.country || undefined, note: o.note || undefined, status: o.status, pay: o.pay, company: o.company_id || undefined, createdAt: ts(o.created_at), history: o.history || [] });
+// the server keeps the short grade code (AQ); people read the name (AAA)
+type OrderLineRow = Order['lines'][number];
+const gradeWord = (g: string) => (typeof window === 'undefined' ? null : (window as unknown as { SE_DATA?: { gradeNames?: Record<string, string> } }).SE_DATA?.gradeNames?.[g]) || g;
+const toOrder = (o: Row): Order => ({ pending: !!o.pending, id: o.id, no: o.no || '', user: o.user_id || undefined, email: o.email || '', name: o.name || '', phone: o.phone || '', lines: Array.isArray(o.lines) ? o.lines.map((l: OrderLineRow) => ({ ...l, grade: gradeWord(l.grade) })) : [], sub: +o.sub, vat: +o.vat, ship: +o.ship, total: +o.total, delivery: o.delivery, address: o.address || undefined, country: o.country || undefined, note: o.note || undefined, status: o.status, pay: o.pay, company: o.company_id || undefined, createdAt: ts(o.created_at), history: o.history || [] });
 const toStaff = (s: Row): Staff => ({ id: s.id, email: s.email, name: s.name, role: s.role, title: s.title || '', photo: s.photo || undefined, phone: s.phone || undefined, branch: s.branch || 'Dubai · Deira', active: !!s.active, perms: s.perms || [], joined: ts(s.created_at), lastSeen: ts(s.last_seen) || undefined });
 const toCompany = (c: Row): Company => ({ id: c.id, owner: c.owner, name: c.name, tradeLicence: c.trade_licence || undefined, trn: c.trn || undefined, kind: c.kind, phone: c.phone || undefined, email: c.email || undefined, website: c.website || undefined, locations: c.locations || [], approved: !!c.approved, note: c.note || undefined, createdAt: ts(c.created_at) });
 const uid = async () => (await (await db()).auth.getUser()).data.user?.id || null;
@@ -34,6 +37,19 @@ export const supabase: Backend = {
   async verify(email, code) { const { error } = await (await db()).auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'signup' }); if (error) return no(error.message); const u = await this.me(); return u ? ok(u) : no('Signed in, but the profile is missing.'); },
   async resend(email) { const { error } = await (await db()).auth.resend({ type: 'signup', email: email.trim(), options: { emailRedirectTo: location.origin + '/account?verified=1' } }); return error ? no(error.message) : ok({}); },
   async signIn(email, password) { const { error } = await (await db()).auth.signInWithPassword({ email: email.trim(), password }); if (error) return no(error.message); const u = await this.me(); return u ? ok(u) : no('Profile missing.'); },
+  // R35: the social sign-ins switched on in Supabase (Authentication → Sign In / Providers). The buttons appear by
+  // themselves once a provider is on; nothing to change in the code.
+  async socialProviders() {
+    try {
+      const r = await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string } });
+      const j = (await r.json()) as { external?: Record<string, boolean> };
+      return ['google', 'azure', 'facebook', 'apple'].filter((k) => j.external?.[k]);
+    } catch { return []; }
+  },
+  async socialSignIn(provider) {
+    const { error } = await (await db()).auth.signInWithOAuth({ provider: provider as 'google' | 'apple' | 'facebook' | 'azure', options: { redirectTo: location.origin + '/account', ...(provider === 'azure' ? { scopes: 'email' } : {}) } });
+    return error ? no(error.message) : ok(null);
+  },
   async signOut() { await (await db()).auth.signOut(); },
   async resetPassword(email) { const { error } = await (await db()).auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + '/account?reset=1' }); return error ? no(error.message) : ok({}); },
   async updateMe(p) {
@@ -52,12 +68,13 @@ export const supabase: Backend = {
   async removeCompany(id) { await (await db()).from('companies').delete().eq('id', id); },
   async placeOrder(o) {
     // prices and VAT are re-checked on the server (function place_order) — the page's numbers are never trusted
-    const { data, error } = await (await db()).rpc('place_order', { p: { lines: o.lines.map((l) => ({ id: l.id, qty: l.qty })), email: o.email, name: o.name, phone: o.phone, delivery: o.delivery, address: o.address, country: o.country, note: o.note, pay: o.pay, company_id: o.company, pending: !!o.pending } });
+    const { data, error } = await (await db()).rpc('place_order', { p: { lines: o.lines.map((l) => ({ id: l.id, qty: l.qty })), email: o.email, name: o.name, phone: o.phone, delivery: o.delivery, address: o.address, country: o.country, note: o.note, pay: o.pay, company_id: o.company, coupon: o.coupon || null, pending: !!o.pending } });
     return error ? no(error.message) : ok(toOrder(data));
   },
   async myOrders() { const { data } = await (await db()).from('orders').select('*').order('created_at', { ascending: false }); return (data || []).map(toOrder); },
   async reviews(product) { const { data } = await (await db()).from('reviews').select('*').eq('product_id', product).order('created_at', { ascending: false }); return (data || []).map((r: Row): Review => ({ id: r.id, product: r.product_id, user: r.user_id, name: r.name, stars: r.stars, title: r.title, text: r.text, verified: r.verified, at: ts(r.created_at) })); },
   async addReview(r) { const { data, error } = await (await db()).from('reviews').insert({ product_id: r.product, stars: r.stars, title: r.title, text: r.text }).select().single(); return error ? no(error.message) : ok({ id: data.id, product: data.product_id, user: data.user_id, name: data.name, stars: data.stars, title: data.title, text: data.text, verified: data.verified, at: ts(data.created_at) }); },
+  async claimGuest() { let ids: string[] = []; try { ids = JSON.parse(localStorage.getItem('se-guest-threads') || '[]'); } catch { /* */ } if (!ids.length || !(await uid())) return 0; const { data, error } = await (await db()).rpc('claim_threads', { p_ids: ids }); if (error) return 0; try { localStorage.removeItem('se-guest-threads'); } catch { /* */ } return Number(data) || 0; },
   async threads() { const { data } = await (await db()).from('threads').select('*').order('updated_at', { ascending: false }); return (data || []).map((t: Row): Thread => ({ id: t.id, user: t.user_id || undefined, name: t.name || 'Visitor', email: t.email || undefined, topic: t.topic || 'Website chat', status: t.status, at: ts(t.updated_at), last: t.last || '', unread: t.unread || 0, assigned: t.assigned || undefined })); },
   async messages(thread) { const { data } = await (await db()).from('messages').select('*').eq('thread_id', thread).order('created_at'); return (data || []).map((m: Row): Message => ({ id: m.id, thread: m.thread_id, from: m.sender, name: m.name, text: m.text, at: ts(m.created_at), read: m.read })); },
   async send(i) { const { data, error } = await (await db()).rpc('send_message', { p_thread: i.thread || null, p_name: i.name, p_email: i.email || null, p_topic: i.topic || 'Website chat', p_text: i.text, p_from: i.from || 'visitor' }); return error ? no(error.message) : ok({ thread: data as string }); },
@@ -143,3 +160,5 @@ export async function setNewPassword(pw: string, code?: string): Promise<string 
   if (/session|expired|missing/i.test(error.message)) return 'This reset link has expired. Ask for a new one from the sign-in page.';
   return error.message;
 }
+/** R34: the shared client, for the account sync (src/lib/accountSync.ts) */
+export const client = db;

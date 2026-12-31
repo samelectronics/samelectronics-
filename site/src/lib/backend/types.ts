@@ -19,7 +19,7 @@ export type OrderLine = { id: string; title: string; grade: string; qty: number;
 export type Order = {
   id: string; no: string; user?: string; email: string; name: string; phone: string; lines: OrderLine[]; sub: number; vat: number; ship: number; total: number;
   delivery: 'pickup' | 'uae' | 'world'; address?: string; country?: string; note?: string; status: 'New' | 'Quoted' | 'Confirmed' | 'Ready' | 'Collected / Shipped' | 'Closed' | 'Cancelled';
-  pay: 'whatsapp' | 'cash' | 'card' | 'transfer'; company?: string; createdAt: number; pending?: boolean; history: { at: number; status: string; by?: string }[];
+  pay: 'whatsapp' | 'cash' | 'card' | 'transfer'; company?: string; /** R34: the coupon code typed at checkout (the server applies it again) */ coupon?: string; createdAt: number; pending?: boolean; history: { at: number; status: string; by?: string }[];
 };
 export type Review = { id: string; product: string; user: string; name: string; stars: number; title: string; text: string; verified: boolean; at: number };
 export type Message = { id: string; thread: string; from: 'visitor' | 'staff' | 'samsoom'; name: string; text: string; at: number; read?: boolean };
@@ -44,6 +44,9 @@ export interface Backend {
   verify(email: string, code: string): Promise<Result<User>>;
   resend(email: string): Promise<Result<{ demoCode?: string }>>;
   signIn(email: string, password: string): Promise<Result<User>>;
+  /** R35: sign in with Google, Apple or Facebook (only the providers switched on in Supabase; the demo backend has none) */
+  socialProviders?(): Promise<string[]>;
+  socialSignIn?(provider: string): Promise<Result<null>>;
   signOut(): Promise<void>;
   resetPassword(email: string): Promise<Result<{ demoCode?: string }>>;
   updateMe(p: Partial<User>): Promise<Result<User>>;
@@ -60,6 +63,8 @@ export interface Backend {
   addReview(r: { product: string; stars: number; title: string; text: string }): Promise<Result<Review>>;
   // live chat with the team + contact forms
   threads(): Promise<Thread[]>;
+  /** joins the messages this device sent as a guest to the account that just signed in; returns how many */
+  claimGuest(): Promise<number>;
   messages(thread: string): Promise<Message[]>;
   send(i: { thread?: string; name: string; email?: string; topic?: string; text: string; from?: Message['from'] }): Promise<Result<{ thread: string }>>;
   apply(a: Omit<Application, 'id' | 'status' | 'at'>): Promise<Result<Application>>;

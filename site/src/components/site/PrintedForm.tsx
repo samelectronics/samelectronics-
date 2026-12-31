@@ -5,12 +5,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { T } from '@/components/site/ui';
 import { play } from '@/lib/sound';
+import PaperActs from '@/components/site/PaperActs';
 
 export type PField = { k: string; label: string; kind?: 'text' | 'tel' | 'email' | 'area' | 'datetime' | 'select' | 'chips'; opts?: [string, string][]; req?: boolean; ph?: string; wide?: boolean; slip?: string };
 
-export default function PrintedForm({ eb, title, fields, init, lines = [], doc = 'WORK ORDER', send, cta = 'Send on WhatsApp', done, note }: {
+export default function PrintedForm({ eb, title, fields, init, lines = [], doc = 'WORK ORDER', paperTitle: title2, ownPaper, send, cta = 'Send on WhatsApp', done, note }: {
   eb: string; title: string; fields: PField[]; init?: Record<string, string>; lines?: [string, string][]; doc?: string;
   send: (v: Record<string, string>) => Promise<string | void> | string | void; cta?: string; done?: (no: string, v: Record<string, string>) => React.ReactNode; note?: React.ReactNode;
+  /** the heading on the PDF copy; ownPaper: the finished view brings its own download */ paperTitle?: string; ownPaper?: boolean;
 }) {
   const [v, setV] = useState<Record<string, string>>(() => Object.fromEntries(fields.map((f) => [f.k, init?.[f.k] ?? (f.kind === 'select' || f.kind === 'chips' ? f.opts?.[0]?.[0] || '' : '')])));
   const [st, setSt] = useState<'' | 'tear' | 'done'>(''), [no, setNo] = useState(''), [need, setNeed] = useState(false);
@@ -25,7 +27,9 @@ export default function PrintedForm({ eb, title, fields, init, lines = [], doc =
     const r = await send(v); setNo(typeof r === 'string' && r ? r : ref);
     window.setTimeout(() => setSt('done'), 1400);
   };
-  if (st === 'done' && done) return <div className="pf pf-done">{done(no, v)}</div>;
+  if (st === 'done' && done) return (
+    <div className="pf pf-done">{done(no, v)}{ownPaper ? null : <PaperActs paper={() => ({ doc: T(title2 || eb), no, facts: [...lines, ...fields.filter((f) => f.kind !== 'area' && f.slip !== '' && show(f)).map((f) => [T(f.slip || f.label), show(f)] as [string, string])], blocks: fields.filter((f) => f.kind === 'area').map((f) => ({ h: T(f.label), b: v[f.k] || '' })), notes: [T('This is your own copy. Our team already has it.')] })} />}</div>
+  );
   return (
     <form className="vs-con pf" onSubmit={go} noValidate>
       <span className="vs-eb">{T(eb)}</span>
@@ -57,6 +61,10 @@ export default function PrintedForm({ eb, title, fields, init, lines = [], doc =
           <div className="vs-slip-wrap">
             <div className={'vs-slip' + (st === 'tear' ? ' tear wa' : '')} style={{ ['--n' as string]: slip.length } as React.CSSProperties}>
               <span className="vs-perf" />
+              <div className="vs-slip-brand" data-no-i18n="">
+                <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+              </div>
               <div className="vs-slip-h"><b>{T(doc)}</b><span data-no-i18n="">{ref}</span></div>
               {slip.map(([k, x]) => <div key={k} className="vs-line pf-line"><span>{k}</span><b data-no-i18n="">{x}</b></div>)}
               {!slip.length ? <div className="vs-line pf-line pf-empty"><span>{T('Type on the left')}</span><b>…</b></div> : null}

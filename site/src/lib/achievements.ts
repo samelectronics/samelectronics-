@@ -18,7 +18,7 @@ export const LESSONS: Lesson[] = [
   { id: 'home', t: 'The whole site', d: 'The bar on top, Find My Part, language, help and me.', path: '/', min: '25 s' },
 ];
 
-const PAGES: [string, string][] = [['/shop', 'Shop'], ['/repair', 'Repair Lab'], ['/wholesale', 'Wholesale'], ['/worldwide', 'Worldwide'], ['/story', 'Our story'], ['/membership', 'Sam Circuit'], ['/brands', 'Brands'], ['/samsoom', 'Ask Samsoom'], ['/contact', 'Contact']];
+const PAGES: [string, string][] = [['/shop', 'Shop'], ['/repair', 'Repair Lab'], ['/wholesale', 'Wholesale'], ['/worldwide', 'Worldwide'], ['/story', 'Our story'], ['/membership', 'Sam Charge'], ['/brands', 'Brands'], ['/samsoom', 'Ask Samsoom'], ['/contact', 'Contact']];
 
 export const MEDALS: Medal[] = [
   // exploring
@@ -27,12 +27,17 @@ export const MEDALS: Medal[] = [
   { id: 'explorer', t: 'Explorer', d: 'Visited every page of the site.', tier: 'platinum', group: 'explore' },
   { id: 'polyglot', t: 'Polyglot', d: 'Changed the language.', tier: 'bronze', group: 'explore' },
   { id: 'teardown', t: 'Inside the phone', d: 'Watched the teardown on Home to the end.', tier: 'silver', group: 'explore', path: '/#teardown' },
+  // MB19: the ones nobody expects
+  { id: 'globe', t: 'Globetrotter', d: 'Opened the route to three countries we ship to.', tier: 'silver', group: 'explore', path: '/worldwide#countries' },
+  { id: 'finder', t: 'Card reader', d: 'Found out which Sam card is yours.', tier: 'bronze', group: 'explore', path: '/membership#find' },
   // shopping
   { id: 'fmp', t: 'Part hunter', d: 'Used Find My Part.', tier: 'bronze', group: 'shop' },
   { id: 'cart', t: 'First pick', d: 'Put a part in your cart.', tier: 'bronze', group: 'shop', path: '/shop' },
   { id: 'star', t: 'Collector', d: 'Starred a part.', tier: 'bronze', group: 'shop', path: '/shop' },
   { id: 'order', t: 'First order', d: 'Placed your first order.', tier: 'gold', group: 'shop', path: '/shop' },
   { id: 'chat', t: 'Hello, Samsoom', d: 'Chatted with Samsoom.', tier: 'bronze', group: 'shop', path: '/samsoom' },
+  { id: 'booked', t: 'On the bench', d: 'Booked a repair.', tier: 'silver', group: 'shop', path: '/repair' },
+  { id: 'listquote', t: 'Bulk buyer', d: 'Sent a parts list for a trade quote.', tier: 'gold', group: 'shop', path: '/wholesale#list' },
   { id: 'contact', t: 'On first-name terms', d: 'Messaged the team on WhatsApp or WeChat.', tier: 'bronze', group: 'shop', path: '/contact' },
   // the bench
   { id: 'avatar', t: 'Face on the bench', d: 'Added your photo.', tier: 'bronze', group: 'bench', path: '/account#overview' },
@@ -66,13 +71,15 @@ export const startLesson = (id: string) => { const l = LESSONS.find((x) => x.id 
 // The rewards are what the shop already offers members; anything with a price is confirmed by the team.
 export const XP: Record<Tier, number> = { bronze: 10, silver: 25, gold: 60, platinum: 120 };
 // owner (R11): "levels can have a nickname": tech nicknames, from switching on to the mainframe
+// MB15 (owner: "the names don't sound cool, some are even confusing"): the card levels (Connected, Charged…) belong to
+// Sam Rewards; the bench has its own ranks, a technician's career from the first day to a legend of the counter
 export const LEVELS: { n: string; at: number; reward: string }[] = [
-  { n: 'Power On', at: 0, reward: 'Your bench and your tokens' },
-  { n: 'Booting', at: 40, reward: 'Saved searches and part alerts' },
-  { n: 'Connected', at: 120, reward: 'Early access to deals' },
-  { n: 'Charged', at: 260, reward: 'Priority stock alerts' },
-  { n: 'Overclocked', at: 450, reward: 'A thank-you offer from the team' },
-  { n: 'Mainframe', at: 750, reward: 'An invitation to the Sam Circle card' },
+  { n: 'Trainee', at: 0, reward: 'Your bench and your first tokens' },
+  { n: 'Technician', at: 40, reward: 'Saved searches and part alerts' },
+  { n: 'Senior Technician', at: 120, reward: 'Early access to deals' },
+  { n: 'Lead Technician', at: 260, reward: 'Priority stock alerts' },
+  { n: 'Chief Engineer', at: 450, reward: 'A thank-you offer from the team' },
+  { n: 'Sam Legend', at: 750, reward: 'An invitation to the Sam Partner card' },
 ];
 export function level(g: Record<string, number> = got()) {
   const xp = MEDALS.filter((m) => g[m.id]).reduce((t, m) => t + XP[m.tier], 0);
@@ -81,3 +88,11 @@ export function level(g: Record<string, number> = got()) {
   const tokens = MEDALS.filter((m) => g[m.id]).length;
   return { i, xp, tokens, toNext: nx ? nx.at - xp : 0, name: cur.n, reward: cur.reward, next: nx, pct: nx ? Math.round(((xp - cur.at) / (nx.at - cur.at)) * 100) : 100 };
 }
+
+// the four tracks and the badge each one ends in: [track, its name, the badge, what it says about you]
+export const TRACKS: [string, string, string, string][] = [
+  ['train', 'Training', 'Samsoom Certified', 'Every lesson finished: you know the site better than most of the team.'],
+  ['explore', 'Exploring', 'Pathfinder', 'Every corner of Sam Electronics visited, from the teardown to the shipping desk.'],
+  ['shop', 'Shopping', 'Prime Buyer', 'Found, starred, ordered and booked: a customer the counter knows by name.'],
+  ['bench', 'Your bench', 'Bench Master', 'Photo, card, company and devices: a bench set up like a pro’s.'],
+];

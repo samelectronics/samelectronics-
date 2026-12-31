@@ -27,17 +27,17 @@ function render(v: Vals) {
           <span
             style={{
               position: 'absolute',
-              left: '4px',
-              top: '4px',
-              width: '48px',
-              height: '48px',
+              left: '2px',
+              top: '2px',
+              width: '52px',
+              height: '52px',
               borderRadius: '50%',
               background: 'radial-gradient(circle at 40% 30%,#F7C032,#F7C032 65%,#E0A61E)',
               overflow: 'hidden',
             }}
           >
             {'\n      '}
-            <span data-sam-talk="" style={{ position: 'absolute', left: '5px', top: '3px', width: '38px', height: '48px' }}>
+            <span data-sam-talk="" style={{ position: 'absolute', left: '7px', top: '3px', width: '38px', height: '48px' }}>
               <SESamsoom mood={v.mood} still={v.still} lookX={v.lx} lookY={v.ly} size={38} />
             </span>
             {'\n    '}
@@ -45,7 +45,7 @@ function render(v: Vals) {
           {'\n    '}
           <span
             style={cssToObj(
-              `position:absolute;left:60px;right:18px;top:0;height:56px;display:flex;align-items:center;justify-content:${s(v.jc)};overflow:hidden;opacity:${s(v.txtO)};transition:opacity .25s;-webkit-mask-image:${s(v.mask)};mask-image:${s(v.mask)}`,
+              `position:absolute;left:60px;right:${s(v.rt)}px;top:0;height:56px;display:flex;align-items:center;justify-content:${s(v.jc)};overflow:hidden;opacity:${s(v.txtO)};transition:opacity 0s linear ${s(v.txtD)};-webkit-mask-image:${s(v.mask)};mask-image:${s(v.mask)}`,
             )}
           >
             {'\n      '}
@@ -63,12 +63,7 @@ function render(v: Vals) {
           {'\n  '}
         </button>
         {'\n  '}
-        <span
-          aria-hidden="true"
-          style={cssToObj(
-            `position:absolute;left:40px;top:6px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9BF0C4,#3ECF8E 70%);box-shadow:0 0 8px 1px rgba(62,207,142,.75);animation:${s(v.dotAnim)};pointer-events:none`,
-          )}
-        ></span>
+        <span className="se-led se-launcher-led" aria-hidden="true" />
       </div>
     </>
   );

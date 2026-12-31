@@ -1,6 +1,8 @@
 // Bench Test (Issue 5): rebuilt 13 Oct 2026 as a pinned, scroll-scrubbed scene. Styles in src/styles/bench-test.css.
 'use client';
 import RigAd from './RigAd';
+import TdAtmosphere from './TdAtmosphere';
+import InfoTip from '@/components/site/InfoTip';
 import React from 'react';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic, { TAPS } from './SEBenchTest.logic.js';
@@ -10,6 +12,16 @@ const WORDS: [string, string, string][] = [
   ['w', 'WARRANTY', 'True Tone passed, covered by warranty'],
   ['p', 'PRICE', 'Battery passed, the price you agreed'],
 ];
+
+// R28 · B15: the rig's real 3D body (public/se-rig-3d.js), mounted once the section is near
+function Rig3D() {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => { const wrap = ref.current?.parentElement; if (!wrap) return; let stop: (() => void) | null = null, dead = false;
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting || stop || dead) return; io.disconnect();
+      import(/* webpackIgnore: true */ new URL('/se-rig-3d.js', location.href).href).then((m) => m.mountRig3D(wrap)).then((f) => { if (dead) f(); else stop = f; }).catch(() => {}); }, { rootMargin: '600px 0px' });
+    io.observe(wrap); return () => { dead = true; io.disconnect(); if (stop) stop(); }; }, []);
+  return <span ref={ref} hidden />;
+}
 
 function Tile({ k, name, children }: { k: string; name: string; children: React.ReactNode }) {
   return (
@@ -36,7 +48,7 @@ function render(v: Vals) {
   return (
     <section id="quality" ref={v.secRef} className="bt" style={{ ['--sc' as string]: v.sc } as React.CSSProperties}>
       <div className="bt-pin" data-b="pin">
-        <div className="bt-bg" aria-hidden="true" />
+        <div className="bt-bg" aria-hidden="true"><TdAtmosphere /></div>
         <div className="bt-box" style={{ ['--sc' as string]: v.sc } as React.CSSProperties}>
           {/* ---------- left: the promise ---------- */}
           <div className="bt-left">
@@ -82,27 +94,23 @@ function render(v: Vals) {
                     <b data-b={'tc-' + c.k}>0</b>
                     <small>
                       {c.l}
-                      {c.k === 'stickers' ? (
-                        <button type="button" className="se-info light bt-i" aria-label="About the warranty sticker">
-                          i<span role="tooltip">The yellow sticker means this part passed every check on the rig. It seals the part for its warranty: ask us for the period.</span>
-                        </button>
-                      ) : null}
+                      {c.k === 'stickers' ? <InfoTip title="Warranty sticker" text="The yellow sticker means this part passed every check on the rig. It seals the part for its warranty: ask us for the period." more="/notices" /> : null}
                     </small>
                   </span>
                 ))}
               </div>
-              <div className="bt-acts">
-                <a className="bt-how" href="/legal#warranty">
-                  How we test
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+              {/* R36 G6 (owner: "the two buttons at the very end don't follow the button rules"): the site's one button family,
+                  an icon tile, the label and the arrow; the main action yellow, the other solid graphite */}
+              <div className="bt-acts r36-acts">
+                <a className="r36-k y" href="/shop?cat=SCR">
+                  <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg></i>
+                  <span>Shop tested screens</span>
+                  <svg className="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>
-                {/* owner (27 Oct): one clear invitation instead of three quality buttons; the full "test your own screen"
-                    experience (pick your exact screen, watch it run on the rig, get its quality report) comes as its own page */}
-                <a className="bt-try" href="/shop?cat=SCR">
-                  Shop tested screens
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                <a className="r36-k g" href="/legal#warranty">
+                  <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg></i>
+                  <span>How we test</span>
+                  <svg className="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>
               </div>
             </div>
@@ -110,17 +118,25 @@ function render(v: Vals) {
 
           {/* ---------- right: the rig ---------- */}
           <div className="bt-rigwrap">
+            <Rig3D />
             <div className="bt-shadow" aria-hidden="true" />
             <svg className="bt-cable" viewBox="0 0 120 640" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="btCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0E0F11" /><stop offset=".45" stopColor="#3A3D42" /><stop offset=".6" stopColor="#24262A" /><stop offset="1" stopColor="#0E0F11" /></linearGradient>
+                <linearGradient id="btPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5C5E61" /><stop offset=".5" stopColor="#3D3E3F" /><stop offset="1" stopColor="#2A2C2F" /></linearGradient>
+                <linearGradient id="btPlug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1B1C1F" /><stop offset=".45" stopColor="#4A4C50" /><stop offset="1" stopColor="#1B1C1F" /></linearGradient>
                 <pattern id="btBraid" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="none" /><path d="M0 3h6" stroke="rgba(255,255,255,.08)" strokeWidth="1.2" /></pattern>
               </defs>
-              {/* R9 (owner): the braided cable runs from the rig down and out of the section, as if it comes from the bench below */}
-              <path d="M30 0 C 30 70, 90 80, 90 150 V640" stroke="rgba(0,0,0,.25)" strokeWidth="12" strokeLinecap="round" transform="translate(3 4)" />
-              <path d="M30 0 C 30 70, 90 80, 90 150 V640" stroke="url(#btCab)" strokeWidth="10" strokeLinecap="round" />
-              <path d="M30 0 C 30 70, 90 80, 90 150 V640" stroke="url(#btBraid)" strokeWidth="10" strokeLinecap="round" />
-              <path d="M28 0 C 28 70, 88 80, 88 150 V640" stroke="rgba(255,255,255,.22)" strokeWidth="1.6" strokeLinecap="round" />
+              {/* the braided cable ends in a plug in a graphite wall socket (it used to run on and look cut at the section's edge) */}
+              <rect x="59" y="186" width="66" height="66" rx="15" fill="rgba(120,80,0,.28)" />
+              <rect x="57" y="180" width="66" height="66" rx="15" fill="url(#btPlate)" /><rect x="57.7" y="180.700" width="64.600" height="64.600" rx="14.400" stroke="rgba(255,255,255,.22)" strokeWidth="1.2" />
+              <circle cx="90" cy="213" r="21" fill="#1D1F22" /><circle cx="90" cy="213" r="21" stroke="rgba(255,255,255,.1)" strokeWidth="1" />
+              <path d="M30 0 C 30 70, 90 80, 90 150 V196" stroke="rgba(0,0,0,.25)" strokeWidth="12" strokeLinecap="round" transform="translate(3 4)" />
+              <path d="M30 0 C 30 70, 90 80, 90 150 V196" stroke="url(#btCab)" strokeWidth="10" strokeLinecap="round" />
+              <path d="M30 0 C 30 70, 90 80, 90 150 V196" stroke="url(#btBraid)" strokeWidth="10" strokeLinecap="round" />
+              <path d="M28 0 C 28 70, 88 80, 88 150 V196" stroke="rgba(255,255,255,.22)" strokeWidth="1.6" strokeLinecap="round" />
+              <rect x="77" y="190" width="26" height="36" rx="8" fill="url(#btPlug)" /><path d="M82 197h16M82 202h16M82 207h16" stroke="rgba(255,255,255,.16)" strokeWidth="1.6" strokeLinecap="round" />
+              <circle cx="114" cy="237" r="2.600" fill="#F7C032" />
             </svg>
             <div className="bt-rig">
               <div className="bt-top">
@@ -218,6 +234,10 @@ function render(v: Vals) {
             </div>
             <div className="bt-orderwrap">
               <div className="bt-order" data-b="order">
+                <div className="bt-o-brand">
+                  <img loading="lazy" decoding="async" src="/assets/se-logo-320.webp" alt="" width="22" height="22" />
+                  <span><b>SAM ELECTRONICS</b><small>DEIRA · DUBAI · SINCE 2003</small></span>
+                </div>
                 <div className="bt-o-h">
                   <b>WORK ORDER</b>
                   <span>#1,294</span>

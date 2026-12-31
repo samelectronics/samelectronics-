@@ -4,14 +4,14 @@ import { notFound } from 'next/navigation';
 import SitePage from '@/components/site/SitePage';
 import TabTitle from '@/components/site/TabTitle';
 import BuyBox from '@/components/seo/BuyBox';
-import { catalog, partBySlug, modelBySlug, productLd, crumbsLd, abs } from '@/lib/seo';
+import { catalog, partBySlug, modelBySlug, productLd, crumbsLd, abs, seoName } from '@/lib/seo';
 import { site } from '@/content/facts';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return catalog().parts.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = partBySlug((await params).slug); if (!p) return {};
-  return { title: `${p.title} · ${p.gradeName} | Sam Electronics Dubai`, description: `${p.name} for ${p.modelName}, ${p.gradeName} grade by ${p.maker}. Tested, ${p.warranty} warranty. ${p.stock > 0 ? 'In stock' : 'Ask for stock'} in Deira, Dubai; shipped worldwide.`, alternates: { canonical: '/p/' + p.slug }, openGraph: { title: p.title + ' · ' + p.gradeName, images: p.imgBig ? [abs(p.imgBig)] : undefined } };
+  return { title: `${seoName(p)} | Sam Electronics Dubai`, description: `${p.name} for ${p.modelName}, ${p.gradeName} grade by ${p.maker}. Tested, ${p.warranty} warranty. ${p.stock > 0 ? 'In stock' : 'Ask for stock'} in Deira, Dubai; shipped worldwide.`, alternates: { canonical: '/p/' + p.slug }, openGraph: { title: seoName(p), images: p.imgBig ? [abs(p.imgBig)] : undefined } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,13 +28,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="sp-wrap sx-pgrid">
             <div className="sx-pimg"><span className="sx-sweep" aria-hidden="true" />{p.imgBig ? <img src={p.imgBig} alt={p.title + ' ' + p.gradeName} width={960} height={960} /> : null}</div>
             <div className="sx-pinfo">
-              <nav className="sx-crumb" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><a href={'/m/' + p.modelSlug}>{p.modelName}</a><i>/</i><span>{p.catName}</span></nav>
+              <nav className="trl flat" aria-label="Breadcrumb"><a href="/">Home</a><s>/</s><a href={'/m/' + p.modelSlug}>{p.modelName}</a><s>/</s><span>{p.catName}</span></nav>
               <span className={'pc-gr g-' + p.grade}>{p.gradeName}</span>
               <h1 className="sx-h1 sm">{p.title}</h1>
               <p className="sx-sub">{p.name} for the {p.modelName}. {p.gradeName} grade by {p.maker}, tested on our bench before it ships, with a {p.warranty} warranty.</p>
               <BuyBox id={p.id} price={p.price} stock={p.stock} title={p.title + ' ' + p.gradeName} wa={site.contact.whatsapp} />
               <dl className="sx-spec">{spec.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-              {p.sample ? <p className="sx-note">Price and stock are samples until our live stock system is connected.</p> : null}
             </div>
           </div>
         </section>

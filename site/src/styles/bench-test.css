@@ -36,7 +36,7 @@
 .bt-rigwrap { position: absolute; left: 752px; top: 22px; width: 620px; height: 806px; }
 .bt-shadow { position: absolute; left: 30px; right: 30px; top: 590px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(110, 72, 0, .45), rgba(110, 72, 0, 0)); filter: blur(6px); }
 .bt-cable { position: absolute; left: 28px; top: 608px; width: 120px; height: 220px; }
-.bt-rig { position: absolute; left: 0; top: 0; width: 620px; height: 616px; border-radius: 28px; background: radial-gradient(120% 70% at 12% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 1px, rgba(0, 0, 0, .025) 1px 2px, transparent 2px 4px), linear-gradient(165deg, #EEF0F2, #CDD0D4 40%, #B3B7BC); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(80, 84, 90, .28), 0 30px 60px -20px rgba(110, 72, 0, .55), 0 6px 14px rgba(110, 72, 0, .2); }
+.bt-rig { position: absolute; left: 0; top: 0; width: 620px; height: 616px; border-radius: 28px; background: radial-gradient(120% 70% at 12% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 1px, rgba(0, 0, 0, .025) 1px 2px, transparent 2px 4px), linear-gradient(165deg, #EEF0F2, #CDD0D4 40%, #B3B7BC); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(80, 84, 90, .28), 0 30px 60px -20px rgba(38, 40, 43, .55), 0 6px 14px rgba(38, 40, 43, .2); }
 .bt-top { position: absolute; left: 16px; right: 16px; top: 14px; height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 14px; background: linear-gradient(180deg, #2A2C2F, #1E1F22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 0 rgba(255, 255, 255, .7); }
 .bt-leds { display: flex; gap: 8px; }
 .bt-leds i { width: 9px; height: 9px; border-radius: 50%; background: #3A2B10; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6); transition: background .2s, box-shadow .2s; }
@@ -56,7 +56,7 @@
 .bt-pix { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 6px), linear-gradient(90deg, #FFFFFF 0 15%, #F7C032 15% 29%, #2BB673 29% 43%, #3B82F6 43% 57%, #E5484D 57% 71%, #8B5CF6 71% 85%, #26282B 85%); }
 .bt-scan { position: absolute; left: 0; right: 0; top: -24px; height: 100%; opacity: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 252, 230, .95) 22px, rgba(255, 255, 255, 0) 24px); box-shadow: 0 0 0 0 transparent; filter: drop-shadow(0 0 8px rgba(255, 236, 170, .9)); z-index: 2; }
 .bt-trace { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
-.bt-trace path { fill: none; stroke: #F7C032; stroke-width: .9; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(247, 192, 50, .8)); }
+.bt-trace path { fill: none; stroke: #FFC53A; stroke-width: 1.25; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #FFB000) drop-shadow(0 0 5px rgba(247, 176, 30, .95)) drop-shadow(0 0 14px rgba(247, 150, 20, .6)); } /* owner (Nov): yellow energy never takes a white light: a warm amber core with a layered glow */
 .bt-tap { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); z-index: 3; transition: background .2s, box-shadow .2s; }
 .bt-tap.on { background: #F7C032; box-shadow: 0 0 0 4px rgba(247, 192, 50, .25), 0 0 12px rgba(247, 192, 50, .8); }
 .bt-tone { position: absolute; inset: 0; opacity: 0; z-index: 4; }
@@ -92,8 +92,8 @@
 .bt-tile.pass .bt-ok { display: inline-flex; animation: btFlip .35s cubic-bezier(.2, .8, .2, 1); }
 .bt-sub { font: 500 11.5px 'JetBrains Mono', monospace; color: #9DA1A6; }
 .bt-sub b { color: #5FD49A; font-weight: 600; }
-.bt-bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.bt-bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #F7C032, #F7C032 60%, #F7C032); }
+.bt-bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+.bt-bar i { position: absolute; inset: 0; border-radius: 4px; transform-origin: left; transform: scaleX(0); background: linear-gradient(180deg, #FFD96A 0%, #F7B52A 45%, #E09A10 100%); box-shadow: 0 0 6px rgba(247, 176, 30, .9), 0 0 16px rgba(247, 150, 20, .5), inset 0 1px 0 rgba(255, 236, 170, .6); }
 .bt-bar.b i { background: linear-gradient(90deg, #2BB673, #5FD49A); }
 .bt-mini { width: 100%; height: 22px; }
 .bt-mini path { fill: none; stroke: #F7C032; stroke-width: 2.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; }
@@ -103,14 +103,10 @@
 .bt-g-col { fill: none; stroke: url(#btTone); stroke-width: 3; }
 .bt-gauge .bt-g-col { stroke: #F7C032; opacity: .7; }
 .bt-gauge i { position: absolute; left: 59px; bottom: -18px; width: 2px; height: 56px; border-radius: 1px; background: #fff; transform-origin: 1px 100%; transform: rotate(-60deg); box-shadow: 0 0 6px rgba(255, 255, 255, .6); }
-.bt-ptag { position: absolute; right: 30px; top: 100%; margin-top: 38px; width: 120px; transform-origin: 60px 0; opacity: 0; z-index: 5; }
-.bt-string { display: block; width: 1.5px; height: 44px; margin-left: 59px; background: #3D3E3F; }
-.bt-tag { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 10px 12px; border-radius: 10px 10px 12px 12px; clip-path: polygon(50% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); background: linear-gradient(160deg, #FFFFFF, #ECEDEF); box-shadow: 0 10px 20px rgba(110, 72, 0, .3); color: #26282B; }
-.bt-tag small { font: 600 9px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #5E6064; }
-.bt-tag b { font: 700 22px 'Space Grotesk', sans-serif; }
 .bt-slot { position: absolute; left: 180px; width: 280px; bottom: 14px; height: 10px; border-radius: 5px; background: #26282B; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .7); }
 .bt-orderwrap { position: absolute; left: 190px; top: 602px; width: 260px; height: 200px; overflow: hidden; }
-.bt-order { position: relative; width: 260px; padding: 14px 16px 22px; box-sizing: border-box; background: linear-gradient(180deg, #F4F2EC, #FFFFFF 20%, #FAF9F5); font: 500 12px/1.6 'JetBrains Mono', monospace; color: #26282B; box-shadow: 0 8px 14px rgba(110, 72, 0, .25); transform: translateY(-100%); transform-origin: top center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px), 75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px), 55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px), 35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px), 15% 100%, 10% calc(100% - 6px), 5% 100%, 0 calc(100% - 6px)); }
+.bt-o-brand { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed rgba(38, 40, 43, .28); } .bt-o-brand img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; } .bt-o-brand span { display: flex; flex-direction: column; line-height: 1.15; } .bt-o-brand b { font: 700 11px 'Space Grotesk', sans-serif; letter-spacing: .08em; color: #26282B; } .bt-o-brand small { font: 500 7.5px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #6B6F75; } /* owner (Nov): every receipt carries the shop's logo and name, like a real one */
+.bt-order { position: relative; width: 260px; padding: 14px 16px 22px; box-sizing: border-box; background: linear-gradient(180deg, #F1F2F4, #FFFFFF 20%, #F8F9FB); font: 500 12px/1.6 'JetBrains Mono', monospace; color: #26282B; box-shadow: 0 8px 14px rgba(38, 40, 43, .25); transform: translateY(-100%); transform-origin: top center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 95% 100%, 90% calc(100% - 6px), 85% 100%, 80% calc(100% - 6px), 75% 100%, 70% calc(100% - 6px), 65% 100%, 60% calc(100% - 6px), 55% 100%, 50% calc(100% - 6px), 45% 100%, 40% calc(100% - 6px), 35% 100%, 30% calc(100% - 6px), 25% 100%, 20% calc(100% - 6px), 15% 100%, 10% calc(100% - 6px), 5% 100%, 0 calc(100% - 6px)); }
 .bt-o-h { display: flex; justify-content: space-between; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px dashed rgba(38, 40, 43, .4); }
 .bt-o-r { display: flex; justify-content: space-between; gap: 10px; }
 .bt-o-r span:first-child { color: #8C9096; }
@@ -132,27 +128,14 @@
 .bt-cnt { display: flex; flex-direction: column; gap: 4px; }
 .bt-cnt b { font: 700 30px/1 'Space Grotesk', sans-serif; letter-spacing: -.02em; color: #26282B; font-variant-numeric: tabular-nums; }
 .bt-cnt small { display: block; font: 500 11.5px/1.3 Inter, sans-serif; color: #3D3E3F; }
-.bt-cnt small .se-info { width: 14px; height: 14px; font-size: 9px; margin-inline-start: 4px; vertical-align: -2px; }
 .bt-i { position: relative; }
 .bt-i span { position: absolute; left: 50%; bottom: calc(100% + 10px); width: 240px; margin-left: -120px; padding: 10px 12px; border-radius: 10px; background: #26282B; color: #F2F3F4; font: 400 12.5px/1.45 Inter, sans-serif; font-style: normal; text-align: start; box-shadow: 0 12px 24px -8px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; }
 .bt-i:hover span, .bt-i:focus-visible span, .bt-i:focus span { opacity: 1; transform: none; }
 .bt-acts { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: nowrap; }
-.bt-how { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: #26282B; color: #F7C032; font: 600 14px Inter, sans-serif; cursor: pointer; transition: transform .2s, box-shadow .2s; }
-.bt-how:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(38, 40, 43, .6); }
 /* Urgent 4: one clean row: 'How we test' + a segmented control for the quality the rig runs */
-.bt-run { display: inline-flex; align-items: center; gap: 2px; height: 40px; padding: 4px; border-radius: 10px; background: rgba(38, 40, 43, .1); font: 500 13px Inter, sans-serif; color: #26282B; white-space: nowrap; }
-.bt-run > span { padding-inline: 10px 6px; font-size: 12.5px; color: #3D3E3F; }
-.bt-rq { height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #26282B; font: 600 12px 'JetBrains Mono', monospace; cursor: pointer; transition: background .2s, border-color .2s; }
-.bt-rq:hover { background: rgba(38, 40, 43, .1); }
-.bt-rq.on { background: #26282B; border-color: #26282B; color: #F7C032; }
 
 /* owner (27 Oct) · one invitation to test your own screen (replaces the three quality buttons) */
 .bt-acts { flex-wrap: wrap; row-gap: 12px; }
-.bt-try { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 8px; border-radius: 12px; border: 1.5px solid #26282B; background: #26282B; color: #F7C032; font: 600 14.5px Inter, sans-serif; cursor: pointer; box-shadow: 0 10px 24px -12px rgba(38, 40, 43, .6); transition: transform .2s, box-shadow .2s; }
-.bt-try:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(38, 40, 43, .7); }
-.bt-try-i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #F7C032; color: #26282B; }
-.bt-try > svg:last-child { margin-inline-start: 2px; }
-html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
 .bt-today { margin-top: 30px; padding-top: 18px; }
 .bt-cnts { row-gap: 14px; }
 /* the rig's platform: machined aluminium (a soft anisotropic highlight band, bevelled edge, four screws) */
@@ -163,30 +146,18 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
 /* R8 · held again: the rig stops in full view (sticky, with a yellow margin under the buttons) and scroll plays the test */
 .bt { height: calc(72px + 828px * var(--sc, 1) + 112px + 260vh) !important; min-height: 0 !important; }
 .bt-pin { height: calc(72px + 828px * var(--sc, 1) + 112px) !important; }
-.bt-ptag { display: none !important; }
 .bt-acts { display: flex; flex-wrap: wrap; gap: 12px !important; margin-top: 18px; }
-.bt-how, .bt-try { height: 52px !important; padding: 0 22px !important; border-radius: 12px !important; font: 600 16px Inter, sans-serif !important; gap: 10px !important; }
-.bt-how { background: transparent !important; color: #26282B !important; box-shadow: inset 0 0 0 1.5px #26282B; }
-.bt-try { padding-inline-start: 10px !important; }
-.bt-try-i { width: 34px !important; height: 34px !important; border-radius: 9px !important; }
 .bt-o-r:nth-last-of-type(1) span:last-child, .bt-order .bt-o-r:last-of-type span:last-child { font-weight: 700; }
 
 /* R9 (owner): the section material shows through (the rig's own flat panel hid it); the two actions are the site's standard
    buttons: graphite filled + graphite outline, no icons, nothing yellow on yellow */
 .bt-bg { background: none !important; }
-.bt-try { background: #26282B !important; color: #FFFFFF !important; border-color: #26282B !important; }
-.bt-try-i { display: none !important; }
-.bt-how:hover, .bt-try:hover { transform: translateY(-2px); }
 .bt-cable { height: 640px !important; }
 
 /* R9 (owner): small titles start with the words, no line in front */
 .bt-eb i { display: none !important; }
 /* R10 (owner, laptops): the stage is scaled to fit the screen, which shrank the buttons below the site's standard size.
    They are counter-scaled so they always look exactly like every other section's buttons: 52px tall, 16px text. */
-.bt-how, .bt-try { height: calc(52px / var(--sc, 1)) !important; padding: 0 calc(22px / var(--sc, 1)) !important; border-radius: calc(12px / var(--sc, 1)) !important; font-size: calc(16px / var(--sc, 1)) !important; gap: calc(10px / var(--sc, 1)) !important; }
-.bt-try { padding-inline-start: calc(10px / var(--sc, 1)) !important; }
-.bt-try-i { width: calc(32px / var(--sc, 1)); height: calc(32px / var(--sc, 1)); border-radius: calc(8px / var(--sc, 1)); }
-.bt-how svg, .bt-try svg { width: calc(15px / var(--sc, 1)); height: calc(15px / var(--sc, 1)); }
 .bt-acts { gap: calc(12px / var(--sc, 1)) !important; margin-top: calc(20px / var(--sc, 1)) !important; }
 /* R10 L1: the text column uses all the room left of the rig, so both standard buttons stay on one row on every laptop */
 @media (min-width: 701px) { .bt-left { width: 668px; } .bt-acts { flex-wrap: nowrap !important; } }
@@ -197,7 +168,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
    with a bevelled, light-catching edge and real depth below it; the bay is a dark anodised tray; the phone has a
    titanium frame, a black glass border and a reflective screen, and the Sam Electronics logo powers on with a glow and a
    turn as the section comes into view (scroll-driven, so it plays each time you arrive). */
-.bt-rig { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), 0 2px 0 #C9CCD0, 0 5px 0 #A9ADB2, 0 8px 0 #8E9298, 0 30px 46px -10px rgba(60, 40, 0, .45), 0 60px 90px -30px rgba(0, 0, 0, .35) !important; }
+.bt-rig { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .12), 0 2px 0 #C9CCD0, 0 5px 0 #A9ADB2, 0 8px 0 #8E9298, 0 30px 46px -10px rgba(38, 40, 43, .45), 0 60px 90px -30px rgba(0, 0, 0, .35) !important; }
 .bt-bay { background: radial-gradient(80% 60% at 50% 10%, #3A3C41, #24262A 60%, #1C1D20) !important; box-shadow: inset 0 3px 10px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 255, 255, .7) !important; }
 .bt-phone { background: linear-gradient(90deg, #6C7075 0%, #E8EAEC 2.5%, #A2A6AB 6%, #C9CCD0 16%, #B3B7BB 50%, #C4C7CB 84%, #979BA0 94%, #E2E4E6 97.5%, #63676C 100%) !important; box-shadow: 0 0 0 .7px rgba(12, 13, 14, .6), 0 22px 30px -6px rgba(0, 0, 0, .55), 0 6px 10px rgba(0, 0, 0, .35) !important; }
 .bt-screen { inset: 5px !important; border-radius: 30px !important; box-shadow: inset 0 0 0 4px #050506; }
@@ -224,8 +195,8 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
     0 1px 0 #B9BDC2, 0 2px 0 #AEB2B7, 0 3px 0 #A3A7AD, 0 4px 0 #989CA2, 0 5px 0 #8D9197,
     0 6px 0 #82868C, 0 7px 0 #777B81, 0 8px 0 #6C7076, 0 9px 0 #61656B, 0 10px 0 #565A60,
     0 11px 2px rgba(0,0,0,.35),
-    0 26px 30px -8px rgba(70,44,0,.5),
-    0 60px 80px -24px rgba(70,44,0,.45),
+    0 26px 30px -8px rgba(38, 40, 43,.5),
+    0 60px 80px -24px rgba(38, 40, 43,.45),
     -30px 90px 120px -40px rgba(40,24,0,.35) !important;
 }
 /* moving specular sheen across the metal, slow like turning it under a lamp */
@@ -321,7 +292,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
 .bt-island { box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); background: radial-gradient(circle at 78% 50%, #1B2A3A 0 2.5px, #0A0B0D 3.5px, #000 4.5px) !important; }
 
 /* braided cable plugs into a strain-relief boot */
-.bt-cable { filter: drop-shadow(4px 10px 8px rgba(70,44,0,.45)); }
+.bt-cable { filter: drop-shadow(4px 10px 8px rgba(38, 40, 43,.45)); }
 
 @media (prefers-reduced-motion: reduce) { .bt-rig::before { animation: none !important; } }
 
@@ -385,7 +356,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
   background-size: 600px 300px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
 }
 .bt-rigwrap::before, .bt-rigwrap::after { content: ''; position: absolute; top: 612px; width: 70px; height: 14px; border-radius: 0 0 8px 8px; z-index: -1;
-  background: linear-gradient(180deg, #1E1F22, #2C2E32 60%, #151618); box-shadow: 0 6px 8px rgba(60,38,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+  background: linear-gradient(180deg, #1E1F22, #2C2E32 60%, #151618); box-shadow: 0 6px 8px rgba(38, 40, 43,.45), inset 0 1px 0 rgba(255,255,255,.08); }
 .bt-rigwrap::before { left: 40px; }
 .bt-rigwrap::after { left: 510px; }
 .bt-rail { box-shadow: 0 3px 4px rgba(0,0,0,.6), 0 10px 12px -4px rgba(0,0,0,.5) !important; }
@@ -399,7 +370,7 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
   box-shadow:
     0 1px 0 #A9ADB2, 0 2px 0 #9FA3A8, 0 3px 0 #95999E, 0 4px 0 #8B8F94, 0 5px 0 #81858A,
     0 6px 0 #777B80, 0 7px 0 #6D7176, 0 8px 0 #63676C, 0 9px 0 #595D62, 0 10px 0 #4F5358,
-    0 11px 2px rgba(0,0,0,.35), 0 26px 30px -8px rgba(70,44,0,.5), 0 60px 80px -24px rgba(70,44,0,.45) !important;
+    0 11px 2px rgba(0,0,0,.35), 0 26px 30px -8px rgba(38, 40, 43,.5), 0 60px 80px -24px rgba(38, 40, 43,.45) !important;
 }
 .bt-rig::before, .bt-rig::after { display: none !important; }
 .bt-tiles .bt-tile, .bt-top, .bt-bay { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 10px 16px -8px rgba(0,0,0,.85), inset 0 0 0 1px rgba(0,0,0,.6) !important; }
@@ -422,6 +393,11 @@ html[dir='rtl'] .bt-try > svg:last-child { transform: scaleX(-1); }
    like an oscilloscope: thin lines, small type, no big rounded blocks. */
 html body .bt-rig { background: radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 45%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), linear-gradient(180deg, #3A3D42, #2A2C30 55%, #232528) !important; border-radius: 18px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.06), 0 1px 0 #4A4D52, 0 3px 0 #1C1D20, 0 30px 50px -16px rgba(0,0,0,.55) !important; }
 html body .bt-rig::before, html body .bt-rig::after { opacity: .25 !important; }
+/* H.6.1a (owner CC13: "real from the bottom… from the top it doesn't at all, no proper shadow or details"): the rig now has a
+   top face catching the studio light (a lighter 5 px lip with a bright machined edge), a top-lit front gradient, a deeper
+   base and a contact shadow on the wall, so it reads as a solid instrument from every edge */
+html body .bt-rig { background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,0) 16%), radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 45%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), linear-gradient(180deg, #3A3D42, #2A2C30 55%, #232528) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.06), 0 -5px 0 -1px #50535A, 0 -6px 0 -1px rgba(255,255,255,.34), 0 -7px 6px -3px rgba(38, 40, 43,.22), 0 1px 0 #4A4D52, 0 3px 0 #1C1D20, 0 6px 0 #141517, 0 9px 10px -4px rgba(40,28,0,.5), 0 34px 60px -18px rgba(0,0,0,.5) !important; }
 html body .bt-bay { border-radius: 10px !important; background: #17181A !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 4px 14px rgba(0,0,0,.6) !important; }
 html body .bt-pix { background:
   linear-gradient(90deg, transparent calc(50% - .5px), rgba(255,255,255,.35) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
@@ -437,3 +413,17 @@ html body .bt-ok, html body .bt-stamp { border-radius: 4px !important; font: 600
 html body .bt-leds i { width: 7px !important; height: 7px !important; box-shadow: 0 0 6px currentColor !important; }
 html body .bt-cnt, html body .bt-cnts { border-radius: 4px !important; }
 html body .bt-cable { filter: grayscale(.4) brightness(.8); }
+
+/* ── B29 (owner CC p.17: "colors I felt they're black, not graphite… no details, shadows or depth, studio-like background"):
+   every dark surface of the rig is lifted from near-black (#17-#20) to the brand graphite (#26282B family) with a lit
+   top edge, and the rig sits in a soft spotlight pool on the yellow so it reads as a lit studio object, not a flat panel. */
+html body .bt-bay { background: radial-gradient(90% 70% at 50% 8%, #3B3E43, #2C2E32 55%, #26282B) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.14), inset 0 -10px 18px -10px rgba(0,0,0,.35), inset 0 4px 14px rgba(0,0,0,.35) !important; }
+html body .bt-tile { background-color: #2C2E32 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 8px) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.07), 0 6px 12px -6px rgba(0,0,0,.45) !important; }
+html body .bt-screen { background: linear-gradient(160deg, #34373C, #26282B 55%, #202225) !important; }
+html body .bt-tiles .bt-tile, html body .bt-top { background: linear-gradient(125deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 34%, rgba(255,255,255,0) 35%), linear-gradient(180deg, #34373C, #2A2C30 55%, #26282B) !important; }
+
+/* R22 #27 (owner: "weird grids in the ad"): no grid lines anywhere. The display check now fills the screen with the
+   real colour-bar test a technician runs (white, yellow, cyan, green, magenta, red, blue, black) and the tiles are
+   plain matte graphite. */
+html body .bt-pix { background: linear-gradient(90deg, #F4F5F6 0 12.5%, #F2D33A 12.5% 25%, #38C9E0 25% 37.5%, #3BC46B 37.5% 50%, #D94BC8 50% 62.5%, #E5484D 62.5% 75%, #2F5FE0 75% 87.5%, #0B0C0D 87.5%) !important; }
+html body .bt-tile { background-image: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%) !important; }

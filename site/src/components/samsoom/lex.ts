@@ -4,8 +4,10 @@
 // plainly. Words in scripts without spaces (Chinese) or that take endings (Indic, Ethiopic) match inside longer words.
 
 export const N = (s: string) =>
-  ' ' + String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+  // R35: أ إ آ are read as ا BEFORE the text is decomposed (NFKD split them into ا + a mark, and the mark became a
+  // space: "لآيفون" read as "لا يفون"); the Arabic marks NFKD leaves behind are dropped too
+  ' ' + String(s || '').replace(/[أإآ]/g, 'ا').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/[\u064B-\u065F\u0670ـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
     .replace(/[’'`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(\p{L})\1{2,}/gu, '$1$1').trim() + ' ';
 
 const latin = (w: string) => /^[a-z0-9 ]+$/.test(w);
@@ -27,7 +29,7 @@ export const CANON: Record<string, string[]> = {
   'back cover': L('back cover|backcover|back glass|ruckseite|ruckdeckel|dos|vitre arriere|tapa trasera|tapa|cover posteriore|scocca|tampa traseira|tapa del darrere|atzeko|capac spate|задняя крышка|крышка|后盖|درب پشت|بیک کور|غطاء خلفي|ظهر|बैक कवर|ബാക്ക് കവർ|የኋላ ሽፋን|kava ya nyuma|murfin baya|akpuchi azụ|ideri ẹhin|takip sa likod'),
   frame: L('frame|housing|chassis|rahmen|gehause|cadre|chassis|marco|carcasa|telaio|aro|carcaca|marc|markoa|rama|carcasa|рамка|корпус|中框|边框|فریم|بدنه|فریم|اطار|هيكل|फ्रेम|ഫ്രെയിം|ፍሬም'),
   speaker: L('speaker|earpiece|microphone|mic|lautsprecher|mikrofon|haut parleur|micro|altavoz|microfono|altoparlante|alto falante|altaveu|bozgorailu|difuzor|динамик|микрофон|扬声器|听筒|麦克风|بلندگو|اسپیکر|سپیکر|مايك|سماعه|स्पीकर|माइक|സ്പീക്കർ|ድምጽ ማጉያ|spika|lasifika'),
-  hours: L('open|opening|hours|closed|close|offen|geoffnet|offnungszeiten|geschlossen|ouvert|horaires|ferme|abierto|horario|cerrado|aperto|orari|chiuso|aberto|horario|fechado|obert|horari|tancat|irekita|ordutegia|itxita|deschis|program|inchis|открыто|часы работы|закрыто|营业|开门|关门|几点开|باز|ساعت کاری|تعطیل|کھلا|اوقات|بند|مفتوح|دوام|مسكر|مغلق|खुला|समय|बंद|തുറന്ന|സമയം|ክፍት|ሰዓት|banaa|cufaa|wazi|saa ngapi|imefungwa|a bude|a rufe|meghere|mechiri|ṣi silẹ|ti ti|bukas|sarado'),
+  hours: L('open|opening|hours|closed|close|offen|geoffnet|offnungszeiten|geschlossen|ouvert|horaires|ferme|abierto|horario|cerrado|aperto|orari|chiuso|aberto|horario|fechado|obert|horari|tancat|irekita|ordutegia|itxita|deschis|program|inchis|открыто|часы работы|закрыто|营业|开门|关门|几点开|باز|ساعت کاری|تعطیل|کھلا|اوقات|بند|مفتوح|دوام|مسكر|مغلق|تفتحو|فاتحين|مفتوحين|ساعات العمل|اوقات العمل|تسكرو|تقفلو|متي تفتح|खुला|समय|बंद|തുറന്ന|സമയം|ክፍት|ሰዓት|banaa|cufaa|wazi|saa ngapi|imefungwa|a bude|a rufe|meghere|mechiri|ṣi silẹ|ti ti|bukas|sarado'),
   shipping: L('ship|shipping|deliver|delivery|send|versand|liefern|lieferung|versenden|livraison|livrer|expedition|envoyer|envio|enviar|envian|entrega|spedizione|spedire|consegna|spedite|envio|entrega|enviam|enviament|bidalketa|bidali|livrare|livrati|trimite|доставка|доставляете|отправка|发货|运送|邮寄|快递|ارسال|حمل|ترسیل|بھیج|ڈیلیوری|شحن|توصيل|ترسلون|शिपिंग|डिलीवरी|भेज|ഷിപ്പിംഗ്|ഡെലിവറി|മലക|መላኪያ|ትልካላችሁ|ergaa|kusafirisha|usafirishaji|mnatuma|jigila|aika|kai|mbupu|zipu|ifiranṣẹ|fi ranṣẹ|ipadala|padala|deliver'),
   price: L('price|cost|how much|preis|kosten|wie viel|wieviel|prix|combien|cout|precio|cuanto|cuesta|prezzo|quanto|costa|preco|quanto custa|preu|quant|prezo|prezioa|zenbat|pret|cat costa|цена|стоимость|сколько|价格|多少钱|价钱|قیمت|چند|کتنے|سعر|بكم|كم|قديش|कीमत|कितना|दाम|വില|എത്ര|ዋጋ|ስንት|gatii|meeqa|bei|kiasi gani|farashi|nawa|ọnụ ahịa|ego ole|iye owo|elo ni|presyo|magkano'),
   repair: L('repair|fix|broken|reparatur|reparieren|kaputt|reparation|reparer|casse|reparar|reparacion|arreglar|roto|rota|riparare|riparazione|rotto|consertar|reparo|quebrado|partido|reparacio|trencat|konpondu|hautsi|reparatie|repara|stricat|spart|ремонт|починить|сломан|разбит|维修|修理|坏了|碎了|تعمیر|خراب|شکسته|مرمت|ٹوٹ|خراب|تصليح|صيانه|مكسور|خربان|मरम्मत|ठीक|टूट|खराब|റിപ്പയർ|നന്നാക്ക|പൊട്ടി|ጥገና|ተሰብሯል|suphuu|cabe|kutengeneza|rekebisha|imevunjika|gyara|karye|rụzi|gbajiri|tun ṣe|fọ|ayusin|sira|basag'),

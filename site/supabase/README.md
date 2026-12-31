@@ -24,5 +24,10 @@ Sign up on the site with the owner's e-mail, then run the last line of `schema.s
 owner adds every other staff member from the Control Room (/staff → Staff).
 
 ## 5. Automated e-mails
-`supabase functions deploy send-emails`, then set the secrets `RESEND_API_KEY` and `MAIL_FROM`. Schedule it every minute
-(Database → Cron). Orders, status changes, approvals and applications are e-mailed automatically.
+1. Run `update-r54.sql` once (SQL Editor). It queues an e-mail for the first message of a conversation, a staff reply, an
+   application and a trade approval, only to signed-in customers at their own address. Orders and their status are queued already.
+2. In Resend, add and verify the shop's own domain (without it Resend only sends to its own account's address).
+3. `supabase functions deploy send-emails`, then set the secrets `RESEND_API_KEY`, `MAIL_FROM` and, for a copy of every new
+   order to the shop, `TEAM_EMAIL`. Schedule it every minute (Database → Cron).
+The designs are in `functions/send-emails/templates.mjs`; previews in `docs/emails` (from `site/`: `node scripts/emails.mjs`).
+The e-mails are in English. Repair and price-alert e-mails are designed but nothing queues them yet.

@@ -5,10 +5,27 @@ import { type Vals, createDC, cssToObj, s } from '@/dc/runtime';
 import Logic from './SESamsoom.logic.js';
 import SEPart from './SEPart';
 
+/** the cookie: our yellow, graphite chips, baked edge, a real bite with teeth marks (also the mark of the cookie pop-ups) */
+export function CookieArt({ size = 48, whole }: { size?: number; whole?: boolean }) {
+  return (
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" style={{ display: 'block', overflow: 'visible' }}>
+      <defs>
+        <radialGradient id="smCkB" cx="36%" cy="28%" r="78%"><stop offset="0" stopColor="#FFF6DC" /><stop offset=".5" stopColor="#FFE19A" /><stop offset=".84" stopColor="#EDB943" /><stop offset="1" stopColor="#B9831B" /></radialGradient>
+        <mask id={whole ? 'smCkW' : 'smCkM'}><rect width="48" height="48" fill="#fff" />{whole ? null : <g fill="#000"><circle cx="9" cy="8" r="7.4" /><circle cx="17.5" cy="4.5" r="5.6" /><circle cx="4.4" cy="17" r="5.4" /><circle cx="15" cy="12.6" r="3.6" /></g>}</mask>
+      </defs>
+      <g mask={`url(#${whole ? 'smCkW' : 'smCkM'})`}>
+        <path d="M24 3.4c4 0 6 1.6 9.4 2.6 3.6 1.4 5.6 4 7.6 7.2 2.2 3.2 3.4 6.6 3.4 10.8s-1.4 7.4-3.4 10.6c-2.2 3.4-4.6 5.6-8 7.4-3 1.4-5.8 2.6-9 2.6s-6.8-1-9.8-2.8c-3.2-1.8-5.4-4.4-7.2-7.6C5 31 3.6 28 3.6 24s1.2-7.6 3-10.8C8.4 10 11 7.6 14.4 6 17.6 4.4 20.4 3.4 24 3.4z" fill="url(#smCkB)" />
+        <path d="M14 13q3-2 6-1.4M30 38q4-1 6.4-4M10 29q1 3 3.4 5" fill="none" stroke="#C98F1C" strokeWidth="1.1" strokeLinecap="round" opacity=".55" />
+        {([[24, 17, 3], [33, 13.6, 2.3], [15.6, 24.4, 2.7], [35, 25, 2.9], [25.6, 29, 2.6], [16.4, 34.6, 2.4], [30, 38.4, 2.2]] as const).map(([x, y, q], i) => <g key={i}><path d={`M${x - q} ${y + .3}q.2-${q} ${q}-${q}t${q} ${q * .9}q-.3 ${q * .95}-${q} ${q * .95}t-${q}-${q * .85}z`} fill="#3D3E3F" /><circle cx={x - q * .3} cy={y - q * .35} r={q * .28} fill="rgba(255,255,255,.5)" /></g>)}
+      </g>
+    </svg>
+  );
+}
+
 function render(v: Vals) {
   return (
     <>
-      <div style={cssToObj(`position:relative;width:${s(v.W)}px;height:${s(v.H)}px`)}>
+      <div className={v.hasItem || v.isTool ? 'sm-holding' : undefined} style={cssToObj(`position:relative;width:${s(v.W)}px;height:${s(v.H)}px`)}>
         {'\n  '}
         <div style={cssToObj(`position:absolute;left:0;top:0;width:200px;height:250px;transform:scale(${s(v.k)});transform-origin:0 0`)}>
           {'\n    '}
@@ -54,7 +71,7 @@ function render(v: Vals) {
               {'\n        '}
               <div
                 style={cssToObj(
-                  `position:absolute;left:${s(v.armLx)}px;top:136px;width:20px;height:60px;transform-origin:16px 4px;--a:${s(v.armLa)}deg;transform:rotate(${s(v.armLa)}deg);animation:${s(v.armLanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}`,
+                  `position:absolute;left:${s(v.armLx)}px;top:136px;width:20px;height:60px;transform-origin:16px 4px;--a:${s(v.armLa)}deg;transform:rotate(${s(v.armLa)}deg);animation:${s(v.armLanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}${v.chin ? ';visibility:hidden' : ''}`, /* owner R18 #38: with a hand at the chin, that IS the left hand (no third hand) */
                 )}
               >
                 {'\n          '}
@@ -66,8 +83,8 @@ function render(v: Vals) {
                   fill="none"
                   strokeLinecap="round"
                 >
-                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#1A1C1F" strokeWidth="6.4" />
-                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#3A3D42" strokeWidth="4.6" />
+                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#1A1C1F" strokeWidth="5.6" />
+                  <path d="M16 4 C 4 18, 20 30, 8 48" stroke="#3A3D42" strokeWidth="4.1" />
                   <path d="M16 4 C 4 18, 20 30, 8 48" stroke="rgba(255,255,255,.26)" strokeWidth="1.1" transform="translate(-1.1 -0.6)" />
                 </svg>
                 {'\n          '}
@@ -76,7 +93,7 @@ function render(v: Vals) {
                   viewBox="0 0 24 26"
                   width="19"
                   height="20.6"
-                  style={{ position: 'absolute', left: '-0.7px', top: '46.2px', overflow: 'visible', transform: 'rotate(33.7deg) scaleX(-1)', transformOrigin: '9.5px 0', /* owner (18 Nov): each hand is the mirror of the other, both thumbs pointing outward */ /* owner (15 Nov): the connector sits ON the cable end, along its direction */ filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
+                  style={{ position: 'absolute', left: '-0.7px', top: '46.2px', overflow: 'visible', zIndex: 3, transform: 'rotate(33.7deg) scaleX(-1) scale(' + v.handS + ')', transformOrigin: '9.5px 0', /* owner (18 Nov): each hand is the mirror of the other, both thumbs pointing outward */ /* owner (15 Nov): the connector sits ON the cable end, along its direction */ filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
                 >
                   
                   <defs>
@@ -120,7 +137,7 @@ function render(v: Vals) {
               {'\n        '}
               <div
                 style={cssToObj(
-                  `position:absolute;left:${s(v.armRx)}px;top:136px;width:20px;height:60px;transform-origin:4px 4px;--a:${s(v.armRa)}deg;transform:rotate(${s(v.armRa)}deg);animation:${s(v.armRanim)};transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:${s(v.armZ)}`,
+                  `position:absolute;left:${s(v.armRx)}px;top:136px;width:20px;height:60px;transform-origin:4px 4px;--a:${s(v.armRa)}deg;transform:rotate(${s(v.armRa)}deg);animation:${s(v.armRanim)};transition:${s(v.armTr)};z-index:${s(v.armZ)}`,
                 )}
               >
                 {'\n          '}
@@ -132,8 +149,8 @@ function render(v: Vals) {
                   fill="none"
                   strokeLinecap="round"
                 >
-                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#1A1C1F" strokeWidth="6.4" />
-                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#3A3D42" strokeWidth="4.6" />
+                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#1A1C1F" strokeWidth="5.6" />
+                  <path d="M4 4 C 16 18, 0 30, 12 48" stroke="#3A3D42" strokeWidth="4.1" />
                   <path d="M4 4 C 16 18, 0 30, 12 48" stroke="rgba(255,255,255,.26)" strokeWidth="1.1" transform="translate(-1.1 -0.6)" />
                 </svg>
                 {'\n          '}
@@ -142,7 +159,7 @@ function render(v: Vals) {
                   viewBox="0 0 24 26"
                   width="19"
                   height="20.6"
-                  style={{ position: 'absolute', left: '1.7px', top: '46.2px', overflow: 'visible', transform: 'rotate(-33.7deg)', transformOrigin: '9.5px 0', filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
+                  style={{ position: 'absolute', left: '1.7px', top: '46.2px', overflow: 'visible', zIndex: 3, transform: 'rotate(-33.7deg) scale(' + v.handS + ')', transformOrigin: '9.5px 0', filter: 'drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35))' }}
                 >
                   
                   <defs>
@@ -152,6 +169,9 @@ function render(v: Vals) {
                   <g transform="translate(24 0) scale(-1 1)"><CuteHand point={!!v.point} /></g>
                 </svg>
                 {'\n          '}
+                {v.cookie ? (
+                  <span className="sm-ck" aria-hidden="true"><i className="b"><CookieArt size={56} /></i><i className="w"><CookieArt size={56} whole /></i></span>
+                ) : null}
                 {v.hanky ? (
                   <>
                     <svg
@@ -243,7 +263,7 @@ function render(v: Vals) {
                 ) : null}
                 {'\n          '}
                 {v.hasItem ? (
-                  <span style={cssToObj(`position:absolute;left:12px;top:52px;width:0;height:0;transform:rotate(${s(v.itemRot)}deg)`)}>
+                  <span style={cssToObj(`position:absolute;left:12px;top:52px;width:0;height:0;z-index:4;transform:rotate(${s(v.itemRot)}deg)`)}>
                     <SamsoomItem v={v} />
                   </span>
                 ) : null}
@@ -411,7 +431,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '14px',
                                 boxSizing: 'border-box',
-                                border: '5px solid #26282B',
+                                border: '3.9px solid #26282B',
                                 borderBottom: 'none',
                                 borderRadius: '14px 14px 0 0',
                               }}
@@ -419,7 +439,7 @@ function render(v: Vals) {
                             {'\n                    '}
                             <span
                               style={cssToObj(
-                                `position:absolute;right:14px;top:12px;width:24px;height:14px;box-sizing:border-box;border:5px solid #26282B;border-bottom:none;border-radius:14px 14px 0 0;;opacity:${s(v.rArcO)}`,
+                                `position:absolute;right:14px;top:12px;width:24px;height:14px;box-sizing:border-box;border:4.4px solid #26282B;border-bottom:none;border-radius:14px 14px 0 0;;opacity:${s(v.rArcO)}`,
                               )}
                             ></span>
                             {'\n                    '}
@@ -510,7 +530,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '4px solid #26282B',
+                                border: '3.1px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -525,7 +545,7 @@ function render(v: Vals) {
                                 width: '24px',
                                 height: '12px',
                                 boxSizing: 'border-box',
-                                border: '4px solid #26282B',
+                                border: '3.1px solid #26282B',
                                 borderTop: 'none',
                                 borderRadius: '0 0 12px 12px',
                                 opacity: '.85',
@@ -536,6 +556,14 @@ function render(v: Vals) {
                         ) : null}
                         {'\n                '}
                       </div>
+                      {v.glasses ? (
+                        /* R20 (owner: "real glasses"): reading glasses over his eyes, a graphite frame with real lenses (tint, a sharp reflection) and a bridge; they move with his eyes */
+                        <span className="sm-specs" aria-hidden="true">
+                          <i className="l" />
+                          <i className="r" />
+                          <b />
+                        </span>
+                      ) : null}
                       {'\n              '}
                     </div>
                     {'\n              '}
@@ -572,6 +600,10 @@ function render(v: Vals) {
                       </>
                     ) : null}
                     {'\n              '}
+                    {v.cookie ? (
+                      /* rosy cheeks that take turns while he chews, inside his own face (owner, 29 Dec: no need to go outside his frame), and the crumbs */
+                      <span className="sm-ckf" aria-hidden="true"><i className="l" /><i className="r" /><svg viewBox="0 0 100 60" preserveAspectRatio="none">{([[17, 13, 3.3], [25, 22, 2.4], [12, 26, 2], [31, 12, 1.7], [82, 14, 3.1], [74, 23, 2.5], [88, 25, 2.1], [35, 41, 2.4], [62, 43, 2.9], [49, 48, 1.9], [70, 34, 1.7]] as const).map(([x, y, q], k) => <path key={k} d={`M${x - q} ${y}l${q * .7}-${q} ${q * 1.1} ${q * .3} ${q * .3} ${q}-${q * .9} ${q * .8}z`} fill={k % 4 === 1 ? '#3D3E3F' : '#8F6113'} />)}</svg></span>
+                    ) : null}
                     <div data-sm-mouth=""
                       style={{
                         position: 'absolute',
@@ -583,13 +615,26 @@ function render(v: Vals) {
                         justifyContent: 'center',
                       }}
                     >
-                      {v.tongue ? <span className="sm-tongue" aria-hidden="true" style={{ top: Math.max(5, (Number(v.mHh) || 10) - 4) + 'px' }} /> : null}
+                      {v.tongue ? (
+                        // R18 (owner: "his tongue is awfully placed, it's not sticking out of his mouth at all"): an open
+                        // grin with a dark inside, and the tongue coming out of it over the lower lip, to one side
+                        <svg className={'sm-mouthT' + (v.tongueSide ? ' side-' + v.tongueSide : '')} aria-hidden="true" width="30" height="24" viewBox="0 0 30 24" style={{ overflow: 'visible', marginTop: '-1px' }}>
+                          {/* R19 (owner: "the tongue must be centred, the pout emote; it only goes to his side as he reaches back"): his own smile line, the tongue hanging from its middle */}
+                          <g className="sm-tongueG">
+                            <path d="M10.6 7.2C10.2 13.5 12.2 17.4 15 17.4S19.8 13.5 19.4 7.2Z" fill="#E9606F" />
+                            <path d="M10.6 7.2C10.2 13.5 12.2 17.4 15 17.4S19.8 13.5 19.4 7.2" fill="none" stroke="#26282B" strokeWidth="2.3" strokeLinecap="round" />
+                            <path d="M15 9.6v4.4" stroke="#B83A4C" strokeWidth="1.2" strokeLinecap="round" />
+                            <path d="M12.6 10.2q.4-1.6 1.6-2" stroke="#FFFFFF" strokeWidth="1.1" strokeLinecap="round" opacity=".55" fill="none" />
+                          </g>
+                          <path d="M4 3.2Q15 12 26 3.2" fill="none" stroke="#26282B" strokeWidth="3.1" strokeLinecap="round" />
+                        </svg>
+                      ) : null}
                       {'\n                '}
-                      {v.mSmile ? (
+                      {v.mSmile && !v.tongue ? (
                         <>
                           <span
                             style={cssToObj(
-                              `width:${s(v.mW)}px;height:${s(v.mHh)}px;box-sizing:border-box;border:3.5px solid #26282B;border-top:none;border-radius:0 0 16px 16px;;transition:width .35s,height .35s`,
+                              `width:${s(v.mW)}px;height:${s(v.mHh)}px;box-sizing:border-box;border:3.1px solid #26282B;border-top:none;border-radius:0 0 16px 16px;;transition:width .35s,height .35s`,
                             )}
                           ></span>
                         </>
@@ -600,13 +645,16 @@ function render(v: Vals) {
                           <span
                             style={
                               v.yawnO
-                                ? { width: '16px', height: '20px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%', background: '#5A2E1E', animation: 'smYawn 3s ease-in-out 1 both' }
-                                : v.kissH ? { width: '11px', height: '11px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%', background: '#E9707A', marginTop: '2px', animation: 'smPucker 2.8s ease-in-out infinite' } : { width: '10px', height: '12px', boxSizing: 'border-box', border: '3px solid #26282B', borderRadius: '50%' }
+                                ? { width: '16px', height: '20px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%', background: '#5A2E1E', animation: 'smYawn 3s ease-in-out 1 both' }
+                                : v.kissH ? { width: '11px', height: '11px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%', background: '#E9707A', marginTop: '2px', animation: 'smPucker 2.8s ease-in-out infinite' } : { width: '10px', height: '12px', boxSizing: 'border-box', border: '2.65px solid #26282B', borderRadius: '50%' }
                             }
                           ></span>
                         </>
                       ) : null}
                       {'\n                '}
+                      {v.cookie ? (
+                        <span className="sm-ckm"><i className="o" /><svg className="c" width="34" height="16" viewBox="0 0 34 16"><path d="M5 3.4q3.4 7 8 4.4t8 0 8-4.4" fill="none" stroke="#26282B" strokeWidth="3.1" strokeLinecap="round" /><path d="M13 13.4q4 1.8 8 0" fill="none" stroke="#26282B" strokeWidth="1.7" strokeLinecap="round" opacity=".45" /></svg></span>
+                      ) : null}
                       {v.flat ? <span style={{ width: '16px', height: '3.5px', borderRadius: '2px', background: '#26282B', marginTop: '6px' }} /> : null}
                       {v.whistle ? (
                         <svg aria-hidden="true" width="34" height="20" viewBox="0 0 34 20" style={{ marginTop: '-1px', overflow: 'visible' }}>
@@ -700,6 +748,7 @@ function render(v: Vals) {
                 {'\n        '}
               </div>
               {'\n        '}
+              {v.cookie ? <span className="sm-ckc" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} style={{ ['--k' as string]: k } as React.CSSProperties} />)}</span> : null}
               {v.chin ? (
                 <svg width="200" height="250" viewBox="0 0 200 250" style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', transformOrigin: '52px 140px', animation: v.chinAnim }} fill="none" strokeLinecap="round" aria-hidden="true">
                   <path d="M52 140 C 44 176, 78 178, 88 156" stroke="#2B2D31" strokeWidth="6.5" />
@@ -939,15 +988,19 @@ function SamsoomItem({ v }: { v: Vals }) {
         ))}
       </svg>
     );
-  if (v.isTool)
+  if (v.isTool) {
+    // R18 (owner: "the stuff he gets from his back must be improved"): real bench tools, not one toy screwdriver. Each
+    // pull brings out a different one: precision driver, opening pick + spudger, suction cup, tweezers, a fresh battery.
+    // It pops out from behind him with an overshoot and a small glint at the tip.
+    const k = 'drv'; // R19 (owner: "how does that look realistic"): the spudger read as a black stick; only the real screwdriver
     return (
-      <svg viewBox="0 0 34 34" style={{ ...box, transformOrigin: '17px 30px', animation: v.itemAnim }}>
-        <rect x="13" y="16" width="8" height="16" rx="3" fill="#F7C032" stroke="#26282B" strokeWidth="2" />
-        <path d="M15.5 19v10M18.5 19v10" stroke="#F7C032" strokeWidth="1.2" />
-        <rect x="15.6" y="2" width="2.8" height="15" rx="1" fill="#C9CCD0" stroke="#5E6064" strokeWidth=".8" />
-        <path d="M15.6 2h2.8v2h-2.8z" fill="#26282B" />
-      </svg>
+      // owner (R19b): smaller, and his hand sits BEHIND the tool: the handle's middle in front of the palm
+      <span className="sm-pull" key={k} style={{ position: 'absolute', left: 0, top: 0 }}>
+        {/* R19 (owner: "the tools he holds are awfully fake"): the real bench tools, rendered from the same 3D rig as the repair lab */}
+        <img src={'/assets/pose/tool-' + k + '-480.webp'} alt="" draggable={false} style={{ position: 'absolute', left: '-22px', top: '-46px', height: '80px', width: 'auto', transform: 'rotate(12deg)', transformOrigin: '50% 65%', zIndex: 1, animation: v.itemAnim, filter: 'drop-shadow(0 2px 2px rgba(0,0,0,.35))', pointerEvents: 'none' }} />
+      </span>
     );
+  }
   if (v.isTag)
     return (
       <svg viewBox="0 0 34 34" style={{ ...box, transformOrigin: '17px 4px', animation: 'smSwing 1.5s ease-in-out infinite alternate' }}>
@@ -964,6 +1017,19 @@ function SamsoomItem({ v }: { v: Vals }) {
         <path d="M3 10l14 7 14-7M17 17v15" fill="none" stroke="#26282B" strokeWidth="1.8" strokeLinejoin="round" />
         <path d="M10 6.5l14 7v5" fill="none" stroke="#F7C032" strokeWidth="3" />
       </svg>
+    );
+  if (v.isPaper)
+    // R20 (owner: "paperwork pulled from his back, reading it, not 2D"): a real printed rate sheet, slightly curled, lit
+    // from the top left, with a folded corner and a shadow; it tilts in perspective as he reads
+    return (
+      <span className="sm-paper" style={{ animation: v.itemAnim }} aria-hidden="true">
+        <span className="pg back" />
+        <span className="pg">
+          <em>RATES</em>
+          <i /><i /><i /><i /><i />
+          <b />
+        </span>
+      </span>
     );
   if (v.isGlobe)
     return (
@@ -985,19 +1051,31 @@ export default SESamsoom;
  *  (the right hand is the mirror). `point`: the index finger stretches out and the others curl in, for "no no" and
  *  pointing at things. Drawn fingers-down in a 24x26 box; the wrist meets the arm cable at the top. */
 function CuteHand({ point }: { point: boolean }) {
-  const st = { stroke: '#26282B', strokeWidth: 1.15, strokeLinejoin: 'round' as const };
-  const f = (x: number, y2: number) => <rect x={x - 1.85} y={9.5} width={3.7} height={y2 - 9.5} rx={1.85} fill="url(#samCute)" {...st} />;
+  // owner (R19): small, cute and PROPER — a little rounded palm, four fingers that together are as wide as the palm,
+  // and a thumb; drawn as one silhouette with one outline (the dark pass underneath), fine creases between fingers
+  const X = [8.55, 11.05, 13.55, 16.05];
+  const L = point ? [13.1, 13.6, 13.4, 20.2] : [16.3, 17.3, 17.0, 15.6];
+  const parts = (fill: string, stroke?: string) => (
+    <g fill={fill} stroke={stroke || 'none'} strokeWidth={stroke ? 2.1 : 0} strokeLinejoin="round">
+      <rect x="7.1" y="3.2" width="10.4" height="9.6" rx="3.6" />
+      {X.map((x, k) => <rect key={k} className={'smf smf' + k} x={x - 1.3} y={9.4} width={2.6} height={L[k] - 9.4} rx={1.3} />)}
+      <g className="smth"><rect x="16.2" y="5.4" width="2.9" height="6.6" rx="1.45" transform="rotate(-36 17.65 8.7)" /></g>
+    </g>
+  );
+  // R33 G14: one id per hand. With a shared id every hand painted from the FIRST copy on the page; when that copy sat in
+  // a hidden pop-up the gradient did not render and the hands fell back to their dark outline (the "grey gloves")
+  const gid = 'samCute' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <g>
       <defs>
-        <linearGradient id="samCute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE38E" /><stop offset=".5" stopColor="#F7C032" /><stop offset="1" stopColor="#DFA01A" /></linearGradient>
       </defs>
-      <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.6" strokeLinecap="round" />
-      {point ? <>{f(8.3, 14.6)}{f(12.2, 23.2)}{f(15.9, 14.2)}</> : <>{f(8.1, 18.2)}{f(12, 19.2)}{f(15.9, 18.2)}</>}
-      <rect x="15.6" y="5.2" width="3.7" height="7.4" rx="1.85" transform="rotate(-38 17.45 8.9)" fill="url(#samCute)" {...st} />
-      <ellipse cx="12" cy="9" rx="6.3" ry="5.4" fill="url(#samCute)" {...st} />
-      <path d="M8.2 6.6c1.2-1.3 3-1.9 4.8-1.7" stroke="rgba(255,255,255,.75)" strokeWidth="1.1" strokeLinecap="round" fill="none" />
-      {point ? <path d="M7.4 12.4c1.2.8 2.4.8 3.2.2M13.9 12.3c.8.6 2 .7 3.1-.1" stroke="rgba(38,40,43,.45)" strokeWidth=".7" strokeLinecap="round" fill="none" /> : null}
+      <path d="M12 -4.5V3.6" stroke="#1A1C1F" strokeWidth="6.6" strokeLinecap="round" /><path d="M12 -4.5V3.6" stroke="#3A3D42" strokeWidth="4.1" strokeLinecap="round" />
+      {parts('#26282B', '#26282B')}
+      {parts('url(#' + gid + ')')}
+      <path d={X.slice(0, 3).map((x, k) => 'M' + (x + 1.25) + ' 11.6V' + (Math.min(L[k], L[k + 1]) - 1.2)).join('')} stroke="rgba(38,40,43,.5)" strokeWidth=".55" strokeLinecap="round" fill="none" />
+      <path d="M8.6 5.6c1.1-1.1 2.6-1.5 4.2-1.3" stroke="rgba(255,255,255,.8)" strokeWidth="1" strokeLinecap="round" fill="none" />
+      {point ? <path d="M7.6 12.6c1.6.7 3.6.8 6.9.1" stroke="rgba(38,40,43,.4)" strokeWidth=".6" strokeLinecap="round" fill="none" /> : null}
     </g>
   );
 }

@@ -2,6 +2,7 @@
 // Styles in src/styles/showcase.css.
 'use client';
 import React from 'react';
+import { useTick } from '@/lib/useTick';
 import { type Vals, createDC } from '@/dc/runtime';
 import Logic from './SEShowcase.logic.js';
 
@@ -10,7 +11,7 @@ import Logic from './SEShowcase.logic.js';
 const MAKERS: [string, string][] = [['apple-sp', 'Apple'], ['samsung-sp', 'Samsung'], ['huawei-sp', 'Huawei · Honor'], ['xiaomi-sp', 'Xiaomi · Redmi · POCO'], ['bbk-sp', 'Oppo · Vivo · Realme · OnePlus'], ['google-sp', 'Google Pixel']];
 function MakerCycle() {
   const [i, setI] = React.useState(0);
-  React.useEffect(() => { const iv = window.setInterval(() => setI((n) => (n + 1) % MAKERS.length), 1300); return () => clearInterval(iv); }, []);
+  useTick(() => setI((n) => (n + 1) % MAKERS.length), 1300);
   const u = (id: string) => (typeof window !== 'undefined' && (window as unknown as { SE_SHOTS?: { url: (a: string, w: number) => string } }).SE_SHOTS ? (window as unknown as { SE_SHOTS: { url: (a: string, w: number) => string } }).SE_SHOTS.url(id, 960) : '');
   return (
     <>

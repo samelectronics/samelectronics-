@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* eslint-disable */
-// Sam Circuit membership, "The Charging Station" (Issue 13, 13 Oct 2026). Styles in src/styles/circuit.css.
+// Sam Charge membership, "The Charging Station" (Issue 13, 13 Oct 2026). Styles in src/styles/circuit.css.
 // One number drives everything: the member's spend (sample). It maps to the battery level through the four tier
 // marks (25 / 50 / 75 / 100%), so the fill always shows the real level. The level is tweened and written to the DOM
 // each frame; crossing a mark flashes the battery, pops the tier badge and flips that tier's reward card.
@@ -51,7 +51,7 @@ class Component extends DCLogic {
       // owner (27 Oct): the visitor loads their own card; the member number follows the name
       name: s.name, shop: s.shop, pick: s.pick, setName: (e) => this.setState({ name: e.target.value }), setShop: (e) => this.setState({ shop: e.target.value }), setPick: (i) => this.setState({ pick: s.pick === i ? null : i }),
       memNo: (() => { let h = 7; for (const ch of (s.name || 'SAM').toUpperCase()) h = (h * 31 + ch.charCodeAt(0)) % 99991; return 'SC ' + String(1000 + (h % 9000)) + ' ' + String(h).padStart(5, '0').slice(-4); })(),
-      invite: 'https://wa.me/' + (((window.SE_DATA && window.SE_DATA.contact) || {}).wa || '971503420015') + '?text=' + encodeURIComponent('*SAM CIRCUIT · MEMBERSHIP REQUEST*\n\nName: ' + (s.name.trim() || '—') + (s.shop.trim() ? '\nShop / company: ' + s.shop.trim() : '') + (s.pick != null ? '\nInterested in: ' + TN[s.pick] : '') + '\n\nPlease send me an invitation to Sam Circuit.\nSent from the Sam Electronics website'), popName: s.tier >= 0 ? TN[s.tier] : '', pop: s.pop, flash: s.flash, pulse: s.pulse,
+      invite: 'https://wa.me/' + (((window.SE_DATA && window.SE_DATA.contact) || {}).wa || '971503420015') + '?text=' + encodeURIComponent('*SAM CHARGE · MEMBERSHIP REQUEST*\n\nName: ' + (s.name.trim() || '—') + (s.shop.trim() ? '\nShop / company: ' + s.shop.trim() : '') + (s.pick != null ? '\nInterested in: ' + TN[s.pick] : '') + '\n\nPlease send me an invitation to Sam Charge.\nSent from the Sam Electronics website'), popName: s.tier >= 0 ? TN[s.tier] : '', pop: s.pop, flash: s.flash, pulse: s.pulse,
       spend: 'AED ' + fmt(s.spend), level: Math.round(lv * 100) + '%',
       add: (n) => () => this.add(n), reset: () => this.reset(),
       join: () => { location.href = '/account?signup=1'; }, // R9: My Bench is live

@@ -6,42 +6,43 @@ import React, { useEffect, useState } from 'react';
 import { data, waLink, waCard } from '@/lib/catalog';
 import { backend } from '@/lib/backend';
 import { PageHero, T, useRise, CountUp } from '@/components/site/ui';
-import { HomeMap, ShipRuler, RegionCards } from './WorldBits';
+import { ShipRuler } from './WorldBits';
+import WorldDesk, { airport } from './WorldDesk';
 import { openContact } from '@/components/site/WeChatSheet';
 import PrintedForm from '@/components/site/PrintedForm';
 
-const ISO: Record<string, string> = { UAE: 'AE', UK: 'GB', Spain: 'ES', Romania: 'RO', 'Türkiye': 'TR', Azerbaijan: 'AZ', Syria: 'SY', Lebanon: 'LB', Iraq: 'IQ', Iran: 'IR', Tunisia: 'TN', Algeria: 'DZ', Morocco: 'MA', Libya: 'LY', Egypt: 'EG', 'Saudi Arabia': 'SA', Oman: 'OM', Yemen: 'YE', Sudan: 'SD', Eritrea: 'ER', Ethiopia: 'ET', Nigeria: 'NG', Uganda: 'UG', Russia: 'RU', Ukraine: 'UA', India: 'IN', Pakistan: 'PK', 'Burkina Faso': 'BF', Senegal: 'SN' };
-const flag = (n: string) => (ISO[n] ? String.fromCodePoint(...[...ISO[n]].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '🌍');
-const REG: [string, string][] = [['all', 'All'], ['me', 'Middle East'], ['af', 'Africa'], ['eu', 'Europe'], ['as', 'Asia']];
+// CC p78: the partners' real logos, as supplied by the owner (cut from his document)
+const LOGO: Record<string, string> = { 'Sky Dragon': 'skydragon', 'Emirates SkyCargo': 'emirates-skycargo', UPS: 'ups', DHL: 'dhl', Aramex: 'aramex', FedEx: 'fedex' };
 const PARTNERS: [string, string, string][] = [['Sky Dragon', 'Air cargo · China, Middle East', '#C8102E'], ['Emirates SkyCargo', 'Air freight from Dubai', '#D71921'], ['UPS', 'Express door to door', '#5A3A1A'], ['DHL', 'Express worldwide', '#FFCC00'], ['Aramex', 'Middle East & Africa', '#E2231A'], ['FedEx', 'Express worldwide', '#4D148C']];
 
 export default function WorldwidePage() {
-  const [reg, setReg] = useState('all'), [ready, setReady] = useState(false), [f, setF] = useState({ name: '', phone: '', country: '', city: '', what: '', own: false }), [sent, setSent] = useState(false);
+  const [dest, setDest] = useState(''), [ready, setReady] = useState(false);
   useEffect(() => { const iv = window.setInterval(() => { if (data()) { window.clearInterval(iv); setReady(true); } }, 60); return () => window.clearInterval(iv); }, []);
   useRise(ready);
   const C = ((data() as unknown as { countries?: { name: string; region: string }[] })?.countries) || [];
-  const shown = C.filter((c) => reg === 'all' || c.region === reg);
   const quote = (v: Record<string, string>) => {
     const text = waCard('Shipping quote', [['To', [v.city, v.country].filter(Boolean).join(', ')], ['Parts', v.what], ['Shipping', v.how === 'own' ? 'My own shipper' : 'Door to door, by Sam Electronics']], { name: v.name, phone: v.phone });
     window.open(waLink(text), '_blank', 'noopener'); return backend.send({ name: v.name, topic: 'Shipping quote', text }).then(() => undefined); };
   return (
     <>
-      <PageHero eb={T('WORLDWIDE SHIPPING')} title={T('From Deira')} accent={T('to your door.')} crumb={[[T('Worldwide')]]} seed={83}
+      <PageHero eb={T('WORLDWIDE SHIPPING')} title={T('From Deira')} accent={T('to your door.')} crumb={[[T('Worldwide network')]]} seed={83}
         sub={T('We ship parts every week to repair shops and traders across the Middle East, Africa, Europe and Asia: door to door with our partners, or with your own shipper.')}
         >
         <div className="sp-acts"><a className="sp-btn" href="#quote">{T('Get a shipping quote')}</a><a className="sp-btn ghost" href="#countries">{T('Where we ship')}</a></div>
       </PageHero>
 
       <section className="sp-sec w ww2-strip"><div className="sp-wrap ww-stats wf2-stats ww2-stats" data-rise>
-        <span><b><CountUp to={C.length || 28} /></b><small>{T('countries')}</small></span>
+        <span><b><CountUp to={C.filter((c) => c.name !== 'UAE').length || 28} /></b><small>{T('countries')}</small></span>
         <span><b>{T('Weekly')}</b><small>{T('departures')}</small></span>
         <span><b>{T('Door to door')}</b><small>{T('tracked and insured')}</small></span>
         <span><b>{T('Your shipper')}</b><small>{T('welcome too')}</small></span>
       </div></section>
 
-      <section id="routes" className="sp-sec g"><div className="sp-wrap">
-        <div className="sp-head" data-rise><div><span className="sp-eb">{T('WHERE WE SHIP')}</span><h2 className="sp-h2">{T('Every week, out of Dubai.')}</h2><p className="sp-p">{T('Pick a region, then tap a country to see how we get there and how long it takes.')}</p></div></div>
-        <HomeMap countries={C} reg={reg} setReg={setReg} />
+      {/* CC p74-77: the departures desk replaces the Home map and the region cards */}
+      <section id="countries" className="sp-sec g"><div className="sp-wrap">
+        <div className="sp-head" data-rise><div><span className="sp-eb">{T('WHERE WE SHIP')}</span><h2 className="sp-h2" style={{ color: '#fff' }}>{T('Every week, out of Dubai.')}</h2><p className="sp-p">{T('Pick a country: the route, the distance and every way we can get your parts there.')}</p></div></div>
+        <WorldDesk countries={C} onQuote={(c) => { setDest(c); window.setTimeout(() => document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' }), 40); }} />
+        <small className="sp-muted" style={{ color: '#9DA1A6' }}>{T('Not on the list? We ship almost anywhere: ask us.')}</small>
       </div></section>
 
       <section className="sp-sec y"><div className="sp-wrap">
@@ -50,17 +51,9 @@ export default function WorldwidePage() {
         <div className="ww2-customs" data-rise><b>{T('CUSTOMS NOTES')}</b><span>{T('A commercial invoice and packing list go with every shipment.')}</span><span>{T('Duties and taxes are paid by the receiver on arrival, unless we agree otherwise.')}</span><span>{T('Some routes need the importer’s company registration for clearance; we tell you before we ship.')}</span></div>
       </div></section>
 
-      <section id="countries" className="sp-sec w"><div className="sp-wrap">
-        <div className="sp-head" data-rise><div><span className="sp-eb">{T('WHERE WE SHIP')}</span><h2 className="sp-h2">{T('Our customers, around the world.')}</h2></div>
-        </div>
-        <RegionCards countries={C} flag={flag} />
-        <small className="sp-muted">{T('Not on the list? We ship almost anywhere: ask us.')}</small>
-      </div></section>
-
       <section id="partners" className="sp-sec g"><div className="sp-wrap">
         <div className="sp-head" data-rise><div><span className="sp-eb">{T('OUR SHIPPING PARTNERS')}</span><h2 className="sp-h2" style={{ color: '#fff' }}>{T('Air cargo and express, from Dubai.')}</h2><p className="sp-p">{T('We book the best route for your parcel: express for urgent parts, air cargo for bulk.')}</p></div></div>
-        <div className="ww2-pt" data-rise><div className="ww2-pt-in">{[...PARTNERS, ...PARTNERS].map(([n, d], i) => <div key={n + i} className="ww2-p" aria-hidden={i >= PARTNERS.length}><b>{n}</b><small>{T(d)}</small></div>)}</div></div>
-        <span className="sp-sample" style={{ color: '#9DA1A6' }}>{T('Partner names as given by the owner; logos added once permission is confirmed.')}</span>
+        <div className="ww2-pt" data-rise><div className="ww2-pt-in">{[...PARTNERS, ...PARTNERS].map(([n, d], i) => <div key={n + i} className="ww2-p has-logo" aria-hidden={i >= PARTNERS.length}><span className={'ww2-pl ' + (['dhl', 'aramex', 'fedex'].includes(LOGO[n]) ? 'wide' : 'tall')}><img src={'/assets/partners/' + LOGO[n] + '.webp'} alt={n} loading="lazy" /></span><b>{n}</b><small>{T(d)}</small></div>)}</div></div>
       </div></section>
 
       <section className="sp-sec y"><div className="sp-wrap ww-two">
@@ -79,9 +72,9 @@ export default function WorldwidePage() {
 
       <section id="quote" className="sp-sec w"><div className="sp-wrap rp-book">
         <div data-rise><span className="sp-eb">{T('SHIPPING QUOTE')}</span><h2 className="sp-h2">{T('Where should it go?')}</h2><p className="sp-p">{T('Tell us where and what, and we quote the route and the price, usually the same day.')}</p>
-          <div className="ww2-ticket" aria-hidden="true"><span className="mono">DXB</span><i><b /></i><span className="mono">{f.country ? f.country.slice(0, 3).toUpperCase() : '???'}</span></div>
+          <div className="ww2-ticket" aria-hidden="true"><span className="mono">DXB</span><i><b /></i><span className="mono">{dest ? airport(dest) || '???' : '???'}</span></div>
           <ol className="ww2-next">{[['1', 'You send the form', 'It opens WhatsApp with your request, neatly laid out.'], ['2', 'We pick the route', 'Courier, air, road or sea: the best for your parts.'], ['3', 'You get one price', 'Shipping, time and paperwork, before you pay.']].map(([n, a, b]) => <li key={n}><em>{n}</em><span><b>{T(a)}</b><small>{T(b)}</small></span></li>)}</ol></div>
-        <div data-rise><PrintedForm eb="SHIPPING QUOTE" title="Where should it go?" doc="SHIPPING ORDER"
+        <div data-rise><PrintedForm key={dest} init={{ country: dest ? T(dest) : '' }} eb="SHIPPING QUOTE" title="Where should it go?" doc="SHIPPING ORDER" paperTitle="Shipping quote request"
           lines={[['FROM', 'DXB · Deira']]}
           fields={[
             { k: 'name', label: 'Your name', req: true, slip: 'Name' },

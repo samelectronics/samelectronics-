@@ -5,6 +5,8 @@ import React, { useEffect, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import { T } from '@/components/site/ui';
 import { shopStatus } from '@/lib/shopStatus';
+import PaperActs from '@/components/site/PaperActs';
+import { jobPaper } from '@/lib/orderPaper';
 
 // layers of the phone, front to back, with the repair each one opens
 const LAYERS: { id: string; l: string; y: number; tone: string }[] = [
@@ -73,7 +75,7 @@ export function FeeGauge({ fee, part, total }: { fee: number; part: number; tota
   );
 }
 
-export function JobTicket({ job, model, repair, total, when, mode, name }: { job: string; model: string; repair: string; total: string; when: string; mode: string; name: string }) {
+export function JobTicket({ job, model, repair, total, when, mode, name, phone = '', note = '' }: { phone?: string; note?: string; job: string; model: string; repair: string; total: string; when: string; mode: string; name: string }) {
   const [svg, setSvg] = useState('');
   useEffect(() => { const q = qrcode(0, 'M'); q.addData(location.origin + '/repair?job=' + job); q.make(); setSvg(q.createSvgTag({ cellSize: 3, margin: 0, scalable: true })); }, [job]);
   return (
@@ -90,7 +92,7 @@ export function JobTicket({ job, model, repair, total, when, mode, name }: { job
         </dl>
         <span className="rp-tk-qr" dangerouslySetInnerHTML={{ __html: svg }} />
       </div>
-      <div className="rp-tk-f"><span>{T('Show this at the counter. The final price is confirmed after the free check.')}</span><button type="button" className="sp-btn sm dark" onClick={() => window.print()}>{T('Print')}</button></div>
+      <div className="rp-tk-f"><span>{T('Show this at the counter. The final price is confirmed after the free check.')}</span><PaperActs paper={() => jobPaper(job, [[T('Name'), name], [T('Phone'), phone], [T('Device'), model], [T('Repair'), repair], [T('When'), (when || T('As soon as possible')) + ' · ' + T(mode)], [T('Estimate'), total], [T('Note'), note]])} /></div>
     </div>
   );
 }

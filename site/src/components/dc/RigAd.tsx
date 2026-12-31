@@ -1,6 +1,6 @@
 'use client';
 // R12 (owner: "the phone on the rig ends with a weird pattern; bring it to life with an ad like the teardown, dedicated
-// to the qualities and brands"): the rig's phone plays the ad engine (public/se-td-reel.js, reel 'rig') under the test effects.
+// to the qualities and brands"): the rig's phone plays the ad engine (public/se-ipad-ad.js, reel "rig") under the test effects.
 import React, { useEffect, useRef } from 'react';
 
 type Ad = { draw: (t: number) => void; dur: number };
@@ -10,7 +10,7 @@ export default function RigAd() {
     const el = root.current, c = cv.current; if (!el || !c) return;
     let ad: Ad | null = null, raf = 0, vis = true, t0 = 0, iv = 0, W = 0, H = 0, tt = 0;
     const G = window as unknown as { SETdAd?: { create: (cv: HTMLCanvasElement, o: object) => Ad }; SE_SHOTS?: unknown };
-    const size = () => { const d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(el.offsetWidth * d), h = Math.round(el.offsetHeight * d); if (w && h && (w !== W || h !== H)) { W = w; H = h; c.width = w; c.height = h; ad = null; } };
+    const size = () => { const d = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1), w = Math.round(el.offsetWidth * d), h = Math.round(el.offsetHeight * d); if (w && h && (w !== W || h !== H)) { W = w; H = h; c.width = w; c.height = h; ad = null; } };
     const start = () => { size(); if (ad) return true; if (!W || !G.SETdAd || !G.SE_SHOTS) return false; ad = G.SETdAd.create(c, { reel: 'rig' }); return true; };
     if (!start()) iv = window.setInterval(() => { if (start()) window.clearInterval(iv); }, 300);
     const ro = new ResizeObserver(() => { size(); start(); }); ro.observe(el);
@@ -18,16 +18,21 @@ export default function RigAd() {
     // owner (R12b): "after the test the phone turns on like a real phone (loading screen, then it starts); the opposite:
     // it glitches, then goes off". The test is done when the warranty sticker is on the phone.
     const logo = new Image(); logo.src = '/assets/se-logo-metal-128.webp';
-    let mode: 'off' | 'boot' | 'on' | 'glitch' = 'off', mt = 0;
+    let mode: 'off' | 'boot' | 'on' | 'glitch' = 'off', mt = 0; // R41 (H45): the ad waits until Quality, Warranty and Price are ticked; before the test the phone stands by with the logo
     const x = c.getContext('2d')!;
     const done = () => { const st = el.closest('.bt-phone')?.parentElement?.querySelector('.bt-sticker') as HTMLElement | null; return !!st && parseFloat(getComputedStyle(st).opacity) > 0.5; };
     const loop = (n: number) => {
-      raf = requestAnimationFrame(loop); if (!vis || document.hidden || !W) return;
-      const want = done(), now = n / 1000;
+      raf = requestAnimationFrame(loop); if (!vis || document.hidden || !W || (window as unknown as { __seFast?: boolean }).__seFast) return;
+      const pp = (window as unknown as { __seRigP?: number }).__seRigP, fin = done(), want = fin, idle = !fin && (pp == null || pp < 0.115), now = n / 1000;
       if (want && (mode === 'off' || mode === 'glitch')) { mode = 'boot'; mt = now; }
       if (!want && (mode === 'on' || mode === 'boot')) { mode = 'glitch'; mt = now; }
       const k = now - mt; x.setTransform(1, 0, 0, 1, 0, 0);
-      if (mode === 'off') { x.clearRect(0, 0, W, H); return; }
+      if (mode === 'off') {
+        x.clearRect(0, 0, W, H); if (!idle) return;
+        // standing by: the logo on a dark screen, breathing slowly
+        x.fillStyle = '#131416'; x.fillRect(0, 0, W, H); const b = 0.5 + 0.5 * Math.sin(now * 1.9), sz = W * 0.4, g = x.createRadialGradient(W / 2, H * 0.47, 0, W / 2, H * 0.47, W * 0.75);
+        g.addColorStop(0, 'rgba(247,192,50,' + (0.16 + 0.14 * b).toFixed(3) + ')'); g.addColorStop(1, 'rgba(247,192,50,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); if (logo.complete) x.drawImage(logo, W / 2 - sz / 2, H * 0.47 - sz / 2, sz, sz); return;
+      }
       if (mode === 'boot') {
         x.fillStyle = '#0B0C0E'; x.fillRect(0, 0, W, H);
         const a = Math.min(1, k / 0.5), sz = W * 0.34; x.globalAlpha = a; if (logo.complete) x.drawImage(logo, W / 2 - sz / 2, H * 0.42 - sz / 2, sz, sz); x.globalAlpha = 1;

@@ -14,6 +14,17 @@
   const DEV = { p: 'phone', t: 'tablet', w: 'watch' };
   // every model in the Excel (Find My Part lists them all); `fits` = the "Also fits" groups from the MI / Oppo / Huawei lists
   const models = CAT.models.map(([id, brand, series, name, dev, fits]) => ({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: fits.map((i) => ({ names: CAT.fits[i][0], ids: CAT.fits[i][1] })) }));
+  // R22 #3 (owner: "list ALL models of every brand, even with no stock yet: we will restock soon"): every model from the
+  // owner's brand charts that the Excel does not list yet (public/se-models-extra.js) joins the list with soon: true
+  for (const [id, brand, series, name, dev] of window.SE_MODELS_EXTRA || []) models.push({ id, brand_id: brand, series: series || '', name, model_numbers: [], device: DEV[dev], fits: [], soon: true });
+  // R33 G30 (owner: "sort them by date, latest on top"): nw = the model's newest-first place in the owner's brand charts
+  // (public/se-model-new.js; lower = newer, compared within a brand). By id, so a new model can never switch it off.
+  const NW = window.SE_MODEL_NEW; if (NW) { const at = new Map(NW.map((id, i) => [id, i])); models.forEach((m) => { const i = at.get(m.id); if (i !== undefined) m.nw = i; }); }
+  // R33 G30 (owner: "check all the model files"): a few chart names were misread by the text reader (Al2 for A12, Renol16c,
+  // a stray letter after the name); they are corrected here, and the ones that only repeat a model already listed (or are
+  // not a real model) are left out. After the newest-first places are read, so the two lists stay aligned.
+  const NAME_FIX = {"huawei-huawei-matepad-11-55-x":"Huawei MatePad 11.5 S","huawei-huawei-nova-171-ultra-x":"Huawei nova 17 Ultra","huawei-huawei-osta-01-pro-x":null,"oppo-oppo-ad7e-x":"Oppo A17e","oppo-oppo-al2-x":"Oppo A12","oppo-oppo-al2e-x":"Oppo A12e","oppo-oppo-al2s-x":"Oppo A12s","oppo-oppo-al6e-x":"Oppo A16e","oppo-oppo-al6s-x":"Oppo A16s","oppo-oppo-al7-x":null,"oppo-oppo-find-x3-lite-hae-x":null,"oppo-oppo-renol16c-x":"Oppo Reno16c","realme-realme-c5is-x":"Realme C51s","realme-realme-c75-x":null,"realme-realme-x9-x":null,"vivo-vivo-23x-x":null,"vivo-vivo-500-pro-x":null,"vivo-vivo-vs0-x":null,"vivo-vivo-x38-x":null,"vivo-vivo-x5-x":null,"vivo-vivo-x70-x":null,"vivo-vivo-x9-x":null};
+  for (let i = models.length - 1; i >= 0; i--) { const f = NAME_FIX[models[i].id]; if (f === undefined) continue; if (f === null) models.splice(i, 1); else models[i].name = f; }
   const partName = Object.fromEntries(CAT.parts), qName = Object.fromEntries(CAT.qualities), mName = Object.fromEntries(CAT.manufacturers);
   // owner (18 Nov): the manufacturers are Service Pack, OEM, Repaired OLED, GX, ZY, YK, Taiwan and Other (no plain "OLED")
   mName.repaied = 'Repaired OLED'; mName.anther = 'Other'; qName.ather = 'Other';
@@ -26,7 +37,7 @@
     { id: 'SCR', name: 'Screens', one: 'Screen', ar: 'شاشات', part: 'p01' }, { id: 'BAT', name: 'Batteries', one: 'Battery', ar: 'بطاريات', part: 'p03' },
     { id: 'FLX', name: 'Flex cables', one: 'Charging flex', ar: 'فليكس', part: 'p07' }, { id: 'BCV', name: 'Back covers', one: 'Back cover', ar: 'أغطية خلفية', part: 'p04' },
     { id: 'FRM', name: 'Frames & housings', one: 'Frame', ar: 'إطارات', part: 'p06' }, { id: 'CAM', name: 'Cameras', one: 'Rear camera', ar: 'كاميرات', part: 'p10' },
-    { id: 'SML', name: 'Small parts', one: 'SIM tray', ar: 'قطع صغيرة', part: 'p19' }, { id: 'TLS', name: 'Tools', one: 'Tool', ar: 'أدوات', soon: true }
+    { id: 'SML', name: 'SIM tray', one: 'SIM tray', ar: 'درج الشريحة', part: 'p19' }, { id: 'TLS', name: 'Tools', one: 'Tool', ar: 'أدوات', soon: true }
   ];
   // Quality and Manufacturer are two lists (the Excel), never mixed. A product's `grade` key names one SAMPLE combination;
   // which combinations really exist per part comes from the Control Room. Featured until the owner chooses: Original,
@@ -64,10 +75,12 @@
     const id = `SE-${m.code}-${cat}-${g}`, h = hash(id), c = categories.find((x) => x.id === cat);
     const retail = Math.round((tierBase[m.tier] * mul * (cat === 'SCR' ? gradeMul[g] : partMul[g] || 0.6)) / 5) * 5 + 15;
     const r = h % 20, stock = r < 2 ? 0 : r < 5 ? 1 + (h % 3) : 6 + (h % 40);
+    // owner rule: GX and ZY (the black GX and blue incell cartons) are Apple makers only; other brands list those grades under Other
+    const mk = (G[g][1] === 'gx' || G[g][1] === 'zy') && m.brand_id !== 'apple' ? 'anther' : G[g][1];
     const badges = [];
     if (h % 11 === 0) badges.push('New arrival');
     if (h % 7 === 0) badges.push('Best seller');
-    products.push({ id, model_id: m.id, category: cat, part: c.part, part_name: partName[c.part], grade: g, quality: G[g][0], manufacturer: G[g][1], title: `${m.name} ${c.one}`, shot: window.SE_SHOTS ? window.SE_SHOTS.forCat(cat, m.brand_id, G[g][1]) : null, /* Urgent 1: every product has its pose shot */
+    products.push({ id, model_id: m.id, category: cat, part: c.part, part_name: partName[c.part], grade: g, quality: G[g][0], manufacturer: mk, title: `${m.name} ${c.one}`, shot: window.SE_SHOTS ? window.SE_SHOTS.forCat(cat, m.brand_id, mk) : null, /* Urgent 1: every product has its pose shot */
       retail_price: retail, wholesale_price: Math.round(retail * 0.78), stock_qty: stock, low_stock_threshold: 3, badges, visible: true, sample: true });
   })));
 
@@ -104,10 +117,10 @@
   const countries = F ? [{ name: 'UAE', geo: 'United Arab Emirates', region: 'me' }].concat(F.countries) : [
     ['UAE', 'United Arab Emirates', 'me'], ['Saudi Arabia', 'Saudi Arabia', 'me'], ['Oman', 'Oman', 'me'], ['Iraq', 'Iraq', 'me'], ['Iran', 'Iran', 'me'],
     ['Syria', 'Syria', 'me'], ['Lebanon', 'Lebanon', 'me'], ['Yemen', 'Yemen', 'me'], ['Türkiye', 'Turkey', 'me'],
-    ['Egypt', 'Egypt', 'af'], ['Libya', 'Libya', 'af'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Ethiopia', 'Ethiopia', 'af'], ['Uganda', 'Uganda', 'af'],
+    ['Egypt', 'Egypt', 'af'], ['Libya', 'Libya', 'af'], ['Sudan', 'Sudan', 'af'], ['Eritrea', 'Eritrea', 'af'], ['Somalia', 'Somalia', 'af'], ['Ethiopia', 'Ethiopia', 'af'], ['Uganda', 'Uganda', 'af'],
     ['Nigeria', 'Nigeria', 'af'], ['Morocco', 'Morocco', 'af'], ['Algeria', 'Algeria', 'af'], ['Tunisia', 'Tunisia', 'af'],
     ['UK', 'United Kingdom', 'eu'], ['Spain', 'Spain', 'eu'], ['Romania', 'Romania', 'eu'], ['Russia', 'Russia', 'eu'],
-    ['Azerbaijan', 'Azerbaijan', 'as'], ['Ukraine', 'Ukraine', 'eu'], ['India', 'India', 'as'], ['Pakistan', 'Pakistan', 'as'], ['Burkina Faso', 'Burkina Faso', 'af'], ['Senegal', 'Senegal', 'af'] /* R6 §13 */
+    ['Azerbaijan', 'Azerbaijan', 'as'], ['Ukraine', 'Ukraine', 'eu'], ['India', 'India', 'as'], ['Pakistan', 'Pakistan', 'as'], ['Burkina Faso', 'Burkina Faso', 'af'], ['Senegal', 'Senegal', 'af'] /* R6 §13 */, ['Ghana', 'Ghana', 'af'], ['Comoros', 'Comoros', 'af'] /* R22 */
   ].map(([name, geo, region]) => ({ name, geo, region }));
 
   // Dubai time (GST, UTC+4). Minutes from midnight. 0 = Sunday. Owner-provided.
@@ -167,7 +180,7 @@
 
   window.SE_DATA = { brands, brandGroups: CAT.groups, models, categories, grades, gradeNames, makerNames, qualities, manufacturers, colours, screens: CAT.screens, products, deals, events, shipments, preorders, regions, countries, hours, branches, history, teamRoles, team, customerTypes, tiers, requestTypes, orderStatus, repairs, contact,
     // SAMPLE: owner to confirm (same-day repairs, minimum trade order, number of countries)
-    serviceStats: F ? F.serviceStats : { repairs: 'Same day', tradeMin: 10, countries: 24, sample: true },
+    serviceStats: F ? F.serviceStats : { repairs: 'Same day', tradeMin: 10, countries: 25, sample: true },
     // R6 §08 · SAMPLE: 'Today on the rig' counters, to be set from the Control Room
     benchToday: (F && F.benchToday) || { tested: 1294, passed: 1271, returned: 23, stickers: 1271, sample: true } };
 })();

@@ -5,12 +5,24 @@
 import React from 'react';
 import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { registerScene, loseContexts } from '@/dc/gl-budget';
+import { FAMILIES } from '@/content/families';
+
+// Speed (Item 1): the 3D scenes (three.js, ~670 KB) used to start at page load, competing with the Hero for the main thread.
+// They now wait until the opening loader has handed over and the browser is idle (hard cap 9 s), so the Hero stays first.
+const seQuiet = () => new Promise((res) => { let done = false; const fin = () => { if (!done) { done = true; res(); } };
+  const go = () => { const ric = window.requestIdleCallback || ((f) => setTimeout(f, 300)); ric(() => setTimeout(fin, 500), { timeout: 2500 }); };
+  if (window.__seBooted) go(); else window.addEventListener('se:booted', go, { once: true }); setTimeout(fin, 9000); });
+const seNear = (el, margin) => new Promise((res) => { if (!el || !window.IntersectionObserver) return res(); const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); res(); } }, { rootMargin: margin }); io.observe(el); setTimeout(() => { io.disconnect(); res(); }, 60000); });
+
 
 class Component extends DCLogic {
   state = { data: window.SE_DATA || null };
   root = React.createRef(); host = React.createRef();
   hv = new Array(8).fill(0); hvT = new Array(8).fill(0); hvAt = new Array(8).fill(-9); ck = {}; ov = {}; _q = {}; lastT = 0;
-  FAM = [['Screens', 'SCR', 0], ['Frames & housings', 'FRM', 1], ['Flex cables', 'FLX', 2], ['Logic boards', 'SML:0', 3], ['Batteries', 'BAT', 4], ['Cameras', 'CAM', 5], ['Small parts', 'SML:1', 6], ['Back glass', 'BCV', 7]];
+  // Opus pass (H.4.3a / S.13i, CC 46-47): the same part families as the Shop (six families + Accessories), no logic boards.
+  // [name, catalogue categories, pose, button, sub-part ids when nothing is stocked yet]
+  // R36 F1: the one family list (src/content/families.ts): [name, categories, pose, button, sub-parts when nothing is stocked]
+  FAM = FAMILIES.map((f) => [f.name, f.cats.join(','), f.img, f.shop, f.soon === 'req' ? f.parts.join(',') : undefined]);
   componentDidMount() {
     if (!this.state.data) this.dIv = setInterval(() => { if (window.SE_DATA) { clearInterval(this.dIv); this.setState({ data: window.SE_DATA }); } }, 60);
     this.alive = true; this.initDust();
@@ -32,7 +44,7 @@ class Component extends DCLogic {
   async mountShelf() {
     const h = this.host.current; if (!h) return; const cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; h.appendChild(cv);
     this.fbT = setTimeout(() => { if (!this.api) this.fallback(); }, 30000);
-    try { const mod = await import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', location.href).href); const st = { shelf: true, p: 0.185, snap: true, mob: false, oT: null, lib: true }; st.onShelf = (api) => { this.api = api; };
+    try { await seQuiet(); await seNear(h, '1600px 0px 1600px 0px'); const mod = await import(/* webpackIgnore: true */ new URL('./se-teardown-3d.js', location.href).href); const st = { shelf: true, p: 0.185, snap: true, mob: false, oT: null, lib: true }; st.onShelf = (api) => { this.api = api; };
       this.disp = await mod.mount(h, st); this.api = this.api || st.shelfApi;
       const keep = () => { const cs = Array.from(h.querySelectorAll('canvas')); this.glCanvas = cs.find((c) => { try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }) || cv; Array.from(h.children).forEach((c) => { if (c !== this.glCanvas) c.style.display = 'none'; }); this.glCanvas.style.display = 'block'; };
       keep(); this.mo = new MutationObserver(keep); this.mo.observe(h, { childList: true });
@@ -40,7 +52,7 @@ class Component extends DCLogic {
     } catch (e) { console.warn('[What we offer] 3D shelf failed', e); this.fallback(); }
   }
   /** Urgent 3: every family card shows its pose shot (static); the 3D host is only used for the Repair box phone. */
-  poses() { const SH = window.SE_SHOTS; if (!SH) return; this.FAM.forEach((f, i) => { const im = this.q('fb' + i); if (im && !im.src) { im.src = SH.byIndex(f[2], 480); im.srcset = SH.byIndex(f[2], 480) + ' 1x, ' + SH.byIndex(f[2], 960) + ' 2x'; } }); }
+  poses() { const SH = window.SE_SHOTS; if (!SH) return; this.FAM.forEach((f, i) => { const im = this.q('fb' + i); if (im && !im.src) { im.src = SH.url(f[2], 480); im.srcset = SH.url(f[2], 480) + ' 1x, ' + SH.url(f[2], 960) + ' 2x'; } }); }
   fallback() { this.poses(); return; const lib = window.seParts && window.seParts.peek && window.seParts.peek(); if (!lib || !lib.large) { if (window.seParts) window.seParts.get().then(() => this.fallback()); return; } this.FAM.forEach((f, i) => { const im = this.q('fb' + i); if (im) { im.src = lib.large[f[2]]; im.style.display = 'block'; } const rf = this.q('fr' + i); if (rf) { rf.src = lib.large[f[2]]; rf.style.display = 'block'; } }); }
   initDust() { let sd = 9; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); this.dust = Array.from({ length: 70 }, () => ({ x: r(), y: r(), z: r(), s: 0.6 + r() * 1.1, a: 0.1 + r() * 0.2, vx: (r() - 0.5) * 6, vy: 2 + r() * 5, ph: r() * 6 }));
     sd = 21; this.cr = Array.from({ length: 11 }, (_, k) => { let a = (-110 + k * 22 + r() * 10) * Math.PI / 180, x = 0.24, y = 0.8; const pts = [[x, y]]; const n = 4 + Math.floor(r() * 4); for (let j = 0; j < n; j++) { a += (r() - 0.5) * 0.5; const l = 0.05 + r() * 0.09; x += Math.cos(a) * l * 0.9; y += Math.sin(a) * l * 0.42; pts.push([x, y]); if (x < 0 || x > 1 || y < 0 || y > 1) break; } return { pts, o: k / 10 }; }); }
@@ -61,13 +73,14 @@ class Component extends DCLogic {
     const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x), ex = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * cl(x))), eo = (x) => 1 - Math.pow(1 - cl(x), 3), eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, PI = Math.PI;
     const clk = (b, frac) => { if (this.ov[b] != null) return this.ov[b]; const el = this.q(b); if (!el) return 0; const r = this.rc(b, el); if (r.bottom < 0 || r.top > vh) { this.ck[b] = null; return 0; } if (this.ck[b] == null && r.top < vh * frac) this.ck[b] = T; if (this.ck[b] != null && b.length === 1 && b !== 'A' && el.matches(':hover')) this.ck[b] -= dt * 0.3; /* Issue 2: a hovered box's scene runs a little faster */ return this.ck[b] == null ? 0 : T - this.ck[b]; };
     const set = (k, s) => { const e = this.q(k); if (e) Object.assign(e.style, s); return e; };
+    /* R23 #20 (owner: laggy): read every block's position ONCE, before this frame writes any style (reading after a write forced a full page layout each time) */ ['A', 'R', 'W', 'G'].forEach((b) => { const el = this.q(b); if (el) this.rc(b, el); });
     this.placeHost(vh);
-    const D = this.vals || {}; const items = [], hr = this.host.current ? this.host.current.getBoundingClientRect() : { left: 0, top: 0 };
+    const D = this.vals || {}; const items = [], hr = this.host.current ? this.host.current.getBoundingClientRect() : { left: 0, top: 0 }; const hcw = this.host.current ? this.host.current.clientWidth : 0; /* read with hr, before the writes below */
     // ----- Part A -----
-    const tA = clk('A', 0.75), aEl = this.q('A');
+    const tA = clk('A', 0.92) * 2.4 /* R40 F1: everything in the cards is there within a second (the tags used to come after 2.4 s and left an empty gap) */, aEl = this.q('A');
     { const eb = this.q('eb'), s = window.seI18n ? window.seI18n.t('WHAT WE OFFER') : 'WHAT WE OFFER', n = Math.round(cl(tA / 0.7) * s.length); if (eb && eb.textContent !== s.slice(0, n)) eb.textContent = s.slice(0, n);
       [0, 1].forEach((i) => set('hl' + i, { transform: 'translateY(' + ((1 - ex((tA - 0.1 * i) / 0.6)) * 110).toFixed(2) + '%)' }));
-      const ik = ex((tA - 0.3) / 0.6); set('intro', { opacity: ik.toFixed(3), transform: 'translateY(' + ((1 - ik) * 14).toFixed(1) + 'px)', filter: ik < 1 ? 'blur(' + ((1 - ik) * 6).toFixed(1) + 'px)' : 'none' }); }
+      const ik = ex((tA - 0.3) / 0.6); set('intro', { opacity: ik.toFixed(3), transform: 'translateY(' + ((1 - ik) * 14).toFixed(1) + 'px)'  }); }
     for (let i = 0; i < 8; i++) {
       this.hv[i] = this.hvT[i] ? Math.min(1, this.hv[i] + dt / 0.5) : Math.max(0, this.hv[i] - dt / 0.4); const he = eio(this.hv[i]);
       const k = cl((tA - 0.4 - i * 0.06) / 0.7), e = ex(k), y = 24 * (1 - e) - 6 * he, /* R6 §06 A: lifts in under its light, no bounce */ op = cl(k * 2.5).toFixed(3);
@@ -76,7 +89,7 @@ class Component extends DCLogic {
       set('cf' + i, { transform: 'translateY(' + y.toFixed(2) + 'px)', opacity: op }); set('pr' + i, { opacity: (he * 0.9).toFixed(3) }); { const rt = document.documentElement.dir === 'rtl'; set('ar' + i, { transform: 'translateX(' + (4 * he * (rt ? -1 : 1)).toFixed(1) + 'px)' + (rt ? ' scaleX(-1)' : '') }); }
       const l0 = 0.8 + i * 0.1, d = cl((tA - l0) / 0.45), fall = d * d, s2 = cl((tA - l0 - 0.45) / 0.25), dy = -30 * (1 - fall); /* R6 §06 A: no bounce */
       set('ps' + i, { opacity: cl((tA - l0 - 0.45) / 0.08).toFixed(3) });
-      const nk = eo((tA - 1.4 - i * 0.08) / 0.8), nE = this.q('n' + i), st = (D.fam && D.fam[i] && D.fam[i].raw) || 0; if (nE) { const tx = Math.round(st * nk).toLocaleString('en-US'); if (nE.textContent !== tx) nE.textContent = tx; }
+      const nk = eo((tA - 1.4 - i * 0.08) / 0.8), nE = this.q('n' + i), st = (D.fam && D.fam[i] && D.fam[i].raw) || 0; if (nE) { const tx = Math.round(st * (0.82 + 0.18 * nk)).toLocaleString('en-US'); /* R19: never shows "0 in stock" while it counts: it rolls up the last stretch only */ if (nE.textContent !== tx) nE.textContent = tx; }
       const ch = this.q('ch' + i); if (ch) Array.from(ch.children).forEach((c, j) => { const p = cl((tA - 1.6 - i * 0.06 - j * 0.09) / 0.25), b = p >= 1 ? 1 : 0.6 + 0.4 * (1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2)); c.style.opacity = cl(p * 3).toFixed(3); c.style.transform = 'scale(' + b.toFixed(3) + ')'; });
       continue; /* Urgent 3: parts do not rotate; the cards show the static pose */
       const slot = this.q('slot' + i); if (!slot || !this.api || d <= 0) continue; const r = slot.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue;
@@ -90,9 +103,9 @@ class Component extends DCLogic {
     }
     // ----- band wipes + text films -----
     const W0 = this._W0 || (this._W0 = R.clientWidth); ['R', 'W', 'G'].forEach((b) => { const el = this.q(b), wp = this.q(b + 'wipe'); if (!el || !wp) return; const r = this.rc(b, el), H = r.height, k = this.ov[b] != null ? 1 : cl((vh - r.top) / (vh * 0.6)), o = H * 0.268, X = -o + k * (W0 + o * 2); wp.style.clipPath = 'none'; /* Issue 2: boxes, not full-width bands: no wipe across the page */ });
-    const tR = clk('R', 0.6), tW = clk('W', 0.6), tG = clk('G', 0.6);
-    const txt = (b, t) => { const k1 = ex((t - 0.4) / 0.5); set(b + 'eb', { transform: 'translateX(' + ((1 - k1) * -100).toFixed(1) + '%)' }); [0, 1].forEach((i) => set(b + 'h' + i, { transform: 'translateY(' + ((1 - ex((t - 0.55 - i * 0.1) / 0.6)) * 110).toFixed(2) + '%)' }));
-      const pk = ex((t - 0.9) / 0.6); set(b + 'p', { opacity: pk.toFixed(3), transform: 'translateY(' + ((1 - pk) * 16).toFixed(1) + 'px)', filter: pk < 1 ? 'blur(' + ((1 - pk) * 6).toFixed(1) + 'px)' : 'none' });
+    const tR = clk('R', 0.8), tW = clk('W', 0.8), tG = clk('G', 0.8);
+    const txt = (b, t0) => { const t = t0 * 2.2;  const k1 = ex((t - 0.4) / 0.5); set(b + 'eb', { transform: 'translateX(' + ((1 - k1) * -100).toFixed(1) + '%)' }); [0, 1].forEach((i) => set(b + 'h' + i, { transform: 'translateY(' + ((1 - ex((t - 0.55 - i * 0.1) / 0.6)) * 110).toFixed(2) + '%)' }));
+      const pk = ex((t - 0.9) / 0.6); set(b + 'p', { opacity: pk.toFixed(3), transform: 'translateY(' + ((1 - pk) * 16).toFixed(1) + 'px)' });
       const sk = ex((t - 1.2) / 0.5); set(b + 's', { opacity: sk.toFixed(3), transform: 'translateY(' + ((1 - sk) * 14).toFixed(1) + 'px)' });
       ((D['st' + b]) || []).forEach((s, j) => { const e = this.q(s.id); if (!e) return; const c = eo((t - 1.2 - j * 0.12) / 1.0), v = Math.round(s.from + (s.n - s.from) * c), tx = s.n >= 1000 && s.n < 3000 ? String(v) : v.toLocaleString('en-US'); if (e.textContent !== tx) e.textContent = tx; });
       const bk = ex((t - 1.6) / 0.6); set(b + 'b', { opacity: bk.toFixed(3), transform: 'translateY(' + ((1 - bk) * 18).toFixed(1) + 'px) scale(' + (0.96 + 0.04 * bk).toFixed(3) + ')' }); };
@@ -119,10 +132,10 @@ class Component extends DCLogic {
       const n = t < 3.2 ? 10 : t < 3.55 ? Math.round(10 + 40 * eo((t - 3.2) / 0.25)) : Math.round(50 + 50 * eo((t - 3.55) / 0.25)), cn = this.q('cntN'); if (cn && cn.textContent !== String(n)) cn.textContent = String(n); }
     // ----- Ad 3 Worldwide -----
     { const g = this.q('glb'); if (g && T - (this._gT || 0) > 1 / 30) { const r = g.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) { this._gT = T; this.drawGlobe(g, tG, T); } } } /* Urgent (speed): 30fps, only on screen */
-    const hz = this.host.current && hr.width ? this.host.current.clientWidth / hr.width : 1; if (hz !== 1) items.forEach((it) => { it.x *= hz; it.y *= hz; it.w *= hz; it.h *= hz; });
+    const hz = hcw && hr.width ? hcw / hr.width : 1; if (hz !== 1) items.forEach((it) => { it.x *= hz; it.y *= hz; it.w *= hz; it.h *= hz; });
     if (this.api) { try { this.api.draw(items); } catch (e) { if (!this._de) { this._de = 1; console.warn('[What we offer] draw', e); } } }
   }
-  drawDust(c, dt, on) { const x = c.getContext('2d'), W = c.width, H = c.height; x.clearRect(0, 0, W, H); if (!on) return; const lim = window.seQuality ? window.seQuality.count(this.dust.length) : this.dust.length; this.dust.forEach((p, pi) => { if (pi >= lim) return; p.x += (p.vx * dt) / W; p.y += (p.vy * dt) / H; if (p.y > 1) { p.y = 0; p.x = Math.random(); } if (p.x < 0) p.x += 1; if (p.x > 1) p.x -= 1; const cx = W * 0.62, cy = H * 0.25, dx = (p.x * W - cx) / (W * 0.45), dy = (p.y * H - cy) / (H * 0.7), inL = Math.max(0, 1 - dx * dx - dy * dy); if (inL <= 0.02) return; const tw = 0.7 + 0.3 * Math.sin(performance.now() / 700 + p.ph); x.globalAlpha = p.a * inL * tw; x.fillStyle = '#F4EEE2'; x.beginPath(); x.arc(p.x * W, p.y * H, p.s, 0, 7); x.fill(); }); x.globalAlpha = 1; }
+  drawDust(c, dt, on) { const x = c.getContext('2d'), W = c.width, H = c.height; x.clearRect(0, 0, W, H); if (!on) return; const lim = window.seQuality ? window.seQuality.count(this.dust.length) : this.dust.length; this.dust.forEach((p, pi) => { if (pi >= lim) return; p.x += (p.vx * dt) / W; p.y += (p.vy * dt) / H; if (p.y > 1) { p.y = 0; p.x = Math.random(); } if (p.x < 0) p.x += 1; if (p.x > 1) p.x -= 1; const cx = W * 0.62, cy = H * 0.25, dx = (p.x * W - cx) / (W * 0.45), dy = (p.y * H - cy) / (H * 0.7), inL = Math.max(0, 1 - dx * dx - dy * dy); if (inL <= 0.02) return; const tw = 0.7 + 0.3 * Math.sin(performance.now() / 700 + p.ph); x.globalAlpha = p.a * inL * tw; x.fillStyle = '#EDEEF0'; x.beginPath(); x.arc(p.x * W, p.y * H, p.s, 0, 7); x.fill(); }); x.globalAlpha = 1; }
   drawScreen(t) {
     const c = this.scr, x = c.getContext('2d'), W = c.width, H = c.height, cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v), eo = (v) => 1 - Math.pow(1 - cl(v), 3);
     x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; const boot = cl((t - 2.0) / 0.2), home = cl((t - 2.45) / 0.15);
@@ -152,7 +165,7 @@ class Component extends DCLogic {
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, N, N); if (fin <= 0) { cv.style.opacity = 0; return; } cv.style.opacity = fin.toFixed(3); cv.style.transform = 'scale(' + (0.9 + 0.1 * fin).toFixed(3) + ')'; cv.style.filter = fin < 1 ? 'blur(' + ((1 - fin) * 8).toFixed(1) + 'px)' : 'none';
     const bg = x.createRadialGradient(C - R * 0.35, C - R * 0.4, R * 0.05, C, C, R); bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(0.6, '#F2F3F4'); bg.addColorStop(1, '#DCDDDF'); x.beginPath(); x.arc(C, C, R, 0, 7); x.fillStyle = bg; x.fill();
     // 14 Oct §09: the hero globe's crisp square dots (same colors as before), pixel-snapped, depth-faded toward the rim
-    const dots = (arr, col, sz) => { x.fillStyle = col; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; x.globalAlpha = Math.min(1, 0.15 + q[2] * 1.1); const z = Math.max(1.5, sz * (0.55 + 0.45 * q[2])); x.fillRect(Math.round(q[0] - z / 2), Math.round(q[1] - z / 2), z, z); } x.globalAlpha = 1; };
+    /* owner R18 #39 (lag): batched into 8 brightness groups, one fill each */ const dots = (arr, col, sz) => { x.fillStyle = col; const B = []; for (let i = 0; i < arr.length; i += 2) { const q = pj(arr[i], arr[i + 1]); if (q[2] <= 0.02) continue; const k = Math.max(1, Math.min(8, Math.round(Math.min(1, 0.15 + q[2] * 1.1) * 8))); const z = Math.max(1.5, sz * (0.55 + 0.45 * q[2])); (B[k] || (B[k] = new Path2D())).rect(Math.round(q[0] - z / 2), Math.round(q[1] - z / 2), z, z); } for (let k = 1; k < B.length; k++) if (B[k]) { x.globalAlpha = k / 8; x.fill(B[k]); } x.globalAlpha = 1; };
     dots(G.land, '#3D3E3F', 5.6); dots(G.hi, '#F7C032', 6);
     const v3 = (lo, la) => [Math.cos(la * Dg) * Math.cos(lo * Dg), Math.cos(la * Dg) * Math.sin(lo * Dg), Math.sin(la * Dg)], ll = (v) => [Math.atan2(v[1], v[0]) / Dg, Math.asin(Math.max(-1, Math.min(1, v[2]))) / Dg];
     const slerp = (a, b, f) => { const d = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), om = Math.acos(d); if (om < 1e-4) return a; const s1 = Math.sin((1 - f) * om) / Math.sin(om), s2 = Math.sin(f * om) / Math.sin(om); return [a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2]; };
@@ -173,10 +186,11 @@ class Component extends DCLogic {
     const MB = {}; ((D && D.models) || []).forEach((m) => (MB[m.id] = m.brand_id || m.brand));
     const MN = ((typeof window !== 'undefined' && window.SE_DATA && window.SE_DATA.makerNames) || {});
     // R6 §06 B: qualities and manufacturers as chips (each with its "i"), stock, models covered and the sample "from" price
-    const stat = (c) => { const [cat, part] = c.split(':'); let ps = P.filter((x) => x.category === cat); if (part != null) ps = ps.filter((_, i) => i % 2 === Number(part)); const ks = ['OR', 'OL', 'IN', 'AQ'].filter((k) => ps.some((x) => x.grade === k)); const g = ks.map((k) => GN[k]).filter(Boolean), mk = [...new Set(ks.map((k) => MN[k]).filter(Boolean))]; const br = new Set(ps.map((x) => MB[x.model_id]).filter(Boolean)).size; return { stock: Math.max(1, ps.reduce((a, x) => a + x.stock_qty, 0)), brands: br || 1, models: new Set(ps.map((x) => x.model_id)).size || 1, min: ps.length ? Math.min(...ps.map((x) => x.retail_price)) : 35, grades: g.length ? g : ['Original'], makers: mk }; };
-    const SHOP = ['Shop screens', 'Shop frames', 'Shop flex cables', 'Ask us', 'Shop batteries', 'Shop cameras', 'Shop small parts', 'Shop back glass'];
-    const fam = this.FAM.map(([name, cat], i) => { const s = stat(cat), chips = s.grades.map((n) => ({ n, k: 'quality' })).concat(s.makers.map((n) => ({ n, k: 'maker' }))); return { i, name, raw: s.stock, stock: s.stock.toLocaleString('en-US'), brands: s.brands, models: s.models, min: s.min, chips, shop: SHOP[i],
-      go: (e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('se:shop', { detail: { cat: cat.split(':')[0] } })); },
+    const stat = (c) => { const cs = c.split(','); let ps = c === '*' ? P : P.filter((x) => cs.includes(x.category)); const ks = ['OR', 'OL', 'IN', 'AQ'].filter((k) => ps.some((x) => x.grade === k)); const g = ks.map((k) => GN[k]).filter(Boolean), mk = [...new Set(ks.map((k) => MN[k]).filter(Boolean))]; const br = new Set(ps.map((x) => MB[x.model_id]).filter(Boolean)).size; return { stock: Math.max(1, ps.reduce((a, x) => a + x.stock_qty, 0)), brands: br || 1, models: new Set(ps.map((x) => x.model_id)).size || 1, min: ps.length ? Math.min(...ps.map((x) => x.retail_price)) : 35, grades: g.length ? g : ['Original'], makers: mk }; };
+    const SHOP = this.FAM.map((f) => f[3]);
+    const NSUB = Object.fromEntries(FAMILIES.map((f) => [f.name, f.parts.length])); NSUB['Every named part'] = 30; // R36 F1: counted from the one list
+    const fam = this.FAM.map(([name, cat, , , parts], i) => { const tr = (x) => (window.seI18n ? window.seI18n.t(x) : x), none = !parts && cat !== '*' && P.length > 0 && !P.some((x) => cat.split(',').includes(x.category)) /* R41: nothing in the catalogue yet (Tools): never an invented stock number */, s = stat(cat), req = none ? tr('On request') : parts ? tr('On request') + ' · ' + (NSUB[name] === 1 ? tr('Screen protectors') : NSUB[name] + ' ' + tr('named parts')) : cat === '*' ? NSUB[name] + ' ' + tr('named parts') + ' · 7 ' + tr('families') : '', chips = req && cat !== '*' ? [] : s.grades.map((n) => ({ n, k: 'quality' })).concat(cat === 'SCR' ? s.makers.map((n) => ({ n, k: 'maker' })) : []) /* maker labels are screen labels (CC 46) */; return { i, name, line: (FAMILIES[i].line || []).map(tr).join(' · '), req, subs: req ? tr(cat === '*' ? 'Search by model' : 'We source it for you') : '', raw: s.stock, stock: s.stock.toLocaleString('en-US'), brands: s.brands, models: s.models, min: s.min, chips, shop: none ? 'Ask for a part' : SHOP[i],
+      go: (e) => { e.preventDefault(); if (cat === '*') { window.dispatchEvent(new CustomEvent('se:fmp', { detail: {} })); return; } if (parts || none) { window.dispatchEvent(new CustomEvent('se:request-part', { detail: parts ? { part: parts.split(',')[0] } : {} })); return; } window.dispatchEvent(new CustomEvent('se:shop', { detail: { cat } })); },
       enter: () => { this.hvT[i] = 1; this.hvAt[i] = performance.now() / 1000; }, leave: () => { this.hvT[i] = 0; } }; });
     const SS = (D && D.serviceStats) || {}, col = (b, arr, bd) => arr.map((s, j) => ({ ...s, id: b + 'n' + j, v: s.n >= 1000 && s.n < 3000 ? String(s.n) : s.n.toLocaleString('en-US'), pl: j ? '16px' : '0', bl: j ? '1px solid ' + bd : 'none' }));
     const stR = col('R', [{ n: 24, from: 1, u: 'h', l: 'SAME-DAY REPAIRS' }, { n: 90, from: 1, u: ' days', l: 'WARRANTY ON EVERY REPAIR' }, { n: 2003, from: 1990, u: '', l: 'IN DEIRA SINCE' }], 'rgba(255,255,255,.14)');

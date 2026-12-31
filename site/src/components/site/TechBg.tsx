@@ -12,7 +12,7 @@ export default function TechBg({ tone = 'dark', hud, streaks = 2, className }: {
     const c = ref.current, host = c?.parentElement; if (!c || !host) return;
     const x = c.getContext('2d')!; let W = 0, H = 0, dpr = 1, raf = 0, vis = false, lastT = 0; const t0 = performance.now() - Math.random() * 8000;
     const ink = tone === 'dark' ? '255,255,255' : '38,40,43', glow = tone === 'yellow' ? '255,250,232' : '255,214,120';
-    const size = () => { const r = host.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; c.width = Math.max(1, Math.round(W * dpr)); c.height = Math.max(1, Math.round(H * dpr)); };
+    const size = () => { const r = host.getBoundingClientRect(); dpr = Math.min(matchMedia('(pointer:coarse)').matches ? 1.5 : 2, window.devicePixelRatio || 1); W = r.width; H = r.height; c.width = Math.max(1, Math.round(W * dpr)); c.height = Math.max(1, Math.round(H * dpr)); };
     size(); const ro = new ResizeObserver(size); ro.observe(host);
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: [0, 0.05] }); io.observe(host);
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -43,7 +43,7 @@ export default function TechBg({ tone = 'dark', hud, streaks = 2, className }: {
         x.fillStyle = '#E85C4A'; x.globalAlpha = Math.sin(s * 5) > 0 ? 1 : 0.25; x.beginPath(); x.arc(W - 30 - x.measureText(str).width - 9, H - 23.5, 3, 0, 7); x.fill(); x.globalAlpha = 1; }
     };
     if (reduced) { draw(3); return () => { ro.disconnect(); io.disconnect(); }; }
-    const loop = (now: number) => { raf = requestAnimationFrame(loop); if (!vis || document.hidden || now - lastT < 32) return; lastT = now; draw((now - t0) / 1000); };
+    const loop = (now: number) => { raf = requestAnimationFrame(loop); if (!vis || document.hidden || now - lastT < 32 || (window as unknown as { __seFast?: boolean }).__seFast) return; lastT = now; draw((now - t0) / 1000); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, [tone, hud, streaks]);

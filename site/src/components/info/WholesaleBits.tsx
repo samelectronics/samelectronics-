@@ -48,7 +48,7 @@ export function TradeCalc() {
         <span className="tc-k">{T('You pay with a trade account')}</span><b className="tc-v y">{aed(w, false)}</b>
         <div className="tc-bar"><i style={{ width: (r ? (w / r) * 100 : 0) + '%' }} /></div>
         <span className="tc-save">{T('You save')} <b>{aed(r - w, false)}</b> {T('per order')} · <b>{aed((r - w) * per * 12, false)}</b> {T('a year')}</span>
-        <small className="sp-sample">{T('Sample prices while the shop is set up')}</small>
+        
       </div>
     </div>
   );
@@ -114,7 +114,7 @@ export function TwoPrices() {
             <span className="pr"><s className={trade ? 'show' : ''}>{aed(p.retail_price, false)}</s><strong key={trade ? 't' : 'r'}>{aed(trade ? p.wholesale_price : p.retail_price, false)}</strong>{trade ? <em>−{off}%</em> : null}</span>
           </a>); })}
       </div>
-      <small className="sp-sample">{T('Sample prices')}</small>
+      
     </div>
   );
 }

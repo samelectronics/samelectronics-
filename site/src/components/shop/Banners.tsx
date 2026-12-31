@@ -1,62 +1,52 @@
 'use client';
-// P2 · Shop adverts: a big rotating banner (like the home's screen adverts) and promo tiles beside it. Texts and offers are
-// samples; from the Control Room (Site → Banners) the team will write their own.
-import React, { useEffect, useState } from 'react';
+// The adverts at the top of the Shop: one big stage and two small ones beside it, all three on the shared AdStage rules.
+// With a tab or a filter on, the big stage opens with that topic (its own title, its own parts) and mixes the others in.
+import React, { useMemo } from 'react';
 import { T } from '@/components/site/ui';
-import { siteRaw } from '@/lib/catalog';
-import ShopReel from './ShopReel';
-import ContextAd, { type Ctx } from './ContextAd';
+import { siteRaw, priceText, products } from '@/lib/catalog';
+import AdStage, { type AdItem } from './AdStage';
+import { ctxAds, type Ctx } from './ContextAd';
 
-type Side = { k: string; t: string; d: string; cta: string; href: string; img: string; c: string; wide?: boolean };
-const SIDE: Side[][] = [
+const O = '/assets/shopads/';
+const SIDE: AdItem[][] = [
   [
-    { k: 'FOR REPAIR SHOPS', t: 'Trade prices on every grade', d: 'Apply once, see both prices in the shop.', cta: 'Apply', href: '/wholesale', img: '/assets/pose/samsung-sp-480.webp', c: 'y' },
-    { k: 'WORLDWIDE', t: 'Pallets to four regions', d: 'Packed in Deira, tracked to your door.', cta: 'Ship with us', href: '/worldwide', img: '/assets/pallet/pallet-600.webp', c: 'w', wide: true },
-    { k: 'SAM CIRCUIT', t: 'Points on every part', d: 'Your first purchase activates the card.', cta: 'Get the card', href: '/membership', img: '/assets/pose/solo-bat-480.webp', c: 'y' },
+    { id: 's1', k: 'SAM CHARGE', a: 'Points on every part', d: 'Your first purchase activates the card.', cta: 'Get the card', href: '/membership', fx: 'card' },
+    { id: 's2', k: 'WORLDWIDE', a: 'Pallets to every country', d: 'Packed in Deira, tracked to your door.', cta: 'Ship with us', href: '/worldwide', pic: O + 'full.webp' },
+    { id: 's3', k: 'FOR REPAIR SHOPS', a: 'Trade prices on every grade', d: 'Apply once, see both prices in the shop.', cta: 'Apply', href: '/wholesale', pic: O + 'single.webp' },
   ],
   [
-    { k: 'REPAIR LAB', t: 'Fitted while you wait', d: 'Fitting from AED 25 (sample).', cta: 'Book a repair', href: '/repair', img: '/assets/pose/rep-fixed-480.webp', c: 'd' },
-    { k: 'BENCH TESTED', t: 'Every screen passes the rig', d: 'Display, touch, True Tone and battery.', cta: 'Shop screens', href: '/shop?cat=SCR', img: '/assets/pose/solo-scr-480.webp', c: 'd' },
-    { k: 'ASK SAMSOOM', t: 'Not sure which part?', d: 'Tell me the model, I find the part.', cta: 'Ask now', href: '/samsoom', img: '/assets/pose/solo-board-480.webp', c: 'd' },
+    { id: 's4', k: 'BENCH TESTED', a: 'Every screen passes the rig', d: 'Display, touch, True Tone and battery.', cta: 'Shop screens', href: '/shop?cat=SCR', pic: O + 'part-disp.webp' },
+    { id: 's5', k: 'REPAIR LAB', a: 'Fitted while you wait', d: 'Fitting from AED 25.', cta: 'Book a repair', href: '/repair', pic: O + 'rep-fixed.webp' },
+    { id: 's6', k: 'ASK SAMSOOM', a: 'Not sure which part?', d: 'Tell me the model, I find the part.', cta: 'Ask now', href: '/samsoom', fx: 'sam' },
   ],
 ];
-type Slide = { k: string; t: string; a: string; d: string; cta: string; go: () => void; img: string; bg: string; ink: string; film?: boolean };
+type Saved = { k: string; t: string; a: string; d: string; cta: string; href: string; img: string };
 
-export default function Banners({ onDeals, onCat, ctx, onGo }: { onDeals: () => void; onCat: (c: string) => void; ctx?: Ctx | null; onGo?: () => void }) {
-  // owner (18 Nov night): "where did the big video sxp go?" With a tab or filter on, the box alternates: that topic's
-  // own ad, then the playing commercial, then back (so the video is never lost)
-  const [ctxOn, setCtxOn] = useState(true);
-  useEffect(() => { setCtxOn(true); if (!ctx) return; const id = window.setInterval(() => setCtxOn((v) => !v), 9000); return () => window.clearInterval(id); }, [ctx?.kind, ctx && 'id' in ctx ? (ctx as { id?: string }).id : '']); // eslint-disable-line react-hooks/exhaustive-deps
-  // the slides are edited in the Control Room (Site & Samsoom → Shop banners); these are the defaults
-  const DEF: Slide[] = [
-    // owner (16 Nov): the teardown film's energy in the shop: the commercial plays on a phone in the first banner
-    { k: 'IN STOCK · DEIRA', t: 'Every part.', a: 'Every grade.', d: 'Screens, batteries, cameras, flex and more, tested before they ship.', cta: 'Shop all parts', go: () => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), img: '', bg: 'radial-gradient(80% 120% at 75% 50%, #3A3C40, #232427 60%, #1A1B1D)', ink: '#FFFFFF', film: true },
-    { k: 'THIS WEEK · SAMPLE OFFER', t: 'Battery week.', a: 'Up to 15% off.', d: 'Genuine cells, tested before they ship.', cta: 'Shop batteries', go: () => onCat('BAT'), img: '/assets/pose/part-bat-960.webp', bg: 'linear-gradient(120deg,#F7C032,#FFD566)', ink: '#26282B' },
-    { k: 'SERVICE PACK SCREENS', t: 'The original.', a: 'In its original box.', d: 'Same color, brightness and touch as new.', cta: 'Shop screens', go: () => onCat('SCR'), img: '/assets/pose/samsung-sp-960.webp', bg: 'linear-gradient(120deg,#26282B,#3D3E3F)', ink: '#FFFFFF' },
-    { k: 'DEALS & ARRIVALS', t: 'Fresh stock.', a: 'Limited offers.', d: 'New shipments every week, and offers that end soon.', cta: 'See every deal', go: onDeals, img: '/assets/pose/part-cam-960.webp', bg: 'linear-gradient(120deg,#FFFFFF,#F2F3F4)', ink: '#26282B' },
-  ];  const saved = siteRaw<{ k: string; t: string; a: string; d: string; cta: string; href: string; img: string; bg: string; ink: string }[] | null>('shop-banners', null);
-  const S: Slide[] = saved && saved.length ? saved.map((x) => ({ ...x, go: () => { location.href = x.href || '/shop'; } })) : DEF;
+export function bigAds(onCat: (c: string) => void, onShop: () => void): AdItem[] {
+  // the team's own banners (Control Room → Site → Banners) take the stage when there are any
+  const saved = siteRaw<Saved[] | null>('shop-banners', null);
+  if (saved && saved.length) return saved.map((x, i) => ({ id: 'sv' + i, k: x.k, a: x.t, b: x.a || undefined, d: x.d, cta: x.cta, href: x.href || '/shop', pic: x.img, loose: true }));
+  const scr = products().filter((p) => p.category === 'SCR' && p.price > 0), min = scr.length ? Math.min(...scr.map((p) => p.price)) : 0;
+  return [
+    { id: 'all', k: 'THE PARTS SHOP', a: 'Every part.', b: 'Every grade.', d: 'Screens, batteries, cameras, flex and more, tested before they ship.', cta: 'Shop all parts', go: onShop, fx: 'parts' },
+    { id: 'org', k: 'SERVICE PACK SCREENS', a: 'The original.', b: 'In its original box.', d: 'Same color, brightness and touch as new.', cta: 'Shop screens', go: () => onCat('SCR'), pic: O + 'samsung-sp.webp' },
+    { id: 'grd', k: 'QUALITY GRADES', a: 'One screen.', b: 'Every grade.', d: min ? <>{T('Screens')} · {T('from')} {priceText(min)}</> : undefined, cta: 'Compare the grades', go: () => onCat('SCR'), fx: 'grades' },
+    { id: 'bat', k: 'BATTERIES', a: 'Every battery.', b: 'Every grade.', d: 'Genuine cells, tested before they ship.', cta: 'Shop batteries', go: () => onCat('BAT'), pic: O + 'part-bat.webp' },
+    { id: 'fix', k: 'REPAIR LAB', a: 'Cracked in the morning. Fixed by lunch.', d: 'Bring your phone to Deira. Most fits take under an hour.', cta: 'Book a repair', href: '/repair', fx: 'fix' },
+    { id: 'trd', k: 'FOR REPAIR SHOPS', a: 'Trade prices on every grade', d: 'Apply once, see both prices in the shop.', cta: 'Get trade prices', href: '/wholesale', pic: O + 'single.webp' },
+    { id: 'wld', k: 'WORLDWIDE', a: 'Worldwide.', b: 'Every week.', d: 'Packed in Deira, tracked to your door.', cta: 'Ship with us', href: '/worldwide', pic: O + 'full.webp' },
+  ];
+}
 
-  const [i, setI] = useState(0), [pause, setPause] = useState(false), [si, setSi] = useState(0);
-  useEffect(() => { if (pause) return; const t = window.setTimeout(() => setSi((n) => n + 1), 3200); /* owner (18 Nov): they change more often */ return () => window.clearTimeout(t); }, [si, pause]);
-  useEffect(() => { if (pause) return; const t = window.setTimeout(() => setI((n) => (n + 1) % S.length), S[i] && S[i].film ? 15000 : 6000); return () => window.clearTimeout(t); }, [i, pause, S.length]);
-  const s = S[i];
+export default function Banners({ onCat, ctx, onGo }: { onDeals: () => void; onCat: (c: string) => void; ctx?: Ctx | null; onGo?: () => void }) {
+  const shop = onGo || (() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const key = ctx ? ctx.kind + (ctx.id || '') + ctx.items.length : 'all', many = products().length;
+  const list = useMemo(() => { const base = bigAds(onCat, shop); if (!ctx) return base; const own = ctxAds(ctx, shop), out: AdItem[] = []; own.forEach((x, i) => { out.push(x); if (i && base[i]) out.push(base[i]); }); return out.length ? out : base; }, [key, many]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section className="sxp" aria-label={T('Offers')} data-tour-step="5" data-tour-title="Offers and adverts" data-tour-text="The big box plays our latest offers. Pick a tab, a part or a brand and it shows that topic's own deals.">
-      {/* owner (16 Nov): the main advert is a real commercial that plays (ShopReel), not a phone and not a static slide */}
-      <div className="sxp-main sxp-reel">{ctx && ctxOn ? <ContextAd ctx={ctx} onGo={onGo || (() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))} /> : <ShopReel onCat={onCat} onDeals={onDeals} onShop={() => document.querySelector('.shop-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}</div>
-      {/* owner: the ads always change and come in moving, never a squeezed line of cartons: two slots, each turning
-          through its own set, one clean picture per ad, a few seconds apart so the page always has something new */}
-      <div className="sxp-side">
-        {[0, 1].map((slot) => { const set = SIDE[slot], a = set[(si + slot) % set.length]; return (
-          <a key={slot + '-' + ((si + slot) % set.length)} className={'sxp-tile ' + a.c} href={a.href} /* owner (18 Nov): a hand or mouse on it never stops it */>
-            <span className="clip-big" aria-hidden="true">{T(a.k)}</span><span className="clip-sweep" aria-hidden="true" />
-            <span className="sxp-k">{T(a.k)}</span><b>{T(a.t)}</b><small>{T(a.d)}</small>
-            <span className="sxp-go">{T(a.cta)}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-            <img src={a.img} alt="" className={'clip-pic' + (a.wide ? ' wide' : '')} />
-            <span className="sxp-pips" aria-hidden="true">{set.map((_, k) => <i key={k} className={k === (si + slot) % set.length ? 'on' : ''} />)}</span>
-          </a>); })}
-      </div>
+    <section className="adz-top" aria-label={T('Offers')} data-tour-step="5" data-tour-title="Offers and adverts" data-tour-text="The big box plays our latest offers. Pick a tab, a part or a brand and it shows that topic's own deals.">
+      <AdStage key={ctx ? ctx.kind + (ctx.id || '') : 'all'} list={list} size="big" start={0} />
+      <AdStage list={SIDE[0]} size="side" start={1} />
+      <AdStage list={SIDE[1]} size="side" start={2} />
     </section>
   );
 }

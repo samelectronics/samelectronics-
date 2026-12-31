@@ -9,7 +9,6 @@ import SELauncher from './SELauncher';
 import SEPart from './SEPart';
 import SERepairSequence from './SERepairSequence';
 import SESamsoom from './SESamsoom';
-import SETeardown from './SETeardown';
 import BootIntro from '../home/sections/BootIntro';
 import Nav from '../home/sections/Nav';
 import Hero from '../home/sections/Hero';
@@ -21,9 +20,12 @@ import Toast from '../home/sections/Toast';
 import HeroPoster from '../home/sections/HeroPoster';
 import ComingSoon from '../g17/ComingSoon';
 import dynamic from 'next/dynamic';
+import { stay } from '@/lib/stay';
 
 // R6 Part A: below-the-teardown sections in their own chunk (see HomeRest.tsx)
-const HomeRest = dynamic(() => import('./HomeRest'), { ssr: false });
+// Speed pass: the Teardown film (the biggest single component) is fetched and parsed after the Hero is up
+const SETeardown = dynamic(stay(() => import('./SETeardown')), { ssr: false });
+const HomeRest = dynamic(stay(() => import('./HomeRest')), { ssr: false });
 
 function render(v: Vals) {
   return (

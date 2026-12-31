@@ -28,7 +28,8 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 gap: '10px',
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: '12px',
-                letterSpacing: '.14em',
+                letterSpacing: '.18em',
+                fontWeight: 700,
                 color: '#F7C032',
               }}
             >
@@ -46,18 +47,26 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 color: '#3D3E3F',
               }}
             >
-              <span>Fixed, tested,</span> <span>guaranteed.</span>
+              <span>Repaired on our bench.</span> <span>Tested before it leaves.</span>
             </h2>
+            <p className="rl-sub">Every repair comes with a written warranty, honoured at our Deira counter.</p>
             {'\n      '}
           </div>
+          {/* R22 #30: the empty top right now holds the bench promise: three graphite proof tiles */}
+          <ul className="rp-proof" aria-label="Our repair promise">
+            <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2" /></svg></i><b>Free diagnosis</b><small>Checked on the bench</small></li>
+            <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg></i><b>Written warranty</b><small>On every repair</small></li>
+            <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" /></svg></i><b>Tested before pickup</b><small>Every function checked</small></li>
+          </ul>
           {'\n      \n    '}
         </div>
         {'\n    '}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '20px' }}>
+        <div className="rp-pair" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '20px' }}>
           {'\n      '}
           <RepairScene ticket={v.re?.ticket || { model: '', problems: '' }} full={full} />
           {'\n      '}
           <div
+            className="rp-est"
             style={{
               display: 'flex',
               flexDirection: 'column',
@@ -84,13 +93,14 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
             </span>
             {'\n        '}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>1 · Brand</span>
+              <span className="rp-lb" style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>1 · Brand</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {(Array.isArray(v.re?.brands) ? v.re?.brands : []).map((__it: any, __i: number) => {
                   const v2 = { ...v, b: __it, $index: __i };
                   return ((v: Vals) => (
                     <React.Fragment key={__i}>
                       <button
+                        className={'rp-brand' + (v.b?.on ? ' on' : '')}
                         onClick={v.b?.pick}
                         title={v.b?.name}
                         style={cssToObj(
@@ -108,13 +118,14 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px' }}>
               {'\n          '}
               <div style={{ position: 'relative', zIndex: v.re?.mdd?.open ? 40 : 2, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <span style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>2 · Device and model</span>
+                <span className="rp-lb" style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>2 · Device and model</span>
                 <div className="rp-devs">
                   {(v.re?.devs || []).map((d: any) => (
                     <button key={d.id} type="button" className={'rp-chip lt' + (d.on ? ' on' : '')} aria-pressed={d.on} onClick={d.pick}>{d.n}</button>
                   ))}
                 </div>
                 <button
+                  className="rp-mbtn"
                   onClick={v.re?.mdd?.toggle}
                   style={cssToObj(
                     `display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;padding:0 12px;border-radius:10px;border:1.5px solid ${s(v.re?.mdd?.bd)};background:#FFFFFF;font-size:15px;font-weight:500;color:#26282B;cursor:pointer;text-align:left`,
@@ -135,7 +146,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                 </button>
                 {v.re?.mdd?.open ? (
                   <>
-                    <div
+                    <div className="rp-mdd"
                       style={{
                         position: 'absolute',
                         left: '0',
@@ -184,7 +195,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
             {'\n        '}
             {/* R6 §11: problems are a multi-select (the film follows the first screen / battery / port choice) */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>3 · What needs fixing? (choose all that apply)</span>
+              <span className="rp-lb" style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>3 · What needs fixing? (choose all that apply)</span>
               {!full ? (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {(v.re?.groups || []).flatMap((g: any) => g.items).slice(0, 9).map((p: any) => (
@@ -208,7 +219,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
               )}
             </div>
             {full ? <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>4 · Quality</span>
+              <span className="rp-lb" style={{ fontSize: '13px', fontWeight: '600', color: '#3D3E3F' }}>4 · Quality</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {(Array.isArray(v.re?.grades) ? v.re?.grades : []).map((__it: any, __i: number) => {
                   const v2 = { ...v, g: __it, $index: __i };
@@ -258,6 +269,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   ESTIMATE
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',
@@ -278,6 +290,7 @@ export default function RepairLab({ v, full = false }: { v: Vals; full?: boolean
                   BENCH TIME
                 </span>
                 <span
+                  className="rp-val"
                   style={{
                     fontFamily: "'Space Grotesk',sans-serif",
                     fontWeight: '700',

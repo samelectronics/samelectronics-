@@ -57,7 +57,7 @@
   transform: translate(-50%, -50%); border-radius: 50%; z-index: 0; pointer-events: none; filter: blur(3px);
   background: radial-gradient(closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, .28) 55%, rgba(0, 0, 0, 0)); }
 .pv-stage::before, .pc-stage::after { background: radial-gradient(closest-side, rgba(38, 40, 43, .26), rgba(38, 40, 43, .1) 55%, rgba(38, 40, 43, 0)); }
-.sc-floor, .sc-floor::after, .dl-spot-light, .dl-card-shadow, .dl-spot-shadow, .wo-floor, .wo-puck, .wo-ring { display: none !important; }
+.sc-floor, .sc-floor::after, .dl-spot-light, .dl-card-shadow, .dl-spot-shadow { display: none !important; }
 /* the faint mirror on the polished floor (Chromium/Safari; others simply show no reflection) */
 
 /* R12 (owner): a real studio, everywhere a product sits in a box. No hard wall/floor line: the wall melts into the floor,

@@ -1,5 +1,5 @@
 'use client';
-import { play, playStep } from './sound';
+import { boom, suspense } from './sound';
 // R11 · Samsoom's voice and the page-tour sounds, generated live with Web Audio (no audio files, no licensed sounds).
 //  - babble(text): while his bubble types, every syllable is a short soft blip with a little random pitch; questions rise at
 //    the end, excited lines (!) are faster and higher, spaces and punctuation are short pauses. The mouth (data-sm-mouth in
@@ -234,6 +234,54 @@ export function babble(text: string, opts: { onEnd?: () => void } = {}) {
   return stopCur;
 }
 export function hush() { stopCur && stopCur(); }
+/** R16: his own voice reading a line aloud — the same synth and melody as his babble, at a chosen rate and pitch,
+ *  telling you when the line is finished. No text is typed by this call; every language works (the melody and the
+ *  vowels come from the words themselves, never from an English voice). */
+export function babbleAt(text: string, rate: number, pitch: number, onEnd: () => void) {
+  const t = (text || '').trim();
+  if (!t) { onEnd(); return; }
+  const chars = Array.from(t), ms = 1 / Math.max(0.4, Math.min(2, rate));
+  const at: number[] = []; let acc = 0;
+  for (const ch of chars) { at.push(acc); acc += (charMs(ch) / 1000) * ms; }
+  const total = acc, ask = /[?؟]\s*$/.test(t), happy = HAPPY.test(t), base = 600 * Math.min(1.35, Math.max(0.85, pitch));
+  const syl: number[] = []; chars.forEach((c, k) => { if (isV(c) && (k === 0 || !isV(chars[k - 1]))) syl.push(k); });
+  const words = Array.from(t.matchAll(/[\p{L}\p{N}]+/gu)).map((m) => m[0]);
+  stopCur && stopCur();
+  let stopped = false, endTm = 0, raf = 0;
+  try {
+    if (can()) {
+      const c = ac(), now = c.currentTime + 0.02, line = c.createGain(); line.gain.value = 1;
+      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 220; line.connect(hp); hp.connect(out());
+      syl.forEach((k, j) => {
+        const w = words[Math.min(words.length - 1, Math.floor((j / Math.max(1, syl.length)) * words.length))] || 'a';
+        const h = hash(w) + j * 7;
+        const st = now + at[k], nextT = j + 1 < syl.length ? at[syl[j + 1]] : total, dur = Math.max(0.055, Math.min(0.13, (nextT - at[k]) * 0.85));
+        const STEP = [0, 3, 5, 7, 5, 2, 8, 4], pos = syl.length > 1 ? j / (syl.length - 1) : 0;
+        let semi = STEP[h % 8] - 3 - pos * 2 + (happy ? 2 + (j % 2) * 2 : 0);
+        if (j === syl.length - 1) semi += ask ? 7 : happy ? 4 : -3;
+        const f = base * Math.pow(2, semi / 12), f2 = formOf(chars[k])[1];
+        const o = c.createOscillator(), o2 = c.createOscillator(), bp = c.createBiquadFilter(), dry = c.createGain(), wet = c.createGain(), env = c.createGain();
+        o.type = 'triangle'; o2.type = 'sine'; bp.type = 'bandpass'; bp.Q.value = 2.5;
+        const ft = Math.min(3600, f2 * 1.15);
+        bp.frequency.setValueAtTime(Math.min(ft, 520), st); bp.frequency.exponentialRampToValueAtTime(ft, st + dur * 0.42);
+        dry.gain.value = 0.55; wet.gain.value = 0.9;
+        o.connect(dry); o.connect(bp); bp.connect(wet); o2.connect(dry); dry.connect(env); wet.connect(env); env.connect(line);
+        o.frequency.setValueAtTime(f * 0.94, st); o.frequency.exponentialRampToValueAtTime(f * 1.06, st + dur * 0.8);
+        o2.frequency.setValueAtTime(f * 1.88, st); o2.frequency.exponentialRampToValueAtTime(f * 2.12, st + dur * 0.8);
+        const pk = j === 0 ? 0.26 : 0.21;
+        env.gain.setValueAtTime(0.0001, st); env.gain.exponentialRampToValueAtTime(pk, st + 0.012); env.gain.setValueAtTime(pk, st + dur * 0.55); env.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+        o.start(st); o2.start(st); o.stop(st + dur + 0.02); o2.stop(st + dur + 0.02);
+      });
+    }
+  } catch { /* silent: the read-aloud still advances */ }
+  const t0 = performance.now();
+  const flap = () => { if (stopped) return; const el = (performance.now() - t0) / 1000; mouth(el < total && Math.sin(el * 2 * Math.PI * 7) > -0.2); if (el < total) raf = requestAnimationFrame(flap); else mouth(false); };
+  raf = requestAnimationFrame(flap);
+  endTm = window.setTimeout(() => { if (stopped) return; stopped = true; cancelAnimationFrame(raf); mouth(false); onEnd(); }, total * 1000 + 60);
+  stopCur = () => { stopped = true; cancelAnimationFrame(raf); window.clearTimeout(endTm); mouth(false); };
+}
+
+
 /** A short sample of a voice (Settings). */
 export function preview(v: Voice) { if (!gest) gest = true; const p = prefs().sound; if (!p.on) return; const save = p.voice; p.voice = v; babble('Hi! I am Samsoom. Need a part?'); p.voice = save; }
 
@@ -241,7 +289,13 @@ export function preview(v: Voice) { if (!gest) gest = true; const p = prefs().so
 const chime = (f: number, at: number, d: number, g = 0.08) => { const c = ac(), t = c.currentTime + at, o = c.createOscillator(), a = c.createGain(); o.type = 'sine'; o.frequency.value = f; a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(g, t + 0.015); a.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(a); a.connect(out()); o.start(t); o.stop(t + d + 0.05); };
 export function tourStart() { if (!can()) return; chime(392, 0, 0.5, 0.06); chime(523, 0.12, 0.6, 0.06); }
 // owner (17 Nov): each step levels up (one bell note higher and fuller) with the soft swoosh; the last one is the "ta TA!"
-export function tourStep(i: number, n: number) { if (!can()) return; playStep(i, n + 1); whoosh(); }
+// R36 E10 (owner: "the tutorials used to have a build-up suspense: every press closer to the end adds more suspense to the next,
+// then at the end Samsoom bursts out with the sound; retrieve it!"). Two things had silenced it: the step note went through the
+// one-tap-one-tone filter, so the Next button's own click swallowed it, and it only played while Samsoom's VOICE was on. The
+// build-up is a sound effect, not his voice: it follows the Sounds switch, and each step adds a rising swell under the note
+// that grows toward the end.
+const canFx = () => { if (typeof window === 'undefined' || location.pathname.startsWith('/staff')) return false; const p = prefs().sound; return p.on && p.vol > 0; };
+export function tourStep(i: number, n: number) { if (!canFx()) return; gest = true; suspense(i, n); }
 export function whoosh() {
   if (!can()) return; const c = ac(), t = c.currentTime, len = 0.32, buf = c.createBuffer(1, Math.round(c.sampleRate * len), c.sampleRate), d = buf.getChannelData(0);
   for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.sin((Math.PI * j) / d.length);
@@ -249,5 +303,65 @@ export function whoosh() {
   bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2400, t + len); g.gain.value = 0.06;
   s2.connect(bp); bp.connect(g); g.connect(out()); s2.start(t);
 }
-export function tourEnd() { if (!can()) return; play('tada', true); }
+export function tourEnd() { if (!canFx()) return; hush(); boom(true); }
 export function tourStop() { /* nothing keeps playing between sounds any more */ }
+
+// ── R16 (owner): "the voice reader is awful, can Samsoom read it with HIS cute voice, with feelings, in every language?" ──
+// samSpeak reads the answer in his own cute voice (same synth as his babble, so it is unmistakably Samsoom), with feeling:
+// questions lift at the end, exclamations get brighter and faster, lists are read slowly with a beat between the lines.
+// Every language he already speaks works, because the melody and the vowels are built from the words themselves, not from
+// an English voice. Rate 0.6–1.4, pitch 0.8–1.4 (Settings › Samsoom's voice).
+export type SpeakOpts = { rate?: number; pitch?: number; onEnd?: () => void; onWord?: (k: number) => void };
+let speakStop: (() => void) | null = null;
+export const isSpeaking = () => !!speakStop;
+export function stopSpeak() { speakStop && speakStop(); speakStop = null; }
+// R36 K4 (owner: "read aloud only babbles: it needs a real voice reading the text"): Read aloud now uses a real voice
+// (the device's speech voice for the page's language, soft and a little higher, the friendliest one found), sentence by
+// sentence so his mouth and the highlight follow along. Only a device with no voice at all falls back to his babble.
+export function samSpeak(text: string, o: SpeakOpts = {}) {
+  stopSpeak();
+  const t = (text || '').replace(/[•*_#`]+/g, ' ').replace(/\n+/g, '. ').replace(/\s{2,}/g, ' ').trim();
+  if (!t) return;
+  const rate = Math.min(1.4, Math.max(0.6, o.rate ?? 1)), pitch = Math.min(1.4, Math.max(0.8, o.pitch ?? 1.15));
+  const parts = t.match(/[^.!?…؟。]+[.!?…؟。]*/g) || [t];
+  const lang = (typeof document !== 'undefined' && document.documentElement.lang) || 'en';
+  const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
+  const voice = synth ? pickVoice(lang) : null;
+  let i = 0, alive = true;
+  if (synth && voice) {
+    try { synth.cancel(); } catch { /* */ }
+    const next = () => {
+      if (!alive) return;
+      if (i >= parts.length) { alive = false; speakStop = null; speaking(false); mouth(false); o.onEnd && o.onEnd(); return; }
+      const raw = parts[i].trim(); i++;
+      if (!raw) { next(); return; }
+      o.onWord && o.onWord(i - 1);
+      const u = new SpeechSynthesisUtterance(raw);
+      u.voice = voice; u.lang = voice.lang || lang;
+      u.rate = 0.98 * rate * (/!\s*$/.test(raw) ? 1.04 : 1); u.pitch = Math.min(2, pitch * 1.12 * (/[?؟]\s*$/.test(raw) ? 1.05 : 1)); u.volume = 1;
+      let open = false; const flap = window.setInterval(() => { if (!alive) return; open = !open; mouth(open); }, 120);
+      const end = () => { window.clearInterval(flap); mouth(false); if (alive) window.setTimeout(next, 90); };
+      u.onend = end; u.onerror = end;
+      synth.speak(u);
+    };
+    speakStop = () => { alive = false; try { synth.cancel(); } catch { /* */ } speaking(false); mouth(false); };
+    speaking(true); next();
+    return;
+  }
+  // no speech voice on this device: his own soft babble on the same clock, so the button still does something
+  const next = () => {
+    if (!alive) return;
+    if (i >= parts.length) { alive = false; speakStop = null; speaking(false); mouth(false); o.onEnd && o.onEnd(); return; }
+    const raw = parts[i].trim(); i++;
+    if (!raw) { next(); return; }
+    o.onWord && o.onWord(i - 1);
+    const p = prefs(); const prevVoice = p.sound.voice; p.sound.voice = 'cute';
+    const line = raw + (/[.!?…؟。]$/.test(raw) ? '' : '.');
+    let done = false;
+    const finish = () => { if (done) return; done = true; if (!alive) return; window.setTimeout(() => next(), 120 / rate); };
+    try { babbleAt(line, rate, pitch, finish); } catch { finish(); }
+    p.sound.voice = prevVoice;
+  };
+  speakStop = () => { alive = false; speaking(false); mouth(false); };
+  speaking(true); next();
+}

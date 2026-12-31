@@ -21,15 +21,15 @@
 .dl-spot-light { position: absolute; inset: -30px 10%; background: radial-gradient(closest-side, rgba(255, 210, 120, .32), rgba(255, 210, 120, 0)); }
 .dl-spot-shadow { position: absolute; left: 50%; bottom: 8px; width: 200px; height: 22px; margin-left: -100px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0)); }
 .dl-spot-art img { position: relative; height: 220px; width: 220px; object-fit: contain; opacity: 0; transform: translateY(40px) rotateY(-30deg); filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .45)); }
-.dl-seen .dl-spot-art img { animation: dlRise 1.1s .3s cubic-bezier(.16, 1, .3, 1) both, dlTurn 14s 1.6s ease-in-out infinite; }
+.dl-seen .dl-spot-art img { animation: dlRise .7s .05s cubic-bezier(.16, 1, .3, 1) both, dlTurn 14s 1s ease-in-out infinite; }
 .dl-pct { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 6px 10px; border-radius: 8px; background: #F7C032; color: #26282B; font: 700 15px 'Space Grotesk', sans-serif; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
 .dl-stamp { top: 6px; right: 6px; font-size: 22px; padding: 8px 12px; opacity: 0; transform: scale(1.6) rotate(-8deg); }
-.dl-seen .dl-stamp { animation: dlStamp .3s 1.75s cubic-bezier(.2, .8, .2, 1) both; }
+.dl-seen .dl-stamp { animation: dlStamp .3s .6s cubic-bezier(.2, .8, .2, 1) both; }
 .dl-spot-t { display: flex; flex-direction: column; gap: 8px; }
 .dl-spot-t h3 { margin: 0; font: 700 26px/1.15 'Space Grotesk', sans-serif; letter-spacing: -.02em; }
 .dl-price { display: flex; align-items: baseline; gap: 14px; }
 .dl-old { position: relative; font: 500 18px 'JetBrains Mono', monospace; color: #9DA1A6; opacity: 0; }
-.dl-seen .dl-old { animation: lbFade .3s 1s both; }
+.dl-seen .dl-old { animation: lbFade .3s .35s both; }
 .dl-old i { position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: #FF8A8E; transform: scaleX(0); transform-origin: left; }
 .dl-seen .dl-old i { animation: dlStrike .3s 1.1s ease-out both; }
 .dl-new > em { font-style: normal; margin-inline-end: 10px; }
@@ -44,11 +44,6 @@
 .dl-flap > i { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .65); box-shadow: 0 1px 0 rgba(255, 255, 255, .05); }
 .dl-flap-in { display: block; transform-origin: 50% 50%; animation: dlFlap .28s cubic-bezier(.4, 0, .2, 1); backface-visibility: hidden; }
 .dl-stock { display: flex; align-items: center; gap: 12px; }
-.dl-stock-bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.dl-stock-bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--k)); background: linear-gradient(90deg, #E5484D, #FF8A8E); animation: dlPulse .6s ease-out; }
-.dl-seen .dl-stock-bar i { animation: dlFill 1s 1.2s cubic-bezier(.16, 1, .3, 1) both, dlPulse .6s ease-out; }
-.dl-stock-t { font: 500 13px 'JetBrains Mono', monospace; color: #FF8A8E; white-space: nowrap; }
-.dl-stock-t b { display: inline-block; animation: btRoll .4s cubic-bezier(.2, .8, .2, 1); }
 .dl-add { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, .22); background: transparent; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .dl-add:hover { background: #F7C032; border-color: #F7C032; color: #26282B; }
 .dl-add.big { height: 52px; background: #F7C032; border-color: #F7C032; color: #26282B; font-size: 16px; }
@@ -138,8 +133,9 @@
 .dl-ctl { position: absolute; top: -50px; inset-inline-end: 0; display: flex; gap: 8px; }
 .dl-ctl button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer; color: #F7C032; background: linear-gradient(180deg, #3D3E3F, #26282B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 6px 14px rgba(0, 0, 0, .35); transition: transform .2s; }
 .dl-ctl button:hover { transform: scale(1.08); }
-html[dir='rtl'] .dl-ctl svg { transform: scaleX(-1); }
-.dl-card.drop { animation: dlShake .32s cubic-bezier(.36, .07, .19, .97) 1 !important; }
+
+/* a price drop shakes the card's content, not the card: animating the card itself swapped out its slide-in, so the whole card vanished for 2.6 s and slid in again */
+.dl-card.drop > * { animation: dlShake .32s cubic-bezier(.36, .07, .19, .97) 1; }
 @keyframes dlShake { 20%, 60% { transform: translateX(-2px); } 40%, 80% { transform: translateX(2px); } }
 .dl-card-p b { display: inline-block; animation: dlSlideIn .45s cubic-bezier(.2, .8, .2, 1); }
 @keyframes dlSlideIn { from { transform: translateY(-70%); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -171,7 +167,7 @@ html[dir='rtl'] .dl-new, html[dir='rtl'] .dl-flaps, html[dir='rtl'] .dl-ship-clo
 .dl-track { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); }
 .dl-pre-vp { flex: 1; min-height: 262px; }
 /* Urgent 1: the product pose never turns; hover lifts the card only */
-.dl-seen .dl-spot-art img { animation: dlRise 1.1s .3s cubic-bezier(.16, 1, .3, 1) both !important; }
+.dl-seen .dl-spot-art img { animation: dlRise .7s .05s cubic-bezier(.16, 1, .3, 1) both !important; }
 .dl-card:hover .dl-card-art img { transform: translateY(-4px) !important; }
 /* owner (27 Oct) · the live count lives in the eyebrow line */
 .dl-eb { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -211,3 +207,26 @@ html[dir='rtl'] .dl-new, html[dir='rtl'] .dl-flaps, html[dir='rtl'] .dl-ship-clo
 .dl-card:nth-child(3n+1)::after { --i: 0; } .dl-card:nth-child(3n+2)::after { --i: 2; } .dl-card:nth-child(3n)::after { --i: 4; }
 @keyframes dlShine { 0%, 70% { background-position: 130% 0; } 85%, 100% { background-position: -30% 0; } }
 @media (prefers-reduced-motion: reduce) { .dl-card::after { animation: none; } }
+
+/* owner (doc 1, deals): "the shine across the ads is not balanced, some boxes do it, some don't, no sequence".
+   One band of light crosses the whole row from left to right on one clock, so every card catches it in order, every time.
+   (It replaces the per-card shine, which ran on 26 separate animations at different delays.) */
+.dl-card::after { animation: none !important; opacity: 0 !important; }
+.dl-track { position: relative; }
+.dl-track::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 28%; pointer-events: none; z-index: 5; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 244, 205, .0) 20%, rgba(255, 226, 140, .55) 50%, rgba(255, 244, 205, 0) 80%, transparent 100%);
+  transform: translateX(-120%); animation: dlSweep 6.4s cubic-bezier(.45, .05, .25, 1) 1.2s infinite; }
+@keyframes dlSweep { 0% { transform: translateX(-120%); } 38%, 100% { transform: translateX(460%); } }
+@media (prefers-reduced-motion: reduce) { .dl-track::after { animation: none; opacity: 0; } }
+
+/* owner (doc 1, deals): "the parts on the bottom right must appear from top to bottom as you scroll, not suddenly here and there".
+   Each pre-order row arrives in order, one after the other, from the top (the section's own pause keeps this from playing off screen). */
+.dl-pre li { animation: dlPreIn .6s cubic-bezier(.2, .8, .2, 1) both; }
+.dl-pre li:nth-child(1) { animation-delay: .15s; } .dl-pre li:nth-child(2) { animation-delay: .32s; } .dl-pre li:nth-child(3) { animation-delay: .49s; } .dl-pre li:nth-child(4) { animation-delay: .66s; } .dl-pre li:nth-child(n+5) { animation-delay: .8s; }
+@keyframes dlPreIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-pre li { animation: none; } }
+
+/* H.7.1d: grades use the Shop's tag (.tq); keep its own look inside the card */
+#deals .tq { align-self: flex-start; }
+/* the drifting row fades out at both edges instead of cutting a card through its text */
+.dl-track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); }
