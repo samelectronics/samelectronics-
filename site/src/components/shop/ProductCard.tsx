@@ -42,7 +42,7 @@ export default function ProductCard({ p, st, trade, open, list, fits, tour }: { 
         {(() => { const hint = backHint(p.model_id, p.img);
           return (
             <span className="pc-shot">
-              {hint ? <span className="pc-bk" data-side={hint.side} aria-hidden="true" style={hint.box}><img src={hint.src} alt="" loading="lazy" decoding="async" /></span> : null}
+              {/* the phone's own cover is already in front of its box: no second one behind */ hint && !/\/(cover|chassis)-/.test(p.img) ? <span className="pc-bk" data-side={hint.side} aria-hidden="true" style={hint.box}><img src={hint.src} alt="" loading="lazy" decoding="async" /></span> : null}
               {p.img ? <img ref={img} src={p.img} alt="" loading="lazy" decoding="async" /> : null}
             </span>
           ); })()}
