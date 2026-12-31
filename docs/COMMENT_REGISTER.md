@@ -2157,7 +2157,7 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 
 - [~] Deployed da45b32 (owner: "can u pls deploy these").
 - [~] P24 teach as well as sell: "Is this the part you need?" on every product of the six part families: what the part does, three signs to tap, an honest answer (this part / try this first) and one fitting tip. 24 languages. Looked at: 1440 light, 820 light German, 393 dark Arabic and Malayalam.
-- [~] P34: Samsoom's black ring and green light thinner; five new emotes (globe, parcel, tag, clock, thanks). The emotes have not been looked at one by one yet.
+- [~] P34: Samsoom's black ring and green light thinner; five new emotes (globe, parcel, tag, clock, thanks). Each emote looked at in the button: hands visible, all readable.
 - [~] "everything downloadable, any bookings": the Home request form and Report a problem now save a branded PDF. Saved and looked at, 1440 English and 393 Arabic dark.
 - [~] Found: the Home form gave every customer of the day the same request number. Each has its own now.
 - [~] Found: Report a problem in dark mode: the chosen reason and the "our team is told" line could not be read; on a laptop the message was cut. Fixed. Nine sheets checked for unreadable text in dark at 1440 and 393.
