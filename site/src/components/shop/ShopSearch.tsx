@@ -15,6 +15,12 @@ import ModelPhoto, { hasModelPhoto } from './ModelPhoto';
 
 const TRY = ['iPhone 13 screen', 'A54 battery', 'Redmi Note 12 charging flex', 'S23 back cover', 'Pixel 7 camera'];
 
+// the photo is chosen right here, then Samsoom opens with it already in the message: one tap, no second menu
+async function sendPhoto(f: File) {
+  try { const b = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d')!.drawImage(b, 0, 0, c.width, c.height); sessionStorage.setItem('se-photo', c.toDataURL('image/jpeg', .85)); } catch { /* unreadable: Samsoom's own photo menu opens instead */ }
+  location.href = '/samsoom?tool=photo';
+}
+
 export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, nFilters = 0 }: { q: string; onQ: (q: string) => void; onFmp: () => void; compact?: boolean; count?: number; onFilters?: () => void; nFilters?: number }) {
   const [v, setV] = useState(q), [open, setOpen] = useState(false), [hi, setHi] = useState(-1), [ph, setPh] = useState(0), [nw, setNw] = useState(false);
   // in the docked bar on a phone or tablet there is only room for a short hint
@@ -131,7 +137,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                 <span className="ss-tools">
                   <button type="button" className="y" onClick={() => { setOpen(false); onFmp(); }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>{T('Find My Part')}<small>{T('Brand → model → part')}</small></button>
                   <a href="/samsoom"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4z" /><circle cx="9.3" cy="10.7" r="1.15" fill="currentColor" stroke="none" /><circle cx="14.7" cy="10.7" r="1.15" fill="currentColor" stroke="none" /></svg>{T('Ask Samsoom')}<small>{T('Describe it in your words')}</small></a>
-                  <a href="/samsoom?tool=photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5" /><circle cx="12" cy="13" r="3.6" /></svg>{T('Search by photo')}<small>{T('A label or Settings → About')}</small></a>
+                  <label className="ss-photo"><input type="file" accept="image/*" onChange={(e) => { const p = e.target.files?.[0]; if (p) sendPhoto(p); }} /><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5" /><circle cx="12" cy="13" r="3.6" /></svg>{T('Search by photo')}<small>{T('A label or Settings → About')}</small></label>
                 </span>
               </>}
           {!v.trim() || sug.length || (fx && fx.changed) ? null : <span className="ss-hint">{T('No quick match. Press Enter to search everything.')}</span>}

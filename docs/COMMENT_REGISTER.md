@@ -2119,3 +2119,9 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] R48-3 Adding a whole quote from Samsoom no longer counts the first part twice; Order now keeps the chosen quantity.
 - [~] R48-4 "Added" message: grade name instead of the inside code, translated, centred.
 - [~] R48-5 Order now brings its choices into view; empty filter groups hidden; parts-on-request strip redone, readable in dark; chosen family marked in dark.
+
+## R49 (31 Dec) Every comment logged and walked in order; adverts; headers
+- [x] R49-1 RULE: "do not ever put any parts on section headers … they look so cheap". No parts, cartons or loose screens in any page or section header. Removed from Shop and Repair.
+- [~] R49-2 "circuits are fake and messy, I prefer bold techy moving sliding text": Shop adverts, Home iPad advert, both phone films.
+- [~] R49-3 Shop comments logged in docs/SHOP_CHECKLIST.md and walked in order, tested one by one.
+- [x] R49-4 Fixed on the way: QR scan on every phone and laptop; order paper to print or save; "Send by" tabs and thank-you page; photo search in one tap; hiding the filters makes products bigger; filtering no longer waits a second; empty and doubled lines in the product tabs; product tabs readable in dark.

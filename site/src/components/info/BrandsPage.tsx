@@ -2,22 +2,12 @@
 // P4 · BRANDS & MANUFACTURERS (/brands): every phone brand we stock (with its models, series and parts) and every parts
 // manufacturer (Service Pack, OEM, GX, ZY…) explained — who makes it, what it is like, which grades and warranty. Shop
 // products link here (#apple, #maker-gx). Manufacturer descriptions are drafts for the owner to confirm.
+import { MAKER } from '@/lib/makers';
 import React, { useEffect, useState } from 'react';
 import { data, products } from '@/lib/catalog';
 import { PageHero, T, useRise } from '@/components/site/ui';
 import { BrandExplorer, MakerExplorer, GradeLab } from './BrandsExplorer';
 
-const MAKER: Record<string, [string, string, string]> = {
-  'service-pack': ['The brand’s own part', 'Original parts in the brand’s service packaging, the same ones authorised service centres fit. Exact colors, brightness, touch and battery life.', 'Original · 6 months'],
-  oem: ['Made by the original supplier', 'Produced by the factories that supply the brands, sold outside the brand’s own box. Very close to original.', 'Original / Compatible · up to 6 months'],
-  repaied: ['Refurbished original', 'Original parts recovered and rebuilt (for example a new glass on an original panel), then tested.', 'Original grade · 3 months'],
-  oled: ['OLED panels', 'Flexible OLED panels made to the original specification: deep blacks and true colors.', 'OLED Soft / Big / Small · 3 months'],
-  gx: ['GX', 'A well-known aftermarket maker with consistent quality and packaging; our usual AAA choice.', 'AAA · 1 month'],
-  zy: ['ZY', 'Aftermarket Incell and LCD panels: bright, reliable and affordable.', 'Incell · 1 month'],
-  yk: ['YK', 'Aftermarket parts for the best price on older models.', 'AA / Standard · 1 month'],
-  taiwan: ['Taiwan', 'Parts made in Taiwan factories, between original and aftermarket.', 'Compatible · 1–3 months'],
-  anther: ['Other makers', 'Parts from other factories, tested and labelled by us.', 'As labelled'],
-};
 
 export default function BrandsPage() {
   const [ready, setReady] = useState(false);

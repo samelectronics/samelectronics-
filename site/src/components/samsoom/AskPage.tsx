@@ -267,7 +267,7 @@ export default function AskPage() {
   useEffect(() => {
     setCfgS(readCfg()); const l = read(); setChats(l); const c = new URLSearchParams(location.search).get('c'); if (c && l.some((x) => x.id === c)) setId(c);
     { const q0 = new URLSearchParams(location.search).get('q'); if (q0) { history.replaceState(null, '', location.pathname); window.setTimeout(() => { askRef.current?.(q0); }, 600); } }
-    { const tq = new URLSearchParams(location.search).get('tool'); if (tq === 'photo') setTmenu(true); else if (tq && ['fit', 'track', 'stock', 'price', 'book', 'trade'].includes(tq)) setTool(tq as ToolKey); }
+    { const tq = new URLSearchParams(location.search).get('tool'); if (tq === 'photo') { let ph = ''; try { ph = sessionStorage.getItem('se-photo') || ''; sessionStorage.removeItem('se-photo'); } catch { /* private mode */ } if (/^data:image\//.test(ph)) fetch(ph).then((r) => r.blob()).then((b) => pickImg(new File([b], 'photo.jpg', { type: b.type }))).catch(() => setTmenu(true)); else setTmenu(true); } else if (tq && ['fit', 'track', 'stock', 'price', 'book', 'trade'].includes(tq)) setTool(tq as ToolKey); }
     const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown }; setCanTalk(!!(w.SpeechRecognition || w.webkitSpeechRecognition)); setTouchDev(matchMedia('(pointer: coarse)').matches);
     // R34: chats from the customer's account arrive after sign-in: show them at once
     const synced = () => setChats(read()); window.addEventListener('se:chats-sync', synced);

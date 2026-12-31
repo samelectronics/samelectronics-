@@ -1936,9 +1936,8 @@ html[data-theme="dark"] .dp-modal .dp-brands button.on { color: #fff !important;
 .shop-cats > :nth-child(5) { animation-delay: .63s !important; } .shop-cats > :nth-child(6) { animation-delay: .70s !important; } .shop-cats > :nth-child(7) { animation-delay: .77s !important; } .shop-cats > :nth-child(8) { animation-delay: .84s !important; }
 @keyframes pcDeal { 0% { opacity: 0; transform: translateY(70px) rotate(-3deg) scale(.92); filter: blur(6px); } 65% { opacity: 1; filter: none; transform: translateY(-5px) rotate(.4deg) scale(1.01); } 100% { opacity: 1; transform: none; } }
 .shop-grid > .pc:nth-child(-n+12) { animation: pcDeal .75s cubic-bezier(.2,.8,.2,1) backwards; }
-.shop-grid > .pc:nth-child(1) { animation-delay: .9s; } .shop-grid > .pc:nth-child(2) { animation-delay: .98s; } .shop-grid > .pc:nth-child(3) { animation-delay: 1.06s; } .shop-grid > .pc:nth-child(4) { animation-delay: 1.14s; }
-.shop-grid > .pc:nth-child(5) { animation-delay: 1.22s; } .shop-grid > .pc:nth-child(6) { animation-delay: 1.30s; } .shop-grid > .pc:nth-child(7) { animation-delay: 1.38s; } .shop-grid > .pc:nth-child(8) { animation-delay: 1.46s; }
-.shop-grid > .pc:nth-child(n+9):nth-child(-n+12) { animation-delay: 1.54s; }
+/* the cards land one after another at once: a filter or a sort never waits for them */
+.shop-grid > .pc:nth-child(1) { animation-delay: 0.000s; } .shop-grid > .pc:nth-child(2) { animation-delay: 0.035s; } .shop-grid > .pc:nth-child(3) { animation-delay: 0.070s; } .shop-grid > .pc:nth-child(4) { animation-delay: 0.105s; } .shop-grid > .pc:nth-child(5) { animation-delay: 0.140s; } .shop-grid > .pc:nth-child(6) { animation-delay: 0.175s; } .shop-grid > .pc:nth-child(7) { animation-delay: 0.210s; } .shop-grid > .pc:nth-child(8) { animation-delay: 0.245s; } .shop-grid > .pc:nth-child(9) { animation-delay: 0.280s; } .shop-grid > .pc:nth-child(10) { animation-delay: 0.315s; } .shop-grid > .pc:nth-child(11) { animation-delay: 0.350s; } .shop-grid > .pc:nth-child(12) { animation-delay: 0.385s; }
 
 /* R16 · the currency note under the price */
 .cn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; font: 500 12px Inter, sans-serif; color: #6B7075; }
@@ -2041,9 +2040,10 @@ html .shop-dock .ss-go::after { position: absolute !important; inset: 0 !importa
   .shop-body.side-off { grid-template-columns: minmax(0, 1fr); }
   .shop-body.side-off .shop-side { display: none; }
   .shop-body.side-off .shop-bar .shop-cz2 { display: inline-flex !important; }
-  .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 }
-@media (min-width: 1360px) { .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* owner: hide the filters to see the products bigger: the same number in a row, each one wider, never more of them */
+@media (min-width: 1200px) { .shop-body.side-off .shop-grid:not(.list) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* the Report flag on a card: tucked away until the card is hovered or focused; always visible where there is no hover (touch) */
 .pc-rep { opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
@@ -2206,3 +2206,8 @@ html body .cv-rk { letter-spacing: .04em; overflow-wrap: anywhere; padding-inlin
 @media (max-width: 640px) { html body .cv-grid { grid-template-columns: repeat(var(--n), minmax(104px, 1fr)); gap: 0 8px; } html body .cv-corner, html body .cv-rk:empty { display: none; } html body .cv-rk { grid-column: 1 / -1; padding: 12px 2px 0; border-bottom: 0; } html body .cv-cell { padding: 6px 2px 11px; } html body .cv-col { padding: 12px 10px 14px; } html body .cv-add { padding: 0 6px; font-size: 13px; line-height: 1.15; } }
 /* R45: the trade line on a card: the lock stands clear of the words and a long language gets a second line instead of being cut */
 @media (max-width: 1100px) { html body .pc .pc-trade.pc-trade { -webkit-line-clamp: 2; line-height: 1.3; } html body .pc .pc-trade svg { display: inline-block; vertical-align: -1px; margin-inline-end: 4px; } }
+
+.ss-photo { position: relative; cursor: pointer; } .ss-photo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; } .ss-photo:focus-within { box-shadow: 0 0 0 2px #F7C032; }
+
+html body .pv .pv-rsum > b.pv-rsum-0 { font-size: 22px; line-height: 1.2; } .pv-rsum.none > small { font-size: 14px; line-height: 1.5; }
+.pv-maker .pv-mkw { margin: 0 0 14px; font: 600 14px/1.4 Inter, sans-serif; color: #26282B; } html[data-theme='dark'] body .pv .pv-mkw { color: #fff; }

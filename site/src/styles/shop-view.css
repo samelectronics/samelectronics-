@@ -113,3 +113,13 @@ html body:not(#r0):not(#r1) .shop-subs { border: 0; box-shadow: 0 10px 26px -18p
 html:not([data-theme='dark']) body:not(#r0):not(#r1) .shop-subs .ss-chip:not(.on):not(.req) { border-color: transparent; background: #3D3E3F; color: #fff; }
 html body:not(#r0):not(#r1) .shop-subs .ss-chip.on { border-color: transparent; color: #26282B; }
 html body:not(#r0):not(#r1) .shop-subs { margin-bottom: 16px; }
+/* phone: the tabs are one row that slides (the last one fades, so you see there is more); the kit is two tidy columns instead of a very long list */
+@media (max-width: 700px) {
+  html body .pv .pv-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-inline-end: 34px; -webkit-mask: linear-gradient(90deg, #000 86%, transparent); mask: linear-gradient(90deg, #000 86%, transparent); }
+  [dir='rtl'] body .pv .pv-tabs { -webkit-mask: linear-gradient(270deg, #000 86%, transparent); mask: linear-gradient(270deg, #000 86%, transparent); }
+  html body .pv .pv-kitrow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  html body .pv .pv-ki { position: relative; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 0; padding: 12px !important; }
+  html body .pv .pv-ki > input { position: absolute; top: 12px; inset-inline-end: 12px; }
+  html body .pv .pv-ki > img { width: 76px !important; height: 76px !important; }
+  html body:not(#r0) .pv .pv-kit .sp-head .pv-kitsum { width: 100% !important; align-self: stretch; flex-direction: row; justify-content: space-between !important; }
+}

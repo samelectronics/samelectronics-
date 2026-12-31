@@ -84,7 +84,7 @@ export default function Customize({ open, f, view, onClose, onApply }: { open: b
             <h3>{T('Brand')}</h3>
             <div className="fwn-brands">{D.brands.map((b) => (
               <button key={b.id} type="button" className={'fwn-brand' + (has('brands', b.id) ? ' on' : '')} aria-pressed={has('brands', b.id)} aria-label={b.name} onClick={() => tog('brands', b.id)}>
-                <span className="fwn-bl"><SEBrandLogo brand={b.id} h={18} fit="76x20" color="#26282B" /></span><small>{(fc.brands as Record<string, number>)[b.id] || 0} {T('parts')}</small>
+                <span className="fwn-bl"><SEBrandLogo brand={b.id} h={18} fit="76x20" color="#26282B" /></span><small>{(fc.brands as Record<string, number>)[b.id] || active ? ((fc.brands as Record<string, number>)[b.id] || 0) + ' ' + T('parts') : T('On request')}</small>
               </button>
             ))}</div>
           </section>

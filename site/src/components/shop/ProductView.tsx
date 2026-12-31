@@ -1,4 +1,5 @@
 'use client';
+import { MAKER } from '@/lib/makers';
 import { scanCode, codeInPhoto } from '@/lib/qrscan';
 import InfoTip from '@/components/site/InfoTip';
 import { toast } from '@/components/site/Toaster';
@@ -8,7 +9,7 @@ import { toast } from '@/components/site/Toaster';
 // "fits my devices", estimated stock (confirm on WhatsApp), delivery estimate, then the tabs (description, specifications,
 // manufacturer, warranty & quality, reviews by account holders), the repair kit for this model, similar parts and recently viewed.
 import PriceTag from './PriceTag';
-import { buyable, ptitle } from '@/lib/catalog';
+import { buyable, ptitle, warrantyOf } from '@/lib/catalog';
 import { siteRaw as _sr } from '@/lib/catalog';
 import Trail from '@/components/site/Trail';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -253,21 +254,21 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             </div>
           ) : tab === 'Specifications' ? (
             <table className="sp-table pv-spec"><tbody>
-              {([['Brand', p.brandName], ['Model', p.modelName], ['Model numbers', (model as unknown as { model_numbers?: string[] })?.model_numbers?.join(', ') || '—'], ['Part', p.part_name], ['Category', p.catName], ['Grade', p.gradeName], ['Quality', p.qualityName], ...(p.makerName ? [['Manufacturer', p.makerName]] : []), ['Warranty', p.warranty], ['Color', p.colour || '—'], ['Reference', p.id]] as [string, string][]).map(([k, v]) => <tr key={k}><th>{T(k)}</th><td>{v}</td></tr>)}
+              {([['Brand', p.brandName], ['Model', p.modelName], ['Model numbers', (model as unknown as { model_numbers?: string[] })?.model_numbers?.join(', ') || '—'], ['Part', p.part_name], ['Category', p.catName], ['Grade', p.gradeName], ['Quality', p.qualityName], ...(p.makerName ? [['Manufacturer', p.makerName]] : []), ['Warranty', p.warranty], ['Color', p.colour || '—'], ['Reference', p.id]] as [string, string][]).filter(([k, v]) => v && v !== '—' && !(k === 'Quality' && v === p.gradeName)).map(([k, v]) => <tr key={k}><th>{T(k)}</th><td>{v}</td></tr>)}
             </tbody></table>
           ) : tab === 'Manufacturer' ? (
             <div className="pv-maker">
               <span className="pv-mk">{p.makerName.slice(0, 2).toUpperCase()}</span>
-              <div><h3 className="sp-h3">{p.makerName}</h3><p className="sp-p">{T('Who makes this part, where it comes from and how it compares: every manufacturer we stock has its own page.')}</p><a className="sp-btn sm dark" href={'/brands#maker-' + p.manufacturer}>{T('About')} {p.makerName}</a></div>
+              <div><h3 className="sp-h3">{p.makerName}</h3><p className="sp-p">{T(MAKER[p.manufacturer]?.[1] || 'Who makes this part, where it comes from and how it compares: every manufacturer we stock has its own page.')}</p>{MAKER[p.manufacturer]?.[2] ? <p className="pv-mkw">{MAKER[p.manufacturer][2]}</p> : null}<a className="sp-btn sm dark" href={'/brands#maker-' + p.manufacturer}>{T('About')} {p.makerName}</a></div>
             </div>
           ) : tab === 'Warranty & quality' ? (
             <div className="pv-wq">
-              {Object.entries(GRADE_INFO).map(([g, [t, d]]) => <div key={g} className={'pv-wqi g-' + g + (g === p.grade ? ' on' : '')}><b>{T(t)}</b><span>{T(d)}</span><small>{T(D.gradeNames[g] || g)} · {['6 months', '3 months', '1 month', '1 month'][['OR', 'OL', 'IN', 'AQ'].indexOf(g)]} {T('warranty')}</small></div>)}
+              {Object.entries(GRADE_INFO).filter(([g]) => p.category === 'SCR' || !/^(OL|OB|OS|IN)$/.test(g) && !/OLED|Incell/i.test(D.gradeNames[g] || '')).map(([g, [t, d]]) => { const w = /^other$/i.test(D.gradeNames[g] || '') ? '' : warrantyOf(g); return <div key={g} className={'pv-wqi g-' + g + (g === p.grade ? ' on' : '')}><b>{T(t)}</b><span>{T(d)}</span><small>{T(D.gradeNames[g] || g)}{w ? <> · {T(w)} {T('warranty')}</> : null}</small></div>; })}
               <p className="sp-p">{T('Warranty covers faults from the part itself. It does not cover physical or water damage, or parts fitted elsewhere that were damaged while fitting.')} <a href="/legal#warranty">{T('Full warranty terms')}</a></p>
             </div>
           ) : (
             <div className="pv-rev">
-              <div className={'pv-rsum' + (nRev ? '' : ' none')}>{nRev ? <><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}</small></> : <><b className="pv-rsum-0">{T('No reviews yet')}</b><small>{T('Every review here comes from a confirmed order.')}</small></>}
+              <div className={'pv-rsum' + (nRev ? '' : ' none')}>{nRev ? <><b>{avg.toFixed(1)}</b><Stars v={avg} /><small>{nRev} {T('ratings')}</small></> : <><b className="pv-rsum-0">{T('No reviews yet')}</b><small>{T('Be the first to rate this part.')} {T('Every review here comes from a confirmed order.')}</small></>}
                 {nRev ? hist.map((h, i) => <span key={i} className="pv-hb"><small>{5 - i}★</small><i><em style={{ width: Math.round(h * 100) + '%' }} /></i><small>{Math.round(h * 100)}%</small></span>) : null}
               </div>
               <div className="pv-rlist">
@@ -280,7 +281,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
                     <button type="submit" className="sp-btn sm">{T('Post review')}</button>{msg ? <small>{msg}</small> : null}
                   </form>
                 ) : <div className="sp-note">{T('Only customers who bought this part can review it, after we confirm their order.')} <a href="/account">{T('Sign in or create an account')}</a></div>}
-                {rv.length ? rv.map((r) => <div key={r.id} className="pv-r"><span><Stars v={r.stars} /><b>{r.title}</b>{r.verified ? <span className="sp-tag ok">{T('Verified purchase')}</span> : null}</span><p>{r.text}</p><small>{r.name} · {new Date(r.at).toLocaleDateString()}</small></div>) : <div className="sp-empty"><b>{T('No reviews yet')}</b><span>{T('Be the first to rate this part.')}</span></div>}
+                {rv.length ? rv.map((r) => <div key={r.id} className="pv-r"><span><Stars v={r.stars} /><b>{r.title}</b>{r.verified ? <span className="sp-tag ok">{T('Verified purchase')}</span> : null}</span><p>{r.text}</p><small>{r.name} · {new Date(r.at).toLocaleDateString()}</small></div>) : null}
               </div>
             </div>
           )}
