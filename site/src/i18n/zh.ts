@@ -5251,5 +5251,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "探索网站，赢取芯片。",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "每枚奖章都有积分，积分解锁等级，每个等级都有奖励。",
   "One other part is already in your cart.": "购物车中已有另外一件配件。",
+  "Choose a photo": "选择照片",
+  "The camera is not available. Choose a photo of the code, or type it.": "相机不可用。请选择二维码照片或手动输入。",
+  "There is no QR code in this photo.": "这张照片里没有二维码。",
+  "Print or save as PDF": "打印或保存为 PDF",
+  "This is an order request, not a tax invoice.": "这是订单申请，不是税务发票。",
+  "Write your message first.": "请先填写留言。",
 };
 export default DICT;

@@ -78,15 +78,31 @@ const CMP_ROWS: [string, (p: Product) => string, ((p: Product) => number)?][] = 
  *  first line slams in; the second keeps flipping through what we carry (grade, screen, battery, brand, model) with a
  *  glitch flip and a small counter, like a live readout. */
 const ROT = ['Every grade.', 'Every screen.', 'Every battery.', 'Every brand.', 'Every model.'];
-function ShopHeadline() {
-  const [k, setK] = React.useState(0);
-  React.useEffect(() => { const t = window.setInterval(() => { if (!document.hidden) setK((v) => v + 1); }, 2600); return () => window.clearInterval(t); }, []);
-  const i = k % ROT.length;
+// what stands on the stage while each line is read: the real part and carton of that line, never a drawing
+const SHOW = ['line-all', 'part-disp', 'part-bat', 'line-or', 'part-bcv'];
+function ShopTop({ eb }: { eb: React.ReactNode }) {
+  const [k, setK] = React.useState(0), box = React.useRef<HTMLSpanElement>(null), i = k % ROT.length, [ar, setAr] = React.useState('');
+  React.useEffect(() => { setAr(document.documentElement.dir === 'rtl' ? '-ar' : ''); let see = true; const io = new IntersectionObserver(([e]) => { see = e.isIntersecting; }); if (box.current) io.observe(box.current);
+    const t = window.setInterval(() => { if (!document.hidden && see && !document.documentElement.classList.contains('se-o-hold')) setK((v) => v + 1); }, 3200); return () => { window.clearInterval(t); io.disconnect(); }; }, []);
+  // the next picture is asked for one turn ahead, so a part never arrives late
+  React.useEffect(() => { const im = new Image(); im.src = '/assets/pose/' + SHOW[(i + 1) % SHOW.length] + ar + '-960.webp'; }, [i, ar]);
+  // it stands in the free space between the words and the numbers, whatever the language or the screen; too little space, no stage
+  React.useLayoutEffect(() => { const el = box.current, row = el?.parentElement; if (!el || !row) return; let dead = false;
+    const fit = () => { if (dead) return; const h = row.querySelector('.shd') as HTMLElement, st = row.querySelector('.shop-stats') as HTMLElement | null, cs = getComputedStyle(h), g = document.createElement('canvas').getContext('2d')!; g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const w = Math.max(...['Every part.', ...ROT].map((x) => g.measureText(T(x) as string).width)) + 10, beside = st && st.offsetTop < h.offsetTop + h.offsetHeight - 8, end = beside ? (document.documentElement.dir === 'rtl' ? row.clientWidth - st.offsetLeft - st.offsetWidth : row.clientWidth - st.offsetLeft) : 0;
+      const free = row.clientWidth - Math.min(w, h.offsetWidth) - (beside ? end : 0) - 16, z = Math.min(beside ? 1 : .46, free / 260); el.style.setProperty('--at', ((row.clientWidth - (beside ? end : 0) - free / 2 - 8) / Math.max(z, .1)).toFixed(0) + 'px'); el.style.setProperty('--z', z.toFixed(3)); el.style.display = z < .42 ? 'none' : ''; };
+    fit(); document.fonts?.ready.then(fit); const ro = new ResizeObserver(fit); ro.observe(row); return () => { dead = true; ro.disconnect(); }; }, []);
+  const pic = (n: number, c: string) => <span key={n} className={'shs3 ' + c + (/^line/.test(SHOW[n % SHOW.length]) ? ' wide' : '')}><img src={'/assets/pose/' + SHOW[n % SHOW.length] + ar + '-960.webp'} alt="" draggable={false} /></span>;
   return (
-    <h1 className="sp-h1 shd" aria-label={T('Every part.') + ' ' + T('Every grade.')}>
-      <span className="ht4 on shd-a" aria-hidden="true"><span className="ht4-l a">{T('Every part.').split(/\s+/).map((w, n) => <span key={n} className="ht4-w" style={{ ['--i' as string]: n } as React.CSSProperties}><span>{w}</span></span>)}</span></span>
-      <span className="shd-b" aria-hidden="true"><span className="shd-w" key={k}>{T(ROT[i])}</span></span>
-    </h1>
+    <>
+      <div className="shop-hd-l">{eb}
+        <h1 className="sp-h1 shd" aria-label={T('Every part.') + ' ' + T('Every grade.')}>
+          <span className="ht4 on shd-a" aria-hidden="true"><span className="ht4-l a">{T('Every part.').split(/\s+/).map((w, n) => <span key={n} className="ht4-w" style={{ ['--i' as string]: n } as React.CSSProperties}><span>{w}</span></span>)}</span></span>
+          <span className="shd-b" aria-hidden="true"><span className="shd-w" key={k}>{T(ROT[i])}</span></span>
+        </h1>
+      </div>
+      <span className="shs3-box" ref={box} aria-hidden="true"><i className="shs3-glow" />{k ? pic(k - 1, 'out') : null}{pic(k, 'in')}</span>
+    </>
   );
 }
 const MQ = ['SCREENS', 'BATTERIES', 'FLEX CABLES', 'BACK COVERS', 'CAMERAS', 'FRAMES', 'SMALL PARTS'];
@@ -218,10 +234,8 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
         <div className="sp-wrap">
           <Trail label={T('You are here')} steps={[[T('Home'), '/'], [mode === 'deals' ? T('Deals & arrivals') : T('Shop')]]} />
           <div className="shop-hd-row">
-            <div className="shop-hd-l">
-              <span className="sp-eb">{mode === 'deals' ? T('DEALS · ARRIVALS · LIMITED OFFERS') : T('THE PARTS SHOP')}</span>
-              {mode === 'deals' ? <HeroTitle key={mode} a={T('Deals that')} b={T('end soon.')} /> : <ShopHeadline />}
-            </div>
+            {mode === 'deals' ? <div className="shop-hd-l"><span className="sp-eb">{T('DEALS · ARRIVALS · LIMITED OFFERS')}</span><HeroTitle key={mode} a={T('Deals that')} b={T('end soon.')} /></div>
+              : <ShopTop eb={<span className="sp-eb">{T('THE PARTS SHOP')}</span>} />}
             <div className="shop-stats">
               <span><b><CountUp to={products().length} /></b><small>{T('products')}</small></span>{/* R16: listings are products; "parts" always means units in stock */}
               <span><b><CountUp to={D.models.length} /></b><small>{T('models')}</small></span>
@@ -350,7 +364,7 @@ export default function Shop({ mode = 'shop' }: { mode?: 'shop' | 'deals' }) {
             {/* S-6d (UC19): a thin, honest info row above the products: the currency in use, VAT, and a one-tap switch */}
             <div className="lbr-m" data-cur={cur}>
               <span>{T('Prices in')} <b>{cur}</b> · {T('excl. 5% VAT')}</span>
-              {!trade ? <span className="lbr-tr" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Approved trade accounts see their trade price on every part.')} <a className="lbr-b" href="/wholesale">{T('How to get trade prices')}</a></span> : null}
+              {!trade ? <span className="lbr-tr" data-tour-step="10" data-tour-title="Trade prices" data-tour-text="Repair shops and traders: apply once, and every part shows your trade price."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Approved trade accounts see their trade price on every part.')} <a className="lbr-how" href="/wholesale">{T('How to get trade prices')}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></span> : null}
               <span className="cn-seg" role="group" aria-label={T('Currency')}>{(['AED', 'EUR', 'USD'] as Currency[]).map((x) => <button key={x} type="button" className={x === cur ? 'on' : ''} aria-pressed={x === cur} onClick={() => setPrefs({ currency: x })}>{x}</button>)}</span>
             </div>
 

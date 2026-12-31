@@ -224,7 +224,7 @@ export default function AskPage() {
       + 'dl{display:grid;grid-template-columns:120px 1fr;gap:2px 12px;margin:0 0 12px;font-size:11.5px}dt{color:#8C9096}dd{margin:0}'
       + 'p{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#F2F3F4}p.me{background:#F7C032}p b{font:600 11.5px Inter,sans-serif;color:#26282B}p i{color:#8C9096;font-style:normal;font-size:10.5px}'
       + 'footer{margin-top:18px;color:#8C9096;font-size:10.5px;border-top:1px solid #E6E8EA;padding-top:10px}'
-      + '</style><header><span><b>SAM ELECTRONICS</b><br><small>Samsoom · chat history</small></span><small>Al Murar, Deira, Dubai · samelectronics.ae</small></header>'
+      + '</style><header><span><b>SAM ELECTRONICS</b><br><small>Samsoom · chat history</small></span><small>Al Murar, Deira, Dubai · ' + location.host + '</small></header>'
       + rows + '<footer>Prices and stock are confirmed by the team. Samsoom can make mistakes; this report is a copy of the conversation on the visitor\'s device.</footer>';
     const w = window.open('', '_blank');
     if (!w) { downloadTxt(); return; }

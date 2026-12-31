@@ -5249,5 +5249,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "Marsariitii qoradhu, chiippii argadhu.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Meedaaliyaan hundi qabxii dabala. Qabxiin sadarkaa bana, sadarkaan hundis badhaasa qaba.",
   "One other part is already in your cart.": "Meeshaan biraa tokko duraan gaarii kee keessa jira.",
+  "Choose a photo": "Suuraa filadhu",
+  "The camera is not available. Choose a photo of the code, or type it.": "Kaameraan hin argamu. Suuraa koodichaa filadhu yookaan barreessi.",
+  "There is no QR code in this photo.": "Suuraa kana keessa koodiin QR hin jiru.",
+  "Print or save as PDF": "Maxxansi yookaan akka PDFtti olkaa'i",
+  "This is an order request, not a tax invoice.": "Kun gaaffii ajajaati malee nagahee gibiraa miti.",
+  "Write your message first.": "Dura ergaa kee barreessi.",
 };
 export default DICT;

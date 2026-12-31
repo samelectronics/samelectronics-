@@ -5249,5 +5249,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "Chunguza tovuti, pata chipu.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Kila medali huongeza pointi. Pointi hufungua viwango, na kila kiwango kina zawadi.",
   "One other part is already in your cart.": "Sehemu nyingine moja tayari iko kwenye kikapu chako.",
+  "Choose a photo": "Chagua picha",
+  "The camera is not available. Choose a photo of the code, or type it.": "Kamera haipatikani. Chagua picha ya msimbo au uandike.",
+  "There is no QR code in this photo.": "Hakuna msimbo wa QR kwenye picha hii.",
+  "Print or save as PDF": "Chapisha au hifadhi kama PDF",
+  "This is an order request, not a tax invoice.": "Hili ni ombi la oda, si ankara ya kodi.",
+  "Write your message first.": "Andika ujumbe wako kwanza.",
 };
 export default DICT;

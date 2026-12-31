@@ -5248,5 +5248,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "Explorează site-ul, câștigă cipuri.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Fiecare medalie aduce puncte. Punctele deblochează niveluri, iar fiecare nivel aduce o recompensă.",
   "One other part is already in your cart.": "O altă piesă este deja în coșul tău.",
+  "Choose a photo": "Alege o fotografie",
+  "The camera is not available. Choose a photo of the code, or type it.": "Camera nu este disponibilă. Alege o fotografie a codului sau scrie-l.",
+  "There is no QR code in this photo.": "Nu există niciun cod QR în această fotografie.",
+  "Print or save as PDF": "Tipărește sau salvează ca PDF",
+  "This is an order request, not a tax invoice.": "Aceasta este o cerere de comandă, nu o factură fiscală.",
+  "Write your message first.": "Scrie mai întâi mesajul.",
 };
 export default DICT;

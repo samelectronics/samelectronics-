@@ -33,7 +33,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
   // outline of its own. On closing the frame runs back up into the bar before it goes.
   const [shown, setShown] = useState(false), [geo, setGeo] = useState({ h: 64, r: 18 });
   useEffect(() => {
-    if (open) { const b = bar.current; if (b && !shown) setGeo({ h: b.offsetHeight, r: parseFloat(getComputedStyle(b).borderTopLeftRadius) || 18 }); setShown(true); return; }
+    if (open) { const b = bar.current; if (b) box.current?.style.setProperty('--room', Math.max(300, window.innerHeight - b.getBoundingClientRect().top - 16) + 'px'); if (b && !shown) setGeo({ h: b.offsetHeight, r: parseFloat(getComputedStyle(b).borderTopLeftRadius) || 18 }); setShown(true); return; }
     const t = window.setTimeout(() => setShown(false), 200); return () => window.clearTimeout(t);
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => setV(q), [q]);
@@ -90,7 +90,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                               <span className={'ss-thumb' + (s.kind === 'model' && s.model && hasModelPhoto(s.model) ? ' mdl' : '')}>{s.kind === 'model' && s.model && hasModelPhoto(s.model) ? <ModelPhoto id={s.model} h={40} /> : s.img ? <img src={s.img.replace(/-480\.webp$/, '-240.webp')} alt="" /> : s.brand ? <SEBrandLogo brand={s.brand} h={14} fit="56x16" color={brandInk(s.brand)} /> : null}</span>
                               <span className="ss-txt"><b>{mark(s.kind === 'part' ? s.label.split(' · ')[0] : s.label)}</b><small>{s.brand && s.img ? <SEBrandLogo brand={s.brand} h={10} fit="44x12" color={brandInk(s.brand)} /> : null}{T(s.sub)}</small></span>
                               {s.kind === 'part' && s.id && byId(s.id) ? <GradeTag g={byId(s.id)!.grade} name={byId(s.id)!.gradeName} size="sm" /> : null}
-                              {s.price ? <span className="ss-pr">{aed(s.price, false)}</span> : (() => { const ps = products().filter((p) => (s.kind === 'model' ? p.model_id === s.model : p.brand === s.brand)); return ps.length ? <span className="ss-cnt"><b>{ps.length} {T('parts')}</b><small>{T('from')} {aed(Math.min(...ps.map((p) => p.price)), false)}</small></span> : <span className="ss-cnt"><small>{T('ask us')}</small></span>; })()}
+                              {s.price ? <span className="ss-pr">{aed(s.price, false)}</span> : (() => { const ps = products().filter((p) => (s.kind === 'model' ? p.model_id === s.model : p.brand === s.brand)); return ps.length ? <span className="ss-cnt"><b>{ps.length} {T('parts')}</b><small>{T('from')} {aed(Math.min(...ps.map((p) => p.price)), false)}</small></span> : null; })()}
                               <svg className="ss-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
                             </button>); })}
                         </div>) : null)}
@@ -109,7 +109,7 @@ export default function ShopSearch({ q, onQ, onFmp, compact, count, onFilters, n
                         })()}</span>
                         <span className="ss-prev-n">{rel.length} {T('parts')}</span>
                         <button type="button" className="ss-prev-go" onClick={() => go(cur.q)}>{T('Show results')} →</button>
-                        <button type="button" data-sound="report" className="ss-prev-rep" onClick={() => reportThis({ id: cur.id, title: cur.label, kind: cur.kind })}>{T('Report a problem with this result')}</button>
+                        <button type="button" data-sound="report" className="ss-prev-rep" onClick={() => reportThis({ id: cur.id, title: cur.label, kind: cur.kind, img: pic, price: cur.price ? String(aed(cur.price, false)) : undefined })}>{T('Report a problem with this result')}</button>
                       </div>
                     ) : null}
                   </div>

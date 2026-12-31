@@ -37,7 +37,7 @@
     { id: 'SCR', name: 'Screens', one: 'Screen', ar: 'شاشات', part: 'p01' }, { id: 'BAT', name: 'Batteries', one: 'Battery', ar: 'بطاريات', part: 'p03' },
     { id: 'FLX', name: 'Flex cables', one: 'Charging flex', ar: 'فليكس', part: 'p07' }, { id: 'BCV', name: 'Back covers', one: 'Back cover', ar: 'أغطية خلفية', part: 'p04' },
     { id: 'FRM', name: 'Frames & housings', one: 'Frame', ar: 'إطارات', part: 'p06' }, { id: 'CAM', name: 'Cameras', one: 'Rear camera', ar: 'كاميرات', part: 'p10' },
-    { id: 'SML', name: 'Small parts', one: 'SIM tray', ar: 'قطع صغيرة', part: 'p19' }, { id: 'TLS', name: 'Tools', one: 'Tool', ar: 'أدوات', soon: true }
+    { id: 'SML', name: 'SIM tray', one: 'SIM tray', ar: 'درج الشريحة', part: 'p19' }, { id: 'TLS', name: 'Tools', one: 'Tool', ar: 'أدوات', soon: true }
   ];
   // Quality and Manufacturer are two lists (the Excel), never mixed. A product's `grade` key names one SAMPLE combination;
   // which combinations really exist per part comes from the Control Room. Featured until the owner chooses: Original,

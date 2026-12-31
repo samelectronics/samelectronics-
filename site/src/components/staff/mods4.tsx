@@ -2,6 +2,7 @@
 // R10 Stage 4 · Control Room v2: the dashboard with live Daftra data (4.1), the Activity Center (4.23), QR & labels (4.5),
 // the phone scanner (4.6) and the shop-floor task board (4.20). Daftra data comes only through the server bridge
 // (/api/daftra, staff + 6-digit code); nothing from Daftra is stored in the code.
+import { scanCode } from '@/lib/qrscan';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import { backend, type Order, type Staff, type Thread, type Application, type Audit } from '@/lib/backend';
@@ -133,12 +134,8 @@ export function Scanner({ me }: P) {
   const vid = useRef<HTMLVideoElement>(null), [on, setOn] = useState(false), [code, setCode] = useState(''), [msg, setMsg] = useState(''), [qty, setQty] = useState(1);
   const list = useCatalog(), item = useMemo(() => { const c = code.trim(), id = decodeURIComponent((c.match(/\/p\/([^?#]+)/) || [])[1] || c).toUpperCase(); return list.find((p) => p.id.toUpperCase() === id) || null; }, [code, list]);
   useEffect(() => {
-    if (!on) return; let stream: MediaStream | null = null, raf = 0, dead = false;
-    const BD = (window as unknown as { BarcodeDetector?: new (o: { formats: string[] }) => { detect: (v: HTMLVideoElement) => Promise<{ rawValue: string }[]> } }).BarcodeDetector;
-    if (!BD) { setMsg('This browser cannot read codes with the camera (use Chrome on Android, or type the code).'); setOn(false); return; }
-    const det = new BD({ formats: ['qr_code', 'ean_13', 'code_128'] });
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then((st) => { stream = st; if (vid.current) { vid.current.srcObject = st; vid.current.play(); } const tick = async () => { if (dead || !vid.current) return; try { const r = await det.detect(vid.current); if (r[0]) { setCode(r[0].rawValue); setOn(false); return; } } catch { /* */ } raf = requestAnimationFrame(tick); }; tick(); }).catch(() => { setMsg('The camera is not available.'); setOn(false); });
-    return () => { dead = true; cancelAnimationFrame(raf); stream?.getTracks().forEach((t) => t.stop()); };
+    if (!on || !vid.current) return;
+    return scanCode(vid.current, (t) => { setCode(t); setOn(false); }, () => { setMsg('The camera is not available.'); setOn(false); }, ['qr_code', 'ean_13', 'code_128']);
   }, [on]);
   const move = async (d: number) => { if (!item) return; const r = await backend.stockMove(item.id, d * qty, d > 0 ? 'Scanner · stock in' : 'Scanner · stock out'); setMsg(r.ok ? (d > 0 ? '+' : '−') + qty + ' · ' + item.title : r.error); };
   return (

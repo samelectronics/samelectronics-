@@ -11,6 +11,7 @@ import { type Product, aed, byId, data, VAT, waLink, waCard, fmt, siteSetting, f
 import { store, useStore } from '@/lib/store';
 import { backend, useMe, type Company, type Order } from '@/lib/backend';
 import { T, useRise } from '@/components/site/ui';
+import { printOrder } from '@/lib/orderPaper';
 import LiveSam from '@/components/samsoom/LiveSam';
 import { messageId, withSys, type Channel } from '@/lib/ids';
 type Coupon = { code: string; kind: 'pct' | 'aed'; value: number; min?: number; until?: number; trade?: boolean; active?: boolean; ids?: string[]; cats?: string[] };
@@ -99,10 +100,10 @@ export default function CartPage() {
       <div className="ck-ok">
         <span className="ck-ok-sam"><LiveSam fit size={120} mood="idle" play="celebrate" /></span>
         <span className="ck-k">{T('ORDER RECEIVED')} · <span dir="ltr">{done.no}</span></span>
-        <h1>{T('Thank you,') + ' ' + (done.name.split(' ')[0] || '') + '!'}</h1>
+        <h1>{done.name.trim() ? T('Thank you,') + ' ' + done.name.trim().split(' ')[0] + '!' : T('Thank you!')}</h1>
         <p>{sentVia === 'web' ? T('Your order is with our team. We confirm stock, delivery and the final price here and in My Bench.') : T('Your order is with our team, and we sent the list') + ' ' + T('by') + ' ' + viaName(sentVia) + '. ' + T('We confirm stock, delivery and the final price, usually within minutes during opening hours.')}</p>
         {lastMsg ? <div className="ck-again"><small>{sentVia === 'web' ? T('Want a copy on another app?') : T('Did it not open? Send it another way:')}</small>{chBar(sentVia, resend)}</div> : null}
-        <div className="sp-acts"><a className="sp-btn" href="/shop">{T('Keep shopping')}</a>{me ? <a className="sp-btn ghost" href="/account#orders">{T('My orders')}</a> : null}</div>
+        <div className="sp-acts"><a className="sp-btn" href="/shop">{T('Keep shopping')}</a><button type="button" className="sp-btn ghost" onClick={() => printOrder(done)}>{T('Print or save as PDF')}</button>{me ? <a className="sp-btn ghost" href="/account#orders">{T('My orders')}</a> : null}</div>
         <ol className="cart-steps">{['Order received', 'Stock & price confirmed', 'Paid & packed', done.delivery === 'pickup' ? 'Ready to collect in Deira' : 'Shipped to you'].map((s2, k) => <li key={s2} className={k === 0 ? 'on' : ''}><i>{k + 1}</i>{T(s2)}</li>)}</ol>
       </div>
     </div></section>
@@ -217,7 +218,7 @@ export default function CartPage() {
           {/* the preview, laid out like the invoice the team will issue (owner, 19 Nov: "the preview before anything is sent") */}
           <div className="ck-inv" role="dialog" aria-modal="true" aria-label={T('Preview your order')}>
             <div className="ck-inv-sw"><small>{T('Send by')}</small>{chBar(via, setVia)}</div>
-            <div className="ck-inv-h"><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /><span><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span><span className="ck-inv-no"><small>{T('ORDER REQUEST')}</small><b>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</b></span></div>
+            <div className="ck-inv-h"><img loading="lazy" decoding="async" src="/assets/se-logo-128.webp" alt="" /><span><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span><span className="ck-inv-no"><small>{T('ORDER REQUEST')}</small><b>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })}</b></span></div>
             <div className="ck-inv-to"><span><small>{T('For')}</small><b>{form.name || '—'}</b><em dir="ltr">{form.phone}{form.email ? ' · ' + form.email : ''}</em></span><span><small>{T('Delivery')}</small><b>{T(({ pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide' } as const)[del])}</b>{del !== 'pickup' ? <em>{form.address}</em> : null}</span><span><small>{T('Sent by')}</small><b>{viaName(via)}</b></span></div>
             <table className="ck-inv-t"><thead><tr><th>#</th><th>{T('Part')}</th><th>{T('Qty')}</th><th>{T('Unit')}</th><th>{T('Total')}</th></tr></thead>
               <tbody>{lines.map(({ l, p }, n) => <tr key={p.id}><td>{n + 1}</td><td><b>{ptitle(p)}</b><small>{p.gradeName}{p.makerName ? ' · ' + p.makerName : ''}{p.colour ? ' · ' + p.colour : ''}</small></td><td>{l.qty}</td><td>{fixed(p) ? aed(unit(p), false) : T('To confirm')}</td><td>{fixed(p) ? aed(unit(p) * l.qty, false) : '—'}</td></tr>)}</tbody></table>

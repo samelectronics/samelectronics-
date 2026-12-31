@@ -5249,5 +5249,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "Arakatu webgunea, irabazi txipak.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Domina bakoitzak puntuak gehitzen ditu. Puntuek mailak irekitzen dituzte, eta maila bakoitzak saria dakar.",
   "One other part is already in your cart.": "Beste pieza bat badago jada zure saskian.",
+  "Choose a photo": "Aukeratu argazki bat",
+  "The camera is not available. Choose a photo of the code, or type it.": "Kamera ez dago erabilgarri. Aukeratu kodearen argazki bat edo idatzi.",
+  "There is no QR code in this photo.": "Argazki honetan ez dago QR koderik.",
+  "Print or save as PDF": "Inprimatu edo gorde PDF gisa",
+  "This is an order request, not a tax invoice.": "Hau eskaera-eskaria da, ez zerga-faktura.",
+  "Write your message first.": "Idatzi lehenengo zure mezua.",
 };
 export default DICT;

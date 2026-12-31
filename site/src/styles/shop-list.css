@@ -69,3 +69,8 @@ html body .pc-img .pc-bk[data-side='r'] { transform: perspective(700px) rotateY(
 html body .pc-img .pc-bk img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: fill; display: block; }
 html body .pc-img .pc-bk[data-side='r'] img { scale: -1 1; }
 html body .pc-img .pc-bk::after { content: ''; position: absolute; z-index: -1; left: -14%; right: 0; bottom: -2.6%; height: 7%; background: radial-gradient(closest-side, rgba(38,40,43,.42), transparent); }
+
+/* "How to get trade prices" is bold text in the sentence, not a button of its own (owner) */
+html body .lbr-m a.lbr-how { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font: inherit; font-weight: 800; color: var(--c); white-space: nowrap; transition: text-shadow .25s; } .lbr-how svg { transition: transform .25s; }
+html body .lbr-m a.lbr-how:hover { text-shadow: 0 0 14px rgba(247,192,50,.95); } .lbr-how:hover svg { transform: translateX(3px); }
+html body .lbr-m a.lbr-how:focus-visible { box-shadow: 0 0 0 2px #F7C032; border-radius: 4px; }

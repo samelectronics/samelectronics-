@@ -439,11 +439,11 @@ html[dir='rtl'] .bc-rail i { transform-origin: right; }
 .ck-h b { display: block; font: 700 19px 'Space Grotesk', Inter, sans-serif; } .ck-h small { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .06em; color: #8E9196; text-transform: uppercase; }
 .ck-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #26282B; color: #F7C032; }
 .ck-ic svg { width: 28px; height: 28px; }
-.ck-sw { position: relative; width: 50px; height: 28px; border-radius: 14px; border: 0; background: #D5D7DA; cursor: pointer; transition: background .2s; }
-.ck-sw i { position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: transform .2s; }
-.ck-sw[aria-checked=true] { background: #F7C032; } .ck-sw[aria-checked=true] i { transform: translateX(22px); }
-html[dir=rtl] .ck-sw[aria-checked=true] i { transform: translateX(-22px); }
-.ck-sw:disabled { cursor: default; opacity: .75; }
+button.ck-sw { position: relative; width: 50px; height: 28px; border-radius: 14px; border: 0; background: #D5D7DA; cursor: pointer; transition: background .2s; }
+button.ck-sw i { position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: transform .2s; }
+button.ck-sw[aria-checked=true] { background: #F7C032; } button.ck-sw[aria-checked=true] i { transform: translateX(22px); }
+html[dir=rtl] button.ck-sw[aria-checked=true] i { transform: translateX(-22px); }
+button.ck-sw:disabled { cursor: default; opacity: .75; }
 .ck-more { justify-self: start; border: 0; background: none; padding: 0; font: 600 14px Inter, sans-serif; color: #26282B; cursor: pointer; }
 .ck-dl { margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 14px; padding: 14px; border-radius: 12px; background: #F7F8F9; font-size: 14px; }
 .ck-dl dt { font: 700 11px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; color: #8E9196; padding-top: 3px; } .ck-dl dd { margin: 0; color: #3A3C40; }

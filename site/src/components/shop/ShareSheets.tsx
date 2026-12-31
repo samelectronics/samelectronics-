@@ -195,8 +195,9 @@ export function ReportHost() {
   const close = () => setD(null), ready = why.length > 0 || !!own.trim();
   // owner R20 #18: every report also lands in the Control Room inbox by itself (topic "Report"), whichever way it is sent;
   // "Website chat" needs nothing more, the other channels then open with the same text
-  const go = () => { if (!ready) return; import('@/lib/backend').then((m) => m.backend.send({ name: 'Visitor', topic: 'Report', text, from: 'visitor' })).catch(() => {});
-    if (ch === 'web') toast(T('Sent. Our team has it and will check it.')); else window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: ch, text } })); close(); };
+  const go = () => { if (!ready) return; import('@/lib/backend').then((m) => m.backend.send({ name: 'Visitor', topic: 'Report', text, from: 'visitor' })).then((r) => { if (!r.ok && ch === 'web') toast(T('We could not send it. Check your connection and try again, or use WhatsApp.')); }).catch(() => { if (ch === 'web') toast(T('We could not send it. Check your connection and try again, or use WhatsApp.')); });
+    // the shared "Message sent" notice confirms it; nothing is said to be sent before it is
+    if (ch !== 'web') window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: ch, text } })); close(); };
   const copy = () => { try { navigator.clipboard.writeText(text.replace(/\*/g, '')); } catch { /* */ } setCp(true); window.setTimeout(() => setCp(false), 1600); };
   const lines = text.replace(/\*/g, '').split('\n');
   // owner R21: "keep it identical to the WhatsApp pop-up": the same shell as the contact sheets: channel tabs on top,

@@ -5248,5 +5248,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "Nyochaa saịtị, nweta chip.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Ihe nrite ọ bụla na-agbakwunye akara. Akara na-emeghe ọkwa, ọkwa ọ bụla nwere ụgwọ ọrụ.",
   "One other part is already in your cart.": "Otu akụkụ ọzọ adịlarị n'ụgbọ gị.",
+  "Choose a photo": "Họrọ foto",
+  "The camera is not available. Choose a photo of the code, or type it.": "Igwefoto adịghị. Họrọ foto nke koodu ahụ ma ọ bụ dee ya.",
+  "There is no QR code in this photo.": "Enweghị koodu QR na foto a.",
+  "Print or save as PDF": "Bipụta ma ọ bụ chekwaa dị ka PDF",
+  "This is an order request, not a tax invoice.": "Nke a bụ arịrịọ ọda, ọ bụghị akwụkwọ ọnụahịa ụtụ isi.",
+  "Write your message first.": "Buru ụzọ dee ozi gị.",
 };
 export default DICT;

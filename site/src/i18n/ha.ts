@@ -5249,5 +5249,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "Bincika shafin, sami chips.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "Kowace lambar yabo tana ƙara maki. Maki suna buɗe matakai, kowane mataki yana da kyauta.",
   "One other part is already in your cart.": "Akwai wani ɓangare ɗaya a cikin kwandonka.",
+  "Choose a photo": "Zaɓi hoto",
+  "The camera is not available. Choose a photo of the code, or type it.": "Babu kyamara. Zaɓi hoton lambar ko rubuta ta.",
+  "There is no QR code in this photo.": "Babu lambar QR a wannan hoton.",
+  "Print or save as PDF": "Buga ko adana a matsayin PDF",
+  "This is an order request, not a tax invoice.": "Wannan buƙatar oda ce, ba daftarin haraji ba.",
+  "Write your message first.": "Fara rubuta saƙonka.",
 };
 export default DICT;

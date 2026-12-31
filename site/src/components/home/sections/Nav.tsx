@@ -128,7 +128,7 @@ export default function Nav({ v }: { v: Vals }) {
                   </span>
                 ))}
               </span>
-              <button type="button" className="se-status-x" aria-label={String(t('Close'))} onClick={(e) => { const w = e.currentTarget.closest('.se-status'); (document.activeElement as HTMLElement | null)?.blur(); w?.classList.add('shut'); w?.addEventListener('pointerleave', () => w.classList.remove('shut'), { once: true }); window.setTimeout(() => { if (!w?.matches(':hover')) w?.classList.remove('shut'); }, 400); }}>
+              <button type="button" className="se-status-x" aria-label="Close" onClick={(e) => { const w = e.currentTarget.closest('.se-status'); (document.activeElement as HTMLElement | null)?.blur(); w?.classList.add('shut'); w?.addEventListener('pointerleave', () => w.classList.remove('shut'), { once: true }); window.setTimeout(() => { if (!w?.matches(':hover')) w?.classList.remove('shut'); }, 400); }}>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
               {/* R6 §02: every button works */}

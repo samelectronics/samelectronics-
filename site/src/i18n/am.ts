@@ -5251,5 +5251,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "ድረ-ገጹን ያስሱ፣ ቺፖችን ያግኙ።",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "እያንዳንዱ ሜዳሊያ ነጥብ ይጨምራል። ነጥቦች ደረጃዎችን ይከፍታሉ፤ እያንዳንዱ ደረጃም ሽልማት አለው።",
   "One other part is already in your cart.": "ሌላ አንድ መለዋወጫ አስቀድሞ በጋሪዎ ውስጥ አለ።",
+  "Choose a photo": "ፎቶ ይምረጡ",
+  "The camera is not available. Choose a photo of the code, or type it.": "ካሜራው አይገኝም። የኮዱን ፎቶ ይምረጡ ወይም ይጻፉት።",
+  "There is no QR code in this photo.": "በዚህ ፎቶ ውስጥ QR ኮድ የለም።",
+  "Print or save as PDF": "ያትሙ ወይም እንደ PDF ያስቀምጡ",
+  "This is an order request, not a tax invoice.": "ይህ የትዕዛዝ ጥያቄ ነው፣ የግብር ደረሰኝ አይደለም።",
+  "Write your message first.": "መጀመሪያ መልእክትዎን ይጻፉ።",
 };
 export default DICT;

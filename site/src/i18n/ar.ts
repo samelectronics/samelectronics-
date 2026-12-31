@@ -6168,4 +6168,10 @@ export const R8: Record<string, string> = {
   "Explore the site, earn chips.": "استكشف الموقع واكسب الشرائح.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "كل ميدالية تضيف نقاطًا، والنقاط تفتح المستويات، ولكل مستوى مكافأة.",
   "One other part is already in your cart.": "هناك قطعة أخرى في سلتك بالفعل.",
+  "Choose a photo": "اختر صورة",
+  "The camera is not available. Choose a photo of the code, or type it.": "الكاميرا غير متاحة. اختر صورة للرمز أو اكتبه.",
+  "There is no QR code in this photo.": "لا يوجد رمز QR في هذه الصورة.",
+  "Print or save as PDF": "اطبع أو احفظ بصيغة PDF",
+  "This is an order request, not a tax invoice.": "هذا طلب شراء وليس فاتورة ضريبية.",
+  "Write your message first.": "اكتب رسالتك أولاً.",
 };

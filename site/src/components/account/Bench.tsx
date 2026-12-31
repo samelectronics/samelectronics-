@@ -2,6 +2,7 @@
 // P3 · MY BENCH, the customer's account. R38 rebuild (owner, MB13-MB34: "so premium, creative and useful; no cheap
 // layouts, boxes or icons; sizes consistent"): a hero band with the shop header's energy, a grouped menu with real
 // counts, and every tab planned around what the customer came to do. Sections are in the link (#orders, #companies…).
+import { printOrder } from '@/lib/orderPaper';
 import Trail from '@/components/site/Trail';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ListShareSheet } from '@/components/shop/ShareSheets';
@@ -162,6 +163,7 @@ function ReqRow({ r, full }: { r: Req; full?: boolean }) {
       {full ? <span className="b3-req-a">
         {r.thread ? <a className="sp-btn sm ghost" href="#messages">{T('Open the conversation')}</a> : <a className="sp-btn sm wa" href={'https://wa.me/971503420015?text=' + encodeURIComponent('Hi Sam Electronics, about my order ' + r.no)} target="_blank" rel="noopener noreferrer">{T('Ask about this order')}</a>}
         {r.order ? <button type="button" className="sp-btn sm ghost" onClick={() => r.order!.lines.forEach((l) => byId(l.id) && store.add(l.id, l.qty))}>{T('Order again')}</button> : null}
+        {r.order ? <button type="button" className="sp-btn sm ghost" onClick={() => printOrder(r.order!)}>{T('Print or save as PDF')}</button> : null}
       </span> : null}
     </div>
   );

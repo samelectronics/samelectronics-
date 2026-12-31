@@ -5227,5 +5227,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "Libutin ang site, kumita ng chips.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "May puntos ang bawat medalya. Binubuksan ng puntos ang mga level, at may gantimpala ang bawat level.",
   "One other part is already in your cart.": "May isa pang piyesa sa iyong cart.",
+  "Choose a photo": "Pumili ng larawan",
+  "The camera is not available. Choose a photo of the code, or type it.": "Hindi available ang camera. Pumili ng larawan ng code o i-type ito.",
+  "There is no QR code in this photo.": "Walang QR code sa larawang ito.",
+  "Print or save as PDF": "I-print o i-save bilang PDF",
+  "This is an order request, not a tax invoice.": "Ito ay kahilingan ng order, hindi tax invoice.",
+  "Write your message first.": "Isulat muna ang iyong mensahe.",
 };
 export default DICT;

@@ -5565,5 +5565,11 @@ const DICT: Record<string, string> = {
   "Explore the site, earn chips.": "سایت را بگردید، تراشه بگیرید.",
   "Every medal adds points. Points unlock levels, and every level brings a reward.": "هر مدال امتیاز دارد. امتیازها سطح‌ها را باز می‌کنند و هر سطح جایزه‌ای دارد.",
   "One other part is already in your cart.": "یک قطعه دیگر از قبل در سبد شماست.",
+  "Choose a photo": "انتخاب عکس",
+  "The camera is not available. Choose a photo of the code, or type it.": "دوربین در دسترس نیست. عکسی از کد انتخاب کنید یا آن را تایپ کنید.",
+  "There is no QR code in this photo.": "در این عکس کد QR وجود ندارد.",
+  "Print or save as PDF": "چاپ یا ذخیره به‌صورت PDF",
+  "This is an order request, not a tax invoice.": "این یک درخواست سفارش است، نه فاکتور مالیاتی.",
+  "Write your message first.": "ابتدا پیام خود را بنویسید.",
 };
 export default DICT;

@@ -1,4 +1,5 @@
 'use client';
+import { scanCode, codeInPhoto } from '@/lib/qrscan';
 import InfoTip from '@/components/site/InfoTip';
 import { toast } from '@/components/site/Toaster';
 // P2 · A product, opened inside the shop (owner: "the product page belongs in the shop"): a full sheet over the results,
@@ -149,7 +150,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
               {/* S-7l (CC42, UC21): one heart only, in the tools row beside Save; the duplicate on the photo is gone */}
               <span className="pv-zoomhint">{T('Hover to zoom')}</span>
             </div>
-            <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}</div>
+            <div className="pv-thumbs">{shots.map((s, i) => <button key={i} type="button" aria-label={`${i + 1} / ${shots.length}`} aria-pressed={shot === i} className={shot === i ? 'on' : ''} onClick={() => setShot(i)}><img src={s} alt="" /></button>)}</div>
             {model ? (() => { const sp = specOf(model.id), n = D.products.filter((x) => x.model_id === model.id).length, rows = ([['Released', sp?.year ? String(sp.year) : ''], ['Display', sp?.display || ''], ['Chip', sp?.chip || ''], ['Battery', sp?.battery || ''], ['Storage', sp?.storage?.join(' · ') || '']] as [string, string][]).filter((r) => r[1]);
               return (
                 <aside className="pv-ab2" aria-label={T('About this model')}>
@@ -317,21 +318,13 @@ function PvCode({ id, cat }: { id: string; cat: string }) {
     const fits = !!c && (!c.ids || !c.ids.length || c.ids.includes(id)) && (!c.cats || !c.cats.length || c.cats.includes(cat));
     if (fits) { try { localStorage.setItem('se-coupon', code); } catch { /* */ } setMsg('ok'); } else setMsg('bad'); };
   // R16 (owner: "allow scanning QR codes of all kinds of promotions, for each product, not only code entry"): the camera reads a QR code (or a
-  // photo of one) with the browser's own detector; the code, or the `code=` inside a promo link, fills the field and is applied.
+  // photo of one) in any browser (lib/qrscan); the code, or the `code=` inside a promo link, fills the field and is applied.
   const [scan, setScan] = useState(false), [scanMsg, setScanMsg] = useState('');
   const fromText = (t: string) => { let c = t.trim(); try { const u = new URL(c); c = u.searchParams.get('code') || u.searchParams.get('promo') || u.pathname.split('/').filter(Boolean).pop() || c; } catch { /* plain code */ } return c.toUpperCase(); };
-  const BD = typeof window !== 'undefined' ? (window as unknown as { BarcodeDetector?: new (o: object) => { detect: (s: CanvasImageSource) => Promise<{ rawValue: string }[]> } }).BarcodeDetector : undefined;
-  const vid = useRef<HTMLVideoElement>(null);
+  const vid = useRef<HTMLVideoElement>(null), scanned = (t: string) => { setV(fromText(t)); setMsg(''); setScan(false); };
   useEffect(() => {
-    if (!scan) return; let stream: MediaStream | null = null, raf = 0, alive = true;
-    (async () => {
-      if (!BD || !navigator.mediaDevices?.getUserMedia) { setScanMsg(T('Scanning is not available here. Type the code instead.') as string); return; }
-      try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { setScanMsg(T('Scanning is not available here. Type the code instead.') as string); return; }
-      const v = vid.current; if (!v) return; v.srcObject = stream; await v.play().catch(() => {}); const det = new BD({ formats: ['qr_code'] });
-      const tick = async () => { if (!alive) return; try { const r = await det.detect(v); if (r[0]?.rawValue) { const c = fromText(r[0].rawValue); setV(c); setMsg(''); setScan(false); return; } } catch { /* next frame */ } raf = requestAnimationFrame(() => window.setTimeout(tick, 160)); };
-      tick();
-    })();
-    return () => { alive = false; cancelAnimationFrame(raf); stream?.getTracks().forEach((t) => t.stop()); };
+    if (!scan || !vid.current) return;
+    return scanCode(vid.current, scanned, () => setScanMsg('no'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scan]);
   if (!open && msg !== 'ok') return <button type="button" className="pv-code-open" onClick={() => setOpen(true)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.500 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.500 1.5 0 0 1-1.5 1.5h-15A1.500 1.5 0 0 1 3 17.500V15a3 3 0 0 0 0-6zM14 9.500l-4 5M10 10h.01M14 14h.01" /></svg>{T('Have a discount code?')}</button>;
@@ -341,7 +334,11 @@ function PvCode({ id, cat }: { id: string; cat: string }) {
       <button type="button" className="pv-code-scan" onClick={() => { setScanMsg(''); setScan(true); }} aria-label={T('Scan a QR code')} title={T('Scan a QR code')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg></button>
       <button type="submit" className="sp-btn sm dark">{T('Apply')}</button>
       {msg === 'ok' ? <small>✓ {T('Saved. It is applied at checkout.')}</small> : msg === 'bad' ? <small>{T('This code does not apply to this part.')}</small> : null}
-      {scan && typeof document !== 'undefined' ? createPortal(<div className="pv-scan" role="dialog" aria-label={T('Scan a QR code')}><video ref={vid} playsInline muted /><span className="pv-scan-f" aria-hidden="true" /><b>{scanMsg || T('Point your camera at the QR code.')}</b><button type="button" onClick={() => setScan(false)}>{T('Close')}</button></div>, document.body) : null}
+      {scan && typeof document !== 'undefined' ? createPortal(<div className="pv-scan" role="dialog" aria-modal="true" aria-label={T('Scan a QR code') as string} onClick={(e) => { if (e.target === e.currentTarget) setScan(false); }}><div className="pvs"><button type="button" className="pvs-x" onClick={() => setScan(false)} aria-label={T('Close') as string}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        <h3>{T('Scan a QR code')}</h3>
+        <span className={'pvs-v' + (scanMsg === 'no' ? ' no' : '')}><video ref={vid} playsInline muted /><i aria-hidden="true" /></span>
+        <p>{scanMsg === 'no' ? T('The camera is not available. Choose a photo of the code, or type it.') : scanMsg === 'none' ? T('There is no QR code in this photo.') : T('Point your camera at the QR code.')}</p>
+        <label className="pvs-b">{T('Choose a photo')}<input type="file" accept="image/*" onChange={async (e) => { const fl = e.target.files?.[0]; e.target.value = ''; if (!fl) return; const t = await codeInPhoto(fl); if (t) scanned(t); else setScanMsg('none'); }} /></label></div></div>, document.body) : null}
     </form>
   );
 }
