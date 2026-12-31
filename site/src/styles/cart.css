@@ -194,3 +194,28 @@ html[data-theme='dark'] body:not(#r0):not(#r1) .cx2.rpt .rp-sys .rp-auto { color
 html:not(#a0):not(#a1) body .cx2.lit.rpt .cx2-main > .rp-sys { height: auto !important; min-height: max-content !important; }
 html:not(#a0):not(#a1) body .cx2.lit.rpt .rp-sys .cx2-pv { height: auto !important; min-height: max-content; max-height: none !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; padding-bottom: 0; }
 .cx2.rpt .rp-sys .pa { margin-top: 10px; }
+
+/* ── R54 · the product itself, everywhere: bigger pictures, what it is, its code and its stock ── */
+.kt-pic img { width: 116%; height: 116%; translate: 0 -8%; }
+.kt-spec { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: -2px 0 10px; color: var(--k-mut); font-size: 12.5px; } .kt-spec em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-weight: 600; } .kt-spec em::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #B4B8BD; } .kt-spec em.ok { color: #14753F; } .kt-spec em.ok::before { background: #22B865; box-shadow: 0 0 8px rgba(34,184,101,.7); } html[data-theme='dark'] .kt-spec em.ok { color: #6FE3A2; }
+.kt :is(.kt-spec, .kt-meta) code, .kt-pv code { font: 500 11.5px 'JetBrains Mono', monospace; color: var(--k-mut); background: none; padding: 0; }
+/* the summary lists what is being bought, not only a number */
+.kt-pcs { padding: 5px 10px; border-radius: 9px; background: rgba(255,255,255,.1); color: #E3E5E8; font-size: 12.5px; font-weight: 600; }
+.kt-si { display: grid; gap: 12px; max-height: 254px; margin: 18px -10px 0 0 !important; padding: 6px 10px 0 0 !important; overflow-y: auto; overscroll-behavior: contain; } [dir='rtl'] .kt-si { margin: 18px 0 0 -10px !important; padding: 6px 0 0 10px !important; }
+.kt-si li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .kt-si .kt-pic { width: 52px; height: 52px; border-radius: 13px; overflow: visible; background: linear-gradient(180deg, #fff, #E4E7EA); } .kt-si .kt-pic img { width: 100%; height: 100%; translate: 0 -6%; transform: scale(1.08); }
+.kt-si i { position: absolute; top: -6px; inset-inline-end: -6px; min-width: 20px; height: 20px; display: grid; place-items: center; padding: 0 5px; border-radius: 10px; background: #F7C032; color: #26282B; font: 700 11.5px/1 'Space Grotesk', sans-serif; } .kt-si b { display: block; overflow: hidden; font-size: 13.5px; font-weight: 650; line-height: 1.3; text-overflow: ellipsis; } .kt-si small { margin-top: 2px; color: #B4B8BD; font-size: 12px; } .kt-si em { font: 600 13.5px 'Space Grotesk', sans-serif; }
+.kt-si + dl { padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); }
+/* the preview is the document: picture, grade, maker, warranty and code on every line */
+.kt-pv-l li { grid-template-columns: 78px minmax(0, 1fr) auto 96px; } .kt-pv-l .kt-pic { width: 78px; height: 72px; border-radius: 15px; } .kt-pv-l .kt-meta { margin: 7px 0 0; font-size: 12.5px; }
+/* after sending: the number, the bell and the place to follow it */
+.kt-fol { display: grid; gap: 10px; max-width: 620px; margin: 28px auto 0 !important; text-align: start; } .kt-fol li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--k-card); box-shadow: var(--k-sh); }
+.kt-fol i { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--m-dark, #26282B); color: #F7C032; } .kt-fol b { display: block; font: 650 15px/1.3 Inter, 'IBM Plex Sans Arabic', sans-serif; } .kt-fol small { margin-top: 3px; color: var(--k-mut); font-size: 13px; line-height: 1.45; } .kt-fol small[dir='ltr'] { font: 600 14px 'JetBrains Mono', monospace; text-align: start; } [dir='rtl'] .kt-fol small[dir='ltr'] { text-align: end; } .kt-fol .kt-b { height: 40px; padding: 0 15px; font-size: 13.5px; }
+.kt-slip li { align-items: center; } .kt-slip .kt-pic { width: 46px; height: 46px; border-radius: 11px; background: linear-gradient(180deg, #fff, #E9ECEF); } .kt-slip li > span:nth-last-child(2) { flex: 1; min-width: 0; }
+/* the same picture in the notices and in My Bench */
+html body .se-toasts .se-toast .se-toast-pic { flex: none; width: 54px; height: 54px; display: grid; place-items: center; overflow: hidden; padding: 0; border-radius: 12px; background: linear-gradient(180deg, #fff, #E4E7EA); } .se-toast-pic img { width: 112%; height: 112%; object-fit: contain; translate: 0 -8%; }
+.nb-it i.pic { overflow: hidden; background: linear-gradient(180deg, #fff, #E4E7EA) !important; } .nb-it i.pic img { width: 116%; height: 116%; object-fit: contain; translate: 0 -8%; }
+.kt-pic.b3-pic { width: 52px; height: 52px; border-radius: 13px; } .b3-req-l li:has(.b3-pic) { align-items: center; } .b3-req-l li > span:not(.kt-pic) { flex: 1; min-width: 0; }
+@media (max-width: 700px) {
+  .kt-spec { margin: 0 0 4px; font-size: 12px; } .kt-spec code { display: none; } .kt-pv-l li { grid-template-columns: 60px minmax(0, 1fr) auto; } .kt-pv-l .kt-pic { width: 60px; height: 60px; } .kt-pv-l .kt-meta { gap: 4px 8px; font-size: 11.5px; } .kt-pv-l code { display: none; }
+  .kt-fol { gap: 8px; } .kt-fol li { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 11px; padding: 11px 12px; } .kt-fol i { width: 38px; height: 38px; border-radius: 12px; } .kt-fol b { font-size: 14px; } .kt-fol small { font-size: 12px; } .kt-fol .kt-b { height: 36px; padding: 0 12px; font-size: 12.5px; }
+}

@@ -21,6 +21,7 @@ type Via = 'wa' | 'wc' | 'mail' | 'web';
 const VIA: [Via, string, string][] = [['wa', 'WhatsApp', 'Opens WhatsApp with your list'], ['wc', 'WeChat', 'Copy the list, send it in WeChat'], ['mail', 'E-mail', 'Your e-mail app, list included'], ['web', 'The website', 'We reply here and in My Bench']];
 const Ic = ({ d, s = 20 }: { d: string; s?: number }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const D = {
+  bell: 'M18 9a6 6 0 0 0-12 0c0 6-2.5 8-2.5 8h17S18 15 18 9M10 20.5a2.2 2.2 0 0 0 4 0',
   bag: 'M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5h16M9.5 20v-6h5v6', van: 'M2.5 6h11v11h-11zM13.5 10h4l4 3.5V17h-8M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17.5 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4', globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3',
   chat: 'M12 3.5c4.9 0 8.7 3.2 8.7 7.3s-3.8 7.3-8.7 7.3c-1 0-1.9-.1-2.7-.4L5 20.5l.9-3.7c-1.6-1.4-2.6-3.5-2.6-6 0-4.1 3.8-7.3 8.7-7.3m-3 7.8 2 2 4-4', cash: 'M3 6.5h18v11H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M6 9.5v5M18 9.5v5', bank: 'M3.5 9.5 12 4l8.5 5.5M5 9.5V17M9.7 9.5V17M14.3 9.5V17M19 9.5V17M3.5 20h17M3.5 17h17', card: 'M3 6h18v12.5H3zM3 10.5h18M6.5 15h4',
   save: 'M6 3.5h12v17l-6-4.5-6 4.5z', bin: 'M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5 7.5 20h9l1-13.5M10 10.5v6M14 10.5v6', lock: 'M5.5 11h13v9.5h-13zM8 11V7.5a4 4 0 0 1 8 0V11', test: 'M4 12.5 9 17.5 20 6.5', shield: 'M12 3l7.5 3v5.5c0 4.7-3 8-7.5 9.5-4.5-1.5-7.5-4.8-7.5-9.5V6zM8.8 12l2.3 2.3 4.2-4.4', pin: 'M12 21.5s7-6.3 7-11.5a7 7 0 0 0-14 0c0 5.2 7 11.5 7 11.5M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5', tag: 'M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5zM8 8.5h.01',
@@ -34,7 +35,7 @@ const DL = () => siteSetting('delivery', { uae: 25, freeOver: 500, pickupReady: 
 export default function CartPage() {
   const st = useStore(), [me] = useMe(), [ready, setReady] = useState(false), [cos, setCos] = useState<Company[]>([]);
   const [del, setDel] = useState<'pickup' | 'uae' | 'world'>('pickup'), [pay, setPay] = useState<Order['pay']>('whatsapp');
-  const [cpCode, setCpCode] = useState(''), [cpIn, setCpIn] = useState('');
+  const [cp1, setCp] = useState(false), [cpCode, setCpCode] = useState(''), [cpIn, setCpIn] = useState('');
   // owner (16 Nov): a code entered on a product page is carried to checkout
   useEffect(() => { try { const c = localStorage.getItem('se-coupon'); if (c) { setCpIn(c); setCpCode(c); } } catch { /* */ } }, []);
   useEffect(() => { try { if (cpCode) localStorage.setItem('se-coupon', cpCode); } catch { /* */ } }, [cpCode]);
@@ -85,7 +86,15 @@ export default function CartPage() {
     if (via === 'wa') { const link = waLink(msg); if (tab) tab.location.href = link; else window.open(link, '_blank', 'noopener'); }
     if (via === 'wc') window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode: 'wc', text: msg } }));
     if (via === 'mail') location.href = 'mailto:' + (data()?.contact.email || 'samelectronics.uae@gmail.com') + '?subject=' + encodeURIComponent(T('Order') + ' ' + r.data.no) + '&body=' + encodeURIComponent(msg.replace(/\*/g, '').replace(/_/g, ''));
-    setLastMsg(msg); setSentVia(via); setPv(false); setDone(r.data); setCalm(true); window.setTimeout(() => setCalm(false), 12000); store.clear(); notify({ kind: 'order', t: 'Order received', d: 'We will confirm stock and message you shortly.', href: '/account#orders' }); window.scrollTo({ top: 0, behavior: 'smooth' });
+    setLastMsg(msg); setSentVia(via); setPv(false); setDone(r.data); setCalm(true); window.setTimeout(() => setCalm(false), 12000); store.clear(); tell(r.data); window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  // owner (31 Dec: "once ordered, alert the user fully"): the notice and the bell both carry the number, what was ordered,
+  // the total, how it reaches them and where to follow it
+  const tell = (o: Order) => {
+    const n = o.lines.reduce((a, l) => a + l.qty, 0), first = byId(o.lines[0]?.id || ''), what = n + ' ' + T(n === 1 ? 'item' : 'items') + ' · ' + aed(o.total, false) + ' · ' + T(({ pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide' } as const)[o.delivery]);
+    const act = me ? { label: 'Follow it', href: '/account#orders' } : { label: 'Sign in', href: '/account?next=/account#orders' };
+    notify({ id: 'order-' + o.no, kind: 'order', t: T('Order received') + ' · ' + o.no, d: what + '. ' + T('We confirm stock and price with you first, then you pay.'), href: me ? '/account#orders' : '/account', img: first?.img });
+    window.dispatchEvent(new CustomEvent('se:toast', { detail: { text: T('Order received') + ' · ' + o.no, sub: what, act, img: first?.img } }));
   };
   // R9: the full list for WhatsApp: name, model, part, grade/quality, color, quantity, price if known; then name + reference
   // R10 (owner: "serious system messages"): one fixed layout for every channel: title + order number, the parts in
@@ -120,14 +129,19 @@ export default function CartPage() {
         <p>{sentVia === 'web' ? T('Your order is with our team. We confirm stock, delivery and the final price here and in My Bench.') : T('Your order is with our team, and we sent the list') + ' ' + T('by') + ' ' + viaName(sentVia) + '. ' + T('We confirm stock, delivery and the final price, usually within minutes during opening hours.')}</p>
         <PaperActs paper={() => orderPaper(done)} />
         <ol className="kt-road">{[['Order received', D.test], ['Stock & price confirmed', D.shield], ['Paid & packed', D.cash], done.delivery === 'pickup' ? ['Ready to collect in Deira', D.bag] : ['Shipped to you', D.van]].map(([x, d], k) => <li key={x} className={k === 0 ? 'on' : ''}><i><Ic d={d} s={18} /></i><span>{T(x)}</span></li>)}</ol>
-        <div className="kt-go"><a className="kt-b" href="/shop">{T('Keep shopping')}</a>{me ? <a className="kt-b soft" href="/account#orders">{T('My orders')}</a> : null}</div>
+        <ul className="kt-fol">
+          <li><i><Ic d={D.bell} s={18} /></i><span><b>{T('Saved in your notifications')}</b><small>{T('The bell at the top keeps your order number and the total.')}</small></span></li>
+          <li><i><Ic d={D.pin} s={18} /></i><span><b>{me ? T('Follow it in My Bench') : T('Sign in to follow it')}</b><small>{T('Every step shows there: confirmed, packed, ready or shipped.')}</small></span><a className="kt-b soft" href={me ? '/account#orders' : '/account'}>{me ? T('My orders') : T('Sign in')}</a></li>
+          <li><i><Ic d={D.chat} s={18} /></i><span><b>{T('Your order number')}</b><small dir="ltr">{done.no}</small></span><button type="button" className="kt-b soft" onClick={() => { navigator.clipboard?.writeText(done.no).then(() => { setCp(true); window.setTimeout(() => setCp(false), 1800); }).catch(() => {}); }}>{T(cp1 ? 'Copied' : 'Copy')}</button></li>
+        </ul>
+        <div className="kt-go"><a className="kt-b" href="/shop">{T('Keep shopping')}</a></div>
         {lastMsg ? <div className="kt-again"><small>{sentVia === 'web' ? T('Want a copy on another app?') : T('Did it not open? Send it another way:')}</small>{chBar(sentVia, resend)}</div> : null}
       </div>
       {/* the receipt comes out of the printer, like the one at our counter */}
       <div className="kt-print"><span className="kt-slot" aria-hidden="true" /><div className="kt-roll"><div className="kt-slip">
         <span className="kt-slip-h"><img src="/assets/se-logo-128.webp" alt="" width={52} height={52} /><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span>
         <span className="kt-slip-n"><b dir="ltr">{done.no}</b><small dir="ltr">{new Date(done.createdAt || Date.now()).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dubai' })}</small></span>
-        <ul>{done.lines.map((l, i) => <li key={i}><span><b>{l.qty} × {l.title}</b><small>{l.grade}</small></span><em>{l.confirm ? T('To confirm') : aed(l.unit * l.qty, false)}</em></li>)}</ul>
+        <ul>{done.lines.map((l, i) => <li key={i}>{byId(l.id) ? <span className="kt-pic"><img src={byId(l.id)!.img} alt="" /></span> : null}<span><b>{l.qty} × {l.title}</b><small>{[T(byId(l.id)?.gradeName || l.grade), byId(l.id)?.makerName, byId(l.id) ? T(byId(l.id)!.warranty) + ' ' + T('warranty') : ''].filter(Boolean).join(' · ')}</small></span><em>{l.confirm ? T('To confirm') : aed(l.unit * l.qty, false)}</em></li>)}</ul>
         <span className="kt-slip-r"><small>{T('Delivery')}</small><em>{done.delivery === 'world' ? T('Quoted') : done.ship ? aed(done.ship, false) : T('Free')}</em></span>
         <span className="kt-slip-r"><small>{T('VAT 5%')}</small><em>{aed(done.vat, false)}</em></span>
         <span className="kt-slip-t"><b>{T('Total')}</b><strong>{aed(done.total, false)}</strong></span>
@@ -154,7 +168,8 @@ export default function CartPage() {
                   <a href={'/shop?p=' + p.id} className="kt-pic"><img decoding="async" src={p.img} alt="" /></a>
                   <div className="kt-in">
                     <a href={'/shop?p=' + p.id}><b>{ptitle(p)}</b></a>
-                    <span className="kt-meta"><GradeTag g={p.grade} name={p.gradeName} />{p.makerName ? <span>{p.makerName}</span> : null}<span>{p.warranty} {T('warranty')}</span></span>
+                    <span className="kt-meta"><GradeTag g={p.grade} name={p.gradeName} />{p.makerName ? <span>{p.makerName}</span> : null}<span>{T(p.warranty)} {T('warranty')}</span></span>
+                    <span className="kt-spec"><em className={p.stock_qty > 0 ? 'ok' : ''}>{p.stock_qty > 0 ? T('In stock') : T('We check stock for you')}</em>{p.colour ? <span>{p.colour}</span> : null}<code dir="ltr">{p.id}</code></span>
                     <span className="kt-acts"><button type="button" onClick={() => store.later(p.id)}><Ic d={D.save} s={14} />{T('Save for later')}</button><button type="button" onClick={() => store.remove(p.id)}><Ic d={D.bin} s={14} />{T('Remove')}</button></span>
                   </div>
                   <span className="kt-qty"><button type="button" aria-label={T('Quantity') + ' −'} onClick={() => store.qty(p.id, l.qty - 1)}>−</button><input inputMode="numeric" value={l.qty} onChange={(e) => store.qty(p.id, Math.max(1, +e.target.value || 1))} aria-label={T('Quantity')} /><button type="button" aria-label={T('Quantity') + ' +'} onClick={() => store.qty(p.id, l.qty + 1)}>+</button></span>
@@ -192,7 +207,8 @@ export default function CartPage() {
           </form>
 
           <aside className="kt-r"><div className="kt-sum">
-            <header><h2>{T('Order summary')}</h2><span className="kt-mini" aria-hidden="true">{lines.slice(0, 4).map(({ p }) => <img key={p.id} src={p.img} alt="" />)}{lines.length > 4 ? <em>+{lines.length - 4}</em> : null}</span></header>
+            <header><h2>{T('Order summary')}</h2><small className="kt-pcs">{count} {T(count === 1 ? 'item' : 'items')}</small></header>
+            <ul className="kt-si">{lines.map(({ l, p }) => <li key={p.id}><span className="kt-pic"><img src={p.img} alt="" /><i>{l.qty}</i></span><span><b>{ptitle(p)}</b><small>{T(p.gradeName)}{p.makerName && !p.gradeName.includes(p.makerName) ? ' · ' + p.makerName : ''}</small></span><em>{fixed(p) ? aed(unit(p) * l.qty, false) : T('To confirm')}</em></li>)}</ul>
             <dl>
               <div><dt>{T('Subtotal')}</dt><dd>{sub > 0 || !toConfirm ? aed(sub, false) : T('To confirm')}</dd></div>
               {save > 0 ? <div className="sv"><dt>{trade ? T('Trade savings') : T('You save')}</dt><dd>−{aed(save, false)}</dd></div> : null}
@@ -223,13 +239,13 @@ export default function CartPage() {
         {favs.length ? shelf(fmt(favs.length) + ' ' + T(favs.length === 1 ? 'part' : 'parts'), T('Parts you starred'), favs, T('Add to cart')) : null}
       </div></section> : null}
       {pv ? (
-        <div className="kt-veil" onClick={(e) => { if (e.target === e.currentTarget) setPv(false); }}>
+        <div className="kt-veil kt-hold" onClick={(e) => { if (e.target === e.currentTarget) setPv(false); }}>
           {/* what they see is what the team gets: the same paper as the PDF */}
           <div className="kt-pv" role="dialog" aria-modal="true" aria-label={T('Preview your order')}>
             <div className="kt-pv-h"><img src="/assets/se-logo-128.webp" alt="" width={50} height={50} /><span><b>SAM ELECTRONICS</b><small>{T('Al Murar, Deira, Dubai, UAE')}</small></span><span className="kt-pv-no"><b>{T('Order request')}</b><small dir="ltr">{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })}</small></span><button type="button" className="kt-x" autoFocus aria-label={T('Close')} data-close="" onClick={() => setPv(false)}><Ic d="M6 6l12 12M18 6 6 18" s={16} /></button></div>
             <div className="kt-pv-b">
               <div className="kt-pv-to"><span><small>{T('For')}</small><b>{form.name}</b><em dir="ltr">{form.phone}</em><em dir="ltr">{form.email}</em></span><span><small>{T('Delivery')}</small><b>{T(({ pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide' } as const)[del])}</b>{del !== 'pickup' ? <em>{form.address}, {form.country}</em> : null}</span><span><small>{T('Payment')}</small><b>{T(toConfirm || pay === 'whatsapp' ? 'Confirm first, pay after' : pay === 'cash' ? 'Cash or card in the shop' : 'Bank transfer')}</b></span></div>
-              <ul className="kt-pv-l">{lines.map(({ l, p }) => <li key={p.id}><span className="kt-pic"><img src={p.img} alt="" /></span><span><b>{ptitle(p)}</b><small>{p.gradeName}{p.makerName ? ' · ' + p.makerName : ''}{p.colour ? ' · ' + p.colour : ''}</small></span><em>{l.qty} × {fixed(p) ? aed(unit(p), false) : T('To confirm')}</em><strong>{fixed(p) ? aed(unit(p) * l.qty, false) : '—'}</strong></li>)}</ul>
+              <ul className="kt-pv-l">{lines.map(({ l, p }) => <li key={p.id}><span className="kt-pic"><img src={p.img} alt="" /></span><span><b>{ptitle(p)}</b><span className="kt-meta"><GradeTag g={p.grade} name={p.gradeName} />{p.makerName ? <span>{p.makerName}</span> : null}{p.colour ? <span>{p.colour}</span> : null}<span>{T(p.warranty)} {T('warranty')}</span><code dir="ltr">{p.id}</code></span></span><em>{l.qty} × {fixed(p) ? aed(unit(p), false) : T('To confirm')}</em><strong>{fixed(p) ? aed(unit(p) * l.qty, false) : '—'}</strong></li>)}</ul>
               <dl className="kt-pv-s"><div><dt>{T('Subtotal')}</dt><dd>{aed(sub, false)}</dd></div>{disc > 0 ? <div><dt>{T('Coupon')} {cp!.code}</dt><dd>−{aed(disc, false)}</dd></div> : null}<div><dt>{T('Delivery')}</dt><dd>{del === 'world' ? T('Quoted') : ship ? aed(ship, false) : T('Free')}</dd></div><div><dt>{T('VAT 5%')}</dt><dd>{aed(vat, false)}</dd></div><div className="tot"><dt>{T('Total')}</dt><dd>{aed(total, false)}</dd></div>{toConfirm ? <small>+ {toConfirm} {toConfirm === 1 ? T('item to confirm') : T('items to confirm')}</small> : null}</dl>
               {form.note ? <p className="kt-pv-n"><small>{T('Note')}</small>{form.note}</p> : null}
               <div className={'ck-msg' + (showMsg ? ' open' : '')}><button type="button" className="ck-msg-t" aria-expanded={showMsg} onClick={() => setShowMsg((x) => !x)}>{T('The message our team receives')}<span aria-hidden="true">{showMsg ? '−' : '+'}</span></button>{showMsg ? <div className="ck-msg-b" dir="ltr">{fmtMsg(listMsg(T('given when sent')))}</div> : null}</div>

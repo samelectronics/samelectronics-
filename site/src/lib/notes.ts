@@ -1,6 +1,6 @@
 // R9 · the visitor's notifications (the bell in the nav). Kept in this browser now; when the database is connected the same
 // list also receives order, repair and stock messages from the Control Room (table 'notifications', see docs/SCHEMA.sql).
-export type Note = { id: string; kind: 'order' | 'repair' | 'stock' | 'offer' | 'info'; t: string; d?: string; href?: string; at: number; read?: boolean };
+export type Note = { id: string; kind: 'order' | 'repair' | 'stock' | 'offer' | 'info'; t: string; d?: string; href?: string; /** the product it is about */ img?: string; at: number; read?: boolean };
 const KEY = 'se-notes';
 const read = (): Note[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
 const write = (l: Note[]) => { try { localStorage.setItem(KEY, JSON.stringify(l.slice(0, 40))); } catch {} window.dispatchEvent(new CustomEvent('se:notes')); };

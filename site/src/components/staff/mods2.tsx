@@ -1,6 +1,8 @@
 'use client';
 // P5 · Control Room: Orders (with tax invoices), Repairs board, Customers, Approvals, Inbox (live chat with visitors).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import PaperActs from '@/components/site/PaperActs';
+import { orderPaper } from '@/lib/orderPaper';
 import { backend, type Application, type Message, type Order, type Staff, type Thread, type User } from '@/lib/backend';
 import { data, products, repairFee } from '@/lib/catalog';
 import { Panel, Kpi, Table, Drawer, Badge, csv, can, money, when, useSetting } from './kit';
@@ -11,20 +13,8 @@ type P = { me: Staff; go: (m: string) => void };
 const FLOW: Order['status'][] = ['New', 'Quoted', 'Confirmed', 'Ready', 'Collected / Shipped', 'Closed'];
 
 // ── Orders ───────────────────────────────────────────────────────────────────────────────────────────────────
-export function invoice(o: Order, trn: string) {
-  const w = window.open('', '_blank', 'width=820,height=1000'); if (!w) return;
-  const rows = o.lines.map((l) => `<tr><td>${l.qty}</td><td>${l.title} · ${l.grade}<br><small>${l.id}</small></td><td class=n>${l.unit.toFixed(2)}</td><td class=n>${(l.unit * l.qty).toFixed(2)}</td></tr>`).join('');
-  w.document.write(`<!doctype html><html><head><meta charset=utf-8><title>Tax invoice ${o.no}</title><style>body{font:14px/1.5 Inter,Arial,sans-serif;color:#26282B;margin:40px}h1{font-size:22px;margin:0}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888}.n{text-align:right}.top{display:flex;justify-content:space-between;border-bottom:4px solid #F7C032;padding-bottom:16px}.tot td{font-weight:700}small{color:#888}</style></head><body>
-  <div class=top><div><h1>SAM ELECTRONICS L.L.C</h1><div>Al Murar, Deira, Dubai, UAE<br>+971 4 273 3031 · samelectronics.uae@gmail.com<br>TRN: ${trn || '— (to be added in Settings)'}</div></div><div style="text-align:right"><h1>TAX INVOICE</h1><div>${o.no}<br>${new Date(o.createdAt).toLocaleDateString('en-GB')}</div></div></div>
-  <p><b>Bill to:</b> ${o.name}<br>${o.email} · ${o.phone}${o.address ? '<br>' + o.address + ', ' + (o.country || '') : ''}</p>
-  <table><thead><tr><th>Qty</th><th>Item</th><th class=n>Unit (AED)</th><th class=n>Amount (AED)</th></tr></thead><tbody>${rows}
-  <tr><td></td><td>Delivery</td><td></td><td class=n>${o.ship.toFixed(2)}</td></tr>
-  <tr><td></td><td>Subtotal (excl. VAT)</td><td></td><td class=n>${(o.sub + o.ship).toFixed(2)}</td></tr>
-  <tr><td></td><td>VAT 5%</td><td></td><td class=n>${o.vat.toFixed(2)}</td></tr>
-  <tr class=tot><td></td><td>Total (AED)</td><td></td><td class=n>${o.total.toFixed(2)}</td></tr></tbody></table>
-  <small>Warranty and returns: samelectronics website → Legal. Thank you for your business.</small><script>setTimeout(()=>print(),300)</script></body></html>`);
-  w.document.close();
-}
+/** the tax invoice on the same branded paper the customer gets: product pictures, codes, TRN, VAT and a scannable number */
+export const invoice = (o: Order, trn: string) => orderPaper(o, false, trn);
 export function Orders({ me }: P) {
   const [orders, setOrders] = useState<Order[]>([]), [tab, setTab] = useState('open'), [sel, setSel] = useState<Order | null>(null), [trn] = useSetting('business', { trn: '' } as { trn: string });
   const load = () => backend.allOrders().then(setOrders);
@@ -58,7 +48,7 @@ export function Orders({ me }: P) {
               <tr><td /><td>Subtotal</td><td className="num">{money(sel.sub)}</td></tr><tr><td /><td>Delivery</td><td className="num">{money(sel.ship)}</td></tr><tr><td /><td>VAT 5%</td><td className="num">{money(sel.vat)}</td></tr><tr className="tot"><td /><td>Total</td><td className="num">{money(sel.total)}</td></tr></tbody></table>
             <div className="cr-acts">
               <a className="cr-btn wa" href={'https://wa.me/' + sel.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + sel.name.split(' ')[0] + ', this is Sam Electronics about your order ' + sel.no + '.')} target="_blank" rel="noopener noreferrer">WhatsApp customer</a>
-              <button type="button" className="cr-btn" onClick={() => invoice(sel, trn.trn)}>Tax invoice</button>
+              <PaperActs label="Tax invoice" paper={() => invoice(sel, trn.trn)} />
               <SendToDaftra o={sel} me={me} />
               {can(me, 'orders') && sel.status !== 'Cancelled' ? <button type="button" className="cr-btn danger" onClick={() => setStatus(sel, 'Cancelled')}>Cancel order</button> : null}
             </div>

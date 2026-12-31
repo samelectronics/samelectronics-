@@ -160,7 +160,7 @@ function ReqRow({ r, full }: { r: Req; full?: boolean }) {
       {r.state === 'no' ? <p className="b3-req-why">{T('Declined')}{r.reason ? ': ' + r.reason : '. ' + T('Message the team to find out why.')}</p> : (
         <ol className="b3-req-steps">{steps.map((s, i) => <li key={s} className={i <= k ? 'on' : ''}><i />{full ? <small>{T(s)}</small> : null}</li>)}</ol>
       )}
-      {full && r.lines.length ? <ul className="b3-req-l">{r.lines.map((l, i) => <li key={i}><span>{l.qty} × {l.title}{l.grade ? ' · ' + l.grade : ''}</span><b>{l.amt ? aed(l.amt, false) : T('Price to confirm')}</b></li>)}</ul> : null}
+      {full && r.lines.length ? <ul className="b3-req-l">{r.lines.map((l, i) => <li key={i}>{r.order?.lines[i] && byId(r.order.lines[i].id) ? <span className="kt-pic b3-pic"><img loading="lazy" decoding="async" src={byId(r.order.lines[i].id)!.img} alt="" /></span> : null}<span>{l.qty} × {l.title}{l.grade ? ' · ' + T(byId(r.order?.lines[i]?.id || '')?.gradeName || l.grade) : ''}</span><b>{l.amt ? aed(l.amt, false) : T('Price to confirm')}</b></li>)}</ul> : null}
       {full ? <span className="b3-req-a">
         {r.thread ? <a className="sp-btn sm ghost" href="#messages">{T('Open the conversation')}</a> : <a className="sp-btn sm wa" href={'https://wa.me/971503420015?text=' + encodeURIComponent('Hi Sam Electronics, about my order ' + r.no)} target="_blank" rel="noopener noreferrer">{T('Ask about this order')}</a>}
         {r.order ? <button type="button" className="sp-btn sm ghost" onClick={() => r.order!.lines.forEach((l) => byId(l.id) && store.add(l.id, l.qty))}>{T('Order again')}</button> : null}

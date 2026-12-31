@@ -184,7 +184,7 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
           </div>
           <label className="cx2-note shr-own"><small>{T('Add your own message (optional)')}</small><textarea rows={3} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. Please confirm stock and price')} /></label>
           <div className="cx2-note shl-keep"><small>{T('Keep a copy')}</small>
-            <PaperActs paper={() => ({ doc: T('Parts list'), no: name, facts: [[T('Parts'), String(ps.length)]], table: { head: ['#', T('Part'), T('Warranty'), T('Price')], w: [0.06, 0.54, 0.2, 0.2], rows: ps.map((p, i) => ({ cells: [String(i + 1), ptitle(p), T(p.warranty || ''), p.price > 0 ? aed(p.price, false) : T('To confirm')], sub: [p.gradeName, p.makerName, p.id].filter(Boolean).join(' · ') })) }, sums: [[T('Total'), aed(total, false), 'tot']], notes: [T('Prices and stock can change until your order is confirmed.')] })} />
+            <PaperActs paper={() => ({ doc: T('Parts list'), no: name, facts: [[T('Parts'), String(ps.length)]], table: { head: ['#', T('Part'), T('Warranty'), T('Price')], w: [0.06, 0.54, 0.2, 0.2], rows: ps.map((p, i) => partRow(p.id, [String(i + 1), ptitle(p), T(p.warranty || ''), p.price > 0 ? aed(p.price, false) : T('To confirm')])) }, sums: [[T('Total'), aed(total, false), 'tot']], notes: [T('Prices and stock can change until your order is confirmed.')] })} />
             <button type="button" className="shl-cart" onClick={() => { ps.forEach((p) => store.add(p.id)); toast(T('Added to cart') + ' · ' + ps.length); onClose(); }}><Ic d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />{T('Add all to cart')}</button>
             <span className="shl-fine">{T('Prices and stock can change until your order is confirmed.')}</span>
           </div>
@@ -256,7 +256,7 @@ export function ReportHost() {
             <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Added automatically')}</small>
             <div className="cx2-pv">{lines.map((ln, i) => <span key={i} className="ct-pl">{i === 0 ? <b>{ln}</b> : ln}</span>)}</div>
             <p className="rp-auto"><i aria-hidden="true" />{T('Our team is told automatically in the Control Room.')}</p>
-            {ready ? <PaperActs one paper={() => ({ doc: T('Report a problem'), no: 'RPT-' + (d.id || 'WEB') + '-' + Date.now().toString(36).toUpperCase().slice(-5), facts: [[T('About'), d.title], ...(d.price ? [[T('Price'), d.price] as [string, string]] : []), ...(why.length ? [[T('What is wrong?'), why.map((w) => T(w)).join(', ')] as [string, string]] : [])], blocks: own.trim() ? [{ h: T('Details'), b: own.trim() }] : [] })} /> : null}
+            {ready ? <PaperActs one paper={() => ({ doc: T('Report a problem'), no: 'RPT-' + (d.id || 'WEB') + '-' + Date.now().toString(36).toUpperCase().slice(-5), hero: { pic: d.img || '', h: T('About'), t: d.title, d: d.price }, facts: [...(why.length ? [[T('What is wrong?'), why.map((w) => T(w)).join(', ')] as [string, string]] : [])], blocks: own.trim() ? [{ h: T('Details'), b: own.trim() }] : [] })} /> : null}
           </div>
         </div>
         <div className="cx2-acts">
@@ -277,6 +277,7 @@ import BrandLogo from '@/components/site/BrandLogo';
 import { PARTS } from '@/content/catalog';
 import { partArt } from '@/lib/subparts';
 import PaperActs from '@/components/site/PaperActs';
+import { partRow } from '@/lib/orderPaper';
 const partIdOf = (name: string) => PARTS.find((x) => x.name === name.split(', ')[0])?.id || '';
 export function RequestPartHost() {
   const [d, setD] = useState<{ part: string; model?: string; q?: string } | null>(null), [dev, setDev] = useState(''), [qty, setQty] = useState(1), [own, setOwn] = useState('');

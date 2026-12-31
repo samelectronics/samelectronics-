@@ -2163,3 +2163,11 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] Found: Report a problem in dark mode: the chosen reason and the "our team is told" line could not be read; on a laptop the message was cut. Fixed. Nine sheets checked for unreadable text in dark at 1440 and 393.
 - [~] P41, P43, P48: new bold Sam carton; 72 pictures without a carton are in place in studio light. The carton pictures are being rendered.
 - [ ] P47: 37 back covers, one per phone we sell a cover for, measured from that phone's photo (before, all covers of a brand showed its newest phone). Drawn and checked on one sheet; waiting for the studio pictures, then switched on in public/se-shots.js.
+
+## R54 · 31 Dec · owner's message (open)
+
+- [ ] "same quality everywhere in store like the new cartons and parts, they're so real, include them everywhere, update them": every old part or carton picture replaced: Shop tiles, open product, adverts, Cart, search, Home, Samsoom, documents.
+- [ ] "invoices and those and order and requests: ultra professional, full details, extract the product info, title, quantity, very high tech."
+- [ ] "Check cart and checkout, it must be ultra professional."
+- [ ] "use the icons and logos we used in the website" in the e-mails and notifications.
+- [ ] "once ordered or anything sent, alert the user fully; the e-mails customized and branded and friendly" and professional.

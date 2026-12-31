@@ -28,14 +28,15 @@ export const backend: Backend = new Proxy(base, { get: (t, k) => k === 'send' ? 
    thread, staff replies, Samsoom and system warnings stay quiet. */
 function sentNote(i: Parameters<Backend['send']>[0], thread?: string) {
   if (typeof window === 'undefined' || i.thread || i.from === 'staff' || i.from === 'samsoom' || /^System/i.test(i.topic || '')) return;
-  const topic = (i.topic || 'Message').split(' · ')[0];
+  const tr = (x: string) => (window as unknown as { seI18n?: { t: (s: string) => string } }).seI18n?.t(x) || x;
+  const topic = (i.topic || 'Message').split(' · ')[0], sent = topic === 'Message' ? 'Message sent' : tr('Message sent') + ' · ' + tr(topic);
   base.me().then((u) => {
     // R43: a guest's message is remembered on this device, so signing in brings it (and its answer) into the account
     if (!u && thread) try { const l = JSON.parse(localStorage.getItem('se-guest-threads') || '[]') as string[]; localStorage.setItem('se-guest-threads', JSON.stringify([...l.filter((x) => x !== thread), thread].slice(-20))); } catch { /* private mode */ }
-    import('../notes').then(({ notify }) => notify({ id: 'sent-' + (thread || Date.now().toString(36)), kind: /repair/i.test(topic) ? 'repair' : 'info', t: 'Message sent',
+    import('../notes').then(({ notify }) => notify({ id: 'sent-' + (thread || Date.now().toString(36)), kind: /repair/i.test(topic) ? 'repair' : 'info', t: sent,
       d: u ? 'Saved in My Bench › Messages. We reply there and on WhatsApp or e-mail, usually within the hour while we are open.' : 'Sign in to follow it in My Bench and get the reply here.',
       href: u ? '/account#messages' : '/account' }));
-    window.dispatchEvent(new CustomEvent('se:toast', { detail: { text: 'Message sent', sub: u ? 'Follow it in My Bench › Messages' : 'Sign in to follow it and get the reply here', act: u ? { label: 'Open', href: '/account#messages' } : { label: 'Sign in', href: '/account' } } }));
+    window.dispatchEvent(new CustomEvent('se:toast', { detail: { text: sent, sub: u ? 'Follow it in My Bench › Messages' : 'Sign in to follow it and get the reply here', act: u ? { label: 'Open', href: '/account#messages' } : { label: 'Sign in', href: '/account' } } }));
   }).catch(() => {});
 }
 export const staffToken = async (): Promise<string | null> => (live ? (await import('./supabase')).accessToken() : null);
