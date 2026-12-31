@@ -7,6 +7,14 @@ import { DCLogic, StreamableLogic } from '@/dc/runtime';
 import { createScheduler } from '@/components/samsoom/scheduler';
 import { UNIVERSAL } from '@/components/samsoom/brain';
 
+const INFO = ['Track my order', 'We ship worldwide too', 'Repairs done here too', 'Wholesale from 10 pieces', 'Tools and accessories too', 'Batteries for 14 brands', 'Original and high copy grades',
+  'Cameras, ports and flex too', 'Speakers and sensors too', 'Full housings in stock', 'Star a part, get stock alerts'];
+const FUN = ['I count screws to fall asleep', 'Cracked screen? I felt that', 'I know every screw by name', 'Dropped your phone? No judging', 'I do not sleep, I charge', 'Rice does not fix phones', 'Tap me, I do not bite',
+  'My battery is always at 100%', 'I was a phone in my past life', 'Lost in parts? Follow me', 'My boss says I talk too much', 'Pocket dust is not a feature', 'Ask me anything. Even that', 'Tiny screws, big dreams'];
+const PLACE = { shop: ['Original or Incell? I explain', 'I find parts faster than you scroll', 'Good eye! Nice part'], cart: ['Nice cart you have there', 'Forgot the adhesive?', 'Almost done. You got this'],
+  repair: ['Tell me where it hurts', 'Doctor Samsoom is in'], wholesale: ['A whole pallet? I love you', 'Big orders make me dance'], worldwide: ['I want to see the world too', 'Pack me in your parcel'] };
+const HOUR = { morning: ['Good morning! Tea first?'], night: ['Still awake? Me too'] };
+
 class Component extends DCLogic {
   state = { mood: 'idle', mi: 0, open: false, tw: 0, lx: 0, ly: 0, cycles: 0 };
   rootRef = React.createRef(); txtRef = React.createRef();
@@ -40,23 +48,29 @@ class Component extends DCLogic {
   componentWillUnmount() { this.dead = true; clearTimeout(this.dgT); clearInterval(this.dgI); window.removeEventListener('scroll', this.dg); window.removeEventListener('resize', this.dg); this.sch && this.sch.stop(); this.tm.forEach(clearTimeout); window.removeEventListener('mousemove', this.mm); window.removeEventListener('scroll', this.sc); }
   componentDidUpdate() { this.measure(); }
   later(d, f) { this.tm.push(setTimeout(f, d)); }
-  // owner R20 #7: more "oh, they have this too" lines, mixed in between the page hints
-  msgs() { const p = this.props; return [p.m0 || 'Ask Samsoom', p.m1 || 'Open till 22:00', p.m2 || 'Need a screen?', p.m3 || 'Trade prices? Ask me', p.m4 || 'Track my order',
-    'We ship worldwide too', 'Repairs done here too', 'Wholesale from 10 pieces', 'Tools and accessories too', 'Batteries for 14 brands', 'Original and high copy grades',
-    'Cameras, ports and flex too', 'Speakers and sensors too', 'Full housings in stock', 'Star a part, get stock alerts']; }
+  // R55 (owner: "can we diversify them more and make them fun!!!"): the four page hints and the useful lines stay; between them he now
+  // jokes, and he knows where he is (shop, cart, repair, wholesale) and what time it is in the shop. Nothing repeats until all were said.
+  msgs() { const p = this.props; return [p.m0 || 'Ask Samsoom', p.m1 || 'Open till 22:00', p.m2 || 'Need a screen?', p.m3 || 'Trade prices? Ask me', ...INFO, ...FUN, ...Object.values(PLACE).flat(), ...Object.values(HOUR).flat()]; }
+  bag(kind) { // the next line of a kind, shuffled, remembered for the visit
+    const all = this.msgs(), pg = (location.pathname.split('/')[1] || 'home'); let h = 12; try { h = +new Date().toLocaleString('en-US', { timeZone: 'Asia/Dubai', hour: 'numeric', hour12: false }) % 24; } catch { /* the shop's noon */ }
+    const now = h >= 6 && h < 11 ? HOUR.morning : h >= 23 || h < 5 ? HOUR.night : [], pool = kind === 'info' ? [...all.slice(1, 4), ...INFO] : [...FUN, ...(PLACE[pg] || []), ...(PLACE[pg] || []), ...now];
+    let said = []; try { said = JSON.parse(sessionStorage.getItem('se-said') || '[]'); } catch { /* private mode */ }
+    let left = pool.filter((m) => !said.includes(m)); if (!left.length) { said = said.filter((m) => !pool.includes(m)); left = pool; }
+    const m = left[Math.floor(Math.random() * left.length)]; try { sessionStorage.setItem('se-said', JSON.stringify([...said, m].slice(-80))); } catch { /* private mode */ }
+    return Math.max(0, all.indexOf(m)); }
   // G8 cycle, 16s: wave + smile (circle, 3s) → "Ask Samsoom" → collapse + blink → a page message while he
   // plays the next emote from the bag (3s) → collapse → repeat. Each emote is followed by a 5s rest.
   // After 3 ignored cycles he yawns once and rests (still blinking and following the cursor).
   cycle() {
     if (this.ign >= 3) { this.setState({ open: false }); this.ign = 0; this.later(16000, () => this.cycle()); return; } // keeps living: the scheduler goes on emoting
     // owner (18 Nov, again): no yelling at all: no fanfare, no "Da daa", no "Hey you". Removed for good.
-    const n = this.alt++, extra = this.msgs().length - 4, sub = n % 2 ? 1 + ((n >> 1) % 3) : 4 + ((n >> 1) % extra);
+    const n = this.alt++;
     this.setState({ open: false });
     this.sch.play(['wink', 'celebrate', 'wave', 'dabke'][n % 4]); // R22 #14: not always the same wave
-    this.later(3000, () => this.hint(0));
+    this.later(3000, () => this.hint(n ? this.bag(n % 3 ? 'fun' : 'info') : 0)); // the first time he says his name
     this.later(6600, () => { this.setState({ open: false }); this.sch.base('blink'); });
     this.later(7900, () => this.sch.base('idle'));
-    this.later(8000, () => { this.sch.play(this.sch.next()); this.hint(sub); });
+    this.later(8000, () => { this.sch.play(this.sch.next()); this.hint(this.bag(n % 2 ? 'info' : 'fun')); });
     this.later(12000, () => this.setState({ open: false })); // R6 Part C6: a hint stays at most ~4s
     this.later(16000, () => { this.ign++; this.cycle(); });
   }

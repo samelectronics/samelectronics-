@@ -18,8 +18,10 @@ export function holdAt(el, { onSwipe, onRelease, at } = {}) {
   // R24 (owner: "the teardown and the rig don't stop you on my phone"): `at()` may give the exact y to hold at (the rig
   // holds at each of its checks); onSwipe may return a new y, and the hold glides there and keeps holding
   const target = () => (at ? at() : Math.max(0, el.getBoundingClientRect().top + window.scrollY - off));
-  let goal = target();
-  window.scrollTo({ top: goal, behavior: 'smooth' });
+  let goal = target(), done = false;
+  // R55: on an iPhone a fast flick keeps gliding past a smooth scrollTo, so on touch screens the page is led to its place frame by frame
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) { const t0 = performance.now(); let y = window.scrollY; const lead = () => { if (done) return; y += (goal - y) * 0.2; window.scrollTo({ top: y, behavior: 'instant' }); if (performance.now() - t0 < 700) requestAnimationFrame(lead); }; requestAnimationFrame(lead); }
+  else window.scrollTo({ top: goal, behavior: 'smooth' });
   // Momentum scrolling on phones and tablets can carry the page past the section after the hold starts: pull it back.
   let settling = performance.now();
   const sc = () => { if (performance.now() - settling < 700) return; if (Math.abs(window.scrollY - goal) > 4) window.scrollTo({ top: goal }); };
@@ -50,7 +52,6 @@ export function holdAt(el, { onSwipe, onRelease, at } = {}) {
   window.addEventListener('keydown', key);
   window.addEventListener('scroll', sc, { passive: true });
   document.documentElement.classList.add('sh-on');
-  let done = false;
   function release() {
     if (done) return; done = true; active = null; clearTimeout(wd);
     window.removeEventListener('touchstart', ts); window.removeEventListener('touchmove', tm); window.removeEventListener('wheel', wh); window.removeEventListener('keydown', key); window.removeEventListener('scroll', sc); clearTimeout(fix);

@@ -140,12 +140,13 @@
 @media (max-width: 760px) { header [data-tour="nav"] > a { display: none !important; } }
 
 /* R13 · phones: the hero keeps its iPad + phone (owner: "what I see on computer I want on phone").
-   The scene runs at zoom .5 on every phone, so the devices are moved under the text, centred, inside a taller scene. */
+   R55: Safari reads 100vw twice too wide inside `translate` in a zoomed box (iPad and phone were pushed off the screen on iPhones),
+   so the scene uses --pvw, the page width in px (layout.tsx). The scene runs at zoom .5 on every phone, so the devices are moved under the text, centred, inside a taller scene. */
 @media (max-width: 720px) {
   #top { height: var(--hd-h, 1050px) !important; }
   header .se-help { display: none !important; }
   #top [data-hero-scene] { height: var(--hd-scene, 1930px) !important; }
-  #top [data-ipad], #top .se-reel[data-hero-dev], #top div:has(+ [data-ipad]) { translate: calc((100vw / .5 - 546px) / 2 - 836px) var(--hd-y, 1170px) !important; }
+  #top [data-ipad], #top .se-reel[data-hero-dev], #top div:has(+ [data-ipad]) { translate: calc(var(--pvw, 100vw) - 1109px) var(--hd-y, 1170px) !important; }
   #top [data-hero-rail] { translate: 0 calc(var(--hd-rail, 1070px) / 1.5) !important; }
 }
 
@@ -170,7 +171,7 @@
 }
 @media (max-width: 1100px) { .smd-quick .se-lm-btn { height: 38px; padding: 0 14px !important; gap: 8px; border-radius: 10px; } }
 @media (max-width: 720px) {
-  #top [data-hero-scene] > div[style*="polygon(1000px"] { clip-path: polygon(200vw var(--hd-d1, 1310px), 200vw var(--hd-scene, 1930px), 0 var(--hd-scene, 1930px), 0 var(--hd-d2, 1640px)) !important; }
+  #top [data-hero-scene] > div[style*="polygon(1000px"] { clip-path: polygon(calc(var(--pvw, 100vw) * 2) var(--hd-d1, 1310px), calc(var(--pvw, 100vw) * 2) var(--hd-scene, 1930px), 0 var(--hd-scene, 1930px), 0 var(--hd-d2, 1640px)) !important; }
 }
 
 /* R13 · phone hero at TRUE phone size (owner: "recalculate sizes, no huge titles"). The scene stays at zoom .5; the text
@@ -234,7 +235,7 @@
 .hero-shop::before { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 28px; background: linear-gradient(180deg, rgba(20,21,23,.92), rgba(20,21,23,.7) 70%, rgba(20,21,23,0)); pointer-events: none; }
 /* R13 · phones: hero circuits fade out before the screen edge instead of being chopped */
 @media (max-width: 720px) {
-  #top [data-hero-scene] svg { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(200vw - 120px), transparent calc(200vw - 10px)); mask-image: linear-gradient(90deg, #000 0, #000 calc(200vw - 120px), transparent calc(200vw - 10px)); }
+  #top [data-hero-scene] svg { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--pvw, 100vw) * 2 - 120px), transparent calc(var(--pvw, 100vw) * 2 - 10px)); mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--pvw, 100vw) * 2 - 120px), transparent calc(var(--pvw, 100vw) * 2 - 10px)); }
 }
 /* R13d · phone bar: logo + name + slogan, search, cart, menu (notifications live in the menu's quick row on phones) */
 .smd-bell { display: none; }

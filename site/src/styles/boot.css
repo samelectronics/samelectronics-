@@ -45,3 +45,6 @@ html:not([dir="rtl"]) .sbk-row b { direction: ltr; }
 @keyframes sbtRun { to { stroke-dashoffset: 0; } }
 @media (max-width: 700px) { .sbt { display: none; } .se-boot-bg { gap: 3vh; } }
 @media (prefers-reduced-motion: reduce) { .sbk-track, .sbt .r { animation: none !important; } }
+/* R55: the finger cannot move the page while the logo or a covering pop-up is on screen, even while the phone is still busy loading (a script
+   alone is too late then). Lists inside a pop-up keep scrolling: they are their own scrollers. */
+html:is(.se-boot, .se-pswitch, .se-held, .se-held2, .sh-on), html:is(.se-boot, .se-pswitch, .se-held, .se-held2, .sh-on) body { touch-action: none; overscroll-behavior: none; }

@@ -171,22 +171,32 @@ html:not(#a0):not(#a1) body .cx2.lit .cx2-main > .cx2-heading { min-height: 62px
 /* R53 · the part guide in an open product */
 .pv-kn { margin-top: 40px; display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: #F5F6F7; color: #26282B; }
 .pv-kn-a { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 24px 26px; background: linear-gradient(160deg, #FFD566, #F7C032); }
-.pv-kn-a img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 6px; transform: scale(1.4); transform-origin: 50% 62%; }
+.pv-kn-a img { width: 100%; height: 176px; object-fit: contain; margin-bottom: 6px; transform: scale(1.4); transform-origin: 50% 62%; }
 .pv-kn-a b { font: 700 21px/1.15 'Space Grotesk', sans-serif; } .pv-kn-a p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; }
-.pv-kn-b { min-width: 0; padding: 28px 30px 26px; } .pv-kn-b h3 { margin: 0; font: 700 26px/1.15 'Space Grotesk', sans-serif; } .pv-kn-b small { display: block; margin: 6px 0 14px; font-size: 15px; color: #55585D; }
+.pv-kn-b { min-width: 0; padding: 28px 30px 0; display: flex; flex-direction: column; } .pv-kn-b h3 { margin: 0; font: 700 26px/1.15 'Space Grotesk', sans-serif; } .pv-kn-b small { display: block; margin: 6px 0 14px; font-size: 15px; color: #55585D; }
 .pv-kn-s { display: flex; flex-wrap: wrap; gap: 10px; }
 .pv-kn-s button { border: 0; cursor: pointer; padding: 11px 18px; border-radius: 999px; background: linear-gradient(180deg, #FFFFFF, #ECEDEF); color: #26282B; font: 600 15px/1.2 'Inter', sans-serif; box-shadow: 0 2px 8px -3px rgba(26, 27, 29, .28); transition: transform .2s, box-shadow .2s; }
 .pv-kn-s button:hover { transform: translateY(-2px); box-shadow: 0 0 22px -4px rgba(247, 192, 50, .75), 0 8px 18px -10px rgba(26, 27, 29, .4); }
 .pv-kn-s button.on { background: linear-gradient(180deg, #46484A, #2A2C2F); color: #FFFFFF; box-shadow: 0 0 20px -4px rgba(247, 192, 50, .7); }
-.pv-kn-r { display: flex; align-items: flex-start; gap: 14px; margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: #FFFFFF; box-sizing: border-box; min-height: 92px; font-size: 16px; line-height: 1.5; animation: pvKn .38s cubic-bezier(.2, .9, .3, 1.1) both; }
+.pv-kn-r { flex: 1; display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: #FFFFFF; box-sizing: border-box; min-height: 92px; font-size: 16px; line-height: 1.5; animation: pvKn .38s cubic-bezier(.2, .9, .3, 1.1) both; }
 .pv-kn-r i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #FFD566, #F7C032); color: #26282B; } .pv-kn-r.yes i { background: linear-gradient(180deg, #2FBF71, #178A4C); color: #FFFFFF; }
 .pv-kn-r span { min-width: 0; } .pv-kn-r span b { display: block; font: 700 17px/1.3 'Space Grotesk', sans-serif; }
-.pv-kn-t { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: #55585D; } .pv-kn-t b { color: #26282B; margin-inline-end: 4px; }
+/* R55: the lower half: a one-minute check, what fitting takes, what a technician would tell you */
+.pv-kn-m { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; padding: 0 22px 20px; background: inherit; }
+.pv-kn-a { border-end-end-radius: 24px; } .pv-kn-m { padding-top: 20px; }
+.pv-kn-c { min-width: 0; padding: 20px 20px 18px; border-radius: 18px; background: #FFFFFF; } .pv-kn-c h4 { margin: 0 0 12px; font: 700 18px/1.25 'Space Grotesk', sans-serif; }
+.pv-kn-c ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; } .pv-kn-c > ul:not(.tk) > li { position: relative; padding-inline-start: 20px; } .pv-kn-c > ul:not(.tk) > li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: #F7C032; }
+.pv-kn-c .tk { gap: 4px; margin: -4px -8px -6px; } .pv-kn-c .tk button { width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 7px 8px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: 400 15px/1.45 Inter, sans-serif; text-align: start; cursor: pointer; transition: background .2s; } .pv-kn-c .tk button:hover { background: rgba(247, 192, 50, .16); }
+.pv-kn-c .tk i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: #ECEDEF; font: 700 13px/1 'Space Grotesk', sans-serif; font-style: normal; transition: background .2s; } .pv-kn-c .tk button.on i { background: linear-gradient(180deg, #2FBF71, #178A4C); color: #FFFFFF; } .pv-kn-c .tk button.on span { opacity: .62; }
+.pv-kn-c .lv { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 15px; } .pv-kn-c .lv i { display: inline-flex; gap: 4px; } .pv-kn-c .lv u { width: 22px; height: 8px; border-radius: 4px; background: #DDDFE2; text-decoration: none; } .pv-kn-c .lv u.on { background: linear-gradient(180deg, #FFD566, #F7C032); box-shadow: 0 0 10px -2px rgba(247, 192, 50, .7); }
+.pv-kn-c dl { margin: 0; font-size: 15px; line-height: 1.45; } .pv-kn-c dt { font-weight: 600; font-size: 13.5px; color: #6A6D71; } .pv-kn-c dd { margin: 2px 0 10px; } .pv-kn-c dd:last-child { margin-bottom: 0; }
+.pv-kn-f { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0 22px 22px; } .pv-kn-f > b { margin-inline-end: auto; font: 700 18px/1.25 'Space Grotesk', sans-serif; }
 @keyframes pvKn { from { opacity: 0; transform: translateY(12px); } }
-html[data-theme="dark"] .pv-kn { background: #4A4B4D; color: #F2F3F5; } html[data-theme="dark"] .pv-kn-a { color: #26282B; } html[data-theme="dark"] .pv-kn-r { background: #3D3E3F; }
-html[data-theme="dark"] .pv-kn-b small, html[data-theme="dark"] .pv-kn-t { color: #D3D5D8; } html[data-theme="dark"] .pv-kn-t b { color: #FFFFFF; }
+html[data-theme="dark"] .pv-kn { background: #4A4B4D; color: #F2F3F5; } html[data-theme="dark"] .pv-kn-a { color: #26282B; } html[data-theme="dark"] .pv-kn-r, html[data-theme="dark"] .pv-kn-c { background: #3D3E3F; } html[data-theme="dark"] .pv-kn-c dt { color: #B9BCC0; } html[data-theme="dark"] .pv-kn-c .tk button:not(.on) i, html[data-theme="dark"] .pv-kn-c .lv u:not(.on) { background: #5C5E61; }
+html[data-theme="dark"] .pv-kn-b small { color: #D3D5D8; }
 html[data-theme="dark"] .pv-kn-s button:not(.on) { background: linear-gradient(180deg, #5C5E61, #505254); color: #FFFFFF; } html[data-theme="dark"] .pv-kn-s button.on { background: linear-gradient(180deg, #FFD566, #F7C032); color: #26282B; }
-@media (max-width: 700px) { .pv-kn { grid-template-columns: minmax(0, 1fr); margin-top: 28px; } .pv-kn-a { padding: 14px 18px 18px; } .pv-kn-a img { height: 130px; } .pv-kn-b { padding: 20px 18px; } .pv-kn-b h3 { font-size: 21px; } .pv-kn-r { padding: 15px; min-height: 104px; font-size: 15px; } }
+@media (max-width: 980px) { .pv-kn-m { grid-template-columns: 1fr 1fr; } .pv-kn-c:first-child { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .pv-kn-m { grid-template-columns: minmax(0, 1fr); padding: 0 12px 14px; gap: 10px; } .pv-kn-c { padding: 16px; } .pv-kn-c h4 { font-size: 17px; margin-bottom: 9px; } .pv-kn-f { padding: 0 12px 14px; } .pv-kn-f > b { width: 100%; } .pv-kn-f > .sp-btn { flex: 1 1 140px; } .pv-kn-a { border-radius: 0; } .pv-kn { grid-template-columns: minmax(0, 1fr); margin-top: 28px; } .pv-kn-a { padding: 14px 18px 18px; } .pv-kn-a img { height: 130px; } .pv-kn-b { padding: 20px 18px; } .pv-kn-b h3 { font-size: 21px; } .pv-kn-r { padding: 15px; min-height: 104px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .pv-kn-r { animation: none; } }
 /* R53: report sheet. In dark the chosen reason was dark text on grey and the "team is told" line had the card's own colour; on a laptop the message preview was squeezed to one cut line */
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2) .cx2.rpt .shs-rs button.on { background: linear-gradient(180deg, #FFD866, #F7C032) !important; color: #26282B !important; }
@@ -224,3 +234,4 @@ html body .se-toasts .se-toast .se-toast-pic { flex: none; width: 54px; height: 
 @media (min-width: 1100px) { .kt-sum .kt-lock { padding-inline-end: 34px; } }
 /* one height for every button under an order in My Bench */
 html body .b3 .pa-b { height: var(--btn-s); padding: 0 16px; border-radius: 10px; font-size: 13px; }
+@media (max-width: 700px) { html body .pv-kn .pv-kn-b { padding-inline: 12px; } }

@@ -9,7 +9,7 @@ let n = 0, off = null;
 // jump to the top, so the page is no longer frozen by overflow: while a layer is open, wheel / touch / scroll keys that
 // happen OUTSIDE the layer are cancelled (the layers stop their own events with stopWheel, so they still scroll inside).
 const KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar']);
-export function lockScroll() {
+export function lockScroll(keepBar) {
   if (typeof document === 'undefined') return () => {};
   if (n++ === 0) {
     // R11 (owner): any scrollable box inside the open layer (product view, device list, dropdowns) scrolls with the wheel
@@ -21,7 +21,7 @@ export function lockScroll() {
     const key = (e) => { const t = e.target; if (KEYS.has(e.key) && !(t && (t.closest && t.closest('input,textarea,select,[contenteditable]')))) e.preventDefault(); };
     window.addEventListener('wheel', block, { passive: false }); window.addEventListener('touchmove', block, { passive: false }); window.addEventListener('keydown', key);
     // owner (UC 19/20): with a product open there were two scrollbars side by side (the page's and the product's); the page's goes invisible (its gutter stays, so nothing shifts)
-    document.documentElement.classList.add('se-scroll-locked');
+    if (!keepBar) document.documentElement.classList.add('se-scroll-locked');
     off = () => { document.documentElement.classList.remove('se-scroll-locked'); window.removeEventListener('wheel', block); window.removeEventListener('touchmove', block); window.removeEventListener('keydown', key); };
   }
   let done = false;

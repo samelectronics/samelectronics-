@@ -1320,7 +1320,7 @@ html body .fq-foot a.fq-more { display: inline-flex !important; align-items: cen
 @media (max-width: 720px) {
   html body #top [data-hero-scene] svg.hero-ph-circ { display: block; position: absolute; top: 0; pointer-events: none; z-index: 1; -webkit-mask-image: none !important; mask-image: none !important; filter: drop-shadow(0 0 6px rgba(247,192,50,.35)); }
   html body #top [data-hero-scene] svg.hero-ph-circ.l { left: -22px; }
-  html body #top [data-hero-scene] svg.hero-ph-circ.r { left: calc(200vw - 98px); }
+  html body #top [data-hero-scene] svg.hero-ph-circ.r { left: calc(var(--pvw, 100vw) * 2 - 98px); }
   html body #top [data-hero-scene] > svg:not(.hero-ph-circ) { opacity: .35; }
 }
 

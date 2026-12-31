@@ -71,7 +71,7 @@ export default function MedalWatch() {
     <div className="mdt-dock mdt3-dock r36-stack acu-dock" style={{ ['--n' as string]: shows.length } as React.CSSProperties}>
       {shows.filter((id) => MEDALS.some((x) => x.id === id)).map((id, k) => { const m = MEDALS.find((x) => x.id === id)!, was = Math.max(0, L.next ? L.pct - Math.round((XP[m.tier] / (L.next.at - LEVELS_AT(L.i))) * 100) : 100);
         return (
-          <div key={id} className={'acu t-' + m.tier} role="status" aria-live="polite" style={{ ['--k' as string]: k } as React.CSSProperties}>
+          <div key={id} className={'acu t-' + m.tier + (k ? ' back' : '')} role="status" aria-live="polite" style={{ ['--k' as string]: k } as React.CSSProperties}>
             <a className="acu-go" href="/account#medals" onClick={() => drop(id)} aria-label={T(m.t)} />
             {/* R51 (owner, 31 Dec: "looks a bit cheap"): one solid graphite plaque; the struck coin drops into a machined seat and stands out over its edge */}
             <span className="acu-pl" aria-hidden="true"><i className="acu-sheen" /><EdgeTimer ms={MS} r={26} onEnd={() => drop(id)} /></span>

@@ -2171,3 +2171,17 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] (tested on laptop, tablet and phone, light and dark, English and Arabic) "Check cart and checkout, it must be ultra professional."
 - [~] "use the icons and logos we used in the website" in the e-mails and notifications.
 - [~] (bell and message on the website work; 20 e-mail designs are ready; sending needs the shop's own e-mail domain, see site/supabase/README.md §5) "once ordered or anything sent, alert the user fully; the e-mails customized and branded and friendly" and professional.
+
+## R55 · 31 Dec · owner's message with a phone screenshot of the live Home (IMG_3399)
+
+- [x] "deploy what u have for now first" (approved)
+- [ ] "finalize some of those left"
+- [~] "the pop up when u earn an achievement is lovely but it's kinda huge": smaller, same design
+- [~] "Is this the part you need: add more stuff to it, improve it, make it more serious and helpful"
+- [~] "scrolling bars: that glow is really cheap, more high quality yellow glow like the website; it shows lines"
+- [~] "the phone when I access the website is not what u showed me, very broken look; doesn't follow the rules like it doesn't stop u to scroll" (first visit on a real iPhone: opening pop-ups, scroll lock, tablet cut at the edge, stock line cut in the shop button, cookie bar)
+- [~] "the teardown phone back has a weird part sticking out"
+- [~] "Samsoom messages in the pop-up shortcut for the AI: diversify them more and make them fun"
+
+Evidence: medal pop-up 392 px laptop, 340 px phone (was 540); part guide seen at 1440, 820 de, 393 en dark, ar, ml; scrollbar close-ups light, dark, inside a pop-up; hero in real WebKit at 440, 820; swipes with real touch events: page stays at 0 under the logo and under the language pop-up, moves after; lists inside Find My Part, Settings, Contact and the open part scroll while the page behind stays still; teardown and quality sections hold on phone and tablet; teardown back frames without the box or lines; 83 new strings in 23 languages.
+Cartons: 132 new pictures in place (every English family carton); Arabic copies, camera and cover sub-parts per brand, and loose parts still rendering.
