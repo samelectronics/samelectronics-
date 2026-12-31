@@ -256,6 +256,7 @@ export function ReportHost() {
             <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{T('Added automatically')}</small>
             <div className="cx2-pv">{lines.map((ln, i) => <span key={i} className="ct-pl">{i === 0 ? <b>{ln}</b> : ln}</span>)}</div>
             <p className="rp-auto"><i aria-hidden="true" />{T('Our team is told automatically in the Control Room.')}</p>
+            {ready ? <PaperActs one paper={() => ({ doc: T('Report a problem'), no: 'RPT-' + (d.id || 'WEB') + '-' + Date.now().toString(36).toUpperCase().slice(-5), facts: [[T('About'), d.title], ...(d.price ? [[T('Price'), d.price] as [string, string]] : []), ...(why.length ? [[T('What is wrong?'), why.map((w) => T(w)).join(', ')] as [string, string]] : [])], blocks: own.trim() ? [{ h: T('Details'), b: own.trim() }] : [] })} /> : null}
           </div>
         </div>
         <div className="cx2-acts">

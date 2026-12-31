@@ -269,7 +269,9 @@ function drawCrack(x, w, h, bump) { const C = CRACK, ox = C.ix * w, oy = C.iy * 
 // R28: the Housing kit shows the real brandless cover (rendered first as solo-bcv), cropped to its opaque outline
 const HOUSCOVER = Q.get('sub') === 'housKit' ? await new Promise((res) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0; for (let y = 0; y < c.height; y++) for (let X = 0; X < c.width; X++) if (d[(y * c.width + X) * 4 + 3] > 200) { if (X < x0) x0 = X; if (X > x1) x1 = X; if (y < y0) y0 = y; if (y > y1) y1 = y; } const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height); res(o); }; im.onerror = () => res(null); im.src = '/assets/pose/solo-bcv-960.webp'; }) : null;
 const PHOTO_ID = Q.get('photo') || '';
-const PHOTO = PHOTO_ID ? await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/backs/' + (Q.get('brand') || 'samsung') + '.webp'; }) : null; // prepared by backs.py from the newest model's real photo
+const COVER = Q.get('cover') || ''; // R53: one phone's own cover: colour from covers/<id>.webp (covers.py), camera measured in covers/cams.json
+const COVERC = COVER ? (await (await fetch('/covers/cams.json')).json())[COVER] : null;
+const PHOTO = PHOTO_ID ? await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = COVER ? '/covers/' + COVER + '.webp' : '/assets/backs/' + (Q.get('brand') || 'samsung') + '.webp'; }) : null; // prepared by backs.py from the newest model's real photo
 // R24 (owner: "ultra real parts for each brand"): a screen for a brand (?item=scr&brand=) shows the real display of that brand's
 // newest phone, cut from its photo by fronts.py: its own wallpaper and its own cut-out (island, pill, centre or corner hole)
 const FRONT = (Q.get('item') || 'scr') === 'scr' && Q.get('brand') ? await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/fronts/' + Q.get('brand') + '.webp'; }) : null;
@@ -301,8 +303,14 @@ const pads = (n, w, h, gap) => { const t = new THREE.Group(); for (let i = 0; i 
 function usbcU() { const u = new THREE.Group(); const sh = RB(0.36, 0.13, 0.12, 0.06, mMetal(0xd2d5d9, 0.16)); u.add(sh);
   const h = RB(0.29, 0.07, 0.03, 0.035, mBlack(0.92)); h.position.z = 0.05; u.add(h); const tng = RB(0.2, 0.022, 0.026, 0.006, mBlack(0.45)); tng.position.z = 0.056; u.add(tng);
   [-1, 1].forEach((sx) => { const leg = RB(0.05, 0.05, 0.012, 0.006, mMetal(0xc9ccd0, 0.2)); leg.position.set(sx * 0.21, -0.03, -0.04); u.add(leg); }); return u; }
-function jackU() { const j = new THREE.Group(); const b = RB(0.22, 0.22, 0.17, 0.03, mBlack(0.42)); j.add(b); const ring = CY(0.065, 0.02, mMetal(0xc9ccd0, 0.18)); ring.position.z = 0.09; j.add(ring);
-  const hole = CY(0.042, 0.03, mBlack(0.96)); hole.position.z = 0.094; j.add(hole); for (let i = 0; i < 3; i++) { const pin = RB(0.03, 0.05, 0.01, 0.004, mGold()); pin.position.set(-0.07 + i * 0.07, -0.13, -0.05); j.add(pin); } return j; }
+function jackU() { const j = new THREE.Group(); // a real headphone-jack module: black barrel lying in its cradle, steel mouth at the end, gold spring contacts
+  const cr = RB(0.2, 0.34, 0.06, 0.02, mBlack(0.5)); cr.position.z = -0.03; j.add(cr);
+  const tube = CY(0.082, 0.36, mBlack(0.34)); tube.rotation.set(0, 0, 0); tube.position.set(0, 0, 0.055); j.add(tube);
+  const lip = CY(0.088, 0.035, mMetal(0xcfd2d6, 0.16)); lip.rotation.set(0, 0, 0); lip.position.set(0, 0.19, 0.055); j.add(lip);
+  const hole = CY(0.055, 0.012, mBlack(0.97)); hole.rotation.set(0, 0, 0); hole.position.set(0, 0.209, 0.055); j.add(hole);
+  for (let i = 0; i < 3; i++) for (const sx of [-1, 1]) { const pin = RB(0.07, 0.035, 0.014, 0.005, mGold()); pin.position.set(sx * 0.105, -0.1 + i * 0.1, 0.012); j.add(pin); }
+  [-1, 1].forEach((sx) => { const ear = RB(0.075, 0.075, 0.022, 0.03, mMetal(0xb9bdc2, 0.24)); ear.position.set(sx * 0.13, -0.15, -0.045); const hl = CY(0.017, 0.03, mBlack(0.95), 16); ear.add(hl); j.add(ear); });
+  return j; }
 function micU() { const m = new THREE.Group(); const c = RB(0.15, 0.11, 0.065, 0.02, mMetal(0xaeb2b7, 0.26)); m.add(c); const h = CY(0.018, 0.01, mBlack(0.9), 20); h.position.z = 0.036; m.add(h);
   const gk = CY(0.05, 0.006, new THREE.MeshPhysicalMaterial({ color: 0x111214, roughness: 0.95 }), 32); gk.position.z = 0.034; m.add(gk); return m; }
 function earU(w = 0.8) { const ep = new THREE.Group(); const eb = RB(w, 0.14, 0.075, 0.05, mBlack(0.45)); ep.add(eb); const em = RB(w * 0.74, 0.055, 0.01, 0.022, meshTex(w * 0.74, 0.055)); em.position.z = 0.042; ep.add(em);
@@ -482,6 +490,7 @@ function setKit(g) { // R42: families built from the item's own model
   if (SUB === 'toolKit') { const k = g.children.slice(0, 2).map((c) => { const q = new THREE.Group(); q.add(c.clone(true)); return q; }); k[0].children[0].rotation.set(0, 0, PI); k[1].children[0].rotation.set(0, 0, 0); return floatSet([[k[0], -0.94, 0, 0.5, 3.0], [k[1], -0.44, 0, 0.34, 3.0], [tweezers(), 0.04, 0, 0.42, 3.0], [suctionCup(), 0.76, 0.9, 0.88, 1.2], [bitRow(), 0.76, -0.6, 0.88, 1.8]]); }
   return g; }
 // post-processing that turns a family's part into one of its sub-parts
+const PRADOF = (v, k) => (k === 'pill' ? 0.49 : v && v.r ? v.r : v && v.b ? 0.02 : 0.24); // how round the camera plate's corners are
 function subPost(g) {
   if (SUB === 'p05') { // back cover WITH its camera lens: the cover and, fitted kit beside it, the lens glass in its frame
     const q = new THREE.Group(); SUBB.p14(q); q.scale.setScalar(0.62); const bb0 = new THREE.Box3().setFromObject(g), c0 = bb0.getCenter(new THREE.Vector3()); q.position.set(bb0.max.x + 0.12, c0.y - 0.55, bb0.max.z + 0.25); q.rotation.set(-0.05, -0.4, 0.06); g.add(q); }
@@ -604,7 +613,7 @@ function productBase() {
     // ---- read the reference at analysis size
     const AW = 220, AH = Math.round(AW * ch / cw), an = document.createElement('canvas'); an.width = AW; an.height = AH; const ax = an.getContext('2d'); ax.drawImage(PHOTO, ix, iy, cw, ch, 0, 0, AW, AH);
     const D = ax.getImageData(0, 0, AW, AH).data, px = (x, y) => { const i = (y * AW + x) * 4; return [D[i], D[i + 1], D[i + 2], D[i + 3]]; };
-    const med = (x0, y0, x1, y1) => { const R = [], G = [], B = []; for (let y = Math.round(y0 * AH); y < y1 * AH; y += 2) for (let x = Math.round(x0 * AW); x < x1 * AW; x += 2) { const p = px(x, y); if (p[3] < 200) continue; R.push(p[0]); G.push(p[1]); B.push(p[2]); } const m = (a) => (a.sort((u, v) => u - v), a[a.length >> 1] || 128); return [m(R), m(G), m(B)]; };
+    const med = (x0, y0, x1, y1) => { const R = [], G = [], B = []; for (let y = Math.round(y0 * AH); y < y1 * AH; y += 2) for (let x = Math.round(x0 * AW); x < x1 * AW; x += 2) { const p = px(x, y); if (p[3] < 200) continue; R.push(p[0]); G.push(p[1]); B.push(p[2]); } const m = (a) => (a.sort((u, v) => u - v), a[a.length >> 1] ?? 128); return [m(R), m(G), m(B)]; };
     const cTop = med(0.12, 0.5, 0.88, 0.62), cBot = med(0.12, 0.82, 0.88, 0.94), base = med(0.12, 0.55, 0.88, 0.92);
     const lum = (c) => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2], dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
     // the camera of each brand's newest phone, measured by eye from its reference photo (x, w as a share of the cover's
@@ -626,7 +635,10 @@ function productBase() {
       tecno: [['none'], [[0.22, 0.09, 0.1], [0.22, 0.185, 0.1], [0.22, 0.28, 0.1], [0.47, 0.09, 0.05]], [[0.47, 0.15]]],
       infinix: [['pill', 0.14, 0.02, 0.46, 0.3], [[0.3, 0.07, 0.09], [0.22, 0.16, 0.055], [0.38, 0.16, 0.055], [0.22, 0.23, 0.055]], [[0.38, 0.23]]],
       nokia: [['pill', 0.12, 0.04, 0.38, 0.29], [[0.25, 0.1, 0.075], [0.25, 0.2, 0.075]], [[0.25, 0.265]]] };
-    const CX = CAMX[BRD] || CAMX.samsung, IK = CX[0][0];
+    // the cover's own numbers are shares of the whole cover; the drawing works inside the thin frame (5% and 2.2% in)
+    const fx = (v) => (v - 0.05) / 0.9, fy = (v) => (v - 0.022) / 0.956, fr0 = (v) => v / 0.9, VC = COVERC;
+    if (VC) { const i = VC.i; CAMX.own = [i[0] === 'none' ? ['none'] : i[0] === 'round' ? ['round', fx(i[1]), fy(i[2]), fr0(i[3])] : [i[0], Math.max(0.004, fx(i[1])), Math.max(0.006, fy(i[2])), Math.min(0.996, fx(i[3])), fy(i[4])], VC.l.map(([x, y, r]) => [fx(x), fy(y), fr0(r)]), VC.f.map(([x, y]) => [fx(x), fy(y)])]; }
+    const CX = VC ? CAMX.own : CAMX[BRD] || CAMX.samsung, IK = CX[0][0], CRN = (VC && VC.c) || 0.13, PRAD = PRADOF(VC, IK);
     const LEN = CX[1].map(([x, y, r]) => ({ x: x * AW, y: y * AH, r: r * AW })), FLASH = CX[2].map(([x, y]) => ({ x: x * AW, y: y * AH }));
     let bx0, bx1, by0, by1;
     if (IK === 'round') { const [, cx, cy, R] = CX[0]; bx0 = (cx - R) * AW; bx1 = (cx + R) * AW; by0 = cy * AH - R * AW; by1 = cy * AH + R * AW; }
@@ -634,24 +646,24 @@ function productBase() {
     else { bx0 = CX[0][1] * AW; by0 = CX[0][2] * AH; bx1 = CX[0][3] * AW; by1 = CX[0][4] * AH; }
     bx0 = Math.max(0, Math.round(bx0)); bx1 = Math.min(AW - 1, Math.round(bx1)); by0 = Math.max(0, Math.round(by0)); by1 = Math.min(AH - 1, Math.round(by1));
     const ibw = bx1 - bx0, ibh = by1 - by0, PLATE = IK !== 'none', ROUND = IK === 'round', PILL = IK === 'pill', dark = 60;
-    const islC = (() => { const R = [], G = [], B = []; for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) { const p = px(x, y); if (lum(p) <= dark * 1.3 || p[3] < 200) continue; R.push(p[0]); G.push(p[1]); B.push(p[2]); } const m = (a) => (a.sort((u, v) => u - v), a[a.length >> 1] || 128); return [m(R), m(G), m(B)]; })();
+    const islC = VC && VC.k ? [30, 31, 34] : VC && PLATE && BRD !== 'google' && BRD !== 'apple' ? base : (() => { const R = [], G = [], B = []; for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) { const p = px(x, y); if (lum(p) <= dark * 1.3 || p[3] < 200) continue; R.push(p[0]); G.push(p[1]); B.push(p[2]); } const m = (a) => (a.sort((u, v) => u - v), a[a.length >> 1] ?? 128); return [m(R), m(G), m(B)]; })();
     const hex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
     // ---- draw the cover clean
-    const OW = 900, OH = Math.round(OW * ch / cw), rad = OW * 0.13;
+    const OW = 900, OH = Math.round(OW * ch / cw), rad = OW * CRN;
     const rrp = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
     const S2 = OW / AW, isl = { x: bx0 * S2, y: by0 * S2, w: ibw * S2, h: ibh * S2 };
     const LOGOI = BCVLOGO;
     const outer = document.createElement('canvas'); outer.width = OW; outer.height = OH; { const x = outer.getContext('2d'); rrp(x, 0, 0, OW, OH, rad); x.clip();
       // R43: frosted glass in studio light: the body colour kept rich, one large soft light opening from the top right and falling off
       // smoothly to a deep lower left, a faint second glow along the far edge; no hard streak, no even paint
-      const sat = (c, k, l) => { const m = lum(c); return c.map((v) => Math.max(0, Math.min(255, (m + (v - m) * k) * l))); }, CHR = (Math.max(...base) - Math.min(...base)) / Math.max(1, Math.max(...base)), B0 = sat(base, CHR > 0.6 ? 0.8 : CHR > 0.45 ? 1 : 1.24, lum(base) < 60 ? 1.35 : 1), HI = mix(B0, [255, 255, 255], lum(base) > 170 ? 0.5 : 0.34), LO = sat(B0, 1.05, lum(base) > 170 ? 0.72 : 0.5);
+      const sat = (c, k, l) => { const m = lum(c); return c.map((v) => Math.max(0, Math.min(255, (m + (v - m) * k) * l))); }, CHR = (Math.max(...base) - Math.min(...base)) / Math.max(1, Math.max(...base)), B0 = sat(base, CHR > 0.6 ? 0.8 : CHR > 0.45 ? 1 : 1.24, lum(base) < 60 ? 1.35 : 1), HI = mix(B0, [255, 255, 255], lum(base) > 170 ? 0.5 : 0.34), LO = VC ? sat(B0, 1.12, lum(base) > 150 ? 0.92 : lum(base) > 90 ? 0.78 : 0.6) : sat(B0, 1.05, lum(base) > 170 ? 0.72 : 0.5);
       x.fillStyle = hex(B0); x.fillRect(0, 0, OW, OH);
       { const a = x.createLinearGradient(OW * 1.0, 0, OW * 0.05, OH); a.addColorStop(0, hex(mix(B0, HI, 0.7))); a.addColorStop(0.42, hex(B0)); a.addColorStop(1, hex(LO)); x.fillStyle = a; x.fillRect(0, 0, OW, OH);
         const q = (c, t) => 'rgba(' + c.map(Math.round).join(',') + ',' + t + ')', b = x.createRadialGradient(OW * 0.86, OH * 0.2, 0, OW * 0.86, OH * 0.2, OH * 0.62); b.addColorStop(0, q(HI, 0.85)); b.addColorStop(0.4, q(HI, 0.32)); b.addColorStop(1, q(HI, 0)); x.fillStyle = b; x.fillRect(0, 0, OW, OH);
         const e = x.createLinearGradient(0, 0, OW * 0.22, 0); e.addColorStop(0, q(HI, 0.3)); e.addColorStop(1, q(HI, 0)); x.fillStyle = e; x.fillRect(0, 0, OW, OH); }
       const id = x.getImageData(0, 0, OW, OH), d = id.data; let s3 = 11; for (let i = 0; i < d.length; i += 4) { const n = (((s3 = (s3 * 16807) % 2147483647) / 2147483647) - 0.5) * 4; d[i] += n; d[i + 1] += n; d[i + 2] += n; } x.putImageData(id, 0, 0);
       // the island's soft contact shade on the glass
-      if (PLATE) { x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = OW * 0.03; x.shadowOffsetY = OW * 0.008; x.fillStyle = hex(islC); if (ROUND) { x.beginPath(); x.ellipse(isl.x + isl.w / 2, isl.y + isl.h / 2, isl.w / 2, isl.h / 2, 0, 0, PI * 2); x.fill(); } else { rrp(x, isl.x, isl.y, isl.w, isl.h, Math.min(isl.w, isl.h) * (PILL ? 0.5 : 0.24)); x.fill(); } x.restore(); }
+      if (PLATE) { x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = OW * 0.03; x.shadowOffsetY = OW * 0.008; x.fillStyle = hex(islC); if (ROUND) { x.beginPath(); x.ellipse(isl.x + isl.w / 2, isl.y + isl.h / 2, isl.w / 2, isl.h / 2, 0, 0, PI * 2); x.fill(); } else { rrp(x, isl.x, isl.y, isl.w, isl.h, Math.min(isl.w, isl.h) * PRAD); x.fill(); } x.restore(); }
       // the brand mark, printed tone-on-tone
       if (LOGOI) { const pos = { apple: [0.5, 0.47, 0.2], google: [0.5, 0.6, 0.12] }[BRD] || [0.5, 0.86, 0.3]; const lw = OW * pos[2], lh = lw * ((LOGOI.height || 1) / (LOGOI.width || 1)); const t = document.createElement('canvas'); t.width = Math.round(lw); t.height = Math.max(1, Math.round(Math.min(lh, OW * 0.22)));
         const y2 = t.getContext('2d'); if (BRD === 'apple') { t.height = Math.round(OW * 0.15); t.width = Math.round(t.height * 0.74); const k = t.height / (LOGOI.height || 1); y2.drawImage(LOGOI, 0, 0, LOGOI.width * k, t.height); } else y2.drawImage(LOGOI, 0, 0, t.width, t.height); y2.globalCompositeOperation = 'source-in'; y2.fillStyle = lum(base) > 150 ? 'rgba(0,0,0,.30)' : 'rgba(255,255,255,.42)'; y2.fillRect(0, 0, t.width, t.height); x.drawImage(t, OW * pos[0] - t.width / 2, OH * pos[1] - t.height / 2); }
@@ -684,7 +696,7 @@ function productBase() {
       // the gasket's liner tab, peeking out at the bottom
       } // R33 G38: at the bottom centre it poked out past the front cover's corner and read as a broken notch; now at the top, on the side that shows
     const h = PH * 0.96, w = h * OW / OH, T = 0.022;
-    const shape = (() => { const q = new THREE.Shape(), r = w * 0.13; q.moveTo(-w / 2 + r, 0); q.lineTo(w / 2 - r, 0); q.absarc(w / 2 - r, r, r, -PI / 2, 0); q.lineTo(w / 2, h - r); q.absarc(w / 2 - r, h - r, r, 0, PI / 2); q.lineTo(-w / 2 + r, h); q.absarc(-w / 2 + r, h - r, r, PI / 2, PI); q.lineTo(-w / 2, r); q.absarc(-w / 2 + r, r, r, PI, PI * 1.5); /* R33 G38: the closing arc ends on the start point; that doubled point folded the 2.5D bevel into a notch at the bottom-left corner. Rebuild from the sampled outline without the repeat */ const pts = q.getPoints(48).filter((v, i, A) => i === 0 || v.distanceTo(A[i - 1]) > 1e-5); if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-5) pts.pop(); return new THREE.Shape(pts); })();
+    const shape = (() => { const q = new THREE.Shape(), r = w * CRN; q.moveTo(-w / 2 + r, 0); q.lineTo(w / 2 - r, 0); q.absarc(w / 2 - r, r, r, -PI / 2, 0); q.lineTo(w / 2, h - r); q.absarc(w / 2 - r, h - r, r, 0, PI / 2); q.lineTo(-w / 2 + r, h); q.absarc(-w / 2 + r, h - r, r, PI / 2, PI); q.lineTo(-w / 2, r); q.absarc(-w / 2 + r, r, r, PI, PI * 1.5); /* R33 G38: the closing arc ends on the start point; that doubled point folded the 2.5D bevel into a notch at the bottom-left corner. Rebuild from the sampled outline without the repeat */ const pts = q.getPoints(48).filter((v, i, A) => i === 0 || v.distanceTo(A[i - 1]) > 1e-5); if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-5) pts.pop(); return new THREE.Shape(pts); })();
     const panel = (cnv, inside) => {
       const t = new THREE.CanvasTexture(cnv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       // R29: 2.5D glass: the edge rolls off in a wide rounded bevel that catches the softbox as a bright rim, like a real cover
@@ -692,11 +704,11 @@ function productBase() {
       const pos = geo.attributes.position, uv = geo.attributes.uv;
       // R32 F3: the bevel reaches past the printed rounded outline, where the canvas is empty: those corners sampled black and
       // read as rubber bumpers. Each point now samples the nearest spot just inside the cover's own rounded outline instead
-      const rr = w * 0.13, ins = w * 0.012, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+      const rr = w * CRN, ins = w * 0.012, cl = (v, a, b) => Math.max(a, Math.min(b, v));
       for (let i = 0; i < pos.count; i++) { let X = cl(pos.getX(i), -w / 2 + ins, w / 2 - ins), Y = cl(pos.getY(i), ins, h - ins);
         if (Math.abs(X) > w / 2 - rr && (Y < rr || Y > h - rr)) { const cx = Math.sign(X) * (w / 2 - rr), cy = Y < h / 2 ? rr : h - rr, dx = X - cx, dy = Y - cy, d = Math.hypot(dx, dy), R = rr - ins; if (d > R) { X = cx + dx / d * R; Y = cy + dy / d * R; } }
         uv.setXY(i, (X + w / 2) / w, Y / h); }
-      const MATTE = /^(apple|google|samsung|oneplus|huawei)$/.test(BRD); const face = new THREE.MeshPhysicalMaterial({ map: t, color: inside ? 0xffffff : 0xc4c4c4, roughness: inside ? 0.6 : MATTE ? 0.42 : 0.12, roughnessMap: inside ? null : grainR, metalness: 0, clearcoat: inside ? 0 : MATTE ? 0.35 : 0.9, clearcoatRoughness: MATTE ? 0.38 : 0.04, sheen: MATTE ? 0.12 : 0, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.45, specularIntensity: inside ? 0.5 : 1, envMapIntensity: inside ? 0.5 : 0.9 }); // R29: deeper body tone so the studio reflections read // R27b: frosted matte glass (Apple, Pixel, Galaxy…) or deep gloss
+      const MATTE = /^(apple|google|samsung|oneplus|huawei)$/.test(BRD); const face = new THREE.MeshPhysicalMaterial({ map: t, color: inside ? 0xffffff : VC && lum(base) > 90 ? 0xf2f2f2 : 0xc4c4c4, roughness: inside ? 0.6 : MATTE ? 0.42 : 0.12, roughnessMap: inside ? null : grainR, metalness: 0, clearcoat: inside ? 0 : MATTE ? 0.35 : 0.9, clearcoatRoughness: MATTE ? 0.38 : 0.04, sheen: MATTE ? 0.12 : 0, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.45, specularIntensity: inside ? 0.5 : 1, envMapIntensity: inside ? 0.5 : 0.9 }); // R29: deeper body tone so the studio reflections read // R27b: frosted matte glass (Apple, Pixel, Galaxy…) or deep gloss
       const edge = inside ? face : new THREE.MeshPhysicalMaterial({ map: t, color: 0x9a9a9a, roughness: 0.1, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.6 }); // R43: the ground, polished edge: one crisp line of light
       const m = new THREE.Mesh(geo, [face, edge]); m.castShadow = true; return m; };
     const front = panel(outer, false); front.position.z = 0.02; g.add(front);
@@ -704,11 +716,16 @@ function productBase() {
     const zF = 0.02 + T * 1.8 + 0.001 /* R32 F3: the R29 bevel (1.4 T thick) raised the glass face to 0.02 + 2.4 T; at 1.5 T the lenses, coatings and island sat buried inside the glass and only the metal rims showed, like empty washers */, P2 = (X, Y) => [X / OW * w - w / 2, h * (1 - Y / OH)], u = w / OW;
     const islM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hex(mix(islC, base, BRD === 'apple' ? 1 : 0.55))), roughness: BRD === 'apple' ? 0.34 : 0.2, metalness: BRD === 'apple' ? 0.15 : 0.3, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.6 }); // Apple: the anodised aluminium plateau, the body's colour
     const [icx, icy] = P2(isl.x + isl.w / 2, isl.y + isl.h / 2), IT = 0.018;
-    if (PLATE) { const plate = ROUND ? CY(isl.w / 2 * u, IT, islM, 64) : roundPlate(isl.w * u, isl.h * u, IT, Math.min(isl.w, isl.h) * u * (PILL ? 0.49 : 0.24), islM); plate.position.set(icx, icy, zF + IT / 2); g.add(plate);
+    if (PLATE) { const plate = ROUND ? CY(isl.w / 2 * u, IT, islM, 64) : roundPlate(isl.w * u, isl.h * u, IT, Math.min(isl.w, isl.h) * u * PRAD, islM); plate.position.set(icx, icy, zF + IT / 2); g.add(plate);
       if (ROUND) { const rim = new THREE.Mesh(new THREE.TorusGeometry(isl.w / 2 * u, 0.007, 16, 128), mMetal(new THREE.Color(hex(mix(islC, [150, 154, 160], 0.55))), 0.2)); rim.position.set(icx, icy, zF + IT); g.add(rim); } }
     const glassM = new THREE.MeshPhysicalMaterial({ color: 0x04050a, roughness: 0.03, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.01, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [260, 640], envMapIntensity: 1.7 });
     const ringM = mMetal(lum(islC) > 140 ? 0xc9ccd1 : 0x8e9298, 0.2), innerM = new THREE.MeshPhysicalMaterial({ color: 0x010102, roughness: 0.25, metalness: 0.4 });
-    const LZ = PLATE ? zF + IT : zF;
+    if (VC && VC.k) { islM.color.set(0x111214); islM.roughness = 0.12; islM.metalness = 0.2; } // a black glass camera plate
+    if (VC && VC.b) { const [a, b, c, d] = VC.b, x0 = fx(a) * OW, x1 = fx(c) * OW, y0 = fy(b) * OH, y1 = fy(d) * OH, [bx, by] = P2((x0 + x1) / 2, (y0 + y1) / 2); // the black glass window in a Pixel's camera bar
+      const wn = roundPlate((x1 - x0) * u, (y1 - y0) * u, 0.008, (y1 - y0) * u * 0.49, new THREE.MeshPhysicalMaterial({ color: 0x0b0c0e, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.02 })); wn.position.set(bx, by, zF + IT + 0.002); g.add(wn); }
+    if (VC && VC.d) { const [a, b, c] = VC.d, [dx, dy] = P2(fx(a) * OW, fy(b) * OH), r = fr0(c) * OW * u, onP = VC.k && ROUND, Z = onP ? zF + IT : zF; // a metal dial (Honor X9b) or the fingerprint reader (P30 lite)
+      const ds = CY(r, 0.01, new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hex(onP ? mix(base, [190, 200, 200], 0.45) : mix(base, [0, 0, 0], 0.05))), roughness: 0.28, metalness: onP ? 0.7 : 0.1, clearcoat: 1 }), 64); ds.position.set(dx, dy, Z + 0.004); g.add(ds); const rm = new THREE.Mesh(new THREE.TorusGeometry(r, 0.005, 14, 96), ringM); rm.position.set(dx, dy, Z + 0.008); g.add(rm); }
+    const LZ = PLATE ? zF + IT + (VC && VC.b ? 0.006 : 0) : zF;
     for (const l of LEN) { const [lx, ly] = P2(l.x * S2, l.y * S2), r = l.r * S2 * u, big = l.r > LEN[0].r * 0.6; const ln = coverLens(r, big ? 0.05 : 0.026, new THREE.Color(hex(mix(mix(PLATE ? islC : base, [150, 154, 160], 0.6), [255, 255, 255], 0.25)))); ln.position.set(lx, ly, LZ); g.add(ln); }
     // the flash: a frosted warm disc in a thin metal ring
     const flashT = cv(128, 128, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, '#fff6d6'); g.addColorStop(0.45, '#d9d2bd'); g.addColorStop(1, '#8f8c84'); x.fillStyle = g; x.fillRect(0, 0, w, w); x.strokeStyle = 'rgba(255,255,255,.25)'; for (let k = 6; k < 64; k += 7) { x.beginPath(); x.arc(w / 2, w / 2, k, 0, 7); x.stroke(); } });
@@ -969,38 +986,25 @@ async function carton(prodW, prodH, BX = BOX) {
   } else { // the plain white carton (every non-screen part, and screens without an owner photo yet): real paper, a crisp label
     ar = CW0 / CH0; depth = 0.42; side = '#EEEEEB'; topC = '#F2F2EF';
     const fw = 900, fh = Math.round(900 / ar);
-    faceTex = cv(fw, fh, (x, w, h) => { paper(x, w, h, '#F6F6F3', 5); if (SIDE > 0) { x.translate(w * 0.25, h * 0.02); x.scale(0.8, 0.8); } // Arabic: the print sits on the visible (right) part
-      // R18 #15 (owner: "I hate the packaging … something professional, keep the white, more real, Sam Electronics spirit"):
-      // a service-pack carton like the makers' own: matte white board, lots of air, a small wordmark, the part name set
-      // light and large, a debossed SE mark, one slim yellow band at the foot, care icons and the QC label. No heavy header.
-      const u = w / 900, mx = w * 0.09, G = '#26282B', lr = 36 * u;
-      // the debossed SE mark, large and faint on the right (a shadow and a highlight offset, like a blind emboss)
-      if (LOGO) { const R = w * 0.3, cx = w * 0.8, cy = h * 0.47; x.save(); x.globalAlpha = 0.05; x.beginPath(); x.arc(cx + 3 * u, cy + 3 * u, R, 0, 7); x.clip(); x.filter = 'grayscale(1)'; x.drawImage(LOGO, cx - R + 3 * u, cy - R + 3 * u, R * 2, R * 2); x.restore();
-        x.save(); x.lineWidth = 3 * u; x.strokeStyle = 'rgba(0,0,0,.07)'; x.beginPath(); x.arc(cx + 2 * u, cy + 2 * u, R, 0, 7); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(cx - 2 * u, cy - 2 * u, R, 0, 7); x.stroke(); x.restore(); }
-      // wordmark: the round logo small, SAM ELECTRONICS in graphite, the promise under it in grey mono
-      const ty = h * 0.085;
-      if (LOGO) { x.save(); x.beginPath(); x.arc(mx + lr, ty + lr, lr, 0, 7); x.clip(); x.drawImage(LOGO, mx, ty, lr * 2, lr * 2); x.restore(); }
-      x.fillStyle = G; x.font = `700 ${Math.round(32 * u)}px ${SG}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(4 * u)}px`; x.fillText('SAM ELECTRONICS', mx + lr * 2 + 18 * u, ty + lr + 3 * u);
-      x.fillStyle = '#8A8D92'; x.font = `500 ${Math.round(14 * u)}px ${JB}`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(3 * u)}px`; x.fillText('DUBAI · SINCE 2003', mx + lr * 2 + 18 * u, ty + lr + 28 * u);
-      x.textAlign = 'right'; x.fillText('SERVICE PART', w - mx, ty + lr + 3 * u); x.textAlign = 'left';
-      x.fillStyle = 'rgba(38,40,43,.14)'; x.fillRect(mx, ty + lr * 2 + 34 * u, w - mx * 2, 1.5 * u); if ('letterSpacing' in x) x.letterSpacing = '0px';
-      // the part name, light and large, with a short yellow rule and a quiet line under it
+    faceTex = cv(fw * 2, fh * 2, (x, w, h) => { paper(x, w, h, '#F8F8F6', 4);
+      // R53 (owner: "make it more professional, the bold techy look, clean yes but cooler"): white board, the part's name big and
+      // bold, the same name running huge and faint behind it (the adverts' moving wall, printed as a tone on the board), and a
+      // graphite foot with one yellow cut. The words stay on the side of the carton that shows (left; right in Arabic).
+      const u = w / 900, G = '#26282B', lr = 40 * u, AR = SIDE > 0, mx = AR ? w * 0.36 : w * 0.08, TW = w * 0.56, sp = (n) => { if ('letterSpacing' in x) x.letterSpacing = `${(n * u).toFixed(1)}px`; };
       const T0 = TITLE || ({ bat: 'Battery', bcv: 'Back Cover', flx: 'Charging Flex', cam: 'Camera', sml: 'Small Parts', aud: 'Audio Parts', frm: 'Frame', board: 'Board', scr: 'Display', glass: 'Screen Protector', tools: 'Repair Tools', pen: 'Stylus Pen', screws: 'Screw Set' })[ITEM] || 'Mobile Part';
-      let fz = 104 * u; x.fillStyle = G; x.font = `500 ${fz}px ${SG}`; const tw0 = x.measureText(T0).width; if (tw0 > w * 0.6) { fz *= (w * 0.6) / tw0; x.font = `500 ${fz}px ${SG}`; }
-      if ('letterSpacing' in x) x.letterSpacing = `${Math.round(-2 * u)}px`; x.fillText(T0, mx - 4 * u, h * 0.42); if ('letterSpacing' in x) x.letterSpacing = '0px';
-      x.fillStyle = YP; x.fillRect(mx, h * 0.42 + 30 * u, 64 * u, 7 * u);
-      x.fillStyle = '#6A6D72'; x.font = `400 ${Math.round(24 * u)}px ${IN}`; x.fillText('Tested · Graded · Warranty', mx, h * 0.42 + 80 * u);
-      // care icons (line art, grey): keep dry, fragile, recycle
-      { const iy = h * 0.42 + 122 * u, is = 30 * u; x.strokeStyle = '#8A8D92'; x.lineWidth = 2.4 * u; x.lineCap = 'round'; x.lineJoin = 'round';
-        let ix = mx; x.beginPath(); x.moveTo(ix, iy + is * 0.55); x.quadraticCurveTo(ix + is / 2, iy - is * 0.15, ix + is, iy + is * 0.55); x.moveTo(ix + is / 2, iy + is * 0.5); x.lineTo(ix + is / 2, iy + is); x.quadraticCurveTo(ix + is / 2, iy + is * 1.15, ix + is * 0.3, iy + is * 1.05); x.stroke();
-        ix += is * 1.7; x.beginPath(); x.moveTo(ix + is * 0.2, iy); x.lineTo(ix + is * 0.8, iy); x.lineTo(ix + is * 0.75, iy + is * 0.45); x.quadraticCurveTo(ix + is / 2, iy + is * 0.65, ix + is * 0.25, iy + is * 0.45); x.closePath(); x.moveTo(ix + is / 2, iy + is * 0.6); x.lineTo(ix + is / 2, iy + is); x.moveTo(ix + is * 0.28, iy + is); x.lineTo(ix + is * 0.72, iy + is); x.stroke();
-        ix += is * 1.7; for (let k = 0; k < 3; k++) { const a0 = -PI / 2 + k * (2 * PI / 3); x.beginPath(); x.arc(ix + is / 2, iy + is / 2, is * 0.45, a0 + 0.35, a0 + 1.75); x.stroke(); const ae = a0 + 1.75, px = ix + is / 2 + Math.cos(ae) * is * 0.45, py = iy + is / 2 + Math.sin(ae) * is * 0.45; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(ae - 2.2) * 8 * u, py + Math.sin(ae - 2.2) * 8 * u); x.stroke(); } }
-      // one slim yellow band at the foot with a graphite hairline, printed (a touch of grain over it)
-      const by = h * 0.93; x.fillStyle = YP; x.fillRect(0, by, w, h * 0.028); x.fillStyle = G; x.fillRect(0, by + h * 0.028, w, 2.5 * u);
-      x.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 900; i++) x.fillRect(Math.random() * w, by + Math.random() * h * 0.028, 1.2 * u, 1.2 * u);
-      // fold: a faint tuck-flap line at the top and a soft lit edge
-      x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(0, h * 0.04, w, 1.5 * u); x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(0, h * 0.04 + 1.5 * u, w, 1.5 * u);
-      x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 5 * u; x.strokeRect(2 * u, 2 * u, w - 4 * u, h - 4 * u); });
+      // the wall of words, clipped to the board above the foot
+      const fy = h * 0.8; { x.save(); x.beginPath(); x.rect(0, 0, w, fy); x.clip(); x.translate(w / 2, h * 0.42); x.rotate(-0.21); x.fillStyle = 'rgba(38,40,43,.05)'; x.font = `800 ${235 * u}px ${SG}`; sp(-6); const W1 = (T0 + '  ').toUpperCase(), ww = x.measureText(W1).width;
+        for (let r = -4; r <= 4; r++) for (let k = -4; k <= 4; k++) x.fillText(W1, k * ww + (r % 2 ? -ww * 0.45 : -ww * 0.1), r * 216 * u); x.restore(); }
+      // the round logo and the name
+      const ty = h * 0.075; if (LOGO) { x.save(); x.beginPath(); x.arc(mx + lr, ty + lr, lr, 0, 7); x.clip(); x.drawImage(LOGO, mx, ty, lr * 2, lr * 2); x.restore(); }
+      x.fillStyle = G; x.font = `700 ${33 * u}px ${SG}`; sp(3); x.fillText('SAM ELECTRONICS', mx + lr * 2 + 18 * u, ty + lr + 1 * u); x.fillStyle = '#6A6D72'; x.font = `500 ${17 * u}px ${JB}`; sp(2); x.fillText('DUBAI · SINCE 2003', mx + lr * 2 + 18 * u, ty + lr + 28 * u);
+      // the part's name: one word to a line, as large as the space allows
+      { const ws = T0.replace(' & ', ' &~').replace(' + ', ' +~').split(' ').map((q) => q.replace('~', ' ')), ls = ws.length > 3 ? [ws.slice(0, 2).join(' '), ws.slice(2).join(' ')] : ws; let fz = 132 * u; sp(-3); x.font = `700 ${fz}px ${SG}`; const m = Math.max(...ls.map((q) => x.measureText(q).width)); if (m > TW) fz *= TW / m; fz = Math.min(fz, 132 * u); x.font = `700 ${fz}px ${SG}`;
+        const y0 = h * 0.285; x.fillStyle = YP; x.fillRect(mx, y0 - 34 * u, 84 * u, 12 * u); x.fillStyle = G; ls.forEach((q, i) => x.fillText(q, mx - 4 * u, y0 + fz * (0.86 + i * 0.98))); }
+      // the foot: graphite, with one slanted yellow cut on its upper edge
+      const sl = 74 * u; x.fillStyle = YP; x.beginPath(); x.moveTo(0, fy + sl); x.lineTo(w, fy - sl); x.lineTo(w, h); x.lineTo(0, h); x.fill(); x.fillStyle = '#2E3033'; x.beginPath(); x.moveTo(0, fy + sl + 26 * u); x.lineTo(w, fy - sl + 26 * u); x.lineTo(w, h); x.lineTo(0, h); x.fill();
+      x.fillStyle = '#FFFFFF'; x.font = `600 ${27 * u}px ${SG}`; sp(1.5); x.fillText('TESTED · GRADED · WARRANTY', mx, h * 0.958); sp(0);
+      x.fillStyle = 'rgba(0,0,0,.10)'; x.fillRect(0, h * 0.04, w, 1.5 * u); x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(0, h * 0.04 + 1.5 * u, w, 1.5 * u); });
   }
   // owner (27 Oct): ONE carton size for every part (height CH0; photo boxes keep their own proportions)
   const bh = CH0, bw = bh * ar;
@@ -1008,7 +1012,7 @@ async function carton(prodW, prodH, BX = BOX) {
   // tuck flap on top with its seam and thumb notch, darker worn edges where the board bends, and rounder corners.
   const crease = (x, y, w) => { x.fillStyle = 'rgba(0,0,0,.10)'; x.fillRect(0, y, w, 2); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, y + 2, w, 1.5); };
   const wear = (x, w, h, k = 1) => { const e = Math.min(w, h) * 0.035; [[0, 0, w, e, 0, 0, 0, e], [0, h - e, w, e, 0, h, 0, h - e], [0, 0, e, h, 0, 0, e, 0], [w - e, 0, e, h, w, 0, w - e, 0]].forEach(([a, b2, c, d, x0, y0, x1, y1]) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, `rgba(40,36,30,${0.16 * k})`); g.addColorStop(1, 'rgba(40,36,30,0)'); x.fillStyle = g; x.fillRect(a, b2, c, d); }); };
-  const sideTex = cv(256, 1024, (x, w, h) => { paper(x, w, h, side, 5); if (B && B.band) { x.fillStyle = B.band; x.fillRect(0, h * 0.55, w, h * 0.33); } crease(x, h * 0.035, w); crease(x, h * 0.962, w); wear(x, w, h, 1.2); x.fillStyle = 'rgba(30,26,20,.07)'; x.fillRect(0, 0, w, h); });
+  const sideTex = cv(256, 1024, (x, w, h) => { paper(x, w, h, side, 5); if (B && B.band) { x.fillStyle = B.band; x.fillRect(0, h * 0.55, w, h * 0.33); } if (!B) { x.fillStyle = YP; x.fillRect(0, h * 0.8, w, h * 0.022); x.fillStyle = '#2E3033'; x.fillRect(0, h * 0.822, w, h * 0.178); } crease(x, h * 0.035, w); crease(x, h * 0.962, w); wear(x, w, h, 1.2); x.fillStyle = 'rgba(30,26,20,.07)'; x.fillRect(0, 0, w, h); });
   const topTex = cv(512, 128, (x, w, h) => { paper(x, w, h, topC, 5); x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(0, h * 0.18, w, 2.5); x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(0, h * 0.18 + 2.5, w, 1.5);
     x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(w / 2, h * 0.18, w * 0.07, h * 0.2, 0, 0, PI); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.ellipse(w / 2, h * 0.18 + 2, w * 0.066, h * 0.17, 0, 0, PI); x.fill(); wear(x, w, h, 1.4); });
   const backTex = cv(256, 512, (x, w, h) => { paper(x, w, h, side, 5); wear(x, w, h); });
@@ -1028,7 +1032,7 @@ async function carton(prodW, prodH, BX = BOX) {
     const lt = cv(840, 352, (x, w, h) => { paper(x, w, h, '#FFFFFF', 3); barcode(x, w * 0.06, h * 0.12, w * 0.56, h * 0.4, 19); qr(x, w * 0.7, h * 0.1, h * 0.6, 7);
       x.fillStyle = '#1d1e20'; x.font = `600 ${Math.round(h * 0.12)}px ${SG}`; x.fillText(LABEL || 'SAM ELECTRONICS', w * 0.06, h * 0.7); x.font = `500 ${Math.round(h * 0.085)}px ${JB}`; x.fillStyle = '#55585c'; x.fillText('MOBILE PART · 1 PC · QC PASSED', w * 0.06, h * 0.86);
       x.fillStyle = YP; x.fillRect(0, 0, w * 0.018, h); });
-    if (!B) { const st = sticker(lw * 0.72, lh * 0.72, lt); st.position.set(SIDE > 0 ? bw * 0.5 - lw * 0.36 - bw * 0.09 : -bw * 0.5 + lw * 0.36 + bw * 0.09, -bh * 0.5 + lh * 0.36 + bh * 0.1, depth / 2 + 0.0022); box.add(st); } } // the owner's box photos already carry their real printed label
+    if (!B) { const st = sticker(lw * 0.72, lh * 0.72, lt); st.position.set(SIDE > 0 ? bw * -0.14 + lw * 0.36 : -bw * 0.5 + lw * 0.36 + bw * 0.08, -bh * 0.5 + lh * 0.36 + bh * 0.255, depth / 2 + 0.0022); box.add(st); } } // the owner's box photos already carry their real printed label
   { const sw = Math.min(bw * 0.26, 0.34), sl = 0.17, seal = new THREE.MeshPhysicalMaterial({ map: cv(256, 128, (x, w, h) => { x.fillStyle = 'rgba(255,255,255,.10)'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, h * 0.08, w, h * 0.06); x.fillStyle = 'rgba(30,30,30,.22)'; x.font = `600 20px ${SG}`; x.textAlign = 'center'; x.fillText('SEALED', w / 2, h * 0.45); x.font = `500 12px ${JB}`; x.fillText('SAM ELECTRONICS', w / 2, h * 0.72); }), transparent: true, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.2 });
     const f = new THREE.Mesh(new THREE.PlaneGeometry(sw, sl), seal); f.position.set(0, bh / 2 - sl / 2 - 0.006, depth / 2 + 0.0012); box.add(f);
     const tl = Math.min(sl, depth * 0.7), t = new THREE.Mesh(new THREE.PlaneGeometry(sw, tl), seal); t.rotation.x = -PI / 2; t.position.set(0, bh / 2 + 0.0012, depth / 2 - tl / 2 - 0.006); box.add(t); }

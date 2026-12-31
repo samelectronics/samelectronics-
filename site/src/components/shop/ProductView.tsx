@@ -27,6 +27,7 @@ import SEBrandLogo from '@/components/dc/SEBrandLogo';
 import { Stars, T, flyToCart } from '@/components/site/ui';
 import ProductCard, { stockLabel } from './ProductCard';
 import LiveSam from '@/components/samsoom/LiveSam';
+import PartGuide from './PartGuide';
 import ModelPhoto, { hasModelPhoto, photoId } from './ModelPhoto';
 import { specOf } from '@/content/modelSpecs';
 
@@ -118,7 +119,7 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
   // cover with chassis shows the frame in it); only back covers and the rear camera are per brand; battery and charging flex keep their angles
   const SUBP = /^p\d\d$/.test(p.part || '') ? p.part : '', subBr = /^p0[56]$|^p10$/.test(SUBP) && BCV_BR.includes(p.brand) ? '-' + p.brand : '';
   const subSolo = !SUBP || realBcv || p.part === 'p03' || p.part === 'p07' ? '' : '/assets/pose/subsolo-' + SUBP + subBr;
-  const solo1 = p.part === 'p03' ? '/assets/pose/solo-bat' : soloK;
+  const solo1 = p.part === 'p03' ? '/assets/pose/solo-bat' : /\/(cover|chassis)-/.test(p.imgBig || '') ? '/assets/pose/solo-cover-' + p.model_id : soloK; // R53: this phone's own cover
   const shots = p.imgBig ? (scrBr ? [p.imgBig, scrBr + '-960.webp', scrBr + '-back-960.webp' /* R27: that brand's own panel back */, scrBr + '-tilt-960.webp'] : subSolo ? [p.imgBig, subSolo + '-960.webp'] : [p.imgBig, solo1 + '-960.webp', ...(realBcv ? [] : [solo1 + '-back-960.webp', solo1 + '-tilt-960.webp'])]).concat(hasModelPhoto(p.model_id) ? ['/assets/models2x/' + photoId(p.model_id) + '.webp'] : []) : [];
   // A62: the last picture is the real photo of the phone this part fits (back and front), so every product has one item-specific image
   const viewed = st.viewed.filter((x) => x !== p.id).map(byId).filter(Boolean).slice(0, 5) as Product[];
@@ -286,6 +287,8 @@ export default function ProductView({ id, me, onClose, onOpen }: { id: string | 
             </div>
           )}
         </div>
+
+        <PartGuide key={p.id} cat={p.category} part={p.part} name={p.part_name} img={(subSolo || scrBr || solo1) + '-480.webp'} />
 
         {also.length ? (
           <section className="pv-kit">

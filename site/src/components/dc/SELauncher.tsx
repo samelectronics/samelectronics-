@@ -27,17 +27,17 @@ function render(v: Vals) {
           <span
             style={{
               position: 'absolute',
-              left: '3px',
-              top: '3px',
-              width: '50px',
-              height: '50px',
+              left: '2px',
+              top: '2px',
+              width: '52px',
+              height: '52px',
               borderRadius: '50%',
               background: 'radial-gradient(circle at 40% 30%,#F7C032,#F7C032 65%,#E0A61E)',
               overflow: 'hidden',
             }}
           >
             {'\n      '}
-            <span data-sam-talk="" style={{ position: 'absolute', left: '6px', top: '2px', width: '38px', height: '48px' }}>
+            <span data-sam-talk="" style={{ position: 'absolute', left: '7px', top: '3px', width: '38px', height: '48px' }}>
               <SESamsoom mood={v.mood} still={v.still} lookX={v.lx} lookY={v.ly} size={38} />
             </span>
             {'\n    '}

@@ -2152,3 +2152,14 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] P16: all 13 Shop adverts put on one sheet for the owner to choose from.
 - [~] Found on that sheet: the grades advert called the GX screen "OLED Soft" and showed a fourth iPhone grade. Now Original, GX (AAA), Incell.
 - [ ] Open: P24 (teach more), P34 (Samsoom's outline and emotes), P41, P43, P47, P48 (studio pictures), N1, C20.
+
+## R53 · 31 Dec · "finalize both" (Home and Shop)
+
+- [~] Deployed da45b32 (owner: "can u pls deploy these").
+- [~] P24 teach as well as sell: "Is this the part you need?" on every product of the six part families: what the part does, three signs to tap, an honest answer (this part / try this first) and one fitting tip. 24 languages. Looked at: 1440 light, 820 light German, 393 dark Arabic and Malayalam.
+- [~] P34: Samsoom's black ring and green light thinner; five new emotes (globe, parcel, tag, clock, thanks). The emotes have not been looked at one by one yet.
+- [~] "everything downloadable, any bookings": the Home request form and Report a problem now save a branded PDF. Saved and looked at, 1440 English and 393 Arabic dark.
+- [~] Found: the Home form gave every customer of the day the same request number. Each has its own now.
+- [~] Found: Report a problem in dark mode: the chosen reason and the "our team is told" line could not be read; on a laptop the message was cut. Fixed. Nine sheets checked for unreadable text in dark at 1440 and 393.
+- [~] P41, P43, P48: new bold Sam carton; 72 pictures without a carton are in place in studio light. The carton pictures are being rendered.
+- [ ] P47: 37 back covers, one per phone we sell a cover for, measured from that phone's photo (before, all covers of a brand showed its newest phone). Drawn and checked on one sheet; waiting for the studio pictures, then switched on in public/se-shots.js.

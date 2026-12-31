@@ -61,7 +61,7 @@ Ticks start empty. `[x]` tested and seen working · `[~]` built and tested, look
 - [~] P21 About this model: real information, and "learn more".
 - [x] P22 A place for all brands and all models, with a button to shop them.
 - [x] P23 "Request it" replaced: always able to add to the cart, and order now.
-- [ ] P24 Teach as well as sell: more useful information.
+- [~] P24 Teach as well as sell: more useful information.
 - [x] P25 Order window: Samsoom's place, no empty space; e-mail and website chat icons.
 - [~] P26 No mouse glow in the open product.
 - [x] P27 "You may also need" moves with the touchpad.
@@ -71,7 +71,7 @@ Ticks start empty. `[x]` tested and seen working · `[~]` built and tested, look
 - [x] P31 Clicking another product goes to the top of it.
 - [x] P32 Related products fit what was looked at; another row for the same part on other models.
 - [x] P33 Discount code: QR scan, better design.
-- [ ] P34 Samsoom: thinner black and green outline; all his emotes back.
+- [~] P34 Samsoom: thinner black and green outline; all his emotes back.
 - [x] P35 Note under the price: shown in AED, tax, and changing the currency (AED, USD, EUR, live rates).
 - [x] P36 Changing currency: "all prices" ticks itself; unticked changes only that product.
 - [~] P37 Heart instead of star; one Save that opens the list choice; name, icon and description optional, named by itself.

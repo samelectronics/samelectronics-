@@ -58,7 +58,9 @@ class Component extends DCLogic {
     });
     const note = s.vals[rt + ':note'] || '', setNote = (e) => putLater(rt + ':note', e.target.value);
     const filled = fields.filter((f) => f.val.trim()).length;
-    const no = 'SE-REQ-' + (2600 + ((s.now / 864e5) | 0) % 900);
+    // R53: the number was the same for everyone on the same day; now each visitor's request has its own
+    if (!this.rn && typeof window !== 'undefined' && s.seen) this.rn = Math.random().toString(36).replace(/[^a-z1-9]/g, '').slice(0, 4).toUpperCase().padEnd(4, 'S');
+    const no = 'SE-REQ-' + (2600 + ((s.now / 864e5) | 0) % 900) + (this.rn ? '-' + this.rn : '');
     const body = '*' + rt.toUpperCase() + ' · SAM ELECTRONICS*\nWork order ' + no + '\n\n' + fields.filter((f) => f.val.trim()).map((f) => '• ' + f.label + ': ' + f.val).join('\n') + (note.trim() ? '\n\nComment: ' + note.trim() : '') + '\n\nSent from the Sam Electronics website';
     // Dubai time, G7 status and today's shifts
     const d = new Date(s.now), g = new Date(d.getTime() + d.getTimezoneOffset() * 6e4 + 4 * 36e5), day = g.getDay(), m = g.getHours() * 60 + g.getMinutes(), sec = g.getSeconds();
@@ -72,6 +74,7 @@ class Component extends DCLogic {
     const weekG = week.reduce((g, w) => { const L = g[g.length - 1]; if (L && L.h === w.h) { L.to = w.day; L.on = L.on || w.on; } else g.push({ from: w.day, to: null, h: w.h, on: w.on }); return g; }, []);
     return { secRef: this.secRef, seen: s.seen,
       types: RT.map((t) => ({ name: t, on: t === rt, pick: () => this.setState({ type: t }) })), rt, fields: s.full ? fields : fields.slice(0, 3), filled, total: fields.length, no, note, setNote, full: !!s.full, more: fields.length > 3, openFull: () => this.setState({ full: true }), closeFull: () => this.setState({ full: false }), // owner (28 Oct): the home shows the first questions; the full form opens on its own
+      facts: fields.filter((f) => f.val.trim()).map((f) => [f.label, f.val]),
       lines: fields.filter((f) => f.val.trim()).map((f) => ({ k: f.label.toUpperCase(), v: f.val })).concat(note.trim() ? [{ k: 'COMMENT', v: note.trim() }] : []), sent: s.sent, sentN: s.sentN, need: s.need && Date.now() - s.need < 8000, complete: filled >= fields.length,
       // R9 (owner): never send a half request. Until every field is filled, Send opens the full form (what was typed stays)
       // and points at the first empty field; only a complete request goes to WhatsApp or email

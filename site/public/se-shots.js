@@ -39,7 +39,11 @@
   // R25 #3 (owner: "a dedicated render per sub-part with its own carton title; only screen, back cover and camera differ per brand"):
   // a part shows its own sub-part on a carton printed with its name (sub-<pid>); back covers and the rear camera in their brand's version
   const SUBBR = { p04: 1, p05: 1, p06: 1, p10: 1 };
-  const forPart = (part, cat, brand, maker) => (cat === 'SCR' || !/^p\d\d$/.test(part || '') ? forCat(cat, brand, maker) : 'sub-' + part + (SUBBR[part] && BCV_BR[brand] ? '-' + brand : ''));
+  // R53 (owner: "older phones"): a back cover shows ITS OWN phone's cover (camera, colour), rendered per model: cover-<model>; with the
+  // middle frame: chassis-<model>. A model without its own picture falls back to its brand's.
+  const OWN = new Set(), OWNF = new Set(); // filled when the pictures are in public/assets/pose
+  const own = (part, model) => (part === 'p04' && OWN.has(model) ? 'cover-' + model : part === 'p06' && OWNF.has(model) ? 'chassis-' + model : '');
+  const forPart = (part, cat, brand, maker, model) => own(part, model) || (cat === 'SCR' || !/^p\d\d$/.test(part || '') ? forCat(cat, brand, maker) : 'sub-' + part + (SUBBR[part] && BCV_BR[brand] ? '-' + brand : ''));
   const forCat = (cat, brand, maker) => (cat === 'SCR' ? pick(brand, maker) : (cat === 'BCV' || cat === 'CAM' || cat === 'BAT') && BCV_BR[brand] ? 'part-' + cat.toLowerCase() + '-' + brand : PART[cat] || 'part-sml');
   // owner (27 Oct): every pose has an Arabic twin (<id>-ar), the carton peeking out on the right; chosen by the page language
   const isAr = () => typeof document !== 'undefined' && document.documentElement.lang === 'ar';
@@ -54,5 +58,5 @@
   const byKind = (k, w) => (k === 'aud' ? url('part-aud', w || 480) : k === 'acc' ? url('part-acc', w || 480) : k === 'rep' ? url('rep-crack', w || 480) : k === 'tol' ? url('part-tools', w || 480) : byIndex({ scr: 0, frm: 1, flx: 2, board: 3, bat: 4, cam: 5, sml: 6, bcv: 7 }[k], w));
   // the standard stage: every pose shares one frame; the subject sits in this part of it [x, y, w, h, aspect]
   const STD = [0.07, 0.13, 0.86, 0.76, 1];
-  window.SE_SHOTS = { shots, pick, forCat, forPart, url, byIndex, byKind, STD };
+  window.SE_SHOTS = { shots, pick, forCat, forPart, own, url, byIndex, byKind, STD };
 })();

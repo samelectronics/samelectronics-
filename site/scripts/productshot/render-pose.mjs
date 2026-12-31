@@ -73,6 +73,10 @@ for (const it of ['scr', 'bat', 'bcv', 'flx', 'cam', 'sml', 'aud', 'frm', 'board
   for (const id of Object.keys(JOBS)) { if (/^part-bat(-|$)/.test(id)) JOBS[id] = { ...JOBS[id], sub: 'pair', title: 'Battery' }; if (/^part-cam(-|$)/.test(id)) JOBS[id] = { ...JOBS[id], sub: 'camKit', title: 'Camera', nofront: '1' }; }
   T('part-power', 'bat', 'pair', 'Power & Charging');
   for (const id of Object.keys(JOBS)) if (/^solo-glass(-|$)/.test(id)) JOBS[id] = { ...JOBS[id], item: 'sml', sub: 'tgOne' }; } // R43: the glass alone here too
+// R53 (owner: "older phones"): every phone we sell a cover for shows ITS OWN cover: cover-<model> on its carton, chassis-<model> with the
+// middle frame, solo-cover-<model> on its own
+{ const CV = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/productshot/covers/cams.json'), 'utf8'));
+  for (const id of Object.keys(CV)) { const j = { item: 'bcv', box: 'white', lcd: 'plain', label: '', brand: id.split('-')[0], photo: id, cover: id }; JOBS['cover-' + id] = { ...j, sub: 'p04', title: 'Back Cover' }; JOBS['chassis-' + id] = { ...j, sub: 'p06', title: 'Back Cover + Chassis' }; JOBS['solo-cover-' + id] = { ...j, nobox: '1' }; } }
 // owner (27 Oct): an Arabic set, the carton peeking out on the RIGHT (rendered, so its print stays readable): <id>-ar-<w>.webp
 for (const id of Object.keys(JOBS).filter((k) => !k.startsWith('solo-') && !k.startsWith('subsolo-'))) JOBS[id + '-ar'] = { ...JOBS[id], ar: '1' };
 // owner (28 Oct): the repair film, 48 frames of one continuous 3D repair (crack → open → swap → close → boot); no text, no Arabic twin
