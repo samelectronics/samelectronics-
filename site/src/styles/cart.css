@@ -156,3 +156,15 @@ html[data-theme='dark'] .kt-pv .ck-msg { background: var(--k-in); } html[data-th
   .pa-b { height: 42px; padding: 0 14px; font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .kt *, .kt-pv, .kt-veil, .kt-dock { animation: none !important; transition: none !important; } }
+/* one rule for the whole contact pop-up family: a box is never shorter than what is in it. When the screen is short the
+   middle scrolls, so a QR code can never hang over the next box (small phones, long languages) */
+html:not(#a0):not(#a1) body .cx2.lit:not(.shl) > .cx2-main { overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 640px) { html:not(#a0):not(#a1) body .cx2.lit:not(.shl) > .cx2-main { grid-template-rows: none; grid-auto-rows: max-content; align-content: start; } html:not(#a0):not(#a1) body .cx2.lit:not(.shl) > .cx2-main > * { height: auto; min-height: max-content; } }
+@media (min-width: 641px) { html:not(#a0):not(#a1) body .cx2.lit.rpt > .cx2-main { grid-template-rows: none; grid-auto-rows: max-content !important; } html:not(#a0):not(#a1) body .cx2.lit.rpt > .cx2-main > .rp-why { height: auto; min-height: max-content; } }
+/* Call: the whole week is always readable (Friday has its own hours), inside the same card size as the other tabs */
+html:not(#a0):not(#a1) body .cx2.lit .cx2-main > .cx2-week { height: auto !important; min-height: max-content !important; } html:not(#a0):not(#a1) body .cx2.lit .cx2-week .cx2-pv { -webkit-mask-image: none !important; mask-image: none !important; padding-bottom: 0; height: auto !important; }
+@media (min-width: 641px) { html:not(#a0):not(#a1) body .cx2.lit.call > .cx2-main { grid-template-rows: auto auto max-content; } html:not(#a0):not(#a1) body .cx2.lit.call > .cx2-main > :is(.cx2-destination, .cx2-note) { min-height: 112px; padding-block: 12px; } }
+html:not(#a0):not(#a1) body .cx2.lit .cx2-main > .cx2-heading { min-height: 62px !important; height: auto !important; flex: none; box-sizing: border-box; }
+@media (min-width: 641px) { html:not(#a0):not(#a1) body .cx2.lit.call > .cx2-main { row-gap: 10px; padding-bottom: 6px; } html:not(#a0):not(#a1) body .cx2.lit.call > .cx2-main > .cx2-heading { min-height: 58px !important; padding-block: 2px 8px !important; } }
+@media (min-width: 641px) { html:not(#a0):not(#a1) body .cx2.lit:not(.shl):not(.lp2) > .cx2-main { grid-template-rows: none; grid-auto-rows: max-content; } }
+@media (min-width: 641px) and (max-height: 640px) { html:not(#a0):not(#a1) body .cx2.lit:not(.shl):not(.lp2) > .cx2-main { row-gap: 8px; } }

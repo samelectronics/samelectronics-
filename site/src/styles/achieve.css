@@ -78,3 +78,6 @@ html:is([lang^='ar'], [lang^='fa'], [lang^='ur']) .lv5-h { line-height: 1.35; le
 html body:not(#r0) .lv5-nd small { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; word-break: keep-all; }
 @media (max-height: 720px) and (min-width: 561px) { .lv5-tx { padding: 28px 30px 20px; } .lv5-tx.bd { padding-top: 50px; } .lv5-h { font-size: 38px; margin-top: 3px; } .lv5-rw { margin-top: 10px; } .lv5-rail, .lv5-acts { margin-top: 16px; } }
 @media (prefers-reduced-motion: reduce) { .lv5, .lv5 * { animation: none !important; } }
+/* upright phone and tablet have a second row of links in the bar: the card sits below both rows, never on the links */
+@media (max-width: 1100px) and (orientation: portrait) { html:not(#a0):not(#a1) body .mdt3-dock.acu-dock.r36-stack { top: 124px !important; bottom: auto !important; } }
+@media (max-width: 560px) { html:not(#a0):not(#a1) body .mdt3-dock.acu-dock.r36-stack { top: 112px !important; bottom: auto !important; } }
