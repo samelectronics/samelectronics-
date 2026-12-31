@@ -44,11 +44,6 @@
 .dl-flap > i { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .65); box-shadow: 0 1px 0 rgba(255, 255, 255, .05); }
 .dl-flap-in { display: block; transform-origin: 50% 50%; animation: dlFlap .28s cubic-bezier(.4, 0, .2, 1); backface-visibility: hidden; }
 .dl-stock { display: flex; align-items: center; gap: 12px; }
-.dl-stock-bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.dl-stock-bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--k)); background: linear-gradient(90deg, #E5484D, #FF8A8E); animation: dlPulse .6s ease-out; }
-.dl-seen .dl-stock-bar i { animation: dlFill 1s 1.2s cubic-bezier(.16, 1, .3, 1) both, dlPulse .6s ease-out; }
-.dl-stock-t { font: 500 13px 'JetBrains Mono', monospace; color: #FF8A8E; white-space: nowrap; }
-.dl-stock-t b { display: inline-block; animation: btRoll .4s cubic-bezier(.2, .8, .2, 1); }
 .dl-add { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, .22); background: transparent; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .dl-add:hover { background: #F7C032; border-color: #F7C032; color: #26282B; }
 .dl-add.big { height: 52px; background: #F7C032; border-color: #F7C032; color: #26282B; font-size: 16px; }

@@ -121,7 +121,6 @@
 /* ===== owner (27 Oct): Meet Samsoom rebuilt: the launcher's Samsoom, no drifting chats, a light real-looking chat ===== */
 .mt-drift { display: none !important; }
 .mt-in { align-items: stretch; }
-.mt-stage2 { position: relative; display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; margin-top: 28px; }
 .mt-glow { position: absolute; left: -20px; top: 50%; width: 280px; height: 280px; margin-top: -140px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none; }
 .mt-bot { position: relative; display: grid; place-items: center; animation: mtBob 4s ease-in-out infinite; filter: drop-shadow(0 24px 30px rgba(38, 40, 43, .35)); }
 @keyframes mtBob { 50% { transform: translateY(-10px); } }
@@ -147,7 +146,7 @@ html[dir='rtl'] .mt-asks button:hover { transform: translateX(-4px); } html[dir=
 .mt-card { background: #fff !important; color: #26282B !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(38, 40, 43, .06) !important; }
 .mt-card small, .mt-card em { color: #5E6064 !important; }
 .mt-ask { position: relative; z-index: 2; }
-@media (max-width: 700px) { .mt-stage2 { grid-template-columns: 1fr; justify-items: center; } .mt-facts { grid-template-columns: 1fr 1fr 1fr; } .mt-facts b { font-size: 18px; } }
+@media (max-width: 700px) { .mt-facts { grid-template-columns: 1fr 1fr 1fr; } .mt-facts b { font-size: 18px; } }
 .mt-card .tx strong { color: #26282B !important; } .mt-card .tx small em { color: #26282B !important; }
 /* owner (28 Oct): avatars in the chat, and the tried question is highlighted */
 .mt-row { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; animation: mtIn .35s cubic-bezier(.2, 1, .3, 1) both; }
@@ -182,8 +181,7 @@ html[dir='rtl'] .mt-flyq { right: auto; left: 20px !important; }
 @keyframes mtSend { 40% { transform: scale(.86); } 100% { transform: scale(1); } }
 .mt-flyq { display: none !important; }
 /* Home phone + tablet pass: the single column never grows past the screen (a long question no longer widens it) */
-@media (max-width: 1100px) { .mt-in { grid-template-columns: minmax(0, 1fr) !important; } .mt-left, .mt-stage2, .mt-asks { min-width: 0; max-width: 100%; } .mt-asks button { max-width: 100%; white-space: normal; text-align: start; } }
-@media (max-width: 700px) { .mt-stage2 { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 1100px) { .mt-in { grid-template-columns: minmax(0, 1fr) !important; } .mt-left, .mt-asks { min-width: 0; max-width: 100%; } .mt-asks button { max-width: 100%; white-space: normal; text-align: start; } }
 @media (max-width: 700px) { .mt-facts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } .mt-facts span { padding: 12px 10px !important; min-height: 84px; } .mt-facts b { font-size: 24px !important; white-space: nowrap; } .mt-facts small { font-size: 11.5px !important; line-height: 1.3; } }
 /* owner (16 Nov): Meet Samsoom, cleaner and more professional: text and questions on the left (pills, one clear button,
    facts in one line), on the right ONE piece: the chat window with Samsoom sitting on its top edge */

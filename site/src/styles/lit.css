@@ -33,16 +33,7 @@
 .blg-stack img:nth-child(1) { z-index: 3; position: relative; } .blg-stack img:nth-child(2) { z-index: 2; position: relative; } .blg-stack img:nth-child(3) { z-index: 1; position: relative; }
 
 /* ---------- 2. Status light: a real light breathing in soft waves (owner HH p.4, UC p.2) ---------- */
-.lit-dot, .cx2-live > i { --c: var(--lit-ok); position: relative; display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--c) 46%, color-mix(in srgb, var(--c) 70%, #000) 100%);
-  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--c) 55%, transparent); }
-.lit-dot::before, .lit-dot::after, .cx2-live > i::before, .cx2-live > i::after { content: ''; position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c) 50%, transparent) 0, transparent 70%); animation: litWave 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
-.lit-dot::after, .cx2-live > i::after { animation-delay: 1.2s; }
 @keyframes litWave { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
-.cx2-live.closed > i, .lit-dot.closed { --c: var(--lit-err); }
-.cx2-live.closing > i, .cx2-live.opening > i, .lit-dot.soon { --c: var(--lit-y); }
-@media (prefers-reduced-motion: reduce) { .lit-dot::before, .lit-dot::after, .cx2-live > i::before, .cx2-live > i::after { animation: none; opacity: 0; } }
 
 /* ---------- 3. Contact sheet (WhatsApp · WeChat · Call · E-mail · Website) ---------- */
 html body .cx2.lit { border-radius: 24px; background: linear-gradient(180deg, #FFFFFF, #F7F8F9); box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 0 0 2px rgba(38,40,43,.06), 0 40px 90px -30px rgba(12,14,18,.7); }
@@ -73,9 +64,6 @@ html body .cx2.lit .cx2-mark { flex: 0 0 46px; height: 46px; border-radius: 14px
 html body .cx2.lit .cx2-mark .blg { --s: 30px; }
 html body .cx2.lit .cx2-mark .blg-stack img { width: 22px; height: 22px; } html body .cx2.lit .cx2-mark .blg-stack img + img { margin-inline-start: -10px; }
 html body .cx2.lit .cx2-ht { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-html body .cx2.lit .cx2-live { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px/1.2 Inter, sans-serif; color: color-mix(in srgb, var(--ht) 86%, transparent); }
-html body .cx2.lit.wa .cx2-live > i, html body .cx2.lit.wc .cx2-live > i { --c: #fff; }
-html body .cx2.lit.wa .cx2-live.closed > i, html body .cx2.lit.wc .cx2-live.closed > i { --c: #FFD6D8; }
 
 /* the four wells share one material and line up two by two (owner UC p.1: "boxes at the same levels") */
 html body .cx2.lit .cx2-main { grid-template-rows: auto minmax(112px, auto) minmax(150px, auto); align-items: stretch; }
@@ -88,7 +76,6 @@ html body .cx2.lit .cx2-note textarea { flex: 1; min-height: 64px; border: 0; bo
 html body .cx2.lit .cx2-note textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--lit-y), 0 0 0 3px rgba(247,192,50,.22); }
 html body .cx2.lit .cx2-val b { font: 750 19px/1.25 'Space Grotesk', sans-serif; color: var(--lit-g); }
 html body .cx2.lit .cx2-copy { color: var(--lit-g); text-decoration-color: var(--lit-y); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-html body .cx2.lit .cx2-qr .cx2-code { border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 6px 14px -8px rgba(20,22,26,.35); }
 /* system message: our colours, a soft thin scrollbar that shows only while scrolling (HH p.2) */
 html body .cx2.lit .cx2-sys { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
 html body .cx2.lit .cx2-pv { transition: scrollbar-color .3s; }
@@ -173,14 +160,10 @@ html body .mc-veil .mc-b.y { background: linear-gradient(180deg, var(--lit-y-hi)
 html body .cx2.lit .cx2-qrw { position: relative; display: inline-grid; place-items: center; flex: none; }
 html body .cx2.lit .cx2-qrw .qr-c { position: absolute; --s: 22%; width: 22%; height: 22%; box-shadow: 0 0 0 3px #fff; }
 html body .cx2.lit.wc .cx2-qrw { padding: 6px; border-radius: 16px; background: linear-gradient(160deg, #3EE07F, #07C160 45%, #06A853); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px -12px rgba(7,120,60,.7); overflow: hidden; }
-html body .cx2.lit.wc .cx2-qrw .cx2-code { box-shadow: none; }
-html body .cx2.lit .qr-scan { position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; border-radius: 2px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, #07C160 20%, #8CF5B5 50%, #07C160 80%, transparent); box-shadow: 0 0 10px 2px rgba(7,193,96,.55); animation: litScan 2.4s cubic-bezier(.45,0,.55,1) infinite; }
 @keyframes litScan { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateY(calc(var(--qh, 96px) - 4px)); opacity: 1; } 60%, 100% { transform: translateY(calc(var(--qh, 96px) - 4px)); opacity: 0; } }
 html body .cx2.lit.wc .cx2-qr { --qh: 100px; }
-@media (prefers-reduced-motion: reduce) { html body .cx2.lit .qr-scan { animation: none; opacity: 0; } }
 html body .cx2.lit.wc .cx2-qr { grid-template-columns: auto minmax(0, 1fr); }
-@media (max-width: 600px) { html body .cx2.lit.wc .cx2-qr { --qh: 71px; } html body .cx2.lit.wc .cx2-qr .cx2-code { width: 71px; height: 71px; padding: 5px; } }
+@media (max-width: 600px) { html body .cx2.lit.wc .cx2-qr { --qh: 71px; } }
 
 /* Owner (final round): no gold anywhere. Card chips are polished steel with a brand-yellow contact pad;
    the cards waiting behind are dimmed with depth haze, not darkened (darkened yellow reads as gold). */
@@ -348,19 +331,10 @@ html body .se-lm.up .se-lm-btn, html body .smd-quick .se-lm-btn { width: auto !i
 @media (min-width: 1025px) and (hover: hover) { .ssx { display: flex; } }
 .ssx.end { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
 .ssx button { border: 0; cursor: pointer; color: #fff; font: inherit; background: none; }
-.ssx-next { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; transition: background .2s; }
-.ssx-next:hover { background: rgba(255,255,255,.08); }
 .ssx-t { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; max-width: 190px; }
 .ssx-t small { font: 700 9.5px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #F7C032; }
 .ssx-t b { font: 600 13px Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
-.ssx-chev { display: grid; gap: 0; width: 14px; }
-.ssx-chev i { display: block; width: 8px; height: 8px; margin: -3px auto 0; border-right: 2px solid #F7C032; border-bottom: 2px solid #F7C032; transform: rotate(45deg); opacity: .25; animation: ssxChev 1.6s ease-in-out infinite; }
-.ssx-chev i:nth-child(2) { animation-delay: .18s; } .ssx-chev i:nth-child(3) { animation-delay: .36s; }
 @keyframes ssxChev { 30% { opacity: 1; filter: drop-shadow(0 0 3px rgba(247,192,50,.9)); } 60% { opacity: .25; } }
-.ssx-play { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #26282B !important; background: linear-gradient(180deg, #FFD95E, #F7C032) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); transition: transform .15s; }
-.ssx-play:hover { transform: scale(1.06); } .ssx-play:active { transform: scale(.94); }
-.ssx.on .ssx-play { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 3px rgba(247,192,50,.25), 0 0 16px rgba(247,192,50,.55); }
-@media (prefers-reduced-motion: reduce) { .ssx-chev i { animation: none; opacity: .8; } }
 
 /* notices: a button keeps its label on one line; when two do not fit side by side they stack (never a 2-line label) */
 html body .sn2-b { flex: 1 1 max-content; height: auto; min-height: 46px; padding: 11px 18px; line-height: 1.25; text-wrap: balance; }

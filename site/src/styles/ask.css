@@ -2,7 +2,7 @@
    answers laid out like receipts, one-tap follow-ups, and a dock with topics, photo, voice and send. */
 .ak { --akw: 860px; display: grid; grid-template-columns: 290px minmax(0, 1fr); height: calc(100vh - 74px); min-height: 560px; background: #F6F7F8; }
 html.se-page.se-f-ak footer { display: none; }
-html.ak-page .se-launch, html.ak-page [aria-label="Ask Samsoom"] { display: none !important; }
+html.ak-page [aria-label="Ask Samsoom"] { display: none !important; }
 
 /* sidebar */
 .ak-side { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #2B2D30; color: #fff; overflow: hidden; }
@@ -20,9 +20,6 @@ html.ak-page .se-launch, html.ak-page [aria-label="Ask Samsoom"] { display: none
 .ak-none { font: 400 12.5px/1.5 Inter, sans-serif; color: #8C9096; padding: 4px 2px; }
 .ak-people { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); }
 .ak-people .ak-h { margin: 0; }
-.ak-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ak-duo button { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; border: 0; border-radius: 10px; color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer; transition: transform .2s, filter .2s; }
-.ak-duo button:hover { transform: translateY(-1px); filter: brightness(1.06); }
 .ak-wa { background: #25D366; } .ak-wc { background: #25D366; }
 .ak-foot { font: 400 11.5px/1.5 Inter, sans-serif; color: #8C9096; }
 
@@ -60,7 +57,6 @@ html.ak-page .se-launch, html.ak-page [aria-label="Ask Samsoom"] { display: none
 .ak-start em { font: 600 12px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; background: #F7C032; border-radius: 6px; padding: 2px 6px; flex: none; }
 .ak-start span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .ak-start b { font: 600 14px Inter, sans-serif; } .ak-start small { font: 400 12.5px/1.4 Inter, sans-serif; color: #6B6F75; }
-.ak-codebtn { align-self: center; margin-top: 4px; border: 0; background: none; color: #26282B; font: 600 13px Inter, sans-serif; cursor: pointer; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ak-codes { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #E6E8EA; }
 .ak-codes div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; font: 400 13px/1.45 Inter, sans-serif; color: #4A4D52; } .ak-codes b { color: #26282B; font-weight: 600; }
 .ak-codes .sp-btn { align-self: flex-start; margin-top: 4px; }
@@ -282,7 +278,6 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .ak-can span, .ak-start button { background: var(--ak-card) !important; border: 1px solid rgba(var(--ak-l),calc(.06 * var(--ak-k))) !important; box-shadow: none !important; color: var(--ak-ink) !important; }
 .ak-can small, .ak-start small { color: var(--ak-mut) !important; } .ak-start b, .ak-can b { color: var(--ak-ink) !important; }
 .ak-sub, .ak-kick { color: var(--ak-mut) !important; }
-.ak-codebtn { color: var(--ak-ink2) !important; }
 .ak-codes { background: var(--ak-card) !important; color: var(--ak-ink) !important; }
 .ak-rep { background: var(--ak-card); border-color: rgba(var(--ak-l),calc(.08 * var(--ak-k))); } .ak-rep b { color: var(--ak-ink); }
 .ak-rep-c button, .ak-rep-a button, .ak-rep textarea { background: transparent; border-color: rgba(var(--ak-l),calc(.14 * var(--ak-k))); color: var(--ak-ink); }
@@ -322,7 +317,6 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .ak-hello .ak-start button:hover { border-color: rgba(247,192,50,.6) !important; }
 .ak-hello .ak-start em, .ak-hello .ak-start small { display: none !important; }
 .ak-hello .ak-start b { font: 500 13.5px Inter, sans-serif !important; }
-.ak-hello .ak-codebtn { font-size: 13px; text-decoration-color: rgba(247,192,50,.6); }
 .ak-hello .ak-card::after { display: none; }
 .ak-hello .ak-big { width: 110px; height: 120px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
 .ak-hello .ak-big > span { transform: scale(.78); }
@@ -340,11 +334,6 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .ak-seg2 button.on { background: var(--ak-raise); color: var(--ak-ink); box-shadow: 0 1px 0 rgba(var(--ak-l),calc(.06 * var(--ak-k))) inset, 0 1px 2px rgba(0,0,0,calc(.35 * var(--ak-sk))); }
 .ak-seg2 button.on svg { color: #F7C032; }
 .ak-bar-r { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; }
-.ak-tsel { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 10px; color: var(--ak-ink2); cursor: pointer; }
-.ak-tsel:hover { background: rgba(var(--ak-l),calc(.06 * var(--ak-k))); }
-.ak-tsel select { appearance: none; border: 0; background: transparent; color: inherit; font: 500 13px Inter, sans-serif; cursor: pointer; padding-inline-end: 2px; }
-.ak-tsel select option { background: var(--ak-card); color: var(--ak-ink); }
-.ak-tsel .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .ak-bar .ak-clip { width: 34px; height: 34px; }
 .ak-bar .ak-send { width: 34px; height: 34px; }
 .ak-rel { display: flex; flex-direction: column; margin-top: 14px; max-width: 100%; }
@@ -354,11 +343,9 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .ak-rel button:hover { color: #F7C032; }
 .ak-rel button svg { flex: none; color: var(--ak-mut); }
 .ak-rel button:hover svg { color: #F7C032; }
-.ak-tone button, .ak-hello .ak-codebtn, .ak-codebtn { text-decoration: none !important; border-bottom: 0 !important; }
+.ak-tone button { text-decoration: none !important; border-bottom: 0 !important; }
 .ak-go:hover { text-decoration: none; opacity: .85; }
-.ak-hello .ak-codebtn { padding: 7px 14px; border: 1px solid rgba(var(--ak-l),calc(.12 * var(--ak-k))) !important; border-radius: 999px; background: transparent; color: var(--ak-mut) !important; }
 @media (max-width: 620px) { .ak-seg2 button span { display: none; } .ak-seg2 button { padding: 0 10px; } }
-.ak-tsel select { -webkit-appearance: none !important; -moz-appearance: none !important; appearance: none !important; background-image: none !important; padding: 0 2px 0 0 !important; height: auto !important; border: 0 !important; box-shadow: none !important; }
 
 /* ── owner (18 Nov): Samsoom's tools (fit check, order tracking, stock alert, price watch, repair booking, trade list).
    The "+" opens a quiet tools menu above the composer; a tool opens as a card in the dock, in the same graphite. ── */
@@ -372,7 +359,7 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .ak-tmenu button:hover { background: rgba(var(--ak-l),calc(.06 * var(--ak-k))); }
 .ak-tmenu button > span:nth-child(2) { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .ak-tmenu b { font: 500 14px Inter, sans-serif; } .ak-tmenu small { font: 400 12px Inter, sans-serif; color: var(--ak-mut); }
-.ak-tmenu em, .ak-tools3 em { font: 600 9.5px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: #F7C032; padding: 3px 7px; border-radius: 999px; border: 1px solid rgba(247,192,50,.4); white-space: nowrap; }
+.ak-tmenu em { font: 600 9.5px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: #F7C032; padding: 3px 7px; border-radius: 999px; border: 1px solid rgba(247,192,50,.4); white-space: nowrap; }
 .ak-tmi { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 10px; background: linear-gradient(180deg, var(--ak-raise), var(--ak-raise2)); box-shadow: inset 0 1px 0 rgba(var(--ak-l),calc(.08 * var(--ak-k))), 0 1px 2px rgba(0,0,0,calc(.4 * var(--ak-sk))); color: #F7C032; }
 @keyframes stlIn { from { opacity: 0; transform: translateY(6px); } }
 
@@ -428,13 +415,6 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .stl-tl span.tot { grid-template-columns: 1fr auto; background: rgba(247,192,50,.08); } .stl-tl span.tot i { color: #F7C032; font-size: 14px; }
 .stl-lock, .stl-done { align-items: flex-start; } .stl-lock b, .stl-done b { font: 600 15px 'Space Grotesk', sans-serif; } .stl-lock small, .stl-done small { font: 400 13px/1.5 Inter, sans-serif; color: var(--ak-ink2); }
 .stl-lock .stl-a, .stl-done .stl-a { align-self: stretch; }
-
-.ak-tools3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.ak-tools3 button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 14px; border-radius: 14px; border: 1px solid rgba(var(--ak-l),calc(.07 * var(--ak-k))); background: linear-gradient(180deg, var(--ak-card), var(--ak-card)); color: var(--ak-ink); text-align: start; cursor: pointer; box-shadow: inset 0 1px 0 rgba(var(--ak-l),calc(.04 * var(--ak-k))); transition: border-color .2s, transform .2s; }
-.ak-tools3 button:hover { border-color: rgba(247,192,50,.45); transform: translateY(-1px); }
-.ak-tools3 .ak-tmi { margin-bottom: 6px; }
-.ak-tools3 b { font: 600 14px Inter, sans-serif; } .ak-tools3 small { font: 400 12px/1.4 Inter, sans-serif; color: var(--ak-mut); }
-.ak-tools3 em { position: absolute; top: 12px; inset-inline-end: 12px; }
 .ak-news { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: rgba(247,192,50,.08); border: 1px solid rgba(247,192,50,.3); }
 .ak-news b { font: 600 13px Inter, sans-serif; color: #F7C032; margin-bottom: 2px; }
 .ak-news a { display: flex; justify-content: space-between; gap: 10px; color: var(--ak-ink); text-decoration: none; font: 400 13px Inter, sans-serif; }
@@ -443,8 +423,7 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .ak-bell { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border: 1px solid rgba(var(--ak-l),calc(.12 * var(--ak-k))); border-radius: 50%; background: transparent; color: var(--ak-mut); cursor: pointer; }
 .ak-bell:hover { color: var(--ak-ink); border-color: rgba(var(--ak-l),calc(.25 * var(--ak-k))); }
 .ak-bell.on { color: #F7C032; border-color: rgba(247,192,50,.5); }
-@media (max-width: 760px) { .ak-tools3 { grid-template-columns: 1fr 1fr; } .stl-2 { grid-template-columns: 1fr; } .stl-days small { font-size: 9.5px; } .ak-tmenu { inset-inline-start: 12px; } }
-@media (max-width: 420px) { .ak-tools3 button { padding: 12px; } .ak-tools3 small { display: none; } }
+@media (max-width: 760px) { .stl-2 { grid-template-columns: 1fr; } .stl-days small { font-size: 9.5px; } .ak-tmenu { inset-inline-start: 12px; } }
 
 /* owner (18 Nov): "not professional yet, doesn't follow the look and colours of the rest of the website; buttons and
    options look cheap; settings don't work". The chat now wears the site's own parts: Space Grotesk titles, mono
@@ -467,11 +446,9 @@ html[data-theme="dark"] .ak { --ak-bg: #3D3E3F; --ak-side: #222426; --ak-in: #4A
 .ak-plus { border-color: rgba(var(--ak-l),calc(.12 * var(--ak-k))) !important; color: var(--ak-ink2) !important; }
 .ak-plus.on { background: #26282B !important; border-color: #26282B !important; color: #F7C032 !important; }
 .ak-tmi { background: #26282B !important; color: #F7C032 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 3px 8px -4px rgba(0,0,0,.4) !important; }
-.ak-tools3 button { background: var(--ak-card) !important; border: 1px solid rgba(var(--ak-l),calc(.07 * var(--ak-k))) !important; box-shadow: 0 14px 30px -26px rgba(0,0,0,calc(.8 * var(--ak-sk))) !important; }
-.ak-tools3 button:hover { border-color: rgba(247,192,50,.7) !important; box-shadow: 0 0 0 3px rgba(247,192,50,.14), 0 14px 30px -24px rgba(0,0,0,calc(.8 * var(--ak-sk))) !important; }
-.ak-tools3 b, .ak-tmenu b { font-family: 'Space Grotesk', sans-serif !important; font-weight: 600 !important; }
+.ak-tmenu b { font-family: 'Space Grotesk', sans-serif !important; font-weight: 600 !important; }
 .ak-tmenu { background: var(--ak-card) !important; border-color: rgba(var(--ak-l),calc(.08 * var(--ak-k))) !important; }
-.ak-tmenu em, .ak-tools3 em { color: #26282B !important; background: #F7C032; border-color: #F7C032 !important; }
+.ak-tmenu em { color: #26282B !important; background: #F7C032; border-color: #F7C032 !important; }
 .stl { background: var(--ak-card) !important; border-color: rgba(var(--ak-l),calc(.08 * var(--ak-k))) !important; color: var(--ak-ink) !important; }
 .stl-h b { color: var(--ak-ink); }
 .stl-ic { background: #26282B !important; color: #F7C032 !important; box-shadow: none !important; }
@@ -763,7 +740,6 @@ body > .ak-scrim {
   .ak .ak-hello .ak-card .sp-p { font-size: 13px !important; }
   .ak .ak-hello .ak-start { gap: 8px !important; }
   .ak .ak-hello .ak-start > button { min-height: 56px !important; padding: 11px 13px !important; }
-  .ak .ak-hello .ak-codebtn { margin-top: 2px !important; }
 }
 
 /* R16: the tone picker is Samsoom's own — same size as every other control, no grey native select, opens upward */

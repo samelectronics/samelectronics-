@@ -58,9 +58,8 @@ html.se-pswitch .shop :is(.shop-hd, .shop-hd *, .deals-tabs .dt, .shop-cats > *)
 }
 
 /* checkout: "Send by" is the same track of tabs as the share and report windows */
-html body .ck-sw { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: #ECEEF0; } html body .ck-inv-sw .ck-sw { flex: 0 1 auto; }
+html body .ck-sw { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: #ECEEF0; }
 html body .ck-sw .ck-sw-b { height: 38px; padding: 0 13px 0 7px; border-radius: 10px; background: transparent; color: #4A4D52; } [dir='rtl'] body .ck-sw .ck-sw-b { padding: 0 7px 0 13px; } html body .ck-sw .ck-sw-b .ic { border-radius: 8px; }
 html body .ck-sw .ck-sw-b.on { background: #fff; color: #26282B; box-shadow: 0 4px 12px -6px rgba(38,40,43,.45); } html body .ck-sw .ck-sw-b:not(.on):hover { background: rgba(255,255,255,.65); box-shadow: 0 0 16px -4px rgba(247,192,50,.6); }
-html body .ck-ok .sp-acts { justify-content: center; }
 html[data-theme='dark'] body .ck-sw { background: #323334; } html[data-theme='dark'] body .ck-sw .ck-sw-b { color: #C9CCD0; } html[data-theme='dark'] body .ck-sw .ck-sw-b.on { background: #4A4B4D; color: #fff; }
 

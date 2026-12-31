@@ -8,7 +8,6 @@
 .fl-sc.t-w { color: #26282B; --l2: #26282B; --l0: rgba(38,40,43,.16); background: radial-gradient(100% 60% at 25% 0, #fff, rgba(255,255,255,0) 72%), linear-gradient(180deg, #F7F8F9 0, #EDEFF1 58%, #DFE2E5 78%, #EBEDEF 100%); }
 .fl-sc.t-y { color: #26282B; --l2: #fff; --l0: rgba(38,40,43,.18); background: radial-gradient(95% 58% at 22% 0, #FFD562, rgba(255,213,98,0) 72%), linear-gradient(180deg, #F7C032 0, #F7C032 55%, #EDB427 80%, #F3BB2D 100%); }
 .fl-sc.t-y .two { --l2: #26282B; }
-.fl-floor { position: absolute; left: -20%; right: -20%; bottom: 0; height: 34%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.09), rgba(255,255,255,0)); }
 .fl-h { position: absolute; z-index: 5; top: 13cqw; inset-inline-start: var(--m); width: calc(var(--v) * 100cqw - 2 * var(--m)); font-weight: 700; font-size: 11.6cqw; line-height: 1.06; letter-spacing: -.035em; text-align: start; }
 .fl-ln { display: block; width: 100%; }
 .fl-m { display: inline-block; overflow: hidden; vertical-align: top; padding: .02em .04em .12em 0; margin-bottom: -.12em; }
@@ -42,9 +41,6 @@
 .fl-part img { width: auto; height: 66cqw; max-width: 100%; object-fit: contain; filter: drop-shadow(0 2cqw 2.4cqw rgba(38,40,43,.28)); }
 .fl-ps { position: absolute; left: 20%; right: 20%; bottom: 8.5cqw; height: 7cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(38,40,43,.38), rgba(38,40,43,0)); }
 .fl-pn { position: absolute; bottom: 0; inset-inline-start: 0; font-weight: 700; font-size: 6.4cqw; letter-spacing: -.02em; }
-.fl-pal { position: relative; width: 100%; will-change: transform; }
-.fl-pal .fl-ps { left: 4%; right: 4%; bottom: -2%; height: 14cqw; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); }
-.fl-pal img { position: relative; }
 .fl-cart { display: grid; gap: 3cqw; }
 .fl-ci, .fl-cf { border-radius: 4.2cqw; overflow: hidden; background: #fff; box-shadow: 0 9cqw 14cqw -7cqw rgba(80,55,0,.65), 0 1cqw 3cqw rgba(80,55,0,.18); }
 .fl-mouse { position: absolute; left: 0; top: 0; z-index: 9; width: 7.4cqw; height: 7.4cqw; }
@@ -70,16 +66,6 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl-blade { position: absolute; inset: 0; z-index: 3; visibility: hidden; }
 .fl-wave { position: absolute; left: 50%; bottom: 0; width: 66cqw; height: 19cqw; border-radius: 50%; border: .7cqw solid #F7C032; opacity: 0; }
 .t-y .fl-wave { border-color: #3D3E3F; }
-.fl-hit { position: absolute; inset: 0; perspective: 190cqw; perspective-origin: calc(var(--v) * 50%) 55%; overflow: hidden; }
-.fl-hit.t-g { color: #fff; background: radial-gradient(90% 55% at 22% 0, rgba(255,255,255,.17), rgba(255,255,255,0) 70%), linear-gradient(180deg, #48494B 0, #3D3E3F 34%, #2B2D30 70%, #232528 100%); }
-.fl-hit.t-w { color: #26282B; background: linear-gradient(180deg, #F7F8F9 0, #EDEFF1 58%, #DFE2E5 78%, #EBEDEF 100%); }
-.fl-hit.t-y { color: #26282B; background: radial-gradient(95% 58% at 22% 0, #FFD562, rgba(255,213,98,0) 72%), linear-gradient(180deg, #F7C032 0, #F7C032 55%, #EDB427 80%, #F3BB2D 100%); }
-.fl-hit .fl-zone { top: 38cqw; }
-.fl-hit.t-w .fl-wave, .fl-hit.t-g .fl-wave { border-color: #F7C032; }
-.fl-obj { position: relative; will-change: transform; }
-.fl-obj img { width: auto; height: 78cqw; filter: drop-shadow(0 2cqw 2.4cqw rgba(38,40,43,.3)); }
-.fl-obj.box { width: 84cqw; } .fl-obj.box img { width: 100%; height: auto; }
-.fl-obj.card { width: 46cqw; border-radius: 4.6cqw; overflow: hidden; background: #fff; box-shadow: 0 9cqw 14cqw -7cqw rgba(0,0,0,.75); } .fl-obj.card img { width: 100%; height: auto; filter: none; }
 .fl-part.gr { padding-bottom: 14cqw; }
 .fl-part.gr img { width: 76cqw; height: auto; filter: none; }
 .fl-tags { position: absolute; bottom: 0; inset-inline-start: 0; display: flex; gap: 2.4cqw; }
@@ -114,17 +100,11 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 /* deep letters (Malayalam, Hindi, Arabic) keep their feet inside the mask */
 .fl-h .fl-m { padding: .08em .04em .38em 0; margin: -.08em 0 -.38em; }
 /* the hero's circuits (30 Dec, owner: "the circuits aren't like the home hero ones, they're broken, dead") */
-.fl-wires { position: absolute; inset: 0; } .fl-wires svg { width: 100%; height: 100%; overflow: visible; }
-.fl[dir='rtl'] .fl-wires svg { transform: scaleX(-1); }
-.fl-wires path, .fl-long path { fill: none; stroke: var(--wr); stroke-linejoin: round; }
-.fl-wires .e, .fl-long .e { stroke: var(--we); }
-.fl-wires .r, .fl-long .r { fill: var(--pd); fill-opacity: .32; } .fl-wires .p, .fl-long .p, .fl-wires .k, .fl-long .k { fill: var(--pd); } .fl-wires .k, .fl-long .k { fill: var(--sk); }
 .t-g { --wr: rgba(247,192,50,.5); --we: #FFCF45; --pd: #F7C032; --sk: #FFE08A; } .t-w { --wr: rgba(61,62,63,.24); --we: #F7B916; --pd: #F0B41E; --sk: #F7B916; } .t-y { --wr: rgba(61,62,63,.34); --we: #3D3E3F; --pd: #4A4636; --sk: #26282B; }
 /* one soft studio light behind the object, brighter when it lands */
 .fl-glow { position: absolute; left: 50%; top: 45%; width: 96cqw; height: 96cqw; margin: -48cqw 0 0 -48cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.34), rgba(247,192,50,.1) 55%, transparent); }
 /* three words alone on one long wall */
-.fl-run > .fl-wires { display: none; }
-.fl-wall { position: absolute; inset: 0; will-change: transform; } .fl-long { position: absolute; top: 0; height: 142cqw; width: 324cqw; inset-inline-start: calc(var(--v) * 50cqw - 62cqw); } .fl-long svg { display: block; width: 100%; height: 100%; overflow: visible; } .fl[dir='rtl'] .fl-long svg { transform: scaleX(-1); }
+.fl-wall { position: absolute; inset: 0; will-change: transform; }
 .fl-pw { position: absolute; top: 60cqw; inset-inline-start: calc(var(--i) * 100cqw + var(--m)); width: calc(var(--v) * 100cqw - 2 * var(--m)); height: 1.4em; display: grid; place-items: center; font-weight: 700; line-height: 1.4; letter-spacing: -.035em; white-space: nowrap; }
 .fl-pw > span { grid-area: 1 / 1; padding: 0 .06em; } .fl-pd { color: rgba(255,255,255,.1); }
 .fl-pf { color: #fff; --q: -15%; -webkit-mask-image: linear-gradient(90deg, #000 var(--q), transparent calc(var(--q) + 15%)); mask-image: linear-gradient(90deg, #000 var(--q), transparent calc(var(--q) + 15%)); } .fl[dir='rtl'] .fl-pf { -webkit-mask-image: linear-gradient(270deg, #000 var(--q), transparent calc(var(--q) + 15%)); mask-image: linear-gradient(270deg, #000 var(--q), transparent calc(var(--q) + 15%)); }
@@ -138,10 +118,7 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 
 /* R44.8 (owner, 30 Dec: "the background is still bland, the circuits inside are weak; effect quality, boom; bold techy shaded, faded
    titles that go up and down"): the wall is a real circuit board in relief, path traced like the cartons; light runs on it */
-.fl-bg { position: absolute; inset: 0; will-change: transform; } .fl[dir='rtl'] .fl-bg > .fl-wp, .fl[dir='rtl'] .fl-long > .fl-wp { transform: scaleX(-1); }
-.fl .fl-wp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.fl-ls { position: absolute; inset: 0; }
-.fl-wires .b, .fl-long .b { stroke: none; }
+.fl-bg { position: absolute; inset: 0; will-change: transform; }
 .t-g { --we: #FFE9A8; --pd: #FFE08A; --sk: #FFF6DC; } .t-w { --we: #FFD23F; --pd: #FFCF45; --sk: #FFE58C; } .t-y { --we: #FFF1C2; --pd: #FFE9A8; --sk: #FFFFFF; }
 .fl-h { width: calc(var(--v) * 100cqw - 2 * var(--m) - 3cqw); }
 /* shaded letters: light at the top, deeper at the foot */
@@ -166,7 +143,6 @@ html body .hia5 .fl-host { position: absolute; inset: 0; border-radius: inherit;
 .fl-pg { background: radial-gradient(closest-side, rgba(247,192,50,.34), transparent); }
 .fl-sc[data-s='logo'] .fl-em { top: 31cqw; } .fl-sc[data-s='logo'] .fl-name { top: 82.500cqw; } .fl-sc[data-s='logo'] .fl-sub { top: 94cqw; }
 /* 30 Dec night (owner: "the circuits in the iPad are still unrealistic and cartoonish"): fine copper; the light is thin and stays inside it */
-.fl-wires .p, .fl-long .p { fill: none; stroke: var(--pd); stroke-width: .34; }
 .t-g { --we: #FFD65A; --pd: #FFD65A; --sk: #FFE59A; } .t-w { --we: #FFC21A; --pd: #FFC21A; --sk: #FFD65A; } .t-y { --we: #FFE07A; --pd: #FFE07A; --sk: #FFE9A8; }
 /* the shading is painted inside the word's own box: room below for deep letters (the dots of the Arabic yeh, Hindi, Malayalam) */
 .fl .fl-w { padding-bottom: .36em; margin-bottom: -.36em; background-size: 100% 100%; }

@@ -182,16 +182,9 @@ html body .lvs-cine::after { content: ''; position: fixed; inset: 0; z-index: 3;
 .lvs-wave.b { animation-delay: calc(var(--hit) + 110ms); animation-duration: 1.1s; }
 .lvs-rays { position: fixed; left: 50%; top: 50%; width: 1300px; height: 1300px; margin: -650px; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(from 0deg, rgba(247, 192, 50, .30) 0 7deg, rgba(247, 192, 50, 0) 14deg 23deg, rgba(247, 192, 50, .16) 27deg 31deg, rgba(247, 192, 50, 0) 37deg 45deg); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent 96%); mask: radial-gradient(closest-side, #000 30%, transparent 96%); filter: blur(7px); animation: lvsRays .8s var(--hit) both, lvsTurn 60s linear infinite; }
 html body .lvs-cine .lvs { z-index: 4; animation: lvsSlam .5s var(--hit) cubic-bezier(.16, 1.1, .3, 1) both !important; }
-html body .lvs-cine .lvs .lvs-sam { animation-delay: calc(var(--hit) + .08s) !important; }
-html body .lvs-cine .lvs .lvs-sparks i { animation-delay: calc(var(--hit) + var(--t)) !important; }
-html body .lvs-cine .lvs .lvs-k { animation-delay: calc(var(--hit) + .16s) !important; }
 html body .lvs-cine .lvs .lvs-h { animation: lvsName .5s calc(var(--hit) + .22s) cubic-bezier(.2, 1.3, .35, 1) both !important; }
 html body .lvs-cine .lvs .lvs-p { animation-delay: calc(var(--hit) + .4s) !important; }
-html body .lvs-cine .lvs .lvs-rail { animation-delay: calc(var(--hit) + .5s) !important; }
-html body .lvs-cine .lvs .lvs-trk em { animation-delay: calc(var(--hit) + .65s) !important; }
-html body .lvs-cine .lvs .lvs-nd.now b { animation-delay: calc(var(--hit) + 1.2s), calc(var(--hit) + 1.7s) !important; }
-html body .lvs-cine .lvs .lvs-tokens > span { animation-delay: calc(var(--hit) + .6s + var(--k) * .05s) !important; }
-html body .lvs-cine .lvs .lvs-acts, html body .lvs-cine .lvs .lvs-x { animation-delay: calc(var(--hit) + .9s) !important; }
+html body .lvs-cine .lvs .lvs-acts { animation-delay: calc(var(--hit) + .9s) !important; }
 @keyframes lvsDark { to { opacity: 0; } }
 @keyframes lvsFlash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes lvsSpin { from { rotate: -40deg; } to { rotate: 40deg; } }
@@ -206,32 +199,12 @@ html body .lvs-cine .lvs .lvs-acts, html body .lvs-cine .lvs .lvs-x { animation-
 @media (prefers-reduced-motion: reduce) { html body .lvs-veil.lvs-cine, html body .lvs-cine .lvs, html body .lvs-cine .lvs .lvs-h, .lvs-rays { animation: none !important; } html body .lvs-cine::before, html body .lvs-cine::after, .lvs-wave { display: none; } }
 
 /* R43 · the earned-token pop-up: the token drops in big, hits with a ring of light, and the pill opens out of it */
-html body .mdt3.r36-md { min-height: 74px; gap: 15px !important; padding: 8px 52px 8px 9px !important; transform-origin: 38px 50%; }
-html[dir="rtl"] body .mdt3.r36-md { padding: 8px 9px 8px 52px !important; transform-origin: calc(100% - 38px) 50%; }
-html body .mdt3.r36-md .mdt3-tok { width: 58px; height: 58px; display: grid; place-items: center; animation: r43Drop .42s cubic-bezier(.5, 0, .9, .6) both, r43Bounce .4s .42s ease-out !important; }
-html body .mdt3.r36-md .mdt3-tx { gap: 5px; } html body .mdt3.r36-md .mdt3-tx b { font-size: 19px; }
-html body .mdt3.r36-md .mdt3-tx small { font-size: 11px; letter-spacing: .06em; }
-html body .mdt3.r36-md .mdt3-lv { min-width: 116px; gap: 6px; } html body .mdt3.r36-md .mdt3-lv small { font-size: 10.5px; letter-spacing: .06em; } html body .mdt3.r36-md .mdt3-lv b { font-size: 14px; }
-html body .mdt3.r36-md .mdt3-lv .bar { height: 5px; } html body .mdt3.r36-md .mdt3-lv .bar i { background: #F7C032; box-shadow: 0 0 10px rgba(247, 192, 50, .8); transform-origin: left; animation: r43Fill .9s .95s cubic-bezier(.2, .8, .2, 1) both; }
-html[dir="rtl"] body .mdt3.r36-md .mdt3-lv .bar i { transform-origin: right; }
-html body .mdt3.r36-md .mdt3-tx, html body .mdt3.r36-md .mdt3-lv { animation: r43Text .45s .6s cubic-bezier(.2, .8, .2, 1) both; } html body .mdt3.r36-md .mdt3-lv { animation-delay: .72s; }
-.r43-hit { position: absolute; left: 38px; top: 50%; width: 70px; height: 70px; margin: -35px; border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 0 0 3px #F7C032, 0 0 22px 4px rgba(247, 192, 50, .75); animation: r43Ring .7s .36s cubic-bezier(.1, .6, .3, 1); }
-html[dir="rtl"] .r43-hit { left: auto; right: 38px; }
 @keyframes r43Drop { from { opacity: 0; transform: translateY(-46px) rotate(-200deg) scale(3.4); } 55% { opacity: 1; } to { transform: none; } }
 @keyframes r43Bounce { 0% { scale: .84; } 45% { scale: 1.1; } 100% { scale: 1; } }
 @keyframes r43Ring { 0% { opacity: 1; transform: scale(.7); } 100% { opacity: 0; transform: scale(3.4); } }
 @keyframes r43Fill { from { transform: scaleX(0); } }
 @keyframes r43Text { from { opacity: 0; transform: translateX(-14px); } }
-@media (max-width: 560px) { html body .mdt3.r36-md { min-height: 68px; } html body .mdt3.r36-md .mdt3-tx b { font-size: 17px; } }
-@media (prefers-reduced-motion: reduce) { html body .mdt3.r36-md :is(.mdt3-tok, .mdt3-tx, .mdt3-lv, .bar i) { animation: none !important; } .r43-hit { display: none; } }
-html body .mdt3-dock.r36-stack > .mdt3.r36-md.r36-md { overflow: visible !important; column-gap: 16px !important; }
-html body .mdt3.r36-md > .r36-shine { position: absolute !important; border-radius: inherit; transform: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 236, 180, .55) 50%, transparent 60%) 160% 0 / 260% 100% no-repeat; animation: r43Shine 1s cubic-bezier(.3, .6, .2, 1) .6s 1 both; }
-html body .mdt3.r36-md > .r43-hit { position: absolute !important; }
 @keyframes r43Shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
-html body .mdt3.r36-md .r36-md-x { border-radius: 9px; }
-html body .mdt3.r36-md .mdt3-tok > * { transform: none; }
-html body .lvs .lvs-nd { padding: 0 6px; } html body .lvs .lvs-nd small { line-height: 1.25; overflow-wrap: normal; text-wrap: balance; }
-@media (max-width: 520px) { html body .lvs .lvs-nd { padding: 0 2px; } }
 
 /* R43 · the tour: the Next button's heart beats faster and harder toward the end; then Samsoom bursts out on the boom */
 html body .st-btn.st-beat { animation: stBeat calc(1.7s - var(--k) * 1.05s) ease-in-out infinite; }
@@ -429,10 +402,8 @@ html:not([data-theme="dark"]) body:not(#r0) .se-status-pop > span:nth-last-of-ty
 html[data-theme="dark"] body:not(#r0) .se-status-pop > span:nth-last-of-type(2) > span:is([style*="247"], [style*="font-weight: 700"], [style*="font-weight:700"]) { background: #F7C032 !important; color: #26282B !important; }
 html body:not(#r0) .se-status-pop > span:nth-last-of-type(2) > span:is([style*="247"], [style*="font-weight: 700"], [style*="font-weight:700"]) * { color: #26282B !important; }
 html body:not(#r0) .se-status-pop .se-status-acts { gap: 8px !important; margin-top: 12px !important; } html body:not(#r0) .se-status-pop .se-status-acts > * { flex: 1 1 0; min-width: 0; }
-html body:not(#r0) .se-status-pop .se-status-acts > :is(a, button), html body:not(#r0) .se-status-pop .se-status-acts .nv-wc { height: 38px !important; border-radius: 10px !important; border: 0 !important; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
-html body:not(#r0) .se-status-pop .se-status-acts .nv-wc { background: linear-gradient(180deg, #4A4C50, #2E3033) !important; color: #fff !important; }
+html body:not(#r0) .se-status-pop .se-status-acts > :is(a, button) { height: 38px !important; border-radius: 10px !important; border: 0 !important; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
 html[data-theme="dark"] body:not(#r0) .se-status-pop { background: linear-gradient(180deg, #4A4B4D, #3D3E3F) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html[data-theme="dark"] body:not(#r0) .se-status-pop .se-status-acts .nv-wc { background: linear-gradient(180deg, #636567, #4A4B4D) !important; }
 
 /* Dark mode (owner, 30 Dec): only pop-ups and system panels turn, in the site graphite, never black. White pages and white sections stay white. */
 html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .nb-list { background: linear-gradient(180deg, #4A4B4D, #3D3E3F) !important; border: 0 !important; outline: 0 !important; box-shadow: 0 24px 48px -12px rgba(0,0,0,.6) !important; }
@@ -489,8 +460,6 @@ html[data-theme="dark"] body:not(#r0):not(#r1):not(#r2) .cx2 .cx2-x { background
   html body:not(#r0):not(#r1) .cx2 .ct-swb { flex: 1 1 0; min-width: 0; padding-inline: 0 !important; justify-content: center; font-size: 0 !important; gap: 0 !important; }
   html body:not(#r0):not(#r1) .cx2 .ct-swb > span:not([class*="blg"]) { display: none !important; }
   html body:not(#r0):not(#r1) .cx2 .cx2-acts :is(.cx2-b, .cx2-b *) { white-space: normal !important; line-height: 1.15 !important; } html body:not(#r0):not(#r1) .cx2 .cx2-acts .cx2-b { text-align: center; padding-inline: 10px !important; overflow-wrap: anywhere; hyphens: auto; } }
-html body .lvs-x { right: auto; left: auto; inset-inline-end: 16px; }
-html:not([data-theme="dark"]) body:not(#r0):not(#r1) .lvs-b:not(.y) { background: #E6E8EC !important; }
 html body:not(#r0):not(#r1):not(#r2) .se-itp .se-itp-m, html body:not(#r0):not(#r1):not(#r2) .se-itp .se-itp-m * { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
 html[data-theme="dark"] body:not(#r0):not(#r1) .se-itp dt { color: #C9CCD0 !important; }
 html body .se-itp .se-itp-x { position: absolute; top: 12px; inset-inline-end: 12px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 9px; background: #E6E8EC; color: #26282B; display: grid; place-items: center; cursor: pointer; }
@@ -600,7 +569,6 @@ html:lang(ru) body #teardown h2 { line-height: 1.12 !important; }
 html body #teardown h2:has(.td-msg-ln) { padding-bottom: .16em; }
 /* DM: the level card is graphite to its foot, never black; level names never break inside a word */
 html[data-theme="dark"] body:not(#r0):not(#r1) .lvs { background: linear-gradient(180deg, #48494B, #3D3E3F 45%, #343536) !important; }
-html body:not(#r0) .lvs-nd small { hyphens: none !important; -webkit-hyphens: none !important; word-break: keep-all; overflow-wrap: normal; }
 /* P15: a button rises one pixel and sinks one pixel. No spring, no shrinking; the press itself is the spark in lib/press.ts */
 @media (hover: hover) {
   html body :is(button, [role="button"], a[class*="btn"], a[class*="cta"], a.sp-btn, a.wf-btn, a.dt, a.cx2-b):not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not([role="option"]):not([role="slider"]):not(.no-fx):is(:hover, :focus-visible) { translate: 0 -1px; filter: brightness(1.04) drop-shadow(0 5px 10px rgba(247,192,50,.26)); }
@@ -723,4 +691,4 @@ html.se-o-hold body:not(#r0):not(#r1):not(#r2) :is(header, #top, main section, .
 html body:not(#r0):not(#r1) #deals .dl-card-p > :is(b, s) { white-space: nowrap; }
 @media (max-width: 1100px) { html body:not(#r0):not(#r1) #deals .dl-card-p { gap: 0 6px; flex-wrap: wrap; } }
 /* phone part view: the photo note sits on its own line under the small pictures, it used to run off the screen */
-@media (max-width: 700px) { html body .pv-thumbs:not(#r0) { flex-wrap: wrap !important; } html body .pv-thumbs:not(#r0) > .pv-photo { flex: 0 0 100% !important; max-width: 100%; } }
+@media (max-width: 700px) { html body .pv-thumbs:not(#r0) { flex-wrap: wrap !important; } }

@@ -112,10 +112,8 @@
 .wf-seen .wf-pallet { animation: wfPallet .9s 1.2s cubic-bezier(.3, .7, .2, 1) both; }
 @keyframes wfPallet { 0% { transform: translateX(-560px); } 70% { transform: translateX(10px); } 82% { transform: translateX(-3px) scaleY(.97); } 100% { transform: none; } }
 .wf-pallet .deck { position: absolute; left: -14px; top: 276px; width: 436px; height: 36px; clip-path: polygon(0 36px, 52px 0, 436px 0, 384px 36px); background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 7px, rgba(70, 45, 15, .5) 7px 9px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .06) 0 3px, rgba(120, 80, 40, .07) 3px 9px), linear-gradient(180deg, #D6B07A, #C49A60); }
-.wf-pallet .deck2 { position: absolute; left: -14px; top: 312px; width: 384px; height: 12px; border-radius: 1px; background: repeating-linear-gradient(90deg, rgba(120, 80, 40, .1) 0 3px, rgba(255, 255, 255, .05) 3px 7px), linear-gradient(180deg, #B68A52, #9C7240); box-shadow: inset 0 1px 0 rgba(255, 230, 190, .5); }
 .wf-pallet .blk { position: absolute; top: 324px; width: 46px; height: 18px; background: linear-gradient(180deg, #8E6838, #6E4E28); box-shadow: inset 0 1px 0 rgba(255, 220, 170, .25); }
 .wf-pallet .b1 { left: -14px; } .wf-pallet .b2 { left: 155px; } .wf-pallet .b3 { left: 324px; }
-.wf-cshadow { position: absolute; left: -40px; right: -20px; top: 318px; height: 46px; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 32, 22, .55), rgba(40, 32, 22, 0)); filter: blur(2px); }
 .wf-stack { position: absolute; inset: 0; }
 
 /* cartons: lit top face, mid-tone front, darker side; corrugated flutes, tape with sheen, a barcoded label */
@@ -157,36 +155,14 @@
 .wf-sc { position: relative; height: 120px; border-radius: 14px; overflow: hidden; background: radial-gradient(70% 90% at 50% 20%, rgba(255, 220, 140, .16), rgba(255, 220, 140, 0)), linear-gradient(180deg, #34363A, #2A2C2F); }
 .wf-sc::after { content: ''; position: absolute; left: 20%; right: 20%; bottom: 10px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }
 /* repair: a phone with a driver turning a screw */
-.wf-sc-rep .ph { position: absolute; left: 50%; top: 14px; width: 50px; height: 92px; margin-left: -34px; border-radius: 10px; z-index: 1; background: linear-gradient(145deg, #5E6064, #2E3033); box-shadow: inset 0 0 0 1.5px #77797D, 0 8px 12px rgba(0, 0, 0, .45); }
-.wf-sc-rep .scr { position: absolute; inset: 4px; border-radius: 7px; background: linear-gradient(160deg, #1D2733, #0D1117 60%); overflow: hidden; }
-.wf-sc-rep .scr::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .25) 45%, rgba(255, 255, 255, 0) 60%); transform: translateX(-100%); animation: wfScr 3.2s ease-in-out infinite; }
 @keyframes wfScr { 0%, 40% { transform: translateX(-100%); } 80%, 100% { transform: translateX(100%); } }
-.wf-sc-rep .drv { position: absolute; left: 50%; top: 22px; z-index: 2; width: 12px; height: 74px; margin-left: 12px; transform-origin: 50% 100%; transform: rotate(28deg); animation: wfDrv 2.4s ease-in-out infinite; }
-.wf-sc-rep .drv::before { content: ''; position: absolute; left: 0; top: 0; width: 12px; height: 34px; border-radius: 5px 5px 3px 3px; background: linear-gradient(90deg, #F7C032, #F7C032 45%, #F7C032); box-shadow: 0 4px 6px rgba(0, 0, 0, .4); }
-.wf-sc-rep .drv i { position: absolute; left: 5px; top: 34px; width: 2.5px; height: 40px; background: linear-gradient(90deg, #8E9196, #F2F3F4, #8E9196); }
 @keyframes wfDrv { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(22deg) translateY(2px); } }
 /* traders: a hanging price tag that steps down */
-.wf-sc-trd .str { position: absolute; left: 50%; top: 0; width: 1.5px; height: 30px; background: #C9CBCE; }
-.wf-sc-trd .tag { position: absolute; left: 50%; top: 28px; width: 104px; height: 56px; margin-left: -52px; border-radius: 8px 8px 8px 8px; background: linear-gradient(160deg, #F7C032, #F7C032 55%, #F7C032); box-shadow: 0 10px 14px rgba(0, 0, 0, .4); transform-origin: 50% -2px; animation: wfSwing 3.6s ease-in-out infinite; clip-path: polygon(16% 0, 84% 0, 100% 22%, 100% 100%, 0 100%, 0 22%); }
-.wf-sc-trd .hole { position: absolute; left: 50%; top: 5px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #2A2C2F; }
-.wf-sc-trd .tag b { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font: 700 18px 'Space Grotesk', sans-serif; color: #26282B; }
-.wf-sc-trd .p1 { animation: wfP1 4.8s ease-in-out infinite; }
-.wf-sc-trd .p2 { opacity: 0; animation: wfP2 4.8s ease-in-out infinite; }
 @keyframes wfSwing { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 @keyframes wfP1 { 0%, 42% { opacity: 1; transform: none; } 50%, 92% { opacity: 0; transform: translateY(-14px); } 100% { opacity: 1; transform: none; } }
 @keyframes wfP2 { 0%, 42% { opacity: 0; transform: translateY(14px); } 50%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(14px); } }
 /* exporters: a plane on an arc above a carton */
-.wf-sc-exp svg { position: absolute; inset: 4px 10px 0; width: calc(100% - 20px); height: calc(100% - 4px); }
-.wf-sc-exp .arc { fill: none; stroke: rgba(247, 192, 50, .5); stroke-width: 1.5; stroke-dasharray: 3 5; }
-.wf-sc-exp .pl { fill: #fff; }
-.wf-sc-exp .box { position: absolute; left: 18px; bottom: 14px; width: 46px; height: 34px; z-index: 1; border-radius: 2px; background: linear-gradient(180deg, #D49A55, #B57C3B); box-shadow: inset 0 0 0 1px rgba(90, 55, 20, .4), 0 4px 6px rgba(0, 0, 0, .4); }
-.wf-sc-exp .box i { position: absolute; left: 43%; top: 0; width: 14%; height: 100%; background: rgba(255, 240, 210, .6); }
 /* bulk buyers: a list that ticks itself */
-.wf-sc-blk .clip { position: absolute; left: 50%; top: 12px; width: 108px; height: 96px; margin-left: -54px; display: flex; flex-direction: column; gap: 9px; padding: 16px 12px 10px; border-radius: 6px; background: linear-gradient(180deg, #F2F3F5, #E0E1E3); box-shadow: 0 10px 14px rgba(0, 0, 0, .4); }
-.wf-sc-blk .clip::before { content: ''; position: absolute; left: 50%; top: -5px; width: 40px; height: 12px; margin-left: -20px; border-radius: 3px; background: linear-gradient(180deg, #8E9196, #5E6064); }
-.wf-sc-blk .ln { display: flex; align-items: center; gap: 7px; }
-.wf-sc-blk .ln i { flex: none; width: 10px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px #5E6064; animation: wfTick 4.8s calc(var(--i) * .5s) infinite; }
-.wf-sc-blk .ln b { flex: 1; height: 4px; border-radius: 2px; background: #C9CBCE; }
 @keyframes wfTick { 0%, 8% { background: transparent; box-shadow: inset 0 0 0 1.5px #5E6064; } 14%, 80% { background: #2BB673; box-shadow: inset 0 0 0 1.5px #2BB673; } 90%, 100% { background: transparent; box-shadow: inset 0 0 0 1.5px #5E6064; } }
 
 /* ---------- how trade works: lights in order like a circuit ---------- */
@@ -271,7 +247,6 @@ html[dir='rtl'] .wf-seen .wf-tape-t { animation-direction: reverse; }
 .wf-ct3 { transform: translate(var(--x), var(--y)); }
 .wf-ct3.drop { animation: wfDrop3 .6s cubic-bezier(.55, 0, .85, .4) both; }
 @keyframes wfDrop3 { 0% { opacity: 0; transform: translate(var(--x), calc(var(--y) - 22%)); } 30% { opacity: 1; } 82% { transform: translate(var(--x), calc(var(--y) + .6%)); } 100% { opacity: 1; transform: translate(var(--x), var(--y)); } }
-.wf-full3 { animation: lbFade .5s both; }
 .wf-filmshine { position: absolute; inset: 0; pointer-events: none; overflow: hidden; -webkit-mask: url(/assets/pallet/full-600.webp) center / 100% 100% no-repeat; mask: url(/assets/pallet/full-600.webp) center / 100% 100% no-repeat; }
 .wf-filmshine::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 18%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .32), rgba(255, 255, 255, 0)); transform: translateX(-120%); animation: wfShine3 5s 1s ease-in-out infinite; mix-blend-mode: screen; }
 @keyframes wfShine3 { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(620%); } }
@@ -295,23 +270,13 @@ html[dir='rtl'] .wf-seen .wf-tape-t { animation-direction: reverse; }
 .wf-steps .node .ring { position: absolute; inset: -6px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(247, 192, 50, 0); animation: wfRing 3.6s calc(var(--i) * 1.2s + 2.4s) ease-in-out infinite; pointer-events: none; }
 @keyframes wfRing { 0%, 34%, 100% { box-shadow: 0 0 0 2px rgba(247, 192, 50, 0), 0 0 0 0 rgba(247, 192, 50, 0); } 8%, 22% { box-shadow: 0 0 0 2.5px #F7C032, 0 0 18px 2px rgba(247, 192, 50, .55); } }
 /* who we supply: real renders */
-.wf-sc-rep .rph { position: absolute; left: -6%; top: -38%; width: 112%; aspect-ratio: 1280 / 880; }
-.wf-sc-rep .rph img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.wf-sc-rep .rscr { animation: wfScr3 4.4s cubic-bezier(.45, 0, .2, 1) infinite; }
 @keyframes wfScr3 { 0%, 12% { transform: translateY(-26%); opacity: 0; } 22% { opacity: 1; } 46% { transform: translateY(0); } 47% { transform: translateY(.6%); } 48%, 88% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
-.wf-sc-rep .click { position: absolute; left: 38%; top: 44%; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(247, 192, 50, .6) 40%, rgba(247, 192, 50, 0)); opacity: 0; mix-blend-mode: screen; animation: wfClick 4.4s infinite; }
 @keyframes wfClick { 0%, 45% { opacity: 0; transform: scale(.4); } 49% { opacity: 1; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.4); } }
-.wf-sc-rep .ph, .wf-sc-rep .drv { display: none; }
-.wf-sc-exp .box3 { position: absolute; left: 14px; bottom: 10px; z-index: 1; width: 78px; animation: wfFly 4.8s cubic-bezier(.45, 0, .2, 1) infinite; }
-.wf-sc-exp .box3 img { display: block; width: 100%; }
-.wf-sc-exp .lbl3 { position: absolute; left: 12%; top: 40%; padding: 2px 4px; border-radius: 2px; background: #F7C032; font: 700 7px 'JetBrains Mono', monospace; font-style: normal; color: #26282B; opacity: 0; transform: scale(1.8) rotate(-8deg); animation: wfLbl 4.8s infinite; }
 @keyframes wfLbl { 0%, 14% { opacity: 0; transform: scale(1.8) rotate(-8deg); } 20%, 100% { opacity: 1; transform: scale(1) rotate(-8deg); } }
 @keyframes wfFly { 0%, 30% { transform: none; opacity: 1; } 70% { transform: translate(150px, -50px) scale(.4); opacity: 1; } 76%, 90% { transform: translate(170px, -40px) scale(.3); opacity: 0; } 100% { transform: none; opacity: 0; } }
-.wf-sc-blk .qstamp { position: absolute; right: -10px; bottom: 30px; padding: 3px 8px; border-radius: 4px; font: 700 12px 'Space Grotesk', sans-serif; font-style: normal; letter-spacing: .1em; color: #1D8A55; box-shadow: inset 0 0 0 2px #1D8A55; transform: rotate(-12deg) scale(1.8); opacity: 0; mix-blend-mode: multiply; animation: wfQ 4.8s infinite; }
 @keyframes wfQ { 0%, 52% { opacity: 0; transform: rotate(-12deg) scale(1.8); } 58%, 92% { opacity: 1; transform: rotate(-12deg) scale(1); } 100% { opacity: 0; } }
-.wf-sc-trd .tag { animation-name: wfTag3; }
 @keyframes wfTag3 { 0% { transform: translateY(-80px) rotate(-30deg); } 18% { transform: translateY(0) rotate(14deg); } 30% { transform: rotate(-9deg); } 42% { transform: rotate(5deg); } 54%, 80% { transform: rotate(0); } 92%, 100% { transform: translateY(120px) rotate(20deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .wf-seen .wf-tape-t, .wf-steps .node .ring, .wf-sc-rep .rscr, .wf-sc-exp .box3 { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wf-seen .wf-tape-t, .wf-steps .node .ring { animation: none; } }
 .wf-tiers { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
 .wf-tiers li { padding-inline: 8px !important; }
 html[dir='rtl'] .wf-range::-webkit-slider-runnable-track { background: linear-gradient(270deg, #F7C032 var(--f), rgba(255, 255, 255, .1) var(--f)); }
@@ -403,8 +368,6 @@ html[dir='rtl'] .wf-real > svg:last-child { transform: scaleX(-1); }
 .wf-send2.wa { background: #25D366; } .wf-send2.wc { background: #25D366; }
 .wf-send2:hover { transform: translateY(-1px); filter: brightness(1.05); }
 .wf-send2 .ct-ic { width: 18px; height: 18px; color: #fff; }
-.duo-ic { display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 10px; }
-.duo-ic .ct-ic.wa { color: #25D366; width: 18px; height: 18px; } .duo-ic .ct-ic.wc { color: #25D366; width: 18px; height: 18px; }
 .wf-btn.duo { display: inline-flex; align-items: center; }
 .mt-go2.duo { display: inline-flex; align-items: center; }
 .wf-send2.more { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }

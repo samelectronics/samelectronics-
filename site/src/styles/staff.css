@@ -118,14 +118,8 @@ textarea.cr-in { height: auto; padding: 9px 11px; resize: vertical; line-height:
 .cr-bigav img { width: 100%; height: 100%; object-fit: cover; } .cr-bigav small { position: absolute; bottom: 0; left: 0; right: 0; padding: 3px; background: rgba(0,0,0,.6); color: #fff; font: 600 9px Inter, sans-serif; opacity: 0; transition: opacity .2s; } .cr-bigav:hover small { opacity: 1; }
 .cr-prof { display: flex; gap: 18px; align-items: center; } .cr-prof > .cr-form { flex: 1; }
 .cr-perms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; } .cr-perms label { flex-direction: row !important; align-items: center; gap: 6px !important; padding: 7px 9px; border-radius: 8px; background: #F6F6F7; color: #26282B !important; font-size: 12.5px !important; } .cr-perms label.on { background: #F7C032; }
-.cr-login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(70% 60% at 50% 0%, rgba(247,192,50,.2), rgba(247,192,50,0) 60%), linear-gradient(180deg, #2E3033, #1F2023); }
-.cr-lcard { position: relative; width: min(420px, 100%); display: flex; flex-direction: column; gap: 16px; padding: 70px 28px 24px; border-radius: 24px; background: #fff; box-shadow: 0 40px 100px -30px rgba(0,0,0,.7); }
-.cr-lsam { position: absolute; left: 50%; top: -54px; margin-left: -54px; width: 108px; height: 108px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #FFD566, #F7C032 65%); box-shadow: 0 0 0 6px #fff, 0 18px 40px -10px rgba(0,0,0,.5); overflow: hidden; }
-.cr-lcard .cr-brand { color: #26282B; border-color: #ECEDEF; justify-content: center; } .cr-lcard .cr-brand small { color: #26282B; letter-spacing: .14em; font-family: 'JetBrains Mono', monospace; }
-.cr-lcard form { display: flex; flex-direction: column; gap: 12px; } .cr-lcard label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: #5E6064; } .cr-lcard .cr-in { height: 46px; }
 .cr-demo { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: #ECEDEF; font-size: 12.5px; color: #5A4200; }
 .cr-demo button { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border: 0; border-radius: 8px; background: rgba(255,255,255,.7); cursor: pointer; font: 500 12.5px Inter, sans-serif; color: #26282B; } .cr-demo button:hover { background: #fff; } .cr-demo button small { color: #8C9096; }
-.cr-back { text-align: center; color: #8C9096; font-size: 13px; text-decoration: none; } .cr-back:hover { color: #26282B; }
 @media (max-width: 1100px) { .cr-grid { grid-template-columns: 1fr 1fr; } .cr-grid > .span3, .cr-grid > .span2 { grid-column: 1 / -1; } }
 @media (max-width: 860px) {
   .cr { grid-template-columns: 1fr; } .cr-side { position: fixed; z-index: 95; left: 0; width: 260px; transform: translateX(-105%); transition: transform .3s; box-shadow: 20px 0 60px rgba(0,0,0,.4); } .cr-side.open { transform: none; }
@@ -155,7 +149,6 @@ textarea.cr-in { height: auto; padding: 9px 11px; resize: vertical; line-height:
 .dft-cl { display: flex; flex-direction: column; gap: 6px; } .dft-cl label { display: grid; grid-template-columns: 20px 1fr; gap: 0 8px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid #E6E8EA; cursor: pointer; font-size: 13.5px; } .dft-cl small { grid-column: 2; color: #8C9096; } .dft-cl input { accent-color: #1E5BD8; }
 .dft-pr { width: 90px; height: 32px; }
 .dft-box > .cr-err { padding: 0 20px 8px; }
-.cr-lcard { max-width: calc(100vw - 32px) !important; box-sizing: border-box; }
 /* R9 · Excel import & price lists */
 .xl-drop { display: flex; flex-direction: column; gap: 4px; padding: 22px; border: 2px dashed rgba(247,192,50,.6); border-radius: 14px; background: rgba(247,192,50,.06); cursor: pointer; text-align: center; } .xl-drop:hover { background: rgba(247,192,50,.14); } .xl-drop small { color: #8C9096; }
 .xl-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 14px; } .xl-map label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; }

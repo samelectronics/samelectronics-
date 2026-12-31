@@ -481,48 +481,20 @@ header .scp-4c08dbd8:active{transform:scale(.95)}
 .scp-9735d96e:hover{background:#E6E8EA !important}
 .scp-fe3982c3:hover{color:#26282B !important;box-shadow:0 0 30px rgba(247,192,50,.6) !important}
 .scp-8a3ebd05:hover{color:#26282B !important;background:#F2F3F4 !important}
-.scp-79294bcc:hover{transform:translateY(-2px) !important;box-shadow:0 14px 30px rgba(26,27,29,.3) !important}
-.scp-dcb3e0a8:hover{background:rgba(26,27,29,.06) !important}
-.scp-8c36d164:hover{--sp:.6 !important;transform:translateY(-4px) !important;box-shadow:inset 0 0 0 1px rgba(247,192,50,.45),0 18px 36px rgba(0,0,0,.3) !important}
-.scp-cbf0b285:hover{color:#FFFFFF !important;background:#26282B !important}
-.scp-44ed8c98:hover{color:#26282B !important;box-shadow:0 0 26px rgba(247,192,50,.55) !important}
-.scp-9ee067bf:hover{color:#FFFFFF !important;border-color:#F7C032 !important}
-.scp-c54aea0f:hover{background:#26282B !important;color:#FFFFFF !important}
-.scp-1d9b91a1:hover{transform:translateY(-6px) rotateY(180deg) !important}
-.scp-4ede20eb:hover{--sp:.55 !important;transform:translateY(-6px) !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6),0 24px 50px rgba(26,27,29,.16) !important}
-.scp-b327c115:hover{color:#FFFFFF !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6) !important}
-.scp-71188bbf:hover{transform:translateY(-2px) !important;box-shadow:0 14px 30px rgba(38,40,43,.3) !important}
-.scp-68db49c6:hover{background:rgba(38,40,43,.08) !important}
-.scp-44c25a65:hover{transform:translateY(-4px) !important}
-.scp-c69c1c01:hover{color:#26282B !important;transform:translateY(-2px) !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6),0 18px 40px rgba(26,27,29,.12) !important}
-.scp-0901e87a:focus{border-color:#F7C032 !important;box-shadow:0 0 0 3px rgba(247,192,50,.2) !important}
-.scp-fa63c78a:hover{color:#26282B !important;box-shadow:0 0 30px rgba(247,192,50,.55) !important}
-.scp-f613627f:hover{box-shadow:0 0 24px rgba(247,192,50,.5) !important}
 .scp-c7f2fba0:hover{box-shadow:0 0 22px -3px rgba(247, 192, 50, .6) !important}
 .scp-4cbed5d4:hover{color:#FFFFFF !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6) !important}
 .scp-f2a4cf2e:hover{color:#F7C032 !important}
 .scp-280e4324:hover{border-color:#F7C032 !important;color:#FFFFFF !important}
-.scp-413b5d20:hover{transform:translateY(-3px) !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6),0 0 18px rgba(247,192,50,.25),0 12px 24px rgba(0,0,0,.3) !important}
-.scp-7304ea42:hover{transform:translateY(-3px) !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6) !important}
-.scp-9e90b5b0:hover{transform:translateY(-3px) !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6),0 0 18px rgba(247,192,50,.25) !important}
 .scp-7173f7a2:hover{color:#FFFFFF !important;background:rgba(247,192,50,.08) !important}
 .scp-bc9ab66b:hover{background:#F7C032 !important}
 .scp-baa4ae77:focus{border-color:#F7C032 !important}
 .scp-90837cfd:hover{transform:translateY(-1px) !important;box-shadow:0 0 34px rgba(247,192,50,.65) !important}
-.scp-4401c430:hover{background:rgba(247,192,50,.12) !important}
 .scp-bd4aecc6:hover{box-shadow:0 0 30px rgba(247,192,50,.45) !important}
 .scp-6a9c9ea7:hover{transform:translateY(-2px) !important;box-shadow:0 0 30px rgba(247,192,50,.35) !important}
 .scp-8a8c095f:hover{transform:translateY(-2px) !important;border-color:#F7C032 !important}
 .scp-077cdbd8:hover{transform:translateY(-2px) !important;box-shadow:0 10px 24px rgba(38,40,43,.3) !important}
 .scp-b08bac3b:hover{transform:translateY(-2px) !important}
 .scp-c103143e:hover{transform:translateY(-2px) !important;box-shadow:0 0 30px rgba(247,192,50,.45) !important}
-.scp-0ab9b9d5:hover{color:#26282B !important;transform:translateY(-2px) !important;box-shadow:0 0 30px rgba(247,192,50,.55) !important}
-.scp-c70f18f8:hover{box-shadow:0 0 30px rgba(247,192,50,.55) !important}
-.scp-7796087e:hover{box-shadow:0 0 22px -3px rgba(247, 192, 50, .6) !important}
-.scp-facaa0da:hover{animation-play-state:paused !important}
-.scp-38895ad2:hover{transform:translateY(-6px) !important;box-shadow:0 0 22px -3px rgba(247, 192, 50, .6),0 26px 50px rgba(0,0,0,.35) !important}
-.scp-7f19569c:hover{background:#F7C032 !important;color:#26282B !important;border-color:#F7C032 !important}
-.scp-c5046113:hover{color:#26282B !important;transform:translateY(-2px) !important;box-shadow:0 0 34px rgba(247,192,50,.55) !important}
 
 @keyframes smPoint{0%,100%{transform:rotate(var(--a))}45%{transform:rotate(calc(var(--a) - 9deg))}60%{transform:rotate(calc(var(--a) + 3deg))}}
 @keyframes smChin{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) + 6deg))}}

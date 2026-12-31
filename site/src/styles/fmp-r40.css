@@ -33,7 +33,6 @@ html body .dp-modal .dp-ck { display: grid; place-items: center; flex: none; wid
   html body .dp-panel.dp-modal { padding: 16px !important; }
   html body .dp-modal .dp-brands { flex-wrap: nowrap; overflow-x: auto !important; scrollbar-width: none; margin: 0 -16px; padding-inline: 16px; }
   html body .dp-modal .dp-list { grid-template-columns: minmax(0, 1fr); }
-  html body .dp-modal .dp-kinds .dp-kph { display: none; }
   .fp-ser button { gap: 7px; }
   .fp-sg { flex-direction: row; align-items: center; flex: none; } .fp-sg + .fp-sg { margin: 0; } .fp-sgh { padding: 0 6px 0 2px; gap: 6px; white-space: nowrap; }
 }

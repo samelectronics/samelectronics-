@@ -56,17 +56,8 @@ section.cx { background: var(--mat-grey) !important; color: #FFFFFF !important; 
 .cx .cx-h > span:first-child, .cx .cx-h { color: #FFFFFF !important; }
 .cx .cx-h > span:nth-child(2), .cx .cx-h > span:last-child:not(:first-child) { color: #F7C032 !important; }
 .cx .cx-p { color: #C9CCD0 !important; }
-.cx .cx-pick { border-bottom-color: rgba(255,255,255,.14) !important; }
-.cx .cx-pick button, .cx .cx-pick button b, .cx .cx-pick button small { color: #FFFFFF !important; }
-.cx .cx-pick button.on b { color: #F7C032 !important; }
-.cx .cx-pick button::after { background: #F7C032 !important; }
-.cx .cx-form, .cx .cx-form label, .cx .cx-lvl-h, .cx .cx-lvl-h * { color: #FFFFFF; }
-.cx .cx-steps::before { background: linear-gradient(90deg, #F7C032, rgba(247,192,50,.25)) !important; }
-.cx .cx-steps li > i { background: #F7C032 !important; color: #26282B !important; box-shadow: 0 0 0 5px rgba(247,192,50,.18) !important; }
-.cx .cx-steps li b { color: #FFFFFF !important; } .cx .cx-steps li small { color: #A7ABB1 !important; }
 .cx .cx-btn { background: #F7C032 !important; color: #26282B !important; }
 .cx .cx-trace path { stroke: rgba(247,192,50,.35); }
-.cx .cx-form > label, .cx .cx-form > span, .cx .cx-form b, .cx .cx-form small:not(.cx-lvl-bat *) { color: #FFFFFF !important; }
 
 /* Story → YELLOW (the polaroid cards stay white) */
 section.st { background: var(--mat-yellow) !important; color: #26282B !important; }

@@ -104,14 +104,6 @@ footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0
 /* Home end-of-doc p.16 (Worldwide): "the carton being packed is cartoonish, not realistic". Same animation hooks, a real-looking box:
    corrugated front face with flutes and a lit top edge, a darker right side face for depth, rolled flaps with a bevel, matte tape with a sheen,
    soft contact shadow on the floor. */
-.nwp .pk-all::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 210px; height: 22px; margin-left: -105px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.65), rgba(0,0,0,0)); z-index: 0; }
-.nwp .pk-ctn { width: 150px; height: 84px; margin-left: -85px; border-radius: 2px; background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.07) 18%, rgba(255,255,255,0) 60%, rgba(0,0,0,.16)), linear-gradient(180deg, #DDB57F 0%, #CB9E62 40%, #B98B50 78%, #A67A44 100%); box-shadow: inset 0 1px 0 rgba(255,238,205,.7), inset 0 -12px 16px rgba(80,46,12,.38), inset 0 0 0 1px rgba(95,58,22,.45), 0 3px 5px rgba(0,0,0,.45); }
-.nwp .pk-ctn::before { opacity: .55; background: repeating-linear-gradient(90deg, rgba(95,58,22,.28) 0 1px, rgba(255,235,200,.12) 1px 3px, transparent 3px 6px); }
-.nwp .pk-ctn::after { content: ''; position: absolute; left: 100%; top: 0; width: 22px; height: 100%; transform-origin: left top; transform: skewY(-26deg); background: linear-gradient(90deg, #946A3A, #7B5630); box-shadow: inset 0 0 0 1px rgba(60,35,10,.4); }
-.nwp .pk-flap { top: -26px; height: 26px; background: linear-gradient(0deg, #C99C60, #E3BE8A 70%, #EFD0A0); box-shadow: inset 0 -2px 3px rgba(90,55,20,.35); }
-.nwp .pk-tape { height: 14px; top: -2px; background: linear-gradient(180deg, #FFD24A 0%, #F7C032 55%, #D9A21C 100%); box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
-.nwp .pk-sweep { background: linear-gradient(100deg, rgba(255,210,74,0), rgba(255,226,140,.55), rgba(255,210,74,0)); }
-.nwp .pk-lbl { background: linear-gradient(180deg, #F7F8FA, #E8E9EB); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 5px rgba(0,0,0,.4); }
 
 /* Home end-of-doc p.16 (Sam Charge steps, "like the steps in Stock up"): each step is a grey graphite bulb that LIGHTS UP into yellow in turn (1, 2, 3),
    with the wire between them filling with light, and then all three switch off and start over. No ring. */
@@ -119,33 +111,11 @@ footer .ft-mark::after { background-image: linear-gradient(100deg, transparent 0
 @keyframes cxB2 { 0%, 22% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 26%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
 @keyframes cxB3 { 0%, 40% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } 44%, 82% { background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); color: #26282B; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 0 14px 3px rgba(247,192,50,.75), 0 0 42px 10px rgba(247,192,50,.32); } 92%, 100% { background: #34363A; color: #8C9096; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5); } }
 @keyframes cxWire { 0%, 8% { transform: scaleX(0); } 52%, 82% { transform: scaleX(1); } 92%, 100% { transform: scaleX(0); } }
-#circuit .cx-steps li > i { background: #34363A !important; color: #8C9096 !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), inset 0 3px 7px rgba(0,0,0,.5) !important; }
-#circuit .cx-steps li:nth-child(1) > i { animation: cxB1 6s .3s infinite both !important; }
-#circuit .cx-steps li:nth-child(2) > i { animation: cxB2 6s .3s infinite both !important; }
-#circuit .cx-steps li:nth-child(3) > i { animation: cxB3 6s .3s infinite both !important; }
-#circuit .cx-steps::before { background: rgba(255,255,255,.14) !important; }
-#circuit .cx-steps::after { content: ''; position: absolute; left: 14px; right: 14px; top: 13px; height: 2px; transform-origin: left; background: linear-gradient(90deg, #F7C032, #FFD24A); box-shadow: 0 0 10px rgba(247,192,50,.85); animation: cxWire 6s .3s infinite both; }
-html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
-@media (prefers-reduced-motion: reduce) { #circuit .cx-steps li > i, #circuit .cx-steps::after { animation: none !important; } #circuit .cx-steps li > i { background: #F7C032 !important; color: #26282B !important; } }
 
 /* Home end-of-doc p.25 (achievements): "the achievement pop-ups are messy and the design is not heavy and wow". Same white system card, but the token is bigger
    and lands with a tier-coloured burst, a light sweep runs across the card, the type is larger and the layout is one tidy row. */
-.mdt3 { overflow: hidden !important; padding: 10px 24px 12px 10px !important; gap: 16px !important; }
-.mdt3-tok { position: relative; display: grid; place-items: center; width: 58px; height: 58px; flex: none; }
-.mdt3-tok > * { transform: scale(1.38); filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
-.mdt3-tok::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; background: radial-gradient(closest-side, rgba(247,192,50,.6), rgba(247,192,50,0)); animation: mdt3Burst 1.25s .2s ease-out both; pointer-events: none; }
-.mdt3.t-bronze .mdt3-tok::before { background: radial-gradient(closest-side, rgba(205,127,50,.65), rgba(205,127,50,0)); }
-.mdt3.t-silver .mdt3-tok::before { background: radial-gradient(closest-side, rgba(176,190,208,.7), rgba(176,190,208,0)); }
-.mdt3.t-platinum .mdt3-tok::before { background: radial-gradient(closest-side, rgba(140,215,255,.65), rgba(140,215,255,0)); }
 @keyframes mdt3Burst { 0% { transform: scale(.2); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
-.mdt3::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 38%, rgba(247,192,50,.3) 50%, transparent 62%); transform: translateX(-120%); animation: mdt3Sweep 1.3s .5s ease-out both; }
 @keyframes mdt3Sweep { to { transform: translateX(120%); } }
-.mdt3-tx { gap: 4px !important; }
-.mdt3-tx small { font-size: 10.5px !important; }
-.mdt3-tx b { font-size: 18px !important; }
-.mdt3-lv b { font-size: 13px !important; }
-.mdt3-lv .bar { height: 5px !important; }
-@media (prefers-reduced-motion: reduce) { .mdt3-tok::before, .mdt3::after { animation: none; opacity: 0; } }
 
 /* Home end-of-doc, phone review: the repair estimate ("AED 160–185" and "45–90 min") ran past the card edge on 390px phones; the two values now shrink to
    fit their own column and the pair wraps instead of clipping. */
@@ -163,15 +133,6 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 @keyframes cxT2 { 0%, 22% { -webkit-text-fill-color: #8C9096; } 26%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
 @keyframes cxL3 { 0%, 40% { opacity: 0; transform: scale(.7); } 44%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(.9); } }
 @keyframes cxT3 { 0%, 40% { -webkit-text-fill-color: #8C9096; } 44%, 82% { -webkit-text-fill-color: #26282B; } 92%, 100% { -webkit-text-fill-color: #8C9096; } }
-#circuit .cx-steps li > i { isolation: isolate; }
-#circuit .cx-steps li > i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; background: radial-gradient(circle at 38% 30%, #FFE08A, #F7C032 58%, #D99F1C); box-shadow: 0 0 0 4px rgba(247,192,50,.18), 0 0 18px rgba(247,192,50,.85); opacity: 0; }
-#circuit .cx-steps li:nth-child(1) > i { animation: cxT1 6s .3s infinite both !important; }
-#circuit .cx-steps li:nth-child(1) > i::after { animation: cxL1 6s .3s infinite both; }
-#circuit .cx-steps li:nth-child(2) > i { animation: cxT2 6s .3s infinite both !important; }
-#circuit .cx-steps li:nth-child(2) > i::after { animation: cxL2 6s .3s infinite both; }
-#circuit .cx-steps li:nth-child(3) > i { animation: cxT3 6s .3s infinite both !important; }
-#circuit .cx-steps li:nth-child(3) > i::after { animation: cxL3 6s .3s infinite both; }
-@media (prefers-reduced-motion: reduce) { #circuit .cx-steps li > i::after { animation: none !important; opacity: 1; } #circuit .cx-steps li > i { animation: none !important; -webkit-text-fill-color: #26282B; } }
 
 /* Home end-of-doc p.14 ("the yellow in the pallet builder looks dead and cheap"): the stage was one flat gold gradient with the pallet floating in it.
    H.8.1b: plus a soft beam from the key light onto the pallet and a pool of light on the floor where it stands (no horizon line, owner).
@@ -197,14 +158,10 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 
 
 /* Level-complete show (end of home p.25): bigger, heavier tokens that land with a glow, a ring of light behind the row, and a one-off shake of the card as the tokens arrive */
-.lvs-tokens { gap: 12px !important; margin: 26px 0 10px !important; position: relative; }
-.lvs-tokens::before { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 150%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: -1;
-  background: radial-gradient(closest-side, rgba(247,192,50,.45), rgba(247,192,50,.12) 60%, rgba(247,192,50,0)); animation: lvsGlow 1.6s .8s ease-out both; }
-.lvs-tokens > span { filter: drop-shadow(0 8px 10px rgba(38, 40, 43,.4)); }
 @keyframes lvsGlow { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .lvs { animation: lvsCard .6s cubic-bezier(.2,1.25,.35,1) both, lvsShake .5s 1.1s ease-in-out both; }
 @keyframes lvsShake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lvs { animation: lvsCard .6s both; } .lvs-tokens::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lvs { animation: lvsCard .6s both; } }
 
 /* Final Home pass · every maker logo sits in the same 78×19 box and is fitted inside it, so wordmarks and emblems read at a comparable size */
 .hb-tk .tk-logo1 { width: 88px; height: 26px; }
@@ -222,11 +179,6 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .tm-band { background-image: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 50%, rgba(150, 100, 0, .08)); }
 
 /* final Home (item 8): the Packed carton is a three-face object: lit top with folding flaps and a taped seam, front with flutes and the label, darker right side, contact + soft cast shadow. */
-.nwp .pk-back, .nwp .pk-front { position: absolute; left: 50%; bottom: 12px; margin-left: -110px; overflow: visible; }
-.nwp .pk-back { z-index: 0; } .nwp .pk-front { z-index: 2; }
-.nwp .pk-item { z-index: 1; bottom: 74px; left: calc(50% - 22px); margin-left: -32px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
-.nwp .pk-all::after, .nwp .pk-ctn { display: none !important; }
-.nwp .pk-lbl { left: calc(50% - 62px); margin-left: 0; bottom: 36px; width: 76px; z-index: 3; }
 
 /* final Home (item 10): both branch cards share one skeleton (map, status label, title, line, today row, 4 actions) and equal height; a clear ending under the stats */
 .st-br-g { align-items: stretch; }
@@ -234,16 +186,10 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .st-bc .st-today { min-height: 24px; }
 .st-bc .st-acts4 { margin-top: auto; padding-top: 6px; }
 .st-end { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 56px auto 8px; text-align: center; max-width: 640px; }
-.st-end-line { display: block; width: 1px; height: 56px; background: linear-gradient(180deg, rgba(38,40,43,0), #26282B); position: relative; }
-.st-end-line::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #26282B; box-shadow: 0 0 10px 2px rgba(38, 40, 43, .35); }
 .st-end b { margin-top: 10px; font: 700 clamp(20px, 2.4vw, 28px)/1.25 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #26282B; }
 .st-end span { font: 500 15px Inter, sans-serif; color: #4A4D52; }
 
 /* final Home (item 9): building a real card, step by step; the three cards share one medallion (same logo size, inset depth, pattern strength) */
-.cx-sl { display: flex; align-items: center; gap: 10px; margin: 18px 0 8px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #F7C032; }
-.cx-sl i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-style: normal; font-size: 11px; letter-spacing: 0; color: #26282B; background: #F7C032; box-shadow: 0 0 10px rgba(247, 192, 50, .5); }
-.cx-form label > .cx-sl { margin-top: 6px; }
-.cx-lvl-h b.cx-sl { margin: 0; }
 .cx-card .cx-med .coin img { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .35)) drop-shadow(0 -1px 1px rgba(0, 0, 0, .55)); }
 .cx-card .cx-guil { opacity: .85; }
 
@@ -252,10 +198,6 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 .tm-rail { left: 12px !important; right: 12px !important; }
 
 /* final Home (item 13): the hearts rise inside the phone screen (right and left action rails), never over the bezel; the screen clips everything else */
-.fw-hearts i { left: calc(54px + var(--x)); }
-.fw-hearts i.L { left: calc(-94px + var(--x)); }
-@media (max-width: 640px) { .fw-hearts i { left: calc(40px + var(--x)); } .fw-hearts i.L { left: calc(-76px + var(--x)); } }
-.fw-phone .fw-screen { overflow: hidden; clip-path: inset(0 round 32px); }
 
 /* final Home (item 14): the Request Console's right side is a complete column: the printed work order, then what happens next, level with the form */
 .vs-printer { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
@@ -270,10 +212,6 @@ html[dir='rtl'] #circuit .cx-steps::after { transform-origin: right; }
 @media (prefers-reduced-motion: reduce) { .vs-next i { animation: none; } }
 
 /* final Home (item 15): the finale lights come sooner (spotlights ~1.5 s, logo power-on ~1.4 s) and the three promises are one graphite family with a Teardown-style dust drift */
-#finale.fz5.fz-on .fz5-logo img { animation: fzPower .9s ease-out 1.4s both; }
-#finale.fz5.fz-on .fz6-spot { animation: fzSpotOn .6s ease-out 1.5s both; }
-#finale.fz5.fz-on .fz6-spot::before { animation: fzSwingL 2.2s cubic-bezier(.3,1.2,.4,1) 1.5s both, fzBreathe 6s ease-in-out 3.7s infinite; }
-#finale.fz5.fz-on .fz6-spot::after { animation: fzSwingR 2.2s cubic-bezier(.3,1.2,.4,1) 1.5s both, fzBreathe 6s ease-in-out 4.2s infinite; } .fz5.fz-on .fz4-pro { transition-delay: 2.0s !important; }
 @keyframes fzDust { from { transform: translateY(0); } to { transform: translateY(-44px); } }
 
 /* final Home (item 15): What Customers Say uses the Hero's graphite: one continuous gradient with the same warm key light, no band seam */
@@ -281,13 +219,6 @@ html body section#reviews { background: radial-gradient(70% 60% at 14% 0%, rgba(
 html body section#reviews::after { display: none; }
 
 /* final Home (item 14): Directions and Google Reviews pop-ups follow the Contact sheet: switch bar, then the supplied Google logos, a lit chip on the map, a proper rating block */
-.lpv-view { position: relative; }
-.lpv-chip { position: absolute; z-index: 2; left: 12px; top: 12px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 20px -8px rgba(38, 40, 43, .5), inset 0 0 0 1px rgba(38, 40, 43, .06); pointer-events: none; }
-.lpv-chip img { width: 30px; height: auto; display: block; }
-.lpv-chip b { display: block; font: 700 13px 'Space Grotesk', sans-serif; color: #26282B; }
-.lpv-chip small { display: block; font: 500 11.5px Inter, sans-serif; color: #6B6F75; }
-.lpv-rev2 { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 20px 22px; background: radial-gradient(70% 60% at 50% 0%, #fff, #F4F5F6); }
-.lpv-rlogo { width: min(260px, 70%); height: auto; display: block; }
 .lpv-rate { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .lpv-rate b { font: 700 34px 'Space Grotesk', sans-serif; color: #26282B; }
 .lpv-rate .st { display: none; }
@@ -332,13 +263,6 @@ html[data-theme="dark"] .ck-more, html[data-theme="dark"] .se-itp .se-itp-m { co
 /* end-of-home rev (item 8): the cookie choice panel: a clear heading with a live count, and a saved confirmation */
 
 /* ── Item 19/20: the finale arrives sooner. Logo first, spotlights right behind it, copy never waits more than ~1.7 s ── */
-html body #finale.fz5.fz-on .fz5-logo { animation: fz5Rise 1s .25s cubic-bezier(.2,1.3,.35,1) forwards, fz5Live 1s .4s steps(1, end) forwards !important; }
-html body #finale.fz5.fz-on .fz5-logo img { animation: fzPower .8s ease-out .9s both !important; }
-html body #finale.fz5.fz-on .fz4-flash { animation: fzFlash .7s ease-out .95s both !important; }
-html body #finale.fz5.fz-on .fz6-spot { animation: fzSpotOn .5s ease-out 1s both !important; }
-html body #finale.fz5.fz-on .fz6-spot::before { animation: fzSwingL 1.6s cubic-bezier(.3,1.2,.4,1) 1s both, fzBreathe 6s ease-in-out 2.8s infinite !important; }
-html body #finale.fz5.fz-on .fz6-spot::after { animation: fzSwingR 1.6s cubic-bezier(.3,1.2,.4,1) 1s both, fzBreathe 6s ease-in-out 3.2s infinite !important; }
-html body .fz5.fz-on .fz4-pro { transition-delay: 1.4s !important; }
 
 /* ── Item 7: ONE status light (opening hours, Samsoom, stock). Colour-tinted core with no white centre,
    a glow that falls off softly, and a hint of depth (lit from above, shaded below). ── */
@@ -365,8 +289,6 @@ html body .nwb-art { position: relative; isolation: isolate; background: radial-
 html body .nwb-art::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 10px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); pointer-events: none; z-index: -1; }
 html body .nwq .qs { filter: drop-shadow(0 16px 12px rgba(0, 0, 0, .5)) drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
 html body .nwr canvas, html body .nwr svg:first-child { filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .55)); }
-html body .nwp .pk-all .pk-tape { box-shadow: 0 1px 1px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .4); }
-html body .nwp .pk-ctn { box-shadow: inset 0 1px 0 rgba(255, 238, 205, .75), inset 0 -14px 18px rgba(80, 46, 12, .4), inset 0 0 0 1px rgba(95, 58, 22, .5), 0 4px 6px rgba(0, 0, 0, .45), 0 20px 22px -8px rgba(0, 0, 0, .6); }
 
 /* Item 12: What We Offer art gets the same studio standard as the Repair Lab: a floor contact shadow and a soft light on the part */
 html body #families .wo-stage::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 62%; height: 14px; margin-left: -31%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); pointer-events: none; }
@@ -390,13 +312,6 @@ html body .rp-trace .f:nth-child(7n+4) { animation-duration: 14.4s !important; a
 html body .rp-trace .f:nth-child(7n+5) { animation-duration: 6.3s !important; animation-delay: -1.3s !important; opacity: 1;  }
 html body .rp-trace .f:nth-child(7n+6) { animation-duration: 10.35s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
 html body .rp-trace .f:nth-child(7n+7) { animation-duration: 8.1s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
-html body .lb-deco-pulse:nth-child(7n+1) { animation-duration: 4.2s !important; animation-delay: -0s !important; opacity: 1;  }
-html body .lb-deco-pulse:nth-child(7n+2) { animation-duration: 5.67s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
-html body .lb-deco-pulse:nth-child(7n+3) { animation-duration: 3.36s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
-html body .lb-deco-pulse:nth-child(7n+4) { animation-duration: 6.72s !important; animation-delay: -0.4s !important; opacity: 0.55; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
-html body .lb-deco-pulse:nth-child(7n+5) { animation-duration: 2.94s !important; animation-delay: -1.3s !important; opacity: 1;  }
-html body .lb-deco-pulse:nth-child(7n+6) { animation-duration: 4.83s !important; animation-delay: -2.4s !important; opacity: 0.8;  }
-html body .lb-deco-pulse:nth-child(7n+7) { animation-duration: 3.78s !important; animation-delay: -0.2s !important; opacity: 0.65;  }
 html body .lb-sflow:nth-child(7n+1) { animation-duration: 3.6s !important; animation-delay: -0s !important; opacity: 1;  }
 html body .lb-sflow:nth-child(7n+2) { animation-duration: 4.86s !important; animation-delay: -0.7s !important; opacity: 0.7; filter: drop-shadow(0 0 7px rgba(247,192,50,.55)); }
 html body .lb-sflow:nth-child(7n+3) { animation-duration: 2.88s !important; animation-delay: -1.9s !important; opacity: 0.95;  }
@@ -595,20 +510,6 @@ html body .deals-tabs .dt b { padding-inline-end: 46px; white-space: normal; ove
 
 /* ── Shop pass: the trail is plain text now (owner, UC p.10: the boxed rail is "cheap and taking too much space"). A small chevron + Home is the way back,
    the page you are on is the strongest word. No box, no fill, no LED dot. ── */
-html body .sp-crumb, html body .sp-crumb.dark {
-  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; gap: 8px !important;
-  font: 500 13px/1.2 Inter, system-ui, sans-serif !important; letter-spacing: .01em !important; text-transform: none !important; color: #6B6E73;
-}
-html body .sp-cine .sp-crumb, html body .shop-hd .sp-crumb, html body .sx-hero .sp-crumb, html body .sp-crumb.dark { color: rgba(255,255,255,.62); }
-html body .sp-crumb a, html body .sp-crumb.dark a { color: inherit !important; background: none !important; box-shadow: none !important; padding: 6px 4px !important; margin: -6px 0 -6px -4px !important; border-radius: 6px !important; gap: 6px !important; font-weight: 500; transform: none !important; }
-html body .sp-crumb a:first-child::before { width: 6px; height: 6px; border-width: 1.6px 0 0 1.6px; }
-html body .sp-crumb a:hover, html body .sp-crumb a:focus-visible { color: #F7C032 !important; background: none !important; transform: none !important; box-shadow: none !important; }
-html body .sp-crumb i { width: 1px !important; height: 11px !important; opacity: .35; transform: rotate(18deg) !important; }
-html body .sp-crumb > span:last-child, html body .sp-crumb:not(.dark) > span:last-child { color: #26282B; font-weight: 700; gap: 0; }
-html body .sp-cine .sp-crumb > span:last-child, html body .shop-hd .sp-crumb > span:last-child, html body .sx-hero .sp-crumb > span:last-child, html body .sp-crumb.dark > span:last-child { color: #fff; }
-html body .sp-crumb > span:last-child::before { display: none !important; }
-html body .shop-hd .sp-crumb { margin-bottom: 14px; }
 
 /* Shop pass: no cursor glow, no drifting spotlight in the Shop header (owner: "a serious place for focus, not fun") */
 html body .shop-cine .shd-glow, html body .shop-hd .shd-glow { display: none !important; }
@@ -633,7 +534,7 @@ html body .shop-dock .ss-prev-go { background: #26282B !important; color: #fff !
 html body .shop-dock .ss-prev-go:hover { background: #F7C032 !important; color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
 
 /* Find My Part is a modal: the medal toast must not sit on its header, so it drops to the bottom while the modal is open */
-html.se-f-fpscrim body .md-toast, html.se-f-fpscrim body .mdt-dock { top: auto !important; bottom: 120px !important; }
+html.se-f-fpscrim body .mdt-dock { top: auto !important; bottom: 120px !important; }
 
 /* A40/A64 · ONE palette for every grade tag (cards, part page, search, compare, ads, filters): ten grades, ten distinct hues, one pill style.
    Original keeps the brand yellow with graphite text; OLED Soft is no longer yellow. */
@@ -663,7 +564,6 @@ html body .pv-row { scrollbar-width: none; } html body .pv-row::-webkit-scrollba
 
 /* UC82 · My devices is as big as the search: same width, same 64px height and radius, label on the left, the phones in the middle, Add on the right */
 html body .shop-hd .shop-devs { display: flex !important; flex-wrap: nowrap; align-items: center; gap: 12px !important; width: 100%; min-height: 64px; margin-top: 12px; padding: 0 12px 0 22px; border-radius: 18px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.45); }
-html body .shop-hd .shop-devs .sd-lab { font-size: 12px; margin-inline-end: 8px; white-space: nowrap; }
 html body .shop-hd .shop-devs .dp-btn { margin-inline-start: auto; height: 44px; padding: 0 20px; border-radius: 12px; border: 0 !important; background: linear-gradient(180deg, #FFD566, #F7C032) !important; color: #26282B !important; font-weight: 700; }
 html body .shop-hd .shop-devs .sp-chip { height: 40px; }
 @media (max-width: 760px) { html body .shop-hd .shop-devs { flex-wrap: wrap; padding: 10px 12px; min-height: 64px; } html body .shop-hd .shop-devs .dp-btn { margin-inline-start: 0; flex: 1 1 100%; justify-content: center; } }
@@ -691,7 +591,6 @@ html body .dt.on span { background: #F7C032 !important; color: #26282B !importan
 
 /* My devices is clearly secondary to Search: same left edge, a narrower 48px strip, no yellow ring, a white Add button; Search stays the only yellow-framed thing here */
 html body .shop-hd .shop-devs { min-height: 48px !important; width: min(100%, 560px) !important; margin-top: 10px !important; padding: 0 8px 0 16px !important; border-radius: 14px !important; background: rgba(255,255,255,.05) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16) !important; }
-html body .shop-hd .shop-devs .sd-lab { font-size: 11px !important; color: #C9CBCE !important; }
 html body .shop-hd .shop-devs .dp .dp-btn, html body .shop-hd .shop-devs .dp-btn { height: 34px !important; padding: 0 14px !important; border-radius: 10px !important; background: #fff !important; color: #26282B !important; font: 600 13px Inter, sans-serif !important; box-shadow: none !important; }
 html body .shop-hd .shop-devs .dp-btn:hover { background: #E6E8EA !important; }
 @media (max-width: 760px) { html body .shop-hd .shop-devs { width: 100% !important; } html body .shop-hd .shop-devs .dp-btn { width: 100%; } }
@@ -707,7 +606,7 @@ html body .sm-opt.on { font-weight: 600; } html body .sm-opt.on svg, html body .
 /* ===== A34 · ONE scrollbar for the whole site: rounded, graphite thumb on a soft track, yellow on hover (UC p.19: "so sharp in terms of edges").
    The standard scrollbar-width/color properties made Chrome ignore our rounded ::-webkit-scrollbar, and each list picked its own colour. ===== */
 @supports not (-moz-appearance: none) {
-  html body #deals .dl-tabs, html body #deals .dl-track, html body .ak-topics, html body .dp-modal .dp-brands, html body .fp-cats, html body .lb-tabs, html body .pv-tabs, html body .rcv-list, html body .se-r2, html body .sp-crumb, html body .pv-row, html.se-embed, html.se-scroll-locked { scrollbar-width: none !important; }
+  html body #deals .dl-tabs, html body #deals .dl-track, html body .ak-topics, html body .dp-modal .dp-brands, html body .fp-cats, html body .lb-tabs, html body .pv-tabs, html body .rcv-list, html body .se-r2, html body .pv-row, html.se-embed, html.se-scroll-locked { scrollbar-width: none !important; }
 }
 html body .pv-tabs::-webkit-scrollbar, html body .pv-row::-webkit-scrollbar, html body .rcv-list::-webkit-scrollbar { display: none; }
 
@@ -737,14 +636,8 @@ html body .shop-scope .ssc-l { min-width: 0; flex: 1 1 260px; padding-inline-sta
 html body .shop-scope .ssc-l small { display: block; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .12em; text-transform: uppercase; color: #8B8E92; margin-bottom: 6px; }
 html body .shop-scope .ssc-l h2 { margin: 0; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.15; font-weight: 800; color: #26282B; letter-spacing: -.01em; overflow-wrap: anywhere; }
 html body .shop-scope .shop-dym { margin-top: 8px; }
-html body .shop-scope .ssc-st { display: flex; gap: 8px; margin: 0; }
-html body .shop-scope .ssc-st > div { min-width: 92px; padding: 9px 14px; border-radius: 13px; background: #F6F7F8; }
-html body .shop-scope .ssc-st dt { font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #8B8E92; margin: 0 0 5px; }
-html body .shop-scope .ssc-st dd { margin: 0; font-size: 19px; font-weight: 800; color: #26282B; font-variant-numeric: tabular-nums; }
-html body .shop-scope .ssc-st dd i { font-style: normal; font-size: 11px; font-weight: 700; color: #8B8E92; margin-inline-end: 2px; }
-html body .shop-scope .ssc-st > div:first-child dd { color: #26282B; box-shadow: inset 0 -3px 0 #F7C032; display: inline-block; }
 html body .shop-chips { margin: 0 0 12px; }
-@media (max-width: 640px) { html body .shop-scope { padding: 14px 14px 14px 16px; } html body .shop-scope .ssc-st { width: 100%; } html body .shop-scope .ssc-st > div { flex: 1 1 0; min-width: 0; padding: 8px 10px; } html body .shop-scope .ssc-st dd { font-size: 16px; } }
+@media (max-width: 640px) { html body .shop-scope { padding: 14px 14px 14px 16px; } }
 html body .shop-main .shop-bar { justify-content: flex-end; }
 
 /* Batch 9 · Find My Part on a phone: a light header that matches the laptop one, and a footer whose buttons all fit */
@@ -779,9 +672,6 @@ html body .fp-mic.ph .dv-art { width: 59px; height: 44px; }
 html body .dp-it .dp-bk.dp-ph { display: grid; place-items: center; flex: none; width: 66px; height: 56px; }
 html body .dp-it .dp-bk.dp-ph .mdl-photo { max-width: 66px; max-height: 56px; width: auto; height: auto; object-fit: contain; }
 html body .dp-it .dp-bk.dp-art .dv-art { width: 61px; height: 46px; }
-html body .sd-dev .sd-ph { display: grid; place-items: center; flex: none; width: 48px; height: 38px; }
-html body .sd-dev .sd-ph .mdl-photo { max-width: 48px; max-height: 38px; width: auto; height: auto; object-fit: contain; }
-html body .sd-dev .sd-art .dv-art { width: 45px; height: 34px; }
 html body .fp-dev-ic { display: grid; place-items: center; height: 100px; }
 html body .fp-dev-ic .dv-art { width: 112px; height: 84px; }
 html body .dp-it .dp-tx { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; flex: 1 1 auto; text-align: start; }
@@ -799,13 +689,10 @@ html body .fp-head .fp-title small, html body .fp-head .fp-title span { color: #
   html body .pv-gal { display: contents !important; }
   html body .pv-gal > * { order: 1; }
   html body .pv-info { order: 2; }
-  html body .pv-gal > .pv-about { order: 3; margin-top: 4px; }
 }
 @media (max-width: 900px) { html body .pv-gal > * { flex: none; } html body .pv-gal > .pv-stage { width: 100%; box-sizing: border-box; } }
 
 /* device-type choices wear one real model each (Find My Part, Add a device) */
-html body .dp-kinds .dp-kph{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;margin-inline-end:6px;flex:none}
-html body .dp-kinds .dp-kph img{max-height:30px;width:auto;object-fit:contain}
 html body .dp-kinds button{align-items:center}
 html body .fp-dev .fp-dev-ic{display:flex;align-items:flex-end;justify-content:center;height:92px}
 html body .fp-dev .fp-dev-ic img{max-height:92px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
@@ -830,26 +717,9 @@ html body .shop-subs .ss-chip img{width:26px;height:26px;object-fit:contain;marg
 html body .shs-card .shs-art{width:52px;height:52px;object-fit:contain;flex:none}
 
 /* "One screen. Every grade.": the four cartons above, then every other grade, so all ten show and nothing sits under the button */
-html body .ia3-grades{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-html body .ia3-grades .ia3-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-html body .ia3-grades .ia3-g4 > span{display:flex;flex-direction:column;align-items:center;gap:6px;animation:ia3Drop .6s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(.2s + var(--i) * .12s)}
-html body .ia3-grades .ia3-g4 img{height:92px !important;max-height:none !important}
-html body .ia3-grades .ia3-gall{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-bottom:6px}
-html body .ia3-grades .ia3-gall > span{animation:ia3Drop .6s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(.2s + var(--i) * .1s)}
-/* H.10.1a: the sealed carton is the real render (see WorldwideBoxes Packed) */
-.nwp .pk-real { position: absolute; left: 50%; bottom: 8px; width: 186px; margin-left: -96px; z-index: 4; opacity: 0; pointer-events: none; user-select: none; }
-.nwp .pk-front polygon[fill='url(#pkFl)'] { opacity: .3; } /* the open carton: fine flutes, not cartoon stripes */
-.nwp .pk-back, .nwp .pk-front, .nwp .pk-item, .nwp .pk-lbl, .nwp .pk-sweep { display: none !important; }
-.nwp .pk-real { bottom: 14px; }
-.nwp .pk-shine { position: absolute; left: 50%; bottom: 14px; width: 186px; aspect-ratio: 465 / 337; margin-left: -96px; z-index: 5; pointer-events: none; opacity: 0;
-  -webkit-mask: url(/assets/pallet/single-600.webp) center / 100% 100% no-repeat; mask: url(/assets/pallet/single-600.webp) center / 100% 100% no-repeat;
-  background: linear-gradient(105deg, rgba(255,240,190,0) 35%, rgba(255,240,190,.55) 50%, rgba(255,240,190,0) 65%) 140% 0 / 260% 100% no-repeat; mix-blend-mode: screen; }
+/* H.10.1a: the sealed carton is the real render (see WorldwideBoxes Packed) */ /* the open carton: fine flutes, not cartoon stripes */
 /* H.11.1g (obs, 3× zoom): the lit wire was painted over the bulbs and ran through every number; it now passes behind them,
    and step titles balance their lines (no single word left on its own line) */
-#circuit .cx-steps { isolation: isolate; }
-#circuit .cx-steps::before, #circuit .cx-steps::after { z-index: -1; }
-#circuit .cx-steps li > i { position: relative; z-index: 2; }
-#circuit .cx-steps li b { text-wrap: balance; }
 /* H.12 (obs): "Open in Maps" read as a disabled chip (dim grey on graphite); it is a live link, so it reads as one */
 #story .st-open { color: #F2F3F4 !important; background: rgba(38,40,43,.72) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) !important; backdrop-filter: blur(6px); }
 #story .st-open:hover { color: #26282B !important; background: #F7C032 !important; box-shadow: none !important; }
@@ -879,8 +749,6 @@ html body .ia3-grades .ia3-gall > span{animation:ia3Drop .6s cubic-bezier(.2,1.3
 .lp2-pin { position: absolute; left: 10px; top: 10px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 7px 11px 7px 8px; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(20,22,26,.16); }
 .lp2-pin img { width: 20px; height: 20px; } .lp2-pin span { display: flex; flex-direction: column; } .lp2-pin b { font: 700 12.5px Inter, sans-serif; } .lp2-pin small { font-size: 11px; color: var(--contact-muted); }
 html[dir="rtl"] .lp2-pin { left: auto; right: 10px; }
-.lp2-rev { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; }
-.lp2-rev img { width: min(220px, 100%); height: auto; }
 .lp2-rate { display: flex; align-items: baseline; gap: 8px; } .lp2-rate b { font: 750 34px/1 'Space Grotesk', sans-serif; } .lp2-rate .st { color: #FBBC04; letter-spacing: 1px; } .lp2-rate small { font-size: 12.5px; color: var(--contact-muted); }
 .lp2-big { padding: 18px; font: 750 26px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.01em; text-align: center; overflow-wrap: anywhere; }
 .lp2-prof { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px; text-align: center; }
@@ -916,11 +784,6 @@ html body #visit .vs-card::before { opacity: .9; }
 #visit .vs-card .vs-clock { color: #fff; font-size: 30px; }
 #visit .vs-card .vs-status { color: #C9CCD1; } #visit .vs-card .vs-status b { color: #fff; }
 #visit .vs-card .vs-status em { background: rgba(255,255,255,.08); color: #F7C032; }
-#visit .vs-card .vs-tl-bar { background: rgba(255,255,255,.08); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
-#visit .vs-card .vs-tl-bar .now, #visit .vs-card .vs-tl-bar .now::before { background: #fff; }
-#visit .vs-card .vs-tl-bar .now::before { box-shadow: 0 0 0 3px #2A2C2F; }
-#visit .vs-card .vs-tl-bar .fill { opacity: .35; }
-#visit .vs-card .vs-tl-l { color: #8C9096; }
 #visit .vs-week2 { gap: 2px; padding: 6px; border-radius: 12px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 #visit .vs-week2 li { display: flex; align-items: baseline; justify-content: flex-start; gap: 0; padding: 7px 10px; color: #C9CCD1; font-size: 13px; }
 #visit .vs-week2 li .to { white-space: pre; color: #8C9096; }
@@ -997,35 +860,16 @@ html body .lvs { width: min(600px, 100%) !important; color: #fff !important; pad
 html body .lvs::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .5;
   background: repeating-conic-gradient(rgba(255,255,255,.035) 0 25%, rgba(0,0,0,.05) 0 50%) 0 0 / 6px 6px;
   -webkit-mask-image: radial-gradient(80% 70% at 50% 0, #000, transparent 75%); mask-image: radial-gradient(80% 70% at 50% 0, #000, transparent 75%); }
-html body .lvs-sam { box-shadow: 0 0 0 6px #26282B, 0 0 0 7.5px #F7C032, 0 0 34px rgba(247,192,50,.6), 0 18px 30px -10px rgba(0,0,0,.6) !important; }
-html body .lvs-k { color: #F7C032 !important; }
 html body .lvs-h { color: #fff !important; font-size: 44px !important; text-shadow: 0 0 26px rgba(247,192,50,.35); }
 html body .lvs-p { color: #C9CCD1 !important; } html body .lvs-p b { color: #FFD24A; }
-html body .lvs-x { background: rgba(255,255,255,.1) !important; color: #fff !important; animation: lvsUp .4s 1.9s both; }
-html body .lvs-b { background: rgba(255,255,255,.1) !important; color: #fff !important; }
-html body .lvs-b.y { background: #F7C032 !important; color: #26282B !important; }
-.lvs-rail { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); margin: 24px -6px 0; animation: lvsUp .45s .7s both; }
-.lvs-trk { position: absolute; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: 13px; height: 2px; background: rgba(255,255,255,.14); border-radius: 2px; }
-.lvs-trk em { position: absolute; inset: 0 auto 0 0; width: calc(100% * var(--i) / (var(--n) - 1)); background: #F7C032; box-shadow: 0 0 8px #F7C032; border-radius: 2px; transform-origin: left; animation: lvsTrk .7s .9s cubic-bezier(.3,0,.2,1) both; }
-html[dir="rtl"] .lvs-trk em { inset: 0 0 0 auto; transform-origin: right; }
 @keyframes lvsTrk { from { transform: scaleX(0); } }
-.lvs-nd { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; }
-.lvs-nd b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 700 12px 'JetBrains Mono', monospace; color: rgba(255,255,255,.45); background: #2A2C30; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); }
-.lvs-nd small { font: 600 10.5px/1.2 Inter, sans-serif; color: rgba(255,255,255,.42); text-align: center; overflow-wrap: anywhere; }
-.lvs-nd.done b { background: #F7C032; color: #26282B; box-shadow: none; }
-.lvs-nd.now b { background: #F7C032; color: #26282B; box-shadow: 0 0 0 4px rgba(247,192,50,.25), 0 0 18px #F7C032; animation: lvsNow .5s 1.5s cubic-bezier(.2,1.8,.4,1) both, lvsPulse 1.8s 2s ease-in-out infinite; }
-.lvs-nd.now small { color: #FFD24A; font-weight: 700; }
 @keyframes lvsNow { from { transform: scale(.5); background: #2A2C30; color: rgba(255,255,255,.45); box-shadow: none; } }
 @keyframes lvsPulse { 50% { box-shadow: 0 0 0 8px rgba(247,192,50,.1), 0 0 26px #F7C032; } }
-html body .lvs-tokens { margin: 24px 0 8px !important; gap: 10px !important; }
-html body .lvs-tokens::before { background: radial-gradient(closest-side, rgba(247,192,50,.28), rgba(247,192,50,.06) 60%, rgba(247,192,50,0)) !important; }
-html body .lvs-tokens > span { filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)) !important; animation: lvsFly2 .6s calc(1s + var(--k) * .08s) cubic-bezier(.2,1.25,.35,1) both !important; }
-html body .lvs-tokens > span:nth-child(even) { animation-name: lvsFly2b !important; }
 @keyframes lvsFly2 { from { opacity: 0; transform: translate(-260px, -40px) rotate(-260deg) scale(.3); } }
 @keyframes lvsFly2b { from { opacity: 0; transform: translate(260px, -40px) rotate(260deg) scale(.3); } }
 html body .lvs-acts { animation: lvsUp .45s 1.9s both !important; }
-@media (max-width: 520px) { html body .lvs { padding: 86px 16px 22px !important; } html body .lvs-h { font-size: 34px !important; } .lvs-nd small { font-size: 9px; } .lvs-nd b { width: 24px; height: 24px; } .lvs-trk { top: 11px; } html body .lvs-tokens .md3, html body .lvs-tokens svg { width: 48px !important; height: 48px !important; } }
-@media (prefers-reduced-motion: reduce) { .lvs-rail, .lvs-trk em, .lvs-nd.now b, html body .lvs-tokens > span, html body .lvs-x, html body .lvs-acts { animation: none !important; } }
+@media (max-width: 520px) { html body .lvs { padding: 86px 16px 22px !important; } html body .lvs-h { font-size: 34px !important; } }
+@media (prefers-reduced-motion: reduce) { html body .lvs-acts { animation: none !important; } }
 
 /* U.7h / U.16a (CC2-3 red: "the scroll bar of the system message is bulky… only appear when scrolling"; CC37 "one colour, not Windows default";
    UC19 "sharp edges"): inside any panel, sheet or list the slim rounded thumb is invisible until the pointer is over that area (or it has focus,
@@ -1034,30 +878,6 @@ html body .lvs-acts { animation: lvsUp .45s 1.9s both !important; }
 /* H.11.1f (CC16: "the select-your-card buttons are cheap"). Each choice is now a little real card on a glass tile: the card's own material
    (Rewards graphite, Supply gold, Partner pearl white, as the cards render) with its chip and the recessed ring emblem, the name and who it is for underneath (never cut).
    The chosen one lifts, its card tilts up, the tile gets the yellow LED edge and a check; the others stay calm and lift on hover. */
-html body #circuit .cx-pick { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; border: 0 !important; margin-top: 14px !important; }
-html body #circuit .cx-pick button { position: relative; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 4px !important;
-  min-height: 0 !important; padding: 14px 14px 14px !important; border-radius: 18px !important; opacity: 1 !important; text-align: start;
-  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 14px 26px -18px rgba(0,0,0,.8) !important;
-  color: #fff !important; transform: none !important; transition: transform .25s cubic-bezier(.2,1,.3,1), box-shadow .25s, background .25s !important; }
-html body #circuit .cx-pick button::after { display: none !important; }
-html body #circuit .cx-pick button:hover { transform: translateY(-2px) !important; background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03)) !important; }
-html body #circuit .cx-pick button.on { background: linear-gradient(160deg, rgba(247,192,50,.16), rgba(247,192,50,.04)) !important; box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 22px -6px rgba(247,192,50,.55), 0 18px 30px -18px rgba(0,0,0,.85) !important; transform: translateY(-3px) !important; }
-html body #circuit .cx-pick button.on::before { content: ''; position: absolute; top: 10px; inset-inline-end: 10px; width: 20px; height: 20px; border-radius: 50%;
-  background: #F7C032 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326282B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; box-shadow: 0 0 10px rgba(247,192,50,.7); }
-html body #circuit .cx-pick .sw { position: relative !important; inset: auto !important; top: auto !important; margin: 0 0 8px !important; width: 72px !important; height: 46px !important; border-radius: 7px !important; flex: none;
-  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 10px 16px -8px rgba(0,0,0,.7) !important; transform: perspective(300px) rotateX(10deg); transition: transform .35s cubic-bezier(.2,1.3,.3,1), filter .25s; filter: saturate(.85) brightness(.9); overflow: hidden; }
-html body #circuit .cx-pick button.on .sw { transform: perspective(300px) rotateX(0) rotateZ(-4deg) translateY(-2px); filter: none; }
-html body #circuit .cx-pick .sw::before { content: ''; position: absolute; left: 8px; top: 14px; width: 14px; height: 11px; border-radius: 2.5px; background: linear-gradient(135deg, #FFF1B8, #E2B13A 60%, #E0A814); box-shadow: inset 0 0 0 .6px rgba(0,0,0,.25); }
-html body #circuit .cx-pick .sw::after { content: ''; position: absolute; right: 7px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; box-shadow: inset 0 1px 2px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.3); background: radial-gradient(circle, rgba(255,255,255,.35) 0 30%, transparent 32%), rgba(0,0,0,.12); }
-html body #circuit .cx-pick .k-circuit .sw { background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px), linear-gradient(135deg, #5A5D63, #2E3034 55%, #1E1F22) !important; }
-html body #circuit .cx-pick .k-grid .sw { background: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px), linear-gradient(135deg, #FFE7A0, #F7C032 50%, #E0A814) !important; }
-html body #circuit .cx-pick .k-circle .sw { background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.7) 45%, rgba(255,255,255,0) 60%), linear-gradient(135deg, #FFFFFF, #E5E6E8 60%, #CACBCD) !important; }
-html body #circuit .cx-pick button b { font: 700 13.5px/1.2 'Space Grotesk', sans-serif !important; letter-spacing: .08em !important; color: #fff !important; }
-html body #circuit .cx-pick button.on b { color: #F7C032 !important; }
-html body #circuit .cx-pick button small { font: 400 12px/1.35 Inter, sans-serif !important; color: rgba(255,255,255,.62) !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; -webkit-line-clamp: unset !important; }
-html body #circuit .cx-pick button.on small { color: rgba(255,255,255,.85) !important; }
-@media (max-width: 700px) { html body #circuit .cx-pick { grid-template-columns: 1fr !important; } html body #circuit .cx-pick button { display: grid !important; grid-template-columns: 72px minmax(0, 1fr) !important; column-gap: 14px !important; align-items: center !important; } html body #circuit .cx-pick .sw { grid-column: 1 !important; grid-row: 1 / span 2 !important; margin: 0 !important; } html body #circuit .cx-pick button > b, html body #circuit .cx-pick button > small { grid-column: 2 !important; } html body #circuit .cx-pick button > b { grid-row: 1 !important; align-self: end !important; } html body #circuit .cx-pick button > small { grid-row: 2 !important; align-self: start !important; } html body #circuit .cx-pick button { padding: 12px 14px !important; } }
-html body #circuit .cx-pick button > b, html body #circuit .cx-pick button > small { align-self: stretch !important; text-align: start !important; margin: 0 !important; }
 
 
 /* ===== H.11.1h · Membership: the cards, premium (see SECircuit.tsx) ===== */
@@ -1075,10 +895,9 @@ html body section#circuit.mx { display: block !important; padding-top: clamp(64p
 #circuit.mx .mx-seg .k-circuit i { background: linear-gradient(135deg, #5A5D62, #1E1F22 60%, #3A3C40); }
 #circuit.mx .mx-seg .k-grid i { background: linear-gradient(135deg, #FFE08A, #F7C032 50%, #E0A814); }
 #circuit.mx .mx-seg .k-circle i { background: linear-gradient(135deg, #FFFFFF, #D3D5D8 55%, #9EA1A6); }
-#circuit.mx .mx-for { margin: -4px 0 0; font: 400 13.5px/1.4 Inter, sans-serif; color: rgba(255,255,255,.6); animation: mxIn .4s ease-out both; }
 @keyframes mxIn { from { opacity: 0; translate: 0 4px; } }
 #circuit.mx .mx-f { display: flex; flex-direction: column; gap: 7px; }
-#circuit.mx .mx-f span, #circuit.mx .mx-lv-h > span, #circuit.mx .mx-how > small { font: 600 10.5px/1.2 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+#circuit.mx .mx-f span, #circuit.mx .mx-lv-h > span { font: 600 10.5px/1.2 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 #circuit.mx .mx-f input { box-sizing: border-box; width: 100%; padding: 14px 16px; border: 0; border-radius: 14px; font: 500 16px/1.2 Inter, sans-serif; color: #fff; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); outline: none; transition: box-shadow .2s, background .2s; }
 #circuit.mx .mx-f input::placeholder { color: rgba(255,255,255,.38); }
 #circuit.mx .mx-f input:focus { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1.5px #F7C032, 0 0 0 4px rgba(247,192,50,.12); }
@@ -1095,15 +914,6 @@ html body section#circuit.mx { display: block !important; padding-top: clamp(64p
 #circuit.mx .mx-track button.on { background: #F7C032; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 3px #26282B, 0 0 12px rgba(247,192,50,.8); }
 #circuit.mx .mx-track button[aria-checked="true"] { scale: 1.3; }
 #circuit.mx .mx-track small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-#circuit.mx .mx-how { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
-#circuit.mx .mx-how > small { color: #F7C032; }
-#circuit.mx .mx-how ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-#circuit.mx .mx-how li { display: flex; gap: 12px; align-items: flex-start; animation: mxIn .45s ease-out both; }
-#circuit.mx .mx-how li:nth-child(2) { animation-delay: .06s; } #circuit.mx .mx-how li:nth-child(3) { animation-delay: .12s; }
-#circuit.mx .mx-how li i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 11.5px/1 'Space Grotesk', sans-serif; font-style: normal; color: #F7C032; box-shadow: inset 0 0 0 1.5px rgba(247,192,50,.7); }
-#circuit.mx .mx-how li span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-#circuit.mx .mx-how li b { font: 600 14px/1.35 Inter, sans-serif; color: #fff; }
-#circuit.mx .mx-how li em { font: 400 12.5px/1.4 Inter, sans-serif; font-style: normal; color: rgba(255,255,255,.58); }
 #circuit.mx .mx-cta { align-self: flex-start; margin-top: 6px; }
 
 /* ---- right: the stage ---- */
@@ -1171,7 +981,7 @@ html body #circuit.mx .mx-face.mx-rear { transform: rotateY(180deg) !important; 
   #circuit.mx .mx-l { display: contents; }
   #circuit.mx .mx-l > .cx-eb { order: 1; } #circuit.mx .mx-l > .cx-h { order: 2; } #circuit.mx .mx-l > .cx-p { order: 3; }
   #circuit.mx .mx-stage { order: 4; height: 520px; }
-  #circuit.mx .mx-seg { order: 5; } #circuit.mx .mx-for { order: 6; } #circuit.mx .mx-f { order: 7; } #circuit.mx .mx-lv { order: 8; } #circuit.mx .mx-how { order: 9; } #circuit.mx .mx-cta { order: 10; }
+  #circuit.mx .mx-seg { order: 5; } #circuit.mx .mx-f { order: 7; } #circuit.mx .mx-lv { order: 8; } #circuit.mx .mx-cta { order: 10; }
 }
 @media (max-width: 760px) {
   #circuit.mx .mx-stage { height: 330px; margin: 4px -8px 6px; }
@@ -1252,8 +1062,6 @@ html body #circuit.mx .mx-face { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2
 /* ---- the card back ---- */
 #circuit.mx .mx-rear { --ac: #F7C032; }
 #circuit.mx .mx-rear.k-grid { --ac: #26282B; } #circuit.mx .mx-rear.k-circle { --ac: #3D3E3F; }
-#circuit.mx .mx-rear .mx-wm { position: absolute; right: -46px; bottom: -58px; width: 240px; opacity: .08; rotate: -14deg; pointer-events: none; }
-#circuit.mx .mx-rear .mx-wm img { width: 100%; filter: grayscale(1) contrast(1.2); }
 #circuit.mx .mx-rear .mx-stripe { top: 22px; height: 42px; }
 #circuit.mx .mx-rear .mx-sigl { position: absolute; left: 24px; top: 75px; font: 600 7.5px/1 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; opacity: .6; }
 #circuit.mx .mx-rear .mx-sig { left: 24px; top: 87px; width: 238px; height: 30px; padding: 0 10px; }
@@ -1404,21 +1212,11 @@ html body #circuit.mx .mx-face { box-shadow:
 #circuit.mx .mx-rear.k-grid .mx-bk > small, #circuit.mx .mx-rear.k-circle .mx-bk > small { color: #26282B; }
 #circuit.mx .mx-rear .mx-bk > b { font-size: 24px; margin-top: 5px; }
 #circuit.mx .mx-rear .mx-bk > em { color: inherit; opacity: .62; font-weight: 500; }
-#circuit.mx .mx-rear .mx-meter { position: absolute; right: 24px; top: 134px; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
-#circuit.mx .mx-rear .mx-meter small { font: 700 20px/1 'Space Grotesk', sans-serif; letter-spacing: -.01em; }
-#circuit.mx .mx-rear .mx-meter small i { font-style: normal; font-size: 11px; opacity: .45; margin-left: 2px; }
-#circuit.mx .mx-rear .mx-meter > span { display: flex; gap: 3px; }
-#circuit.mx .mx-rear .mx-meter b { width: 15px; height: 6px; border-radius: 1.5px; background: currentColor; opacity: .16; }
-#circuit.mx .mx-rear .mx-meter b.on { background: #F7C032; opacity: 1; box-shadow: 0 0 0 .5px rgba(0,0,0,.25); }
-#circuit.mx .mx-rear .mx-meter.inv { color: #3D3E3F; top: 136px; }
 #circuit.mx .mx-rear .mx-bk2 { position: absolute; left: 24px; right: 24px; top: 196px; padding-top: 10px; border-top: .6px solid currentColor; border-top-color: rgba(127,127,127,.28); }
 #circuit.mx .mx-rear .mx-pk { margin-top: 0; }
 #circuit.mx .mx-rear .mx-pk svg { color: #F7C032; }
 #circuit.mx .mx-rear.k-grid .mx-pk svg, #circuit.mx .mx-rear.k-circle .mx-pk svg { color: #26282B; }
 #circuit.mx .mx-rear .mx-fine { left: 24px; bottom: 13px; opacity: .5; }
-#circuit.mx .mx-rear .mx-mark { position: absolute; right: 22px; bottom: 9px; width: 20px; height: 20px; border-radius: 50%; overflow: hidden; opacity: .55; box-shadow: 0 0 0 .7px rgba(247,192,50,.7); }
-#circuit.mx .mx-rear .mx-mark img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
-#circuit.mx .mx-rear .mx-wm { display: none; }
 
 /* the display: a dark surface the cards hover above, with the brand light along its front edge */
 #circuit.mx .mx-stage { isolation: isolate; }
@@ -1501,7 +1299,6 @@ html body #circuit.mx .cx-card.k-grid { background:
 #circuit.mx .mx-rear.k-grid .mx-bk > small { color: #26282B; }
 #circuit.mx .mx-rear .mx-bk > b { font-size: 23px; margin-top: 4px; }
 #circuit.mx .mx-rear .mx-bk > em { font-size: 10.5px; }
-#circuit.mx .mx-rear .mx-meter { display: none !important; }
 /* the path: every level of this card, the ones you passed, the one you hold, the ones ahead */
 #circuit.mx .mx-rear .mx-path { position: absolute; left: 24px; right: 24px; top: 177px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 #circuit.mx .mx-rear .mx-path > span { display: flex; flex-direction: column; gap: 4px; }
@@ -1515,7 +1312,6 @@ html body #circuit.mx .cx-card.k-grid { background:
 #circuit.mx .mx-rear .mx-fine { bottom: 14px; left: 24px; opacity: .5; letter-spacing: .14em; }
 #circuit.mx .mx-rear .mx-wmk { position: absolute; right: 24px; bottom: 12px; font: 700 9px/1 'Space Grotesk', sans-serif; letter-spacing: .34em; opacity: .55; text-shadow: 0 1px 0 rgba(255,255,255,.35), 0 -1px 0 rgba(0,0,0,.3); }
 #circuit.mx .mx-rear.k-circuit .mx-wmk { text-shadow: 0 -1px 0 rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.12); }
-#circuit.mx .mx-rear .mx-mark { display: none !important; }
 html body section#circuit.cx.mx { background: url(/assets/noise/n-d6cb514b42.webp), linear-gradient(180deg, #2A2C2F, #34363A) !important; }
 /* the hole: the card's own metal, cut down and in shadow, with a bevel that catches light at the bottom; a thin gap to the coin */
 html body #circuit.mx .cx-card .cx-med .disc {

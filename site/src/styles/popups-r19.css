@@ -8,7 +8,7 @@ html body .cx2.lit .cx2-heading {
   padding: 4px 2px 18px !important; min-height: 0 !important; margin-bottom: 2px !important;
   border-bottom: 1px solid rgba(38,40,43,.08) !important; gap: 16px !important; color: #26282B !important;
 }
-html body .cx2.lit .cx2-heading::before, html body .cx2.lit .cx2-heading::after, html body .cx2.lit .cx2-heading svg.cx2-circ { display: none !important; }
+html body .cx2.lit .cx2-heading::before, html body .cx2.lit .cx2-heading::after { display: none !important; }
 html body .cx2.lit .cx2-heading .cx2-h, html body .cx2.lit.call .cx2-heading .cx2-h { color: #26282B !important; text-shadow: none !important; font: 700 26px/1.15 'Space Grotesk', Inter, sans-serif !important; letter-spacing: -.01em; }
 html body .cx2.lit .cx2-mark {
   width: 56px !important; height: 56px !important; flex: none; display: grid !important; place-items: center; border-radius: 16px !important;
@@ -115,14 +115,6 @@ html body .shop-scope .ssc-l small { display: inline !important; margin: 0 !impo
 html body .shop-scope .ssc-l h2 { font-size: 17px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
 html body .shop-scope .shop-dym { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 13px !important; color: #6B6E73 !important; cursor: pointer; }
 html body .shop-scope .shop-dym b { color: #26282B; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-html body .shop-scope .ssc-st { gap: 0 !important; align-items: baseline; }
-html body .shop-scope .ssc-st > div { display: flex; align-items: baseline; gap: 5px; min-width: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; }
-html body .shop-scope .ssc-st > div + div::before { content: '·'; color: #B4B7BC; margin: 0 10px; }
-html body .shop-scope .ssc-st dt { order: 2; margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: #8B8E92 !important; }
-html body .shop-scope .ssc-st dd { order: 1; font-size: 14px !important; font-weight: 700 !important; box-shadow: none !important; }
-html body .shop-scope .ssc-st > div:last-child dt { order: 0; }
-
-html[lang^="en"] body .shop-scope .ssc-st > div:nth-child(2) dt { text-transform: lowercase !important; }
 /* product currency: the tick box under the switch */
 html body .cn-all2 { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; padding: 6px 12px 6px 8px; border-radius: 12px; background: #F6F7F8; cursor: pointer; user-select: none; flex-basis: 100%; max-width: max-content; }
 html body .cn-all2 input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -138,10 +130,6 @@ html body .ss-drop .ss-it:is(:hover, .hi), html body .ss-pal .ss-it:is(:hover, .
 html body .ss-drop .ss-it, html body .ss-pal .ss-it { translate: none !important; }
 /* ---- product view ---- */
 /* the breadcrumb sits on the light sheet: graphite, readable */
-html body .pv .sp-crumb, html body .pv .sp-crumb.dark { color: #8A8D92 !important; }
-html body .pv .sp-crumb > span:last-child, html body .pv .sp-crumb.dark > span:last-child { color: #26282B !important; font-weight: 600; }
-html body .pv .sp-crumb i { opacity: .5; }
-html[data-theme="dark"] body .pv .sp-crumb > span:last-child { color: #F2F3F5 !important; }
 /* the heart sits in the same row, same size, as the other actions */
 html body .pv-tools .pv-fav { position: static !important; width: auto !important; height: auto !important; border-radius: 12px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transform: none !important; top: auto !important; right: auto !important; margin: 0 !important; }
 html body .pv-tools { align-items: stretch !important; }
@@ -150,32 +138,11 @@ html body .pv-tools > * { align-self: stretch !important; margin-top: 0 !importa
 html body .pv .pv-rate { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
 html body .pv .pv-rate-none { padding-inline-start: 0 !important; margin-inline-start: 0 !important; color: #8A8D92 !important; font-weight: 500 !important; }
 /* about this model: a light spec card with the phone big enough to read as the real device */
-html body .pv-about { display: grid !important; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 22px !important; padding: 18px 22px !important; border-radius: 20px !important;
-  background: linear-gradient(160deg, #FFFFFF, #F4F5F7) !important; color: #26282B !important; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08), 0 14px 30px -22px rgba(38,40,43,.45) !important; }
-html body .pv-about-ph { min-width: 0 !important; position: relative; padding: 6px 0 10px; }
-html body .pv-about-ph::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 2px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(38,40,43,.28), transparent); }
-html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 168px !important; width: auto !important; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(38,40,43,.22)); position: relative; z-index: 1; }
-html body .pv-about-b small { color: #26282B !important; }
-html body .pv-about-b > b { font-size: 22px !important; color: #26282B !important; }
-html body .pv-about-b > span { color: #6B6E73 !important; }
-html body .pv-about-b dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin: 12px 0 10px !important; }
-html body .pv-about-b .pv-spc { padding: 7px 10px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(38,40,43,.08); min-width: 0; }
-html body .pv-about-b .pv-spc.w { grid-column: 1 / -1; }
-html body .pv-about-b .pv-spc dt { font: 500 11px/1.2 var(--font-sans, Inter, sans-serif) !important; color: #8A8D92 !important; margin: 0 0 2px; }
-html body .pv-about-b .pv-spc dd { margin: 0; font: 600 12.5px/1.3 var(--font-sans, Inter, sans-serif) !important; color: #26282B !important; }
-html body .pv-about-b a { color: #26282B !important; font-weight: 600; text-decoration: underline; text-decoration-color: #F7C032; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-html[data-theme="dark"] body .pv-about { background: linear-gradient(160deg, #3D3E3F, #3D3E3F) !important; color: #F2F3F5 !important; }
-html[data-theme="dark"] body .pv-about-b > b, html[data-theme="dark"] body .pv-about-b dl dd, html[data-theme="dark"] body .pv-about-b a { color: #F2F3F5 !important; }
-html[data-theme="dark"] body .pv-about-b .pv-spc { background: rgba(255,255,255,.05); }
-@media (max-width: 600px) { html body .pv-about { grid-template-columns: 96px minmax(0, 1fr); gap: 14px !important; padding: 14px !important; } html body .pv-about-ph .mdl-photo, html body .pv-about-ph img { height: 124px !important; } }
 /* search: models show the real phone, not a grey brand tile */
 html body .ss-thumb.mdl { background: linear-gradient(160deg, #FFFFFF, #F1F2F4) !important; display: grid; place-items: center; overflow: hidden; }
 html body .ss-thumb.mdl .mdl-photo, html body .ss-thumb.mdl img { height: 40px !important; width: auto !important; max-width: 92%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(38,40,43,.2)); }
 html body .ss-prev-img.mdl { display: grid !important; place-items: center; background: radial-gradient(ellipse at 50% 92%, rgba(38,40,43,.12), transparent 40%), linear-gradient(160deg, #FFFFFF, #EEF0F2) !important; }
 html body .ss-prev-img.mdl .mdl-photo, html body .ss-prev-img.mdl img { height: 150px !important; width: auto !important; max-width: 90%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(38,40,43,.25)); }
-html body .pv .sp-crumb a, html body .pv .sp-crumb.dark a, html body .pv .sp-crumb > span, html body .pv .sp-crumb.dark > span { color: #8A8D92 !important; }
-html body .pv .sp-crumb a:hover { color: #26282B !important; }
-html body .pv .sp-crumb.dark > span:last-child { color: #26282B !important; }
 /* Home Shop button: the grade roller wears the Shop's own tag */
 html body .tk-gname.tk-gtag { background: none !important; padding: 0 !important; box-shadow: none !important; color: inherit !important; display: inline-flex; align-items: center; }
 /* teardown quality list: the Shop tag inside, the old chip frame gone */

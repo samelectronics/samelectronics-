@@ -182,8 +182,6 @@
   #top [data-hero-text] > p { font-size: 15px !important; }
   #top [data-hero-btns] a, #top [data-hero-text] a.scp-5861bbd1 { height: 50px !important; font-size: 15px !important; }
   #top [data-hero-btns] { gap: 10px !important; }
-  .se-hb-thumbs { width: 120px; } .se-hb-thumbs img { width: 60px; height: 60px; top: -10px; }
-  .se-hb-thumbs img:nth-child(2) { inset-inline-start: 28px; } .se-hb-thumbs img:nth-child(3) { inset-inline-start: 56px; } .se-hb-thumbs img:nth-child(4) { display: none; }
 }
 @media (max-width: 720px) {
   #top [data-hero-text] > * { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; min-width: 0 !important; }
@@ -233,7 +231,6 @@
   #top [data-hero-text] { left: 22px !important; width: calc(100vw - 44px) !important; }
   html[dir='rtl'] #top [data-hero-text] { left: 22px !important; }
 }
-.hero-shop .hs-status { padding: 0 38px !important; top: 6px !important; background: transparent !important; } .hero-shop .hs-track { top: 0 !important; }
 .hero-shop::before { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 28px; background: linear-gradient(180deg, rgba(20,21,23,.92), rgba(20,21,23,.7) 70%, rgba(20,21,23,0)); pointer-events: none; }
 /* R13 · phones: hero circuits fade out before the screen edge instead of being chopped */
 @media (max-width: 720px) {
@@ -334,7 +331,6 @@
   html body a.scp-5861bbd1 .hb-tk { min-width: 0; max-width: 58%; flex: 1 1 auto; }
   .hb-tk .tk-s { padding: 0 8px; font-size: 11px; }
   .hb-tk .tk-s b { font-size: 12px; }
-  .hb-tk .tk-logos, .hb-tk .tk-gr { display: none; }
 }
 /* owner (16 Nov): the hero WhatsApp / WeChat buttons may take two lines in long languages (accurate "message us on…") */
 @media (max-width: 720px) { #top [data-hero-text] > div:last-child > a, #top [data-hero-text] > div:last-child > button { white-space: normal !important; line-height: 1.15 !important; min-height: 44px; height: auto !important; padding-block: 6px !important; } }
@@ -343,10 +339,7 @@
 /* Home round 2 · phone: Sam Charge shows the picked card only (the other two would spill off the screen), after the text */
 @media (max-width: 700px) {
   section.cx .cx-r { order: 0 !important; padding-top: 250px !important; }
-  section.cx .cx-r > .cx-card.back-l, section.cx .cx-r > .cx-card.back-r { display: none !important; }
   section.cx .cx-r > .cx-card { width: min(92%, 330px) !important; margin-left: calc(min(92%, 330px) / -2); top: 12px; }
-  section.cx .cx-dock { top: 200px; width: 300px; margin-left: -150px; }
-  section.cx .cx-ladder li small { display: none; } section.cx .cx-ladder li b { font-size: 9.5px; letter-spacing: -.01em; overflow-wrap: anywhere; text-align: center; }
   .mt-right { padding-top: 64px !important; } .mt-right .mt-bot { width: 84px !important; inset-inline-end: 14px !important; } .mt-chat-h .ct { display: none; }
 }
 /* 17 Nov · phone bar fits every phone: logo + name, a round search button, cart, menu. Nothing runs off the edge. */

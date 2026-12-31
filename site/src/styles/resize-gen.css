@@ -57,7 +57,6 @@
   html body:not(#r0):not(#r1) #deals .dl-spot-k { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(1.92px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #deals .dl-spot-t > h3 { font-size: max(11px, calc(26px * var(--rs))) !important; line-height: 1.15 !important; letter-spacing: calc(-0.52px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #deals .dl-stages > li { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1.3 !important; }
-  html body:not(#r0):not(#r1) #deals .dl-stock-t { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #deals .dl-tabs > button { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(14px * var(--rs)) calc(0px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: calc(9px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #deals .dl-wait { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #deals .dl-wait > b { font-size: max(11px, calc(12px * var(--rs))) !important; }
@@ -89,7 +88,6 @@
   html body:not(#r0):not(#r1) #quality .bt-cnt > small { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1.3 !important; }
   html body:not(#r0):not(#r1) #quality .bt-eb > span { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(2.16px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #quality .bt-h > span { font-size: max(11px, calc(52px * var(--rs))) !important; line-height: 1.06 !important; letter-spacing: calc(-1.82px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) #quality .bt-how { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #quality .bt-line { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #quality .bt-o-h > b { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1.6 !important; }
   html body:not(#r0):not(#r1) #quality .bt-o-h > span { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1.6 !important; }
@@ -97,7 +95,6 @@
   html body:not(#r0):not(#r1) #quality .bt-p { font-size: max(11px, calc(18px * var(--rs))) !important; line-height: 1.5 !important; }
   html body:not(#r0):not(#r1) #quality .bt-tile-n { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #quality .bt-today-h { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.68px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) #quality .bt-try { font-size: max(11px, calc(16px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(10px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(54px * var(--rs))) !important; height: max(var(--rs-tap), calc(54px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #quality .bt-w-o { font-size: max(11px, calc(72px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(-2.52px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #repair .lt.rp-chip { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(12px * var(--rs)) calc(0px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: calc(9px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #repair .lt.rp-chip.rp-more { font-size: max(11px, calc(13px * var(--rs))) !important; }
@@ -141,7 +138,6 @@
   html body:not(#r0):not(#r1) #story .st-k { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #story .st-open { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(12px * var(--rs)) calc(0px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: calc(9px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #story .st-ph-cap { font-size: max(11px, calc(11px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) #story .st-soon-tag { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #story .st-st-t { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(0.88px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) #story .st-today > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) #story .st-v { font-size: max(11px, calc(11px * var(--rs))) !important; }
@@ -197,7 +193,6 @@
   html body:not(#r0):not(#r1) .bt-eb > span { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(2.16px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .bt-eng { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .bt-h > span { font-size: max(11px, calc(52px * var(--rs))) !important; line-height: 1.06 !important; letter-spacing: calc(-1.82px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .bt-how { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .bt-line { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .bt-o-h > b { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1.6 !important; }
   html body:not(#r0):not(#r1) .bt-o-h > span { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1.6 !important; }
@@ -208,13 +203,11 @@
   html body:not(#r0):not(#r1) .bt-sub > b { font-size: max(11px, calc(13px * var(--rs))) !important; letter-spacing: calc(0.78px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .bt-tile-n { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .bt-today-h { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.68px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .bt-try { font-size: max(11px, calc(16px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(10px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(54px * var(--rs))) !important; height: max(var(--rs-tap), calc(54px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .bt-w-o { font-size: max(11px, calc(72px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(-2.52px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .bub { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1.45 !important; }
   html body:not(#r0):not(#r1) .call.ct-swb { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; }
   html body:not(#r0):not(#r1) .cn-seg > button { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; letter-spacing: calc(0.63px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .cn-t { font-size: max(11px, calc(12px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .crb-full { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .ct-pl { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1.55 !important; }
   html body:not(#r0):not(#r1) .ct-pl > b { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1.55 !important; }
   html body:not(#r0):not(#r1) .ct-swb.mail { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; }
@@ -240,12 +233,8 @@
   html body:not(#r0):not(#r1) .cx2-val.cx2-zb > b { font-size: max(11px, calc(19px * var(--rs))) !important; line-height: 1.25 !important; }
   html body:not(#r0):not(#r1) .cx2-val.cx2-zb > small { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1.3 !important; letter-spacing: calc(1.05px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .d > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .d.sxp-tile > b { font-size: max(11px, calc(22px * var(--rs))) !important; line-height: 1.12 !important; }
-  html body:not(#r0):not(#r1) .d.sxp-tile > small { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .dark.rv-btn { font-size: max(11px, calc(16px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(22px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .dark.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .dark.sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.1px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .dark.sp-crumb > span { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .dark.st-btn { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .dark.wf-btn { font-size: max(11px, calc(16px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(22px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .deal.tg.tg-x > b { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.73px * var(--rs)) !important; }
@@ -276,7 +265,6 @@
   html body:not(#r0):not(#r1) .dl-spot-k { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(1.92px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .dl-spot-t > h3 { font-size: max(11px, calc(26px * var(--rs))) !important; line-height: 1.15 !important; letter-spacing: calc(-0.52px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .dl-stages > li { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1.3 !important; }
-  html body:not(#r0):not(#r1) .dl-stock-t { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .dl-tabs > button { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(14px * var(--rs)) calc(0px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: calc(9px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .dl-wait { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .done.st-st { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(0.88px * var(--rs)) !important; }
@@ -325,10 +313,6 @@
   html body:not(#r0):not(#r1) .g-ST.pc-gr { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .hb-acts > a { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(14px * var(--rs)) calc(0px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: calc(10px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(36px * var(--rs))) !important; height: max(var(--rs-tap), calc(36px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .hb-acts > button { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(14px * var(--rs)) calc(0px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: calc(10px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(36px * var(--rs))) !important; height: max(var(--rs-tap), calc(36px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .ia3-d { font-size: max(11px, calc(14px * var(--rs))) !important; line-height: 1.5 !important; }
-  html body:not(#r0):not(#r1) .ia3-k { font-size: max(8.5px, calc(8.5px * var(--rs))) !important; letter-spacing: calc(1.02px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .ia3-k > em { font-size: max(9.5px, calc(9.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.38px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .ia3-t > span { font-size: max(11px, calc(37.44px * var(--rs))) !important; line-height: 1.06 !important; letter-spacing: calc(-0.75px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .k-circle > b { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.3px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .k-circuit > b { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.3px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .k-grid > b { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.3px * var(--rs)) !important; }
@@ -388,28 +372,18 @@
   html body:not(#r0):not(#r1) .past > small { font-size: max(10px, calc(10px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .past > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pt.pt-exact > s { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .pv-about-b > a { font-size: max(11px, calc(12.5px * var(--rs))) !important; line-height: 1.2 !important; padding: calc(7px * var(--rs)) calc(12px * var(--rs)) calc(7px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(29px * var(--rs))) !important; height: max(var(--rs-tap), calc(29px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .pv-about-l > b { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.2 !important; }
-  html body:not(#r0):not(#r1) .pv-about-l > small { font-size: max(9.5px, calc(9.5px * var(--rs))) !important; line-height: 1.2 !important; letter-spacing: calc(1.33px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .pv-about-l > span { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-add.sp-btn { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(14px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(50px * var(--rs))) !important; height: max(var(--rs-tap), calc(50px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-code-open { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-desc > p { font-size: max(11px, calc(16px * var(--rs))) !important; line-height: 1.7 !important; }
   html body:not(#r0):not(#r1) .pv-fav { font-size: max(11px, calc(11.5px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(4px * var(--rs)) calc(0px * var(--rs)) calc(4px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(58px * var(--rs))) !important; height: max(var(--rs-tap), calc(58px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-fits { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(7px * var(--rs)) calc(12px * var(--rs)) calc(7px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(32px * var(--rs))) !important; height: max(var(--rs-tap), calc(32px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .pv-foot.sp-sample { font-size: max(10px, calc(10px * var(--rs))) !important; letter-spacing: calc(0.8px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .pv-grades > small { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .pv-kitsum > span { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-ordnow.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .pv-photo { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-price > small { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-rate-none { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-ref { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; letter-spacing: calc(0.84px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .pv-rep { font-size: max(11px, calc(11.5px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(4px * var(--rs)) calc(0px * var(--rs)) calc(4px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(58px * var(--rs))) !important; height: max(var(--rs-tap), calc(58px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .pv-spc > dd { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1.3 !important; }
-  html body:not(#r0):not(#r1) .pv-spc > dt { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1.2 !important; letter-spacing: calc(1.1px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .pv-spc.w > dd { font-size: max(11px, calc(12px * var(--rs))) !important; line-height: 1.3 !important; }
-  html body:not(#r0):not(#r1) .pv-spc.w > dt { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1.2 !important; letter-spacing: calc(1.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .pv-t { font-size: max(11px, calc(38px * var(--rs))) !important; line-height: 1.08 !important; letter-spacing: calc(-0.95px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .pv-tabs > button { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .pv-tools > button { font-size: max(11px, calc(11.5px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(4px * var(--rs)) calc(0px * var(--rs)) calc(4px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(58px * var(--rs))) !important; height: max(var(--rs-tap), calc(58px * var(--rs))) !important; }
@@ -425,7 +399,6 @@
   html body:not(#r0):not(#r1) .q-OR.sm.tq { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .q-OR.tq { font-size: max(11px, calc(11.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.12px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .rcv-h > b { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.32px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .reel-cta { font-size: max(11px, calc(13.5px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(16px * var(--rs)) calc(0px * var(--rs)) calc(16px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(40px * var(--rs))) !important; height: max(var(--rs-tap), calc(40px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .rl-sub { font-size: max(11px, calc(16px * var(--rs))) !important; line-height: 1.5 !important; }
   html body:not(#r0):not(#r1) .rp-k.rp-kd { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.32px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .rp-val > span { font-size: max(11px, calc(28px * var(--rs))) !important; letter-spacing: calc(-0.56px * var(--rs)) !important; }
@@ -443,7 +416,6 @@
   html body:not(#r0):not(#r1) .rv-stars { font-size: max(11px, calc(14px * var(--rs))) !important; letter-spacing: calc(2px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .rv-who > b { font-size: max(11px, calc(14px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .rv-who > small { font-size: max(11px, calc(12px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .sd-lab { font-size: max(11px, calc(12.5px * var(--rs))) !important; line-height: 1 !important; }
   html body:not(#r0):not(#r1) .se-fmp-t { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .se-hint-hover { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .se-ltr { font-size: max(11px, calc(12px * var(--rs))) !important; }
@@ -469,11 +441,9 @@
   html body:not(#r0):not(#r1) .soon.st-card > h3 { font-size: max(11px, calc(19px * var(--rs))) !important; line-height: 1.2 !important; letter-spacing: calc(-0.19px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .soon.st-card > p { font-size: max(11px, calc(14px * var(--rs))) !important; line-height: 1.45 !important; }
   html body:not(#r0):not(#r1) .sp-chip { font-size: max(11px, calc(12px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(12px * var(--rs)) calc(0px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(28px * var(--rs))) !important; height: max(var(--rs-tap), calc(28px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .sp-crumb > span { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .sp-eb { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(2.16px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .sq.vs-btn.wa > span { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .sq.vs-btn.wc > span { font-size: max(11px, calc(15px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .sr-only { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .ss-flt-t { font-size: max(11px, calc(13.5px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .ss-go-t { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .ssc-l > h2 { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.3 !important; }
@@ -491,16 +461,11 @@
   html body:not(#r0):not(#r1) .st-more { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .st-open { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(12px * var(--rs)) calc(0px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: calc(9px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .st-ph-cap { font-size: max(11px, calc(11px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .st-soon-tag { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.1px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .st-st-t { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(0.88px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .st-today > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .st-v { font-size: max(11px, calc(11px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .st-years { font-size: max(11px, calc(11px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .st-yr > b { font-size: max(11px, calc(112px * var(--rs))) !important; line-height: 0.9 !important; letter-spacing: calc(-5.6px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .sxp-go { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html body:not(#r0):not(#r1) .sxp-k { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
-  html body:not(#r0):not(#r1) .sxp-tile.w > b { font-size: max(11px, calc(22px * var(--rs))) !important; line-height: 1.12 !important; }
-  html body:not(#r0):not(#r1) .sxp-tile.w > small { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .td-stage > a { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(0.96px * var(--rs)) !important; padding: calc(0px * var(--rs)) calc(12px * var(--rs)) calc(0px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(32px * var(--rs))) !important; height: max(var(--rs-tap), calc(32px * var(--rs))) !important; }
   html body:not(#r0):not(#r1) .tm-code { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
   html body:not(#r0):not(#r1) .tm-eb { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(2.16px * var(--rs)) !important; }
@@ -574,7 +539,6 @@
   html[data-pg="account"] body:not(#r0):not(#r1) .ht-h { font-size: max(11px, calc(19px * var(--rs))) !important; }
   html[data-pg="account"] body:not(#r0):not(#r1) .ht-f > small { font-size: max(11px, calc(11px * var(--rs))) !important; }
   html[data-pg="account"] body:not(#r0):not(#r1) .ht-btn { font-size: max(11px, calc(13.5px * var(--rs))) !important; }
-  html[data-pg="brands"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="brands"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="brands"] body:not(#r0):not(#r1) .sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="brands"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
@@ -611,18 +575,12 @@
   html[data-pg="brands"] body:not(#r0):not(#r1) #grades .g-OL.pc-gr { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.1px * var(--rs)) !important; }
   html[data-pg="brands"] body:not(#r0):not(#r1) #grades .g-IN.pc-gr { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.1px * var(--rs)) !important; }
   html[data-pg="brands"] body:not(#r0):not(#r1) #grades .gc-note { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html[data-pg="cart"] body:not(#r0):not(#r1) .ck-back { font-size: max(11px, calc(14px * var(--rs))) !important; }
-  html[data-pg="cart"] body:not(#r0):not(#r1) .ck-title { font-size: max(11px, calc(30px * var(--rs))) !important; letter-spacing: calc(-0.6px * var(--rs)) !important; }
   html[data-pg="cart"] body:not(#r0):not(#r1) .sp-h3 { font-size: max(11px, calc(20px * var(--rs))) !important; line-height: 1.2 !important; letter-spacing: calc(-0.2px * var(--rs)) !important; }
-  html[data-pg="cart"] body:not(#r0):not(#r1) .ck-empty.sp-card.sp-empty > span { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html[data-pg="cart"] body:not(#r0):not(#r1) .sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="cart"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
-  html[data-pg="cart"] body:not(#r0):not(#r1) .cart-sum > span { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html[data-pg="cart"] body:not(#r0):not(#r1) .sp-sample { font-size: max(10px, calc(10px * var(--rs))) !important; letter-spacing: calc(0.8px * var(--rs)) !important; }
-  html[data-pg="complaints"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="complaints"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="complaints"] body:not(#r0):not(#r1) .cp-step > b { font-size: max(11px, calc(19px * var(--rs))) !important; }
-  html[data-pg="contact"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="contact"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="contact"] body:not(#r0):not(#r1) .mono.sb-clock { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(0.96px * var(--rs)) !important; }
   html[data-pg="contact"] body:not(#r0):not(#r1) .sb-main { font-size: max(11px, calc(12px * var(--rs))) !important; }
@@ -664,21 +622,14 @@
   html[data-pg="contact"] body:not(#r0):not(#r1) #privacy .pf-f.vs-f.vs-opt.wide > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="contact"] body:not(#r0):not(#r1) #privacy .vs-chips > button { font-size: max(11px, calc(13.5px * var(--rs))) !important; padding: calc(9px * var(--rs)) calc(14px * var(--rs)) calc(9px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html[data-pg="contact"] body:not(#r0):not(#r1) #privacy .pf-go.vs-btn.yel { font-size: max(11px, calc(16px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(22px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
-  html[data-pg="cookies"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="cookies"] body:not(#r0):not(#r1) .ck-bar > span { font-size: max(11px, calc(14px * var(--rs))) !important; }
   html[data-pg="cookies"] body:not(#r0):not(#r1) .ghost.sm.sp-btn { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; }
   html[data-pg="cookies"] body:not(#r0):not(#r1) .ck-more { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(14px * var(--rs)) calc(0px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: calc(10px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html[data-pg="cookies"] body:not(#r0):not(#r1) .sp-muted { font-size: max(11px, calc(16px * var(--rs))) !important; }
   html[data-pg="cookies"] body:not(#r0):not(#r1) .sp-muted > a { font-size: max(11px, calc(16px * var(--rs))) !important; }
-  html[data-pg="deals"] body:not(#r0):not(#r1) .cad-k { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; letter-spacing: calc(1.47px * var(--rs)) !important; }
   html[data-pg="deals"] body:not(#r0):not(#r1) .a > span { font-size: max(11px, calc(57.6px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(-1.44px * var(--rs)) !important; }
   html[data-pg="deals"] body:not(#r0):not(#r1) .b > span { font-size: max(11px, calc(57.6px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(-1.44px * var(--rs)) !important; }
-  html[data-pg="deals"] body:not(#r0):not(#r1) .cad-cd > b { font-size: max(11px, calc(24px * var(--rs))) !important; }
-  html[data-pg="deals"] body:not(#r0):not(#r1) .cad-cta { font-size: max(11px, calc(13.5px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(16px * var(--rs)) calc(0px * var(--rs)) calc(16px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(40px * var(--rs))) !important; height: max(var(--rs-tap), calc(40px * var(--rs))) !important; }
-  html[data-pg="deals"] body:not(#r0):not(#r1) .sxp-tile.y > b { font-size: max(11px, calc(22px * var(--rs))) !important; line-height: 1.12 !important; }
-  html[data-pg="deals"] body:not(#r0):not(#r1) .sxp-tile.y > small { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="deals"] body:not(#r0):not(#r1) .k-tw.sm.tmk { font-size: max(10.5px, calc(10.5px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(0.05px * var(--rs)) !important; }
-  html[data-pg="faq"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="faq"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="faq"] body:not(#r0):not(#r1) .fq-label.fq-tab { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(16px * var(--rs)) calc(0px * var(--rs)) calc(16px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="faq"] body:not(#r0):not(#r1) .fq-label.fq-tab > small { font-size: max(11px, calc(11px * var(--rs))) !important; }
@@ -688,22 +639,17 @@
   html[data-pg="faq"] body:not(#r0):not(#r1) .fq-card.fq-tab { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(16px * var(--rs)) calc(0px * var(--rs)) calc(16px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="faq"] body:not(#r0):not(#r1) .fq-chip.fq-tab { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(16px * var(--rs)) calc(0px * var(--rs)) calc(16px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="faq"] body:not(#r0):not(#r1) .fq-bench.fq-tab { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(16px * var(--rs)) calc(0px * var(--rs)) calc(16px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
-  html[data-pg="legal"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="legal"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="legal"] body:not(#r0):not(#r1) .lg-nav > a { font-size: max(11px, calc(14px * var(--rs))) !important; }
   html[data-pg="legal"] body:not(#r0):not(#r1) .sp-note { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1.5 !important; }
   html[data-pg="legal"] body:not(#r0):not(#r1) .sp-h2 { font-size: max(11px, calc(44px * var(--rs))) !important; line-height: 1.08 !important; letter-spacing: calc(-1.32px * var(--rs)) !important; }
   html[data-pg="legal"] body:not(#r0):not(#r1) .lg-p > h3 { font-size: max(11px, calc(17px * var(--rs))) !important; }
   html[data-pg="legal"] body:not(#r0):not(#r1) .lg-p > p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.7 !important; }
-  html[data-pg="m"] body:not(#r0):not(#r1) .sx-crumb > a { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html[data-pg="m"] body:not(#r0):not(#r1) .sx-crumb > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-h1 { font-size: max(11px, calc(64px * var(--rs))) !important; line-height: 1.02 !important; letter-spacing: calc(-1.28px * var(--rs)) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-h1 > em { font-size: max(11px, calc(64px * var(--rs))) !important; line-height: 1.02 !important; letter-spacing: calc(-1.28px * var(--rs)) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-sub { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.55 !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-brandjump > a { font-size: max(11px, calc(14px * var(--rs))) !important; padding: calc(8px * var(--rs)) calc(14px * var(--rs)) calc(8px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: calc(10px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(33px * var(--rs))) !important; height: max(var(--rs-tap), calc(33px * var(--rs))) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-h2 { font-size: max(11px, calc(30px * var(--rs))) !important; }
-  html[data-pg="m"] body:not(#r0):not(#r1) .sx-crumb > a { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html[data-pg="m"] body:not(#r0):not(#r1) .sx-crumb > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-h1 { font-size: max(11px, calc(64px * var(--rs))) !important; line-height: 1.02 !important; letter-spacing: calc(-1.28px * var(--rs)) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-h1 > em { font-size: max(11px, calc(64px * var(--rs))) !important; line-height: 1.02 !important; letter-spacing: calc(-1.28px * var(--rs)) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-sub { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.55 !important; }
@@ -716,22 +662,11 @@
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-card > small { font-size: max(11px, calc(12.5px * var(--rs))) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-row > em { font-size: max(11px, calc(17px * var(--rs))) !important; }
   html[data-pg="m"] body:not(#r0):not(#r1) .sx-row > i { font-size: max(11px, calc(12px * var(--rs))) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .sp-h2 { font-size: max(11px, calc(44px * var(--rs))) !important; line-height: 1.08 !important; letter-spacing: calc(-1.32px * var(--rs)) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .brand > small { font-size: max(9.5px, calc(9.5px * var(--rs))) !important; letter-spacing: calc(1.9px * var(--rs)) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c0.ms-show-c > b { font-size: max(11px, calc(22px * var(--rs))) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c0.ms-show-c > small { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c0.ms-show-c > em { font-size: max(11px, calc(14px * var(--rs))) !important; line-height: 1.5 !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .ms-show-go { font-size: max(11px, calc(13.5px * var(--rs))) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c1.ms-show-c > b { font-size: max(11px, calc(22px * var(--rs))) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c1.ms-show-c > small { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c1.ms-show-c > em { font-size: max(11px, calc(14px * var(--rs))) !important; line-height: 1.5 !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c2.ms-show-c > b { font-size: max(11px, calc(22px * var(--rs))) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c2.ms-show-c > small { font-size: max(11px, calc(11px * var(--rs))) !important; letter-spacing: calc(1.54px * var(--rs)) !important; }
-  html[data-pg="membership"] body:not(#r0):not(#r1) .c2.ms-show-c > em { font-size: max(11px, calc(14px * var(--rs))) !important; line-height: 1.5 !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .ht-addr { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .ht-h { font-size: max(11px, calc(19px * var(--rs))) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .ht-f > small { font-size: max(11px, calc(11px * var(--rs))) !important; }
@@ -765,12 +700,9 @@
   html[data-pg="membership"] body:not(#r0):not(#r1) #circle .ms2-invite > small { font-size: max(11px, calc(13.33px * var(--rs))) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) #circle .ms2-inv-sig { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="membership"] body:not(#r0):not(#r1) .ps-q { font-size: max(11px, calc(20px * var(--rs))) !important; }
-  html[data-pg="notices"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="notices"] body:not(#r0):not(#r1) .sp-h3 { font-size: max(11px, calc(20px * var(--rs))) !important; line-height: 1.2 !important; letter-spacing: calc(-0.2px * var(--rs)) !important; }
   html[data-pg="notices"] body:not(#r0):not(#r1) .nt-hl.sp-p { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="notices"] body:not(#r0):not(#r1) .sp-muted { font-size: max(11px, calc(13.33px * var(--rs))) !important; }
-  html[data-pg="p"] body:not(#r0):not(#r1) .sx-crumb > a { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html[data-pg="p"] body:not(#r0):not(#r1) .sx-crumb > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="p"] body:not(#r0):not(#r1) .sm.sx-h1 { font-size: max(11px, calc(44px * var(--rs))) !important; line-height: 1.02 !important; letter-spacing: calc(-0.88px * var(--rs)) !important; }
   html[data-pg="p"] body:not(#r0):not(#r1) .sx-sub { font-size: max(11px, calc(17px * var(--rs))) !important; line-height: 1.55 !important; }
   html[data-pg="p"] body:not(#r0):not(#r1) .sx-price { font-size: max(11px, calc(34px * var(--rs))) !important; }
@@ -785,7 +717,6 @@
   html[data-pg="p"] body:not(#r0):not(#r1) .sx-row > em { font-size: max(11px, calc(17px * var(--rs))) !important; }
   html[data-pg="p"] body:not(#r0):not(#r1) .sx-row > i { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html[data-pg="p"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
-  html[data-pg="payments"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="payments"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="payments"] body:not(#r0):not(#r1) .sx-h2 { font-size: max(11px, calc(30px * var(--rs))) !important; }
   html[data-pg="payments"] body:not(#r0):not(#r1) .pm-card > b { font-size: max(11px, calc(16px * var(--rs))) !important; }
@@ -793,7 +724,6 @@
   html[data-pg="payments"] body:not(#r0):not(#r1) .pm-card > em { font-size: max(11px, calc(13px * var(--rs))) !important; line-height: 1.4 !important; }
   html[data-pg="payments"] body:not(#r0):not(#r1) .pm-safe > span { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1.5 !important; }
   html[data-pg="payments"] body:not(#r0):not(#r1) .sx-note { font-size: max(11px, calc(13px * var(--rs))) !important; }
-  html[data-pg="repair"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="repair"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15.5px * var(--rs))) !important; line-height: 1.6 !important; }
   html[data-pg="repair"] body:not(#r0):not(#r1) .sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="repair"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
@@ -837,7 +767,6 @@
   html[data-pg="samsoom"] body:not(#r0):not(#r1) .ak-contact { font-size: max(11px, calc(13.5px * var(--rs))) !important; }
   html[data-pg="samsoom"] body:not(#r0):not(#r1) .sp-h2 { font-size: max(11px, calc(34px * var(--rs))) !important; line-height: 1.2 !important; letter-spacing: calc(-0.68px * var(--rs)) !important; }
   html[data-pg="samsoom"] body:not(#r0):not(#r1) .sp-p { font-size: max(11px, calc(15px * var(--rs))) !important; line-height: 1.6 !important; }
-  html[data-pg="samsoom"] body:not(#r0):not(#r1) .ak-codebtn { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(7px * var(--rs)) calc(14px * var(--rs)) calc(7px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(32px * var(--rs))) !important; height: max(var(--rs-tap), calc(32px * var(--rs))) !important; }
   html[data-pg="samsoom"] body:not(#r0):not(#r1) .ak-pick-b { font-size: max(11px, calc(12.5px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(12px * var(--rs)) calc(0px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
   html[data-pg="samsoom"] body:not(#r0):not(#r1) .ak-note.ak-note-b { font-size: max(11px, calc(11.5px * var(--rs))) !important; }
   html[data-pg="samsoom"] body:not(#r0):not(#r1) .ak-note.ak-note-b > u { font-size: max(11px, calc(11.5px * var(--rs))) !important; }
@@ -850,7 +779,6 @@
   html[data-pg="staff"] body:not(#r0):not(#r1) .cr-demo > b { font-size: max(11px, calc(12.5px * var(--rs))) !important; }
   html[data-pg="staff"] body:not(#r0):not(#r1) .cr-demo > small { font-size: max(10.42px, calc(10.42px * var(--rs))) !important; }
   html[data-pg="staff"] body:not(#r0):not(#r1) .cr-door-help > a { font-size: max(11px, calc(12.5px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(14px * var(--rs)) calc(0px * var(--rs)) calc(14px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(34px * var(--rs))) !important; height: max(var(--rs-tap), calc(34px * var(--rs))) !important; }
-  html[data-pg="story"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="story"] body:not(#r0):not(#r1) .sp-h2 { font-size: max(11px, calc(44px * var(--rs))) !important; line-height: 1.08 !important; letter-spacing: calc(-1.32px * var(--rs)) !important; }
   html[data-pg="story"] body:not(#r0):not(#r1) .pw-f.r1 > figcaption { font-size: max(11px, calc(14px * var(--rs))) !important; }
   html[data-pg="story"] body:not(#r0):not(#r1) .pw-f.r2 > figcaption { font-size: max(11px, calc(14px * var(--rs))) !important; }
@@ -881,7 +809,6 @@
   html[data-pg="story"] body:not(#r0):not(#r1) #careers .pf-f.vs-f.wide > span { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="story"] body:not(#r0):not(#r1) #careers .pf-note { font-size: max(11px, calc(13.33px * var(--rs))) !important; }
   html[data-pg="story"] body:not(#r0):not(#r1) #careers .pf-go.vs-btn.yel { font-size: max(11px, calc(16px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(22px * var(--rs)) calc(0px * var(--rs)) calc(22px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(52px * var(--rs))) !important; height: max(var(--rs-tap), calc(52px * var(--rs))) !important; }
-  html[data-pg="wholesale"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .sp-h2 { font-size: max(11px, calc(44px * var(--rs))) !important; line-height: 1.08 !important; letter-spacing: calc(-1.32px * var(--rs)) !important; }
@@ -899,8 +826,6 @@
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .tc-save { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .tc-save > b { font-size: max(11px, calc(15px * var(--rs))) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .tag > b { font-size: max(11px, calc(16px * var(--rs))) !important; }
-  html[data-pg="wholesale"] body:not(#r0):not(#r1) .wf2-g > b { font-size: max(11px, calc(18px * var(--rs))) !important; }
-  html[data-pg="wholesale"] body:not(#r0):not(#r1) .wf2-g > span { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1.5 !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .ht-addr { font-size: max(11px, calc(12px * var(--rs))) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .ht-h { font-size: max(11px, calc(19px * var(--rs))) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) .ht-f > small { font-size: max(11px, calc(11px * var(--rs))) !important; }
@@ -917,7 +842,6 @@
   html[data-pg="wholesale"] body:not(#r0):not(#r1) #apply .sp-field { font-size: max(11px, calc(13px * var(--rs))) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) #apply .sp-chip { font-size: max(11px, calc(13px * var(--rs))) !important; padding: calc(0px * var(--rs)) calc(12px * var(--rs)) calc(0px * var(--rs)) calc(12px * var(--rs)) !important; border-radius: 999px !important; min-height: max(var(--rs-tap), calc(32px * var(--rs))) !important; height: max(var(--rs-tap), calc(32px * var(--rs))) !important; }
   html[data-pg="wholesale"] body:not(#r0):not(#r1) #apply .dark.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
-  html[data-pg="worldwide"] body:not(#r0):not(#r1) .sp-crumb > a { font-size: max(11px, calc(11px * var(--rs))) !important; line-height: 1 !important; letter-spacing: calc(1.76px * var(--rs)) !important; }
   html[data-pg="worldwide"] body:not(#r0):not(#r1) .sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; padding: calc(0px * var(--rs)) calc(18px * var(--rs)) calc(0px * var(--rs)) calc(18px * var(--rs)) !important; border-radius: calc(12px * var(--rs)) !important; min-height: max(var(--rs-tap), calc(44px * var(--rs))) !important; height: max(var(--rs-tap), calc(44px * var(--rs))) !important; }
   html[data-pg="worldwide"] body:not(#r0):not(#r1) .ghost.sp-btn { font-size: max(11px, calc(14.5px * var(--rs))) !important; line-height: 1 !important; }
   html[data-pg="worldwide"] body:not(#r0):not(#r1) #routes .sp-eb { font-size: max(11px, calc(12px * var(--rs))) !important; letter-spacing: calc(2.16px * var(--rs)) !important; }

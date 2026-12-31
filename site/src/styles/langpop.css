@@ -1,31 +1,5 @@
 /* 14 Oct §03 · language switch pop-up (src/components/home/LangPop.tsx) */
 .lp { position: fixed; inset: 0; z-index: 260; display: grid; place-items: center; background: rgba(38, 40, 43, .2); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: lpIn .25s ease-out both; }
-.lp-out { animation: lpOut .26s ease-in forwards; }
-.lp-card { position: relative; width: 360px; max-width: calc(100vw - 32px); min-height: 200px; box-sizing: border-box; padding: 26px 28px; border-radius: 20px; color: #fff; text-align: start;
-  background: radial-gradient(120% 90% at 18% 0%, rgba(247, 192, 50, .16), rgba(247, 192, 50, 0) 55%), linear-gradient(160deg, #3A3C40, #26282B 70%);
-  border: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 30px 80px rgba(20, 21, 23, .45), 0 0 0 1px rgba(247, 192, 50, .06), 0 0 60px rgba(247, 192, 50, .12);
-  display: flex; flex-direction: column; justify-content: center; gap: 18px; animation: lpCard .3s cubic-bezier(.2, .9, .3, 1) both; }
-.lp-out .lp-card { animation: lpCardOut .26s ease-in forwards; }
-.lp-eb { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .16em; color: #F7C032; }
-.lp-card:is([lang='ar'],[lang='fa'],[lang='ur']) .lp-eb { font: 600 12px/1 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0; }
-.lp-row { display: flex; align-items: center; gap: 16px; }
-.lp-ic { flex: none; width: 44px; height: 44px; }
-.lp-txt { display: flex; flex-direction: column; gap: 6px; }
-.lp-txt b { font: 700 20px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.02em; }
-.lp-txt span { font: 400 14px/1.4 Inter, sans-serif; color: rgba(255, 255, 255, .72); }
-.lp-card:is([lang='ar'],[lang='fa'],[lang='ur']) .lp-txt b { font: 700 20px/1.35 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0; }
-.lp-card:is([lang='ar'],[lang='fa'],[lang='ur']) .lp-txt span { font: 400 14px/1.5 'IBM Plex Sans Arabic', sans-serif; }
-.lp-done .lp-txt { animation: lpLine .35s cubic-bezier(.2, .8, .2, 1) both; }
-.lp-ring { fill: none; stroke: rgba(247, 192, 50, .25); stroke-width: 2; stroke-dasharray: 30 96; transform-origin: 22px 22px; animation: lpSpin 1s linear infinite; }
-.lp-done .lp-ring { stroke: #F7C032; stroke-dasharray: none; animation: none; fill: rgba(247, 192, 50, .12); transition: fill .3s; }
-.lp-fill { transform-origin: 14.5px 22px; animation: lpCharge 1.1s cubic-bezier(.45, 0, .55, 1) infinite; }
-.lp-bat { transition: opacity .2s, transform .25s; transform-origin: 22px 22px; }
-.lp-done .lp-bat { opacity: 0; transform: scale(.6); }
-.lp-tick { fill: none; stroke: #F7C032; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.lp-done .lp-tick { animation: lpTick .35s .1s cubic-bezier(.3, .9, .3, 1) forwards; }
-.lp-sam { position: absolute; top: -26px; inset-inline-end: 22px; width: 30px; height: 38px; animation: lpPeek .5s .25s cubic-bezier(.2, .9, .3, 1.2) both; }
-.lp-x { position: absolute; top: 10px; inset-inline-end: 10px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; animation: lpIn .2s ease-out both; }
-.lp-x:hover { background: rgba(255, 255, 255, .16); }
 @keyframes lpIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lpOut { to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 @keyframes lpCard { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
@@ -35,79 +9,19 @@
 @keyframes lpTick { to { stroke-dashoffset: 0; } }
 @keyframes lpLine { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes lpPeek { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lp-ring, .lp-fill { animation: none; } }
 
 /* R6 §03 F · compact card (~380×140), 40px icon, 18px text, centred, 24px padding; no Samsoom; fixed timing */
-.lp-card { width: 380px; min-height: 140px; padding: 24px; flex-direction: row; align-items: center; justify-content: center; gap: 18px; text-align: start; }
-.lp-ic { width: 40px; height: 40px; }
-.lp-txt { gap: 6px; }
-.lp-txt b, .lp-card:is([lang='ar'],[lang='fa'],[lang='ur']) .lp-txt b { font-size: 18px; }
-.lp-plate { fill: rgba(247, 192, 50, .08); stroke: rgba(247, 192, 50, .3); stroke-width: 1; }
-.lp-trace { fill: none; stroke: #F7C032; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: lpDraw 1.7s .15s cubic-bezier(.45, 0, .55, 1) forwards; }
-.lp-pad { fill: #26282B; stroke: #F7C032; stroke-width: 1.6; }
-.lp-done .lp-plate { fill: #F7C032; stroke: #F7C032; transition: fill .2s; }
-.lp-done .lp-trace { stroke: #26282B; stroke-dashoffset: 0; animation: none; }
-.lp-done .lp-pad { fill: #26282B; stroke: #26282B; }
-.lp-done .lp-ic { filter: drop-shadow(0 0 12px rgba(247, 192, 50, .8)); animation: lpFlash .5s ease-out; }
 @keyframes lpDraw { to { stroke-dashoffset: 0; } }
 @keyframes lpFlash { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
 /* Urgent 2 · battery loader: fills left → right over the fixed 2.0s, then turns into a tick */
-.lp-bo { fill: none; stroke: #F7C032; stroke-width: 2; }
-.lp-bn { fill: #F7C032; }
-.lp-bf { fill: #F7C032; transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: lpFill 1.6s .2s cubic-bezier(.45, 0, .55, 1) forwards; }
-.lp-card[dir='rtl'] .lp-bf { transform-origin: left center; }
 @keyframes lpFill { to { transform: scaleX(1); } }
-.lp-bat2 { transform-box: view-box; transform-origin: 20px 20px; transition: opacity .2s, transform .25s; }
-.lp-done .lp-bat2 { opacity: 0; transform: scale(.7); }
-.lp-tick2 { fill: none; stroke: #F7C032; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.lp-done .lp-tick2 { animation: lpTick .35s .12s cubic-bezier(.3, .9, .3, 1) forwards; }
-.lp-done .lp-ic { filter: none !important; animation: none !important; }
 
 /* Hero 3 · the new card: fits its text, icon at the reading start, real colour. */
-.lp-card.lp2 { width: auto; min-width: 340px; max-width: min(460px, calc(100vw - 32px)); min-height: 0; padding: 22px 26px 22px 22px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px;
-  background: linear-gradient(180deg, #2E3034, #26282B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 1px rgba(255, 255, 255, .06), 0 30px 60px -20px rgba(0, 0, 0, .6); }
-.lp2-ic { position: relative; flex: none; width: 64px; height: 48px; display: grid; place-items: center; }
-.lp2-bat { display: flex; align-items: center; gap: 2px; transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1); }
-.lp2-cell { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; width: 54px; height: 28px; padding: 3px; box-sizing: border-box; border-radius: 7px;
-  background: #16171A; box-shadow: inset 0 0 0 1.5px #8E939A, inset 0 0 0 2.5px #3A3C40, 0 1px 0 rgba(255, 255, 255, .06); }
-.lp2-cell i { display: block; border-radius: 2px; background: rgba(255, 255, 255, .06); position: relative; overflow: hidden; }
-.lp2-cell i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #5BE08F, #2BB673 60%, #1E9A5D); transform-origin: left center; transform: scaleX(var(--k, 0)); transition: transform .12s linear; }
-.lp2-cell i.on::after { box-shadow: 0 0 6px rgba(43, 182, 115, .55); }
-.lp2-nub { width: 4px; height: 11px; border-radius: 0 2px 2px 0; background: #8E939A; }
 /* owner (16 Nov): the battery always reads left → right, nub on the right, in every language (Arabic too) */
-.lp2-bolt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); fill: #F7C032; stroke: #16171A; stroke-width: 1.4; stroke-linejoin: round; animation: lp2Bolt 1s ease-in-out infinite; }
 @keyframes lp2Bolt { 50% { opacity: .55; } }
-.lp2-ok { position: absolute; inset: 0; margin: auto; opacity: 0; transform: scale(.6); transition: opacity .25s .1s, transform .35s .1s cubic-bezier(.34, 1.56, .64, 1); }
-.lp2-okc { fill: #2BB673; filter: drop-shadow(0 4px 10px rgba(43, 182, 115, .45)); }
-.lp2-okt { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.lp-done .lp2-bat { opacity: 0; transform: scale(.7); }
-.lp-done .lp2-ok { opacity: 1; transform: none; }
-.lp-done .lp2-okt { animation: lpTick .4s .3s cubic-bezier(.3, .9, .3, 1) forwards; }
-.lp2-txt { min-width: 0; gap: 7px; }
-.lp2-txt b { white-space: nowrap; }
-.lp2-meta { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
-.lp2-bar { position: relative; flex: 1; min-width: 120px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.lp2-bar i { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(90deg, #2BB673, #5BE08F); transform-origin: left center; transition: transform .12s linear; }
-[dir='rtl'] .lp2-bar i { transform-origin: right center; }
-.lp2-meta em { font: 600 12px/1 'JetBrains Mono', monospace; font-style: normal; color: #5BE08F; min-width: 36px; text-align: end; }
-.lp-done .lp2-meta em { color: #5BE08F; }
-.lp-done .lp2-bar i { background: #2BB673; }
 
 /* owner (26 Oct): one smooth charge, no segment lines: the fill grows and its colour runs red → orange → yellow → green
    (a hue shift on one gradient, driven by --p). The tick's shadow sits on a round wrapper: an SVG drop-shadow drew a
    square behind the circle. */
-.lp2-cell { display: block; }
-.lp2-cell .lp2-fill { display: block; position: absolute; inset: 3px; border-radius: 4px; transform-origin: left center; transform: scaleX(var(--p, 0));
-  background: linear-gradient(90deg, hsl(calc(var(--p, 0) * 140), 78%, 52%), hsl(calc(var(--p, 0) * 140 + 12), 82%, 60%));
-  box-shadow: 0 0 10px hsla(calc(var(--p, 0) * 140), 80%, 55%, .55); }
-.lp2-okc { filter: none !important; }
-.lp2-ok { border-radius: 50%; box-shadow: 0 4px 14px rgba(43, 182, 115, .45); overflow: visible; }
-.lp2-cell .lp2-fill::after { content: none; }
-.lp2-bar i { background: linear-gradient(90deg, hsl(calc(var(--p, 0) * 140), 78%, 50%), hsl(calc(var(--p, 0) * 140 + 12), 82%, 60%)); }
-.lp2-meta em { color: hsl(calc(var(--p, 0) * 140), 75%, 60%); transition: color .12s linear; }
 /* R8 · the card grows to fit longer languages (French, Spanish, Russian…) with safe spacing; the text wraps instead of
    leaving the card. Right-to-left languages fill the battery from the right. */
-.lp-card.lp2 { max-width: min(560px, calc(100vw - 32px)); padding: 24px 30px; }
-.lp2-txt { flex: 1 1 auto; }
-.lp2-txt b { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
-.lp-eb { white-space: nowrap; }

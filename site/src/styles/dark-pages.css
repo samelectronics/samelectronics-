@@ -16,7 +16,6 @@ html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2):not(#r3):not(#r4) {
   & :is(.cp-types button:hover, .cp-types button.on, .sx-models a:hover) { background: #636567 !important; }
   & :is(.dt:not(.on) span, .shop-vw, .cn-seg, .sf-pr input, .cn-all2, .pv-trade, .lg2-glance, .sp-crumb.dark, .tq-no.tq-ic, .shop-more i, .lg2-clauses i, .cn-all2 i) { background: #323334 !important; border-color: transparent !important; }
   & :is(.pc-ic, .sp-x, .rcv-clr) { background: #56585A !important; color: #fff !important; }
-  & .sp-crumb.dark a { background: #4A4B4D !important; }
   & main[data-plain] .sp-btn.ghost { background: #56585A !important; color: #fff !important; } & main[data-plain] .sp-btn.ghost:hover { background: #636567 !important; }
   & .sf-tg i { background: #636567; } & .sf-tg input:checked + i { background: #F7C032; }
   /* the picture stage: the same lit graphite studio as the Home part families */
@@ -42,7 +41,6 @@ html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2):not(#r3):not(#r4) {
   & :is(.rcv-h b, .pv-ab2-h span) { color: #C9CCD0 !important; -webkit-text-fill-color: #C9CCD0 !important; }
   & :is(.sf hr, .sf > *, .sf-g) { border-color: rgba(255,255,255,.12) !important; }
   & :is(.pv-tools button, .pv-fav, .pc-ic) svg { color: #F2F3F5 !important; stroke: currentColor; }
-  & .sp-crumb.dark { box-shadow: none !important; }
   & main[data-plain] .sp-btn.ghost { box-shadow: 0 8px 18px -12px rgba(0,0,0,.5) !important; }
   /* hairlines: soft, never white lines */
   & .lg2-glance span { box-shadow: none !important; border: 0 !important; outline: 0 !important; }
@@ -50,10 +48,6 @@ html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2):not(#r3):not(#r4) {
   & .sf-g, & .lg2-clauses > *, & .pv-tabs { border-color: rgba(255,255,255,.12) !important; }
 
   /* checkout with parts in it */
-  & .cart-form .cart-opt { background: #56585A !important; border-color: transparent !important; box-shadow: none !important; } & .cart-form .cart-opt:hover { background: #636567 !important; }
-  & .cart-form .cart-opt.on { background: #4A4B4D !important; box-shadow: inset 0 0 0 2px #F7C032 !important; }
-  & .ck-steps > * { background: #4A4B4D !important; } & .ck-steps > .on { box-shadow: inset 0 0 0 2px #F7C032 !important; }
-  & .ck-steps li:not(.ok):not(.on) i { background: #56585A; } & .ck-steps li i { -webkit-text-fill-color: #fff !important; } & .ck-steps li.on i { -webkit-text-fill-color: #26282B !important; } & .ck-steps li.ok i { -webkit-text-fill-color: #F7C032 !important; }
   & :is(.cart-img, .ck-via2-d) { background: #56585A !important; border-color: transparent !important; }
   & main[data-plain] :is(.sp-field input, .sp-field textarea, .sp-field select, .cp-form input:not([type=checkbox]):not([type=radio]), .cp-form textarea, .cp-form select, .cp-photo) { background: #323334 !important; border-color: transparent !important; color: #F2F3F5 !important; -webkit-text-fill-color: #F2F3F5 !important; }
   & main[data-plain] :is(.sp-field input, .sp-field textarea, .cp-form input, .cp-form textarea)::placeholder { color: #A9ADB3 !important; -webkit-text-fill-color: #A9ADB3 !important; }

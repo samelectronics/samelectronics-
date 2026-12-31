@@ -6,11 +6,6 @@ html.se-boot body::before { content: ''; position: fixed; inset: 0; z-index: 199
 html.se-boot body::after { content: ''; position: fixed; left: 50%; top: calc(50% - 40px); width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; z-index: 200; background: url(/assets/se-logo-320.webp) center / cover no-repeat; pointer-events: none; }
 
 .se-bootv[data-leaving] { animation: bootFade .4s ease-in .02s forwards; }
-.se-boot-img { position: relative; width: 160px; height: 160px; display: block; border-radius: 50%; clip-path: circle(50%); animation: bootLogo2 .5s ease-out both; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
-.se-bootv[data-leaving] .se-boot-img { transform: scale(1.06); }
-.se-boot-glow { position: absolute; left: 50%; top: 50%; width: 440px; height: 440px; margin: -220px 0 0 -220px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(247, 192, 50, .15) 36%, rgba(247, 192, 50, .1) 46%, rgba(247, 192, 50, .06) 56%, rgba(247, 192, 50, .033) 66%, rgba(247, 192, 50, .014) 78%, rgba(247, 192, 50, .004) 88%, rgba(247, 192, 50, 0) 96%); animation: bootGlow 2.4s ease-in-out infinite; }
-.se-boot-ring, .se-boot-ringg { opacity: 0; animation: bootRingIn .3s ease-out .2s forwards; }
 .se-boot-txt { animation: bootLine .35s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes bootIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes bootFade { to { opacity: 0; visibility: hidden; } }
@@ -19,9 +14,7 @@ html.se-boot body::after { content: ''; position: fixed; left: 50%; top: calc(50
 @keyframes bootLine { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 /* R10 (owner): the finish: the ring closes, the ring glows once, a tick draws in, then the screen fades */
 .se-boot-txt.ready { color: #fff !important; font-weight: 600 !important; }
-.se-boot-tick { stroke-dasharray: 16; stroke-dashoffset: 16; animation: bootTick .35s .05s ease-out forwards; }
 @keyframes bootTick { to { stroke-dashoffset: 0; } }
-.se-bootv:has(.se-boot-txt.ready) .se-boot-ringg { stroke: rgba(247, 192, 50, .45); transition: stroke .3s; }
 
 @keyframes bootLogo2 { 0% { transform: scale(.94) } 100% { transform: none } }
 

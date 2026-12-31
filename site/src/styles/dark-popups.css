@@ -1,7 +1,6 @@
 /* Owner (18 Nov): "dark means ALL messages and pop-ups change, Samsoom tutorial, chat, everything". Generated from the
    pop-up styles (tutorial, welcome, settings, notifications, cart, WeChat, Samsoom chat, store picker, how-to, menus):
    light surfaces become graphite, dark text becomes white, hairlines become light; brand colours stay. */
-html[data-theme="dark"] .lp2-bolt { stroke: #FFFFFF; }
 html[data-theme="dark"] .se-lm-btn { border: 1px solid rgba(255,255,255,.1); }
 html[data-theme="dark"] .se-lm-list { border: 1px solid rgba(255,255,255,.1); }
 html[data-theme="dark"] .sc-menu-btn { border: 1px solid rgba(255,255,255,.1); }
@@ -39,9 +38,6 @@ html[data-theme="dark"] .spm-pop { background: #3D3E3F; }
 html[data-theme="dark"] .spm-txt { color: #FFFFFF; }
 html[data-theme="dark"] .spm-txt p { color: #C4C7CB; }
 html[data-theme="dark"] .nb-all { border-top: 1px solid rgba(255,255,255,0.088); color: #FFFFFF; }
-html[data-theme="dark"] .se-qs-tabs { border-bottom: 1px solid rgba(255,255,255,.1); }
-html[data-theme="dark"] .se-qs-sw i { background: #3D3E3F; }
-html[data-theme="dark"] .se-qs-link { border-top: 1px solid rgba(255,255,255,.1) !important; }
 html[data-theme="dark"] .st-l2-more { background: linear-gradient(180deg, rgba(255, 255, 255, 0), #3D3E3F 45%, #3D3E3F 70%) !important; }
 html[data-theme="dark"] .st-veil-lang .st-l2-i.det small, html[data-theme="dark"] .st-veil-lang .st-l2-i.det svg { color: #FFFFFF; }
 html[data-theme="dark"] .st-veil-lang .st-l2-more { background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(28, 29, 32, .94) 45%, #3D3E3F 70%) !important; }
@@ -54,8 +50,6 @@ html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-i small { color: #C4C7CB !i
 html[data-theme="dark"] .st-veil.st-veil-lang .st-l2-more { background: linear-gradient(180deg, rgba(255, 255, 255, 0), #3D3E3F 45%, #3D3E3F 70%) !important; }
 html[data-theme="dark"] .st-mute { background: rgba(255,255,255,0.104); color: #FFFFFF; }
 html[data-theme="dark"] .st-mute { background: rgba(255,255,255,0.091) !important; }
-html[data-theme="dark"] .stp-mono-soon i { border: 1.5px dashed rgba(255,255,255,.1); }
-html[data-theme="dark"] .stp-mono-soon em { color: #A6AAAF; }
 html[data-theme="dark"] .stp-sw-h { color: #A6AAAF; }
 html[data-theme="dark"] .stp-sw-ph { border: 1.5px dashed rgba(255,255,255,.1); }
 html[data-theme="dark"] .stp-id img, html[data-theme="dark"] .stp-ph { background: #3D3E3F; }
@@ -66,8 +60,6 @@ html[data-theme="dark"] .st-l2-i:hover, html[data-theme="dark"] .st-l2-i:focus-v
 html[data-theme="dark"] .st-opt { background: #3D3E3F; color: #FFFFFF; }
 html[data-theme="dark"] .st-opt svg { color: #FFFFFF; }
 html[data-theme="dark"] .st-opt:hover, html[data-theme="dark"] .st-opt:focus-visible { background: #3D3E3F; }
-html[data-theme="dark"] .st-menu-close { color: #C4C7CB; }
-html[data-theme="dark"] .st-menu-close:hover { color: #FFFFFF; }
 html[data-theme="dark"] .st-l2-head { border-bottom: 1px solid rgba(255,255,255,.1); }
 html[data-theme="dark"] .st-l2-head b { color: #FFFFFF; }
 html[data-theme="dark"] .st-l2-q { background: #3D3E3F; color: #A6AAAF; }
@@ -79,13 +71,10 @@ html[data-theme="dark"] .ct-veil { background: rgba(255,255,255,0.585) !importan
 html[data-theme="dark"] .ct-tabs { background: #3D3E3F; }
 html[data-theme="dark"] .ct-tabs button { color: #C4C7CB; }
 html[data-theme="dark"] .ct-tabs button.on { background: #3D3E3F; color: #FFFFFF; }
-html[data-theme="dark"] .ct-qrw { background: #3D3E3F; }
-html[data-theme="dark"] .ct-qrw small, html[data-theme="dark"] .ct-numw small { color: #C4C7CB; }
 html[data-theme="dark"] .ct-prev { background: #3D3E3F; }
 html[data-theme="dark"] .ct-card.wc .ct-prev { background: #3D3E3F; }
 html[data-theme="dark"] .ct-pv { color: #FFFFFF; }
 html[data-theme="dark"] .ct-note { background: #3D3E3F; color: #FFFFFF; }
-html[data-theme="dark"] .ct-acts .wc-btn:not(.go) { background: #3D3E3F; color: #FFFFFF; }
 html[data-theme="dark"] .ht-steps button.on { background: #3D3E3F; }
 html[data-theme="dark"] .ht-steps small { color: #C4C7CB; }
 html[data-theme="dark"] .ht-win { background: #3D3E3F; }
@@ -103,9 +92,5 @@ html[data-theme="dark"] .smd-chip { border: 1px solid rgba(255,255,255,.1); }
 html[data-theme="dark"] .smd-bell { border: 1px solid rgba(255,255,255,.1); }
 
 html[data-theme="dark"] .wc-veil { background: rgba(255,255,255,0.585); }
-html[data-theme="dark"] .wc-card { background: #3D3E3F; color: #FFFFFF; }
 html[data-theme="dark"] .wc-x { background: #3D3E3F; color: #FFFFFF; }
-html[data-theme="dark"] .wc-ic i { background: #3D3E3F; }
-html[data-theme="dark"] .wc-p { color: #C4C7CB; }
-html[data-theme="dark"] .wc-num { background: #3D3E3F; }
 

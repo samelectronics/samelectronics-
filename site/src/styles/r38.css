@@ -76,8 +76,6 @@ html body .au-side-k { font: 700 12px 'Space Grotesk', sans-serif !important; le
 @keyframes b3Run { to { transform: translateX(calc(100vw + 480px)); } }
 .b3-hero-bg span { position: absolute; inset-inline-end: -10px; bottom: -34px; font: 800 170px/1 'Space Grotesk', sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(247,192,50,.08); user-select: none; }
 .b3-hero-in { position: relative; }
-.b3-crumb { display: flex; align-items: center; gap: 8px; font: 500 13px Inter, sans-serif; color: #9DA1A6; margin-bottom: 22px; }
-.b3-crumb a, .b3-crumb button { color: #D5D7DA; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: none; } .b3-crumb a:hover, .b3-crumb button:hover { color: #F7C032; } .b3-crumb b { color: #F7C032; font-weight: 600; }
 .b3-hero-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 26px; align-items: center; }
 .b3-av { position: relative; width: 104px; height: 104px; border-radius: 30px; cursor: pointer; display: grid; place-items: center; background: linear-gradient(150deg, #FFD566, #F7C032); box-shadow: 0 0 0 4px rgba(247,192,50,.2), 0 20px 40px -18px rgba(0,0,0,.7); }
 .b3-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; }
@@ -526,11 +524,9 @@ html[dir='rtl'] .b3-cells .cur i::after { inset: 0 0 0 auto; }
 @media (prefers-reduced-motion: reduce) { .hc-b, .hc-chip, .cd-bg i, .pd-dot, .cd-bars i.f { animation: none !important; opacity: 1; transform: none; } }
 html body .vw-days li.now b { color: #F7C032 !important; } html body .vw-days li.now span { color: #E8E9EA !important; }
 html body .sp-cine .cine-r.cine-r-contact { width: 400px; transform: translateY(-50%) !important; }
-section.sp-hero.sp-cine:has(.cine-r-contact) .cine-word { opacity: 0 !important; }
 @media (max-width: 1100px) { html body .sp-cine .cine-r.cine-r-contact { display: none; } }
 @media (max-width: 640px) { html body .vw-days li { grid-template-columns: 76px 1fr auto; gap: 8px; padding: 8px 10px; } html body .vw-days li span { font-size: 11px; white-space: nowrap; } }
 .hc-chip.c2 { top: auto !important; bottom: 34% !important; inset-inline-end: -26px !important; }
-.cine-word { display: none !important; }
 
 /* ══ R39 · LEGAL: document shelf, papers with at-a-glance + numbered clauses, reading progress ══ */
 .lg2-shelf-sec { padding-bottom: 0 !important; }
