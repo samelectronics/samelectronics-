@@ -31,7 +31,7 @@ export function twoLines(t: string): [string, string?] {
   return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
 }
 
-const GR: [string, string, string][] = [['samsung-sp', 'OR', 'Original'], ['apple-gx', 'OL', 'OLED Soft'], ['apple-zy', 'IN', 'Incell'], ['apple-temp', 'AQ', 'AAA']];
+const GR: [string, string, string][] = [['samsung-sp', 'OR', 'Original'], ['apple-gx', 'AQ', 'AAA'], ['apple-zy', 'IN', 'Incell']];
 const FAM = ['part-disp', 'part-bat', 'part-cam', 'part-bcv'];
 function Obj({ a, size }: { a: AdItem; size: string }) {
   if (a.fx === 'grades') return <>{GR.map(([p, g, n], i) => <span key={p} className="adz-gr" style={{ ['--i' as string]: i } as React.CSSProperties}><img className="adz-pic" src={O + p + '.webp'} alt="" /><GradeTag g={g} name={n} size={size === 'side' ? 'sm' : undefined} /></span>)}</>;

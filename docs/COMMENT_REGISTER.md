@@ -2150,4 +2150,5 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] Speed: 4,400 unused style rules removed (style download 474 to 387 KB). Home restyled up to 2,897 elements at once, now about 300. Home's 3D frame rate cannot be judged on a test machine without a graphics card.
 - [~] 89 links and files checked, none broken.
 - [~] P16: all 13 Shop adverts put on one sheet for the owner to choose from.
+- [~] Found on that sheet: the grades advert called the GX screen "OLED Soft" and showed a fourth iPhone grade. Now Original, GX (AAA), Incell.
 - [ ] Open: P24 (teach more), P34 (Samsoom's outline and emotes), P41, P43, P47, P48 (studio pictures), N1, C20.

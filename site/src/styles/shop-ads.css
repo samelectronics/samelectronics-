@@ -45,9 +45,9 @@
 .adz-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .adz-pic.loose { transform: scale(1.16) translateY(-6%); }
 .adz-mid { display: grid; place-items: center; } .adz-pic[src*='/single.'] { inset: 7%; width: 86%; height: 86%; }
 .adz-disc { display: grid; place-items: center; border-radius: 50%; padding: 9px; background: linear-gradient(160deg, #5A5C5F, #2B2D30); box-shadow: 0 24px 34px -20px rgba(26,27,29,.7), inset 0 1px 0 rgba(255,255,255,.3); } .adz-l[data-t='d'] .adz-disc { background: linear-gradient(160deg, #FFD565, #F2B51F); }
-.adz-gr { opacity: 0; animation: adzGr 5.6s calc(var(--i) * 1.4s) both; } .adz-gr:last-child { animation-name: adzGrL; }
+.adz-gr { opacity: 0; animation: adzGr 5.6s calc(var(--i) * 1.6s) both; } .adz-gr:last-child { animation-name: adzGrL; }
 .adz-gr > :not(img) { position: absolute; left: 50%; bottom: 0; translate: -50% 0; }
-@keyframes adzGr { 0% { opacity: 0; transform: translateX(14%); } 7%, 25% { opacity: 1; transform: none; } 31%, 100% { opacity: 0; transform: translateX(-10%); } }
+@keyframes adzGr { 0% { opacity: 0; transform: translateX(14%); } 7%, 28.5% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateX(-10%); } }
 @keyframes adzGrL { 0% { opacity: 0; transform: translateX(14%); } 7%, 100% { opacity: 1; transform: none; } }
 .adz-pic.now { clip-path: inset(0 0 100% 0); animation: adzFix 1.1s 1.7s cubic-bezier(.6,0,.2,1) forwards; } .adz-pic.was { animation: adzGone .01s 2.8s forwards; }
 @keyframes adzFix { to { clip-path: inset(0); } } @keyframes adzGone { to { opacity: 0; } }
