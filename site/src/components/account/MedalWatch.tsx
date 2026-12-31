@@ -35,7 +35,7 @@ export default function MedalWatch() {
     if (typeof localStorage !== 'undefined' && localStorage.getItem('se-lvl') === null) mark(level().i);
     // R40: any open pop-up is a working screen: the medal waits until it is closed so the list stays usable
     // R47: it also waits for the loading screen and the shop's shutter, so the entry is never covered
-    const busy = () => panelOpen() || !!document.querySelector('.se-bootv, .shut');
+    const busy = () => panelOpen() || !!document.querySelector('.se-bootv, .shut, .kt-hold');
     // R36 E2 (owner: "achievement pop-ups sometimes appear at the bottom: always at the top; when several show, the older one sits
     // slightly below the newer one"): a small stack at the top, newest in front, at most three
     // R36 E3 ("the sound must be cinematic"): a short rising swell into the ta-da
@@ -49,13 +49,16 @@ export default function MedalWatch() {
       const mine = [MEDALS.find((m) => m.id === id)?.group || '', 'all'].filter((k) => k && !had.includes(k) && full(k));
       mine.forEach((k) => won.push({ k: k as Win['k'], i: L0.i }));
       if (mine.length) { try { localStorage.setItem('se-won', JSON.stringify([...had, ...mine])); } catch { /* private mode */ } }
-      if (won.length) window.setTimeout(() => setBig((a) => [...a, ...won]), 1500); };
+      // the big show never lands on an open pop-up, an order preview or a fresh receipt
+      if (won.length) { const show = () => { if (busy()) { window.setTimeout(show, 600); return; } setBig((a) => [...a, ...won]); }; window.setTimeout(show, 1500); } };
     const got2 = (e: Event) => { const id = (e as CustomEvent).detail as string; window.clearTimeout(t);
       // the panel mounts a moment after its event, so look again before deciding
       window.setTimeout(() => { if (!busy()) { run(id); return; } const iv = window.setInterval(() => { if (!busy()) { window.clearInterval(iv); run(id); } }, 500); window.setTimeout(() => window.clearInterval(iv), 180000); }, 700); };
     window.addEventListener('se:medal', got2);
     return () => { on.forEach(([k, f]) => window.removeEventListener(k, f)); window.removeEventListener('se:medal', got2); window.clearTimeout(t); };
   }, []);
+  // the tour offer sits in the same place: it steps aside while a card is up
+  useEffect(() => { document.documentElement.classList.toggle('se-acu', shows.length > 0); }, [shows.length]);
   const showLv = big.length && !path?.startsWith('/staff') ? <WinShow key={big[0].k + big[0].i} w={big[0]} onClose={() => setBig((a) => a.slice(1))} /> : null;
   if (!shows.length || path?.startsWith('/staff')) return showLv;
   // R45 (owner, 30 Dec: "looks a bit weak and cheap"): a real card. The struck coin stands in its own lit studio on the left, big enough to
@@ -70,16 +73,17 @@ export default function MedalWatch() {
         return (
           <div key={id} className={'acu t-' + m.tier} role="status" aria-live="polite" style={{ ['--k' as string]: k } as React.CSSProperties}>
             <a className="acu-go" href="/account#medals" onClick={() => drop(id)} aria-label={T(m.t)} />
-            <span className="acu-st"><i className="acu-beam" aria-hidden="true" /><i className="acu-ring" aria-hidden="true" /><i className="acu-ring b" aria-hidden="true" /><span className="acu-coin"><Medal tier={m.tier} size={128} id={m.id} /><i className="acu-glint" aria-hidden="true" /></span><i className="acu-shade" aria-hidden="true" /></span>
+            {/* R51 (owner, 31 Dec: "looks a bit cheap"): one solid graphite plaque; the struck coin drops into a machined seat and stands out over its edge */}
+            <span className="acu-pl" aria-hidden="true"><i className="acu-sheen" /><EdgeTimer ms={MS} r={26} onEnd={() => drop(id)} /></span>
+            <span className="acu-st" aria-hidden="true"><i className="acu-seat" /><i className="acu-ring" /><i className="acu-ring b" /><span className="acu-coin"><Medal tier={m.tier} size={160} id={m.id} /><i className="acu-glint" /></span></span>
             <span className="acu-tx">
               <small className="acu-k">{T('Achievement unlocked')}</small>
               <b className="acu-t">{T(m.t)}</b>
               <span className="acu-d">{T(m.d)}</span>
-              <span className="acu-p"><em>+{XP[m.tier]} {T('points')}</em><span className="acu-bar"><i style={{ ['--w0' as string]: was + '%', ['--w1' as string]: L.pct + '%' } as React.CSSProperties} /></span></span>
+              <span className="acu-p"><em>+{XP[m.tier]} {T('points')}</em><span className="acu-bar"><i style={{ ['--w0' as string]: was + '%', ['--w1' as string]: L.pct + '%' } as React.CSSProperties} /></span>{L.next ? <b className="acu-lv" aria-hidden="true">{L.i + 2}</b> : null}</span>
               <small className="acu-n">{L.next ? T('{n} points to {x}').replace('{n}', String(L.next.at - L.xp)).replace('{x}', T(L.next.n)) : T('Top rank reached')}</small>
             </span>
             <button type="button" className="acu-x" aria-label={T('Close')} onClick={() => drop(id)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-            <EdgeTimer ms={MS} r={26} onEnd={() => drop(id)} />
           </div>
         ); })}
     </div>

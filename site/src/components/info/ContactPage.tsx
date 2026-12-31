@@ -100,7 +100,7 @@ export default function ContactPage() {
         <div data-rise><span className="sp-eb">{T('LIVE CHAT')}</span><h2 className="sp-h2">{T('A real person, right here.')}</h2><p className="sp-p">{T('Messages go straight to the team’s inbox in the Control Room. For quick answers any time, Samsoom is in the corner.')}</p><LiveChat /></div>
         <div data-rise>
           <span className="sp-eb">{T('WRITE TO US')}</span><h2 className="sp-h2">{T('Send a message')}</h2>
-          <div style={{ marginTop: 18 }}><PrintedForm eb="MESSAGE" title="We reply by e-mail, usually the same day." doc="MESSAGE"
+          <div style={{ marginTop: 18 }}><PrintedForm eb="MESSAGE" title="We reply by e-mail, usually the same day." doc="MESSAGE" paperTitle="Your message"
             fields={[
               { k: 'name', label: 'Your name', req: true, slip: 'Name' },
               { k: 'email', label: 'E-mail', kind: 'email', req: true, slip: 'E-mail' },

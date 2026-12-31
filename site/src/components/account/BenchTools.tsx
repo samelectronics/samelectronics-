@@ -2,6 +2,8 @@
 // R10 P6 · My Bench tools: repair tickets with their timeline + warranty check (by order or job number, typed or scanned
 // from the ticket's QR), and the trade tools (reorder the last order, quick order by pasting codes, printable price list).
 import { scanCode } from '@/lib/qrscan';
+import PaperActs from '@/components/site/PaperActs';
+import { jobPaper } from '@/lib/orderPaper';
 import React, { useEffect, useRef, useState } from 'react';
 import type { Order, User } from '@/lib/backend';
 import { aed, byId, products, priceText } from '@/lib/catalog';
@@ -24,6 +26,7 @@ export function Repairs() {
           <div className="bt-jh"><b className="mono">{j.job}</b><span>{j.model} · {j.repair}</span><b>{j.total}</b></div>
           <ol className="bt-tl">{JSTEPS.map((s, i) => <li key={s} className={i === 0 ? 'on' : ''}><i />{T(s)}</li>)}</ol>
           <small className="sp-muted">{T('Booked')} {new Date(j.at).toLocaleDateString()} · {T('The team updates you on WhatsApp at each step.')}</small>
+          <PaperActs paper={() => jobPaper(j.job, [[T('Device'), j.model], [T('Repair'), j.repair], [T('When'), j.when || ''], [T('Estimate'), T(j.total)]], j.at)} />
         </div>
       )) : <div className="sp-card"><span className="sp-muted">{T('Repairs you book on this device appear here with their job ticket.')}</span></div>}
     </div>

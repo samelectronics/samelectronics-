@@ -2,7 +2,7 @@
 // P3 · MY BENCH, the customer's account. R38 rebuild (owner, MB13-MB34: "so premium, creative and useful; no cheap
 // layouts, boxes or icons; sizes consistent"): a hero band with the shop header's energy, a grouped menu with real
 // counts, and every tab planned around what the customer came to do. Sections are in the link (#orders, #companies…).
-import { printOrder } from '@/lib/orderPaper';
+import { orderPaper } from '@/lib/orderPaper';
 import Trail from '@/components/site/Trail';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ListShareSheet } from '@/components/shop/ShareSheets';
@@ -21,6 +21,7 @@ import BenchRanks, { useMedals } from './BenchRanks';
 import { notes } from '@/lib/notes';
 import { unlock, level as rankOf } from '@/lib/achievements';
 import { Ico, I, NAV, Head, Blank, orderState, type Req, readExtra, saveExtra, type Extra, readCoX, saveCoX, squareImage, ago } from './BenchKit';
+import PaperActs from '@/components/site/PaperActs';
 
 const KINDS: [Company['kind'], string][] = [['repair-shop', 'Repair shop'], ['trader', 'Trader'], ['exporter', 'Exporter'], ['retailer', 'Retailer'], ['other', 'Other']];
 type Chat = { id: string; title: string; msgs: { t: string; me: boolean }[]; at: number };
@@ -163,7 +164,7 @@ function ReqRow({ r, full }: { r: Req; full?: boolean }) {
       {full ? <span className="b3-req-a">
         {r.thread ? <a className="sp-btn sm ghost" href="#messages">{T('Open the conversation')}</a> : <a className="sp-btn sm wa" href={'https://wa.me/971503420015?text=' + encodeURIComponent('Hi Sam Electronics, about my order ' + r.no)} target="_blank" rel="noopener noreferrer">{T('Ask about this order')}</a>}
         {r.order ? <button type="button" className="sp-btn sm ghost" onClick={() => r.order!.lines.forEach((l) => byId(l.id) && store.add(l.id, l.qty))}>{T('Order again')}</button> : null}
-        {r.order ? <button type="button" className="sp-btn sm ghost" onClick={() => printOrder(r.order!)}>{T('Print or save as PDF')}</button> : null}
+        {r.order ? <PaperActs paper={() => orderPaper(r.order!)} /> : null}
       </span> : null}
     </div>
   );

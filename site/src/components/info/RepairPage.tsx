@@ -123,7 +123,7 @@ export default function RepairPage() {
         <div className="sp-wrap rp2-book">
           <div className="sp-head" data-rise><div><span className="sp-eb">{T('STEP 3 · BOOK IT')}</span><h2 className="sp-h2">{T('Book your repair')}</h2><p className="sp-p">{T('Walk in any time we are open, or book a time and skip the queue. We confirm on the app you choose.')}</p></div></div>
           <div data-rise>
-            <PrintedForm eb="REPAIR BOOKING" title="Tell us when, we print your job card." doc="JOB CARD"
+            <PrintedForm eb="REPAIR BOOKING" title="Tell us when, we print your job card." doc="JOB CARD" ownPaper
               init={{ name: f.name, phone: f.phone }}
               lines={[[T('MODEL'), M?.name || T('Not chosen yet')], [T('REPAIR'), pick ? T(pick.rep.name) + (pick.p ? ' · ' + pick.p.gradeName : '') : T('Check first')], [T('TOTAL'), pick?.p ? aed(pick.p.price + repairFee(pick.p.price), false) : T('After the free check')]]}
               fields={[
@@ -136,7 +136,7 @@ export default function RepairPage() {
               ]}
               cta="Book this repair"
               send={(v) => book(v)}
-              done={(no, v) => <JobTicket job={no} name={v.name} model={M?.name || T('Not chosen yet')} repair={pick ? T(pick.rep.name) + (pick.p ? ' · ' + pick.p.gradeName : '') : T('Check first')} total={pick?.p ? aed(pick.p.price + repairFee(pick.p.price)) : T('After the free check')} when={v.when ? new Date(v.when).toLocaleString() : ''} mode={v.mode === 'walk-in' ? 'Walk-in' : v.mode === 'courier' ? 'Courier pick-up' : 'Shipping'} />}
+              done={(no, v) => <JobTicket job={no} name={v.name} model={M?.name || T('Not chosen yet')} repair={pick ? T(pick.rep.name) + (pick.p ? ' · ' + pick.p.gradeName : '') : T('Check first')} total={pick?.p ? aed(pick.p.price + repairFee(pick.p.price)) : T('After the free check')} when={v.when ? new Date(v.when).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''} phone={v.phone} note={v.note} mode={v.mode === 'walk-in' ? 'Walk-in' : v.mode === 'courier' ? 'Courier pick-up' : 'Shipping'} />}
             />
           </div>
         </div>

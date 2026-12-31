@@ -8,6 +8,7 @@ import { store } from '@/lib/store';
 import { T, Stars } from '@/components/site/ui';
 import { GradeTag, MakerTag } from './Tags';
 import LiveSam from '@/components/samsoom/LiveSam';
+import PaperActs from '@/components/site/PaperActs';
 
 const WM = (w: string) => { const m = String(w || '').match(/(\d+)\s*(month|year)/i); return m ? +m[1] * (/year/i.test(m[2]) ? 12 : 1) : 0; };
 type Row = { k: string; val: (p: Product) => number; txt: (p: Product) => React.ReactNode; low?: boolean };
@@ -34,6 +35,7 @@ export default function CompareView({ items, onClose, onOpen }: { items: Product
         <div className="cv-hd">
           <span><small className="cv-k">{T('COMPARE')} · {items.length} {T('parts')}</small><b className="cv-h">{T('Side by side')}</b></span>
           <label className="cv-diff"><input type="checkbox" checked={diff} onChange={(e) => setDiff(e.target.checked)} /><i /><span>{T('Only differences')}</span></label>
+          <PaperActs one paper={() => ({ doc: T('Comparison'), no: items.length + ' ' + T('parts'), table: { head: [T('Part'), T('Quality'), T('Warranty'), T('Price')], w: [0.42, 0.18, 0.2, 0.2], rows: items.map((p) => ({ cells: [p.title, p.gradeName, T(p.warranty || '—'), priceText(p.price)], sub: [p.makerName, p.id].filter(Boolean).join(' · ') })) }, notes: [T('Prices and stock can change until your order is confirmed.')] })} />
           <button type="button" className="cv-x" onClick={onClose} aria-label={T('Close')} data-close="">×</button>
         </div>
         <div className="cv-grid" style={{ ['--n' as string]: items.length } as React.CSSProperties}>

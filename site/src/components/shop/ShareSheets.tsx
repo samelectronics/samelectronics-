@@ -11,13 +11,13 @@ import { T } from '@/components/site/ui';
 import { GradeTag } from './Tags';
 import { MailChoices } from '@/components/site/MailChoices';
 
-function Sheet({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: React.ReactNode }) {
+function Sheet({ title, sub, icon, onClose, children }: { title: string; sub?: string; icon: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
   // rendered on the page itself (the product view scrolls and animates, which would trap a fixed layer inside it)
   return createPortal(
     <div className="shs-veil" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} onFocus={(e) => { const t = e.target as HTMLElement; if (/^(TEXTAREA|INPUT)$/.test(t.tagName)) window.setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 280); }}>
       <div className="shs">
-        <div className="shs-h"><span><b>{title}</b>{sub ? <small>{sub}</small> : null}</span>
+        <div className="shs-h"><i className="shs-mark" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg></i><span><b>{title}</b>{sub ? <small>{sub}</small> : null}</span>
           <button type="button" className="shs-x" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
         {/* R17 (owner UC p.4 + p.15): every sheet is the Contact pop-up's size, title and two-column layout */}
@@ -111,7 +111,7 @@ export function ListSheet({ p, kits, onClose }: { p: Product; kits: { name: stri
   const flip = (name: string) => { const had = kits.find((k) => k.name === name)?.ids.includes(p.id); store.toList(name, p.id); toast((had ? T('Removed from') : T('Added to')) + ' ' + name, had ? 'off' : 'ok'); };
   const shown = q.trim() ? kits.filter((k) => (k.name + ' ' + (k.note || '')).toLowerCase().includes(q.trim().toLowerCase())) : kits;
   return (
-    <Sheet title={T('Save to a list')} onClose={onClose}>
+    <Sheet icon="M6 3h12v18l-6-4.5L6 21z" title={T('Save to a list')} onClose={onClose}>
       <PartBox img={p.img} title={ptitle(p)} price={aed(p.price, false)} grade={<GradeTag g={p.grade} name={p.gradeName} size="sm" />} />
       <div className="shs-area">
         <div className="shs-area-h"><b>{T('Your lists')}</b>{kits.length ? <em>{kits.length}</em> : null}</div>
@@ -152,30 +152,61 @@ export function ListShareSheet({ name, ids, onClose }: { name: string; ids: stri
   // price, reference and link, numbered like an order, then the total and the date
   const host = typeof location !== 'undefined' ? location.origin : '';
   const lines = ps.map((p, i) => `*${i + 1}. ${ptitle(p)}*\n   ${T('Model')}: ${p.modelName || '—'} · ${T('Part')}: ${p.catName}\n   ${T('Grade')}: ${p.gradeName} · ${T('Maker')}: ${p.makerName}${p.colour ? ' · ' + T('Color') + ': ' + p.colour : ''}\n   ${T('Price')}: ${aed(p.price, false)} · ${T('Ref')}: ${p.id}\n   ${host}/shop?p=${p.id}`);
-  const [own, setOwn] = useState('');
+  const [own, setOwn] = useState(''), [ch, setCh] = useState<LsCh>('wa'), [cp, setCp] = useState(false);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [onClose]);
   const text = (own.trim() ? own.trim() + '\n\n' : '') + T('Hey there! Here is my parts list from Sam Electronics 🛠️') + '\n\n*' + T('PARTS LIST') + ': ' + name + '*\n━━━━━━━━━━━━\n' + lines.join('\n\n') + '\n\n*' + T('Total') + ': ' + aed(total, false) + '* (' + ps.length + ' ' + T(ps.length === 1 ? 'part' : 'parts') + ')\n_' + new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dubai' }) + ' · Sam Electronics_';
-  return (
-    <Sheet title={T('Share this list')} sub={name + ' · ' + ps.length + ' ' + T(ps.length === 1 ? 'part' : 'parts')} onClose={onClose}>
-      <label className="shs-l">{T('The message')}</label>
-      <div className="shs-msg">
-        {own.trim() ? <p className="own">{own.trim()}</p> : null}
-        <div className="sys shs-full"><b className="h">{T('PARTS LIST')} · {name}</b>{ps.map((p, i) => <span key={p.id} className="it"><img src={p.img} alt="" /><span><b>{i + 1}. {ptitle(p)}</b><small>{p.modelName} · {p.catName} · {p.gradeName} · {p.makerName}{p.colour ? ' · ' + p.colour : ''}</small><small dir="ltr">{aed(p.price, false)} · {T('Ref')} {p.id}</small></span></span>)}<b className="t">{T('Total')}: {aed(total, false)} · {ps.length} {T(ps.length === 1 ? 'part' : 'parts')}</b></div>
+  const count = ps.length + ' ' + T(ps.length === 1 ? 'part' : 'parts'), plain = text.replace(/\*/g, '');
+  const copy = async () => { try { await navigator.clipboard.writeText(plain); } catch { /* */ } setCp(true); window.setTimeout(() => setCp(false), 1600); };
+  const go = async () => {
+    if (ch === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    else if (ch === 'wc') { try { await navigator.clipboard.writeText(plain); } catch { /* */ } toast(T('Copied for WeChat')); }
+    else window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } }));
+    onClose();
+  };
+  // R51 (owner, 31 Dec: "share this list should look similar to the WeChat us pop-ups and those"): the contact pop-up's own shell: channel tabs
+  // on top, the mark and the title, the list and your message side by side, a copy to keep, the message as it will arrive, two big buttons
+  return createPortal(
+    <div className="wc-veil ct-veil" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className={'cx2 lit shr shl ' + (ch === 'web' ? 'more' : ch)} role="dialog" aria-modal="true" aria-label={T('Share this list')}>
+        <div className="cx2-top">
+          <span className="ct-switch" role="tablist">{LS_CH.map(([m, l]) => <button key={m} type="button" role="tab" aria-selected={m === ch} className={'ct-swb ' + m + (m === ch ? ' on' : '')} onClick={() => setCh(m)}><BrandLogo k={m} />{T(l)}</button>)}</span>
+          <button type="button" className="cx2-x no-fx" aria-label={T('Close')} onClick={onClose}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div className="cx2-main">
+          <div className="cx2-heading">
+            <span className="cx2-mark rp-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg></span>
+            <span className="cx2-ht"><h2 className="cx2-h">{T('Share this list')}</h2><small className="rp-sub">{T('Send it to a friend, a colleague or your shop.')}</small></span>
+          </div>
+          <div className="cx2-destination">
+            <div className="cx2-val ptb-w"><small>{T('Parts list')}</small>
+              <span className="shl-box"><span className="shl-pics" aria-hidden="true">{ps.slice(0, 4).map((p, i) => <img key={p.id + i} src={p.img} alt="" />)}{ps.length > 4 ? <i>+{ps.length - 4}</i> : null}</span>
+                <b>{name}</b><span className="shl-sum"><span>{count}</span><em>{aed(total, false)}</em></span></span></div>
+          </div>
+          <label className="cx2-note shr-own"><small>{T('Add your own message (optional)')}</small><textarea rows={3} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. Please confirm stock and price')} /></label>
+          <div className="cx2-note shl-keep"><small>{T('Keep a copy')}</small>
+            <PaperActs paper={() => ({ doc: T('Parts list'), no: name, facts: [[T('Parts'), String(ps.length)]], table: { head: ['#', T('Part'), T('Warranty'), T('Price')], w: [0.06, 0.54, 0.2, 0.2], rows: ps.map((p, i) => ({ cells: [String(i + 1), ptitle(p), T(p.warranty || ''), p.price > 0 ? aed(p.price, false) : T('To confirm')], sub: [p.gradeName, p.makerName, p.id].filter(Boolean).join(' · ') })) }, sums: [[T('Total'), aed(total, false), 'tot']], notes: [T('Prices and stock can change until your order is confirmed.')] })} />
+            <button type="button" className="shl-cart" onClick={() => { ps.forEach((p) => store.add(p.id)); toast(T('Added to cart') + ' · ' + ps.length); onClose(); }}><Ic d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />{T('Add all to cart')}</button>
+            <span className="shl-fine">{T('Prices and stock can change until your order is confirmed.')}</span>
+          </div>
+          <div className="cx2-sys shr-sys">
+            <small className="cx2-sys-h"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>{T('The message')}</small>
+            <div className="cx2-pv shl-pv">{own.trim() ? <b className="own">{own.trim()}</b> : null}
+              {ps.map((p, i) => <span key={p.id + i} className="shl-it"><img src={p.img} alt="" /><span><b>{i + 1}. {ptitle(p)}</b><small>{[p.gradeName, p.makerName, p.colour].filter(Boolean).join(' · ')}</small></span><em>{aed(p.price, false)}</em></span>)}
+              <span className="shl-tot"><b>{T('Total')}</b><b>{aed(total, false)}</b></span></div>
+          </div>
+        </div>
+        <div className="cx2-acts">
+          <button type="button" className="cx2-b" onClick={copy}>{cp ? T('Copied') + ' ✓' : T('Copy message')}</button>
+          {ch === 'mail' ? <MailChoices subject={T('Parts list') + ': ' + name} body={text} onDone={onClose} triggerClassName="cx2-b go mail" label="Send by e-mail" />
+            : <button type="button" className={'cx2-b go ' + ch} onClick={go}><BrandLogo k={ch} />{T(ch === 'wa' ? 'Send on WhatsApp' : ch === 'wc' ? 'Copy for WeChat' : 'Send to our team')}</button>}
+        </div>
       </div>
-      <label className="shs-l" htmlFor="shs-own2">{T('Add your own message (optional)')}</label>
-      <textarea id="shs-own2" className="shs-in" rows={2} maxLength={300} value={own} onChange={(e) => setOwn(e.target.value)} placeholder={T('e.g. Please confirm stock and price')} />
-      <div className="shs-acts quad">
-        <a className="shs-b wa" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener noreferrer" onClick={onClose}><i className="ct-ic wa" />WhatsApp</a>
-        <button type="button" className="shs-b wc" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied for WeChat')); onClose(); }}><i className="ct-ic wc" />WeChat</button>
-        <MailChoices subject={T('Parts list') + ': ' + name} body={text} onDone={onClose} triggerClassName="shs-b em" label="E-mail" />
-        <button type="button" className="shs-b wb" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('se:livechat', { detail: { text } })); }}><Ic d="M12 3.4c4.8 0 8.6 3.2 8.6 7.3s-3.8 7.3-8.6 7.3c-.95 0-1.85-.13-2.7-.38L5.2 20.4l.85-3.6C4.5 15.4 3.4 13.2 3.4 10.7 3.4 6.6 7.2 3.4 12 3.4zM8.6 12h.01M12 12h.01M15.4 12h.01" />{T('Website chat')}</button>
-      </div>
-      <div className="shs-more">
-        <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(text); } catch { /* */ } toast(T('Copied')); }}><Ic d="M9 9h10v12H9zM5 15V3h10" />{T('Copy')}</button>
-        <button type="button" onClick={() => { ps.forEach((p) => store.add(p.id)); toast(T('Added to cart') + ' · ' + ps.length); onClose(); }}><Ic d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />{T('Add all to cart')}</button>
-      </div>
-    </Sheet>
+    </div>,
+    document.body,
   );
 }
+type LsCh = 'wa' | 'wc' | 'mail' | 'web';
+const LS_CH: [LsCh, string][] = [['wa', 'WhatsApp'], ['wc', 'WeChat'], ['mail', 'E-mail'], ['web', 'Website']];
 
 // owner (doc 1, Shop): "a report button must be available for any search result or product, and a full continue pop-up for the
 // details, like the one we did before". One host listens for `se:report` (from a product, a search result or a card) and opens a
@@ -244,6 +275,7 @@ import BrandLogo from '@/components/site/BrandLogo';
    the customer asks for it in a few words and sends it through the same channels as Report. */
 import { PARTS } from '@/content/catalog';
 import { partArt } from '@/lib/subparts';
+import PaperActs from '@/components/site/PaperActs';
 const partIdOf = (name: string) => PARTS.find((x) => x.name === name.split(', ')[0])?.id || '';
 export function RequestPartHost() {
   const [d, setD] = useState<{ part: string; model?: string; q?: string } | null>(null), [dev, setDev] = useState(''), [qty, setQty] = useState(1), [own, setOwn] = useState('');
@@ -253,7 +285,7 @@ export function RequestPartHost() {
   const close = () => setD(null);
   const go = (mode: string) => { window.dispatchEvent(new CustomEvent('se:contact', { detail: { mode, text } })); close(); };
   return (
-    <Sheet title={T('Ask for this part')} sub={T('We do not list it yet. Tell us the device and we will confirm stock and price.')} onClose={close}>
+    <Sheet icon="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5M11 8v6M8 11h6" title={T('Ask for this part')} sub={T('We do not list it yet. Tell us the device and we will confirm stock and price.')} onClose={close}>
       <div className="shs-col">
       <div className="shs-card">{partIdOf(d.part) ? <img className="shs-art" src={partArt(partIdOf(d.part))} alt="" /> : null}<span><b>{T(d.part)}</b><small>{T('On request')}</small></span></div>
       <label className="shs-l" htmlFor="shs-rq-dev">{T('Which device is it for?')}</label>

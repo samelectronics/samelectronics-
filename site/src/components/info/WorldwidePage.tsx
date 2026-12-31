@@ -74,7 +74,7 @@ export default function WorldwidePage() {
         <div data-rise><span className="sp-eb">{T('SHIPPING QUOTE')}</span><h2 className="sp-h2">{T('Where should it go?')}</h2><p className="sp-p">{T('Tell us where and what, and we quote the route and the price, usually the same day.')}</p>
           <div className="ww2-ticket" aria-hidden="true"><span className="mono">DXB</span><i><b /></i><span className="mono">{dest ? airport(dest) || '???' : '???'}</span></div>
           <ol className="ww2-next">{[['1', 'You send the form', 'It opens WhatsApp with your request, neatly laid out.'], ['2', 'We pick the route', 'Courier, air, road or sea: the best for your parts.'], ['3', 'You get one price', 'Shipping, time and paperwork, before you pay.']].map(([n, a, b]) => <li key={n}><em>{n}</em><span><b>{T(a)}</b><small>{T(b)}</small></span></li>)}</ol></div>
-        <div data-rise><PrintedForm key={dest} init={{ country: dest ? T(dest) : '' }} eb="SHIPPING QUOTE" title="Where should it go?" doc="SHIPPING ORDER"
+        <div data-rise><PrintedForm key={dest} init={{ country: dest ? T(dest) : '' }} eb="SHIPPING QUOTE" title="Where should it go?" doc="SHIPPING ORDER" paperTitle="Shipping quote request"
           lines={[['FROM', 'DXB · Deira']]}
           fields={[
             { k: 'name', label: 'Your name', req: true, slip: 'Name' },

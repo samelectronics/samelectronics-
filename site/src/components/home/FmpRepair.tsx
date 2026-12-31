@@ -13,6 +13,8 @@ import DeviceArt from '@/components/shop/DeviceArt';
 import { notify } from '@/lib/notes';
 import { unlock } from '@/lib/achievements';
 import { site } from '@/content/facts';
+import PaperActs from '@/components/site/PaperActs';
+import { jobPaper } from '@/lib/orderPaper';
 
 // R33 G30 (owner: "why when you book a repair in Find My Part does it only offer WhatsApp follow-up? Make it smarter: get a
 // notification with your booking bill and all the details"): the visitor picks every way they want updates; the booking
@@ -121,9 +123,6 @@ export default function FmpRepair({ model, stage, fx, setFx, T, onBook }: { mode
   if (job) {
     const plain = ['Sam Electronics · Repair booking', ...slip.map(([k, v]) => k + ': ' + v)].join('\n');
     const copy = () => { try { navigator.clipboard.writeText(plain); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch {} };
-    const print = () => { const w = window.open('', '_blank', 'width=520,height=700'); if (!w) return; const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' } as Record<string, string>)[c]);
-      w.document.write('<!doctype html><title>' + esc(job) + '</title><style>body{font:14px Inter,Arial,sans-serif;color:#26282B;padding:28px}h1{font-size:18px;margin:0 0 4px}small{color:#6B6F75}table{width:100%;border-collapse:collapse;margin-top:18px}td{padding:8px 0;border-bottom:1px solid #ECEDEF;vertical-align:top;white-space:pre-line}td:first-child{width:34%;color:#6B6F75}</style><h1>Sam Electronics · Repair booking</h1><small>' + esc(site.contact.address || '') + '</small><table>' + slip.map(([k, v]) => '<tr><td>' + esc(k) + '</td><td>' + esc(v) + '</td></tr>').join('') + '</table>');
-      w.document.close(); w.focus(); w.print(); };
     return (
       <div className="frx frx-done">
         <span className="frx-tick" aria-hidden="true" />
@@ -137,8 +136,8 @@ export default function FmpRepair({ model, stage, fx, setFx, T, onBook }: { mode
           {upd.includes('mail') ? <a className="fp-btn" href={'mailto:' + site.contact.email + '?cc=' + encodeURIComponent(em) + '&subject=' + encodeURIComponent('Repair booking ' + job) + '&body=' + encodeURIComponent(plain)}>{T('Send by e-mail')}</a> : null}
           {upd.includes('sms') ? <a className="fp-btn" href={'sms:' + site.contact.mobile.replace(/[^\d+]/g, '') + '?body=' + encodeURIComponent(plain)}>{T('Send by SMS')}</a> : null}
           <button type="button" className="fp-btn frx-soft" onClick={copy}>{copied ? T('Copied') : T('Copy details')}</button>
-          <button type="button" className="fp-btn frx-soft" onClick={print}>{T('Print or save the slip')}</button>
-        </div>
+          </div>
+        <PaperActs paper={() => jobPaper(job, slip.filter(([k]) => k !== 'Job').map(([k, v]) => [T(k), v]))} />
       </div>
     );
   }

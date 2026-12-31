@@ -10,6 +10,7 @@ import { T } from '@/components/site/ui';
 import { shopStatus, dubai } from '@/lib/shopStatus';
 import { backend } from '@/lib/backend';
 import { waCard } from '@/lib/catalog';
+import PaperActs from '@/components/site/PaperActs';
 
 type Cn = { phone?: string; tel?: string; mobile?: string; wa?: string; email?: string };
 type Hours = Record<string, number[][]>;
@@ -209,7 +210,7 @@ export function PrivacyDoors() {
           <span className="pd-dot" aria-hidden="true" />
         </ol>
         {st === 'ok' ? (
-          <div className="pd-ok" role="status"><b>{T('Request received.')}</b><span>{T('We will confirm it is you by e-mail, then act on it.')}</span></div>
+          <div className="pd-ok" role="status"><b>{T('Request received.')}</b><span>{T('We will confirm it is you by e-mail, then act on it.')}</span><PaperActs one paper={() => ({ doc: T('Privacy request'), no: 'PRV-' + Date.now().toString(36).toUpperCase().slice(-6), facts: [[T('Request'), T(door.n)], [T('Account e-mail'), email], [T('Time'), T(door.time)]], notes: [T('We will confirm it is you by e-mail, then act on it.')] })} /></div>
         ) : (
           <form className="pd-form" onSubmit={send} noValidate>
             <label className="sp-field"><span className="au-lb">{T('Account e-mail')} <em className="au-req">*</em></span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@gmail.com" aria-invalid={!!errMsg} /></label>

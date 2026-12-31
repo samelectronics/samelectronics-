@@ -10,6 +10,8 @@ import { store, useStore } from '@/lib/store';
 import { backend } from '@/lib/backend';
 import { watchBase } from '@/lib/watch';
 import { T } from '@/components/site/ui';
+import PaperActs from '@/components/site/PaperActs';
+import { jobPaper } from '@/lib/orderPaper';
 
 export type ToolKey = 'photo' | 'fit' | 'track' | 'stock' | 'price' | 'book' | 'trade';
 export type ToolOut = { t: string; parts?: string[]; emote?: string; act?: string };
@@ -162,7 +164,7 @@ export default function ToolPanel({ k, who, close, out, setMood }: { k: ToolKey;
           <div className="stl-b stl-done">
             <b>{T('Booked')} · <span data-no-i18n="">{booked.ref}</span></b>
             <small>{booked.at.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })} · {slot}</small>
-            <div className="stl-a"><button type="button" className="stl-ghost" onClick={() => ics('Sam Electronics · ' + booked.model + ' repair', booked.at, 60, 'Sam Electronics, Al Murar, Deira, Dubai')}>{T('Add to my calendar')}</button><button type="button" className="stl-go" onClick={close}>{T('Done')}</button></div>
+            <div className="stl-a"><button type="button" className="stl-ghost" onClick={() => ics('Sam Electronics · ' + booked.model + ' repair', booked.at, 60, 'Sam Electronics, Al Murar, Deira, Dubai')}>{T('Add to my calendar')}</button><PaperActs one paper={() => jobPaper(booked.ref, [[T('Name'), name], [T('Phone'), phone], [T('Device'), booked.model], [T('Problem'), T(issue)], [T('When'), booked.at.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + slot], [T('Where'), T('Al Murar, Deira, Dubai, UAE')], [T('Note'), note]])} /><button type="button" className="stl-go" onClick={close}>{T('Done')}</button></div>
           </div>
         ) : (
           <div className="stl-b">

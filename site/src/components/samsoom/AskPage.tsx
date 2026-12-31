@@ -200,36 +200,15 @@ export default function AskPage() {
   const toBin = (ids: string[]) => { const gone = read().filter((c) => ids.includes(c.id)).map((c) => ({ ...c, binAt: Date.now() })); /* R33: 14 days from the day it was deleted */ binWrite([...gone, ...bin]); write(read().filter((c) => !ids.includes(c.id))); setChats(read()); setConfirmDel(null); if (ids.includes(String(id))) fresh(); };
   const restore = (cid: string) => { const back = bin.find((c) => c.id === cid); if (!back) return; const { binAt: _b, ...kept } = back; void _b; write([kept, ...read()]); setChats(read()); binWrite(bin.filter((c) => c.id !== cid)); };
   /** a branded chat report: the shop's header, the chat's reference, who, when it started and ended, then the turns */
-  const downloadPdf = (only?: string) => {
-    const esc = (x: string) => x.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch] || ch));
-    const ref = (c: Chat) => c.ref || ('SMC-' + c.id.replace(/^c/, '').toUpperCase().slice(-6));
-    const rows = chats.filter((c) => !only || c.id === only).map((c) => {
-      const first = c.msgs[0]?.at, last = c.msgs[c.msgs.length - 1]?.at;
-      const when = (t?: number) => (t ? new Date(t).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
-      return '<section class="c"><h2>' + esc(c.title) + '</h2><dl>'
-        + '<dt>Reference</dt><dd>' + esc(ref(c)) + '</dd>'
-        + '<dt>Visitor</dt><dd>' + esc(who ? who.name + (who.plan ? ' · ' + who.plan : '') : 'Guest') + '</dd>'
-        + '<dt>Where</dt><dd>Samsoom AI chat · ' + esc(location.host + '/samsoom?c=' + c.id) + '</dd>'
-        + '<dt>First message</dt><dd>' + when(first) + '</dd><dt>Last message</dt><dd>' + when(last) + '</dd>'
-        + '<dt>Messages</dt><dd>' + c.msgs.length + '</dd><dt>Exported</dt><dd>' + when(Date.now()) + '</dd></dl>'
-        + c.msgs.map((m) => '<p class="' + (m.me ? 'me' : 'sam') + '"><b>' + (m.me ? 'Visitor' : 'Samsoom') + '</b> <i>' + when(m.at) + '</i><br>' + esc(m.t).replace(/\n/g, '<br>') + '</p>').join('')
-        + '</section>';
-    }).join('');
-    const html = '<!doctype html><meta charset="utf-8"><title>Sam Electronics · Samsoom chat history</title><style>'
-      + '*{box-sizing:border-box}body{font:13px/1.6 Inter,Arial,sans-serif;color:#3D3E3F;margin:0;padding:32px 40px}'
-      + 'header{border-bottom:3px solid #F7C032;padding-bottom:12px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end}'
-      + 'header b{font:700 22px "Space Grotesk",Arial,sans-serif;color:#26282B}header small{color:#8C9096}'
-      + '.c{page-break-inside:avoid;margin:0 0 26px;border:1px solid #E6E8EA;border-radius:12px;padding:16px 18px}'
-      + '.c h2{font:600 15px "Space Grotesk",Arial,sans-serif;margin:0 0 10px;color:#26282B}'
-      + 'dl{display:grid;grid-template-columns:120px 1fr;gap:2px 12px;margin:0 0 12px;font-size:11.5px}dt{color:#8C9096}dd{margin:0}'
-      + 'p{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#F2F3F4}p.me{background:#F7C032}p b{font:600 11.5px Inter,sans-serif;color:#26282B}p i{color:#8C9096;font-style:normal;font-size:10.5px}'
-      + 'footer{margin-top:18px;color:#8C9096;font-size:10.5px;border-top:1px solid #E6E8EA;padding-top:10px}'
-      + '</style><header><span><b>SAM ELECTRONICS</b><br><small>Samsoom · chat history</small></span><small>Al Murar, Deira, Dubai · ' + location.host + '</small></header>'
-      + rows + '<footer>Prices and stock are confirmed by the team. Samsoom can make mistakes; this report is a copy of the conversation on the visitor\'s device.</footer>';
-    const w = window.open('', '_blank');
-    if (!w) { downloadTxt(); return; }
-    w.document.write(html); w.document.close();
-    w.setTimeout(() => { w.focus(); w.print(); }, 350);
+  const downloadPdf = async (only?: string) => {
+    const ref = (c: Chat) => c.ref || ('SMC-' + c.id.replace(/^c/, '').toUpperCase().slice(-6)), l = chats.filter((c) => !only || c.id === only); if (!l.length) return;
+    const when = (t?: number) => (t ? new Date(t).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—'), name = who ? who.name : T('Guest');
+    const m = await import('@/lib/paper');
+    await m.downloadPaper({
+      doc: T('Samsoom chat history'), no: l.length === 1 ? ref(l[0]) : l.length + ' ' + T('chats'),
+      turns: l.map((c) => ({ h: c.title, facts: [[T('Reference'), ref(c)], [T('Visitor'), name + (who?.plan ? ' · ' + who.plan : '')], [T('Messages'), String(c.msgs.length)], [T('First message'), when(c.msgs[0]?.at)], [T('Last message'), when(c.msgs[c.msgs.length - 1]?.at)], [T('Exported'), when(Date.now())]], list: c.msgs.map((x) => ({ me: !!x.me, who: x.me ? name : 'Samsoom', at: when(x.at), t: x.t })) })),
+      qr: '/samsoom' + (l.length === 1 ? '?c=' + l[0].id : ''), notes: [T('Prices and stock are confirmed by the team. Samsoom can make mistakes.')],
+    });
   };
   const downloadTxt = () => {
     const txt = chats.map((c) => '# ' + c.title + ' · ' + (c.ref || '') + '\n' + c.msgs.map((m) => (m.me ? T('You') : 'Samsoom') + ': ' + m.t).join('\n')).join('\n\n');

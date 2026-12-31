@@ -79,6 +79,7 @@ import '@/styles/shop-view.css'; // R47: the open product
 import '@/styles/shop-top.css'; // R47: the way back, My devices, the shop's entry
 import '@/styles/search-one.css'; // R47: the open search is one frame
 import '@/styles/dark-pages.css'; // the plain white pages in dark mode, last
+import '@/styles/cart.css'; // R50: the cart, the preview, the thank-you page, the PDF buttons
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')),

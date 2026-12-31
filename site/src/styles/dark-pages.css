@@ -80,3 +80,29 @@ html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2):not(#r3):not(#r4) {
 }
 /* the open product's tabs: quality cards, table, maker and reviews are graphite in dark too */
 html[data-theme='dark'] body:not(#r0):not(#r1):not(#r2):not(#r3) .pv { & :is(.pv-wqi, .pv-spec, .pv-spec :is(th, td), .pv-rform, .pv-r) { background: #4A4B4D !important; color: #fff !important; border-color: rgba(255,255,255,.1) !important; } & :is(.pv-wqi b, .pv-wqi small, .pv-spec td, .pv-maker h3, .pv-rsum-0, .pv-r b, .pv-rform b) { color: #fff !important; } & :is(.pv-wqi span, .pv-spec th, .pv-wq > .sp-p, .pv-maker .sp-p, .pv-rsum small, .pv-r p, .pv-r small) { color: #D5D7DA !important; } & .pv-wq > .sp-p a { color: #F7C032 !important; } & .pv-rev .sp-note { background: #4A4B4D !important; color: #fff !important; } & .pv-rev .sp-note a { color: #F7C032 !important; } }
+
+/* R51: My Bench signed in was still white in dark mode. Same graphite steps as the Shop: page #3D3E3F, cards #4A4B4D, fields #323334. */
+html[data-theme='dark'] body .b3 { --g8: #FFFFFF; --g6: #E4E6E8; --g4: #C9CCD0; --g3: #B9BDC2; --g2: #6A6C6F; --g1: #5A5C5F; --g0: #434446; background: #3D3E3F; color: #fff; }
+html[data-theme='dark'] body .bn-page:not(#r0) { background: #3D3E3F; }
+html[data-theme='dark'] body .b3 :is(.b3-nav-in, .b3-panel, .b3-blank, .b3-tile:not(.b3-cardt), .b3-quick button, .b3-filter button:not(.on), .b3-req, .b3-ci, .b3-shelf, .b3-earn > span, .b3-rep-rules > span, .b3-bdg:not(.on), .b3-tok, .b3-chat, .b3-co, .b3-dev, .b3-les, .b3-msg, .b3-vocab > span, .sp-card, .nt-it, .pf-pop) { background: #4A4B4D; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 34px -26px rgba(20,21,23,.9); border-color: rgba(255,255,255,.08); }
+html[data-theme='dark'] body .b3 .b3-cardt { background: radial-gradient(90% 70% at 50% 0%, rgba(247,192,50,.16), rgba(247,192,50,0) 70%), #4A4B4D; }
+html[data-theme='dark'] body .b3 .b3-bdg.on { background: radial-gradient(70% 100% at 10% 0%, rgba(247,192,50,.2), rgba(247,192,50,0) 70%), #4A4B4D; color: #fff; }
+html[data-theme='dark'] body .b3 :is(.b3-pc img, .b3-ci-img img, .b3-models button i, .b3-chat-sum span) { background: linear-gradient(170deg, #66686B, #505255); }
+html[data-theme='dark'] body .b3 :is(.b3-callout, .b3-m.customer, .b3-m:not(.team), .b3-models button.on, .b3-earn i, .b3-rep-rules i, .b3-tt:is(.on, :hover)) { background: #5A5C5F; color: #fff; }
+html[data-theme='dark'] body .b3 :is(.b3-seg button.on, .ss-seg .on, .b3-qty button) { background: #77797C; color: #fff; }
+html[data-theme='dark'] body .b3 :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea, .b3-search, .b3-search:focus-within, .bt-in) { background: #323334 !important; color: #fff !important; border-color: rgba(255,255,255,.14) !important; }
+html[data-theme='dark'] body .b3 .b3-search input { background: none !important; }
+html[data-theme='dark'] body .b3 :is(input, textarea)::placeholder { color: #AEB2B7; }
+html[data-theme='dark'] body .b3 :is(.pf-cc, .ss-seg, .b3-seg, .b3-brands button:not(.on), .b3-models button:not(.on), .sp-chip:not(.on)) { background: #5A5C5F; color: #fff; border-color: transparent; }
+html[data-theme='dark'] body .b3 .b3-pill:is(.s-req, .s-done) { background: #6A6C6F; color: #fff; } html[data-theme='dark'] body .b3 .b3-pill.s-ok { background: #1C6E45; color: #fff; } html[data-theme='dark'] body .b3 .b3-pill.s-no, html[data-theme='dark'] body .b3 .b3-req-why { background: #8E2A2E; color: #fff; }
+html[data-theme='dark'] body .b3 .b3-hist li > b { color: #7FE0AE; } html[data-theme='dark'] body .b3 .b3-link:hover { color: #F7C032; }
+html[data-theme='dark'] body .b3 .b3-ci-x { background: linear-gradient(180deg, #6E7073, #5A5C5F) !important; color: #fff !important; }
+html[data-theme='dark'] body .b3 .b3-k { color: #F7C032; } html[data-theme='dark'] body .b3 .b3-co-logo { box-shadow: 0 0 0 4px #4A4B4D; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .b3 .sp-btn:not(.ghost):not(.dark):not([class*='wa']) { color: #26282B !important; -webkit-text-fill-color: #26282B !important; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .b3 :is(.sp-btn.ghost, .b3-pc .sp-btn:not(.y)) { background: linear-gradient(180deg, #6E7073, #5A5C5F) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-theme='dark'] body .b3 .pf-l { color: #E4E6E8; } html[data-theme='dark'] body .b3 .shop-clear { color: #F7C032; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .b3 :is(.ss-row, .ss-row b, .ss-seg, .ss-seg *, .nt-it, .nt-it b, .b3-ck b) { color: #fff; } html[data-theme='dark'] body:not(#r0):not(#r1) .b3 :is(.ss-row small, .nt-it small, .nt-it p, .nt-it time, .b3-ck small) { color: #D5D7DA; }
+html[data-theme='dark'] body:not(#r0):not(#r1) .b3 .sp-chip.on { background: #F7C032; color: #26282B; -webkit-text-fill-color: #26282B; }
+html[data-theme='dark'] body .b3 .sp-btn.wa, html[data-theme='dark'] body .b3 .pf-row input { box-shadow: none; }
+html[data-theme='dark'] body .b3 .ss-row { border-color: rgba(255,255,255,.1) !important; }
+.b3 .pf-row { padding-inline: 0 !important; }

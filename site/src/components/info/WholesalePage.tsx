@@ -10,12 +10,14 @@ import { PageHero, T, useRise } from '@/components/site/ui';
 import { AppTracker, markSent } from './WholesaleBits';
 import { SupplyHero, PersonalVsTrade, ListQuote, SupplyLadder, TradeLedger } from './WholesaleLab';
 import { openChatChoice } from '@/components/site/ChatChoice';
+import PaperActs from '@/components/site/PaperActs';
 
 export default function WholesalePage() {
   const [me] = useMe(), [done, setDone] = useState(false), [err, setErr] = useState('');
   const [f, setF] = useState({ company: '', name: '', email: '', phone: '', country: 'United Arab Emirates', kind: 'Repair shop', volume: 'AED 10,000 – 50,000', licence: '', cats: [] as string[], note: '' });
   useEffect(() => { if (me) setF((x) => ({ ...x, name: x.name || me.name, email: x.email || me.email, phone: x.phone || me.phone || '' })); }, [me]);
   useRise();
+  const appNo = 'SG-' + String(f.company.length * 37 + 1000).slice(-4);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   const submit = async (e: React.FormEvent) => { e.preventDefault(); const r = await backend.apply({ type: 'wholesale', name: f.name, email: f.email, phone: f.phone, data: { company: f.company, country: f.country, kind: f.kind, volume: f.volume, licence: f.licence, categories: f.cats.join(', '), note: f.note } }); if (r.ok) { markSent(f.company); window.dispatchEvent(new CustomEvent('se:trade-app')); setDone(true); } else setErr(T(r.error)); };
   return (
@@ -64,9 +66,9 @@ export default function WholesalePage() {
           {!me ? <div className="sp-note" style={{ background: 'rgba(255,255,255,.55)' }}>{T('Tip: create your account first so the approval is linked to it.')} <a href="/account?next=trade">{T('Create account')}</a></div> : null}
           <div className="wl-quick"><a className="sp-btn ghost" href="#list">{T('Just need a quote? Paste your list')} <i>↑</i></a><button type="button" className="sp-btn ghost" onClick={() => openChatChoice(waCard('Bulk quote', [['Request', 'Trade prices for my list'], ['My list', '…']]), 'Bulk quote')}>{T('Message the trade desk')}</button></div>
         </div>
-        {done ? <div style={{ display: 'grid', gap: 14 }}><AppTracker /><div className="sp-card" data-rise><b className="sp-h3">{T('Application received.')}</b><p className="sp-p">{T('Thank you. We will review it and reply within one working day.')}</p></div></div> : (
+        {done ? <div style={{ display: 'grid', gap: 14 }}><AppTracker /><div className="sp-card" data-rise><b className="sp-h3">{T('Application received.')}</b><p className="sp-p">{T('Thank you. We will review it and reply within one working day.')}</p><PaperActs paper={() => ({ doc: T('Trade application'), no: appNo, facts: [[T('Company name'), f.company], [T('Your name'), f.name], [T('E-mail'), f.email], [T('Phone'), f.phone], [T('Country'), f.country], [T('Business type'), T(f.kind)], [T('Trade licence number'), f.licence], [T('Monthly volume (estimate)'), f.volume], [T('What do you buy most?'), f.cats.map((c) => T(c)).join(', ')]], blocks: [{ h: T('Anything else?'), b: f.note }], qr: '/wholesale#apply', notes: [T('This is your own copy. Our team already has it.')] })} /></div></div> : (
           <form className="sp-card wh-form wf2-console" onSubmit={submit} data-rise>
-            <span className="wf2-con-h" style={{ gridColumn: '1 / -1' }}><b>{T('TRADE APPLICATION')}</b><small className="mono">SG-{String(f.company.length * 37 + 1000).slice(-4)}</small></span>
+            <span className="wf2-con-h" style={{ gridColumn: '1 / -1' }}><b>{T('TRADE APPLICATION')}</b><small className="mono">{appNo}</small></span>
             <label className="sp-field">{T('Company name')}<input required value={f.company} onChange={set('company')} /></label>
             <label className="sp-field">{T('Your name')}<input required value={f.name} onChange={set('name')} /></label>
             <label className="sp-field">{T('E-mail')}<input required type="email" value={f.email} onChange={set('email')} /></label>

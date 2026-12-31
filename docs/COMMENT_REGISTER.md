@@ -2125,3 +2125,17 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] R49-2 "circuits are fake and messy, I prefer bold techy moving sliding text": Shop adverts, Home iPad advert, both phone films.
 - [~] R49-3 Shop comments logged in docs/SHOP_CHECKLIST.md and walked in order, tested one by one.
 - [x] R49-4 Fixed on the way: QR scan on every phone and laptop; order paper to print or save; "Send by" tabs and thank-you page; photo search in one tap; hiding the filters makes products bigger; filtering no longer waits a second; empty and doubled lines in the product tabs; product tabs readable in dark.
+
+## R50 · 31 Dec · downloads, cart, buttons, pop-ups, then a full sweep
+
+- [~] "make sure the downloadable stuff… everything to have downloadable feature, any bookings, order… match the branding": one branded PDF paper (`lib/paper.ts`) with Download and Print. Saved and looked at: quotation, order, repair, shipping quote, job application, message, complaint, trade application, parts list, comparison, chat history, Samsoom booking, My Bench orders and repair tickets. No download on the Home order console and the Report sheet. Not yet opened: privacy request, Home Find My Part booking.
+- [~] "the cart area looked really cheap": new cart, checkout, order preview and thank-you page. Checked at 1440 light and 393 Arabic dark.
+- [~] "buttons too": 24 pages checked by script at 1440 light: no outline-only buttons except the approved opening-hours box. Samsoom's tool buttons were outlines and are solid now.
+- [ ] "do not stop until you have run a full sweep": still open.
+
+## R51 · 31 Dec · three pop-ups
+
+- [~] "share this list should look similar to the pop-ups of WeChat us": rebuilt on that shell, with channel tabs, Copy message, send, PDF, Print, Add all to cart. Save to a list and Ask for this part got the same top bar. Checked at 1440, 820 German, 393 English and Arabic dark.
+- [~] "the pop-up for congrats… looks a bit cheap": one solid graphite metal card, lit from Samsoom's circle; new level road and buttons.
+- [~] "the pop-up for each achievement unlocked looks meh, cheap": graphite plaque, the coin breaks out over its edge in a machined seat, level meter with the next level's number. The coins themselves are unchanged.
+- [~] Found on the way: My Bench signed in was white in dark mode (never tested signed in before). Graphite now, all sections read with no low-contrast text.

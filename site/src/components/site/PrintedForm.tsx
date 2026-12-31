@@ -5,12 +5,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { T } from '@/components/site/ui';
 import { play } from '@/lib/sound';
+import PaperActs from '@/components/site/PaperActs';
 
 export type PField = { k: string; label: string; kind?: 'text' | 'tel' | 'email' | 'area' | 'datetime' | 'select' | 'chips'; opts?: [string, string][]; req?: boolean; ph?: string; wide?: boolean; slip?: string };
 
-export default function PrintedForm({ eb, title, fields, init, lines = [], doc = 'WORK ORDER', send, cta = 'Send on WhatsApp', done, note }: {
+export default function PrintedForm({ eb, title, fields, init, lines = [], doc = 'WORK ORDER', paperTitle: title2, ownPaper, send, cta = 'Send on WhatsApp', done, note }: {
   eb: string; title: string; fields: PField[]; init?: Record<string, string>; lines?: [string, string][]; doc?: string;
   send: (v: Record<string, string>) => Promise<string | void> | string | void; cta?: string; done?: (no: string, v: Record<string, string>) => React.ReactNode; note?: React.ReactNode;
+  /** the heading on the PDF copy; ownPaper: the finished view brings its own download */ paperTitle?: string; ownPaper?: boolean;
 }) {
   const [v, setV] = useState<Record<string, string>>(() => Object.fromEntries(fields.map((f) => [f.k, init?.[f.k] ?? (f.kind === 'select' || f.kind === 'chips' ? f.opts?.[0]?.[0] || '' : '')])));
   const [st, setSt] = useState<'' | 'tear' | 'done'>(''), [no, setNo] = useState(''), [need, setNeed] = useState(false);
@@ -25,7 +27,9 @@ export default function PrintedForm({ eb, title, fields, init, lines = [], doc =
     const r = await send(v); setNo(typeof r === 'string' && r ? r : ref);
     window.setTimeout(() => setSt('done'), 1400);
   };
-  if (st === 'done' && done) return <div className="pf pf-done">{done(no, v)}</div>;
+  if (st === 'done' && done) return (
+    <div className="pf pf-done">{done(no, v)}{ownPaper ? null : <PaperActs paper={() => ({ doc: T(title2 || eb), no, facts: [...lines, ...fields.filter((f) => f.kind !== 'area' && f.slip !== '' && show(f)).map((f) => [T(f.slip || f.label), show(f)] as [string, string])], blocks: fields.filter((f) => f.kind === 'area').map((f) => ({ h: T(f.label), b: v[f.k] || '' })), notes: [T('This is your own copy. Our team already has it.')] })} />}</div>
+  );
   return (
     <form className="vs-con pf" onSubmit={go} noValidate>
       <span className="vs-eb">{T(eb)}</span>
