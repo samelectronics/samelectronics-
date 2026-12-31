@@ -85,3 +85,9 @@ html body:not(#r0) .lv5-nd small { hyphens: none; -webkit-hyphens: none; overflo
 html:not(#a0) body .tq-offer { z-index: 59; }
 /* R55: in a stack only the front card shows its words */
 .acu.back .acu-tx, .acu.back .acu-x { visibility: hidden; }
+/* R56 (owner: "slightly out of the pop up"): the coin sits fully inside the plaque with even space around it */
+html body .acu { --c: 84px; padding-inline-start: 15px; min-height: 112px; }
+html body .acu .acu-pl { inset-inline: 0; inset-block: 0; }
+html body .acu .acu-x { top: 9px; }
+html body .acu .acu-ring { animation-name: acuRingIn; } @keyframes acuRingIn { 0% { opacity: .95; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.16); } }
+@media (max-width: 560px) { html body .acu { --c: 74px; padding-inline-start: 12px; min-height: 100px; } }

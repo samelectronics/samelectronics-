@@ -2185,3 +2185,8 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 
 Evidence: medal pop-up 392 px laptop, 340 px phone (was 540); part guide seen at 1440, 820 de, 393 en dark, ar, ml; scrollbar close-ups light, dark, inside a pop-up; hero in real WebKit at 440, 820; swipes with real touch events: page stays at 0 under the logo and under the language pop-up, moves after; lists inside Find My Part, Settings, Contact and the open part scroll while the page behind stays still; teardown and quality sections hold on phone and tablet; teardown back frames without the box or lines; 83 new strings in 23 languages.
 Cartons: 132 new pictures in place (every English family carton); Arabic copies, camera and cover sub-parts per brand, and loose parts still rendering.
+
+## R56 · 31 Dec
+
+- [~] "look at achievements, they are slightly out of the pop up": coin now fully inside the plaque
+- [ ] "later after rendering finish push again" (approved for the finished pictures and this fix)
