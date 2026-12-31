@@ -133,7 +133,8 @@ export default function SamsoomTour() {
     }
     // on a page someone opens for the first time (after the first welcome), he offers a tour of that page once
     let ot = 0;
-    if (seen && location.pathname !== '/' && !location.pathname.startsWith('/staff')) {
+    // never at the till: nobody wants a tour offer over their checkout or their thank-you
+    if (seen && location.pathname !== '/' && location.pathname !== '/cart' && !location.pathname.startsWith('/staff')) {
       // owner (18 Nov): "I never got the 'want a tour of this page?' message". It now waits until nothing else is on
       // screen (cookie banner, pop-ups, notices) and only counts as seen once it has really been shown.
       const k = 'se-pt:' + location.pathname; let had = true; try { had = !!localStorage.getItem(k); } catch { /* */ }

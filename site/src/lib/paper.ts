@@ -119,10 +119,12 @@ async function draw(p: Paper): Promise<HTMLCanvasElement[]> {
     }); y += 8;
   });
 
-  // the total on one side, the QR on the other
+  // the total on one side, the QR on the other; the small note never travels to a page of its own
+  const nt = (p.notes || []).filter(Boolean).flatMap((s) => wrap(s, `400 11px ${BODY}`, W - M * 2 - 30));
+  const nh = nt.length ? nt.length * 16 + 20 : 0;
   const qs = 92, sumH = p.sums ? p.sums.reduce((a, s) => a + (s[2] === 'tot' ? 54 : 25), 0) : 0, foot = Math.max(sumH, p.qr ? qs + 8 : 0);
   if (foot) {
-    need(foot + 10); const y0 = y;
+    need(foot + 10 + (nh ? nh + 8 : 0)); const y0 = y;
     if (p.sums) { let yy = y0; const x = W - M - 290; p.sums.forEach(([k, v, kind]) => {
       if (kind === 'tot') { const gy = g.createLinearGradient(0, yy, 0, yy + 46); gy.addColorStop(0, '#FFD053'); gy.addColorStop(1, '#F2B924'); box(x, yy + 4, 290, 46, gy, 11); put(k, x + 16, yy + 33, `700 14px ${HEAD}`, G9); put(v, x + 274, yy + 34, `700 19px ${HEAD}`, G9, true); yy += 54; }
       else { put(k, x + 16, yy + 16, `500 12.5px ${BODY}`, MUT); put(v, x + 274, yy + 16, `600 12.5px ${BODY}`, G9, true); yy += 25; } }); }
@@ -133,8 +135,7 @@ async function draw(p: Paper): Promise<HTMLCanvasElement[]> {
     }
     y = y0 + foot + 18;
   }
-  const nt = (p.notes || []).filter(Boolean).flatMap((s) => wrap(s, `400 11px ${BODY}`, W - M * 2 - 30));
-  if (nt.length) { const h = nt.length * 16 + 20; need(h); box(M, y, W - M * 2, h, SOFT, 10); box(M, y + 9, 3, h - 18, Y, 2); nt.forEach((s, i) => put(s, M + 16, y + 21 + i * 16, `400 11px ${BODY}`, MUT)); y += h; }
+  if (nt.length) { const h = nh; need(h); box(M, y, W - M * 2, h, SOFT, 10); box(M, y + 9, 3, h - 18, Y, 2); nt.forEach((s, i) => put(s, M + 16, y + 21 + i * 16, `400 11px ${BODY}`, MUT)); y += h; }
 
   const mail = c?.email || 'samelectronics.uae@gmail.com', tel = (c as { mobile?: string } | undefined)?.mobile || '+971 50 342 0015';
   pages.forEach((cv, i) => { g = cv.getContext('2d')!; box(M, H - 46, W - M * 2, 1, LINE); put(T('Al Murar, Deira, Dubai, UAE'), M, H - 26, `500 10px ${BODY}`, MUT); g.font = `500 10px ${BODY}`; g.fillStyle = MUT; g.direction = 'ltr'; g.textAlign = 'center'; g.fillText(tel + '  ·  ' + mail, W / 2, H - 26); put(location.host + '  ·  ' + (i + 1) + ' / ' + pages.length, W - M, H - 26, `500 10px ${BODY}`, MUT, true); });

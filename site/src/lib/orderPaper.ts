@@ -7,9 +7,9 @@ const money = (n: number) => (n < 0 ? '−' : '') + 'AED ' + Math.abs(Math.round
 
 /** `quote`: made from the cart before anything is sent. Amounts are always the real ones, in AED. */
 export function orderPaper(o: Order, quote = false): Paper {
-  const tbc = o.lines.some((l) => l.confirm), off = Math.max(0, Math.round((o.lines.reduce((a, l) => a + (l.confirm ? 0 : l.unit * l.qty), 0) - o.sub) * 100) / 100);
+  const tbc = o.lines.filter((l) => l.confirm).length, off = Math.max(0, Math.round((o.lines.reduce((a, l) => a + (l.confirm ? 0 : l.unit * l.qty), 0) - o.sub) * 100) / 100);
   const how = T(({ pickup: 'Pick up in Deira', uae: 'Delivery in the UAE', world: 'Worldwide' } as const)[o.delivery] || 'Pick up in Deira');
-  const sums: Sum[] = [[T('Subtotal'), money(o.sub + off)], ...(off > 0 ? [[T('Coupon'), money(-off), 'off'] as Sum] : []), [T('Delivery'), o.delivery === 'world' ? T('Quoted') : o.ship ? money(o.ship) : T('Free')], [T('VAT 5%'), money(o.vat)], [T('Total'), money(o.total), 'tot'], ...(tbc ? [['+ ' + T('items to confirm'), ''] as Sum] : [])];
+  const sums: Sum[] = [[T('Subtotal'), money(o.sub + off)], ...(off > 0 ? [[T('Coupon'), money(-off), 'off'] as Sum] : []), [T('Delivery'), o.delivery === 'world' ? T('Quoted') : o.ship ? money(o.ship) : T('Free')], [T('VAT 5%'), money(o.vat)], [T('Total'), money(o.total), 'tot'], ...(tbc ? [['+ ' + tbc + ' ' + T(tbc === 1 ? 'item to confirm' : 'items to confirm'), ''] as Sum] : [])];
   return {
     doc: T(quote ? 'Quotation' : 'Order request'), no: o.no, at: o.createdAt,
     facts: [[T('For'), o.name], [T('Phone'), o.phone], [T('E-mail'), o.email], [T('Delivery'), how], ...(o.delivery !== 'pickup' ? [[T('Delivery address'), [o.address, o.country].filter(Boolean).join(', ')] as [string, string]] : [])],
