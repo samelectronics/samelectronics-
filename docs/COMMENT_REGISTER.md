@@ -2175,7 +2175,7 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 ## R55 · 31 Dec · owner's message with a phone screenshot of the live Home (IMG_3399)
 
 - [x] "deploy what u have for now first" (approved)
-- [ ] "finalize some of those left"
+- [~] "finalize some of those left": all 667 carton and part pictures in place, 31 Dec
 - [~] "the pop up when u earn an achievement is lovely but it's kinda huge": smaller, same design
 - [~] "Is this the part you need: add more stuff to it, improve it, make it more serious and helpful"
 - [~] "scrolling bars: that glow is really cheap, more high quality yellow glow like the website; it shows lines"
@@ -2189,4 +2189,4 @@ Cartons: 132 new pictures in place (every English family carton); Arabic copies,
 ## R56 · 31 Dec
 
 - [~] "look at achievements, they are slightly out of the pop up": coin now fully inside the plaque
-- [ ] "later after rendering finish push again" (approved for the finished pictures and this fix)
+- [x] "later after rendering finish push again" (approved for the finished pictures and this fix)
