@@ -81,3 +81,5 @@ html body:not(#r0) .lv5-nd small { hyphens: none; -webkit-hyphens: none; overflo
 /* upright phone and tablet have a second row of links in the bar: the card sits below both rows, never on the links */
 @media (max-width: 1100px) and (orientation: portrait) { html:not(#a0):not(#a1) body .mdt3-dock.acu-dock.r36-stack { top: 124px !important; bottom: auto !important; } }
 @media (max-width: 560px) { html:not(#a0):not(#a1) body .mdt3-dock.acu-dock.r36-stack { top: 112px !important; bottom: auto !important; } }
+/* the tour offer stays under the bar's own pop-ups (hours, language, menu), never on top of them */
+html:not(#a0) body .tq-offer { z-index: 59; }

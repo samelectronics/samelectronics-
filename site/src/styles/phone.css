@@ -15,7 +15,7 @@
   #families .wo-shop { height: 30px; justify-content: center; font-size: 12px; }
   .wwo-boxes { max-width: calc(100% - 32px) !important; padding: 32px 0 72px; gap: 16px; }
   .wwo-boxes [data-w='Rscene'], .wwo-boxes [data-w='Wscene'], .wwo-boxes [data-w='Gscene'] { zoom: .44 !important; }
-  .wwo-boxes > [data-w] > div[style*='grid-template-columns'] { padding-inline: 20px !important; }
+  .wwo-boxes > [data-w] > div.wwo-g { padding-inline: 20px !important; }
   .wwo-boxes h3 { font-size: 28px !important; }
 
   /* ── Live parts board ── */

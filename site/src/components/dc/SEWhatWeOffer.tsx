@@ -454,6 +454,7 @@ function render(v: Vals) {
           </div>
           {'\n    '}
           <div
+            className="wwo-g"
             style={{
               position: 'relative',
               zIndex: '2',
@@ -682,6 +683,7 @@ function render(v: Vals) {
           </div>
           {'\n    '}
           <div
+            className="wwo-g"
             style={{
               position: 'relative',
               zIndex: '2',
@@ -909,6 +911,7 @@ function render(v: Vals) {
           </div>
           {'\n    '}
           <div
+            className="wwo-g"
             style={{
               position: 'relative',
               zIndex: '2',

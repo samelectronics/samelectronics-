@@ -31,42 +31,42 @@ Ticks start empty. `[x]` tested and seen working · `[~]` built and tested, look
 - [~] C18 Every button: soft yellow glow, lift, shine; no dead yellow, no graphite outline.
 - [x] C19 Q&A: steel background like Home, see the full list.
 - [ ] C20 "Check other stuff in shop we're missing", full sweep.
-- [ ] C21 Find My Part: watches never mixed with phones; the tick never covers the name.
-- [ ] C22 Find My Part: every model listed, no "All", several can be chosen.
-- [ ] C23 Loading, scroll bars, sounds and pop-ups follow the shared rules on the Shop.
+- [~] C21 Find My Part: watches never mixed with phones; the tick never covers the name.
+- [~] C22 Find My Part: every model listed, no "All", several can be chosen.
+- [~] C23 Loading, scroll bars, sounds and pop-ups follow the shared rules on the Shop.
 - [~] C24 Order and print downloads really work; anything sent says it was sent and is kept in the account.
 - [~] C25 No blank messages or e-mails.
 
 ## Complete Comments PDF, the Shop, in page order
 - [~] P1 Models show their real look: back cover behind, front lower right, same angle as the parts.
-- [ ] P2 A proper bold entry for the Shop.
+- [~] P2 A proper bold entry for the Shop.
 - [~] P3 The "where you are" trail improved.
 - [x] P4 My devices / Add a device: redesign, clean edges.
 - [x] P5 Clearing the search with x stays where you are; only a choice or a search goes to the Shop.
 - [~] P6 Search and its white panel are one frame.
-- [ ] P7 Yellow line around the search is constant, with an occasional soft shine, no race.
+- [~] P7 Yellow line around the search is constant, with an occasional soft shine, no race.
 - [x] P8 Search "huawei": brand first, then what belongs to it; spelling mistakes offer "did you mean".
 - [x] P9 Report available on search results and products.
-- [ ] P10 Quick view inside the search works, no doubled "Original".
+- [~] P10 Quick view inside the search works, no doubled "Original".
 - [~] P11 Hovering a result: a proper effect, not an ugly yellow word.
 - [~] P12 Adverts: right colours, no ugly tags with icons, title always in one place, no diagonal light, one progress bar.
 - [~] P13 Small adverts on the side go graphite, yellow, white; their tag is smaller than the title.
-- [ ] P14 Sort is one frame, in the site's colours.
+- [~] P14 Sort is one frame, in the site's colours.
 - [~] P15 Every advert's picture has the same size and fills its space.
-- [ ] P16 All adverts can be seen before choosing; not a limited number.
+- [~] P16 All adverts can be seen before choosing; not a limited number.
 - [~] P17 Customize everything: one place, no graphite top, no mouse glow, results number not in a yellow circle.
-- [ ] P18 Tags readable; text under the title readable; live data there.
-- [ ] P19 One branded scroll bar everywhere.
+- [~] P18 Tags readable; text under the title readable; live data there.
+- [~] P19 One branded scroll bar everywhere.
 - [x] P20 Remove the useless scroll option inside a product.
 - [~] P21 About this model: real information, and "learn more".
 - [x] P22 A place for all brands and all models, with a button to shop them.
 - [x] P23 "Request it" replaced: always able to add to the cart, and order now.
 - [ ] P24 Teach as well as sell: more useful information.
 - [x] P25 Order window: Samsoom's place, no empty space; e-mail and website chat icons.
-- [ ] P26 No mouse glow in the open product.
+- [~] P26 No mouse glow in the open product.
 - [x] P27 "You may also need" moves with the touchpad.
-- [ ] P28 Tags the same colour in the filter and on products.
-- [ ] P29 The search bar appears every time after the header and adverts, and changes back smoothly.
+- [~] P28 Tags the same colour in the filter and on products.
+- [~] P29 The search bar appears every time after the header and adverts, and changes back smoothly.
 - [~] P30 That bar's design: not boxy, send button aligned, its results never cut, one glow, its buttons work.
 - [x] P31 Clicking another product goes to the top of it.
 - [x] P32 Related products fit what was looked at; another row for the same part on other models.
@@ -74,21 +74,21 @@ Ticks start empty. `[x]` tested and seen working · `[~]` built and tested, look
 - [ ] P34 Samsoom: thinner black and green outline; all his emotes back.
 - [x] P35 Note under the price: shown in AED, tax, and changing the currency (AED, USD, EUR, live rates).
 - [x] P36 Changing currency: "all prices" ticks itself; unticked changes only that product.
-- [ ] P37 Heart instead of star; one Save that opens the list choice; name, icon and description optional, named by itself.
+- [~] P37 Heart instead of star; one Save that opens the list choice; name, icon and description optional, named by itself.
 - [~] P38 Send / share window: the same look as Contact us, all channels, a friendly message with what was looked at.
 - [x] P39 E-mail buttons show Gmail, Outlook and Yahoo in turn.
-- [ ] P40 Compare always shows the scale icon.
+- [~] P40 Compare always shows the scale icon.
 - [ ] P41 Parts and cartons more real and 3D.
 - [~] P42 Blue Incell carton only for iPhone Incell; black GX only for GX; Apple only Original, GX, Incell; GX, Service Pack and Incell never on other parts.
 - [ ] P43 Every part type in the owner's list has its own real-looking part and carton.
-- [ ] P44 No "sample" notes: real information only.
-- [ ] P45 Families, no "small parts" bucket, no logic boards; accessories a family of their own.
+- [~] P44 No "sample" notes: real information only.
+- [~] P45 Families, no "small parts" bucket, no logic boards; accessories a family of their own.
 - [x] P46 3 to 4 pictures of each product from different sides.
 - [ ] P47 Older phones' screens and covers look like their time (owner asked "is it too much?").
 - [ ] P48 Packaging more professional: bold, techy, clean.
 - [x] P49 Find My Part opens light; both the window and the quick drop are easy.
-- [ ] P50 Q&A: a limited number of questions, more on request, creative design.
-- [ ] P51 Tag colours planned: one family for qualities, another for makers.
+- [~] P50 Q&A: a limited number of questions, more on request, creative design.
+- [~] P51 Tag colours planned: one family for qualities, another for makers.
 - [x] P52 Side filters: useful ones, no rating; can be closed to see products bigger.
 
 ## Test notes, 31 Dec

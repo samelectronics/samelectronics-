@@ -473,7 +473,7 @@ html[dir='rtl'] [data-prog='bar']::after { animation-direction: reverse; }
 .pt-ask.wc .ct-ic { color: #25D366; }
 /* owner (16 Nov): every day in the hours pop-up is readable on the white panel (today stands out in yellow) */
 html:not([data-theme="dark"]) .se-status-pop > span:nth-last-of-type(2) > span { color: #3A3D42 !important; }
-html:not([data-theme="dark"]) .se-status-pop > span:nth-last-of-type(2) > span[style*="font-weight: 700"] { color: #26282B !important; background: #F7C032 !important; }
+html:not([data-theme="dark"]) .se-status-pop > span:nth-last-of-type(2) > span.hr-today { color: #26282B !important; background: #F7C032 !important; }
 /* owner (16 Nov): every pop-up is white by default (dark only if the visitor turns dark mode on): the language and
    quick-settings menu too */
 html:not([data-theme="dark"]) .se-lm-list { background: #FFFFFF !important; color: #26282B !important; box-shadow: 0 0 0 1px rgba(38,40,43,.08), 0 24px 48px -12px rgba(0,0,0,.35) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; }

@@ -258,7 +258,7 @@ body {
 .wwo-boxes { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 1272px; max-width: calc(100% - 48px); margin: 0 auto; padding: 56px 0 120px; }
 .wwo-boxes > [data-w='R'], .wwo-boxes > [data-w='W'], .wwo-boxes > [data-w='G'] { height: auto !important; min-height: 0 !important; border-radius: 24px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(38, 40, 43, .06), 0 24px 48px -18px rgba(38, 40, 43, .3); transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; isolation: isolate; }
 .wwo-boxes > [data-w]:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(38, 40, 43, .06), 0 36px 64px -18px rgba(38, 40, 43, .36); }
-.wwo-boxes > [data-w] > div[style*='grid-template-columns'] { display: flex !important; flex-direction: column; width: 100% !important; max-width: none !important; height: auto !important; gap: 8px !important; padding: 0 26px 28px; box-sizing: border-box; }
+.wwo-boxes > [data-w] > div.wwo-g { display: flex !important; flex-direction: column; width: 100% !important; max-width: none !important; height: auto !important; gap: 8px !important; padding: 0 26px 28px; box-sizing: border-box; }
 /* scene on top, text below */
 .wwo-boxes [data-w='Rscene'], .wwo-boxes [data-w='Wscene'], .wwo-boxes [data-w='Gscene'] { order: -1; zoom: .5; width: 712px; margin: 0 auto; flex: none; }
 .wwo-boxes [data-w='Gscene'] { height: 560px !important; }
@@ -437,11 +437,11 @@ html[dir='rtl'] [style*='seRail3'] { animation-name: seRail3R !important; }
    hovering a box speeds its circuit up and the pulse races to the button */
 @media (max-width: 1420px) { .wo-side { display: none; } }
 .wwo-boxes .wo-side { display: none !important; } /* Urgent 3: no circuit lines on the box edges */
-.wwo-boxes > [data-w] > div[style*='grid-template-columns'] { padding-inline: 34px !important; }
+.wwo-boxes > [data-w] > div.wwo-g { padding-inline: 34px !important; }
 .wo-btn { position: relative; }
 .wwo-boxes > [data-w='R'], .wwo-boxes > [data-w='W'], .wwo-boxes > [data-w='G'] { display: flex; flex-direction: column; }
-.wwo-boxes > [data-w] > div[style*='grid-template-columns'] { flex: 1 1 auto; align-items: stretch !important; }
-.wwo-boxes > [data-w] > div[style*='grid-template-columns'] > div:not([data-w$='scene']) { flex: 1 1 auto; }
+.wwo-boxes > [data-w] > div.wwo-g { flex: 1 1 auto; align-items: stretch !important; }
+.wwo-boxes > [data-w] > div.wwo-g > div:not([data-w$='scene']) { flex: 1 1 auto; }
 .wwo-boxes [data-w='Rb'], .wwo-boxes [data-w='Wb'], .wwo-boxes [data-w='Gb'] { margin-top: auto; padding-top: 8px; }
 .wo-btn1::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
   box-shadow: 0 0 0 0 rgba(247, 192, 50, .55); animation: woBtnPulse 6s 1.2s ease-out infinite; }
@@ -649,7 +649,7 @@ h2[data-se-rise][data-se-on] { animation-name: seSecTitle; animation-duration: .
 .wwo-boxes > [data-w='R']::before, .wwo-boxes > [data-w='W']::before, .wwo-boxes > [data-w='G']::before { content: ''; position: absolute; left: 14px; right: 14px; top: 14px; height: 264px; border-radius: 18px; z-index: 1; pointer-events: none; }
 .wwo-boxes > [data-w='R']::after, .wwo-boxes > [data-w='W']::after, .wwo-boxes > [data-w='G']::after { content: ''; position: absolute; left: 14px; right: 14px; top: 200px; height: 78px; border-radius: 0 0 18px 18px; z-index: 1; pointer-events: none; }
 .wwo-boxes > [data-w] > * { z-index: 0; }
-.wwo-boxes > [data-w] > div[style*='grid-template-columns'] { position: relative; z-index: 2; }
+.wwo-boxes > [data-w] > div.wwo-g { position: relative; z-index: 2; }
 .wwo-boxes > [data-w='R']::before { background: radial-gradient(70% 60% at 50% 30%, #4A4C51, #2E3034 62%, #232427); }
 .wwo-boxes > [data-w='R']::after { background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .3)); border-top: 1px solid rgba(255, 255, 255, .09); }
 .wwo-boxes > [data-w='W']::before { background: radial-gradient(70% 60% at 50% 30%, #FFE8A6, #F7C032 62%, #EAB12A); }

@@ -121,6 +121,7 @@ export default function Nav({ v }: { v: Vals }) {
                 {(Array.isArray(v.st?.pop?.days) ? v.st.pop.days : []).map((d: any) => (
                   <span
                     key={d.day}
+                    className={d.bg && d.bg !== 'transparent' ? 'hr-today' : undefined}
                     style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', padding: '5px 8px', borderRadius: '8px', background: d.bg, color: d.ink, fontWeight: d.w, fontSize: '13px' }}
                   >
                     <span>{d.day}</span>

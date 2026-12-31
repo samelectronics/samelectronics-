@@ -2131,7 +2131,7 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] "make sure the downloadable stuff… everything to have downloadable feature, any bookings, order… match the branding": one branded PDF paper (`lib/paper.ts`) with Download and Print. Saved and looked at: quotation, order, repair, shipping quote, job application, message, complaint, trade application, parts list, comparison, chat history, Samsoom booking, My Bench orders and repair tickets. No download on the Home order console and the Report sheet. Not yet opened: privacy request, Home Find My Part booking.
 - [~] "the cart area looked really cheap": new cart, checkout, order preview and thank-you page. Checked at 1440 light and 393 Arabic dark.
 - [~] "buttons too": 24 pages checked by script at 1440 light: no outline-only buttons except the approved opening-hours box. Samsoom's tool buttons were outlines and are solid now.
-- [ ] "do not stop until you have run a full sweep": still open.
+- [~] "do not stop until you have run a full sweep": see R52.
 
 ## R51 · 31 Dec · three pop-ups
 
@@ -2139,3 +2139,15 @@ One section at a time, Home first. An item is ticked only when it was looked at 
 - [~] "the pop-up for congrats… looks a bit cheap": one solid graphite metal card, lit from Samsoom's circle; new level road and buttons.
 - [~] "the pop-up for each achievement unlocked looks meh, cheap": graphite plaque, the coin breaks out over its edge in a machined seat, level meter with the next level's number. The coins themselves are unchanged.
 - [~] Found on the way: My Bench signed in was white in dark mode (never tested signed in before). Graphite now, all sections read with no low-contrast text.
+
+## R52 · 31 Dec · full sweep
+
+- [~] Buttons: every different button on 19 pages at 1440 and 9 pages at 393 was pressed by script. None dead, no script errors. Outline check in dark on 16 pages and at 393 on 6.
+- [~] Bar buttons after scrolling (1440, 820, 393): every press lands. Fixed: the achievement card covered the links row on phone and tablet.
+- [~] Languages: Shop, cart, Share list and achievement card. 12 languages at each size tested, so not every language at every size. Fixed: small print outside its column.
+- [~] Cart: WhatsApp, WeChat, e-mail and website orders (sends mocked), empty cart, missing field, wrong coupon, 29 parts. Fixed: no tour offer at the till, softer missing-field look, the PDF note stays with the total.
+- [~] Contact pop-ups at five screen sizes. Fixed: the QR covered the message on small phones; Friday to Sunday hours could not be reached under Call.
+- [~] Speed: 4,400 unused style rules removed (style download 474 to 387 KB). Home restyled up to 2,897 elements at once, now about 300. Home's 3D frame rate cannot be judged on a test machine without a graphics card.
+- [~] 89 links and files checked, none broken.
+- [~] P16: all 13 Shop adverts put on one sheet for the owner to choose from.
+- [ ] Open: P24 (teach more), P34 (Samsoom's outline and emotes), P41, P43, P47, P48 (studio pictures), N1, C20.
